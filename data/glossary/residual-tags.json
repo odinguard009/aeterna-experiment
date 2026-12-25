@@ -54359,12 +54359,6 @@
   "M_UP_TO",
   "T_ATTACKS"
  ],
- "BSC40-058": [
-  "A_DRAW_BOTTOM",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "T_ALLY_SUMMONED"
- ],
  "BSC40-059": [
   "M_OPTIONAL",
   "M_THEN",
@@ -60543,12 +60537,6 @@
   "M_THEN",
   "S_CANT_PREVENT"
  ],
- "BS66-087": [
-  "A_REFRESH",
-  "A_SOUL_STATE",
-  "C_CONTROL",
-  "K_ULTIMATE"
- ],
  "BS66-CP01A": [
   "A_BP_PLUS",
   "A_VOID",
@@ -60960,10 +60948,6 @@
   "K_ULTIMATE",
   "M_OPTIONAL",
   "M_THEN"
- ],
- "BS67-020": [
-  "M_OPTIONAL",
-  "T_REVEALED"
  ],
  "BS67-021": [
   "A_COUNTER",
@@ -61872,13 +61856,6 @@
   "M_UP_TO",
   "T_ATTACKS"
  ],
- "BSC42-042": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_HIGH_SPEED",
-  "T_ALLY_LOST"
- ],
  "BSC42-046": [
   "A_REFRESH",
   "A_REMOVED_ZONE",
@@ -61983,25 +61960,10 @@
   "C_LEVEL",
   "M_OPTIONAL"
  ],
- "BSC42-079": [
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "K_CRUSH",
-  "M_UNSTACKABLE"
- ],
- "BSC42-085": [
-  "A_BANISH",
-  "A_END_ATTACK",
-  "M_THEN",
-  "S_UNAFFECTED"
- ],
  "BSC42-086": [
   "A_BANISH",
   "A_REFRESH",
   "M_THEN"
- ],
- "BSC42-087": [
-  "M_REPLACEMENT"
  ],
  "BSC42-088": [
   "A_BP_MINUS",
@@ -62649,12 +62611,6 @@
   "M_UNSTACKABLE",
   "T_ATTACKS"
  ],
- "CB29-011": [
-  "A_VOID",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_BLOCKS"
- ],
  "CB29-012": [
   "A_BP_PLUS",
   "A_EXHAUST",
@@ -62723,11 +62679,6 @@
   "M_OPTIONAL",
   "T_DURING_BRAVE",
   "T_SUMMONED"
- ],
- "CB29-020": [
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ATTACKS"
  ],
  "CB29-021": [
   "A_EXHAUST",
@@ -64464,14 +64415,6 @@
   "M_BY_DOING",
   "T_ATTACKS"
  ],
- "BS68-028": [
-  "A_BANISH",
-  "A_EXHAUST",
-  "C_LEVEL",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BS68-029": [
   "A_COUNTER",
   "A_EXHAUST",
@@ -65236,12 +65179,6 @@
   "K_ACCEL",
   "T_SUMMONED"
  ],
- "BS69-037": [
-  "C_LEVEL",
-  "K_ARMOR",
-  "K_ULTIMATE",
-  "S_UNAFFECTED"
- ],
  "BS69-038": [
   "A_COUNTER",
   "A_VOID",
@@ -65804,16 +65741,6 @@
  ],
  "BS70-013": [
   "C_LEVEL"
- ],
- "BS70-014": [
-  "A_BANISH",
-  "A_CORE_TO_SELF",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_OPTIONAL",
-  "M_REPLACEMENT",
-  "T_ATTACKS",
-  "T_DESTROYED"
  ],
  "BS70-015": [
   "A_COUNTER",
@@ -67819,9 +67746,6 @@
   "M_UP_TO",
   "T_ALLY_ATTACKS",
   "T_SUMMONED"
- ],
- "BSC43-032": [
-  "C_LEVEL"
  ],
  "BSC43-033": [
   "A_VOID",
@@ -71164,10 +71088,6 @@
   "K_BURST",
   "M_THEN"
  ],
- "CB32-057": [
-  "A_BP_PLUS",
-  "A_EXHAUST"
- ],
  "CB32-058": [
   "A_SOUL_STATE",
   "C_CONTROL",
@@ -72493,13 +72413,6 @@
   "S_UNAFFECTED",
   "T_ADVENT",
   "T_ATTACKS"
- ],
- "CB34-016": [
-  "A_COUNTER",
-  "C_LEVEL",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_SUMMONED"
  ],
  "CB34-017": [
   "A_DESTROY_COST",
@@ -73918,13 +73831,6 @@
   "T_MIRAGE_LIFE",
   "T_OPP_REMOVED",
   "T_START_ATTACK"
- ],
- "BS72-076": [
-  "F_OTHER_NOSTACK",
-  "K_GRANDWALKER",
-  "M_OPTIONAL",
-  "M_UNSTACKABLE",
-  "T_REVEALED"
  ],
  "BS72-079": [
   "A_EXHAUST",
@@ -77336,13 +77242,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL"
  ],
- "BSC49-025": [
-  "A_CORE_TO_SELF",
-  "A_VOID",
-  "C_LEVEL",
-  "T_ALLY_LOST",
-  "T_DESTROYED"
- ],
  "BSC49-026": [
   "A_EXHAUST",
   "A_REFRESH",
@@ -77735,14 +77634,6 @@
   "M_OPTIONAL",
   "T_ALLY_SUMMONED"
  ],
- "BSC49-081": [
-  "A_VOID",
-  "A_VOID_TO_LIFE",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_HOLY_LIFE",
-  "M_OPTIONAL"
- ],
  "BSC49-082": [
   "A_REFRESH",
   "A_SUMMON_FREE",
@@ -77833,10 +77724,6 @@
   "M_OPTIONAL",
   "M_REPLACEMENT",
   "M_UNSTACKABLE"
- ],
- "BSC49-092": [
-  "A_VOID",
-  "C_ONCE"
  ],
  "BSC49-093": [
   "A_EXHAUST",
@@ -86239,9 +86126,6 @@
   "A_BANISH",
   "A_BP_PLUS"
  ],
- "PB44-RV006": [
-  "A_SOUL_STATE"
- ],
  "PB44-RV007": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -86953,12 +86837,6 @@
   "A_VOID",
   "C_LEVEL",
   "K_BURST"
- ],
- "PC08-004": [
-  "A_BOUNCE",
-  "C_CONTROL",
-  "M_OPTIONAL",
-  "S_CANT_PREVENT"
  ],
  "PC08-005": [
   "A_REFRESH",
@@ -93580,12 +93458,6 @@
   "M_OPTIONAL",
   "T_ALLY_ATTACKS",
   "T_MIRAGE_LIFE"
- ],
- "SD66-009": [
-  "A_BP_PLUS",
-  "A_SOUL_STATE",
-  "M_OPTIONAL",
-  "M_THEN"
  ],
  "SD66-CP01": [
   "A_DESTROY_BP",

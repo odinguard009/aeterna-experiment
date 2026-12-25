@@ -138,6 +138,56 @@
   ]
  },
  {
+  "id": "BSC43-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1
+    ],
+    "flag": "FREE_REDUCTION",
+    "n": 1,
+    "match": {
+     "name": [
+      "10th Diva"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "n": 2,
+    "match": {
+     "name": [
+      "10th Diva"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC43-035",
   "fxComplete": true,
   "effects": [

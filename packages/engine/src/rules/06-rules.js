@@ -514,7 +514,7 @@ function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" 
   const timing = card.magic ? card.magic.timing : ['MAIN'];
   if (ctx === 'flash' && !timing.includes('FLASH')) return false;
   if (ctx !== 'flash' && card.magic && card.magic.noMain) return false;   // v0.44 (Can't Use in Main)
-  if (card.magic && card.magic.once && !(card.magic.once === 'MAIN' && ctx === 'flash') && p.onceUsed && p.onceUsed['magic:' + card.name] === G.turnNo) return false;      // v303 once per turn
+  if (card.magic && card.magic.once && !(card.magic.once === 'MAIN' && ctx === 'flash') && p.onceUsed && p.onceUsed[magicOnceKey(card, ctx)] === G.turnNo) return false;      // v303 once per turn
   if (!free && effCostM(p, card) > coresAvailable(p) && !soulMagicOK(p, card) && !nsfOK(p, card)) return false;   // v0.64: Soul Magic pays with the Soul Core only
   if (magicFromTrash(p, inst) && !magicTrashOK(p, inst)) return false;
   const fm = magicFxAt(p, inst, ctx); if (card.magic && card.magic.by && !fm) return false;
@@ -556,7 +556,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   const inst = ch.inst, fromTrash = magicFromTrash(p, inst), card = CARDS[inst.id], m = magicFxAt(p, inst, ch.ctx), free = !!ch.free, sm = !free && soulMagicPick(p, card, ch), alt = !sm && !free && costAltActive(p, card), c = free ? 0 : effCostM(p, card), opp = G.p[other(p.key)];
   if (!sm && !free) legacyPay(p, inst);
   if (alt) { p.onceUsed = p.onceUsed || {}; p.onceUsed['costalt:' + card.name] = G.turnNo; if (card.costAlt.bed) bedPay(p); if (card.costAlt.exhaust) { const x = costAltExhaustPick(p, card.costAlt); if (x) { x.exhausted = true; log(`${CARDS[x.id].name} is exhausted to pay for the Magic.`); } } }
-  if (card.magic && card.magic.once && !(card.magic.once === 'MAIN' && ch.ctx === 'flash')) { p.onceUsed = p.onceUsed || {}; p.onceUsed['magic:' + card.name] = G.turnNo; }      // v303
+  if (card.magic && card.magic.once && !(card.magic.once === 'MAIN' && ch.ctx === 'flash')) { p.onceUsed = p.onceUsed || {}; p.onceUsed[magicOnceKey(card, ch.ctx)] = G.turnNo; }      // v303
   inst.soulPaid = false;
   const smHolder = sm ? soulMagicHolder(p) : null;              // chosen before the card leaves the Hand (symbols stay as they are)
   removeFrom(p.hand, inst); if (fromTrash) { removeFrom(p.trash, inst); payTrashUse(p, card); } if (magicFromSoul(p, inst)) { removeFrom(p.soulState, inst); inst.inSoulState = false; }

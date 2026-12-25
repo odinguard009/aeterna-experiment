@@ -1219,6 +1219,31 @@
   "fxComplete": true
  },
  {
+  "id": "BS66-087",
+  "fxComplete": true,
+  "reduceIf": {
+   "counterGe": 6
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT"
+    },
+    {
+     "do": "SYMBOLS_ZERO_OPP",
+     "if": {
+      "hasNameAny": "Petit Shack"
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "BS66-CP01A",
   "fxComplete": false,
   "residual": [

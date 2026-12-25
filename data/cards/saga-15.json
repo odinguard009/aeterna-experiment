@@ -1721,16 +1721,47 @@
   "image": "BS68-028.png",
   "block": "68",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "Flash - (Opposing Attack Step) If you control any \"Judgment\" family Nexus, you can summon this card from your Hand.",
-   "[LV1][LV2] (When Summoned) You can banish a card from the opposing Trash. When you've done so, exhaust an opposing Spirit."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "highSpeed": true,
+  "highSpeedIf": {
+   "attackStep": true,
+   "oppTurn": true,
+   "ownCtrlMatch": {
+    "type": "Nexus",
+    "family": [
+     "Judgment"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can banish a card from the opposing Trash. When you've done so, exhaust an opposing Spirit."
+   }
+  ]
  },
  {
   "id": "BS68-029",
@@ -8114,14 +8145,48 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{ua|Purple/Green}}",
-   "This Spirit is unaffected by opposing Purple/Green Spirit/Ultimate/Nexus/Magic effects.",
-   "[LV2]",
-   "When you're summoning a White-only \"Devotee\"/\"Concluser\" family Spirit card, fulfill two of its reduction symbols."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "color": "white",
+     "mono": true,
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS69-038",
@@ -13051,17 +13116,52 @@
   "image": "BS70-014.png",
   "block": "70",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "When this card would be banished, you can summon it instead of banishing it.",
-   "[LV1][LV2] (When Destroyed) You can +1 core to one of your \"Hera\" Grandwalker Nexuses.",
-   "[LV2] (When Attacks) You can discard a Cost 4 or less Magic card on the opposing Field."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "banishTo": {
+   "to": "summon"
+  },
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Hera"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can +1 core to one of your \"Hera\" Grandwalker Nexuses."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 4,
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can discard a Cost 4 or less Magic card on the opposing Field."
+   }
+  ]
  },
  {
   "id": "BS70-015",
@@ -25263,14 +25363,55 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Pretty Animals/Twilight Gothic]",
-   "[LV1][LV2] (Your Main Step)",
-   "When you're summoning a \"10th Diva\", for each LV this Spirit has, fulfill one of its reduction symbols."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1
+    ],
+    "flag": "FREE_REDUCTION",
+    "n": 1,
+    "match": {
+     "name": [
+      "10th Diva"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "n": 2,
+    "match": {
+     "name": [
+      "10th Diva"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC43-033",
@@ -45655,17 +45796,52 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your Life would be reduced by an opposing effect, by discarding this card from Hand, your Life isn't reduced.",
-   "Flash",
-   "During this turn, give a Spirit you control +5000 BP. Also, during this turn, all your \"Ultraman Arc\" can block while exhausted."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "prevent",
+      "pay": "discard"
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, by discarding this card from Hand, your Life isn't reduced."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 5000,
+     "to": "pick",
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "BLOCK_EXHAUSTED_TURN",
+     "to": "all",
+     "match": {
+      "name": [
+       "Ultraman Arc"
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB32-058",
@@ -51971,16 +52147,97 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While you have four counters or more, this card/Spirit is also treated as \"Evol\"",
-   "[LV1][LV2] (When Summoned/Attacks)",
-   "You can discard an \"Enemy\" family card from your Hand. When you've done so, your counter +1, and once per turn, you can draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "alsoNamed": {
+   "name": "Evolto",
+   "counterGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "family": [
+        "Enemy"
+       ]
+      }
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "draw",
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can discard an \"Enemy\" family card from your Hand. When you've done so, your counter +1, and once per turn, you can draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "family": [
+        "Enemy"
+       ]
+      }
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "draw",
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can discard an \"Enemy\" family card from your Hand. When you've done so, your counter +1, and once per turn, you can draw a card."
+   }
   ]
  },
  {

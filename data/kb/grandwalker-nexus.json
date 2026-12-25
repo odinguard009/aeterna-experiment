@@ -1433,7 +1433,6 @@
     "BS72-056",
     "BS72-070",
     "BS72-075",
-    "BS72-076",
     "BS72-AX01",
     "BS72-X02",
     "BS73-004",
@@ -1462,7 +1461,6 @@
     "BS72-056",
     "BS72-070",
     "BS72-075",
-    "BS72-076",
     "BS72-AX01",
     "BS72-X02",
     "BS73-004",
@@ -3018,7 +3016,6 @@
     "BS65-016",
     "BS67-XV01",
     "BS70-013",
-    "BS70-014",
     "BS70-015",
     "BS70-016",
     "BS70-017",
@@ -3093,7 +3090,6 @@
     "BS65-016",
     "BS67-XV01",
     "BS70-013",
-    "BS70-014",
     "BS70-015",
     "BS70-016",
     "BS70-017",
@@ -4433,7 +4429,6 @@
     "BS66-XV03",
     "BS67-023",
     "BS67-059",
-    "BS68-028",
     "BS69-071",
     "BS69-084",
     "BS69-NX02",
@@ -4524,7 +4519,6 @@
     "BS66-XV03",
     "BS67-023",
     "BS67-059",
-    "BS68-028",
     "BS69-071",
     "BS69-084",
     "BS69-NX02",
@@ -5119,7 +5113,6 @@
     "BS68-NX02",
     "BS68-X05",
     "BS69-036",
-    "BS69-037",
     "BS69-039",
     "BS69-040",
     "BS69-043",
@@ -5195,7 +5188,6 @@
     "BS68-NX02",
     "BS68-X05",
     "BS69-036",
-    "BS69-037",
     "BS69-039",
     "BS69-040",
     "BS69-043",
@@ -12586,7 +12578,6 @@
     "BS69-019",
     "BS69-022",
     "SD69-RVX02",
-    "BS70-014",
     "BS70-016",
     "BS70-017",
     "BS70-020",
@@ -22602,7 +22593,6 @@
     "BS65-016",
     "BS67-XV01",
     "BS70-013",
-    "BS70-014",
     "BS70-015",
     "BS70-016",
     "BS70-017",
@@ -22825,7 +22815,6 @@
     "BS68-NX02",
     "BS68-X05",
     "BS69-036",
-    "BS69-037",
     "BS69-039",
     "BS69-040",
     "BS69-043",
@@ -23961,7 +23950,6 @@
     "BS66-XV03",
     "BS67-023",
     "BS67-059",
-    "BS68-028",
     "BS69-071",
     "BS69-084",
     "BS69-NX02",
@@ -25709,7 +25697,7 @@
    "name": "Calendar Girl",
    "type": "Magic",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "PB44-RV007",
@@ -28410,7 +28398,7 @@
     "name": "The GardenerDoll †Bamboo†",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-016",
@@ -33761,7 +33749,7 @@
     "name": "Pegasios Arrow",
     "type": "Magic",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-AX01",
@@ -36638,7 +36626,7 @@
     "name": "The GardenerDoll †Bamboo†",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-015",
@@ -38890,7 +38878,7 @@
     "name": "The JudgmentBeast Dead-Foxy",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-023",
@@ -40317,7 +40305,7 @@
     "name": "The SteelKnightSquad No. 25",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-039",
@@ -51015,7 +51003,7 @@
     "name": "The GardenerDoll †Bamboo†",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-016",

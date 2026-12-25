@@ -99,6 +99,56 @@
   ]
  },
  {
+  "id": "SD66-009",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "SUMMON_HAND",
+       "match": {
+        "name": [
+         "Top Buddy, Aibou"
+        ]
+       },
+       "pay": true,
+       "may": true,
+       "from": "soulOrUnder"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 10000,
+       "to": "pick",
+       "match": {
+        "name": [
+         "Sieg"
+        ],
+        "notName": [
+         "SiegeTrooper"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
   "id": "SD66-CP01",
   "fxComplete": false,
   "residual": [

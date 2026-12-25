@@ -32,13 +32,13 @@ toSoulState, chooseCard, bounceCard, shedBrave, braveStayOffer, underHas, releas
 ## packages/engine/src/effects/02ab-effects-match-extra.js (22 lines, ~0.4k tokens)
 fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 
-## packages/engine/src/effects/02b-effects-actions.js (156 lines, ~7.1k tokens)
+## packages/engine/src/effects/02b-effects-actions.js (157 lines, ~7.1k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (394 lines, ~14.8k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (395 lines, ~14.8k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (561 lines, ~14.1k tokens)
+## packages/engine/src/effects/02d-effects-resolve.js (562 lines, ~14.1k tokens)
 fxCan, FX_NOW, actionSpiritOnly, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, exhaustHeard, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/effects/02e-effects-removed.js (220 lines, ~6.1k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
@@ -68,7 +68,7 @@ INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnC
 ## packages/engine/src/effects/02m-effects-destroy-filters.js (103 lines, ~2.5k tokens)
 
 
-## packages/engine/src/effects/02n-effects-void-destinations.js (98 lines, ~2.6k tokens)
+## packages/engine/src/effects/02n-effects-void-destinations.js (98 lines, ~2.7k tokens)
 oppLifeToVoid
 
 ## packages/engine/src/effects/02o-effects-battle-end.js (268 lines, ~6.8k tokens)
@@ -86,7 +86,7 @@ voidCore
 ## packages/engine/src/effects/02s-effects-actions-soul.js (262 lines, ~7.4k tokens)
 leaveHook, sealHolder
 
-## packages/engine/src/effects/02t-effects-actions-opp.js (337 lines, ~9.5k tokens)
+## packages/engine/src/effects/02t-effects-actions-opp.js (339 lines, ~9.6k tokens)
 dtBoost, lifeGuardFx
 
 ## packages/engine/src/effects/02u-effects-form-change.js (57 lines, ~1.9k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
@@ -110,11 +110,11 @@ coreFloorMark, lifeBedSave, coreMoveLocked, lifeDealt, lifeEachLeft, nexusGuarde
 ## packages/engine/src/effects/02za-generic-1.js (99 lines, ~2.9k tokens)
 advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, heavyBusy, heavyLocked
 
-## packages/engine/src/effects/02zb-generic-2.js (495 lines, ~13.8k tokens)
+## packages/engine/src/effects/02zb-generic-2.js (496 lines, ~13.9k tokens)
 turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, turnGrantAdd, turnGrantsOn, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, bp0Scan, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, taxMagicCands, payTaxMagic, payTaxCore, legacyExFor, EITHER_OPS, eitherOwn, payBlockTax, freeRedSyms, clashGiven, instKeyword, NO_NEXUS, notNexus, alsoNamed, deckGuard
 
-## packages/engine/src/effects/02zc-generic-3.js (116 lines, ~3.2k tokens)
-zoneHas, zoneHears, banishInstead, banishSummonOffer, FROM_KINDS, KIND_ONLY, fromKind, kindSafe, UNDER_FROM, underZone
+## packages/engine/src/effects/02zc-generic-3.js (140 lines, ~4.2k tokens)
+zoneHas, zoneHears, banishInstead, banishSummonOffer, FROM_KINDS, KIND_ONLY, fromKind, kindSafe, UNDER_FROM, underZone, lvCompare, crushPlus, magicOnceKey
 
 ## packages/engine/src/core/03-imported-cards.js (280 lines, ~9.8k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens

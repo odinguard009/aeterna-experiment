@@ -113,4 +113,28 @@ FX_ACTIONS.BOUNCE_BRAVE = { chk: a => Object.keys(a).every(k => ['do', 'if', 'ma
   X.chk = a => a.nPer ? perOk(a.nPer.per) && Number.isInteger(a.nPer.max) && a.nPer.max <= 10 && chk(rest(a)) : chk(a);
   X.can = (c, a) => a.nPer ? num(c, a) > 0 && (!can || can(c, Object.assign(rest(a), { n: num(c, a) }))) : !can || can(c, a);
   X.run = async (c, a) => { if (!a.nPer) return run(c, a); const n = num(c, a); if (!n) { c.ctx.did = false; return; } return run(c, Object.assign(rest(a), { n })); }; }
-
+/* LV_COMPARE {turn?}: "when the battle resolves, compare the LVs instead of the BPs" (this battle, or every battle of this turn) */
+const lvCompare = () => !!G.lvBattle && (G.lvBattle.turn === G.turnNo || (G.lvBattle.b != null && G.lvBattle.b === G.battleNo));
+FX_ACTIONS.LV_COMPARE = { chk: a => (a.turn == null || a.turn === true) && Object.keys(a).every(k => ['do', 'if', 'turn'].includes(k)), txt: a => `${a.turn ? 'during this turn' : 'when this battle resolves'}, compare LVs instead of BP; the Spirit with the lower or the same level is destroyed`,
+  can: (c, a) => !!a.turn || !!G.attacker, run: async (c, a) => { G.lvBattle = a.turn ? { turn: G.turnNo } : { b: G.battleNo || 0 }; c.ctx.did = true; log(`${_nm(c)}: LVs are compared instead of BP.`); } };
+/* ONCE {key, then: [actions]}: "... and, once per turn, <then>" inside one effect (counted per card on the Field) */
+FX_ACTIONS.ONCE = { chk: a => typeof a.key === 'string' && !!a.key && Array.isArray(a.then) && !parseActionList(a.then).error && Object.keys(a).every(k => ['do', 'if', 'key', 'then'].includes(k)), txt: a => 'once per turn, ' + a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then '),
+  can: (c, a) => !(c.src.fxUsed && c.src.fxUsed['once-' + a.key] === G.turnNo),
+  run: async (c, a) => {
+    if (!FX_ACTIONS.ONCE.can(c, a)) { c.ctx.did = false; return; }
+    (c.src.fxUsed = c.src.fxUsed || {})['once-' + a.key] = G.turnNo; let last = true;
+    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } c.ctx.did = true; await FX_ACTIONS[x.do].run(c, x); last = c.ctx.did !== false; }
+    c.ctx.did = true;
+  } };
+/* STATIC MILL_OPP_PLUS {n, crush: true}: "the number of cards discarded by your Crush gets +n" */
+const crushPlus = p => { const seen = new Set(); let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && e.crush && !(e.noStack && seen.has(CARDS[f.id].name)) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) { seen.add(CARDS[f.id].name); n += e.n || 1; } return n; };
+/* REVEALED_TO_HAND: "when this card is revealed from the deck, you can add it to the Hand" (trigger REVEALED) */
+FX_ACTIONS.REVEALED_TO_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'add this card to the Hand', can: c => c.p.revealed.includes(c.src),
+  run: async c => { c.ctx.did = removeFrom(c.p.revealed, c.src); if (!c.ctx.did) return; c.p.hand.push(c.src); handUp(c.p, 1); log(`${_nm(c)} is added to the Hand.`); } };
+/* MAGIC_TO_HAND: "you can return this card to the Hand" at the end of a Magic (castMagic reads toHand) */
+FX_ACTIONS.MAGIC_TO_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'return this card to the Hand', can: () => true, run: async c => { c.src.toHand = true; c.ctx.did = true; } };
+/* LIFE_LOCK_BATTLE: "during this battle, your Life can't be reduced" (attacks: a symbol shield from 0 symbols; opposing effects: lifeGuardFx) */
+FX_ACTIONS.LIFE_LOCK_BATTLE = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this battle, your Life can't be reduced", can: () => true,
+  run: async c => { c.p.symShield = { turn: G.turnNo, b: G.battleNo || 0, ge: 0, all: true }; c.ctx.did = true; log(`${_nm(c)}: ${poss(c.p)} Life can't be reduced in this battle.`); } };
+/* magic.once: true = the card once per turn; 'MAIN' = only its main effect is limited; 'EACH' = main and flash are counted apart ("(Once per Turn: Same Name)" printed on both) */
+const magicOnceKey = (card, ctx) => 'magic:' + card.name + (card.magic.once === 'EACH' ? (ctx === 'flash' ? ':flash' : ':main') : '');

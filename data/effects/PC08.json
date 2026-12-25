@@ -1,0 +1,83 @@
+[
+ {
+  "id": "PC08-004",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true,
+     "if": {
+      "not": {
+       "controlName": "Hoshimiya Ichigo"
+      }
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true,
+     "ignoreImmune": true,
+     "if": {
+      "controlName": "Hoshimiya Ichigo"
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true,
+     "if": {
+      "every": [
+       {
+        "controlName": "Oozora Akari"
+       },
+       {
+        "not": {
+         "controlName": "Hoshimiya Ichigo"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true,
+     "ignoreImmune": true,
+     "if": {
+      "every": [
+       {
+        "controlName": "Oozora Akari"
+       },
+       {
+        "controlName": "Hoshimiya Ichigo"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+]

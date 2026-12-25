@@ -78,6 +78,107 @@
   ]
  },
  {
+  "id": "CB29-011",
+  "fxComplete": true,
+  "highSpeed": true,
+  "highSpeedIf": {
+   "attackStep": true,
+   "oppTurn": true,
+   "ownCtrlMatch": {
+    "type": "Nexus",
+    "family": [
+     "Orb"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "family": [
+        "Orb"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "family": [
+        "Orb"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB29-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "minus1",
+      "pay": "discard"
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, by discarding this card from your Hand, reduce one less Life."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "selfBpGe": 5000
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) If this Spirit has 5000 BP or more, draw a card."
+   }
+  ]
+ },
+ {
   "id": "CB29-022",
   "fxComplete": false,
   "residual": [

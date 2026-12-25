@@ -1415,12 +1415,46 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{ua|Purple/Green}}",
-   "This Spirit is unaffected by opposing Purple/Green Spirit/Ultimate/Nexus/Magic effects.",
-   "[LV2]",
-   "When you're summoning a White-only \"Devotee\"/\"Concluser\" family Spirit card, fulfill two of its reduction symbols."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "color": "white",
+     "mono": true,
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    }
+   }
   ]
  },
  {

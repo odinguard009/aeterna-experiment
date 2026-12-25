@@ -662,6 +662,45 @@
   }
  },
  {
+  "id": "BS68-028",
+  "fxComplete": true,
+  "highSpeed": true,
+  "highSpeedIf": {
+   "attackStep": true,
+   "oppTurn": true,
+   "ownCtrlMatch": {
+    "type": "Nexus",
+    "family": [
+     "Judgment"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can banish a card from the opposing Trash. When you've done so, exhaust an opposing Spirit."
+   }
+  ]
+ },
+ {
   "id": "BS68-029",
   "mechanics": [
    "Contract Advent"

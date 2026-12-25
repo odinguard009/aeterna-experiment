@@ -400,6 +400,198 @@
   ]
  },
  {
+  "id": "BSC49-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1
+    ],
+    "if": {
+     "not": {
+      "byOpp": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "not": {
+      "byOpp": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     3
+    ],
+    "if": {
+     "not": {
+      "byOpp": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   }
+  ]
+ },
+ {
   "id": "BSC49-028",
   "fxComplete": true,
   "effects": [
@@ -1324,6 +1516,110 @@
     "raw": "[LV2] (Your Attack Step) When your Purple Spirit attacks, you can send a core from any opposing Spirits to the Reserve."
    }
   ]
+ },
+ {
+  "id": "BSC49-081",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "match": {
+     "type": "Nexus"
+    },
+    "if": {
+     "oppTurn": true,
+     "onlyOwn": {
+      "type": "Nexus",
+      "match": {
+       "color": "yellow",
+       "mono": true
+      }
+     }
+    }
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "keyword": "Holy Life"
+    },
+    "if": {
+     "byOpp": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC49-092",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BY",
+       "cost": {
+        "do": "DESTROY_OWN",
+        "match": {
+         "costGe": 10,
+         "type": "Spirit"
+        }
+       },
+       "then": [
+        {
+         "do": "VOID_TO_TRASH",
+         "n": 5
+        }
+       ]
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BY",
+       "cost": {
+        "do": "DESTROY_OWN",
+        "match": {
+         "costGe": 3,
+         "type": "Spirit"
+        }
+       },
+       "then": [
+        {
+         "do": "VOID_TO_RESERVE",
+         "n": 3
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "once": "EACH"
+  }
  },
  {
   "id": "BSC49-094",

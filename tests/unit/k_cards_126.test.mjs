@@ -89,3 +89,69 @@ test('K-1953 no complete card loses a written part of its effects while loading 
   let n = 0; for (const f of fs.readdirSync('data/cards').filter(f => /^saga-.*json$/.test(f))) for (const c of JSON.parse(fs.readFileSync('data/cards/' + f, 'utf8'))) if (c.fxComplete && c.effects && eng[c.id]) { n++; cmp(c.effects, eng[c.id], c.id); }
   assert.ok(n > 2000, 'cards compared: ' + n); assert.deepEqual(lost, []);
 });
+
+T('K-1954 BSC42-042: +2000 for Green and White in the Attack Step; on your turn a destroyed Silver Zero or High Speed Spirit comes back for one core', `
+  at(P, 'BSC42-042', 2); const g = put(P, def({ color: 'green' })), r = put(P, plain), b = [bpOf(g), bpOf(r)]; G.step = STEPS.indexOf('ATTACK'); const out = [bpOf(g) - b[0], bpOf(r) - b[1]];
+  const go = async (fam, n, turn) => { G.active = turn; P.hand = []; P.reserve.n = n; const x = put(P, def({ families: [fam] })); G.fxBy = 'opponent'; await kill(P, x); G.fxBy = null; const v = [P.hand.includes(x), P.reserve.n]; return v; };
+  out.push(await go('Silver Zero', 2, 'player'), (await go('Silver Zero', 2, 'opponent'))[0], (await go('Sample', 2, 'player'))[0]); G.active = 'player'; P.hand = []; P.reserve.n = 2; const self = P.spirits.find(x => x.id === 'BSC42-042'); G.fxBy = 'opponent'; await kill(P, self); G.fxBy = null; return out.concat(P.hand.includes(self));`, [2000, 0, [true, 2], false, false, true]);
+
+T('K-1955 reductions fulfilled: BS69-037 two for White Devotee Spirits, BSC43-032 one per level for the 10th Diva, BSC40-058 one for On Stage / Show Up (and its own symbol), BS66-087 all with 6 counters', `
+  const red = { white: 3, red: 3 }, c = (o) => CARDS[def({ cost: 6, reduction: { white: 3 }, ...o })], d = k => 6 - effCost(P, k), out = [];
+  const a = c({ color: 'white', families: ['Devotee'] }), b = c({ color: 'red', families: ['Devotee'], reduction: { red: 3 } }), v = c({ name: '［10th Diva］Sample', color: 'red', reduction: { red: 3 } }), os = CARDS['BSC46-RV010'], z = effCost(P, os);
+  const s = at(P, 'BS69-037', 2), w = d(b); out.push(d(a) - 1, d(b)); P.spirits = []; at(P, 'BSC43-032', 1); const l1 = d(v); P.spirits = []; at(P, 'BSC43-032', 2); const l2 = d(v), other = d(b); out.push(l2 - l1, other < l2); P.spirits = []; at(P, 'BSC40-058', 1); out.push(z - effCost(P, os), d(b));
+  P.nexus = []; const m = CARDS['BS66-087'], tot = Object.values(m.reduction).reduce((x, y) => x + y, 0); P.count = 5; out.push(m.cost - effCost(P, m)); P.count = 6; out.push(m.cost - effCost(P, m) === tot && tot > 0); return out;`, [2, 0, 1, true, 2, 0, 0, true]);
+
+T('K-1956 CB32-057 and CB29-020 are discarded from the Hand against a Life reduction by an opposing effect: none, or one less', `
+  const go = async (id, m) => { P.hand = [mkInst(id)]; P.trash = []; const left = await lifeGuardFx(P, m); return [left, P.hand.length, P.trash.length]; }; return [await go('CB32-057', 2), await go('CB29-020', 2), await lifeGuardFx(P, 0)];`, [[0, 0, 1], [1, 0, 1], 0]);
+
+T('K-1957 CB34-016: also Evolto with 4 counters; discards an Enemy card for a counter and, once per turn, a card', `
+  P.count = 3; const s = put(P, 'CB34-016'), m = { name: ['Evolto'] }, f = () => fxMatch(CARDS[s.id], m, s), out = [f()]; P.count = 4; out.push(f()); P.count = 0; const e = def({ families: ['Enemy'] });
+  P.hand = cards(1, e); await attack(s); out.push(P.count, P.hand.length); P.hand = cards(1, e); await attack(s); out.push(P.count, P.hand.length); P.hand = cards(1); await attack(s); out.push(P.count, P.hand.length); G.turnNo++; P.hand = cards(1, e); await attack(s); return out.concat(P.count, P.hand.length);`, [false, true, 1, 1, 2, 0, 2, 1, 3, 1]);
+
+T('K-1958 BSC49-081: Nexuses are safe on the opposing turn while all are Yellow only; a Holy Life Spirit removed by the opponent gives a Life in an Attack Step', `
+  const n = at(P, 'BSC49-081', 2), safe = () => flagActive(P, 'NO_DESTROY_OPP', n), out = [safe()]; G.active = 'opponent'; out.push(safe()); put(P, def({ type: 'Nexus', levels: [{ lv: 1, cores: 0 }] }), 0); out.push(safe());
+  const go = async (id, step) => { G.step = STEPS.indexOf(step); P.life = 3; const x = put(P, id); G.fxBy = 'opponent'; await kill(P, x); G.fxBy = null; return P.life; }; return out.concat(await go('BS07-040', 'ATTACK'), await go('BS07-040', 'MAIN'), await go(plain, 'ATTACK'));`, [false, true, false, 4, 3, 3]);
+
+T('K-1959 BSC42-079: Crush discards three more in an Attack Step (once with two copies), an ordinary discard does not', `
+  const s = put(P, plain), go = async a => { O.deck = cards(20); await FX_ACTIONS[a.do].run({ p: P, opp: O, src: s, ctx: {} }, a); return 20 - O.deck.length; }; const out = [await go({ do: 'CRUSH', n: 2 })]; at(P, 'BSC42-079', 1); out.push(await go({ do: 'CRUSH', n: 2 })); G.step = STEPS.indexOf('ATTACK'); out.push(await go({ do: 'CRUSH', n: 2 }), await go({ do: 'MILL_OPP', n: 2 })); at(P, 'BSC42-079', 1); return out.concat(await go({ do: 'CRUSH', n: 2 }));`, [2, 2, 5, 2, 5]);
+
+T('K-1960 LV_COMPARE: the lower LV loses whatever the BP, both leave with the same LV; it ends with the battle (BSC42-087)', `
+  const big = def({ levels: [{ lv: 1, cores: 1, bp: 9000 }, { lv: 2, cores: 3, bp: 9500 }], effects: [{ trigger: 'STATIC', flag: 'MUST_BLOCK' }] }), small = def({ levels: [{ lv: 1, cores: 1, bp: 1000 }, { lv: 2, cores: 2, bp: 1100 }] });
+  const go = async (a, b, on) => { P.spirits = []; O.spirits = []; G.step = STEPS.indexOf('ATTACK'); const x = at(P, big, a), y = at(O, small, b); G.lvBattle = on ? { turn: G.turnNo } : null; await doBattle('player', x); return [P.spirits.length, O.spirits.length]; };
+  const out = [await go(1, 2, false), await go(1, 2, true), await go(2, 2, true), await go(2, 1, true)]; G.lvBattle = null; G.battleNo = 40; await FX_ACTIONS.LV_COMPARE.run({ p: P, opp: O, src: mkInst('BSC42-087'), ctx: {} }, { do: 'LV_COMPARE' }); out.push(!!lvCompare()); G.battleNo = 41; out.push(!!lvCompare()); return out;`, [[1, 0], [0, 1], [0, 0], [1, 0], true, false]);
+
+T('K-1961 BS70-014: summoned instead of banished; Hera gets a core when it is destroyed; an attack discards a Cost 4 Magic from the opposing Field', `
+  const h = put(P, 'BS46-X10', 0), s = at(P, 'BS70-014', 2); await kill(P, s); const out = [h.cores]; return out.concat(CARDS['BS70-014'].banishTo.to, CARDS['BS70-014'].effects[1].actions[0].costLe);`, [1, 'summon', 4]);
+
+T('K-1962 BS68-028 and CB29-011: from the Hand only in the opposing Attack Step with the family Nexus; the summon banishes one card and exhausts a Spirit', `
+  const fam = { 'BS68-028': 'Judgment', 'CB29-011': 'Orb' }, out = [];
+  for (const id of Object.keys(fam)) { P.nexus = []; P.reserve.n = 12; const h = mkInst(id); P.hand = [h]; G.step = STEPS.indexOf('ATTACK'); G.active = 'opponent'; const r = [highSpeedOK(P, h)]; put(P, def({ type: 'Nexus', families: [fam[id]], levels: [{ lv: 1, cores: 0 }] }), 0); r.push(highSpeedOK(P, h)); G.active = 'player'; r.push(highSpeedOK(P, h)); out.push(r); }
+  const t = put(O, plain), s = put(P, 'BS68-028'); await fireFx(P, 'SUMMONED', s); out.push(!!t.exhausted); O.trash = cards(2); await fireFx(P, 'SUMMONED', s); out.push(!!t.exhausted, O.trash.length); const a = put(P, 'CB29-011'); await fireFx(P, 'BLOCKS', a); return out.concat(P.spirits.concat(P.nexus).reduce((n, x) => n + x.cores, 0));`, [[false, true, false], [false, true, false], false, true, 1, 3]);
+
+T('K-1963 BSC49-025 gives one core per level, two when the opponent destroyed it', `
+  const go = async (lv, opp) => { P.spirits = []; P.nexus = []; P.reserve.n = 0; const s = at(P, 'BSC49-025', lv), k = s.cores; G.fxBy = opp ? 'opponent' : 'player'; removeSpirit(P, s, 'destroyed', opp); await flushBursts(); G.fxBy = null; return P.reserve.n - k; };
+  return [await go(1, false), await go(2, false), await go(3, false), await go(1, true), await go(3, true)];`, [1, 2, 3, 2, 6]);
+
+T('K-1964 BSC42-085 is safe in the Hand, can lock the Life for this battle and is banished', `
+  const h = mkInst('BSC42-085'); P.hand = [h]; const out = [handSafe(h, P, { p: O, opp: P, src: mkInst(plain) })]; P.hand = []; G.battleNo = 2; await FX_ACTIONS.LIFE_LOCK_BATTLE.run({ p: P, opp: O, src: h, ctx: {} }); out.push(await lifeGuardFx(P, 2)); G.battleNo = 3; out.push(await lifeGuardFx(P, 2)); await cast('BSC42-085', 'flash'); return out.concat(P.trash.length, P.banished.length);`, [true, 0, 2, 0, 1]);
+
+T('K-1965 PC08-004 returns to the Hand; with Oozora Akari one more to the deckbottom; with Hoshimiya Ichigo unaffected Spirits too', `
+  const go = async (names, safe) => { P.spirits = []; O.spirits = []; O.hand = []; for (const n of names) put(P, def({ name: n })); for (let i = 0; i < 3; i++) put(O, safe ? def({ effects: [{ trigger: 'STATIC', flag: 'UNAFFECTED', to: 'self', from: { types: ['Magic'] } }] }) : plain); const d = O.deck.length; await cast('PC08-004', 'flash'); return [O.spirits.length, O.hand.length, O.deck.length - d]; };
+  return [await go([]), await go(['Oozora Akari']), await go(['Oozora Akari'], true), await go(['Oozora Akari', 'Hoshimiya Ichigo'], true)];`, [[2, 1, 0], [1, 1, 1], [3, 0, 0], [1, 1, 1]]);
+
+T('K-1966 BSC49-092 destroys a Cost 3 Spirit of yours for three cores; not a Cost 2 one', `
+  const go = async cost => { P.spirits = []; P.reserve.n = 0; P.onceUsed = {}; put(P, def({ cost })); await cast('BSC49-092', 'flash'); return [P.spirits.length, P.reserve.n]; }; const m = CARDS['BSC49-092'], out = [(await go(3))[0], (await go(3))[1] >= 3, (await go(2))[0]]; P.onceUsed = { [magicOnceKey(m, 'flash')]: G.turnNo }; return out.concat(magicOnceKey(m, 'main') in P.onceUsed, magicOnceKey(CARDS['BS31-109'], 'main') === magicOnceKey(CARDS['BS31-109'], 'flash'));`, [0, true, 1, false, true]);
+
+T('K-1967 BS67-020 and BS72-076 come to the Hand when a matching effect reveals them; BS72-076 one copy; a destroyed BP 5000 target returns the Magic', `
+  const go = async (id, src, hand = 0, n = 1) => { P.hand = cards(hand); P.deck = cards(n, id).concat(cards(5)); FX_CUR = null; const s = put(P, def(src)); await runActions({ p: P, opp: O, src: s, ctx: {} }, { trigger: 'ATTACKS', actions: [{ do: 'REVEAL_PICK', n: 3, match: { name: ['No Such Card'] }, rest: 'bottom' }] }, 'ATTACKS'); P.spirits = []; return P.hand.filter(x => x.id === id).length; };
+  const out = [await go('BS67-020', { color: 'green' }), await go('BS67-020', { color: 'red' }), await go('BS67-020', { color: 'green' }, 6), await go('BS72-076', { families: ['Martial'] }, 0, 2), await go('BS72-076', { families: ['Sample'] })];
+  for (const bp of [5000, 6000]) { O.spirits = []; P.hand = []; put(O, def({ bp })); await cast('BS72-076', 'flash'); out.push(O.spirits.length, P.hand.length); } return out;`, [1, 0, 0, 1, 0, 0, 1, 0, 0]);
+
+T('K-1968 SD66-009 draws two and can summon Top Buddy, Aibou from Soul State; the flash strengthens a Sieg', `
+  P.reserve.n = 12; P.soulState = [mkInst('SD66-CX01')]; await cast('SD66-009', 'main'); const out = [P.hand.length, P.spirits.some(x => x.id === 'SD66-CX01')]; P.spirits = []; const a = put(P, def({ name: 'Siegwurm Sample' })), b = put(P, plain), v = [bpOf(a), bpOf(b)]; await cast('SD66-009', 'flash'); return out.concat(bpOf(a) - v[0], bpOf(b) - v[1]);`, [2, true, 10000, 0]);
+
+T('K-1969 PB44-RV006 can only shield against Cost 4 or more with Hoshimiya Ichigo', `
+  P.costShield = null; const L = CARDS['PB44-RV006'].magic.actions, ok = () => L.map(a => fxIf(P, O, a.if, {})); const out = [ok()]; P.soulState = [mkInst(def({ name: '［Sample Coord］Hoshimiya Ichigo' }))]; return out.concat([ok()]);`, [[false, true], [true, false]]);
+
+T('K-1970 every card-level condition (summonIf, highSpeedIf, reduceIf, ...) is one the engine knows: an unknown Nexus count kept BS68-028 in the Hand for ever', `
+  const bad = []; for (const id of Object.keys(CARDS)) { const c = CARDS[id]; if (c.fxComplete === false) continue; for (const f of ['highSpeedIf', 'colorlessIf', 'reduceIf', 'trashSymbolsIf']) if (c[f]) { const q = Object.assign({}, c[f]); delete q.coresOnGe; delete q.attacksGe; if (!Object.keys(q).length) continue; const r = parseCond(q); if (r.error) bad.push(id + '.' + f + ': ' + r.error.slice(0, 60)); } } return bad;`, []);

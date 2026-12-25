@@ -109,6 +109,7 @@
   "ctrlFamily",
   "depleted",
   "depletedByFam",
+  "destroyedBpLe",
   "discardedMatch",
   "every",
   "fewerSpirits",
@@ -397,6 +398,7 @@
   "costLe",
   "costLeCounters",
   "cpuSkip",
+  "crush",
   "diffName",
   "discard",
   "every",
@@ -1639,6 +1641,9 @@
     "costLe"
    ]
   },
+  "LIFE_LOCK_BATTLE": {
+   "fields": []
+  },
   "LIFE_SHIELD": {
    "fields": [
     "n"
@@ -1676,6 +1681,11 @@
     "to"
    ]
   },
+  "LV_COMPARE": {
+   "fields": [
+    "turn"
+   ]
+  },
   "LV_UP_TURN": {
    "fields": [
     "self"
@@ -1706,6 +1716,9 @@
    "fields": [
     "match"
    ]
+  },
+  "MAGIC_TO_HAND": {
+   "fields": []
   },
   "MILL": {
    "fields": [
@@ -1853,6 +1866,12 @@
   "NYX_CORES_TO_VOID": {
    "fields": [
     "n"
+   ]
+  },
+  "ONCE": {
+   "fields": [
+    "key",
+    "then"
    ]
   },
   "OPP_BOUNCE_OR_NOBLOCK": {
@@ -2223,6 +2242,9 @@
     "match",
     "n"
    ]
+  },
+  "REVEALED_TO_HAND": {
+   "fields": []
   },
   "REVEAL_ADD": {
    "fields": [

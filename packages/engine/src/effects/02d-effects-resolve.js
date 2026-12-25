@@ -415,11 +415,12 @@ async function revealedFx(p) {
   /* 2026-11-08 (b): the revealed cards are shown first (web: a row in the middle of the battle area with a banner and a toast;
      the host decides how long through io.hold, web: revealHold in 13w-reveal.js), then their REVEALED effects and the action's own handling follow */
   if (p.revealed && p.revealed.length) { io.view({ type: 'reveal', side: p.key, ids: p.revealed.map(x => x.id), src: FX_NOW }); const h = io.hold('reveal'); if (h) await h; }
+  const seen = new Set();      // (Can't Stack): one copy of the revealed cards
   for (const x of p.revealed.slice()) {
     const card = CARDS[x.id]; if (!card.effects) continue;
     for (let idx = 0; idx < card.effects.length; idx++) {
       const e = card.effects[idx];
-      if (e.trigger !== 'REVEALED' || G.over || !p.revealed.includes(x)) continue;
+      if (e.trigger !== 'REVEALED' || G.over || !p.revealed.includes(x) || (e.noStack && seen.has(card.name))) continue;
       const c = { p, opp: G.p[other(p.key)], src: x, ctx: {} };
       if (!fxIf(p, c.opp, e.if, c.ctx) || !fxCan(c, e)) continue;
       if (e.optional && !p.cpu) {
@@ -428,7 +429,7 @@ async function revealedFx(p) {
         if (!yes) continue;
       }
       log(`${card.name}: [${FX_TRIGGER_TEXT.REVEALED}] ${fxDescribe(e)}.`);
-      await runActions(c, e, 'REVEALED');
+      seen.add(card.name); await runActions(c, e, 'REVEALED');
       io.view({ type: 'board' }); await wait(300);
     }
   }

@@ -53,7 +53,7 @@ function parseMagicOf(o, type, text, err2, int) {
       if (m.soulUse === true) magic.soulUse = true;         // v429 "You can use this card from Soul State"
       if (spiritFlag(m.spiritOnly)) magic.spiritOnly = m.spiritOnly;
       if (m.noMain === true) magic.noMain = true;           // v0.44 "(Can't Use in Main)"
-      if (m.once === true || m.once === 'MAIN') magic.once = m.once;               // v303 "(This effect can only be used once per turn.)": one use per card name per turn
+      if (m.once === true || m.once === 'MAIN' || m.once === 'EACH') magic.once = m.once;               // v303 "(This effect can only be used once per turn.)": one use per card name per turn
       if (m.trashUse != null) {                              // v0.47 "while you control X, you can use this card from the Trash" (+ "when used from the Trash, instead ...", then banish)
         const t = m.trashUse, o2 = {};
         if (!t || typeof t !== 'object' || Array.isArray(t)) err2.push('"magic.trashUse" must look like {"if":{...},"actions":[...]}');

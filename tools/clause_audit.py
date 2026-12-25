@@ -82,7 +82,7 @@ def once_missing(c):
     blob = json.dumps([data, {k: v for k, v in c.items() if k not in ('text', 'effects', 'note')}])      # card keys such as highSpeedOnce count
     by_name = len(re.findall(r'once per turn\s*:\s*same name|same card name once per turn', text, re.I))
     if by_name == n and any(e.get('once') and not e.get('sameName') for e in data): return [('SAMENAME', 'once')]
-    return [] if re.search(r'once"|"once|Once"', blob) or any(e.get('trigger') == 'ACTIVATE' for e in data) else [('ONCE', 'card')]
+    return [] if re.search(r'once"|"once|Once"', blob) or '"ONCE"' in blob or any(e.get('trigger') == 'ACTIVATE' for e in data) else [('ONCE', 'card')]
 
 def level_set(s):
     out = set()

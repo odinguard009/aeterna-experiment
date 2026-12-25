@@ -915,6 +915,95 @@
   ]
  },
  {
+  "id": "BSC42-042",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "own",
+    "bp": 2000,
+    "match": {
+     "color": [
+      "green",
+      "white"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "family": [
+        "Silver Zero"
+       ]
+      },
+      {
+       "type": "Spirit",
+       "keyword": "High Speed"
+      }
+     ]
+    },
+    "if": {
+     "byOpp": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "RETURN_SUBJECT"
+       }
+      ],
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOpp": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "SELF_TO_HAND"
+       }
+      ],
+      "ask": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC42-043",
   "fxComplete": true,
   "effects": [
@@ -1617,6 +1706,42 @@
   ]
  },
  {
+  "id": "BSC42-079",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "MILL_OPP_PLUS",
+    "crush": true,
+    "n": 3,
+    "noStack": true,
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "match": {
+     "keyword": "Crush",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC42-080",
   "fxComplete": true,
   "effects": [
@@ -1748,6 +1873,67 @@
      ]
     }
    }
+  }
+ },
+ {
+  "id": "BSC42-085",
+  "fxComplete": true,
+  "handUnaffected": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "END_ATTACK_AFTER_BATTLE"
+       }
+      ],
+      [
+       {
+        "do": "LIFE_LOCK_BATTLE"
+       }
+      ]
+     ]
+    },
+    {
+     "do": "MAGIC_BANISH"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BSC42-087",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ],
+      [
+       {
+        "do": "LV_COMPARE"
+       }
+      ]
+     ]
+    }
+   ]
   }
  },
  {

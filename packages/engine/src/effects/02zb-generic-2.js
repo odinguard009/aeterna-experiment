@@ -23,7 +23,7 @@ const FX_COND2 = {
     const L = v.type === 'Nexus' ? o.nexus : o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit'), o.spirits.flatMap(s => s.under || []));
     return L.length > 0 && L.every(s => fxMatch(CARDS[s.id], v.match, s)); } },
   haveAny: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).flatMap(s => s.brave ? [s, s.brave] : [s]).concat(o.mirage ? [o.mirage] : []).some(s => fxMatch(CARDS[s.id], v, s)) },
-  viaFxOf: { ok: v => hasMatch(v), is: (o, v, x) => !!x && !!x.fxSrc && !!CARDS[x.fxSrc.id] && fxMatch(CARDS[x.fxSrc.id], v, x.fxSrc) },      // "when an effect of your <match> sets a Burst"
+  viaFxOf: { ok: v => hasMatch(v), is: (o, v, x) => { const s = x && 'fxSrc' in x ? x.fxSrc : FX_CUR && FX_CUR.p === o ? FX_CUR.src : null; return !!s && !!CARDS[s.id] && fxMatch(CARDS[s.id], v, s); } },      // "when an effect of your <match> sets a Burst"
   peekedOdd: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!x && x.peekCost != null && (x.peekCost % 2 === 1) === v },
   /* viaAdvent 'any' | 'contract' (ALLY_SUMMONED with alsoAdvent: the event is an Advent, not a summon); subjViaHS / subjManifest: how the summoned ally came; ownAttacker: "while your <match> is attacking" */
   viaAdvent: { ok: v => ['any', 'contract'].includes(v), is: (o, v, x) => !!x && !!x.adv && (v === 'any' || !!(x.subject && x.subject.caSrc)) },
@@ -44,6 +44,7 @@ const FX_COND2 = {
   setGe: { ok: v => Number.isInteger(v) && v >= 1 && v <= 3, is: (o, v) => (o.burst ? 1 : 0) + (o.mirage && o.mirage !== o.burst ? 1 : 0) >= v },      // v671 "if you have N or more cards set": the Burst and the Mirage
   fieldGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 2 && hasMatch(v.match), is: (o, v) => [...new Set(fieldList(o).flatMap(s => [s, s.brave]))].filter(b => b && fxMatch(CARDS[b.id], v.match, b)).length >= v.n },      // v672 "if you have N or more <X> cards in total": combined Braves count
   symbolAny: { ok: v => Array.isArray(v) && v.length >= 1 && v.every(k => COLORS.includes(k)), is: (o, v) => v.some(k => (symbolsOn(o)[k] || 0) >= 1) },      // v671 "if you have a Red/Purple/Yellow symbol"
+  destroyedBpLe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && x.destroyedBp != null && x.destroyedBp <= v },      // v673 "if this effect destroyed a target with BP N or less"
   pickedBpGe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && !!x.picked && o.spirits.includes(x.picked) && bpOf(x.picked) >= v },
 };
 for (const k of Object.keys(FX_COND2)) FX_COND_KEYS.add(k);
@@ -64,7 +65,7 @@ function turnGrantsOn(p, att) {
 function millOppPlus(p, src) {
   const st = G && src && CARDS[src.id].type; if (st !== 'Spirit' && st !== 'Magic') return 0;
   const opp = G.p[other(p.key)]; let n = 0;
-  for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && (st === 'Spirit' || e.magic) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, opp, e.if, { selfInst: f })) n += e.n || 1;
+  for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && !e.crush && e.flag === 'MILL_OPP_PLUS' && (st === 'Spirit' || e.magic) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, opp, e.if, { selfInst: f })) n += e.n || 1;
   return n;
 }
 /* RUMBLE_BONUS {n}: "target your attacking Spirit; during this battle, the number of its Rumble gets +n" (added before the blocker's cost is subtracted) */

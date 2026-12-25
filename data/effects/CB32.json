@@ -339,6 +339,50 @@
   ]
  },
  {
+  "id": "CB32-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "prevent",
+      "pay": "discard"
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, by discarding this card from Hand, your Life isn't reduced."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 5000,
+     "to": "pick",
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "BLOCK_EXHAUSTED_TURN",
+     "to": "all",
+     "match": {
+      "name": [
+       "Ultraman Arc"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "CB32-CX01",
   "fxComplete": false,
   "residual": [

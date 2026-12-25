@@ -34340,7 +34340,7 @@
   "image": "PB44-RV006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "PB",
   "magic": {
@@ -34351,13 +34351,34 @@
    "value": 0,
    "actions": [
     {
-     "do": "END_ATTACK_AFTER_BATTLE"
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "END_ATTACK_AFTER_BATTLE"
+       }
+      ],
+      [
+       {
+        "do": "LIFE_COST_SHIELD",
+        "costGe": 4
+       }
+      ]
+     ],
+     "if": {
+      "hasNameAny": "Hoshimiya Ichigo"
+     }
+    },
+    {
+     "do": "END_ATTACK_AFTER_BATTLE",
+     "if": {
+      "not": {
+       "hasNameAny": "Hoshimiya Ichigo"
+      }
+     }
     }
    ]
-  },
-  "residual": [
-   "Or, if you control \"Hoshimiya Ichigo\", including Soul State and being pre-advent, during this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits."
-  ]
+  }
  },
  {
   "id": "PB44-RV007",
@@ -37557,13 +37578,86 @@
   "image": "PC08-004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Type: Song",
-   "Flash You can return an opposing Spirit to the Hand. Also, if you control any \"Oozora Akari\", you can return an opposing Spirit to the deckbottom. If you control any \"Hoshimiya Ichigo\", these effects can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true,
+     "if": {
+      "not": {
+       "controlName": "Hoshimiya Ichigo"
+      }
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true,
+     "ignoreImmune": true,
+     "if": {
+      "controlName": "Hoshimiya Ichigo"
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true,
+     "if": {
+      "every": [
+       {
+        "controlName": "Oozora Akari"
+       },
+       {
+        "not": {
+         "controlName": "Hoshimiya Ichigo"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true,
+     "ignoreImmune": true,
+     "if": {
+      "every": [
+       {
+        "controlName": "Oozora Akari"
+       },
+       {
+        "controlName": "Hoshimiya Ichigo"
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "PC08-005",
@@ -85772,13 +85866,55 @@
   "image": "SD66-009.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Main Draw two cards. Then, you can summon one of your \"Top Buddy, Aibou\" that is in Soul State/pre-advent condition.",
-   "Flash During this turn, give one of your \"Sieg\" +10000 BP."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "SUMMON_HAND",
+       "match": {
+        "name": [
+         "Top Buddy, Aibou"
+        ]
+       },
+       "pay": true,
+       "may": true,
+       "from": "soulOrUnder"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 10000,
+       "to": "pick",
+       "match": {
+        "name": [
+         "Sieg"
+        ],
+        "notName": [
+         "SiegeTrooper"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "SD66-CP01",

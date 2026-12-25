@@ -173,6 +173,7 @@ function parseEffects(arr) {
       }
       if (e.flag === 'FREE_REDUCTION' && e.noStack === true) o.noStack = true;
       if (e.flag === 'FREE_REDUCTION' && e.colors != null) { if (!Array.isArray(e.colors) || !e.colors.length || !e.colors.every(x => COLORS.includes(x))) return { error: 'FREE_REDUCTION "colors" must be a list of colors' }; o.colors = e.colors.slice(); }
+      if (e.flag === 'FREE_REDUCTION' && e.n != null) { if (!Number.isInteger(e.n) || e.n < 1 || e.n > 9) return { error: 'FREE_REDUCTION "n" must be 1-9' }; o.n = e.n; }
       if (e.flag === 'FREE_REDUCTION' && e.oppAtk != null) { if (!Number.isInteger(e.oppAtk) || e.oppAtk < 1 || e.oppAtk > 5) return { error: 'FREE_REDUCTION "oppAtk" must be 1-5' }; o.oppAtk = e.oppAtk; }      // v582 more symbols in the opposing Attack Step
       if (e.flag === 'TREAT_LV3' && e.n != null) { if (e.n !== 2) return { error: 'TREAT_LV3 "n" must be 2 (default 3)' }; o.n = 2; }      // v0.184 "treated as being at LV2"
       if (e.flag === 'HAND_COST') {                               // v0.186 "The cost of all <family> Spirit cards in your Hand becomes N"
@@ -295,7 +296,7 @@ function parseEffects(arr) {
         if (!hasMatch(e.match) || !['attacking', 'battling'].includes(e.mode)) return { error: 'NO_OPP_BURST needs a "match" and "mode" attacking/battling' };
         o.match = e.match; o.mode = e.mode; if (e.burstType === 'Spirit') o.burstType = 'Spirit';
       }
-      if (e.flag === 'MILL_OPP_PLUS') { if (Number.isInteger(e.n) && e.n >= 1 && e.n <= 5) o.n = e.n; if (e.magic === true) o.magic = true; }
+      if (e.flag === 'MILL_OPP_PLUS') { if (Number.isInteger(e.n) && e.n >= 1 && e.n <= 5) o.n = e.n; if (e.magic === true) o.magic = true; if (e.crush === true) o.crush = true; if (e.noStack === true) o.noStack = true; }
       if (e.flag === 'ZERO_BP_DECKBOTTOM') {                      // v221 "opposing Spirits destroyed at 0 BP are returned to the deckbottom"
         if (!hasMatch(e.match)) return { error: 'ZERO_BP_DECKBOTTOM needs a "match"' };
         o.match = e.match;

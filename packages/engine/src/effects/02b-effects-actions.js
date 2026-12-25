@@ -91,7 +91,8 @@ const FX_ACTIONS = {
       if (!t) { c.ctx.did = false; return; }
       if (a.noFx || (!!a.noFxIf && fxIf(c.p, c.opp, a.noFxIf, {}))) t.noFx = true;
       if (!a.nexus) c.ctx.destroyedCost = ccost(CARDS[t.id], t);
-      if (a.nexus) removeNexus(c.opp, t, 'destroyed'); else { removeSpirit(c.opp, t, 'destroyed', true); checkDepletion(c.opp); }
+      const dBp = a.nexus ? null : bpOf(t); c.ctx.destroyedBp = null;
+      if (a.nexus) removeNexus(c.opp, t, 'destroyed'); else { removeSpirit(c.opp, t, 'destroyed', true); if (!c.opp.spirits.includes(t)) c.ctx.destroyedBp = dBp; checkDepletion(c.opp); }
       if (a.thenDraw) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
     } },
   REFRESH: { chk: a => !a || a.oncePerTurn == null || a.oncePerTurn === true, txt: a => 'refresh this card' + (a && a.oncePerTurn ? ' (once per turn)' : ''), can: (c, a) => c.src.exhausted && !(a && a.oncePerTurn && c.src.refOnce === G.turnNo),      // v669 oncePerTurn: the refresh alone is limited, the rest of the effect is not

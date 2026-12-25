@@ -402,6 +402,50 @@
   ]
  },
  {
+  "id": "BS70-014",
+  "fxComplete": true,
+  "banishTo": {
+   "to": "summon"
+  },
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Hera"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can +1 core to one of your \"Hera\" Grandwalker Nexuses."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 4,
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can discard a Cost 4 or less Magic card on the opposing Field."
+   }
+  ]
+ },
+ {
   "id": "BS70-021",
   "mechanics": [
    "Manifest"
