@@ -1,12 +1,12 @@
 /* ---------------------------------------------------------------------
-   MUSIC AND SOUND (v0.275.0, owner 2026-12-25). The sounds come from 13v-synth.js: a Worker computes each one once, the result is kept in this browser
+   MUSIC AND SOUND (v0.275.0, owner 2026-12-25). The sounds come from 13vb-synth.js: a Worker computes each one once, the result is kept in this browser
    (IndexedDB aeterna-sound), so the next visit starts at once. Without a Worker there is no sound.
    Music: a lobby track; in a match the battle track, with a second layer that comes in when a side has little Life; when a Key Card enters, the music stops for a
    breath and the climax track takes over (yours: climax, the other side's: rival) until the match ends; then a win or a lose piece. Offline and online.
    Effects belong to the picture: a cue makes its sound in the moment its element appears in the overlay (CUE_SND), never when the engine is already further.
    Browsers allow sound only after the first tap or key; a hidden page is silent. Settings: music / effects on or off, two volumes, own files.
    --------------------------------------------------------------------- */
-const SND_VER = 1;                                     // raise it when 13v-synth.js changes: stored sounds of another version are thrown away
+const SND_VER = 1;                                     // raise it when 13vb-synth.js changes: stored sounds of another version are thrown away
 const SND_RATE = isPC() ? 32000 : 24000;              // a phone computes less
 const SND_OWN = ['lobby', 'battle', 'climax'];         // the tracks a player can replace with a file (climax also stands for rival)
 /** @type {any} */ const SND = { ac: null, mus: null, fx: null, buf: {}, wait: {}, q: [], busy: null, wk: null, db: undefined, cur: null, key: null, hold: 0, heart: false, last: {}, end: null, own: {}, log: null };

@@ -260,11 +260,11 @@ fxParagraph, fxPanelHTML, FXO, webOrder, confirmFxHTML
 ## apps/web/src/13v-marks.js (101 lines, ~2.2k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
 MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderHTML, actCls, canActGlow, zoneGlow, playerFx, playerFxHTML
 
-## apps/web/src/13v-synth.js (277 lines, ~8.3k tokens) — AETERNA SOUND LAB (v0.275.0, owner 2026-12-25): every track and every effect is composed for Aeterna and computed on the device, no audio files.
-sndLab
-
-## apps/web/src/13va-audio.js (134 lines, ~3.9k tokens) — MUSIC AND SOUND (v0.275.0, owner 2026-12-25). The sounds come from 13v-synth.js: a Worker computes each one once, the result is kept in this browser
+## apps/web/src/13va-audio.js (134 lines, ~3.9k tokens) — MUSIC AND SOUND (v0.275.0, owner 2026-12-25). The sounds come from 13vb-synth.js: a Worker computes each one once, the result is kept in this browser
 SND_VER, SND_RATE, SND_OWN, sndVol, sndOn, sndDb, sndStore, sndWorker, sndDone, sndNext, sndGet, sndStart, SND_FX, sndLevels, snd, SFX_OF, sfx, CUE_SND, cueSnd, sndTracks, musicStop, musicPlay, sndBoard, musicLayer, musicKey, musicKeyOf, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
+
+## apps/web/src/13vb-synth.js (277 lines, ~8.3k tokens) — AETERNA SOUND LAB (v0.275.0, owner 2026-12-25): every track and every effect is composed for Aeterna and computed on the device, no audio files.
+sndLab
 
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold

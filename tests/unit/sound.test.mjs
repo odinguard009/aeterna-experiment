@@ -1,10 +1,10 @@
-// v0.275.0: the sound lab (13v-synth.js) and the music director (13va-audio.js).
+// v0.275.0: the sound lab (13vb-synth.js) and the music director (13va-audio.js).
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { getBrowser, closeBrowser, GAME_URL } from './lib/game.mjs';
 after(closeBrowser);
-const lab = new Function(readFileSync('apps/web/src/13v-synth.js', 'utf8') + '\nreturn sndLab;')()(16000);      // half the rate: the same notes in half the time
+const lab = new Function(readFileSync('apps/web/src/13vb-synth.js', 'utf8') + '\nreturn sndLab;')()(16000);      // half the rate: the same notes in half the time
 const stat = b => { let p = 0, e = 0, dc = 0; for (const c of [b.L, b.R]) for (const v of c) { if (!Number.isFinite(v)) return { bad: true }; p = Math.max(p, Math.abs(v)); e += v * v; dc += v; } const n = b.L.length * 2; return { p, db: 10 * Math.log10(e / n), dc: dc / n, sec: b.L.length / b.rate }; };
 
 test('SND1 every track is clean: no clipping, one loudness, a loop without a jump; the battle layer has the length of the battle track', () => {

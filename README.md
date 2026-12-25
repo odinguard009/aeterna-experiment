@@ -90,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.235.3 | 2026-11-13 | Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.235.2 | 2026-11-13 | Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.235.1 | 2026-11-13 | Lane: PF fix plan, second part (owner order 2026-11-13). No card change: complete 3,213, playable 15,548 / 15,550. |
-| v0.235.0 | 2026-11-13 | Lane: PF fix plan (owner order 2026-11-13: pro-player report of 2026-11-12, owner reports, rules audit carry-over; Lane K paused). Complete cards 3,20... |
 
 ## Architecture
 ```mermaid
