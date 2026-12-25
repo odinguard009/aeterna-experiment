@@ -97,3 +97,60 @@ Judged against the build before this audit (6e08840e). Tests: `tests/unit/card_s
 ## Decision (cards 1-50)
 
 11 of 50 were wrong, more than 10 before the sample was finished, so the plan's last row applies: **no new cards until every complete card was checked by pattern**. Cards 51-100 stay unopened (three of them are already known to be wrong by a pattern) and measure the result after the pattern checks.
+
+## Batches 3 and 4: expected behaviour (cards 51-100), the held-out half
+
+Written from the official text before the effect data was opened. A card counts as wrong when it was wrong in the build before this audit (6e08840e); a second count says how many are still wrong after the pattern checks.
+
+| ID | Expected | Must not happen |
+|---|---|---|
+| BS13-080 | Flash: return 1 opposing Spirit to the Hand; with an own "Strike" Spirit 1 more | only 1 without one; Ultimates are not returned |
+| BS03-146 | Main: discard any number of Nexus cards, draw that many; Flash: one Spirit +3000 | other card types are not discarded |
+| BS60-036 | Mirage cost 2 (one White reduction). While set, either End Step: own Hand <= opposing Hand, own counter 1+ and >= the opposing one: may draw 1. LV2-3 depleted or destroyed by the opponent: may return to the Hand | nothing with a larger Hand, counter 0 or a lower counter; not at LV1; not by an own effect |
+| 26RCB02-061 | deployed: may reveal 2, a Yellow Hoshimiya Ichigo / Kiriya Aoi / Shibuki Ran to the Hand, rest under the deck in any order; LV2 opposing Attack Step: an opposing Spirit refreshes, one own Ichigo / Aoi / Ran +4000 this turn | no such card of another colour; nothing at LV1 or in another step |
+| BS19-018 | summoned: 1 core of an opposing Spirit to the Reserve; always: neither deck can be discarded | effects of either player mill nothing |
+| SD26-013 | Main: draw 2, a third with own Life 2 or less; Flash: a Spirit / Ultimate +2000 | no third card at Life 3 |
+| BS11-021 | High Speed; summoned: 1 Void core to the Reserve | cores only from the Reserve |
+| 26RDB01-040 | LV2: +2000 when all own Spirits and Nexuses have Blue Beat | not with one card without it; not at LV1 |
+| BS49-037 | in the Hand unaffected by opposing effects. Attack: may send an opposing Spirit / Ultimate of original cost 6-8 to the Removed Zone, when done refresh; only Heavy / Ultra Armor stops it. LV2 attack: opposing Bursts cannot activate, may banish a Red / White / face-down card from the opposing Removed Zone | original cost ignores Braves; no refresh when nothing was sent; other protection does not stop it |
+| BS11-011 | LV2 destroyed: 1 core each from two opposing Spirits to the Reserve | not twice from one Spirit; nothing at LV1 |
+| BS07-028 | unaffected by opposing Blue Spirits, Nexuses and Magic | Blue Braves and Ultimates, other colours still work |
+| 26RSD09-X02 | Legacy; summoned: destroy 1 opposing Spirit of 6000 BP or less, 2 when the Soul Core paid; LV2, end of its attack battle: may send up to 2 of its cores to another own "Purgatory Wings" Spirit | not itself, no other family, nothing at LV1 or when it blocked |
+| 26RSD05-003 | destroyed: may give an opposing Spirit -2000 this turn, destroy it at 0 BP | not destroyed above 0 BP |
+| 26RBS03-014 | destroyed: draw 1; LV2 True Release, own Attack Step: an own "Dark Puce" Spirit attacks, 1 core of an opposing Spirit of cost 6 or less to the Reserve, the opponent chooses the core | the last core stays; other families; nothing at LV1 |
+| SD32-X01 | summoned: per colour of own symbols return 1 opposing Spirit / Ultimate to the Hand; with the Soul Core in the summon cost their cores go to the Trash; LV2-3 attack, once per turn: destroy an exhausted opposing Spirit and refresh | cores to the Reserve without the Soul Core; not twice; not at LV1 |
+| BS74-077 | from the Hand: Soul Core of the own "Contractor Ometeotl" Nexus to the Trash, free use, once per turn by name. Flash: destroy an opposing Spirit with one symbol; with 6+ counters also an opposing Spirit / Ultimate with the highest BP; the destroyed ones may be banished | two symbols are not hit; no second one below 6 counters |
+| BS12-084 | Flash: destroy one Spirit of the lowest cost on the opposing Field | only one, never a higher cost |
+| BS53-067 | "Primal" family; Flash: destroy an opposing Nexus to draw 1; with 3+ opposing Nexuses may destroy one more | no draw without a destroyed Nexus |
+| 26RBS02-028 | own Attack Step, Flash, Current (an "Oceanic Green" Spirit of cost 8+): exhaust itself, one own "Oceanic Green" Spirit of cost 8+ gets an extra Green symbol this battle; LV2 destroyed: the opponent exhausts one refreshed Spirit of their choice | the symbol ends with the battle; nothing at LV1 |
+| BS08-076 | Flash: this turn opposing Spirits of cost 3 or less must attack if possible | cost 4 is free |
+| BS38-RV034 | opposing Attack Step: own God-King / Ten Crown Spirits can block opposing Spirits of cost 4 or less while exhausted; LV2: they count as one level higher | cost 5 or an Ultimate cannot be blocked while exhausted |
+| BS69-049 | attack: an opposing Spirit / Ultimate -5000, at 0 BP to the deck bottom; with 4+ counters may do it once more; LV2-3 attack: when it would leave by the opponent with an own "Primordial" Grandwalker Nexus (also Soul State) may put 1 Void core to the Life | not when an own effect removes it; no second time below 4 |
+| BS65-079 | Flash: 1 core of every opposing Spirit / Ultimate to the Reserve, draw 1 per depleted one | no draw for one that stays |
+| X13-10 | an own "Beach" Spirit is destroyed by the opponent with own Life 5 or less: 1 Void core to the Life | not at Life 6, not by an own effect |
+| BS67-065 | summoned: exhaust an opposing Spirit / Ultimate, 1 Void core to the Reserve | the core also comes without a target |
+| KF-01 | attack: +3000; LV2-3 Clash | no Clash at LV1 |
+| BS21-017 | either Attack Step: own Spirits with Curse destroyed by the opponent, draw 1 | not without Curse, not by an own effect |
+| BS02-099 | Flash: destroy an own Spirit, Void cores equal to its cost to the Reserve | cost with its Brave |
+| BS33-039 | Burst after an own Spirit / Ultimate was destroyed by the opponent: return an opposing Nexus to the Hand, then free summon; LV2 with the Soul Core on it: own "Machine Beast" Spirits +4000 | summoned also without a Nexus; no BP without the Soul Core |
+| BS06-022 | "Vanity Deity" Spirit cards in the Hand cost 6; attack: a "Zombie" Spirit card from the Trash to the Hand; LV2: +1000 per own "Zombie" Spirit | Hand only; nothing at LV1 for the BP |
+| SD36-001 | condition own Life 2+; summoned: destroy an opposing Spirit of 5000 BP or less, or 1 Void core on itself | one of the two; not summonable at Life 1 |
+| BS02-102 | Flash: refresh an own Spirit | |
+| BS58-079 | Flash: return an opposing Spirit / Nexus to the Hand; Rush: Purple symbol draw 1, two Purple destroy an opposing Ultimate with 3+ cores | nothing without Purple |
+| 26RSD11-006 | Flash, once per turn: exhaust itself or an own Blue Nexus, discard 1 from the opposing deck; LV2 True Release own End Step: an own effect discarded from the opposing deck this turn, may refresh one own "Stormland" Spirit | not at LV1, not without a discard |
+| SD17-016 | Main: draw 2, reveal 2, one Spirit / Brave card with Rush to the Hand, rest on top in any order; Flash +3000 | rest never to the bottom |
+| BS70-003 | an own "Primordial" Nexus is destroyed by an own effect: by destroying this Spirit one stays as it was; LV2 attack: counter +1, draw 1 | not when the opponent destroys it |
+| BS73-035 | attack / block: may put 1 Void core on itself; then once per turn with 6+ counters refresh an own "Machine Beast" of cost 5 or less; LV2 Heavy Armor Red / White / Blue | the refresh does not need the core |
+| SD26-004 | attack: destroy an opposing Spirit with BP up to this Spirit's | higher BP stays |
+| 26RBS01-103 | opposing Attack Step, once per turn: after an own Magic may refresh an own "Topaz" Spirit; LV2 True Release Flash in it, an own Spirit with Magirrate blocks: exhaust this Nexus, an opposing attacking Spirit counts as LV1 this battle | not in the own turn |
+| BS35-041 | colour and symbol also Green / Yellow; LV2-3 attack / block: refreshes at the end of battle once per turn; Six Heaven Rush 5: own other "God-Sechs" Spirits cannot be blocked this turn | not itself; not with 4 colours |
+| BS06-103 | Flash: refresh all own exhausted Spirits; the ones refreshed that are not "Mounted Warrior" cannot attack this turn | a Spirit that was already refreshed may attack |
+| BSC22-078 | attack: 1 core from the own Trash to the Reserve | |
+| 26RCB02-055 | own Attack Step, once per turn: an own Purple "Idol" Spirit is blocked, 1 core of an opposing Spirit with 2+ cores to the Reserve, the opponent chooses the core; LV2 start of the opposing Attack Step: one own "Kanzaki Mizuki" +3000 this turn | a Spirit with 1 core is not hit |
+| BSC45-004 | attack: Ultra Clash, Ultimates too, nothing prevents it | |
+| 26RSD09-004 | while attacking +2000; LV2 True Release attack: Hand 5 or less, draw 1 | not with 6 cards, not at LV1 |
+| BS60-031 | Contract Advent (Thunder Contract, counter 3+, either Attack Step, Soul Core to the Trash); Advent / attack: counter +1, heavy exhaust an opposing Spirit / Nexus, then with 6+ counters may return an opposing exhausted Spirit / Nexus to the deck bottom; OC and during Advent, attack / block: once per turn at the end of battle refreshes, 2 Void cores on own Spirits | nothing of the last part outside OC or Advent |
+| BS23-028 | block: +3000, Rush Purple draw 1, Green 1 Void core on itself | nothing extra without the symbols; each colour on its own |
+| BS14-005 | summoned: a Spirit card of cost 4 or less, or with a Burst effect, from the Trash to the Hand | cost 5 without Burst is not offered |
+| BS11-074 | Main: destroy every opposing Spirit with Clash, Immortality, Windstorm, Ice Wall, Holy Life or Assault; Flash +6000 | a Spirit without them stays |
+| BSC22-032 | LV2 destroyed: returns to the Hand | not at LV1 |
