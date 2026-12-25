@@ -1,10 +1,10 @@
 # Music and sound effects
 
-All files come from OpenGameArt pages that offer them under CC0 (public domain). They were cut, mixed and set to one loudness for this game; nothing here is from an anime or another game.
+The lobby track was supplied by the project owner. All other files come from OpenGameArt pages that offer them under CC0 (public domain). They were cut, mixed and set to one loudness for this game; none of the OpenGameArt files is from an anime or another game.
 
 | File | Source | Licence |
 |---|---|---|
-| lobby | [jrpg-pack-1-exploration](https://opengameart.org/content/jrpg-pack-1-exploration) (SubspaceAudio), Exploration1 - Grasslands.ogg | CC0 |
+| lobby | Lobby_Orkestra_Loop_1.ogg, supplied by the project owner (2026-12-25) | owner's file |
 | battle | [jrpg-epic-rock-battle-theme-1](https://opengameart.org/content/jrpg-epic-rock-battle-theme-1) (HydroGene), jrpg_battle_loop.mp3 | CC0 |
 | climax | [determination-anime-style-music](https://opengameart.org/content/determination-anime-style-music) (HydroGene), determination_1.mp3 | CC0 |
 | rival | [boss-battle-2-symphonic-metal](https://opengameart.org/content/boss-battle-2-symphonic-metal) (nene), boss_battle_#2_metal_loop.wav | CC0 |

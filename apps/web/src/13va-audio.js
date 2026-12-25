@@ -1,14 +1,15 @@
 /* ---------------------------------------------------------------------
-   MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded CC0 music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
+   MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
    first needed and kept in this browser (IndexedDB aeterna-sound), so the next visit starts at once, also offline. No file = silence, never an error.
-   Music: a lobby track; in a match the battle track; when a Key Card enters, the music stops for a
-   breath and the climax track takes over (yours: climax, the other side's: rival) until the match ends; then a win or a lose piece. Offline and online.
+   Music: a lobby track; the battle track from the loading page (Gate Open) on; when a Key Card enters while the other side has KEY_LIFE Life or less, the music stops
+   for a breath and the climax track takes over (yours: climax, the other side's: rival) until the match ends; then a win or a lose piece. Offline and online.
    Effects belong to the picture: a cue makes its sound in the moment its element appears in the overlay (CUE_SND), never when the engine is already further.
    Browsers allow sound only after the first tap or key; a hidden page is silent. Settings: music / effects on or off, two volumes, own files.
    --------------------------------------------------------------------- */
-const SND_VER = 2;                                     // raise it when a file in apps/web/audio changes: stored sounds of another version are thrown away
+const SND_VER = 3;                                     // raise it when a file in apps/web/audio changes: stored sounds of another version are thrown away
 const SND_BASES = (/^https?:/.test(location.protocol) ? ['audio/'] : []).concat('https://raw.githubusercontent.com/odinguard009/aeterna-experiment/main/apps/web/audio/');      // the site's own copy, else the repo (the downloaded game file)
 const SND_OWN = ['lobby', 'battle', 'climax'];         // the tracks a player can replace with a file (climax also stands for rival)
+const SND_GAIN = { lobby: .6 }, SND_LOOP = { lobby: [.012, 88.975] };      // one loudness for all; the loop without the silence an MP3 adds at its ends (seconds)
 /** @type {any} */ const SND = { ac: null, mus: null, fx: null, buf: {}, wait: {}, miss: {}, db: undefined, cur: null, key: null, hold: 0, heart: false, last: {}, end: null, own: {}, log: null };
 if (!navigator.webdriver && SETTINGS.sndV !== 1) { SETTINGS.sndV = 1; SETTINGS.music = true; SETTINGS.sound = true; saveSettings(); }      // new in v0.275.0: on for everybody once, then your choice stays
 const sndVol = k => { const v = Number(SETTINGS[k]); return (v >= 0 && v <= 100 && SETTINGS[k] != null ? v : k === 'musicVol' ? 55 : 80) / 100; };
@@ -52,7 +53,7 @@ function snd(n, vol = 1) {
   if (!SND.ac || !SND.buf[n]) { if (SND.log) SND.log.push('(' + n + ')'); return; }      // the test log: in brackets = asked for, not ready
   if (SND.ac.state === 'suspended') SND.ac.resume();
   const s = SND.ac.createBufferSource(), g = SND.ac.createGain(); s.buffer = SND.buf[n]; g.gain.value = vol; s.connect(g); g.connect(SND.fx); s.start(); if (SND.log) SND.log.push(n);
-  const c = SND.cur; if (c && /^(hit|destroy|burst|summon|turn)$/.test(n)) { const a = SND.ac.currentTime, p = c.g.gain; p.cancelScheduledValues(a); p.setTargetAtTime(.5, a, .02); p.setTargetAtTime(1, a + .3, .25); }      // the music steps back for a big hit
+  const c = SND.cur; if (c && /^(hit|destroy|burst|summon|turn)$/.test(n)) { const a = SND.ac.currentTime, p = c.g.gain; p.cancelScheduledValues(a); p.setTargetAtTime((c.vol || 1) / 2, a, .02); p.setTargetAtTime(c.vol || 1, a + .3, .25); }      // the music steps back for a big hit
 }
 const SFX_OF = { card: 'draw', win: 'win', lose: 'lose' };
 function sfx(kind) { snd(SFX_OF[kind] || kind); }      // log lines and warnings (13e-host.js, 14f-timer.js, 14k-comfort.js)
@@ -72,13 +73,14 @@ function musicStop(sec) { const c = SND.cur; SND.cur = null; if (!c) return; con
 function musicPlay(n, once) {
   if (SND.cur && SND.cur.n === n) return; musicStop(once ? .25 : .7);
   for (const k of n === 'lobby' ? ['climax', 'rival', 'win', 'lose'] : n === 'battle' ? ['lobby'] : []) delete SND.buf[k];      // memory: a track not needed now is read again from the store
-  const own = SND.own[n === 'rival' ? 'climax' : n], ac = SND.ac, c = SND.cur = { n, g: ac.createGain(), src: [], once }; c.g.connect(SND.mus); if (SND.log) SND.log.push('music ' + n);
-  const add = b => { if (!b) { if (SND.cur === c) SND.cur = null; return; } if (SND.cur !== c) return; const s = ac.createBufferSource(); s.buffer = b; s.loop = !once; s.connect(c.g); s.start(); c.src.push(s); };
+  const own = SND.own[n === 'rival' ? 'climax' : n], ac = SND.ac, c = SND.cur = { n, g: ac.createGain(), src: [], vol: 1, once }; c.g.connect(SND.mus); if (SND.log) SND.log.push('music ' + n);
+  const add = b => { if (!b) { if (SND.cur === c) SND.cur = null; return; } if (SND.cur !== c) return; const s = ac.createBufferSource(); s.buffer = b; s.loop = !once; if (!own && SND_LOOP[n]) [s.loopStart, s.loopEnd] = SND_LOOP[n]; c.vol = c.g.gain.value = own ? 1 : SND_GAIN[n] || 1; s.connect(c.g); s.start(); c.src.push(s); };
   if (own) add(own.b); else sndGet(n).then(add);
 }
 const sndBoard = () => { const b = $('view-playmat'); if (!b || !b.classList.contains('active')) return null; const f = typeof ON !== 'undefined' && ON.frame && (ON.sock || ON.over) ? ON.frame : null; return f ? { p: f.p, over: ON.over, id: ON, you: ON.look ? null : ON.won } : G ? { p: G.p, over: G.over, id: G, you: G.watch || !G.winner ? null : G.winner === 'player' } : null; };
+const KEY_LIFE = 2, keyTime = (b, side) => b.p[side === 'player' ? 'opponent' : 'player'].life <= KEY_LIFE;      // owner 2026-12-25: the climax belongs to the end of a match
 /** a Key Card has entered: silence, its own effect, then the climax track */
-function musicKey(side) { if (!SND.ac) return; const b = sndBoard(); SND.key = { id: b && b.id, side }; if (SETTINGS.music) { musicStop(.12); SND.hold = performance.now() + (SETTINGS.sound ? 2600 : 300); setTimeout(musicTick, SETTINGS.sound ? 2620 : 320); } sndGet(side === 'player' ? 'climax' : 'rival'); }
+function musicKey(side) { if (!SND.ac) return; const b = sndBoard(); if (b && !keyTime(b, side)) return; SND.key = { id: b && b.id, side }; if (SETTINGS.music) { musicStop(.12); SND.hold = performance.now() + (SETTINGS.sound ? 2600 : 300); setTimeout(musicTick, SETTINGS.sound ? 2620 : 320); } sndGet(side === 'player' ? 'climax' : 'rival'); }
 /** a deck without a marked Key Card still has its climax: its most expensive Spirit or Ultimate of cost 6 or more (music only, no banner and no rule) */
 function musicKeyOf(k) {
   const r = G.rec, d = r && (k === 'player' ? r.deckA : r.deckB), m = SND.keys && SND.keys.g === G ? SND.keys : (SND.keys = { g: G }); if (!d) return null;
@@ -86,12 +88,13 @@ function musicKeyOf(k) {
   return m[k];
 }
 /** a Key Card on the Field without its banner (Animations Reduced or Off; a match that goes on after a reload) */
-function musicKeySeen(b) { const full = animMode() === 'full'; if (SND.key || (full && AE_END > performance.now() - 1500)) return; for (const k of ['player', 'opponent']) { const p = b.p[k], id = b.id === G && (p.keySpirit || musicKeyOf(k)); if (p.ks || (id && fieldList(p).some(f => f.id === id))) { snd('key'); return musicKey(k); } } }
+function musicKeySeen(b) { const full = animMode() === 'full'; if (SND.key || (full && AE_END > performance.now() - 1500)) return; if (!SND.seen || SND.seen.id !== b.id) SND.seen = { id: b.id }; for (const k of ['player', 'opponent']) { const p = b.p[k], id = b.id === G && (p.keySpirit || musicKeyOf(k)), on = !!p.ks || !!(id && fieldList(p).some(f => f.id === id)), was = SND.seen[k]; SND.seen[k] = on; if (on && !was && keyTime(b, k)) { snd('key'); return musicKey(k); } } }      // seen: only the entry counts, not a Key Card that was there before the Life fell
 function musicTick() {
   if (!SND.ac || document.hidden) return; const b = sndBoard();
   if (!b || (SND.key && SND.key.id !== b.id)) SND.key = null;
   if (b && !b.over) { SND.end = null; musicKeySeen(b); if (b.p.player.life === 1 && !SND.heart) { SND.heart = true; snd('heart'); } if (b.p.player.life !== 1) SND.heart = false; }
   if (!SETTINGS.music) { musicStop(.3); return; }
+  if ($('gate') && !$('gate').classList.contains('done')) { SND.key = null; musicPlay('battle'); return; }      // the loading page before a match
   if (performance.now() < SND.hold) return;
   if (b && b.over) { SND.key = null; if (SND.end !== b.id && AE_END < performance.now() + 60) { SND.end = b.id; if (b.you == null) musicStop(1.5); else musicPlay(b.you ? 'win' : 'lose', true); } return; }
   if (!b) { musicPlay('lobby'); if (SND.buf.lobby) sndGet('battle'); return; }

@@ -11,8 +11,8 @@ test('SND1 every track and effect the game asks for has a file, no file is unuse
   assert.deepEqual([...files].sort(), [...FX, ...TRACKS].sort());
   const size = f => statSync(DIR + f + '.mp3').size, sum = files.reduce((a, f) => a + size(f), 0); assert.ok(sum < 6e6, String(sum)); for (const f of FX) assert.ok(size(f) > 500 && size(f) < 60000, f);
 });
-test('SND2 the credits name the source and the CC0 licence of every file', () => {
-  const c = readFileSync(DIR + 'CREDITS.md', 'utf8'); for (const f of files) assert.match(c, new RegExp('^\\| ' + f + ' \\|.*opengameart\\.org.*CC0', 'm'), f);
+test('SND2 the credits name the source and the CC0 licence of every file; the lobby track is the owner\'s', () => {
+  const c = readFileSync(DIR + 'CREDITS.md', 'utf8'); assert.match(c, /^\| lobby \| .*supplied by the project owner/m); for (const f of files) if (f !== 'lobby') assert.match(c, new RegExp('^\\| ' + f + ' \\|.*opengameart\\.org.*CC0', 'm'), f);
 });
 async function open() {
   const cx = await (await getBrowser()).newContext({ viewport: { width: 1000, height: 760 } }), page = await cx.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message)); await cx.route('**/audio/*.mp3', r => r.fulfill({ body: readFileSync(DIR + r.request().url().split('/').pop()), contentType: 'audio/mpeg', headers: { 'access-control-allow-origin': '*' } })); await page.goto(GAME_URL); await page.waitForFunction(() => window.BS);
@@ -29,16 +29,19 @@ test('SND3 browser: no sound before the first tap; the cues make their sounds; O
   });
   assert.equal(r.before, false); assert.deepEqual(r.early, ['(hit)'], 'not ready yet = not played'); assert.ok(r.enter.includes('summon') && r.enter.includes('nexus'), r.enter.join()); assert.ok(r.life.includes('hit'), r.life.join()); assert.deepEqual(r.off, []); assert.deepEqual(errors, []); await cx.close();
 });
-test('SND4 browser: lobby, battle, climax after a Key Card, the end piece; music Off stops it; the volume follows the slider', async () => {
+test('SND4 browser: lobby, battle from the loading page on, climax when a Key Card enters at 2 Life or less, the end piece; music Off stops it; the volume follows the slider', async () => {
   const { cx, page, errors } = await open();
   const r = await page.evaluate(async () => {
     const w = ms => new Promise(x => setTimeout(x, ms)), S = BS.SND, out = {}, cur = () => S.cur && S.cur.n; BS.SETTINGS.music = true; BS.SETTINGS.anim = 'full';
     BS.switchView('view-lobby'); BS.sndStart(); BS.musicTick(); out.lobby = cur();
+    const gate = document.createElement('div'); gate.id = 'gate'; document.body.append(gate); BS.musicTick(); out.loading = cur(); gate.remove();
     const G = BS.testSetup(), id = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && !BS.CARDS[i].token); BS.switchView('view-playmat'); G.p.opponent.keySpirit = id; BS.fxCueReset(); BS.render(); BS.aeQueueReset(); BS.musicTick(); out.battle = cur();
+    G.p.player.life = 3; const f0 = BS.mkInst(id); f0.cores = 1; G.p.opponent.spirits.push(f0); BS.render(); await w(4500); BS.musicTick(); out.early = cur(); G.p.player.life = 2; BS.render(); await w(2500); BS.musicTick(); out.stays = cur();
+    G.p.opponent.spirits = []; BS.render(); await w(2500); BS.musicTick();
     const f = BS.mkInst(id); f.cores = 1; G.p.opponent.spirits.push(f); BS.render(); for (let i = 0; i < 60 && cur() !== null; i++) await w(50); out.breath = cur(); await w(1200); BS.musicTick(); out.climax = cur();
     const v = document.getElementById('set-musicvol'); v.value = '10'; v.dispatchEvent(new Event('input', { bubbles: true })); out.vol = BS.SETTINGS.musicVol;
     G.over = true; G.winner = 'player'; BS.aeQueueReset(); BS.musicTick(); out.end = cur();
     const m = document.getElementById('set-music'); m.value = 'off'; m.dispatchEvent(new Event('change', { bubbles: true })); BS.musicTick(); out.off = [cur(), BS.SETTINGS.music]; return out;
   });
-  assert.deepEqual(r, { lobby: 'lobby', battle: 'battle', breath: null, climax: 'rival', vol: 10, end: 'win', off: [null, false] }); assert.deepEqual(errors, []); await cx.close();
+  assert.deepEqual(r, { lobby: 'lobby', loading: 'battle', battle: 'battle', early: 'battle', stays: 'battle', breath: null, climax: 'rival', vol: 10, end: 'win', off: [null, false] }); assert.deepEqual(errors, []); await cx.close();
 });
