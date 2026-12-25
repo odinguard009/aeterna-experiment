@@ -37,16 +37,16 @@ with sync_playwright() as p:
     chk('a second Contract Advent is impossible: the Soul Core is gone', ev(pg, "BS.contractAdventTargets(BS.G.p.player,x2,'main').length===0"))
     chk('A2: no page errors', not errs, errs)
 
-    pg, errs = fresh("window.ik=put('player','hand','BS74-042');")
-    chk('Iktis needs 2 counters: 0 -> no target', ev(pg, "BS.contractAdventTargets(BS.G.p.player,ik,'main').length===0"))
+    pg, errs = fresh("BS.G.step=5;window.ik=put('player','hand','BS74-042');")
+    chk('Iktis needs 2 counters: 0 -> no target', ev(pg, "BS.contractAdventTargets(BS.G.p.player,ik,'flash').length===0"))
     ev(pg, "BS.G.p.player.count=2;BS.G.p.player.made+=2")
-    chk('Iktis with 2 counters: target available', ev(pg, "BS.contractAdventTargets(BS.G.p.player,ik,'main').length===1"))
-    ev(pg, "const P=BS.G.p.player;P.deck=[BS.mkInst('TRAIN-01'),BS.mkInst('BS74-050'),BS.mkInst('TRAIN-02')];P.deckSize+=3;window.pr=BS.doContractAdvent(P,ik,pa,'main');0"); settle(pg)
+    chk('Iktis with 2 counters: target available', ev(pg, "BS.contractAdventTargets(BS.G.p.player,ik,'flash').length===1"))
+    ev(pg, "const P=BS.G.p.player;P.deck=[BS.mkInst('TRAIN-01'),BS.mkInst('BS74-050'),BS.mkInst('TRAIN-02')];P.deckSize+=3;window.pr=BS.doContractAdvent(P,ik,pa,'flash');0"); settle(pg)
     chk('Iktis "When Summoned/Advents" fires on Advent: Awakened Dragon enters Soul State, rest discarded', ev(pg, "BS.G.p.player.soulState.some(x=>x.id==='BS74-050')&&BS.G.p.player.trash.length>=2&&inv()==='ok'"), ev(pg, "[BS.G.p.player.soulState.map(x=>x.id),BS.G.p.player.trash.length,inv()]"))
     chk('log says "When Advents"', ev(pg, "BS.G.history.some(x=>x.includes('When Advents'))"))
 
-    pg, errs = fresh("window.aa=put('player','hand','BS74-048');BS.G.p.player.count=3;BS.G.p.player.made+=3;window.og=mk('opponent','BS74-CX03',3);")
-    ev(pg, "window.pr=BS.doContractAdvent(BS.G.p.player,aa,pa,'main');0"); settle(pg)
+    pg, errs = fresh("BS.G.step=5;window.aa=put('player','hand','BS74-048');BS.G.p.player.count=3;BS.G.p.player.made+=3;window.og=mk('opponent','BS74-CX03',3);")
+    ev(pg, "window.pr=BS.doContractAdvent(BS.G.p.player,aa,pa,'flash');0"); settle(pg)
     chk('Aath "When Advents": the opposing Grandwalker Nexus cores go to the opposing Void', ev(pg, "og.cores===0&&BS.G.p.opponent.void===3&&inv()==='ok'"), ev(pg, "[og.cores,BS.G.p.opponent.void,inv()]"))
 
     pg, errs = fresh("window.pc=put('player','hand','BS75-030');const P=BS.G.p.player;P.reserve.n+=6;P.made+=6;const x=BS.mkInst('BS74-040');x.inSoulState=true;P.soulState.push(x);P.deckSize++;")
@@ -56,7 +56,7 @@ with sync_playwright() as p:
     pg, errs = fresh()
     ev(pg, "BS.G.active='opponent';BS.G.p.player.cpu=true")
     chk('Teen is "Your Turn" only: no target during the opponent turn (flash)', ev(pg, "BS.contractAdventTargets(BS.G.p.player,tn,'flash').length===0"))
-    ev(pg, "window.ik=put('player','hand','BS74-042');BS.G.p.player.count=2;BS.G.p.player.made+=2")
+    ev(pg, "BS.G.step=5;window.ik=put('player','hand','BS74-042');BS.G.p.player.count=2;BS.G.p.player.made+=2")
     chk('Iktis is "Either Attack Step": target available on the opponent turn in a Flash window', ev(pg, "BS.contractAdventTargets(BS.G.p.player,ik,'flash').length===1"))
     chk('but not in the Main Step of the opponent turn', ev(pg, "BS.contractAdventTargets(BS.G.p.player,ik,'main').length===0"))
 

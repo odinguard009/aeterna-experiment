@@ -92,3 +92,7 @@ test('K-2032 PC09-X03 swaps with a Cost 4/7 Shinjou Hinaki and returns two Lumin
 test('K-2033 Advent printed (Either Attack Step) is not usable in the Main Step; (Your Turn) is', async () => {
   await is(`P.reserve.soul = true; P.count = 9; const r = []; for (const [k, t] of [['BSC45-070', 'BS07-041'], ['CB31-005', 'CB09-009']]) { const h = mkInst(k), x = put(P, t, 3); P.hand = [h]; for (const [st, w] of [['MAIN', 'main'], ['ATTACK', 'flash']]) { G.step = STEPS.indexOf(st); r.push(contractAdventTargets(P, h, w).includes(x)); } } return r;`, [false, true, true, true]);
 });
+
+test('K-2034 a Brave effect "when this Spirit is destroyed / leaves the Field" runs although the Brave is taken off first (BS21-057, BSC49-058); not in the opposing turn when the text says (Your Turn)', async () => {
+  await is(`const r = []; for (const [b, turn] of [['BS21-057', 'player'], ['BSC49-058', 'player'], ['BSC49-058', 'opponent']]) { P.spirits = []; O.spirits = []; G.active = turn; const h = put(P, 'BS60-008', 3); h.brave = mkInst(b); put(O, plain, 2); put(O, plain, 2); G.fxBy = O.key; removeSpirit(P, h, 'destroyed', true); await flushBursts(); G.fxBy = null; r.push([O.spirits.length, O.spirits.filter(x => x.exhausted).length]); } return r;`, [[2, 2], [1, 0], [2, 0]]);
+});

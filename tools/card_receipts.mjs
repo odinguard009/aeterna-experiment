@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Card receipts (owner 2026-12-26: "make sure every complete card has the right effect"): each effect of a card is really run in the engine and what changed is written down in plain words,
 // next to the card text, so a reader compares the text with what HAPPENED, not with the effect data.
-//   node tools/card_receipts.mjs ID [ID ...] | --file ids.txt | --random N [--seed S]      output: build/receipts.md (git-ignored)
+//   node tools/card_receipts.mjs ID [ID ...] | --file ids.txt | --random N [--seed S] [--out FILE]      output: build/receipts.md (git-ignored)
 // Two boards: "full" holds Spirits, cards in the Hand / Trash / deck that fit every match the effect names; "bare" holds only the card (an effect with a condition should stay silent there).
 import { loadEngine } from '../packages/engine/headless.mjs';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -30,7 +30,8 @@ await E.__eval(`globalThis.__rc = (() => {
     const card = CARDS[id], e = i === 'burst' || i === 'magic' ? card[i] : card.effects[i], P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = 'player'; G.turnNo = 5; const plain = fits({ cost: 3, type: 'Spirit', color: 'white', costGe: 3 });
     for (const p of [P, O]) { p.spirits = []; p.nexus = []; p.hand = []; p.trash = []; p.removed = []; p.burst = null; p.life = 4; p.count = full ? 9 : 0; p.void = 99; p.reserve.n = full ? 12 : 3; p.reserve.soul = true; p.trashCores.n = 5; p.trashCores.soul = false; p.deck = Array.from({ length: 25 }, () => mkInst(plain)); }
     const lv = e.lv ? Math.max(...e.lv) : 1, big = fits({ type: 'Spirit', costGe: 8 }), nx = fits({ type: 'Nexus' }), ult = fits({ type: 'Ultimate' }), mg = fits({ type: 'Magic' }), cheap = fits({ type: 'Spirit', costLe: 2 });
-    let me = null; if (['Spirit', 'Ultimate', 'Nexus'].includes(card.type) && i !== 'burst') { if (e.zone === 'hand') { me = mkInst(id); P.hand.push(me); } else if (e.zone === 'mirage') { me = mkInst(id); P.burst = me; me.mirage = true; } else me = put(P, id, lv); }
+    let me = null; if (['Spirit', 'Ultimate', 'Nexus', 'Brave'].includes(card.type) && i !== 'burst') { if (e.braved) { me = put(P, big, 3); me.brave = mkInst(id); if (e.braveSide) me.braveSide = e.braveSide; me.exhausted = /ATTACK|WIN|LIFE_HIT|END_STEP/.test(e.trigger); } else if (e.zone === 'hand') { me = mkInst(id); P.hand.push(me); } else if (e.zone === 'mirage') { me = mkInst(id); P.burst = me; me.mirage = true; } else me = put(P, id, lv); }
+    if (e.zone === 'field') { me = mkInst(id); (P.fieldMag = P.fieldMag || []).push(me); }
     let subj = null; const foes = [cheap, plain, big].map(k => put(O, k, 1)); foes[2].exhausted = true; foes[1].cores = 4;
     if (full) { put(O, ult, 1); put(O, nx, 1).cores = 3; O.hand = [plain, mg, big].map(k => mkInst(k)); O.trash = [plain, mg, big].map(k => mkInst(k)); O.burst = mkInst(mg);
       for (const m of matches(e)) { const k = fits(m), f = fits(m, true); if (f) { const a = put(P, f, 3); subj = subj || (e.match && fxMatch(CARDS[f], e.match) ? a : null); put(P, f, 1); } if (k) { P.hand.push(mkInst(k)); P.trash.push(mkInst(k)); P.trash.push(mkInst(k)); P.deck.splice(1, 0, mkInst(k)); } }
@@ -62,6 +63,6 @@ for (const id of ids) {
   }
   out.push('');
 }
-writeFileSync('build/receipts.md', out.join('\n'));
+writeFileSync(arg('--out', 'build/receipts.md'), out.join('\n'));
 console.log(`${ids.length} cards, ${out.filter(x => x.startsWith('- ')).length} effects; ${silent} changed nothing on the full board, ${err} errors -> build/receipts.md`);
 process.exit(0);
