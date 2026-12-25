@@ -1,5 +1,27 @@
 [
  {
+  "id": "SD66-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can immediately use the Main effect of a \"Double Draw\" from your Hand, without paying the cost.",
+   "[LV1][LV2] Flash - Awaken You can send any number of cores from your Spirits to this Spirit."
+  ],
+  "mechanics": [
+   "Awaken"
+  ]
+ },
+ {
+  "id": "SD66-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Flash - Awaken You can send any number of cores from your Spirits to this Spirit.",
+   "[LV1][LV2][LV3] (Your Attack Step) (Once per Turn: Same Name) When this Spirit becomes LV2/LV3 via your effects, you can destroy an opposing Nexus."
+  ],
+  "mechanics": [
+   "Awaken"
+  ]
+ },
+ {
   "id": "SD66-006",
   "fxComplete": true,
   "burst": {
@@ -64,113 +86,31 @@
   }
  },
  {
-  "id": "SD66-RV003",
+  "id": "SD66-RV001",
   "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "ACTIVATE",
-    "timing": [
-     "MAIN",
-     "FLASH"
-    ],
-    "once": false,
-    "cpuSkip": true,
-    "optional": true,
-    "actions": [
-     {
-      "do": "AWAKEN"
-     }
-    ],
-    "lv": [
-     1,
-     2,
-     3
-    ]
-   },
-   {
-    "trigger": "BATTLE_WIN",
-    "lv": [
-     3
-    ],
-    "attackingOnly": true,
-    "actions": [
-     {
-      "do": "REFRESH_SPIRIT",
-      "other": true,
-      "match": {
-       "keyword": "Awaken"
-      }
-     }
-    ]
-   }
+  "residual": [
+   "[LV1][LV2][LV3] Flash - Awaken",
+   "You can send any number of cores from your Spirits to this Spirit.",
+   "[LV1][LV2][LV3] (Either Attack Step)",
+   "(Once per Turn: Same Name) When cores are sent to this Spirit via your effects, you can return a card with \"Awaken\"-named effects from your Trash to the Hand."
   ],
   "mechanics": [
    "Awaken"
+  ]
+ },
+ {
+  "id": "SD66-RV003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Flash - Awaken",
+   "You can put any number of cores from your Spirits onto this Spirit.",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Your counter +1. Then, you can draw a card.",
+   "[LV3] (Either Attack Step)",
+   "(Once per Turn: Same Name) When the (Soul Core) is placed on this Spirit, you can refresh this Spirit."
   ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
- },
- {
-  "id": "SD66-RV004",
-  "magic": {
-   "timing": [
-    "MAIN",
-    "FLASH"
-   ],
-   "by": {
-    "FLASH": {
-     "effect": "BP_PLUS",
-     "value": 1000
-    },
-    "MAIN": {
-     "effect": "ACTIONS",
-     "actions": [
-      {
-       "do": "BOTH_DESTROY_NEXUS"
-      }
-     ]
-    }
-   }
-  },
-  "fxComplete": false,
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
- },
- {
-  "id": "SD66-RV005",
-  "magic": {
-   "timing": [
-    "MAIN",
-    "FLASH"
-   ],
-   "by": {
-    "FLASH": {
-     "effect": "BP_PLUS",
-     "value": 3000
-    },
-    "MAIN": {
-     "effect": "ACTIONS",
-     "actions": [
-      {
-       "do": "OWN_SPIRIT_CORES_TO_VOID",
-       "bpGe": 7000
-      },
-      {
-       "do": "OPP_CORES_TO_RESERVE",
-       "total": 7,
-       "if": {
-        "prev": true
-       }
-      }
-     ]
-    }
-   }
-  },
-  "fxComplete": false,
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  "mechanics": [
+   "Awaken"
   ]
  }
 ]

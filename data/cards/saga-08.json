@@ -1566,7 +1566,8 @@
   "block": "40",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -4139,12 +4140,12 @@
    "actions": [
     {
      "do": "REFRESH_SPIRIT",
-     "n": 2,
      "match": {
       "family": [
        "Winged Beast"
       ]
-     }
+     },
+     "count": 2
     }
    ]
   }
@@ -6938,7 +6939,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards."
    }
   ],
   "fxComplete": false,
@@ -7426,7 +7428,8 @@
   "block": "41",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -9955,7 +9958,8 @@
     "to": "own",
     "match": {
      "name": [
-      "Pirate"
+      "Pirate",
+      "KaizokuRessya"
      ],
      "notName": [
       "PirateDeity Piscegalleon"
@@ -9978,7 +9982,8 @@
       ],
       "match": {
        "name": [
-        "Pirate"
+        "Pirate",
+        "KaizokuRessya"
        ],
        "costLe": 6,
        "notName": [
@@ -10831,7 +10836,10 @@
      "name": [
       "Wurm"
      ],
-     "type": "Spirit"
+     "type": "Spirit",
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
+     ]
     },
     "if": {
      "step": "MAIN",
@@ -11154,7 +11162,8 @@
   "block": "41",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -11575,7 +11584,8 @@
   "block": "41",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -12402,7 +12412,8 @@
   "block": "42",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Accel"
   ],
   "fxComplete": false,
   "residual": [
@@ -12465,7 +12476,11 @@
         "EvilTactician Hellmia",
         "Marquis Cocytus",
         "Count Wyhl",
-        "EvilAdmiral Negapluto"
+        "EvilAdmiral Negapluto",
+        "IceBeastShogun Pande-Morl"
+       ],
+       "notName": [
+        "The Makai Star"
        ]
       }
      }
@@ -13475,7 +13490,8 @@
   "block": "42",
   "saga": 8,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -14054,7 +14070,8 @@
       "kind": "spirit"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2][LV3] (When Attacks) Return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -15541,7 +15558,8 @@
   "block": "42",
   "saga": 8,
   "mechanics": [
-   "Reload"
+   "Reload",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -16570,7 +16588,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -16618,7 +16637,8 @@
   "block": "42",
   "saga": 8,
   "mechanics": [
-   "Twinkle Trace"
+   "Twinkle Trace",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -16807,7 +16827,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards. Then, discard two cards from your Hand."
    }
   ],
   "fxComplete": false,
@@ -19221,7 +19242,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -19277,7 +19299,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Whirlwind"
+   "Whirlwind",
+   "Rush"
   ],
   "effects": [
    {
@@ -20067,7 +20090,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -20841,7 +20865,8 @@
       "to": "own",
       "match": {
        "name": [
-        "Pirate"
+        "Pirate",
+        "KaizokuRessya"
        ],
        "notName": [
         "PirateDeity Piscegalleon"
@@ -21068,7 +21093,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -21155,7 +21181,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -22714,7 +22741,8 @@
     "match": {
      "coresGe": 1,
      "coresLe": 1
-    }
+    },
+    "other": true
    }
   ],
   "fxComplete": true,
@@ -23095,7 +23123,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Rush"
   ],
   "highSpeed": true,
   "fxComplete": true,
@@ -23995,7 +24024,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Rush"
+   "Rush",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [

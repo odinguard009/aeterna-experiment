@@ -12,6 +12,9 @@
      3
     ]
    }
+  ],
+  "mechanics": [
+   "Immortality"
   ]
  },
  {
@@ -41,6 +44,20 @@
      "purple": 2
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "SD41-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 4 ((Purple Core)(Purple Core))}} Send a core from any opposing Spirits to their Reserve. Then, by paying one cost, send two cores from an opposing Spirit to their Reserve. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) Draw a card."
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {

@@ -80,12 +80,12 @@ test('K-938 BS03-143 / BS06-102 / BS10-113 grant turn-long effects to the matchi
     const fs = BS.mkInst(find(k => (k.families || []).includes('Fighting Spirit'))), wb = BS.mkInst(find(k => (k.families || []).includes('Winged Beast')));
     P.spirits = [crush, plain, fs, wb];
     const run = async id => BS.FX_ACTIONS.GRANT_FX.run({ p: P, opp: O, src: BS.mkInst(id), ctx: {} }, (BS.CARDS[id].magic.by ? BS.CARDS[id].magic.by.MAIN : BS.CARDS[id].magic).actions[0]);
-    await run('BS03-143'); const a = P.spirits.map(s => (s.grantFx || []).length);
-    P.spirits.forEach(s => { s.grantFx = []; });
-    await run('BS06-102'); const b = P.spirits.map(s => (s.grantFx || []).length);
-    P.spirits.forEach(s => { s.grantFx = []; });
-    await run('BS10-113'); const c = P.spirits.map(s => (s.grantFx || []).length);
-    P.spirits.forEach(s => { s.grantFx = []; });
+    await run('BS03-143'); const a = (G.battleNo = (G.battleNo || 0) + 1, P.spirits.map(s => { BS.turnGrantsOn(P, s); return (s.grantFx || []).length; }));
+    P.spirits.forEach(s => { s.grantFx = []; }); P.turnGrants = [];
+    await run('BS06-102'); const b = (G.battleNo = (G.battleNo || 0) + 1, P.spirits.map(s => { BS.turnGrantsOn(P, s); return (s.grantFx || []).length; }));
+    P.spirits.forEach(s => { s.grantFx = []; }); P.turnGrants = [];
+    await run('BS10-113'); const c = (G.battleNo = (G.battleNo || 0) + 1, P.spirits.map(s => { BS.turnGrantsOn(P, s); return (s.grantFx || []).length; }));
+    P.spirits.forEach(s => { s.grantFx = []; }); P.turnGrants = [];
     wb.cores = 1; const d0 = P.spirits.map(s => BS.bpOf(s)); G.attacker = wb; G.step = 5; await BS.FX_ACTIONS.BP_PLUS.run({ p: P, opp: O, src: BS.mkInst('BS04-097'), ctx: {} }, BS.CARDS['BS04-097'].magic.actions[0]); const d = P.spirits.map((s, i) => BS.bpOf(s) - d0[i]);
     return [a, b, c, d]; })()`);
   assert.deepEqual(r, [[1, 0, 0, 0], [1, 1, 1, 1], [0, 0, 1, 0], [0, 0, 0, 3000]], JSON.stringify(r));
@@ -99,7 +99,7 @@ test('K-939 BS12-077 Main grants a turn-long attack effect to Parasite / Shell I
     P.spirits = [ins, plain];
     const m = BS.CARDS['BS12-077'].magic;
     await BS.FX_ACTIONS.GRANT_FX.run({ p: P, opp: O, src: BS.mkInst('BS12-077'), ctx: {} }, m.by.MAIN.actions[0]);
-    return [P.spirits.map(s => (s.grantFx || []).length), m.timing]; })()`);
+    return [(G.battleNo = (G.battleNo || 0) + 1, P.spirits.map(s => { BS.turnGrantsOn(P, s); return (s.grantFx || []).length; })), m.timing]; })()`);
   assert.deepEqual(r, [[1, 0], ['MAIN', 'FLASH']], JSON.stringify(r));
 });
 

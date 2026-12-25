@@ -29,7 +29,7 @@
       }
      }
     ],
-    "raw": "[LV2] (When Attacks) Draw a card. Then, by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, +1 core to one of your Grandwalker Nexuses."
+    "raw": "Flash - (Opposing Attack Step) (Once per Turn: Same Name) You can summon this card from your Hand. When you've done so, you can deploy one of your \"Contractor Ometeotl\" from Soul State/Trash, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -304,7 +304,8 @@
       }
      }
     ],
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can return a total of one \"Contractor Ometeotl\" and \"Lava Fish\" family card from your Trash to the Hand. If you have six counters or more, this effect returns +1 card to Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -662,8 +663,7 @@
       },
       "may": true
      }
-    ],
-    "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -686,8 +686,7 @@
       },
       "may": true
      }
-    ],
-    "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
+    ]
    },
    {
     "trigger": "START_ATTACK",
@@ -1191,6 +1190,11 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED",
+    "to": "self"
+   },
+   {
     "trigger": "SUMMONED",
     "lv": [
      1,
@@ -1227,7 +1231,6 @@
     "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can send out one of your \"Fungal Bed\" Tokens. Then, (Once per Turn: Same Name) you can put one core from the Void each to three of your \"Fungal Bed\"."
    }
   ],
-  "handUnaffected": true,
   "burst": {
    "when": "OPP_HAND_UP",
    "actions": [
@@ -3265,7 +3268,8 @@
      "white"
     ],
     "family": "Grandwalker",
-    "mono": true
+    "mono": true,
+    "name": "Contractor"
    }
   },
   "costPer": {
@@ -3408,8 +3412,7 @@
           "Devotee",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
+         "costGe": 3
         },
         {
          "family": [
@@ -3527,17 +3530,7 @@
           "Devotee",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Awakened Dragon",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
+         "costGe": 3
         },
         {
          "family": [

@@ -6,7 +6,8 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 
 ## v0.277.0
 - **Every complete card read against its text: about 200 cards corrected, no new cards.** After the sample of v0.276.0 all 2,971 complete cards and the 10 Rebirth back faces were read, with the Japanese text where it exists. Every doubt and its verdict is in `docs/reports/card-read-2026-12.md`.
-- **New music and sound effects, recorded instead of computed:** an orchestral theme in the lobby (supplied by the owner), rock in the match, an anime-style track for your Key Card and symphonic metal for the other side's, a win and a lose piece, 27 effects (cards, blades, roars, explosions). The battle music starts on the loading page; the Key Card music starts when a Key Card enters while the other side has 2 Life or less. All but the lobby track are free to use (CC0), makers in `apps/web/audio/CREDITS.md`. They load from the game's site, or from GitHub for the downloaded file, when first needed (4.6 MB in all) and stay in the browser; without a connection the first time there is silence. Your own files still go in Settings > Choose File.
+- **New sound, recorded instead of computed:** an orchestral theme in the lobby (supplied by the owner), a win and a lose piece, 27 effects (cards, blades, roars, explosions). All but the lobby track are free to use (CC0), makers in `apps/web/audio/CREDITS.md`. They load from the game's site, or from GitHub for the downloaded file, when first needed (2 MB in all) and stay in the browser; without a connection the first time there is silence.
+- **The match and the Key Card have no built-in music yet.** Choose your own files in Settings > Animation And Sound > Choose File. Battle starts on the loading page and loops; Climax takes over when a Key Card enters while the other side has 2 Life or less, and Battle returns when that Key Card leaves the Field.
 - Corrected for groups of cards:
   - Mirage: the cost was missing or ignored its reduction symbols on 27 cards; the menu and the online board show the price you pay. A Mirage set from Soul State sends the replaced one to Soul State;
   - Accel: the reduction symbols were missing on 18 cards;
@@ -28,12 +29,26 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - **All nine Standard promo cards released up to December 2026 work and are legal in Standard decks** (RP26-01 to RP26-07, RPX26-01, RPX26-02). Three were missing, and the other six had no working effects. Two Eternal promos (P26-01, PX26-21) are in the library as partial cards. The set check now also asks the official card list for new promo numbers.
 - A Spirit that is given Clash by another card counts as a Spirit with Clash.
 - **A third sample of 100 cards: 3 wrong (22, then 13 before), corrected with their patterns** (`docs/reports/card-sample-3-2026-12.md`). "All your green Spirits are unaffected by ..." no longer protects your green Nexuses too (about 30 cards), and "all cores" takes the Soul Core along (7 cards).
+- **A fourth sample: 2 wrong. One of them led to a group nobody had read:** an old import had copied about 420 starter deck, promo and Revival cards from another card of the same name. Their official pages were read; **about 110 were wrong and are corrected**, 23 of them are partial ("!") until one sentence works, and 87 more partial cards show their own text now (`docs/reports/card-sample-4-2026-12.md`).
+- **A fifth sample: 2 wrong. After it every complete card was read one by one against its official text; about 85 more were corrected** (`docs/reports/card-full-read-2026-12.md`):
+  - names: lists such as "Pirate", "Genji", "Wurm" and "BARNABY" hold exactly the cards of the official Japanese name;
+  - "refresh two / three Spirits" refreshed only one on six cards;
+  - "your Spirit attacks / is summoned" no longer answers an Ultimate on eight cards;
+  - BSC22-072, BSC48-CP03, BS69-042 and BS75-062 do what they print; SD29-008 raises only the Spirits with a Soul Core on them;
+  - a Brave with a different condition for the Left and the Right side keeps both (BS37-073);
+  - "cards can't be discarded from a Deck" also stops Crush and Rumble;
+  - BS72-078 can be used in any Flash of the opposing Attack Step, not only at its start;
+  - 427 cards show and count their printed keywords.
+- **30 cards that had copied text are partial ("!") again**, so there are 3,456 complete cards (3,484 before). They come back with the card input.
+- **Rebirth asks for the printed number of counters** (nine cards flipped without it), and only one Rebirth can be used at a time.
+- "This turn, when your Spirit attacks ..." Magics also reach a Spirit summoned later that turn (BS03-143, BS06-102, BS10-113, BS12-077).
 - **Second reading of all complete cards, by kind of clause** (`docs/reports/card-clauses-2026-12.md`):
   - five cards that answer a summon from the Hand, the Trash or a set Mirage now really work (BS55-036, BS69-026, BS71-054, BS74-027, BSC48-021);
   - "when your Spirit is summoned" no longer answers an Advent, unless the card says "summoned/advented";
   - "(Your Main Step)" cost help stops outside that step (9 cards); 26RDB01-X06 asks for the full two costs;
   - BS72-066 and BS74-067 are partial again: a second Brave on one Nexus is not supported yet.
 - Known small differences, left as they are: 26RBS01-026, 26RSD02-009 and SD01-005 differ in one rare case each.
+- Repository: four finished one-off tools removed, dead links and paths in the docs corrected, time limits on every workflow, at most ten branches here.
 - Not checked: a real phone; the taste of the music was not judged by ear, only its length and loudness were measured.
 
 ## v0.276.0

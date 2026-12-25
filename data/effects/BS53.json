@@ -276,7 +276,8 @@
  {
   "id": "BS53-019",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Immortality"
   ],
   "fxComplete": false,
   "residual": [

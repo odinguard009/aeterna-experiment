@@ -13,7 +13,7 @@ interface MagicVariant { effect: string; value: number; actions?: any[]; match?:
 /** `magic` of a Magic card after parseCard. */
 interface MagicSpec {
   timing: string[]; effect: string | null; value: number; noMain?: boolean; spiritOnly?: boolean | number[]; once?: boolean; soulUse?: boolean; lifeHand?: { lifeLe?: number };
-  trashUse?: { if?: any; actions?: any[] }; oppAttackHand?: { gwToVoid: number; match: any; trash?: boolean }; trashReturnFlash?: boolean; nsf?: { match: any }; rtn?: boolean;
+  trashUse?: { if?: any; actions?: any[]; gwToVoid?: number; match?: any; onceGame?: boolean }; oppAttackHand?: { gwToVoid: number; match: any }; trashReturnFlash?: boolean; nsf?: { match: any }; rtn?: boolean;
   actions?: any[]; alsoMagic?: any; summonAfter?: any; summonOnce?: any; by?: Record<string, MagicVariant>; change?: { cost?: number; reduction?: Record<string, number> };
 }
 /** `costAlt`: a lower cost while a condition holds. */
@@ -23,10 +23,10 @@ interface CostPer { family: string; n: number; max: number }
 /** `tribute`: after paying the summon cost, send all cores of one of your matching Spirits to the Trash/Void. */
 interface TributeSpec { costGe?: number; family?: string; to: 'trash' | 'void' }
 /** `brave` of a Brave card: BP+ when combined and the combine condition. */
-interface BraveSpec { bp: number; family?: string[]; name?: string[]; symbol?: string; costGe?: number; costLe?: number; noText?: boolean; keyword?: string; nexus?: true | { name: string[] } }
+interface BraveSpec { bp: number; family?: string[]; name?: string[]; symbol?: string; costGe?: number; costGeR?: number; costLe?: number; noText?: boolean; keyword?: string; nexus?: true | { name: string[] } }
 /** `contractAdvent` / `manifest` of a Contract-era Spirit or Ultimate. */
 interface LeaveSummonSpec { family: string }
-interface ContractAdventSpec { family: string | string[]; counterGe: number; turn: string; seal?: boolean; costGe?: number; soulTo?: boolean; freeGe?: number; nexus?: boolean; costIn?: number[]; orNexus?: string }
+interface ContractAdventSpec { family: string | string[]; counterGe: number; turn: string; seal?: boolean; costGe?: number; soulTo?: boolean; freeGe?: number; nexus?: boolean; costIn?: number[]; orNexus?: string; name?: string[] }
 interface ManifestSpec { name: string; counterGe: number; turn: string; ultra?: boolean; seal?: boolean; nexusFamily?: string[]; altReturn?: string }
 /** A modal button (`ask({ buttons })`). */
 interface AskButton { label: string; value: any; cls?: string }

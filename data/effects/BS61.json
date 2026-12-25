@@ -558,7 +558,8 @@
  {
   "id": "BS61-029",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -958,100 +959,6 @@
     }
    ]
   }
- },
- {
-  "id": "BS61-CP02",
-  "mechanics": [
-   "Ultimate Trigger"
-  ],
-  "summonIf": {
-   "ctrl": {
-    "n": 3,
-    "type": "Spirit",
-    "colors": [
-     "red"
-    ]
-   }
-  },
-  "fxComplete": false,
-  "residual": [
-   "Ultimate Trigger [LV3][LV4][LV5] (When Summoned) When Ultimate-Trigger hits, for each cost of the card sent to the Trash, put a core from Void to your Life. (Up to Max. 5 Lives)",
-   "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate-Trigger hits, opposing Spirits/Ultimates must block if possible. Critical Hit If the hit card is Cost 4 or less, destroy an opposing 12000 BP or less Spirit. utb"
-  ]
- },
- {
-  "id": "BS61-CP04",
-  "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "DRAW_STEP",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "DRAW",
-      "n": 1
-     },
-     {
-      "do": "DISCARD_HAND",
-      "n": 1
-     }
-    ],
-    "raw": "[LV1][LV2] (Your Draw Step) Increase the amount of cards you draw by +1. After you draw, discard a card from your Hand."
-   },
-   {
-    "trigger": "STATIC",
-    "bp": 1000,
-    "to": "own",
-    "lv": [
-     2
-    ],
-    "if": {
-     "step": "ATTACK",
-     "oppTurn": false
-    }
-   }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
- },
- {
-  "id": "BS61-CP05",
-  "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "STATIC",
-    "lv": [
-     1,
-     2
-    ],
-    "flag": "HAND_UNAFFECTED"
-   },
-   {
-    "trigger": "OPP_DRAWS",
-    "lv": [
-     2
-    ],
-    "optional": true,
-    "if": {
-     "oppTurn": true,
-     "outsideDraw": true
-    },
-    "actions": [
-     {
-      "do": "DRAW",
-      "n": 1
-     }
-    ],
-    "raw": "[LV2] (Opposing Turn) When the opponent draws outside of Draw Step, you can draw a card."
-   }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
  },
  {
   "id": "BS61-X02",

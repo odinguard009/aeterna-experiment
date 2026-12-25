@@ -1,5 +1,16 @@
 [
  {
+  "id": "SD25-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{SSoul|Red}} When you're summoning an Ultimate card, this Spirit gains (an extra Red Symbol).",
+   "[LV2][LV3] (Your Attack Step) All your Spirits gain +1000 BP."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
   "id": "SD25-002",
   "fxComplete": true,
   "effects": [
@@ -74,6 +85,9 @@
      "yellow"
     ]
    }
+  ],
+  "mechanics": [
+   "Spirit Soul"
   ]
  },
  {

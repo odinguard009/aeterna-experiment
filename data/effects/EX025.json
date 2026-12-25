@@ -1,0 +1,14 @@
+[
+ {
+  "id": "EX025",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
+   "[LV1][LV2][LV3] (When Summoned) Refresh a Spirit you control.",
+   "[LV2][LV3] (After You Burst Activates) Exhaust an opposing Spirit."
+  ],
+  "mechanics": [
+   "High Speed"
+  ]
+ }
+]

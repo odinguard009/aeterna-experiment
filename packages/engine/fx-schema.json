@@ -184,6 +184,7 @@
   "selfNameHas",
   "selfReductionGe",
   "selfSoul",
+  "setGe",
   "soulGe",
   "soulInReserve",
   "soulInTrash",
@@ -195,6 +196,7 @@
   "subjViaEffect",
   "symColorsGe",
   "symColorsPlain",
+  "symbolAny",
   "symbolsOnGe",
   "trashAllColor",
   "trashAllMatch",
@@ -214,6 +216,7 @@
  ],
  "staticFlags": [
   "NO_TARGET",
+  "DECK_LOCK_ON_MILL",
   "LV_COST_FIXED",
   "OPP_HEAVY_LOCK",
   "SRC_DRAW_PLUS",
@@ -534,6 +537,7 @@
   "viaDeckTurn"
  ],
  "cardFields": [
+  "alsoNamed",
   "bicon",
   "block",
   "brave",
@@ -880,6 +884,7 @@
     "costGe",
     "costLe",
     "duringLv",
+    "hasText",
     "highSpeed",
     "keyword",
     "levels",
@@ -1025,6 +1030,7 @@
     "match",
     "max",
     "n",
+    "orCounter",
     "pickToHand",
     "void"
    ]
@@ -1210,7 +1216,9 @@
    ]
   },
   "DESTROY_OPP_OWN": {
-   "fields": []
+   "fields": [
+    "ultimate"
+   ]
   },
   "DESTROY_OPP_SPIRIT_AND_GW": {
    "fields": []
@@ -1479,6 +1487,9 @@
     "match"
    ]
   },
+  "FIELD_CORE_TO_VOID": {
+   "fields": []
+  },
   "FIRE_MANIFEST": {
    "fields": []
   },
@@ -1514,6 +1525,7 @@
   "GRANT_FX": {
    "fields": [
     "fx",
+    "later",
     "match",
     "to",
     "until"
@@ -1843,6 +1855,7 @@
     "fighting",
     "keepOne",
     "nexus",
+    "one",
     "perMatch",
     "perSource",
     "pool",
@@ -2287,8 +2300,18 @@
     "from"
    ]
   },
+  "SELF_CORES_EXHAUST": {
+   "fields": [
+    "per"
+   ]
+  },
   "SELF_CORE_REFRESH": {
    "fields": []
+  },
+  "SELF_SOUL_TO": {
+   "fields": [
+    "to"
+   ]
   },
   "SELF_TO_HAND": {
    "fields": []

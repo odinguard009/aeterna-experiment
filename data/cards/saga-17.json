@@ -1399,7 +1399,8 @@
   "block": "76",
   "saga": 17,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -1831,7 +1832,8 @@
   "block": "76",
   "saga": 17,
   "mechanics": [
-   "Silver Wheel"
+   "Silver Wheel",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -2060,7 +2062,8 @@
   "block": "76",
   "saga": 17,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "handUnaffected": true,
   "fxComplete": false,
@@ -2659,7 +2662,8 @@
     "match": {
      "family": [
       "Thunderive"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -4917,7 +4921,11 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Flag",
    "Butler Contract",
@@ -4950,7 +4958,11 @@
    "green": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Flag",
    "Gale Contract",
@@ -4983,7 +4995,11 @@
    "white": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Flag",
    "Glow Contract",

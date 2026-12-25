@@ -65,12 +65,27 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus."
    }
   ],
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3] (When Attacks) Draw a card. Then, by sending (Soul Core) from this Spirit to the Trash, draw a card. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Discard an opposing Burst."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "BS51-006",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Showdown - (Opposing Start Step) Your opponent selects a Spirit they control and compares BP with this Spirit. Spirits with equal or lower BP are destroyed, and when only the opposing Spirit is destroyed, activate the following effect:",
+   "▪During this turn, the opponent can't summon cost 4 or less Spirit/Ultimate/Brave cards. Also, if you control a White symbol, during this turn, the opponent can't summon Spirit cards from the Trash."
+  ],
+  "mechanics": [
+   "Showdown"
   ]
  },
  {
@@ -115,6 +130,9 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. Then, destroy an opposing 5000 BP or less Spirit. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Once per turn, refresh this Spirit."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -264,6 +282,9 @@
   "residual": [
    "When this card is revealed from your deck by your Green Spirit effect and your Hand is 5 or less, you can add it to your Hand.",
    "Flash - Sound Speed (Either Attack Step) You can summon this card from your hand by paying the cost from either your Reserve or by paying from your Red/Green Grandwalker Nexus(es) and sending the cores to the Void."
+  ],
+  "mechanics": [
+   "Sound Speed"
   ]
  },
  {
@@ -398,6 +419,18 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add an exactly-named \"Grandwalker Amaterasu\" and a Red/White \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to the deckbottom."
    }
+  ]
+ },
+ {
+  "id": "BS51-049",
+  "fxComplete": false,
+  "residual": [
+   "When the number of cards in the opposing Hand/Removed Zone combined has the same amount or more cards than you have in yours, this card in your Trash can be summoned during your End Step.",
+   "[LV1][LV2] Each opposing Grandwalker Nexus can only Core Charge once per turn.",
+   "[LV2] Heavy Armor: Red/Yellow - This Spirit is unaffected by opposing Red/Yellow Spirit/Brave/Nexus/Magic effects."
+  ],
+  "mechanics": [
+   "Heavy Armor"
   ]
  },
  {
@@ -620,6 +653,31 @@
    "[LV1][LV2] (When Summoned/Destroyed)",
    "You can summon a Saga Brave card from your Hand, without paying the cost.",
    "When you've done so, return two opposing Spirits/Ultimates to the deckbottom, in any order."
+  ]
+ },
+ {
+  "id": "BS51-059",
+  "fxComplete": false,
+  "residual": [
+   "When summoning this card from your Hand, by sending three cores from any opposing Grandwalker Nexus(es) to the Void, this card becomes Cost 5.",
+   "[LV1][LV2][LV3] Heavy Armor: Red/Green/Yellow -  This Spirit is unaffected by opposing Red/Green/Yellow Spirit/Brave/Nexus/Magic effects.",
+   "[LV3] (Your Attack Step) Your Spirits with Heavy Armor can't be blocked by opposing Spirits/Ultimates of the color designated by their Heavy Armor."
+  ],
+  "mechanics": [
+   "Heavy Armor"
+  ]
+ },
+ {
+  "id": "BS51-060",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Return up to a total of four opposing Spirits/Ultimates/Nexuses to the Hand.",
+   "Then, the opponent returns cards from their Hand to the deckbottom in any order, until they have four or less cards in it.",
+   "When this effect returns at least four cards to the deckbottom, send two opposing Lives to the Reserve.",
+   "[LV2][LV3] Heavy Armor: Purple/White/Blue - This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Maigc effects."
+  ],
+  "mechanics": [
+   "Heavy Armor"
   ]
  },
  {

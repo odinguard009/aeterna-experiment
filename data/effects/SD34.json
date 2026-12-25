@@ -107,7 +107,8 @@
     ],
     "if": {
      "byOpp": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] (When Depleted/Destroyed by the Opponent) Send three cores from an opposing Spirit/Ultimate to their Reserve."
    },
    {
     "trigger": "STATIC",

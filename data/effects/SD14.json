@@ -48,6 +48,21 @@
     ],
     "raw": "[LV1][LV2] (When Destroyed) Refresh a \"Parasite\" family Spirit you control. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) (Blue Core): Destroy an opposing Cost 2 or less Spirit."
    }
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD14-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
+   "[LV2] (When Attacks) Put a core from the Void to any of your Spirit. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) (Blue Core): During this battle, the opponent can't use White Magic cards."
+  ],
+  "mechanics": [
+   "High Speed",
+   "Rush"
   ]
  },
  {
@@ -72,7 +87,11 @@
     ]
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed",
+   "Rush"
+  ]
  },
  {
   "id": "SD14-007",
@@ -84,7 +103,10 @@
   "brave": {
    "bp": 2000,
    "costGe": 3
-  }
+  },
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "SD14-008",
@@ -111,7 +133,10 @@
      }
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "SD14-EX032",

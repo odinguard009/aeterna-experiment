@@ -3,7 +3,9 @@
   "id": "BSC16-030",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "Diva"
+   ]
   },
   "fxComplete": true,
   "effects": [

@@ -2,7 +2,8 @@
  {
   "id": "BS22-002",
   "mechanics": [
-   "Clash"
+   "Clash",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -360,7 +361,8 @@
  {
   "id": "BS22-024",
   "mechanics": [
-   "Charge"
+   "Charge",
+   "Bunshin"
   ],
   "fxComplete": false,
   "residual": [
@@ -802,7 +804,8 @@
  {
   "id": "BS22-042",
   "mechanics": [
-   "Holy Life"
+   "Holy Life",
+   "Rush"
   ],
   "effects": [
    {
@@ -1328,7 +1331,8 @@
  {
   "id": "BS22-X01",
   "mechanics": [
-   "Clash"
+   "Clash",
+   "Rush"
   ],
   "effects": [
    {
@@ -1386,7 +1390,8 @@
  {
   "id": "BS22-X03",
   "mechanics": [
-   "Bunshin"
+   "Bunshin",
+   "Charge"
   ],
   "effects": [
    {
@@ -1423,7 +1428,8 @@
  {
   "id": "BS22-X05",
   "mechanics": [
-   "Holy Life"
+   "Holy Life",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [

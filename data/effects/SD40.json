@@ -1,5 +1,28 @@
 [
  {
+  "id": "SD40-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 4 ((Red Core)(Red Core))}} Destroy an opposing Spirit/Ultimate with two symbols or more. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2][LV3] (When Summoned/Destroyed) You can summon a \"Ninja Gale\" family Spirit card from your Hand, without paying the cost."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "SD40-004",
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck, you can add it to the Hand.",
+   "Flash - (Either Attack Step) This card can be summoned from your Removed Zone by paying the cost and putting cores onto it using cores from your Reserve.",
+   "Flash - {{Accel|Cost 4 ((Green Core)(Green Core))}} Return an opposing exhausted Spirit to the Hand. After this effect resolves, put this card face-up onto the Removed Zone."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
   "id": "SD40-006",
   "mechanics": [
    "High Speed"
@@ -20,13 +43,6 @@
       "to": "anySpirit"
      },
      {
-      "do": "COUNTER",
-      "n": 1,
-      "if": {
-       "viaEffect": true
-      }
-     },
-     {
       "do": "REFRESH_SPIRIT",
       "match": {
        "family": [
@@ -38,7 +54,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any of your Spirits. Also, when summoned via an effect, your counter +1, and refresh a \"Ninja Gale\" family Spirit you control."
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to a Spirit you control. Also, if this Spirit was summoned by an effect, refresh a \"Ninja Gale\" family Spirit you control."
    }
   ]
  },
@@ -87,17 +103,21 @@
   "brave": {
    "bp": 3000,
    "costGe": 3
-  }
+  },
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
-  "id": "SD40-X01",
-  "mechanics": [
-   "Soul Burst"
-  ],
+  "id": "SD40-X03",
   "fxComplete": false,
   "residual": [
-   "{{Burst|s|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}} Summon this card without paying the cost. Then, return a \"Rekka\"/\"Ninja Gale\" family card from your Trash to the Hand.",
-   "[LV1][LV2][LV3] True Infinite Flame (Your Attack Step) When your Red/Green Spirit attacks, you can target and attack an opposing Spirit/Ultimate, and during this battle, the opponent can't activate Burst effects. When the specified target is depleted/destroyed, either refresh the attacking Spirit, or, for each symbol the attacking Spirit has, send an opposing Life to the Reserve."
+   "When this card is revealed from the deck, you can add it to the Hand.",
+   "Flash - {{Accel|Cost 6 ((Green Core)(Green Core)(Green Core)(Red Core))}} Exhaust three opposing Spirits/Ultimates, and for each target exhausted, refresh a Spirit you control. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) Put two cores from the Void to any of your Spirits."
+  ],
+  "mechanics": [
+   "Accel"
   ]
  }
 ]

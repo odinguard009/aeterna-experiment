@@ -49,7 +49,7 @@ test('K-1121 BS72-078 Amorphous Body: Trash copy is usable once per game, return
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${pre}
     const m = BS.CARDS['BS72-078'].magic;
-    return { rtn: m.rtn, trash: m.oppAttackHand && m.oppAttackHand.trash, partial: BS.CARDS['BS72-078'].partial }; })()`);
+    return { rtn: m.rtn, trash: !!(m.trashUse && m.trashUse.onceGame && m.trashUse.gwToVoid === 1 && !m.oppAttackHand), partial: BS.CARDS['BS72-078'].partial }; })()`);
   assert.equal(r.rtn, true, JSON.stringify(r)); assert.equal(r.trash, true, JSON.stringify(r)); assert.equal(r.partial, false, JSON.stringify(r));
 });
 

@@ -1545,7 +1545,8 @@
  {
   "id": "BS39-RV017",
   "mechanics": [
-   "Trigger Counter"
+   "Trigger Counter",
+   "Accel"
   ],
   "fxComplete": false,
   "residual": [

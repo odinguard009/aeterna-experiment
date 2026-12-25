@@ -125,6 +125,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "mechanics": [
+   "High Speed"
   ]
  },
  {
@@ -146,7 +149,8 @@
        "name": [
         "HeavenlyDemon",
         "Divine Demon-God",
-        "Tenma Nobunaga"
+        "Tenma Nobunaga",
+        "Dairokuten Maou"
        ],
        "notName": [
         "Owari"
@@ -271,6 +275,9 @@
     ],
     "symbol": true
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -338,7 +345,12 @@
     "actions": [
      {
       "do": "REBIRTH_FLIP",
-      "ask": true
+      "ask": true,
+      "if": {
+       "not": {
+        "counterGe": 4
+       }
+      }
      }
     ],
     "raw": "[LV1] (Your Attack Step) Every \"God-Sechs\"-named Spirit you control is treated as being on its highest level."
@@ -349,7 +361,12 @@
     "to": "self",
     "lv": [
      1
-    ]
+    ],
+    "if": {
+     "not": {
+      "counterGe": 4
+     }
+    }
    },
    {
     "trigger": "STATIC",
@@ -505,7 +522,7 @@
  },
  {
   "id": "SD57-RV001",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -518,101 +535,21 @@
      {
       "do": "DRAW",
       "n": 1
-     },
-     {
-      "do": "DESTROY",
-      "match": {
-       "exhausted": true
-      },
-      "if": {
-       "symColorsGe": 2
-      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. {{Six Heaven Rush|2}} If you have two or more symbol colors, destroy an opposing exhausted Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. {{Six Heaven Rush|3}} If you have three or more symbol colors, destroy an opposing non-\"Primal\" family Grandwalker Nexus."
    }
   ],
   "mechanics": [
    "Six Heaven Rush"
-  ]
- },
- {
-  "id": "SD57-RV002",
-  "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "STATIC",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "bp": 2000,
-    "to": "self",
-    "perSymbolColors": true,
-    "raw": "[LV1][LV2][LV3] For each symbol color you have, this Spirit gains +2000 BP."
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "colors": [
-     "red"
-    ],
-    "symbol": true,
-    "color": true
-   }
   ],
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
- },
- {
-  "id": "SD57-RV003",
-  "fxComplete": false,
-  "magic": {
-   "timing": [
-    "FLASH"
-   ],
-   "alsoMagic": true,
-   "effect": "ACTIONS",
-   "value": 0,
-   "actions": [
-    {
-     "do": "BP_MINUS",
-     "n": 3000,
-     "zeroDestroy": true
-    }
-   ]
-  },
-  "effects": [
-   {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     1,
-     2
-    ],
-    "colors": [
-     "white"
-    ],
-    "symbol": true,
-    "color": true
-   }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "If you have three or more symbol colors, destroy an opposing non-\"Primal\" family Grandwalker Nexus."
   ]
  },
  {
   "id": "SD57-RV004",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -621,42 +558,21 @@
    "value": 0,
    "actions": [
     {
-     "do": "RETURN_TRASH",
+     "do": "SUMMON_HAND",
+     "from": "trash",
      "match": {
       "type": "Spirit",
-      "color": [
-       "purple",
-       "white"
-      ]
-     },
-     "n": 1
-    },
-    {
-     "do": "SUMMON_HAND",
-     "from": "hand",
-     "match": {
       "name": [
-       "God-Sechs -Type Destroy-"
+       "God-Sechs"
       ]
      },
-     "if": {
-      "trashGe": {
-       "n": 1,
-       "match": {
-        "name": [
-         "The HeavenlyDemonKing God-Sechs"
-        ],
-        "notName": [
-         "-Type",
-         "Sechs X"
-        ]
-       }
-      }
-     },
-     "may": true
+     "costLe": 10
     }
    ]
-  }
+  },
+  "residual": [
+   "Or, if you have one Red/Purple/Green/White/Yellow/Blue Spirit or Nexus each, summon any number of \"God-Sechs\"-named Spirit cards from your Trash, without paying the cost."
+  ]
  },
  {
   "id": "SD57-RV005",
@@ -671,20 +587,31 @@
     {
      "do": "BOUNCE_OPP",
      "kind": "spirit",
-     "to": "hand"
+     "to": "deckBottom"
     },
     {
      "do": "DRAW",
      "n": 1,
      "if": {
-      "ctrl": {
-       "type": "Spirit",
-       "colors": [
-        "red",
-        "purple"
-       ],
-       "soul": true
-      }
+      "attackStep": true,
+      "symbolAny": [
+       "red",
+       "purple",
+       "yellow"
+      ]
+     }
+    },
+    {
+     "do": "VOID_TO_CARD",
+     "n": 1,
+     "to": "anySpirit",
+     "if": {
+      "attackStep": true,
+      "symbolAny": [
+       "green",
+       "white",
+       "blue"
+      ]
      }
     }
    ]
@@ -693,18 +620,17 @@
    "when": "OPP_ATTACK",
    "actions": [
     {
-     "do": "REFRESH_PER_SYMCOLOR"
+     "do": "OPP_CORES_TO_RESERVE",
+     "perSource": "ownSymColors"
     }
    ],
-   "thenFlash": true,
-   "types": [
-    "Spirit"
-   ]
+   "thenFlash": true
   }
  },
  {
   "id": "SD57-TX01",
   "mechanics": [
+   "Rebirth",
    "Six Heaven Rebirth"
   ],
   "rebirthTo": "SD57-TX01B",

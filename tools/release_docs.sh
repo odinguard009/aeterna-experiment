@@ -34,7 +34,7 @@ if [ "${1:-}" = "--end" ]; then
   B=$(git ls-remote --heads origin 'backup/*' | sed 's#.*refs/heads/##' | sort -V | tail -1)
   n=$(gh api "repos/$REPO/compare/$B...main" --jq '[.commits[].commit.message | select(test("^v[0-9]"))] | length' 2>/dev/null || echo 0)
   nb=--no-backup
-  if [ "$n" -ge 5 ]; then git push -q origin "HEAD:refs/heads/backup/v$ver" && nb= && echo "[end] backup/v$ver pushed ($n releases since $B)"; else echo "[end] backup not due ($n releases since $B)"; fi
+  if [ "$n" -ge 5 ]; then git push -q origin "HEAD:refs/heads/backup/v$ver" ":refs/heads/$B" && nb= && echo "[end] backup/v$ver pushed, $B replaced ($n releases since; at most 10 branches: docs/ai/deleted-branches.md)"; else echo "[end] backup not due ($n releases since $B)"; fi
   # 4. Game file + end check
   mkdir -p "$OUT" && cp index.html "$OUT/aeterna-v$ver.html"
   node tools/session_end_check.mjs $nb --out "$OUT" || echo "[end] END CHECK FAILED"

@@ -23,6 +23,41 @@
   ]
  },
  {
+  "id": "SD60-004",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash.",
+   "[LV1][LV2] {{ha|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects.",
+   "[LV2] This Spirit's color and symbol are also treated as Purple."
+  ],
+  "mechanics": [
+   "Heavy Armor"
+  ]
+ },
+ {
+  "id": "SD60-005",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks/Blocks) Put a core from the Void to this Spirit. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) (Purple Core): Destroy an opposing Spirit with two cores or less on it.",
+   "[LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit can refresh."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD60-006",
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing effect increases the opposing Hand}} Return up to two opposing Spirits/Nexuses to the Hand. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2] (When Attacks) Return an opposing Spirit to the Hand.",
+   "[LV2] {{ha|Green/Yellow}} This Spirit is unaffected by opposing Green/Yellow Spirit/Brave/Nexus/Magic effects."
+  ],
+  "mechanics": [
+   "Heavy Armor"
+  ]
+ },
+ {
   "id": "SD60-007",
   "fxComplete": false,
   "residual": [
@@ -32,7 +67,20 @@
   "brave": {
    "bp": 3000,
    "costGe": 3
-  }
+  },
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD60-009",
+  "fxComplete": false,
+  "residual": [
+   "Flash Send two cores from any opposing Spirits/Ultimates to the Reserve. {{Rush|White}} (While you have a White symbol, the following effect activate next) (White Core): Refresh a Purple/White “Proximate”/“Astroblazer” family Spirit you control. (White Core)(White Core): Discard an opposing Burst."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "SD60-CP01",
@@ -71,44 +119,21 @@
      2,
      3
     ],
+    "optional": true,
     "if": {
-     "byOpp": true
+     "byOpp": true,
+     "setGe": 2
     },
     "actions": [
      {
       "do": "DRAW",
-      "n": 2,
-      "if": {
-       "counterGe": 3
-      }
+      "n": 2
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Destroyed by the Opponent) If you have three counters or more, draw two cards."
+    "raw": "[LV1][LV2][LV3] (When Destroyed by the Opponent) If you have two or more cards set, you can draw two cards."
    }
   ],
   "fxComplete": true
- },
- {
-  "id": "SD60-RV002",
-  "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "STATIC",
-    "lv": [
-     1,
-     2
-    ],
-    "flag": "EXTRA_SYMBOL",
-    "color": "white",
-    "n": 2,
-    "if": {
-     "step": "MAIN"
-    }
-   }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
  },
  {
   "id": "SD60-TX01",

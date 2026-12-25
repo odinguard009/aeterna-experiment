@@ -9,7 +9,7 @@ Use this when turning card images (user assets, VASSAL module pieces) into card 
 
 ## Where the assets are
 - The user's laptop (linked through the device bridge) holds card assets in the owner's laptop folder (connected through the device bridge). List with `device_list_dir`, copy with `device_stage_files` (lands in `/mnt/user-data/uploads/...`). Staged copies are snapshots; re-stage if the user edited them.
-- 17 Saga folders. Index of 19,212 cards: project doc `claude/saga-map.md` and `saga_card_index.json` ([path, name, image]).
+- 17 Saga folders. Index of 19,212 cards: `docs/saga-map.md` and `data/index/saga_card_index.json` ([path, name, image]).
 - VASSAL module "Battle Spirits [Online Battlers]" 7.0: each Saga is an extension; `buildFile.xml` has a TabWidget hierarchy with PieceSlot `entryName` and image `piece;;;<file>.png;<name>/`.
 
 ## Saga map
@@ -24,7 +24,7 @@ Open question: user says BS75 belongs to Saga 17; official data says Saga 16. Ch
 5. Open the image with Read (view it) and zoom/crop with PIL if text is small. Never guess a value you cannot see; mark it in a `note` field.
 
 ## Output JSON (per card)
-`id, name, type (Spirit/Nexus/Magic/Brave), color, cost, symbols, reduction, levels [{cores,bp}], families, text, mechanics [], image, block`, optional `text_partial`, `note`, `mirage`, `magic`, and `effects` + `fxComplete:false` when the engine only covers part of the text. Reference file: project doc `claude/red-cards-BS75-BS76.json`.
+`id, name, type (Spirit/Nexus/Magic/Brave), color, cost, symbols, reduction, levels [{cores,bp}], families, text, mechanics [], image, block`, optional `text_partial`, `note`, `mirage`, `magic`, and `effects` + `fxComplete:false` when the engine only covers part of the text. Reference: the cards of `data/cards/saga-*.json`; format in `docs/ai/effect-format.md`.
 
 ## Rules
 - Standard format = block A only. Contract maps to Soul State in the engine.

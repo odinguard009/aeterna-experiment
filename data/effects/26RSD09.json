@@ -423,7 +423,8 @@
       "rest": "bottom",
       "soulBonus": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Purgatory Wings\" family Spirit card with a card name different from this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order. If (soul core) was used to pay for the summon cost, add two cards to Hand instead."
    },
    {
     "trigger": "STATIC",

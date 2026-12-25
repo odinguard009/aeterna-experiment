@@ -1777,7 +1777,8 @@
  {
   "id": "BS58-X01",
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [

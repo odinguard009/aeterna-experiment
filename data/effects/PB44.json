@@ -26,7 +26,7 @@
  },
  {
   "id": "PB44-RV006",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -38,6 +38,9 @@
      "do": "END_ATTACK_AFTER_BATTLE"
     }
    ]
-  }
+  },
+  "residual": [
+   "Or, if you control \"Hoshimiya Ichigo\", including Soul State and being pre-advent, during this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits."
+  ]
  }
 ]

@@ -32,26 +32,49 @@
  },
  {
   "id": "P20-08",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
-    "trigger": "STATIC",
-    "bp": 1000,
-    "to": "own",
-    "match": {
-     "family": [
-      "Dragon",
-      "Winged Dragon"
-     ]
-    },
+    "trigger": "SUMMONED",
     "lv": [
+     1,
      2
     ],
-    "if": {
-     "step": "ATTACK",
-     "oppTurn": false
-    }
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Dragno"
+       ]
+      },
+      "costLe": 4,
+      "may": true,
+      "from": "hand"
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Dragno"
+       ]
+      },
+      "costLe": 4,
+      "may": true,
+      "from": "hand",
+      "if": {
+       "prev": true,
+       "counterGe": 2
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon a Cost 4 or less Spirit card with \"Dragno\" in its name from your Hand, without paying the cost. If you have two counters or more, the number of cards summoned by this effect +1."
    }
+  ],
+  "residual": [
+   "[LV2] (When Attacks)\nDuring this turn, all your Red-only Spirits gain +5000 BP. Also, refresh all your Spirits with \"Dragno\" in their names, besides \"The Commander Dragno\", twice each."
   ]
  }
 ]

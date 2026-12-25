@@ -198,12 +198,16 @@
      3
     ]
    }
+  ],
+  "mechanics": [
+   "Immortality"
   ]
  },
  {
   "id": "BS17-016",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Immortality"
   ],
   "effects": [
    {
@@ -337,6 +341,17 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS17-023",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Attack Step) When your Cost 3 or less Spirits compare BP in battles, use the BP of that Spirit's highest level.",
+   "[LV2] Windstorm: 1 - (When Attacks) When this Spirit is blocked, your opponent exhausts the specified number of Spirits they control."
+  ],
+  "mechanics": [
+   "Windstorm"
+  ]
  },
  {
   "id": "BS17-024",
@@ -551,6 +566,17 @@
   "residual": [
    "[LV1][LV2][LV3] Brilliance (When Attacks) At the end of battle, return all Magic cards you used during this battle to the Hand.",
    "[LV2][LV3] (When Attacks) When you use a Magic card, after its effect resolves, exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS17-041",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your End Step) For each Spirit you control with Brilliance/Evil Light, you can reveal a card from your decktop. Add a Magic card among them to your Hand. Discard the remaining cards.",
+   "[LV3] Brilliance (When Attacks) At the end of battle, return all Magic cards you used during this battle to your Hand."
+  ],
+  "mechanics": [
+   "Brilliance"
   ]
  },
  {

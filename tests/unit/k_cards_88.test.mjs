@@ -350,7 +350,7 @@ test('K-912 alsoMagic Spirit with BP_MINUS zeroDestroy destroys a foe brought to
     for (const [tag, cores] of [['low', 1], ['high', 5]]) {
       P.spirits.length = 0; O.spirits.length = 0; P.hand.length = 0;
       const f = BS.mkInst('BS01-002'); f.cores = cores; O.spirits.push(f);
-      const m = BS.mkInst('SD57-RV003'); P.hand.push(m); P.reserve.n = 6;
+      const m = BS.mkInst('BS34-042'); P.hand.push(m); P.reserve.n = 6;
       out[tag + 'Bp'] = BS.bpOf(f);
       await BS.castMagic(P, { inst: m, target: f, plan: null, ctx: 'flash' });
       out[tag] = O.spirits.length;

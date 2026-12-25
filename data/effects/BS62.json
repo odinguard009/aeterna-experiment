@@ -543,7 +543,8 @@
  {
   "id": "BS62-040",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "handUnaffected": true,
   "fxComplete": false,
@@ -873,49 +874,6 @@
    "When the opposing Hand increases via an opposing effect, you can draw a card.",
    "Flash",
    "Refresh a \"Silver Contract\"/\"Astroblazer\" family Spirit you control."
-  ]
- },
- {
-  "id": "BS62-CP04",
-  "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "DRAW",
-      "n": 1
-     }
-    ],
-    "raw": "[LV1][LV2] (When Deployed) Draw a card."
-   },
-   {
-    "trigger": "ALLY_ATTACKS",
-    "lv": [
-     2
-    ],
-    "match": {
-     "family": [
-      "Zombie"
-     ],
-     "noUlt": true
-    },
-    "actions": [
-     {
-      "do": "OPP_CORES_TO_RESERVE",
-      "targets": 1,
-      "each": 1
-     }
-    ],
-    "raw": "[LV2] (Your Attack Step) When your \"Zombie\" family Spirit attacks, send a core from any opposing Spirits to the Reserve."
-   }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {

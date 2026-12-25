@@ -399,7 +399,8 @@
       "untilOne": true,
       "soulToo": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send cores from it to the Reserve until one core remains. (The opponent chooses which cores to send.)"
    },
    {
     "trigger": "ATTACKS",

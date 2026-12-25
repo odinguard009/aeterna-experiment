@@ -308,7 +308,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card from your deck."
    }
   ],
   "fxComplete": false,
@@ -365,7 +366,10 @@
     ]
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BS31-029",
@@ -529,7 +533,8 @@
     },
     "match": {
      "name": [
-      "GenjiEightKnights"
+      "GenjiEightKnights",
+      "GenjiCommander Muryou"
      ]
     }
    }
@@ -1208,7 +1213,8 @@
           "type": "Spirit",
           "name": [
            "WisdomKing",
-           "Douji"
+           "Douji",
+           "The Advent Wisdom King"
           ],
           "soul": true
          }
@@ -1223,7 +1229,8 @@
          "type": "Spirit",
          "name": [
           "WisdomKing",
-          "Douji"
+          "Douji",
+          "The Advent Wisdom King"
          ],
          "soul": true
         }
@@ -1263,7 +1270,8 @@
       "match": {
        "family": [
         "Vassal"
-       ]
+       ],
+       "type": "Spirit"
       },
       "from": "trash",
       "costLe": 6,

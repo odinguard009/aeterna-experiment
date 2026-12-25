@@ -1,0 +1,13 @@
+[
+ {
+  "id": "PB29-010",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 4 ((Yellow Core)(Yellow Core))}} You can summon a Cost 4 or less “Idol” family Spirit card from your Trash, without paying the cost. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV2][LV3] (When Attacks/Blocks) Besides “Fujiwara Miyabi”, refresh an “Idol” family Spirit you control. When this effect refreshes “Kurisu Kokone”, put a core from the Void to any of your Spirits."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ }
+]

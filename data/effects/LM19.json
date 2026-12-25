@@ -10,5 +10,16 @@
    "bp": 5000,
    "costGe": 3
   }
+ },
+ {
+  "id": "LM19-U06",
+  "fxComplete": false,
+  "residual": [
+   "Main- {{Accel|Cost 4 ((Blue Core)(Blue Core))}} Reveal four cards from your decktop. Among them, deploy a Cost 4 or less Blue Nexus card without paying the cost, and add an \"Ultraman\" Spirit card to the Hand. Return the remaining cards to the deckbottom. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Cost 9 or less Spirit."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
  }
 ]

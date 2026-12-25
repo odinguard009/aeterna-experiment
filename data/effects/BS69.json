@@ -286,7 +286,8 @@
     "match": {
      "family": [
       "Primordial"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -584,6 +585,9 @@
         "DragonKnight",
         "DinosaurKnight Rajiard",
         "Camelot"
+       ],
+       "notName": [
+        "The DragonKnight Wagner"
        ]
       }
      }
@@ -1109,7 +1113,8 @@
       "Devotee",
       "Concluser"
      ],
-     "color": "green"
+     "color": "green",
+     "noUlt": true
     },
     "actions": [
      {
@@ -1504,8 +1509,9 @@
      2
     ],
     "match": {
-     "family": [
-      "Primordial"
+     "familyAll": [
+      "Primordial",
+      "Grandwalker"
      ],
      "type": "Nexus"
     },
@@ -1513,6 +1519,7 @@
      "types": [
       "Spirit",
       "Ultimate",
+      "Brave",
       "Nexus",
       "Magic"
      ],
@@ -2501,16 +2508,15 @@
    "actions": [
     {
      "do": "REFRESH_SPIRIT",
-     "n": 3,
      "match": {
       "family": [
        "Roaring Azure"
       ]
-     }
+     },
+     "count": 3
     },
     {
      "do": "REFRESH_SPIRIT",
-     "n": 3,
      "match": {
       "family": [
        "Roaring Azure"
@@ -2518,7 +2524,8 @@
      },
      "if": {
       "counterGe": 8
-     }
+     },
+     "count": 3
     }
    ]
   },
@@ -2620,17 +2627,7 @@
           "Primordial",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Reptile Beast",
-          "Primordial",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
+         "costGe": 3
         },
         {
          "family": [

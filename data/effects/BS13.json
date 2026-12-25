@@ -658,11 +658,18 @@
      "to": "hand",
      "kind": "spirit",
      "if": {
-      "controlName": [
-       "Strike-Siegwurm",
-       "Strikewurm",
-       "Strike Gundam"
-      ]
+      "ownCtrlMatch": {
+       "type": "Spirit",
+       "name": [
+        "Strike-Siegwurm",
+        "Strikewurm",
+        "Strike Gundam",
+        "Strike Freedom",
+        "Strike Rouge",
+        "Strike-Apollodragon",
+        "Bloody Strike"
+       ]
+      }
      }
     }
    ]

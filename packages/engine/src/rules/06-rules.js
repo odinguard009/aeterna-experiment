@@ -470,7 +470,14 @@ function magicFxAt(p, inst, ctx) {
   const card = CARDS[inst.id], m = magicFx(card, ctx), tu = card.magic && card.magic.trashUse;
   return m && tu && tu.actions && magicFromTrash(p, inst) ? Object.assign({}, m, { effect: 'ACTIONS', actions: tu.actions }) : m;
 }
-function magicTrashOK(p, inst) { const tu = CARDS[inst.id].magic && CARDS[inst.id].magic.trashUse; return !!tu && (!tu.if || fxIf(p, G.p[other(p.key)], tu.if)); }
+function magicTrashOK(p, inst) { const tu = CARDS[inst.id].magic && CARDS[inst.id].magic.trashUse; return !!tu && (!tu.if || fxIf(p, G.p[other(p.key)], tu.if)) && (!tu.gwToVoid || !!trashUseNexus(p, tu)) && !(tu.onceGame && p.onceGame && p.onceGame['trashuse:' + CARDS[inst.id].name]); }
+const trashUseNexus = (p, tu) => p.nexus.find(n => isGW(n) && n.cores >= tu.gwToVoid && fxMatch(CARDS[n.id], tu.match));
+function payTrashUse(p, card) {      // v671 the printed price of a use from the Trash
+  const tu = card.magic.trashUse; if (!tu) return;
+  if (tu.onceGame) (p.onceGame = p.onceGame || {})['trashuse:' + card.name] = true;
+  const n = tu.gwToVoid && trashUseNexus(p, tu); if (!n) return;
+  n.cores -= tu.gwToVoid; p.void += tu.gwToVoid; nexusVoided(p, n.uid); log(`${who(p)} ${p.cpu ? 'sends' : 'send'} ${tu.gwToVoid} core${tu.gwToVoid === 1 ? '' : 's'} from ${CARDS[n.id].name} to the Void.`);
+}
 const magicSources = (p, ctx) => p.hand.concat(p.trash.filter(t => CARDS[t.id].type === 'Magic' && magicTrashOK(p, t) && magicUsable(p, t, ctx))).concat(magicSoulSrc(p, ctx));
 function magicTargets(p, inst, ctx) {                    // null = no target needed, [] = needed but none available
   const m = magicFx(CARDS[inst.id], ctx); if (!m || !m.effect) return null;
@@ -553,7 +560,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   if (card.magic && card.magic.once) { p.onceUsed = p.onceUsed || {}; p.onceUsed['magic:' + card.name] = G.turnNo; }      // v303
   inst.soulPaid = false;
   const smHolder = sm ? soulMagicHolder(p) : null;              // chosen before the card leaves the Hand (symbols stay as they are)
-  removeFrom(p.hand, inst); if (fromTrash) removeFrom(p.trash, inst); if (magicFromSoul(p, inst)) { removeFrom(p.soulState, inst); inst.inSoulState = false; }
+  removeFrom(p.hand, inst); if (fromTrash) { removeFrom(p.trash, inst); payTrashUse(p, card); } if (magicFromSoul(p, inst)) { removeFrom(p.soulState, inst); inst.inSoulState = false; }
   if (sm) {                                                     // v0.64 Soul Magic: the whole cost is the Soul Core, which goes to the Trash
     inst.soulPaid = true;
     if (smHolder === 'reserve') p.reserve.soul = false; else smHolder.soul = false;

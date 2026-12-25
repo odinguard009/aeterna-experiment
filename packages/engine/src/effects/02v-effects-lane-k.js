@@ -1,11 +1,11 @@
 /* Lane K actions added after 02p reached its size budget (one file per ~60 KB, tests/unit/budget.test.mjs B08). */
 /* v274 DESTROY_OPP_OWN: "The opponent destroys a Spirit they control." (the opponent chooses: the CPU gives up its weakest, a human taps one; ctx.did = false when they control none). */
 FX_ACTIONS.DESTROY_OPP_OWN = {
-  chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
-  txt: () => 'the opponent destroys one Spirit they control',
-  can: c => c.opp.spirits.length > 0,
+  chk: a => Object.keys(a).every(k => ['do', 'if', 'ultimate'].includes(k)) && (a.ultimate == null || a.ultimate === true),
+  txt: a => `the opponent destroys one ${a.ultimate ? 'Ultimate' : 'Spirit'} they control`,
+  can: (c, a) => c.opp.spirits.some(x => !a || !a.ultimate || isUlt(x)),
   run: async (c, a) => {
-    const L = c.opp.spirits.filter(x => !ultOutOfReach(c.opp, x, c)); if (!L.length) { c.ctx.did = false; return; }
+    const L = c.opp.spirits.filter(x => (a.ultimate ? isUlt(x) : !ultOutOfReach(c.opp, x, c))); if (!L.length) { c.ctx.did = false; return; }
     const t = c.opp.cpu ? L.sort((x, y) => (bpOf(x) - bpOf(y)) || (x.cores - y.cores))[0]
       : await fxPickTarget(Object.assign({}, c, { p: c.opp }), L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Choose one of your Spirits to destroy (glowing).`);
     if (!t || !c.opp.spirits.includes(t)) { c.ctx.did = false; return; }

@@ -154,7 +154,10 @@
     "raw": "[LV1][LV2] (When Attacks) The opponent can't activate their Burst. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Return an opposing Cost 3 or less Spirit to the Hand."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS26-019",
@@ -311,6 +314,17 @@
   ]
  },
  {
+  "id": "BS26-039",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Summon Bolt: Cost 4/5 - (When Battles) At the end of the battle, by destroying this Spirit, summon 1 cost 4/5 Spirit card in the same family as this Spirit from your hand without paying its cost.",
+   "[LV2] (When Destroyed by the Opponent) Activate this Spirit's \"Summon Bolt\"."
+  ],
+  "mechanics": [
+   "Summon Bolt"
+  ]
+ },
+ {
   "id": "BS26-041",
   "mechanics": [
    "Summon Bolt"
@@ -330,6 +344,17 @@
   "residual": [
    "[LV1][LV2] {{sb|Cost 6/8}} (When Battles) At the end of the battle, by destroying this Spirit, summon a Cost 6/8 Spirit card in the same family type as this Spirit from your Hand, without paying the cost.",
    "When Braved [LV2] (When Brave Attacks) Once per turn, by returning a \"Fighting Spirit\" family Spirit card from your Trash to the Hand, put two cores from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS26-044",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Assault: 2 - (When Attacks) This spirit can, twice per turn, be refreshed by exhausting one of your Nexuses.",
+   "[LV2] (When Attacks) This Spirit gets BP+ (Total BP of all your exhausted Ultimates)."
+  ],
+  "mechanics": [
+   "Assault"
   ]
  },
  {
@@ -696,6 +721,9 @@
   "residual": [
    "Trigger Counter When opponent's Ultimate-Trigger hits, this Brave card can be summoned from your hand before the \"When hits\" effect activates. Activate the following effect after summoned.",
    "█ Destroy 1 opposing Ultimate in battle with 10000 BP or below."
+  ],
+  "mechanics": [
+   "Trigger Counter"
   ]
  },
  {
@@ -721,6 +749,9 @@
    "Trigger Counter When opponent's Ultimate-Trigger hits, this Brave card can be summoned from your hand before the \"When hits\" effect activates. Activate the following effect after summoned.",
    "█ Send a core from an opposing battling Ultimate to the Reserve.",
    "[When Braved] When opposing Ultimates are depleted by your effects, draw a card from your deck."
+  ],
+  "mechanics": [
+   "Trigger Counter"
   ]
  },
  {
@@ -786,6 +817,9 @@
   "residual": [
    "[When Braved] Ultra Armor: Green/White - This Spirit is unaffected by opposing Green/White Spirit/Ultimate/Nexus/Magic effects.",
    "[When Braved] (When Blocks) This Spirit gains +5000 BP. If it is blocking an opposing Ultimate, also, this Spirit gains +5000 BP."
+  ],
+  "mechanics": [
+   "Ultra Armor"
   ]
  },
  {
@@ -799,6 +833,9 @@
    "Trigger Counter When opponent's Ultimate-Trigger hits, this Brave card can be summoned from your hand before the \"When hits\" effect activates. Activate the following effect after summoned.",
    "█ During this turn, all of your Spirits are unaffected by opposing Ultimate effects.",
    "[When Braved] (When Battles) This Spirit gains +3000 BP."
+  ],
+  "mechanics": [
+   "Trigger Counter"
   ]
  },
  {
@@ -812,6 +849,9 @@
    "Trigger Counter When opposing Ultimate-Trigger hits, you can summon this Brave card from your Hand before the \"When hits\" effect activates. Activate the following effect after the summon.",
    "█ During this battle, every opposing 15000 BP or less battling Ultimates loses all effects.",
    "[When Braved] (When Blocks) During this battle, give an opposing Ultimate -3000 BP."
+  ],
+  "mechanics": [
+   "Trigger Counter"
   ]
  },
  {
@@ -875,6 +915,37 @@
   "residual": [
    "Trigger Counter When opponent's Ultimate-Trigger hits, if this Magic card is in your hand, you can activate the following effect before the \"When hits\" effect activates.",
    "█ Destroy 1 opposing Ultimate in battle with 20000 BP or above."
+  ],
+  "mechanics": [
+   "Trigger Counter"
+  ]
+ },
+ {
+  "id": "BS26-074",
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When opponent's Ultimate-Trigger hits, if this Magic card is in your hand, you can activate the following effect before the \"When hits\" effect activates.",
+   "█ Move 2 cores from 1 opposing Ultimate in battle to the Trash.",
+   "Flash- Move 1 core from any opposing Spirits to the Reserve.",
+   "If a Spirit with cost 5 or more is depleted by this effect, move 1 core from your Trash to your Life."
+  ],
+  "mechanics": [
+   "Trigger Counter"
+  ]
+ },
+ {
+  "id": "BS26-076",
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When opponent's Ultimate Trigger hits, if this Magic card is in your hand, you can activate the following effect before the \"When hits\" effect activates.",
+   "█ Choose 1 opposing Ultimate in battle, that Ultimate cannot be refreshed until the beginning of the next (Opposing Attack Step).",
+   "In addition, if the hit card is a Spirit card, the Ultimate Trigger is guarded.",
+   "Flash- Exhaust 2 Cost 5 or below Opposing Spirits."
+  ],
+  "mechanics": [
+   "Trigger Counter"
   ]
  },
  {
@@ -919,6 +990,20 @@
     }
    ]
   }
+ },
+ {
+  "id": "BS26-080",
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When an opposing Ultimate-Trigger hits, before the \"When hits\" effect activates, you can use the following effect of this Magic card in Hand.",
+   "█ During this battle, change the \"opponent/opposing/their\" text written on the \"When hits\" effects of an opposing battling Ultimate to \"you/your/of your\", whichever applicable.",
+   "Flash- Target an opposing Spirit/Ultimate.",
+   "During this turn, that Spirit/Ultimate can't attack/block."
+  ],
+  "mechanics": [
+   "Trigger Counter"
+  ]
  },
  {
   "id": "BS26-083",

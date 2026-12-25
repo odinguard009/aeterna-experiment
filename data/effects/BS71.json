@@ -110,7 +110,8 @@
  {
   "id": "BS71-019",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -123,7 +124,8 @@
  {
   "id": "BS71-022",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -831,7 +833,7 @@
       "rest": "either"
      }
     ],
-    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal four cards from your decktop. You can summon a Saga Brave card among them, without paying the cost. Return any remaining cards to only the decktop or deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -873,7 +875,10 @@
       "costLe": 99
      }
     ],
-    "raw": "[LV2][LV3] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can discard a Magic card on the opposing Field."
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can discard a Magic card on the opposing Field.",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },
@@ -1430,7 +1435,10 @@
   "brave": {
    "bp": 5000,
    "costGe": 3
-  }
+  },
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS71-CP05",
@@ -1517,32 +1525,26 @@
     ],
     "optional": true,
     "match": {
-     "family": [
-      "Scalostle",
-      "Devotee",
-      "Concluser"
-     ],
-     "costGe": 3
-    },
-    "actions": [
-     {
-      "do": "CORE_OR_COUNTER",
-      "n": 1
-     }
-    ]
-   },
-   {
-    "trigger": "ALLY_SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "optional": true,
-    "match": {
-     "family": [
-      "Scalostle"
-     ],
-     "type": "Brave"
+     "anyOf": [
+      {
+       "family": [
+        "Scalostle",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ]
+      },
+      {
+       "type": "Brave",
+       "family": [
+        "Scalostle"
+       ]
+      }
+     ]
     },
     "actions": [
      {
@@ -1565,13 +1567,24 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "family": [
-        "Scalostle",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3
-      }
+       "anyOf": [
+        {
+         "family": [
+          "Scalostle",
+          "Devotee",
+          "Concluser"
+         ],
+         "costGe": 3
+        },
+        {
+         "type": "Brave",
+         "family": [
+          "Scalostle"
+         ]
+        }
+       ]
+      },
+      "orCounter": true
      }
     ]
    },
@@ -1641,6 +1654,9 @@
      "mono": true,
      "name": [
       "Contractor"
+     ],
+     "notName": [
+      "Contractor Kai"
      ]
     }
    }
@@ -1690,7 +1706,8 @@
  {
   "id": "BS71-RV003",
   "mechanics": [
-   "Manifest"
+   "Manifest",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [

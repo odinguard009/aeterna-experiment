@@ -1,5 +1,16 @@
 [
  {
+  "id": "SD35-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
+   "[LV2] Flash - (Either Attack Step) By sending (Soul Core)(Soul Core) from this Spirit to the Trash, this Spirit returns to the Hand."
+  ],
+  "mechanics": [
+   "High Speed"
+  ]
+ },
+ {
   "id": "SD35-005",
   "fxComplete": true,
   "effects": [
@@ -18,7 +29,10 @@
     "raw": "[LV1][LV2] (When Summoned) During this turn, this Spirit gains +3000 BP."
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "SD35-006",
@@ -86,5 +100,15 @@
    "bp": 4000,
    "costGe": 3
   }
+ },
+ {
+  "id": "SD35-015",
+  "fxComplete": false,
+  "residual": [
+   "Flash Exhaust two opposing Spirits. {{Rush|White}} (While you have a White symbol, the following effect activates next) (White Core): During this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits/Ultimates."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
  }
 ]

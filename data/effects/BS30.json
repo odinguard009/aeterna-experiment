@@ -1,5 +1,16 @@
 [
  {
+  "id": "BS30-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Cards from every player's deck cannot be discarded, and this Spirit cannot be destroyed by opposing effects.",
+   "[LV2] Spirit Soul: Red - When you summon an Ultimate card, this Spirit gets (1 extra Red Symbol)."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
   "id": "BS30-002",
   "fxComplete": true,
   "effects": [
@@ -269,7 +280,8 @@
  {
   "id": "BS30-017",
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Rush"
   ],
   "fxComplete": true,
   "effects": [

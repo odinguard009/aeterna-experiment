@@ -20,15 +20,30 @@
   ]
  },
  {
-  "id": "SD02-005",
-  "mechanics": [
-   "Soul Burst"
-  ],
+  "id": "SD02-004",
   "fxComplete": false,
   "residual": [
-   "{{Burst|s|After Your Spirit is Depleted/Destroyed by the Opponent}} Summon this Spirit card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned) For each Yellow symbol you control, you can reveal a card from your decktop. Among them, add a Spirit card/Magic card to the Hand. Discard any remaining cards.",
-   "[LV2][LV3] Brilliance (When Attacks) At the end of the battle, return every Magic card you used during this battle from your Trash to the Hand."
+   "{{Tribute|Cost 3 or more → Trash}} After paying for the summoning cost, you must send all cores from one of your Cost 3 or more Spirits to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned) Choose either the \"Imaginary Beast\" or the \"Beast Head\" family. For each Spirit you control in that family, draw a card.",
+   "[LV2][LV3] (Your Attack Step) When your Spirit is blocked by an opposing Cost 4 or less Spirit, refresh one of your Spirits with Tribute."
+  ],
+  "mechanics": [
+   "Tribute"
+  ]
+ },
+ {
+  "id": "SD02-005",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Reveal a card from your decktop for each Yellow symbol you control. If there are Magic cards among them, add one to the Hand. Return any remaining cards to the deckbottom in any order.",
+   "[LV2][LV3] (Your Attack Step)",
+   "All opposing Spirits that blocked your Spirit with Halo are treated as LV1.",
+   "[LV3] Halo (When Attacks)",
+   "At the end of the battle, return all Magic cards you used in this battle to the Hand."
+  ],
+  "mechanics": [
+   "Brilliance"
   ]
  },
  {
@@ -54,95 +69,71 @@
   ]
  },
  {
-  "id": "SD02-010",
+  "id": "SD02-008",
   "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "DESTROY_EACH_COST",
-      "costs": [
-       1,
-       3,
-       5,
-       7,
-       9
-      ],
-      "noBraveCost": true
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Ignoring the cost of Braves, destroy opposing Cost 1/3/5/7/9 Spirits, one of each."
-   },
-   {
-    "trigger": "STATIC",
-    "bp": 5000,
-    "to": "own",
-    "if": {
-     "attackStep": true,
-     "oppTurn": false
-    },
-    "match": {
-     "family": [
-      "Beast Head"
-     ]
-    },
-    "lv": [
-     1,
-     2,
-     3
-    ]
-   },
-   {
-    "trigger": "ATTACKS",
-    "lv": [
-     2,
-     3
-    ],
-    "optional": true,
-    "actions": [
-     {
-      "do": "ASSAULT",
-      "n": 2
-     }
-    ]
-   }
+  "residual": [
+   "[LV1][LV2] (When Attacks) Destroy an opposing Cost 1 or less Spirit.",
+   "[LV2] {{Assault|1}} (When Attacks) This Spirit can, once per turn, be refreshed by exhausting one of your Nexuses."
   ],
   "mechanics": [
    "Assault"
-  ],
+  ]
+ },
+ {
+  "id": "SD02-010",
+  "fxComplete": false,
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy one opposing Spirit each of Cost 0/1/2/3/4.",
+   "[LV2][LV3] Assault: 1 (When Attacks)",
+   "Up to once per turn, this Spirit can refresh by exhausting a Nexus you control.",
+   "[LV3] (Your Attack Step)",
+   "All your Spirits with Assault gain +3000 BP."
+  ],
+  "mechanics": [
+   "Assault"
+  ]
+ },
+ {
+  "id": "SD02-011",
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more → Trash}} After paying for the summoning cost, you must send all cores from a Spirit you control with a designated or higher cost to the targeted area.",
+   "[LV1][LV2][LV3] (When Summoned) Look at the entire opposing Hand, and discard a Magic card among them.",
+   "[LV2][LV3] (Your Attack Step) The opponent can't use Magic effects of the same color as the Magic cards in their Trash."
+  ],
+  "mechanics": [
+   "Tribute"
   ]
  },
  {
   "id": "SD02-017",
-  "mechanics": [
-   "Mirage"
-  ],
+  "fxComplete": true,
   "magic": {
    "timing": [
-    "MAIN"
+    "MAIN",
+    "FLASH"
    ],
-   "effect": "ACTIONS",
+   "effect": null,
    "value": 0,
-   "actions": [
-    {
-     "do": "LOOT",
-     "draw": 3,
-     "discard": 2
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "LOOT",
+       "draw": 3,
+       "discard": 2
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
     }
-   ]
-  },
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 4 ()}} During Set (Your End Step) If you control three or more Blue-only Spirits, return a Blue-only Magic card from your Trash to the Hand."
-  ]
+   }
+  }
  },
  {
   "id": "SD02-018",

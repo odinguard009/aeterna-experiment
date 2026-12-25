@@ -608,7 +608,8 @@
        "name": [
         "Let's Do Our Purin Best"
        ]
-      }
+      },
+      "anyType": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) When summoned from the deck, target one \"Let's Do Our Purin Best\" in your Trash. Return it to the Hand."

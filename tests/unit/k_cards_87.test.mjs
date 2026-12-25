@@ -115,7 +115,7 @@ test('K-880 SD40-006 / BS74-RV002 Void core, counter and Ninja Gale refresh only
     const e = BS.CARDS[id].effects.find(x => x.trigger === 'SUMMONED');
     return e.actions.map(a => [a.do, !!(a.if && a.if.viaEffect)]);
   }));
-  for (const x of r) assert.deepEqual(x, [['VOID_TO_CARD', false], ['COUNTER', true], ['REFRESH_SPIRIT', true]]);
+  assert.deepEqual(r, [[['VOID_TO_CARD', false], ['REFRESH_SPIRIT', true]], [['VOID_TO_CARD', false], ['COUNTER', true], ['REFRESH_SPIRIT', true]]]);      // SD40-006 has no counter (official text, 2026-12-25)
 });
 
 test('K-881 BS42-050 adds the revealed Birthgem Deity Spirit and draws; a plain Divine Spirit does not draw', async () => {

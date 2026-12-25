@@ -1,13 +1,14 @@
 /* ---------------------------------------------------------------------
    MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
    first needed and kept in this browser (IndexedDB aeterna-sound), so the next visit starts at once, also offline. No file = silence, never an error.
-   Music: a lobby track; the battle track from the loading page (Gate Open) on; when a Key Card enters while the other side has KEY_LIFE Life or less, the music stops
-   for a breath and the climax track takes over (yours: climax, the other side's: rival) until the match ends; then a win or a lose piece. Offline and online.
+   Music: a lobby track; the other tracks are empty for now (SND_EMPTY) and play only from a player's own file, by these rules: the battle track from the loading page (Gate Open) on; when a Key Card enters while the other side has KEY_LIFE Life or less, the music stops
+   for a breath and the climax track takes over (yours: climax, the other side's: rival) until that card leaves the Field, then the battle track again; at the end a win or a lose piece. Offline and online.
    Effects belong to the picture: a cue makes its sound in the moment its element appears in the overlay (CUE_SND), never when the engine is already further.
    Browsers allow sound only after the first tap or key; a hidden page is silent. Settings: music / effects on or off, two volumes, own files.
    --------------------------------------------------------------------- */
 const SND_VER = 3;                                     // raise it when a file in apps/web/audio changes: stored sounds of another version are thrown away
 const SND_BASES = (/^https?:/.test(location.protocol) ? ['audio/'] : []).concat('https://raw.githubusercontent.com/odinguard009/aeterna-experiment/main/apps/web/audio/');      // the site's own copy, else the repo (the downloaded game file)
+const SND_EMPTY = ['battle', 'climax', 'rival'];        // owner 2026-12-25: no built-in track for these; the timing rules stay and a player's own file plays. To fill one: put NAME.mp3 into apps/web/audio, take it off this list, raise SND_VER
 const SND_OWN = ['lobby', 'battle', 'climax'];         // the tracks a player can replace with a file (climax also stands for rival)
 const SND_GAIN = { lobby: .6 }, SND_LOOP = { lobby: [.012, 88.975] };      // one loudness for all; the loop without the silence an MP3 adds at its ends (seconds)
 /** @type {any} */ const SND = { ac: null, mus: null, fx: null, buf: {}, wait: {}, miss: {}, db: undefined, cur: null, key: null, hold: 0, heart: false, last: {}, end: null, own: {}, log: null };
@@ -24,6 +25,7 @@ async function sndStore(mode, fn) { const db = await sndDb(); return new Promise
 async function sndFetch(n) { if (navigator.webdriver && !SND.net) return null; /* automated tests stay off the network; the sound test sets SND.net */ for (const b of SND_BASES) { try { const r = await fetch(b + n + '.mp3'); if (r.ok && /audio|octet/.test(r.headers.get('content-type') || '')) return await r.arrayBuffer(); } catch (e) { /* offline or not there: the next place */ } } return null; }
 /** the buffer of a track or an effect: memory, then this browser's store, then the network; null when it cannot be had now (asked again the next time) */
 function sndGet(n) {
+  if (SND_EMPTY.includes(n)) return Promise.resolve(null);
   if (SND.buf[n]) return Promise.resolve(SND.buf[n]);
   if (performance.now() < (SND.miss[n] || 0)) return Promise.resolve(null);      // not there a moment ago: once a minute is enough
   return SND.wait[n] || (SND.wait[n] = (async () => {
@@ -74,7 +76,7 @@ function musicPlay(n, once) {
   if (SND.cur && SND.cur.n === n) return; musicStop(once ? .25 : .7);
   for (const k of n === 'lobby' ? ['climax', 'rival', 'win', 'lose'] : n === 'battle' ? ['lobby'] : []) delete SND.buf[k];      // memory: a track not needed now is read again from the store
   const own = SND.own[n === 'rival' ? 'climax' : n], ac = SND.ac, c = SND.cur = { n, g: ac.createGain(), src: [], vol: 1, once }; c.g.connect(SND.mus); if (SND.log) SND.log.push('music ' + n);
-  const add = b => { if (!b) { if (SND.cur === c) SND.cur = null; return; } if (SND.cur !== c) return; const s = ac.createBufferSource(); s.buffer = b; s.loop = !once; if (!own && SND_LOOP[n]) [s.loopStart, s.loopEnd] = SND_LOOP[n]; c.vol = c.g.gain.value = own ? 1 : SND_GAIN[n] || 1; s.connect(c.g); s.start(); c.src.push(s); };
+  const add = b => { if (!b) { if (SND.cur === c && !SND_EMPTY.includes(n)) SND.cur = null; return; } if (SND.cur !== c) return; const s = ac.createBufferSource(); s.buffer = b; s.loop = !once; if (!own && SND_LOOP[n]) [s.loopStart, s.loopEnd] = SND_LOOP[n]; c.vol = c.g.gain.value = own ? 1 : SND_GAIN[n] || 1; s.connect(c.g); s.start(); c.src.push(s); };
   if (own) add(own.b); else sndGet(n).then(add);
 }
 const sndBoard = () => { const b = $('view-playmat'); if (!b || !b.classList.contains('active')) return null; const f = typeof ON !== 'undefined' && ON.frame && (ON.sock || ON.over) ? ON.frame : null; return f ? { p: f.p, over: ON.over, id: ON, you: ON.look ? null : ON.won } : G ? { p: G.p, over: G.over, id: G, you: G.watch || !G.winner ? null : G.winner === 'player' } : null; };
@@ -87,11 +89,14 @@ function musicKeyOf(k) {
   if (m[k] === undefined) m[k] = Object.keys(d).filter(i => CARDS[i] && isSpiritForm(CARDS[i]) && CARDS[i].cost >= 6).sort((a, b) => CARDS[b].cost - CARDS[a].cost || d[a] - d[b] || (a < b ? -1 : 1))[0] || null;
   return m[k];
 }
+/** the Key Card of this side is on the Field (also under the Spirit that advented onto it) */
+const keyOnField = (b, k) => { const p = b.p[k], id = b.id === G && (p.keySpirit || musicKeyOf(k)); return !!p.ks || !!(id && fieldList(p).some(f => f.id === id || (f.under || []).some(u => u.id === id))); };
 /** a Key Card on the Field without its banner (Animations Reduced or Off; a match that goes on after a reload) */
-function musicKeySeen(b) { const full = animMode() === 'full'; if (SND.key || (full && AE_END > performance.now() - 1500)) return; if (!SND.seen || SND.seen.id !== b.id) SND.seen = { id: b.id }; for (const k of ['player', 'opponent']) { const p = b.p[k], id = b.id === G && (p.keySpirit || musicKeyOf(k)), on = !!p.ks || !!(id && fieldList(p).some(f => f.id === id)), was = SND.seen[k]; SND.seen[k] = on; if (on && !was && keyTime(b, k)) { snd('key'); return musicKey(k); } } }      // seen: only the entry counts, not a Key Card that was there before the Life fell
+function musicKeySeen(b) { const full = animMode() === 'full'; if (SND.key || (full && AE_END > performance.now() - 1500)) return; if (!SND.seen || SND.seen.id !== b.id) SND.seen = { id: b.id }; for (const k of ['player', 'opponent']) { const on = keyOnField(b, k), was = SND.seen[k]; SND.seen[k] = on; if (on && !was && keyTime(b, k)) { snd('key'); return musicKey(k); } } }      // seen: only the entry counts, not a Key Card that was there before the Life fell
 function musicTick() {
   if (!SND.ac || document.hidden) return; const b = sndBoard();
   if (!b || (SND.key && SND.key.id !== b.id)) SND.key = null;
+  if (SND.key && !b.over && performance.now() >= SND.hold && AE_END < performance.now() + 60 && !keyOnField(b, SND.key.side)) { SND.key = null; SND.seen = { id: b.id, player: keyOnField(b, 'player'), opponent: keyOnField(b, 'opponent') }; }      // destroyed or gone, and its picture is over: the battle track again
   if (b && !b.over) { SND.end = null; musicKeySeen(b); if (b.p.player.life === 1 && !SND.heart) { SND.heart = true; snd('heart'); } if (b.p.player.life !== 1) SND.heart = false; }
   if (!SETTINGS.music) { musicStop(.3); return; }
   if ($('gate') && !$('gate').classList.contains('done')) { SND.key = null; musicPlay('battle'); return; }      // the loading page before a match
@@ -109,7 +114,7 @@ document.addEventListener('visibilitychange', () => { if (!SND.ac) return; if (d
 function sndSettings() {
   const v = (id, x) => { const e = /** @type {HTMLInputElement} */ ($(id)); if (e) e.value = String(x); }; if (!$('set-music')) return;
   v('set-music', SETTINGS.music ? 'on' : 'off'); v('set-sound', SETTINGS.sound ? 'on' : 'off'); v('set-musicvol', Math.round(sndVol('musicVol') * 100)); v('set-sfxvol', Math.round(sndVol('sfxVol') * 100));
-  $('set-own').innerHTML = SND_OWN.map(n => `<div class="own-r"><span><b>${cap(n)}</b> <small>${SND.own[n] ? esc(SND.own[n].name) : 'Built-in track'}</small></span>${SND.own[n] ? `<button class="btn sm" data-a="own-del" data-v="${n}">Remove</button>` : `<label class="btn sm">Choose File<input type="file" class="own-in" data-v="${n}" accept="audio/*" hidden></label>`}</div>`).join('');
+  $('set-own').innerHTML = SND_OWN.map(n => `<div class="own-r"><span><b>${cap(n)}</b> <small>${SND.own[n] ? esc(SND.own[n].name) : SND_EMPTY.includes(n) ? 'No track yet' : 'Built-in track'}</small></span>${SND.own[n] ? `<button class="btn sm" data-a="own-del" data-v="${n}">Remove</button>` : `<label class="btn sm">Choose File<input type="file" class="own-in" data-v="${n}" accept="audio/*" hidden></label>`}</div>`).join('');
 }
 async function sndOwn(n, blob, name) { try { SND.own[n] = { b: await SND.ac.decodeAudioData(await blob.arrayBuffer()), name: String(name || 'Your file').slice(0, 60) }; } catch (e) { return false; } if (SND.cur && (SND.cur.n === n || (n === 'climax' && SND.cur.n === 'rival'))) { musicStop(.4); musicTick(); } sndSettings(); return true; }
 function sndOwnDel(n) { delete SND.own[n]; sndStore('readwrite', s => s.delete('own:' + n)); if (SND.cur && (SND.cur.n === n || (n === 'climax' && SND.cur.n === 'rival'))) { musicStop(.4); musicTick(); } sndSettings(); }

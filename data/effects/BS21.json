@@ -50,6 +50,16 @@
   ]
  },
  {
+  "id": "BS21-003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP. {{Rush|Purple/Yellow}} (While you have Purple/Yellow symbols, the following effects activate next) : Send a core from any opposing Cost 2 or less Spirits to the Reserve. : When only the opposing Spirit is destroyed by comparing BP, put a core from the Void to your Life."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
   "id": "BS21-004",
   "mechanics": [
    "Charge"
@@ -98,6 +108,17 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS21-009",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next) : When only the opposing Spirit is destroyed by comparing BP, put a core from the Void to your Life.",
+   "[LV2][LV3] (Your Attack Step) All your Red/Yellow Spirits gain +3000 BP."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS21-011",
@@ -264,7 +285,8 @@
  {
   "id": "BS21-018",
   "mechanics": [
-   "Immortality"
+   "Immortality",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -332,6 +354,9 @@
     ],
     "raw": "[LV2] (When Attacks) Exhaust an opposing non-braved Spirit. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Draw a card from your deck."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -1360,6 +1385,20 @@
   }
  },
  {
+  "id": "BS21-078",
+  "fxComplete": false,
+  "residual": [
+   "Flash - The opponent exhausts two Spirits they control.",
+   "{{Rush|Red/Blue}}",
+   "(While you have Red/Blue symbols, the following effects activate next)",
+   ": Destroy an opposing Nexus.",
+   ": Return a Nexus card from the Trash to your Hand."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
   "id": "BS21-079",
   "fxComplete": true,
   "magic": {
@@ -1391,6 +1430,21 @@
   "fxComplete": false,
   "residual": [
    "Main Return all opposing Nexuses to the Hand. {{Rush|Green/Blue}} (While you have Green/Blue symbols, the following effect activate next) : Exhaust an opposing Spirit. : During this turn, the opponent can't activate Bursts with the condition: {{Burst|con|After your Life is reduced}}"
+  ]
+ },
+ {
+  "id": "BS21-081",
+  "fxComplete": false,
+  "residual": [
+   "Flash - Destroy an opposing refreshed attacking Spirit.",
+   "{{Rush|Green/White}}",
+   "(While you have Green/White symbols, the following effects activate next)",
+   ": Exhaust two opposing Cost 3 Spirits.",
+   ": Target an opposing Spirit.",
+   "During this turn, the attack of the target Spirit can't reduce your life."
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -1469,7 +1523,10 @@
     }
    }
   },
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS21-X01",
@@ -1501,7 +1558,8 @@
  {
   "id": "BS21-X03",
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Rush"
   ],
   "highSpeed": true,
   "fxComplete": false,

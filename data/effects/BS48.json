@@ -238,6 +238,9 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] (When Summoned) By sending one core from your Green-only Grandwalker Nexus to the Void, send an opposing exhausted Spirit to the Removed Zone."
+  ],
+  "mechanics": [
+   "High Speed"
   ]
  },
  {
@@ -339,7 +342,8 @@
       "SteelAirKnight",
       "SteelLord",
       "SteelPaladin",
-      "SteelGoddess"
+      "SteelGoddess",
+      "SteelDragon Niflheimr"
      ]
     },
     "lv": [
@@ -446,6 +450,9 @@
   "residual": [
    "[LV1][LV2] (When Summoned) If it's Turn 1, by exhausting this Spirit, discard four cards from the opposing decktop.",
    "[LV1][LV2] (When Attacks) This Spirit has 0 symbols."
+  ],
+  "mechanics": [
+   "Crush"
   ]
  },
  {
@@ -970,6 +977,17 @@
   "residual": [
    "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Add an Ultimate card among them to the Hand. By paying one cost, instead of Ultimate card, add a Green-only Grandwalker Nexus card to the Hand. Return the remaining cards to the deckbottom in any order.",
    "[LV1][LV2] {{SSoul|Green}} When you're summoning an Ultimate card, this Spirit gains (an extra Green Symbol)."
+  ]
+ },
+ {
+  "id": "BS48-RV004",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Add an Ultimate card among them to your Hand. By paying one cost, instead of Ultimate card, add a White-only Grandwalker Nexus card to your Hand. Return the remaining cards to the deckbottom in any order",
+   "[LV1][LV2] Spirit Soul: White - When you are summoning an Ultimate card, this Spirit gains an extra White Symbol."
+  ],
+  "mechanics": [
+   "Spirit Soul"
   ]
  },
  {

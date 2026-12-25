@@ -39,6 +39,16 @@
   ]
  },
  {
+  "id": "BS28-004",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] True-Clash (When Attacks) The opponent must block with their Spirits/Ultimates if possible. {{Rush|Green}} (While you have Green symbols, the following effect activates next) : Put a core from the Void to this Spirit. : The opponent can't activate their Bursts."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
   "id": "BS28-005",
   "effects": [
    {
@@ -291,7 +301,8 @@
  {
   "id": "BS28-017",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Poison Blade"
   ],
   "fxComplete": false,
   "residual": [
@@ -685,6 +696,17 @@
   ]
  },
  {
+  "id": "BS28-045",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Spirit Soul: Blue - When you are summoning an Ultimate card, this Spirit gains (an extra Blue Symbol).",
+   "[LV2] (Your Attack Step) All your \"Beastman\"-named Spirits gain +2000 BP."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
   "id": "BS28-047",
   "fxComplete": true,
   "effects": [
@@ -708,12 +730,23 @@
  {
   "id": "BS28-049",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Summon Bolt"
   ],
   "fxComplete": false,
   "residual": [
    "{{Burst|After your Spirit/Ultimate is destroyed by the Opponent}} By returning a \"Fighting Spirit\" family Spirit/Ultimate card from your Trash to the Hand, summon this Spirit card.",
    "[LV2][LV3] {{sb|Cost 4/8}} (When Battles) At the end of the battle, by destroying this Spirit, summon a Cost 4/8 Spirit card in the same family as this Spirit from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS28-051",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Assault: 3 - (When Attacks) This spirit can, three times per turn, be refreshed by exhausting one of your Nexuses."
+  ],
+  "mechanics": [
+   "Assault"
   ]
  },
  {
@@ -1186,6 +1219,17 @@
   "residual": [
    "{{Burst|After your Life is reduced}} If your Life is three or less, exhaust an opposing Spirit/Ultimate. After this effect resolves, summon this Spirit card.",
    "[LV2] (When Attacks) Once per turn, by summoning a \"Shellman\" family Spirit card from your Hand without paying the cost, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS28-X02",
+  "fxComplete": false,
+  "residual": [
+   "☼[ Burst: After your Spirit is destroyed by the opponent] If your life is three or less, return any number of opposing Spirits/Ultimates up to a total of Cost 8 to the deckbottom in any order. After this effect resolves, summon this Spirit card.",
+   "[LV2][LV3] Ultra Armor: Variable - This Spirit is unaffected by opposing Spirit/Ultimate/Nexus/Magic effects of the Color(s) this Spirit currently holds."
+  ],
+  "mechanics": [
+   "Ultra Armor"
   ]
  },
  {

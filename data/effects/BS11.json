@@ -432,7 +432,8 @@
  {
   "id": "BS11-028",
   "mechanics": [
-   "Armor"
+   "Armor",
+   "Ice Wall"
   ],
   "effects": [
    {

@@ -54,6 +54,9 @@
      3
     ]
    }
+  ],
+  "mechanics": [
+   "Clash"
   ]
  },
  {
@@ -82,6 +85,9 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Nexus. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): Put a core from the Void to this Spirit."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -94,7 +100,6 @@
     "to": "own",
     "match": {
      "family": [
-      "地竜",
       "Terra Dragon"
      ]
     },
@@ -159,6 +164,9 @@
     ],
     "raw": "[LV1][LV2] (When Attacks) This Spirit gains +3000 BP. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): Put a core from the Void to this Spirit."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -192,6 +200,9 @@
     ],
     "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): If this is the first attack of your turn, refresh this Spirit."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -228,7 +239,20 @@
      }
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD17-015",
+  "fxComplete": false,
+  "residual": [
+   "Flash Destroy any number of opposing Spirits up to a total of 5000 BP. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): Refresh two of your Spirits with only one symbol."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "SD17-016",
@@ -271,6 +295,17 @@
   }
  },
  {
+  "id": "SD17-X01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Spirit with a BP equal or inferior to this Spirit's. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): When only the opposing Spirit is destroyed by comparing BP, send an opposing Life to their Reserve.",
+   "[LV2][LV3] (Your Attack Step) All your \"Terra Dragon\" family Spirits gain +3000 BP."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
   "id": "SD17-X02",
   "brave": {
    "bp": 5000,
@@ -278,10 +313,11 @@
   },
   "fxComplete": false,
   "residual": [
-   "During Spirit Brave (When Attacks)",
-   "If this Spirit doesn't have \"Grandwalker\" family, it gains +10000 BP, and can target and attack an opposing Spirit/Ultimate. This effect can't be prevented by \"Armor\"-named effects.",
-   "During Nexus Brave Grand Field",
-   "(At least three cores on this Nexus) For each Red card in your Trash, increase the limit of your \"Terra Dragon\" family Spirits' \"BP Destruction effects\" by +1000."
+   "[LV1] (When Summoned)",
+   "Destroy an opposing Nexus. When this effect destroys a Nexus, draw a card.",
+   "{{bracon|Cost 5 or more}}",
+   "When Braved (When Brave Attacks)",
+   "You can target and attack an opposing Spirit."
   ]
  }
 ]

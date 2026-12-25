@@ -28,6 +28,16 @@
   ]
  },
  {
+  "id": "BS33-003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your Attack Step) When your Spirit with Awaken/ True-Clash/ Showdown/ Consecutive Blade/ Infinite Blade attacks, draw a card."
+  ],
+  "mechanics": [
+   "Awaken"
+  ]
+ },
+ {
   "id": "BS33-004",
   "mechanics": [
    "Showdown"
@@ -35,6 +45,18 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3] Showdown (Opposing Start Step) The opponent chooses a Spirit they control and compares BP with this Spirit. Destroy the Spirit(s) with equal or lower BP. When only the opposing Spirit is destroyed, activate the following effect: █ During this turn, the opponent can't summon Cost 4 or less Spirits/Ultimates/Braves."
+  ]
+ },
+ {
+  "id": "BS33-007",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] All your Spirits with Showdown gain +2000 BP.",
+   "[LV2][LV3] Showdown- (Opposing Start Step) The opponent chooses a Spirit they control and compares BP with this Spirit. Destroy the Spirit(s) with equal or lower BP. When only the opposing Spirit is destroyed, activate the following effect:",
+   "■ When your life is three or less, send an opposing life to the Reserve."
+  ],
+  "mechanics": [
+   "Showdown"
   ]
  },
  {
@@ -65,6 +87,21 @@
   "fxComplete": false,
   "residual": [
    "[LV3] (When Attacks) When (Soul Core) is put on this Spirit by Awaken, once per turn, destroy an opposing 20000 BP or less Spirit/Ultimate."
+  ],
+  "mechanics": [
+   "Awaken"
+  ]
+ },
+ {
+  "id": "BS33-009",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] During Showdown, this Spirit gets +5000 BP.",
+   "[LV2][LV3] Showdown- (Opposing Start Step) The opponent chooses a Spirit they control and compares BP with this Spirit. Destroy the Spirit(s) with equal or lower BP. When only the opposing Spirit is destroyed, activate the following effect:",
+   "■ Target a symbol. During this turn, every opposing Spirits/Ultimates loses one of the designated symbols."
+  ],
+  "mechanics": [
+   "Showdown"
   ]
  },
  {
@@ -115,6 +152,17 @@
   "fxComplete": true
  },
  {
+  "id": "BS33-021",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Spirit Soul: Green - When you are summoning an Ultimate card, this Spirit gains an extra (Green Symbol).",
+   "[LV2] After your Soul Drive effect resolves, put three cores from the void to your Reserve."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
   "id": "BS33-022",
   "highSpeed": true,
   "fxComplete": true,
@@ -135,6 +183,9 @@
     ],
     "spiritOnly": true
    }
+  ],
+  "mechanics": [
+   "High Speed"
   ]
  },
  {
@@ -165,7 +216,8 @@
  {
   "id": "BS33-030",
   "mechanics": [
-   "Soul Burst"
+   "Soul Burst",
+   "Bunshin"
   ],
   "fxComplete": false,
   "residual": [
@@ -447,7 +499,8 @@
  {
   "id": "BS33-058",
   "mechanics": [
-   "Soul Burst"
+   "Soul Burst",
+   "Summon Bolt"
   ],
   "fxComplete": false,
   "residual": [

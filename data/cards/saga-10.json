@@ -1455,7 +1455,10 @@
   "bicon": [
    "6"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BS48-033",
@@ -1883,7 +1886,8 @@
       "SteelAirKnight",
       "SteelLord",
       "SteelPaladin",
-      "SteelGoddess"
+      "SteelGoddess",
+      "SteelDragon Niflheimr"
      ]
     },
     "lv": [
@@ -2649,7 +2653,10 @@
   "bicon": [
    "6"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Crush"
+  ]
  },
  {
   "id": "BS48-059",
@@ -4522,7 +4529,10 @@
   "bicon": [
    "6"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "BS48-RV005",
@@ -7194,7 +7204,10 @@
   "bicon": [
    "6"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS49-029",
@@ -12484,7 +12497,11 @@
   "bicon": [
    "6"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Immortality",
+   "Rush"
+  ]
  },
  {
   "id": "BS50-021",
@@ -15980,8 +15997,7 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "costGe": 3,
-       "type": "Spirit"
+       "costGe": 3
       },
       "void": true,
       "max": 5,
@@ -16797,7 +16813,8 @@
   "block": "50",
   "saga": 10,
   "mechanics": [
-   "Grand Advent"
+   "Grand Advent",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -17734,7 +17751,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus."
    }
   ],
   "fxComplete": false,
@@ -17745,7 +17763,10 @@
   "bicon": [
    "6"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS51-006",
@@ -17791,7 +17812,10 @@
   "bicon": [
    "6"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Showdown"
+  ]
  },
  {
   "id": "BS51-007",
@@ -17872,6 +17896,9 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. Then, destroy an opposing 5000 BP or less Spirit. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Once per turn, refresh this Spirit."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -18984,7 +19011,10 @@
   "bicon": [
    "6"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Sound Speed"
+  ]
  },
  {
   "id": "BS51-032",
@@ -19797,7 +19827,10 @@
    "[LV1][LV2] Each opposing Grandwalker Nexus can only Core Charge once per turn.",
    "[LV2] Heavy Armor: Red/Yellow - This Spirit is unaffected by opposing Red/Yellow Spirit/Brave/Nexus/Magic effects."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Heavy Armor"
+  ]
  },
  {
   "id": "BS51-050",
@@ -20394,7 +20427,10 @@
    "[LV1][LV2][LV3] Heavy Armor: Red/Green/Yellow -  This Spirit is unaffected by opposing Red/Green/Yellow Spirit/Brave/Nexus/Magic effects.",
    "[LV3] (Your Attack Step) Your Spirits with Heavy Armor can't be blocked by opposing Spirits/Ultimates of the color designated by their Heavy Armor."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Heavy Armor"
+  ]
  },
  {
   "id": "BS51-060",
@@ -20437,7 +20473,10 @@
    "When this effect returns at least four cards to the deckbottom, send two opposing Lives to the Reserve.",
    "[LV2][LV3] Heavy Armor: Purple/White/Blue - This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Maigc effects."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Heavy Armor"
+  ]
  },
  {
   "id": "BS51-061",
@@ -21609,7 +21648,9 @@
     "cores": 1
    }
   ],
-  "families": [],
+  "families": [
+   "Celeste"
+  ],
   "text": "This card has \"Celeste\" family.\n\n[LV1][LV2] (When Deployed)\nYou can reveal four cards from your decktop. Among them, add a \"Hindida\" family Red/Green Grandwalker Nexus card, and a Red/Green Saga Brave card to the Hand. Return any remaining cards to the deckbottom in any order.\n\n[LV2] (Your Attack Step)\nYour Grandwalker Nexuses in Grandphosis state gain +2000 BP.",
   "image": "Sarasvati's Music Temple.png",
   "block": "51",

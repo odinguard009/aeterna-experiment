@@ -213,7 +213,7 @@ FX_ACTIONS.SACRIFICE_RUMBLE = {
     const n = rumbleNOf(c.p, t);
     log(`${CARDS[c.src.id].name}: ${poss(c.p)} ${CARDS[t.id].name} is destroyed.`);
     removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p);
-    if (!deckDiscardLocked()) { const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); for (const x of top) c.opp.trash.push(x); if (top.length) turnNote(c.p, 'milled', c.src); log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`); }
+    if (!await deckGuard(c.opp)) { const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); for (const x of top) c.opp.trash.push(x); if (top.length) turnNote(c.p, 'milled', c.src); log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`); }
     io.view({ type: 'board' });
   } };
 

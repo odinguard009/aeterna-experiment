@@ -2,12 +2,11 @@
 
 The lobby track was supplied by the project owner. All other files come from OpenGameArt pages that offer them under CC0 (public domain). They were cut, mixed and set to one loudness for this game; none of the OpenGameArt files is from an anime or another game.
 
+The battle and Key Card tracks (`battle`, `climax`, `rival`) are empty for now; a player can choose an own file in Settings.
+
 | File | Source | Licence |
 |---|---|---|
 | lobby | Lobby_Orkestra_Loop_1.ogg, supplied by the project owner (2026-12-25) | owner's file |
-| battle | [jrpg-epic-rock-battle-theme-1](https://opengameart.org/content/jrpg-epic-rock-battle-theme-1) (HydroGene), jrpg_battle_loop.mp3 | CC0 |
-| climax | [determination-anime-style-music](https://opengameart.org/content/determination-anime-style-music) (HydroGene), determination_1.mp3 | CC0 |
-| rival | [boss-battle-2-symphonic-metal](https://opengameart.org/content/boss-battle-2-symphonic-metal) (nene), boss_battle_#2_metal_loop.wav | CC0 |
 | win | [victory-fanfare-short](https://opengameart.org/content/victory-fanfare-short) (cynicmusic), Heavy_ConceptB.wav | CC0 |
 | lose | [game-over-theme](https://opengameart.org/content/game-over-theme) (CleytonKauffman), No Hope.wav | CC0 |
 | gate | [100-cc0-sfx](https://opengameart.org/content/100-cc0-sfx) (rubberduck), gong_01; [80-cc0-rpg-sfx](https://opengameart.org/content/80-cc0-rpg-sfx) (rubberduck), spell_fire_03 | CC0 |

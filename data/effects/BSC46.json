@@ -121,7 +121,7 @@
  },
  {
   "id": "BSC46-RV004",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ALLY_SUMMONED",
@@ -129,45 +129,55 @@
      1,
      2
     ],
-    "if": {
-     "oppTurn": false
-    },
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "alsoAdvent": true,
     "match": {
-     "type": "Spirit",
      "family": [
       "Stage Style"
      ],
-     "costGe": 8
+     "name": [
+      "Rose Berry"
+     ],
+     "costGe": 7
     },
-    "noStack": true,
+    "if": {
+     "oppTurn": false
+    },
     "actions": [
      {
-      "do": "VOID_TO_SELF",
-      "n": 3
+      "do": "VOID_TO_CARD",
+      "n": 3,
+      "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] Solo Part While (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects."
    },
    {
     "trigger": "STATIC",
-    "flag": "NO_DESTROY_OPP",
-    "to": "own",
     "lv": [
      2
     ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
     "match": {
      "name": [
       "Rose Berry"
      ]
     },
     "if": {
-     "selfSoul": true
+     "srcSoul": true
     }
    }
+  ],
+  "residual": [
+   "Also, if it was summoned via On Stage/Show Up, during this turn, it can't be blocked by opposing Spirits."
   ]
  },
  {
   "id": "BSC46-RV010",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -176,16 +186,17 @@
      2,
      3
     ],
+    "once": true,
+    "onceKey": "sa",
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_MINUS",
-      "n": 3000,
+      "n": 5000,
       "targets": 1,
       "zeroDestroy": true
      }
-    ],
-    "spiritOnly": true,
-    "raw": "{{Burst|After an opposing Spirit/Ultimate attacks}} During this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. After this effect resolves, summon this card without paying the cost."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -194,34 +205,32 @@
      2,
      3
     ],
+    "once": true,
+    "onceKey": "sa",
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_MINUS",
-      "n": 3000,
+      "n": 5000,
       "targets": 1,
       "zeroDestroy": true
      }
-    ],
-    "spiritOnly": true,
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+    ]
    }
   ],
   "burst": {
-   "spiritOnly": [
-    0
-   ],
-   "when": "OPP_ATTACK",
+   "when": "ALLY_DESTROYED",
    "actions": [
-    {
-     "do": "BP_MINUS",
-     "n": 5000,
-     "targets": 1,
-     "zeroDestroy": true
-    },
     {
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Burst"
+  ],
+  "residual": [
+   "[LV2][LV3] Show Up (Cost 5 or more & \"Saclaire Metum\")\nBy returning this Spirit to the Hand instead of attacking, summon the target card from your Hand, without paying the cost."
+  ]
  }
 ]

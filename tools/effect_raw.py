@@ -32,7 +32,7 @@ def split_lv(p):
 
 def heads_of(body):
     """Every timing head near the start: bracketed ("(When Attacks)") and the first "When ..." clause."""
-    out = [m.group(1) for m in re.finditer(r'(\([^)]{2,60}\))', body[:90]) if not re.match(r'\((?:Can.t Stack|Once per Turn[^)]*)\)$', m.group(1))]
+    out = [m.group(1) for m in re.finditer(r'(\([^)]{2,60}\))', body[:90]) if not re.match(r'\((?:Can.t Stack|Once per Turn[^)]*|Soul Core)\)$', m.group(1))]
     m = re.search(r'((?:When|While|At|During)[^,.:]{0,50})[,:]', body[:140])
     if m and m.group(1) not in out: out.append(m.group(1))
     return out

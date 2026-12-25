@@ -145,6 +145,17 @@
   "fxComplete": true
  },
  {
+  "id": "BS02-011",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Flash Evolution - You may move any number of cores from spirits you control to this spirit.",
+   "[LV2][LV3] (When Attacks) You may destroy target spirit with 2000BP or less."
+  ],
+  "mechanics": [
+   "Awaken"
+  ]
+ },
+ {
   "id": "BS02-012",
   "effects": [
    {
@@ -342,7 +353,10 @@
  {
   "id": "BS02-026",
   "highSpeed": true,
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BS02-027",

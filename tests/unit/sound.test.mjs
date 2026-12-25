@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { getBrowser, closeBrowser, GAME_URL } from './lib/game.mjs';
 after(closeBrowser);
-const DIR = 'apps/web/audio/', src = readFileSync('apps/web/src/13va-audio.js', 'utf8'), FX = JSON.parse(src.match(/const SND_FX = (\[.*?\]);/)[1].replace(/'/g, '"')), TRACKS = ['lobby', 'battle', 'climax', 'rival', 'win', 'lose'];
+const DIR = 'apps/web/audio/', src = readFileSync('apps/web/src/13va-audio.js', 'utf8'), FX = JSON.parse(src.match(/const SND_FX = (\[.*?\]);/)[1].replace(/'/g, '"')), EMPTY = JSON.parse(src.match(/const SND_EMPTY = (\[.*?\]);/)[1].replace(/'/g, '"')), TRACKS = ['lobby', 'battle', 'climax', 'rival', 'win', 'lose'].filter(x => !EMPTY.includes(x));
 const files = readdirSync(DIR).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4));
 
 test('SND1 every track and effect the game asks for has a file, no file is unused, and all together stay small', () => {
@@ -29,7 +29,7 @@ test('SND3 browser: no sound before the first tap; the cues make their sounds; O
   });
   assert.equal(r.before, false); assert.deepEqual(r.early, ['(hit)'], 'not ready yet = not played'); assert.ok(r.enter.includes('summon') && r.enter.includes('nexus'), r.enter.join()); assert.ok(r.life.includes('hit'), r.life.join()); assert.deepEqual(r.off, []); assert.deepEqual(errors, []); await cx.close();
 });
-test('SND4 browser: lobby, battle from the loading page on, climax when a Key Card enters at 2 Life or less, the end piece; music Off stops it; the volume follows the slider', async () => {
+test('SND4 browser: lobby, battle from the loading page on, climax when a Key Card enters at 2 Life or less, battle again when it leaves the Field, the end piece; music Off stops it; the volume follows the slider', async () => {
   const { cx, page, errors } = await open();
   const r = await page.evaluate(async () => {
     const w = ms => new Promise(x => setTimeout(x, ms)), S = BS.SND, out = {}, cur = () => S.cur && S.cur.n; BS.SETTINGS.music = true; BS.SETTINGS.anim = 'full';
@@ -39,9 +39,21 @@ test('SND4 browser: lobby, battle from the loading page on, climax when a Key Ca
     G.p.player.life = 3; const f0 = BS.mkInst(id); f0.cores = 1; G.p.opponent.spirits.push(f0); BS.render(); await w(4500); BS.musicTick(); out.early = cur(); G.p.player.life = 2; BS.render(); await w(2500); BS.musicTick(); out.stays = cur();
     G.p.opponent.spirits = []; BS.render(); await w(2500); BS.musicTick();
     const f = BS.mkInst(id); f.cores = 1; G.p.opponent.spirits.push(f); BS.render(); for (let i = 0; i < 60 && cur() !== null; i++) await w(50); out.breath = cur(); await w(1200); BS.musicTick(); out.climax = cur();
+    G.p.opponent.spirits = []; BS.render(); BS.musicTick(); await w(3500); BS.musicTick(); out.gone = cur();
+    const f2 = BS.mkInst(id); f2.cores = 1; G.p.opponent.spirits.push(f2); BS.render(); await w(6500); BS.musicTick(); out.again = cur();
     const v = document.getElementById('set-musicvol'); v.value = '10'; v.dispatchEvent(new Event('input', { bubbles: true })); out.vol = BS.SETTINGS.musicVol;
     G.over = true; G.winner = 'player'; BS.aeQueueReset(); BS.musicTick(); out.end = cur();
     const m = document.getElementById('set-music'); m.value = 'off'; m.dispatchEvent(new Event('change', { bubbles: true })); BS.musicTick(); out.off = [cur(), BS.SETTINGS.music]; return out;
   });
-  assert.deepEqual(r, { lobby: 'lobby', loading: 'battle', battle: 'battle', early: 'battle', stays: 'battle', breath: null, climax: 'rival', vol: 10, end: 'win', off: [null, false] }); assert.deepEqual(errors, []); await cx.close();
+  assert.deepEqual(r, { lobby: 'lobby', loading: 'battle', battle: 'battle', early: 'battle', stays: 'battle', breath: null, climax: 'rival', gone: 'battle', again: 'rival', vol: 10, end: 'win', off: [null, false] }); assert.deepEqual(errors, []); await cx.close();
+});
+test('SND5 browser: battle and Key Card have no built-in track: silence, and Settings says so; an own file plays by the same rules', async () => {
+  const { cx, page, errors } = await open();
+  const r = await page.evaluate(async () => {
+    const w = ms => new Promise(x => setTimeout(x, ms)), S = BS.SND, out = {}; BS.SETTINGS.music = true; BS.sndStart(); BS.testSetup(); BS.switchView('view-playmat'); BS.musicTick(); await w(200); out.cur = [S.cur.n, S.cur.src.length];
+    BS.switchView('view-settings'); BS.sndSettings(); out.label = [...document.querySelectorAll('#set-own small')].map(x => x.textContent);
+    const n = 8000, b = new DataView(new ArrayBuffer(44 + n * 2)), t = (o, x) => [...x].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0))); t(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); t(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 16000, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); t(36, 'data'); b.setUint32(40, n * 2, true);
+    BS.switchView('view-playmat'); await BS.sndOwn('battle', new Blob([b.buffer]), 'mine.wav'); BS.musicTick(); await w(100); out.own = [S.cur.n, S.cur.src.length, S.cur.src[0] && S.cur.src[0].loop]; return out;
+  });
+  assert.deepEqual(r, { cur: ['battle', 0], label: ['Built-in track', 'No track yet', 'No track yet'], own: ['battle', 1, true] }); assert.deepEqual(errors, []); await cx.close();
 });

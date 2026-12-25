@@ -146,7 +146,8 @@
  {
   "id": "BS42-013",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Accel"
   ],
   "fxComplete": false,
   "residual": [
@@ -178,7 +179,11 @@
         "EvilTactician Hellmia",
         "Marquis Cocytus",
         "Count Wyhl",
-        "EvilAdmiral Negapluto"
+        "EvilAdmiral Negapluto",
+        "IceBeastShogun Pande-Morl"
+       ],
+       "notName": [
+        "The Makai Star"
        ]
       }
      }
@@ -512,7 +517,8 @@
  {
   "id": "BS42-034",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -744,7 +750,8 @@
       "kind": "spirit"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2][LV3] (When Attacks) Return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -1178,7 +1185,8 @@
  {
   "id": "BS42-074",
   "mechanics": [
-   "Reload"
+   "Reload",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -1392,7 +1400,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -1404,7 +1413,8 @@
  {
   "id": "BS42-CP06",
   "mechanics": [
-   "Twinkle Trace"
+   "Twinkle Trace",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -1486,7 +1496,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards. Then, discard two cards from your Hand."
    }
   ],
   "fxComplete": false,

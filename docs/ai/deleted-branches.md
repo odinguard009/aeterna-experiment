@@ -1,29 +1,15 @@
-# Branches to delete (restorable)
+# Branches
 
-Branch housekeeping for this repo (keep the newest 3 `backup/v*` branches). The session proxy blocks branch deletion (git push --delete and the REST API), so listed branches are deleted on GitHub's Branches page; then remove the row here. Restore one with `git push origin <sha>:refs/heads/<name>`.
+**Owner rule (2026-12-25): at most 10 branches on GitHub and at most 10 in the local repository.** It replaces the decision of 2026-10-21 to keep every `backup/v*` branch. Every release has a tag, so an old version is always one `git checkout vX.Y.Z` away.
 
-The rows from before 2026-10-17 belonged to the owner's private vault repo (its branches were not copied here).
-
-| Branch | SHA |
+| Kept branch | Why |
 |---|---|
-| backup/v0.57.0 | 762524d81550712effd1bf4331b195a5fbe19075 |
-| backup/v0.59.3 | afcfa1d2523024b1deb3209e3f0d865efcd7a4e0 |
-| backup/v0.59.4 | 2ecdf4607d62172f25c28fc4d19cae87194ee1ab |
-| backup/v0.60.0 | 4141e28b029c5b3897d9733dd8f2db1d6965c6ff |
-| backup/v0.62.0 | 2cef565fec02d3bc4981ca9bed391c18f5fc1e7b |
-| backup/v0.62.1 | 13fc3ae03b92adf6f6b7971d0bc46acde96ef70c |
-| backup/v0.63.0 | 44abfea6b09ace960cb1848704ced4560c5174ca |
-| backup/v0.64.0 | c27d6b8911b5a8f698f6c60a6c39b100e935d63f |
-| backup/v0.66.0 | 17f3e9d15500658af802272e04dc81a948c029fb |
+| `main` | the project |
+| the working branch of the open pull request | deleted after the merge |
+| `backup/v0.225.0` | the newest version backup; replace it, do not add one |
+| `experiment-omniroute` | PC labels without abbreviations, for the deferred layout work |
+| `parked/bsc25-033-selfcoresge` | one card and its condition, waits for the scope of the card input |
+| `wip/lane-k` | 24 commits of November that never reached `main` |
+| `wip/card-images`, `wip/online-series` | shelved by the owner (card pictures, best of three online) |
 
-## Owner decision (2026-10-21): keep everything below
-The owner decided to keep all `backup/v*` branches, `wip/v0.80.0`, `tooling/dev-tools` and the three old claude.ai account skills in case they are needed later. Sessions do not list them as owner steps any more; the list stays as a reference only.
-
-## Reference list (2026-10-21, v0.96.0)
-- Every `backup/v*` branch except the newest 3 (23 existed on 2026-10-21; list them with `gh api repos/odinguard009/aeterna-experiment/branches --paginate -q '.[].name' | grep '^backup/' | sort -V`).
-- `wip/v0.80.0` (merged in v0.80.0).
-- `tooling/dev-tools` (optional tool guide, unused).
-
-Keep `experiment-omniroute` (PC labels without abbreviations) until the deferred layout work.
-
-Also on claude.ai: delete the three old account skills `bs-card-image-reader`, `bs-effect-mechanic-adder`, `bs-playwright-tester` (named "BS Eternal"); the copies in `.claude/skills` are current.
+Before a new branch goes over the limit, delete one whose commits are in `main` (`git merge-base --is-ancestor <branch> origin/main`). On 2026-12-25 about 165 branches were deleted on GitHub: all were in `main`, in a merged pull request or replaced by later work. Restore one with `git push origin <sha>:refs/heads/<name>`; commits that are not in `main` are in the owner's local archive `build/archive/`.

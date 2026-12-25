@@ -14065,6 +14065,11 @@
  "BSC22-006": [
   "C_LEVEL"
  ],
+ "BSC22-013": [
+  "A_AWAKEN",
+  "A_DESTROY_NEXUS",
+  "C_LEVEL"
+ ],
  "BSC22-016": [
   "A_BP_PLUS",
   "A_REFRESH",
@@ -14078,10 +14083,25 @@
   "T_BATTLE_WIN",
   "T_SUMMONED"
  ],
+ "BSC22-042": [],
+ "BSC22-044": [
+  "C_LEVEL",
+  "M_REPLACEMENT",
+  "T_ATTACKS"
+ ],
  "BSC22-046": [
   "C_LEVEL",
   "T_ATTACKS",
   "T_SUMMONED"
+ ],
+ "BSC22-047": [
+  "A_EXHAUST",
+  "K_ULTIMATE"
+ ],
+ "BSC22-049": [
+  "A_SUMMON_FREE",
+  "M_OPTIONAL",
+  "T_ALLY_LOST"
  ],
  "BSC22-053": [
   "C_LEVEL",
@@ -14103,9 +14123,19 @@
   "C_LEVEL",
   "K_HIGH_SPEED"
  ],
+ "BSC22-071": [
+  "A_REFRESH",
+  "C_LEVEL",
+  "T_ATTACKS"
+ ],
  "BSC22-073": [
   "C_LEVEL",
   "K_HIGH_SPEED"
+ ],
+ "BSC22-082": [
+  "A_EXHAUST",
+  "C_LEVEL",
+  "T_DESTROYED"
  ],
  "BSC22-086": [
   "C_LEVEL"
@@ -14114,6 +14144,7 @@
   "C_LEVEL",
   "T_SUMMONED"
  ],
+ "BSC22-090": [],
  "BSC22-093": [
   "A_EXHAUST",
   "A_REFRESH",
@@ -14262,6 +14293,11 @@
   "A_BP_PLUS",
   "A_EXHAUST"
  ],
+ "BSC22-127": [
+  "A_EXHAUST",
+  "M_REPLACEMENT"
+ ],
+ "BSC22-128": [],
  "BSC22-129": [
   "A_BP_PLUS",
   "M_UP_TO"
@@ -14289,6 +14325,9 @@
  "BSC22-135": [
   "A_BP_PLUS",
   "A_EXHAUST",
+  "K_ULTIMATE"
+ ],
+ "BSC22-137": [
   "K_ULTIMATE"
  ],
  "BSC22-138": [
@@ -14326,11 +14365,24 @@
   "A_BP_PLUS",
   "K_ULTIMATE"
  ],
+ "BSC22-X01": [
+  "A_VOID",
+  "C_LEVEL",
+  "C_LIFE",
+  "T_DESTROYED",
+  "T_DESTROYED_OPP"
+ ],
  "BSC22-X02": [
   "A_VOID",
   "C_LEVEL",
   "T_ATTACKS",
   "T_SUMMONED"
+ ],
+ "BSC22-X03": [
+  "A_LIFE_TO_TRASH",
+  "C_LEVEL",
+  "M_BY_DOING",
+  "T_ATTACKS"
  ],
  "BSC22-X04": [
   "A_BP_PLUS",
@@ -47495,42 +47547,60 @@
  ],
  "BS59-CP01": [
   "A_DESTROY_BP",
+  "A_REFRESH",
+  "A_SUMMON_FREE",
   "C_LEVEL",
+  "K_ACCEL",
   "K_BRAVE",
   "K_ULTIMATE",
+  "M_IF_YOU_DO",
+  "M_OPTIONAL",
+  "M_UP_TO",
+  "T_ACTIVATE",
+  "T_ATTACKS"
+ ],
+ "BS59-CP03": [
+  "A_EXHAUST",
+  "A_LIFE_TO_TRASH",
+  "A_SUMMON_FREE",
+  "C_LEVEL",
+  "K_ACCEL",
+  "K_HIGH_SPEED",
+  "M_OPTIONAL",
+  "M_THEN",
+  "T_ALLY_LIFE_HIT"
+ ],
+ "BS59-CP04": [
+  "A_NO_BURST",
+  "A_SUMMON_FREE",
+  "C_LEVEL",
+  "K_ACCEL",
+  "K_BRAVE",
+  "K_BURST",
+  "M_OPTIONAL",
   "M_UP_TO",
   "T_ATTACKS"
  ],
- "BS59-CP03": [],
- "BS59-CP04": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "K_BURST",
-  "K_RUSH",
-  "M_OPTIONAL",
-  "M_UP_TO",
-  "T_ALLY_LOST",
-  "T_BATTLE_WIN"
- ],
  "BS59-CP05": [
+  "A_LIFE_TO_RESERVE",
   "A_RETURN_TRASH",
   "A_TRASH_TO_RESERVE",
   "A_VOID",
   "A_VOID_TO_LIFE",
   "C_LEVEL",
+  "K_ACCEL",
+  "K_BRAVE",
   "K_HOLY_LIFE",
-  "K_RUSH",
+  "M_IF_YOU_DO",
   "M_OPTIONAL",
-  "T_ALLY_LIFE_HIT",
   "T_ATTACKS"
  ],
  "BS59-CP06": [
   "A_DISCARD_OPP",
-  "A_REFRESH",
   "A_SYMBOL",
   "A_SYMBOL_PLUS",
   "C_LEVEL",
-  "M_UP_TO",
+  "K_ACCEL",
   "T_ATTACKS"
  ],
  "BS59-RV001": [
@@ -52031,19 +52101,35 @@
  ],
  "BS61-CP01": [
   "A_REFRESH",
+  "A_SOUL_STATE",
   "A_SUMMON_FREE",
   "C_LEVEL",
-  "C_LIFE",
   "K_BURST",
   "K_ULTIMATE",
+  "M_OPTIONAL",
+  "M_THEN",
   "T_ATTACKS"
  ],
- "BS61-CP04": [],
- "BS61-CP05": [],
- "BS61-CP06": [
-  "A_REFRESH",
+ "BS61-CP04": [
+  "A_RETURN_TRASH",
+  "A_TRASH_TO_RESERVE",
+  "A_VOID",
   "C_LEVEL",
-  "M_BY_DOING",
+  "M_OPTIONAL",
+  "T_MIRAGE_LIFE"
+ ],
+ "BS61-CP05": [
+  "C_LEVEL",
+  "K_BRAVE",
+  "M_OPTIONAL",
+  "S_UNAFFECTED",
+  "T_MIRAGE_LIFE"
+ ],
+ "BS61-CP06": [
+  "A_VOID",
+  "C_LEVEL",
+  "C_OPP_TURN",
+  "T_MIRAGE_LIFE",
   "T_SUMMONED"
  ],
  "BS61-CX01": [
@@ -52866,35 +52952,49 @@
   "K_ULTIMATE"
  ],
  "BS62-CP01": [
+  "A_COUNTER",
+  "A_EXHAUST",
   "A_REFRESH",
+  "A_SOUL_STATE",
   "C_LEVEL",
-  "K_BRAVE",
-  "T_BLOCKS"
- ],
- "BS62-CP02": [
-  "A_REFRESH",
-  "C_LEVEL",
+  "C_ONCE",
+  "K_ADVENT",
   "K_ARMOR",
   "K_BRAVE",
-  "S_UNAFFECTED",
-  "T_ATTACKS",
-  "T_DURING_BRAVE"
+  "M_OPTIONAL",
+  "M_THEN",
+  "S_UNAFFECTED"
  ],
- "BS62-CP04": [],
- "BS62-CP05": [
-  "A_VOID",
-  "A_VOID_TO_MATCHING",
-  "C_LEVEL",
-  "K_BRAVE"
- ],
- "BS62-CP06": [
+ "BS62-CP02": [
+  "A_COUNTER",
   "A_REFRESH",
-  "A_SUMMON_FREE",
   "C_LEVEL",
   "C_OPP_TURN",
+  "K_ADVENT",
+  "K_ULTIMATE",
+  "M_BY_DOING",
   "M_OPTIONAL",
-  "T_ALLY_BLOCKED",
-  "T_SUMMONED"
+  "M_THEN",
+  "T_ADVENT",
+  "T_ATTACKS"
+ ],
+ "BS62-CP04": [
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "T_MIRAGE_LIFE"
+ ],
+ "BS62-CP05": [
+  "A_VOID",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "T_MIRAGE_LIFE"
+ ],
+ "BS62-CP06": [
+  "A_END_ATTACK",
+  "A_SUMMON_FREE",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "T_MIRAGE_LIFE"
  ],
  "BS62-CX01": [
   "A_COUNTER",
@@ -53809,7 +53909,12 @@
   "M_THEN",
   "T_ATTACKS"
  ],
- "BS63-CP10": [],
+ "BS63-CP10": [
+  "A_VOID",
+  "K_GRANDWALKER",
+  "K_MIRAGE",
+  "T_MIRAGE_LIFE"
+ ],
  "BS63-CX01": [
   "A_SOUL_STATE",
   "C_LEVEL",
@@ -62633,6 +62738,16 @@
   "C_LEVEL",
   "M_OPTIONAL"
  ],
+ "CB28-RV002": [
+  "A_SOUL_STATE",
+  "T_SUMMONED"
+ ],
+ "CB28-RV003": [
+  "C_LEVEL",
+  "C_OPP_TURN",
+  "K_BURST",
+  "T_ALLY_SUMMONED"
+ ],
  "CB28-RV006": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -62674,6 +62789,10 @@
   "M_OPTIONAL",
   "T_DESTROYED_OPP"
  ],
+ "CB28-RV013": [
+  "K_MIRAGE",
+  "T_MIRAGE_LIFE"
+ ],
  "CB28-RV014": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -62713,6 +62832,17 @@
   "M_THEN",
   "M_UP_TO",
   "T_SUMMONED"
+ ],
+ "CB28-RV021": [
+  "A_SUMMON_FREE",
+  "K_MIRAGE",
+  "M_OPTIONAL",
+  "T_MIRAGE_LIFE"
+ ],
+ "CB28-RV022": [
+  "A_VOID",
+  "K_MIRAGE",
+  "T_MIRAGE_LIFE"
  ],
  "CB28-X01": [
   "A_BANISH",
@@ -70430,6 +70560,7 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
+ "BSC46-RV004": [],
  "BSC46-RV005": [
   "A_EXHAUST",
   "A_SUMMON_FREE",
@@ -70465,6 +70596,12 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "T_ATTACKS"
+ ],
+ "BSC46-RV010": [
+  "A_SUMMON_FREE",
+  "C_LEVEL",
+  "M_BY_DOING",
+  "M_REPLACEMENT"
  ],
  "BSC46-RV011": [
   "A_BP_PLUS",
@@ -75252,16 +75389,19 @@
  ],
  "BS73-CP02": [
   "A_BP_PLUS",
-  "A_EXHAUST",
+  "A_CORE_TO_SELF",
   "A_MILL",
+  "A_RETURN_TRASH",
   "A_TRASH_TO_RESERVE",
   "A_VOID",
   "C_LEVEL",
-  "K_BURST",
+  "K_ADVENT",
+  "K_BRAVE",
   "K_GRANDWALKER",
-  "M_BY_DOING",
+  "K_MANIFEST",
   "M_IF_YOU_DO",
-  "M_OPTIONAL"
+  "M_OPTIONAL",
+  "M_THEN"
  ],
  "BS73-CX03": [
   "A_CORE_TO_SELF",
@@ -76953,6 +77093,13 @@
   "T_ACTIVATE",
   "T_ALLY_SUMMONED"
  ],
+ "BSC47-RV001": [
+  "A_VOID",
+  "K_MIRAGE",
+  "M_OPTIONAL",
+  "T_ALLY_SUMMONED",
+  "T_MIRAGE_LIFE"
+ ],
  "BSC47-RV002": [
   "A_EXHAUST",
   "A_VOID",
@@ -76990,6 +77137,12 @@
   "M_OPTIONAL",
   "T_MIRAGE_LIFE",
   "T_SUMMONED"
+ ],
+ "BSC47-RV006": [
+  "A_REFRESH",
+  "K_MIRAGE",
+  "M_OPTIONAL",
+  "T_MIRAGE_LIFE"
  ],
  "BSC47-RV007": [
   "C_LEVEL",
@@ -81443,10 +81596,9 @@
   "T_SUMMONED"
  ],
  "BS59-CP02": [
-  "A_CORE_TO_SELF",
   "A_VOID",
   "C_LEVEL",
-  "K_ULTIMATE",
+  "K_ACCEL",
   "T_ATTACKS",
   "T_SUMMONED"
  ],
@@ -81468,16 +81620,23 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL"
  ],
- "BS60-CP01": [],
- "BS60-CP02": [],
+ "BS60-CP01": [
+  "K_ULTIMATE",
+  "M_OPTIONAL",
+  "T_MIRAGE_LIFE"
+ ],
+ "BS60-CP02": [
+  "A_EXHAUST",
+  "T_MIRAGE_LIFE"
+ ],
  "BS60-CP03": [],
  "BS61-CP02": [
-  "A_DESTROY_BP",
+  "A_SOUL_STATE",
   "A_VOID",
+  "A_VOID_TO_LIFE",
   "C_LEVEL",
   "K_ULTIMATE",
   "M_UP_TO",
-  "S_MUST_BLOCK",
   "T_ATTACKS",
   "T_SUMMONED"
  ],
@@ -82395,32 +82554,39 @@
   "T_BATTLE_WIN"
  ],
  "EX13-01": [
-  "A_REMOVED_ZONE",
-  "A_SEAL",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
+  "A_BP_PLUS",
   "C_LEVEL",
-  "K_ACCEL",
-  "K_ULTIMATE"
+  "T_ATTACKS"
  ],
  "EX13-02": [
   "C_LEVEL",
   "T_ATTACKS",
   "T_DESTROYED"
  ],
- "EX13-03": [],
- "EX13-04": [
+ "EX13-03": [
+  "A_EXHAUST",
+  "A_VOID",
   "C_LEVEL",
-  "K_ARMOR",
-  "K_ULTIMATE",
-  "S_UNAFFECTED"
+  "T_ALLY_BLOCKED",
+  "T_ALLY_LOST",
+  "T_ATTACKS"
  ],
- "EX13-05": [],
+ "EX13-04": [
+  "A_BP_PLUS",
+  "C_LEVEL"
+ ],
+ "EX13-05": [
+  "A_VOID",
+  "A_VOID_TO_LIFE",
+  "C_LEVEL",
+  "K_HOLY_LIFE",
+  "T_ALLY_LIFE_HIT",
+  "T_ATTACKS"
+ ],
  "EX13-06": [
-  "A_REMOVED_ZONE",
-  "K_ACCEL",
-  "K_ULTIMATE",
-  "M_UP_TO"
+  "C_LEVEL",
+  "K_CRUSH",
+  "T_ATTACKS"
  ],
  "EX13-07": [
   "C_LEVEL",
@@ -84411,6 +84577,12 @@
   "C_LEVEL",
   "T_ATTACKS"
  ],
+ "P20-08": [
+  "A_BP_PLUS",
+  "A_REFRESH",
+  "C_LEVEL",
+  "T_ATTACKS"
+ ],
  "P20-09": [
   "A_SUMMON_FREE",
   "A_TRASH_TO_RESERVE",
@@ -86109,13 +86281,28 @@
   "M_THEN",
   "T_ATTACKS"
  ],
- "PB39-RV001": [],
- "PB39-RV002": [
-  "A_REFRESH",
+ "PB39-RV001": [
+  "A_COUNTER",
+  "A_SOUL_STATE",
+  "A_TRASH_TO_RESERVE",
   "C_LEVEL",
-  "K_NO_REFRESH_OPP"
+  "M_UP_TO"
+ ],
+ "PB39-RV002": [
+  "A_BP_MINUS",
+  "A_DESTROY_BP",
+  "A_REVEAL_ADD",
+  "A_REVEAL_DECK",
+  "C_LEVEL",
+  "K_BRAVE",
+  "K_ULTIMATE",
+  "M_OPTIONAL",
+  "M_THEN",
+  "T_ALLY_ATTACKS",
+  "T_SUMMONED"
  ],
  "PB39-RV003": [
+  "A_SOUL_STATE",
   "A_SUMMON_FREE",
   "C_LEVEL",
   "M_OPTIONAL",
@@ -86123,22 +86310,35 @@
  ],
  "PB39-RV004": [
   "A_BP_MINUS",
+  "A_COUNTER",
   "A_EXHAUST",
   "C_LEVEL",
-  "T_ATTACKS",
-  "T_DESTROYED"
+  "K_ULTIMATE",
+  "M_THEN",
+  "T_SUMMONED"
  ],
  "PB39-RV005": [
   "A_REFRESH",
   "A_SUMMON_FREE",
   "C_LEVEL",
   "K_BURST",
+  "K_BURST_THEN_MAIN",
+  "M_OPTIONAL",
+  "M_THEN",
+  "T_ALLY_ATTACKS",
+  "T_ALLY_LOST",
   "T_DESTROYED"
  ],
  "PB39-RV006": [
   "A_BP_PLUS",
-  "A_REMOVED_ZONE",
-  "C_LEVEL"
+  "A_COUNTER",
+  "A_RETURN_TRASH",
+  "A_TRASH_TO_RESERVE",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "T_ALLY_ATTACKS",
+  "T_ALLY_LIFE_HIT",
+  "T_MIRAGE_LIFE"
  ],
  "PB39-RVX01": [
   "A_BP_PLUS",
@@ -86862,6 +87062,9 @@
   "A_BANISH",
   "A_BP_PLUS"
  ],
+ "PB44-RV006": [
+  "A_SOUL_STATE"
+ ],
  "PB44-RV007": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -87193,8 +87396,10 @@
  ],
  "PC01-CP01": [
   "A_REFRESH",
+  "A_SOUL_STATE",
   "C_LEVEL",
-  "K_ULTIMATE"
+  "K_ULTIMATE",
+  "T_ATTACKS"
  ],
  "PC01-CX01": [
   "A_DESTROY_COST",
@@ -87215,7 +87420,18 @@
   "T_ALLY_ATTACKS",
   "T_MIRAGE_LIFE"
  ],
- "PC01-RV002": [],
+ "PC01-RV002": [
+  "A_DRAW",
+  "A_LOOT",
+  "A_NO_BURST",
+  "C_LEVEL",
+  "C_OPP_TURN",
+  "K_ADVENT",
+  "K_BURST",
+  "K_ULTIMATE",
+  "M_BY_DOING",
+  "T_ADVENT"
+ ],
  "PC01-RV003": [
   "A_DESTROY_BP",
   "C_LEVEL",
@@ -87259,11 +87475,12 @@
   "T_SUMMONED"
  ],
  "PC02-CP01": [
-  "A_EXHAUST",
+  "A_SOUL_STATE",
   "A_SUMMON_FREE",
   "C_LEVEL",
   "K_BURST",
   "K_ULTIMATE",
+  "M_IF_YOU_DO",
   "M_OPTIONAL",
   "T_ATTACKS"
  ],
@@ -87276,6 +87493,10 @@
   "M_OPTIONAL",
   "M_THEN",
   "T_ATTACKS"
+ ],
+ "PC02-RV001": [
+  "T_ALLY_ATTACKS",
+  "T_MIRAGE_LIFE"
  ],
  "PC02-RV002": [],
  "PC02-X01": [
@@ -89033,19 +89254,13 @@
   "T_SUMMONED"
  ],
  "SD01-003": [
+  "A_AWAKEN",
   "A_BP_PLUS",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "K_ACCEL",
-  "T_ACTIVATE"
+  "C_LEVEL"
  ],
  "SD01-008": [
-  "A_LIFE_TO_RESERVE",
+  "A_AWAKEN",
   "C_LEVEL",
-  "K_ADVENT",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
   "S_MUST_BLOCK",
   "T_ATTACKS"
  ],
@@ -89054,7 +89269,12 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "SD01-018": [],
+ "SD01-018": [
+  "A_BP_PLUS",
+  "A_VOID",
+  "C_LEVEL",
+  "T_BATTLE_WIN"
+ ],
  "SD01-024": [
   "A_BP_PLUS",
   "A_REFRESH",
@@ -89063,10 +89283,8 @@
  ],
  "SD01-026": [
   "C_LEVEL",
-  "K_ULTIMATE",
+  "K_ARMOR",
   "S_UNAFFECTED",
-  "T_ATTACKS",
-  "T_DESTROYED",
   "T_SUMMONED"
  ],
  "SD01-027": [
@@ -89102,8 +89320,7 @@
   "C_LEVEL"
  ],
  "SD01-033": [
-  "A_DESTROY_BP",
-  "M_THEN"
+  "A_DESTROY_BP"
  ],
  "SD01-036": [
   "A_BP_PLUS",
@@ -89134,12 +89351,7 @@
   "T_SUMMONED"
  ],
  "SD02-005": [
-  "A_RETURN_TRASH",
-  "A_SUMMON_FREE",
-  "A_TRASH_TO_RESERVE",
   "C_LEVEL",
-  "K_BURST",
-  "M_OPTIONAL",
   "T_ATTACKS",
   "T_SUMMONED"
  ],
@@ -89158,7 +89370,15 @@
   "C_LEVEL",
   "T_BATTLE_WIN"
  ],
- "SD02-010": [],
+ "SD02-010": [
+  "A_BP_PLUS",
+  "A_EXHAUST",
+  "A_REFRESH",
+  "C_LEVEL",
+  "M_UP_TO",
+  "T_ATTACKS",
+  "T_SUMMONED"
+ ],
  "SD02-011": [
   "C_LEVEL",
   "T_SUMMONED"
@@ -89178,12 +89398,6 @@
   "A_BP_PLUS"
  ],
  "SD02-016": [],
- "SD02-017": [
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
-  "K_MIRAGE",
-  "T_MIRAGE_LIFE"
- ],
  "SD03-004": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
@@ -89200,12 +89414,13 @@
   "T_ATTACKS"
  ],
  "SD03-009": [
-  "A_SELF_TO_HAND",
-  "A_SUMMON_FREE",
+  "A_EXHAUST",
+  "A_REFRESH",
   "C_LEVEL",
-  "K_BURST",
-  "K_ULTIMATE",
-  "T_ATTACKS"
+  "K_BRAVE",
+  "M_UP_TO",
+  "T_ATTACKS",
+  "T_SUMMONED"
  ],
  "SD03-012": [
   "A_REFRESH",
@@ -89222,9 +89437,6 @@
  ],
  "SD03-016": [
   "A_DESTROY_NEXUS",
-  "A_DESTROY_TOTAL",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
   "M_UP_TO"
  ],
  "SD04-X002": [
@@ -89330,18 +89542,14 @@
   "A_TRASH_TO_RESERVE",
   "K_BRAVE",
   "K_BURST",
-  "K_GRANDWALKER",
-  "K_ULTIMATE",
   "M_THEN",
   "T_SUMMONED"
  ],
  "SD06-016": [
   "A_END_ATTACK",
-  "A_SUMMON_FREE",
   "A_VOID",
   "K_BURST",
-  "M_THEN",
-  "S_UNAFFECTED"
+  "M_THEN"
  ],
  "SD06-017": [
   "A_REFRESH",
@@ -89472,7 +89680,6 @@
   "C_LEVEL",
   "K_ARMOR",
   "K_BRAVE",
-  "K_GRANDWALKER",
   "K_RUSH",
   "S_UNAFFECTED",
   "T_SUMMONED"
@@ -89640,11 +89847,9 @@
   "M_THEN"
  ],
  "SD15-008": [
+  "A_BP_MINUS",
   "A_REVEAL_DECK",
-  "C_OPP_TURN",
-  "K_MIRAGE",
-  "M_THEN",
-  "T_MIRAGE_LIFE"
+  "M_THEN"
  ],
  "SD15-X01": [
   "A_BP_MINUS",
@@ -89732,12 +89937,10 @@
   "T_ATTACKS"
  ],
  "SD17-X02": [
-  "A_BP_PLUS",
+  "C_LEVEL",
   "K_BRAVE",
-  "K_GRANDWALKER",
-  "K_ULTIMATE",
-  "S_CANT_PREVENT",
-  "T_ATTACKS"
+  "M_OPTIONAL",
+  "T_SUMMONED"
  ],
  "SD18-009": [
   "C_LEVEL",
@@ -89950,13 +90153,10 @@
   "T_SUMMONED"
  ],
  "SD22-015": [
+  "A_BP_PLUS",
   "A_DRAW",
-  "C_MIRAGE_SET",
-  "K_MIRAGE",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "T_ALLY_SUMMONED",
-  "T_MIRAGE_LIFE"
+  "K_ULTIMATE",
+  "M_BY_DOING"
  ],
  "SD22-016": [
   "A_EXHAUST",
@@ -90122,13 +90322,8 @@
  ],
  "SD24-X01": [
   "A_REFRESH",
-  "A_SOUL_STATE",
-  "C_COUNTER",
   "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ADVENT",
   "K_ULTIMATE",
-  "M_BY_DOING",
   "S_UNAFFECTED",
   "T_ATTACKS"
  ],
@@ -90424,12 +90619,13 @@
   "T_BATTLE_WIN"
  ],
  "SD28-X02": [
+  "A_NO_BURST",
+  "A_SUMMON_FREE",
   "K_BRAVE",
-  "K_BURST",
   "K_ULTIMATE",
   "M_OPTIONAL",
   "T_ALLY_SUMMONED",
-  "T_DURING_BRAVE"
+  "T_BATTLE_WIN"
  ],
  "SD29-004": [
   "A_BP_PLUS",
@@ -90533,14 +90729,8 @@
  ],
  "SD31-011": [
   "A_EXHAUST",
-  "A_SUMMON_FREE",
-  "A_VOID",
   "C_LEVEL",
-  "K_BURST",
   "K_ULTIMATE",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_OPP_HAND_UP",
   "T_SUMMONED"
  ],
  "SD31-012": [
@@ -91182,25 +91372,16 @@
   "A_LIFE_TO_RESERVE",
   "A_NO_BURST",
   "A_REFRESH",
-  "A_RETURN_TRASH",
-  "A_SUMMON_FREE",
-  "A_TRASH_TO_RESERVE",
   "C_LEVEL",
-  "K_ADVENT",
-  "K_BURST",
-  "K_ULTIMATE",
   "M_OPTIONAL",
-  "M_THEN",
-  "T_ALLY_ATTACKS",
-  "T_SUMMONED"
+  "T_ATTACKS"
  ],
  "SD40-X02": [
   "A_SUMMON_FREE",
   "C_LEVEL",
+  "K_BRAVE",
   "K_BURST",
-  "K_ULTIMATE",
   "M_OPTIONAL",
-  "M_THEN",
   "T_ATTACKS"
  ],
  "SD40-X03": [
@@ -91490,6 +91671,7 @@
   "A_VOID",
   "C_LEVEL",
   "K_BRAVE",
+  "K_GRANDWALKER",
   "M_IF_YOU_DO",
   "M_OPTIONAL"
  ],
@@ -91499,6 +91681,7 @@
   "A_VOID",
   "C_LEVEL",
   "K_BRAVE",
+  "K_GRANDWALKER",
   "M_IF_YOU_DO",
   "M_OPTIONAL",
   "T_ALLY_BLOCKED"
@@ -91513,6 +91696,7 @@
   "A_REFRESH",
   "C_LEVEL",
   "K_ARMOR",
+  "K_BRAVE",
   "S_UNAFFECTED",
   "T_ATTACKS"
  ],
@@ -91621,16 +91805,16 @@
  ],
  "SD44-RV001": [
   "C_LEVEL",
-  "S_NO_RETURN"
+  "K_RUSH",
+  "T_ATTACKS"
  ],
  "SD44-RV002": [
-  "A_DRAW",
-  "A_SUMMON_FREE",
   "C_LEVEL",
   "K_BRAVE",
+  "K_RUSH",
   "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_SUMMONED"
+  "M_THEN",
+  "T_ATTACKS"
  ],
  "SD44-RV003": [
   "C_LEVEL",
@@ -91638,8 +91822,10 @@
   "T_SUMMONED"
  ],
  "SD44-RV004": [
+  "K_ACCEL",
   "K_ARMOR",
   "K_BRAVE",
+  "K_ULTIMATE",
   "S_UNAFFECTED"
  ],
  "SD44-X01": [
@@ -93142,11 +93328,11 @@
  ],
  "SD56-RV004": [
   "A_DESTROY_BP",
+  "A_SUMMON_FREE",
   "C_LEVEL",
-  "K_BRAVE",
+  "K_ADVENT",
   "K_BURST",
-  "M_THEN",
-  "T_ALLY_ATTACKS",
+  "K_GRANDWALKER",
   "T_SUMMONED"
  ],
  "SD56-RV005": [
@@ -93206,8 +93392,22 @@
   "S_UNAFFECTED",
   "T_ATTACKS"
  ],
- "SD57-RV002": [],
- "SD57-RV003": [],
+ "SD57-RV001": [
+  "K_GRANDWALKER"
+ ],
+ "SD57-RV002": [
+  "A_VOID",
+  "C_LEVEL",
+  "T_SUMMONED"
+ ],
+ "SD57-RV003": [
+  "A_BP_MINUS",
+  "M_OPTIONAL",
+  "T_ALLY_SUMMONED"
+ ],
+ "SD57-RV004": [
+  "A_SUMMON_FREE"
+ ],
  "SD57-X01": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -93410,24 +93610,32 @@
  ],
  "SD59-RV002": [
   "C_LEVEL",
-  "M_BY_DOING",
-  "M_UP_TO",
+  "M_OPTIONAL",
+  "T_ATTACKS",
   "T_SUMMONED"
  ],
- "SD59-RV003": [],
- "SD59-RV004": [
+ "SD59-RV003": [
   "C_LEVEL",
-  "M_BY_DOING",
+  "C_MIRAGE_SET",
+  "K_MIRAGE",
   "M_OPTIONAL",
+  "M_THEN",
   "T_SUMMONED"
+ ],
+ "SD59-RV004": [
+  "A_SUMMON_FREE",
+  "C_LEVEL",
+  "K_BURST",
+  "M_IF_YOU_DO",
+  "M_OPTIONAL",
+  "T_ALLY_LOST",
+  "T_ATTACKS"
  ],
  "SD59-RV005": [
-  "A_MILL",
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
   "C_LEVEL",
   "M_OPTIONAL",
-  "T_ALLY_SUMMONED"
+  "T_ALLY_ATTACKS",
+  "T_MIRAGE_LIFE"
  ],
  "SD59-TX01": [
   "A_LIFE_TO_TRASH",
@@ -93534,10 +93742,16 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL"
  ],
- "SD60-RV002": [],
+ "SD60-RV002": [
+  "A_SYMBOL",
+  "A_SYMBOL_PLUS",
+  "C_LEVEL",
+  "C_MIRAGE_SET",
+  "K_MIRAGE"
+ ],
  "SD60-RV003": [
-  "A_EXHAUST",
-  "C_LEVEL"
+  "C_LEVEL",
+  "M_OPTIONAL"
  ],
  "SD60-X01": [
   "A_REFRESH",
@@ -93649,6 +93863,7 @@
   "K_ADVENT",
   "M_BY_DOING",
   "M_OPTIONAL",
+  "S_UNAFFECTED",
   "T_ADVENT"
  ],
  "SD61-TX01": [
@@ -93842,7 +94057,11 @@
   "M_OPTIONAL",
   "T_START_ATTACK"
  ],
- "SD63-RV001": [],
+ "SD63-RV001": [
+  "A_BP_PLUS",
+  "A_DISCARD_OPP",
+  "C_LEVEL"
+ ],
  "SD63-TCP02": [
   "C_LEVEL",
   "K_MIRAGE",
@@ -93893,10 +94112,15 @@
   "M_THEN"
  ],
  "SD64-CP01": [
+  "A_DESTROY_BP",
+  "A_DRAW",
+  "A_SOUL_STATE",
   "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
-  "K_ULTIMATE"
+  "K_ULTIMATE",
+  "M_OPTIONAL",
+  "T_ATTACKS",
+  "T_SUMMONED"
  ],
  "SD64-CX01": [
   "A_DESTROY_BP",
@@ -93913,6 +94137,11 @@
   "A_BP_PLUS",
   "C_LEVEL",
   "K_ULTIMATE",
+  "T_MIRAGE_LIFE"
+ ],
+ "SD64-RV002": [
+  "A_DESTROY_BP",
+  "T_ALLY_ATTACKS",
   "T_MIRAGE_LIFE"
  ],
  "SD64-RV003": [],
@@ -94036,12 +94265,12 @@
  "SD65-RV001": [],
  "SD65-RV002": [],
  "SD65-RV003": [
-  "A_DESTROY_TOTAL",
+  "A_SOUL_STATE",
   "K_BURST",
   "K_ULTIMATE",
-  "M_REPLACEMENT",
   "M_THEN",
-  "M_UP_TO"
+  "M_UP_TO",
+  "T_SUMMONED"
  ],
  "SD65-RVX01": [
   "A_REFRESH",
@@ -94214,9 +94443,29 @@
   "M_THEN",
   "T_ATTACKS"
  ],
- "SD66-RV003": [],
- "SD66-RV004": [],
- "SD66-RV005": [],
+ "SD66-RV003": [
+  "A_AWAKEN",
+  "A_COUNTER",
+  "A_REFRESH",
+  "C_LEVEL",
+  "C_ONCE",
+  "M_OPTIONAL",
+  "M_THEN",
+  "T_ATTACKS"
+ ],
+ "SD66-RV004": [
+  "K_ULTIMATE",
+  "M_THEN"
+ ],
+ "SD66-RV005": [
+  "A_OPP_CORES_TO_RESERVE",
+  "A_VOID",
+  "K_ULTIMATE",
+  "M_IF_YOU_DO",
+  "M_OPTIONAL",
+  "M_THEN",
+  "M_UP_TO"
+ ],
  "SD66-X01": [
   "A_DESTROY_COST",
   "A_VOID",
@@ -94329,22 +94578,29 @@
   "T_ATTACKS"
  ],
  "SD67-RV001": [
-  "A_EXHAUST",
+  "A_SOUL_STATE",
   "C_LEVEL",
   "K_ULTIMATE",
-  "M_BY_DOING",
-  "T_DESTROYED",
-  "T_DESTROYED_OPP"
+  "M_OPTIONAL"
  ],
  "SD67-RV002": [],
  "SD67-RV003": [],
  "SD67-RV004": [
+  "A_COUNTER",
   "A_VOID",
   "A_VOID_TO_LIFE",
   "C_LEVEL",
   "K_HOLY_LIFE",
+  "K_ULTIMATE",
+  "M_OPTIONAL",
+  "M_THEN",
   "T_ALLY_LIFE_HIT",
-  "T_ATTACKS"
+  "T_ATTACKS",
+  "T_SUMMONED"
+ ],
+ "SD67-RV005": [
+  "K_ULTIMATE",
+  "M_OPTIONAL"
  ],
  "SD67-RV006": [],
  "SD67-X01": [
@@ -94437,26 +94693,40 @@
   "T_ALLY_ATTACKS",
   "T_ALLY_SUMMONED"
  ],
- "SD68-RV001": [],
+ "SD68-RV001": [
+  "A_COUNTER",
+  "A_SOUL_STATE",
+  "A_SUMMON_FREE",
+  "C_LEVEL",
+  "C_ONCE",
+  "M_IF_YOU_DO",
+  "M_OPTIONAL",
+  "T_ATTACKS"
+ ],
  "SD68-RV002": [
-  "A_DESTROY_NEXUS",
+  "A_END_ATTACK",
   "C_LEVEL",
   "K_ULTIMATE",
-  "M_BY_DOING",
-  "S_NO_RETURN"
+  "T_MIRAGE_LIFE"
  ],
  "SD68-RV003": [
   "A_DESTROY_BP",
   "A_TRASH_TO_RESERVE",
   "C_LEVEL",
+  "K_CONTRACT",
+  "K_GRANDWALKER",
+  "K_ULTIMATE",
   "M_OPTIONAL",
+  "M_UP_TO",
   "T_ATTACKS",
   "T_START_ATTACK"
  ],
  "SD68-RV004": [
+  "A_SUMMON_FREE",
   "C_LEVEL",
   "K_BURST",
-  "K_ULTIMATE"
+  "K_ULTIMATE",
+  "M_THEN"
  ],
  "SD68-RVX01": [
   "A_DESTROY_COST",
@@ -94555,20 +94825,20 @@
   "T_SUMMONED"
  ],
  "SD69-RV001": [
-  "A_DRAW",
-  "A_REMOVED_ZONE",
+  "A_COUNTER",
   "A_VOID",
   "C_LEVEL",
   "K_GRANDWALKER",
-  "S_NO_RETURN",
-  "T_ATTACKS",
-  "T_OPP_REMOVED"
+  "M_THEN",
+  "T_ATTACKS"
  ],
  "SD69-RV002": [
-  "A_BP_PLUS",
+  "A_COUNTER",
+  "A_EXHAUST",
   "A_LIFE_TO_RESERVE",
-  "A_REMOVED_ZONE",
   "C_LEVEL",
+  "F_OTHER_NOSTACK",
+  "M_UNSTACKABLE",
   "T_ATTACKS"
  ],
  "SD69-RVX01": [

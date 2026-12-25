@@ -53,6 +53,9 @@
     ],
     "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -191,6 +194,10 @@
     },
     "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
+  ],
+  "mechanics": [
+   "Immortality",
+   "True-Curse"
   ]
  },
  {
@@ -259,6 +266,9 @@
     ],
     "raw": "[LV2][LV3] (When Destroyed) Return a Purple \"Devotee\"/\"Dark Snake\" family card from your Trash to the Hand."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -298,7 +308,10 @@
     "optional": true
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BSC49-028",
@@ -348,6 +361,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -453,6 +469,9 @@
      "noUlt": true
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -495,6 +514,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -569,7 +591,7 @@
   "id": "BSC49-056",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "costLe": 4
   },
   "fxComplete": true,
   "effects": [
@@ -618,7 +640,12 @@
   "id": "BSC49-058",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Concluser",
+    "Astral Soul",
+    "Astral Deity",
+    "Galaxian"
+   ]
   },
   "fxComplete": true,
   "effects": [

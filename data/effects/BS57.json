@@ -487,7 +487,8 @@
   ],
   "rebirthTo": "BS57-034B",
   "mechanics": [
-   "Rebirth"
+   "Rebirth",
+   "Heavy Armor"
   ]
  },
  {
@@ -1196,7 +1197,8 @@
   ],
   "rebirthTo": "BS57-TCP02B",
   "mechanics": [
-   "Rebirth"
+   "Rebirth",
+   "Ultra Armor"
   ]
  },
  {

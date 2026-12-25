@@ -1,43 +1,5 @@
 [
  {
-  "id": "PB39-RV001",
-  "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "OPP_START_STEP",
-    "lv": [
-     2
-    ],
-    "if": {
-     "allHave": {
-      "color": "yellow"
-     }
-    },
-    "actions": [
-     {
-      "do": "TRASH_TO_RESERVE",
-      "n": 2
-     }
-    ],
-    "raw": "[LV2] (Opposing Start Step) If you control only Yellow Spirits/Nexuses, send two cores from your Trash to your Reserve."
-   }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
- },
- {
-  "id": "PB39-RV005",
-  "mechanics": [
-   "Burst"
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}} If you control three or more Yellow Spirits, summon this Spirit card without paying the cost.",
-   "[LV2][LV3] (When Destroyed) Discard a card from your decktop. If the card discard via this effect is a Yellow Spirit card, this Spirit remains on the Field, refreshed. Also, if the discarded card is \"Pentan\"-named, add it to your Hand."
-  ]
- },
- {
   "id": "PB39-RVX02",
   "fxComplete": true,
   "effects": [
@@ -73,7 +35,8 @@
      "ctrl": {
       "type": "Spirit",
       "name": "Pentan",
-      "n": 6
+      "n": 6,
+      "notName": "Wonderland Trump Pentans"
      }
     }
    },
@@ -86,6 +49,9 @@
     "match": {
      "name": [
       "Pentan"
+     ],
+     "notName": [
+      "Wonderland Trump Pentans"
      ]
     },
     "actions": [
@@ -124,6 +90,18 @@
    "You can Advent onto this Spirit-condition Brave. When Advent onto this Brave, you can Brave this pre-Advent card to that Spirit.",
    "When Braved Flash - (When Attacks)",
    "By exhausting one \"Pentan\"-named Spirit you control, return an opposing Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "PB39-X03",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ((Yellow Core)(Yellow Core)(Yellow Core))}} Exhaust opposing Spirits/Ultimates up to a total of LV9. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV1][LV2][LV3] (When Summoned) During this turn, every opposing Spirit/Ultimate can't attack/block. Then, when summoned via an effect, refresh three \"Pentan\" Spirits/Ultimates you control.",
+   "[LV2][LV3] (Either Attack Step) Every \"Pentan\" you control gains +10000 BP."
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {

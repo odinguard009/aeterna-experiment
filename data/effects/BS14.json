@@ -168,7 +168,10 @@
     }
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS14-010",
@@ -201,6 +204,17 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS14-015",
+  "fxComplete": false,
+  "residual": [
+   "Immortality: Cost 4 (Either Attack Step) - This Spirit card in your Trash can be summoned when your Cost 4 Spirit is destroyed.",
+   "[LV2] (When Destroyed) By discarding your set Burst, destroy an opposing exhausted Spirit."
+  ],
+  "mechanics": [
+   "Immortality"
+  ]
  },
  {
   "id": "BS14-016",
@@ -263,6 +277,17 @@
   "residual": [
    "☼[ Burst: After Your Life is Decreased ] When you have four or more Purple cards in your Trash, summon this Spirit card.",
    "[LV3] (When Destroyed) Return this Spirit to your Hand."
+  ]
+ },
+ {
+  "id": "BS14-021",
+  "fxComplete": false,
+  "residual": [
+   "Immortality: Cost 4/5 (Either Attack Step) - This Spirit card in your Trash can be summoned when your Cost 4/5 Spirit is destroyed.",
+   "[LV1][LV2][LV3] (When Summoned) Draw from your deck the same amount of cards as this Spirit's level."
+  ],
+  "mechanics": [
+   "Immortality"
   ]
  },
  {
@@ -1481,7 +1506,8 @@
  {
   "id": "BS14-X03",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "High Speed"
   ],
   "highSpeed": true,
   "fxComplete": false,

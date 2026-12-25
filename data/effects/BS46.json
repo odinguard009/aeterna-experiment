@@ -224,11 +224,7 @@
    {
     "trigger": "STATIC",
     "flag": "BURST_ON_DISCARD",
-    "to": "self",
-    "lv": [
-     1,
-     2
-    ]
+    "to": "self"
    },
    {
     "trigger": "BATTLE_WIN",
@@ -414,7 +410,8 @@
  {
   "id": "BS46-051",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -962,7 +959,8 @@
     "match": {
      "family": [
       "Investigator"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {

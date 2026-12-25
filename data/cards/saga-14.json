@@ -98,7 +98,8 @@
      ],
      "color": "red",
      "notName": [
-      "Siegfrieden"
+      "Siegfrieden",
+      "Musha Siegfried"
      ]
     }
    }
@@ -1443,7 +1444,8 @@
   "block": "64",
   "saga": 14,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -1840,7 +1842,8 @@
   "block": "64",
   "saga": 14,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -1886,7 +1889,8 @@
   "block": "64",
   "saga": 14,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -2022,7 +2026,8 @@
   "block": "64",
   "saga": 14,
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -4336,7 +4341,7 @@
   "families": [
    "Number Contract",
    "Golden Cloud",
-   "Magician"
+   "Dark Artes"
   ],
   "text": "Flash - {{Reverse Contract Advent|\"The PartnerCat Fermat\" & C7 or more|(Your Turn)}}\n(Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.\n\nDuring OC [LV1][LV2][LV3] (When Advents)\nYou can return two Yellow-only cards from your Trash to the Hand. Also, if it's your Main Step, you can negate an opposing active effect, besides any on-field effects.\n\nDuring OC & During Advent [LV1][LV2][LV3] (Your Attack Step)\nWhile you have summoned for four times or more in this turn, neither player can use cards with an odd number cost from the Hand/Removed Zone. This effect can't be prevented by opposing effects.",
   "image": "BS64-x03.png",
@@ -11457,7 +11462,8 @@
   "block": "66",
   "saga": 14,
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -11545,7 +11551,8 @@
   "saga": 14,
   "mechanics": [
    "Contract Advent",
-   "Ultra Armor"
+   "Ultra Armor",
+   "Fast Draw"
   ],
   "effects": [
    {
@@ -11704,7 +11711,8 @@
   "block": "66",
   "saga": 14,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -13039,9 +13047,6 @@
    },
    {
     "trigger": "ATTACKS",
-    "lv": [
-     1
-    ],
     "braved": true,
     "actions": [
      {
@@ -13053,9 +13058,6 @@
    },
    {
     "trigger": "BLOCKS",
-    "lv": [
-     1
-    ],
     "braved": true,
     "actions": [
      {
@@ -14291,7 +14293,9 @@
       "G Clef Cat"
      ],
      "notName": [
-      "SiegeTrooper"
+      "SiegeTrooper",
+      "Musha Siegfried",
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     },
     "if": {
@@ -14614,7 +14618,8 @@
   "block": "66",
   "saga": 14,
   "mechanics": [
-   "Reverse Contract Advent"
+   "Reverse Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -15890,7 +15895,8 @@
   "block": "67",
   "saga": 14,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -16148,7 +16154,8 @@
   "block": "67",
   "saga": 14,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -16766,7 +16773,8 @@
   "block": "67",
   "saga": 14,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -20598,6 +20606,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -21041,7 +21052,10 @@
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BSC42-009",
@@ -21457,6 +21471,9 @@
     "trigger": "ATTACKS",
     "raw": "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22010,6 +22027,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22624,6 +22644,9 @@
     ],
     "raw": "[LV2][LV3] (When Attacks/Blocks) When only the opposing Spirit is destroyed via BP comparison, this Spirit refreshes."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22721,6 +22744,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Return an opposing Spirit to the Hand. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22784,6 +22810,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 3 ( (White Core) (White Core))}} Refresh an \"Armed Machine\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22881,6 +22910,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22999,6 +23031,9 @@
     "raw": "[LV2] (When Blocks) When only the opposing Spirit is destroyed by BP comparison, this Spirit refreshes.",
     "spiritOnly": true
    }
+  ],
+  "mechanics": [
+   "Ultra Armor"
   ]
  },
  {
@@ -23078,7 +23113,10 @@
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Ultra Armor"
+  ]
  },
  {
   "id": "BSC42-045",
@@ -23572,6 +23610,9 @@
     },
     "raw": "[LV1][LV2][LV3] When your Cost 2 Spirits are destroyed, you can draw a card."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -23804,6 +23845,9 @@
     ],
     "raw": "[LV2][LV3] (Start of Opposing Attack Step) Send two cores from your Trash to this Spirit."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -24074,6 +24118,9 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) Discard a card from the opposing decktop."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -24191,6 +24238,9 @@
     ],
     "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -27281,17 +27331,73 @@
    "Astral Dragon",
    "Ocean Emperor"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing 4000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, draw a card.",
+  "text": "Flash\nWhile you have \"The Future Pet, Dorat\", including being in Soul State/pre-advent, by paying Cost 4 ((Red Core)(Red Core)) to discard this card from your Hand, activate the (When Summoned/Attacks) effect written on this card.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\n(Once per turn: Same Name) Destroy an opposing 7000 BP or less Spirit, and when destroys, draw a card. If you have seven counters or more, instead, destroy an opposing Spirit with one symbol, and draw two cards.",
   "image": "CB28-RV002.png",
   "block": "10",
   "saga": 14,
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ],
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "sa",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit",
+       "bpLe": 7000
+      },
+      "if": {
+       "not": {
+        "counterGe": 7
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true,
+       "not": {
+        "counterGe": 7
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit",
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      },
+      "if": {
+       "counterGe": 7
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "counterGe": 7
+      }
+     }
+    ]
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -27299,24 +27405,55 @@
      2,
      3
     ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "sa",
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 4000
+      "match": {
+       "type": "Spirit",
+       "bpLe": 7000
+      },
+      "if": {
+       "not": {
+        "counterGe": 7
+       }
+      }
      },
      {
       "do": "DRAW",
       "n": 1,
       "if": {
-       "selfSoul": true
+       "prev": true,
+       "not": {
+        "counterGe": 7
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit",
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      },
+      "if": {
+       "counterGe": 7
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "counterGe": 7
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, draw a card."
+    ]
    }
   ],
-  "collab": [
-   "Godzilla"
+  "residual": [
+   "Flash\nWhile you have \"The Future Pet, Dorat\", including being in Soul State/pre-advent, by paying Cost 4 ((Red Core)(Red Core)) to discard this card from your Hand, activate the (When Summoned/Attacks) effect written on this card."
   ]
  },
  {
@@ -27348,15 +27485,15 @@
   "families": [
    "Ancient Dragon"
   ],
-  "text": "[LV1][LV2][LV3]\nWhen this Spirit is destroyed by opposing effects, it remains on the Field, exhausted.\n\n[LV2][LV3] (When Attacks)\nDestroy an opposing 6000 BP or less Spirit, and draw a card.",
+  "text": "[LV1][LV2][LV3]\nWhen this Spirit would leave the Field by an opposing effect, it can remain on the Field, exhausted.\n\n[LV1][LV2][LV3] (Your Turn)\nWhen an opposing Spirit is summoned, besides via Burst effects, by discarding any number of cards from your Hand, for each card discarded, destroy one of those Spirits.",
   "image": "CB28-RV003.png",
   "block": "10",
   "saga": 14,
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -27364,32 +27501,27 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "REMAIN_DESTROY",
-    "to": "self",
     "lv": [
      1,
      2,
      3
-    ]
+    ],
+    "flag": "REMAIN_DESTROY",
+    "to": "self"
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
+     1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "DESTROY",
-      "bpLe": 6000
-     },
-     {
-      "do": "DRAW",
-      "n": 1
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 6000 BP or less Spirit, and draw a card."
+    "flag": "REMAIN_RETURN",
+    "to": "self"
    }
+  ],
+  "residual": [
+   "[LV1][LV2][LV3] (Your Turn)\nWhen an opposing Spirit is summoned, besides via Burst effects, by discarding any number of cards from your Hand, for each card discarded, destroy one of those Spirits."
   ]
  },
  {
@@ -27421,7 +27553,7 @@
   "families": [
    "Ancient Dragon"
   ],
-  "text": "[LV1][LV2][LV3]\nThis Spirit's color and symbol are also treated as Green.\n\n[LV2][LV3] (When Attacks)\nDraw a card.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nDraw a card. Then, if you have \"Baby Godzilla\", including being in Soul State/pre-advent, your counter +2.\n\n[LV2][LV3] (Your Attack Step)\nWhile your \"Godzilla\" is attacking, the opponent can't end the Attack Step via effects.",
   "image": "CB28-RV004.png",
   "block": "10",
   "saga": 14,
@@ -27429,30 +27561,16 @@
    "10"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
   ],
   "effects": [
    {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "colors": [
-     "green"
-    ],
-    "symbol": true,
-    "color": true
-   },
-   {
     "trigger": "ATTACKS",
     "lv": [
+     1,
      2,
      3
     ],
@@ -27460,9 +27578,36 @@
      {
       "do": "DRAW",
       "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "hasNameAny": "Baby Godzilla"
+      }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Draw a card."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. Then, if you have \"Baby Godzilla\", including being in Soul State/pre-advent, your counter +2."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "match": {
+     "name": [
+      "Godzilla"
+     ],
+     "notName": [
+      "God Incarnate Godzilla"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -27485,17 +27630,13 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
    "Astral Dragon",
    "Ocean Emperor"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy three opposing 7000 BP or less Spirits/Ultimates.\n\n[LV2][LV3] {{Assault|2}} (When Attacks)\nThis Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses.",
+  "text": "Flash - {{Contract Advent|\"Dorat\"/\"Ghidorah\" & C2 or more|(Your Turn)}}\nBy sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2] (When Advents)\nYour counter +2. Then, you can destroy three opposing 7000 BP or less Spirits/Ultimates.\n\n{{OC|Counter 5 or more}}\nDuring OC & During Advent [LV1][LV2] (When Attacks)\n(Once per turn: Same Name) By paying three costs, send the (Soul Core) from your Trash to this Spirit.",
   "image": "CB28-RV005.png",
   "block": "10",
   "saga": 14,
@@ -27503,43 +27644,85 @@
    "10"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "M",
   "collab": [
    "Godzilla"
   ],
   "effects": [
    {
-    "trigger": "SUMMONED",
+    "trigger": "ADVENT",
     "lv": [
      1,
-     2,
-     3
+     2
     ],
     "actions": [
      {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
       "do": "DESTROY",
       "bpLe": 7000,
-      "n": 3
+      "n": 3,
+      "may": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy three opposing 7000 BP or less Spirits/Ultimates."
+    "raw": "[LV1][LV2] (When Advents) Your counter +2. Then, you can destroy three opposing 7000 BP or less Spirits/Ultimates."
    },
    {
     "trigger": "ATTACKS",
     "lv": [
-     2,
-     3
+     1,
+     2
     ],
+    "oc": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "advented": true,
+     "soulInTrash": true
+    },
     "actions": [
      {
-      "do": "ASSAULT",
-      "n": 2
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 3
+      },
+      "then": [
+       {
+        "do": "SOUL_TRASH_TO",
+        "self": true
+       }
+      ]
      }
-    ],
-    "optional": true,
-    "raw": "[LV2][LV3] {{Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses."
+    ]
    }
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Dorat",
+    "SpaceSuperKaiju King Ghidorah",
+    "Mecha-King Ghidorah",
+    "Keizer Ghidorah",
+    "Desghidorah",
+    "HighDimensionalKaiju Ghidorah",
+    "ApostleKing King Ghidorah",
+    "King Ghidorah (",
+    "King Ghidorah -",
+    "King Ghidorah ［"
+   ],
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "overCount": {
+   "count": 5
+  },
+  "mechanics": [
+   "Contract Advent"
   ]
  },
  {
@@ -27817,7 +28000,7 @@
   "families": [
    "Machine Beast"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nReturn an opposing Spirit to the Hand.\n\n[LV2] {{ua|Red}}\nThis Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects.",
+  "text": "[LV1][LV2] (When Summoned)\nYour counter +1, and put a core from the Void to this Spirit.\n\n[LV2]\nGive all your \"MechaGodzilla\"/\"Type-3 Kiryu\" Spirits \"{{ua|Red/White}} This Spirit is unaffected by opposing Red/White Spirit/Ultimate/Nexus/Magic effects.\"",
   "image": "CB28-RV011.png",
   "block": "10",
   "saga": 14,
@@ -27825,7 +28008,7 @@
    "10"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -27839,24 +28022,35 @@
     ],
     "actions": [
      {
-      "do": "BOUNCE_OPP",
-      "to": "hand",
-      "kind": "spirit"
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand.",
-    "spiritOnly": true
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "to": "self",
     "lv": [
      2
     ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "MechaGodzilla",
+      "Type-3 Kiryu"
+     ],
+     "type": "Spirit"
+    },
     "from": {
      "colors": [
-      "red"
+      "red",
+      "white"
      ],
      "types": [
       "Spirit",
@@ -27864,7 +28058,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] Give all your \"MechaGodzilla\"/\"Type-3 Kiryu\" Spirits \"{{ua|Red/White}} This Spirit is unaffected by opposing Red/White Spirit/Ultimate/Nexus/Magic effects.\""
    }
   ]
  },
@@ -27942,15 +28137,15 @@
    "Machine Beast",
    "Armed Machine"
   ],
-  "text": "[LV1][LV2][LV3] {{ua|Red/Green/Blue}}\nThis Spirit is unaffected by opposing Red/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\n\n[LV1][LV2][LV3] (When Blocks)\nThis Spirit gains +5000 BP.\n\n[LV2][LV3] (Opposing Attack Step)\nThis Spirit can block while exhausted.",
+  "text": "{{Mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set (Your Main Step)\nWhen you're summoning/deploying \"MechaGodzilla\"/\"Type-3 Kiryu\", fulfill three of its White reduction symbols.\n\n[LV1][LV2][LV3] {{ua|Red/Green/Blue}}\nThis Spirit is unaffected by opposing Red/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\n\n[LV2][LV3] (Opposing Attack Step)\nThis Spirit gains +5000 BP, and can block while exhausted.",
   "image": "CB28-RV013.png",
   "block": "10",
   "saga": 14,
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "collab": [
    "Godzilla"
@@ -27958,13 +28153,13 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "to": "self",
     "lv": [
      1,
      2,
      3
     ],
+    "flag": "UNAFFECTED",
+    "to": "self",
     "from": {
      "colors": [
       "red",
@@ -27981,28 +28176,37 @@
    },
    {
     "trigger": "STATIC",
-    "bp": 5000,
-    "to": "self",
-    "blockingOnly": true,
-    "lv": [
-     1,
-     2,
-     3
-    ]
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "BLOCK_EXHAUSTED",
-    "to": "self",
     "lv": [
      2,
      3
     ],
+    "bp": 5000,
+    "to": "self",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
     "if": {
      "step": "ATTACK",
      "oppTurn": true
     }
    }
+  ],
+  "mechanics": [
+   "Mirage",
+   "Ultra Armor"
+  ],
+  "residual": [
+   "{{Mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set (Your Main Step)\nWhen you're summoning/deploying \"MechaGodzilla\"/\"Type-3 Kiryu\", fulfill three of its White reduction symbols."
   ]
  },
  {
@@ -28255,7 +28459,7 @@
    }
   ],
   "families": [],
-  "text": "[LV1][LV2] (When Deployed)\nYou can reveal four cards from your decktop. Add a \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirit card among them to the Hand. Return any remaining cards to the deckbottom in any order.\n\n[LV2] (Opposing Attack Step)\nWhen your White Spirit blocks, put a core from the Void to any of your Spirits.",
+  "text": "[LV1][LV2] (When Deployed)\nYou can reveal five cards from your decktop. Among them, add a \"MechaGodzilla\"/\"Type-3 Kiryu\" Spirit card to the Hand. Return any remaining cards to the deckbottom.\n\n[LV2] (Opposing Attack Step)\nAll your White Spirits gain +3000 BP. Also, all your \"MechaGodzilla\"/\"Type-3 Kiryu\" can block while exhausted.",
   "image": "CB28-RV019.png",
   "block": "10",
   "saga": 14,
@@ -28263,7 +28467,7 @@
    "10"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -28275,10 +28479,11 @@
      1,
      2
     ],
+    "optional": true,
     "actions": [
      {
       "do": "REVEAL_PICK",
-      "n": 4,
+      "n": 5,
       "match": {
        "name": [
         "MechaGodzilla",
@@ -28289,28 +28494,40 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV1][LV2] (When Deployed) You can reveal four cards from your decktop. Add a \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirit card among them to the Hand. Return any remaining cards to the deckbottom in any order.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Deployed) You can reveal five cards from your decktop. Among them, add a \"MechaGodzilla\"/\"Type-3 Kiryu\" Spirit card to the Hand. Return any remaining cards to the deckbottom."
    },
    {
-    "trigger": "ALLY_BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "VOID_TO_CARD",
-      "n": 1,
-      "to": "anySpirit"
-     }
-    ],
-    "raw": "[LV2] (Opposing Attack Step) When your White Spirit blocks, put a core from the Void to any of your Spirits.",
+    "bp": 3000,
+    "to": "own",
     "match": {
      "color": [
       "white"
      ]
     },
     "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "MechaGodzilla",
+      "Type-3 Kiryu"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
      "oppTurn": true
     }
    }
@@ -28362,15 +28579,15 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nDestroy an opposing 10000 BP or less Spirit/Ultimate. After this effect resolves, return any number of \"Destoroyah\"-named Spirit cards from your Trash to the Hand.",
+  "text": "This card, revealed from your deck by your Red Spirit's effect, can be set without paying the cost. In this case, return your Mirage already set to the Hand.\n\n{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Opposing Attack Step)\n(Once per turn: Same Name) When an opposing Spirit attacks, you can reveal two cards from your decktop. Return the revealed cards to the deckbottom.\n\nFlash\nDestroy any number of opposing Spirits/Ultimates, up to a BP total of 15000.",
   "image": "CB28-RV021.png",
   "block": "10",
   "saga": 14,
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -28383,21 +28600,18 @@
    "value": 0,
    "actions": [
     {
-     "do": "DESTROY",
-     "bpLe": 10000
-    },
-    {
-     "do": "RETURN_TRASH",
-     "all": true,
-     "match": {
-      "name": [
-       "Destoroyah"
-      ],
-      "type": "Spirit"
-     }
+     "do": "DESTROY_TOTAL",
+     "total": 15000
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Mirage"
+  ],
+  "residual": [
+   "This card, revealed from your deck by your Red Spirit's effect, can be set without paying the cost. In this case, return your Mirage already set to the Hand.",
+   "{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Opposing Attack Step)\n(Once per turn: Same Name) When an opposing Spirit attacks, you can reveal two cards from your decktop. Return the revealed cards to the deckbottom."
+  ]
  },
  {
   "id": "CB28-RV022",
@@ -28412,15 +28626,15 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nRefresh one of your White Spirits. Then, refresh all \"Type-3 Kiryu\"/\"MechaGodzilla\"-named Spirits you control.",
+  "text": "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit.\n\nFlash\nRefresh your White Spirit. Then, during this turn, all your \"MechaGodzilla\"/\"Type-3 Kiryu\" Spirits gain an extra White symbol.",
   "image": "CB28-RV022.png",
   "block": "10",
   "saga": 14,
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -28435,21 +28649,32 @@
     {
      "do": "REFRESH_SPIRIT",
      "match": {
-      "color": "white"
+      "type": "Spirit",
+      "color": [
+       "white"
+      ]
      }
     },
     {
-     "do": "REFRESH_SPIRIT",
-     "all": true,
+     "do": "SYMBOL_PLUS_TURN",
+     "color": "white",
      "match": {
       "name": [
-       "Type-3 Kiryu",
-       "MechaGodzilla"
-      ]
-     }
+       "MechaGodzilla",
+       "Type-3 Kiryu"
+      ],
+      "type": "Spirit"
+     },
+     "all": true
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Mirage"
+  ],
+  "residual": [
+   "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
+  ]
  },
  {
   "id": "CB28-X01",

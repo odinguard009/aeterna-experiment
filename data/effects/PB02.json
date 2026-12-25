@@ -1,0 +1,12 @@
+[
+ {
+  "id": "PB02-G01",
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 4((Red Core)(Red Core)(Green Core))}} Destroy an opposing Nexus. When this effect destroys, draw a card. After this effect resolves, put this card face-up on your Removed Zone. If you control any \"Godzilla\"-named Spirit/Grandwalker Nexus, instead of putting it on the Removed Zone, you can summon it, without paying the cost."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ }
+]

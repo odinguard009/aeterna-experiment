@@ -37,7 +37,8 @@
     "flag": "IMMORTALITY",
     "to": "self",
     "costIn": [
-     3
+     3,
+     6
     ]
    }
   ],
@@ -48,21 +49,29 @@
  {
   "id": "SD59-RV003",
   "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "STATIC",
-    "flag": "IMMORTALITY",
-    "to": "self",
-    "costIn": [
-     5
-    ]
-   }
+  "residual": [
+   "{{Immortality|Cost 5}} (Either Attack Step)",
+   "You can summon this card from the Trash when your Cost 5 Spirit is destroyed.",
+   "[LV1][LV2] (When Summoned)",
+   "Draw a card. Then, if you have a Mirage set, send two cores from an opposing Spirit to the Reserve."
   ],
   "mechanics": [
    "Immortality"
-  ],
+  ]
+ },
+ {
+  "id": "SD59-RV004",
+  "fxComplete": false,
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "{{Immortality|\"Dragon Knight\"}} (Either Attack Step)",
+   "You can summon this card from the Trash when your \"Dragon Knight\"-named Spirit is destroyed.",
+   "{{Burst|After your Spirit is destroyed by the opponent}}",
+   "Destroy all opposing Spirits with two or less cores. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks)",
+   "You can discard one of your or the opponent's Bursts. When you've done so, send three cores from any opposing Spirits to the Reserve."
+  ],
+  "mechanics": [
+   "Immortality"
   ]
  },
  {

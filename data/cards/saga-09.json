@@ -378,7 +378,10 @@
   "bicon": [
    "5"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS44-009",
@@ -1508,7 +1511,11 @@
   "bicon": [
    "5"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "High Speed",
+   "Whirlwind"
+  ]
  },
  {
   "id": "BS44-032",
@@ -3211,7 +3218,10 @@
   "bicon": [
    "5"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Assault"
+  ]
  },
  {
   "id": "BS44-065",
@@ -3510,7 +3520,10 @@
     "bp": 3000
    }
   ],
-  "families": [],
+  "families": [
+   "Artificial Soldier",
+   "Beast Head"
+  ],
   "text": "During Brave (When Attacks)\nDraw a card. Then, discard a card from your Hand. When this effect discards a Blue card, ignoring the costs of Braves, destroy an opposing Cost 5 or less Spirit.",
   "image": "Jackal-Arms.png",
   "block": "44",
@@ -4888,7 +4901,8 @@
   "block": "44",
   "saga": 9,
   "mechanics": [
-   "Rush"
+   "Rush",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -10746,7 +10760,10 @@
   "bicon": [
    "5"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "BS45-RV006",
@@ -13279,11 +13296,7 @@
    {
     "trigger": "STATIC",
     "flag": "BURST_ON_DISCARD",
-    "to": "self",
-    "lv": [
-     1,
-     2
-    ]
+    "to": "self"
    },
    {
     "trigger": "BATTLE_WIN",
@@ -13966,7 +13979,8 @@
   "block": "46",
   "saga": 9,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -16279,7 +16293,8 @@
     "match": {
      "family": [
       "Investigator"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -18946,7 +18961,10 @@
   "bicon": [
    "5"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BS47-026",
@@ -19265,7 +19283,8 @@
   "block": "47",
   "saga": 9,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -19805,7 +19824,8 @@
   "block": "47",
   "saga": 9,
   "mechanics": [
-   "Horoscoping"
+   "Horoscoping",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [

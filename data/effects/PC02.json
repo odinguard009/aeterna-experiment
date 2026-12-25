@@ -1,23 +1,31 @@
 [
  {
   "id": "PC02-RV001",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
+    "flag": "SUMMON_SYMBOL",
     "to": "self",
     "lv": [
      1,
      2,
      3
     ],
-    "symbol": true,
-    "color": true,
-    "colors": [
-     "red"
-    ]
+    "color": "yellow",
+    "n": 1,
+    "match": {
+     "type": "Ultimate"
+    }
    }
+  ],
+  "residual": [
+   "{{mirage|Cost 2 ( (Yellow Core))}}",
+   "During Set (Your Attack Step)",
+   "When your \"Incarnate\" family Spirit attacks, send a card from the opposing decktop to the Trash. If that card's cost is lower than the attacking Spirit's, during that battle, that Spirit can't be blocked."
+  ],
+  "mechanics": [
+   "Spirit Soul"
   ]
  },
  {

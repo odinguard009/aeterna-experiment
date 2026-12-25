@@ -20,7 +20,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "noStack": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -45,7 +46,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "noStack": true
    },
    {
     "trigger": "ATTACKS",
@@ -103,7 +105,14 @@
       "n": 1,
       "if": {
        "not": {
-        "controlName": "Bashin Dan"
+        "ownCtrlMatch": {
+         "name": [
+          "Bashin Dan"
+         ],
+         "notName": [
+          "Grandwalker Bashin Dan"
+         ]
+        }
        }
       }
      },
@@ -111,7 +120,14 @@
       "do": "VOID_TO_RESERVE",
       "n": 1,
       "if": {
-       "controlName": "Bashin Dan"
+       "ownCtrlMatch": {
+        "name": [
+         "Bashin Dan"
+        ],
+        "notName": [
+         "Grandwalker Bashin Dan"
+        ]
+       }
       }
      }
     ],
@@ -134,6 +150,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {

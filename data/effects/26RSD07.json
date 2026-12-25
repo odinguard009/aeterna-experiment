@@ -505,7 +505,8 @@
  {
   "id": "26RSD07-X02",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Form Change"
   ],
   "legacy": true,
   "trueRelease": true,

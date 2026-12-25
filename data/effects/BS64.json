@@ -28,7 +28,8 @@
      ],
      "color": "red",
      "notName": [
-      "Siegfrieden"
+      "Siegfrieden",
+      "Musha Siegfried"
      ]
     }
    }
@@ -301,7 +302,8 @@
  {
   "id": "BS64-031",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -432,7 +434,8 @@
  {
   "id": "BS64-039",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -445,7 +448,8 @@
  {
   "id": "BS64-040",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -480,7 +484,8 @@
  {
   "id": "BS64-043",
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [

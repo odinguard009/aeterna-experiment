@@ -22,5 +22,16 @@
     ]
    }
   ]
+ },
+ {
+  "id": "LM18-G04",
+  "fxComplete": false,
+  "residual": [
+   "Flash [Accel] Cost 5 {red}{red}{purple}{purple} (This effect can be used from your hand.) Place 2 cores from an opposing Spirit/Ultimate in the opposing Reserve. After this effect, open this card and keep it in your hand.",
+   "[LV2][LV3] (When Attacks) You may discard the top 2 cards of your deck. For each Spirit card among them with \"Godzilla\" / \"Destoroyah\" in its card name, add 1 Red symbol to this Spirit."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
  }
 ]

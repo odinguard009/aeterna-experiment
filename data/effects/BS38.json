@@ -13,7 +13,8 @@
  {
   "id": "BS38-004",
   "mechanics": [
-   "True-Clash"
+   "True-Clash",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -789,7 +790,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV4][LV5] (When Attacks) Destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": false,
@@ -1249,6 +1251,17 @@
   ]
  },
  {
+  "id": "BS38-RV005",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Send cores from an opposing Cost 5 or less Spirit to their Reserve until only one core remains.",
+   "[LV2][LV3] (When Destroyed) Destroy an opposing Spirit with two or less cores on it."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
   "id": "BS38-RV007",
   "mechanics": [
    "Accel"
@@ -1409,7 +1422,8 @@
  {
   "id": "BS38-RV021",
   "mechanics": [
-   "Soul Burst"
+   "Soul Burst",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -1548,7 +1562,8 @@
      "family": [
       "Galaxian",
       "Astral Soul"
-     ]
+     ],
+     "noUlt": true
     },
     "if": {
      "sealed": true

@@ -51,7 +51,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy an opposing Nexus."
    }
   ],
   "fxComplete": false,

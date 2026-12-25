@@ -230,7 +230,8 @@
  {
   "id": "BS68-013",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Immortality"
   ],
   "fxComplete": false,
   "residual": [
@@ -1663,26 +1664,12 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "anyOf": [
-        {
-         "family": [
-          "Puppet Beast",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Puppet Beast",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
-        }
-       ]
+       "family": [
+        "Puppet Beast",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3
       }
      }
     ]
@@ -1716,7 +1703,11 @@
       "may": true
      }
     ],
-    "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve."
+    "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve.",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ]
    },
    {
     "trigger": "STATIC",

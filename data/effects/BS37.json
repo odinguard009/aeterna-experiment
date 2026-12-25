@@ -1098,7 +1098,8 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "costGe": 4,
+   "costGeR": 5
   },
   "effects": [
    {

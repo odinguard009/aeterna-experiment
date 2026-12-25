@@ -938,6 +938,17 @@
   ]
  },
  {
+  "id": "BS45-RV005",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Add an Ultimate card among them to your Hand. By paying one cost, instead of Ultimate card, add a Blue-only Grandwalker Nexus card to your Hand. Return the remaining cards to your deckbottom in any order.",
+   "[LV1][LV2] Spirit Soul: Blue - When you are summoning an Ultimate card, this Spirit gains an extra Blue Symbol."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
   "id": "BS45-RV006",
   "fxComplete": false,
   "residual": [

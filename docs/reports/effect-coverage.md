@@ -4,127 +4,127 @@
 
 | Tag | Kind | Meaning | Engine | Status | Cards |
 |---|---|---|---|---|---|
-| T_SUMMONED | trigger | (When Summoned) | SUMMONED | wired | 4516 |
-| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5354 |
-| T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 427 |
+| T_SUMMONED | trigger | (When Summoned) | SUMMONED | wired | 4523 |
+| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5363 |
+| T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 430 |
 | T_ALLY_BLOCKED | trigger | When your X is blocked | ALLY_BLOCKED | wired | 160 |
 | T_ALLY_SUMMONED | trigger | When your target Spirit is summoned (Neo-Core Charge) | ALLY_SUMMONED | wired | 442 |
-| T_ADVENT | trigger | (When Advents) | ADVENT | wired | 561 |
+| T_ADVENT | trigger | (When Advents) | ADVENT | wired | 564 |
 | T_START_ATTACK | trigger | (Start of Your Attack Step) | START_ATTACK | wired | 224 |
-| T_ALLY_LIFE_HIT | trigger | When your X reduces the opposing Life | ALLY_LIFE_HIT | wired | 223 |
-| T_ALLY_LOST | trigger | When your Spirit is depleted/destroyed by the opponent | ALLY_LOST | partial | 304 |
-| T_OPP_HAND_UP | trigger | When the opposing Hand increases | OPP_HAND_UP | wired | 118 |
-| T_MIRAGE_LIFE | trigger | [During Set] when a Life is reduced | MIRAGE_OWN_LIFE / MIRAGE_OPP_LIFE | partial | 513 |
-| C_MIRAGE_SET | condition | While a Mirage is set (any / of a given colour) | if.mirageSet (boolean) / if.mirageColor (array of colours; the set Mirage must carry one of them) | wired | 123 |
+| T_ALLY_LIFE_HIT | trigger | When your X reduces the opposing Life | ALLY_LIFE_HIT | wired | 224 |
+| T_ALLY_LOST | trigger | When your Spirit is depleted/destroyed by the opponent | ALLY_LOST | partial | 308 |
+| T_OPP_HAND_UP | trigger | When the opposing Hand increases | OPP_HAND_UP | wired | 116 |
+| T_MIRAGE_LIFE | trigger | [During Set] when a Life is reduced | MIRAGE_OWN_LIFE / MIRAGE_OPP_LIFE | partial | 529 |
+| C_MIRAGE_SET | condition | While a Mirage is set (any / of a given colour) | if.mirageSet (boolean) / if.mirageColor (array of colours; the set Mirage must carry one of them) | wired | 124 |
 | T_REVEALED | trigger | When revealed from the deck | REVEALED (+ actions MIRAGE_SET, DEPLOY_SELF) | partial | 166 |
 | T_ALLY_DESTROYS | trigger | When your X destroys an opposing Spirit | ALLY_DESTROYS (battle only) | partial | 18 |
 | T_FROM_HAND_BLOCKED | trigger | Deploy/summon this from the Hand when your X is blocked | ALLY_BLOCKED zone:'hand' + DEPLOY_SELF | wired | 1 |
 | T_ACTIVATE | trigger | [Main] / (Flash) activated abilities | ACTIVATE | wired | 154 |
-| A_DRAW | action | Draw N cards | DRAW | wired | 492 |
-| A_COUNTER | action | Your counter +N | COUNTER | wired | 514 |
-| A_DESTROY_BP | action | Destroy an opposing Spirit with BP N or less | DESTROY | wired | 480 |
+| A_DRAW | action | Draw N cards | DRAW | wired | 495 |
+| A_COUNTER | action | Your counter +N | COUNTER | wired | 527 |
+| A_DESTROY_BP | action | Destroy an opposing Spirit with BP N or less | DESTROY | wired | 486 |
 | A_DESTROY_NEXUS | action | Destroy an opposing Nexus | DESTROY nexus:true | wired | 123 |
-| A_BOUNCE | action | Return an opposing Spirit/Nexus to the Hand | BOUNCE_OPP | wired | 226 |
+| A_BOUNCE | action | Return an opposing Spirit/Nexus to the Hand | BOUNCE_OPP | wired | 228 |
 | A_BANISH | action | Banish | MAGIC_FX BANISH_BP_LE / BANISH_DESTROYED | partial | 257 |
-| A_BP_PLUS | action | +N BP this turn | BP_PLUS / STATIC bp | wired | 1822 |
-| A_REFRESH | action | Refresh a Spirit | REFRESH / REFRESH_SPIRIT | wired | 2434 |
+| A_BP_PLUS | action | +N BP this turn | BP_PLUS / STATIC bp | wired | 1828 |
+| A_REFRESH | action | Refresh a Spirit | REFRESH / REFRESH_SPIRIT | wired | 2432 |
 | A_CORE_TO_SELF | action | +1 core to this card | CORE_TO_SELF | wired | 371 |
-| A_TRASH_TO_RESERVE | action | Cores from the Trash to cards/Reserve | TRASH_CORES_TO | wired | 952 |
-| A_VOID | action | Cores to/from the Void | VOID_TO_RESERVE / VOID_TO_CARD / VOID_TO_TRASH / NEXUS_CORES_TO_VOID | wired | 2998 |
-| A_SOUL_STATE | action | Enter / leave Soul State | SOUL_ENTER / SOUL_SUMMON / SOUL_RETURN | wired | 598 |
-| A_SUMMON_FREE | action | Summon/deploy without paying the cost | SUMMON_HAND / SUMMON_SELF / SUMMON_FREE | wired | 2711 |
+| A_TRASH_TO_RESERVE | action | Cores from the Trash to cards/Reserve | TRASH_CORES_TO | wired | 950 |
+| A_VOID | action | Cores to/from the Void | VOID_TO_RESERVE / VOID_TO_CARD / VOID_TO_TRASH / NEXUS_CORES_TO_VOID | wired | 3001 |
+| A_SOUL_STATE | action | Enter / leave Soul State | SOUL_ENTER / SOUL_SUMMON / SOUL_RETURN | wired | 611 |
+| A_SUMMON_FREE | action | Summon/deploy without paying the cost | SUMMON_HAND / SUMMON_SELF / SUMMON_FREE | wired | 2717 |
 | A_SUMMON_PAID | action | Summon/deploy by paying the cost (cost reduction applies) | SUMMON_HAND / SOUL_SUMMON with pay:true; Revive | wired | 0 |
-| A_RETURN_TRASH | action | Return a card from the Trash to the Hand | RETURN_TRASH | wired | 583 |
-| A_REVEAL_DECK | action | Reveal N cards from the decktop and pick | SOUL_ENTER src:reveal / REVEAL_DEPLOY / REVEAL_ADD (Magic) | partial | 619 |
-| A_AWAKEN | action | Send cores from your Spirits to this Spirit | AWAKEN | wired | 105 |
-| A_LIFE_TO_RESERVE | action | Send Life to the Reserve | LIFE_TO_RESERVE | wired | 504 |
-| A_EXHAUST | action | Exhaust / depletion effects | EXHAUST_OPP (effect action) and MAGIC_FX EXHAUST_OPP | wired | 2741 |
-| A_DISCARD_OPP | action | Opponent discards | DISCARD_OPP_BURST only | partial | 393 |
-| A_SYMBOL | action | Extra symbol / symbol change | SYMBOL_PLUS (this battle) / SYMBOL_PLUS_TURN (this turn, coloured) | partial | 544 |
-| A_END_ATTACK | action | End the Attack Step | END_ATTACK_AFTER_BATTLE / STATIC NO_END_ATTACK | wired | 226 |
-| A_SEAL | action | Seal | SEAL action; manifest/contractAdvent "seal":true; fxIf sealed; p.lifeSoul | wired | 202 |
-| C_LIFE | condition | If your Life is N or less | lifeLe / lifeGe | wired | 229 |
+| A_RETURN_TRASH | action | Return a card from the Trash to the Hand | RETURN_TRASH | wired | 581 |
+| A_REVEAL_DECK | action | Reveal N cards from the decktop and pick | SOUL_ENTER src:reveal / REVEAL_DEPLOY / REVEAL_ADD (Magic) | partial | 620 |
+| A_AWAKEN | action | Send cores from your Spirits to this Spirit | AWAKEN | wired | 107 |
+| A_LIFE_TO_RESERVE | action | Send Life to the Reserve | LIFE_TO_RESERVE | wired | 503 |
+| A_EXHAUST | action | Exhaust / depletion effects | EXHAUST_OPP (effect action) and MAGIC_FX EXHAUST_OPP | wired | 2748 |
+| A_DISCARD_OPP | action | Opponent discards | DISCARD_OPP_BURST only | partial | 391 |
+| A_SYMBOL | action | Extra symbol / symbol change | SYMBOL_PLUS (this battle) / SYMBOL_PLUS_TURN (this turn, coloured) | partial | 548 |
+| A_END_ATTACK | action | End the Attack Step | END_ATTACK_AFTER_BATTLE / STATIC NO_END_ATTACK | wired | 229 |
+| A_SEAL | action | Seal | SEAL action; manifest/contractAdvent "seal":true; fxIf sealed; p.lifeSoul | wired | 201 |
+| C_LIFE | condition | If your Life is N or less | lifeLe / lifeGe | wired | 228 |
 | C_COUNTER | condition | Counter N or more / C-cost | counterGe | wired | 581 |
 | C_CONTROL | condition | If you control (incl. Soul State) a named card | controlName / hasName | wired | 575 |
-| C_ONCE | condition | (Once per Turn: Same Name) | once / sameName | wired | 844 |
+| C_ONCE | condition | (Once per Turn: Same Name) | once / sameName | wired | 847 |
 | C_OPP_TURN | condition | Opposing turn / Your turn | oppTurn | partial | 805 |
-| C_LEVEL | condition | [LV1][LV2] level gating | lv | wired | 12443 |
-| S_MUST_BLOCK | static | Must block if possible | STATIC flag MUST_BLOCK | wired | 190 |
-| S_NO_RETURN | static | Can't be returned from the Field | STATIC flag NO_RETURN | wired | 142 |
+| C_LEVEL | condition | [LV1][LV2] level gating | lv | wired | 12444 |
+| S_MUST_BLOCK | static | Must block if possible | STATIC flag MUST_BLOCK | wired | 189 |
+| S_NO_RETURN | static | Can't be returned from the Field | STATIC flag NO_RETURN | wired | 139 |
 | S_CORES_DRAW | static | Draw when cores are sent to this Spirit | STATIC flag CORES_DRAW | wired | 2 |
-| S_UNAFFECTED | static | Unaffected by opposing effects | STATIC flag UNAFFECTED {to: self|own, match, from: {colors, types}} (v0.58) and UNAFFECTED_SOUL (Ometeotl) via fxImmune(owner, target, acting effect); every FX_ACTIONS cands list skips immune opposing targets (02k-effects-immunity.js); HAND_UNAFFECTED (your Hand), card flags handUnaffected / trashUnaffected | partial | 1330 |
-| S_CANT_PREVENT | static | Can't be prevented/negated | action flag ignoreImmune (DESTROY coresLe since v0.39; every cands list honours it since v0.58) | partial | 227 |
-| K_BURST | keyword | Burst | card.burst | wired | 1837 |
+| S_UNAFFECTED | static | Unaffected by opposing effects | STATIC flag UNAFFECTED {to: self|own, match, from: {colors, types}} (v0.58) and UNAFFECTED_SOUL (Ometeotl) via fxImmune(owner, target, acting effect); every FX_ACTIONS cands list skips immune opposing targets (02k-effects-immunity.js); HAND_UNAFFECTED (your Hand), card flags handUnaffected / trashUnaffected | partial | 1328 |
+| S_CANT_PREVENT | static | Can't be prevented/negated | action flag ignoreImmune (DESTROY coresLe since v0.39; every cands list honours it since v0.58) | partial | 226 |
+| K_BURST | keyword | Burst | card.burst | wired | 1834 |
 | K_FLASH_BURST_FOLLOWUP | keyword | Burst then pay to use the Flash effect | burst.thenFlash (burstFlash) | wired | 2 |
-| K_MIRAGE | keyword | Mirage | card.mirage | partial | 603 |
-| K_ADVENT | keyword | Advent / Contract Advent | advent / contractAdvent | wired | 1566 |
-| K_MANIFEST | keyword | Manifest / Ultra Manifest | manifest {name, counterGe, turn: YOURS | EITHER_ATTACK | YOUR_ATTACK, ultra | seal}, trigger MANIFEST | wired | 102 |
+| K_MIRAGE | keyword | Mirage | card.mirage | partial | 608 |
+| K_ADVENT | keyword | Advent / Contract Advent | advent / contractAdvent | wired | 1569 |
+| K_MANIFEST | keyword | Manifest / Ultra Manifest | manifest {name, counterGe, turn: YOURS | EITHER_ATTACK | YOUR_ATTACK, ultra | seal}, trigger MANIFEST | wired | 103 |
 | K_REVIVE | keyword | Revive | revive:true | wired | 53 |
-| K_CONTRACT | keyword | Contract Field / Contract Skill | ACTIVATE + CONTRACT_FIELD_ADVENT | wired | 89 |
-| K_GRANDWALKER | keyword | Grandwalker Nexus core effects | (partly via VOID_/NEXUS_ actions) | partial | 1462 |
+| K_CONTRACT | keyword | Contract Field / Contract Skill | ACTIVATE + CONTRACT_FIELD_ADVENT | wired | 90 |
+| K_GRANDWALKER | keyword | Grandwalker Nexus core effects | (partly via VOID_/NEXUS_ actions) | partial | 1466 |
 | K_OVER_COUNT | keyword | Over Count | card "overCount": {count, bp}; effect modifier oc:true | wired | 4 |
-| K_BRAVE | keyword | Brave (braving) | type Brave + "brave": {bp, family, name, costGe, nexus:{name}}; combineBrave / separateBrave / braveSummon | partial | 2400 |
-| K_ULTIMATE | keyword | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target | type Ultimate, summonIf (v0.56: lifeGe, ctrl = you control N or more colour/cost/family Spirits/Ultimates), lvBase 3, lvNo; v0.56 Ultimate Trigger action ULT_TRIGGER + condition utHit (compiler: inline [LVn] (When Attacks) form only); open: Ultimate Trigger level/timing missing in the Fandom export, Double/Triple Ultimate Trigger, Guard / Trigger Counter, effects printed for Spirits only still reach Ultimates | partial | 3893 |
+| K_BRAVE | keyword | Brave (braving) | type Brave + "brave": {bp, family, name, costGe, nexus:{name}}; combineBrave / separateBrave / braveSummon | partial | 2403 |
+| K_ULTIMATE | keyword | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target | type Ultimate, summonIf (v0.56: lifeGe, ctrl = you control N or more colour/cost/family Spirits/Ultimates), lvBase 3, lvNo; v0.56 Ultimate Trigger action ULT_TRIGGER + condition utHit (compiler: inline [LVn] (When Attacks) form only); open: Ultimate Trigger level/timing missing in the Fandom export, Double/Triple Ultimate Trigger, Guard / Trigger Counter, effects printed for Spirits only still reach Ultimates | partial | 3901 |
 | K_TOKEN | keyword | Tokens | data/cards/tokens.json (type "Token Spirit" -> Spirit + token:true); action SEND_TOKEN {token,n,ask}; sendToken / tokenHome; per-player Token supply | wired | 35 |
 | K_HEAVY_EXHAUST | keyword | Heavy Exhaust | HEAVY_EXHAUST_OPP (setHeavy / refreshOne; flag heavy next to exhausted) | wired | 0 |
 | K_STANDARD_SUCCESSION | keyword | Standard: Succession / Soul Magic / Shinkai-ho | (not wired) | missing | 39 |
 | K_SEAL | keyword | Seal (Sealed state) | (not wired) | missing | 31 |
-| K_HIGH_SPEED | keyword | Flash - High Speed: summon this card from the Hand paying the cost and its Lv1 cores from the Reserve only | card "highSpeed": true; highSpeedOK / highSpeedSummon in the Flash Timing (human button, cpuHighSpeed) | wired | 235 |
-| K_CRUSH | keyword | Crush (When Attacks): discard cards equal to this Spirit's level from the opposing decktop | action CRUSH {n:"lv"|1-5}; ctx.crushed | wired | 109 |
+| K_HIGH_SPEED | keyword | Flash - High Speed: summon this card from the Hand paying the cost and its Lv1 cores from the Reserve only | card "highSpeed": true; highSpeedOK / highSpeedSummon in the Flash Timing (human button, cpuHighSpeed) | wired | 233 |
+| K_CRUSH | keyword | Crush (When Attacks): discard cards equal to this Spirit's level from the opposing decktop | action CRUSH {n:"lv"|1-5}; ctx.crushed | wired | 110 |
 | K_HOLY_LIFE | keyword | Holy Life (When Attacks): when this Spirit's attack reduces the opposing Life, put a Void core on your Life | ALLY_LIFE_HIT self + VOID_TO_LIFE | wired | 76 |
 | K_ULTRA_HOLY_LIFE | keyword | Ultra Holy Life (When Attacks): when blocked draw from the deckbottom; when not blocked put a Void core on your Life | (not wired: needs a "not blocked" trigger) | missing | 16 |
-| K_ACCEL | keyword | Accel: use this card's Accel effect from the Hand by paying the Accel cost; the card then goes where the text says (usually the Removed Zone) | ACCEL effect (cost, timing, optional reduction) used from the Hand; card then to the Removed Zone; Accel Spirits summonable from the Removed Zone in your Main Step (useAccel, summonFromRemoved) | partial | 471 |
+| K_ACCEL | keyword | Accel: use this card's Accel effect from the Hand by paying the Accel cost; the card then goes where the text says (usually the Removed Zone) | ACCEL effect (cost, timing, optional reduction) used from the Hand; card then to the Removed Zone; Accel Spirits summonable from the Removed Zone in your Main Step (useAccel, summonFromRemoved) | partial | 473 |
 | K_SILVER_WHEEL | keyword | Silver Wheel: a Flash effect that exhausts this Spirit as its cost | ACTIVATE {silverWheel, timing Main+Flash, cost exhaustSelf, once:false}; trigger SILVER_WHEEL after it resolves | partial | 16 |
 | K_ARMOR | keyword | Armor / Heavy Armor / Ultra Armor: unaffected by opposing effects of the listed colours | compiler unaffected_para -> STATIC UNAFFECTED from {colors, types} (v0.58) | partial | 441 |
 | K_NETHER_IMMORTALITY | keyword | Nether Immortality: when your matching "Nether" is destroyed, summon this card from the Trash | (not wired; close to DESTROYED + summon from Trash) | missing | 3 |
-| T_BLOCKS | trigger | (When Blocks): this Spirit blocks | BLOCKS; ATTACKS with alsoBlocks:true | wired | 254 |
-| T_DESTROYED | trigger | (When Destroyed) | DESTROYED | partial | 657 |
-| M_OPTIONAL | modifier | 'You can' = optional; 'You do' = mandatory | optional:true | wired | 6664 |
-| M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2008 |
-| M_IF_YOU_DO | modifier | 'You can X. If you do / When you've done so, Y' | if:{prev:true} | wired | 1293 |
-| M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2040 |
-| M_UP_TO | modifier | 'Up to X' can be 0 | human may stop / choose 0 | wired | 907 |
-| M_UNSTACKABLE | modifier | (Can't Stack): same effect cannot activate more than once at the same timing | noStack (effect field) | wired | 337 |
-| M_REPLACEMENT | modifier | 'Instead' = replacement effect | (Soul State 'instead' only) | partial | 526 |
+| T_BLOCKS | trigger | (When Blocks): this Spirit blocks | BLOCKS; ATTACKS with alsoBlocks:true | wired | 252 |
+| T_DESTROYED | trigger | (When Destroyed) | DESTROYED | partial | 656 |
+| M_OPTIONAL | modifier | 'You can' = optional; 'You do' = mandatory | optional:true | wired | 6681 |
+| M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2009 |
+| M_IF_YOU_DO | modifier | 'You can X. If you do / When you've done so, Y' | if:{prev:true} | wired | 1299 |
+| M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2053 |
+| M_UP_TO | modifier | 'Up to X' can be 0 | human may stop / choose 0 | wired | 909 |
+| M_UNSTACKABLE | modifier | (Can't Stack): same effect cannot activate more than once at the same timing | noStack (effect field) | wired | 338 |
+| M_REPLACEMENT | modifier | 'Instead' = replacement effect | (Soul State 'instead' only) | partial | 536 |
 | P_PRIORITY | rule | Priority: cannot > must > do = can; cannot be prevented > unaffected > cannot activate | v0.58: can't-block removes blockers before MUST_BLOCK; unaffected Spirits are not bound by MUST_BLOCK; ignoreImmune beats unaffected | partial | 0 |
 | P_SIMULTANEOUS | rule | Simultaneous triggers: continuous effects first, then triggered; the turn player orders within a category | fireFx ordering (owner only) | partial | 0 |
 | P_TARGETING | rule | Targets are chosen when the effect resolves and are not changed if they stop matching | (by design) | wired | 0 |
 | A_SOUL_TO_NEXUS | action | send your Soul Core to a named Grandwalker Nexus | SOUL_TO_NEXUS (+ trigger SOUL_PLACED) | wired | 5 |
 | T_SOUL_PLACED | trigger | when your Soul Core is sent/placed on your Nexus | SOUL_PLACED | wired | 3 |
 | T_MANIFESTS | trigger | (When Manifests) | MANIFEST | wired | 92 |
-| A_DESTROY_TOTAL | action | destroy any number of opposing Spirits up to a total BP | DESTROY_TOTAL | wired | 121 |
+| A_DESTROY_TOTAL | action | destroy any number of opposing Spirits up to a total BP | DESTROY_TOTAL | wired | 119 |
 | A_SEND_TOKEN | action | send out a Token from your Token supply | SEND_TOKEN | wired | 32 |
-| A_SYMBOL_PLUS | action | this Spirit gains extra symbols during this battle | SYMBOL_PLUS (inst.symBattle, cleared when the battle ends) | wired | 375 |
+| A_SYMBOL_PLUS | action | this Spirit gains extra symbols during this battle | SYMBOL_PLUS (inst.symBattle, cleared when the battle ends) | wired | 376 |
 | A_DESTROY_NOFX | action | destroy, and the effects of the destroyed target can't activate | DESTROY noFx:true | wired | 16 |
 | A_DESTROY_COST | action | destroy an opposing Spirit/Ultimate by cost: Cost N or less, cost equal or inferior to this Spirit's / the discarded card's, or the lowest/highest cost | DESTROY costLe | costLeSelf | costLeDiscarded | costRank | costBoost | wired | 276 |
 | M_COST_DESTROY_LIMIT | mechanic | increase the limit of your Cost Destruction effects (Bulwark Temple, Railgun on a Nexus) | STATIC flag COST_DESTROY_PLUS {n, perSagaBrave, srcFamily, nexusBrave} | wired | 1 |
-| A_LOOT | action | draw N cards, then discard M cards from the Hand (extra draws and fewer discards under conditions) | LOOT {draw, discard, drawPlus, discardLessPerName, famCostDestroy} | wired | 43 |
+| A_LOOT | action | draw N cards, then discard M cards from the Hand (extra draws and fewer discards under conditions) | LOOT {draw, discard, drawPlus, discardLessPerName, famCostDestroy} | wired | 45 |
 | A_CORE_OR_COUNTER | action | Neo-Core Charge Contract Field: instead of +1 core to the Nexus, +1 counter | CORE_OR_COUNTER | wired | 1 |
-| T_DURING_BRAVE | trigger | [During Brave]: the effect works only while a Brave is combined with this Spirit | effect flag braved:true; condition nexusBraved | wired | 479 |
+| T_DURING_BRAVE | trigger | [During Brave]: the effect works only while a Brave is combined with this Spirit | effect flag braved:true; condition nexusBraved | wired | 477 |
 | A_BRAVE_AS_SPIRIT | action | an effect summons a Brave card (from the Hand or revealed cards) as a Spirit without paying the cost | SUMMON_HAND / REVEAL_DEPLOY allowBrave:true | partial | 97 |
-| T_OPP_REMOVED | trigger | When cards are put onto the opposing Removed Zone | OPP_REMOVED (event REMOVED from toRemoved) | wired | 55 |
-| A_REMOVED_ZONE | action | Put onto the Removed Zone (hand, Trash, Spirit) | REMOVE_OPP_HAND, OPP_CHOOSES_REMOVE_HAND, REMOVE_OPP_TRASH, SEND_REMOVED | partial | 966 |
-| A_NO_BURST | action | The opponent can't activate Burst effects (this battle) | NO_BURST_BATTLE (G.noBurst, cleared when the battle ends) | partial | 179 |
-| A_VOID_TO_MATCHING | action | Put a core from the Void each to several matching Spirits/Nexuses | VOID_TO_MATCHING | wired | 121 |
-| A_MILL | action | Send cards from the top of your Deck to the Trash (discard from the decktop) | MILL (n, optional family + counter/draw); DECK_TO_TRASH_CORES for the Contractor Nexus version | wired | 323 |
+| T_OPP_REMOVED | trigger | When cards are put onto the opposing Removed Zone | OPP_REMOVED (event REMOVED from toRemoved) | wired | 54 |
+| A_REMOVED_ZONE | action | Put onto the Removed Zone (hand, Trash, Spirit) | REMOVE_OPP_HAND, OPP_CHOOSES_REMOVE_HAND, REMOVE_OPP_TRASH, SEND_REMOVED | partial | 958 |
+| A_NO_BURST | action | The opponent can't activate Burst effects (this battle) | NO_BURST_BATTLE (G.noBurst, cleared when the battle ends) | partial | 182 |
+| A_VOID_TO_MATCHING | action | Put a core from the Void each to several matching Spirits/Nexuses | VOID_TO_MATCHING | wired | 120 |
+| A_MILL | action | Send cards from the top of your Deck to the Trash (discard from the decktop) | MILL (n, optional family + counter/draw); DECK_TO_TRASH_CORES for the Contractor Nexus version | wired | 322 |
 | A_DISCARD_HAND | action | Discard cards from your Hand (the cost of "by discarding a card from your Hand, ...") | DISCARD_HAND as the cost of BY (the CPU throws away its cheapest card); match.color limits it to e.g. Purple | wired | 96 |
-| A_OPP_CORES_TO_RESERVE | action | Send cores from opposing Spirits/Ultimates to the opposing Reserve | OPP_CORES_TO_RESERVE ({targets, each} or {total}; drawPerDepleted) | wired | 84 |
+| A_OPP_CORES_TO_RESERVE | action | Send cores from opposing Spirits/Ultimates to the opposing Reserve | OPP_CORES_TO_RESERVE ({targets, each} or {total}; drawPerDepleted) | wired | 86 |
 | A_COUNTER_ONCE | action | Counter +n, limited to once per turn inside a longer effect | COUNTER_ONCE (p.onceUsed key per card name) | wired | 0 |
 | A_DESTROY_CORES_LE | action | Destroy an opposing Spirit/Ultimate with N cores or less on it | DESTROY coresLe (totalCores, Soul Core included) | wired | 12 |
-| A_CANT_ATTACK_BLOCK | action | An opposing Spirit/Ultimate can't attack/block during this game | CANT_ATTACK_BLOCK (flag noAB on the Spirit; reset when it leaves the Field) | partial | 223 |
+| A_CANT_ATTACK_BLOCK | action | An opposing Spirit/Ultimate can't attack/block during this game | CANT_ATTACK_BLOCK (flag noAB on the Spirit; reset when it leaves the Field) | partial | 222 |
 | C_OPP_NO_AB | condition | If any opposing Spirit is under can't attack/block effects | if.oppNoAB | wired | 9 |
 | C_OPP_NEXUS | condition | If the opponent controls any Nexus | if.oppNexusGe | wired | 7 |
 | A_DRAW_BOTTOM | action | Draw from the bottom of the Deck | DRAW_BOTTOM | wired | 114 |
-| A_REVEAL_ADD | action | Reveal cards from the Deck top, add matching cards, discard the rest | REVEAL_ADD ({n, add, match, moreIf}) | partial | 402 |
+| A_REVEAL_ADD | action | Reveal cards from the Deck top, add matching cards, discard the rest | REVEAL_ADD ({n, add, match, moreIf}) | partial | 403 |
 | A_DISCARD_ALL_HAND | action | Discard the entire Hand (at least one card) | DISCARD_ALL_HAND (cost of BY) | wired | 14 |
-| A_VOID_TO_LIFE | action | Put a core from the Void on your Life | VOID_TO_LIFE ({n, lifeLe}) | partial | 199 |
+| A_VOID_TO_LIFE | action | Put a core from the Void on your Life | VOID_TO_LIFE ({n, lifeLe}) | partial | 197 |
 | A_LIFE_TO_SELF | action | Send one of your Lives to this Spirit | LIFE_TO_SELF | partial | 3 |
 | A_NEXUS_CORES_TO_SELF | action | Send cores from your Nexus to this Spirit | NEXUS_CORES_TO_SELF | wired | 4 |
-| A_SELF_TO_HAND | action | Return this Spirit to your Hand | SELF_TO_HAND | wired | 58 |
+| A_SELF_TO_HAND | action | Return this Spirit to your Hand | SELF_TO_HAND | wired | 57 |
 | S_EXTRA_REDUCTION | static | All your matching cards gain an extra reduction symbol | STATIC flag EXTRA_REDUCTION ({color, n, match, lv}) | partial | 15 |
-| F_OTHER_NOSTACK | flag | "Your other X" and "(Can't Stack)" | effect flags other / noStack | wired | 458 |
+| F_OTHER_NOSTACK | flag | "Your other X" and "(Can't Stack)" | effect flags other / noStack | wired | 457 |
 | K_UNLEASH | keyword | SA Unleash N: when the trigger happens, you can send N cores from the named Grandwalker Nexus to this Spirit; the rest applies only when you did | BY {cost: NEXUS_CORES_TO_SELF {n,name}, then: [...]} (Vajrawurm, Agateram) | wired | 117 |
-| A_LIFE_TO_TRASH | action | Send opposing Life to the Trash (optionally one per differently named <family> Brave you control) | OPP_LIFE_TO_TRASH {n | perBraveNames} | wired | 77 |
+| A_LIFE_TO_TRASH | action | Send opposing Life to the Trash (optionally one per differently named <family> Brave you control) | OPP_LIFE_TO_TRASH {n | perBraveNames} | wired | 79 |
 | S_OPP_NO_BLOCK | static | (Your Attack Step) the opponent can't block | OPP_NO_BLOCK {minLv} at START_ATTACK; noBlockActive() empties the blocker list while the source stays at minLv | partial | 52 |
 | G_SUBJ_BRAVED | condition | When your <family> Brave Spirit attacks | ALLY_ATTACKS + subjBraved:<family> (attacker has a combined Brave; the Spirit or the Brave is of the family) | wired | 19 |
 | M_TRASH_TRIGGER | trigger | When this card is sent to the Trash from the Deck/Hand by the effect of your <X>: add it to the Hand and/or +1 core to a Grandwalker Nexus | card field trashTrigger {from, by, add, gwCore}; sentToTrashFx from DECK_TO_TRASH_CORES, MILL, DISCARD_HAND | wired | 52 |
@@ -133,11 +133,11 @@
 | M_TRASH_SYMBOLS | static | When using this card, you can also use symbols from your Trash to reduce the cost | card flag trashSymbols: effCost adds the symbols of Trash cards to the Field symbols | wired | 2 |
 | M_HAND_UNAFFECTED | static | This card in the Hand/Removed Zone is unaffected by opposing effects | card flag handUnaffected: REMOVE_OPP_HAND, OPP_CHOOSES_REMOVE_HAND and OPP_DISCARD_MAGIC_OR skip it (no opposing effect acts on the Removed Zone yet) | wired | 7 |
 | M_OPP_ATTACK_HAND | trigger | At the start of the opposing Attack Step, by sending N cores from your <X> Grandwalker Nexus to the Void, pay the cost to use this card from the Hand | magic.oppAttackHand {gwToVoid, match}; oppAttackHandFx after START_ATTACK | wired | 1 |
-| K_BURST_THEN_MAIN | keyword | Burst: then by paying the cost, activate the Main effect of this card; also activates when your <family> Brave is summoned (condition) | burst.thenMain -> burstFlash(p, inst, 'main'); burst.also {when:BRAVE_SUMMONED, match, if} -> maybeBurst from braveSummonedFx | wired | 55 |
-| A_BP_MINUS | action | Give opposing Spirits -N BP (this turn) | action BP_MINUS {n} (one opposing Spirit, v0.55) | partial | 476 |
-| T_BATTLE_WIN | trigger | (When Battles) when only the opposing Spirit is destroyed by BP comparison | BATTLE_WIN (v0.55) | partial | 198 |
-| K_RUSH | keyword | Rush: while you have a X symbol, the following effect activates next | per-action if {hasSymbol: colour} (v0.55) | partial | 259 |
-| T_DESTROYED_OPP | trigger | (When Destroyed by the Opponent) | DESTROYED + if {byOpp:true} (v0.55) | partial | 266 |
+| K_BURST_THEN_MAIN | keyword | Burst: then by paying the cost, activate the Main effect of this card; also activates when your <family> Brave is summoned (condition) | burst.thenMain -> burstFlash(p, inst, 'main'); burst.also {when:BRAVE_SUMMONED, match, if} -> maybeBurst from braveSummonedFx | wired | 56 |
+| A_BP_MINUS | action | Give opposing Spirits -N BP (this turn) | action BP_MINUS {n} (one opposing Spirit, v0.55) | partial | 478 |
+| T_BATTLE_WIN | trigger | (When Battles) when only the opposing Spirit is destroyed by BP comparison | BATTLE_WIN (v0.55) | partial | 196 |
+| K_RUSH | keyword | Rush: while you have a X symbol, the following effect activates next | per-action if {hasSymbol: colour} (v0.55) | partial | 258 |
+| T_DESTROYED_OPP | trigger | (When Destroyed by the Opponent) | DESTROYED + if {byOpp:true} (v0.55) | partial | 267 |
 | K_STANDARD_INVOKE | keyword | {{Invoke|Flash}} / {{Invoke|Main}} <cost> ▶ <effect> | ACTIVATE {invoke:true, timing, when, once, oncePer, cost} (v0.68, 02l-effects-invoke.js) | partial | 123 |
 | S1_LIFE_REDUCED | condition | If your Life was reduced (during) this turn | if {lifeReduced: true|false} (v0.88, 02a fxIf; lifeTake records p.lifeRedTurn) | wired | 10 |
 | S1_ALL_HAVE | condition | If all your Spirits/Nexuses have the X family / have <Team>; If all your Spirits are Cost 2/4/6/8 with the X family | if {allHave: {family|team|costIn, spiritsOnly}} (v0.88, 02p-effects-shared-shapes.js; teams from the [Team: X] / [Teams: X/Y] head line) | partial | 46 |
@@ -176,7 +176,7 @@
 | K_SIX_HEAVEN_COLOR | effect | Grand Field: fulfills one symbol color for Six Heaven Rush/Rebirth conditions | STATIC SIX_HEAVEN_COLOR | wired | 2 |
 | K_MAGIC_SOUL_TAX | effect | During this turn, while your named Spirit attacks, the opponent cannot use Magic unless they send their Soul Core to the Trash | MAGIC_SOUL_TAX_TURN | wired | 1 |
 | K_TRASH_ALL_MATCH | effect | Condition: every card in your Trash matches a description | if trashAllMatch | wired | 1 |
-| K_NO_REFRESH_OPP | effect | Opposing Spirits/Ultimates/Nexuses can't refresh while this applies | STATIC NO_REFRESH to:opp | wired | 36 |
+| K_NO_REFRESH_OPP | effect | Opposing Spirits/Ultimates/Nexuses can't refresh while this applies | STATIC NO_REFRESH to:opp | wired | 35 |
 | K_CTRL_SOUL_SPIRIT | effect | Condition: a Spirit of yours has a Soul Core on it | if ctrl {type:Spirit, soul:true, other?, colors?} | wired | 1 |
 | K_BRAVED_TO_NAMED | effect | During Brave: while braved to a Spirit with a given name | braved:true + if selfNameHas | wired | 3 |
 | K_DESTROY_OWN_ALL_BESIDES | effect | Besides this Spirit, destroy all your Spirits and Nexuses | DESTROY_OWN_ALL besides+nexus | wired | 1 |
@@ -223,32 +223,32 @@
 
 ## Missing / partial tags by number of cards that need them
 
-- **K_ULTIMATE** (partial, 3893 cards): Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target. 
-- **K_BRAVE** (partial, 2400 cards): Brave (braving). {"type":"Brave","brave":{"bp":5000,"family":["Ancient Dragon"]}}
-- **K_GRANDWALKER** (partial, 1462 cards): Grandwalker Nexus core effects. Core Charge, Grand Skill/Field are per card
-- **S_UNAFFECTED** (partial, 1330 cards): Unaffected by opposing effects. Banve, Unnis, Z Thunder
-- **A_REMOVED_ZONE** (partial, 966 cards): Put onto the Removed Zone (hand, Trash, Spirit). {"do":"SEND_REMOVED","n":1}
+- **K_ULTIMATE** (partial, 3901 cards): Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target. 
+- **K_BRAVE** (partial, 2403 cards): Brave (braving). {"type":"Brave","brave":{"bp":5000,"family":["Ancient Dragon"]}}
+- **K_GRANDWALKER** (partial, 1466 cards): Grandwalker Nexus core effects. Core Charge, Grand Skill/Field are per card
+- **S_UNAFFECTED** (partial, 1328 cards): Unaffected by opposing effects. Banve, Unnis, Z Thunder
+- **A_REMOVED_ZONE** (partial, 958 cards): Put onto the Removed Zone (hand, Trash, Spirit). {"do":"SEND_REMOVED","n":1}
 - **C_OPP_TURN** (partial, 805 cards): Opposing turn / Your turn. Your Turn limit on Flash only partly
-- **T_DESTROYED** (partial, 657 cards): (When Destroyed). {"trigger":"DESTROYED","lv":[2]}
-- **A_REVEAL_DECK** (partial, 619 cards): Reveal N cards from the decktop and pick. Spirit/Nexus reveal-and-deploy not generic yet
-- **K_MIRAGE** (partial, 603 cards): Mirage. 
-- **A_SYMBOL** (partial, 544 cards): Extra symbol / symbol change. Magma Call Flash
-- **M_REPLACEMENT** (partial, 526 cards): 'Instead' = replacement effect. 
-- **T_MIRAGE_LIFE** (partial, 513 cards): [During Set] when a Life is reduced. Other Mirage triggers (Flash, Soul State) are not wired
-- **A_BP_MINUS** (partial, 476 cards): Give opposing Spirits -N BP (this turn). {"do":"BP_MINUS","n":3000}
-- **K_ACCEL** (partial, 471 cards): Accel: use this card's Accel effect from the Hand by paying the Accel cost; the card then goes where the text says (usually the Removed Zone). BS68-045
+- **T_DESTROYED** (partial, 656 cards): (When Destroyed). {"trigger":"DESTROYED","lv":[2]}
+- **A_REVEAL_DECK** (partial, 620 cards): Reveal N cards from the decktop and pick. Spirit/Nexus reveal-and-deploy not generic yet
+- **K_MIRAGE** (partial, 608 cards): Mirage. 
+- **A_SYMBOL** (partial, 548 cards): Extra symbol / symbol change. Magma Call Flash
+- **M_REPLACEMENT** (partial, 536 cards): 'Instead' = replacement effect. 
+- **T_MIRAGE_LIFE** (partial, 529 cards): [During Set] when a Life is reduced. Other Mirage triggers (Flash, Soul State) are not wired
+- **A_BP_MINUS** (partial, 478 cards): Give opposing Spirits -N BP (this turn). {"do":"BP_MINUS","n":3000}
+- **K_ACCEL** (partial, 473 cards): Accel: use this card's Accel effect from the Hand by paying the Accel cost; the card then goes where the text says (usually the Removed Zone). BS68-045
 - **K_ARMOR** (partial, 441 cards): Armor / Heavy Armor / Ultra Armor: unaffected by opposing effects of the listed colours. BS02-040, BS14-035, BS17-035, BS20-035
-- **A_REVEAL_ADD** (partial, 402 cards): Reveal cards from the Deck top, add matching cards, discard the rest. {"do":"REVEAL_ADD","n":3,"add":1,"match":{"family":["Thunderive"]},"moreIf":{"counterGe":8}}
-- **A_DISCARD_OPP** (partial, 393 cards): Opponent discards. 
-- **T_ALLY_LOST** (partial, 304 cards): When your Spirit is depleted/destroyed by the opponent. Burst version uses ALLY_DESTROYED
-- **T_DESTROYED_OPP** (partial, 266 cards): (When Destroyed by the Opponent). {"trigger":"DESTROYED","if":{"byOpp":true}}
-- **K_RUSH** (partial, 259 cards): Rush: while you have a X symbol, the following effect activates next. {"do":"DRAW","n":1,"if":{"hasSymbol":"purple"}}
+- **A_REVEAL_ADD** (partial, 403 cards): Reveal cards from the Deck top, add matching cards, discard the rest. {"do":"REVEAL_ADD","n":3,"add":1,"match":{"family":["Thunderive"]},"moreIf":{"counterGe":8}}
+- **A_DISCARD_OPP** (partial, 391 cards): Opponent discards. 
+- **T_ALLY_LOST** (partial, 308 cards): When your Spirit is depleted/destroyed by the opponent. Burst version uses ALLY_DESTROYED
+- **T_DESTROYED_OPP** (partial, 267 cards): (When Destroyed by the Opponent). {"trigger":"DESTROYED","if":{"byOpp":true}}
+- **K_RUSH** (partial, 258 cards): Rush: while you have a X symbol, the following effect activates next. {"do":"DRAW","n":1,"if":{"hasSymbol":"purple"}}
 - **A_BANISH** (partial, 257 cards): Banish. Not available as an effect action
-- **S_CANT_PREVENT** (partial, 227 cards): Can't be prevented/negated. 
-- **A_CANT_ATTACK_BLOCK** (partial, 223 cards): An opposing Spirit/Ultimate can't attack/block during this game. {"do":"CANT_ATTACK_BLOCK","n":1}
-- **A_VOID_TO_LIFE** (partial, 199 cards): Put a core from the Void on your Life. {"do":"VOID_TO_LIFE","n":1,"lifeLe":3}
-- **T_BATTLE_WIN** (partial, 198 cards): (When Battles) when only the opposing Spirit is destroyed by BP comparison. {"trigger":"BATTLE_WIN","lv":[2]}
-- **A_NO_BURST** (partial, 179 cards): The opponent can't activate Burst effects (this battle). {"do":"NO_BURST_BATTLE"}
+- **S_CANT_PREVENT** (partial, 226 cards): Can't be prevented/negated. 
+- **A_CANT_ATTACK_BLOCK** (partial, 222 cards): An opposing Spirit/Ultimate can't attack/block during this game. {"do":"CANT_ATTACK_BLOCK","n":1}
+- **A_VOID_TO_LIFE** (partial, 197 cards): Put a core from the Void on your Life. {"do":"VOID_TO_LIFE","n":1,"lifeLe":3}
+- **T_BATTLE_WIN** (partial, 196 cards): (When Battles) when only the opposing Spirit is destroyed by BP comparison. {"trigger":"BATTLE_WIN","lv":[2]}
+- **A_NO_BURST** (partial, 182 cards): The opponent can't activate Burst effects (this battle). {"do":"NO_BURST_BATTLE"}
 - **K_CHANGE** (partial, 170 cards): a Spirit that can also be cast as Magic with a different cost; the cast replaces one of your Spirits. {"magic":{"alsoMagic":true,"change":{"cost":6,"reduction":{"red":1}}}}
 - **T_REVEALED** (partial, 166 cards): When revealed from the deck. {"trigger":"REVEALED","optional":true,"actions":[{"do":"MIRAGE_SET"}]}
 - **K_STANDARD_INVOKE** (partial, 123 cards): {{Invoke|Flash}} / {{Invoke|Main}} <cost> ▶ <effect>. {"trigger":"ACTIVATE","invoke":true,"timing":["MAIN","FLASH"],"when":"duringAttack","once":true,"cost":{"discard":{"match":{"family":["Windfang"]}}},"actions":[{"do":"BP_TARGET","n":3000,"to":"self","battle":true}]}

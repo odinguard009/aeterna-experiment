@@ -269,7 +269,8 @@
       "match": {
        "name": [
         "Kamen Rider Gaim",
-        "ArmoredBushin Dynastes"
+        "ArmoredBushin Dynastes",
+        "Zi-O Gaim Armor"
        ]
       },
       "costIn": [
@@ -386,7 +387,8 @@
       "match": {
        "name": [
         "Kamen Rider Gaim",
-        "ArmoredBushin Dynastes"
+        "ArmoredBushin Dynastes",
+        "Zi-O Gaim Armor"
        ]
       },
       "costIn": [
@@ -905,7 +907,8 @@
  {
   "id": "26RCB01-024",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Form Change"
   ],
   "legacy": true,
   "effects": [

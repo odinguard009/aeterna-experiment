@@ -2,82 +2,48 @@
  {
   "id": "EX13-03",
   "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "ACCEL",
-    "cost": 4,
-    "timing": [
-     "FLASH"
-    ],
-    "actions": [
-     {
-      "do": "EXHAUST_OPP",
-      "n": 1
-     }
-    ],
-    "raw": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}} Exhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone."
-   },
-   {
-    "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "VOID_TO_RESERVE",
-      "n": 1
-     }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve."
-   }
+  "residual": [
+   "[LV1][LV2] Windstorm: 1 (When Attacks)",
+   "When this Spirit is blocked, the opponent exhausts one of their Spirits.",
+   "[LV2]",
+   "When your \"Winged Beast\"/\"Astral Soul\" family Spirit is destroyed by the opponent, put a core from the Void to your Reserve."
   ],
   "mechanics": [
-   "Accel"
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "Windstorm"
   ]
  },
  {
-  "id": "EX13-05",
-  "mechanics": [
-   "Accel"
-  ],
-  "effects": [
-   {
-    "trigger": "ACCEL",
-    "cost": 7,
-    "timing": [
-     "FLASH"
-    ],
-    "actions": [
-     {
-      "do": "CANT_ATTACK_BLOCK_ALL",
-      "opp": true
-     }
-    ],
-    "raw": "Flash {{Accel|Cost 7 ( (Yellow Core) (Yellow Core))}} During this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone."
-   },
-   {
-    "trigger": "ALLY_LIFE_HIT",
-    "self": true,
-    "actions": [
-     {
-      "do": "VOID_TO_LIFE",
-      "n": 1
-     }
-    ],
-    "lv": [
-     2,
-     3
-    ],
-    "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
-   }
-  ],
+  "id": "EX13-07",
   "fxComplete": false,
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit. When this effect destroys any Spirit, draw a card.",
+   "[LV3] Charge Increase the limit of your \"BP Destruction effects\" by +1000."
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
+  "id": "EX13-08",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit. When this effect exhausts any Spirit, you can summon a Cost 3 or less Spirit card from your Hand, without paying the cost.",
+   "[LV3] Charge Increase the number of bodies to be exhausted by your “opponent-targeting exhaustion effects“ by +1."
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
+  "id": "EX13-09",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's LV from the opposing decktop.",
+   "[LV1][LV2][LV3] (When Attacks) When this Spirit's Crush discards any card with Burst effects, discard an opposing Burst.",
+   "[LV3] Charge Your \"opposing-deck-discarding effects\" discard +1 card."
+  ],
+  "mechanics": [
+   "Charge"
   ]
  },
  {

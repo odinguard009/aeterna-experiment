@@ -13,11 +13,28 @@
      "do": "DESTROY",
      "bpLe": 10000,
      "noFxIf": {
-      "hasNameAny": "Mugen"
+      "hasNameAny": [
+       "Mugen",
+       "Machinedramon"
+      ]
      }
     }
    ]
   }
+ },
+ {
+  "id": "SD67-RV001",
+  "fxComplete": false,
+  "residual": [
+   "In your Draw Step, if you control a \"Mugen\", including Soul State and being pre-advent, by discarding this card from your Hand, draw one more card.",
+   "[LV1][LV2] {{SSoul|Ultimate}}",
+   "When you're summoning an Ultimate card, this Spirit gains (an extra Ultimate Symbol).",
+   "[LV2]",
+   "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "SD67-RV002",
@@ -81,7 +98,7 @@
  },
  {
   "id": "SD67-RV005",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -92,28 +109,39 @@
     ],
     "actions": [
      {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
       "do": "LOOT",
-      "draw": 1,
-      "discard": 1
+      "draw": 2,
+      "discard": 2,
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 1,
+         "type": "Ultimate"
+        }
+       }
+      }
+     },
+     {
+      "do": "LOOT",
+      "draw": 3,
+      "discard": 2,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Ultimate"
+       }
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, discard a card from your Hand."
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "TREAT_HIGHEST",
-    "to": "self",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "if": {
-     "ctrl": {
-      "type": "Ultimate"
-     }
-    }
+    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, draw two cards, then discard two cards from your Hand. If you control an Ultimate, draw one more card with this effect."
    }
+  ],
+  "residual": [
+   "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
   ]
  },
  {

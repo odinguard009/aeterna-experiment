@@ -68,6 +68,17 @@
   ]
  },
  {
+  "id": "BS44-008",
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 5 ()}} Destroy an opposing 12000 BP or less Spirit. After this effect resolves, put this card face-up on your Removed Zone. If you control any \"Terra Dragon\" family Spirit with Advent, instead of sending it to the Removed Zone, you can add this card as a pre-advent to it.",
+   "[LV1][LV2] While you control any Spirit with Advent, this Spirit gains an extra Red symbol."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
   "id": "BS44-011",
   "effects": [
    {
@@ -342,6 +353,10 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] Whirlwind: 1 - (When Summoned) Heavy exhaust one opposing Spirit/Ultimate. (Heavily exhausted cards are turned upside down and become exhausted after refreshing once.)"
+  ],
+  "mechanics": [
+   "High Speed",
+   "Whirlwind"
   ]
  },
  {
@@ -851,6 +866,18 @@
   ]
  },
  {
+  "id": "BS44-064",
+  "fxComplete": false,
+  "residual": [
+   "While you have any \"Beast Head\" family Spirit card in your Trash, this set Burst is unaffected by opposing effects.",
+   "☼[ Burst: After Your Life Decreases] Ignoring the Cost of Braves, destroy one opposing Cost 8 or less Spirit. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] Assault: 1 - (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
+  ],
+  "mechanics": [
+   "Assault"
+  ]
+ },
+ {
   "id": "BS44-066",
   "mechanics": [
    "Advent"
@@ -1259,7 +1286,8 @@
  {
   "id": "BS44-RV004",
   "mechanics": [
-   "Rush"
+   "Rush",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [

@@ -195,7 +195,8 @@
  {
   "id": "BS67-013",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -280,7 +281,8 @@
  {
   "id": "BS67-018",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -475,7 +477,8 @@
  {
   "id": "BS67-030",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [

@@ -528,8 +528,7 @@
       "n": 1,
       "to": "self"
      }
-    ],
-    "raw": "[LV2] Flash - (Either Attack Step) By sending your (Soul Core) to the Trash, flip this Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -544,8 +543,7 @@
       "do": "COUNTER",
       "n": 1
      }
-    ],
-    "raw": "[LV2] Flash - (Either Attack Step) By sending your (Soul Core) to the Trash, flip this Spirit."
+    ]
    },
    {
     "trigger": "ALLY_NEXUS_DESTROYED",
@@ -564,7 +562,10 @@
     "actions": [
      {
       "do": "REBIRTH_FLIP",
-      "ask": true
+      "ask": true,
+      "if": {
+       "counterGe": 1
+      }
      }
     ]
    },
@@ -577,7 +578,8 @@
      2
     ],
     "if": {
-     "hasName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax",
+     "counterGe": 1
     }
    },
    {
@@ -748,7 +750,10 @@
     "actions": [
      {
       "do": "REBIRTH_FLIP",
-      "ask": true
+      "ask": true,
+      "if": {
+       "counterGe": 4
+      }
      }
     ]
    },
@@ -761,7 +766,8 @@
      2
     ],
     "if": {
-     "hasName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax",
+     "counterGe": 4
     }
    }
   ]
@@ -1200,7 +1206,10 @@
     "actions": [
      {
       "do": "REBIRTH_FLIP",
-      "ask": true
+      "ask": true,
+      "if": {
+       "counterGe": 2
+      }
      }
     ]
    },
@@ -1212,7 +1221,10 @@
      1,
      2,
      3
-    ]
+    ],
+    "if": {
+     "counterGe": 2
+    }
    },
    {
     "trigger": "OPP_BP0",
@@ -1457,7 +1469,8 @@
  {
   "id": "BS73-048",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Rebirth"
   ],
   "rebirthTo": "BS73-048B",
   "fxComplete": true,
@@ -1507,7 +1520,10 @@
     "actions": [
      {
       "do": "REBIRTH_FLIP",
-      "ask": true
+      "ask": true,
+      "if": {
+       "counterGe": 3
+      }
      }
     ]
    },
@@ -1519,7 +1535,10 @@
      1,
      2,
      3
-    ]
+    ],
+    "if": {
+     "counterGe": 3
+    }
    }
   ]
  },
@@ -1665,7 +1684,10 @@
     "actions": [
      {
       "do": "REBIRTH_FLIP",
-      "ask": true
+      "ask": true,
+      "if": {
+       "counterGe": 4
+      }
      }
     ]
    },
@@ -1677,7 +1699,10 @@
      1,
      2,
      3
-    ]
+    ],
+    "if": {
+     "counterGe": 4
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -1988,7 +2013,10 @@
     "actions": [
      {
       "do": "REBIRTH_FLIP",
-      "ask": true
+      "ask": true,
+      "if": {
+       "counterGe": 2
+      }
      }
     ]
    },
@@ -2000,7 +2028,8 @@
      1
     ],
     "if": {
-     "hasName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax",
+     "counterGe": 2
     }
    },
    {
@@ -3051,7 +3080,10 @@
     "actions": [
      {
       "do": "REBIRTH_FLIP",
-      "ask": true
+      "ask": true,
+      "if": {
+       "counterGe": 6
+      }
      }
     ],
     "raw": "[LV1][LV2] Rebirth6m When your \"Fungal Bed\" Token is sent out, or this Spirit would leave the Field due to opposing effects, including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can flip this Spirit."
@@ -3065,7 +3097,8 @@
      2
     ],
     "if": {
-     "hasName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax",
+     "counterGe": 6
     }
    },
    {
@@ -3117,7 +3150,8 @@
  {
   "id": "BS73-TX04",
   "mechanics": [
-   "Release"
+   "Release",
+   "Rebirth"
   ],
   "rebirthTo": "BS73-TX04B",
   "fxComplete": true,
@@ -3137,18 +3171,19 @@
       "do": "REBIRTH_FLIP",
       "ask": true,
       "coresGe": 4,
-      "trimLv1": true
+      "trimLv1": true,
+      "if": {
+       "counterGe": 4
+      }
      }
     ],
-    "raw": "Release: ◆When the Release condition is fulfilled, you can +1 core to this Nexus."
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "REBIRTH_ON_LEAVE",
-    "to": "self",
-    "lv": [
-     1
-    ]
+    "raw": "Release: ◆When the Release condition is fulfilled, you can +1 core to this Nexus.",
+    "match": {
+     "family": [
+      "Prismwing",
+      "Celtica"
+     ]
+    }
    },
    {
     "trigger": "STATIC",

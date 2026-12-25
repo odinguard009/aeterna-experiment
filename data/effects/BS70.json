@@ -757,7 +757,8 @@
  {
   "id": "BS70-036",
   "mechanics": [
-   "Silver Wheel"
+   "Silver Wheel",
+   "Ultra Armor"
   ],
   "fxComplete": true,
   "effects": [
@@ -1007,7 +1008,8 @@
  {
   "id": "BS70-045",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Silver Wheel"
   ],
   "fxComplete": false,
   "effects": [
@@ -1781,8 +1783,7 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) By sending a core, besides (Soul Core), from your Reserve to the Void, refresh a Spirit you control."
+    ]
    }
   ],
   "fxComplete": false,

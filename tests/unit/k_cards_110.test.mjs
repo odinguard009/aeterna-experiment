@@ -74,7 +74,7 @@ test('K-1135 BS74-034 AriArikui: Summoned with Yum-Kaax sends a Fungal Bed and p
     const beds = P.nexus.filter(n => n.id === 'BS73-T001'); const got = beds.map(b => b.cores);
     const y2 = BS.mkInst('BS73-CX01'); P.nexus = []; P.trash = [y2];
     const c = { p: P, opp: O, src: s, ctx: {} }; await BS.FX_ACTIONS.DEPLOY_NAMED_TRASH_SOUL.run(c, { do: 'DEPLOY_NAMED_TRASH_SOUL', name: 'Contractor Yum-Kaax' });
-    return { nb: beds.length, got, dep: P.nexus.includes(y2), hu: BS.CARDS['BS74-034'].handUnaffected, partial: BS.CARDS['BS74-034'].partial }; })()`);
+    return { nb: beds.length, got, dep: P.nexus.includes(y2), hu: BS.CARDS['BS74-034'].effects.some(e => e.flag === 'SET_UNAFFECTED'), partial: BS.CARDS['BS74-034'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.nb, 1, JSON.stringify(r)); assert.equal(r.got[0] >= 1, true, JSON.stringify(r)); assert.equal(r.dep, true, JSON.stringify(r)); assert.equal(r.hu, true, JSON.stringify(r));
 });
 

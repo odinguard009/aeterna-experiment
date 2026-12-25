@@ -18,6 +18,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -193,7 +196,10 @@
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BSC42-009",
@@ -345,6 +351,9 @@
     "trigger": "ATTACKS",
     "raw": "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -505,6 +514,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -706,6 +718,9 @@
     ],
     "raw": "[LV2][LV3] (When Attacks/Blocks) When only the opposing Spirit is destroyed via BP comparison, this Spirit refreshes."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -730,6 +745,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Return an opposing Spirit to the Hand. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -757,6 +775,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 3 ( (White Core) (White Core))}} Refresh an \"Armed Machine\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -778,6 +799,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -819,6 +843,9 @@
     "raw": "[LV2] (When Blocks) When only the opposing Spirit is destroyed by BP comparison, this Spirit refreshes.",
     "spiritOnly": true
    }
+  ],
+  "mechanics": [
+   "Ultra Armor"
   ]
  },
  {
@@ -861,7 +888,10 @@
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Ultra Armor"
+  ]
  },
  {
   "id": "BSC42-045",
@@ -986,6 +1016,9 @@
     },
     "raw": "[LV1][LV2][LV3] When your Cost 2 Spirits are destroyed, you can draw a card."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -1063,6 +1096,9 @@
     ],
     "raw": "[LV2][LV3] (Start of Opposing Attack Step) Send two cores from your Trash to this Spirit."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -1130,6 +1166,9 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) Discard a card from the opposing decktop."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -1169,6 +1208,9 @@
     ],
     "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {

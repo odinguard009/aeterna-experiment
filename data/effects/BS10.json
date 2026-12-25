@@ -97,7 +97,10 @@
     ]
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS10-006",
@@ -355,7 +358,8 @@
  {
   "id": "BS10-026",
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Windstorm"
   ],
   "highSpeed": true,
   "fxComplete": true,
@@ -813,7 +817,8 @@
  {
   "id": "BS10-054",
   "mechanics": [
-   "Crush"
+   "Crush",
+   "Assault"
   ],
   "effects": [
    {
@@ -1067,7 +1072,8 @@
    "costGe": 5
   },
   "mechanics": [
-   "Whirlwind"
+   "Whirlwind",
+   "Windstorm"
   ],
   "fxComplete": false,
   "residual": [
@@ -1125,6 +1131,9 @@
      ]
     }
    }
+  ],
+  "mechanics": [
+   "Armor"
   ]
  },
  {
@@ -1670,7 +1679,8 @@
           "n": 10
          }
         ]
-       }
+       },
+       "later": true
       }
      ]
     },

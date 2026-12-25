@@ -798,7 +798,8 @@
  {
   "id": "26RBS01-030",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Shamanism"
   ],
   "legacy": true,
   "effects": [
@@ -1580,7 +1581,7 @@
         "Leucomyst"
        ]
       },
-      "n": 2
+      "count": 2
      }
     ],
     "raw": "[LV2] (Your End Step) You can target up to two \"Leucomyst\" family Spirits you control. Refresh them."
@@ -2428,7 +2429,8 @@
  {
   "id": "26RBS01-075",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Magirrate"
   ],
   "legacy": true,
   "effects": [
@@ -2858,7 +2860,8 @@
  {
   "id": "26RBS01-089",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Rumble"
   ],
   "legacy": true,
   "effects": [
@@ -3463,7 +3466,7 @@
         "Mineroid"
        ]
       },
-      "n": 2
+      "count": 2
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can target up to two of your \"Mineroid\" family Spirits. Refresh them."
@@ -4969,7 +4972,8 @@
  {
   "id": "26RBS01-X15",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Magirrate"
   ],
   "legacy": true,
   "trueRelease": true,
@@ -5097,7 +5101,8 @@
  {
   "id": "26RBS01-X18",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Rumble"
   ],
   "legacy": true,
   "trueRelease": true,

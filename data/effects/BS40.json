@@ -451,7 +451,8 @@
  {
   "id": "BS40-031",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -1212,12 +1213,12 @@
    "actions": [
     {
      "do": "REFRESH_SPIRIT",
-     "n": 2,
      "match": {
       "family": [
        "Winged Beast"
       ]
-     }
+     },
+     "count": 2
     }
    ]
   }

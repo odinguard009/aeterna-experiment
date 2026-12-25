@@ -1640,7 +1640,6 @@
     "lv": [
      2
     ],
-    "noStack": true,
     "optional": true,
     "actions": [
      {
@@ -12784,7 +12783,8 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "costGe": 4,
+   "costGeR": 5
   },
   "effects": [
    {
@@ -13616,7 +13616,8 @@
   "block": "38",
   "saga": 7,
   "mechanics": [
-   "True-Clash"
+   "True-Clash",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -16002,7 +16003,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV4][LV5] (When Attacks) Destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": false,
@@ -17537,8 +17539,9 @@
    }
   ],
   "families": [
-   "Zombie",
-   "Astral Soul"
+   "Ten Crown",
+   "Astral Soul",
+   "Zombie"
   ],
   "text": "[LV1][LV2][LV3] (When Attacks)\nSend cores from an opposing Cost 5 or less Spirit to their Reserve until only one core remains.\n\n[LV2][LV3] (When Destroyed)\nDestroy an opposing Spirit with two or less cores on it.",
   "image": "EX13-02.jpg",
@@ -17553,7 +17556,10 @@
   "bicon": [
    "5"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS38-RV006",
@@ -18274,7 +18280,8 @@
   "block": "38",
   "saga": 7,
   "mechanics": [
-   "Soul Burst"
+   "Soul Burst",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -18638,7 +18645,8 @@
      "family": [
       "Galaxian",
       "Astral Soul"
-     ]
+     ],
+     "noUlt": true
     },
     "if": {
      "sealed": true
@@ -23699,8 +23707,9 @@
    }
   ],
   "families": [
-   "Dark Snake",
-   "Astral Soul"
+   "Ten Crown",
+   "Astral Soul",
+   "Dark Snake"
   ],
   "text": "{{Immortality|Cost 7/8}} (Either Attack Step)\nYou can summon this Spirit card from the Trash when your Cost 7/8 Spirit is destroyed.\n\n[LV1][LV2][LV3] (When Destroyed)\nSend a core from any opposing Spirits to the Trash.",
   "image": "Jainagant.png",
@@ -24373,7 +24382,8 @@
   "block": "39",
   "saga": 7,
   "mechanics": [
-   "Trigger Counter"
+   "Trigger Counter",
+   "Accel"
   ],
   "fxComplete": false,
   "residual": [
@@ -24685,8 +24695,9 @@
    }
   ],
   "families": [
-   "Dark Snake",
-   "Astral Soul"
+   "Imagine",
+   "Astral Soul",
+   "Dark Snake"
   ],
   "text": "[LV1] (When Summoned)\nSend two cores from an opposing Spirit to their Reserve. When the number of cores on that Spirit is brought to 0 by this effect, draw a card.\n\nWhen Braved (When Attacks)\nSend a core from any opposing non-braved Spirit to their Reserve.",
   "image": "The KnightSnake Pendragon.gif",
@@ -29665,7 +29676,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
-   "white": 1
+   "white": 2
   },
   "symbols": 1,
   "levels": [

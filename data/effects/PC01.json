@@ -1,55 +1,16 @@
 [
  {
-  "id": "PC01-CP01",
+  "id": "PC01-RV001",
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ( (Blue Core))}}",
+   "During Set (Your Attack Step)",
+   "When your “Incarnate” family Spirit attacks, send a card from the opposing decktop to the Trash. If that card's cost is lower than the attacking Spirit's, destroy an opposing Spirit with the lowest cost.",
+   "[LV1][LV2][LV3] {{SSoul|Blue}}",
+   "When you are summoning an Ultimate card, this Spirit gains an extra Blue symbol."
+  ],
   "mechanics": [
-   "Double Ultimate Trigger"
-  ],
-  "summonIf": {
-   "ctrl": {
-    "n": 1,
-    "type": "Ultimate"
-   }
-  },
-  "fxComplete": false,
-  "residual": [
-   "Double Ultimate Trigger For each Ultimate Trigger hit, treat this Ultimate as being one LV higher. Double Hit If it hits twice, also, refresh this Ultimate. wutb",
-   "[LV6] (Your Attack Step) Besides [Ultimate-Drian], every Ultimate you control is treated as being on its highest LV."
-  ]
- },
- {
-  "id": "PC01-RV002",
-  "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     1
-    ],
-    "colors": [
-     "blue"
-    ],
-    "symbol": true,
-    "color": true
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     2,
-     3
-    ],
-    "colors": [
-     "red"
-    ],
-    "symbol": true,
-    "color": true
-   }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "Spirit Soul"
   ]
  }
 ]

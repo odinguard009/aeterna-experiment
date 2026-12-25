@@ -720,7 +720,8 @@
   "block": "68",
   "saga": 15,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Immortality"
   ],
   "fxComplete": false,
   "residual": [
@@ -3249,7 +3250,6 @@
    }
   ],
   "families": [
-   "Devotee",
    "Puppet Beast"
   ],
   "text": "{{burst|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}}\nSummon this card without paying the cost. Then, return opposing LV1/LV3/LV5 Spirits/Ultimates, one of each, to the deckbottom.\n\n[LV2][LV3] Ultra Holy Life (When Attacks)\nWhen blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
@@ -4504,7 +4504,14 @@
    "white": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 8
+   }
+  ],
   "families": [
    "Grandwalker",
    "Olym"
@@ -4547,7 +4554,7 @@
     "cores": 0
    },
    {
-    "cores": 2
+    "cores": 6
    }
   ],
   "families": [
@@ -4601,26 +4608,12 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "anyOf": [
-        {
-         "family": [
-          "Puppet Beast",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Puppet Beast",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
-        }
-       ]
+       "family": [
+        "Puppet Beast",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3
       }
      }
     ]
@@ -4654,7 +4647,11 @@
       "may": true
      }
     ],
-    "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve."
+    "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve.",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ]
    },
    {
     "trigger": "STATIC",
@@ -5806,7 +5803,8 @@
     "match": {
      "family": [
       "Primordial"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -6369,6 +6367,9 @@
         "DragonKnight",
         "DinosaurKnight Rajiard",
         "Camelot"
+       ],
+       "notName": [
+        "The DragonKnight Wagner"
        ]
       }
      }
@@ -7482,7 +7483,8 @@
       "Devotee",
       "Concluser"
      ],
-     "color": "green"
+     "color": "green",
+     "noUlt": true
     },
     "actions": [
      {
@@ -8282,8 +8284,9 @@
      2
     ],
     "match": {
-     "family": [
-      "Primordial"
+     "familyAll": [
+      "Primordial",
+      "Grandwalker"
      ],
      "type": "Nexus"
     },
@@ -8291,6 +8294,7 @@
      "types": [
       "Spirit",
       "Ultimate",
+      "Brave",
       "Nexus",
       "Magic"
      ],
@@ -10851,16 +10855,15 @@
    "actions": [
     {
      "do": "REFRESH_SPIRIT",
-     "n": 3,
      "match": {
       "family": [
        "Roaring Azure"
       ]
-     }
+     },
+     "count": 3
     },
     {
      "do": "REFRESH_SPIRIT",
-     "n": 3,
      "match": {
       "family": [
        "Roaring Azure"
@@ -10868,7 +10871,8 @@
      },
      "if": {
       "counterGe": 8
-     }
+     },
+     "count": 3
     }
    ]
   },
@@ -10965,17 +10969,7 @@
           "Primordial",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Reptile Beast",
-          "Primordial",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
+         "costGe": 3
         },
         {
          "family": [
@@ -11088,7 +11082,7 @@
     "cores": 0
    },
    {
-    "cores": 2
+    "cores": 6
    }
   ],
   "families": [
@@ -11234,7 +11228,14 @@
    "blue": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 2
+   }
+  ],
   "families": [
    "Grandwalker",
    "Vulrica"
@@ -11928,7 +11929,7 @@
   ],
   "families": [
    "Golden Cloud",
-   "Imaginary Beast"
+   "Fairy"
   ],
   "text": "Flash - (Opposing Attack Step)\nIf every card in your Trash has \"Golden Cloud\" family, you can summon this card from the Hand, treating all reduction symbols as fulfilled. When you've done so, if there is any face-up card in your deck,  during this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits/Ultimates.\n\n[LV2][LV3] (When Attacks/Blocks)\nReturn an opposing Spirit/Ultimate that isn't on its lowest LV to the deckbottom, and when returns, draw two cards from the deckbottom.",
   "image": "BS69-X08+.png",
@@ -13686,7 +13687,8 @@
   ],
   "families": [
    "Devotee",
-   "Soldier"
+   "Soldier",
+   "Blade Beast"
   ],
   "text": "(Cant' Stack) When your Spirit manis, if you control any \"Contractor Hermes\", you can summon this card from your Hand without paying the cost.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, you can put a card from the opposing Trash onto the Removed Zone. When you've done so, your counter +1, and draw a card.\n\n[LV2] (Your Attack Step)\nWhen your \"Blade Beast\" family Spirit attacks, put a random card from the opposing Hand to their Removed Zone. After this effect resolves, return a card in the opposing Removed Zone to the Hand.",
   "image": "BS70-031.png",
@@ -14018,7 +14020,8 @@
   "block": "70",
   "saga": 15,
   "mechanics": [
-   "Silver Wheel"
+   "Silver Wheel",
+   "Ultra Armor"
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2).",
@@ -14565,7 +14568,8 @@
   "block": "70",
   "saga": 15,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Silver Wheel"
   ],
   "fxComplete": false,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2).",
@@ -15869,7 +15873,7 @@
     "cores": 0
    },
    {
-    "cores": 1
+    "cores": 2
    }
   ],
   "families": [
@@ -16585,7 +16589,14 @@
    "purple": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 6
+   }
+  ],
   "families": [
    "Grandwalker",
    "Olym"
@@ -16624,7 +16635,14 @@
    "white": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 4
+   }
+  ],
   "families": [
    "Grandwalker",
    "Celtica"
@@ -16663,7 +16681,14 @@
    "yellow": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [
    "Grandwalker",
    "Primordial"
@@ -17492,8 +17517,7 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) By sending a core, besides (Soul Core), from your Reserve to the Void, refresh a Spirit you control."
+    ]
    }
   ],
   "fxComplete": false,
@@ -18362,7 +18386,8 @@
   "block": "71",
   "saga": 15,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -18488,7 +18513,8 @@
   "block": "71",
   "saga": 15,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -19774,7 +19800,7 @@
   "families": [
    "Number Contract",
    "Golden Cloud",
-   "Magician"
+   "Dark Artes"
   ],
   "text": "Flash - {{Contract Advent|Number Contract & C2 or more|(Your Turn)}}\nBy sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.\n\n[LV1][LV2] (When Advents)\n(Once per Turn: Same Name) The opponent draws 2~4 cards from their deck. Then, you draw a card  for each card the opponent draws. Neither player can activate \"When drawing/when draw/when increase Hand\" effects via these effects.\n\nDuring OC & During Advent [LV1][LV2] (When Attacks)\nIf the opposing Hand is eight or more, this Spirit can refresh.",
   "image": "BS71-050.png",
@@ -20428,7 +20454,7 @@
       "rest": "either"
      }
     ],
-    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal four cards from your decktop. You can summon a Saga Brave card among them, without paying the cost. Return any remaining cards to only the decktop or deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -20470,7 +20496,10 @@
       "costLe": 99
      }
     ],
-    "raw": "[LV2][LV3] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can discard a Magic card on the opposing Field."
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can discard a Magic card on the opposing Field.",
+    "match": {
+     "noUlt": true
+    }
    }
   ],
   "bicon": [
@@ -21851,7 +21880,11 @@
    "green": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Grandwalker",
    "Egyt"
@@ -21896,7 +21929,7 @@
     "cores": 0
    },
    {
-    "cores": 2
+    "cores": 4
    }
   ],
   "families": [
@@ -21926,32 +21959,26 @@
     ],
     "optional": true,
     "match": {
-     "family": [
-      "Scalostle",
-      "Devotee",
-      "Concluser"
-     ],
-     "costGe": 3
-    },
-    "actions": [
-     {
-      "do": "CORE_OR_COUNTER",
-      "n": 1
-     }
-    ]
-   },
-   {
-    "trigger": "ALLY_SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "optional": true,
-    "match": {
-     "family": [
-      "Scalostle"
-     ],
-     "type": "Brave"
+     "anyOf": [
+      {
+       "family": [
+        "Scalostle",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ]
+      },
+      {
+       "type": "Brave",
+       "family": [
+        "Scalostle"
+       ]
+      }
+     ]
     },
     "actions": [
      {
@@ -21974,13 +22001,24 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "family": [
-        "Scalostle",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3
-      }
+       "anyOf": [
+        {
+         "family": [
+          "Scalostle",
+          "Devotee",
+          "Concluser"
+         ],
+         "costGe": 3
+        },
+        {
+         "type": "Brave",
+         "family": [
+          "Scalostle"
+         ]
+        }
+       ]
+      },
+      "orCounter": true
      }
     ]
    },
@@ -22169,6 +22207,9 @@
      "mono": true,
      "name": [
       "Contractor"
+     ],
+     "notName": [
+      "Contractor Kai"
      ]
     }
    }
@@ -22334,7 +22375,8 @@
   "block": "71",
   "saga": 15,
   "mechanics": [
-   "Manifest"
+   "Manifest",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -29979,6 +30021,9 @@
      ]
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -30176,6 +30221,10 @@
     ],
     "raw": "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
+  ],
+  "mechanics": [
+   "Awaken",
+   "Accel"
   ]
  },
  {
@@ -30597,6 +30646,9 @@
     ],
     "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
+  ],
+  "mechanics": [
+   "True-Curse"
   ]
  },
  {
@@ -30658,6 +30710,9 @@
     ],
     "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
+  ],
+  "mechanics": [
+   "True-Curse"
   ]
  },
  {
@@ -30746,6 +30801,9 @@
     },
     "raw": "[LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
+  ],
+  "mechanics": [
+   "True-Curse"
   ]
  },
  {
@@ -31407,7 +31465,10 @@
     "raw": "[LV2] (When Attacks) Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BSC45-032",
@@ -31465,7 +31526,10 @@
     "raw": "[LV2][LV3] (When Destroyed) During this turn, give all your Spirits +5000 BP."
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BSC45-033",
@@ -31525,6 +31589,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}} Return an opposing exhausted Cost 6 or less Spirit to the Hand. After this effect resolves, put this card onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -31556,7 +31623,7 @@
    "Devotee",
    "Song Bird"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nPut a core from the Void each to this Spirit and another \"Devotee\"/\"Concluser\" family Spirit you control.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nPut a core from the Void each to a Spirit you control and a \"Devotee\"/\"Concluser\" family Spirit you control other than this Spirit.",
   "image": "BSC45-034.png",
   "block": "11",
   "saga": 15,
@@ -31576,8 +31643,9 @@
     ],
     "actions": [
      {
-      "do": "VOID_TO_SELF",
-      "n": 1
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
      },
      {
       "do": "VOID_TO_MATCHING",
@@ -31591,7 +31659,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to this Spirit and another \"Devotee\"/\"Concluser\" family Spirit you control."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to a Spirit you control and a \"Devotee\"/\"Concluser\" family Spirit you control other than this Spirit."
    }
   ]
  },
@@ -32221,6 +32289,9 @@
      "step": "ATTACK"
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -32327,7 +32398,10 @@
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Ultra Armor"
+  ]
  },
  {
   "id": "BSC45-048",
@@ -32733,6 +32807,9 @@
      "selfExhausted": false
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -33710,6 +33787,9 @@
      "all": 1
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -34333,7 +34413,7 @@
     "actions": [
      {
       "do": "REFRESH_SPIRIT",
-      "n": 10
+      "all": true
      }
     ],
     "optional": true,
@@ -37807,15 +37887,15 @@
    "Diva",
    "Stage Style"
   ],
-  "text": "[Team: Absolutes]\n\n[LV1][LV2] (Your Turn)\nWhen your Cost 8 or more \"Stage Style\" family Spirit is summoned, put three cores from the Void to this Spirit. This effect doesn't stack.\n\n[LV2] Solo Part\nIf (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects.",
+  "text": "[Team: Absolutes]\n\n[LV1][LV2] (Your Turn)\n(Once per turn: Same Name) When your Cost 7 or more \"Stage Style\" family \"Rose Berry\" is summoned/advents, you can put three cores from the Void to your Spirit. Also, if it was summoned via On Stage/Show Up, during this turn, it can't be blocked by opposing Spirits.\n\n[LV2] Solo Part\nWhile (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects.",
   "image": "BSC46-RV004.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "M",
   "effects": [
    {
@@ -37824,40 +37904,50 @@
      1,
      2
     ],
-    "if": {
-     "oppTurn": false
-    },
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "alsoAdvent": true,
     "match": {
-     "type": "Spirit",
      "family": [
       "Stage Style"
      ],
-     "costGe": 8
+     "name": [
+      "Rose Berry"
+     ],
+     "costGe": 7
     },
-    "noStack": true,
+    "if": {
+     "oppTurn": false
+    },
     "actions": [
      {
-      "do": "VOID_TO_SELF",
-      "n": 3
+      "do": "VOID_TO_CARD",
+      "n": 3,
+      "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] Solo Part While (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects."
    },
    {
     "trigger": "STATIC",
-    "flag": "NO_DESTROY_OPP",
-    "to": "own",
     "lv": [
      2
     ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
     "match": {
      "name": [
       "Rose Berry"
      ]
     },
     "if": {
-     "selfSoul": true
+     "srcSoul": true
     }
    }
+  ],
+  "residual": [
+   "Also, if it was summoned via On Stage/Show Up, during this turn, it can't be blocked by opposing Spirits."
   ]
  },
  {
@@ -38126,15 +38216,15 @@
    "School Style",
    "Stage Style"
   ],
-  "text": "[Teams: Grand Siesta/Absolutes]\n\n{{Burst|After an opposing Spirit/Ultimate attacks}}\nDuring this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. After this effect resolves, summon this card without paying the cost.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nDuring this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP.",
+  "text": "[Teams: Grand Siesta/Absolutes]\n\n{{Burst|After your Spirit is destroyed by the opponent}}\nSummon this card without paying the cost.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nOnce per turn, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP.\n\n[LV2][LV3] Show Up (Cost 5 or more & \"Saclaire Metum\")\nBy returning this Spirit to the Hand instead of attacking, summon the target card from your Hand, without paying the cost.",
   "image": "BSC46-RV010.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -38144,16 +38234,17 @@
      2,
      3
     ],
+    "once": true,
+    "onceKey": "sa",
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_MINUS",
-      "n": 3000,
+      "n": 5000,
       "targets": 1,
       "zeroDestroy": true
      }
-    ],
-    "spiritOnly": true,
-    "raw": "{{Burst|After an opposing Spirit/Ultimate attacks}} During this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. After this effect resolves, summon this card without paying the cost."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -38162,35 +38253,33 @@
      2,
      3
     ],
+    "once": true,
+    "onceKey": "sa",
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_MINUS",
-      "n": 3000,
+      "n": 5000,
       "targets": 1,
       "zeroDestroy": true
      }
-    ],
-    "spiritOnly": true,
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+    ]
    }
   ],
   "burst": {
-   "spiritOnly": [
-    0
-   ],
-   "when": "OPP_ATTACK",
+   "when": "ALLY_DESTROYED",
    "actions": [
-    {
-     "do": "BP_MINUS",
-     "n": 5000,
-     "targets": 1,
-     "zeroDestroy": true
-    },
     {
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Burst"
+  ],
+  "residual": [
+   "[LV2][LV3] Show Up (Cost 5 or more & \"Saclaire Metum\")\nBy returning this Spirit to the Hand instead of attacking, summon the target card from your Hand, without paying the cost."
+  ]
  },
  {
   "id": "BSC46-RV011",
@@ -50903,7 +50992,10 @@
     "onceKey": "CB34-032"
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "CB34-033",
@@ -53442,7 +53534,7 @@
    }
   ],
   "families": [],
-  "text": "[LV1][LV2] (Your Draw Step)\nBy discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.\n\n[LV2]\nThis Nexus' color and symbol are also treated as Red.",
+  "text": "While there are three or more \"Orphnoch\"-named Spirit cards in your Trash, this card/Nexus is also treated as \"Orphnoch\".\n\n[LV1][LV2] (Your Draw Step)\nBy discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.\n\n[LV2]\nAdd one Red symbol to this Nexus.",
   "image": "CB34-RV011.png",
   "block": "11",
   "saga": 15,
@@ -53498,19 +53590,19 @@
    },
    {
     "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
     "lv": [
      2
     ],
-    "actions": [],
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "colors": [
-     "red"
-    ],
-    "symbol": true,
-    "color": true
+    "color": "red",
+    "n": 1
    }
-  ]
+  ],
+  "alsoNamed": {
+   "name": "Orphnoch",
+   "trashGe": 3
+  }
  },
  {
   "id": "CB34-RV012",

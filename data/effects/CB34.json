@@ -90,7 +90,10 @@
     "onceKey": "CB34-032"
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "CB34-033",
@@ -259,18 +262,18 @@
    },
    {
     "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
     "lv": [
      2
     ],
-    "actions": [],
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "colors": [
-     "red"
-    ],
-    "symbol": true,
-    "color": true
+    "color": "red",
+    "n": 1
    }
-  ]
+  ],
+  "alsoNamed": {
+   "name": "Orphnoch",
+   "trashGe": 3
+  }
  }
 ]

@@ -494,7 +494,8 @@
  {
   "id": "BS76-026",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -554,7 +555,8 @@
  {
   "id": "BS76-036",
   "mechanics": [
-   "Silver Wheel"
+   "Silver Wheel",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -648,7 +650,8 @@
  {
   "id": "BS76-040",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "handUnaffected": true,
   "fxComplete": false,
@@ -881,7 +884,8 @@
     "match": {
      "family": [
       "Thunderive"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {

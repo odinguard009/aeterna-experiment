@@ -148,6 +148,18 @@
   ]
  },
  {
+  "id": "BS50-020",
+  "fxComplete": false,
+  "residual": [
+   "Immortality: 0/1/2 - (Either Attack Step) You can summon this card from your Trash when your Cost 0/1/2 Spirit is destroyed.",
+   "[LV1][LV2] (When Attacks) Send a core from any opposing Spirit/Ultimate to the Reserve. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) : During this battle, an opposing Spirit can't block."
+  ],
+  "mechanics": [
+   "Immortality",
+   "Rush"
+  ]
+ },
+ {
   "id": "BS50-022",
   "mechanics": [
    "Rush"
@@ -915,8 +927,7 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "costGe": 3,
-       "type": "Spirit"
+       "costGe": 3
       },
       "void": true,
       "max": 5,
@@ -1149,7 +1160,8 @@
  {
   "id": "BS50-X04",
   "mechanics": [
-   "Grand Advent"
+   "Grand Advent",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [

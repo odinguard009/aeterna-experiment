@@ -110,7 +110,7 @@ async function intentBraveSummon(p, inst) {
   if (!t || !seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) { boardView(); return false; }
   const c = effCost(p, card); let plan = null;
   if (wantPayChoice(p, c, 0)) { plan = await askPayment(p, card, c, 0); if (!plan) { boardView(); return false; } }
-  const side = await askBraveSide(p, inst);
+  const side = await askBraveSide(p, inst, t);
   if (!seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) return false;
   braveSummon(p, inst, t, plan, side); boardView(); await braveSummonedFx(p, inst);
   return true;
@@ -122,7 +122,7 @@ async function intentBraveField(p, f, sep) {
   if (card.type !== 'Brave' || !card.brave || !(host || p.spirits.includes(f))) return false;
   const L = braveTargets(p, f); if (!L.length) return false;
   const uid = await pickFromField({ text: `🗡 <b>${esc(card.name)}</b><br>Tap the Spirit to combine with.`, uids: L.map(s => s.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] }, p.key);
-  const t = L.find(s => s.uid === uid), side = t && !host ? await askBraveSide(p, f) : undefined;
+  const t = L.find(s => s.uid === uid), side = t && !host ? await askBraveSide(p, f, t) : undefined;
   const ok = !!t && seatCan(p.key) && isMainStep() && (host ? host.brave === f && imagineFree(p, host) : p.spirits.includes(f)) && braveFits(f, t);
   if (ok) combineBrave(p, f, t, side);
   boardView(); return ok;

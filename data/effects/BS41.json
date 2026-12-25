@@ -316,7 +316,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards."
    }
   ],
   "fxComplete": false,
@@ -447,7 +448,8 @@
  {
   "id": "BS41-031",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -1143,7 +1145,8 @@
     "to": "own",
     "match": {
      "name": [
-      "Pirate"
+      "Pirate",
+      "KaizokuRessya"
      ],
      "notName": [
       "PirateDeity Piscegalleon"
@@ -1166,7 +1169,8 @@
       ],
       "match": {
        "name": [
-        "Pirate"
+        "Pirate",
+        "KaizokuRessya"
        ],
        "costLe": 6,
        "notName": [
@@ -1383,7 +1387,10 @@
      "name": [
       "Wurm"
      ],
-     "type": "Spirit"
+     "type": "Spirit",
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
+     ]
     },
     "if": {
      "step": "MAIN",
@@ -1534,7 +1541,8 @@
  {
   "id": "BS41-RV006",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -1631,7 +1639,8 @@
  {
   "id": "BS41-X03",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [

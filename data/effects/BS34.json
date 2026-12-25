@@ -100,7 +100,10 @@
     }
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS34-008",
@@ -197,7 +200,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] {{catl|Purple}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Purple Soul Bursts."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -351,7 +354,8 @@
     "per": {
      "type": "Spirit",
      "name": [
-      "GenjiEightKnights"
+      "GenjiEightKnights",
+      "GenjiCommander Muryou"
      ]
     },
     "raw": "[LV1][LV2][LV3] For each \"Genji\"-named Spirit you control, this Spirit gains +3000 BP."
@@ -737,7 +741,8 @@
       "do": "REFRESH_SPIRIT",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] When the opponent draws, refresh a Spirit/Ultimate you control."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -935,6 +940,10 @@
        "match": {
         "name": [
          "The HeavenlyDemonKing God-Sechs"
+        ],
+        "notName": [
+         "-Type",
+         "Sechs X"
         ]
        }
       }

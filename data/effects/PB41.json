@@ -1,5 +1,17 @@
 [
  {
+  "id": "PB41-004",
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}} Summon this card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned) Ignoring the cost of Braves, you can return an opposing Cost 4 or less Spirit/Nexus to the deckbottom. For every two counters you have, increase the cost limit of this \"Deck Returning Effect\" by +1.",
+   "[LV2][LV3] {{ha|Green/Blue}} This Spirit is unaffected by opposing Green/Blue Spirit/Brave/Nexus/Magic effects."
+  ],
+  "mechanics": [
+   "Heavy Armor"
+  ]
+ },
+ {
   "id": "PB41-RV002",
   "fxComplete": false,
   "residual": [

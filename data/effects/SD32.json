@@ -92,6 +92,9 @@
      ]
     }
    }
+  ],
+  "mechanics": [
+   "Ultra Armor"
   ]
  },
  {
@@ -206,9 +209,6 @@
   "effects": [
    {
     "trigger": "ATTACKS",
-    "lv": [
-     1
-    ],
     "braved": true,
     "actions": [
      {
@@ -413,7 +413,8 @@
      3
     ],
     "match": {
-     "colorsGe": 2
+     "colorsGe": 2,
+     "noUlt": true
     },
     "if": {
      "selfSoul": true

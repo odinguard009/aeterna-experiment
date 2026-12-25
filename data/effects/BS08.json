@@ -475,7 +475,8 @@
  {
   "id": "BS08-027",
   "mechanics": [
-   "Tribute"
+   "Tribute",
+   "Windstorm"
   ],
   "effects": [
    {
@@ -1031,6 +1032,17 @@
   ]
  },
  {
+  "id": "BS08-064",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] During the turn this Nexus is deployed, cards can't be discarded from your deck. When this Nexus card is discarded from the deck by an opposing Spirit effect, deploy it without paying the cost.",
+   "[LV2] When cards would be discarded from your deck by an opposing non-Crush Spirit effect, by sending a core from your Life to the Reserve, negate that effect."
+  ],
+  "mechanics": [
+   "Crush"
+  ]
+ },
+ {
   "id": "BS08-065",
   "effects": [
    {
@@ -1212,16 +1224,13 @@
        "blackpa",
        "darkdi",
        "the ninththunderclap threesacredhorses byerley-dark-z",
-       "kamen rider kuuga ultimate form (dark eyes ver.)",
        "the fifth's fourdragonhorsemen black rider",
        "the dinosauralliance bladewings pterodark",
        "the grimreaperswordmaster darkness-mare",
-       "the sorcererinfernalking dark-clymenus",
        "black emperor general darkness griffon",
        "ultraman orb dark noir black schwarz",
        "the darkgreatemperor kaiser-darkness",
        "the blacksuperstarapostle blackwurm",
-       "the superstarapostle spitzer dragon",
        "kamen rider cronus chronicle gamer",
        "the masterdragonrider dark-crimson",
        "the darkdragon dark-tyrannosaura",
@@ -1258,7 +1267,37 @@
        "dark-bison",
        "blackshar",
        "darkpiyon",
-       "booblack"
+       "booblack",
+       "cross-z",
+       "kuuga",
+       "evol black hole",
+       "black knight squad",
+       "blackwargreymon",
+       "dark graphite",
+       "dark lugiel",
+       "dark-cerbelord",
+       "dark-liorider",
+       "overrex",
+       "darkbrontrident",
+       "darklops",
+       "darkmitsujarashi",
+       "darkrib-reaper",
+       "darksnopard",
+       "darktyrannomon",
+       "dark ghost",
+       "dark kabuto",
+       "dark kiva",
+       "xross saber",
+       "blackdragonrider darks",
+       "black king",
+       "dark-blade",
+       "dark zagi",
+       "dark-dragon-bazzel",
+       "dark-clymenus",
+       "king joe black",
+       "dark baltan",
+       "trigger dark",
+       "［black hound］"
       ]
      },
      "per": {
@@ -1451,7 +1490,8 @@
  {
   "id": "BS08-X32",
   "mechanics": [
-   "Tribute"
+   "Tribute",
+   "Ice Wall"
   ],
   "fxComplete": false,
   "residual": [
@@ -1463,7 +1503,8 @@
  {
   "id": "BS08-X34",
   "mechanics": [
-   "Crush"
+   "Crush",
+   "Assault"
   ],
   "effects": [
    {

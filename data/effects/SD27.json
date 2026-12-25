@@ -1,5 +1,16 @@
 [
  {
+  "id": "SD27-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{SSoul|Red}} When you're summoning an Ultimate card, this Spirit gains (Red Core) (an extra Red Symbol).",
+   "[LV2][LV3] (Your Main Step) All \"Galaxian\" family Spirit cards in your Hand/Removed Zone become Cost 5."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
   "id": "SD27-004",
   "fxComplete": false,
   "residual": [

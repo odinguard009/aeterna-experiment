@@ -74,6 +74,18 @@
   ]
  },
  {
+  "id": "SD43-003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) For every three cards on the opposing Hand, put one core from the Void to this Spirit.",
+   "[LV1][LV2][LV3] Except via Burst effects, neither player can summon Spirit cards without paying the cost.",
+   "[LV2][LV3] {{ha|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Brave/Nexus/Magic effects."
+  ],
+  "mechanics": [
+   "Heavy Armor"
+  ]
+ },
+ {
   "id": "SD43-004",
   "fxComplete": true,
   "effects": [
@@ -128,6 +140,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "mechanics": [
+   "Heavy Armor"
   ]
  },
  {
@@ -166,40 +181,48 @@
   }
  },
  {
-  "id": "SD43-CP01",
-  "mechanics": [
-   "Core Charge"
-  ],
-  "fxComplete": false,
-  "residual": [
-   "GWrule",
-   "Core Charge:",
-   "◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.",
-   "◆When this Nexus is deployed, if you do not control a Grnadwalker Nexus with the same card name, you can send three cards from your decktop to the Trash.",
-   "For each target card among them, put one core from the Void onto this Nexus.",
-   "{{gs|2}} [LV1][LV2] Flash -",
-   "(Send two core from this Nexus to the Void) Destroy an opposing 4000 BP or less Spirit.",
-   "Or, destroy an opposing Nexus.",
-   "Grand Field [LV2] (Your Attack Step)",
-   "At the end of your Brave Spirit's battle, send an opposing Life to their Reserve."
+  "id": "SD43-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Nexus",
+     "family": [
+      "Grandwalker"
+     ]
+    },
+    "noStack": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Main Step) When you deploy a Grandwalker Nexus, draw a card. This effect doesn't stack.",
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
-  "id": "SD43-CP02",
-  "mechanics": [
-   "Core Charge"
-  ],
+  "id": "SD43-RV003",
   "fxComplete": false,
   "residual": [
-   "GWrule",
-   "Core Charge:",
-   "◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.",
-   "◆When this Nexus is deployed, if you do not control a Grnadwalker Nexus with the same card name, you can send three cards from your decktop to the Trash.",
-   "For each target card among them, put one core from the Void onto this Nexus.",
-   "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step)",
-   "(Once per turn, send two core from this Nexus to the Void) Refresh an \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit you control.",
-   "Grand Field [LV2] (Your Attack Step)",
-   "When your \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit is blocked, refresh that Spirit."
+   "[LV1][LV2][LV3] Heavy Armor: Green/White/Yellow",
+   "This Spirit is unaffected by opposing Green/White/Yellow Spirit/Brave/Nexus/Magic effects.",
+   "[LV2][LV3] (When Attacks)",
+   "Return an opposing Spirit to the Hand. If the Spirit returned by this effect is Cost 4 or less, ignoring its Braves' cost, refresh an \"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit you control."
+  ],
+  "mechanics": [
+   "Heavy Armor"
   ]
  },
  {

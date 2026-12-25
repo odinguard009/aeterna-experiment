@@ -1,5 +1,16 @@
 [
  {
+  "id": "BS27-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add all \"Tri-Dragon Deity\" family Ultimate cards to your Hand. Return the remaining cards to your deckbottom in any order.",
+   "[LV1][LV2][LV3] Spirit Soul: Red - When you are summoning an Ultimate card, this Spirit gains an extra Red symbol."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
   "id": "BS27-002",
   "fxComplete": false,
   "residual": [
@@ -48,7 +59,10 @@
     "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card from your deck. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Exhaust an opposing Spirit."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS27-005",
@@ -216,6 +230,17 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3] (When Summoned) When summoned during (Either Attack Step), you can look at the contents of the top card of the opposing deck."
+  ]
+ },
+ {
+  "id": "BS27-019",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Spirit Soul: Green- When you summon an Ultimate card, this Spirit gains 1 extra Green Symbol.",
+   "[LV2] When you summon an \"Incarnate\" family Ultimate, move 1 core from Void to that Ultimate."
+  ],
+  "mechanics": [
+   "Spirit Soul"
   ]
  },
  {
@@ -600,6 +625,17 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] {{sb|Cost 2/6}} (When Battles) At the end of the battle, by destroying this Spirit, summon a Cost 2/6 Spirit card in the same family type as this Spirit from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS27-048",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Assault: 1 - (When Attacks) This spirit can, once per turn, be refreshed by exhausting one of your Nexuses.",
+   "[LV2][LV3] (Your Attack Step) When your Nexuses are exhausted by the \"Assault\" effect of your Spirits/Ultimates, destroy an opposing Nexus."
+  ],
+  "mechanics": [
+   "Assault"
   ]
  },
  {
@@ -1129,7 +1165,8 @@
  {
   "id": "BS27-077",
   "mechanics": [
-   "Trigger Counter"
+   "Trigger Counter",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -1240,6 +1277,18 @@
   "residual": [
    "[LV1][LV2][LV3] {{pb|2}} (When Battles) Put two cards from the opposing decktop under any opposing Spirits/Ultimates facedown. When those Spirits/Ultimates would leave the Field, the cards under them are discarded.",
    "[LV2][LV3] (When Attacks) When this Spirit is blocked, for every three cards under opposing Spirits/Ultimates, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "BS27-X02",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Destroy every opposing Cost 4 or less Spirit. For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV1][LV2][LV3] Assault: 1 - (When Attacks) This Spirit can, once per turn, be refreshed by exhausting one of your Nexuses.",
+   "[LV2][LV3] (When Attacks) The opponent can't use Cost 3/4 Magic."
+  ],
+  "mechanics": [
+   "Assault"
   ]
  },
  {

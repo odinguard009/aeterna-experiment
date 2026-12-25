@@ -106,8 +106,10 @@
     ],
     "if": {
      "attackStep": true,
-     "oppTurn": false,
-     "selfSoul": true
+     "oppTurn": false
+    },
+    "match": {
+     "hasSoul": true
     }
    }
   ]

@@ -99,7 +99,7 @@ test('K-1712 Prismwing cards BS73-043/048/051 (+B) and P25-04 are complete; Rebi
 test('K-1713 BS73-TX04: FLASH_RESOLVED gives +1 core, flips at 4+ cores and trims the new Spirit to its LV1 cost', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${setup}
-    const n = BS.mkInst('BS73-TX04'); n.cores = 3; P.nexus = [n]; P.spirits = []; P.reserve.n = 3; P.void = 0; P.count = 0;
+    const n = BS.mkInst('BS73-TX04'); n.cores = 3; P.nexus = [n]; P.spirits = []; P.reserve.n = 3; P.void = 0; P.count = 4;
     await BS.fireFx(P, 'FLASH_RESOLVED', null, { subject: BS.mkInst('BS73-051') });
     const b = P.spirits.find(s => s.id === 'BS73-TX04B');
     return { flipped: !!b, nexusLeft: P.nexus.length, cores: b ? b.cores : -1, voidN: P.void, complete: BS.CARDS['BS73-TX04'].partial === false && BS.CARDS['BS73-TX04B'].partial === false };

@@ -1728,7 +1728,10 @@
       "nexus": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] When opposing Spirits are summoned by an effect, send a number of cores from the opposing Field to the Trash equal to the cost of one of those Spirits."
+    "raw": "[LV1][LV2][LV3] When opposing Spirits are summoned by an effect, send a number of cores from the opposing Field to the Trash equal to the cost of one of those Spirits.",
+    "match": {
+     "noUlt": true
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -3454,8 +3457,7 @@
       },
       "with": "hand"
      }
-    ],
-    "raw": "Flash - {{Contract Advent|Silver Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+    ]
    },
    {
     "trigger": "ADVENT",
@@ -3475,8 +3477,7 @@
       },
       "with": "hand"
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal four cards from your decktop. Swap any number of \"Silver Zero\" family cards among them with cards from your Hand. Return the revealed cards to the deckbottom."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -4001,7 +4002,8 @@
   "block": "60",
   "saga": 13,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Heavy Armor"
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
@@ -10604,7 +10606,8 @@
   "block": "61",
   "saga": 13,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -12638,10 +12641,11 @@
    }
   ],
   "families": [
+   "Incarnate",
    "Tri-Dragon Deity",
    "Dragon Warrior"
   ],
-  "text": "{{sumcon|You control one or more Red Spirits}}\n\n{{Burst|After an opposing Spirit/Ultimate attacks}}\nIf your Life is three or less, send a core, besides , from your Reserve to your Life. After this effect resolves, summon this card without paying the cost.\n\nUltimate Trigger [LV4][LV5] (When Attacks/Blocks)\nWhen Ultimate Trigger hits, by setting a card with Burst effects from your Hand, refresh this Ultimate.\nutb",
+  "text": "{{sumcon|You control one or more Incarnate Spirits, including Soul State and being pre-advent}}\n\n{{Burst|After an opposing Spirit/Ultimate attacks}}\nSummon this card without paying the cost. Then, you can put a core other than the (Soul Core) from your Reserve/Trash to your Life.\n\nUltimate Trigger [LV4][LV5] (When Attacks/Blocks)\nWhen Ultimate Trigger hits, by setting a Burst card from your Hand, refresh this Ultimate. Then, once per turn, you can draw a card.",
   "image": "BS61-CP01.png",
   "block": "61",
   "saga": 13,
@@ -12650,14 +12654,13 @@
   ],
   "fxComplete": false,
   "residual": [
-   "{{sumcon|You control one or more Red Spirits}}",
+   "{{sumcon|You control one or more Incarnate Spirits, including Soul State and being pre-advent}}",
    "{{Burst|After an opposing Spirit/Ultimate attacks}}",
-   "If your Life is three or less, send a core, besides , from your Reserve to your Life. After this effect resolves, summon this card without paying the cost.",
+   "Summon this card without paying the cost. Then, you can put a core other than the (Soul Core) from your Reserve/Trash to your Life.",
    "Ultimate Trigger [LV4][LV5] (When Attacks/Blocks)",
-   "When Ultimate Trigger hits, by setting a card with Burst effects from your Hand, refresh this Ultimate.",
-   "utb"
+   "When Ultimate Trigger hits, by setting a Burst card from your Hand, refresh this Ultimate. Then, once per turn, you can draw a card."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP"
  },
  {
@@ -12682,7 +12685,7 @@
   "families": [
    "Scarlet Flame"
   ],
-  "text": "[LV1][LV2] (Your Draw Step)\nIncrease the amount of cards you draw by +1. After you draw, discard a card from your Hand.\n\n[LV2] (Your Attack Step)\nEvery Spirit you control gains +1000 BP.",
+  "text": "{{mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set\nWhen the opponent increases cores from the Void by an effect, you can return a Red-only card from your Trash to the Hand.\n\n[LV1] (Your Draw Step)\nDraw one more card. After drawing, discard a card from your Hand.",
   "image": "BS61-CP04.png",
   "block": "61",
   "saga": 13,
@@ -12690,42 +12693,14 @@
    "9"
   ],
   "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "effects": [
-   {
-    "trigger": "DRAW_STEP",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "DRAW",
-      "n": 1
-     },
-     {
-      "do": "DISCARD_HAND",
-      "n": 1
-     }
-    ],
-    "raw": "[LV1][LV2] (Your Draw Step) Increase the amount of cards you draw by +1. After you draw, discard a card from your Hand."
-   },
-   {
-    "trigger": "STATIC",
-    "bp": 1000,
-    "to": "own",
-    "lv": [
-     2
-    ],
-    "if": {
-     "step": "ATTACK",
-     "oppTurn": false
-    }
-   }
-  ],
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "{{mirage|Cost 3 ( (Red Core) (Red Core))}}",
+   "During Set",
+   "When the opponent increases cores from the Void by an effect, you can return a Red-only card from your Trash to the Hand.",
+   "[LV1] (Your Draw Step)",
+   "Draw one more card. After drawing, discard a card from your Hand."
   ]
  },
  {
@@ -12750,7 +12725,7 @@
   "families": [
    "Silver Zero"
   ],
-  "text": "[LV1][LV2]\nYour Hand is unaffected by opposing Spirit/Brave/Nexus/Magic effects.\n\n[LV2] (Opposing Turn)\nWhen the opponent draws outside of Draw Step, you can draw a card.",
+  "text": "{{mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set\nYour set \"Silver Zero\" family Bursts are unaffected by opposing effects. Also, while you have five or less cards in your Hand, all White-only cards in your Hand are unaffected by opposing Spirit/Brave/Nexus/Magic effects.\n\n[LV1] (Opponent's Turn)\nWhen the opponent draws outside of the Draw Step, you can draw a card.",
   "image": "BS61-CP05.png",
   "block": "61",
   "saga": 13,
@@ -12758,38 +12733,14 @@
    "9"
   ],
   "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "effects": [
-   {
-    "trigger": "STATIC",
-    "lv": [
-     1,
-     2
-    ],
-    "flag": "HAND_UNAFFECTED"
-   },
-   {
-    "trigger": "OPP_DRAWS",
-    "lv": [
-     2
-    ],
-    "optional": true,
-    "if": {
-     "oppTurn": true,
-     "outsideDraw": true
-    },
-    "actions": [
-     {
-      "do": "DRAW",
-      "n": 1
-     }
-    ],
-    "raw": "[LV2] (Opposing Turn) When the opponent draws outside of Draw Step, you can draw a card."
-   }
-  ],
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "{{mirage|Cost 3 ( (White Core) (White Core))}}",
+   "During Set",
+   "Your set \"Silver Zero\" family Bursts are unaffected by opposing effects. Also, while you have five or less cards in your Hand, all White-only cards in your Hand are unaffected by opposing Spirit/Brave/Nexus/Magic effects.",
+   "[LV1] (Opponent's Turn)",
+   "When the opponent draws outside of the Draw Step, you can draw a card."
   ]
  },
  {
@@ -12807,7 +12758,7 @@
   "families": [
    "Azure Wave"
   ],
-  "text": "[LV1][LV2]\nThe (When Summoned) effects of Spirits/Braves, and (When Deployed) effects of Nexuses can't activate.\n\n[LV2] Flash - (Your Attack Step)\nBy sending a core from this Nexus to your Trash, once per turn, refresh this Nexus.",
+  "text": "{{mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (Your Turn)\nWhen a Cost 8 or more Blue-only Spirit card is discarded from your Hand, put a core from the Void to a Spirit/Nexus you control.\n\n[LV1]\n(When Summoned) effects of Spirits/Braves and (When Deployed) effects of Nexuses can't activate.",
   "image": "BS61-CP06.png",
   "block": "61",
   "saga": 13,
@@ -12816,12 +12767,13 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2]",
-   "The (When Summoned) effects of Spirits/Braves, and (When Deployed) effects of Nexuses can't activate.",
-   "[LV2] Flash - (Your Attack Step)",
-   "By sending a core from this Nexus to your Trash, once per turn, refresh this Nexus."
+   "{{mirage|Cost 3 ( (Blue Core) (Blue Core))}}",
+   "During Set (Your Turn)",
+   "When a Cost 8 or more Blue-only Spirit card is discarded from your Hand, put a core from the Void to a Spirit/Nexus you control.",
+   "[LV1]",
+   "(When Summoned) effects of Spirits/Braves and (When Deployed) effects of Nexuses can't activate."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP"
  },
  {
@@ -15448,7 +15400,8 @@
   "block": "62",
   "saga": 13,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "handUnaffected": true,
   "fxComplete": false,
@@ -16958,10 +16911,11 @@
    }
   ],
   "families": [
-   "Astral Deity",
-   "Armed Machine"
+   "Silver Contract",
+   "Silver Zero",
+   "Astral Deity"
   ],
-  "text": "[LV1][LV2][LV3] (Opposing Attack Step)\nWhen an opposing Spirit attacks, refresh this Spirit.\n\n[LV2][LV3] (When Blocks)\nWhen only the opposing Spirit is destroyed via BP comparison, return all opposing Spirits with BP inferior to that Spirit's to the Hand.\n\nWhen Braved [LV3] (Opposing Attack Step)\nAt the start of the step, target an opposing non-brave Spirit. That Spirit must attack if possible.",
+  "text": "You can {{Contract Advent}} onto this card in Soul State. When you do, put any number of cores from your Field/Reserve onto the card that advents.\n\nContract Pre-advent / Spirit [LV1][LV2] (Opposing Attack Step)\nWhen an opposing Spirit is exhausted, you can refresh a Spirit you control. Then, (Once per Turn: Same Name) your counter +3.\n\nContract Pre-advent / Spirit [LV1][LV2] Contract Armor: Red/Purple/Green + White/Blue\nThis Spirit is unaffected by opposing Red/Purple/Green Spirit/Brave/Nexus/Magic effects. While a \"Strikewurm\" is contract-advented onto this card, add White/Blue to this effect.",
   "image": "BS62-CP01.png",
   "block": "62",
   "saga": 13,
@@ -16970,14 +16924,13 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2][LV3] (Opposing Attack Step)",
-   "When an opposing Spirit attacks, refresh this Spirit.",
-   "[LV2][LV3] (When Blocks)",
-   "When only the opposing Spirit is destroyed via BP comparison, return all opposing Spirits with BP inferior to that Spirit's to the Hand.",
-   "When Braved [LV3] (Opposing Attack Step)",
-   "At the start of the step, target an opposing non-brave Spirit. That Spirit must attack if possible."
+   "You can {{Contract Advent}} onto this card in Soul State. When you do, put any number of cores from your Field/Reserve onto the card that advents.",
+   "Contract Pre-advent / Spirit [LV1][LV2] (Opposing Attack Step)",
+   "When an opposing Spirit is exhausted, you can refresh a Spirit you control. Then, (Once per Turn: Same Name) your counter +3.",
+   "Contract Pre-advent / Spirit [LV1][LV2] Contract Armor: Red/Purple/Green + White/Blue",
+   "This Spirit is unaffected by opposing Red/Purple/Green Spirit/Brave/Nexus/Magic effects. While a \"Strikewurm\" is contract-advented onto this card, add White/Blue to this effect."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP"
  },
  {
@@ -17006,10 +16959,11 @@
    }
   ],
   "families": [
+   "Silver Zero",
    "Astral Deity",
    "Armed Machine"
   ],
-  "text": "[LV1][LV2][LV3] {{ha|Variable}}\nThis Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the color(s) this Spirit currently has.\n\n[LV1][LV2][LV3] (Opposing Attack Step)\nWhen an opposing Spirit attacks, this Spirit refreshes.\n\nDuring Brave [LV2][LV3] (When Attacks/Blocks)\nReturn an opposing Spirit with BP equal or inferior to this Spirit's to the Hand.",
+  "text": "Flash - {{Contract Advent|Silver Zero/Astral Deity & Cost 5 or more|(Your Turn)}}\nBy sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.\n\n[LV1][LV2] (When Advents/Attacks/Blocks)\nYou can give your counter +1. Then, once per turn, you can return an opposing Spirit/Ultimate to the deckbottom.\n\n{{OC Condition|Five or more counters}}\nDuring OC [LV1][LV2] (When Attacks)\nDuring this turn, this Spirit can't be blocked. Also, once per turn, you can refresh this Spirit.",
   "image": "BS62-CP02.png",
   "block": "62",
   "saga": 13,
@@ -17018,14 +16972,15 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2][LV3] {{ha|Variable}}",
-   "This Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the color(s) this Spirit currently has.",
-   "[LV1][LV2][LV3] (Opposing Attack Step)",
-   "When an opposing Spirit attacks, this Spirit refreshes.",
-   "During Brave [LV2][LV3] (When Attacks/Blocks)",
-   "Return an opposing Spirit with BP equal or inferior to this Spirit's to the Hand."
+   "Flash - {{Contract Advent|Silver Zero/Astral Deity & Cost 5 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks/Blocks)",
+   "You can give your counter +1. Then, once per turn, you can return an opposing Spirit/Ultimate to the deckbottom.",
+   "{{OC Condition|Five or more counters}}",
+   "During OC [LV1][LV2] (When Attacks)",
+   "During this turn, this Spirit can't be blocked. Also, once per turn, you can refresh this Spirit."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP"
  },
  {
@@ -17050,7 +17005,7 @@
   "families": [
    "Blood Crystal"
   ],
-  "text": "[LV1][LV2] (When Deployed)\nDraw a card.\n\n[LV2] (Your Attack Step)\nWhen your \"Zombie\" family Spirit attacks, send a core from any opposing Spirits to the Reserve.",
+  "text": "{{mirage|Cost 3 ( (Purple Core) (Purple Core))}}\nDuring Set Flash - (Your Attack Step)\nOnce per turn, you can discard a Purple-only card from your Hand. If it is a \"Blood Crystal\" family card, send a core from any opposing Spirit to the Reserve. If it is a Cost 7 or more card without \"Blood Crystal\" family, send two cores from any opposing Spirits to the Reserve.\n\n[LV1] (When Deployed)\nDraw a card.",
   "image": "BS62-CP04.png",
   "block": "62",
   "saga": 13,
@@ -17058,46 +17013,14 @@
    "9"
   ],
   "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "effects": [
-   {
-    "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "DRAW",
-      "n": 1
-     }
-    ],
-    "raw": "[LV1][LV2] (When Deployed) Draw a card."
-   },
-   {
-    "trigger": "ALLY_ATTACKS",
-    "lv": [
-     2
-    ],
-    "match": {
-     "family": [
-      "Zombie"
-     ],
-     "noUlt": true
-    },
-    "actions": [
-     {
-      "do": "OPP_CORES_TO_RESERVE",
-      "targets": 1,
-      "each": 1
-     }
-    ],
-    "raw": "[LV2] (Your Attack Step) When your \"Zombie\" family Spirit attacks, send a core from any opposing Spirits to the Reserve."
-   }
-  ],
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "{{mirage|Cost 3 ( (Purple Core) (Purple Core))}}",
+   "During Set Flash - (Your Attack Step)",
+   "Once per turn, you can discard a Purple-only card from your Hand. If it is a \"Blood Crystal\" family card, send a core from any opposing Spirit to the Reserve. If it is a Cost 7 or more card without \"Blood Crystal\" family, send two cores from any opposing Spirits to the Reserve.",
+   "[LV1] (When Deployed)",
+   "Draw a card."
   ]
  },
  {
@@ -17115,7 +17038,7 @@
   "families": [
    "Jade Thunder"
   ],
-  "text": "[LV1][LV2] (Your Core Step)\nBy not putting a core from the Void to your Reserve, draw a card.\n\n[LV2] (Opposing Attack Step)\nWhen your Life is reduced by the opponent, put a core from the Void each to every Brave Spirit you control.",
+  "text": "{{mirage|Cost 2 ( (Green Core))}}\nDuring Set (Opposing Attack Step)\nWhen the opponent reduces your Life, you can put a core from the Void to each of your Green Contract Spirits and each of your Spirits with a Green Contract card among its pre-advent cards.\n\n[LV1] (Your Core Step)\nBy not putting a core from the Void to your Reserve, draw a card.",
   "image": "BS62-CP05.png",
   "block": "62",
   "saga": 13,
@@ -17124,12 +17047,13 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2] (Your Core Step)",
-   "By not putting a core from the Void to your Reserve, draw a card.",
-   "[LV2] (Opposing Attack Step)",
-   "When your Life is reduced by the opponent, put a core from the Void each to every Brave Spirit you control."
+   "{{mirage|Cost 2 ( (Green Core))}}",
+   "During Set (Opposing Attack Step)",
+   "When the opponent reduces your Life, you can put a core from the Void to each of your Green Contract Spirits and each of your Spirits with a Green Contract card among its pre-advent cards.",
+   "[LV1] (Your Core Step)",
+   "By not putting a core from the Void to your Reserve, draw a card."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP"
  },
  {
@@ -17147,7 +17071,7 @@
   "families": [
    "Golden Cloud"
   ],
-  "text": "[LV1][LV2] (Opposing Turn)\nWhen your Yellow Spirits are destroyed, you can summon a \"Pentan\"-named Spirit card from your Hand, without paying the cost. However, any (When Summoned) effects of that Spirit can't activate.\n\n[LV2] (Your Attack Step)\nWhen your attacking \"Pentan\"/\"Empereur\"-named Spirit is blocked by an opposing Spirit with the same LV, refresh the attacking Spirit.",
+  "text": "{{mirage|Cost 2 ( (Yellow Core))}}\nDuring Set (Opponent's Turn)\nWhen your Yellow-only Spirit is destroyed by an opposing effect, you can summon a \"Pentan\"/\"Empereur\" from your Hand, without paying the cost.\n\n[LV1] (Your Attack Step)\nWhile your \"Song Bird\" family Spirit, or your Spirit with a Yellow Contract card among its pre-advent cards, attacks, the opponent can't end the Attack Step by effects.",
   "image": "BS62-CP06.png",
   "block": "62",
   "saga": 13,
@@ -17156,12 +17080,13 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2] (Opposing Turn)",
-   "When your Yellow Spirits are destroyed, you can summon a \"Pentan\"-named Spirit card from your Hand, without paying the cost. However, any (When Summoned) effects of that Spirit can't activate.",
-   "[LV2] (Your Attack Step)",
-   "When your attacking \"Pentan\"/\"Empereur\"-named Spirit is blocked by an opposing Spirit with the same LV, refresh the attacking Spirit."
+   "{{mirage|Cost 2 ( (Yellow Core))}}",
+   "During Set (Opponent's Turn)",
+   "When your Yellow-only Spirit is destroyed by an opposing effect, you can summon a \"Pentan\"/\"Empereur\" from your Hand, without paying the cost.",
+   "[LV1] (Your Attack Step)",
+   "While your \"Song Bird\" family Spirit, or your Spirit with a Yellow Contract card among its pre-advent cards, attacks, the opponent can't end the Attack Step by effects."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP"
  },
  {
@@ -19990,7 +19915,8 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -20175,7 +20101,8 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -20222,7 +20149,8 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -20269,7 +20197,9 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Load",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -20314,7 +20244,8 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "handUnaffected": true,
   "fxComplete": false,
@@ -21701,7 +21632,9 @@
   },
   "symbols": 0,
   "levels": [],
-  "families": [],
+  "families": [
+   "Blood Crystal"
+  ],
   "text": "{{mirage|Cost 3 ( (Purple Core) (Purple Core))}}\nDuring Set (When Set)\nSend a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.\n\nDuring Set Flash - (Either Attack Step)\nOnce per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains.\n\nFlash\nDraw a card.",
   "image": "BS63 084.png",
   "block": "63",
@@ -21833,7 +21766,9 @@
   },
   "symbols": 0,
   "levels": [],
-  "families": [],
+  "families": [
+   "Azure Wave"
+  ],
   "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nLook at the contents of an opposing Burst, and if it's a Magic card, discard that Burst.\n\nDuring Set\nWhile your “Azure Wave” family Spirit is attacking, you choose the steps of your Enchain.\n\nFlash\nIgnoring the cost of Braves, destroy an opposing Cost 6 or less Spirit/Ultimate.",
   "image": "BS63-088.png",
   "block": "63",
@@ -21995,7 +21930,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Main\nDestroy every LV1 Nexus.\n\nFlash\nDuring this turn, give a Spirit +3000 BP.",
+  "text": "{{mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (When this Mirage is Set)\nSend five cores from an opposing Grandwalker Nexus to the Void.\n\nMain\nDestroy all opposing LV1 Nexuses, and the effects of the destroyed Nexuses can't activate. Or, draw a card.",
   "image": "BS63-CP10.png",
   "block": "63",
   "saga": 13,
@@ -22003,34 +21938,14 @@
    "9"
   ],
   "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "magic": {
-   "timing": [
-    "MAIN",
-    "FLASH"
-   ],
-   "effect": null,
-   "value": 0,
-   "by": {
-    "MAIN": {
-     "effect": "ACTIONS",
-     "value": 0,
-     "actions": [
-      {
-       "do": "DESTROY_NEXUS_ALL",
-       "lv": 1
-      }
-     ]
-    },
-    "FLASH": {
-     "effect": "BP_PLUS",
-     "value": 3000
-    }
-   }
-  },
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "{{mirage|Cost 3 ( (Red Core) (Red Core))}}",
+   "During Set (When this Mirage is Set)",
+   "Send five cores from an opposing Grandwalker Nexus to the Void.",
+   "Main",
+   "Destroy all opposing LV1 Nexuses, and the effects of the destroyed Nexuses can't activate. Or, draw a card."
   ]
  },
  {
@@ -22374,7 +22289,8 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -34946,7 +34862,10 @@
     "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash. Also, if it's either Attack Step, refresh a \"Flash\" family Spirit you control."
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "CB25-027",
@@ -37815,9 +37734,18 @@
       "n": 1,
       "to": "anySpirit",
       "match": {
-       "name": [
-        "WILD TIGER",
-        "BARNABY BROOKS Jr."
+       "anyOf": [
+        {
+         "name": [
+          "WILD TIGER"
+         ]
+        },
+        {
+         "name": [
+          "BARNABY BROOKS Jr."
+         ],
+         "costGe": 4
+        }
        ]
       }
      }
@@ -38133,10 +38061,19 @@
       "do": "REVEAL_PICK",
       "n": 3,
       "match": {
-       "name": [
-        "WILD TIGER",
-        "BARNABY BROOKS Jr.",
-        "Double Chaser"
+       "anyOf": [
+        {
+         "name": [
+          "WILD TIGER",
+          "Double Chaser"
+         ]
+        },
+        {
+         "name": [
+          "BARNABY BROOKS Jr."
+         ],
+         "costGe": 4
+        }
        ]
       },
       "rest": "trash"

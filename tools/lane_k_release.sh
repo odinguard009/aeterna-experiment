@@ -102,7 +102,7 @@ git push origin HEAD:wip/lane-k
 B=$(git ls-remote --heads origin 'backup/*' | sed 's#.*refs/heads/##' | sort -V | tail -1 || true)
 if [ -n "${B:-}" ]; then
   n=$(gh api "repos/odinguard009/aeterna-experiment/compare/$B...main" --jq '[.commits[].commit.message | select(test("^v[0-9]"))] | length' 2>/dev/null || echo 0)
-  if [ "${n:-0}" -ge 5 ]; then git push -q origin "HEAD:refs/heads/backup/v$next" && echo "[release] backup/v$next pushed"; fi
+  if [ "${n:-0}" -ge 5 ]; then git push -q origin "HEAD:refs/heads/backup/v$next" ":refs/heads/$B" && echo "[release] backup/v$next pushed, $B replaced (at most 10 branches: docs/ai/deleted-branches.md)"; fi
 fi
 
 # Regression: dispatch, do not wait.

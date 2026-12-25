@@ -1,0 +1,14 @@
+[
+ {
+  "id": "CP13-01",
+  "fxComplete": false,
+  "residual": [
+   "You can have any number of copies of \"Minis Suicide Squad\" in your deck.",
+   "[LV1] Charge - Increase the limit of your \"BP destruction\" effects by +1000.",
+   "[LV1] For each \"Minis Suicide Squad\" you control, this Spirit gets +1000 BP."
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ }
+]

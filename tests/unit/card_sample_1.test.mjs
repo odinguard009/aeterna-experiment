@@ -14,7 +14,7 @@ test('26RCB01-022 swaps a ZEZTZ card for a draw, 2 after Form Change; destroys a
   await is(`const c3 = put(O, def({ cost: 3 })), c4 = put(O, def({ cost: 4 })), fresh = put(O, def({ cost: 1 })); c3.exhausted = c4.exhausted = true; await attack(at(P, '26RCB01-022', 1)); const a = on(O); await attack(at(P, '26RCB01-022', 2)); return [a, on(O), O.spirits.includes(c3)];`, [3, 2, false]);
 });
 test('BS06-102 gives 2 cores per attack that reduces the opposing Life, this turn only', async () => {
-  await is(`const s = put(P, plain); await cast('BS06-102', 'main'); const hit = async () => { const n = P.reserve.n; await fireFx(P, 'ALLY_LIFE_HIT', null, { attacker: s }); return P.reserve.n - n; }; const a = [await hit(), await hit()]; G.turnNo += 2; return [...a, await hit()];`, [2, 2, 0]);
+  await is(`const s = put(P, plain); await cast('BS06-102', 'main'); const hit = async () => { const n = P.reserve.n; G.battleNo = (G.battleNo || 0) + 1; turnGrantsOn(P, s); await fireFx(P, 'ALLY_LIFE_HIT', null, { attacker: s }); return P.reserve.n - n; }; const a = [await hit(), await hit()]; G.turnNo += 2; return [...a, await hit()];`, [2, 2, 0]);
   await is(`const s = put(P, plain); await cast('BS06-102', 'flash', s); return bpOf(s);`, 5000);
 });
 test('26RSD10-010 cores the Trash with 3 exhausted; LV2 answers an Abyssen death in the Attack Step', async () => {
@@ -48,8 +48,8 @@ test('BS74-010 LV2 with Contractor Ometeotl: no opposing effect ends the Attack 
 test('BS06-060 exhausts itself; opposing summons arrive exhausted while it is exhausted at LV2', async () => {
   await is(`const r = []; for (const [lv, ex] of [[2, true], [1, true], [2, false]]) { P.spirits = []; const me = at(P, 'BS06-060', lv); await fireFx(P, 'SUMMONED', me, {}); const self = !!me.exhausted; me.exhausted = ex; r.push([self, flagActive(O, 'SUMMON_EXHAUSTED', put(O, plain)), flagActive(P, 'SUMMON_EXHAUSTED', put(P, plain))]); } return r;`, [[true, true, false], [true, false, false], [true, false, false]]);
 });
-test('BSC22-091 gives own White Spirits +1000 at LV2', async () => {
-  await is(`const w = def({ color: 'white' }); const r = []; for (const lv of [1, 2]) { P.spirits = []; at(P, 'BSC22-091', lv); r.push([bpOf(put(P, w)), bpOf(put(P, plain)), bpOf(put(O, w))]); } return r;`, [[2000, 2000, 2000], [3000, 2000, 2000]]);
+test('BSC22-091 gives own White Spirits +5000 at LV2', async () => {
+  await is(`const w = def({ color: 'white' }); const r = []; for (const lv of [1, 2]) { P.spirits = []; at(P, 'BSC22-091', lv); r.push([bpOf(put(P, w)), bpOf(put(P, plain)), bpOf(put(O, w))]); } return r;`, [[2000, 2000, 2000], [7000, 2000, 2000]]);
 });
 test('26RBS01-005 has Clash at LV2 only', async () => {
   await is(`return [1, 2].map(lv => { const me = at(P, '26RBS01-005', lv); G.attacker = me; return !!flagActive(P, 'MUST_BLOCK', me); });`, [false, true]);

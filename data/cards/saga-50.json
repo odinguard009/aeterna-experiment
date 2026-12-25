@@ -1768,7 +1768,8 @@
   "block": "A",
   "saga": 50,
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Shamanism"
   ],
   "legacy": true,
   "effects": [
@@ -3290,7 +3291,7 @@
         "Leucomyst"
        ]
       },
-      "n": 2
+      "count": 2
      }
     ],
     "raw": "[LV2] (Your End Step) You can target up to two \"Leucomyst\" family Spirits you control. Refresh them."
@@ -4854,7 +4855,8 @@
   "block": "A",
   "saga": 50,
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Magirrate"
   ],
   "legacy": true,
   "effects": [
@@ -5740,7 +5742,8 @@
   "block": "A",
   "saga": 50,
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Rumble"
   ],
   "legacy": true,
   "effects": [
@@ -6696,7 +6699,7 @@
         "Mineroid"
        ]
       },
-      "n": 2
+      "count": 2
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can target up to two of your \"Mineroid\" family Spirits. Refresh them."
@@ -7730,7 +7733,7 @@
   "symbols": 1,
   "levels": [],
   "families": [
-   "Mineroid"
+   "Leucomyst"
   ],
   "text": "Flash\nTarget a White Spirit you control. Refresh it. Also, if it's the opposing Attack Step, during this turn, it gains +2000 BP.",
   "image": "26RBS01-118.png",
@@ -9279,7 +9282,8 @@
   "block": "A",
   "saga": 50,
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Magirrate"
   ],
   "legacy": true,
   "trueRelease": true,
@@ -9503,7 +9507,8 @@
   "block": "A",
   "saga": 50,
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Rumble"
   ],
   "legacy": true,
   "trueRelease": true,
@@ -14828,7 +14833,7 @@
     "cores": 0
    },
    {
-    "cores": 3
+    "cores": 2
    }
   ],
   "families": [
@@ -15796,7 +15801,8 @@
       ]
      }
     }
-   ]
+   ],
+   "noMain": true
   }
  },
  {
@@ -25852,7 +25858,8 @@
       "match": {
        "name": [
         "Kamen Rider Gaim",
-        "ArmoredBushin Dynastes"
+        "ArmoredBushin Dynastes",
+        "Zi-O Gaim Armor"
        ]
       },
       "costIn": [
@@ -26079,7 +26086,8 @@
       "match": {
        "name": [
         "Kamen Rider Gaim",
-        "ArmoredBushin Dynastes"
+        "ArmoredBushin Dynastes",
+        "Zi-O Gaim Armor"
        ]
       },
       "costIn": [
@@ -27053,7 +27061,8 @@
   "block": "A",
   "saga": 50,
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Form Change"
   ],
   "legacy": true,
   "effects": [
@@ -32306,7 +32315,8 @@
        "name": [
         "Let's Do Our Purin Best"
        ]
-      }
+      },
+      "anyType": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) When summoned from the deck, target one \"Let's Do Our Purin Best\" in your Trash. Return it to the Hand."
@@ -41219,7 +41229,7 @@
     "bp": 3000,
     "to": "own",
     "match": {
-     "family": [
+     "familyAll": [
       "Diva"
      ],
      "name": [
@@ -43274,7 +43284,7 @@
     "cores": 0
    },
    {
-    "cores": 3
+    "cores": 2
    }
   ],
   "families": [
@@ -44650,7 +44660,8 @@
       "untilOne": true,
       "soulToo": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send cores from it to the Reserve until one core remains. (The opponent chooses which cores to send.)"
    },
    {
     "trigger": "ATTACKS",
@@ -46654,7 +46665,7 @@
         "Mineroid"
        ]
       },
-      "n": 2
+      "count": 2
      }
     ],
     "raw": "[LV1][LV2] (Your End Step) You can target up to two \"Mineroid\" family Spirits you control. Refresh them."
@@ -48191,6 +48202,7 @@
    }
   ],
   "families": [
+   "Cyantree",
    "Ferobeast"
   ],
   "text": "(Legacy)\n[LV1][LV2] (When Summoned)\nFor each Nexus you control, during this turn, this Spirit gains +1000 BP.",
@@ -49825,7 +49837,8 @@
   "block": "A",
   "saga": 50,
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Form Change"
   ],
   "legacy": true,
   "trueRelease": true,
@@ -51872,7 +51885,8 @@
       "rest": "bottom",
       "soulBonus": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Purgatory Wings\" family Spirit card with a card name different from this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order. If (soul core) was used to pay for the summon cost, add two cards to Hand instead."
    },
    {
     "trigger": "STATIC",
@@ -53773,7 +53787,8 @@
   "block": "A",
   "saga": 50,
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Rumble"
   ],
   "fxComplete": true,
   "note": "Stats and text from the Fandom wiki, stats and families checked against the official card page (2026-12-24). Effects written from the official Japanese text and the Fandom text (2026-12-24).",

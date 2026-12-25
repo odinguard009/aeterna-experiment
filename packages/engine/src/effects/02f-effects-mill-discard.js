@@ -18,7 +18,7 @@ Object.assign(FX_ACTIONS, {
     txt: a => a.perLostCores ? 'send cards from the top of the opposing Deck to the Trash, one for each core that was on this Spirit' : a.perOppHand ? 'send cards from the top of the opposing Deck to the Trash, one for each card in the opposing Hand' : `send the top ${a.n} card${a.n === 1 ? '' : 's'} of the opposing Deck to the Trash${a.perCounterMax ? ', +1 for each counter you have (max. +' + a.perCounterMax + ')' : ''}`,
     can: c => c.opp.deck.length > 0 && !deckDiscardLocked(),
     run: async (c, a) => {
-      if (deckDiscardLocked()) { c.ctx.did = false; log(`${_pn(c)}: cards can't be discarded from a Deck.`); return; }
+      if (await deckGuard(c.opp)) { c.ctx.did = false; log(`${_pn(c)}: cards can't be discarded from a Deck.`); return; }
       if (c.opp.deck.length) await deckSummonOffer(c.opp, c.opp.hand.concat(c.opp.trash));      // v544 "can be summoned when your Deck would be discarded" (Hand/Trash)
       const top = c.opp.deck.splice(0, Math.min(a.perLostCores ? (c.src.lostCores || 0) : a.perOppHand ? c.opp.hand.length : a.n + (a.perCounterMax ? Math.min(c.p.count || 0, a.perCounterMax) : 0) + millOppPlus(c.p, c.src), c.opp.deck.length)); if (!top.length) { c.ctx.did = false; return; }
       await deckSummonOffer(c.opp, top.slice(), top);      // v544 "would be discarded by an opposing Deck-discarding effect, before sending it to the Trash, you can summon it"
@@ -130,7 +130,7 @@ Object.assign(FX_ACTIONS, {
     } },
   /* send cores from opposing Spirits/Ultimates to the opposing Reserve (not a destruction; a Spirit left below its Lv1 cores is depleted).
      {targets:T, each:K}: up to T different Spirits lose up to K cores each; {total:N}: N cores one by one from any Spirits. drawPerDepleted: draw 1 for each Spirit depleted by this (Vaplus). */
-  OPP_CORES_TO_RESERVE: { chk: a => (a.nexus == null || (a.nexus === true && a.total != null)) && (a.eachPerNexus == null || (a.eachPerNexus === true && a.targets === 1 && a.each === 1)) && ((Number.isInteger(a.targets) && a.targets >= 1 && a.targets <= 3 && Number.isInteger(a.each) && a.each >= 0 && a.each <= 5) || (Number.isInteger(a.total) && a.total >= 1 && a.total <= 7) || a.perSource != null || a.allTargets === true) && (a.drawPerDepleted == null || typeof a.drawPerDepleted === 'boolean') && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.perSource == null || ['own', 'oppColors', 'nexus', 'srcLv', 'ownSymColors'].includes(a.perSource)) && (a.allTargets == null || (a.allTargets === true && Number.isInteger(a.each) && a.each >= 1 && a.each <= 5)) && (a.perMatch == null || (a.perSource === 'own' && typeof a.perMatch === 'object')),      // v196 costLe: "target an opposing Cost N or less Spirit"
+  OPP_CORES_TO_RESERVE: { chk: a => (a.nexus == null || (a.nexus === true && a.total != null)) && (a.eachPerNexus == null || (a.eachPerNexus === true && a.targets === 1 && a.each === 1)) && ((Number.isInteger(a.targets) && a.targets >= 1 && a.targets <= 3 && Number.isInteger(a.each) && a.each >= 0 && a.each <= 5) || (Number.isInteger(a.total) && a.total >= 1 && a.total <= 7) || a.perSource != null || a.allTargets === true) && (a.one == null || (a.one === true && a.perSource != null)) && (a.drawPerDepleted == null || typeof a.drawPerDepleted === 'boolean') && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.perSource == null || ['own', 'oppColors', 'nexus', 'srcLv', 'ownSymColors'].includes(a.perSource)) && (a.allTargets == null || (a.allTargets === true && Number.isInteger(a.each) && a.each >= 1 && a.each <= 5)) && (a.perMatch == null || (a.perSource === 'own' && typeof a.perMatch === 'object')),      // v196 costLe: "target an opposing Cost N or less Spirit"
     txt: a => a.total ? `send ${a.total} cores from any opposing Spirits/Ultimates${a.nexus ? '/Nexuses' : ''} to the Reserve` : `send ${a.each} core${a.each === 1 ? '' : 's'} ${a.targets > 1 ? 'each from ' + a.targets + ' opposing Spirits/Ultimates' : 'from an opposing Spirit/Ultimate'} to the Reserve${a.drawPerDepleted ? ', and draw a card for each depleted target' : ''}`,
     cands: (c, a) => c.opp.spirits.concat(a && a.nexus ? c.opp.nexus.filter(x => !isGW(x)) : []).filter(t => t.cores > 0 && !fxImmune(c.opp, t) && (a == null || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),
     can: (c, a) => FX_ACTIONS.OPP_CORES_TO_RESERVE.cands(c, a).length > 0,
@@ -142,10 +142,11 @@ Object.assign(FX_ACTIONS, {
         for (const t of L) take(t, a.untilOne ? Math.max(0, t.cores - 1) : (a.each || 1));      // v298 untilOne with allTargets: all but one core from every target
       } else if (a.total || a.perSource) {
         const total = a.perSource === 'oppColors' ? new Set(c.opp.spirits.concat(c.opp.nexus).map(x => { const k = CARDS[x.id]; return ccolors(k, x).filter(Boolean); }).flat()).size : a.perSource === 'nexus' ? c.p.nexus.length : a.perSource === 'ownSymColors' ? COLORS.filter(k => (symbolsOn(c.p)[k] || 0) >= 1).length : a.perSource === 'srcLv' ? Math.max(1, lvNo(c.src)) : a.perSource === 'own' ? perCount(c.p, a.perMatch) : a.total;
+        let one = null;      // v671 one: "from one opposing Spirit": the first pick gives every core
         for (let j = 0; j < total; j++) {
-          const L = FX_ACTIONS.OPP_CORES_TO_RESERVE.cands(c, a); if (!L.length) break;
-          const t = c.p.cpu ? L.slice().sort((x, y) => ((totalCores(x) - 1 < CARDS[x.id].levels[0].cores) ? 0 : 1) - ((totalCores(y) - 1 < CARDS[y.id].levels[0].cores) ? 0 : 1) || bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit to take a core from (${j + 1}/${a.total}).`);
-          if (!t) break; take(t, 1);
+          const L = FX_ACTIONS.OPP_CORES_TO_RESERVE.cands(c, a).filter(x => !one || x === one); if (!L.length) break;
+          const t = one ? one : c.p.cpu ? L.slice().sort((x, y) => ((totalCores(x) - 1 < CARDS[x.id].levels[0].cores) ? 0 : 1) - ((totalCores(y) - 1 < CARDS[y.id].levels[0].cores) ? 0 : 1) || bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit to take a core from (${j + 1}/${a.total}).`);
+          if (!t) break; take(t, 1); if (a.one) one = t;
         }
       } else {
         const L = FX_ACTIONS.OPP_CORES_TO_RESERVE.cands(c); if (!L.length) { c.ctx.did = false; return; }

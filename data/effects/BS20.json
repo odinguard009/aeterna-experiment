@@ -56,6 +56,16 @@
   "fxComplete": true
  },
  {
+  "id": "BS20-004",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Clash (When Attacks) The opponent must block if possible. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : The opponent can't use White Magic cards."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
   "id": "BS20-005",
   "effects": [
    {
@@ -126,6 +136,9 @@
     "n": 1000,
     "raw": "[LV1][LV2] Charge - Increase the limit of your \"BP destruction effects\" by +1000."
    }
+  ],
+  "mechanics": [
+   "Charge"
   ]
  },
  {
@@ -328,6 +341,9 @@
     "kind": "exhaust",
     "n": 1
    }
+  ],
+  "mechanics": [
+   "Charge"
   ]
  },
  {
@@ -354,7 +370,11 @@
     ]
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed",
+   "Rush"
+  ]
  },
  {
   "id": "BS20-023",
@@ -438,6 +458,9 @@
     ],
     "raw": "[LV1][LV2] (When Attacks) Exhaust every 3000 BP or less Spirit. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Return an opposing Spirit to the Hand."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -503,7 +526,10 @@
     "raw": "[LV1][LV2] (When Blocks) This Spirit gains +3000 BP. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next) : During this turn, give an opposing Spirit -3000 BP."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS20-032",
@@ -632,6 +658,17 @@
   "fxComplete": true
  },
  {
+  "id": "BS20-036",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Charge - Increase the number of bodies to be refreshed by your “Spirit-refreshing effects” by +1.",
+   "[LV2] (When Attacks) You can reveal four cards from your decktop. For each \"Armed Machine\" family Spirit card among them, return an opposing Spirit to the Hand. Discard the revealed cards."
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
   "id": "BS20-037",
   "fxComplete": true,
   "effects": [
@@ -647,6 +684,9 @@
     "n": 1000,
     "raw": "[LV1][LV2] Charge - Your “BP- effect” decreases 1000 further."
    }
+  ],
+  "mechanics": [
+   "Charge"
   ]
  },
  {
@@ -840,7 +880,10 @@
     "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to any of your Nexus. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put a core from the Void to any of your Spirits."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS20-050",
@@ -933,7 +976,10 @@
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Cost 4 or less Spirit. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Exhaust an opposing Spirit."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS20-054",
@@ -1032,6 +1078,9 @@
   "fxComplete": false,
   "residual": [
    "[When Braved] (When This Spirit Brave Attacks) Send cores from an opposing Spirit to the Reserve until only one core remains. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : You can target and attack an opposing Spirit."
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -1105,6 +1154,9 @@
     ],
     "raw": "[LV1] (When Summoned) Return an opposing Spirit to the Hand. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next) : During this turn, give an opposing Spirit -3000 BP."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -1116,6 +1168,9 @@
   "fxComplete": false,
   "residual": [
    "[When Braved] (When Brave Attacks) This Spirit can't be blocked by opposing LV1 Spirits. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Send a core from opposing Field to the Reserve."
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -1306,6 +1361,20 @@
   "fxComplete": true
  },
  {
+  "id": "BS20-078",
+  "fxComplete": false,
+  "residual": [
+   "Flash - Target a Spirit you control.",
+   "During this turn, when only the opposing Spirit is destroyed by comparing BP with that Spirit, refresh it.",
+   "{{Rush|White}}",
+   "(While you have a White symbol, the following effect activates next)",
+   ": Return an opposing Spirit to the Hand."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
   "id": "BS20-079",
   "mechanics": [
    "Rush"
@@ -1356,7 +1425,10 @@
     }
    ]
   },
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS20-083",
@@ -1371,6 +1443,17 @@
    "(While you have a Green symbol, the following effect activates next)",
    ": Exhaust an opposing Spirit.",
    "Or, exhaust two opposing Cost 4 or less Spirits."
+  ]
+ },
+ {
+  "id": "BS20-X02",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Destroy an opposing exhausted Cost 7 or less Spirit. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : The opponent must block if possible.",
+   "[LV2][LV3] (When Destroyed) Discard a random card from the opposing Hand. If a Spirit card is discarded by this effect, this Spirit remains on the Field, refreshed."
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {

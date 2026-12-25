@@ -91,7 +91,11 @@
        "HeavenlyDemon",
        "Six Heaven",
        "Divine Demon-God",
-       "Tenma Nobunaga"
+       "Tenma Nobunaga",
+       "Dairokuten Maou"
+      ],
+      "notName": [
+       "Six Heaven Castle"
       ]
      },
      "if": {
@@ -940,7 +944,8 @@
       "match": {
        "name": [
         "HeavenlyDemon",
-        "Tenma Nobunaga"
+        "Tenma Nobunaga",
+        "Dairokuten Maou"
        ]
       },
       "pay": false
@@ -963,7 +968,8 @@
       "match": {
        "name": [
         "HeavenlyDemon",
-        "Tenma Nobunaga"
+        "Tenma Nobunaga",
+        "Dairokuten Maou"
        ]
       },
       "pay": false
@@ -1190,10 +1196,15 @@
      "do": "DESTROY",
      "exhaustedOnly": true,
      "if": {
-      "controlName": [
-       "DragonKnight",
-       "DinosaurKnight Rajiard"
-      ]
+      "ownCtrlMatch": {
+       "name": [
+        "DragonKnight",
+        "DinosaurKnight Rajiard"
+       ],
+       "notName": [
+        "The DragonKnight Wagner"
+       ]
+      }
      }
     }
    ]

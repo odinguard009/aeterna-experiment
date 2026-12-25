@@ -1828,7 +1828,7 @@
     "bp": 3000,
     "to": "own",
     "match": {
-     "family": [
+     "familyAll": [
       "Diva"
      ],
      "name": [

@@ -384,7 +384,8 @@
  {
   "id": "BS43-030",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -396,7 +397,8 @@
  {
   "id": "BS43-031",
   "mechanics": [
-   "Whirlwind"
+   "Whirlwind",
+   "Rush"
   ],
   "effects": [
    {
@@ -672,7 +674,8 @@
  {
   "id": "BS43-046",
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -926,7 +929,8 @@
       "to": "own",
       "match": {
        "name": [
-        "Pirate"
+        "Pirate",
+        "KaizokuRessya"
        ],
        "notName": [
         "PirateDeity Piscegalleon"
@@ -979,7 +983,8 @@
  {
   "id": "BS43-066",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -1000,7 +1005,8 @@
  {
   "id": "BS43-068",
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -1430,7 +1436,8 @@
     "match": {
      "coresGe": 1,
      "coresLe": 1
-    }
+    },
+    "other": true
    }
   ],
   "fxComplete": true
@@ -1550,7 +1557,8 @@
  {
   "id": "BS43-RV012",
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Rush"
   ],
   "highSpeed": true,
   "fxComplete": true,
@@ -1789,7 +1797,8 @@
  {
   "id": "BS43-RV029",
   "mechanics": [
-   "Rush"
+   "Rush",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [

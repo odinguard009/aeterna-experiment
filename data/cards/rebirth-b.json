@@ -583,7 +583,7 @@
         "Grandwalker"
        ],
        "color": [
-        "Green"
+        "green"
        ]
       }
      },
@@ -606,7 +606,9 @@
       },
       "may": true
      }
-    ]
+    ],
+    "once": true,
+    "sameName": true
    },
    {
     "trigger": "STATIC",

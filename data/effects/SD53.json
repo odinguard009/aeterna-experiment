@@ -63,5 +63,17 @@
    "bp": 5000,
    "costGe": 3
   }
+ },
+ {
+  "id": "SD53-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Arm Int|Cost 4 ((Blue Core)(Blue Core)(Blue Core))}} (Opposing Attack Step) You can summon this card from your Hand at Cost 4 ((Blue Core)(Blue Core)(Blue Core)).",
+   "[LV1][LV2][LV3] Trans-Am (When Attacks) By returning this Spirit to your Hand, summon an exactly-named \"Gundam Exia ［Trans-Am］\" from your Trash, without paying the cost. This effect can also activate at the end of the attack.",
+   "[LV2][LV3] {{Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses."
+  ],
+  "mechanics": [
+   "Assault"
+  ]
  }
 ]

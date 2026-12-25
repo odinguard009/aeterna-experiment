@@ -318,6 +318,17 @@
   ]
  },
  {
+  "id": "BS49-028",
+  "fxComplete": false,
+  "residual": [
+   "Flash- (Either Attack Step) You can summon this card from your Removed Zone. When you've done so, banish a total of four Red/Purple/White/facedown cards from the opposing Trash/Removed Zone.",
+   "Flash- {{Accel|Cost 2 ()}} Return a Brave on an opposing battling Spirit/Ultimate/Grandwalker Nexus to the Hand. After this effect resolves, put this card face-up on your Removed Zone."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
   "id": "BS49-031",
   "mechanics": [
    "Accel"

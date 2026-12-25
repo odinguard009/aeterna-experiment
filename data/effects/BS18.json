@@ -549,7 +549,8 @@
  {
   "id": "BS18-054",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -1298,7 +1299,8 @@
  {
   "id": "BS18-X04",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [

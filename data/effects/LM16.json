@@ -1,0 +1,24 @@
+[
+ {
+  "id": "LM16-01",
+  "fxComplete": false,
+  "residual": [
+   "Main- {{Accel|Cost 4 ((Red Core)(Red Core))}} You can reveal three cards from your decktop. Among them, add an \"Imagine\" family Brave card and a \"God-King\"/\"Ten Crown\" family Spirit card to the Hand. Discard any reemaining cards. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2][LV3] (When Summoned) When summoned from the Removed Zone, you can summon an \"Imagine\" family Brave card from your Hand, without paying the cost."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "LM16-03",
+  "fxComplete": false,
+  "residual": [
+   "Main- {{Accel|Cost 4 ((Green Core)(Green Core))}} You can reveal three cards from your decktop. Among them, add an \"Imagine\" family Brave card and a \"God-King\"/\"Ten Crown\" family Spirit card to the Hand. Discard any reemaining cards. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) When summoned from the Removed Zone, you can summon an \"Imagine\" family Brave card from your Hand, without paying the cost."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ }
+]

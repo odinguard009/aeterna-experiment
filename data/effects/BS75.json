@@ -15,7 +15,10 @@
      "name": [
       "Wurm"
      ],
-     "color": "red"
+     "color": "red",
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
+     ]
     },
     "optional": true,
     "actions": [
@@ -49,6 +52,9 @@
       "Crimson Crater",
       "Crimson Flame",
       "Wurm"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     }
    }
@@ -78,6 +84,9 @@
       "match": {
        "name": [
         "Wurm"
+       ],
+       "notName": [
+        "SengokuSuperDragon Siegwurm-Nova"
        ]
       },
       "from": "handOrSoul"
@@ -103,6 +112,9 @@
       "Crimson Crater",
       "Crimson Flame",
       "Wurm"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     },
     "optional": true,
@@ -141,6 +153,9 @@
       "Crimson Crater",
       "Crimson Flame",
       "Wurm"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     },
     "actions": [
@@ -446,6 +461,9 @@
     "match": {
      "name": [
       "Wurm"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     },
     "optional": true,
@@ -659,6 +677,9 @@
        "Crimson Crater",
        "Crimson Flame",
        "Wurm"
+      ],
+      "notName": [
+       "SengokuSuperDragon Siegwurm-Nova"
       ]
      }
     },
@@ -694,6 +715,9 @@
         "Crimson Crater",
         "Crimson Flame",
         "Wurm"
+       ],
+       "notName": [
+        "SengokuSuperDragon Siegwurm-Nova"
        ]
       },
       "onlyCards": true,
@@ -1489,7 +1513,7 @@
       "cost": {
        "do": "OWN_NEXUS_CORE_TO_VOID",
        "n": 1,
-       "name": "Indra"
+       "name": "Contractor Indra"
       },
       "then": [
        {
@@ -2361,30 +2385,18 @@
     }
    },
    {
-    "trigger": "ACTIVATE",
+    "trigger": "STATIC",
+    "flag": "DECK_LOCK_ON_MILL",
+    "to": "self",
     "lv": [
      1
     ],
-    "timing": [
-     "FLASH"
-    ],
-    "once": true,
-    "actions": [
-     {
-      "do": "SOUL_TO_NEXUS",
-      "match": {
-       "name": [
-        "Contractor Ometeotl"
-       ]
-      }
-     },
-     {
-      "do": "DECK_LOCK_TURN",
-      "if": {
-       "prev": true
-      }
-     }
-    ]
+    "match": {
+     "name": [
+      "Contractor Ometeotl"
+     ],
+     "type": "Nexus"
+    }
    }
   ],
   "fxComplete": true

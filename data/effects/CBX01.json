@@ -81,8 +81,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "Flash - {{Contract Advent|Compass|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+    ]
    },
    {
     "trigger": "ADVENT",
@@ -106,8 +105,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal three cards from your decktop. Among them, besides \"Immortal Justice Gundam\", add a \"Compass\" family card to the Hand. Return any remaining cards to the deckbottom."
+    ]
    },
    {
     "trigger": "STATIC",

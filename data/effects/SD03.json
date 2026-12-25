@@ -97,6 +97,21 @@
   ]
  },
  {
+  "id": "SD03-009",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Destroy an opposing Cost 4 or less Spirit.",
+   "[LV1][LV2] Assault: 1 (When Attacks)",
+   "Up to once per turn, this Spirit can refresh by exhausting a Nexus you control.",
+   "[LV2] (Opposing Attack Step)",
+   "While you control a Brave Spirit, Cost 4 or less Spirits can't attack."
+  ],
+  "mechanics": [
+   "Assault"
+  ]
+ },
+ {
   "id": "SD03-010",
   "fxComplete": true,
   "brave": {
@@ -189,12 +204,9 @@
        "do": "REVEAL_PICK",
        "n": 3,
        "match": {
-        "family": [
-         "Saga"
-        ],
         "type": "Brave"
        },
-       "rest": "either"
+       "rest": "top"
       }
      ]
     },
@@ -204,21 +216,6 @@
     }
    }
   }
- },
- {
-  "id": "SD03-016",
-  "mechanics": [
-   "Trigger Counter"
-  ],
-  "fxComplete": false,
-  "residual": [
-   "Trigger Counter",
-   "When an opposing Ultimate Trigger hits, if this card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
-   "█ If the hit card is Red/White, treat the hit as a Guard.",
-   "Flash",
-   "Destroy any number of opposing Spirits/Ultimates up to a total of 7000 BP.",
-   "Or, destroy an opposing Nexus."
-  ]
  },
  {
   "id": "SD03-017",

@@ -1,40 +1,30 @@
 [
  {
-  "id": "SD64-CP01",
-  "mechanics": [
-   "Double Ultimate Trigger"
-  ],
-  "summonIf": {
-   "ctrl": {
-    "n": 1,
-    "type": "Ultimate"
-   }
-  },
-  "fxComplete": false,
-  "residual": [
-   "Double Ultimate Trigger For each Ultimate Trigger hit, this Ultimate gains an extra Red symbol. Double Hit Also, when it hits twice, destroy every opposing 5000 BP or less Spirit. wutb",
-   "[LV4][LV5][LV6] Ultimate Energy (Your Attack Step) Besides \"Ultimate-Mugendragon\", every \"Incarnate\"/\"Next Generation\" family Ultimate you control gains an extra Red symbol."
-  ]
- },
- {
   "id": "SD64-RV002",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
+    "flag": "SUMMON_SYMBOL",
     "to": "self",
     "lv": [
      1,
-     2,
-     3
+     2
     ],
-    "symbol": true,
-    "color": true,
-    "colors": [
-     "white"
-    ]
+    "color": "red",
+    "n": 1,
+    "match": {
+     "type": "Ultimate"
+    }
    }
+  ],
+  "residual": [
+   "{{mirage|Cost 2 ( (Red Core))}}",
+   "During Set (Your Attack Step)",
+   "When your \"Incarnate\" family Spirit attacks, send a card from the opposing decktop to the Trash. If that card's cost is lower than the attacking Spirit's, destroy an opposing 10000 BP or less Spirit and an opposing Nexus."
+  ],
+  "mechanics": [
+   "Spirit Soul"
   ]
  },
  {

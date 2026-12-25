@@ -580,11 +580,8 @@
     ],
     "n": 6,
     "match": {
-     "family": [
-      "Heavenly Demon King"
-     ],
      "name": [
-      "God-Sechs"
+      "The HeavenlyDemonKing God-Sechs"
      ],
      "costIn": [
       8,
@@ -1278,16 +1275,17 @@
         "Heavenly Demon King",
         "Evil Shadow",
         "Clever Machine",
-        "Machine Beast"
+        "Machine Beast",
+        "Vassal"
        ],
-       "costGe": 3
+       "costGe": 2
       },
       "void": true,
       "max": 15,
       "fresh": true
      }
     ],
-    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) For each symbol color you have, send a core from an opposing Spirit to the Reserve."
+    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Send cores from one opposing Spirit to the Reserve, up to the number of symbol colors you have."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1301,9 +1299,10 @@
       "Heavenly Demon King",
       "Evil Shadow",
       "Clever Machine",
-      "Machine Beast"
+      "Machine Beast",
+      "Vassal"
      ],
-     "costGe": 3,
+     "costGe": 2,
      "type": "Spirit"
     },
     "actions": [
@@ -1313,7 +1312,6 @@
       "max": 15
      }
     ],
-    "raw": "{{tk|Core Charge:|(Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more)}} ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.",
     "alsoAdvent": true
    },
    {
@@ -1326,9 +1324,9 @@
     ],
     "symbol": true,
     "colors": [
-     "red",
      "purple",
      "green",
+     "white",
      "yellow",
      "blue"
     ]
@@ -1352,10 +1350,11 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_RESERVE",
-      "perSource": "ownSymColors"
+      "perSource": "ownSymColors",
+      "one": true
      }
     ],
-    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) For each symbol color you have, send a core from an opposing Spirit to the Reserve."
+    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Send cores from one opposing Spirit to the Reserve, up to the number of symbol colors you have."
    },
    {
     "trigger": "STATIC",
@@ -1410,30 +1409,14 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "anyOf": [
-        {
-         "family": [
-          "Heavenly Demon King",
-          "Evil Shadow",
-          "Clever Machine",
-          "Machine Beast",
-          "Vassal"
-         ],
-         "costGe": 2,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Heavenly Demon King",
-          "Evil Shadow",
-          "Clever Machine",
-          "Machine Beast",
-          "Vassal"
-         ],
-         "costGe": 2,
-         "type": "Ultimate"
-        }
-       ]
+       "family": [
+        "Heavenly Demon King",
+        "Evil Shadow",
+        "Clever Machine",
+        "Machine Beast",
+        "Vassal"
+       ],
+       "costGe": 2
       }
      }
     ]

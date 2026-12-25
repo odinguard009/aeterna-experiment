@@ -152,6 +152,7 @@ Object.assign(FX_ACTIONS, {
         if (CARDS[x.id].trashCore) await trashCoreGw(c);      // v447 Acid Shot: "When you've done so, +1 core to one of your Grandwalker Nexuses"
       }
       await sentToTrashFx(c, top, 'deck');               // v0.47 Whirling Tide / Thunder Counter / Hades Disaster
+      if (a.orCounter && k > 0 && (c.p.cpu ? c.p.count < 5 : await ask({ title: `✨ ${CARDS[c.src.id].name}`, html: `Neo-Core Charge: +${k} core${k === 1 ? '' : 's'}. Take +1 counter in place of one of them?`, buttons: [{ label: '+1 counter', cls: 'primary', value: true }, { label: 'Cores only', cls: 'cancel', value: false }] }, c.p.key))) { k--; await FX_ACTIONS.COUNTER.run(c, { n: 1 }); }      // v671 Contract Field "instead of +1 core, you can +1 counter": once per Charge (official Q&A of BS71-CX03)
       let got = 0; if (fieldList(c.p).includes(c.src)) for (let j = 0; j < k; j++) { if (a.void ? (!a.max || c.src.cores < a.max) && (takeFromVoid(c.p, 1), c.src.cores++, true) : voidCore(c.p, c.src)) got++; }      // v420 void:true = Oracle (cores come from the Void, max = cap on this Nexus)
       c.ctx.did = got > 0; if (got) log(`${CARDS[c.src.id].name}: +${got} core${got === 1 ? '' : 's'}.`);
       if (a.pickToHand) {      // v442 "add one of the cards sent to the Trash by this Nexus' Core Charge to the Hand" (Grandwalker Alex-Lolo)

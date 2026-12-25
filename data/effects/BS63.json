@@ -633,7 +633,8 @@
  {
   "id": "BS63-045",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -680,7 +681,8 @@
  {
   "id": "BS63-049",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -691,7 +693,8 @@
  {
   "id": "BS63-050",
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -702,7 +705,9 @@
  {
   "id": "BS63-051",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Load",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -714,7 +719,8 @@
  {
   "id": "BS63-052",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "handUnaffected": true,
   "fxComplete": false,
@@ -1034,37 +1040,6 @@
   ]
  },
  {
-  "id": "BS63-CP10",
-  "fxComplete": false,
-  "magic": {
-   "timing": [
-    "MAIN",
-    "FLASH"
-   ],
-   "effect": null,
-   "value": 0,
-   "by": {
-    "MAIN": {
-     "effect": "ACTIONS",
-     "value": 0,
-     "actions": [
-      {
-       "do": "DESTROY_NEXUS_ALL",
-       "lv": 1
-      }
-     ]
-    },
-    "FLASH": {
-     "effect": "BP_PLUS",
-     "value": 3000
-    }
-   }
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
- },
- {
   "id": "BS63-CP11",
   "mechanics": [
    "Mirage"
@@ -1153,7 +1128,8 @@
  {
   "id": "BS63-X06",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [

@@ -29,7 +29,7 @@
      "ctrl": {
       "n": 1,
       "type": "Spirit",
-      "keyword": "Evolution"
+      "keyword": "Awaken"
      }
     },
     "lv": [
@@ -39,6 +39,17 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS03-006",
+  "fxComplete": false,
+  "residual": [
+   "Eng Version= [LV1][LV2][LV3] (Flash Step) Evolution - You may move any number of cores from spirits you control to this spirit.",
+   "[LV2][LV3] (When Attacks) You may destroy target spirit with the same BP as this spirits BP."
+  ],
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS03-007",
@@ -1802,7 +1813,8 @@
           "n": 1
          }
         ]
-       }
+       },
+       "later": true
       }
      ]
     },

@@ -1004,7 +1004,10 @@
       "nexus": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] When opposing Spirits are summoned by an effect, send a number of cores from the opposing Field to the Trash equal to the cost of one of those Spirits."
+    "raw": "[LV1][LV2][LV3] When opposing Spirits are summoned by an effect, send a number of cores from the opposing Field to the Trash equal to the cost of one of those Spirits.",
+    "match": {
+     "noUlt": true
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -2088,8 +2091,7 @@
       },
       "with": "hand"
      }
-    ],
-    "raw": "Flash - {{Contract Advent|Silver Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+    ]
    },
    {
     "trigger": "ADVENT",
@@ -2109,8 +2111,7 @@
       },
       "with": "hand"
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal four cards from your decktop. Swap any number of \"Silver Zero\" family cards among them with cards from your Hand. Return the revealed cards to the deckbottom."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -2431,7 +2432,8 @@
  {
   "id": "BS60-045",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Heavy Armor"
   ],
   "fxComplete": true,
   "effects": [
@@ -4776,27 +4778,13 @@
   ]
  },
  {
-  "id": "BS60-CP01",
-  "fxComplete": false,
-  "magic": {
-   "timing": [
-    "FLASH"
-   ],
-   "effect": "ACTIONS",
-   "value": 0,
-   "actions": [
-    {
-     "do": "DISCARD_ANY_CORES"
-    }
-   ]
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
- },
- {
   "id": "BS60-CP02",
   "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ( (Green Core) (Green Core))}}",
+   "During Set (Either Attack Step)",
+   "When an opposing Spirit attacks/blocks, exhaust an opposing Cost 5 or less Spirit."
+  ],
   "magic": {
    "timing": [
     "FLASH"
@@ -4808,12 +4796,16 @@
      "do": "REFRESH_SPIRIT",
      "count": 3,
      "sameFamily": true
+    },
+    {
+     "do": "EXHAUST_OPP",
+     "n": 3,
+     "if": {
+      "counterGe": 4
+     }
     }
    ]
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  }
  },
  {
   "id": "BS60-CP03",

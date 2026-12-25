@@ -197,7 +197,7 @@
       "cost": {
        "do": "OWN_NEXUS_CORE_TO_VOID",
        "n": 1,
-       "name": "Nyx"
+       "name": "Contractor Nyx"
       },
       "then": [
        {
@@ -225,7 +225,7 @@
       "cost": {
        "do": "OWN_NEXUS_CORE_TO_VOID",
        "n": 1,
-       "name": "Nyx"
+       "name": "Contractor Nyx"
       },
       "then": [
        {
@@ -1403,15 +1403,6 @@
    "effect": "ACTIONS",
    "value": 0,
    "rtn": true,
-   "oppAttackHand": {
-    "gwToVoid": 1,
-    "match": {
-     "name": [
-      "Contractor Nyx"
-     ]
-    },
-    "trash": true
-   },
    "actions": [
     {
      "do": "SUMMON_HAND",
@@ -1426,7 +1417,20 @@
     {
      "do": "MAGIC_BOTTOM"
     }
-   ]
+   ],
+   "trashUse": {
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "gwToVoid": 1,
+    "match": {
+     "name": [
+      "Contractor Nyx"
+     ]
+    },
+    "onceGame": true
+   }
   }
  },
  {
@@ -1619,17 +1623,7 @@
           "Primordial",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Darkling",
-          "Primordial",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
+         "costGe": 3
         },
         {
          "family": [
