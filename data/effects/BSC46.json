@@ -601,7 +601,7 @@
       "do": "EXHAUST_EACH_LV"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust every opposing LV2 or lower Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust one opposing Spirit of each different LV."
    },
    {
     "trigger": "ACTIVATE",
@@ -625,8 +625,7 @@
        ]
       }
      }
-    ],
-    "raw": "{{Mirage|Cost 4 ( (Yellow Core) (Yellow Core))}} During Set (Your Attack Step) When your Absolutes Spirit attacks, return an opposing Spirit with a cost equal or inferior to that Spirit's to the deckbottom."
+    ]
    }
   ]
  },

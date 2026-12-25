@@ -1228,7 +1228,10 @@
       "n": 3
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can send out one of your \"Fungal Bed\" Tokens. Then, (Once per Turn: Same Name) you can put one core from the Void each to three of your \"Fungal Bed\"."
+    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can send out one of your \"Fungal Bed\" Tokens. Then, (Once per Turn: Same Name) you can put one core from the Void each to three of your \"Fungal Bed\".",
+    "if": {
+     "hasName": "Contractor Yum-Kaax"
+    }
    }
   ],
   "burst": {

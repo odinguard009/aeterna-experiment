@@ -96,3 +96,13 @@ test('K-2033 Advent printed (Either Attack Step) is not usable in the Main Step;
 test('K-2034 a Brave effect "when this Spirit is destroyed / leaves the Field" runs although the Brave is taken off first (BS21-057, BSC49-058); not in the opposing turn when the text says (Your Turn)', async () => {
   await is(`const r = []; for (const [b, turn] of [['BS21-057', 'player'], ['BSC49-058', 'player'], ['BSC49-058', 'opponent']]) { P.spirits = []; O.spirits = []; G.active = turn; const h = put(P, 'BS60-008', 3); h.brave = mkInst(b); put(O, plain, 2); put(O, plain, 2); G.fxBy = O.key; removeSpirit(P, h, 'destroyed', true); await flushBursts(); G.fxBy = null; r.push([O.spirits.length, O.spirits.filter(x => x.exhausted).length]); } return r;`, [[2, 2], [1, 0], [2, 0]]);
 });
+
+test('K-2035 a condition before the first sentence also gates the sentence after "then" (official Q&A BS64-088): BS76-028, BS69-028', async () => {
+  await is(`const gn = Object.keys(CARDS).find(k => CARDS[k].type === 'Nexus' && fxMatch(CARDS[k], { family: ['Flag'], color: 'green' })), hm = Object.keys(CARDS).find(k => CARDS[k].type === 'Nexus' && CARDS[k].name.includes('Contractor Hermes')), r = [];
+    for (const nx of [null, gn]) { P.spirits = []; P.nexus = []; if (nx) put(P, nx); const s = at(P, 'BS76-028', 1), n = s.cores; await fireFx(P, 'SUMMONED', s, {}); r.push(s.cores - n); }
+    for (const nx of [null, hm]) { P.spirits = []; P.nexus = []; if (nx) put(P, nx); O.trash = [mkInst(plain), mkInst(plain)]; await fireFx(P, 'SUMMONED', at(P, 'BS69-028', 1), {}); r.push(O.trash.length); } return r;`, [0, 1, 2, 0]);
+});
+
+test('K-2036 BS69-002 lets an ally attack an opposing Ultimate too', async () => {
+  await is(`put(P, 'BS69-068'); const a = at(P, 'BS69-002', 2), u = put(O, Object.keys(CARDS).find(k => CARDS[k].type === 'Ultimate'), 5); u.exhausted = true; G.attacker = a; await fireFx(P, 'ALLY_ATTACKS', null, { attacker: a, subject: a }); const t = !!(a.atkT && a.atkT.s === u); G.attacker = null; return t;`, true);
+});

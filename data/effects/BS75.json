@@ -1940,7 +1940,10 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Indra\", you can return an opposing LV1/LV2 Spirit to the deckbottom. Then, (Once per Turn: Same Name) you can discard your entire Hand (at least one card). When you've done so, draw four cards from the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Indra\", you can return an opposing LV1/LV2 Spirit to the deckbottom. Then, (Once per Turn: Same Name) you can discard your entire Hand (at least one card). When you've done so, draw four cards from the deckbottom.",
+    "if": {
+     "controlName": "Contractor Indra"
+    }
    }
   ],
   "leaveSummon": {

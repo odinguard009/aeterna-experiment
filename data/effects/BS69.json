@@ -989,9 +989,6 @@
       "do": "VOID_TO_CARD",
       "n": 2,
       "to": "anySpirit",
-      "if": {
-       "controlName": "Contractor Hermes"
-      },
       "may": true
      },
      {
@@ -1009,7 +1006,10 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) If you control any \"Contractor Hermes\", you can put two cores from the Void to any of your Spirits. Then, you can banish every card in the opposing Trash. When this effect banishes four or more cards, the opponent puts a card from their Hand to their Removed Zone.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "if": {
+     "controlName": "Contractor Hermes"
+    }
    },
    {
     "trigger": "OPP_REMOVED",

@@ -366,7 +366,7 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| ATTACK_SPIRIT_ALLY | 137 |  |  |
+| ATTACK_SPIRIT_ALLY | 137 | kind |  |
 | BANISH_SELF | 276 |  |  |
 | BEDS_RETURN_SELF | 440 | beds |  |
 | BLOCK_MIN | 24 | n |  |

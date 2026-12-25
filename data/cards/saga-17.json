@@ -1505,16 +1505,7 @@
      {
       "do": "COUNTER",
       "n": 1,
-      "may": true,
-      "if": {
-       "ownCtrlMatch": {
-        "type": "Nexus",
-        "family": [
-         "Flag"
-        ],
-        "color": "green"
-       }
-      }
+      "may": true
      },
      {
       "do": "VOID_TO_CARD",
@@ -1522,7 +1513,16 @@
       "to": "anySpirit",
       "may": true
      }
-    ]
+    ],
+    "if": {
+     "ownCtrlMatch": {
+      "type": "Nexus",
+      "family": [
+       "Flag"
+      ],
+      "color": "green"
+     }
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -1534,16 +1534,7 @@
      {
       "do": "COUNTER",
       "n": 1,
-      "may": true,
-      "if": {
-       "ownCtrlMatch": {
-        "type": "Nexus",
-        "family": [
-         "Flag"
-        ],
-        "color": "green"
-       }
-      }
+      "may": true
      },
      {
       "do": "VOID_TO_CARD",
@@ -1551,7 +1542,16 @@
       "to": "anySpirit",
       "may": true
      }
-    ]
+    ],
+    "if": {
+     "ownCtrlMatch": {
+      "type": "Nexus",
+      "family": [
+       "Flag"
+      ],
+      "color": "green"
+     }
+    }
    },
    {
     "trigger": "ALLY_ATTACKS",

@@ -32,7 +32,7 @@ export interface Fx_ACTIVATE_SUMMONED extends FxActionBase { do: "ACTIVATE_SUMMO
 export interface Fx_ADVENT_HAND extends FxActionBase { do: "ADVENT_HAND"; match?: FxMatch; }
 export interface Fx_ASSAULT extends FxActionBase { do: "ASSAULT"; n?: number; }
 export interface Fx_ATTACK_SPIRIT extends FxActionBase { do: "ATTACK_SPIRIT"; bpLe?: any; coresGe?: number; coresLe?: number; highest?: boolean; kind?: string; state?: string; }
-export interface Fx_ATTACK_SPIRIT_ALLY extends FxActionBase { do: "ATTACK_SPIRIT_ALLY";  }
+export interface Fx_ATTACK_SPIRIT_ALLY extends FxActionBase { do: "ATTACK_SPIRIT_ALLY"; kind?: any; }
 export interface Fx_AWAKEN extends FxActionBase { do: "AWAKEN";  }
 export interface Fx_BANISH_DESTROYED extends FxActionBase { do: "BANISH_DESTROYED";  }
 export interface Fx_BANISH_POOL extends FxActionBase { do: "BANISH_POOL";  }

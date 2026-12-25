@@ -7,7 +7,7 @@ Decision kinds the engine asks a host: 'choice', 'pick', 'payment', 'info', 'act
 
 ## packages/engine/src/effects/02aa-effects-zones.js
 
-- 69: ⚔ …
+- 72: ⚔ …
 
 ## packages/engine/src/effects/02b-effects-actions.js
 

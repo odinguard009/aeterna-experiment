@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | T_SUMMONED | trigger | (When Summoned) | SUMMONED | wired | 4523 |
 | T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5365 |
-| T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 430 |
+| T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 429 |
 | T_ALLY_BLOCKED | trigger | When your X is blocked | ALLY_BLOCKED | wired | 160 |
 | T_ALLY_SUMMONED | trigger | When your target Spirit is summoned (Neo-Core Charge) | ALLY_SUMMONED | wired | 441 |
 | T_ADVENT | trigger | (When Advents) | ADVENT | wired | 564 |
@@ -14,7 +14,7 @@
 | T_ALLY_LIFE_HIT | trigger | When your X reduces the opposing Life | ALLY_LIFE_HIT | wired | 224 |
 | T_ALLY_LOST | trigger | When your Spirit is depleted/destroyed by the opponent | ALLY_LOST | partial | 307 |
 | T_OPP_HAND_UP | trigger | When the opposing Hand increases | OPP_HAND_UP | wired | 116 |
-| T_MIRAGE_LIFE | trigger | [During Set] when a Life is reduced | MIRAGE_OWN_LIFE / MIRAGE_OPP_LIFE | partial | 529 |
+| T_MIRAGE_LIFE | trigger | [During Set] when a Life is reduced | MIRAGE_OWN_LIFE / MIRAGE_OPP_LIFE | partial | 528 |
 | C_MIRAGE_SET | condition | While a Mirage is set (any / of a given colour) | if.mirageSet (boolean) / if.mirageColor (array of colours; the set Mirage must carry one of them) | wired | 124 |
 | T_REVEALED | trigger | When revealed from the deck | REVEALED (+ actions MIRAGE_SET, DEPLOY_SELF) | partial | 166 |
 | T_ALLY_DESTROYS | trigger | When your X destroys an opposing Spirit | ALLY_DESTROYS (battle only) | partial | 18 |
@@ -54,9 +54,9 @@
 | S_CORES_DRAW | static | Draw when cores are sent to this Spirit | STATIC flag CORES_DRAW | wired | 2 |
 | S_UNAFFECTED | static | Unaffected by opposing effects | STATIC flag UNAFFECTED {to: self|own, match, from: {colors, types}} (v0.58) and UNAFFECTED_SOUL (Ometeotl) via fxImmune(owner, target, acting effect); every FX_ACTIONS cands list skips immune opposing targets (02k-effects-immunity.js); HAND_UNAFFECTED (your Hand), card flags handUnaffected / trashUnaffected | partial | 1328 |
 | S_CANT_PREVENT | static | Can't be prevented/negated | action flag ignoreImmune (DESTROY coresLe since v0.39; every cands list honours it since v0.58) | partial | 226 |
-| K_BURST | keyword | Burst | card.burst | wired | 1834 |
+| K_BURST | keyword | Burst | card.burst | wired | 1835 |
 | K_FLASH_BURST_FOLLOWUP | keyword | Burst then pay to use the Flash effect | burst.thenFlash (burstFlash) | wired | 2 |
-| K_MIRAGE | keyword | Mirage | card.mirage | partial | 608 |
+| K_MIRAGE | keyword | Mirage | card.mirage | partial | 607 |
 | K_ADVENT | keyword | Advent / Contract Advent | advent / contractAdvent | wired | 1570 |
 | K_MANIFEST | keyword | Manifest / Ultra Manifest | manifest {name, counterGe, turn: YOURS | EITHER_ATTACK | YOUR_ATTACK, ultra | seal}, trigger MANIFEST | wired | 103 |
 | K_REVIVE | keyword | Revive | revive:true | wired | 53 |
@@ -231,10 +231,10 @@
 - **C_OPP_TURN** (partial, 805 cards): Opposing turn / Your turn. Your Turn limit on Flash only partly
 - **T_DESTROYED** (partial, 656 cards): (When Destroyed). {"trigger":"DESTROYED","lv":[2]}
 - **A_REVEAL_DECK** (partial, 620 cards): Reveal N cards from the decktop and pick. Spirit/Nexus reveal-and-deploy not generic yet
-- **K_MIRAGE** (partial, 608 cards): Mirage. 
+- **K_MIRAGE** (partial, 607 cards): Mirage. 
 - **A_SYMBOL** (partial, 548 cards): Extra symbol / symbol change. Magma Call Flash
 - **M_REPLACEMENT** (partial, 536 cards): 'Instead' = replacement effect. 
-- **T_MIRAGE_LIFE** (partial, 529 cards): [During Set] when a Life is reduced. Other Mirage triggers (Flash, Soul State) are not wired
+- **T_MIRAGE_LIFE** (partial, 528 cards): [During Set] when a Life is reduced. Other Mirage triggers (Flash, Soul State) are not wired
 - **A_BP_MINUS** (partial, 478 cards): Give opposing Spirits -N BP (this turn). {"do":"BP_MINUS","n":3000}
 - **K_ACCEL** (partial, 473 cards): Accel: use this card's Accel effect from the Hand by paying the Accel cost; the card then goes where the text says (usually the Removed Zone). BS68-045
 - **K_ARMOR** (partial, 441 cards): Armor / Heavy Armor / Ultra Armor: unaffected by opposing effects of the listed colours. BS02-040, BS14-035, BS17-035, BS20-035

@@ -7698,9 +7698,6 @@
       "do": "VOID_TO_CARD",
       "n": 2,
       "to": "anySpirit",
-      "if": {
-       "controlName": "Contractor Hermes"
-      },
       "may": true
      },
      {
@@ -7718,7 +7715,10 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) If you control any \"Contractor Hermes\", you can put two cores from the Void to any of your Spirits. Then, you can banish every card in the opposing Trash. When this effect banishes four or more cards, the opponent puts a card from their Hand to their Removed Zone.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "if": {
+     "controlName": "Contractor Hermes"
+    }
    },
    {
     "trigger": "OPP_REMOVED",
@@ -41275,7 +41275,7 @@
    "Diva",
    "Private Wear"
   ],
-  "text": "[Teams: Absolutes/Shiny Hearts]\n\n{{Mirage|Cost 4 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhen your Absolutes Spirit attacks, return an opposing Spirit with a cost equal or inferior to that Spirit's to the deckbottom.\n\n[LV1][LV2][LV3] (When Summoned)\nExhaust every opposing LV2 or lower Spirit.\n\n[LV2][LV3] Show Up {Stage Style & \"Ragnalia-Rockwell\"}\nBy not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost.",
+  "text": "[Teams: Absolutes/Shiny Hearts]\n\n{{Burst|After an opposing Spirit's (When Summoned) effect resolves}}\nSummon this card without paying the cost.\n\n[LV1][LV2][LV3] (When Summoned)\nExhaust one opposing Spirit of each different LV.\n\n[LV2][LV3] Show Up {Stage Style & \"Ragnareia Rockwell\"}\nBy not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost.",
   "image": "BSC46-RV005.png",
   "block": "11",
   "saga": 15,
@@ -41306,7 +41306,7 @@
       "do": "EXHAUST_EACH_LV"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust every opposing LV2 or lower Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust one opposing Spirit of each different LV."
    },
    {
     "trigger": "ACTIVATE",
@@ -41330,8 +41330,7 @@
        ]
       }
      }
-    ],
-    "raw": "{{Mirage|Cost 4 ( (Yellow Core) (Yellow Core))}} During Set (Your Attack Step) When your Absolutes Spirit attacks, return an opposing Spirit with a cost equal or inferior to that Spirit's to the deckbottom."
+    ]
    }
   ]
  },

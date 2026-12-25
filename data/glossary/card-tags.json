@@ -82832,12 +82832,10 @@
  ],
  "BSC46-RV005": [
   "T_SUMMONED",
-  "T_ALLY_ATTACKS",
-  "T_MIRAGE_LIFE",
   "A_SUMMON_FREE",
   "A_EXHAUST",
   "C_LEVEL",
-  "K_MIRAGE"
+  "K_BURST"
  ],
  "BSC46-RV006": [
   "T_SUMMONED",

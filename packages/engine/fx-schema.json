@@ -715,7 +715,9 @@
    ]
   },
   "ATTACK_SPIRIT_ALLY": {
-   "fields": []
+   "fields": [
+    "kind"
+   ]
   },
   "AWAKEN": {
    "fields": []
