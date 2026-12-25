@@ -49,7 +49,7 @@ with sync_playwright() as p:
     ev(pg, "window.pr=BS.doContractAdvent(BS.G.p.player,aa,pa,'main');0"); settle(pg)
     chk('Aath "When Advents": the opposing Grandwalker Nexus cores go to the opposing Void', ev(pg, "og.cores===0&&BS.G.p.opponent.void===3&&inv()==='ok'"), ev(pg, "[og.cores,BS.G.p.opponent.void,inv()]"))
 
-    pg, errs = fresh("window.pc=put('player','hand','BS75-030');const P=BS.G.p.player;const x=BS.mkInst('BS74-040');x.inSoulState=true;P.soulState.push(x);P.deckSize++;")
+    pg, errs = fresh("window.pc=put('player','hand','BS75-030');const P=BS.G.p.player;P.reserve.n+=6;P.made+=6;const x=BS.mkInst('BS74-040');x.inSoulState=true;P.soulState.push(x);P.deckSize++;")
     ev(pg, "window.pr=BS.doContractAdvent(BS.G.p.player,pc,pa,'main');0"); settle(pg)
     chk('Pachhattar "When Summoned/Advents": +1 core to Mitra and a Soul State card is summoned (v0.87.0 state wait: it charges Mitra once more)', ev(pg, "mi.cores===4&&BS.G.p.player.spirits.some(x=>x.id==='BS74-040')&&inv()==='ok'"), ev(pg, "[mi.cores,BS.G.p.player.spirits.map(x=>x.id),inv()]"))
 
