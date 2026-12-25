@@ -94,13 +94,19 @@ Object.assign(FX_ACTIONS, {
       checkDepletion(c.opp); c.ctx.did = c.ctx.destroyed.length > 0; io.view({ type: 'board' });
     } },
   SYMBOLS_ZERO_OPP: { chk: a => (a.color == null || COLORS.includes(a.color)) && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 0 && a.bpLe <= 30000)) && (a.pick == null || (a.pick === true && a.color == null)) && Object.keys(a).every(k => ['do', 'if', 'color', 'bpLe', 'pick', 'force'].includes(k)),
-    txt: a => a.color ? `during this turn, every opposing ${a.bpLe || 0} BP or less Spirit loses a ${cap(a.color)} symbol` : 'during this turn, the symbol of every opposing Spirit/Ultimate is fixed as zero',
+    txt: a => a.color ? `during this turn, every opposing ${a.bpLe || 0} BP or less Spirit loses a ${cap(a.color)} symbol` : a.pick ? (a.bpLe == null ? 'during this turn, the symbols of an opposing Spirit become zero' : `target a colour; every opposing ${a.bpLe} BP or less Spirit loses a symbol of that colour during this step`) : 'during this turn, the symbol of every opposing Spirit/Ultimate is fixed as zero',
     can: c => c.opp.spirits.length > 0,
     run: async (c, a) => {
       if (!c.opp.spirits.length) { c.ctx.did = false; return; }
+      if (a.pick && a.bpLe == null) {      // "an opposing Spirit's symbols become zero"
+        const L = c.opp.spirits.filter(t => !isUlt(t) && !fxImmune(c.opp, t, c)), t = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => (y === G.attacker) - (x === G.attacker) || attackSymbols(y) - attackSymbols(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit; its symbols become zero (glowing).`);
+        if (!t) { c.ctx.did = false; return; }
+        t.symZeroTurn = G.turnNo; log(`${_pn(c)}: the symbols of ${poss(c.opp)} ${CARDS[t.id].name} are zero until the end of the turn.`); io.view({ type: 'board' }); return;
+      }
       if (a.color || a.pick) {      // v220 "You can target a colour. During this step, every opposing N BP or less Spirit loses a symbol of that colour."
         let color = a.color;
-        if (!color) { const cnt = {}; for (const t of c.opp.spirits) for (const k of symbolAttrs(CARDS[t.id])) cnt[k] = (cnt[k] || 0) + 1; color = Object.entries(cnt).sort((x, y) => y[1] - x[1])[0]?.[0] || COLORS[0]; }
+        if (!color) { const cnt = {}; for (const t of c.opp.spirits) for (const k of symbolAttrs(CARDS[t.id])) cnt[k] = (cnt[k] || 0) + 1; color = Object.entries(cnt).sort((x, y) => y[1] - x[1])[0]?.[0] || COLORS[0];
+          if (!c.p.cpu) color = await ask({ title: `✨ ${esc(_pn(c))}`, html: `Every opposing ${a.bpLe || 0} BP or less Spirit loses a symbol of the colour you choose.`, buttons: COLORS.map(k => ({ label: cap(k), cls: k === color ? 'primary' : '', value: k })) }, c.p.key) || color; }
         for (const t of c.opp.spirits) if (bpOf(t) <= (a.bpLe || 0) && !fxImmune(c.opp, t, c)) t.symZeroColor = { color, turn: G.turnNo };
         log(`${_pn(c)}: every opposing ${a.bpLe || 0} BP or less Spirit loses a ${cap(color)} symbol this step.`); io.view({ type: 'board' });
         return;

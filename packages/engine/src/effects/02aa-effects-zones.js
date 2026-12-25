@@ -111,3 +111,16 @@ function liveBp(i) {
   let n = 0; if (G && G.liveBp) for (const x of G.liveBp) if (x.t === G.turnNo && (x.uid ? x.uid === i.uid : G.p[x.by].spirits.includes(i) && (!x.match || fxMatch(CARDS[i.id], x.match, i)) && !notForUlt(x.src, i, x.so))) n += x.n * perCount(G.p[x.by], x.per, G.p[other(x.by)]);
   return n;
 }
+/* Symbols fixed as zero or lost by an effect: read by attackSymbols (Life) and fieldSymbols (cost reduction, symbol counts). symZeroBusy: the lock check may count symbols itself. */
+let symZeroBusy = false;
+function symZeroOn(i) {
+  if (!G || symZeroBusy) return false;
+  if (i.symZeroTurn === G.turnNo) return true;
+  const o = G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent.spirits.includes(i) ? G.p.opponent : null; if (!o) return false;
+  symZeroBusy = true; try { return symZeroAllOn(o, i) || symZeroLocked(o, i); } finally { symZeroBusy = false; }
+}
+function symStrip(i, L) {
+  if (!G || !L.length) return L; if (symZeroOn(i)) return [];
+  const z = i.symZeroColor && i.symZeroColor.turn === G.turnNo ? L.findIndex(a => a.includes(i.symZeroColor.color)) : -1; if (z >= 0) L = L.filter((_, k) => k !== z);
+  return i.symLoseTurn === G.turnNo ? L.slice(0, -1) : L;
+}

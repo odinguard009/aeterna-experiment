@@ -91,3 +91,12 @@ test('QA BS19-067, BS36-017: a missing target does not stop the independent seco
 test('QA BS35-085, SD01-017: "every Spirit" includes your own', async () => {
   await is(`const c1 = def({ cost: 1 }); put(P, c1); put(O, c1); await fireFx(P, 'SUMMONED', at(P, 'SD01-017', 1), {}); return [P, O].map(p => p.spirits.find(s => s.id === c1).exhausted);`, [true, true]);
 });
+
+test('BS33-044, BS43-050: the symbols of one opposing Spirit become zero, for the Life and for cost reduction; the others keep theirs', async () => {
+  await is(`const r = []; for (const id of ['BS33-044', 'BS43-050']) { O.spirits = []; const a = put(O, plain), b = put(O, plain); const n = BS.fieldSymbols(O).length; await cast(id, 'flash', a); r.push([a, b].map(s => BS.attackSymbols(s)).sort(), n - BS.fieldSymbols(O).length); } return r;`, [[0, 1], 1, [0, 1], 1]);
+});
+
+test('26RSD05-010: a player chooses the colour; only that symbol is lost', async () => {
+  const r = await run(`P.cpu = false; const red = put(O, def({ color: 'red', symbolColors: ['red'], bp: 1000 })), pur = put(O, def({ color: 'purple', symbolColors: ['purple'], bp: 1000 })); await FX_ACTIONS.SYMBOLS_ZERO_OPP.run({ p: P, opp: O, src: put(P, plain), ctx: {} }, { do: 'SYMBOLS_ZERO_OPP', pick: true, bpLe: 1000 }); return [BS.attackSymbols(red), BS.attackSymbols(pur)];`, d => 'purple');
+  assert.deepEqual(r, [1, 0]);
+});

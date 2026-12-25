@@ -125,7 +125,7 @@ const symZeroAllOn = (q, i) => q.symZeroAll === G.turnNo && !fxImmune(q, i, q.sy
 const symSetOn = i => !!i.symSet && i.symSet.turn === G.turnNo && (!i.symSet.battle || i.symSet.battle === G.battleNo);   // v160 SYMBOLS_SET
 const attackSymbols = i => { if (symAllColorsOn(i)) return 6;
   const z = i.symZeroColor && i.symZeroColor.turn === G.turnNo ? i.symZeroColor.color : null;
-  const base = i.symZeroTurn === G.turnNo || symZeroAllOn(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i) || (typeof symZeroLocked === 'function' && symZeroLocked(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i)) ? 0 : symSetOn(i) ? i.symSet.n : (Math.max(0, (CARDS[i.id].symbols || 0) + (i.brave ? CARDS[i.brave.id].symbols || 0 : 0)) + extraSymbolsOf(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i).length) + (i.symLockBattle != null && i.symLockBattle === G.battleNo ? (i.symLockN || 0) : (i.symBattle || 0) + symTurnCols(i).length);
+  const base = symZeroOn(i) ? 0 : symSetOn(i) ? i.symSet.n : (Math.max(0, (CARDS[i.id].symbols || 0) + (i.brave ? CARDS[i.brave.id].symbols || 0 : 0)) + extraSymbolsOf(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i).length) + (i.symLockBattle != null && i.symLockBattle === G.battleNo ? (i.symLockN || 0) : (i.symBattle || 0) + symTurnCols(i).length);
   const lost = i.symLoseTurn === G.turnNo ? 1 : 0;      // v0.205 SYMBOL_LOSE_OPP: "it loses one of its symbols" (the owner's choice of symbol does not change the count)
   return Math.max(0, (z && symbolAttrs(CARDS[i.id]).some(a => [].concat(a).includes(z)) ? Math.max(0, base - 1) : base) - lost); };
 /* Symbols (Eternal rule manual VER.17.0): each printed symbol has one or more attributes.
@@ -163,7 +163,7 @@ function extraSymbolsOf(owner, i) {
 /* symbols usable for cost reduction: Field cards only (not Soul State, p. 55, unless the card being paid says so; not the Burst Area, p. 49) */
 function fieldSymbols(p, withSoulState, withStandby) {     // withStandby: cost reduction also counts cards waiting in Standby (v0.57.0)
   const out = [];
-  for (const i of fieldList(p).concat(withSoulState ? p.soulState : [], withStandby ? (p.standby || []) : [])) if (!(SUM_CARD && p.simul && p.simul.includes(i))) for (const a of alsoSyms(i, (symReplaced(p, i) ? [] : CARDS[i.id].type === 'Ultimate' && G ? symbolAttrs(CARDS[i.id]).map(a => a.concat(ultSymbolExtra(p, CARDS[i.id]).filter(c => !a.includes(c)))) : symbolAttrs(CARDS[i.id])).concat(i.brave ? symbolAttrs(CARDS[i.brave.id]) : [], symTurnCols(i).map(k => [k]), fieldList(p).includes(i) ? extraSymbolsOf(p, i) : []))) out.push(a);
+  for (const i of fieldList(p).concat(withSoulState ? p.soulState : [], withStandby ? (p.standby || []) : [])) if (!(SUM_CARD && p.simul && p.simul.includes(i))) for (const a of symStrip(i, alsoSyms(i, (symReplaced(p, i) ? [] : CARDS[i.id].type === 'Ultimate' && G ? symbolAttrs(CARDS[i.id]).map(a => a.concat(ultSymbolExtra(p, CARDS[i.id]).filter(c => !a.includes(c)))) : symbolAttrs(CARDS[i.id])).concat(i.brave ? symbolAttrs(CARDS[i.brave.id]) : [], symTurnCols(i).map(k => [k]), fieldList(p).includes(i) ? extraSymbolsOf(p, i) : [])))) out.push(a);
   return out;
 }
 function symbolsOn(p, withSoulState) {        // count per attribute (a two-attribute symbol counts in both)

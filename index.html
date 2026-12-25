@@ -3481,8 +3481,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.278.0';
-const ENGINE_FP = 'c32b86b46dba';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.279.0';
+const ENGINE_FP = '7d1c8f35d84f';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -4210,6 +4210,19 @@ function liveBpAdd(c, a, t) {
 function liveBp(i) {
   let n = 0; if (G && G.liveBp) for (const x of G.liveBp) if (x.t === G.turnNo && (x.uid ? x.uid === i.uid : G.p[x.by].spirits.includes(i) && (!x.match || fxMatch(CARDS[i.id], x.match, i)) && !notForUlt(x.src, i, x.so))) n += x.n * perCount(G.p[x.by], x.per, G.p[other(x.by)]);
   return n;
+}
+/* Symbols fixed as zero or lost by an effect: read by attackSymbols (Life) and fieldSymbols (cost reduction, symbol counts). symZeroBusy: the lock check may count symbols itself. */
+let symZeroBusy = false;
+function symZeroOn(i) {
+  if (!G || symZeroBusy) return false;
+  if (i.symZeroTurn === G.turnNo) return true;
+  const o = G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent.spirits.includes(i) ? G.p.opponent : null; if (!o) return false;
+  symZeroBusy = true; try { return symZeroAllOn(o, i) || symZeroLocked(o, i); } finally { symZeroBusy = false; }
+}
+function symStrip(i, L) {
+  if (!G || !L.length) return L; if (symZeroOn(i)) return [];
+  const z = i.symZeroColor && i.symZeroColor.turn === G.turnNo ? L.findIndex(a => a.includes(i.symZeroColor.color)) : -1; if (z >= 0) L = L.filter((_, k) => k !== z);
+  return i.symLoseTurn === G.turnNo ? L.slice(0, -1) : L;
 }
 /* D3: match keys that fxMatch (02a) hands over here, kept in their own part because 02a is at its size limit.
    grandwalker: true  a Grandwalker / Grandstone Nexus (BS69-027 "Green-only Grandwalker Nexus", with mono + color).
@@ -5944,13 +5957,19 @@ Object.assign(FX_ACTIONS, {
       checkDepletion(c.opp); c.ctx.did = c.ctx.destroyed.length > 0; io.view({ type: 'board' });
     } },
   SYMBOLS_ZERO_OPP: { chk: a => (a.color == null || COLORS.includes(a.color)) && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 0 && a.bpLe <= 30000)) && (a.pick == null || (a.pick === true && a.color == null)) && Object.keys(a).every(k => ['do', 'if', 'color', 'bpLe', 'pick', 'force'].includes(k)),
-    txt: a => a.color ? `during this turn, every opposing ${a.bpLe || 0} BP or less Spirit loses a ${cap(a.color)} symbol` : 'during this turn, the symbol of every opposing Spirit/Ultimate is fixed as zero',
+    txt: a => a.color ? `during this turn, every opposing ${a.bpLe || 0} BP or less Spirit loses a ${cap(a.color)} symbol` : a.pick ? (a.bpLe == null ? 'during this turn, the symbols of an opposing Spirit become zero' : `target a colour; every opposing ${a.bpLe} BP or less Spirit loses a symbol of that colour during this step`) : 'during this turn, the symbol of every opposing Spirit/Ultimate is fixed as zero',
     can: c => c.opp.spirits.length > 0,
     run: async (c, a) => {
       if (!c.opp.spirits.length) { c.ctx.did = false; return; }
+      if (a.pick && a.bpLe == null) {      // "an opposing Spirit's symbols become zero"
+        const L = c.opp.spirits.filter(t => !isUlt(t) && !fxImmune(c.opp, t, c)), t = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => (y === G.attacker) - (x === G.attacker) || attackSymbols(y) - attackSymbols(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit; its symbols become zero (glowing).`);
+        if (!t) { c.ctx.did = false; return; }
+        t.symZeroTurn = G.turnNo; log(`${_pn(c)}: the symbols of ${poss(c.opp)} ${CARDS[t.id].name} are zero until the end of the turn.`); io.view({ type: 'board' }); return;
+      }
       if (a.color || a.pick) {      // v220 "You can target a colour. During this step, every opposing N BP or less Spirit loses a symbol of that colour."
         let color = a.color;
-        if (!color) { const cnt = {}; for (const t of c.opp.spirits) for (const k of symbolAttrs(CARDS[t.id])) cnt[k] = (cnt[k] || 0) + 1; color = Object.entries(cnt).sort((x, y) => y[1] - x[1])[0]?.[0] || COLORS[0]; }
+        if (!color) { const cnt = {}; for (const t of c.opp.spirits) for (const k of symbolAttrs(CARDS[t.id])) cnt[k] = (cnt[k] || 0) + 1; color = Object.entries(cnt).sort((x, y) => y[1] - x[1])[0]?.[0] || COLORS[0];
+          if (!c.p.cpu) color = await ask({ title: `✨ ${esc(_pn(c))}`, html: `Every opposing ${a.bpLe || 0} BP or less Spirit loses a symbol of the colour you choose.`, buttons: COLORS.map(k => ({ label: cap(k), cls: k === color ? 'primary' : '', value: k })) }, c.p.key) || color; }
         for (const t of c.opp.spirits) if (bpOf(t) <= (a.bpLe || 0) && !fxImmune(c.opp, t, c)) t.symZeroColor = { color, turn: G.turnNo };
         log(`${_pn(c)}: every opposing ${a.bpLe || 0} BP or less Spirit loses a ${cap(color)} symbol this step.`); io.view({ type: 'board' });
         return;
@@ -13346,7 +13365,7 @@ const symZeroAllOn = (q, i) => q.symZeroAll === G.turnNo && !fxImmune(q, i, q.sy
 const symSetOn = i => !!i.symSet && i.symSet.turn === G.turnNo && (!i.symSet.battle || i.symSet.battle === G.battleNo);   // v160 SYMBOLS_SET
 const attackSymbols = i => { if (symAllColorsOn(i)) return 6;
   const z = i.symZeroColor && i.symZeroColor.turn === G.turnNo ? i.symZeroColor.color : null;
-  const base = i.symZeroTurn === G.turnNo || symZeroAllOn(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i) || (typeof symZeroLocked === 'function' && symZeroLocked(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i)) ? 0 : symSetOn(i) ? i.symSet.n : (Math.max(0, (CARDS[i.id].symbols || 0) + (i.brave ? CARDS[i.brave.id].symbols || 0 : 0)) + extraSymbolsOf(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i).length) + (i.symLockBattle != null && i.symLockBattle === G.battleNo ? (i.symLockN || 0) : (i.symBattle || 0) + symTurnCols(i).length);
+  const base = symZeroOn(i) ? 0 : symSetOn(i) ? i.symSet.n : (Math.max(0, (CARDS[i.id].symbols || 0) + (i.brave ? CARDS[i.brave.id].symbols || 0 : 0)) + extraSymbolsOf(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i).length) + (i.symLockBattle != null && i.symLockBattle === G.battleNo ? (i.symLockN || 0) : (i.symBattle || 0) + symTurnCols(i).length);
   const lost = i.symLoseTurn === G.turnNo ? 1 : 0;      // v0.205 SYMBOL_LOSE_OPP: "it loses one of its symbols" (the owner's choice of symbol does not change the count)
   return Math.max(0, (z && symbolAttrs(CARDS[i.id]).some(a => [].concat(a).includes(z)) ? Math.max(0, base - 1) : base) - lost); };
 /* Symbols (Eternal rule manual VER.17.0): each printed symbol has one or more attributes.
@@ -13384,7 +13403,7 @@ function extraSymbolsOf(owner, i) {
 /* symbols usable for cost reduction: Field cards only (not Soul State, p. 55, unless the card being paid says so; not the Burst Area, p. 49) */
 function fieldSymbols(p, withSoulState, withStandby) {     // withStandby: cost reduction also counts cards waiting in Standby (v0.57.0)
   const out = [];
-  for (const i of fieldList(p).concat(withSoulState ? p.soulState : [], withStandby ? (p.standby || []) : [])) if (!(SUM_CARD && p.simul && p.simul.includes(i))) for (const a of alsoSyms(i, (symReplaced(p, i) ? [] : CARDS[i.id].type === 'Ultimate' && G ? symbolAttrs(CARDS[i.id]).map(a => a.concat(ultSymbolExtra(p, CARDS[i.id]).filter(c => !a.includes(c)))) : symbolAttrs(CARDS[i.id])).concat(i.brave ? symbolAttrs(CARDS[i.brave.id]) : [], symTurnCols(i).map(k => [k]), fieldList(p).includes(i) ? extraSymbolsOf(p, i) : []))) out.push(a);
+  for (const i of fieldList(p).concat(withSoulState ? p.soulState : [], withStandby ? (p.standby || []) : [])) if (!(SUM_CARD && p.simul && p.simul.includes(i))) for (const a of symStrip(i, alsoSyms(i, (symReplaced(p, i) ? [] : CARDS[i.id].type === 'Ultimate' && G ? symbolAttrs(CARDS[i.id]).map(a => a.concat(ultSymbolExtra(p, CARDS[i.id]).filter(c => !a.includes(c)))) : symbolAttrs(CARDS[i.id])).concat(i.brave ? symbolAttrs(CARDS[i.brave.id]) : [], symTurnCols(i).map(k => [k]), fieldList(p).includes(i) ? extraSymbolsOf(p, i) : [])))) out.push(a);
   return out;
 }
 function symbolsOn(p, withSoulState) {        // count per attribute (a two-attribute symbol counts in both)

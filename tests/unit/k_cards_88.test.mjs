@@ -106,8 +106,8 @@ test('K-900 BS35-001 (+15000 on attack) and BS37-025 (+5000 static) apply only D
     const out = {};
     for (const sealed of [false, true]) {
       P.lifeSoul = sealed;
-      const a0 = BS.bpOf(a); a.bpMod = 0; const base = BS.bpOf(b);
-      await BS.fireFx(P, 'ATTACKS', a, { subject: a, attacker: a });
+      G.attacker = null; const a0 = BS.bpOf(a); a.bpMod = 0; const base = BS.bpOf(b);
+      G.attacker = a; await BS.fireFx(P, 'ATTACKS', a, { subject: a, attacker: a });      // v0.279: the BP lasts for the battle
       out['atk' + sealed] = BS.bpOf(a) - a0; out['st' + sealed] = BS.bpOf(b); a.bpMod = 0;
     }
     out.diff = out.sttrue - out.stfalse;

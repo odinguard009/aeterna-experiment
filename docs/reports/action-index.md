@@ -62,7 +62,7 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| AB_CORE_TAX_TURN | 236 |  |  |
+| AB_CORE_TAX_TURN | 242 |  |  |
 | DESTROY_EACH_COST | 79 | costs, noBraveCost, plus |  |
 | END_ATTACK_AFTER_BATTLE | 73 |  |  |
 | END_ATTACK_NOW | 67 |  |  |
@@ -71,7 +71,7 @@
 | SYMBOLS_SET | 34 | battle, match, n, self |  |
 | SYMBOLS_ZERO_OPP | 96 | bpLe, color, force, pick |  |
 | SYMBOL_PLUS_TURN | 18 | all, battle, color, match, perMilled, self, targets |  |
-| USE_FLASH | 214 | match, pay |  |
+| USE_FLASH | 220 | match, pay |  |
 
 ## effects/02i-effects-keywords.js (2)
 
