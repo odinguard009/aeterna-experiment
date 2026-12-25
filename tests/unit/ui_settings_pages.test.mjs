@@ -86,9 +86,12 @@ for (const screen of ['pc', 'phone']) {
       assert.deepEqual(r, { h: true, back: true, wide: false }, v);
     }
     const miss = await page.evaluate(() => [...['in-cards', 'in-imgs', 'lib-deck', 'lib-msg', 'lib-imgcount'].filter(i => !document.getElementById(i)),
-      ...['lib-template', 'lib-cards-clear', 'lib-imgs-clear', 'lib-deck-import', 'lib-deck-export'].filter(a => !document.querySelector(`#view-library [data-a="${a}"]`))]);
+      ...['lib-template', 'lib-cards-clear', 'lib-imgs-clear', 'lib-deck-import', 'lib-deck-export'].filter(a => !document.querySelector(`#set-s-data [data-a="${a}"]`))]);
     assert.deepEqual(miss, []);
-    await page.click('#view-library summary');
+    assert.equal(await page.evaluate(() => document.querySelectorAll('#view-library input[type="file"]').length), 0, 'importing moved to Settings (owner 2026-12-25)');
+    await page.evaluate(() => { BS.switchView('view-settings'); return 1; }); await page.click('[data-a="set-sec"][data-v="data"]');
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.set-imp .btn')].filter(b => b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().right > innerWidth).map(b => b.textContent.trim())), [], 'no cut button');
+    assert.match(await page.textContent('#lib-imgcount'), /card\(s\) known/);
     await page.click('[data-a="lib-deck-export"]');
     assert.match(await page.inputValue('#lib-deck'), /\d+ \S+/);
     assert.deepEqual(errors, []);

@@ -953,3 +953,10 @@ html.anim-off .ld-art *{animation-duration:.01s!important;animation-delay:0s!imp
 /* v0.275.0 sound settings */
 .vol{width:min(44vw,220px);height:32px;accent-color:var(--lg1);cursor:pointer}
 .own-r{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(128,140,150,.2)}.own-r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.own-r small{opacity:.75}#set-own{margin-top:6px}
+
+/* owner review 2026-12-25: import and export live in Settings; the result keeps few buttons and its decks can be tapped */
+.set-imp{padding-top:10px}.set-imp .setrow{display:flex;flex-direction:column;align-items:stretch;gap:8px}.set-imp .setrow p{margin:0;font-size:.9em}.mk .set-imp .setrow p b{display:inline;text-transform:none}.set-imp .row{flex-wrap:wrap;gap:8px}.set-imp .row>.btn{flex:0 0 auto}.set-imp .lib-area{width:100%;min-height:110px}
+html:not(.layout-pc) .set-imp .row>.btn{flex:1 1 44%;justify-content:center;white-space:normal;text-align:center}
+button.rs-deck{color:inherit;font:inherit;cursor:pointer}button.rs-deck:hover,button.rs-deck:focus-visible{border-color:var(--you,#7ad0ff)}
+#action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.rs-sec:nth-child(4):last-child{grid-column:1/-1!important}
+.fx-list .fxtx .fx-line+.fx-line{margin-top:3px}

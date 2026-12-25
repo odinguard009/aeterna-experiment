@@ -2,7 +2,8 @@
    RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
    VICTORY / DEFEAT / DRAW / MATCH OVER, the reason (the last log line), both decks with their Key Card, stat tiles from the real game
    state only (turns, Life left on both sides, cards left in each Deck, cards in each Trash), and the actions: Rematch, Change Deck,
-   Main Menu, Your Deck, Opponent's Deck, View Board (closes it; a button on the board reopens it), Save Replay, Copy Log.
+   Main Menu, View Board (closes it; a button on the board reopens it). Tapping a deck shows its cards. Owner 2026-12-25: only the
+   buttons that matter here; the log and the report are in the game log and under the bug icon, the replay in Settings > Match history.
    The online result (13xa-result-online.js) is the same screen, filled from the last board and the match record.
    --------------------------------------------------------------------- */
 function sideIds(p) {                                    // every card of one side in this match (its whole deck), one entry per copy
@@ -10,9 +11,9 @@ function sideIds(p) {                                    // every card of one si
   const out = []; for (const x of L) { if (!x) continue; out.push(x.id); for (const u of x.under || []) out.push(u.id); if (x.brave) out.push(x.brave.id); }
   return out.filter(id => CARDS[id] && !CARDS[id].token);
 }
-function deckTileHTML(label, name, key) {
+function deckTileHTML(label, name, key, open) {
   const k = key && CARDS[key];
-  return `<div class="rs-deck"><span class="rs-dk-art">${k ? cardFaceHTML(k, false) : ''}</span><span class="rs-dk-tx"><small>${esc(label)}</small><b>${esc(name || '—')}</b></span></div>`;
+  return `<${open ? `button type="button" data-a="rs-dk" data-v="${open}" title="Show the cards of this deck"` : 'div'} class="rs-deck"><span class="rs-dk-art">${k ? cardFaceHTML(k, false) : ''}</span><span class="rs-dk-tx"><small>${esc(label)}</small><b>${esc(name || '—')}</b></span></${open ? 'button' : 'div'}>`;
 }
 /** The facts of the finished offline match for resultHTML; onlineResultData gives the same shape. */
 function resultData() {
@@ -20,13 +21,13 @@ function resultData() {
   const pk = randOf() != null ? P.keySpirit : typeof keyOfDeck === 'function' && typeof PLAYER_DECK !== 'undefined' && SLOTS[ACTIVE_SLOT] ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null;
   const rd = randOf() ? PREBUILT.find(d => d.id === randOf()) : null;      // a watched match keeps no G.meta: the names come from the seats
   return { W, draw: !G.winner, won: G.winner === 'player', why: G.last || '', you: G.meta ? G.meta.you : rd ? rd.name : W && SLOTS[ACTIVE_SLOT] ? SLOTS[ACTIVE_SLOT].name : '', youKey: pk,
-    foe: G.meta ? G.meta.cpu : W && typeof CPU_DECK_NAME !== 'undefined' ? CPU_DECK_NAME : '', foeKey: typeof CPU_KEY !== 'undefined' ? CPU_KEY : null, turn: G.turnNo, tiles: [P.life, G.p.opponent.life, P.deck.length, P.trash.length] };
+    foe: G.meta ? G.meta.cpu : W && typeof CPU_DECK_NAME !== 'undefined' ? CPU_DECK_NAME : '', foeKey: typeof CPU_KEY !== 'undefined' ? CPU_KEY : null, turn: G.turnNo, decks: true, tiles: [P.life, G.p.opponent.life, P.deck.length, P.trash.length] };
 }
 function resultHTML(d = resultData()) {
   const tile = (n, l) => `<div class="rs-tile"><b>${n}</b><small>${esc(l)}</small></div>`;
   return `<div class="rs ${d.W ? 'watch' : d.draw ? 'draw' : d.won ? 'win' : 'lose'}">
     <div class="rs-sub">Match complete</div><div class="rs-big">${d.W ? 'MATCH OVER' : d.draw ? 'DRAW' : d.won ? 'VICTORY' : 'DEFEAT'}</div><div class="rs-why">${esc(d.why)}</div>
-    <div class="rs-decks">${deckTileHTML(d.W ? 'Player deck' : 'Your deck', d.you, d.youKey)}<span class="rs-vs">VS</span>${deckTileHTML('Opp. deck', d.foe, d.foeKey)}</div>
+    <div class="rs-decks">${deckTileHTML(d.W ? 'Player deck' : 'Your deck', d.you, d.youKey, d.decks && 'dk-you')}<span class="rs-vs">VS</span>${deckTileHTML('Opp. deck', d.foe, d.foeKey, d.decks && 'dk-foe')}</div>
     <div class="rs-tiles">${tile(d.turn, 'Turns')}${tile(d.tiles[0], d.W ? 'Player Life' : 'Your Life')}${tile(d.tiles[1], 'Opp. Life')}${tile(d.tiles[2], 'Deck Left')}${tile(d.tiles[3], 'In Trash')}</div>
   </div>`;
 }
@@ -53,7 +54,6 @@ function showGameOver() {
   if (typeof tagOver === 'function') { const t = tagOver(); if (t) return t; }
   if (typeof gauntletOver === 'function') { const t = gauntletOver(); if (t) return t; }      // a game of a Tag Battle: score and next game
   const W = !!G.watch, won = G.winner === 'player', draw = !G.winner;
-  const hk = HISTORY.length - 1;
   const rid = randOf(), rd = rid ? PREBUILT.find(d => d.id === rid) : null;      // your own random deck is already in your list
   const have = !!rd && SLOTS.some((s, i) => sameDeck(dkCards(i), cleanDeck(rd.cards)));
   setTimeout(resultFit, 0);
@@ -61,8 +61,7 @@ function showGameOver() {
     uiOnly: true, wide: true,
     title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),
     buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' }, ...rsRows([
-      { label: W ? 'Player Deck' : 'Your Deck', value: 'dk-you' }, { label: 'Opp. Deck', value: 'dk-cpu' }, { label: 'View Board', value: 'board' },
-      { label: 'Save Replay', value: 'replay', dis: !(G.meta && G.meta.done && HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log' }, { label: 'Report', value: 'report' },
+      { label: 'View Board', value: 'board' },
       ...reviewButtons(), ...(rd ? [{ label: have ? 'In Your Decks \u2713' : 'Copy to My Decks', value: 'dk-copy', dis: have }] : [])])]
   }).then(async v => {
     if (v === 'again') {
@@ -72,11 +71,8 @@ function showGameOver() {
     }
     else if (v === 'dk-copy') { if (dkFree() < 0) await dkFullMsg(); else dkNewSlot(rd.name, rd.cards, true, rd.key); showGameOver(); }
     else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
-    else if (v === 'dk-you' || v === 'dk-cpu') { await uiInfo(v === 'dk-you' ? (W ? "Player's deck" : 'Your deck') : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
+    else if (v === 'dk-you' || v === 'dk-foe') { await uiInfo(v === 'dk-you' ? (W ? "Player's deck" : 'Your deck') : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
     else if (v === 'review') await reviewShow();
-    else if (v === 'replay') { replaySave(hk); showGameOver(); }
-    else if (v === 'report') { reportOpen(); showGameOver(); }
-    else if (v === 'log') { try { await navigator.clipboard.writeText(G.history.join('\n')); } catch (e) { /* clipboard blocked */ } showGameOver(); }
     else resultBtn(true);                              // View Board or the close button: the final board stays, a button reopens this screen
   });
 }

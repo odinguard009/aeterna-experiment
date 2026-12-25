@@ -460,12 +460,12 @@ test('ON25 browser: the online result has what the result against the CPU has: b
         R.push(await p.evaluate(() => { const q = x => [...document.querySelectorAll('#action-modal ' + x)].map(e => e.textContent.trim()), f = BS.online().frame; return { big: q('.rs-big')[0], why: q('.rs-why')[0], decks: q('.rs-deck b'), art: document.querySelectorAll('#action-modal .rs-dk-art:not(:empty)').length, tiles: q('.rs-tile b').map(Number), want: [f.t, f.p.player.life, f.p.opponent.life, f.p.player.deck, f.p.player.trash.length], buttons: q('#modal-actions button').concat([...document.querySelectorAll('#modal-actions button')].map(x => x.textContent.trim())).filter((x, i, l) => l.indexOf(x) === i) }; })); }
       const lost = R[0].big === 'DEFEAT' ? 0 : 1; assert.deepEqual([R[lost].big, R[1 - lost].big, R[2].big], ['DEFEAT', 'VICTORY', 'MATCH OVER']);
       for (const r of R) assert.deepEqual(r.tiles, r.want);
-      const all = ['Rematch', 'Change Deck', 'Main Menu', 'Your Deck', 'Opp. Deck', 'View Board', 'Save Replay', 'Copy Log', 'Report', 'Online Lobby'];
+      const all = ['Rematch', 'Change Deck', 'Main Menu', 'View Board', 'Save Replay', 'Online Lobby'];
       assert.deepEqual([...R[1 - lost].buttons].sort(), [...all].sort()); assert.deepEqual([...R[lost].buttons].sort(), [...all, 'Review'].sort());
-      assert.deepEqual([...R[2].buttons].sort(), ['Change Deck', 'Copy Log', 'Main Menu', 'Online Lobby', 'View Board']);
+      assert.deepEqual([...R[2].buttons].sort(), ['Change Deck', 'Main Menu', 'Online Lobby', 'View Board']);
       assert.deepEqual(R.map(r => r.art), [2, 2, 0]); assert.match(R[1 - lost].why, /^You win:/);
       const p = ps[lost], hit = re => p.evaluate(r => { [...document.querySelectorAll('#action-modal button')].find(x => new RegExp(r, 'i').test(x.textContent.trim())).click(); return 1; }, re), text = () => p.evaluate(() => document.querySelector('#action-modal').textContent);
-      await hit('^opp. deck$'); await p.waitForTimeout(150); assert.match(await text(), /40 cards/);
+      await p.evaluate(() => { document.querySelector('.rs-deck[data-v="dk-foe"]').click(); return 1; }); await p.waitForTimeout(150); assert.match(await text(), /40 cards/);
       await hit('^(close|ok)$'); await p.waitForTimeout(150); await hit('^review$'); await p.waitForTimeout(150); assert.match(await text(), /Opp\. Life/);
       await hit('^back$'); await p.waitForTimeout(150); await hit('^view board$'); await p.waitForTimeout(150);
       assert.deepEqual(await p.evaluate(() => [document.querySelector('#action-modal').classList.contains('active'), !!document.getElementById('rs-reopen'), !!BS.online().frame]), [false, true, true]);
