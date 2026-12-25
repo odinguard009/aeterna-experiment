@@ -586,7 +586,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   /* v0.116 "When you use a <family>/<colour> Magic card": the Magic is in the Trash by now; a Burst is not a use of a Magic card */
   if (!fromBurst && G && !G.over) {
     p.magicTurn = (p.magicTurn && p.magicTurn.turn === G.turnNo) ? p.magicTurn : { turn: G.turnNo, cards: [], main: [] };
-    p.magicTurn.cards.push(inst.id); if (ch.ctx === 'main') p.magicTurn.main.push(p.magicTurn.cards.length - 1);      // v670 main: cast for its Main effect
+    p.magicTurn.cards.push(inst.id); if (ch.ctx === 'main') (p.magicTurn.main = p.magicTurn.main || []).push(p.magicTurn.cards.length - 1);      // v670 main: cast for its Main effect
     await fireFx(p, 'MAGIC_USED', null, { subject: inst });
     if (ch.ctx === 'flash') await fireFx(p, 'FLASH_RESOLVED', null, { subject: inst });      // v582 "after your Flash effect resolves" (Release)
     if (!G.over) await bpReachedCheck(p, 'fire', ch.ctx === 'flash');

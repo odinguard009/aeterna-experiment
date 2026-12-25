@@ -3482,7 +3482,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.277.0';
-const ENGINE_FP = '8e3c02055da3';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = '3f631eb733dd';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -3907,7 +3907,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.blocksGe != null && owner.spirits.filter(f => (CARDS[f.id].effects || []).some(x => x.trigger === 'BLOCKS')).length < c.blocksGe) return false;      // v218 "three or more Spirits with When Blocks effects"
   if (c.idle != null && !!(G && ctx && (ctx.subject === G.attacker || ctx.subject === G.blocker)) === c.idle) return false;     
   if (c.ctrlFamily != null && (c.ctrlFamily.withNexus ? fieldList(owner) : owner.spirits).concat(c.ctrlFamily.withMirage && owner.mirage ? [owner.mirage] : []).some(f => (!c.ctrlFamily.soul || f.soul) && c.ctrlFamily.any.some(x => cfam(CARDS[f.id], f).includes(x))) !== c.ctrlFamily.is) return false;   // v0.89 S1 "if you control any X/Y family Spirit"
-  if (c.magicUsed != null && !(owner.magicTurn && owner.magicTurn.turn === G.turnNo && owner.magicTurn.cards.some((id, k) => fxMatch(CARDS[id], c.magicUsed) && (!c.magicUsed.main || owner.magicTurn.main.includes(k))))) return false;   // v0.116
+  if (c.magicUsed != null && !(owner.magicTurn && owner.magicTurn.turn === G.turnNo && owner.magicTurn.cards.some((id, k) => fxMatch(CARDS[id], c.magicUsed) && (!c.magicUsed.main || (owner.magicTurn.main || []).includes(k))))) return false;   // v0.116
   return cond2Is(owner, c, ctx);      // 02zb
 }
 /* v0.56 "you control N or more <colour/cost/family> Spirits/Ultimates" (Ultimate summon conditions, {{Sumcon|...}}):
@@ -13296,7 +13296,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   /* v0.116 "When you use a <family>/<colour> Magic card": the Magic is in the Trash by now; a Burst is not a use of a Magic card */
   if (!fromBurst && G && !G.over) {
     p.magicTurn = (p.magicTurn && p.magicTurn.turn === G.turnNo) ? p.magicTurn : { turn: G.turnNo, cards: [], main: [] };
-    p.magicTurn.cards.push(inst.id); if (ch.ctx === 'main') p.magicTurn.main.push(p.magicTurn.cards.length - 1);      // v670 main: cast for its Main effect
+    p.magicTurn.cards.push(inst.id); if (ch.ctx === 'main') (p.magicTurn.main = p.magicTurn.main || []).push(p.magicTurn.cards.length - 1);      // v670 main: cast for its Main effect
     await fireFx(p, 'MAGIC_USED', null, { subject: inst });
     if (ch.ctx === 'flash') await fireFx(p, 'FLASH_RESOLVED', null, { subject: inst });      // v582 "after your Flash effect resolves" (Release)
     if (!G.over) await bpReachedCheck(p, 'fire', ch.ctx === 'flash');

@@ -16,21 +16,22 @@ test('K-265 data: the four bundle cards carry their printed clauses as effects',
     return [id, fx.length, fx.map(e => e.trigger + (e.flag ? ':' + e.flag : '') + (e.invoke ? ':invoke' : '')).join(',')];
   }));
   assert.deepEqual(r, [
-    ['26RBS03-079', 2, 'STATIC:UNAFFECTED,ACTIVATE:invoke'],
+    ['26RBS03-079', 2, 'STATIC:NO_TARGET,ACTIVATE:invoke'],
     ['26RSD08-X02', 2, 'ATTACKS,ACTIVATE:invoke'],
     ['26RBS03-X02', 2, 'ACTIVATE:invoke,DESTROYED'],
     ['26RBS01-X05', 2, 'SUMMONED,ATTACKS'],
   ], JSON.stringify(r));
 });
 
-test('K-266 26RBS03-079 LV1-2: unaffected by opposing Magic effects only, not by opposing Spirit effects', async () => {
+test('K-266 26RBS03-079 LV1-2: cannot be targeted by opposing Magic effects only, not by opposing Spirit effects', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async spec => {
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player, O = G.p.opponent;
     const n = window.SC.warToll;
     const magic = BS.mkInst('26RSD08-012'), spirit = BS.mkInst('26RBS01-002'); spirit.cores = 1;
-    return [BS.fxImmune(P, n, { p: O, opp: P, src: magic }), BS.fxImmune(P, n, { p: O, opp: P, src: spirit }),
+    const safe = src => !BS.FX_ACTIONS.DESTROY.cands({ p: O, opp: P, src, ctx: {} }, { do: 'DESTROY', nexus: true }).includes(n);
+    return [safe(magic), safe(spirit),
       BS.CARDS['26RBS03-079'].effects[0].from.types.join()];
   }, SPEC('war-toll-wollaguard'));
   assert.deepEqual(r, [true, false, 'Magic'], JSON.stringify(r));

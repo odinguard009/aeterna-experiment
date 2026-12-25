@@ -230,7 +230,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.blocksGe != null && owner.spirits.filter(f => (CARDS[f.id].effects || []).some(x => x.trigger === 'BLOCKS')).length < c.blocksGe) return false;      // v218 "three or more Spirits with When Blocks effects"
   if (c.idle != null && !!(G && ctx && (ctx.subject === G.attacker || ctx.subject === G.blocker)) === c.idle) return false;     
   if (c.ctrlFamily != null && (c.ctrlFamily.withNexus ? fieldList(owner) : owner.spirits).concat(c.ctrlFamily.withMirage && owner.mirage ? [owner.mirage] : []).some(f => (!c.ctrlFamily.soul || f.soul) && c.ctrlFamily.any.some(x => cfam(CARDS[f.id], f).includes(x))) !== c.ctrlFamily.is) return false;   // v0.89 S1 "if you control any X/Y family Spirit"
-  if (c.magicUsed != null && !(owner.magicTurn && owner.magicTurn.turn === G.turnNo && owner.magicTurn.cards.some((id, k) => fxMatch(CARDS[id], c.magicUsed) && (!c.magicUsed.main || owner.magicTurn.main.includes(k))))) return false;   // v0.116
+  if (c.magicUsed != null && !(owner.magicTurn && owner.magicTurn.turn === G.turnNo && owner.magicTurn.cards.some((id, k) => fxMatch(CARDS[id], c.magicUsed) && (!c.magicUsed.main || (owner.magicTurn.main || []).includes(k))))) return false;   // v0.116
   return cond2Is(owner, c, ctx);      // 02zb
 }
 /* v0.56 "you control N or more <colour/cost/family> Spirits/Ultimates" (Ultimate summon conditions, {{Sumcon|...}}):

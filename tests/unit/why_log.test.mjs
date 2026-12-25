@@ -28,7 +28,7 @@ test('WL-02 unmet condition logs "effect skipped" with live values and does not 
 test('WL-03 immunity is logged with source and target', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${SETUP}
-    const t = BS.mkInst('26RBS01-001'); O.spirits.push(t); G.battleNo = 5; t.noMagicB = 5;
+    const t = BS.mkInst('26RBS01-001'); O.spirits.push(t); t.unaffTurn = G.turnNo;
     const m = BS.mkInst('26RSD02-013'); const n = G.history.length; const imm = BS.fxImmune(O, t, { p: P, src: m });
     return [imm, G.history.slice(n).some(l => /^Effect · .* is unaffected/.test(l))]; })()`);
   assert.deepEqual(r, [true, true]);
