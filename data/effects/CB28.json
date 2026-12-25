@@ -1,5 +1,61 @@
 [
  {
+  "id": "CB28-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Ghidorah"
+         ],
+         "notName": [
+          "Thousand Year Dragon King Ghidorah"
+         ],
+         "costGe": 4
+        }
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Add a Cost 4 or more \"Ghidorah\" among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "NO_RETURN",
+    "to": "own",
+    "match": {
+     "name": [
+      "Ghidorah"
+     ],
+     "notName": [
+      "Thousand Year Dragon King Ghidorah"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
   "id": "CB28-004",
   "fxComplete": true,
   "effects": [

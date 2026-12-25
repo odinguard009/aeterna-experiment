@@ -67,7 +67,7 @@ Object.assign(FX_ACTIONS, {
       let fams = null; const famsOf = s => CARDS[s.id].families || [];      // sameFamily: every pick shares one family with the picks before it (= the targeted family)
       for (let k = a.count || 1; k > 0; k--) {      // v251 count (Charge: "refresh +1 bodies")
         const L = FX_ACTIONS.REFRESH_SPIRIT.cands(c, a).filter(s => !a.sameFamily || famsOf(s).some(f => !fams || fams.includes(f))), t = (a.self || a.subject) ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your exhausted Spirits to refresh (glowing).`);
-        if (!t) break; refreshOne(t); log(`${CARDS[t.id].name} is refreshed.`); if (a.sameFamily) fams = famsOf(t).filter(f => !fams || fams.includes(f)); await fireFx(ownerOf(t) || c.p, 'REFRESHED', t, {});
+        if (!t) break; c.ctx.picked = t; refreshOne(t); log(`${CARDS[t.id].name} is refreshed.`); if (a.sameFamily) fams = famsOf(t).filter(f => !fams || fams.includes(f)); await fireFx(ownerOf(t) || c.p, 'REFRESHED', t, {});
         if (a.noAttack) { t.noAtkTurn = G.turnNo; log(`${CARDS[t.id].name} can't attack this turn.`); }      // v97 "Refresh it. Then, during this turn, it can't attack."
         if (a.bp && (!a.bp.oppAttackStep || (G.step === 5 && G.active !== c.p.key))) { t.bpMod = (t.bpMod || 0) + a.bp.n; log(`${CARDS[t.id].name} gains +${a.bp.n} BP this turn.`); }
       }

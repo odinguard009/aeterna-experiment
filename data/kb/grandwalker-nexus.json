@@ -2444,7 +2444,6 @@
     "BS70-010",
     "BS71-001",
     "BS71-002",
-    "BS71-004",
     "BS71-005",
     "BS71-006",
     "BS71-007",
@@ -2543,7 +2542,6 @@
     "BS68-006",
     "BS71-001",
     "BS71-002",
-    "BS71-004",
     "BS71-005",
     "BS71-006",
     "BS71-007",
@@ -11215,7 +11213,6 @@
     "BS68-031",
     "SD69-RVX02",
     "BS76-025",
-    "BS76-028",
     "BS76-029",
     "BS76-062",
     "BS77-018",
@@ -11255,7 +11252,6 @@
     "BS67-024",
     "BS68-031",
     "BS76-025",
-    "BS76-028",
     "BS76-029",
     "BS76-062",
     "BS77-018",
@@ -17531,7 +17527,6 @@
     "BS68-069",
     "BS68-X01",
     "SD68-001",
-    "SD68-002",
     "SD68-003",
     "SD68-004",
     "SD68-006",
@@ -17669,7 +17664,6 @@
     "BS68-069",
     "BS68-X01",
     "SD68-001",
-    "SD68-002",
     "SD68-003",
     "SD68-004",
     "SD68-006",
@@ -20790,7 +20784,6 @@
     "BS68-X01",
     "BS68-X02",
     "SD68-001",
-    "SD68-002",
     "SD68-003",
     "SD68-004",
     "SD68-006",
@@ -21950,7 +21943,6 @@
     "SD56-X01",
     "SD56-X02",
     "BS61-CP01",
-    "BS64-005",
     "BS64-006",
     "BS64-007",
     "BS65-002",
@@ -21981,7 +21973,6 @@
     "SD56-RV006",
     "SD56-RV007",
     "BS61-CP01",
-    "BS64-005",
     "BS64-006",
     "BS64-007",
     "BS65-002",
@@ -22413,7 +22404,6 @@
     "BS70-010",
     "BS71-001",
     "BS71-002",
-    "BS71-004",
     "BS71-005",
     "BS71-006",
     "BS71-007",
@@ -24997,7 +24987,6 @@
     "BS68-069",
     "BS68-X01",
     "SD68-001",
-    "SD68-002",
     "SD68-003",
     "SD68-004",
     "SD68-006",
@@ -28111,7 +28100,7 @@
     "name": "Tribe-StarDragon",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD68-003",
@@ -28699,7 +28688,7 @@
     "name": "Thunder-Z-Retriever",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-005",
@@ -35582,7 +35571,7 @@
     "name": "Thunder-Z-Retriever",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-005",
@@ -49781,7 +49770,7 @@
     "name": "The Screaming Marmon",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-029",
@@ -56548,7 +56537,7 @@
     "name": "Tribe-StarDragon",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD68-003",
@@ -60313,7 +60302,7 @@
     "name": "Drago Fighter",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-006",

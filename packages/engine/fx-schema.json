@@ -1208,6 +1208,7 @@
    "fields": [
     "drawEach",
     "lv",
+    "noFx",
     "opposing",
     "withCore"
    ]
@@ -2276,6 +2277,7 @@
     "also",
     "diffName",
     "discard",
+    "eachName",
     "match",
     "max",
     "n",

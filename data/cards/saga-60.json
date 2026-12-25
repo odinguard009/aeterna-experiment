@@ -86925,13 +86925,63 @@
   "image": "SD68-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can destroy an opposing Nexus. When you've done so, draw a card.",
-   "[LV2] (When Attacks) Draw a card. By sending a core from any of your \"Apollon\" Grandwalker Nexus to the Void, this effect draws +1 card."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can destroy an opposing Nexus. When you've done so, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 1,
+      "name": "Apollo",
+      "gw": true,
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card. By sending a core from any of your \"Apollon\" Grandwalker Nexus to the Void, this effect draws +1 card."
+   }
+  ]
  },
  {
   "id": "SD68-003",

@@ -1526,6 +1526,53 @@
   ]
  },
  {
+  "id": "BSC42-078",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "color": "yellow",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "color": "yellow",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC42-080",
   "fxComplete": true,
   "effects": [

@@ -61,6 +61,65 @@
   ]
  },
  {
+  "id": "BS71-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "keyword": "Mani",
+       "color": "red"
+      },
+      "all": true,
+      "eachName": true,
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add one of each differently named Red cards with Mani to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "subjManifest": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] When you Mani, you can destroy an opposing 7000 BP or less Spirit."
+   }
+  ]
+ },
+ {
   "id": "BS71-005",
   "mechanics": [
    "Manifest"
@@ -589,6 +648,62 @@
   "residual": [
    "{{burst|After an opposing Spirit/Ultimate attacks}} Reveal three cards from your decktop. Among them, add a \"Primordial\" family card to the Hand. Discard any remaining cards. After this effect resolves, summon this card without paying the cost.",
    "[LV1][LV2] When this Spirit would leave the Field due to the opponent, by +1 core to one of your \"Contractor Uranus\" Grandwalker Nexuses, your counter +1."
+  ]
+ },
+ {
+  "id": "BS71-045",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Arcanabeast"
+       ]
+      },
+      "costLe": 0,
+      "costPerCounter": 1,
+      "pay": true,
+      "payN": 1,
+      "from": "hand"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can pay one cost to summon from your Hand an \"Arcanabeast\" with a cost equal or inferior to your number of counters."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "name": [
+      "Arcanabeast"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your \"Arcanabeast\" attacks, you can draw a card."
+   }
   ]
  },
  {

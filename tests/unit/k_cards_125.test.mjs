@@ -255,3 +255,102 @@ test('K-1899 CB23-042 puts a friend into play free; in your Main Step Ikari Shin
   const r = await run(`const n = put(P, 'CB23-042', 1); P.reserve.n = 1; P.hand = [mkInst('CB23-041')]; await fireFx(P, 'SUMMONED', n); const out = [P.nexus.length, P.hand.length]; await fireFx(P, 'SUMMONED', put(P, plain)); out.push(P.hand.length); await fireFx(P, 'SUMMONED', put(P, 'SD62-012')); out.push(P.hand.length); G.step = STEPS.indexOf('ATTACK'); await fireFx(P, 'SUMMONED', put(P, 'SD62-012')); out.push(P.hand.length); return out;`);
   assert.deepEqual(r, [2, 0, 0, 1, 1]);
 });
+
+test('K-1900 CB24-030 destroys a Spirit with 3 cores or less and draws only then; its attack trades an Enemy Spirit', async () => {
+  const r = await run(`const out = []; for (const c of [4, 3]) { O.spirits = []; P.hand = []; put(O, plain, c); await fireFx(P, 'SUMMONED', put(P, 'CB24-030')); out.push([on(O), P.hand.length]); } O.spirits = []; put(O, plain, 5); P.spirits = []; const s = put(P, 'CB24-030', 3); await attack(s); out.push(on(O)); put(P, def({ families: ['Enemy'], levels: [{ cores: 1, bp: 1000 }] })); await attack(s); out.push(on(O), on(P)); return out;`);
+  assert.deepEqual(r.slice(0, 3), [[1, 0], [0, 1], 1]);
+  assert.ok((r[3] === 0 && r[4] === 1) || (r[3] === 1 && r[4] === 2), JSON.stringify(r));      // "can": both or neither
+});
+
+test('K-1901 BS71-004 takes one of each different name among red Mani cards; LV2 a Manifest destroys', async () => {
+  const r = await run(`const ma = Object.keys(CARDS).filter(k => CARDS[k].type === 'Spirit' && ccolors(CARDS[k]).includes('red') && cardHasKeyword(CARDS[k], 'Mani')), a = ma[0], b = ma.find(k => CARDS[k].name !== CARDS[a].name), s = put(P, 'BS71-004', 3), out = []; for (const top of [[a, a, plain], [a, b, plain]]) { P.hand = []; P.trash = []; P.deck = top.map(x => mkInst(x)).concat(cards(5)); await fireFx(P, 'SUMMONED', s); out.push(P.hand.length, P.trash.length); }
+    put(O, def({ levels: [{ cores: 1, bp: 7000 }] })); const m = put(P, plain); await fireFx(P, 'ALLY_SUMMONED', m, { subject: m }); out.push(on(O)); m.viaKind = 'mani'; await fireFx(P, 'ALLY_SUMMONED', m, { subject: m }); out.push(on(O)); return out;`);
+  assert.deepEqual(r, [1, 2, 2, 1, 1, 0]);
+});
+
+test('K-1902 CB32-001: leaving by the opponent gives Kaiser Belial a core and you a counter; without the Nexus nothing', async () => {
+  const r = await run(`const kb = Object.keys(CARDS).find(k => CARDS[k].type === 'Nexus' && /Kaiser Belial/.test(CARDS[k].name)), out = [], go = async () => { G.fxBy = 'opponent'; removeSpirit(P, put(P, 'CB32-001'), 'destroyed', true); G.fxBy = null; await flushBursts(); out.push(P.count); }; await go(); const n = put(P, kb, 1); await go(); out.push(n.cores); return out;`);
+  assert.deepEqual(r, [0, 1, 2]);
+});
+
+test('K-1903 BS64-080 guards a Hand of five; its Flash returns a card only when a Brave Spirit was refreshed', async () => {
+  const r = await run(`const n = put(P, 'BS64-080', 1), out = []; for (const k of [6, 5]) { P.hand = cards(k); out.push(handImmune(P)); } G.active = 'opponent'; G.step = STEPS.indexOf('ATTACK'); const s = put(P, def({ families: ['Silver Zero'] })), go = async () => { s.exhausted = true; n.used = {}; G.turnNo += 2; put(O, plain); await activateFx(P, n, activatable(P, n, 'FLASH')[0].idx); out.push(!!s.exhausted, on(O)); }; await go(); O.spirits = []; s.brave = mkInst(def({ type: 'Brave', brave: { bp: 1000 } })); await go(); out.push(activatable(P, n, 'FLASH').length); return out;`.replace(/handImmune\(P\)/, "flagActive(P, 'HAND_UNAFFECTED', n)"));
+  assert.deepEqual(r, [false, true, false, 1, false, 0, 0]);
+});
+
+test('K-1904 BSC49-033 is also Red, lets Red Spirits block exhausted and gets one core per Red attack (Can not Stack)', async () => {
+  const r = await run(`const s = put(P, 'BSC49-033', 2), t = put(P, 'BSC49-033', 2), red = put(P, plain), bl = put(P, def({ color: 'blue' })), out = [symbolsOn(P).red, flagActive(P, 'BLOCK_EXHAUSTED', red), flagActive(P, 'BLOCK_EXHAUSTED', bl)]; for (const a of [bl, red]) { G.step = STEPS.indexOf('ATTACK'); G.attacker = a; await fireFx(P, 'ALLY_ATTACKS', a, { attacker: a, subject: a }); out.push(s.cores + t.cores); } return out;`);
+  assert.deepEqual(r, [3, true, false, 4, 5]);
+});
+
+test('K-1905 BSC42-078: a destroyed Yellow Spirit gives a core, LV2 a card too, in an Attack Step only', async () => {
+  const r = await run(`const n = put(P, 'BSC42-078', 0), y = def({ color: 'yellow' }), out = [], go = async (id, step) => { G.step = STEPS.indexOf(step); P.reserve.n = 0; P.hand = []; await kill(P, put(P, id)); out.push([P.reserve.n, P.hand.length]); }; await go(y, 'MAIN'); await go(plain, 'ATTACK'); await go(y, 'ATTACK'); n.cores = 3; await go(y, 'ATTACK'); return out;`);
+  assert.deepEqual(r, [[1, 0], [1, 0], [2, 0], [2, 1]]);
+});
+
+test('K-1906 CB28-003 adds a Cost 4 Ghidorah, no cheaper one; LV2 guards your Ghidorah Spirits', async () => {
+  const r = await run(`const g = c => def({ name: 'Test Ghidorah ' + c, cost: c }), s = put(P, 'CB28-003', 2), out = []; for (const c of [3, 4]) { P.hand = []; P.deck = [mkInst(g(c)), ...cards(5)]; await fireFx(P, 'SUMMONED', s); out.push(P.hand.length, P.count); } out.push(flagActive(P, 'NO_RETURN', put(P, g(5))), flagActive(P, 'NO_RETURN', put(P, plain))); return out;`);
+  assert.deepEqual(r, [0, 1, 1, 2, true, false]);
+});
+
+test('K-1907 CB32-025: each First Generation Ultra Kaiju attack puts one core in your Trash', async () => {
+  const r = await run(`const s = put(P, 'CB32-025', 1), out = []; put(P, 'CB32-025', 1); for (const a of [put(P, plain), s]) { P.trashCores.n = 0; await attack(a); await fireFx(P, 'ALLY_ATTACKS', a, { attacker: a, subject: a }); out.push(P.trashCores.n); } return out.map(x => x > 0);`);
+  assert.deepEqual(r, [false, true]);
+});
+
+test('K-1908 BS71-045 summons an Arcanabeast up to your counters for one cost; an Arcanabeast attack draws one', async () => {
+  const r = await run(`const ab = def({ name: 'Arcanabeast-Test', cost: 5, levels: [{ cores: 1, bp: 1000 }] }), s = put(P, 'BS71-045', 1), out = []; P.reserve.n = 5; P.hand = [mkInst(ab)]; for (const n of [4, 5]) { P.count = n; await fireFx(P, 'ATTACKS', s, { attacker: s }); out.push(on(P), P.trashCores.n); } s.cores = 2; P.hand = []; G.step = STEPS.indexOf('ATTACK'); await fireFx(P, 'ALLY_ATTACKS', s, { attacker: s, subject: s }); out.push(P.hand.length); return out;`);
+  assert.deepEqual(r, [1, 0, 2, 1, 1]);
+});
+
+test('K-1909 BSC45-076: its Assault refreshes it; Assault attackers destroy a Cost 2 Spirit', async () => {
+  const r = await run(`const s = put(P, 'BSC45-076', 2), n = put(P, def({ type: 'Nexus', levels: [{ cores: 0 }] }), 0), out = []; put(O, def({ cost: 3 })); put(O, def({ cost: 2 })); G.step = STEPS.indexOf('ATTACK'); const q = put(P, plain); await fireFx(P, 'ALLY_ATTACKS', q, { attacker: q, subject: q }); out.push(on(O)); s.exhausted = true; G.attacker = s; await fireFx(P, 'ATTACKS', s, { attacker: s }); out.push(!!s.exhausted, !!n.exhausted); await fireFx(P, 'ALLY_ATTACKS', s, { attacker: s, subject: s }); out.push(on(O)); return out;`);
+  assert.deepEqual(r.slice(0, 3), [2, false, true]);
+  assert.equal(r[3], 1);
+});
+
+test('K-1910 CB26-075 adds a Cost 3 NEXT Spirit; LV2 fulfils one reduction symbol of NEXT cards', async () => {
+  const r = await run(`const x = c => def({ families: ['NEXT'], cost: c, reduction: { white: 2 } }), n = put(P, 'CB26-075', 0), out = [], a = x(4), b = x(3); for (const t of [a, b]) { P.hand = []; P.deck = [mkInst(t), ...cards(6)]; await fireFx(P, 'SUMMONED', n); out.push(P.hand.length); } const c0 = effCost(P, CARDS[a]), q = def({ cost: 4, reduction: { white: 2 } }), q0 = effCost(P, CARDS[q]); n.cores = 1; out.push(c0 - effCost(P, CARDS[a]), q0 - effCost(P, CARDS[q])); return out;`);
+  assert.deepEqual(r, [0, 1, 1, 0]);
+});
+
+test('K-1911 BS63-CP10: set, it takes five Grandwalker cores; as a Magic it destroys LV1 Nexuses silently or draws', async () => {
+  const r = await run(`const nx = def({ type: 'Nexus', levels: [{ cores: 0 }, { cores: 2 }], effects: [{ trigger: 'DESTROYED', actions: [{ do: 'DRAW', n: 1 }] }] }), out = [CARDS['BS63-CP10'].mirage.cost]; put(O, nx, 0); put(O, nx, 0); put(O, nx, 2); await runActions({ p: P, opp: O, src: mkInst('BS63-CP10'), ctx: {} }, { actions: [{ do: 'DESTROY_NEXUS_ALL', opposing: true, lv: 1, noFx: true }] }); await flushBursts(); out.push(O.nexus.length, O.hand.length); O.nexus = []; const g = put(O, def({ type: 'Nexus', families: ['Grandwalker'], levels: [{ cores: 0 }] }), 7), m = mkInst('BS63-CP10'); m.mirage = true; P.mirage = m; await fireFx(P, 'MIRAGE_SET', m, {}); out.push(g.cores); O.nexus = []; P.hand = []; await cast('BS63-CP10', 'main'); out.push(P.hand.length); return out;`);
+  assert.deepEqual(r, [3, 1, 0, 2, 1]);
+});
+
+test('K-1912 BS63-CP12: three pure Blue Spirits at your End Step bring back a pure Blue Magic; Main draws 3, discards 2', async () => {
+  const r = await run(`const mg = def({ type: 'Magic', color: 'blue' }), bl = def({ color: 'blue' }), m = mkInst('BS63-CP12'), out = []; m.mirage = true; P.mirage = m; P.trash = [mkInst(mg), mkInst(plain)]; put(P, bl); put(P, bl); const go = async () => { await fireFx(P, 'END_STEP', null, {}); out.push(P.hand.map(h => h.id === mg)); }; await go(); put(P, bl); await go(); P.mirage = null; P.hand = []; await cast('BS63-CP12', 'main'); out.push(P.hand.length); return out;`);
+  assert.deepEqual(r, [[], [true], 1]);
+});
+
+test('K-1913 CB25-024 summons Xi Gundam from Soul State for one cost; with one its attack counts up', async () => {
+  const r = await run(`const s = put(P, 'CB25-024', 3), xi = mkInst('CB25-CX02'), out = []; await attack(s); out.push(P.count, s.cores); G.step = STEPS.indexOf('MAIN'); P.soulState = [xi]; await attack(s); out.push(P.count); P.reserve.n = 6; await fireFx(P, 'SUMMONED', s); out.push(P.count, P.soulState.length, P.trashCores.n); return out;`);
+  assert.deepEqual(r, [0, 4, 1, 2, 0, 1]);
+});
+
+test('K-1914 SD68-002 draws for a destroyed Nexus; its attack draws one, two when an Apollon core goes to the Void', async () => {
+  const r = await run(`const s = put(P, 'SD68-002', 2), out = []; await fireFx(P, 'SUMMONED', s); out.push(P.hand.length); put(O, def({ type: 'Nexus', levels: [{ cores: 0 }] }), 0); await fireFx(P, 'SUMMONED', s); out.push(P.hand.length); P.hand = []; await attack(s); out.push(P.hand.length); const n = put(P, 'BS44-X07', 3); P.hand = []; await attack(s); out.push(P.hand.length + n.cores); return out;`);
+  assert.deepEqual(r.slice(0, 3), [0, 1, 1]);
+  assert.equal(r[3], 4);      // 1 card and 3 cores, or 2 cards and 2 cores
+});
+
+test('K-1915 BS64-005: LV3 with The Eagle Partner, Gut it draws up to four, once per turn', async () => {
+  const r = await run(`const s = put(P, 'BS64-005', 5), out = []; put(O, def({ levels: [{ cores: 1, bp: 3000 }] })); await fireFx(P, 'SUMMONED', s); out.push(P.count, on(O)); await attack(s); out.push(P.hand.length); put(P, 'BS64-CX01'); await attack(s); out.push(P.hand.length); P.hand = []; await attack(s); out.push(P.hand.length); return out;`);
+  assert.deepEqual(r, [1, 0, 0, 4, 0]);
+});
+
+test('K-1916 BS76-028 counts up with a Green Flag Nexus only; a braved Green Bannerace attack exhausts a Spirit', async () => {
+  const r = await run(`const s = put(P, 'BS76-028', 3), x = put(O, plain), out = [], k = () => P.spirits.reduce((a, b) => a + b.cores, 0), k0 = k(); await fireFx(P, 'SUMMONED', s); out.push(P.count, k() - k0); put(P, 'BS76-CX02', 0); await fireFx(P, 'SUMMONED', s); out.push(P.count); const go = async () => { G.step = STEPS.indexOf('ATTACK'); G.attacker = s; await fireFx(P, 'ALLY_ATTACKS', s, { attacker: s, subject: s }); out.push(!!x.exhausted); }; await go(); s.brave = mkInst(def({ type: 'Brave', brave: { bp: 1000 } })); await go(); return out;`);
+  assert.deepEqual(r, [0, 1, 1, false, true]);
+});
+
+test('K-1917 BS63-089: every colour lowers its cost; seven counters summon a Judgment Spirit from the Hand', async () => {
+  const r = await run(`const out = [], j = def({ families: ['Judgment'], cost: 9 }); for (const n of [6, 7]) { P.count = n; P.spirits = []; P.reserve.n = 1; P.hand = [mkInst(j)]; O.nexus = []; put(O, def({ type: 'Nexus', levels: [{ cores: 0 }] }), 0); await cast('BS63-089', 'flash'); out.push(O.nexus.length, on(P)); } P.spirits = []; const c0 = effCost(P, CARDS['BS63-089']); put(P, def({ color: 'blue' })); out.push(c0 - effCost(P, CARDS['BS63-089'])); return out;`);
+  assert.deepEqual(r, [0, 0, 0, 1, 1]);
+});
+
+test('K-1918 a keyword printed as a head template counts ({{Assault|1}}, {{Mani|...}}, {{Advent|...}}); one given to others does not', async () => {
+  const r = await run(`const h = (k, w) => cardHasKeyword(CARDS[k], w); return [h('BSC45-076', 'Assault'), h('BS68-057', 'Mani'), h('BSC30-001', 'Advent'), h('CB07-014', 'Accel'), h('BSC45-077', 'Assault'), h('BS71-004', 'Mani')];`);
+  assert.deepEqual(r, [true, true, true, true, false, false]);
+});

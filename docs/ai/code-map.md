@@ -80,16 +80,16 @@ cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtk
 ## packages/engine/src/effects/02q-effects-actions-own.js (266 lines, ~8.8k tokens)
 voidCore
 
-## packages/engine/src/effects/02r-effects-actions-deck.js (148 lines, ~5.5k tokens)
+## packages/engine/src/effects/02r-effects-actions-deck.js (149 lines, ~5.6k tokens)
 
 
 ## packages/engine/src/effects/02s-effects-actions-soul.js (262 lines, ~7.4k tokens)
 leaveHook, sealHolder
 
-## packages/engine/src/effects/02t-effects-actions-opp.js (337 lines, ~9.4k tokens)
+## packages/engine/src/effects/02t-effects-actions-opp.js (337 lines, ~9.5k tokens)
 dtBoost, lifeGuardFx
 
-## packages/engine/src/effects/02u-effects-form-change.js (56 lines, ~1.8k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
+## packages/engine/src/effects/02u-effects-form-change.js (57 lines, ~1.9k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
 fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, _hasKw, magicTaxOn, magicTaxHit, magicTaxPay
 
 ## packages/engine/src/effects/02v-effects-lane-k.js (601 lines, ~14.6k tokens)

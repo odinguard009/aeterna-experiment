@@ -861,6 +861,52 @@
   ]
  },
  {
+  "id": "BSC45-076",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "keyword": "Assault",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 2,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your Spirit with \"Assault\"-named effects attacks, you can destroy an opposing Cost 2 or less Spirit."
+   }
+  ]
+ },
+ {
   "id": "BSC45-087",
   "fxComplete": true,
   "effects": [

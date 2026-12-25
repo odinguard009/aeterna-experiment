@@ -100,6 +100,59 @@
   ]
  },
  {
+  "id": "CB25-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Xi Gundam"
+       ]
+      },
+      "pay": true,
+      "payN": 1,
+      "may": true,
+      "from": "soul"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, you can pay one cost to summon one of your \"Xi Gundam\" that is in Soul State."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "hasNameAny": "Xi Gundam"
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Put a core from the Void to this Spirit. Also, including being in Soul State, if you control any \"Xi Gundam\", your counter +1."
+   }
+  ]
+ },
+ {
   "id": "CB25-026",
   "fxComplete": true,
   "effects": [

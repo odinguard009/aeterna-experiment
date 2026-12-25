@@ -108,7 +108,7 @@ export interface Fx_DESTROY_EITHER extends FxActionBase { do: "DESTROY_EITHER"; 
 export interface Fx_DESTROY_EVERY extends FxActionBase { do: "DESTROY_EVERY"; bpLe?: number; costIs?: number; costLe?: number; drawEach?: boolean; match?: FxMatch; noBraveCost?: boolean; opposing?: boolean; }
 export interface Fx_DESTROY_FAMILY_THEN_ALL extends FxActionBase { do: "DESTROY_FAMILY_THEN_ALL"; family?: string; n?: number; }
 export interface Fx_DESTROY_FUNGAL_BED extends FxActionBase { do: "DESTROY_FUNGAL_BED";  }
-export interface Fx_DESTROY_NEXUS_ALL extends FxActionBase { do: "DESTROY_NEXUS_ALL"; drawEach?: boolean; lv?: number; opposing?: boolean; withCore?: boolean; }
+export interface Fx_DESTROY_NEXUS_ALL extends FxActionBase { do: "DESTROY_NEXUS_ALL"; drawEach?: boolean; lv?: number; noFx?: boolean; opposing?: boolean; withCore?: boolean; }
 export interface Fx_DESTROY_NEXUS_ANY extends FxActionBase { do: "DESTROY_NEXUS_ANY"; n?: number; noFx?: boolean; }
 export interface Fx_DESTROY_NEXUS_FOR_OPP extends FxActionBase { do: "DESTROY_NEXUS_FOR_OPP"; unpreventableCounterGe?: number; }
 export interface Fx_DESTROY_OPP_DOWN_TO_OWN extends FxActionBase { do: "DESTROY_OPP_DOWN_TO_OWN";  }
@@ -299,7 +299,7 @@ export interface Fx_REVEAL_DISCARD extends FxActionBase { do: "REVEAL_DISCARD"; 
 export interface Fx_REVEAL_FLASH extends FxActionBase { do: "REVEAL_FLASH"; free?: boolean; match?: FxMatch; max?: number; n?: number; pay1?: boolean; rest?: string; }
 export interface Fx_REVEAL_LIFE_RESERVE extends FxActionBase { do: "REVEAL_LIFE_RESERVE"; n?: number; names?: string[]; }
 export interface Fx_REVEAL_OPP_TOP_COUNTER extends FxActionBase { do: "REVEAL_OPP_TOP_COUNTER"; per?: number; }
-export interface Fx_REVEAL_PICK extends FxActionBase { do: "REVEAL_PICK"; all?: boolean; also?: Record<string, any>; diffName?: boolean; discard?: boolean; match?: FxMatch; max?: number; n?: number; nLegacy?: boolean; orMatch?: Record<string, any>; peek?: boolean; rest?: string; soulBonus?: boolean; }
+export interface Fx_REVEAL_PICK extends FxActionBase { do: "REVEAL_PICK"; all?: boolean; also?: Record<string, any>; diffName?: boolean; discard?: boolean; eachName?: boolean; match?: FxMatch; max?: number; n?: number; nLegacy?: boolean; orMatch?: Record<string, any>; peek?: boolean; rest?: string; soulBonus?: boolean; }
 export interface Fx_REVEAL_SUMMON extends FxActionBase { do: "REVEAL_SUMMON"; count?: number; diffName?: any; match?: FxMatch; n?: number; rest?: string; }
 export interface Fx_REVEAL_SUMMON_PAY extends FxActionBase { do: "REVEAL_SUMMON_PAY"; match?: FxMatch; n?: number; }
 export interface Fx_REVEAL_SUMMON_PAY_ANY extends FxActionBase { do: "REVEAL_SUMMON_PAY_ANY"; match?: FxMatch; pay?: number; }

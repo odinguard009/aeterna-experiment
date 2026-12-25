@@ -1147,6 +1147,44 @@
   ]
  },
  {
+  "id": "BS63-089",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "nexus": true
+    },
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 1,
+     "if": {
+      "prev": true
+     }
+    },
+    {
+     "do": "SUMMON_HAND",
+     "match": {
+      "family": [
+       "Judgment"
+      ],
+      "type": "Spirit"
+     },
+     "may": true,
+     "from": "hand",
+     "if": {
+      "counterGe": 7
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "BS63-090",
   "mechanics": [
    "Mirage"
@@ -1284,6 +1322,57 @@
   }
  },
  {
+  "id": "BS63-CP10",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 5
+     }
+    ],
+    "raw": "{{mirage|Cost 3 ( (Red Core) (Red Core))}} During Set (When this Mirage is Set) Send five cores from an opposing Grandwalker Nexus to the Void."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY_NEXUS_ALL",
+        "opposing": true,
+        "lv": 1,
+        "noFx": true
+       }
+      ],
+      [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
   "id": "BS63-CP11",
   "mechanics": [
    "Mirage"
@@ -1302,6 +1391,54 @@
   "mechanics": [
    "Mirage"
   ],
+  "fxComplete": true,
+  "mirage": {
+   "cost": 4,
+   "reduction": {
+    "blue": 3
+   }
+  },
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "mirage",
+    "if": {
+     "fieldGe": {
+      "n": 3,
+      "match": {
+       "type": "Spirit",
+       "color": "blue",
+       "notColor": [
+        "red",
+        "purple",
+        "green",
+        "white",
+        "yellow"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "type": "Magic",
+       "color": "blue",
+       "notColor": [
+        "red",
+        "purple",
+        "green",
+        "white",
+        "yellow"
+       ]
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} During Set (Your End Step) If you control three or more Blue-only Spirits, return a Blue-only Magic card from your Trash to the Hand."
+   }
+  ],
   "magic": {
    "timing": [
     "MAIN"
@@ -1310,16 +1447,15 @@
    "value": 0,
    "actions": [
     {
-     "do": "LOOT",
-     "draw": 3,
-     "discard": 2
+     "do": "DRAW",
+     "n": 3
+    },
+    {
+     "do": "DISCARD_HAND",
+     "n": 2
     }
    ]
-  },
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 4 ()}} During Set (Your End Step) If you control three or more Blue-only Spirits, return a Blue-only Magic card from your Trash to the Hand."
-  ]
+  }
  },
  {
   "id": "BS63-CX01",

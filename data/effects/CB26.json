@@ -376,5 +376,46 @@
     }
    }
   ]
+ },
+ {
+  "id": "CB26-075",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "family": [
+        "NEXT"
+       ],
+       "type": "Spirit",
+       "costLe": 3
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal four cards from your decktop. Add a Cost 3 or less \"NEXT\" family Spirit card among them to your Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "match": {
+     "family": [
+      "NEXT"
+     ]
+    }
+   }
+  ]
  }
 ]

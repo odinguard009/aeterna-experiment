@@ -105,6 +105,61 @@
   }
  },
  {
+  "id": "CB24-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 3,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Spirit with three cores or less on it, and when destroys, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OWN",
+      "may": true,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Enemy"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY_OPP_OWN",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can destroy an \"Enemy\" family Spirit you control. When you've done so, the opponent destroys a Spirit they control."
+   }
+  ]
+ },
+ {
   "id": "CB24-033",
   "fxComplete": true,
   "effects": [

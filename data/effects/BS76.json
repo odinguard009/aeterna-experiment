@@ -517,6 +517,96 @@
   ]
  },
  {
+  "id": "BS76-028",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true,
+      "if": {
+       "ownCtrlMatch": {
+        "type": "Nexus",
+        "family": [
+         "Flag"
+        ],
+        "color": "green"
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true,
+      "if": {
+       "ownCtrlMatch": {
+        "type": "Nexus",
+        "family": [
+         "Flag"
+        ],
+        "color": "green"
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Bannerace"
+     ],
+     "color": "green",
+     "type": "Spirit",
+     "hasBrave": true
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Bannerace\" family Green Brave Spirit attacks, you can exhaust an opposing Spirit."
+   }
+  ]
+ },
+ {
   "id": "BS76-030",
   "mechanics": [
    "Burst"

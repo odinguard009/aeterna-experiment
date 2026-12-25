@@ -187,15 +187,15 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| CORE_OR_COUNTER | 136 | n |  |
-| LOOT | 80 | discard, discardLessPerName, draw, drawPlus, famAny, famCostDestroy, perLegacy, to |  |
+| CORE_OR_COUNTER | 137 | n |  |
+| LOOT | 81 | discard, discardLessPerName, draw, drawPlus, famAny, famCostDestroy, perLegacy, to |  |
 | REVEAL_BRANCH | 10 | add, destroySelfIfCostIn |  |
-| REVEAL_DEPLOY | 55 | add, allowBrave, diffName, match, maxSummon, n, pay, payN (+1) |  |
-| REVEAL_PICK | 24 | all, also, diffName, discard, match, max, n, nLegacy (+4) |  |
-| SHOW_RETURN | 106 | drawEach, drawIf, match, max, min |  |
-| SUMMON_SELF | 129 |  |  |
-| VOID_TO_RESERVE | 132 | n, perDestroyed, perExhausted, perLv, perMatch, perSource |  |
-| VOID_TO_TRASH | 134 | n |  |
+| REVEAL_DEPLOY | 56 | add, allowBrave, diffName, match, maxSummon, n, pay, payN (+1) |  |
+| REVEAL_PICK | 24 | all, also, diffName, discard, eachName, match, max, n (+5) |  |
+| SHOW_RETURN | 107 | drawEach, drawIf, match, max, min |  |
+| SUMMON_SELF | 130 |  |  |
+| VOID_TO_RESERVE | 133 | n, perDestroyed, perExhausted, perLv, perMatch, perSource |  |
+| VOID_TO_TRASH | 135 | n |  |
 
 ## effects/02s-effects-actions-soul.js (13)
 
@@ -226,7 +226,7 @@
 | DESTROY_ANY | 41 | bpLe, braveOnly, costLe, costLeSymbol, drawIfDone, drawIfOpp, exhaustedOnly, kind (+2) |  |
 | DESTROY_EITHER | 72 | one, two |  |
 | DESTROY_EVERY | 52 | bpLe, costIs, costLe, drawEach, match, noBraveCost, opposing | 02v-effects-lane-k.js |
-| DESTROY_NEXUS_ALL | 63 | drawEach, lv, opposing, withCore |  |
+| DESTROY_NEXUS_ALL | 63 | drawEach, lv, noFx, opposing, withCore |  |
 | DESTROY_TOTAL | 244 | boost, byCost, max, total |  |
 | DISCARD_OPP_BURST | 126 | toHand |  |
 | LIFE_CAP_ONE | 107 | match, symbols |  |
@@ -248,7 +248,7 @@
 | Action | Line | Fields | Also in |
 |---|---|---|---|
 | FORM_CHANGE | 14 | costIn, match |  |
-| MAGIC_SOUL_TAX_TURN | 55 | match |  |
+| MAGIC_SOUL_TAX_TURN | 56 | match |  |
 
 ## effects/02v-effects-lane-k.js (50)
 

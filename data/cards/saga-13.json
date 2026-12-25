@@ -22346,14 +22346,43 @@
   "image": "BS63-089.png",
   "block": "63",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "Destroy an opposing Nexus, and when destroyed, put a core from the Void to your Reserve.",
-   "Then, if you have seven counters or more, you can summon a \"Judgment\" family Spirit card from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "nexus": true
+    },
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 1,
+     "if": {
+      "prev": true
+     }
+    },
+    {
+     "do": "SUMMON_HAND",
+     "match": {
+      "family": [
+       "Judgment"
+      ],
+      "type": "Spirit"
+     },
+     "may": true,
+     "from": "hand",
+     "if": {
+      "counterGe": 7
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS63-090",
@@ -22468,16 +22497,56 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "residual": [
-   "{{mirage|Cost 3 ( (Red Core) (Red Core))}}",
-   "During Set (When this Mirage is Set)",
-   "Send five cores from an opposing Grandwalker Nexus to the Void.",
-   "Main",
-   "Destroy all opposing LV1 Nexuses, and the effects of the destroyed Nexuses can't activate. Or, draw a card."
-  ]
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 5
+     }
+    ],
+    "raw": "{{mirage|Cost 3 ( (Red Core) (Red Core))}} During Set (When this Mirage is Set) Send five cores from an opposing Grandwalker Nexus to the Void."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY_NEXUS_ALL",
+        "opposing": true,
+        "lv": 1,
+        "noFx": true
+       }
+      ],
+      [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "BS63-CX01",
@@ -31167,17 +31236,62 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Destroy an opposing Spirit with three cores or less on it, and when destroys, draw a card.",
-   "[LV2] (When Attacks)",
-   "You can destroy an \"Enemy\" family Spirit you control. When you've done so, the opponent destroys a Spirit they control."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 3,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Spirit with three cores or less on it, and when destroys, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OWN",
+      "may": true,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Enemy"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY_OPP_OWN",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can destroy an \"Enemy\" family Spirit you control. When you've done so, the opponent destroys a Spirit they control."
+   }
   ]
  },
  {
@@ -35546,17 +35660,60 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Your counter +1. Then, you can pay one cost to summon one of your \"Xi Gundam\" that is in Soul State.",
-   "[LV2] (When Attacks)",
-   "Put a core from the Void to this Spirit. Also, including being in Soul State, if you control any \"Xi Gundam\", your counter +1."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Xi Gundam"
+       ]
+      },
+      "pay": true,
+      "payN": 1,
+      "may": true,
+      "from": "soul"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, you can pay one cost to summon one of your \"Xi Gundam\" that is in Soul State."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "hasNameAny": "Xi Gundam"
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Put a core from the Void to this Spirit. Also, including being in Soul State, if you control any \"Xi Gundam\", your counter +1."
+   }
   ]
  },
  {
@@ -42578,17 +42735,48 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed)",
-   "You can reveal four cards from your decktop. Add a Cost 3 or less \"NEXT\" family Spirit card among them to your Hand. Return any remaining cards to the deckbottom.",
-   "[LV2]",
-   "When you're summoning/using a \"NEXT\" family card, fulfill one of its reduction symbols."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "family": [
+        "NEXT"
+       ],
+       "type": "Spirit",
+       "costLe": 3
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal four cards from your decktop. Add a Cost 3 or less \"NEXT\" family Spirit card among them to your Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "match": {
+     "family": [
+      "NEXT"
+     ]
+    }
+   }
   ]
  },
  {
