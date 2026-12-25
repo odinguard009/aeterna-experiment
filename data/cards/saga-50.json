@@ -19026,7 +19026,7 @@
     ],
     "if": {
      "ctrl": {
-      "type": "Both",
+      "type": "Spirit",
       "team": "Primeval Floodragon",
       "costGe": 8
      }
@@ -19050,7 +19050,7 @@
     "if": {
      "not": {
       "ctrl": {
-       "type": "Both",
+       "type": "Spirit",
        "team": "Primeval Floodragon",
        "costGe": 8
       }
@@ -20001,7 +20001,7 @@
     "optional": true,
     "if": {
      "ctrl": {
-      "type": "Both",
+      "type": "Spirit",
       "family": "Wollaguard",
       "nexus": true,
       "n": 3
@@ -24699,7 +24699,7 @@
     "optional": true,
     "if": {
      "ctrl": {
-      "type": "Both",
+      "type": "Spirit",
       "family": "Wollaguard",
       "nexus": true,
       "n": 3
@@ -26010,7 +26010,7 @@
     "if": {
      "ctrl": {
       "n": 1,
-      "type": "Both",
+      "type": "Spirit",
       "family": "GAIM",
       "other": true
      }

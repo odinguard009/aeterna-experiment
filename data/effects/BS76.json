@@ -1023,7 +1023,8 @@
     "actions": [
      {
       "do": "DESTROY",
-      "nexus": true
+      "nexus": true,
+      "noFx": true
      }
     ]
    },
@@ -1046,7 +1047,7 @@
       "token": "SD69-TOKEN-RAD",
       "n": 1,
       "if": {
-       "controlName": "Contractor Brahma"
+       "hasName": "Contractor Brahma"
       }
      }
     ]

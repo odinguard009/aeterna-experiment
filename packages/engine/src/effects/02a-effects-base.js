@@ -131,7 +131,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.step != null && G.step !== STEPS.indexOf(c.step)) return false;
   if (c.nexusBraved != null) { const nm = String(c.nexusBraved).toLowerCase(); if (!owner.nexus.some(n => n.brave && CARDS[n.id].name.toLowerCase().includes(nm))) return false; }   // "if you control any braved Contractor Nuadha" (v0.37)
   if (c.oppSpiritsLe != null && !(opp.spirits.length <= c.oppSpiritsLe)) return false;      // v0.39: "if the opponent doesn't control any Spirit"
-  if (c.oppExhaustedGe != null && opp.spirits.filter(x => x.exhausted).length < c.oppExhaustedGe) return false;      // v207 "if the opponent controls N or more exhausted Spirits"
+  if (c.oppExhaustedGe != null && opp.spirits.filter(x => x.exhausted && CARDS[x.id].type !== 'Ultimate').length < c.oppExhaustedGe) return false;      // v207 "if the opponent controls N or more exhausted Spirits"
   if (c.reserveGe != null && (owner.reserve.n + (owner.reserve.soul ? 1 : 0)) < c.reserveGe) return false;      // v258 "while there is any core in your Reserve"
   if (c.oppReserveGe != null && (opp.reserve.n + (opp.reserve.soul ? 1 : 0)) < c.oppReserveGe) return false;      // v208 "if there are N or more cores in the opposing Reserve"
   if (c.depleted != null && !!(ctx && ctx.depl) !== c.depleted) return false;      // v212 "depleted (not destroyed) by an opposing effect"

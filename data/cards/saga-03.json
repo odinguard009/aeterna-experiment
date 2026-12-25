@@ -5579,7 +5579,8 @@
       "perSource": "oppColors"
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) For each color of Spirit/Nexus on the opposing field, send one core from any opposing Spirits to the Reserve."
+    "raw": "[LV1][LV2] (When Destroyed) For each color of Spirit/Nexus on the opposing field, send one core from any opposing Spirits to the Reserve.",
+    "spiritOnly": true
    }
   ]
  },

@@ -32,8 +32,8 @@ toSoulState, chooseCard, bounceCard, shedBrave, braveStayOffer, underHas
 ## packages/engine/src/effects/02ab-effects-match-extra.js (21 lines, ~0.4k tokens)
 fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 
-## packages/engine/src/effects/02b-effects-actions.js (150 lines, ~6.7k tokens)
-FX_ACTIONS
+## packages/engine/src/effects/02b-effects-actions.js (156 lines, ~6.9k tokens)
+DESTROY_LIMITS, FX_ACTIONS
 
 ## packages/engine/src/effects/02c-effects-parse.js (387 lines, ~14.3k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects

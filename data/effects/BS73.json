@@ -546,7 +546,7 @@
      ]
     },
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     },
     "actions": [
      {
@@ -564,7 +564,7 @@
      2
     ],
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     }
    },
    {
@@ -730,7 +730,7 @@
      2
     ],
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     },
     "actions": [
      {
@@ -748,7 +748,7 @@
      2
     ],
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     }
    }
   ]
@@ -1951,7 +1951,7 @@
      ]
     },
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     },
     "actions": [
      {
@@ -1968,7 +1968,7 @@
      1
     ],
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     }
    },
    {
@@ -1979,7 +1979,7 @@
     "noStack": true,
     "optional": true,
     "if": {
-     "controlName": "Contractor Yum-Kaax",
+     "hasName": "Contractor Yum-Kaax",
      "not": {
       "bedsGe": 5
      }
@@ -3014,7 +3014,7 @@
      2
     ],
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     },
     "actions": [
      {
@@ -3033,7 +3033,7 @@
      2
     ],
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     }
    },
    {

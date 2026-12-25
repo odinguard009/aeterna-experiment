@@ -209,7 +209,7 @@
     ],
     "optional": true,
     "if": {
-     "controlName": "The PartnerDragon Glow"
+     "hasNameAny": "The PartnerDragon Glow"
     },
     "actions": [
      {
@@ -246,7 +246,7 @@
     "optional": true,
     "if": {
      "not": {
-      "controlName": "The PartnerDragon Glow"
+      "hasNameAny": "The PartnerDragon Glow"
      }
     },
     "actions": [
@@ -1733,7 +1733,8 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing exhausted Spirit."
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing exhausted Spirit.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -1760,6 +1761,11 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "spiritOnly": [
+    0,
+    1,
+    2
    ]
   }
  },
@@ -14817,7 +14823,7 @@
      2
     ],
     "if": {
-     "controlName": "The PartnerBug Gataru"
+     "hasNameAny": "The PartnerBug Gataru"
     },
     "actions": [
      {

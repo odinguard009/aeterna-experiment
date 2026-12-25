@@ -6,13 +6,13 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| ASSAULT | 96 | n |  |
-| BOUNCE_OPP | 2 | all, attackingOnly, blockedOnly, bpLe, bpLeOwnLv1, bpLeSelf, bpOrGe, bpPer (+21) | 02j-effects-accel.js, 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02p-effects-shared-shapes.js (+2) |
-| DESTROY | 34 | all, banishOpt, blockingSelf, bpCounter, bpEqSelf, bpLe, bpLeAttacker, bpLeReturned (+34) | 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02t-effects-actions-opp.js, 02x-effects-soul-magic.js |
-| EXHAUST_SELF | 94 |  |  |
-| REFRESH | 91 | to | 02o-effects-battle-end.js |
-| SUMMON_HAND | 106 | allowBrave, costLe, costPerCounter, from, match, noFx, noTribute, pay (+3) | 02p-effects-shared-shapes.js |
-| VOID_TO_CARD | 125 | match, n, orReserve, perCrushed, perDistinctSoul, perLegacy, perLv, perMatchSpirit (+4) | 02n-effects-void-destinations.js, 02y-effects-khaos.js |
+| ASSAULT | 102 | n |  |
+| BOUNCE_OPP | 3 | all, attackingOnly, blockedOnly, bpLe, bpLeOwnLv1, bpLeSelf, bpOrGe, bpPer (+21) | 02j-effects-accel.js, 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02p-effects-shared-shapes.js (+2) |
+| DESTROY | 36 | all, banishOpt, blockingSelf, bpCounter, bpEqSelf, bpLe, bpLeAttacker, bpLeReturned (+34) | 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02t-effects-actions-opp.js, 02x-effects-soul-magic.js |
+| EXHAUST_SELF | 100 |  |  |
+| REFRESH | 97 | to | 02o-effects-battle-end.js |
+| SUMMON_HAND | 112 | allowBrave, costLe, costPerCounter, from, match, noFx, noTribute, pay (+3) | 02p-effects-shared-shapes.js |
+| VOID_TO_CARD | 131 | match, n, orReserve, perCrushed, perDistinctSoul, perLegacy, perLv, perMatchSpirit (+4) | 02n-effects-void-destinations.js, 02y-effects-khaos.js |
 
 ## effects/02e-effects-removed.js (12)
 

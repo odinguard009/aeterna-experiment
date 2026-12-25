@@ -159,7 +159,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card."
+    "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card.",
+    "spiritOnly": true
    }
   ]
  },

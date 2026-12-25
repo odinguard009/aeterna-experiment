@@ -9631,7 +9631,7 @@
       "if": {
        "ctrl": {
         "n": 2,
-        "type": "Both",
+        "type": "Spirit",
         "family": "Winged Dragon"
        }
       }
@@ -13869,7 +13869,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, instead, destroy an opposing 5000 BP or less Spirit."
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, instead, destroy an opposing 5000 BP or less Spirit.",
+    "spiritOnly": true
    }
   ]
  },
@@ -54062,7 +54063,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card."
+    "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card.",
+    "spiritOnly": true
    }
   ]
  },
@@ -56693,7 +56695,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit with cost 2 or less. If you have an Ultimate, destroy an opposing Spirit with cost 3 or less instead."
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit with cost 2 or less. If you have an Ultimate, destroy an opposing Spirit with cost 3 or less instead.",
+    "spiritOnly": true
    }
   ]
  },
@@ -63784,7 +63787,8 @@
       ]
      }
     ],
-    "raw": "[LV3][LV4] (When Summoned) Destroy an opposing 5000 BP or less Spirit. Or, put a core from the Void to this Ultimate."
+    "raw": "[LV3][LV4] (When Summoned) Destroy an opposing 5000 BP or less Spirit. Or, put a core from the Void to this Ultimate.",
+    "spiritOnly": true
    }
   ]
  },

@@ -141,17 +141,16 @@ test('K-1143 BS73-045 Amber: Lv2 Flash discards a Prismwing card from the Hand a
   assert.equal(r.discarded, true, JSON.stringify(r)); assert.equal(r.exh, false, JSON.stringify(r)); assert.equal(r.noDiscardNoFire, true, JSON.stringify(r));
 });
 
-test('K-1144 BS74-056 Moo: unaffected by opposing effects (also in Soul State) only while Contractor Morrigan is controlled', async () => {
+test('K-1144 BS74-056 Moo: the SET card is unaffected by opposing effects only with Contractor Morrigan (Field or Soul State); on the Field it is not', async () => {
+  // corrected 2026-12-25: the printed text says "this set card"; the test used to ask for the card on the Field and in the Soul State
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${pre}
-    const moo = BS.mkInst('BS74-056'); moo.cores = 3; P.spirits = [moo]; const src = BS.mkInst(sp(c => c.cost <= 3)); O.spirits = [src];
-    const c = { p: O, src };
-    const no = fxImmune(P, moo, c);
-    P.nexus = [BS.mkInst('BS73-CX02')]; const yes = fxImmune(P, moo, c);
-    P.spirits = []; P.soulState = [moo]; const soul = fxImmune(P, moo, c);
-    P.nexus = []; const soulNo = fxImmune(P, moo, c);
-    return { no, yes, soul, soulNo }; })()`);
-  assert.deepEqual(r, { no: false, yes: true, soul: true, soulNo: false });
+    const moo = BS.mkInst('BS74-056'); P.burst = moo; const no = burstSetSafe(P);
+    P.nexus = [BS.mkInst('BS73-CX02')]; const yes = burstSetSafe(P);
+    P.nexus = []; P.soulState = [BS.mkInst('BS73-CX02')]; const soul = burstSetSafe(P);
+    const f = BS.mkInst('BS74-056'); f.cores = 3; P.spirits = [f]; const src = BS.mkInst(sp(c => c.cost <= 3)); O.spirits = [src];
+    return { no, yes, soul, field: fxImmune(P, f, { p: O, src }) }; })()`);
+  assert.deepEqual(r, { no: false, yes: true, soul: true, field: false });
 });
 
 test('K-1145 BS74-056 Moo: opposing effects cannot bring the cores of your Prismwing Spirits below three', async () => {

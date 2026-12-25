@@ -1307,7 +1307,7 @@
     "if": {
      "ctrl": {
       "n": 1,
-      "type": "Both",
+      "type": "Spirit",
       "colors": [
        "red"
       ],
@@ -17292,7 +17292,7 @@
        "if": {
         "ctrl": {
          "n": 4,
-         "type": "Both",
+         "type": "Spirit",
          "family": "Magician"
         }
        }
@@ -21824,7 +21824,7 @@
        "if": {
         "ctrl": {
          "n": 1,
-         "type": "Both",
+         "type": "Spirit",
          "symbolsGe": 2
         }
        }
@@ -22356,7 +22356,7 @@
        "if": {
         "ctrl": {
          "n": 1,
-         "type": "Both",
+         "type": "Spirit",
          "symbolsGe": 2
         }
        }
@@ -22617,7 +22617,7 @@
        "if": {
         "ctrl": {
          "n": 1,
-         "type": "Both",
+         "type": "Spirit",
          "symbolsGe": 2
         }
        }

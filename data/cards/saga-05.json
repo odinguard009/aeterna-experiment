@@ -513,7 +513,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 6000 BP or less Spirit. If you control any Ultimate, instead, destroy an opposing 12000 BP or less Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 6000 BP or less Spirit. If you control any Ultimate, instead, destroy an opposing 12000 BP or less Spirit.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -18863,7 +18864,10 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Exhaust an opposing Spirit. If you have a Burst set, instead, exhaust an opposing Spirit/Ultimate."
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Exhaust an opposing Spirit. If you have a Burst set, instead, exhaust an opposing Spirit/Ultimate.",
+    "spiritOnly": [
+     0
+    ]
    }
   ],
   "fxComplete": true,

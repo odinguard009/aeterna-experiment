@@ -13844,7 +13844,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, also, draw a card."
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, also, draw a card.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -14083,7 +14084,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve."
+    "raw": "[LV1][LV2] (When Summoned) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,

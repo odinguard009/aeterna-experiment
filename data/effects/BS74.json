@@ -607,10 +607,8 @@
     ],
     "to": "own",
     "if": {
-     "controlName": "Contractor Ometeotl"
-    },
-    "match": {
-     "type": "Spirit"
+     "controlName": "Contractor Ometeotl",
+     "oppTurn": false
     }
    }
   ]
@@ -1261,7 +1259,7 @@
      }
     ],
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     },
     "raw": "Flash - {{Mani|\"Contractor Yum-Kaax\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
@@ -1296,7 +1294,7 @@
      }
     ],
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     },
     "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits."
    },
@@ -1940,10 +1938,8 @@
     ],
     "to": "own",
     "if": {
-     "controlName": "Contractor Morrigan"
-    },
-    "match": {
-     "type": "Spirit"
+     "controlName": "Contractor Morrigan",
+     "oppTurn": false
     }
    }
   ]
@@ -2138,17 +2134,11 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "to": "self",
-    "soulToo": true,
+    "flag": "SET_UNAFFECTED",
     "if": {
-     "controlName": "Contractor Morrigan"
-    }
+     "hasName": "Contractor Morrigan"
+    },
+    "raw": ""
    },
    {
     "trigger": "STATIC",

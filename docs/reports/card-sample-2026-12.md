@@ -31,3 +31,52 @@ Plan: `docs/ai/card-audit-and-input-plan.md`, Task 2. Sample: `data/kb/card-samp
 | BS01-138 | Main: discard the whole Hand, then draw as many as the opposing Hand holds; Flash: one Spirit +3000 | |
 | BS09-003 | attack: +2000; LV2, own Attack Step: all own Spirits with reduction symbols of 2+ colours +2000 | one-colour Spirits get nothing; not at LV1, not in the opposing Attack Step |
 | BS26-079 | Flash: this turn attacks of opposing Brave Spirits do not reduce the own Life | attacks of Spirits without a Brave and effects of Brave Spirits still do |
+
+## Batch 1: result (20 right, 5 wrong of 25)
+
+Tests: `tests/unit/card_sample_1.test.mjs`. The other 20 cards passed every case in the table above that the tests run.
+
+| ID | What was wrong | Same mistake elsewhere |
+|---|---|---|
+| SD19-007 | "opposing Spirit" also destroyed an Ultimate, because the card names Ultimates in another sentence | 14 more cards: P14-01, SD24-002, SD36-001, BS12-008, BS12-084, BS15-013, BS24-009, BS28-011, BS33-015, BS33-035, BS38-009, BS38-013, BS60-021, BS64-061 |
+| BS74-010 | the end-of-step lock did not hold while an Ultimate attacked | BS74-052; BS46-RV001 had the opposite mistake (locked for other attackers too) |
+| BS04-114 | "if you control a Spirit" counted an Ultimate | BS01-029, BS03-137, BS04-091, BS04-107, 26RBS03-028, 26RBS03-041, 26RBS03-X11, 26RCB01-013, P010 |
+| BS76-060 | the effects of the destroyed Nexus still ran; a Contractor in the Soul State was not seen | Soul State: BS60-003, BS62-029, BS70-002, BS73-026, BS73-028, BS73-067, BS73-TX02, BS74-035, BS74-056 |
+| 26RSD10-010 | the count of exhausted Spirits included Ultimates | 26RCB02-024 |
+
+Found while searching for these patterns:
+
+- Engine: `DESTROY` with `match` or `ultimate` ignored every other limit. BS60-003, BS08-002, BS08-007, SD29-013, SD29-015 and SD33-012 could destroy a Spirit of any BP.
+- Engine: "return two Spirits" did nothing when only one was there; official Q&A BS06-094 and BS10-062 say an effect is carried out as far as possible (BSC19-036, BSC19-038, BS54-072, 26RBS02-046, 26RBS03-044).
+- BS74-056 was protected on the Field; the text protects the set card. The old test K-1144 held the same misreading and was corrected.
+- `tests/unit/effect_limits.test.mjs` now runs every targeting action of every complete card against a Spirit that breaks one limit.
+
+## Batch 2: expected behaviour (cards 26-50)
+
+| ID | Expected | Must not happen |
+|---|---|---|
+| SD18-006 | attack: Clash at LV1-2; LV2 draw 1 | no draw at LV1 |
+| BS19-038 | no Deck of either side can be discarded; Enhance: own "refresh Spirits" effects refresh 1 more | |
+| BS36-059 | never exhausts, no attack or block in Spirit form; right brave: when the attack reduces the Life, 1 more Life to the Reserve; left brave: on attack destroy one opposing Spirit of 5000 BP or less; both sides combine with cost 3 or less | not a 6000 BP Spirit, not an Ultimate; the other side's effect stays off |
+| BS01-085 | block: +2000 | not on attack |
+| BS40-002 | with the Soul Core: +4000 | not without |
+| 26RBS01-054 | Amplify Leucomyst +1000; Invoke Flash while attacking or blocking, once per battle, 1 cost: +1000 per own Leucomyst Spirit; LV2 own End Step: may refresh | not twice a battle; not outside a battle; no refresh at LV1 |
+| BS74-064 | discarded from the Hand by an own Scalostle effect, or milled by the own Contractor Nuadha: may be set for free once a turn, the Mirage already set returns to the Hand; set: own Contractor Nuadha cannot be destroyed by opposing effects, and own destroy effects ignore the protection of opposing Spirits / Ultimates of cost 4 or less | cost 5 keeps its protection |
+| BS01-032 | LV2 destroyed: returns to the Hand | not at LV1 |
+| BS39-072 | Flash: this battle one own Spirit / Ultimate can block while exhausted; if it alone destroys the other by BP, draw 2 | no draw when it loses |
+| BS05-001 | destroyed: destroy one opposing Spirit with exactly 1 core | 2 cores stay |
+| BS73-030 | Mani; Mani summon: exhaust any number of own Fungal Beds; per bed heavily exhaust 1 opposing Spirit, per 2 beds draw 1, per 4 beds 1 Void core on every own Spirit; LV2-3 attack / block: may put one opposing exhausted Spirit / Ultimate under the deck, then once per turn refresh one own Spirit | nothing on a normal summon; a refreshed Spirit is not returned |
+| BS10-025 | summoned: exhaust one opposing Spirit | |
+| SD11-014 | Flash: at the end of this battle the Attack Step ends; with a Green symbol also exhaust one opposing Spirit | no exhaust without Green |
+| BS49-033 | in the Hand unaffected by opposing effects; with an own Green Grandwalker Nexus the opponent cannot use cards at Hand; LV2-3 attack: may put one opposing exhausted Spirit / Ultimate at Hand, then 2 Void cores on itself or an own mono-green Grandwalker Nexus | not refreshed ones; no cores when nothing was put; not at LV1 |
+| BS63-029 | summoned, once a turn by name: may discard 1 from the deck, then may draw 2, 3 when the card was Blood Crystal | not twice a turn |
+| BS57-048 | also Purple (colour and symbol); LV2: may return to the Hand when an opposing effect makes it leave | not at LV1; not when it dies in battle |
+| BS10-112 | Main: deploy one Nexus card from the Trash for free, then return one Nexus card from the Trash to the Hand; Flash: one Spirit +3000 | with one Nexus card it is deployed, not returned |
+| 26RSD12-X01 | Legacy; while attacking +2000 per own Ichigo / Aoi / Ran; LV2 True Release attack, once a turn: with 3+ own yellow Spirits of the family refresh | not with 2; not twice; not at LV1 |
+| 26RBS01-014 | Legacy; summoned: one red Spirit card of cost 5 or less from the Trash to the Hand; LV2 attack: destroy 3000 BP or less | cost 6 or another colour stays; nothing on attack at LV1 |
+| BS44-RV005 | Advent on a Divine Spirit of cost 3+; attack: cannot be blocked by opposing Spirits without Advent; LV2 Holy Life: Life reduced by its attack, 1 Void core to the own Life | an opposing Spirit with Advent can block; an Ultimate can block; no Life at LV1 |
+| 26RBS03-044 | Legacy; summoned: this turn every own Leucomyst Spirit gains "when attacking, run one of its When Blocks effects"; LV2 True Release block: one opposing Spirit of 7000 BP or less that does not attack to the Hand, two with 3+ own Spirits that have a When Blocks effect | the attacker is not returned; 8000 BP stays |
+| 26RBS02-086 | deployed: 1 Void core on one own Cyantree Spirit; LV2 opposing Attack Step, Invoke Flash for 1 cost: this step it is a Spirit (LV1 5000, LV2 7000) and runs no Nexus effects | not in the own Attack Step; not at LV1 |
+| SD25-007 | Burst on Life loss: destroy any number of opposing Spirits up to 7000 BP in total, then may pay for the Flash; Flash: one Spirit / Ultimate +3000, or destroy a Brave of an opposing Brave Spirit | 8000 BP in total is not reached |
+| BS17-017 | own Main Step: when the own Burst is set, 1 core of an opposing Spirit to the opposing Trash | not outside the own Main Step |
+| BS72-054 | Mani; summoned / attack: destroy the opposing Spirit / Ultimate of the lowest cost, then 1 Void core on an own Spirit; braved LV2-3 attack: unless the opponent discards a Magic card from the Hand, refresh, once a turn | no core when nothing was destroyed; no refresh when a Magic is discarded, unbraved or at LV1 |

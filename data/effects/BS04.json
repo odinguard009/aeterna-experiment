@@ -864,7 +864,7 @@
        "if": {
         "ctrl": {
          "n": 1,
-         "type": "Both",
+         "type": "Spirit",
          "symbolsGe": 2
         }
        }
@@ -1104,7 +1104,7 @@
        "if": {
         "ctrl": {
          "n": 1,
-         "type": "Both",
+         "type": "Spirit",
          "symbolsGe": 2
         }
        }
@@ -1236,7 +1236,7 @@
        "if": {
         "ctrl": {
          "n": 1,
-         "type": "Both",
+         "type": "Spirit",
          "symbolsGe": 2
         }
        }

@@ -12079,7 +12079,7 @@
      2
     ],
     "if": {
-     "controlName": "Glow"
+     "hasNameUnder": "Glow"
     },
     "actions": [
      {
@@ -12105,7 +12105,7 @@
     ],
     "if": {
      "not": {
-      "controlName": "Glow"
+      "hasNameUnder": "Glow"
      }
     },
     "actions": [

@@ -741,7 +741,10 @@
       }
      }
     ],
-    "raw": "[LV3][LV4] (When Summoned) Put a core from the Void to this Ultimate. Also, if it's your Attack Step, exhaust an opposing Spirit."
+    "raw": "[LV3][LV4] (When Summoned) Put a core from the Void to this Ultimate. Also, if it's your Attack Step, exhaust an opposing Spirit.",
+    "spiritOnly": [
+     1
+    ]
    }
   ]
  },
