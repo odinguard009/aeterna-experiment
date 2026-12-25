@@ -16133,7 +16133,7 @@
   "families": [
    "Emperor Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned) If (Soul Core)(Soul Core) was used to pay the summon cost, destroy an opposing braved Brave.\n\n[LV2][LV3] True-Clash (When Attacks) The opponent must block with their Spirits/Ultimates if possible.",
+  "text": "[LV1][LV2][LV3] (When Summoned) If (Soul Core) was used to pay the summon cost, destroy an opposing braved Brave.\n\n[LV2][LV3] True-Clash (When Attacks) The opponent must block with their Spirits/Ultimates if possible.",
   "image": "P15-01.png",
   "block": "P",
   "saga": 60,
@@ -16248,7 +16248,7 @@
   "families": [
    "Youkai"
   ],
-  "text": "[LV1][LV2] (Your Attack Step)\nWhen your \"Youkai\" family Spirit is destroyed by the opponent, during this turn, give an opposing Spirit -2000 BP. If (Soul Core)(Soul Core) is on this Spirit, also, draw a card.",
+  "text": "[LV1][LV2] (Your Attack Step)\nWhen your \"Youkai\" family Spirit is destroyed by the opponent, during this turn, give an opposing Spirit -2000 BP. If (Soul Core) is on this Spirit, also, draw a card.",
   "image": "P15-04.png",
   "block": "P",
   "saga": 60,
@@ -16285,7 +16285,7 @@
    "Clever Machine",
    "Machine Beast"
   ],
-  "text": "[LV1][LV2]\nWhile (Soul Core)(Soul Core) is on this Spirit, all \"Machine Beast\" family Spirits you control gain +3000 BP.\n\n[LV2] (Opposing Attack Step)\nWhen only the opposing Spirit is destroyed by your \"Machine Beast\" family Spirits via BP comparison, send an opposing Life to their Reserve.",
+  "text": "[LV1][LV2]\nWhile (Soul Core) is on this Spirit, all \"Machine Beast\" family Spirits you control gain +3000 BP.\n\n[LV2] (Opposing Attack Step)\nWhen only the opposing Spirit is destroyed by your \"Machine Beast\" family Spirits via BP comparison, send an opposing Life to their Reserve.",
   "image": "P15-05.png",
   "block": "P",
   "saga": 60,
@@ -16450,7 +16450,7 @@
    "Clown",
    "Dark Artes"
   ],
-  "text": "[LV1][LV2][LV3] (When Destroyed by the Opponent)\nReturn one Magic card from your Trash to the Hand. If (Soul Core)(Soul Core) is on this Spirit, instead, return two Magic cards from your Trash to the Hand.",
+  "text": "[LV1][LV2][LV3] (When Destroyed by the Opponent)\nReturn one Magic card from your Trash to the Hand. If (Soul Core) is on this Spirit, instead, return two Magic cards from your Trash to the Hand.",
   "image": "P15-09.png",
   "block": "P",
   "saga": 60,
@@ -16490,7 +16490,7 @@
    "Ninja Gale",
    "Shellman"
   ],
-  "text": "{{Burst|s|After your Spirit is depleted/destroyed by the opponent}}\nExhaust an opposing Spirit/Ultimate. If this Burst is activated through Catalyze, also, refresh one of your non-battling Spirits. After this effect resolves, summon this Spirit card without paying the cost.\n\n[LV2] (When Attacks) By sending (Soul Core)(Soul Core) from this Spirit to your Trash, refresh this Spirit.",
+  "text": "{{Burst|s|After your Spirit is depleted/destroyed by the opponent}}\nExhaust an opposing Spirit/Ultimate. If this Burst is activated through Catalyze, also, refresh one of your non-battling Spirits. After this effect resolves, summon this Spirit card without paying the cost.\n\n[LV2] (When Attacks) By sending (Soul Core) from this Spirit to your Trash, refresh this Spirit.",
   "image": "P15-10.png",
   "block": "P",
   "saga": 60,
@@ -16706,7 +16706,7 @@
   "families": [
    "Ultimate Queen"
   ],
-  "text": "{{Sumcon|Your Life is at three or less}}\n\n[LV3][LV4][LV5][LV6]\nAll \"Investigator\" family Spirits you control gain +5000 BP.\n\n[LV4][LV5][LV6] (When Attacks)\nSoul Drive If you banish the (Soul Core)(Soul Core) on this Ultimate from the game, you can reveal 20 cards from your decktop. Among them, you can summon any number of \"Investigator\" family Spirit cards, without paying the cost. Discard any unsummoned or remaining cards.",
+  "text": "{{Sumcon|Your Life is at three or less}}\n\n[LV3][LV4][LV5][LV6]\nAll \"Investigator\" family Spirits you control gain +5000 BP.\n\n[LV4][LV5][LV6] (When Attacks)\nSoul Drive If you banish the (Soul Core) on this Ultimate from the game, you can reveal 20 cards from your decktop. Among them, you can summon any number of \"Investigator\" family Spirit cards, without paying the cost. Discard any unsummoned or remaining cards.",
   "image": "P15-15.png",
   "block": "P",
   "saga": 60,
@@ -16886,7 +16886,7 @@
    "Youkai",
    "Winged Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nBy sending (Soul Core) (Soul Core) on this Spirit to your Trash, each player reveals a card from their decktop. If that card is a Spirit card, the opponent, and then you, can summon it without paying the cost. If not summoning, or if it's another card, return it to the deckbottom.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nBy sending (Soul Core) on this Spirit to your Trash, each player reveals a card from their decktop. If that card is a Spirit card, the opponent, and then you, can summon it without paying the cost. If not summoning, or if it's another card, return it to the deckbottom.",
   "image": "P15-19.png",
   "block": "P",
   "saga": 60,
@@ -16932,7 +16932,7 @@
    "Ninja Gale",
    "Blade Beast"
   ],
-  "text": "[LV1][LV2]\nGive all your \"Ninja Gale\" family Spirits: \"{{Catl|Green}} (When Attacks) By sending (Soul Core)(Soul Core) from this Spirit to your Trash, immediately activate one of your Green Soul Bursts\".\n\n[LV2] (When Attacks)\nYou can send (Soul Core)(Soul Core) from your Reserve to any of your Spirit.",
+  "text": "[LV1][LV2]\nGive all your \"Ninja Gale\" family Spirits: \"{{Catl|Green}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Green Soul Bursts\".\n\n[LV2] (When Attacks)\nYou can send (Soul Core) from your Reserve to any of your Spirit.",
   "image": "P15-20.png",
   "block": "P",
   "saga": 60,
@@ -17005,7 +17005,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Type: Song\n\nFlash\nDuring this turn, give two opposing Spirits/Ultimates -3000 BP. Spirits/Ultimates whose BP are brought to 0 by this effect are destroyed. Also, if (Soul Core)(Soul Core) was used to pay the cost, refresh a Shiny Hearts or Twilight Gothic Spirit you control. Then, you can put this Magic card onto your Field.",
+  "text": "Type: Song\n\nFlash\nDuring this turn, give two opposing Spirits/Ultimates -3000 BP. Spirits/Ultimates whose BP are brought to 0 by this effect are destroyed. Also, if (Soul Core) was used to pay the cost, refresh a Shiny Hearts or Twilight Gothic Spirit you control. Then, you can put this Magic card onto your Field.",
   "image": "P15-22.png",
   "block": "P",
   "saga": 60,
@@ -17206,7 +17206,7 @@
   "families": [
    "Death Dragon"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nSend a core each from every opposing Cost 3 or less Spirit to their Reserve. If (Soul Core) (Soul Core) is used to pay the summon cost, instead, send a core from the opposing Field to their Reserve.\n\nWhen Braved [LV2] (When Attacks)\nDestroy an opposing Nexus without any core on it.",
+  "text": "[LV1][LV2] (When Summoned)\nSend a core each from every opposing Cost 3 or less Spirit to their Reserve. If (Soul Core) is used to pay the summon cost, instead, send a core from the opposing Field to their Reserve.\n\nWhen Braved [LV2] (When Attacks)\nDestroy an opposing Nexus without any core on it.",
   "image": "P16-02.png",
   "block": "P",
   "saga": 60,
@@ -17286,7 +17286,7 @@
    "God-King",
    "Emperor Beast"
   ],
-  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks)\nYou can send the (Soul Core)(Soul Core) from this Spirit to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2][LV3] (When Attacks)\nYou can destroy an opposing 12000 BP or less Spirit/Ultimate. When this effect destroys any Spirit/Ultimate, once per turn, this Spirit refreshes.\n\n[LV3] (Your Attack Step)\nThis Spirit gains an extra Red symbol.",
+  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks)\nYou can send the (Soul Core) from this Spirit to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2][LV3] (When Attacks)\nYou can destroy an opposing 12000 BP or less Spirit/Ultimate. When this effect destroys any Spirit/Ultimate, once per turn, this Spirit refreshes.\n\n[LV3] (Your Attack Step)\nThis Spirit gains an extra Red symbol.",
   "image": "P16-04.png",
   "block": "P",
   "saga": 60,
@@ -17822,7 +17822,7 @@
    "God-King",
    "Death Dragon"
   ],
-  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned)\nYou can send the (Soul Core)(Soul Core) from your Reserve to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2][LV3] (Your Turn)\nAt the start of each of your steps, you can destroy an opposing 5000 BP or less Spirit.\n\n[LV2][LV3] (Your Attack Step)\nWhen your \"God-King\"/\"Ten Crown\" family Spirit reduces the opposing Life, the cores, besides the Soul Core, are sent to the Void, not the Reserve.",
+  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned)\nYou can send the (Soul Core) from your Reserve to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2][LV3] (Your Turn)\nAt the start of each of your steps, you can destroy an opposing 5000 BP or less Spirit.\n\n[LV2][LV3] (Your Attack Step)\nWhen your \"God-King\"/\"Ten Crown\" family Spirit reduces the opposing Life, the cores, besides the Soul Core, are sent to the Void, not the Reserve.",
   "image": "P16-11.png",
   "block": "P",
   "saga": 60,
@@ -17957,7 +17957,7 @@
    "God-King",
    "Imaginary Beast"
   ],
-  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned)\nYou can send the (Soul Core)(Soul Core) from your Reserve to your Life.\n\n[LV1][LV2][LV3] (When Summoned)\nDraw a card.\n\n{{Seal|When Sealed}} [LV2][LV3] (When Destroyed by the Opponent)\nYou can summon a \"Jade Emperor Dragon\"/\"God-King\"/\"Ten Crown\" family Spirit card from your Hand, without paying the cost.",
+  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned)\nYou can send the (Soul Core) from your Reserve to your Life.\n\n[LV1][LV2][LV3] (When Summoned)\nDraw a card.\n\n{{Seal|When Sealed}} [LV2][LV3] (When Destroyed by the Opponent)\nYou can summon a \"Jade Emperor Dragon\"/\"God-King\"/\"Ten Crown\" family Spirit card from your Hand, without paying the cost.",
   "image": "P16-14.png",
   "block": "P",
   "saga": 60,
@@ -18309,7 +18309,7 @@
    "Next Generation",
    "Death Dragon"
   ],
-  "text": "{{sumcon|Your Life is at three or less}}\n\n[LV3][LV4][LV5] (When Attacks)\nSoul Drive If you banish the (Soul Core)(Soul Core) on this Ultimate from the game, send two cores each from every opposing Spirit/Nexus to their Trash. On the next (Opposing Refresh Step), the opponent can't return any cores from their Trash to their Reserve.\n\n[LV4][LV5] (When Attacks)\nSend cores from an opposing Spirit to the Trash until only one core remains on it.",
+  "text": "{{sumcon|Your Life is at three or less}}\n\n[LV3][LV4][LV5] (When Attacks)\nSoul Drive If you banish the (Soul Core) on this Ultimate from the game, send two cores each from every opposing Spirit/Nexus to their Trash. On the next (Opposing Refresh Step), the opponent can't return any cores from their Trash to their Reserve.\n\n[LV4][LV5] (When Attacks)\nSend cores from an opposing Spirit to the Trash until only one core remains on it.",
   "image": "P16-21.png",
   "block": "P",
   "saga": 60,
@@ -19199,7 +19199,7 @@
    "Mega",
    "Beast Head"
   ],
-  "text": "Flash - {{Advent|Ultimate|(Either Attack Step)}}\nBy sending your (Soul Core)(Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Summoned/Advents)\nDestroy every opposing Nexus. For each Nexus destroyed by this effect, put a core from the Void to this Spirit.\n\n[LV2][LV3] (When Attacks)\nOnce per turn, this Spirit refreshes.",
+  "text": "Flash - {{Advent|Ultimate|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Summoned/Advents)\nDestroy every opposing Nexus. For each Nexus destroyed by this effect, put a core from the Void to this Spirit.\n\n[LV2][LV3] (When Attacks)\nOnce per turn, this Spirit refreshes.",
   "image": "P17-13.png",
   "block": "P",
   "saga": 60,
@@ -28460,7 +28460,7 @@
   "families": [
    "Clown"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nBy sending the (Soul Core) (Soul Core) from this Spirit to your Trash, put two cores from the Void to this Spirit. Or, draw two cards.\n\n[LV2] (When Attacks)\nExhaust an opposing Spirit.\n\n[LV2] (When Attacks)\nDestroy an opposing 5000 BP or less Spirit.",
+  "text": "[LV1][LV2] (When Attacks)\nBy sending the (Soul Core) from this Spirit to your Trash, put two cores from the Void to this Spirit. Or, draw two cards.\n\n[LV2] (When Attacks)\nExhaust an opposing Spirit.\n\n[LV2] (When Attacks)\nDestroy an opposing 5000 BP or less Spirit.",
   "image": "PB15-02.png",
   "block": "P",
   "saga": 60,
@@ -29307,7 +29307,7 @@
    "Emperor Beast",
    "Song Bird"
   ],
-  "text": "Flash - {{Advent|Cost 5 or more & \"Pentan\"|(Either Attack Step)}}\nBy sending your (Soul Core)(Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Advents)\nSummon any number of \"Pentan\"-named Spirit cards/Brave cards from your Hand/Trash, without paying the cost.\n\n[LV2][LV3] (Your Attack Step)\nAll your \"Pentan\"-named Spirits can't be blocked by opposing LV1 Spirits.",
+  "text": "Flash - {{Advent|Cost 5 or more & \"Pentan\"|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Advents)\nSummon any number of \"Pentan\"-named Spirit cards/Brave cards from your Hand/Trash, without paying the cost.\n\n[LV2][LV3] (Your Attack Step)\nAll your \"Pentan\"-named Spirits can't be blocked by opposing LV1 Spirits.",
   "image": "PB17-RVX02.png",
   "block": "P",
   "saga": 60,
@@ -29545,7 +29545,7 @@
    "Song Bird",
    "Drifting Spirit"
   ],
-  "text": "Flash - {{Advent|Song Bird & Cost 5 or more|(Either Attack Step)}}\nBy sending your (Soul Core)(Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Advents/Attacks)\nYou can return an opposing 10000 BP or less Spirit to the Hand. When you've done so, this Spirit refreshes.\n\nDuring Advent [LV2][LV3] Flash - (Your Attack Step)\nBy sending (Soul Core) from your Trash to this Spirit, summon a \"Pentan\"-named Spirit card from your Hand, without paying the cost.",
+  "text": "Flash - {{Advent|Song Bird & Cost 5 or more|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Advents/Attacks)\nYou can return an opposing 10000 BP or less Spirit to the Hand. When you've done so, this Spirit refreshes.\n\nDuring Advent [LV2][LV3] Flash - (Your Attack Step)\nBy sending (Soul Core) from your Trash to this Spirit, summon a \"Pentan\"-named Spirit card from your Hand, without paying the cost.",
   "image": "PB17-X03.png",
   "block": "P",
   "saga": 60,
@@ -31537,7 +31537,7 @@
    "Song Bird",
    "Drifting Spirit"
   ],
-  "text": "Flash - {{Advent|Song Bird & Cost 5 or more|(Either Attack Step)}}\nBy sending your (Soul Core)(Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Advents/Attacks)\nYou can return an opposing 10000 BP or less Spirit to the Hand. When you've done so, this Spirit refreshes.\n\nDuring Advent [LV2][LV3] Flash - (Your Attack Step)\nBy sending (Soul Core) from your Trash to this Spirit, summon a \"Pentan\"-named Spirit card from your Hand, without paying the cost.",
+  "text": "Flash - {{Advent|Song Bird & Cost 5 or more|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Advents/Attacks)\nYou can return an opposing 10000 BP or less Spirit to the Hand. When you've done so, this Spirit refreshes.\n\nDuring Advent [LV2][LV3] Flash - (Your Attack Step)\nBy sending (Soul Core) from your Trash to this Spirit, summon a \"Pentan\"-named Spirit card from your Hand, without paying the cost.",
   "image": "PB39-RVX03.png",
   "block": "P",
   "saga": 60,
@@ -35440,7 +35440,7 @@
    "Diva",
    "Stage Style"
   ],
-  "text": "[Team: Twilight Gothic]\n\n[LV1][LV2][LV3] Solo Part\nWhile (Soul Core) (Soul Core) is on this Spirit, all your \"Diana Fleur\" can't be destroyed by opposing effects.\n\n[LV2][LV3] (When Attacks)\nFor every two Song Magic cards on your Field, destroy an opposing Spirit/Ultimate.",
+  "text": "[Team: Twilight Gothic]\n\n[LV1][LV2][LV3] Solo Part\nWhile (Soul Core) is on this Spirit, all your \"Diana Fleur\" can't be destroyed by opposing effects.\n\n[LV2][LV3] (When Attacks)\nFor every two Song Magic cards on your Field, destroy an opposing Spirit/Ultimate.",
   "image": "PB48-CP01.png",
   "block": "P",
   "saga": 60,
@@ -35666,7 +35666,7 @@
    "Diva",
    "Stage Style"
   ],
-  "text": "[Team: Shiny Hearts]\n\n[LV1][LV2][LV3] Solo Part\nWhile (Soul Core) (Soul Core) is on this Spirit, all your \"Noa Fleur\" can't be destroyed by opposing effects.\n\n[LV2][LV3] (Your Attack Step)\nYour Shiny Hearts Spirit with Soul Core on it can't be blocked by opposing Cost 7 or less Spirits/Ultimates.",
+  "text": "[Team: Shiny Hearts]\n\n[LV1][LV2][LV3] Solo Part\nWhile (Soul Core) is on this Spirit, all your \"Noa Fleur\" can't be destroyed by opposing effects.\n\n[LV2][LV3] (Your Attack Step)\nYour Shiny Hearts Spirit with Soul Core on it can't be blocked by opposing Cost 7 or less Spirits/Ultimates.",
   "image": "PB48-RV001.png",
   "block": "P",
   "saga": 60,
@@ -60783,7 +60783,7 @@
    "Terra Dragon",
    "Flying Fang"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nWhen this Spirit is blocked, draw one card.\n\n[LV2]\nWhile (Soul Core) (Soul Core) is on this Spirit, this Spirit gains +4000 BP.",
+  "text": "[LV1][LV2] (When Attacks)\nWhen this Spirit is blocked, draw one card.\n\n[LV2]\nWhile (Soul Core) is on this Spirit, this Spirit gains +4000 BP.",
   "image": "SD29-003.png",
   "block": "P",
   "saga": 60,
@@ -61084,7 +61084,7 @@
   "families": [
    "War Dragon"
   ],
-  "text": "[LV2][LV3] (When Attacks)\nDestroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate.",
+  "text": "[LV2][LV3] (When Attacks)\nDestroy an opposing Nexus. If this Spirit has (Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate.",
   "image": "SD29-009.png",
   "block": "P",
   "saga": 60,
@@ -61111,7 +61111,7 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate."
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate."
    }
   ]
  },
@@ -61144,7 +61144,7 @@
    "War Dragon",
    "Dragon"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing 20000 BP or less Spirit/Ultimate without (Soul Core)(Soul Core) on it.\n\n[LV2][LV3] (When Attacks)\nDestroy an opposing 6000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, destroy an opposing 15000 BP or less Ultimate.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing 20000 BP or less Spirit/Ultimate without (Soul Core) on it.\n\n[LV2][LV3] (When Attacks)\nDestroy an opposing 6000 BP or less Spirit. If (Soul Core) is on this Spirit, also, destroy an opposing 15000 BP or less Ultimate.",
   "image": "SD29-010.png",
   "block": "P",
   "saga": 60,
@@ -61176,7 +61176,7 @@
    }
   ],
   "families": [],
-  "text": "[LV1][LV2] (Your Attack Step)\nAll your Red Spirits gain +2000 BP. While this Nexus has (Soul Core) (Soul Core) on it, also, all your Red Spirits gain +2000 BP.\n\n[LV2]\nGive all your Red \"War Dragon\" family Spirits: \"True-Clash (When Attacks) The opponent must block with their Spirits/Ultimates if possible.\"",
+  "text": "[LV1][LV2] (Your Attack Step)\nAll your Red Spirits gain +2000 BP. While this Nexus has (Soul Core) on it, also, all your Red Spirits gain +2000 BP.\n\n[LV2]\nGive all your Red \"War Dragon\" family Spirits: \"True-Clash (When Attacks) The opponent must block with their Spirits/Ultimates if possible.\"",
   "image": "SD29-011.png",
   "block": "P",
   "saga": 60,
@@ -61208,7 +61208,7 @@
    }
   ],
   "families": [],
-  "text": "[LV1][LV2] (Opposing Attack Step)\nWhen your Life is reduced by the opponent, destroy an opposing 5000 BP or less Spirit, or an opposing 10000 BP or less Ultimate.\n\n[LV2] (Your Attack Step)\nWhile (Soul Core) (Soul Core) is on this Nexus, when your Red Spirits are blocked by opposing 3000 BP or less Spirits, refresh them.",
+  "text": "[LV1][LV2] (Opposing Attack Step)\nWhen your Life is reduced by the opponent, destroy an opposing 5000 BP or less Spirit, or an opposing 10000 BP or less Ultimate.\n\n[LV2] (Your Attack Step)\nWhile (Soul Core) is on this Nexus, when your Red Spirits are blocked by opposing 3000 BP or less Spirits, refresh them.",
   "image": "SD29-012.png",
   "block": "P",
   "saga": 60,
@@ -61333,7 +61333,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nDestroy an opposing 8000 BP or less Spirit. When (Soul Core)(Soul Core) was used to pay the cost, instead, destroy an opposing 20000 BP or less Ultimate.",
+  "text": "Flash\nDestroy an opposing 8000 BP or less Spirit. When (Soul Core) was used to pay the cost, instead, destroy an opposing 20000 BP or less Ultimate.",
   "image": "SD29-015.png",
   "block": "P",
   "saga": 60,
@@ -61392,7 +61392,7 @@
   "families": [
    "Terra Dragon"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nIf this Spirit has (Soul Core)(Soul Core) on it, draw a card.",
+  "text": "[LV1][LV2] (When Attacks)\nIf this Spirit has (Soul Core) on it, draw a card.",
   "image": "SD29-CP01.png",
   "block": "P",
   "saga": 60,
@@ -61415,7 +61415,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) If this Spirit has (Soul Core)(Soul Core) on it, draw a card."
+    "raw": "[LV1][LV2] (When Attacks) If this Spirit has (Soul Core) on it, draw a card."
    }
   ]
  },
@@ -61443,7 +61443,7 @@
   "families": [
    "Terra Dragon"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nDraw a card. Also, while (Soul Core)(Soul Core) is on this Spirit, it gains +2000 BP.",
+  "text": "[LV1][LV2] (When Attacks)\nDraw a card. Also, while (Soul Core) is on this Spirit, it gains +2000 BP.",
   "image": "SD29-CP02.png",
   "block": "P",
   "saga": 60,
@@ -61473,7 +61473,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Draw a card. Also, while (Soul Core)(Soul Core) is on this Spirit, it gains +2000 BP."
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. Also, while (Soul Core) is on this Spirit, it gains +2000 BP."
    }
   ]
  },
@@ -61546,7 +61546,7 @@
   "families": [
    "Ancient Dragon"
   ],
-  "text": "[LV2][LV3] (When Attacks)\nDestroy an opposing Nexus. If this Spirit has (Soul Core) (Soul Core) on it, also, draw a card.",
+  "text": "[LV2][LV3] (When Attacks)\nDestroy an opposing Nexus. If this Spirit has (Soul Core) on it, also, draw a card.",
   "image": "SD30-001.png",
   "block": "P",
   "saga": 60,
@@ -61573,7 +61573,7 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core) (Soul Core) on it, also, draw a card."
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core) on it, also, draw a card."
    }
   ]
  },
@@ -61601,7 +61601,7 @@
   "families": [
    "Ancient Dragon"
   ],
-  "text": "[LV1][LV2]\nWhile this Spirit has (Soul Core) (Soul Core) on it, this Spirit gains +5000 BP.\n\n[LV2] True-Clash (When Attacks)\nThe opponent must block with their Spirits/Ultimates if possible.",
+  "text": "[LV1][LV2]\nWhile this Spirit has (Soul Core) on it, this Spirit gains +5000 BP.\n\n[LV2] True-Clash (When Attacks)\nThe opponent must block with their Spirits/Ultimates if possible.",
   "image": "SD30-002.png",
   "block": "P",
   "saga": 60,
@@ -61721,7 +61721,7 @@
    "Ninja Gale",
    "Shellman"
   ],
-  "text": "[LV1][LV2] (When Destroyed)\nExhaust an opposing Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, exhaust an opposing Spirit.",
+  "text": "[LV1][LV2] (When Destroyed)\nExhaust an opposing Spirit. If (Soul Core) is on this Spirit, also, exhaust an opposing Spirit.",
   "image": "SD31-002.png",
   "block": "P",
   "saga": 60,
@@ -61748,7 +61748,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) Exhaust an opposing Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, exhaust an opposing Spirit."
+    "raw": "[LV1][LV2] (When Destroyed) Exhaust an opposing Spirit. If (Soul Core) is on this Spirit, also, exhaust an opposing Spirit."
    }
   ]
  },
@@ -61851,7 +61851,7 @@
    "Ninja Gale",
    "Blade Insect"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nPut a core from the Void to this Spirit. When (Soul Core)(Soul Core) was used to pay the summon cost, also, put a core from the Void to another Spirit you control.",
+  "text": "[LV1][LV2] (When Summoned)\nPut a core from the Void to this Spirit. When (Soul Core) was used to pay the summon cost, also, put a core from the Void to another Spirit you control.",
   "image": "SD31-005.png",
   "block": "P",
   "saga": 60,
@@ -62190,7 +62190,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nExhaust an opposing Spirit. If (Soul Core) (Soul Core) is used to pay the cost, also, the Spirit exhausted by this effect can't refresh until after the end of the next (Opposing Refresh Step).",
+  "text": "Flash\nExhaust an opposing Spirit. If (Soul Core) is used to pay the cost, also, the Spirit exhausted by this effect can't refresh until after the end of the next (Opposing Refresh Step).",
   "image": "SD31-013.png",
   "block": "P",
   "saga": 60,
@@ -62281,7 +62281,7 @@
    "Ninja Gale",
    "Shellman"
   ],
-  "text": "Flash - Soul Swift (Either Attack Step)\nYou can summon this Spirit card from your Hand by using (Soul Core)(Soul Core) from the Reserve to pay the entire summon cost and cores from the Reserve to put onto it.\n\n[LV1][LV2][LV3] {{Catl|Green}} (When Attacks)\nBy sending (Soul Core)(Soul Core) from this Spirit to the Trash, immediately activate one of your Green Soul Bursts.\n\n[LV3] (When Attacks)\nExhaust an opposing Spirit.",
+  "text": "Flash - Soul Swift (Either Attack Step)\nYou can summon this Spirit card from your Hand by using (Soul Core) from the Reserve to pay the entire summon cost and cores from the Reserve to put onto it.\n\n[LV1][LV2][LV3] {{Catl|Green}} (When Attacks)\nBy sending (Soul Core) from this Spirit to the Trash, immediately activate one of your Green Soul Bursts.\n\n[LV3] (When Attacks)\nExhaust an opposing Spirit.",
   "image": "SD31-X01.png",
   "block": "P",
   "saga": 60,
@@ -63085,7 +63085,7 @@
   "families": [
    "Emperor Beast"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nIf (Soul Core) (Soul Core) is on this Spirit, draw a card.",
+  "text": "[LV1][LV2] (When Attacks)\nIf (Soul Core) is on this Spirit, draw a card.",
   "image": "SD33-002.png",
   "block": "P",
   "saga": 60,
@@ -63108,7 +63108,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) If (Soul Core) (Soul Core) is on this Spirit, draw a card."
+    "raw": "[LV1][LV2] (When Attacks) If (Soul Core) is on this Spirit, draw a card."
    }
   ]
  },
@@ -63141,7 +63141,7 @@
    "Ten Crown",
    "Emperor Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing 3000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, instead, draw a card.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing 3000 BP or less Spirit. If (Soul Core) is on this Spirit, instead, draw a card.",
   "image": "SD33-003.png",
   "block": "P",
   "saga": 60,
@@ -63174,7 +63174,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 3000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, instead, draw a card."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 3000 BP or less Spirit. If (Soul Core) is on this Spirit, instead, draw a card."
    }
   ]
  },
@@ -63239,7 +63239,7 @@
    "Ten Crown",
    "Emperor Beast"
   ],
-  "text": "[LV1][LV2][LV3]\nWhile (Soul Core) (Soul Core) is on this Spirit, give all your \"Emperor Beast\" family Spirits +5000 BP.\n\nDuring Seal [LV1][LV2][LV3]\nGive all your \"Emperor Beast\" family Spirits +10000 BP. This effect doesn't stack.",
+  "text": "[LV1][LV2][LV3]\nWhile (Soul Core) is on this Spirit, give all your \"Emperor Beast\" family Spirits +5000 BP.\n\nDuring Seal [LV1][LV2][LV3]\nGive all your \"Emperor Beast\" family Spirits +10000 BP. This effect doesn't stack.",
   "image": "SD33-005.png",
   "block": "P",
   "saga": 60,
@@ -63872,7 +63872,7 @@
    "Dark Snake",
    "Death Dragon"
   ],
-  "text": "[LV1][LV2][LV3] (When Depleted/Destroyed by the Opponent)\nSend three cores from an opposing Spirit/Ultimate to their Reserve.\n\n[LV2][LV3]\nWhile (Soul Core) (Soul Core) is on this Spirit, all your \"Dark Snake\"/\"Death Dragon\" family Spirits gain +4000 BP.",
+  "text": "[LV1][LV2][LV3] (When Depleted/Destroyed by the Opponent)\nSend three cores from an opposing Spirit/Ultimate to their Reserve.\n\n[LV2][LV3]\nWhile (Soul Core) is on this Spirit, all your \"Dark Snake\"/\"Death Dragon\" family Spirits gain +4000 BP.",
   "image": "SD34-004.png",
   "block": "P",
   "saga": 60,
@@ -63945,7 +63945,7 @@
   "families": [
    "Death Dragon"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nDraw a card. If (Soul Core) (Soul Core) is used to pay the summon cost, instead, destroy an opposing exhausted Spirit.\n\nWhen Braved [LV2] (When Attacks)\nTreat this Spirit's color as colorless.",
+  "text": "[LV1][LV2] (When Summoned)\nDraw a card. If (Soul Core) is used to pay the summon cost, instead, destroy an opposing exhausted Spirit.\n\nWhen Braved [LV2] (When Attacks)\nTreat this Spirit's color as colorless.",
   "image": "SD34-005.png",
   "block": "P",
   "saga": 60,
@@ -64244,7 +64244,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nSend a core from any opposing Spirit/Ultimate to their Reserve. If (Soul Core) (Soul Core) is used to pay the cost, instead, destroy an opposing Cost 5 or less exhausted Spirit/Ultimate.",
+  "text": "Flash\nSend a core from any opposing Spirit/Ultimate to their Reserve. If (Soul Core) is used to pay the cost, instead, destroy an opposing Cost 5 or less exhausted Spirit/Ultimate.",
   "image": "SD34-014.png",
   "block": "P",
   "saga": 60,
@@ -64391,7 +64391,7 @@
   "families": [
    "Imp"
   ],
-  "text": "Flash - High Speed\nThis Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.\n\n[LV2] Flash - (Either Attack Step)\nBy sending (Soul Core)(Soul Core) from this Spirit to the Trash, this Spirit returns to the Hand.",
+  "text": "Flash - High Speed\nThis Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.\n\n[LV2] Flash - (Either Attack Step)\nBy sending (Soul Core) from this Spirit to the Trash, this Spirit returns to the Hand.",
   "image": "SD35-002.png",
   "block": "P",
   "saga": 60,
@@ -64472,7 +64472,7 @@
   "families": [
    "Imp"
   ],
-  "text": "[LV1][LV2][LV3]\nWhile (Soul Core)(Soul Core) is on this Spirit, all your \"Imp\"/\"Winged Beast\" family Spirits gain +4000 BP.\n\nDuring Seal [LV1][LV2][LV3]\nAll your \"Imp\"/\"Winged Beast\" family Spirits gain +8000 BP. This effect doesn't stack.",
+  "text": "[LV1][LV2][LV3]\nWhile (Soul Core) is on this Spirit, all your \"Imp\"/\"Winged Beast\" family Spirits gain +4000 BP.\n\nDuring Seal [LV1][LV2][LV3]\nAll your \"Imp\"/\"Winged Beast\" family Spirits gain +8000 BP. This effect doesn't stack.",
   "image": "SD35-004.png",
   "block": "P",
   "saga": 60,
@@ -65106,7 +65106,7 @@
    "Next Generation",
    "Dragon"
   ],
-  "text": "{{sumcon|Your Life is at three or less}}\n\n[LV3][LV4][LV5] (When Attacks)\nYou can target and attack an opposing Spirit/Ultimate.\n\n[LV3][LV4][LV5] (When Attacks/Blocks)\nSoul Drive If you banish the (Soul Core)(Soul Core) on this Ultimate from the game, refresh all your Ultimates.\n\n[LV4][LV5] (Your Attack Step)\nWhile your Red/Green Ultimate is attacking, the opponent can't activate their Burst.",
+  "text": "{{sumcon|Your Life is at three or less}}\n\n[LV3][LV4][LV5] (When Attacks)\nYou can target and attack an opposing Spirit/Ultimate.\n\n[LV3][LV4][LV5] (When Attacks/Blocks)\nSoul Drive If you banish the (Soul Core) on this Ultimate from the game, refresh all your Ultimates.\n\n[LV4][LV5] (Your Attack Step)\nWhile your Red/Green Ultimate is attacking, the opponent can't activate their Burst.",
   "image": "SD36-003.png",
   "block": "P",
   "saga": 60,
@@ -65297,7 +65297,7 @@
    "Next Generation",
    "Ancient Dragon"
   ],
-  "text": "{{sumcon|Your Life is at three or less}}\n\n[LV3][LV4][LV5] (When Attacks)\nSoul Drive If you banish the (Soul Core)(Soul Core) on this Ultimate from the game, destroy every opposing Spirit. Until the next (Your Start Step), the opponent can't summon Spirit cards.\n\n[LV5] (Your Attack Step)\nAfter the effect of this Ultimate's Soul Drive resolves, activate the Soul Drive of one of your Ultimates. This effect can only be used once per game.",
+  "text": "{{sumcon|Your Life is at three or less}}\n\n[LV3][LV4][LV5] (When Attacks)\nSoul Drive If you banish the (Soul Core) on this Ultimate from the game, destroy every opposing Spirit. Until the next (Your Start Step), the opponent can't summon Spirit cards.\n\n[LV5] (Your Attack Step)\nAfter the effect of this Ultimate's Soul Drive resolves, activate the Soul Drive of one of your Ultimates. This effect can only be used once per game.",
   "image": "SD36-X02.png",
   "block": "P",
   "saga": 60,
@@ -91708,7 +91708,7 @@
    "Ultimate Trooper",
    "War Dragon"
   ],
-  "text": "[LV1][LV2][LV3] (Your Attack Step)\nAll your \"Ultimate Trooper\"/\"War Dragon\" family Spirits gain +5000 BP.\n\n[LV2][LV3] Consecutive Blade (When Attacks)\nBy sending (Soul Core) (Soul Core) from this Spirit to your Trash, the opponent must block with two of their Spirits/Ultimates if possible, and simultaneously battle this Spirit.",
+  "text": "[LV1][LV2][LV3] (Your Attack Step)\nAll your \"Ultimate Trooper\"/\"War Dragon\" family Spirits gain +5000 BP.\n\n[LV2][LV3] Consecutive Blade (When Attacks)\nBy sending (Soul Core) from this Spirit to your Trash, the opponent must block with two of their Spirits/Ultimates if possible, and simultaneously battle this Spirit.",
   "image": "SJ15-01.png",
   "block": "P",
   "saga": 60,
@@ -91827,7 +91827,7 @@
    "Ultimate Trooper",
    "War Dragon"
   ],
-  "text": "[LV1][LV2][LV3] (When Destroyed)\nDestroy an opposing 5000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, draw two cards.",
+  "text": "[LV1][LV2][LV3] (When Destroyed)\nDestroy an opposing 5000 BP or less Spirit. If (Soul Core) is on this Spirit, also, draw two cards.",
   "image": "SJ15-04.png",
   "block": "P",
   "saga": 60,
@@ -91907,7 +91907,7 @@
    "Ultimate Trooper",
    "War Dragon"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nDestroy any number of opposing Spirits up to a total of 5000 BP. If (Soul Core)(Soul Core) was used to pay the summon cost, increase the limit of this \"BP Destruction Effect\" by +5000.\n\n[LV2] (When Attacks)\nDestroy an opposing braved Brave. Or, destroy an opposing Nexus.",
+  "text": "[LV1][LV2] (When Summoned)\nDestroy any number of opposing Spirits up to a total of 5000 BP. If (Soul Core) was used to pay the summon cost, increase the limit of this \"BP Destruction Effect\" by +5000.\n\n[LV2] (When Attacks)\nDestroy an opposing braved Brave. Or, destroy an opposing Nexus.",
   "image": "SJ15-06.png",
   "block": "P",
   "saga": 60,
@@ -92018,7 +92018,7 @@
    "Ultimate Trooper",
    "War Dragon"
   ],
-  "text": "[LV1][LV2][LV3] Flash - (When Attacks)\nBy sending (Soul Core)(Soul Core) on this Spirit to your Trash, destroy one of your Spirits, and add all of that Spirit's BP and symbols to this Spirit.\n\n[LV2][LV3] (Either Attack Step)\nWhen your \"Ultimate Trooper\" family Spirit is destroyed, destroy an opposing 5000 BP or less Spirit.",
+  "text": "[LV1][LV2][LV3] Flash - (When Attacks)\nBy sending (Soul Core) on this Spirit to your Trash, destroy one of your Spirits, and add all of that Spirit's BP and symbols to this Spirit.\n\n[LV2][LV3] (Either Attack Step)\nWhen your \"Ultimate Trooper\" family Spirit is destroyed, destroy an opposing 5000 BP or less Spirit.",
   "image": "SJ15-09.png",
   "block": "P",
   "saga": 60,
@@ -92093,7 +92093,7 @@
   "families": [
    "Imp"
   ],
-  "text": "[LV2] (When Destroyed by the Opponent) Destroy an opposing 8000 BP or less Spirit. While (Soul Core)(Soul Core) is on this Spirit, also, you can send one core from this Spirit to your Life.",
+  "text": "[LV2] (When Destroyed by the Opponent) Destroy an opposing 8000 BP or less Spirit. While (Soul Core) is on this Spirit, also, you can send one core from this Spirit to your Life.",
   "image": "SJ15-11.png",
   "block": "P",
   "saga": 60,
@@ -92128,7 +92128,7 @@
   "families": [
    "Supreme Hero"
   ],
-  "text": "[LV1][LV2] (When Summoned) Return a Brave card from your Trash to your Hand. When (Soul Core)(Soul Core) was used to pay the summon cost, instead, you can summon one Brave card from your Hand or Trash, without paying the cost.\n\n[LV2] (When Attacks) Destroy an opposing BP 5000 or less Spirit.",
+  "text": "[LV1][LV2] (When Summoned) Return a Brave card from your Trash to your Hand. When (Soul Core) was used to pay the summon cost, instead, you can summon one Brave card from your Hand or Trash, without paying the cost.\n\n[LV2] (When Attacks) Destroy an opposing BP 5000 or less Spirit.",
   "image": "SJ15-12.png",
   "block": "P",
   "saga": 60,
@@ -92174,7 +92174,7 @@
    "War Dragon",
    "Ancient Dragon"
   ],
-  "text": "[LV1][LV2][LV3][LV4] Flash - Awaken - You can put any number of cores from Spirits you control to this Spirit.\n\n[LV2][LV3][LV4] While (Soul Core)(Soul Core) is on this Spirit, all Spirits with Awaken you control gain +10000 BP.",
+  "text": "[LV1][LV2][LV3][LV4] Flash - Awaken - You can put any number of cores from Spirits you control to this Spirit.\n\n[LV2][LV3][LV4] While (Soul Core) is on this Spirit, all Spirits with Awaken you control gain +10000 BP.",
   "image": "SJ15-13.png",
   "block": "P",
   "saga": 60,
@@ -92216,7 +92216,7 @@
    "Ultimate Trooper",
    "War Dragon"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy every opposing Nexus. For each Nexus destroyed by this effect, draw a card.\n\n[LV2][LV3] {{Catl|All Color}} (When Attacks)\nBy sending this Spirit's (Soul Core)(Soul Core) to your Trash, immediately activate one of your Soul Bursts.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy every opposing Nexus. For each Nexus destroyed by this effect, draw a card.\n\n[LV2][LV3] {{Catl|All Color}} (When Attacks)\nBy sending this Spirit's (Soul Core) to your Trash, immediately activate one of your Soul Bursts.",
   "image": "SJ15-14.png",
   "block": "P",
   "saga": 60,
@@ -92528,7 +92528,7 @@
    "God-King",
    "Emperor Beast"
   ],
-  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks)\nYou can send the (Soul Core) (Soul Core) from this Spirit to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2][LV3] (When Attacks)\nYou can target and attack an opposing Spirit/Ultimate. At the end of a blocked battle, send an opposing Life to their Reserve, and draw a card.\n\n[LV2][LV3] (When Attacks)\nThis Spirit gains +10000 BP.",
+  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks)\nYou can send the (Soul Core) from this Spirit to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2][LV3] (When Attacks)\nYou can target and attack an opposing Spirit/Ultimate. At the end of a blocked battle, send an opposing Life to their Reserve, and draw a card.\n\n[LV2][LV3] (When Attacks)\nThis Spirit gains +10000 BP.",
   "image": "SJ16-01.png",
   "block": "P",
   "saga": 60,
@@ -92569,7 +92569,7 @@
    "God-King",
    "Winged Beast"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nPut two cores from the Void to any of your Spirits.\n\n[LV1][LV2] {{Seal|Seal}} (When Attacks)\nYou can send (Soul Core)(Soul Core) from this Spirit to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2] (When Attacks)\nAt the end of the battle, once per turn, this Spirit refreshes.\n\n[LV2] (When Attacks)\nThe opponent can't activate Bursts.",
+  "text": "[LV1][LV2] (When Summoned)\nPut two cores from the Void to any of your Spirits.\n\n[LV1][LV2] {{Seal|Seal}} (When Attacks)\nYou can send (Soul Core) from this Spirit to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2] (When Attacks)\nAt the end of the battle, once per turn, this Spirit refreshes.\n\n[LV2] (When Attacks)\nThe opponent can't activate Bursts.",
   "image": "SJ16-02.png",
   "block": "P",
   "saga": 60,
@@ -92770,7 +92770,7 @@
    "God-King",
    "Winged Beast"
   ],
-  "text": "[LV1][LV2] {{Seal|Seal}} (When Attacks)\nYou can send (Soul Core)(Soul Core) from this Spirit to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2] (When Attacks)\nOnce per turn, refresh one of your \"God-King\"/\"Ten Crown\" family Spirits.\n\n[LV2] (Your Attack Step)\nWhen your \"God-King\"/\"Ten Crown\" family Spirit attacks, draw a card.",
+  "text": "[LV1][LV2] {{Seal|Seal}} (When Attacks)\nYou can send (Soul Core) from this Spirit to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2] (When Attacks)\nOnce per turn, refresh one of your \"God-King\"/\"Ten Crown\" family Spirits.\n\n[LV2] (Your Attack Step)\nWhen your \"God-King\"/\"Ten Crown\" family Spirit attacks, draw a card.",
   "image": "SJ16-07.png",
   "block": "P",
   "saga": 60,
@@ -92859,7 +92859,7 @@
    "God-King",
    "Emperor Beast"
   ],
-  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks)\nYou can send the (Soul Core)(Soul Core) from this Spirit to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2][LV3]\nWhile your \"God-King\"/\"Ten Crown\" family Spirit is attacking, the opponent can't activate Bursts.\n\n[LV2][LV3] (When Attacks)\nWhen only the opposing Spirit is destroyed by BP comparison, this Spirit refreshes.",
+  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks)\nYou can send the (Soul Core) from this Spirit to your Life.\n\n{{Seal|When Sealed}} [LV1][LV2][LV3]\nWhile your \"God-King\"/\"Ten Crown\" family Spirit is attacking, the opponent can't activate Bursts.\n\n[LV2][LV3] (When Attacks)\nWhen only the opposing Spirit is destroyed by BP comparison, this Spirit refreshes.",
   "image": "SJ16-09.png",
   "block": "P",
   "saga": 60,
@@ -93215,7 +93215,7 @@
    "Ten Crown",
    "Emperor Beast"
   ],
-  "text": "Flash - {{Advent|Ten Crown & Cost 4 or more|(Either Attack Step)}}\nBy sending your (Soul Core)(Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2] (When Advents)\nDestroy an opposing 10000 BP or less Spirit and an opposing 10000 BP or less Ultimate.\n\n[LV2] Flash - (When Attacks)\nBy discarding a pre-Advent card beneath this Spirit, summon a \"God-King\" family Spirit card from your Hand, without paying the cost.",
+  "text": "Flash - {{Advent|Ten Crown & Cost 4 or more|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2] (When Advents)\nDestroy an opposing 10000 BP or less Spirit and an opposing 10000 BP or less Ultimate.\n\n[LV2] Flash - (When Attacks)\nBy discarding a pre-Advent card beneath this Spirit, summon a \"God-King\" family Spirit card from your Hand, without paying the cost.",
   "image": "SJ17-01.png",
   "block": "P",
   "saga": 60,
@@ -93723,7 +93723,7 @@
    "Emperor Beast",
    "Astral Dragon"
   ],
-  "text": "Flash - ⚞Advent⚟: Emperor Beast & Cost 6 or more (Your Attack Step)\nBy sending your (Soul Core)(Soul Core) to the Trash, stack this from your hand onto your target spirit.\n\n[LV1][LV2][LV3] (When Advents) When Advent onto an \"Exe\"-named Spirit, put cores from the Void to your Life until you have five Lives.\n\n[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate. When you've done so, at the end of a blocked battle, send two opposing Lives to the Reserve.",
+  "text": "Flash - ⚞Advent⚟: Emperor Beast & Cost 6 or more (Your Attack Step)\nBy sending your (Soul Core) to the Trash, stack this from your hand onto your target spirit.\n\n[LV1][LV2][LV3] (When Advents) When Advent onto an \"Exe\"-named Spirit, put cores from the Void to your Life until you have five Lives.\n\n[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate. When you've done so, at the end of a blocked battle, send two opposing Lives to the Reserve.",
   "image": "SJ18-01.png",
   "block": "P",
   "saga": 60,
@@ -94230,7 +94230,7 @@
    "Emperor Beast",
    "Winged Beast"
   ],
-  "text": "[LV1][LV2][LV3][LV4] {{Seal|Seal}} (When Attacks)\nYou can send (Soul Core)(Soul Core) from this Spirit to your Life.\n\n{{Seal|During Seal}} [LV1][LV2][LV3][LV4] True-Drive (When Attacks)\nYou can target and attack an opposing Spirit/Ultimate. When you've done so, at the end of a blocked battle, for each symbol on this Spirit, send an opposing Life to the Trash.\n\n{{Seal|During Seal}} [LV2][LV3][LV4] True-Soar (When Attacks)\nAt the end of battle, by paying one cost, this Spirit refreshes.",
+  "text": "[LV1][LV2][LV3][LV4] {{Seal|Seal}} (When Attacks)\nYou can send (Soul Core) from this Spirit to your Life.\n\n{{Seal|During Seal}} [LV1][LV2][LV3][LV4] True-Drive (When Attacks)\nYou can target and attack an opposing Spirit/Ultimate. When you've done so, at the end of a blocked battle, for each symbol on this Spirit, send an opposing Life to the Trash.\n\n{{Seal|During Seal}} [LV2][LV3][LV4] True-Soar (When Attacks)\nAt the end of battle, by paying one cost, this Spirit refreshes.",
   "image": "SJ19-01.png",
   "block": "P",
   "saga": 60,

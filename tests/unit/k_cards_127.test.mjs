@@ -112,3 +112,5 @@ T('K-2006 the same effects when accepted', `
 T('K-2007 Weapons Draw: "add as many as you like" lets the player stop after one card', `
   put(P, Object.keys(CARDS).find(k => CARDS[k].name === 'The Eagle Partner, Gut' && CARDS[k].type === 'Spirit')); const b = Object.keys(CARDS).find(k => CARDS[k].type === 'Brave' && (CARDS[k].families || []).includes('Scarlet Flame'));
   P.deck = [mkInst(plain), mkInst(plain), mkInst(b), mkInst(b), mkInst(b), ...P.deck]; const d0 = P.deck.length; await cast('BS64-084', 'main'); return [P.hand.filter(x => x.id === b).length, d0 - P.deck.length];`, [1, 3], d => /\(2\/3\)/.test(JSON.stringify(d)) ? null : undefined);
+T('K-2008 Flightfeather Snake: the opponent chooses which Spirit loses a core (their strongest one keeps its level)', `
+  const big = put(O, def({ bp: 9000 }), 1), small = put(O, plain, 5); put(P, 'BS44-017', 1); const s = at(P, 'BS44-017', 1); await runActions({ p: P, opp: O, src: s, ctx: {} }, CARDS['BS44-017'].effects[0], 'SUMMONED'); return [big.cores, small.cores, O.reserve.n];`, [1, 4, 1]);

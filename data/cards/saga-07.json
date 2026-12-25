@@ -26645,7 +26645,7 @@
   "families": [
    "Zombie"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nSend a core from any opposing Spirit to their Reserve. If there is (Soul Core) (Soul Core) on this Spirit, also, you can summon a [The BoneKeeper Escuda] from your Trash, without paying the cost.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nSend a core from any opposing Spirit to their Reserve. If there is (Soul Core) on this Spirit, also, you can summon a [The BoneKeeper Escuda] from your Trash, without paying the cost.",
   "image": "BSC25-014.png",
   "block": "P",
   "saga": 7,
@@ -27302,7 +27302,7 @@
    "Ninja Gale",
    "Shellman"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nExhaust two opposing Spirits. If (Soul Core) (Soul Core) is used to pay the summon cost, also, put three cores from the Void to this Spirit.\n\n[LV2][LV3] (When Attacks)\nIf you control [The ArmoredMothShinobi Higenaga] and [The ArmoredMothShinobi Nokogiri], both braved, refresh all your Spirits besides [The ArmoredMothShinobi Higenaga].",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nExhaust two opposing Spirits. If (Soul Core) is used to pay the summon cost, also, put three cores from the Void to this Spirit.\n\n[LV2][LV3] (When Attacks)\nIf you control [The ArmoredMothShinobi Higenaga] and [The ArmoredMothShinobi Nokogiri], both braved, refresh all your Spirits besides [The ArmoredMothShinobi Higenaga].",
   "image": "BSC25-029.png",
   "block": "P",
   "saga": 7,
@@ -28643,7 +28643,7 @@
    "Astral Dragon",
    "Ocean Emperor"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing 4000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, draw a card.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing 4000 BP or less Spirit. If (Soul Core) is on this Spirit, also, draw a card.",
   "image": "BSC26-009.png",
   "block": "P",
   "saga": 7,
@@ -28671,7 +28671,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, draw a card."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit. If (Soul Core) is on this Spirit, also, draw a card."
    }
   ]
  },
@@ -29249,7 +29249,7 @@
   "families": [
    "Parasite"
   ],
-  "text": "[LV1][LV2] (When Attacks/Blocks)\nPut a core from the Void to this Spirit. If (Soul Core) (Soul Core) is on this Spirit, also, this Spirit gains +3000 BP.",
+  "text": "[LV1][LV2] (When Attacks/Blocks)\nPut a core from the Void to this Spirit. If (Soul Core) is on this Spirit, also, this Spirit gains +3000 BP.",
   "image": "BSC26-023.png",
   "block": "P",
   "saga": 7,
@@ -29672,7 +29672,7 @@
   "families": [
    "Machine Beast"
   ],
-  "text": "[LV1][LV2][LV3] (Start of Opposing Attack Step)\nYou can target an opposing Spirit. That Spirit must attack at the start of the step if possible.\n\n[LV2][LV3]\nWhile (Soul Core) (Soul Core) is on this Spirit, all your \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirits gain +5000 BP.",
+  "text": "[LV1][LV2][LV3] (Start of Opposing Attack Step)\nYou can target an opposing Spirit. That Spirit must attack at the start of the step if possible.\n\n[LV2][LV3]\nWhile (Soul Core) is on this Spirit, all your \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirits gain +5000 BP.",
   "image": "BSC26-034.png",
   "block": "P",
   "saga": 7,
@@ -29871,7 +29871,7 @@
    "Machine Beast",
    "Machine Dragon"
   ],
-  "text": "[LV1][LV2] (When Attacks/Blocks)\nReturn an opposing Cost 5 or less Spirit to the Hand. By sending the (Soul Core) (Soul Core) from this Spirit to your Trash, also, refresh this Spirit.\n\n[LV2]\nThis Spirit's color and symbol are also treated as Red.",
+  "text": "[LV1][LV2] (When Attacks/Blocks)\nReturn an opposing Cost 5 or less Spirit to the Hand. By sending the (Soul Core) from this Spirit to your Trash, also, refresh this Spirit.\n\n[LV2]\nThis Spirit's color and symbol are also treated as Red.",
   "image": "BSC26-039.png",
   "block": "P",
   "saga": 7,
@@ -30219,7 +30219,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nReturn an opposing Spirit to the Hand. If (Soul Core) (Soul Core) is used to pay the cost, also, refresh a \"Ghidorah\"-named Spirit you control.",
+  "text": "Flash\nReturn an opposing Spirit to the Hand. If (Soul Core) is used to pay the cost, also, refresh a \"Ghidorah\"-named Spirit you control.",
   "image": "BSC26-049.png",
   "block": "P",
   "saga": 7,
@@ -32613,7 +32613,7 @@
    }
   ],
   "families": [],
-  "text": "When this Nexus card is revealed by your Friend, you can deploy it without paying the cost.\n\n[LV1][LV2] (Either Attack Step)\nAdd all the cards that would be discarded by your Friend to the Hand.\n\n[LV2] (Either Attack Step)\nWhen a Spirit card is revealed by your Friend, by sending (Soul Core) (Soul Core) from this Nexus to the Trash, give that card +1 or -1 cost.",
+  "text": "When this Nexus card is revealed by your Friend, you can deploy it without paying the cost.\n\n[LV1][LV2] (Either Attack Step)\nAdd all the cards that would be discarded by your Friend to the Hand.\n\n[LV2] (Either Attack Step)\nWhen a Spirit card is revealed by your Friend, by sending (Soul Core) from this Nexus to the Trash, give that card +1 or -1 cost.",
   "image": "BSC28-051.png",
   "block": "P",
   "saga": 7,
@@ -32745,7 +32745,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Type: Song\n\nFlash\nDuring this battle, one of your Spirits can't be blocked. However, the opposing Life can't be reduced. If (Soul Core) (Soul Core) is used to pay the cost, also, exhaust an opposing Spirit. Then, you can put this Magic card onto your Field.",
+  "text": "Type: Song\n\nFlash\nDuring this battle, one of your Spirits can't be blocked. However, the opposing Life can't be reduced. If (Soul Core) is used to pay the cost, also, exhaust an opposing Spirit. Then, you can put this Magic card onto your Field.",
   "image": "BSC28-055.png",
   "block": "P",
   "saga": 7,
@@ -32830,7 +32830,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Type: Song\n\nFlash\nDuring this turn, give every opposing Spirit -3000 BP. Destroy any Spirit whose BP was brought to 0 by this effect. If (Soul Core) (Soul Core) was used to pay the cost, instead, during this turn, give an opposing Spirit -7000 BP. Destroy the Spirit when its BP is brought to 0 by this effect. Then, you can put this Magic card onto your Field.",
+  "text": "Type: Song\n\nFlash\nDuring this turn, give every opposing Spirit -3000 BP. Destroy any Spirit whose BP was brought to 0 by this effect. If (Soul Core) was used to pay the cost, instead, during this turn, give an opposing Spirit -7000 BP. Destroy the Spirit when its BP is brought to 0 by this effect. Then, you can put this Magic card onto your Field.",
   "image": "BSC28-058.png",
   "block": "P",
   "saga": 7,
