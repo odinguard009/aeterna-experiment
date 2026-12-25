@@ -83,10 +83,16 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
   const toRoom = (room, msg, but) => { const data = JSON.stringify(msg); for (const c of subsIn(room.id)) if (c !== but && c.ws.readyState === 1) c.ws.send(data); };
   const running = room => { const h = hosts.get(room.id); return room.mode === 'pvp' && h && !h.over ? h : null; };
   const present = (room, seat) => subsIn(room.id).some(c => c.key === seat);
+  /* Best of 3: the games of a series share the room code (CODE, CODE-R2, CODE-R3). Only the count is kept, for as long as somebody may still press Next Game. */
+  const series = new Map();                                   // CODE -> { wins: {player, opponent}, at }
+  const baseOf = id => id.replace(/-R\d+$/, '');
+  const scoreOf = room => { const s = room.bo3 && series.get(baseOf(room.id)); return s ? { player: s.wins.player, opponent: s.wins.opponent } : null; };
+  const countWin = (room, winner) => { const s = room.bo3 && series.get(baseOf(room.id)); if (s && winner && !room.counted) { room.counted = true; s.wins[winner]++; s.at = Date.now(); toRoom(room, { t: 'series', ...scoreOf(room) }); } };
   const forfeit = (room, loser) => {
     const h = running(room); if (!h) return;
     const summary = { winner: loser === 'player' ? 'opponent' : 'player', turn: h.E.G ? h.E.G.turnNo : null, forfeit: loser };
     const record = h.E.portRecord();
+    countWin(room, summary.winner);
     for (const c of subsIn(room.id)) if (c.ws.readyState === 1) c.ws.send(JSON.stringify({ t: 'over', summary, ...(c.key ? { record } : {}) }));
     (async () => recordMatch(room, h, summary))().catch(e => console.error('[store] ' + String(e && e.message)));
     endRoom(room);
@@ -101,7 +107,7 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
     if (!room.seats.player || (room.mode === 'pvp' && !room.seats.opponent)) return null;      // a pvp match starts when both seats are claimed
     let h = hosts.get(room.id);
     if (!h) {
-      h = newRoomHost(loadEngine({ sim: false, format, pool: format === 'standard' ? 'standard' : 'all' }), { send: route(room), decideTimeoutMs: room.clock ? room.clock * 1000 : decideTimeoutMs, onOver: hh => recordMatch(room, hh) });
+      h = newRoomHost(loadEngine({ sim: false, format, pool: format === 'standard' ? 'standard' : 'all' }), { send: route(room), decideTimeoutMs: room.clock ? room.clock * 1000 : decideTimeoutMs, onOver: hh => { countWin(room, hh.summary && hh.summary.winner); return recordMatch(room, hh); } });
       hosts.set(room.id, h);
       const s = room.seats.player;
       const o = room.mode === 'pvp' ? room.seats.opponent : null;
@@ -111,6 +117,7 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
       }
       for (const c of subsIn(room.id)) h.register(c.key);      // everyone watching gets the first frame
       if (o) toRoom(room, { t: 'names', player: s.displayName || null, opponent: o.displayName || null });
+      if (scoreOf(room)) toRoom(room, { t: 'series', ...scoreOf(room) });
       // no name goes into the engine: it would land in the stored record (which outlives the account) and in the text of questions
       h.start(o ? { deck: s.deck, deckB: o.deck, humanB: true, keyA: s.key, keyB: o.key, seed: room.seed } : { deck: s.deck, deckB: room.bot, keyA: s.key, seed: room.seed });
     }
@@ -129,6 +136,7 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
   const endRoom = room => { const h = hosts.get(room.id); if (h) h.stop(); hosts.delete(room.id); reg.rooms.delete(room.id); for (const c of subs) if (c.roomId === room.id) { c.roomId = null; subs.delete(c); } };
   const sweep = () => {
     const t = Date.now();
+    for (const [k, s] of series) if (t - s.at > 30 * 60000 && ![...reg.rooms.keys()].some(id => baseOf(id) === k)) series.delete(k);
     for (const room of [...reg.rooms.values()]) {
       const h = hosts.get(room.id);
       if (h && h.over) { room.overAt = room.overAt || t; if (t - room.overAt > overMs) endRoom(room); continue; }
@@ -191,6 +199,11 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
           const j = joinRoom(reg, Object.assign({}, m, { accountId: account ? account.id : null, displayName: account ? account.displayName : null }));      // never from the message: a guest must not play under another account
           if (!j.ok) return ws.send(JSON.stringify({ t: 'error', message: j.reason }));
           if (fresh) Object.assign(j.room, { by, at: Date.now(), open: !!m.open && j.room.mode === 'pvp', clock: [60, 120, 300].includes(m.clock) ? m.clock : null });
+          if (fresh && j.room.mode === 'pvp') {      // a new series starts with its first room; -R2 and -R3 go on with it until one side has two wins
+            const b = baseOf(id), s = series.get(b), next = b !== id;
+            if (next ? !!s && Math.max(s.wins.player, s.wins.opponent) < 2 : !!m.bo3) { j.room.bo3 = true; if (next) j.room.clock = s.clock; else series.set(b, { wins: { player: 0, opponent: 0 }, clock: j.room.clock, at: Date.now() }); }
+            else series.delete(b);
+          }
           const prior = hosts.get(j.room.id);                  // the decide re-delivery only happens for an already-started room (see below)
           detach();                                            // a second join of the same socket switches rooms
           if (ws.readyState !== 1) return;                     // it closed while the account was looked up
@@ -200,6 +213,7 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
           const h = ensureStarted(j.room);
           if (j.again) toRoom(j.room, { t: 'peer', seat: j.seat, on: true }, c);
           if (h && prior === h && j.room.mode === 'pvp') ws.send(JSON.stringify({ t: 'names', player: j.room.seats.player.displayName, opponent: j.room.seats.opponent.displayName }));
+          if (h && prior === h && scoreOf(j.room)) ws.send(JSON.stringify({ t: 'series', ...scoreOf(j.room) }));
           if (h && prior === h) h.register(c.key);             // a fresh start already registered every room sub (incl. the joiner): no double decide
         }).catch(() => ws.send(JSON.stringify({ t: 'error', message: 'account lookup failed' })));
         return;
@@ -208,6 +222,26 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
         const room = c.roomId && reg.rooms.get(c.roomId), t = Date.now();
         if (!room || !c.seat || room.mode !== 'pvp' || !Number.isInteger(m.i) || m.i < 0 || m.i >= SAY_N || t - (c.saidAt || 0) < SAY_GAP_MS) return;
         c.saidAt = t; toRoom(room, { t: 'say', seat: c.seat, i: m.i });
+        return;
+      }
+      if (m.t === 'undo') {                                    // undo by agreement: {t:'undo'} asks, {t:'undo', yes: true|false} is the other player's reply
+        const room = c.roomId && reg.rooms.get(c.roomId), h = room && running(room); if (!h || !c.seat) return;
+        const tell = (seat, x) => { for (const s of subsIn(room.id)) if (s.key === seat && s.ws.readyState === 1) s.ws.send(JSON.stringify({ t: 'undo', ...x })); };
+        const foe = c.seat === 'player' ? 'opponent' : 'player', q = room.undo;
+        if (typeof m.yes === 'boolean') {
+          if (!q || q.seat !== foe) return;
+          room.undo = null; const can = h.canUndo(foe);
+          if (!m.yes) { room.undoNo = Object.assign({}, room.undoNo, { [foe]: h.E.G.turnNo }); tell(foe, { no: 'Your opponent wants to play on.' }); }
+          else if (!can.ok || can.at !== q.at) tell(foe, { no: 'The match moved on, so the move stays.' });
+          else h.undo(foe);
+          return;
+        }
+        const can = h.canUndo(c.seat);
+        if (!can.ok) return tell(c.seat, { no: can.reason });
+        if ((room.undoNo || {})[c.seat] === h.E.G.turnNo) return tell(c.seat, { no: 'Your opponent already said no this turn.' });
+        if (!present(room, foe)) return tell(c.seat, { no: 'Your opponent is not there right now.' });
+        if (q && q.seat === c.seat && q.at === can.at) return;
+        room.undo = { seat: c.seat, at: can.at }; tell(c.seat, { sent: true }); tell(foe, { ask: true });
         return;
       }
       if (m.t === 'answer') {

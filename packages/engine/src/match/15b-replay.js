@@ -115,8 +115,8 @@ async function runPortRecord(rec, opts) {
  *  was open before the dropped action, so the state is identical to the one the player saw then (same log hash). Everything after the
  *  dropped action (the action, the prompts it opened, the CPU's replies) is gone. Resolves { ok, reason?, dropped } and does not wait for
  *  the match: the engine continues on its own. Limits: the match keeps its port record (`prec`) but not the legacy input list `rec`, so a
- *  taken-back match cannot be stored in the replay history from `rec`; an online room is not taken back here. */
-function takeBack() {
+ *  taken-back match cannot be stored in the replay history from `rec`. An online room uses it through host.mjs H.undo (both players agree). */
+function takeBack(onFail) {
   const g = G, r = g && g.prec;
   if (!g || g.over || !r || !r.wait) return { ok: false, reason: 'no open decision' };
   const rec = portRecord(), human = rec.human || ['player'];
@@ -125,7 +125,7 @@ function takeBack() {
   rec.answers.forEach((a, k) => { if (human.includes(a.s) && a.k === 'action') idx = k; });
   if (idx < 0) return { ok: false, reason: 'nothing to take back' };
   const dropped = rec.answers.length - idx;
-  replayInto(rec, rec.answers.slice(0, idx), g.meta, human);
+  replayInto(rec, rec.answers.slice(0, idx), g.meta, human, 0, onFail);
   return { ok: true, dropped };
 }
 /** Resume a saved match (2026-11-29, Aegis function U21): replays a whole port record, every human answer served from it, and hands the live host
@@ -145,7 +145,7 @@ function retryMatch(rec, turn) {
   replayInto(rec, rec.answers.slice(), null, rec.human || ['player'], turn);
   return { ok: true };
 }
-function replayInto(rec, prefix, meta, human, stopTurn) {
+function replayInto(rec, prefix, meta, human, stopTurn, onFail) {      // onFail: a server must hear of an error, a page lets it surface
   const fast = REPLAY, practice = !!stopTurn || !!(G && G.practice);      // a taken-back practice stays practice
   SESSION++; io.view({ type: 'reset' });                       // the live host drops its open prompt before the replay host takes over
   let i = 0, live = null;
@@ -163,7 +163,7 @@ function replayInto(rec, prefix, meta, human, stopTurn) {
     }
   });
   REPLAY = { fast: true, i: 0, port: true };
-  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, humanB: human.includes('opponent'), watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null, boss: rec.boss || null }).catch(e => { if (e !== ABORT) throw e; });
+  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, humanB: human.includes('opponent'), watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null, boss: rec.boss || null }).catch(e => { if (e === ABORT) return; if (onFail) onFail(e); else throw e; });
   if (meta && G) G.meta = meta;                                // the history entry of the match stays the same one
   if (practice && G) G.practice = true;
 }

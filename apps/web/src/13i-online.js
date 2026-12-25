@@ -154,8 +154,8 @@ function renderOnline(showing) {
   const handCards = Array.isArray(P.hand) ? P.hand.map((id, i) => onlineHandCard(id, P.hu ? P.hu[i] : null, !handMain)).join('') : '';
   aeKeep();
   app.innerHTML = `
-    <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${f.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${f.t}</span>`}</div><span class="ae-step"><span>${f.over ? 'GAME OVER' : esc(f.sn)}</span></span><span class="ae-fill"></span>${ON.look ? `<span class="onl-look">WATCHING<span class="who">: ${esc(onlineWho('opponent'))} (top) vs ${esc(onlineWho('player'))} (bottom)</span></span>` : ''}<span class="onl-clock" role="timer" hidden></span>
-      <span class="ae-tools">${ON.pvp && !ON.look && !f.over ? '<button class="btn-nav-small ae-btn onl-say" data-a="osay" title="Say something" aria-label="Say something" aria-haspopup="dialog"><span aria-hidden="true">💬</span></button>' : ''}<button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
+    <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${f.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${f.t}</span>`}</div><span class="ae-step"><span>${f.over ? 'GAME OVER' : esc(f.sn)}</span></span><span class="ae-fill"></span>${ON.look ? `<span class="onl-look">WATCHING<span class="who">: ${esc(onlineWho('opponent'))} (top) vs ${esc(onlineWho('player'))} (bottom)</span></span>` : ''}${ON.series ? `<span class="onl-bo3" title="Best of 3: games won">BO3 ${onlineScore()}</span>` : ''}<span class="onl-clock" role="timer" hidden></span>
+      <span class="ae-tools">${ON.pvp && !ON.look && !f.over ? '<button class="btn-nav-small ae-btn onl-say" data-a="osay" title="Say something" aria-label="Say something" aria-haspopup="dialog"><span aria-hidden="true">💬</span></button>' : ''}${ON.pvp && !ON.look && !f.over ? `<button class="btn-nav-small ae-btn onl-undo" data-a="oundo" title="Ask to take back your last move" aria-label="Ask to take back your last move"${ON.myTurn ? '' : ' disabled'}><span aria-hidden="true">↶</span></button>` : ''}<button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
     <div class="playmat-layout">
       <div class="half-field">
         <div class="side-flank-pc">
@@ -460,6 +460,9 @@ function onlineMsg(m) {
     case 'welcome': ON.back = true; ON.token = m.token; ON.seat = m.seat; ON.room = m.room; if (m.seat) ON.want = m.seat; ON.lostAt = 0; ON.tries = 0; if (ON.token) onlineKeep(true); if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
     case 'view': onlineShow(m); break;
     case 'names': ON.names = m; break;
+    case 'series': ON.series = m; renderOnline(); break;
+    case 'undo': onlineUndo(m); break;
+    case 'undone': ON.back = true; onlineDropAsk(); stepWarn(m.seat === onlineMe() ? 'Move taken back' : 'The move was taken back', (ON.frame || {}).st || 0); break;      // the next frame is an older board: no animations for it
     case 'say': onlineSaid(m); break;
     case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
     case 'decide': ON.due = m.ms != null ? Date.now() + m.ms : 0; onlineDecide(m.d); onlineClock(); break;
@@ -476,7 +479,7 @@ function onlineOpen() {
   ON.sock = sock; ON.heard = Date.now();
   sock.onopen = () => {
     hideLoading();
-    sock.send(JSON.stringify(ON.look ? { t: 'join', room: ON.room, watch: true } : { t: 'join', room: ON.room, seat: ON.want, find: (ON.find && !ON.token) || undefined, take: (ON.take && !ON.token) || undefined, open: ON.open || undefined, clock: ON.clock || undefined, mode: ON.pvp ? 'pvp' : undefined, token: ON.token || undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
+    sock.send(JSON.stringify(ON.look ? { t: 'join', room: ON.room, watch: true } : { t: 'join', room: ON.room, seat: ON.want, find: (ON.find && !ON.token) || undefined, take: (ON.take && !ON.token) || undefined, open: ON.open || undefined, clock: ON.clock || undefined, bo3: ON.bo3 || undefined, mode: ON.pvp ? 'pvp' : undefined, token: ON.token || undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
   };
   sock.onmessage = ev => { if (ON.sock !== sock) return; let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
   sock.onerror = () => { /* the onclose follows */ };
@@ -494,6 +497,18 @@ function onlineLost() {
   onlineDropAsk(); renderOnline(); onlineClock();
   clearTimeout(ON.timer); ON.timer = setTimeout(onlineOpen, Math.min(5000, 500 * 2 ** ON.tries++));
 }
+/** Undo by agreement: ask the other player to take your last move back; the server allows it only while no hidden card was shown since. */
+function onlineUndo(m) {
+  if (m.ask) {
+    if (ON.look) return;
+    const o = ON; uiConfirmUndo().then(yes => { if (ON === o) onlineSend({ t: 'undo', yes }); });
+  } else stepWarn(m.sent ? 'Asked your opponent' : m.no || '', (ON.frame || {}).st || 0);
+}
+async function uiConfirmUndo() {
+  return (await modal({ uiOnly: true, title: 'Take back a move?', html: 'Your opponent asks to take back the last move. No hidden card was shown since.', buttons: [{ label: 'Allow', cls: 'primary', value: 'yes' }, { label: 'Play on', cls: 'cancel', value: 'no' }] })) === 'yes';
+}
+/** The score of a best of 3, your side first. */
+function onlineScore() { const s = ON.series; if (!s) return ''; const me = onlineMe(), foe = me === 'player' ? 'opponent' : 'player'; return `${s[me]} : ${s[foe]}`; }
 /* Ready-made lines: only a number travels, so nobody can send a text of their own. The server (run.mjs, SAY_N / SAY_GAP_MS) allows one every 3 seconds. */
 const ONL_SAY = ['Hello!', 'Good luck!', 'Nice move!', 'Thinking…', 'One moment, please', 'Oops!', 'Thanks!', 'Good game!'];
 function onlineSayPop() {
@@ -531,7 +546,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { on
 function connectOnline(base, roomId, o) {
   onlineDisconnect();
   ON = Object.assign({}, ONL_DEF, { base, room: roomId, connecting: true, pvp: !!(o && o.pvp), want: (o && o.seat) || 'player', token: (o && o.token) || null });
-  ON.find = !!(o && o.find); ON.take = !!(o && o.take); ON.look = !!(o && o.look); ON.open = !!(o && (o.open || o.find)); ON.clock = (o && o.clock) || null;
+  ON.find = !!(o && o.find); ON.take = !!(o && o.take); ON.look = !!(o && o.look); ON.open = !!(o && (o.open || o.find)); ON.clock = (o && o.clock) || null; ON.bo3 = !!(o && o.bo3);
   ON.watch = setInterval(() => { onlineCheck(); onlineClock(); }, 1000);
   showLoading('Connecting');                                   // onlineDisconnect above hid it; hideLoading on open or fail
   switchView('view-playmat');

@@ -74,8 +74,8 @@ async function renderOnlineLobby() {
 async function onlQuick() { await onlineStart(); }
 /** Play a friend (Aegis parity P1): create a pvp room and wait as seat 1, or join a friend's room code as seat 2. */
 async function onlFriendNew() {
-  const open = /** @type {HTMLInputElement} */ ($('onl-open')).checked, clock = Number($('onl-time').value) || 120;
-  await onlineStart(onlineRoomCode().toUpperCase().replace(/[^A-Z0-9-]/g, ''), { pvp: true, seat: 'player', open, clock });
+  const open = /** @type {HTMLInputElement} */ ($('onl-open')).checked, clock = Number($('onl-time').value) || 120, bo3 = /** @type {HTMLInputElement} */ ($('onl-bo3')).checked;
+  await onlineStart(onlineRoomCode().toUpperCase().replace(/[^A-Z0-9-]/g, ''), { pvp: true, seat: 'player', open, clock, bo3 });
 }
 /** Meet someone: the server seats this player in the open room that waits longest, or opens one and waits. */
 async function onlFind() { await onlineStart('OPEN', { pvp: true, find: true }); }

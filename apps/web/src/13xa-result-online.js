@@ -25,9 +25,10 @@ async function onlineOver(summary) {
   const pvp = ON.pvp, room = ON.room, seat = onlineMe(), d = onlineResultData(s), again = !d.W && !s.forfeit, notes = ON.notes || [];
   const list = (title, cards) => uiInfo(title, deckListHTML(Object.keys(cards).flatMap(id => Array(cards[id]).fill(id))));
   for (;;) {
+    const bo = ON.series, done = bo && Math.max(bo.player, bo.opponent) > 1, line = bo ? (done ? 'Best of 3 decided, ' : 'Best of 3, ') + onlineScore() : '';
     setTimeout(resultFit, 0);
-    const v = await modal({ uiOnly: true, wide: true, title: d.W ? '🏁 MATCH OVER' : d.draw ? '🏁 MATCH OVER · DRAW' : d.won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(d),
-      buttons: [again ? { label: 'Rematch', cls: 'primary', value: 'again' } : { label: 'Online Lobby', cls: 'primary', value: 'online' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' }, ...rsRows([
+    const v = await modal({ uiOnly: true, wide: true, title: d.W ? '🏁 MATCH OVER' : d.draw ? '🏁 MATCH OVER · DRAW' : d.won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(line ? Object.assign({}, d, { why: `${line}. ${d.why}` }) : d),
+      buttons: [again ? { label: bo && !done ? 'Next Game' : 'Rematch', cls: 'primary', value: 'again' } : { label: 'Online Lobby', cls: 'primary', value: 'online' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' }, ...rsRows([
         ...(d.decks ? [{ label: 'Your Deck', value: 'dk-you' }, { label: 'Opp. Deck', value: 'dk-foe' }] : []), { label: 'View Board', value: 'board' },
         ...(d.W ? [] : [{ label: 'Save Replay', value: 'replay', dis: !d.port }]), { label: 'Copy Log', value: 'log' }, ...(d.W ? [] : [{ label: 'Report', value: 'report' }]),
         ...(!d.W && !d.won && !d.draw && notes.length ? [{ label: 'Review', value: 'review' }] : []), ...(again ? [{ label: 'Online Lobby', value: 'online' }] : [])])] });

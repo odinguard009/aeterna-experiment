@@ -23,6 +23,12 @@ export function newRoomHost(E, opts) {
     E, started: null, over: false, error: null, summary: null, record: null, open: null, saved: null, timedOut: 0, flushes: 0,
     start: null, answer: null, answerCPU: null, snapshot: null, pending: null, register: null, unregister: null, stop: null
   };
+  const marks = new Map();                                    // answers given so far -> what was hidden when the seat was asked for a board action (undo by agreement)
+  let saw = 0;                                                // counts moments that showed somebody a card they could not see before
+  /** What an undo must not have changed: both decks, both Bursts, the other player's hand. */
+  const hidden = seat => JSON.stringify([saw, ...['player', 'opponent'].flatMap(k => { const p = E.G.p[k]; return [p.deck.map(x => x.uid || x.id), p.burst ? p.burst.uid || p.burst.id : null, k === seat ? null : p.hand.map(x => x.uid)]; })]);
+  /** A question that shows cards of a place the seat cannot look into (the top of the deck, the other hand). */
+  const shows = (seat, d) => { if (d.kind === 'info') return true; const p = E.G.p, seen = new Set([...p[seat].hand, ...['player', 'opponent'].flatMap(k => [...p[k].spirits, ...p[k].nexus, ...p[k].trash, ...p[k].removed, ...p[k].soulState])].map(x => x.id)); return (d.cards || []).some(id => !seen.has(id) && !(d.confirmFx && d.cards.length === 1)); };
   let dirty = false, flushTimer = null, cues = [], fight = '';
   /** What both players see happen between two frames (one frame can hold a whole turn of the bot). Built field by field from this list: no other record leaves the server,
    *  and each one names only cards the public log names too. */
@@ -32,6 +38,7 @@ export function newRoomHost(E, opts) {
   };
   const cue = c => { cues.push(c); if (cues.length > 24) cues.shift(); };
   const note = ev => {
+    if (ev.type === 'reveal' || ev.type === 'burst') saw++;
     if (Object.hasOwn(CUES, ev.type)) { const c = CUES[ev.type](ev); if (c) cue({ type: ev.type, side: ev.side, ...c }); return; }
     const G = ev.type === 'board' ? E.G : null; if (!G) return;
     const a = G.attacker, b = G.blocker, now = a ? a.uid + '|' + (b ? b.uid : '') : '';
@@ -73,6 +80,7 @@ export function newRoomHost(E, opts) {
     d = JSON.parse(JSON.stringify(d));                         // the wire copy: the record is plain data by the protocol docs
     const opened = { seat, d, since: now(), timer: null };
     H.open = opened;
+    if (d.kind === 'action') marks.set(E.G.prec.answers.length, hidden(seat)); else if (shows(seat, d)) saw++;
     send({ t: 'decide', d, ms: decideTimeoutMs }, seat);
     const v = await new Promise(res => {
       opened.resolve = null;
@@ -142,6 +150,23 @@ export function newRoomHost(E, opts) {
   H.answerCPU = seat => {
     const o = H.open;
     return o && o.seat === seat ? closeOpen(seat, E.cpuAnswer(seat, o.d)) : { ok: false, reason: 'no open decision for ' + seat };
+  };
+  /** Undo by agreement: may `seat` take back its last board action? Only while it is asked for the next one, only its own, and only when nobody else
+   *  answered anything and no hidden card was shown or drawn since. */
+  H.canUndo = seat => {
+    const o = H.open, no = reason => ({ ok: false, reason });
+    if (!o || o.seat !== seat || o.d.kind !== 'action' || H.over) return no('You can ask for this while it is your move.');
+    const L = E.G.prec.answers; let i = L.length - 1;
+    while (i >= 0 && L[i].s === seat && L[i].k !== 'action') i--;
+    if (i < 0 || L[i].s !== seat) return no('There is no move of yours to take back.');
+    return marks.get(i) === hidden(seat) ? { ok: true, at: L.length } : no('A hidden card was shown since that move, so it stays.');
+  };
+  H.undo = seat => {
+    const c = H.canUndo(seat); if (!c.ok) return c;
+    clearTimeout(H.open.timer); H.open = null; cues = []; fight = '';
+    const r = E.takeBack(e => { H.error = 'undo threw: ' + (e && e.message ? e.message : String(e)); broadcast({ t: 'error', fatal: true, message: H.error }); });
+    broadcast({ t: 'undone', seat });
+    return r;
   };
   /** The current frame of a viewer key (null before the match started) and the open decision (reconnect sends both). */
   H.snapshot = key => (E.G ? frameFor(E, key) : null);
