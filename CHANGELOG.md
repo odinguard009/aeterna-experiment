@@ -39,7 +39,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
   - "cards can't be discarded from a Deck" also stops Crush and Rumble;
   - BS72-078 can be used in any Flash of the opposing Attack Step, not only at its start;
   - 427 cards show and count their printed keywords.
-- **30 cards that had copied text are partial ("!") again**, so there are 3,456 complete cards (3,484 before). They come back with the card input.
+- **30 cards that had copied text are partial ("!") again**, and SD57-RV002 became complete, so there are 3,457 complete cards (3,484 before). They come back with the card input.
 - **Rebirth asks for the printed number of counters** (nine cards flipped without it), and only one Rebirth can be used at a time.
 - "This turn, when your Spirit attacks ..." Magics also reach a Spirit summoned later that turn (BS03-143, BS06-102, BS10-113, BS12-077).
 - **Second reading of all complete cards, by kind of clause** (`docs/reports/card-clauses-2026-12.md`):

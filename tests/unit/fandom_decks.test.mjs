@@ -27,7 +27,8 @@ for (const [col, fn] of Object.entries(DECKS)) {
       const c = by(id), r = F[id];
       assert.ok(r, `${id} missing in Fandom`);
       assert.equal(c.cost, r.cost, `${id} cost`);
-      assert.deepEqual([...c.families].sort(), [...(r.families || [])].sort(), `${id} families`);
+      const fam = id === 'BS70-031' ? ['Blade Beast', ...r.families] : r.families || [];      // the official card also prints Blade Beast
+      assert.deepEqual([...c.families].sort(), [...new Set(fam)].sort(), `${id} families`);
       if (r.levels && r.levels.length && !OFFICIAL_LEVELS.includes(id)) assert.deepEqual(c.levels.map(l => [l.cores, l.bp]), r.levels.map(l => [l.cores, l.bp]), `${id} levels`);
     }
   });

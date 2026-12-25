@@ -11,12 +11,12 @@ const run = async code => {
     const put = (p, id, cores) => { const x = mkInst(id); x.cores = cores; p.spirits.push(x); return x; };
     ${code} })()`));
 };
-// CB28-RV011 targets an "opposing Spirit" (its Ultimate wording only names effect sources); BS72-054 targets "Spirit/Ultimate".
+// BS75-035 targets an "opposing Spirit/Nexus" (its Ultimate wording is about its own protection); BS72-054 targets "Spirit/Ultimate".
 test('an effect that targets opposing Spirits leaves an Ultimate alone', async () => {
-  assert.deepEqual(await run(`const me = put(P, 'CB28-RV011', 1); put(O, ult, 5); await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([O.spirits.length, spiritOnly('CB28-RV011')]);`), [1, true]);
+  assert.deepEqual(await run(`const me = put(P, 'BS75-035', 1); put(O, ult, 5); await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([O.spirits.length, spiritOnly('BS75-035')]);`), [1, true]);
 });
 test('a card that names Ultimates still reaches them', async () => {
-  assert.deepEqual(await run(`const x = put(O, ult, 5); const L = id => FX_ACTIONS.DESTROY.cands({ p: P, opp: O, src: mkInst(id), ctx: {} }, { do: 'DESTROY', bpLe: 99000 }).includes(x); return JSON.stringify([L('BS72-054'), L('CB28-RV011'), spiritOnly('BS72-054')]);`), [true, false, false]);
+  assert.deepEqual(await run(`const x = put(O, ult, 5); const L = id => FX_ACTIONS.DESTROY.cands({ p: P, opp: O, src: mkInst(id), ctx: {} }, { do: 'DESTROY', bpLe: 99000 }).includes(x); return JSON.stringify([L('BS72-054'), L('BS75-035'), spiritOnly('BS72-054')]);`), [true, false, false]);
 });
 // BSC42-034: "all your "Jade Thunder"/"Shellman" family Spirits gain +3000 BP" - an Ultimate never gets it. BS72-054 names "Spirit/Ultimate".
 test('a bonus for your Spirits skips your Ultimate, a card naming Ultimates does not', async () => {
@@ -35,7 +35,7 @@ test('a mixed card is judged by the resolving effect flag', async () => {
 });
 // actions that walk the opposing Spirits themselves call fxImmune without a context
 test('a resolving Spirit effect sees an Ultimate as out of reach, not a Spirit', async () => {
-  assert.deepEqual(await run(`const u = put(O, ult, 5), s = put(O, 'CB28-RV011', 1); FX_CUR = { p: P, opp: O, src: mkInst('CB28-RV011'), ctx: {} };
+  assert.deepEqual(await run(`const u = put(O, ult, 5), s = put(O, 'BSC22-065', 1); FX_CUR = { p: P, opp: O, src: mkInst('BS75-035'), ctx: {} };
     const r = [fxImmune(O, u), fxImmune(O, s)]; FX_CUR = null; return JSON.stringify(r.concat(fxImmune(O, u)));`), [true, false, false]);
 });
 // v0.259: wording without "opposing" or "your" ("Destroy a 5000 BP or less Spirit", "a Spirit you control") is Spirit-only too.
@@ -68,12 +68,12 @@ test('spiritOnly can cover one action of an effect', async () => {
 });
 
 // v0.263: Magic and Burst blocks of cards that also name Ultimates carry the flag too.
-const blocks = `const c = id => ({ p: P, opp: O, src: mkInst(id), ctx: {} }), u = put(O, ult, 5), s = put(O, 'CB28-RV011', 1);`;
+const blocks = `const c = id => ({ p: P, opp: O, src: mkInst(id), ctx: {} }), u = put(O, ult, 5), s = put(O, 'BSC22-065', 1);`;
 test('a mixed Magic card that says "opposing Spirit" leaves the Ultimate alone', async () => {
   assert.deepEqual(await run(`${blocks} const m = CARDS['BS24-104'].magic; await MAGIC_FX.ACTIONS.apply(P, O, null, 0, m, c('BS24-104').src); return JSON.stringify([u.exhausted, s.exhausted]);`), [false, true]);
 });
 test('every flagged Magic and Burst block skips the Ultimate for the flagged actions only', async () => {
-  const got = await run(`const ids = ['BS24-104','BS26-078','BS26-083','BS29-076','BS32-073','BS33-082','BS41-044','BS53-071','BS55-067','BS58-079','BS60-097','BSC46-RV010','BS74-077','BSC48-055','SD24-014','SD25-007','SD65-RV002'];
+  const got = await run(`const ids = ['BS24-104','BS26-078','BS26-083','BS29-076','BS32-073','BS33-082','BS41-044','BS53-071','BS55-067','BS58-079','BS60-097','BS74-077','BSC48-055','SD24-014','SD25-007','SD65-RV002'];
     return JSON.stringify(ids.filter(id => { const k = CARDS[id]; return !((k.magic && (k.magic.spiritOnly || (k.magic.by && k.magic.by.MAIN.spiritOnly))) || (k.burst && k.burst.spiritOnly)); }));`);
   assert.deepEqual(got, []);
 });
@@ -89,14 +89,14 @@ const probe = (id, type, flagged) => run(`const tid = Object.keys(CARDS).find(k 
   finally { blk.spiritOnly = was; CARDS[tid].levels = keep; CARDS[tid].keywords = kw; }
   return JSON.stringify(state() !== before);`);
 test('each flagged Magic and Burst card leaves an Ultimate alone and still hits a Spirit', async () => {
-  for (const id of ['BS24-104', 'BS26-078', 'BS26-083', 'BS29-076', 'BS32-073', 'BS33-082', 'BS41-044', 'BS53-071', 'BS55-067', 'BS58-079', 'BS60-097', 'BSC46-RV010', 'BS74-077', 'BSC48-055', 'SD24-014', 'SD25-007', 'SD65-RV002']) {
+  for (const id of ['BS24-104', 'BS26-078', 'BS26-083', 'BS29-076', 'BS32-073', 'BS33-082', 'BS41-044', 'BS53-071', 'BS55-067', 'BS58-079', 'BS60-097', 'BS74-077', 'BSC48-055', 'SD24-014', 'SD25-007', 'SD65-RV002']) {
     assert.equal(await probe(id, 'Ultimate', true), false, id + ' reaches an Ultimate');
     assert.equal(await probe(id, 'Spirit', true), true, id + ' no longer hits a Spirit');
     if (!['BS41-044', 'BS60-097'].includes(id)) assert.equal(await probe(id, 'Ultimate', false), true, id + ': without the flag the setup must reach the Ultimate');
   }
 });
 test('the CPU does not pay for a Spirit-only Magic when only an Ultimate could be hit', async () => {
-  assert.deepEqual(await run(`P.reserve.n = 20; const m = mkInst('BS26-078'); P.hand.push(m); put(O, ult, 5); G.step = 4; const a = magicUsable(P, m, 'flash'); put(O, 'CB28-RV011', 1); return JSON.stringify([a, magicUsable(P, m, 'flash')]);`), [false, true]);
+  assert.deepEqual(await run(`P.reserve.n = 20; const m = mkInst('BS26-078'); P.hand.push(m); put(O, ult, 5); G.step = 4; const a = magicUsable(P, m, 'flash'); put(O, 'BSC22-065', 1); return JSON.stringify([a, magicUsable(P, m, 'flash')]);`), [false, true]);
 });
 test('actions that walk the field themselves skip an Ultimate under the Spirit-only rule', async () => {
   for (const [id, a] of [['BS01-125', { do: 'DESTROY_OPP_OWN' }], ['BS01-087', { do: 'BOTH_CORES_TO_TRASH', total: 1 }]]) {

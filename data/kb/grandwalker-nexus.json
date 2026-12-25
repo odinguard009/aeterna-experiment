@@ -2021,7 +2021,6 @@
     "BS57-068",
     "BS57-TCP02",
     "BS57-X05",
-    "SD57-RV002",
     "SD57-RV003",
     "BS58-029",
     "BS58-030",
@@ -2148,7 +2147,6 @@
     "BS57-068",
     "BS57-TCP02",
     "BS57-X05",
-    "SD57-RV002",
     "SD57-RV003",
     "BS58-029",
     "BS58-030",
@@ -2433,7 +2431,6 @@
     "SD56-RV002",
     "SD56-RV003",
     "SD56-RV004",
-    "SD57-RV002",
     "BS58-003",
     "BS60-008",
     "BS61-003",
@@ -22434,7 +22431,6 @@
     "SD56-RV002",
     "SD56-RV003",
     "SD56-RV004",
-    "SD57-RV002",
     "BS58-003",
     "BS60-008",
     "BS61-003",
@@ -25532,7 +25528,6 @@
     "BS57-068",
     "BS57-TCP02",
     "BS57-X05",
-    "SD57-RV002",
     "SD57-RV003",
     "BS58-029",
     "BS58-030",
@@ -27116,7 +27111,7 @@
    "name": "Saiborg",
    "type": "Spirit",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD57-RV003",
@@ -34652,7 +34647,7 @@
     "name": "Saiborg",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD57-RV003",
@@ -35466,7 +35461,7 @@
     "name": "Saiborg",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS58-003",

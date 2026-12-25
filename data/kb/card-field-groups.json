@@ -27,6 +27,7 @@
  ],
  "effect": [
   "fxComplete",
+  "alsoNamed",
   "residual",
   "effects",
   "magic",
