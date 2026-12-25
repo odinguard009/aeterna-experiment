@@ -77,11 +77,11 @@ function aeFx(cls, r, html, ms, place) {
   if (delay > 4) setTimeout(go, delay); else go();
   return d;
 }
-function aeBeam(a, b, cpu, still) {               // a, b: rect getters (anc); v0.124.0 U14d: a thick arrow from centre to centre (after the attacker has turned), scaled in from the attacker
+function aeBeam(a, b, cpu, still, blk) {               // a, b: rect getters (anc); v0.124.0 U14d: a thick arrow from centre to centre (after the attacker has turned), scaled in from the attacker
   const place = d => { const A = a(), B = b(); if (!A || !B) return false;
     const x1 = A.x + A.w / 2, y1 = A.y + A.h / 2, dx = B.x + B.w / 2 - x1, dy = B.y + B.h / 2 - y1;
     placeR(d, { x: x1, y: y1 - 11, w: Math.hypot(dx, dy), h: 22 }); d.style.setProperty('--r', `rotate(${Math.atan2(dy, dx)}rad)`); return true; };
-  aeFx(`ae-a-beam${cpu ? ' cpu' : ''}${still ? ' still' : ' arrow'}`, a, '', 850, place);
+  aeFx(`ae-a-beam${blk ? ' snd-block' : ''}${cpu ? ' cpu' : ''}${still ? ' still' : ' arrow'}`, a, '', 850, place);
 }
 /* v0.126.0 U14d3: engine records 'core' and 'burst' (06-rules.js, 08-battle.js) arrive just before the board is redrawn, so the old DOM still
    holds both ends: a gem flies from one rect to the other (Full only; Reduced and Off draw nothing), and a flipped Burst turns face up where it was set. */
@@ -166,10 +166,14 @@ function focusNew(uid) { aeKeep(); aeShow([uid]); aeSettle(); }      // 13za-anc
 function keyCut(uid, k) {
   const f = fieldList(G.p[k]).find(x => x.uid === uid), key = G.p[k].keySpirit; if (!f || !key || f.id !== key) return;
   G.keyCutDone = G.keyCutDone || {}; if (G.keyCutDone[k]) return; G.keyCutDone[k] = true;
-  const c = CARDS[f.id], vw = innerWidth, vh = innerHeight, h = Math.round(Math.min(vh * .26, 150));
+  keyCutShow(uid, f.id, k, 'CPU');
+}
+function turnSlot(ms) { const q = aeSlot(ms); setTimeout(() => snd('turncard'), q); return q; }
+function keyCutShow(uid, id, k, who) {
+  const c = CARDS[id], vw = innerWidth, vh = innerHeight, h = Math.round(Math.min(vh * .26, 150));
   aeGroup('key' + uid);
   aeFx('ae-a-keycut' + (k === 'opponent' ? ' cpu' : ''), { x: 0, y: Math.round(vh * .34), w: vw, h },
-    `<i class="kc-art${imgCls(c.id)}" style="${colorSty(c)}${imgSty(c.id)}"></i><span class="kc-tx"><small>${k === 'opponent' ? 'CPU KEY CARD' : 'KEY CARD'}</small><b>${esc(c.name)}</b></span>`, 1200);
+    `<i class="kc-art${imgCls(c.id)}" style="${colorSty(c)}${imgSty(c.id)}"></i><span class="kc-tx"><small>${k === 'opponent' ? who + ' KEY CARD' : 'KEY CARD'}</small><b>${esc(c.name)}</b></span>`, 1200);
 }
 function animCues() {
   if (SIM || !G) { ANIM = null; return; }
@@ -200,12 +204,12 @@ function animPlay(prev, now, full, net) {
     if (a) {
       const t = now.blk && cards.get(now.blk), def = a.k === 'player' ? 'opponent' : 'player';
       aeGroup('att' + now.att); const lr = rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`));
-      aeBeam(anc(now.att, a.r), t ? anc(now.blk, t.r) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)) || lr, a.k === 'opponent', !full);
+      aeBeam(anc(now.att, a.r), t ? anc(now.blk, t.r) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)) || lr, a.k === 'opponent', !full, !!t);
     }
   }
   const gone = [...prev.cards.keys()].some(u => !cards.has(u)), kept = AE_KEEP;
   if (!gone) aeSettle();         // a card arrives: the others make room first, then it appears
-  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), anc(uid, c.r), '', 500); if (full && !net) keyCut(uid, c.k); }
+  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); const ty = (CARDS[c.id] || {}).type; aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : '') + (ty === 'Nexus' ? ' snd-nexus' : ty === 'Brave' ? ' snd-brave' : ''), anc(uid, c.r), '', 500); if (full && !net) keyCut(uid, c.k); else if (full && now.key && now.key[c.k] === c.id && !(ON.cut = ON.cut || {})[c.k]) { ON.cut[c.k] = true; keyCutShow(uid, c.id, c.k, 'OPPONENT'); } }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;
@@ -229,7 +233,7 @@ function animPlay(prev, now, full, net) {
   if (!net) cfFlush(); coreFlows(prev, now, full); for (const k in CF_SEEN) delete CF_SEEN[k];
   for (const [uid, c] of cards) {
     const o = prev.cards.get(uid); if (!o) continue; aeGroup('c' + uid);
-    if (full && c.ex !== o.ex) { const e = document.querySelector(`[data-a$="field"][data-v$=":${uid}"]`), run = e && e.getAnimations().find(a => a.id === 'turn'), from = run ? /** @type {KeyframeEffect} */ (run.effect).getKeyframes()[0].transform : `rotate(${o.ex}deg)`; if (run) run.cancel();      /* a second turn before the first was shown: one turn */ if (e && e.animate) e.animate([{ transform: from }, { transform: `rotate(${c.ex}deg)` }], { id: 'turn', duration: 280 * spdF(), delay: aeSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
+    if (full && c.ex !== o.ex) { const e = document.querySelector(`[data-a$="field"][data-v$=":${uid}"]`), run = e && e.getAnimations().find(a => a.id === 'turn'), from = run ? /** @type {KeyframeEffect} */ (run.effect).getKeyframes()[0].transform : `rotate(${o.ex}deg)`; if (run) run.cancel();      /* a second turn before the first was shown: one turn */ if (e && e.animate) e.animate([{ transform: from }, { transform: `rotate(${c.ex}deg)` }], { id: 'turn', duration: 280 * spdF(), delay: turnSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
     if (c.lv != null && o.lv != null && c.lv > o.lv) aeFx('ae-a-lv', anc(uid, c.r), '', 600);
     if (c.bp != null && o.bp != null && c.bp !== o.bp) aeFx('ae-a-bp' + (c.bp < o.bp ? ' down' : ''), anc(uid, c.r), `${c.bp > o.bp ? '+' : '−'}${Math.abs(c.bp - o.bp)}`, 650);
   }

@@ -23,7 +23,7 @@ function revealView(ev) {
     <div class="rv-row" style="--n:${Math.min(n, 6)}">${ev.ids.slice(0, 10).map((id, i) => CARDS[id] ? `<button class="rv-card" style="--i:${i}" data-cbzoom="${esc(id)}" aria-label="${esc(CARDS[id].name)}">${cardFaceHTML(CARDS[id], !document.documentElement.classList.contains('layout-mobile'))}</button>` : '').join('')}</div>
     <div class="rv-toast">${who} revealed ${n} card${n === 1 ? '' : 's'}${src ? ` with ${esc(src)}` : ''}<span class="rv-tap">Tap to continue</span></div>`;
   el.addEventListener('click', e => { if (evT(e).closest('[data-cbzoom]')) return; revealClose(); });
-  host.appendChild(el);
+  host.appendChild(el); snd('reveal');
   const ms = animMode() === 'off' ? 900 : REVEAL_MS * (typeof spdF === 'function' ? spdF() : 1);
   REVEAL = { el, done: null, own: !cpu, timer: setTimeout(revealTick, ms) };
 }

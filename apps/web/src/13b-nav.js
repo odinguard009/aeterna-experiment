@@ -23,7 +23,7 @@ function navSync(id) {
 function navTools() {
   if (typeof document === 'undefined') return;
   dqa('[data-a="theme-mode"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === THEME.mode)));
-  const sb = $('sound-btn'); if (sb) { sb.setAttribute('aria-pressed', String(!!SETTINGS.sound)); const l = 'Sound: ' + (SETTINGS.sound ? 'on' : 'off'); sb.title = l; sb.setAttribute('aria-label', l); }
+  const sb = $('sound-btn'); if (sb) { sb.setAttribute('aria-pressed', String(sndOn())); const l = 'Sound: ' + (sndOn() ? 'on' : 'off'); sb.title = l; sb.setAttribute('aria-label', l); }
   const g = $('theme-grid');
   if (g) g.innerHTML = THEME_COLS.map(c => `<button class="pcol" data-a="theme-color" data-v="${c.id}" aria-pressed="${c.id === THEME.color}" style="--c:${THEME.mode === 'light' ? c.l : c.d}"><i></i>${esc(c.name.replace(/ \(.*\)$/, ''))}</button>`).join('');
 }
@@ -38,8 +38,7 @@ function navTheme(key, val) {
   if (typeof renderSettings === 'function' && $('view-settings').classList.contains('active')) renderSettings();
 }
 function navSound() {
-  SETTINGS.sound = !SETTINGS.sound; saveSettings(); navTools();
-  if (SETTINGS.sound) sfx('summon');
+  const on = !(SETTINGS.sound || SETTINGS.music); SETTINGS.music = on; sndSet('sound', on);
   if ($('view-settings').classList.contains('active')) renderSettings();
 }
 function navHistory() {

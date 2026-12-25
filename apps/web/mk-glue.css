@@ -950,3 +950,6 @@ html.anim-off .ld-art *{animation-duration:.01s!important;animation-delay:0s!imp
 #gate.still *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 @media (prefers-reduced-motion:reduce){.gate-call span{animation:none}}
 @media (max-height:420px){#gate{flex-flow:row wrap;gap:8px 24px}#gate .ld-art svg{width:min(30vw,52vh)}#gate .os-fact{padding:8px 14px}}
+/* v0.275.0 sound settings */
+.vol{width:min(44vw,220px);height:32px;accent-color:var(--lg1);cursor:pointer}
+.own-r{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(128,140,150,.2)}.own-r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.own-r small{opacity:.75}#set-own{margin-top:6px}

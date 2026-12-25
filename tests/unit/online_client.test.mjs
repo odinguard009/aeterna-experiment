@@ -490,6 +490,22 @@ test('ON26 browser: the waiting page keeps its animation and fact when the messa
   await page.close(); await closeBrowser();
 });
 
+test('ON27 browser: online, the Key Card is told only while it is on the Field; it starts the climax once per side, yours or the other one; then the end piece', { skip: SKIP }, async () => {
+  await twoPages(async (a, b) => {
+    for (const [p, me, end] of [[a, 'player', 'win'], [b, 'opponent', 'lose']]) {
+      const r = await p.evaluate(async ([seat, side]) => {
+        const w = ms => new Promise(x => setTimeout(x, ms)), o = BS.online(), S = BS.SND, out = { ks: ['player', 'opponent'].map(k => o.frame.p[k].ks || null) }; o.sock.onmessage = null;
+        BS.SETTINGS.music = BS.SETTINGS.sound = true; BS.SETTINGS.anim = 'full'; S.log = []; BS.sndStart(); await BS.sndGet('key', true); BS.fxCueReset();
+        const f = onlineViewFrame(o.frame, seat), id = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit'), key = side === 'mine' ? seat : seat === 'player' ? 'opponent' : 'player';      // back to the server's view, then one more card
+        const put = async uid => { const g = JSON.parse(JSON.stringify(f)); f.n++; g.n = f.n; f.p[key].spirits.push({ id, uid, c: 1, s: 0, x: 0, h: 0, lv: 1, bp: 3000 }); f.p[key].ks = id; onlineShow({ t: 'view', frame: JSON.parse(JSON.stringify(f)) }); await w(3200); };
+        onlineShow({ t: 'view', frame: JSON.parse(JSON.stringify(f)) }); BS.musicTick(); await put(9001); out.side = S.key && S.key.side; await w(1800); BS.musicTick(); out.track = S.cur && S.cur.n; await put(9002); out.keys = S.log.filter(x => x === 'key').length;
+        onlineMsg({ t: 'over', summary: { winner: 'player' } }); BS.aeQueueReset(); await w(300); BS.musicTick(); out.end = S.cur && S.cur.n; return out;
+      }, [me, me === 'player' ? 'theirs' : 'mine']);
+      assert.deepEqual(r, me === 'player' ? { ks: [null, null], side: 'opponent', track: 'rival', keys: 1, end } : { ks: [null, null], side: 'player', track: 'climax', keys: 1, end });
+    }
+  });
+});
+
 test('GO1 browser: an offline match opens behind the gate: "Gate Open! Release!" and a fact, then it is gone and the match asks its first question; Off and a replay have no gate', async () => {
   const { getBrowser, closeBrowser, GAME_URL } = await import('./lib/game.mjs'), page = await (await getBrowser()).newPage(); await page.goto(GAME_URL); await page.waitForFunction(() => window.BS);
   const r = await page.evaluate(async () => {
