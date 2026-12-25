@@ -23982,7 +23982,8 @@
     ],
     "if": {
      "attackStep": true
-    }
+    },
+    "sameName": true
    }
   ]
  },

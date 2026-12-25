@@ -10126,7 +10126,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) White + White: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) White + White: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn.",
+    "sameName": true
    },
    {
     "trigger": "ATTACKS",

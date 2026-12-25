@@ -63,3 +63,31 @@ test('QA BS16-015, BS16-081: draw up to 3 never discards; "discard your whole Ha
 test('QA BS18-083, BS13-022: no blue symbol destroys a Cost 0 Spirit; the LV3 effect gives 3 cores', async () => {
   await is(`put(O, def({ cost: 0 })); put(O, def({ cost: 1 })); await cast('BS18-083', 'flash'); const r = [O.spirits.length]; P.reserve.n = 0; const s = at(P, 'BS13-022', 3), k = s.cores; await kill(P, s); r.push(P.reserve.n - k); return r;`, [1, 3]);
 });
+
+test('QA BS03-141, BS08-079: Build Up twice = 2 levels; after "treated as LV1" it gives LV2', async () => {
+  await is(`const s = at(P, 'BS13-022', 1), r = []; await cast('BS03-141', 'flash'); r.push(lvNo(s)); await cast('BS03-141', 'flash'); r.push(lvNo(s)); s.lvPlusTurn = 0; s.cores = CARDS['BS13-022'].levels[2].cores; s.lv1Turn = true; r.push(lvNo(s)); s.lvPlusTurn = 1; r.push(lvNo(s)); return r;`, [2, 3, 1, 2]);
+});
+
+test('QA BS41-083, SD70-006: two sources of "one level higher" give two levels', async () => {
+  await is(`const id = def({ families: ['Persona'], levels: [1, 2, 3].map(n => ({ lv: n, cores: n * 2 - 1, bp: n * 1000 })) }), s = put(P, id), r = [lvNo(s)]; at(P, 'SD70-006', 2); r.push(lvNo(s)); at(P, 'SD70-006', 2); r.push(lvNo(s)); return r;`, [1, 2, 3]);
+});
+
+test('QA SD44-004: the second attack of the turn does not refresh again but the Chain still draws', async () => {
+  await is(`put(P, plain); const s = at(P, 'SD44-004', 2), r = []; for (let i = 0; i < 2; i++) { s.exhausted = true; const n = P.deck.length; await attack(s); r.push(s.exhausted, n - P.deck.length); } return r;`, [false, 1, true, 1]);
+});
+
+test('QA BS58-014: a second copy cannot use the Chain in the same turn', async () => {
+  await is(`const w = def({ color: 'white', symbols: 2 }); put(P, w); O.hand = cards(4); const r = []; for (let i = 0; i < 2; i++) { const s = at(P, 'BS58-014', 1), k = s.cores; await fireFx(P, 'SUMMONED', s, {}); r.push(s.cores - k); } return r;`, [2, 0]);
+});
+
+test('QA BS24-014, SD33-001: two copies reduce the cost by 2; QA BS54-078, SD66-006: the lowest is chosen among reachable Spirits', async () => {
+  await is(`const id = def({ families: ['God-King'], cost: 8 }); at(P, 'SD33-001', 1); const a = effCost(P, CARDS[id]); at(P, 'SD33-001', 1); return a - effCost(P, CARDS[id]);`, 1);
+});
+
+test('QA BS19-067, BS36-017: a missing target does not stop the independent second part', async () => {
+  await is(`const id = def({ families: ['Zombie'] }); P.trash = [mkInst(id)]; const s = at(P, 'BS36-017', 1); await attack(s); return P.hand.length;`, 1);
+});
+
+test('QA BS35-085, SD01-017: "every Spirit" includes your own', async () => {
+  await is(`const c1 = def({ cost: 1 }); put(P, c1); put(O, c1); await fireFx(P, 'SUMMONED', at(P, 'SD01-017', 1), {}); return [P, O].map(p => p.spirits.find(s => s.id === c1).exhausted);`, [true, true]);
+});

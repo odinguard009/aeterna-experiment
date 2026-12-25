@@ -98,10 +98,10 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => FX_ACTIONS.TREAT_LV1.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.TREAT_LV1.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-      if (a.all) { turnAll(c, c.opp.key, { sets: { lv1Turn: true } }, { match: a.match }, true); for (const s of L) if (!fxImmune(c.opp, s)) s.lv1Turn = true; io.view({ type: 'board' }); log('Opposing Spirits are treated as LV1 during this turn.'); return; }
+      if (a.all) { turnAll(c, c.opp.key, { sets: { lv1Turn: true } }, { match: a.match }, true); for (const s of L) if (!fxImmune(c.opp, s)) { s.lv1Turn = true; s.lvPlusTurn = 0; } io.view({ type: 'board' }); log('Opposing Spirits are treated as LV1 during this turn.'); return; }
       const t = c.p.cpu ? (L.find(s => s === G.attacker) || L[0]) : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing attacking Spirit to treat as LV1 (glowing).`);
       if (!t) { c.ctx.did = false; return; }
-      if (a.turn) t.lv1Turn = true; else t.lv1Battle = G.battleNo; io.view({ type: 'board' }); log(`${CARDS[t.id].name} is treated as LV1 during this ${a.turn ? 'turn' : 'battle'}.`);
+      if (a.turn) { t.lv1Turn = true; t.lvPlusTurn = 0; } else t.lv1Battle = G.battleNo; io.view({ type: 'board' }); log(`${CARDS[t.id].name} is treated as LV1 during this ${a.turn ? 'turn' : 'battle'}.`);
     } },
   /* v196 LIFE_CAP_ONE "Target an opposing <match> Spirit. During this turn, your Life can only be reduced by one by that" (inst.lifeCapTurn, read by 08-battle) */
   LIFE_CAP_ONE: { chk: a => hasMatch(a.match) && (a.symbols == null || (Number.isInteger(a.symbols) && a.symbols >= 1 && a.symbols <= 3)),

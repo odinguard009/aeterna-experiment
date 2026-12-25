@@ -69,11 +69,11 @@ function treatHighest(i) {      // STATIC TREAT_HIGHEST: "all your <match> Spiri
   _th = true; try { return flagActive(o, 'TREAT_HIGHEST', i); } finally { _th = false; }
 }
 let _lp = false;  // v341 re-entrancy guard
-function lvPlusStatic(i) {      // STATIC LV_PLUS: "all your <match> Spirits are treated as being one level higher"
-  if (_lp || !G) return false;
-  const o = ownerOf(i); if (!o || !o.spirits.includes(i)) return false;
-  if (!fieldList(o).concat(o.mirage || []).some(f => (CARDS[f.id].effects || []).some(e => e.flag === 'LV_PLUS'))) return false;
-  _lp = true; try { return flagActive(o, 'LV_PLUS', i); } finally { _lp = false; }
+function lvPlusStatic(i) {      // STATIC LV_PLUS: how many levels higher; every source counts (Q&A BS41-083, SD70-006)
+  if (_lp || !G) return 0;
+  const o = ownerOf(i); if (!o || !o.spirits.includes(i)) return 0;
+  if (!fieldList(o).concat(o.mirage || []).some(f => (CARDS[f.id].effects || []).some(e => e.flag === 'LV_PLUS'))) return 0;
+  _lp = true; try { return [...fieldList(o), undefined].filter(f => flagActive(o, 'LV_PLUS', i, (e, src) => src === f)).length; } finally { _lp = false; }
 }
 function lvIndex(i) {
   const card = CARDS[i.id], L = card.levels; let t, k = -1;
@@ -84,8 +84,9 @@ function lvIndex(i) {
   if (i.lv1Battle && G && G.battleNo != null && i.lv1Battle === G.battleNo && k > 0) k = 0;      // v205 TREAT_LV1 battle
   if (i.lv2Turn && L.length > 1 && k < 1) k = 1;      // v0.196 TREAT_LV2 action
   if ((turnAllStamp(i), i.lvHighTurn || treatHighest(i)) && L.length > 1) k = L.length - 1;      // v184 TREAT_LV2 highest
-  if ((i.lvPlusTurn || lvPlusStatic(i)) && L.length > 1) k = Math.min(L.length - 1, Math.max(k, 0) + 1);      // v327 LV_UP_TURN
-  if (i.lv1Turn && k > 0) k = 0;      // v326 TREAT_LV1 turn:true: "During this turn, treat an opposing Spirit as being Level 1"
+  const lp = lvPlusStatic(i); if (lp) k = Math.min(L.length - 1, Math.max(k, 0) + lp);
+  if (i.lv1Turn && k > 0) k = 0;      // v326 TREAT_LV1 turn:true
+  if (i.lvPlusTurn) k = Math.min(L.length - 1, Math.max(k, 0) + i.lvPlusTurn);      // LV_UP_TURN: a number, after "treated as LV1" (Q&A BS03-141, BS08-079)
   if (card.trueRelease && i.soul && L.length > 1 && k < 1) k = 1;   // v0.66 True Release (Standard CR 12-2-1-1): the Soul Core alone fulfils LV2 (a rule, not an effect)
   return k;
 }
