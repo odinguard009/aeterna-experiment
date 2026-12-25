@@ -5,7 +5,7 @@
 | Tag | Kind | Meaning | Engine | Status | Cards |
 |---|---|---|---|---|---|
 | T_SUMMONED | trigger | (When Summoned) | SUMMONED | wired | 4514 |
-| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5352 |
+| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5353 |
 | T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 427 |
 | T_ALLY_BLOCKED | trigger | When your X is blocked | ALLY_BLOCKED | wired | 160 |
 | T_ALLY_SUMMONED | trigger | When your target Spirit is summoned (Neo-Core Charge) | ALLY_SUMMONED | wired | 442 |
@@ -63,7 +63,7 @@
 | K_CONTRACT | keyword | Contract Field / Contract Skill | ACTIVATE + CONTRACT_FIELD_ADVENT | wired | 89 |
 | K_GRANDWALKER | keyword | Grandwalker Nexus core effects | (partly via VOID_/NEXUS_ actions) | partial | 1461 |
 | K_OVER_COUNT | keyword | Over Count | card "overCount": {count, bp}; effect modifier oc:true | wired | 4 |
-| K_BRAVE | keyword | Brave (braving) | type Brave + "brave": {bp, family, name, costGe, nexus:{name}}; combineBrave / separateBrave / braveSummon | partial | 2399 |
+| K_BRAVE | keyword | Brave (braving) | type Brave + "brave": {bp, family, name, costGe, nexus:{name}}; combineBrave / separateBrave / braveSummon | partial | 2400 |
 | K_ULTIMATE | keyword | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target | type Ultimate, summonIf (v0.56: lifeGe, ctrl = you control N or more colour/cost/family Spirits/Ultimates), lvBase 3, lvNo; v0.56 Ultimate Trigger action ULT_TRIGGER + condition utHit (compiler: inline [LVn] (When Attacks) form only); open: Ultimate Trigger level/timing missing in the Fandom export, Double/Triple Ultimate Trigger, Guard / Trigger Counter, effects printed for Spirits only still reach Ultimates | partial | 3892 |
 | K_TOKEN | keyword | Tokens | data/cards/tokens.json (type "Token Spirit" -> Spirit + token:true); action SEND_TOKEN {token,n,ask}; sendToken / tokenHome; per-player Token supply | wired | 34 |
 | K_HEAVY_EXHAUST | keyword | Heavy Exhaust | HEAVY_EXHAUST_OPP (setHeavy / refreshOne; flag heavy next to exhausted) | wired | 0 |
@@ -79,10 +79,10 @@
 | K_NETHER_IMMORTALITY | keyword | Nether Immortality: when your matching "Nether" is destroyed, summon this card from the Trash | (not wired; close to DESTROYED + summon from Trash) | missing | 3 |
 | T_BLOCKS | trigger | (When Blocks): this Spirit blocks | BLOCKS; ATTACKS with alsoBlocks:true | wired | 254 |
 | T_DESTROYED | trigger | (When Destroyed) | DESTROYED | partial | 657 |
-| M_OPTIONAL | modifier | 'You can' = optional; 'You do' = mandatory | optional:true | wired | 6662 |
+| M_OPTIONAL | modifier | 'You can' = optional; 'You do' = mandatory | optional:true | wired | 6661 |
 | M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2008 |
 | M_IF_YOU_DO | modifier | 'You can X. If you do / When you've done so, Y' | if:{prev:true} | wired | 1292 |
-| M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2037 |
+| M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2038 |
 | M_UP_TO | modifier | 'Up to X' can be 0 | human may stop / choose 0 | wired | 907 |
 | M_UNSTACKABLE | modifier | (Can't Stack): same effect cannot activate more than once at the same timing | noStack (effect field) | wired | 337 |
 | M_REPLACEMENT | modifier | 'Instead' = replacement effect | (Soul State 'instead' only) | partial | 526 |
@@ -100,7 +100,7 @@
 | M_COST_DESTROY_LIMIT | mechanic | increase the limit of your Cost Destruction effects (Bulwark Temple, Railgun on a Nexus) | STATIC flag COST_DESTROY_PLUS {n, perSagaBrave, srcFamily, nexusBrave} | wired | 1 |
 | A_LOOT | action | draw N cards, then discard M cards from the Hand (extra draws and fewer discards under conditions) | LOOT {draw, discard, drawPlus, discardLessPerName, famCostDestroy} | wired | 43 |
 | A_CORE_OR_COUNTER | action | Neo-Core Charge Contract Field: instead of +1 core to the Nexus, +1 counter | CORE_OR_COUNTER | wired | 1 |
-| T_DURING_BRAVE | trigger | [During Brave]: the effect works only while a Brave is combined with this Spirit | effect flag braved:true; condition nexusBraved | wired | 478 |
+| T_DURING_BRAVE | trigger | [During Brave]: the effect works only while a Brave is combined with this Spirit | effect flag braved:true; condition nexusBraved | wired | 479 |
 | A_BRAVE_AS_SPIRIT | action | an effect summons a Brave card (from the Hand or revealed cards) as a Spirit without paying the cost | SUMMON_HAND / REVEAL_DEPLOY allowBrave:true | partial | 97 |
 | T_OPP_REMOVED | trigger | When cards are put onto the opposing Removed Zone | OPP_REMOVED (event REMOVED from toRemoved) | wired | 55 |
 | A_REMOVED_ZONE | action | Put onto the Removed Zone (hand, Trash, Spirit) | REMOVE_OPP_HAND, OPP_CHOOSES_REMOVE_HAND, REMOVE_OPP_TRASH, SEND_REMOVED | partial | 965 |
@@ -224,7 +224,7 @@
 ## Missing / partial tags by number of cards that need them
 
 - **K_ULTIMATE** (partial, 3892 cards): Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target. 
-- **K_BRAVE** (partial, 2399 cards): Brave (braving). {"type":"Brave","brave":{"bp":5000,"family":["Ancient Dragon"]}}
+- **K_BRAVE** (partial, 2400 cards): Brave (braving). {"type":"Brave","brave":{"bp":5000,"family":["Ancient Dragon"]}}
 - **K_GRANDWALKER** (partial, 1461 cards): Grandwalker Nexus core effects. Core Charge, Grand Skill/Field are per card
 - **S_UNAFFECTED** (partial, 1330 cards): Unaffected by opposing effects. Banve, Unnis, Z Thunder
 - **A_REMOVED_ZONE** (partial, 965 cards): Put onto the Removed Zone (hand, Trash, Spirit). {"do":"SEND_REMOVED","n":1}

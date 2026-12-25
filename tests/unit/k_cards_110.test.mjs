@@ -139,7 +139,7 @@ test('K-1140 BS73-AX01 BigBang-Golem: Summoned banishes up to ten Trash cards an
     const any = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token && k !== 'BS73-AX01');
     const a = BS.mkInst('BS73-AX01'); a.cores = 3; P.spirits = [a]; O.spirits = [1, 2, 3].map(() => { const s = BS.mkInst(any); s.cores = 1; return s; }); O.trash = [1, 2, 3, 4, 5].map(() => BS.mkInst(any));
     await BS.fireFx(P, 'SUMMONED', a, { subject: a });
-    const banished = O.removed.length, exhN = O.spirits.filter(s => s.exhausted).length;
+    const banished = O.banished.length, exhN = O.spirits.filter(s => s.exhausted).length;
     const e = BS.mkInst(any); e.cores = 5; e.exhausted = true; P.spirits.push(e); G.fxBy = O.key; const cap = coreTakeCap(P, e, 5); e.exhausted = false; const cap2 = coreTakeCap(P, e, 5);
     return { banished, exhN, cap, cap2, partial: BS.CARDS['BS73-AX01'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.banished, 5, JSON.stringify(r)); assert.equal(r.exhN, 2, JSON.stringify(r));
@@ -201,7 +201,7 @@ test('K-1144 BS73-070 Morrigan\'s Jewel Temple: Cost 7+ Prismwing remains exhaus
     const m1 = BS.mkInst(mid); m1.cores = 3; P.spirits = [m1]; G.step = 4; const c4 = fxMatch(BS.CARDS[mid], { costGe: 7 }, m1); G.step = 5; const c5 = fxMatch(BS.CARDS[mid], { costGe: 7 }, m1); m1.exhausted = true; const cEx = fxMatch(BS.CARDS[mid], { costGe: 7 }, m1);
     BS.removeSpirit(P, m1, 'destroyed', true); m1.exhausted = false;
     const x2 = BS.mkInst(two), x1 = BS.mkInst(one);
-    const cap2 = lifeSym2Cap(P, x2), cap1 = lifeSym2Cap(P, x1); n.cores = 0; const lv1 = lifeSym2Cap(P, x2);
+    G.active = O.key; const cap2 = lifeEachLeft(P, x2) === 1, cap1 = lifeEachLeft(P, x1) === 1; n.cores = 0; const lv1 = lifeEachLeft(P, x2) === 1;
     return { keep, gone, mid, c4, c5, cEx, cap2, cap1, lv1, partial: BS.CARDS['BS73-070'].partial, big, small, two, one }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.keep, true, JSON.stringify(r)); assert.equal(r.gone, true, JSON.stringify(r));
   assert.equal(r.c4, false, JSON.stringify(r)); assert.equal(r.c5, true, JSON.stringify(r)); assert.equal(r.cEx, false, JSON.stringify(r));

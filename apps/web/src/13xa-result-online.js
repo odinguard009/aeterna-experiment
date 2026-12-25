@@ -11,6 +11,7 @@ function onlineNote(f, cues) {
   s.me = p.life; s.foe = f.p.opponent.life;
   if (s.mine) { s.atk += cues.filter(c => c.type === 'attack' && !c.blk && c.side === onlineMe()).length; s.cores = p.res + p.rs; s.ready = p.spirits.filter(x => !x.x).length; s.hand = Array.isArray(p.hand) ? p.hand.length : p.hand; }
 }
+/** @returns {any} */
 function onlineResultData(s) {
   const f = ON.frame, P = f.p.player, O = f.p.opponent, W = ON.look, me = onlineMe(), r = W ? null : s.record, foe = me === 'player' ? 'opponent' : 'player', side = k => r && (k === 'player' ? r.deckA : r.deckB);
   const key = k => { const c = side(k); return c ? (k === 'player' ? r.keyA : r.keyB) || keyOfDeck(c) : null; }, name = k => (side(k) && deckNameOf(side(k))) || '';
@@ -23,13 +24,13 @@ function onlineLeft(view) { resultBtn(false); onlineDisconnect(); switchView(vie
 async function onlineOver(summary) {
   const o = ON, s = summary || {}; if (!ON.frame) { onlineLeft('view-online'); return; }
   const pvp = ON.pvp, room = ON.room, seat = onlineMe(), d = onlineResultData(s), again = !d.W && !s.forfeit, notes = ON.notes || [];
+  if (!d.W) ON.report = d.port || { online: true, decks: d.decks };      // the bug icon and the game log send it along
   const list = (title, cards) => uiInfo(title, deckListHTML(Object.keys(cards).flatMap(id => Array(cards[id]).fill(id))));
   for (;;) {
     setTimeout(resultFit, 0);
     const v = await modal({ uiOnly: true, wide: true, title: d.W ? '🏁 MATCH OVER' : d.draw ? '🏁 MATCH OVER · DRAW' : d.won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(d),
       buttons: [again ? { label: 'Rematch', cls: 'primary', value: 'again' } : { label: 'Online Lobby', cls: 'primary', value: 'online' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' }, ...rsRows([
-        ...(d.decks ? [{ label: 'Your Deck', value: 'dk-you' }, { label: 'Opp. Deck', value: 'dk-foe' }] : []), { label: 'View Board', value: 'board' },
-        ...(d.W ? [] : [{ label: 'Save Replay', value: 'replay', dis: !d.port }]), { label: 'Copy Log', value: 'log' }, ...(d.W ? [] : [{ label: 'Report', value: 'report' }]),
+        { label: 'View Board', value: 'board' }, ...(d.port ? [{ label: 'Save Replay', value: 'replay' }] : []),      // the only place that has the replay of an online match
         ...(!d.W && !d.won && !d.draw && notes.length ? [{ label: 'Review', value: 'review' }] : []), ...(again ? [{ label: 'Online Lobby', value: 'online' }] : [])])] });
     if (ON !== o) return;
     if (v === 'again') { onlineLeft('view-online'); onlineStart(pvp ? onlineNextRoom(room) : undefined, pvp ? { pvp: true, seat } : undefined); return; }
@@ -37,9 +38,8 @@ async function onlineOver(summary) {
     if (v === 'dk-you') await list('Your deck', d.decks[0]);
     else if (v === 'dk-foe') await list("Opponent's deck", d.decks[1]);
     else if (v === 'replay') downloadText(`aeterna-online-${d.port.seed}.json`, JSON.stringify(Object.assign({ seat }, d.port)));
-    else if (v === 'log') { try { await navigator.clipboard.writeText((ON.frame.log || []).join('\n')); } catch (e) { /* clipboard blocked */ } }
     else if (v === 'review') { const w = await reviewDialog(notes, d.port, false, ON.pvp ? 'Opp.' : 'Bot'); if (w === 'watch') { onlineLeft('view-online'); await replayFromRecord(d.port, reviewFacts(notes).worst.t, seat); return; } }
-    else { if (v === 'report') { ON.report = d.port || { online: true, decks: d.decks }; reportOpen(); } resultBtn(true, () => { if (ON === o) onlineOver(summary); }); return; }      // View Board or the close button: the last board stays
+    else { resultBtn(true, () => { if (ON === o) onlineOver(summary); }); return; }      // View Board or the close button: the last board stays
     if (ON !== o) return;
   }
 }

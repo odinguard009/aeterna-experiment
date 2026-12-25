@@ -78,11 +78,11 @@ with sync_playwright() as p:
         pg = page(b); scen(pg, {"turn": 4, "active": "opponent", "step": 5, "players": {"player": {"reserve": 5, "count": 5, "hand": [{"id": "BS75-013", "as": "sph"}], "nexus": [{"id": "BS74-CX01", "cores": 2, "as": "om"}]}, "opponent": {"reserve": 3, "spirits": opp_spirits}}})
         run(pg, "await BS.doManifest(BS.G.p.player,SC.sph,SC.om,'flash');", 2200); return pg
     pg = sph([{"id": "BS75-013", "cores": 4, "as": "huge"}])
-    chk('9 Sphinott-Hauser: a 14000 BP Spirit fits the 20000 BP total, is destroyed and banished', ev(pg, "!BS.G.p.opponent.spirits.includes(SC.huge)&&BS.G.p.opponent.removed.includes(SC.huge)"), ev(pg, "BS.G.history.slice(-6)"))
+    chk('9 Sphinott-Hauser: a 14000 BP Spirit fits the 20000 BP total, is destroyed and banished', ev(pg, "!BS.G.p.opponent.spirits.includes(SC.huge)&&BS.G.p.opponent.banished.includes(SC.huge)"), ev(pg, "BS.G.history.slice(-6)"))
     pg = sph([])
     chk('10 Sphinott-Hauser with nothing destroyed: the Soul Core stays in the Trash (no banish target)', ev(pg, "BS.G.p.player.trashCores.soul&&!SC.om.soul&&" + inv + "==='ok'"), ev(pg, "[BS.G.p.player.trashCores.soul,SC.om.soul]"))
     pg = sph([{"id": "BS75-012", "cores": 2, "as": "v"}])
-    chk('11 ... with a destroyed target: Soul Core to Ometeotl and the target is banished', ev(pg, "SC.om.soul&&BS.G.p.opponent.removed.includes(SC.v)"), ev(pg, "[SC.om.soul,BS.G.p.opponent.removed.length]"))
+    chk('11 ... with a destroyed target: Soul Core to Ometeotl and the target is banished', ev(pg, "SC.om.soul&&BS.G.p.opponent.banished.includes(SC.v)"), ev(pg, "[SC.om.soul,BS.G.p.opponent.banished.length]"))
     def haz(soul):
         pg = page(b); scen(pg, {"players": {"player": {"reserve": 6, "soulState": [{"id": "BS74-043", "as": "ad"}] if soul else [], "nexus": [{"id": "BS74-CX03", "cores": 0, "as": "mitra"}], "spirits": [{"id": "BS75-X08", "cores": 3, "exhausted": True, "as": "hz"}]}, "opponent": {}}})
         lv = ev(pg, "BS.lvIndex(SC.hz)+1"); run(pg, "await BS.fireFx(BS.G.p.player,'ATTACKS',SC.hz,{attacker:SC.hz});"); return pg, lv
@@ -99,7 +99,7 @@ with sync_playwright() as p:
         press(pg, bt[0] if bt else 'Done'); settle(pg)
     chk('14 human: the optional "By sending your Soul Core ..., banish" asks "Do it / Skip"', 'Do It' in ' '.join(btns(pg)), [title(pg), btns(pg)])
     press(pg, 'Skip'); settle(pg)
-    chk('15 ... Skip: nothing is paid and nothing banished', ev(pg, "BS.G.p.player.trashCores.soul&&BS.G.p.opponent.removed.length===0&&" + inv + "==='ok'"))
+    chk('15 ... Skip: nothing is paid and nothing banished', ev(pg, "BS.G.p.player.trashCores.soul&&BS.G.p.opponent.banished.length===0&&" + inv + "==='ok'"))
     # ---- C. trigger loop
     pg = page(b); scen(pg, {"players": {"player": {"reserve": 6, "void": 3, "deck": ["BS75-001", "BS75-002"], "hand": [{"id": "ZT-2", "as": "t2"}], "spirits": [{"id": "ZT-1", "cores": 1, "as": "t1"}, {"id": "ZT-3", "cores": 1, "as": "t3"}]}, "opponent": {}}})
     run(pg, "await BS.fireFx(BS.G.p.player,'SUMMONED',SC.t1);", 2000)

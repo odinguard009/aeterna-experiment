@@ -153,7 +153,7 @@ function fieldAreaHTML(p, isPlayer) {
   /* v0.63.0 (U1): the CPU grid is the point mirror of yours (your Life top-left, the CPU's Life bottom-right) */
   const lifeGems = '<span class="gems sm"><i class="g-core" aria-hidden="true"></i></span>';      // v0.149.0: one core icon, so the pill never changes size as Life drops
   const pills = [pill('LIFE', lifeTxt(p), 'life', lifeGems), pill('RES', p.reserve.n + (p.reserve.soul ? '+S' : ''), 'reserve', p.reserve.soul ? '<i class="g-soul" aria-hidden="true"></i>' : ''), pill('HD', p.hand.length, 'hand'), pill('DECK', p.deck.length, 'deck', '<span class="sleeve mini" aria-hidden="true"></span>'),
-    pill('TR', p.trash.length, 'trash'), pill('CNT', p.count, 'count'), pill('VD', p.void, 'void'), pill('BAN', p.removed.length, 'removed')];
+    pill('TR', p.trash.length, 'trash'), pill('CNT', p.count, 'count'), pill('VD', p.void, 'void'), pill('BAN', p.removed.length + p.banished.length, 'removed')];
   const stats = `<div class="mobile-stats-bar ${isPlayer ? 'side-you' : 'side-cpu'}">${(isPlayer ? pills : pills.slice().reverse()).join('')}</div>`;
   /* phone: the CPU panel sits above its field, yours sits below your field (mirrored, next to your hand) */
   /* the two mats face each other: your Burst Area is at the top-left of your field, the CPU's at the bottom-right of its field; the panels span the full width and stay centered */
@@ -285,7 +285,7 @@ function renderBoard() {
         ${fieldAreaHTML(O, false)}
         <div class="side-flank-pc">
           ${zoneChip('opponent', 'void', 'Void', pv(O.void))}
-          ${zoneBox('opponent', 'removed', 'Banished', pv(O.removed.length))}
+          ${zoneBox('opponent', 'removed', 'Banished', pv(O.removed.length + O.banished.length))}
           ${zoneBox('opponent', 'reserve', 'Reserve', resPlate(O))}
           ${zoneBox('opponent', 'life', 'Life', lifePlate(O))}
         </div>
@@ -306,7 +306,7 @@ function renderBoard() {
         <div class="side-flank-pc">
           ${zoneBox('player', 'life', 'Life', lifePlate(P))}
           ${zoneBox('player', 'reserve', 'Reserve', resPlate(P))}
-          ${zoneBox('player', 'removed', 'Banished', pv(P.removed.length))}
+          ${zoneBox('player', 'removed', 'Banished', pv(P.removed.length + P.banished.length))}
           ${zoneChip('player', 'void', 'Void', pv(P.void))}
         </div>
         ${fieldAreaHTML(P, true)}

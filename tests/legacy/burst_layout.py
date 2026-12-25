@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
 F="file:///mnt/user-data/outputs/aeterna-v0.11.1.html"
-SETUP="""(()=>{BS.testSetup(); window.mk=(k,id,cores)=>{const p=BS.G.p[k]; const i=BS.mkInst(id); i.cores=cores; p.spirits.push(i); return i.uid;}; window.bal=()=>{for(const k of ['player','opponent']){const p=BS.G.p[k]; const fc=BS.fieldList(p).reduce((s,i)=>s+i.cores,0); p.made=p.life+p.reserve.n+p.trashCores.n+p.count+fc; p.deckSize=p.deck.length+p.hand.length+p.spirits.length+p.nexus.length+p.soulState.length+p.trash.length+p.removed.length+(p.burst?1:0)+BS.fieldList(p).reduce((s,i)=>s+i.under.length,0);}}; return 1})()"""
+SETUP="""(()=>{BS.testSetup(); window.mk=(k,id,cores)=>{const p=BS.G.p[k]; const i=BS.mkInst(id); i.cores=cores; p.spirits.push(i); return i.uid;}; window.bal=()=>{for(const k of ['player','opponent']){const p=BS.G.p[k]; const fc=BS.fieldList(p).reduce((s,i)=>s+i.cores,0); p.made=p.life+p.reserve.n+p.trashCores.n+p.count+fc; p.deckSize=p.deck.length+p.hand.length+p.spirits.length+p.nexus.length+p.soulState.length+p.trash.length+p.removed.length+p.banished.length+(p.burst?1:0)+BS.fieldList(p).reduce((s,i)=>s+i.under.length,0);}}; return 1})()"""
 bad=[]
 def chk(n,c,x=''):
     print(('PASS ' if c else 'FAIL ')+n,x)

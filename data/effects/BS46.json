@@ -983,12 +983,7 @@
      2,
      3
     ],
-    "to": "own",
-    "match": {
-     "family": [
-      "Investigator"
-     ]
-    },
+    "to": "self",
     "if": {
      "controlName": "Antarc"
     }

@@ -1037,7 +1037,11 @@
  {
   "id": "BS47-088",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "family": [
+    "Ogre Wizard"
+   ],
+   "costGe": 4
   },
   "effects": [
    {
@@ -1693,7 +1697,11 @@
      "white",
      "yellow",
      "blue"
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ]
  }

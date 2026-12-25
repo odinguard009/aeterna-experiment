@@ -122,7 +122,7 @@ function onlineFieldArea(p, isPlayer) {
   const pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="ozone" data-v="${k}:${z}">${label}: ${pre || ''}<b>${val}</b></div>`;
   const lifeGems = `<span class="gems sm">${gemsHTML(p.life - (p.ls ? 1 : 0), !!p.ls, 10)}</span>`;
   const pills = [pill('LIFE', onlineLifeTxt(p), 'life', lifeGems), pill('RES', p.res + (p.rs ? '+S' : ''), 'reserve', p.rs ? '<i class="g-soul" aria-hidden="true"></i>' : ''), pill('HD', typeof p.hand === 'number' ? p.hand : p.hand.length, 'hand'), pill('DECK', p.deck, 'deck', '<span class="sleeve mini" aria-hidden="true"></span>'),
-    pill('TR', p.trash.length, 'trash'), pill('CNT', p.count, 'count'), pill('VD', p.void, 'void'), pill('BAN', p.removed.length, 'removed')];
+    pill('TR', p.trash.length, 'trash'), pill('CNT', p.count, 'count'), pill('VD', p.void, 'void'), pill('BAN', p.removed.length + p.banished.length, 'removed')];
   const stats = `<div class="mobile-stats-bar ${isPlayer ? 'side-you' : 'side-cpu'}">${(isPlayer ? pills : pills.slice().reverse()).join('')}</div>`;
   const oppHand = !isPlayer && isPC() ? `<div class="opp-hand-pill" data-a="ozone" data-v="${k}:hand" title="Cards in the ${ON.pvp ? "opponent's" : "CPU's"} Hand">HAND <b>${typeof p.hand === 'number' ? p.hand : p.hand.length}</b></div>` : '';
   const burst = p.burst ? (p.burst === 'set' ? 'SET' : 'SET') : null;
@@ -193,7 +193,7 @@ function renderOnline(showing) {
         </div>
       </div>
       <div class="hand-container-wrapper">
-        <div class="pc-hand-flank side-you" data-a="ozone" data-v="player:removed"><div class="zone-label"><span>Banished</span></div><span class="sub-text">${pileHTML(P.removed.length)}</span></div>
+        <div class="pc-hand-flank side-you" data-a="ozone" data-v="player:removed"><div class="zone-label"><span>Banished</span></div><span class="sub-text">${pileHTML(P.removed.length + P.banished.length)}</span></div>
         <div class="hand-area" data-scroll="hand">${handCards}</div>
         <div class="pc-hand-flank side-you" data-a="ozone" data-v="player:hand"><div class="zone-label"><span>Hand Cnt</span></div><span class="sub-text">${pv(Array.isArray(P.hand) ? P.hand.length : P.hand)}</span></div>
       </div>
@@ -387,7 +387,7 @@ function onlineZoneMenu(vStr) {
   const ids = list => list.map(id => CARDS[id] ? CARDS[id].name : id);
   let html = '';
   if (zone === 'trash') html = ids(side.trash).map(n => `<div>${esc(n)}</div>`).join('') || '<div class="empty-note">Empty.</div>';
-  else if (zone === 'removed') html = ids(side.removed).map(n => `<div>${esc(n)}</div>`).join('') || '<div class="empty-note">Empty.</div>';
+  else if (zone === 'removed') html = [['Removed Zone', side.removed.map(x => x === 'set' ? 'Face-down card' : x)], ['Banished from the game', side.banished]].filter(x => x[1].length).map(([t, l]) => `<div><b>${t}</b></div>` + ids(l).map(n => `<div>${esc(n)}</div>`).join('')).join('') || '<div class="empty-note">Empty.</div>';
   else if (zone === 'soulstate') html = ids(side.soulState).map(n => `<div>${esc(n)}</div>`).join('') || '<div class="empty-note">Empty.</div>';
   else if (zone === 'hand') html = `<div>${typeof side.hand === 'number' ? side.hand : side.hand.length} card${(typeof side.hand === 'number' ? side.hand : side.hand.length) === 1 ? '' : 's'}</div>`;
   else if (zone === 'deck') html = `<div>${side.deck} card${side.deck === 1 ? '' : 's'} in the deck.</div>`;

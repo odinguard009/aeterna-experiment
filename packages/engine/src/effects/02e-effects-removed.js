@@ -8,6 +8,8 @@ function setHeavy(t) { t.exhausted = true; t.heavy = true; }
 function refreshOne(t) { if (t.gpNoRefresh || (G && ownerOf(t) && flagActiveField(ownerOf(t), 'NO_REFRESH', t)) || heavyLocked(t)) return;      // v551 STATIC NO_REFRESH (to:'opp'): "every opposing Spirit/Ultimate/Grandwalker Nexus can't refresh"
   if (t.heavy) t.heavy = false; else { const was = t.exhausted; t.exhausted = false; if (was) refreshedEv(t); } }          // one Refresh: Heavy Exhaust -> Exhaust, Exhaust -> Ready
 function toRemoved(owner, card) { owner.removed.push(card); if (G && G.evQ && !G.over) G.evQ.push({ type: 'REMOVED', key: owner.key }); }
+/* 2026-12-25: a card banished from the game (JP ゲームから除外) is not in the Removed Zone (JP 手元): it is in p.banished, which nothing brings back and no Removed Zone effect counts */
+function toBanished(owner, card) { owner.banished.push(card); }
 function fromHandRemoved(owner, card) { removeFrom(owner.hand, card); toRemoved(owner, card); }
 const _nm = c => CARDS[c.src.id].name;
 const handSafe = (h, o, c) => !!CARDS[h.id].handUnaffected || (!!o && handLocked(o, c, h));
@@ -98,7 +100,7 @@ Object.assign(FX_ACTIONS, {
         let t;
         if (c.opp.cpu) t = H().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0];
         else {
-          const ids = Array.from(new Set(H().map(x => x.id))).slice(0, 8);
+          const ids = Array.from(new Set(H().map(x => x.id)));
           const id = await ask({ title: `✨ ${_nm(c)}`, peek: true, wide: true, html: 'Choose a card from your Hand to put onto your Removed Zone.', cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, c.opp.key);
           t = H().find(x => x.id === id) || H()[0];
         }
@@ -111,21 +113,21 @@ Object.assign(FX_ACTIONS, {
     } },
   /* "put a card (or every card) from the opposing Trash onto their Removed Zone" */
   REMOVE_OPP_TRASH: { chk: a => (a.all === true || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 5)),
-    txt: a => a.all ? 'banish every card in the opposing Trash' : 'put a card from the opposing Trash onto their Removed Zone',
+    txt: a => a.all ? 'banish every card in the opposing Trash' : `banish ${a.n > 1 ? 'up to ' + a.n + ' cards' : 'a card'} from the opposing Trash`,
     can: c => c.opp.trash.some(t => !trashSafe(t, c)),
     run: async (c, a) => {
       const T = c.opp.trash.filter(t => !trashSafe(t, c));   // v0.58: "this card in Trash is unaffected by any effects" stays
       if (!T.length) { c.ctx.did = false; return; }
       let list = a.all ? T : [];
-      if (!a.all) for (let j = 0; j < (a.n || 1); j++) { const L = T.filter(t => !list.includes(t)); if (!L.length) break; const t = await chooseCard(c, L, `✨ ${_nm(c)}`, `Choose a card from the opposing Trash to put onto their Removed Zone.${a.n > 1 ? ' (' + (j + 1) + '/' + a.n + ')' : ''}`, j > 0); if (!t) break; list.push(t); }   // v406: n up to 5 ("banish up to five cards")
-      let k = 0; c.ctx.removedCards = []; for (const t of list) { if (t && removeFrom(c.opp.trash, t)) { toRemoved(c.opp, t); k++; c.ctx.removedCards.push(t); } }
+      if (!a.all) for (let j = 0; j < (a.n || 1); j++) { const L = T.filter(t => !list.includes(t)); if (!L.length) break; const t = await chooseCard(c, L, `✨ ${_nm(c)}`, `Choose a card from the opposing Trash to banish.${a.n > 1 ? ' (' + (j + 1) + '/' + a.n + ')' : ''}`, j > 0); if (!t) break; list.push(t); }   // v406: n up to 5 ("banish up to five cards")
+      let k = 0; c.ctx.removedCards = []; for (const t of list) { if (t && removeFrom(c.opp.trash, t)) { toBanished(c.opp, t); k++; c.ctx.removedCards.push(t); } }
       c.ctx.removedN = k; if (!k) { c.ctx.did = false; return; }
-      log(`${_nm(c)}: ${k} card${k === 1 ? '' : 's'} from ${poss(c.opp)} Trash go onto their Removed Zone.`);
+      log(`${_nm(c)}: ${k} card${k === 1 ? '' : 's'} from ${poss(c.opp)} Trash ${k === 1 ? 'is' : 'are'} banished.`);
     } },
   /* "send an opposing Spirit/Ultimate to the Removed Zone" (cores go to its Reserve; Tokens return to the supply instead) */
   SEND_REMOVED: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && (a.costLe == null || Number.isInteger(a.costLe)) && (a.exhaustedOnly == null || a.exhaustedOnly === true) && (a.match == null || hasMatch(a.match)) && (a.armor == null || a.armor === true),
     txt: a => `send ${a.n === 1 ? 'an' : a.n} opposing ${a.exhaustedOnly ? 'exhausted ' : ''}Spirit${a.n === 1 ? '' : 's'}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''} to the Removed Zone`,
-    cands: (c, a) => c.opp.spirits.filter(t => !fxImmune(c.opp, t, a.armor ? c : undefined) && (!a.match || fxMatch(CARDS[t.id], a.match, t)) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (!a.exhaustedOnly || t.exhausted)),
+    cands: (c, a) => c.opp.spirits.filter(t => !(fxImmune(c.opp, t, c) && (!a.armor || heavyArmored(t))) && (!a.match || fxMatch(CARDS[t.id], a.match, t)) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (!a.exhaustedOnly || t.exhausted)),
     can: (c, a) => FX_ACTIONS.SEND_REMOVED.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.SEND_REMOVED.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -181,7 +183,7 @@ function turnAllStamp(i) {
   for (const e of L) {
     if (e.t !== G.turnNo || e.seen[i.uid] || !G.p[e.side].spirits.includes(i)) continue;
     e.seen[i.uid] = 1; const k = CARDS[i.id], q = e.pred;
-    if ((q.match && !fxMatch(k, q.match, i)) || notForUlt(e.src, i) || (q.costLe != null && k.cost > q.costLe) || (q.costIn && !q.costIn.includes(k.cost)) || (e.imm && fxImmune(G.p[e.side], i, { p: G.p[e.by], src: e.src }))) continue;
+    if ((q.match && !fxMatch(k, q.match, i)) || notForUlt(e.src, i) || (q.costLe != null && ccost(k, i) > q.costLe) || (q.costIn && !q.costIn.includes(ccost(k, i))) || (e.imm && fxImmune(G.p[e.side], i, { p: G.p[e.by], src: e.src }))) continue;
     const sp = e.spec;
     if (sp.bp) i.bpMod = (i.bpMod || 0) + sp.bp; else if (sp.noAB) { i.noAB = true; i.noABTurn = G.turnNo; } else if (sp.sym) { if (!i.symTurn || i.symTurn.turn !== G.turnNo) i.symTurn = { turn: G.turnNo, cols: [] }; i.symTurn.cols.push(sp.sym); } else for (const f in sp.sets) i[f] = sp.sets[f] === 'turn' ? G.turnNo : sp.sets[f];
     log(`${k.name} arrives under ${CARDS[e.src.id].name}'s effect on all Spirits this turn${sp.bp ? ` (${sp.bp > 0 ? '+' : ''}${sp.bp} BP)` : ''}.`);

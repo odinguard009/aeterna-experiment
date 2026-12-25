@@ -515,7 +515,10 @@
      }
     ],
     "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit refreshes.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "match": {
+     "noUlt": true
+    }
    }
   ],
   "fxComplete": true
@@ -1374,7 +1377,8 @@
        "rest": "trash",
        "if": {
         "soulPaid": true
-       }
+       },
+       "may": true
       }
      ]
     }

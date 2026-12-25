@@ -45,7 +45,7 @@ function invokeParse(e, o) {
 }
 const invokeWhenOK = (p, f, w) => !w || (!!G && !!INVOKE_WHEN[w] && INVOKE_WHEN[w](p, f));
 const exhaustOwnCands = (p, f, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => !t.exhausted && fxMatch(CARDS[t.id], x.match));
-const returnOwnCands = (p, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => fxMatch(CARDS[t.id], x.match) && !(x.nonBlocking && t === G.blocker));      // nonBlocking: "one of your Spirits that isn't blocking"
+const returnOwnCands = (p, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => fxMatch(CARDS[t.id], x.match, t) && !(x.nonBlocking && t === G.blocker));      // nonBlocking: "one of your Spirits that isn't blocking"
 const discardCands = (p, x) => p.hand.filter(h => fxMatch(CARDS[h.id], x.match));
 /* v224 STATIC COST_RELIEF, v661 forTeam ("when you would pay costs via your <team> effects, you can exhaust this Nexus: treat one cost as paid"; Can't Stack:
    one Nexus per payment). costReliefNexus: the Nexus that could be used for a payment by an effect of src; costRelief asks the human, the CPU uses it. */
@@ -71,8 +71,8 @@ function exhaustedEvs(by, src, T, heavy) {
   const evs = [], k = by ? by.key : null; let told = false;
   for (const q of by ? [G.p[other(by.key)], by] : [G.p.player, G.p.opponent]) {
     const V = T.filter(t => q.spirits.includes(t)); if (!V.length) continue;
-    const add = (owner, ctx) => { evs.push({ owner, trigger: 'EXHAUSTED_FX', src: null, ctx: Object.assign({ fxSrc: src, by: k, heavy: !!heavy, again: owner === by && told }, ctx) }); if (owner === by) told = true; };
-    add(G.p[other(q.key)], { side: 'opp' });
+    const add = (owner, ctx) => { evs.push({ owner, trigger: 'EXHAUSTED_FX', src: null, ctx: Object.assign({ fxSrc: src, by: k, heavy: !!heavy, again: owner === by && told, all: T }, ctx) }); if (owner === by) told = true; };
+    add(G.p[other(q.key)], { side: 'opp', subjects: V });
     for (const t of V) add(q, { side: 'own', subject: t });
   }
   return evs;
@@ -145,7 +145,7 @@ async function payInvokeCost(p, f, c) {
     let t;
     if (p.cpu) t = L.slice().sort((a, b) => CARDS[a.id].cost - CARDS[b.id].cost)[0];
     else {
-      const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
+      const ids = Array.from(new Set(L.map(x => x.id)));
       const id = await ask({ title: `✨ ${nm}`, peek: true, wide: true, html: 'Choose a card to discard from your Hand (the cost).', cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, p.key);
       t = L.find(x => x.id === id) || L[0];
     }
@@ -300,6 +300,6 @@ FX_ACTIONS.UNBLOCKABLE_PICK = { chk: a => invokeMatchOK(a.match) && (a.bpLe == n
     if (a.all) { for (const t of L) t.noBlockTurn = G.turnNo; log(`${CARDS[c.src.id].name}: ${L.map(t => CARDS[t.id].name).join(', ')} can't be blocked during this turn.`); return; }      // v534 all:true
     const t = c.p.cpu ? L.reduce((m, s) => bpOf(s) > bpOf(m) ? s : m) : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits that can't be blocked this turn (glowing).`);
     if (!t) { c.ctx.did = false; return; }
-    if (a.costGe != null) t.noBlockTurnCost = { turn: G.turnNo, costGe: a.costGe }; else if (a.bpLe != null) t.noBlockTurnBp = { turn: G.turnNo, bpLe: a.bpLe }; else t.noBlockTurn = G.turnNo;      // v157 bpLe: "can't be blocked by opposing N BP or less Spirits" (turn-long)
+    if (a.costGe != null) t.noBlockTurnCost = { turn: G.turnNo, costGe: a.costGe, noUlt: blockedByNoUlt(c.src.id) }; else if (a.bpLe != null) t.noBlockTurnBp = { turn: G.turnNo, bpLe: a.bpLe, noUlt: blockedByNoUlt(c.src.id) }; else t.noBlockTurn = G.turnNo;      // v157 bpLe: "can't be blocked by opposing N BP or less Spirits" (turn-long)
     log(`${CARDS[t.id].name} can't be blocked during this turn.`);
   } };

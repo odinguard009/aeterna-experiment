@@ -62,7 +62,7 @@ function rng() { let t = RNG_STATE = (RNG_STATE + 0x6D2B79F5) | 0; t = Math.imul
 /* owner 2026-11-15: match seeds come from the browser's cryptographic source; Math.random only where crypto is missing */
 const newSeed = () => { try { const a = new Uint32Array(1); globalThis.crypto.getRandomValues(a); return a[0] || 1; } catch (e) { return (Math.floor(Math.random() * 4294967295) >>> 0) || 1; } };
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function removeFrom(arr, x) { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); return i >= 0; }
+function removeFrom(arr, x) { const i = arr.indexOf(x); if (i >= 0 && G && G.p && (arr === G.p.player.spirits || arr === G.p.opponent.spirits)) bp0Scan(); if (i >= 0) { arr.splice(i, 1); if (x && x.faceDown) delete x.faceDown; } return i >= 0; }      // faceDown: only while in the Removed Zone
 
 const KEYWORD_GLOSSARY = {
   'ADVENT': 'Place this card from your Hand on top of a Spirit that meets its Advent condition. No cost is paid, but you must move your Soul Core as the card says. Cores on the source stay. Advent is not a summon.',
@@ -232,7 +232,7 @@ const MAGIC_FX = {
   DESTROY_BP_LE: { side: 'opp', ok: (s, v) => bpOf(s) <= v, text: v => `Destroy 1 opposing Spirit with ${v} BP or less.`,
     apply: (p, opp, t) => removeSpirit(opp, t, 'destroyed', true) },
   BANISH_BP_LE: { side: 'opp', ok: (s, v) => bpOf(s) <= v, text: v => `Banish 1 opposing Spirit with ${v} BP or less.`,
-    apply: (p, opp, t) => { removeSpirit(opp, t, 'banished', false); const i = opp.trash.lastIndexOf(t); if (i >= 0) { opp.trash.splice(i, 1); opp.removed.push(t); } } },
+    apply: (p, opp, t) => { removeSpirit(opp, t, 'banished', false); const i = opp.trash.lastIndexOf(t); if (i >= 0) { opp.trash.splice(i, 1); toBanished(opp, t); } } },
   EXHAUST_OPP: { side: 'opp', ok: s => !s.exhausted, text: () => 'Exhaust 1 opposing Spirit.',
     apply: (p, opp, t) => { t.exhausted = true; log(`${CARDS[t.id].name} is exhausted.`); } },
   BP_PLUS: { side: 'own', ok: () => true, text: v => `1 of your Spirits gets +${v} BP until the end of the turn.`,

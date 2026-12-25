@@ -435,7 +435,10 @@
       "n": 1
      }
     ],
-    "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, you can exhaust an opposing Spirit."
+    "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, you can exhaust an opposing Spirit.",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },

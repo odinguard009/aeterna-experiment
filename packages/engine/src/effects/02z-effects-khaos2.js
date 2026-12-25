@@ -34,15 +34,16 @@ FX_ACTIONS.NO_REFRESH_PER_BED = { chk: a => Object.keys(a).every(k => ['do', 'if
       removeNexus(c.p, B[0], 'destroyed'); t.noRefreshT = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} can't refresh this Refresh Step.`);
     } } };
 /* v523 REMOVE_TRASH_BOTH {n}: "banish up to N cards in total from your Trash and the opposing Trash" (BS73-AX01); keeps ctx.removedN / ctx.removedCards like REMOVE_OPP_TRASH so HEAVY_EXHAUST_OPP perRemoved follows. The human picks card by card (cancel stops); the CPU banishes only opposing cards. "Their effects can't activate" is not modelled. */
-FX_ACTIONS.REMOVE_TRASH_BOTH = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)), txt: a => `banish up to ${a.n} cards in total from your Trash and the opposing Trash`,
+FX_ACTIONS.REMOVE_TRASH_BOTH = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && (a.oneSide == null || a.oneSide === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'oneSide'].includes(k)), txt: a => `banish up to ${a.n} cards ${a.oneSide ? 'from your Trash or the opposing Trash (one of them)' : 'in total from your Trash and the opposing Trash'}`,
   can: c => c.p.trash.length + c.opp.trash.length > 0,
   run: async (c, a) => {
     c.ctx.did = false; c.ctx.removedCards = []; c.ctx.removedN = 0;
     const own = () => c.p.trash.filter(t => t !== c.src), opp = () => c.opp.trash.filter(t => !trashSafe(t, c));
     for (let j = 0; j < a.n; j++) {
-      const L = c.p.cpu ? opp() : own().concat(opp()); if (!L.length) break;
+      const side0 = a.oneSide && c.ctx.removedSide;      // oneSide (official Q9245): every card comes from the Trash of the first pick
+      const L = c.p.cpu ? opp() : side0 ? (side0 === c.p.key ? own() : opp()) : own().concat(opp()); if (!L.length) break;
       const t = c.p.cpu ? L[0] : await chooseCard(c, L, `✨ ${esc(CARDS[c.src.id].name)}`, `Choose a card from either Trash to banish (${j + 1}/${a.n}).`, j > 0); if (!t) break;
-      const side = c.p.trash.includes(t) ? c.p : c.opp; if (removeFrom(side.trash, t)) { toRemoved(side, t); c.ctx.removedCards.push(t); c.ctx.removedN++; }
+      const side = c.p.trash.includes(t) ? c.p : c.opp; if (removeFrom(side.trash, t)) { c.ctx.removedSide = side.key; toBanished(side, t); c.ctx.removedCards.push(t); c.ctx.removedN++; }
     }
     c.ctx.did = c.ctx.removedN > 0; if (c.ctx.did) log(`${CARDS[c.src.id].name}: ${c.ctx.removedN} card${c.ctx.removedN === 1 ? '' : 's'} are banished from the Trashes.`); } };
 
@@ -82,9 +83,16 @@ FX_ACTIONS.BED_REMOVED_REDRAW = { chk: a => Number.isInteger(a.n) && a.n >= 1 &&
     await FX_ACTIONS.DISCARD_ALL_HAND.run(c, { do: 'DISCARD_ALL_HAND' });
     const k = draw(c.p, a.n); log(`${_nm(c)}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k);
     c.p.removed = c.p.removed.filter(x => x !== c.src); c.p.deck.unshift(c.src); log(`${_nm(c)}: this card returns to the top of ${poss(c.p)} deck.`); io.view({ type: 'board' }); } };
-/* v527 STATIC LIFE_CAP_SYM2 (BS73-070 LV2): "your Life can only be reduced by one per opposing Spirit/Ultimate with two or more symbols per turn". Read by 08-battle; approximated as a cap of one per such attack. */
-STATIC_FLAGS.push('LIFE_CAP_SYM2');
-const lifeSym2Cap = (D, att) => !!att && attackSymbols(att) >= 2 && fieldList(D).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_SYM2' && (!e.lv || e.lv.includes(lvNo(f)))));
+/* STATIC LIFE_CAP_EACH {symbolsGe?, fx?} (opposing Attack Step): "your Life can only be reduced by one per opposing Spirit/Ultimate per turn": by its attacks (BS73-025), with fx also by its effects (BS73-070, official Q&A).
+   inst.lifeDealt {t, atk, fx}: the Life that card has taken this turn. */
+STATIC_FLAGS.push('LIFE_CAP_EACH');
+function lifeDealt(s, n, fx) { if (!s || !n) return; if (!s.lifeDealt || s.lifeDealt.t !== G.turnNo) s.lifeDealt = { t: G.turnNo, atk: 0, fx: 0 }; s.lifeDealt[fx ? 'fx' : 'atk'] += n; }
+function lifeEachLeft(D, s, fx) {
+  if (!s || G.step !== 5 || G.active === D.key || !['Spirit', 'Ultimate'].includes(CARDS[s.id].type)) return 99;
+  const d = s.lifeDealt && s.lifeDealt.t === G.turnNo ? s.lifeDealt : { atk: 0, fx: 0 }; let left = 99;
+  for (const f of fieldList(D)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_EACH' && (!e.lv || e.lv.includes(lvNo(f))) && (!fx || e.fx) && (e.symbolsGe == null || csymbols(CARDS[s.id], s) >= e.symbolsGe)) left = Math.min(left, Math.max(0, 1 - d.atk - (e.fx ? d.fx : 0)));
+  return left;
+}
 /* v528 STATIC NEXUS_SAFE_OPP {match}: "your <match> Nexuses can't be destroyed by opposing effects" (read by nexusShielded, 02w). */
 STATIC_FLAGS.push('NEXUS_SAFE_OPP');
 const nexusGuarded = (p, n) => !!G && !!G.fxBy && G.fxBy !== p.key && p.nexus.includes(n) && fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NEXUS_SAFE_OPP' && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(CARDS[n.id], e.match)));
@@ -103,8 +111,19 @@ FX_ACTIONS.MAGIC_RELIEF_EXHAUST = { chk: a => Object.keys(a).every(k => ['do', '
 STATIC_FLAGS.push('COST_PLUS');
 /* a Nexus combined with a Saga Brave also has the Brave's Family (manual p. 38-39); a braved Spirit does not (p. 35) */
 const cfam = (card, inst) => (card.families || []).concat(inst && inst.brave && card.type === 'Nexus' && CARDS[inst.brave.id] ? CARDS[inst.brave.id].families || [] : []);
-function ccost(card, inst) {
-  const bc = inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
+/* a combined Spirit / Nexus also has its Brave's colours and symbols (official Q&A BS12-X04, BS51-084; manual p. 33-34) */
+function ccolors(card, inst) {
+  const own = card.colors || [card.symbol], b = inst && inst.brave && CARDS[inst.brave.id];
+  return b ? [...new Set(own.concat(b.colors || [b.symbol]).filter(x => COLORS.includes(x)))] : own;
+}
+let _csym = false;      // re-entrancy guard: attackSymbols reads static effects, whose match may ask for a symbol count again
+function csymbols(card, inst) {
+  const plain = (card.symbols || 0) + (inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].symbols || 0 : 0);
+  if (_csym || !inst || !G || !(G.p.player.spirits.includes(inst) || G.p.opponent.spirits.includes(inst))) return plain;
+  _csym = true; try { return attackSymbols(inst); } finally { _csym = false; }
+}
+function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
+  const bc = !noBrave && inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (!inst || !G || G.step !== 5 || inst.exhausted || card.type !== 'Spirit') return card.cost + bc;
   const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
   let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (card.families || []).some(x => (e.match.family || []).includes(x))) n += e.n;
@@ -227,7 +246,7 @@ FX_ACTIONS.DISCARD_OPP_HAND_REMOVED = {
       if (!L.length) break;
       let d;
       if (o.cpu) d = L.slice().sort((u, v) => CARDS[u.x.id].cost - CARDS[v.x.id].cost)[0];
-      else { const v = await ask({ title: `✨ ${nm}`, peek: true, html: `Choose a card from your Hand or Removed Zone to discard (${o.hand.length + o.removed.length - a.leaveTotal} more).`, buttons: L.slice(0, 14).map(u => ({ label: `${CARDS[u.x.id].name} (${u.z === 'hand' ? 'Hand' : 'Removed'})`, cls: 'primary', value: u.x.uid })) }, o.key || 'player'); d = L.find(u => u.x.uid === v) || L[0]; }
+      else { const v = await ask({ title: `✨ ${nm}`, peek: true, html: `Choose a card from your Hand or Removed Zone to discard (${o.hand.length + o.removed.length - a.leaveTotal} more).`, buttons: L.map(u => ({ label: `${CARDS[u.x.id].name} (${u.z === 'hand' ? 'Hand' : 'Removed'})`, cls: 'primary', value: u.x.uid })) }, o.key || 'player'); d = L.find(u => u.x.uid === v) || L[0]; }
       removeFrom(d.z === 'hand' ? o.hand : o.removed, d.x); o.trash.push(d.x); k++;
       log(`${nm}: ${who(o)} ${o.cpu ? 'discards' : 'discard'} ${CARDS[d.x.id].name} from ${d.z === 'hand' ? 'the Hand' : 'the Removed Zone'}.`);
       if (d.z === 'hand') await handDiscardedFx(o, d.x);
@@ -297,18 +316,22 @@ FX_ACTIONS.SEND_TOKEN.run = async (c, a) => {
   const now = cnt();
   if (now > before && G && G.evQ && fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'BED_SENT'))) G.evQ.push({ type: 'BED_SENT', key: p.key, inst: p.nexus[p.nexus.length - 1] });
 };
-/* v580 STATIC FLASH_COST_LOCK (BS73-TX02B): "(Your Attack Step) neither player can use cards with a cost equal or inferior to your number of counters during Flash Timing". Read by magicTaxHit (Magic cards only; High Speed / Accel are not covered). */
+/* v580 STATIC FLASH_COST_LOCK (BS73-TX02B): "(Your Attack Step) neither player can use cards with a cost equal or inferior to your number of counters during Flash Timing". Read by magicTaxHit and accelOK ("use" is Magic and Accel; a summon is not a use). */
 STATIC_FLAGS.push('FLASH_COST_LOCK');
 function flashCostLocked(card) {
   if (!G || G.step !== 5 || !G.active || !card) return false;
   const A = G.p[G.active];
   return A.spirits.some(s => !s.noFx && fxEntries(s).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'FLASH_COST_LOCK' && (!e.lv || e.lv.includes(lvNo(s))))) && card.cost <= A.count;
 }
-/* v580 REVEAL_BED_SUMMON {n, match}: "reveal n cards from your decktop. By destroying any number of Fungal Bed you control, for each target destroyed, summon one <match> Spirit among them without paying the cost. Return the rest to the deckbottom" (BS73-TX02B). House reading: the fewest-core Bed is destroyed first; only Spirit cards are summoned. */
+/* CAN_SUMMON_TURN: "during this turn, opposing \"can't summon\" effects don't activate" (BS73-TX02B): read by freeSummonLocked and by a SUMMON_TAX worded "can't summon". */
+FX_ACTIONS.CAN_SUMMON_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'during this turn, opposing "can\'t summon" effects don\'t activate', can: () => true, run: async c => { c.p.canSummon = G.turnNo; c.ctx.did = true; } };
+/* v580 REVEAL_BED_SUMMON {n, match} (once per turn per card name): "reveal n cards from your decktop. By destroying any number of Fungal Bed you control, for each target destroyed, summon one <match> Spirit among them without paying the cost. Return the rest to the deckbottom" (BS73-TX02B). House reading: the fewest-core Bed is destroyed first; only Spirit cards are summoned. */
 FX_ACTIONS.REVEAL_BED_SUMMON = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 6 && hasMatch(a.match) && Object.keys(a).every(k => ['do', 'n', 'match', 'if'].includes(k)),
   txt: a => `reveal ${a.n} cards from your decktop; for each Fungal Bed you destroy, summon one matching Spirit among them without paying the cost; return the rest to the deckbottom`,
-  can: c => c.p.deck.length > 0,
+  can: c => c.p.deck.length > 0 && !(c.p.onceUsed && c.p.onceUsed[onceKey(c.src, 'bedReveal')] === G.turnNo),
   run: async (c, a) => {
+    if (!FX_ACTIONS.REVEAL_BED_SUMMON.can(c, a)) { c.ctx.did = false; return; }
+    (c.p.onceUsed = c.p.onceUsed || {})[onceKey(c.src, 'bedReveal')] = G.turnNo;
     const nm = _pn(c), top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top; c.ctx.did = false;
     log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
     await revealedFx(c.p);
@@ -342,5 +365,5 @@ FX_ACTIONS.NO_LOSE_NEXT_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if'
   const M = FX_ACTIONS.MILL_OPP, mChk = M.chk, mTxt = M.txt, mRun = M.run;
   M.chk = a => a.perOppMatch != null ? (a.n == null && hasMatch(a.perOppMatch) && Number.isInteger(a.each) && a.each >= 1 && a.each <= 5 && Object.keys(a).every(k => ['do', 'perOppMatch', 'each', 'if'].includes(k))) : mChk(a);
   M.txt = a => a.perOppMatch ? `send ${a.each} cards from the top of the opposing Deck to the Trash for each matching opposing Spirit` : mTxt(a);
-  M.run = async (c, a) => { if (a.perOppMatch == null) return mRun(c, a); const n = c.opp.spirits.filter(x => fxMatch(CARDS[x.id], a.perOppMatch)).length * a.each; if (!n) { c.ctx.did = false; return; } return mRun(c, { do: 'MILL_OPP', n }); };
+  M.run = async (c, a) => { if (a.perOppMatch == null) return mRun(c, a); const n = c.opp.spirits.filter(x => fxMatch(CARDS[x.id], a.perOppMatch, x)).length * a.each; if (!n) { c.ctx.did = false; return; } return mRun(c, { do: 'MILL_OPP', n }); };
 })();

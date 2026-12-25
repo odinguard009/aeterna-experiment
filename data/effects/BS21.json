@@ -1077,7 +1077,8 @@
   "id": "BS21-061",
   "fxComplete": true,
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "symbol": "white"
   },
   "effects": [
    {

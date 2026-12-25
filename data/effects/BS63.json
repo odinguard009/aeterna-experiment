@@ -213,7 +213,8 @@
      },
      {
       "do": "DESTROY",
-      "coresLe": 1
+      "coresLe": 1,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Including being in Soul State/pre-advent condition, if you control any \"The PartnerMusha Oboro\", your counter +1. Then, you can destroy an opposing Spirit with one core or less on it."

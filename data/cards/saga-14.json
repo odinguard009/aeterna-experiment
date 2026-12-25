@@ -2915,11 +2915,15 @@
       "do": "EXHAUST_OPP",
       "n": 1,
       "if": {
-       "step": "ATTACK"
+       "step": "ATTACK",
+       "oppTurn": false
       }
      }
     ],
-    "raw": "[LV3][LV4] (When Summoned) Put a core from the Void to this Ultimate. Also, if it's your Attack Step, exhaust an opposing Spirit."
+    "raw": "[LV3][LV4] (When Summoned) Put a core from the Void to this Ultimate. Also, if it's your Attack Step, exhaust an opposing Spirit.",
+    "spiritOnly": [
+     1
+    ]
    }
   ]
  },
@@ -7811,6 +7815,19 @@
      }
     ],
     "raw": "[LV1] (When Summoned) Your counter +1. Also, including being in Soul State/pre-advent condition, if you control any \"The Infernal Partner, Camus\", draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "spiritOnly": true,
+    "raw": "During Brave (When Attacks) Send a core from any opposing Spirit to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -12482,7 +12499,8 @@
      {
       "do": "MILL_OPP",
       "perOppMatch": {
-       "costLe": 8
+       "costLe": 8,
+       "noBraveCost": true
       },
       "each": 3
      }
@@ -15190,7 +15208,7 @@
       "byCost": true,
       "total": 15,
       "if": {
-       "oppRemovedGe": 1
+       "oppBanishedGe": 1
       }
      }
     ],

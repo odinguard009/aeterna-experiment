@@ -83,20 +83,17 @@ FX_ACTIONS.SYMBOL_PER_OPP_REMOVED = { chk: a => COLORS.includes(a.color) && Numb
 async function burstOnDiscard(owner, b) {
   if (!b || b.mirage || !(CARDS[b.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'BURST_ON_DISCARD')) return false;
   return await maybeBurst1(owner, 'DISCARD', { force: true }) && owner.burst !== b; }
-/* v480 VOID_SPLIT_SELF_GW {n, color}: "take N cores from the Void and, in any way you like, put them to this Spirit or to one <color>-only Grandwalker Nexus you control" (BS49-033). Human: asks per core; the CPU puts all on the Nexus when it has one (Grandwalker levels pay off most), else on this Spirit. */
+/* v480 VOID_SPLIT_SELF_GW {n, color}: "put N cores from the Void on this Spirit or on one <color>-only Grandwalker Nexus you control" (BS49-033; all on ONE card, official text). Human: asks once; the CPU puts all on the Nexus when it has one (Grandwalker levels pay off most), else on this Spirit. */
 FX_ACTIONS.VOID_SPLIT_SELF_GW = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && COLORS.includes(a.color) && Object.keys(a).every(k => ['do', 'if', 'n', 'color'].includes(k)),
-  txt: a => `take ${a.n} cores from the Void and put them, in any way you like, to this Spirit or to one ${cap(a.color)} Grandwalker Nexus you control`,
+  txt: a => `put ${a.n} cores from the Void on this Spirit or on one mono-${cap(a.color)} Grandwalker Nexus you control`,
   can: c => c.p.spirits.includes(c.src),
   run: async (c, a) => {
     const m = a.n; c.ctx.did = false; if (m <= 0 || !c.p.spirits.includes(c.src)) return;
     const N = c.p.nexus.filter(x => isGwNexus(x) && onlyCol(CARDS[x.id], a.color)), nm = CARDS[c.src.id].name;
     let nx = N[0] || null; if (N.length > 1 && !c.p.cpu) nx = (await fxPickTarget(c, N, `✨ <b>${esc(nm)}</b><br>Tap the ${cap(a.color)} Grandwalker Nexus that may receive the cores (glowing).`)) || N[0];
-    let toS = 0, toN = 0;
-    for (let i = 0; i < m; i++) {
-      let dest = nx ? 'nexus' : 'self';
-      if (nx && !c.p.cpu) dest = await ask({ title: `✨ ${esc(nm)}`, peek: true, html: `Core ${i + 1}/${m} from the Void goes to:`, buttons: [{ label: 'This Spirit', cls: 'primary', value: 'self' }, { label: CARDS[nx.id].name, cls: 'blue', value: 'nexus' }] }, c.p.key) || 'self';
-      if (dest === 'nexus') toN++; else toS++;
-    }
+    let dest = nx ? 'nexus' : 'self';      // all of them on ONE card: "on this Spirit or one mono-<color> Grandwalker Nexus"
+    if (nx && !c.p.cpu) dest = await ask({ title: `✨ ${esc(nm)}`, peek: true, html: `${m} cores from the Void go to:`, buttons: [{ label: 'This Spirit', cls: 'primary', value: 'self' }, { label: CARDS[nx.id].name, cls: 'blue', value: 'nexus' }] }, c.p.key) || 'self';
+    const toN = dest === 'nexus' ? m : 0, toS = m - toN;
     takeFromVoid(c.p, m); c.src.cores += toS; if (nx) nx.cores += toN; else c.src.cores += toN; c.ctx.did = true;
     log(`${nm}: ${m} core${m === 1 ? '' : 's'} taken from the Void (${toS} to this Spirit${nx ? `, ${toN} to ${CARDS[nx.id].name}` : ''}).`); io.view({ type: 'board' }); } };
 
@@ -166,7 +163,7 @@ FX_ACTIONS.TRASH_CORES_PER_NEXUS = { chk: a => Number.isInteger(a.n) && a.n >= 1
     if (!t) { c.ctx.did = false; return; }
     c.p.trashCores.n -= m; t.cores += m; c.ctx.did = true; log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} go from the Trash to ${CARDS[t.id].name}.`); io.view({ type: 'board' });
   } };
-/* v487 DESTROY_OWN_NEXUS_FAMILY {family}: "by destroying one of your <family> Nexuses" (cost half of BS69-011's Mirage Flash; did=false when none); SUMMON_MIRAGE_SELF_PAID: "pay the cost to summon this Mirage" (the paid twin of SUMMON_MIRAGE_SELF) */
+/* v487 DESTROY_OWN_NEXUS_FAMILY {family}: "by destroying one of your <family> Nexuses" (cost half of BS69-011's Mirage Flash; did=false when none); SUMMON_MIRAGE_SELF_PAID {costN?}: "pay the cost / N costs to summon this Mirage" (the paid twin of SUMMON_MIRAGE_SELF) */
 FX_ACTIONS.DESTROY_OWN_NEXUS_FAMILY = { chk: a => typeof a.family === 'string' && Object.keys(a).every(k => ['do', 'family', 'if'].includes(k)), txt: a => `destroy one of your "${a.family}" Nexuses`,
   can: (c, a) => c.p.nexus.some(n => !n.noFx && cfam(CARDS[n.id], n).includes(a.family)),
   run: async (c, a) => {
@@ -175,12 +172,12 @@ FX_ACTIONS.DESTROY_OWN_NEXUS_FAMILY = { chk: a => typeof a.family === 'string' &
     if (!t) { c.ctx.did = false; return; }
     log(`${_nm(c)}: ${CARDS[t.id].name} is destroyed.`); removeNexus(c.p, t, 'destroyed'); c.ctx.did = true; io.view({ type: 'board' });
   } };
-FX_ACTIONS.SUMMON_MIRAGE_SELF_PAID = { chk: () => true, txt: () => 'pay the cost to summon this set Mirage',
+FX_ACTIONS.SUMMON_MIRAGE_SELF_PAID = { chk: a => a.costN == null || (Number.isInteger(a.costN) && a.costN >= 0 && a.costN <= 12), txt: a => `pay ${a.costN == null ? 'the cost' : a.costN + ' cost' + (a.costN === 1 ? '' : 's')} to summon this set Mirage`,
   can: c => c.p.mirage === c.src && !!c.src.mirage,
-  run: async c => {
+  run: async (c, a) => {
     const m = c.src; if (c.p.mirage !== m || !m.mirage) { c.ctx.did = false; return; }
     c.p.mirage = null; m.mirage = false; c.p.hand.push(m);
-    if (await summonPaid(c.p, m)) { log(`${CARDS[m.id].name}: the set Mirage is summoned (cost paid).`); c.ctx.did = true; return; }
+    if (await summonPaid(c.p, m, a.costN != null ? { costN: a.costN } : undefined)) { log(`${CARDS[m.id].name}: the set Mirage is summoned (cost paid).`); c.ctx.did = true; return; }
     removeFrom(c.p.hand, m); m.mirage = true; c.p.mirage = m; c.ctx.did = false;
   } };
 /* v489 DISCARD_FIELD_MAGIC {costLe}: "discard a Cost N or less Magic card from the opposing Field". The engine has no response window while an opposing Magic sits on the Field (it resolves in castMagic at once), so this finds nothing and does nothing; it is kept so the printed clause is data, not residual (BS69-024) */
@@ -273,14 +270,14 @@ function nexusSwapSave(p, n) {
   log(`${CARDS[src.id].name} is destroyed instead: ${CARDS[n.id].name} remains on the Field.`); return true;
 }
 
-/* v504 BANISH_SELF {}: "by banishing this Spirit" (BS60-003 Ryuukin): the source leaves the Field to your Removed Zone (not destroyed, no Destroyed effects). */
+/* v504 BANISH_SELF {}: "by banishing this Spirit" (BS60-003 Ryuukin): the source leaves the game (not destroyed, no Destroyed effects). */
 FX_ACTIONS.BANISH_SELF = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'banish this Spirit', can: c => c.p.spirits.includes(c.src),
   run: async c => { c.ctx.did = false; if (!c.p.spirits.includes(c.src)) return;
-    removeSpirit(c.p, c.src, 'banished', false); const i = c.p.trash.lastIndexOf(c.src); if (i < 0) return; c.p.trash.splice(i, 1); toRemoved(c.p, c.src); c.ctx.did = true; log(`${CARDS[c.src.id].name} is banished.`); } };
+    removeSpirit(c.p, c.src, 'banished', false); const i = c.p.trash.lastIndexOf(c.src); if (i < 0) return; c.p.trash.splice(i, 1); toBanished(c.p, c.src); c.ctx.did = true; log(`${CARDS[c.src.id].name} is banished.`); } };
 
 /* v505 STATIC with zone:'mirage' ("During Set ..." statics, BS70-002): flagActive also reads the owner's set Mirage, to 'own' + match only (no level; the Mirage is not on the Field). */
 function flagActive(owner, flag, subject, pred) {
-  return flagActiveField(owner, flag, subject, pred) || (!!G && !!owner && !!subject && !!owner.mirage && !!owner.mirage.mirage && fxEntries(owner.mirage).some(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === flag && e.to === 'own' && (!pred || pred(e)) && fxMatch(CARDS[subject.id], e.match) && !notForUlt(owner.mirage, subject) && fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: owner.mirage })));
+  return flagActiveField(owner, flag, subject, pred) || (!!G && !!owner && !!subject && !!owner.mirage && !!owner.mirage.mirage && fxEntries(owner.mirage).some(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === flag && e.to === 'own' && (!pred || pred(e)) && fxMatch(CARDS[subject.id], e.match, subject) && !notForUlt(owner.mirage, subject) && fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: owner.mirage })));
 }
 
 /* v506 OWN_DISCARD ("When your Hand is discarded via your <X> effect", BS65-003): fired by runActions after an action whose own effect moved cards from the Hand to the Trash; ctx.by = the effect's source (the trigger's match tests it), ctx.discarded = the cards.
@@ -399,12 +396,12 @@ const _sendBedToken = FX_ACTIONS.SEND_TOKEN.run;
 FX_ACTIONS.SEND_TOKEN.run = async (c, a) => {
   const p = c.p; p.onceUsed = p.onceUsed || {};
   if (a.token === 'BS73-T001' && canSendToken(p, a.token)) {
-    const fresh = id => p.onceUsed['bedrep:' + id] !== G.turnNo, nx = fresh('BS74-071') && p.hand.concat(p.trash).find(i => i.id === 'BS74-071'), mg = !nx && fresh('BS74-081') && p.trash.find(i => i.id === 'BS74-081'), pick = nx || mg;
-    if (pick) {
-      const yes = p.cpu ? 1 : await ask({ title: `✨ ${CARDS[pick.id].name}`, peek: true, html: `Instead of sending out a "Fungal Bed" Token, ${nx ? 'deploy' : 'return'} "${esc(CARDS[pick.id].name)}"${nx ? ' without paying the cost' : ' to your Hand'}?`, buttons: [{ label: 'Replace', cls: 'primary', value: 1 }, { label: 'Send the Token', cls: 'cancel', value: 0 }] }, p.key);
+    const fresh = id => p.onceUsed['bedrep:' + id] !== G.turnNo, nx = fresh('BS74-071') && p.hand.concat(p.trash).find(i => i.id === 'BS74-071'), mg = fresh('BS74-081') && p.trash.find(i => i.id === 'BS74-081');
+    for (const pick of [nx, mg].filter(Boolean)) {
+      const yes = p.cpu ? 1 : await ask({ title: `✨ ${CARDS[pick.id].name}`, peek: true, html: `Instead of sending out a "Fungal Bed" Token, ${pick === nx ? 'deploy' : 'return'} "${esc(CARDS[pick.id].name)}"${pick === nx ? ' without paying the cost' : ' to your Hand'}?`, buttons: [{ label: 'Replace', cls: 'primary', value: 1 }, { label: 'Send the Token', cls: 'cancel', value: 0 }] }, p.key);
       if (yes) {
         p.onceUsed['bedrep:' + pick.id] = G.turnNo;
-        if (nx) await summonFree(p, pick); else { removeFrom(p.trash, pick); p.hand.push(pick); handUp(p, 1); log(`${CARDS[pick.id].name} returns from the Trash to the Hand (${who(p)}).`); }
+        if (pick === nx) await summonFree(p, pick); else { removeFrom(p.trash, pick); p.hand.push(pick); handUp(p, 1); log(`${CARDS[pick.id].name} returns from the Trash to the Hand (${who(p)}).`); }
         c.ctx.did = true; if (a.n > 1) await _sendBedToken(c, { ...a, n: a.n - 1 }); return;
       }
     }

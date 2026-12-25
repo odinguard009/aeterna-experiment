@@ -43,7 +43,8 @@ function openZoneModal(key, zone) {
       }
       break; }
     case 'removed': {
-      desc = `Banished cards: ${p.removed.length}`; list = p.removed.slice();
+      const hid = mine ? 0 : p.removed.filter(x => x.faceDown).length;      // two places, one box: the Removed Zone (cards that can still be used) and cards banished from the game
+      desc = `Removed Zone: ${p.removed.length}${hid ? ` (${hid} face-down)` : ''}. Banished from the game: ${p.banished.length}.`; list = p.removed.filter(x => mine || !x.faceDown).concat(p.banished);
       const rs = mine && humanCan() && isMainStep() ? removedSummonable(p) : [];      // v0.50: Accel Spirits can be summoned from here
       if (rs.length) {
         modal({ uiOnly: true, title: `${label} REMOVED ZONE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: rs.map(t => ({ label: `🎴 Summon ${CARDS[t.id].name} (Pay ${effCost(p, CARDS[t.id])})`, cls: 'primary', value: 'z' + t.uid })).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
@@ -57,8 +58,21 @@ function openZoneModal(key, zone) {
 }
 /* v0.205.2 (owner): what is in force on the Field right now - continuous (STATIC) effects of the cards in play, effects granted for this turn / battle,
    and BP changes - both sides, one line each. Display only: it reads the same entries the rules read and never changes the match. */
+/** the printed lines of a continuous effect: the n-th effect of a level run takes the n-th block with that run ([] = none found) */
+function fxPrinted(card, e, all) {
+  const lvs = l => { const out = []; for (const m of (l.match(/^(?:\[LV\d(?:-\d)*\]\s*)+/) || [''])[0].matchAll(/LV(\d)(?:-(\d))?/g)) for (let n = +m[1]; n <= +(m[2] || m[1]); n++) out.push(n); return out; };
+  const blocks = []; for (const l of effectLines(card.desc)) { if (!blocks.length || /^\[LV\d/.test(l) || /^(?:During Brave|\(?Flash|\{?Burst|Rebirth|Trigger Counter|Contract)/.test(l)) blocks.push([l]); else blocks[blocks.length - 1].push(l); }
+  const key = x => (x || []).join(), still = blocks.filter(b => !/\(When |\bRebirth\b|\bFlash\b|\bBurst:|^Main\b/.test(b[0]));
+  const at = b => key(lvs(b[0])) === key(e.lv), same = still.some(at) ? still.filter(at) : e.lv ? blocks.filter(at) : [], pool = same.length ? same : still.filter(b => { const L = lvs(b[0]); return !L.length || !e.lv || e.lv.every(n => L.includes(n)); });
+  return pool[Math.min(all.filter(x => key(x.lv) === key(e.lv)).indexOf(e), pool.length - 1)] || [];
+}
+/** the step or turn the printed line names ("(Your Main Step)") is not the one the match is in */
+function fxNotNow(line, p) {
+  const m = /\((Your|Opposing|Either|Opponent's) (Main Step|Attack Step|End Step|Turn)\)/.exec(line || ''); if (!m) return false;
+  return (m[1] !== 'Either' && (m[1] === 'Your') !== (G.active === p.key)) || (m[2] !== 'Turn' && STEPS[G.step] !== m[2].split(' ')[0].toUpperCase());
+}
 function fieldFxRows() {
-  const rows = [];
+  const rows = /** @type {any[]} */ ([]);
   for (const key of ['player', 'opponent']) {
     const p = G.p[key];
     for (const f of fieldList(p)) {
@@ -69,13 +83,18 @@ function fieldFxRows() {
         if (e.lv && !e.lv.includes(L)) continue;
         let t = ''; try { t = e.actions ? fxDescribe(e) : ''; } catch (x) { t = ''; }
         if (!t && e.flag === 'EXTRA_SYMBOL') t = `+${e.n || 1} ${e.color ? e.color[0].toUpperCase() + e.color.slice(1) + ' ' : ''}symbol`;
+        if (!t && e.bp) t = `${e.bp > 0 ? '+' : ''}${e.bp} BP`;
         if (!t) t = String(e.flag || e.trigger || '').toLowerCase().replace(/_/g, ' ') + (e.n != null ? ' ' + e.n : '');
         /* 2026-11-09 owner: a continuous effect with a condition ("If your Life is at two or less ...") was listed as "Always on"; it now
            says whether the condition holds right now (the same fxIf the rules use) and names the condition */
         let on = true; if (!granted && e.if) { try { on = !!fxIf(p, G.p[other(key)], e.if, { selfInst: f }); } catch (x) { on = true; } }
         if (e.oc && typeof ocActive === 'function' && !ocActive(f)) on = false;
         const cond = !granted && (e.if || e.oc) ? fxCondText(e.if || {}, e.oc) : '';
-        rows.push({ key, id: f.id, name: c.name, tag: granted ? 'granted' : !cond ? 'continuous' : on ? 'on' : 'off', t: cond ? `${t} (${cond})` : t });
+        const own = granted ? null : (c.effects || []).includes(e) ? c : f.brave && CARDS[f.brave.id], say = own ? fxPrinted(own, e, own.effects.filter(x => x.trigger === 'STATIC')) : [];
+        const row = { key, id: f.id, uid: f.uid, name: own && own !== c ? `${c.name} + ${own.name}` : c.name, tag: granted ? 'granted' : !cond ? 'continuous' : on ? 'on' : 'off', t: cond ? `${t} (${cond})` : t, say };
+        if (row.tag === 'continuous' && say.length) row.tag = fxNotNow(say[0], p) ? 'off' : /\((?:Your|Opposing|Either) /.test(say[0]) ? 'on' : 'continuous';
+        const twin = say.length && rows.find(r => r.uid === f.uid && r.say && r.say[0] === say[0]);      // two parts of one printed effect are one row
+        if (twin) { if (twin.tag === 'off' || (twin.tag === 'continuous' && row.tag === 'on')) twin.tag = row.tag; } else rows.push(row);
       }
       if (f.bpMod) rows.push({ key, id: f.id, name: c.name, tag: 'BP', t: `${f.bpMod > 0 ? '+' : ''}${f.bpMod} BP until the end of the turn` });
     }
@@ -106,7 +125,7 @@ function openFieldFx() {
   if (!G) return;
   const rows = fieldFxRows();
   const lab = { continuous: 'Always on', on: 'Active now', off: 'Not active now', granted: 'Given by another card', BP: 'This turn' };
-  const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map(r => `<div class="fxrow ${r.tag === 'off' ? 'off' : ''}"><div class="fxhd"><b>${esc(r.name)}</b><span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${esc(r.t)}</div></div>`).join('')}</div>` : ''; };
+  const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map((r, i) => `<div class="fxrow ${r.tag === 'off' ? 'off' : ''}"><div class="fxhd">${i && r.uid && rs[i - 1].uid === r.uid && rs[i - 1].name === r.name ? '' : `<b>${esc(r.name)}</b>`}<span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${r.say && r.say.length ? r.say.map(l => `<div class="fx-line">${slashBreak(fxMark(l))}</div>`).join('') : esc(r.t)}</div></div>`).join('')}</div>` : ''; };
   const pg = k => { const c = playerFx(k); return c.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU (player effects)' : 'You (player effects)'}</h4>${c.map(x => `<div class="fxrow"><span class="fxn">${esc(x.t)}</span> ${esc(x.tip)}</div>`).join('')}</div>` : ''; };
   const pfx = pg('player') + pg('opponent');
   const html = rows.length || pfx ? `<div class="fx-list">${pfx}${grp('player')}${grp('opponent')}</div>` : 'No continuous effect is in force on the Field right now.';

@@ -183,7 +183,8 @@
     "color": "white",
     "n": 2,
     "if": {
-     "step": "MAIN"
+     "step": "MAIN",
+     "oppTurn": false
     }
    }
   ]

@@ -6,7 +6,8 @@
    Crush: "Discard a number of cards equal to this Spirit's level from opposing decktop." -> action CRUSH {n: "lv" | 1-5}.
    Holy Life needs no new code: {"trigger":"ALLY_LIFE_HIT","self":true,"actions":[{"do":"VOID_TO_LIFE","n":1}]}.
    --------------------------------------------------------------------- */
-const hsCost = (p, card) => card.highSpeedCost != null ? card.highSpeedCost : card.highSpeedAsCost != null ? Math.max(0, effCost(p, card) - (card.cost - card.highSpeedAsCost)) : effCost(p, card);      // v592 highSpeedAsCost: "summon this card from the Hand as Cost N" (reductions still apply)
+const hsFulfil = (p, card) => { const f = card.highSpeedFulfil; return f && (!f.if || fxIf(p, G.p[other(p.key)], f.if, {})) ? Math.max(Math.min(effCost(p, card), card.cost - Object.values(card.reduction || {}).reduce((x, y) => x + y, 0)), effCost(p, card) - f.n) : effCost(p, card); };      // highSpeedFulfil {n, if}: "when summoning via this effect, fulfill n of its reduction symbols" (BS54-021)
+const hsCost = (p, card) => card.highSpeedCost != null ? card.highSpeedCost : card.highSpeedAsCost != null ? Math.max(0, effCost(p, card) - (card.cost - card.highSpeedAsCost)) : hsFulfil(p, card);;      // v592 highSpeedAsCost: "summon this card from the Hand as Cost N" (reductions still apply)
 function highSpeedOK(p, inst) {
   const card = CARDS[inst.id];
   if (!card || !(card.highSpeed || card.flashSummon) || !isSpiritForm(card) || !p.hand.includes(inst) || !summonOK(p, card)) return false;

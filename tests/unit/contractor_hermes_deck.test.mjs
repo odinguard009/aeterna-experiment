@@ -103,8 +103,8 @@ test('G18 Calchas LV2 refreshes only while a Spirit card is on the opposing Remo
   const r = await ev(`const c = sp('${CALC}', P, 3); c.exhausted = true; await BS.fireFx(P, 'ATTACKS', c); const a = c.exhausted; c.exhausted = true; P.onceUsed = {}; c.fxUsed = {}; O.removed.push(BS.mkInst('${T3}')); await BS.fireFx(P, 'ATTACKS', c); return [a, c.exhausted];`);
   assert.deepEqual(r, [true, false]);
 });
-test('G19 Iphicles: a card of the opposing Trash goes to the Removed Zone, counter +1 and draw 1', async () => {
-  const r = await ev(`const i = sp('${IPH}', P, 1); O.trash.push(BS.mkInst('${T4}')); dk('${T0}'); await BS.fireFx(P, 'SUMMONED', i); return [ids(O.removed), O.trash.length, P.count, P.hand.length];`);
+test('G19 Iphicles: a card of the opposing Trash is banished, counter +1 and draw 1', async () => {
+  const r = await ev(`const i = sp('${IPH}', P, 1); O.trash.push(BS.mkInst('${T4}')); dk('${T0}'); await BS.fireFx(P, 'SUMMONED', i); return [ids(O.banished), O.trash.length, P.count, P.hand.length];`);
   assert.deepEqual(r, [[T4], 0, 1, 1]);
 });
 test('G20 Iphicles: with an empty opposing Trash nothing follows (no counter, no draw)', async () => {
@@ -112,11 +112,11 @@ test('G20 Iphicles: with an empty opposing Trash nothing follows (no counter, no
   assert.deepEqual(r, [0, 0]);
 });
 test('G21 Eudoros with Hermes: two cores, the whole opposing Trash is banished, four cards make the opponent put a Hand card away', async () => {
-  const r = await ev(`nx('${HERMES}', P, 2); const e = sp('${EUDO}', P, 1); for (let i = 0; i < 4; i++) O.trash.push(BS.mkInst('${T4}')); hd('${T5}', O); await BS.fireFx(P, 'SUMMONED', e); return [e.cores, O.trash.length, O.removed.length, O.hand.length];`);
-  assert.deepEqual(r, [3, 0, 5, 0]);
+  const r = await ev(`nx('${HERMES}', P, 2); const e = sp('${EUDO}', P, 1); for (let i = 0; i < 4; i++) O.trash.push(BS.mkInst('${T4}')); hd('${T5}', O); await BS.fireFx(P, 'SUMMONED', e); return [e.cores, O.trash.length, O.banished.length, O.removed.length, O.hand.length];`);
+  assert.deepEqual(r, [3, 0, 4, 1, 0]);
 });
 test('G22 Eudoros: three banished cards put no Hand card away; without Hermes no cores are added', async () => {
-  const r = await ev(`const e = sp('${EUDO}', P, 1); for (let i = 0; i < 3; i++) O.trash.push(BS.mkInst('${T4}')); hd('${T5}', O); await BS.fireFx(P, 'SUMMONED', e); return [e.cores, O.removed.length, O.hand.length];`);
+  const r = await ev(`const e = sp('${EUDO}', P, 1); for (let i = 0; i < 3; i++) O.trash.push(BS.mkInst('${T4}')); hd('${T5}', O); await BS.fireFx(P, 'SUMMONED', e); return [e.cores, O.banished.length, O.hand.length];`);
   assert.deepEqual(r, [1, 3, 1]);
 });
 test('G23b PF5.5 REMOVED-ZONE: RETURN_TRASH from removed returns a matching card from the Removed Zone to the Hand; a match only in the Trash is not taken', async () => {

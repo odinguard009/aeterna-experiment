@@ -108,7 +108,7 @@ with sync_playwright() as p:
     pg, r = scen('sphinott-manifest-either-attack-step')
     chk('30 scenario sphinott: Manifest offered in the opposing Attack Step', ev(pg, "BS.manifestTargets(BS.G.p.player,SC.sphinott,'flash').includes(SC.ometeotl)"))
     ev(pg, "(async()=>{await BS.doManifest(BS.G.p.player,SC.sphinott,SC.ometeotl,'flash')})();1"); settle(pg)
-    chk('31 ... When Manifests destroys up to 20000 BP and banishes one', ev(pg, "(()=>{const O=BS.G.p.opponent;const gone=[SC.big,SC.mid,SC.small].filter(x=>!O.spirits.includes(x));return gone.length>=1&&O.removed.length===1})()"), ev(pg, "BS.G.history.slice(-6)"))
+    chk('31 ... When Manifests destroys up to 20000 BP and banishes one', ev(pg, "(()=>{const O=BS.G.p.opponent;const gone=[SC.big,SC.mid,SC.small].filter(x=>!O.spirits.includes(x));return gone.length>=1&&O.banished.length===1})()"), ev(pg, "BS.G.history.slice(-6)"))
     pg, r = scen('magmatodon-reveal-deploys-ometeotl')
     ev(pg, "(async()=>{await BS.fireFx(BS.G.p.player,'SUMMONED',SC.magmatodon)})();1"); settle(pg)
     chk('32 scenario magmatodon: Ometeotl deployed, Lava Fish added, opposing Spirit destroyed', ev(pg, "(()=>{const P=BS.G.p.player;return P.nexus.some(n=>n.id==='BS74-CX01'&&n.soul)&&P.hand.some(h=>h.id==='BS75-012')&&!BS.G.p.opponent.spirits.includes(SC.victim)})()"), ev(pg, "BS.G.history.slice(-6)"))

@@ -1289,6 +1289,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   }
  },

@@ -69,6 +69,7 @@
   "flashSummon",
   "summonIf",
   "reduceIf",
+  "highSpeedFulfil",
   "reduceAllSlotsGe",
   "reducePerOppReserve",
   "legacyExFor",

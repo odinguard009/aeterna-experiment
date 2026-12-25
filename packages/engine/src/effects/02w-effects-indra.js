@@ -67,15 +67,16 @@ function soulEnterHook(p, inst) {
   const mn = G && G.evQ && p.mirage && CARDS[p.mirage.id].mirageNexus;
   if (mn && mn.soul && CARDS[inst.id].name.endsWith(mn.name) && !G.evQ.some(e => e.type === 'MIRAGE_SUMMON' && e.key === p.key)) G.evQ.push({ type: 'MIRAGE_SUMMON', key: p.key, inst });
 }
-/* v576 BS74-064 The Dana Sniper: Mirage STATIC DESTROY_UNPREVENTABLE {costLe}: "your Destruction Effects can't be prevented by opposing Cost N or less Spirit/Ultimate effects". Read by removeSpirit: the can't-be-destroyed / remain-on-Field statics (NO_DESTROY_OPP, REMAIN_DESTROY) held by such a Spirit/Ultimate don't stop the Spirit the effect destroys. (Other prevention such as UNAFFECTED is target immunity and is not touched.) */
+/* v576 BS74-064 The Dana Sniper: Mirage STATIC DESTROY_UNPREVENTABLE {costLe}: "your Destruction Effects can't be prevented by opposing Cost N or less Spirit/Ultimate effects". Read by removeSpirit: the can't-be-destroyed static (NO_DESTROY_OPP) held by such a Spirit/Ultimate doesn't stop the Spirit the effect destroys. The same holds for UNAFFECTED held by such a card (official Q&A of BS74-064: 'unaffected' effects can't prevent it either; read by unaffectedBy in 02a). */
 function destroyUnpreventable(byKey, holder) {
-  if (G && G.fxUnprev) return true;      // v640 an ignoreImmune action also beats can't-be-destroyed / remain-on-Field statics (official Q&A of BS60-X09)
+  if (G && G.fxUnprev) return true;      // v640 an ignoreImmune action also beats can't-be-destroyed statics; remain-on-Field effects still work (official Q&A of BS60-X09, BS74-064)
   const m = G && G.p[byKey] && G.p[byKey].mirage; if (!m || !holder || !CARDS[holder.id] || !['Spirit', 'Ultimate'].includes(CARDS[holder.id].type)) return false;
   return fxEntries(m).some(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === 'DESTROY_UNPREVENTABLE' && CARDS[holder.id].cost <= e.costLe);
 }
 const unprevPred = (e, h) => !destroyUnpreventable(G.fxBy, h);
 function nexusShielded(p, n) {
   if (nexusSwapSave(p, n)) return true;
+  if (G && G.fxUnprev && G.fxBy !== p.key) return false;
   if (nexusGuarded(p, n)) return true;
   if (!G || !G.fxBy || G.fxBy === p.key || !p.nexus.includes(n) || !mirageShield(p, n)) return false;
   log(`${CARDS[n.id].name} can't be destroyed by opposing effects (${CARDS[p.mirage.id].name} is set).`); return true;

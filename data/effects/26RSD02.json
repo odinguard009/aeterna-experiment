@@ -209,7 +209,8 @@
     ]
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RSD02-010",
@@ -480,6 +481,7 @@
    "Legacy"
   ],
   "legacy": true,
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  }
 ]

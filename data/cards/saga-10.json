@@ -7624,7 +7624,8 @@
         6,
         7,
         8
-       ]
+       ],
+       "noBraveCost": true
       },
       "armor": true
      },
@@ -7654,7 +7655,9 @@
         "red",
         "white"
        ]
-      }
+      },
+      "orFaceDown": true,
+      "banish": true
      }
     ],
     "raw": "[LV2] (When Attacks) The opposing Bursts can't activate. Also, you can banish a Red/White/facedown card from the opposing Removed Zone."
@@ -16000,7 +16003,8 @@
      "FLASH"
     ],
     "if": {
-     "attackStep": true
+     "attackStep": true,
+     "oppTurn": false
     },
     "cost": {
      "nexusToVoid": 3
@@ -16023,7 +16027,8 @@
      "FLASH"
     ],
     "if": {
-     "attackStep": true
+     "attackStep": true,
+     "oppTurn": false
     },
     "once": true,
     "cost": {
@@ -17297,7 +17302,8 @@
      "family": [
       "Armored Dragon"
      ],
-     "costGe": 6
+     "costGe": 6,
+     "noBraveCost": true
     },
     "if": {
      "oppTurn": false

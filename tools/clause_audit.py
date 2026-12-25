@@ -65,6 +65,7 @@ def audit_card(c):
         if bp_acts and re.search(r'During this battle', body) and not any(x.get('battle') for x in bp_acts):      # only the BP actions have a `battle` option; CANT_BLOCK_OPP is battle-scoped by its own mark (noBlockB / G.battleNo); other actions were not checked
             out.append(('BATTLE', e.get('trigger')))
         if (e.get('trigger') not in ('STATIC', 'ACTIVATE') and not e.get('invoke') and not e.get('optional')
+                and not any(x.get('may') for x in e.get('actions') or [] if isinstance(x, dict))
                 and re.match(r'(?:If [^.]*?, )?[Yy]ou can\b', body)):
             out.append(('OPTIONAL', e.get('trigger')))
     out += once_missing(c) + level_unheaded(c)

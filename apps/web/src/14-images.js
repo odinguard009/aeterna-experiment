@@ -102,14 +102,17 @@ function refreshViews() {
   renderLobby();
   if ($('view-deckbuilder').classList.contains('active')) renderDeckBuilder();
   if ($('view-library').classList.contains('active')) renderLibrary();
+  libCount();
   if (G && $('view-playmat').classList.contains('active')) render();
 }
 
 /* ---------- library page ---------- */
 function libMsg(t, bad) { const m = $('lib-msg'); m.textContent = t; m.className = 'lib-msg' + (bad ? ' bad' : ''); }
-function renderLibrary() {
-  const ids = Object.keys(CARDS).filter(id => !CARDS[id].token && !id.startsWith('TRAIN-')), part = ids.filter(id => fxMarked(CARDS[id])).length;      // v0.79.0 (A1): two counts; v0.80.1: built-in Training cards are not counted
+function libCount() {      // the import part of Settings > Cards And Saved Data
+  const ids = Object.keys(CARDS).filter(id => CARDS[id] && !CARDS[id].token && !id.startsWith('TRAIN-')), part = ids.filter(id => fxMarked(CARDS[id])).length;      // v0.79.0 (A1): two counts; v0.80.1: built-in Training cards are not counted
   $('lib-imgcount').textContent = `${Object.keys(IMG).length} image(s) loaded · ${ids.length.toLocaleString('en-US')} card(s) known: ${(ids.length - part).toLocaleString('en-US')} complete, ${part.toLocaleString('en-US')} marked "!" (effect not fully implemented)`;
+}
+function renderLibrary() {
   libBar();
   renderLore();                                            // v0.131.0 U14g: the Lore section
   renderLibraryGrid();                                     // v0.111.0 (card images): the browsable card grid below

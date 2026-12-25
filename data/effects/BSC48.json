@@ -113,6 +113,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   },
   "effects": [
@@ -1132,7 +1135,10 @@
      "n": 1
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "types": [
+    "Spirit"
+   ]
   },
   "effects": [
    {
@@ -1785,7 +1791,6 @@
     "from": {
      "types": [
       "Spirit",
-      "Ultimate",
       "Nexus",
       "Magic"
      ]

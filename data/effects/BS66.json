@@ -733,7 +733,8 @@
      {
       "do": "MILL_OPP",
       "perOppMatch": {
-       "costLe": 8
+       "costLe": 8,
+       "noBraveCost": true
       },
       "each": 3
      }
@@ -1431,7 +1432,7 @@
       "byCost": true,
       "total": 15,
       "if": {
-       "oppRemovedGe": 1
+       "oppBanishedGe": 1
       }
      }
     ],

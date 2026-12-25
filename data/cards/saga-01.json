@@ -1307,7 +1307,7 @@
     "if": {
      "ctrl": {
       "n": 1,
-      "type": "Both",
+      "type": "Spirit",
       "colors": [
        "red"
       ],
@@ -17292,7 +17292,7 @@
        "if": {
         "ctrl": {
          "n": 4,
-         "type": "Both",
+         "type": "Spirit",
          "family": "Magician"
         }
        }
@@ -21824,7 +21824,7 @@
        "if": {
         "ctrl": {
          "n": 1,
-         "type": "Both",
+         "type": "Spirit",
          "symbolsGe": 2
         }
        }
@@ -22356,7 +22356,7 @@
        "if": {
         "ctrl": {
          "n": 1,
-         "type": "Both",
+         "type": "Spirit",
          "symbolsGe": 2
         }
        }
@@ -22617,7 +22617,7 @@
        "if": {
         "ctrl": {
          "n": 1,
-         "type": "Both",
+         "type": "Spirit",
          "symbolsGe": 2
         }
        }
@@ -36391,7 +36391,8 @@
      {
       "do": "SUMMON_HAND",
       "match": {
-       "type": "Spirit"
+       "type": "Spirit",
+       "keyword": "Tribute"
       },
       "pay": true,
       "noFx": true,
@@ -41075,7 +41076,10 @@
       "count": 3
      }
     ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by an opposing Spirit, refresh three of your Yellow Spirits."
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by an opposing Spirit, refresh three of your Yellow Spirits.",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },

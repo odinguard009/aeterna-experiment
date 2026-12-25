@@ -33,7 +33,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, instead, destroy an opposing 5000 BP or less Spirit."
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, instead, destroy an opposing 5000 BP or less Spirit.",
+    "spiritOnly": true
    }
   ]
  },

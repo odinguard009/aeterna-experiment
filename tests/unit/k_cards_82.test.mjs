@@ -199,8 +199,8 @@ test('K-879 BS13-066 returns a Void core when an opposing effect or battle destr
     await BS.fireFx(P, 'ALLY_DIED', null, { subject: y, byOpp: true }); out.push(P.reserve.n - rs);
     await BS.fireFx(P, 'ALLY_DIED', null, { subject: y }); out.push(P.reserve.n - rs);
     const s = BS.mkInst('BS01-001'); s.cores = 1; s.exhausted = true; P.spirits = [s]; G.active = O.key; G.step = 5; rs = P.reserve.n;
-    await BS.fireFx(P, 'OWN_LIFE_HIT', null, {}); out.push(P.reserve.n - rs, !!s.exhausted);
-    n.cores = 2; await BS.fireFx(P, 'OWN_LIFE_HIT', null, {}); out.push(P.reserve.n - rs, !!s.exhausted);
+    await BS.fireFx(P, 'OWN_LIFE_HIT', null, { attacker: BS.mkInst('BS01-001') }); out.push(P.reserve.n - rs, !!s.exhausted);
+    n.cores = 2; await BS.fireFx(P, 'OWN_LIFE_HIT', null, { attacker: BS.mkInst('BS01-001') }); out.push(P.reserve.n - rs, !!s.exhausted);
     return out; })()`);
   assert.deepEqual(r, [1, 1, 0, true, 1, false], JSON.stringify(r));
 });
@@ -271,9 +271,9 @@ test('K-885 BS09-033 refreshes three Yellow Spirits when your Life is reduced an
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true;
     const out = []; const w = BS.mkInst('BS09-033'); w.cores = 1;
     const ys = [0, 1, 2, 3].map(() => { const y = BS.mkInst('BS02-049'); y.cores = 1; y.exhausted = true; return y; });
-    P.spirits = [w, ...ys]; G.active = O.key; G.step = 5;
-    await BS.fireFx(P, 'OWN_LIFE_HIT', null, {}); out.push(ys.filter(y => !y.exhausted).length);
-    G.active = P.key; ys.forEach(y => { y.exhausted = true; }); await BS.fireFx(P, 'OWN_LIFE_HIT', null, {}); out.push(ys.filter(y => !y.exhausted).length);
+    P.spirits = [w, ...ys]; G.active = O.key; G.step = 5; const at = { attacker: BS.mkInst('BS01-001') };      // the text names an opposing Spirit
+    await BS.fireFx(P, 'OWN_LIFE_HIT', null, at); out.push(ys.filter(y => !y.exhausted).length);
+    G.active = P.key; ys.forEach(y => { y.exhausted = true; }); await BS.fireFx(P, 'OWN_LIFE_HIT', null, at); out.push(ys.filter(y => !y.exhausted).length);
     const p = BS.mkInst('BS09-011'); p.cores = 3; const e = BS.mkInst('BS01-001'); e.cores = 2; O.spirits = [e]; P.spirits = [p]; const red = BS.mkInst('BS01-001');
     G.active = O.key; G.step = 5; const rs = O.reserve.n;
     await BS.fireFx(P, 'ALLY_DIED', null, { subject: red }); out.push(e.cores, O.reserve.n - rs);

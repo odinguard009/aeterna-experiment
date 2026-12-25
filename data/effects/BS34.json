@@ -95,8 +95,8 @@
      3
     ],
     "if": {
-     "step": "ATTACK",
-     "selfSoul": true
+     "selfSoul": true,
+     "selfAttacking": true
     }
    }
   ],

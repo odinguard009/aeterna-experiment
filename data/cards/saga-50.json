@@ -751,7 +751,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "trueRelease": true
  },
  {
   "id": "26RBS01-014",
@@ -1677,7 +1678,8 @@
     ],
     "raw": "[LV2] (True Release) (When Destroyed) For each Spirit with Shamanism you control, draw a card."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS01-029",
@@ -2343,7 +2345,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) You can target an opposing Spirit without (Soul Core) on it. Exhaust it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS01-040",
@@ -3459,7 +3462,8 @@
   ],
   "rcode": "M",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS01-056",
@@ -5923,7 +5927,8 @@
   ],
   "rcode": "C",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS01-092",
@@ -6145,7 +6150,8 @@
   ],
   "rcode": "C",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS01-095",
@@ -6400,7 +6406,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "trueRelease": true
  },
  {
   "id": "26RBS01-098",
@@ -6784,7 +6791,8 @@
     "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) At the end of battle of your Spirit with Amplify, target one of your attacking Spirits. Send a core, besides (Soul Core), from your Trash to it.",
     "sameName": true
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS01-103",
@@ -6869,7 +6877,8 @@
   ],
   "rcode": "C",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS01-104",
@@ -7030,7 +7039,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "trueRelease": true
  },
  {
   "id": "26RBS01-106",
@@ -7880,7 +7890,8 @@
        "do": "REVEAL_PICK",
        "n": 1,
        "match": {
-        "type": "Magic"
+        "type": "Magic",
+        "color": "yellow"
        },
        "rest": "either"
       }
@@ -8231,7 +8242,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} If your Spirit with Clash is attacking, exhaust this Spirit ▶ Target an opposing Spirit. During this battle, it can block even in exhausted state."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS01-X02",
@@ -8424,7 +8436,8 @@
   ],
   "rcode": "X",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS01-X05",
@@ -8509,7 +8522,8 @@
   ],
   "rcode": "X",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS01-X06",
@@ -8905,7 +8919,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When the BP of your Spirit with Amplify becomes 6000 or more, target an opposing 3000 BP or less Spirit. Return it to the Hand."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS01-X11",
@@ -9152,7 +9167,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "trueRelease": true
  },
  {
   "id": "26RBS01-X14",
@@ -9388,10 +9404,12 @@
     "to": "own",
     "n": 2,
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "oppTurn": false
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS01-X17",
@@ -9837,7 +9855,8 @@
      "keyword": "Clash"
     },
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -9846,7 +9865,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When only the opposing Spirit is destroyed by your Spirit with Clash via BP comparison, you can refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-006",
@@ -9996,7 +10016,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "trueRelease": true
  },
  {
   "id": "26RBS02-008",
@@ -10465,7 +10486,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) If your Spirit is destroyed this turn, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-015",
@@ -11052,7 +11074,8 @@
     ],
     "raw": "[LV2] (True Release) (When Destroyed) You can activate this Spirit's Shamanism."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-024",
@@ -11566,7 +11589,10 @@
       "do": "SELF_TO_HAND"
      }
     ],
-    "raw": "(Your Turn) (Can't Stack) When opposing Spirits are heavily exhausted by your effect, if you control any \"Primeval Floodragon\" family Spirit/Nexus, you can return this card from your Trash to the Hand."
+    "raw": "(Your Turn) (Can't Stack) When opposing Spirits are heavily exhausted by your effect, if you control any \"Primeval Floodragon\" family Spirit/Nexus, you can return this card from your Trash to the Hand.",
+    "match": {
+     "noUlt": true
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -11582,7 +11608,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) The opponent targets a refreshed Spirit they control. Exhaust it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-033",
@@ -11651,7 +11678,8 @@
   ],
   "rcode": "M",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS02-034",
@@ -11938,7 +11966,10 @@
      "step": "ATTACK",
      "oppTurn": false
     },
-    "exSide": "any"
+    "exSide": "any",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },
@@ -12062,7 +12093,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "trueRelease": true
  },
  {
   "id": "26RBS02-040",
@@ -12212,7 +12244,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "trueRelease": true
  },
  {
   "id": "26RBS02-042",
@@ -12709,7 +12742,8 @@
      2
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-049",
@@ -12940,7 +12974,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Main Step) When your Spirit is summoned, this Spirit refreshes."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-053",
@@ -13069,7 +13104,8 @@
     ],
     "raw": "[LV2] (True Release) (Your End Step) (Can't Stack) If this Spirit is in exhausted state, you can target one of your \"Topaz\" family Spirits. Refresh it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-055",
@@ -13581,7 +13617,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) When this Spirit's attack reduces the opposing Life, if it's the second or subsequent attack of the turn, you can put a core from the Void to your Life."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-062",
@@ -14085,7 +14122,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "trueRelease": true
  },
  {
   "id": "26RBS02-070",
@@ -14376,7 +14414,8 @@
     ],
     "raw": "[LV2] (True Release) (Start of Either Attack Step) You can target one of your \"Cyantree\" family Nexuses. Send one or more cores from your Field/Reserve to it, and during this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-074",
@@ -14455,7 +14494,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) At the end of the battle of your 10000 BP or more Spirit, target one of your non-attacking Spirits. Send a core, besides (Soul Core), from your Trash to it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-075",
@@ -14511,7 +14551,8 @@
      2
     ],
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -14732,6 +14773,9 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
   ]
@@ -14948,7 +14992,8 @@
     ],
     "raw": "[LV2] (True Release) (Your End Step) You can target a Spirit with When Blocks effect you control. Refresh it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-082",
@@ -15026,7 +15071,8 @@
     "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you make the second or subsequent attack of the turn, and the Spirit that attacks has the \"Wailwraith\"/\"Hexcraft\" family, target a Cost 4 or less Spirit card in your Trash. Return it to the Hand.",
     "sameName": true
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-083",
@@ -15336,7 +15382,8 @@
     ],
     "raw": "[LV2] (True Release) (Opposing Attack Step) {{Invoke|Flash}} Pay one cost ▶ During this step, this Nexus doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-087",
@@ -15856,7 +15903,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When the opposing Life is reduced by your 10000 BP or more Spirit, you can reveal a card from your decktop. If that's a \"Red Cloud\" family Spirit card, add it to the Hand. Return any remaining card to the deckbottom."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X02",
@@ -15944,7 +15992,8 @@
   ],
   "rcode": "X",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X03",
@@ -16258,7 +16307,8 @@
      "oppTurn": false
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X07",
@@ -16339,9 +16389,13 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X08",
@@ -16431,7 +16485,8 @@
      }
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X09",
@@ -16507,6 +16562,9 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
   ]
@@ -16582,7 +16640,8 @@
      "oppTurn": false
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X11",
@@ -16750,7 +16809,8 @@
     ],
     "raw": "[LV2] (True Release) (When Blocks) (Once Per Turn) Refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X13",
@@ -16829,7 +16889,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When you make the second or subsequent attack of the turn, if the Spirit that attacks has the \"Wailwraith\"/ \"Hexcraft\" family, you can draw a card."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X14",
@@ -16925,7 +16986,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) {{Invoke|Flash}} (Once Per Turn) Return one of your Cost 6 or less Spirits to the Hand ▶ During this turn, this Spirit gains an extra Yellow symbol."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X15",
@@ -17060,7 +17122,8 @@
      "family": [
       "Cyantree"
      ],
-     "originalNexus": true
+     "originalNexus": true,
+     "noUlt": true
     },
     "if": {
      "step": "ATTACK"
@@ -17072,7 +17135,8 @@
      }
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X17",
@@ -17237,7 +17301,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target up to two of your \"Cyantree\" family Nexuses. Send one or more cores from your Field/Reserve to them, and during this step, they don't activate their Nexus effects, and are treated as Spirits with \"LV1 5000 BP, LV2 7000 BP.\""
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-001",
@@ -17583,7 +17648,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) At the end of the battle of your 10000 BP or more Spirit, target one of your \"Red Cloud\"/ \"Windflame\"/ \"Dayspring\" family Spirits. Send a core, besides (Soul Core), from your Trash to it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-006",
@@ -17825,7 +17891,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) At the end of battle, if this Spirit has 30000 BP or more, and you pay two costs, refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-009",
@@ -18550,7 +18617,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target up to two opposing Cost 4 or less Spirits. Send a total of two cores, besides (Soul Core), from them to the Reserve. If it depletes, draw a card."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-020",
@@ -19026,7 +19094,7 @@
     ],
     "if": {
      "ctrl": {
-      "type": "Both",
+      "type": "Spirit",
       "team": "Primeval Floodragon",
       "costGe": 8
      }
@@ -19050,7 +19118,7 @@
     "if": {
      "not": {
       "ctrl": {
-       "type": "Both",
+       "type": "Spirit",
        "team": "Primeval Floodragon",
        "costGe": 8
       }
@@ -19148,7 +19216,8 @@
     ],
     "raw": "[LV2] (True Release) (Your End Step) If you control any \"Swordish\", refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-030",
@@ -19241,7 +19310,8 @@
   ],
   "rcode": "R",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS03-031",
@@ -19336,7 +19406,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack/Block) {{Invoke|Flash}} Target an opposing attacking/blocking Spirit. Heavy exhaust it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-032",
@@ -19470,7 +19541,8 @@
      }
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-034",
@@ -19801,7 +19873,8 @@
   ],
   "rcode": "C",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS03-039",
@@ -20001,7 +20074,7 @@
     "optional": true,
     "if": {
      "ctrl": {
-      "type": "Both",
+      "type": "Spirit",
       "family": "Wollaguard",
       "nexus": true,
       "n": 3
@@ -20016,7 +20089,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) If you control three or more \"Wollaguard\" family Spirits/Nexuses, this Spirit can refresh. If refreshed, during this turn, this Spirit can't attack."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-042",
@@ -20234,7 +20308,8 @@
     ],
     "raw": "[LV2] (True Release) (When Blocks) Target an opposing non-attacking 7000 BP or less Spirit. Return it to the Hand. If you control three or more Spirits with When Blocks effects, target two Spirits instead."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-045",
@@ -20850,7 +20925,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) When blocked, target an opposing blocking Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-055",
@@ -21252,7 +21328,8 @@
   ],
   "rcode": "R",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS03-060",
@@ -21768,7 +21845,8 @@
     ],
     "raw": "[LV2] (True Release) (Either Attack Step) (Once Per Turn) When your Spirits that are originally Nexuses are destroyed via BP comparison, target one of such destroyed Spirits. Return it to the Hand."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-068",
@@ -21893,7 +21971,8 @@
     ],
     "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Destroy one of your \"Cyantree\" family Nexuses ▶ During this battle, this Spirit gains +4000 BP."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-070",
@@ -22124,7 +22203,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) (Once Per Turn) Target one of your Cost 6 or more Blue Spirits with no printed effects. Refresh it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-074",
@@ -22318,7 +22398,8 @@
     ],
     "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)"
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-077",
@@ -22641,7 +22722,8 @@
     ],
     "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target a \"Wollaguard\" family Spirit you control. Refresh it. Then, during this turn, it can't attack."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-081",
@@ -22743,7 +22825,8 @@
     "once": true,
     "sameName": true
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-082",
@@ -22898,7 +22981,8 @@
     ],
     "raw": "[LV2] (True Release) (Opposing Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target one of your Blue Spirits with no printed effects. Refresh it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-084",
@@ -22992,7 +23076,8 @@
     ],
     "raw": "[LV2] (True Release) (Your End Step) You can target one of your \"Venabeast\"/\"Sylvareign\" family Spirits. Refresh it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-085",
@@ -23853,7 +23938,8 @@
   ],
   "rcode": "X",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X02",
@@ -23943,7 +24029,8 @@
   ],
   "rcode": "X",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X03",
@@ -24015,7 +24102,8 @@
     "raw": "[LV2] (True Release) (During Attack) At the end of battle, send an opposing Life to Reserve. You can only use this effect of the same card name once per turn.",
     "sameName": true
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X04",
@@ -24103,7 +24191,8 @@
     ],
     "raw": "[LV2] (True Release) {{Invoke|Main}} (Once Per Turn) Target a Purple Spirit card in your Trash. During this step, one of its Purple symbols is treated as a Purple EX symbol."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X05",
@@ -24182,7 +24271,8 @@
     ],
     "raw": "[LV2] (True Release) (When Blocks) Target an opposing attacking Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X06",
@@ -24256,7 +24346,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target an opposing Cost 5 or less Spirit. Send cores from it to the Reserve until one core, besides (Soul Core), remains."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X07",
@@ -24341,7 +24432,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step){{Invoke|Flash}} Exhaust one of your \"Swordish\" Tokens ▶ Refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X08",
@@ -24432,7 +24524,8 @@
   ],
   "rcode": "X",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X09",
@@ -24625,7 +24718,8 @@
     "raw": "[LV2] (True Release) (When Attacks/Blocks) (Once Per Turn) You can show a \"Leucomyst\"/ \"Wollaguard\" family card from your Hand to the opponent and return it to the deckbottom. If returned, draw a card. When you draw, if your Hand is two or less, draw two cards instead.",
     "onceKey": "ab"
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X11",
@@ -24699,7 +24793,7 @@
     "optional": true,
     "if": {
      "ctrl": {
-      "type": "Both",
+      "type": "Spirit",
       "family": "Wollaguard",
       "nexus": true,
       "n": 3
@@ -24714,7 +24808,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) If you control three or more \"Wollaguard\" family Spirits/Nexuses, this Spirit can refresh. If this Spirit refreshes, during this turn, it can't attack."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X12",
@@ -24799,7 +24894,8 @@
   ],
   "rcode": "X",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X13",
@@ -24958,7 +25054,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) (Once Per Turn) You can summon a Cost 2/4 Yellow Spirit card from your Hand. If your Life is at three or less, you can summon it without paying the cost."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS03-X14",
@@ -25113,7 +25210,8 @@
   ],
   "rcode": "X",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RCB01-001",
@@ -26010,7 +26108,7 @@
     "if": {
      "ctrl": {
       "n": 1,
-      "type": "Both",
+      "type": "Spirit",
       "family": "GAIM",
       "other": true
      }
@@ -26148,7 +26246,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "trueRelease": true
  },
  {
   "id": "26RCB01-015",
@@ -27172,7 +27271,8 @@
   ],
   "rcode": "R",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RCB01-029",
@@ -27622,7 +27722,8 @@
     ],
     "raw": "[LV2] (True Release) (When Blocks) You can use the Flash effect of a \"RYUKI\" family Magic card from your Hand, without paying the cost."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RCB01-036",
@@ -29146,7 +29247,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) At the end of battle, if all your Spirits have the \"EX-AID\" family, target an opposing Cost 6 or less Spirit. Destroy it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RCB01-056",
@@ -29284,7 +29386,8 @@
     },
     "if": {
      "step": "ATTACK",
-     "handLe": 4
+     "handLe": 4,
+     "oppTurn": false
     },
     "actions": [
      {
@@ -29314,7 +29417,8 @@
     ],
     "raw": "[LV2] (True Release) (Your End Step) You can target one of your \"Kamen Rider Gaim\". Send up to two cores, besides (Soul Core), from your Trash to it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RCB01-058",
@@ -29397,7 +29501,8 @@
     ],
     "sameName": true
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RCB01-059",
@@ -30847,7 +30952,8 @@
     ],
     "raw": "[LV1-2] (Either Attack Step) If all your Spirits have the \"EX-AID\" family, this Spirit can't be targeted by opposing Magic effects."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RCB02-001",
@@ -33408,7 +33514,8 @@
        "family": [
         "Idol"
        ]
-      }
+      },
+      "banish": true
      },
      {
       "do": "DRAW",
@@ -35521,7 +35628,10 @@
       }
      }
     ],
-    "raw": "[LV2] (Opposing Attack Step) When opposing Spirit refreshes, target one of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\". During this turn, give it +4000 BP."
+    "raw": "[LV2] (Opposing Attack Step) When opposing Spirit refreshes, target one of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\". During this turn, give it +4000 BP.",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },
@@ -38064,7 +38174,8 @@
     ],
     "raw": "[LV2] (True Release) (Your End Step) If you control two or more exhausted Red Stella Spirits, refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-011",
@@ -38370,7 +38481,8 @@
      }
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-015",
@@ -39093,7 +39205,8 @@
   ],
   "rcode": "R",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RDB01-026",
@@ -39439,7 +39552,8 @@
      }
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-030",
@@ -39512,7 +39626,8 @@
     ],
     "raw": "[LV2] (True Release) (When Blocks) Target an opposing attacking Spirit. During this battle, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-031",
@@ -39597,7 +39712,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target one of your \"Rei-Ohba\". During this turn, give it +5000 BP."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-032",
@@ -40183,7 +40299,8 @@
     "once": true,
     "optional": true,
     "match": {
-     "costLe": 3
+     "costLe": 3,
+     "noUlt": true
     },
     "if": {
      "allHave": {
@@ -40390,7 +40507,8 @@
     ],
     "raw": "[LV2] (True Release) {{RC|\"Gail Fenique\"}} (During Attack) At the end of battle, you can target one of your \"Gail Fenique\". Refresh it. You can only use Ringing Charge once per turn."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-044",
@@ -40558,7 +40676,8 @@
   ],
   "rcode": "M",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RDB01-046",
@@ -40756,7 +40875,11 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Can't Stack) When only the opposing Spirit is destroyed by your Red Stella Spirits via BP comparison, draw a card."
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When only the opposing Spirit is destroyed by your Red Stella Spirits via BP comparison, draw a card.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -40973,7 +41096,8 @@
      "oppTurn": false
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-052",
@@ -41133,10 +41257,12 @@
      "costLe": 3
     },
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "step": "MAIN"
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-054",
@@ -41979,7 +42105,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) If you control three or more exhausted Red Stella Spirits, during this battle, this Spirit gains an extra Red symbol."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-X03",
@@ -42159,7 +42286,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When this Spirit's attack reduces the opposing Life, if all your Spirits/Nexuses have Green Wave, and you pay two costs, refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-X05",
@@ -42256,7 +42384,8 @@
      }
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-X06",
@@ -43098,7 +43227,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "trueRelease": true
  },
  {
   "id": "26RSD01-011",
@@ -44042,7 +44172,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "trueRelease": true
  },
  {
   "id": "26RSD02-010",
@@ -44494,7 +44625,8 @@
   ],
   "rcode": "X",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RSD03-001",
@@ -45068,7 +45200,8 @@
     ],
     "raw": "[LV2] (True Release){{Invoke|Main}} (Once Per Turn) Show a Cost 4 or less \"Armored Fish\" family card from your Hand to the opponent. Return it to the deckbottom ▶ Draw a card."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD03-011",
@@ -45436,7 +45569,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) Besides this Spirit, target an \"Armored Fish\" family Spirit you control. Refresh it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD04-001",
@@ -46066,9 +46200,14 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD04-011",
@@ -46193,7 +46332,8 @@
        "match": {
         "family": [
          "Mineroid"
-        ]
+        ],
+        "color": "white"
        },
        "drawEach": true
       }
@@ -46791,7 +46931,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "trueRelease": true
  },
  {
   "id": "26RSD05-007",
@@ -46876,7 +47017,7 @@
   "families": [
    "Thunder Dragon"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nYou can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it.\n\n[LV2] (True Release) (When Attacks)\nYou can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it.",
+  "text": "[LV1][LV2] (When Summoned)\nTarget an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it.\n\n[LV2] (True Release) (When Attacks)\nTarget an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it.",
   "image": "26RSD05-008.png",
   "block": "A",
   "saga": 50,
@@ -46888,7 +47029,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -46896,14 +47036,13 @@
       "zeroDestroy": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ATTACKS",
     "lv": [
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -46911,7 +47050,7 @@
       "zeroDestroy": true
      }
     ],
-    "raw": "[LV2] (True Release) (When Attacks) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -47069,7 +47208,8 @@
     "once": true,
     "sameName": true
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD05-011",
@@ -48084,7 +48224,8 @@
   ],
   "rcode": "C",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RSD06-011",
@@ -48145,7 +48286,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "noStack": true
    }
   ]
  },
@@ -48400,7 +48542,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) When the opponent would block, unless they exhaust a Spirit they control other than the blocking Spirit, they can't block."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD06-X02",
@@ -49215,7 +49358,8 @@
   ],
   "rcode": "C",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RSD07-012",
@@ -50371,7 +50515,8 @@
     ],
     "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} If you used any \"Sword Eye\" family Magic card this turn, exhaust this Nexus ▶ Target an opposing 4000 BP or less Spirit. Return it to the Hand."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD08-012",
@@ -50634,7 +50779,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) If you used any Yellow Rise Magic card this turn, target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD08-X02",
@@ -50727,7 +50873,8 @@
   ],
   "rcode": "X",
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
+  "trueRelease": true
  },
  {
   "id": "26RSD09-001",
@@ -51043,7 +51190,8 @@
      2
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD09-007",
@@ -54449,7 +54597,8 @@
        "family": [
         "Idol"
        ]
-      }
+      },
+      "banish": true
      },
      {
       "do": "REVEAL_PICK",

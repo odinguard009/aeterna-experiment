@@ -373,7 +373,8 @@
      {
       "do": "SUMMON_HAND",
       "match": {
-       "type": "Spirit"
+       "type": "Spirit",
+       "keyword": "Tribute"
       },
       "pay": true,
       "noFx": true,

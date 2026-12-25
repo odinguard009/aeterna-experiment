@@ -1266,7 +1266,10 @@
        "noText": true
       }
      }
-    ]
+    ],
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },

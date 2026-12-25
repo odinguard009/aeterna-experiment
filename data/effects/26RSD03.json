@@ -249,7 +249,8 @@
     ],
     "raw": "[LV2] (True Release){{Invoke|Main}} (Once Per Turn) Show a Cost 4 or less \"Armored Fish\" family card from your Hand to the opponent. Return it to the deckbottom ▶ Draw a card."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD03-011",
@@ -457,6 +458,7 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) Besides this Spirit, target an \"Armored Fish\" family Spirit you control. Refresh it."
    }
-  ]
+  ],
+  "trueRelease": true
  }
 ]

@@ -478,6 +478,10 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit",
+    "Nexus"
    ]
   }
  },
@@ -504,22 +508,20 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ALLY_ATTACKS",
+    "trigger": "STATIC",
     "zone": "mirage",
+    "bp": 5000,
+    "to": "own",
     "match": {
      "family": [
       "Primordial"
-     ]
+     ],
+     "type": "Spirit"
     },
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "to": "attacker"
-     }
-    ],
-    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) All your \"Primordial\" family Spirits gain +5000 BP.",
-    "spiritOnly": true
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -536,7 +538,8 @@
       "do": "SUMMON_MIRAGE_SELF_PAID",
       "if": {
        "prev": true
-      }
+      },
+      "costN": 1
      },
      {
       "do": "DESTROY",
@@ -546,7 +549,10 @@
       }
      }
     ],
-    "raw": "During Set Flash - (Either Attack Step) By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate."
+    "raw": "During Set Flash - (Either Attack Step) By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate.",
+    "if": {
+     "attackStep": true
+    }
    }
   ]
  },
@@ -738,7 +744,8 @@
       },
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -777,7 +784,8 @@
       },
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -894,7 +902,8 @@
     "once": true,
     "optional": true,
     "if": {
-     "attackStep": true
+     "attackStep": true,
+     "oppTurn": false
     },
     "actions": [
      {
@@ -1277,6 +1286,10 @@
      "do": "HEAVY_EXHAUST_OPP",
      "n": 2
     }
+   ],
+   "types": [
+    "Spirit",
+    "Ultimate"
    ]
   },
   "effects": [
@@ -1627,7 +1640,6 @@
      3
     ],
     "if": {
-     "byOppFx": true,
      "nexusGe": {
       "n": 1,
       "family": "Primordial"
@@ -1811,7 +1823,8 @@
     "match": {
      "family": [
       "Roaring Azure"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -1849,7 +1862,8 @@
     "match": {
      "family": [
       "Roaring Azure"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -1900,7 +1914,8 @@
      "family": [
       "Devotee",
       "Concluser"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {

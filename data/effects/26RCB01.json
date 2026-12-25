@@ -427,7 +427,7 @@
     "if": {
      "ctrl": {
       "n": 1,
-      "type": "Both",
+      "type": "Spirit",
       "family": "GAIM",
       "other": true
      }
@@ -530,7 +530,8 @@
     "raw": "[LV2] (True Release) (Your End Step) You can show a Cost 6 or less \"GAIM\" family Spirit card from your Hand to the opponent and return it to the deckbottom. If returned, refresh this Spirit."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RCB01-015",
@@ -1062,7 +1063,8 @@
     ]
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RCB01-030",
@@ -1256,7 +1258,8 @@
     ],
     "raw": "[LV2] (True Release) (When Blocks) You can use the Flash effect of a \"RYUKI\" family Magic card from your Hand, without paying the cost."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RCB01-036",
@@ -2068,7 +2071,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) At the end of battle, if all your Spirits have the \"EX-AID\" family, target an opposing Cost 6 or less Spirit. Destroy it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RCB01-056",
@@ -2141,7 +2145,8 @@
     },
     "if": {
      "step": "ATTACK",
-     "handLe": 4
+     "handLe": 4,
+     "oppTurn": false
     },
     "actions": [
      {
@@ -2171,7 +2176,8 @@
     ],
     "raw": "[LV2] (True Release) (Your End Step) You can target one of your \"Kamen Rider Gaim\". Send up to two cores, besides (Soul Core), from your Trash to it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RCB01-058",
@@ -2221,7 +2227,8 @@
     ],
     "sameName": true
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RCB01-059",
@@ -3082,6 +3089,7 @@
     ],
     "raw": "[LV1-2] (Either Attack Step) If all your Spirits have the \"EX-AID\" family, this Spirit can't be targeted by opposing Magic effects."
    }
-  ]
+  ],
+  "trueRelease": true
  }
 ]

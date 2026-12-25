@@ -47,7 +47,7 @@ test('M06 Hades Disaster discarded from the Hand by Contractor Hades: +1 core; w
 });
 test('M07 Hades Disaster from the Trash needs Contractor Hades; it destroys a 4-core Spirit and is banished', async () => {
   const r = await ev(`const w = tr('${HD}'); const t = sp('${EK}', O, 4); const a = BS.magicUsable(P, w, 'flash'); nx('${HAD}'); const b = BS.magicUsable(P, w, 'flash');
-    await cast(P, w); return [a, b, O.spirits.includes(t), P.trash.includes(w), P.removed.includes(w)];`);
+    await cast(P, w); return [a, b, O.spirits.includes(t), P.trash.includes(w), P.banished.includes(w)];`);
   assert.deepEqual(r, [false, true, false, false, true]);
 });
 test('M08 Hades Disaster from the Hand only reaches Spirits with two cores or less', async () => {
@@ -55,7 +55,7 @@ test('M08 Hades Disaster from the Hand only reaches Spirits with two cores or le
   assert.deepEqual(r, [false, false, true]);
 });
 test('M09 Plutonic Wall from the Trash with Contractor Hades: taxes the opponent this turn and is banished', async () => {
-  const r = await ev(`const w = tr('${PW}'); const a = BS.magicUsable(P, w, 'flash'); nx('${HAD}'); await cast(P, w); return [a, O.abTax === G.turnNo, P.removed.includes(w), P.trash.includes(w)];`);
+  const r = await ev(`const w = tr('${PW}'); const a = BS.magicUsable(P, w, 'flash'); nx('${HAD}'); await cast(P, w); return [a, O.abTax === G.turnNo, P.banished.includes(w), P.trash.includes(w)];`);
   assert.deepEqual(r, [false, true, true, false]);
 });
 test('M10 Plutonic Wall tax: a CPU attacker pays a core to the Trash to attack; one without a spare core cannot attack', async () => {

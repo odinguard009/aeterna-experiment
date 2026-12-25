@@ -31,6 +31,11 @@ const oppSpiritText = t => { const q = bareSpirit(t.replace(/[^.\n]*\b(?:unaffec
 const ownSpiritText = t => { const q = bareSpirit(t); return (/your [^.\n]{0,60}?Spirit|Spirits? you control/i.test(q) || /(?:\ban?|\bone) (?:(?!opposing|Zone|Life|Hand|Deck|Trash)[^.\n]){0,60}?Spirit/i.test(q)) && ultFree(q); };
 const textMemo = new Map();
 const cardSays = (test, id) => { const k = test.name + id; let v = textMemo.get(k); if (v === undefined) { v = test((CARDS[id] && CARDS[id].desc) || ''); textMemo.set(k, v); } return v; };
+/* The clause that names the other side of a battle, a block or a destruction: does it leave an Ultimate out ("... opposing Spirit ..." without "Ultimate" in the same sentence)? */
+const clauseNoUlt = (id, re) => { const L = ((CARDS[id] && CARDS[id].desc) || '').split(/[.\n]/).filter(x => re.test(x)); return L.length > 0 && !L.some(x => /Ultimate/i.test(x)); };
+const blockedByNoUlt = id => clauseNoUlt(id, /blocked by [^.\n]*Spirit/i);
+/* "(True) Clash": Clash binds opposing Spirits only, "Spirits/Ultimates must block" and "the opponent must block your first attack" bind both */
+const clashBindsUlt = id => { const t = (CARDS[id] && CARDS[id].desc) || ''; return /Ultimates? must block/i.test(t) || !(/\bClash\b/i.test(t) || clauseNoUlt(id, /Spirits? must block/i)); };
 const spiritOnly = (id, flag) => cardSays(oppSpiritText, id) || !!flag;
 /* The same rule on the owner's side ("Even if the effect is beneficial to you"). The source itself is never excluded. */
 function notForUlt(src, t, flag) {
@@ -39,13 +44,16 @@ function notForUlt(src, t, flag) {
 }
 /** field walkers: may the resolving effect touch this Spirit-form card of `q` (either side)? */
 const spiritReach = (q, t, c) => !ultOutOfReach(q, t, c) && !(c && q === c.p && notForUlt(c.src, t, c.spiritOnly));
+/* actions that look at immunity themselves ("only Armor-named effects can prevent it"): the shared filter must not undo that */
+const pierces = (a, c) => (c && c.ctx && c.ctx.noPrevent === true) || !!a && (a.ignoreImmune === true || a.pierceArmor === true || a.armor === true || /_PIERCE(_|$)/.test(a.do));
+let FX_DESTROY = false;      // a destroy action is choosing its targets (DESTROY_UNPREVENTABLE, 02w)
 let FX_CUR = null;      // the context of the resolving effect, for actions that test immunity without passing it
 const ultOutOfReach = (owner, t, c) => !!c && !!c.p && !!c.src && c.p !== owner && !!CARDS[t.id] && CARDS[t.id].type === 'Ultimate' && spiritOnly(c.src.id, c.spiritOnly);
 function wrapImmunity(actions) {
 for (const A of actions) {
   if (typeof A.cands !== 'function' || A.cands.immunityWrapped) continue;
   const raw = A.cands;
-  A.cands = function (c, ...rest) {
+  const inner = function (c, ...rest) {
     const L = raw.call(this, c, ...rest);
     if (!Array.isArray(L) || !c || !c.p || !G) return L;
     const a = rest.find(x => x && typeof x === 'object' && typeof x.do === 'string');
@@ -53,9 +61,13 @@ for (const A of actions) {
     const only = c.ctx && c.ctx.only;      // TARGET_OPP (02zb): the targets are already chosen
     return L.filter(x => !(only && !only.includes(x)) && !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
       && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id, c.spiritOnly))
-      && !(x && !(a && a.ignoreImmune === true) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
+      && !(x && !pierces(a, c) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
       && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x, c.spiritOnly))
-      && !(x && !(a && a.ignoreImmune === true) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
+      && !(x && !pierces(a, c) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
+  };
+  A.cands = function (c, ...rest) {
+    const was = FX_DESTROY; FX_DESTROY = rest.some(x => x && typeof x === 'object' && /^DESTROY(?!_OWN)/.test(x.do));
+    try { return inner.call(this, c, ...rest); } finally { FX_DESTROY = was; }
   };
   A.cands.immunityWrapped = true;
 }

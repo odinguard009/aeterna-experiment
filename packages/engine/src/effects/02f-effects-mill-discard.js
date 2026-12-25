@@ -140,7 +140,7 @@ Object.assign(FX_ACTIONS, {
         const L = FX_ACTIONS.OPP_CORES_TO_RESERVE.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
         for (const t of L) take(t, a.untilOne ? Math.max(0, t.cores - 1) : (a.each || 1));      // v298 untilOne with allTargets: all but one core from every target
       } else if (a.total || a.perSource) {
-        const total = a.perSource === 'oppColors' ? new Set(c.opp.spirits.concat(c.opp.nexus).map(x => { const k = CARDS[x.id]; return (k.colors || [k.color, k.symbol]).filter(Boolean); }).flat()).size : a.perSource === 'nexus' ? c.p.nexus.length : a.perSource === 'ownSymColors' ? COLORS.filter(k => (symbolsOn(c.p)[k] || 0) >= 1).length : a.perSource === 'srcLv' ? Math.max(1, lvNo(c.src)) : a.perSource === 'own' ? perCount(c.p, a.perMatch) : a.total;
+        const total = a.perSource === 'oppColors' ? new Set(c.opp.spirits.concat(c.opp.nexus).map(x => { const k = CARDS[x.id]; return ccolors(k, x).filter(Boolean); }).flat()).size : a.perSource === 'nexus' ? c.p.nexus.length : a.perSource === 'ownSymColors' ? COLORS.filter(k => (symbolsOn(c.p)[k] || 0) >= 1).length : a.perSource === 'srcLv' ? Math.max(1, lvNo(c.src)) : a.perSource === 'own' ? perCount(c.p, a.perMatch) : a.total;
         for (let j = 0; j < total; j++) {
           const L = FX_ACTIONS.OPP_CORES_TO_RESERVE.cands(c); if (!L.length) break;
           const t = c.p.cpu ? L.slice().sort((x, y) => ((totalCores(x) - 1 < CARDS[x.id].levels[0].cores) ? 0 : 1) - ((totalCores(y) - 1 < CARDS[y.id].levels[0].cores) ? 0 : 1) || bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit to take a core from (${j + 1}/${a.total}).`);

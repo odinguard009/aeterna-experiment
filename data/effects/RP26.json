@@ -1,0 +1,33 @@
+[
+ {
+  "id": "RP26-03",
+  "fxComplete": false,
+  "residual": [
+   "[LV2] (True Release) (During Attack)",
+   "When blocked, you can target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "RP26-04",
+  "fxComplete": false,
+  "residual": [
+   "[LV1-2] (When Blocks)",
+   "Target an opposing non-attacking 3000 BP or less Spirit. Return it to the Hand.",
+   "[LV2] (True Release) (Either Attack Step)",
+   "For each exhausted Spirit you control, this Spirit gains +1000 BP."
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "RP26-05",
+  "fxComplete": false,
+  "residual": [
+   "[LV1-2] (During Attack)",
+   "If there is in your Trash, this Spirit gains +3000 BP.",
+   "[LV2] (True Release) (When Attacks)",
+   "Target an opposing 1000 BP or less Spirit. Destroy it. Besides this Spirit, for each \"Purgatory Wings\" family Spirit you control, the targeting BP gets +2000."
+  ],
+  "trueRelease": true
+ }
+]

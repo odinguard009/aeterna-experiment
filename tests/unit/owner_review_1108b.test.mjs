@@ -153,7 +153,7 @@ test('RB-08 result screen: title, reason, both decks, five stat tiles; View Boar
     out.again = document.querySelector('#action-modal .modal-box').dataset.kind; BS.closeModal(null); return out;
   });
   assert.equal(r.kind, 'RESULT'); assert.equal(r.big, 'VICTORY'); assert.match(r.why, /Life reaches 0/); assert.deepEqual(r.decks, ['Deck A', 'Deck B']); assert.equal(r.tiles, 5);
-  for (const b of ['Rematch', 'Change Deck', 'Main Menu', 'Your Deck', 'Opp. Deck', 'View Board', 'Save Replay', 'Copy Log']) assert.ok(r.btns.includes(b), b);
+  assert.deepEqual(r.btns, ['Rematch', 'Change Deck', 'Main Menu', 'View Board']);
   assert.equal(r.reopen, true); assert.equal(r.closed, true); assert.equal(r.again, 'RESULT');
   assert.deepEqual(errors, []); await ctx.close();
 });
@@ -279,17 +279,32 @@ test('RC-03 one board update plays in order: destruction, Life break, then the c
   assert.deepEqual(errors, []); await ctx.close();
 });
 
-test('PF8-f result screen: Rematch full width, Change Deck + Main Menu, six quiet extras in two rows of three', async () => {
+test('PF8-f result screen: Rematch full width, Change Deck + Main Menu, one quiet extra; a tapped deck shows its cards (owner 2026-12-25)', async () => {
   const { ctx, page, errors } = await open();
   const r = await page.evaluate(async () => {
     BS.testSetup(); const G = BS.G; G.meta = { fmt: 'standard', you: 'A', cpu: 'B' }; G.winner = 'player'; G.over = true; BS.render();
     showGameOver(); await new Promise(res => setTimeout(res, 50));
     const B = [...document.querySelectorAll('#modal-actions .modal-btn')], w = b => Math.round(b.getBoundingClientRect().width);
-    const out = { sec: B.filter(b => b.classList.contains('rs-sec')).map(b => b.textContent.trim()), main: w(B[0]), half: w(B[1]), third: w(B[3]) };
+    const out = { sec: B.filter(b => b.classList.contains('rs-sec')).map(b => b.textContent.trim()), main: w(B[0]), half: w(B[1]), last: w(B[3]) };
+    document.querySelector('.rs-deck[data-v="dk-foe"]').click(); await new Promise(res => setTimeout(res, 50)); out.deck = document.getElementById('modal-card-title').textContent;
     return out;
   });
   await ctx.close();
   assert.ok(errors.length === 0, 'page errors: ' + errors.join(' | '));
-  assert.deepEqual(r.sec, ['Your Deck', 'Opp. Deck', 'View Board', 'Save Replay', 'Copy Log', 'Report']);
-  assert.ok(r.main > r.half && r.half > r.third, 'three sizes: ' + JSON.stringify(r));
+  assert.deepEqual(r.sec, ['View Board']);
+  assert.ok(r.main > r.half && r.last === r.main && /Opponent's deck/.test(r.deck), 'sizes: ' + JSON.stringify(r));
+});
+
+test('Active Effects shows the printed text of each continuous effect that holds at this level, not only its status (owner 2026-12-25)', async () => {
+  const { ctx, page, errors } = await open();
+  const r = await page.evaluate(() => {
+    BS.testSetup(); const G = BS.G, P = G.p.player, id = Object.keys(BS.CARDS).find(k => BS.CARDS[k].name === 'War Feat: Occupation of the White Heaven Plain'), n = BS.mkInst(id), out = [];
+    P.nexus = [n]; P.spirits = []; G.active = P.key; BS.setStep(5);
+    for (const c of [0, BS.CARDS[id].levels[1].cores]) { n.cores = c; openFieldFx(); out.push([...document.querySelectorAll('#modal-card-desc .fxtx')].map(e => e.textContent)); out[out.length - 1].push([...document.querySelectorAll('#modal-card-desc .fxtag')].map(e => e.textContent).join()); BS.closeModal(null); }
+    return out;
+  });
+  assert.equal(r[0].pop(), 'Always on'); assert.equal(r[1].pop(), 'Always on,Not active now', '(Your Main Step) during the Attack Step');
+  assert.equal(r[0].length, 1); assert.match(r[0][0], /All your Cost 2\/4\/6\/8 "Topaz" family Spirits gain \+1000 BP/);
+  assert.equal(r[1].length, 2); assert.match(r[1][1], /all your Cost 2 Spirits gain an extra Yellow symbol/);
+  assert.deepEqual(errors, []); await ctx.close();
 });

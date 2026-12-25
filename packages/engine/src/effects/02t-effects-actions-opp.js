@@ -50,11 +50,11 @@ Object.assign(FX_ACTIONS, {
     } },
   /* v0.183 (schema 42) "Destroy every N BP / Cost N or less / Cost N Spirit" (opposing:true = "every opposing ..."): otherwise both sides, this Spirit included when it qualifies */
   DESTROY_EVERY: { chk: a => [a.bpLe, a.costLe, a.costIs].filter(x => x != null).length === 1 && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000)) && [a.costLe, a.costIs].every(x => x == null || (Number.isInteger(x) && x >= 0 && x <= 30))
-      && (a.opposing == null || a.opposing === true) && Object.keys(a).every(k => ['do', 'bpLe', 'costLe', 'costIs', 'opposing', 'if'].includes(k)),
+      && (a.opposing == null || a.opposing === true) && Object.keys(a).every(k => ['do', 'bpLe', 'costLe', 'costIs', 'opposing', 'noBraveCost', 'if'].includes(k)),
     txt: a => `destroy every ${a.opposing ? 'opposing ' : ''}${a.bpLe != null ? a.bpLe + ' BP or less' : a.costLe != null ? 'Cost ' + a.costLe + ' or less' : 'Cost ' + a.costIs} Spirit${a.opposing ? '' : ' (both sides)'}`,
     can: () => true,
     run: async (c, a) => {
-      const hit = s => a.bpLe != null ? bpOf(s) <= a.bpLe : a.costLe != null ? CARDS[s.id].cost <= a.costLe : CARDS[s.id].cost === a.costIs, Q = a.opposing ? [c.opp] : [c.opp, c.p];
+      const hit = s => a.bpLe != null ? bpOf(s) <= a.bpLe : a.costLe != null ? ccost(CARDS[s.id], s, a.noBraveCost) <= a.costLe : ccost(CARDS[s.id], s, a.noBraveCost) === a.costIs, Q = a.opposing ? [c.opp] : [c.opp, c.p];
       for (const q of Q) for (const s of q.spirits.filter(x => hit(x) && !ultOutOfReach(q, x, c) && !(q === c.p && notForUlt(c.src, x, c.spiritOnly)))) removeSpirit(q, s, 'destroyed', q === c.opp);      // this walks the field itself, so the Spirit-only rule is applied here
       for (const q of Q) checkDepletion(q);
     } },
@@ -105,7 +105,7 @@ Object.assign(FX_ACTIONS, {
   /* v196 LIFE_CAP_ONE "Target an opposing <match> Spirit. During this turn, your Life can only be reduced by one by that" (inst.lifeCapTurn, read by 08-battle) */
   LIFE_CAP_ONE: { chk: a => hasMatch(a.match) && (a.symbols == null || (Number.isInteger(a.symbols) && a.symbols >= 1 && a.symbols <= 3)),
     txt: () => 'target an opposing Spirit; during this turn, your Life can only be reduced by one by that Spirit',
-    cands: (c, a) => c.opp.spirits.filter(s => fxMatch(CARDS[s.id], a.match, s) && (a.symbols == null || CARDS[s.id].symbols === a.symbols)),
+    cands: (c, a) => c.opp.spirits.filter(s => fxMatch(CARDS[s.id], a.match, s) && (a.symbols == null || csymbols(CARDS[s.id], s) === a.symbols)),
     can: (c, a) => FX_ACTIONS.LIFE_CAP_ONE.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.LIFE_CAP_ONE.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -137,7 +137,7 @@ Object.assign(FX_ACTIONS, {
       let d = null;
       if (o.cpu) d = cpuKeepMagicOrPay(o, c, M);
       else {
-        const v = await ask({ title: `✨ ${nm}`, peek: true, html: `Discard a Magic card from your Hand to stop this effect?`, buttons: M.slice(0, 12).map(x => ({ label: `Discard ${CARDS[x.id].name}`, cls: 'primary', value: x.uid })).concat([{ label: 'Do not discard', value: 'no' }]) }, o.key || 'player');   // v0.105.0 (M6 step 1): ask for the owner's seat - the port marks CPU seats by it and the attacking seat may be a CPU
+        const v = await ask({ title: `✨ ${nm}`, peek: true, html: `Discard a Magic card from your Hand to stop this effect?`, buttons: M.map(x => ({ label: `Discard ${CARDS[x.id].name}`, cls: 'primary', value: x.uid })).concat([{ label: 'Do not discard', value: 'no' }]) }, o.key || 'player');   // v0.105.0 (M6 step 1): ask for the owner's seat - the port marks CPU seats by it and the attacking seat may be a CPU
         d = M.find(x => x.uid === v) || null;
       }
       if (!d) { c.ctx.did = true; log(`${nm}: ${who(o)} ${o.cpu ? 'does' : 'do'} not discard a Magic card.`); return; }
@@ -155,7 +155,7 @@ Object.assign(FX_ACTIONS, {
         const L = o.hand.filter(x => !handSafe(x, o, c)); if (!L.length) break;
         let d;
         if (o.cpu) d = L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0];
-        else { const v = await ask({ title: `✨ ${nm}`, peek: true, html: 'Choose a card from your Hand to discard.', buttons: L.slice(0, 12).map(x => ({ label: CARDS[x.id].name, cls: 'primary', value: x.uid })) }, o.key || 'player'); d = L.find(x => x.uid === v) || L[0]; }
+        else { const v = await ask({ title: `✨ ${nm}`, peek: true, html: 'Choose a card from your Hand to discard.', buttons: L.map(x => ({ label: CARDS[x.id].name, cls: 'primary', value: x.uid })) }, o.key || 'player'); d = L.find(x => x.uid === v) || L[0]; }
         removeFrom(o.hand, d); o.trash.push(d); k++;
         log(`${nm}: ${who(o)} ${o.cpu ? 'discards' : 'discard'} ${CARDS[d.id].name}.`);
         await handDiscardedFx(o, d);
@@ -251,7 +251,7 @@ Object.assign(FX_ACTIONS, {
         if (c.p.cpu) t = L.slice().sort((x, y) => (val(y) - val(x)) || (y.cores - x.cores))[0];
         else {
           const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Choose opposing Spirits to destroy. ${a.byCost ? 'Cost' : 'BP'} left: ${budget}.`,
-            buttons: L.slice(0, 8).map(x => ({ label: `${CARDS[x.id].name} (${a.byCost ? 'cost ' + val(x) : val(x) + ' BP'})`, cls: 'primary', value: x.uid })).concat([{ label: picked.length ? 'Done' : 'Destroy none', cls: 'cancel', value: null }]) }, c.p.key);
+            buttons: L.map(x => ({ label: `${CARDS[x.id].name} (${a.byCost ? 'cost ' + val(x) : val(x) + ' BP'})`, cls: 'primary', value: x.uid })).concat([{ label: picked.length ? 'Done' : 'Destroy none', cls: 'cancel', value: null }]) }, c.p.key);
           t = L.find(x => x.uid === v);
         }
         if (!t) break;
@@ -269,7 +269,7 @@ Object.assign(FX_ACTIONS, {
     run: async c => {
       const t = await chooseCard(c, FX_ACTIONS.BANISH_DESTROYED.cands(c), `✨ ${CARDS[c.src.id].name}`, 'Choose a destroyed card to banish.', false);
       if (!t) { c.ctx.did = false; return; }
-      removeFrom(c.opp.trash, t); removeFrom(c.opp.standby, t); c.opp.removed.push(t); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is banished.`);
+      removeFrom(c.opp.trash, t); removeFrom(c.opp.standby, t); toBanished(c.opp, t); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is banished.`);
     } },
   /* "By doing X, do Y" (Eternal Rule Manual FAQ, About Effects in General Q5): X must be performable, X is not done when Y cannot be done,
      and the player chooses whether to do it (ask:true asks the human; the CPU does it). {do:'BY', cost:{action X}, then:[actions Y], ask} */
@@ -326,7 +326,7 @@ async function lifeGuardFx(D, m) {
     if (a.pay === 'summon' && !canPlacePaid(D, h)) continue;
     if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : 'Banish'} ${esc(nm)}${a.pay === 'summon' ? '' : ' from the Trash'} to ${a.mode === 'prevent' ? 'stop the reduction' : 'reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, D.key))) continue;
     if (a.pay === 'summon') { if (!(await summonPaid(D, h))) continue; }
-    else { D[z].splice(D[z].indexOf(h), 1); toRemoved(D, h); }
+    else { D[z].splice(D[z].indexOf(h), 1); toBanished(D, h); }
     m = a.mode === 'prevent' ? 0 : m - 1; log(`${who(D)} ${D.cpu ? 'uses' : 'use'} ${nm}: ${a.mode === 'prevent' ? 'the Life reduction is prevented' : 'the effect reduces 1 less Life'}.`); io.view({ type: 'board' });
   }
   return Math.max(0, m);

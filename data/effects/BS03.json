@@ -1689,7 +1689,7 @@
        "if": {
         "ctrl": {
          "n": 4,
-         "type": "Both",
+         "type": "Spirit",
          "family": "Magician"
         }
        }

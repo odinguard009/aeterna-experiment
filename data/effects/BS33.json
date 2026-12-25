@@ -104,7 +104,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from any opposing Spirit to their Reserve. If you control any Purple Ultimate, also, draw a card."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from any opposing Spirit to their Reserve. If you control any Purple Ultimate, also, draw a card.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -112,7 +113,25 @@
  {
   "id": "BS33-022",
   "highSpeed": true,
-  "fxComplete": true
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "if": {
+     "viaHS": true,
+     "soulPaid": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "color": "red"
+      }
+     }
+    ],
+    "spiritOnly": true
+   }
+  ]
  },
  {
   "id": "BS33-028",
@@ -187,10 +206,14 @@
       "all": true,
       "if": {
        "soulPaid": true
-      }
+      },
+      "may": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core) is used to pay the summon cost, also, you can reveal four cards from your decktop. Among them, add every Ultimate card to the Hand. Return any remaining cards to the deckbottom in any order."
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core) is used to pay the summon cost, also, you can reveal four cards from your decktop. Among them, add every Ultimate card to the Hand. Return any remaining cards to the deckbottom in any order.",
+    "spiritOnly": [
+     0
+    ]
    }
   ]
  },
@@ -262,6 +285,10 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit",
+    "Ultimate"
    ]
   },
   "effects": [

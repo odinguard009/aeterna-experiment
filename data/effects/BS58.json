@@ -490,8 +490,9 @@
     ],
     "actions": [
      {
-      "do": "REMOVE_OPP_TRASH",
-      "n": 5
+      "do": "REMOVE_TRASH_BOTH",
+      "n": 5,
+      "oneSide": true
      },
      {
       "do": "DRAW",
@@ -836,12 +837,12 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "DRAW",

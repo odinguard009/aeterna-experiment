@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------
    v0.41 MAGIC effect types (Dana Draw, Whirling Tide, Magic Bullet, Hades Disaster, Thunder Counter, Lightning Tempest).
    A Magic card runs engine actions through MAGIC_FX.ACTIONS (00-config.js). New actions here:
-   - DESTROY_EACH_COST: destroy one opposing Spirit of each listed cost (Magic Bullet). A Spirit's cost is its own card cost; Braves on it do not change it.
+   - DESTROY_EACH_COST: destroy one opposing Spirit of each listed cost (Magic Bullet). noBraveCost: "ignoring the cost of Braves".
    - SYMBOLS_ZERO_OPP: every opposing Spirit's symbol count is fixed as zero for this turn (flag symZeroTurn, read by attackSymbols).
    v0.43 END_ATTACK_AFTER_BATTLE (Crimson Meteor Defense Flash): "when this battle ends, end the Attack Step". Sets G.endAttackAfter; doBattle (08-battle.js)
    turns it into G.attackEnded = turnNo when the battle ends, and the human/CPU attack loops stop. Blocked while the attacking side has an active
@@ -76,8 +76,8 @@ Object.assign(FX_ACTIONS, {
   DESTROY_EACH_COST: { chk: a => Array.isArray(a.costs) && a.costs.length >= 1 && a.costs.length <= 6 && a.costs.every(k => Number.isInteger(k) && k >= 0 && k <= 30)
       && (a.plus == null || (Number.isInteger(a.plus.counterGe) && a.plus.counterGe >= 0 && Number.isInteger(a.plus.costGe) && a.plus.costGe >= 0)),
     txt: a => `destroy one opposing Spirit/Ultimate of each cost ${a.costs.join(' and ')}${a.plus ? `; with ${a.plus.counterGe} counters or more, also one of cost ${a.plus.costGe} or more` : ''}`,
-    classes: (c, a) => a.costs.map(k => ({ label: 'cost ' + k, ok: s => CARDS[s.id].cost === k }))
-      .concat(a.plus && c.p.count >= a.plus.counterGe ? [{ label: `cost ${a.plus.costGe} or more`, ok: s => CARDS[s.id].cost >= a.plus.costGe }] : []),
+    classes: (c, a) => a.costs.map(k => ({ label: 'cost ' + k, ok: s => ccost(CARDS[s.id], s, a.noBraveCost) === k }))
+      .concat(a.plus && c.p.count >= a.plus.counterGe ? [{ label: `cost ${a.plus.costGe} or more`, ok: s => ccost(CARDS[s.id], s) >= a.plus.costGe }] : []),
     can: (c, a) => FX_ACTIONS.DESTROY_EACH_COST.classes(c, a).some(k => c.opp.spirits.some(s => !fxImmune(c.opp, s) && k.ok(s))),
     run: async (c, a) => {
       const picked = [];
@@ -140,9 +140,11 @@ async function trashMirageSet(c, x) {
 }
 async function sentToTrashFx(c, cards, from) {
   if (!c || !c.src || !CARDS[c.src.id]) return;
+  const seen = new Set();
   for (const x of cards) {
     const card = CARDS[x.id], tt = card.trashTrigger;
     if (!tt || !tt.from.includes(from) || !c.p.trash.includes(x) || !fxMatch(CARDS[c.src.id], (tt.byFrom && tt.byFrom[from]) || tt.by) || (tt.byFrom && !tt.byFrom[from]) || G.over) continue;
+    if (tt.noStack) { if (seen.has(card.name)) continue; seen.add(card.name); }      // (Can't Stack): one copy per event
     if (tt.mirageSet) { await trashMirageSet(c, x); continue; }      // v576 BS74-064
     if (tt.add) {
       const yes = c.p.cpu ? true : await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash from your ${from === 'deck' ? 'Deck' : 'Hand'}. Add it to your Hand${tt.gwCore ? ' (then +' + tt.gwCore + ' core to a Grandwalker Nexus)' : ''}?`, cards: cardIds([x]),
@@ -220,7 +222,7 @@ Object.assign(FX_ACTIONS, {
         const t = best.tg && best.tg.slice().sort((x, y) => bpOf(y) - bpOf(x))[0];
         ch = { inst: best.h, target: t || null, plan: null, ctx: 'flash', free: !a.pay };
       } else {
-        const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
+        const ids = Array.from(new Set(L.map(x => x.id)));
         const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: `Use the Flash effect of which Magic card${a.pay ? '' : ' (no cost)'}?`, cards: cardIds(ids), buttons: [...ids.map(i => ({ label: CARDS[i].name, value: i })), { label: 'Do not use', cls: 'cancel', value: null }] }, c.p.key);
         const h = L.find(x => x.id === id); if (!h) { c.ctx.did = false; return; }
         ch = await prepareHumanMagic(c.p, h, 'flash', !a.pay); if (!ch) { c.ctx.did = false; return; }

@@ -10,8 +10,8 @@ function turnNote(p, k, inst) {
 const turnNoted = (p, k, fam) => !!G && !!p.turnNotes && p.turnNotes.t === G.turnNo && p.turnNotes.L.some(x => x.k === k && (!fam || x.fam.includes(fam)));
 const fxLeft = (owner, k) => { if (G && G.fxBy && G.fxBy !== owner.key) turnNote(G.p[G.fxBy], k, G.fxSrc); };
 
-FX_TRIGGERS.push('ALLY_SUMMON_FX', 'OPP_REFRESHED'); STATIC_FLAGS.push('MILL_OPP_PLUS');
-Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its When Summoned effect', OPP_REFRESHED: 'When an opposing Spirit refreshes' });
+FX_TRIGGERS.push('ALLY_SUMMON_FX', 'OPP_REFRESHED', 'OPP_BP0'); STATIC_FLAGS.push('MILL_OPP_PLUS');
+Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its When Summoned effect', OPP_REFRESHED: 'When an opposing Spirit refreshes', OPP_BP0: 'When an opposing Spirit is brought to 0 BP' });
 /* conditions: milledOppTurn (bool), depletedByFam / returnedByFam / lostFam / legacyFam ("<family>"), pickedMatch {match}, pickedBpGe */
 const FX_COND2 = {
   milledOppTurn: { ok: v => typeof v === 'boolean', is: (o, v) => turnNoted(o, 'milled') === v },
@@ -154,6 +154,15 @@ function summonFxDone(p, s) {
   if (!G || G.over || !fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_SUMMON_FX'))) return;
   G.derivedQ = (G.derivedQ || []).concat([{ owner: p, trigger: 'ALLY_SUMMON_FX', src: null, ctx: { subject: s } }]);
 }
+/* OPP_BP0 "when an opposing Spirit is brought to 0 BP" (BS73-043): once each time its BP falls to 0, whether or not it then leaves the Field; looked at after every effect and right before a Spirit leaves. */
+function bp0Scan() {
+  if (!G || !G.evQ) return;
+  for (const o of [G.p.player, G.p.opponent]) {
+    if (!fieldList(G.p[other(o.key)]).some(f => fxEntries(f).some(({ e }) => e.trigger === 'OPP_BP0'))) continue;
+    for (const s of o.spirits) { const k = lvIndex(s); if (k < 0) continue;
+      if (bpOf(s) > 0) s.bp0 = false; else if (!s.bp0 && (CARDS[s.id].levels[k] || {}).bp > 0) { s.bp0 = true; G.evQ.push({ type: 'OPP_BP0', key: o.key, inst: s }); } }
+  }
+}
 /* OPP_REFRESHED "when an opposing Spirit refreshes" (from exhausted to refreshed) */
 function refreshedEv(t) {
   const o = ownerOf(t); if (!o || !G.evQ || CARDS[t.id].type !== 'Spirit') return;
@@ -241,3 +250,28 @@ const legacyExFor = (t, card) => { const x = CARDS[t.id] && CARDS[t.id].legacyEx
   B.chk = a => (a.noTR == null || (a.noTR === true && a.kind === 'nexus')) && chk(a);
   B.cands = (c, a) => cands(c, a).filter(t => !a.noTR || !(CARDS[t.id].trueRelease && lvNo(t) >= 2));
 })();
+
+/* v324 CANT_ATTACK_BLOCK_ALL {costLe | costIn | opp:true (every opposing Spirit, no cost filter)}: "During this turn, all Cost N or less (or Cost A/B) Spirits can't attack nor block." Both fields; protected Spirits are skipped (fxImmune); lasts to the End Step like CANT_ATTACK_BLOCK turn:true. */
+FX_ACTIONS.CANT_ATTACK_BLOCK_ALL = {
+  chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'costIn', 'opp'].includes(k)) && (a.opp === true ? a.costLe == null && a.costIn == null : ((Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30) !== (Array.isArray(a.costIn) && a.costIn.length > 0 && a.costIn.every(Number.isInteger)))),
+  txt: a => a.opp ? "during this turn, every opposing Spirit can't attack/block" : `during this turn, all Spirits with cost ${a.costLe != null ? a.costLe + ' or less' : a.costIn.join('/')} can't attack/block`,
+  cands: (c, a) => (a.opp ? [c.opp] : [c.p, c.opp]).flatMap(side => side.spirits.filter(s => !s.noAB && (a.opp || (a.costLe != null ? ccost(CARDS[s.id], s) <= a.costLe : a.costIn.includes(ccost(CARDS[s.id], s)))) && (side === c.p || !fxImmune(c.opp, s, c)))),
+  can: (c, a) => FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const L = FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.cands(c, a); c.ctx.did = L.length > 0;
+    for (const t of L) { t.noAB = true; t.noABTurn = G.turnNo; }
+    for (const side of a.opp ? [c.opp] : [c.p, c.opp]) turnAll(c, side.key, { noAB: true }, { costLe: a.costLe, costIn: a.costIn }, side === c.opp);      // later arrivals too (FAQ Targeting Q4)
+    if (L.length) { log(`${CARDS[c.src.id].name}: ${L.length} Spirit${L.length === 1 ? '' : 's'} can't attack/block during this turn.`); io.view({ type: 'board' }); }
+  } };
+/* v419 CANT_ATTACK_PICK {match?}: "Target an opposing <match> Spirit/Ultimate. During this turn, it can't attack." One target (fxImmune respected); sets noAtkTurn (read by cantAttack). */
+FX_ACTIONS.CANT_ATTACK_PICK = {
+  chk: a => (a.match == null || hasMatch(a.match)) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
+  txt: a => `target an opposing ${a.match ? 'matching ' : ''}Spirit/Ultimate. During this turn, it can't attack`,
+  cands: (c, a) => c.opp.spirits.filter(t => t.noAtkTurn !== G.turnNo && !fxImmune(c.opp, t, c) && (!a.match || fxMatch(CARDS[t.id], a.match, t))),
+  can: (c, a) => FX_ACTIONS.CANT_ATTACK_PICK.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const L = FX_ACTIONS.CANT_ATTACK_PICK.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
+    const [t] = await pickOppSpirits(c, L, 1, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit that can't attack this turn (glowing).`);
+    if (!t) { c.ctx.did = false; return; }
+    t.noAtkTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${CARDS[t.id].name} can't attack during this turn.`); io.view({ type: 'board' });
+  } };

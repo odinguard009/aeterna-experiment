@@ -10,12 +10,15 @@ const braveBp = i => (i.brave ? CARDS[i.brave.id].brave.bp : 0);
 const isImagine = b => !!(b && G && G.cpuRev >= 4 && CARDS[b.id] && CARDS[b.id].type === 'Brave' && (CARDS[b.id].families || []).includes('Imagine'));
 const braveHosts = (p, b) => fieldList(p).filter(s => s.brave === b);
 const imagineFree = (p, s) => !!(s && s.brave && isImagine(s.brave) && braveHosts(p, s.brave).length === 1);      // a host whose Imagine Brave still has a free side
+/* "Condition: has a white symbol" (BS21-061): printed, added and also-treated symbols of the Spirit itself */
+const hasSymbolColor = (s, col) => { const o = ownerOf(s); return (o && symReplaced(o, s) ? [] : alsoSyms(s, symbolAttrs(CARDS[s.id]))).concat(o ? extraSymbolsOf(o, s) : [], symTurnCols(s).map(x => [x])).some(a => [].concat(a).includes(col)); };
 /* Saga Brave (manual p. 38): a Brave with "brave.nexus" may also combine with a Grandwalker Nexus whose name matches; a Nexus treated as a Spirit cannot be braved (p. 69 Q1) */
 function braveFits(b, s) {
   const bc = CARDS[b.id].brave, k = CARDS[s.id];
   if (!bc || b === s || s.brave) return false;
   if (k.type === 'Nexus') return !!bc.nexus && !(G && [G.p.player, G.p.opponent].some(q => q.spirits.includes(s))) && (k.families || []).includes('Grandwalker') && fxMatch(k, { name: bc.nexus.name });      // About Braves Q1 (p. 69): not while treated as a Spirit
   if (k.type === 'Spirit' && (k.effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'CANT_BRAVE' && (!e.lv || e.lv.includes(lvNo(s))))) return false;      // v554 "can't Brave"
+  if (bc.symbol && !hasSymbolColor(s, bc.symbol)) return false;
   return k.type === 'Spirit' && fxMatch(k, { name: bc.name, family: bc.family, costGe: bc.costGe, costLe: bc.costLe });
 }
 const braveTargets = (p, b) => p.spirits.concat(p.nexus).filter(s => braveFits(b, s));

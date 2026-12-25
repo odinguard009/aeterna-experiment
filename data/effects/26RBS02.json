@@ -143,7 +143,8 @@
      "keyword": "Clash"
     },
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -152,7 +153,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When only the opposing Spirit is destroyed by your Spirit with Clash via BP comparison, you can refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-006",
@@ -238,7 +240,8 @@
     ]
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RBS02-008",
@@ -483,7 +486,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) If your Spirit is destroyed this turn, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-015",
@@ -778,7 +782,8 @@
     ],
     "raw": "[LV2] (True Release) (When Destroyed) You can activate this Spirit's Shamanism."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-024",
@@ -1003,7 +1008,10 @@
       "do": "SELF_TO_HAND"
      }
     ],
-    "raw": "(Your Turn) (Can't Stack) When opposing Spirits are heavily exhausted by your effect, if you control any \"Primeval Floodragon\" family Spirit/Nexus, you can return this card from your Trash to the Hand."
+    "raw": "(Your Turn) (Can't Stack) When opposing Spirits are heavily exhausted by your effect, if you control any \"Primeval Floodragon\" family Spirit/Nexus, you can return this card from your Trash to the Hand.",
+    "match": {
+     "noUlt": true
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -1019,7 +1027,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) The opponent targets a refreshed Spirit they control. Exhaust it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-033",
@@ -1056,7 +1065,8 @@
     "raw": "[LV2] (True Release) (Your End Step) If the opponent controls one or less refreshed Spirit, the opponent targets one of their exhausted Spirits that aren't heavily exhausted. Heavy exhaust it."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RBS02-034",
@@ -1218,7 +1228,10 @@
      "step": "ATTACK",
      "oppTurn": false
     },
-    "exSide": "any"
+    "exSide": "any",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },
@@ -1276,7 +1289,8 @@
     ]
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RBS02-040",
@@ -1361,7 +1375,8 @@
     "raw": "[LV2] (True Release) (Either Attack Step) (Once Per Turn) When your Spirit activates Amplify, put a core from the Void to your Reserve."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RBS02-042",
@@ -1630,7 +1645,8 @@
      2
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-049",
@@ -1729,7 +1745,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Main Step) When your Spirit is summoned, this Spirit refreshes."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-053",
@@ -1795,7 +1812,8 @@
     ],
     "raw": "[LV2] (True Release) (Your End Step) (Can't Stack) If this Spirit is in exhausted state, you can target one of your \"Topaz\" family Spirits. Refresh it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-055",
@@ -2084,7 +2102,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) When this Spirit's attack reduces the opposing Life, if it's the second or subsequent attack of the turn, you can put a core from the Void to your Life."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-062",
@@ -2329,7 +2348,8 @@
     "raw": "[LV2] (True Release) (Opposing Attack Step) {{Invoke|Flash}} (Once Per Turn) Send one core from this Spirit to a Nexus you control ▶ During this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RBS02-070",
@@ -2492,7 +2512,8 @@
     ],
     "raw": "[LV2] (True Release) (Start of Either Attack Step) You can target one of your \"Cyantree\" family Nexuses. Send one or more cores from your Field/Reserve to it, and during this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-074",
@@ -2541,7 +2562,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) At the end of the battle of your 10000 BP or more Spirit, target one of your non-attacking Spirits. Send a core, besides (Soul Core), from your Trash to it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-075",
@@ -2567,7 +2589,8 @@
      2
     ],
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -2699,6 +2722,9 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
   ]
@@ -2826,7 +2852,8 @@
     ],
     "raw": "[LV2] (True Release) (Your End Step) You can target a Spirit with When Blocks effect you control. Refresh it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-082",
@@ -2874,7 +2901,8 @@
     "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you make the second or subsequent attack of the turn, and the Spirit that attacks has the \"Wailwraith\"/\"Hexcraft\" family, target a Cost 4 or less Spirit card in your Trash. Return it to the Hand.",
     "sameName": true
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-083",
@@ -3066,7 +3094,8 @@
     ],
     "raw": "[LV2] (True Release) (Opposing Attack Step) {{Invoke|Flash}} Pay one cost ▶ During this step, this Nexus doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-087",
@@ -3399,7 +3428,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When the opposing Life is reduced by your 10000 BP or more Spirit, you can reveal a card from your decktop. If that's a \"Red Cloud\" family Spirit card, add it to the Hand. Return any remaining card to the deckbottom."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X02",
@@ -3455,7 +3485,8 @@
     "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} Pay two costs ▶ If the opposing Life wasn't reduced this turn, target a 10000 BP or more Spirit you control. During this battle, it has two Red symbols. The number of symbols can't increase except via this effect."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X03",
@@ -3644,7 +3675,8 @@
      "oppTurn": false
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X07",
@@ -3694,9 +3726,13 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X08",
@@ -3754,7 +3790,8 @@
      }
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X09",
@@ -3799,6 +3836,9 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
   ]
@@ -3842,7 +3882,8 @@
      "oppTurn": false
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X11",
@@ -3946,7 +3987,8 @@
     ],
     "raw": "[LV2] (True Release) (When Blocks) (Once Per Turn) Refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X13",
@@ -3993,7 +4035,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When you make the second or subsequent attack of the turn, if the Spirit that attacks has the \"Wailwraith\"/ \"Hexcraft\" family, you can draw a card."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X14",
@@ -4057,7 +4100,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) {{Invoke|Flash}} (Once Per Turn) Return one of your Cost 6 or less Spirits to the Hand ▶ During this turn, this Spirit gains an extra Yellow symbol."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X15",
@@ -4127,7 +4171,8 @@
      "family": [
       "Cyantree"
      ],
-     "originalNexus": true
+     "originalNexus": true,
+     "noUlt": true
     },
     "if": {
      "step": "ATTACK"
@@ -4139,7 +4184,8 @@
      }
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RBS02-X17",
@@ -4241,6 +4287,7 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target up to two of your \"Cyantree\" family Nexuses. Send one or more cores from your Field/Reserve to them, and during this step, they don't activate their Nexus effects, and are treated as Spirits with \"LV1 5000 BP, LV2 7000 BP.\""
    }
-  ]
+  ],
+  "trueRelease": true
  }
 ]

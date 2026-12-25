@@ -6539,6 +6539,19 @@
   "highSpeed": true,
   "effects": [
    {
+    "trigger": "SUMMONED",
+    "if": {
+     "viaHS": true,
+     "soulPaid": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
     "trigger": "ATTACKS",
     "alsoBlocks": true,
     "lv": [
@@ -10185,7 +10198,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from any opposing Spirit to their Reserve. If you control any Purple Ultimate, also, draw a card."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from any opposing Spirit to their Reserve. If you control any Purple Ultimate, also, draw a card.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -10462,7 +10476,25 @@
   "highSpeed": true,
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "U"
+  "rcode": "U",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "if": {
+     "viaHS": true,
+     "soulPaid": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "color": "red"
+      }
+     }
+    ],
+    "spiritOnly": true
+   }
+  ]
  },
  {
   "id": "BS33-023",
@@ -10986,10 +11018,14 @@
       "all": true,
       "if": {
        "soulPaid": true
-      }
+      },
+      "may": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core) is used to pay the summon cost, also, you can reveal four cards from your decktop. Among them, add every Ultimate card to the Hand. Return any remaining cards to the deckbottom in any order."
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core) is used to pay the summon cost, also, you can reveal four cards from your decktop. Among them, add every Ultimate card to the Hand. Return any remaining cards to the deckbottom in any order.",
+    "spiritOnly": [
+     0
+    ]
    }
   ]
  },
@@ -11197,6 +11233,10 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit",
+    "Ultimate"
    ]
   },
   "effects": [
@@ -13709,8 +13749,8 @@
      3
     ],
     "if": {
-     "step": "ATTACK",
-     "selfSoul": true
+     "selfSoul": true,
+     "selfAttacking": true
     }
    }
   ],

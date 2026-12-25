@@ -225,8 +225,8 @@ Object.assign(FX_ACTIONS, {
       coreEvN(c.p, t.uid, 'void', a.n, false); t.cores -= a.n; c.p.void += a.n; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${a.n} cores from ${CARDS[t.id].name} go to the Void.`); io.view({ type: 'board' });
     } },
   /* DESTROY_CORES_GE {n}: "destroy an opposing Spirit/Ultimate with n or more cores on it" (only Armor-style immunity stops it: fxImmune) */
-  DESTROY_CORES_GE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 9 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)), txt: a => `destroy an opposing Spirit/Ultimate with ${a.n} or more cores on it`,
-    cands: (c, a) => c.opp.spirits.filter(t => totalCores(t) >= a.n && !fxImmune(c.opp, t)), can: (c, a) => FX_ACTIONS.DESTROY_CORES_GE.cands(c, a).length > 0,
+  DESTROY_CORES_GE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 9 && (a.pierceArmor == null || a.pierceArmor === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'pierceArmor'].includes(k)), txt: a => `destroy an opposing Spirit/Ultimate with ${a.n} or more cores on it${a.pierceArmor ? '; only Armor-named effects can prevent it' : ''}`,
+    cands: (c, a) => c.opp.spirits.filter(t => totalCores(t) >= a.n && !(a.pierceArmor ? armorOnlyImmune(c, t) : fxImmune(c.opp, t))), can: (c, a) => FX_ACTIONS.DESTROY_CORES_GE.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.DESTROY_CORES_GE.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const t = L.length === 1 || c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit to destroy (glowing).`);
@@ -240,8 +240,9 @@ async function trashCoreGw(c) {
   if (t && voidCore(c.p, t)) { log(`${CARDS[t.id].name}: +1 core.`); io.view({ type: 'board' }); }
 }
 /* v447 Muddy Swing (BS73-075) Main: "During this turn, when opposing Spirits/Ultimates are depleted, if your Hand is six or less, you can draw a card" (Spirits only: the engine has no Nexus depletion) */
-function muddyDraw(ev) {
+async function muddyDraw(ev) {
   const q = ev.depl && G.p[other(ev.key)]; if (!q || q.muddyTurn !== G.turnNo || q.hand.length > (q.muddyLe || 6)) return;
+  if (!q.cpu && !(await ask({ title: '✨ Muddy Swing', peek: true, html: 'An opposing card was depleted. Draw a card?', buttons: [{ label: 'Draw', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, q.key))) return;
   const k = draw(q, 1); log(`${who(q)} ${q.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'} (Muddy Swing).`); handUp(q, k);
 }
 FX_ACTIONS.DRAW_ON_OPP_DEPLETE = { chk: a => Object.keys(a).every(k => ['do', 'if', 'handLe'].includes(k)) && Number.isInteger(a.handLe) && a.handLe >= 1 && a.handLe <= 10, txt: a => `during this turn, when opposing Spirits/Ultimates are depleted, if your Hand is ${a.handLe} or less, draw a card`, can: () => true,
@@ -291,9 +292,9 @@ function ownReturned(p, t) {
   if (!G || !G.evQ || G.over) return;
   for (const n of p.nexus) if (fxEntries(n).some(({ e }) => e.trigger === 'OWN_RETURNED')) G.evQ.push({ type: 'OWN_RETURNED', key: p.key, inst: n, subj: t });
 }
-const bounceCost = (p, t) => CARDS[t.id].cost + (fxEntries(t).some(({ e }) => e.flag === 'BOUNCE_COST_PLUS') ? p.count : 0);
+const bounceCost = (p, t) => ccost(CARDS[t.id], t) + (fxEntries(t).some(({ e }) => e.flag === 'BOUNCE_COST_PLUS') ? p.count : 0);
 FX_ACTIONS.MORRIGAN_BOUNCE_SUMMON = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'match', 'if'].includes(k)), txt: () => 'return one of your non-battling Yellow-only Spirits to the Hand, then summon/deploy a cheaper matching card from the Hand without paying the cost',
-  cands: (c, a) => c.p.spirits.filter(s => s !== G.attacker && s !== G.blocker && fxMatch(CARDS[s.id], { mono: true, color: 'yellow' }) && c.p.hand.some(h => CARDS[h.id].cost < bounceCost(c.p, s) && fxMatch(CARDS[h.id], a.match) && canPlaceFree(c.p, h))),
+  cands: (c, a) => c.p.spirits.filter(s => s !== G.attacker && s !== G.blocker && fxMatch(CARDS[s.id], { mono: true, color: 'yellow' }, s) && c.p.hand.some(h => CARDS[h.id].cost < bounceCost(c.p, s) && fxMatch(CARDS[h.id], a.match) && canPlaceFree(c.p, h))),
   can: (c, a) => FX_ACTIONS.MORRIGAN_BOUNCE_SUMMON.cands(c, a).length > 0,
   run: async (c, a) => {
     c.ctx.did = false; const L = FX_ACTIONS.MORRIGAN_BOUNCE_SUMMON.cands(c, a); if (!L.length) return;
@@ -452,7 +453,7 @@ FX_ACTIONS.BANISH_POOL = { chk: a => Object.keys(a).every(k => ['do', 'if'].incl
     const L = (c.ctx.bpool || []).filter(t => c.opp.trash.includes(t)); c.ctx.bpool = []; c.ctx.did = false; if (!L.length) return;
     const yes = c.p.cpu ? true : await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: `Banish the destroyed Spirit${L.length === 1 ? '' : 's'}?`, cards: cardIds(L), buttons: [{ label: 'Banish', cls: 'primary', value: true }, { label: 'Keep in the Trash', cls: 'cancel', value: false }] }, c.p.key);
     if (!yes) return;
-    for (const t of L) { removeFrom(c.opp.trash, t); toRemoved(c.opp, t); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is banished.`); }
+    for (const t of L) { removeFrom(c.opp.trash, t); toBanished(c.opp, t); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is banished.`); }
     c.ctx.did = true; io.view({ type: 'board' });
   } };
 
@@ -460,9 +461,9 @@ FX_ACTIONS.BANISH_POOL = { chk: a => Object.keys(a).every(k => ['do', 'if'].incl
 FX_ACTIONS.SOUL_NO_PREVENT = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "this effect can't be prevented by opposing effects",
   run: async c => { c.ctx.noPrevent = true; c.ctx.did = true; } };
 
-/* v468 DESTROY_SYMBOLS {n, symbols}: "destroy up to n opposing Spirits/Ultimates/Nexuses with up to a total of <symbols> symbols. This effect can't be prevented by opposing effects" (Aztlan BS74-X13). Printed symbols count (a Nexus without a symbol count is one symbol). */
+/* v468 DESTROY_SYMBOLS {n, symbols}: "destroy up to n opposing Spirits/Ultimates/Nexuses with up to a total of <symbols> symbols. This effect can't be prevented by opposing effects" (Aztlan BS74-X13). Remain-on-Field effects still work (official Q&A). */
 {
-  const symN = x => { const s = CARDS[x.id].symbols; return typeof s === 'number' ? s : s && typeof s === 'object' ? Object.values(s).reduce((u, v) => u + v, 0) : CARDS[x.id].type === 'Nexus' ? 1 : 0; };
+  const symN = x => csymbols(CARDS[x.id], x);
   const pool = (c, left, got) => c.opp.spirits.concat(c.opp.nexus).filter(x => !got.includes(x) && symN(x) <= left);
   FX_ACTIONS.DESTROY_SYMBOLS = { chk: a => Object.keys(a).every(k => ['do', 'if', 'n', 'symbols'].includes(k)) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && Number.isInteger(a.symbols) && a.symbols >= 1 && a.symbols <= 6,
     txt: a => `destroy up to ${a.n} opposing Spirits/Ultimates/Nexuses with up to a total of ${a.symbols} symbols (can't be prevented)`,
@@ -474,6 +475,7 @@ FX_ACTIONS.SOUL_NO_PREVENT = { chk: a => Object.keys(a).every(k => ['do', 'if'].
         if (!t) break; got.push(t); left -= symN(t);
       }
       if (!got.length) { c.ctx.did = false; return; }
+      G.fxUnprev = true;      // runActions restores it
       for (const t of got) { if (c.opp.nexus.includes(t)) removeNexus(c.opp, t, 'destroyed'); else removeSpirit(c.opp, t, 'destroyed', true); }
       checkDepletion(c.opp); c.ctx.destroyedN = got.length; c.ctx.did = true;
     } };

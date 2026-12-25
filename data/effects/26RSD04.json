@@ -310,9 +310,14 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD04-011",
@@ -391,7 +396,8 @@
        "match": {
         "family": [
          "Mineroid"
-        ]
+        ],
+        "color": "white"
        },
        "drawEach": true
       }

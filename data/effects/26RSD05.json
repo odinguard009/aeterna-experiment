@@ -133,7 +133,8 @@
     "noStack": true
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RSD05-007",
@@ -173,7 +174,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -181,14 +181,13 @@
       "zeroDestroy": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ATTACKS",
     "lv": [
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -196,7 +195,7 @@
       "zeroDestroy": true
      }
     ],
-    "raw": "[LV2] (True Release) (When Attacks) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true
@@ -291,7 +290,8 @@
     "once": true,
     "sameName": true
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD05-011",

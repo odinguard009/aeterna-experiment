@@ -318,7 +318,8 @@
     "raw": "[LV2] (True Release) (Opposing Attack Step) When an opposing Spirit attacks, you can target one of your \"Ferobeast\" family Spirits with the same cost as that Spirit. Refresh it."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RSD06-011",
@@ -350,7 +351,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "noStack": true
    }
   ]
  },
@@ -506,7 +508,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) When the opponent would block, unless they exhaust a Spirit they control other than the blocking Spirit, they can't block."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD06-X02",

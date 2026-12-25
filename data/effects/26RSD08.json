@@ -388,7 +388,8 @@
     ],
     "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} If you used any \"Sword Eye\" family Magic card this turn, exhaust this Nexus ▶ Target an opposing 4000 BP or less Spirit. Return it to the Hand."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD08-012",
@@ -545,7 +546,8 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) If you used any Yellow Rise Magic card this turn, target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD08-X02",
@@ -602,6 +604,7 @@
   "mechanics": [
    "Legacy"
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  }
 ]

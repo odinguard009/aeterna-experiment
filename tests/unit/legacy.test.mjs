@@ -90,19 +90,19 @@ test('L69-06 summon: the chosen EX cards go from the Trash to the Banished zone,
   const r = await ev(`const e1 = mk('T69-EXG', 'trash'), e2 = mk('T69-EXG', 'trash'), keep = mk('T69-NOEX', 'trash');
     const inst = mk('T69-LEG', 'hand'); const before = P.reserve.n;
     await BS.summonPaid(P, inst);
-    return [BS.fieldList(P).includes(inst), inst.legacyN, P.removed.length, P.removed.includes(e1) && P.removed.includes(e2), P.trash.length, P.trash.includes(keep), before - P.reserve.n - inst.cores];`);
+    return [BS.fieldList(P).includes(inst), inst.legacyN, P.banished.length, P.banished.includes(e1) && P.banished.includes(e2), P.trash.length, P.trash.includes(keep), before - P.reserve.n - inst.cores];`);
   assert.deepEqual(r, [true, 2, 2, true, 1, true, 4]);
 });
 test('L69-07 summon without enough EX cards: Legacy is not activated (legacyN 0), nothing is banished', async () => {
   const r = await ev(`mk('T69-NOEX', 'trash'); const inst = mk('T69-LEG', 'hand');
-    await BS.summonPaid(P, inst); return [BS.fieldList(P).includes(inst), inst.legacyN || 0, P.removed.length, P.trash.length];`);
+    await BS.summonPaid(P, inst); return [BS.fieldList(P).includes(inst), inst.legacyN || 0, P.banished.length, P.trash.length];`);
   assert.deepEqual(r, [true, 0, 0, 1]);
 });
 test('L69-08 Magic with Legacy: castMagic banishes the EX cards and the card goes to the Trash', async () => {
   const r = await ev(`const e1 = mk('T69-EXG', 'trash'), e2 = mk('T69-EXG', 'trash'); const inst = mk('T69-MAG', 'hand'); P.deck = [BS.mkInst('T69-NOEX')];
     const cost = BS.effCost(P, BS.CARDS['T69-MAG']); const before = P.reserve.n;
     await BS.castMagic(P, { inst, target: null, plan: null });
-    return [cost, before - P.reserve.n, P.removed.length, P.trash.includes(inst), P.trash.includes(e1)];`);
+    return [cost, before - P.reserve.n, P.banished.length, P.trash.includes(inst), P.trash.includes(e1)];`);
   assert.deepEqual(r, [3, 3, 2, true, false]);
 });
 test('L69-09 a fixed cost (costAlt) never uses Legacy', async () => {
@@ -116,7 +116,7 @@ test('L69-10 scenario legacy-lione-macina-banish: real cards (26RBS01-045 with t
     BS.loadScenario(s); BS.SETTINGS.speed = 'instant'; const G = BS.G, P = G.p.player; const inst = P.hand[0];
     const out = [BS.CARDS['26RBS01-045'].legacy, BS.CARDS['26RBS02-025'].exSymbols, BS.effCost(P, BS.CARDS['26RBS01-045']), !!BS.CARDS['26RBS01-045'].implemented];
     const before = P.reserve.n; await BS.summonPaid(P, inst);
-    out.push(BS.fieldList(P).includes(inst), inst.legacyN, P.removed.map(x => x.id).sort().join(','), P.trash.map(x => x.id).join(','), before - P.reserve.n - inst.cores);
+    out.push(BS.fieldList(P).includes(inst), inst.legacyN, P.banished.map(x => x.id).sort().join(','), P.trash.map(x => x.id).join(','), before - P.reserve.n - inst.cores);
     return out;
   }, spec);
   assert.deepEqual(r, [true, 1, 5, true, true, 3, '26RBS01-033,26RBS02-025,26RBS02-027', '26RBS01-001', 5]);

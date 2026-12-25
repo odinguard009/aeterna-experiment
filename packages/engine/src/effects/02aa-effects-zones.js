@@ -16,7 +16,7 @@ function toSoulState(p, inst) {                       // any zone (Hand, Trash, 
 async function chooseCard(c, L, title, text, optional) {
   if (!L.length) return null;
   if (c.p.cpu) return L.slice().sort((a, b) => CARDS[b.id].cost - CARDS[a.id].cost)[0];
-  const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
+  const ids = Array.from(new Set(L.map(x => x.id)));
   /** @type {AskButton[]} */
   const buttons = ids.map(i => ({ label: CARDS[i].name, value: i }));
   if (optional) buttons.push({ label: 'Skip', cls: 'cancel', value: null });
@@ -73,3 +73,19 @@ async function braveStayOffer(p, b, zn) {
 }
 /* PF5 match underName (02a fxMatch): the card has a card with one of these names under it (pre-advent / Advent Source) */
 const underHas = (inst, names) => !!inst && (inst.under || []).some(u => [].concat(names).some(n => CARDS[u.id].name.toLowerCase().includes(n.toLowerCase())));
+function releaseCores(p, i) {                          // official: a Grandwalker Nexus' cores go to the Void, other cards' cores to the Reserve
+  if (isCountLv(CARDS[i.id])) { p.void += i.cores; if (i.cores) nexusVoided(p, i.uid); } else p.reserve.n += i.cores;
+  if (i.soul) p.reserve.soul = true;
+}
+function removeNexus(p, n, why) {
+  if (why === 'destroyed' && nexusShielded(p, n)) return;
+  if (why === 'destroyed' && rebirthLeave(p, n)) return;
+  if (!removeFrom(p.nexus, n)) return;
+  if (why === 'destroyed') { n.lostLv = lvIndex(n); const o = !!G.fxBy && G.fxBy !== p.key; if (!n.noFx && G.evQ && (CARDS[n.id].effects || []).some(e => e.trigger === 'DESTROYED')) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: n, byOpp: o, byOppFx: o }); }      // v608 a Nexus's own (When Destroyed)
+  delete n.noFx;
+  if (why === 'destroyed' && nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });
+  if (why === 'destroyed' && G.fxBy && G.fxBy !== p.key && !n.token && p.burst && ((CARDS[p.burst.id].burst || {}).types || []).includes('Nexus')) G.burstQ.push({ key: p.key, inst: n });
+  releaseCores(p, n);
+  n.cores = 0; n.soul = false; shedBrave(p, n, p.trash);
+  if (n.token) tokenHome(p, n); else p.trash.push(n); log(`${poss(p)} ${CARDS[n.id].name} is ${why}.`);
+}

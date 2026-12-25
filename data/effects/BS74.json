@@ -158,6 +158,12 @@
     ],
     "actions": [
      {
+      "do": "SOUL_NO_PREVENT",
+      "if": {
+       "controlName": "Contractor Ometeotl"
+      }
+     },
+     {
       "do": "DESTROY",
       "bpLe": 5000
      }
@@ -595,6 +601,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   },
   "effects": [
@@ -607,10 +616,8 @@
     ],
     "to": "own",
     "if": {
-     "controlName": "Contractor Ometeotl"
-    },
-    "match": {
-     "type": "Spirit"
+     "controlName": "Contractor Ometeotl",
+     "oppTurn": false
     }
    }
   ]
@@ -1079,7 +1086,8 @@
      "Contractor Yum-Kaax"
     ]
    },
-   "add": true
+   "add": true,
+   "noStack": true
   }
  },
  {
@@ -1214,7 +1222,8 @@
     },
     {
      "do": "HEAVY_EXHAUST_OPP",
-     "n": 2
+     "n": 2,
+     "may": true
     },
     {
      "do": "DEPLOY_NAMED_TRASH_SOUL",
@@ -1261,7 +1270,7 @@
      }
     ],
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     },
     "raw": "Flash - {{Mani|\"Contractor Yum-Kaax\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
@@ -1296,7 +1305,7 @@
      }
     ],
     "if": {
-     "controlName": "Contractor Yum-Kaax"
+     "hasName": "Contractor Yum-Kaax"
     },
     "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits."
    },
@@ -1940,10 +1949,8 @@
     ],
     "to": "own",
     "if": {
-     "controlName": "Contractor Morrigan"
-    },
-    "match": {
-     "type": "Spirit"
+     "controlName": "Contractor Morrigan",
+     "oppTurn": false
     }
    }
   ]
@@ -2131,23 +2138,17 @@
      },
      "rest": "bottom",
      "free": true,
-     "max": 3
+     "max": 3,
+     "may": true
     }
    ]
   },
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "to": "self",
-    "soulToo": true,
+    "flag": "SET_UNAFFECTED",
     "if": {
-     "controlName": "Contractor Morrigan"
+     "hasName": "Contractor Morrigan"
     }
    },
    {
@@ -2630,7 +2631,10 @@
      "soulOn": "Contractor Ometeotl"
     },
     "match": {
-     "type": "Spirit"
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
     }
    }
   ]
@@ -2890,8 +2894,11 @@
    "actions": [
     {
      "do": "DESTROY",
-     "symbolsLe": 1,
-     "banishOpt": true
+     "banishOpt": true,
+     "match": {
+      "symbolsGe": 1,
+      "symbolsLe": 1
+     }
     },
     {
      "do": "DESTROY",
@@ -2951,7 +2958,8 @@
      "do": "BOUNCE_OPP",
      "to": "deckBottom",
      "kind": "spirit",
-     "exhaustedOnly": true
+     "exhaustedOnly": true,
+     "may": true
     }
    ]
   }

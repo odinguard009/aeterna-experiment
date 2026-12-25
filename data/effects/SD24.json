@@ -62,7 +62,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit with cost 2 or less. If you have an Ultimate, destroy an opposing Spirit with cost 3 or less instead."
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit with cost 2 or less. If you have an Ultimate, destroy an opposing Spirit with cost 3 or less instead.",
+    "spiritOnly": true
    }
   ]
  },

@@ -110,7 +110,8 @@
       "highest": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) You can target and attack a Spirit with the highest BP on the opposing Field."
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can target and attack a Spirit with the highest BP on the opposing Field.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -1089,7 +1090,8 @@
      "do": "DESTROY",
      "costRank": "lowest"
     }
-   ]
+   ],
+   "spiritOnly": true
   }
  },
  {

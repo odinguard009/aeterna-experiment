@@ -369,7 +369,7 @@
      2
     ],
     "if": {
-     "controlName": "The PartnerBug Gataru"
+     "hasNameAny": "The PartnerBug Gataru"
     },
     "actions": [
      {

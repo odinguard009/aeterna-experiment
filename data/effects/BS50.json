@@ -944,7 +944,8 @@
      "FLASH"
     ],
     "if": {
-     "attackStep": true
+     "attackStep": true,
+     "oppTurn": false
     },
     "cost": {
      "nexusToVoid": 3
@@ -967,7 +968,8 @@
      "FLASH"
     ],
     "if": {
-     "attackStep": true
+     "attackStep": true,
+     "oppTurn": false
     },
     "once": true,
     "cost": {
@@ -1414,7 +1416,8 @@
      "family": [
       "Armored Dragon"
      ],
-     "costGe": 6
+     "costGe": 6,
+     "noBraveCost": true
     },
     "if": {
      "oppTurn": false

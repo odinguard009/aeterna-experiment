@@ -90,14 +90,13 @@ test('K-1095 BS69-009: Lv2 attack deploys a Primordial Nexus from hand; set Burs
   assert.equal(r.oppLeft, 0, JSON.stringify(r)); assert.equal(r.hand, 1, JSON.stringify(r)); assert.equal(r.onField, true, JSON.stringify(r));
 });
 
-test('K-1096 BS69-011 Mirage: attacking Primordial gets +5000; Flash destroys an own Primordial Nexus, pays the cost and destroys 10000 BP or less', async () => {
+test('K-1096 BS69-011 Mirage: Primordial Spirits get +5000; Flash destroys an own Primordial Nexus, pays one cost and destroys 10000 BP or less', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
     const low = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token && BS.CARDS[k].levels[0].bp > 0 && BS.CARDS[k].levels[0].bp <= 5000);
-    const m = BS.mkInst('BS69-011'); m.mirage = true; P.mirage = m; const nx = BS.mkInst('BS69-068'); P.nexus = [nx];
+    const m = BS.mkInst('BS69-011'); m.mirage = true; const nx = BS.mkInst('BS69-068'); P.nexus = [nx];
     const at = BS.mkInst('BS69-007'); at.cores = 3; P.spirits = [at]; const bp0 = BS.bpOf(at);
-    G.attacker = at; await BS.fireFx(P, 'ALLY_ATTACKS', at, { attacker: at });
-    const bp1 = BS.bpOf(at); G.attacker = null;
+    P.mirage = m; const bp1 = BS.bpOf(at);
     const t = BS.mkInst(low); t.cores = 1; O.spirits = [t]; P.reserve.n = 10; G.active = O.key;
     const idx = BS.CARDS['BS69-011'].effects.findIndex(e => e.trigger === 'ACTIVATE');
     const ok = await BS.activateFx(P, m, idx);

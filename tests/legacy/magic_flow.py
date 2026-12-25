@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
 F="file:///mnt/user-data/outputs/aeterna-v0.11.1.html"
-SETUP="""(()=>{BS.testSetup(); window.mk=(k,id,cores,opts)=>{const p=BS.G.p[k]; const i=BS.mkInst(id); i.cores=cores; Object.assign(i,opts||{}); if(BS.CARDS[id].type==='Spirit') p.spirits.push(i); else p.nexus.push(i); return i.uid;}; window.TOT=(()=>{const p=BS.G.p.player;return p.life+p.void+p.reserve.n+p.trashCores.n+p.count+BS.fieldList(p).reduce((s,i)=>s+i.cores,0)})(); window.bal=()=>{for(const k of ['player','opponent']){const p=BS.G.p[k]; const fc=BS.fieldList(p).reduce((s,i)=>s+i.cores,0); p.made=p.life+p.reserve.n+p.trashCores.n+p.count+fc; p.deckSize=p.deck.length+p.hand.length+p.spirits.length+p.nexus.length+p.soulState.length+p.trash.length+p.removed.length+(p.burst?1:0)+BS.fieldList(p).reduce((s,i)=>s+i.under.length,0); const sc=(p.reserve.soul?1:0)+(p.trashCores.soul?1:0)+BS.fieldList(p).filter(i=>i.soul).length; if(sc===0) p.reserve.soul=true;}}; return 1})()"""
+SETUP="""(()=>{BS.testSetup(); window.mk=(k,id,cores,opts)=>{const p=BS.G.p[k]; const i=BS.mkInst(id); i.cores=cores; Object.assign(i,opts||{}); if(BS.CARDS[id].type==='Spirit') p.spirits.push(i); else p.nexus.push(i); return i.uid;}; window.TOT=(()=>{const p=BS.G.p.player;return p.life+p.void+p.reserve.n+p.trashCores.n+p.count+BS.fieldList(p).reduce((s,i)=>s+i.cores,0)})(); window.bal=()=>{for(const k of ['player','opponent']){const p=BS.G.p[k]; const fc=BS.fieldList(p).reduce((s,i)=>s+i.cores,0); p.made=p.life+p.reserve.n+p.trashCores.n+p.count+fc; p.deckSize=p.deck.length+p.hand.length+p.spirits.length+p.nexus.length+p.soulState.length+p.trash.length+p.removed.length+p.banished.length+(p.burst?1:0)+BS.fieldList(p).reduce((s,i)=>s+i.under.length,0); const sc=(p.reserve.soul?1:0)+(p.trashCores.soul?1:0)+BS.fieldList(p).filter(i=>i.soul).length; if(sc===0) p.reserve.soul=true;}}; return 1})()"""
 bad=[]
 def chk(n,c,x=''):
     print(('PASS ' if c else 'FAIL ')+n,x)
@@ -89,7 +89,7 @@ with sync_playwright() as p:
         pg.locator("#view-playmat .hand-area .tcg-card").first.click(); pg.wait_for_timeout(200)
         btn('Cast').click(); pg.wait_for_timeout(250)
         pg.locator("[data-v='opponent:spirit:%d']"%pg.evaluate("window.T1")).first.click(force=True); pg.wait_for_timeout(300)
-        r=pg.evaluate("({tr:BS.G.p.opponent.trash.length,rm:BS.G.p.opponent.removed.map(c=>c.id),sp:BS.G.p.opponent.spirits.length})")
+        r=pg.evaluate("({tr:BS.G.p.opponent.trash.length,rm:BS.G.p.opponent.banished.map(c=>c.id),sp:BS.G.p.opponent.spirits.length})")
         chk(T+'banished goes to Banished zone, not Trash',r['rm']==['TRAIN-02'] and r['tr']==0 and r['sp']==0,r)
         inv('banish')
         txt=pg.inner_text('#view-playmat')

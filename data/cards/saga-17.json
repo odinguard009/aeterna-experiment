@@ -2487,6 +2487,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   },
   "effects": [
@@ -3154,11 +3157,11 @@
     "lv": [
      1
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "nexus": true
+      "nexus": true,
+      "noFx": true
      }
     ]
    },
@@ -3181,7 +3184,7 @@
       "token": "SD69-TOKEN-RAD",
       "n": 1,
       "if": {
-       "controlName": "Contractor Brahma"
+       "hasName": "Contractor Brahma"
       }
      }
     ]
@@ -4333,7 +4336,8 @@
      },
      "if": {
       "controlName": "Contractor Indra"
-     }
+     },
+     "may": true
     }
    ]
   }
@@ -5579,7 +5583,8 @@
       "n": 1,
       "if": {
        "oppAllCantAB": true
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -5603,7 +5608,8 @@
       "n": 1,
       "if": {
        "oppAllCantAB": true
-      }
+      },
+      "may": true
      }
     ],
     "raw": "When summoning this card, if there are no opposing Spirits that can attack/block, this card becomes Cost 4."

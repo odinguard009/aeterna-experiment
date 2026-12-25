@@ -209,7 +209,7 @@
     ],
     "optional": true,
     "if": {
-     "controlName": "The PartnerDragon Glow"
+     "hasNameAny": "The PartnerDragon Glow"
     },
     "actions": [
      {
@@ -246,7 +246,7 @@
     "optional": true,
     "if": {
      "not": {
-      "controlName": "The PartnerDragon Glow"
+      "hasNameAny": "The PartnerDragon Glow"
      }
     },
     "actions": [
@@ -1556,7 +1556,8 @@
        "family": [
         "Grandwalker"
        ],
-       "costLe": 3
+       "costLe": 3,
+       "noBraveCost": true
       },
       "timesPer": {
        "per": {
@@ -1575,7 +1576,8 @@
        "family": [
         "Grandwalker"
        ],
-       "costLe": 3
+       "costLe": 3,
+       "noBraveCost": true
       },
       "timesPer": {
        "per": {
@@ -1733,7 +1735,8 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing exhausted Spirit."
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing exhausted Spirit.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -1760,6 +1763,15 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "spiritOnly": [
+    0,
+    1,
+    2
+   ],
+   "types": [
+    "Spirit",
+    "Brave"
    ]
   }
  },
@@ -2225,7 +2237,8 @@
           "Grandstone"
          ],
          "type": "Nexus",
-         "costLe": 3
+         "costLe": 3,
+         "noBraveCost": true
         },
         {
          "family": [
@@ -2985,6 +2998,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   }
  },
@@ -3253,7 +3269,8 @@
      {
       "do": "CANT_ATTACK_PICK",
       "match": {
-       "costLe": 6
+       "costLe": 6,
+       "noBraveCost": true
       },
       "if": {
        "prev": true
@@ -4177,6 +4194,9 @@
       ]
      ]
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   }
  },
@@ -6675,7 +6695,8 @@
       "may": true,
       "match": {
        "type": "Spirit",
-       "costLe": 6
+       "costLe": 6,
+       "noBraveCost": true
       },
       "if": {
        "hasNameAny": "The PartnerMachine Stark"
@@ -6861,7 +6882,8 @@
       5,
       7
      ],
-     "noUlt": true
+     "noUlt": true,
+     "noBraveCost": true
     },
     "if": {
      "oppCounterLe": 4
@@ -7774,7 +7796,8 @@
    "actions": [
     {
      "do": "DESTROY",
-     "costLe": 6
+     "costLe": 6,
+     "noBraveCost": true
     },
     {
      "do": "LIFE_SYMBOL_SHIELD",
@@ -8088,7 +8111,8 @@
         "family": [
          "Silver Zero"
         ]
-       }
+       },
+       "banish": true
       },
       "then": [
        {
@@ -10133,7 +10157,8 @@
       "n": 1,
       "if": {
        "hasNameAny": "The PartnerBug Gataru"
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to your Spirit/Reserve. Then, if you control any “The PartnerBug Gataru”, including being pre-advent, you can put a core from the Void to your Trash."
@@ -10223,7 +10248,8 @@
      },
      {
       "do": "CORE_TO_SELF",
-      "n": 1
+      "n": 1,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Your counters +1. Then, you can put a core from the Void to this Spirit."
@@ -14817,7 +14843,7 @@
      2
     ],
     "if": {
-     "controlName": "The PartnerBug Gataru"
+     "hasNameAny": "The PartnerBug Gataru"
     },
     "actions": [
      {
@@ -18571,7 +18597,8 @@
      },
      {
       "do": "DESTROY",
-      "coresLe": 1
+      "coresLe": 1,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Including being in Soul State/pre-advent condition, if you control any \"The PartnerMusha Oboro\", your counter +1. Then, you can destroy an opposing Spirit with one core or less on it."

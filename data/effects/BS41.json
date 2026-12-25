@@ -758,6 +758,10 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit",
+    "Brave"
    ]
   },
   "effects": [

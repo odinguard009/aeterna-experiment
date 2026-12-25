@@ -50,7 +50,7 @@ function newPlayer(key, name, cpu, counts) {
   const hand = all.splice(0, contract ? 3 : 4);
   if (contract) hand.push(contract);
   const P = {
-    key, name, cpu, deckSize: deckTotal(counts), deck: all, hand, spirits: [], nexus: [], soulState: [], soulGone: false, standby: [], trash: [], removed: [],
+    key, name, cpu, deckSize: deckTotal(counts), deck: all, hand, spirits: [], nexus: [], soulState: [], soulGone: false, standby: [], trash: [], removed: [], banished: [],
     life: 5, lifeSoul: false, made: 8, reserve: { n: 3, soul: true }, trashCores: { n: 0, soul: false }, count: 0, void: 0, revealed: [], onceUsed: {},
     burst: null, burstSetThisTurn: false, mirage: null, mirageSetThisTurn: false, fieldMag: []
   };

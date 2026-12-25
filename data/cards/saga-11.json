@@ -7287,7 +7287,10 @@
       "to": "self"
      }
     ],
-    "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Cost 5 or less Spirit attacks, this Spirit refreshes, and you can put a core from the Void to this Spirit."
+    "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Cost 5 or less Spirit attacks, this Spirit refreshes, and you can put a core from the Void to this Spirit.",
+    "match": {
+     "noUlt": true
+    }
    }
   ],
   "fxComplete": true,
@@ -8777,14 +8780,16 @@
     {
      "do": "DESTROY",
      "nexus": true,
-     "thenDraw": 1
+     "may": true,
+     "if": {
+      "oppNexusGe": 3
+     }
     },
     {
      "do": "DESTROY",
      "nexus": true,
-     "if": {
-      "oppNexusGe": 2
-     }
+     "thenDraw": 1,
+     "may": true
     }
    ]
   }
@@ -11486,7 +11491,13 @@
   "bicon": [
    "7"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "highSpeedFulfil": {
+   "n": 1,
+   "if": {
+    "counterGe": 1
+   }
+  }
  },
  {
   "id": "BS54-022",
@@ -16088,7 +16099,14 @@
     },
     {
      "do": "DESTROY",
-     "symbolsLe": 1
+     "match": {
+      "symbolsGe": 1,
+      "symbolsLe": 1,
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     }
     },
     {
      "do": "RETURN_TRASH",
@@ -16103,6 +16121,9 @@
       "symColorsGe": 3
      }
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   }
  },
@@ -19836,8 +19857,7 @@
       "colors": [
        "purple"
       ]
-     },
-     "byOppFx": true
+     }
     },
     "actions": [
      {
@@ -19940,8 +19960,7 @@
       "colors": [
        "green"
       ]
-     },
-     "byOppFx": true
+     }
     },
     "actions": [
      {

@@ -983,11 +983,13 @@
    "actions": [
     {
      "do": "DESTROY",
-     "costLe": 9
+     "costLe": 9,
+     "noBraveCost": true
     },
     {
      "do": "DESTROY",
-     "costLe": 9
+     "costLe": 9,
+     "noBraveCost": true
     },
     {
      "do": "SUMMON_SELF"
@@ -1142,7 +1144,8 @@
     "actions": [
      {
       "do": "DESTROY",
-      "costLe": 5
+      "costLe": 5,
+      "noBraveCost": true
      }
     ],
     "raw": "During Nexus Brave {{cs|2}} Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) Ignoring the cost of Braves, destroy an opposing Cost 5 or less Spirit/Ultimate."
@@ -1321,7 +1324,10 @@
     "if": {
      "counterGe": 5
     }
-   }
+   },
+   "types": [
+    "Spirit"
+   ]
   },
   "fxComplete": true
  },
@@ -1641,15 +1647,20 @@
      {
       "do": "DESTROY_EVERY",
       "costLe": 7,
-      "opposing": true
+      "opposing": true,
+      "noBraveCost": true
      },
      {
       "do": "OPP_HAND_DISCARD_LOOK",
       "n": 2,
       "if": {
        "oppCtrlMatch": {
-        "type": "Spirit",
-        "costLe": 7
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ],
+        "costLe": 7,
+        "noBraveCost": true
        }
       }
      }

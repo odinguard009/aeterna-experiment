@@ -925,11 +925,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "MILL",
-      "n": 2
+      "n": 2,
+      "may": true
      },
      {
       "do": "RETURN_TRASH",
@@ -938,7 +938,8 @@
         "Contractor Hades"
        ]
       },
-      "anyType": true
+      "anyType": true,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can send two cards from your decktop to the Trash. Then, you can return a \"Contractor Hades\" from your Trash to the Hand."
@@ -1386,7 +1387,8 @@
     },
     {
      "do": "MILL",
-     "n": 2
+     "n": 2,
+     "may": true
     },
     {
      "do": "SUMMON_SELF"
@@ -6084,6 +6086,10 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit",
+    "Nexus"
    ]
   }
  },
@@ -6172,22 +6178,20 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ALLY_ATTACKS",
+    "trigger": "STATIC",
     "zone": "mirage",
+    "bp": 5000,
+    "to": "own",
     "match": {
      "family": [
       "Primordial"
-     ]
+     ],
+     "type": "Spirit"
     },
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "to": "attacker"
-     }
-    ],
-    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) All your \"Primordial\" family Spirits gain +5000 BP.",
-    "spiritOnly": true
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -6204,7 +6208,8 @@
       "do": "SUMMON_MIRAGE_SELF_PAID",
       "if": {
        "prev": true
-      }
+      },
+      "costN": 1
      },
      {
       "do": "DESTROY",
@@ -6214,7 +6219,10 @@
       }
      }
     ],
-    "raw": "During Set Flash - (Either Attack Step) By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate."
+    "raw": "During Set Flash - (Either Attack Step) By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate.",
+    "if": {
+     "attackStep": true
+    }
    }
   ]
  },
@@ -6933,7 +6941,8 @@
       },
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -6972,7 +6981,8 @@
       },
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -7160,7 +7170,8 @@
     "once": true,
     "optional": true,
     "if": {
-     "attackStep": true
+     "attackStep": true,
+     "oppTurn": false
     },
     "actions": [
      {
@@ -7753,6 +7764,10 @@
      "do": "HEAVY_EXHAUST_OPP",
      "n": 2
     }
+   ],
+   "types": [
+    "Spirit",
+    "Ultimate"
    ]
   },
   "effects": [
@@ -8670,7 +8685,6 @@
      3
     ],
     "if": {
-     "byOppFx": true,
      "nexusGe": {
       "n": 1,
       "family": "Primordial"
@@ -9205,7 +9219,8 @@
     "match": {
      "family": [
       "Roaring Azure"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -9274,7 +9289,8 @@
     "match": {
      "family": [
       "Roaring Azure"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -9357,7 +9373,8 @@
      "family": [
       "Devotee",
       "Concluser"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -12061,15 +12078,16 @@
    {
     "trigger": "STATIC",
     "zone": "mirage",
-    "lv": [
-     3
-    ],
     "flag": "NO_RETURN",
     "to": "own",
     "match": {
      "family": [
       "Scarlet Flame"
-     ]
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
     }
    },
    {
@@ -12079,7 +12097,7 @@
      2
     ],
     "if": {
-     "controlName": "Glow"
+     "hasNameUnder": "Glow"
     },
     "actions": [
      {
@@ -12105,7 +12123,7 @@
     ],
     "if": {
      "not": {
-      "controlName": "Glow"
+      "hasNameUnder": "Glow"
      }
     },
     "actions": [
@@ -12355,23 +12373,24 @@
     "raw": "[LV1][LV2][LV3] For each counter you have, this Spirit gains +1000 BP."
    },
    {
-    "trigger": "START_ATTACK",
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "red",
+    "n": 1,
+    "to": "own",
     "lv": [
      3
     ],
-    "actions": [
-     {
-      "do": "SYMBOL_PLUS_TURN",
-      "color": "red",
-      "all": true,
-      "match": {
-       "name": [
-        "Glow"
-       ]
-      }
-     }
-    ],
-    "raw": "[LV3] (Your Attack Step) Give all your \"Glow\" Spirits an extra Red symbol."
+    "match": {
+     "name": [
+      "Glow"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -13825,12 +13844,12 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "REMOVE_OPP_HAND",
@@ -13839,7 +13858,8 @@
       "if": {
        "controlName": "Contractor Hermes",
        "oppHandGe": 6
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to this Spirit. Then, if you control any \"Contractor Hermes\", and the opposing Hand is six or more, you can put random cards from the opposing Hand to their Removed Zone so that their Hand becomes three."
@@ -13854,7 +13874,8 @@
     ],
     "if": {
      "step": "ATTACK",
-     "oppRemovedGe": 3
+     "oppRemovedGe": 3,
+     "oppTurn": false
     }
    }
   ],
@@ -14685,7 +14706,8 @@
       "match": {
        "hasBurst": true
       },
-      "rest": "top"
+      "rest": "top",
+      "may": true
      }
     ],
     "raw": "[LV2] (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's a Burst card, add it to the Hand. Return any remaining cards to the decktop."
@@ -20611,11 +20633,13 @@
    "actions": [
     {
      "do": "DESTROY",
-     "costLe": 9
+     "costLe": 9,
+     "noBraveCost": true
     },
     {
      "do": "DESTROY",
-     "costLe": 9
+     "costLe": 9,
+     "noBraveCost": true
     },
     {
      "do": "SUMMON_SELF"
@@ -20855,7 +20879,8 @@
     "actions": [
      {
       "do": "DESTROY",
-      "costLe": 5
+      "costLe": 5,
+      "noBraveCost": true
      }
     ],
     "raw": "During Nexus Brave {{cs|2}} Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) Ignoring the cost of Braves, destroy an opposing Cost 5 or less Spirit/Ultimate."
@@ -21559,7 +21584,10 @@
     "if": {
      "counterGe": 5
     }
-   }
+   },
+   "types": [
+    "Spirit"
+   ]
   },
   "fxComplete": true,
   "note": "v0.41: Main and the cost destruction of the Burst are wired (Burst timing uses \"your Spirit is destroyed\"; depleted is not covered). Not yet: paying the cost to use the Main effect after the Burst, and activating this set card when a Scalostle Brave is summoned.",
@@ -22102,15 +22130,20 @@
      {
       "do": "DESTROY_EVERY",
       "costLe": 7,
-      "opposing": true
+      "opposing": true,
+      "noBraveCost": true
      },
      {
       "do": "OPP_HAND_DISCARD_LOOK",
       "n": 2,
       "if": {
        "oppCtrlMatch": {
-        "type": "Spirit",
-        "costLe": 7
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ],
+        "costLe": 7,
+        "noBraveCost": true
        }
       }
      }

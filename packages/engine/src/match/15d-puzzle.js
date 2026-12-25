@@ -13,7 +13,7 @@ function buildBoard(spec) {
     const mk = e => { const o = typeof e === 'string' ? { id: e } : (e || {}); if (!CARDS[o.id]) throw new Error(`unknown card "${o.id}"`); const i = mkInst(o.id); if (o.as) { if (refs[o.as]) throw new Error(`alias "${o.as}" used twice`); refs[o.as] = i; } return [i, o]; };
     p.cpu = sp.cpu !== false;
     for (const z of ['hand', 'deck', 'trash', 'soulState']) { p[z] = (sp[z] || []).map(e => { const [i] = mk(e); if (z === 'soulState') i.inSoulState = true; return i; }); }
-    p.spirits = []; p.nexus = []; p.removed = []; p.revealed = []; p.burst = null; p.mirage = null; p.fieldMag = []; p.limbo = null;
+    p.spirits = []; p.nexus = []; p.removed = []; p.banished = []; p.revealed = []; p.burst = null; p.mirage = null; p.fieldMag = []; p.limbo = null;
     if (sp.burst) { const [i] = mk(sp.burst); if (!CARDS[i.id].burst) throw new Error(`${i.id} has no Burst effect`); p.burst = i; }   // v0.55.2: a set Burst card
     let soulOnField = 0;
     for (const z of ['spirits', 'nexus']) for (const e of sp[z] || []) {
@@ -39,7 +39,7 @@ function buildBoard(spec) {
 function exportBoard(seat) {
   const side = k => {
     const p = G.p[k];
-    if (p.removed.length || p.revealed.length || p.mirage || p.fieldMag.length || p.limbo || Object.values(p.tokens || {}).some(n => n !== TOKEN_SUPPLY)) return null;
+    if (p.removed.length || p.banished.length || p.revealed.length || p.mirage || p.fieldMag.length || p.limbo || Object.values(p.tokens || {}).some(n => n !== TOKEN_SUPPLY)) return null;
     const card = i => i.id, field = (L, type) => L.every(i => CARDS[i.id].type === type && !i.brave && !i.braves && !i.bpMod && !(i.under && i.under.length) && !i.asSpirit)
       ? L.map(i => Object.assign({ id: i.id, cores: i.cores }, i.soul ? { soul: true } : {}, i.exhausted ? { exhausted: true } : {})) : null;
     const spirits = field(p.spirits, 'Spirit'), nexus = field(p.nexus, 'Nexus'); if (!spirits || !nexus) return null;

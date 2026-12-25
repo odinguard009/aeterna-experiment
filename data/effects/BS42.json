@@ -584,7 +584,7 @@
     "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) Put a core from the Void to any \"Machine Beast\" family Spirit you control."
    },
    {
-    "trigger": "ADVENT",
+    "trigger": "ADVENT_SOURCE",
     "lv": [
      2,
      3

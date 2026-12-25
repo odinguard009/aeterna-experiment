@@ -186,7 +186,10 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Exhaust an opposing Spirit. If you have a Burst set, instead, exhaust an opposing Spirit/Ultimate."
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Exhaust an opposing Spirit. If you have a Burst set, instead, exhaust an opposing Spirit/Ultimate.",
+    "spiritOnly": [
+     0
+    ]
    }
   ],
   "fxComplete": true
@@ -986,7 +989,8 @@
      4
     ],
     "if": {
-     "step": "MAIN"
+     "step": "MAIN",
+     "oppTurn": false
     }
    }
   ],
