@@ -246,7 +246,7 @@ STATIC_FLAGS.push('LIFE_SAFE_CORES');
 /* {costLe, both?}: the same for attacks of Cost N or less Spirits/Ultimates; both: neither player's Life (BSC45-055) */
 const lifeSafeCores = (D, att) => [D, G.p[other(D.key)]].some(q => fieldList(q).some(s => flagActive(q, 'LIFE_SAFE_CORES', s, e => (q === D || !!e.both) && (e.costLe != null ? ccost(CARDS[att.id], att) <= e.costLe : totalCores(att) >= e.coresGe))));
 /* keyword '~X' in a match: "with "X"-named effects" (効果名に「X」を含む): Ultra Holy Life and Great Crush are not Holy Life / Crush, but their names contain them. "High Speed" is also printed as "... Swift". */
-/** @type {Record<string, RegExp>} */
+/** @type {Record<string, any>} */
 const FX_NAMED_RE = {};
 const fxNamed = (card, w) => cardHasKeyword(card, w) || (w === 'High Speed' && card.highSpeed === true)
   || (FX_NAMED_RE[w] || (FX_NAMED_RE[w] = new RegExp("(?:^|\\n|[\\])}-] ?|\\{\\{)(?:[A-Z][\\w'-]* )*(?:[A-Z]\\w*-)?" + (w === 'High Speed' ? '(?:High Speed|Swift)' : w.replace(/[^A-Za-z ]/g, '')) + '(?:(?: -)? [A-Z]\\w*)*\\s*(?:\\(|\\||\\}\\}|\\n|$|:)'))).test(card.desc || card.text || '');

@@ -342,7 +342,7 @@ test('K-1915 BS64-005: LV3 with The Eagle Partner, Gut it draws up to four, once
 
 test('K-1916 BS76-028 counts up with a Green Flag Nexus only; a braved Green Bannerace attack exhausts a Spirit', async () => {
   const r = await run(`const s = put(P, 'BS76-028', 3), x = put(O, plain), out = [], k = () => P.spirits.reduce((a, b) => a + b.cores, 0), k0 = k(); await fireFx(P, 'SUMMONED', s); out.push(P.count, k() - k0); put(P, 'BS76-CX02', 0); await fireFx(P, 'SUMMONED', s); out.push(P.count); const go = async () => { G.step = STEPS.indexOf('ATTACK'); G.attacker = s; await fireFx(P, 'ALLY_ATTACKS', s, { attacker: s, subject: s }); out.push(!!x.exhausted); }; await go(); s.brave = mkInst(def({ type: 'Brave', brave: { bp: 1000 } })); await go(); return out;`);
-  assert.deepEqual(r, [0, 1, 1, false, true]);
+  assert.deepEqual(r, [0, 0, 1, false, true]);      // the leading Nexus condition also gates the core
 });
 
 test('K-1917 BS63-089: every colour lowers its cost; seven counters summon a Judgment Spirit from the Hand', async () => {

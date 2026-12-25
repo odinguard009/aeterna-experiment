@@ -14,7 +14,7 @@ test('K-421 data: both Eternal cards carry their printed clauses', async () => {
     const v = BS.CARDS['BS38-025'], c = BS.CARDS['BS16-024'];
     return [v.implemented === true, v.effects.map(e => e.trigger).join(','), c.implemented === true, c.effects.map(e => e.trigger + (e.bp ? ':' + e.bp : '')).join(',')];
   });
-  assert.deepEqual(r, [true, 'ATTACKS,BLOCKS', true, 'ALLY_BATTLE_WIN,STATIC:1000'], JSON.stringify(r));
+  assert.deepEqual(r, [true, 'ATTACKS,STATIC,BLOCKS', true, 'ALLY_BATTLE_WIN,STATIC:1000'], JSON.stringify(r));
 });
 
 test('K-422 BS16-024 (Your Attack Step): +1000 BP for each core on it', async () => {
@@ -38,7 +38,7 @@ test('K-423 BS38-025 LV2 (When Blocks): it refreshes and gains +5000 BP', async 
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player, t = window.SC.vixen;
     G.step = 5; G.active = G.p.opponent.key; t.exhausted = true;
-    const bp0 = BS.bpOf(t);
+    const bp0 = BS.bpOf(t); G.blocker = t;
     await BS.fireFx(P, 'BLOCKS', t, { subject: t });
     return [t.exhausted, BS.bpOf(t) - bp0];
   }, SPEC('argent-vixen'));

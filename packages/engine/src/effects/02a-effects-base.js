@@ -43,7 +43,7 @@ function fxMatch(card, m, inst) {
   if (m.costLe != null && ccost(card, inst, m.noBraveCost) > m.costLe) return false;
   if (m.costIn && !m.costIn.includes(ccost(card, inst, m.noBraveCost))) return false;
   if (m.type && card.type !== m.type) return false;
-  if (m.hasTrigger && !(card.effects || []).some(e => e.trigger === m.hasTrigger)) return false;
+  if (m.hasTrigger && !hasHead(card, m.hasTrigger)) return false;
   if (m.typeAny && !m.typeAny.includes(card.type)) return false;
   if (m.team && !cardTeams(card).includes(m.team)) return false;
   if (m.originalNexus && card.type !== 'Nexus') return false;      // v214 originally a Nexus; v0.184 [Team: X] head line
@@ -227,7 +227,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.outsideDraw != null && (G.step !== STEPS.indexOf('DRAW')) !== c.outsideDraw) return false;      // v236 "outside of the Draw Step"
   if (c.firstBattle != null && (G.battleNo === 1) !== c.firstBattle) return false;      // v230 "the first battle during this turn"
   if (c.oppLifeGe != null && opp.life < c.oppLifeGe) return false;      // v230 "the opposing Life is N or more"
-  if (c.blocksGe != null && owner.spirits.filter(f => (CARDS[f.id].effects || []).some(x => x.trigger === 'BLOCKS')).length < c.blocksGe) return false;      // v218 "three or more Spirits with When Blocks effects"
+  if (c.blocksGe != null && owner.spirits.filter(f => hasHead(CARDS[f.id], 'BLOCKS')).length < c.blocksGe) return false;      // v218 "three or more Spirits with When Blocks effects"
   if (c.idle != null && !!(G && ctx && (ctx.subject === G.attacker || ctx.subject === G.blocker)) === c.idle) return false;     
   if (c.ctrlFamily != null && (c.ctrlFamily.withNexus ? fieldList(owner) : owner.spirits).concat(c.ctrlFamily.withMirage && owner.mirage ? [owner.mirage] : []).some(f => (!c.ctrlFamily.soul || f.soul) && c.ctrlFamily.any.some(x => cfam(CARDS[f.id], f).includes(x))) !== c.ctrlFamily.is) return false;   // v0.89 S1 "if you control any X/Y family Spirit"
   if (c.magicUsed != null && !(owner.magicTurn && owner.magicTurn.turn === G.turnNo && owner.magicTurn.cards.some((id, k) => fxMatch(CARDS[id], c.magicUsed) && (!c.magicUsed.main || (owner.magicTurn.main || []).includes(k))))) return false;   // v0.116

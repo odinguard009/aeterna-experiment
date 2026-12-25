@@ -301,9 +301,9 @@ test('K-1027 SD14-001 gains 1000 BP per Reserve core when attacking; SD55-004 de
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true;
     const s = BS.mkInst('SD14-001'); s.cores = 3; P.spirits = [s]; P.reserve.n = 4;
-    const before = (s.bpMod || 0);
+    const before = BS.bpOf(s); G.attacker = s;
     await BS.fireFx(P, 'ATTACKS', s, { attacker: s });
-    const gain = (s.bpMod || 0) - before;
+    const gain = BS.bpOf(s) - before;
     const d = BS.mkInst('SD55-004'); d.cores = 3; P.spirits = [d]; const t = BS.mkInst('BS01-001'); t.cores = 1; O.spirits = [t];
     const h0 = P.hand.length; await BS.fireFx(P, 'ATTACKS', d, { attacker: d });
     return { gain, res: P.reserve.n, left: O.spirits.length, drew: P.hand.length - h0 }; })()`);

@@ -67,13 +67,13 @@ test('K-874 BS43-RV012 data: SUMMONED exhaust + Rush Red DESTROY_BRAVE', async (
 
 test('K-875 BS27-005 and BS22-039 Rush data (hasSymbol-gated second step)', async () => {
   const { page } = await sharedBoard();
-  const r = await page.evaluate(() => ['BS27-005', 'BS22-039'].map(id => { const c = BS.CARDS[id]; return { ok: c.fxComplete !== false, a: c.effects.find(e => e.actions.some(a => a.if && a.if.hasSymbol)).actions.map(a => a.do + (a.if ? ':' + a.if.hasSymbol : '')) }; }));
+  const r = await page.evaluate(() => ['BS27-005', 'BS22-039'].map(id => { const c = BS.CARDS[id]; return { ok: c.fxComplete !== false, a: c.effects.find(e => (e.actions || []).some(a => a.if && a.if.hasSymbol)).actions.map(a => a.do + (a.if ? ':' + a.if.hasSymbol : '')) }; }));
   assert.deepEqual(r, [{ ok: true, a: ['DESTROY', 'VOID_TO_CARD:green', 'VOID_TO_CARD:green,green'] }, { ok: true, a: ['REFRESH_SPIRIT', 'DESTROY:red'] }]);
 });
 
 test('K-876 BS39-043, BS40-RV001, BS51-007 Rush refresh steps are complete and gated', async () => {
   const { page } = await sharedBoard();
-  const r = await page.evaluate(() => ['BS39-043', 'BS40-RV001', 'BS51-007'].map(id => { const c = BS.CARDS[id]; const a = c.effects.flatMap(e => e.actions).filter(x => x.if && x.if.hasSymbol); return [c.fxComplete !== false, a.length]; }));
+  const r = await page.evaluate(() => ['BS39-043', 'BS40-RV001', 'BS51-007'].map(id => { const c = BS.CARDS[id]; const a = c.effects.flatMap(e => e.actions || []).filter(x => x.if && x.if.hasSymbol); return [c.fxComplete !== false, a.length]; }));
   assert.deepEqual(r, [[true, 1], [true, 1], [true, 1]]);
 });
 
@@ -137,9 +137,9 @@ test('K-881 BS42-050 adds the revealed Birthgem Deity Spirit and draws; a plain 
 test('K-882 BS21-061 / BS42-037 / BS30-026 effects are wired (data only, no play)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(() => ({
-    a: BS.CARDS['BS21-061'].effects.some(e => e.trigger === 'BLOCKS' && e.braved && e.actions[0].do === 'BP_PLUS'),
+    a: BS.CARDS['BS21-061'].effects.some(e => e.blockingOnly && e.braved && e.bp === 3000),
     b: BS.CARDS['BS42-037'].effects.some(e => e.flag === 'UNAFFECTED' && e.from.colors[0] === 'blue' && e.if && e.if.selfSoul),
-    c: BS.CARDS['BS30-026'].effects.some(e => e.braved && e.actions[0].do === 'BOUNCE_OPP' && e.actions[0].match.type === 'Ultimate'),
+    c: BS.CARDS['BS30-026'].effects.some(e => e.braved && e.actions && e.actions[0].do === 'BOUNCE_OPP' && e.actions[0].match.type === 'Ultimate'),
   }));
   assert.deepEqual(r, { a: true, b: true, c: true });
 });
@@ -321,7 +321,7 @@ test('K-893 BS03-093: when this Spirit attacks it gets BP +2000', async () => {
     BS.testSetup(); BS.SETTINGS.speed = 'instant';
     const G = BS.G, P = G.p.player; G.active = P.key; P.cpu = true; P.spirits.length = 0;
     const s = BS.mkInst('BS03-093'); s.cores = 2; P.spirits.push(s);
-    const b0 = BS.bpOf(s); await BS.fireFx(P, 'ATTACKS', s, { subject: s, attacker: s });
+    const b0 = BS.bpOf(s); G.attacker = s; await BS.fireFx(P, 'ATTACKS', s, { subject: s, attacker: s });
     return { d: BS.bpOf(s) - b0 };
   });
   assert.equal(r.d, 2000, JSON.stringify(r));
@@ -339,7 +339,7 @@ test('K-894 BS49-CP02: Lv2 end step refreshes only mono-green Spirits; attack gi
     const s = BS.mkInst('BS49-CP02'); s.cores = 3; P.spirits.push(s);
     const a = BS.mkInst(mono), b = BS.mkInst(dual); a.cores = 1; b.cores = 1; a.exhausted = b.exhausted = true; P.spirits.push(a, b);
     await BS.fireFx(P, 'END_STEP', s, { subject: s });
-    const b0 = BS.bpOf(s); await BS.fireFx(P, 'ATTACKS', s, { subject: s, attacker: s });
+    const b0 = BS.bpOf(s); G.attacker = s; await BS.fireFx(P, 'ATTACKS', s, { subject: s, attacker: s });
     return { monoEx: a.exhausted, dualEx: b.exhausted, d: BS.bpOf(s) - b0, mono, dual };
   });
   const m = JSON.stringify(r);
