@@ -8,35 +8,24 @@
 
    Route: GET /assets/card-images/<card-id>   (card-id = a card's `id`, e.g. BS76-001)
 
-   The official image URL is derived directly from the card id:
-       https://www.battlespirits.com/images/cardlist/<card-id>.webp?v2   (WebP, uniform size)
+   Sources and their order: functions/_card-files.js, shared with the Cloudflare Pages Function.
    The offline single-file game never imports this module; it only runs inside the online server.
    --------------------------------------------------------------------- */
 import { existsSync, readFileSync, writeFileSync, renameSync, mkdirSync, unlinkSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { KEY_RE, sourceUrls } from '../../../functions/_card-files.js';
 
-const OFFICIAL_IMG = 'https://www.battlespirits.com/images/cardlist/';
 const USER_AGENT = 'AeternaCardArtSync/1.0 (unofficial fan project; read-only)';
 const PREFIX = '/assets/card-images/';
-// Fallback art for cards the official site lacks (data/card-art-fallback.json: Fandom files, served as WebP by the Fandom CDN).
-const FALLBACK = JSON.parse(readFileSync(new URL('../../../data/card-art-fallback.json', import.meta.url), 'utf8'));
-// The official site files the 10th-anniversary X cards as BS51-10thX04 (lower-case "th"); BS51-X04 is a different, older card (the
-// 2026-11-02 wrong-art report: Libra-Golem X showed Pheonix). There is deliberately no other fallback name: the old X0nn -> Xnn guess
-// also hit different cards (BS13-X005A Sieg-Apollodragon -> BS13-X05 Rean), and no picture is better than the wrong one.
-// A Rebirth back face (<front id>B, e.g. BS73-061B) is <front id>_b.
-// FILE_ALIAS: ids whose official detail page names another file (BS01-014 The Shaman Dragno is BS01-014A there; checked on battlespirits.com).
-const FILE_ALIAS = { 'BS01-014': 'BS01-014A' };
-const officialNames = (id) => {
-  const n = FILE_ALIAS[id] || id.replace(/-10THX/, '-10thX'), side = /^(.+\d)B$/.exec(id);
-  return [...new Set([...(side ? [`${side[1]}_b`] : []), n])];
-};
+const md5 = s => createHash('md5').update(s).digest('hex');
 const isWebp = (buf) => buf.length >= 12 && buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP';
 
 /**
- * @param {{ mirrorDir: string, officialImg?: string, fetchImpl?: typeof fetch, timeoutMs?: number }} deps
+ * @param {{ mirrorDir: string, fetchImpl?: typeof fetch, timeoutMs?: number }} deps
  * @returns an async `(req, res, pathname) => Promise<boolean>` HTTP handler (true when it handled the path).
  */
-export function cardImageRoute({ mirrorDir, officialImg = OFFICIAL_IMG, fetchImpl = globalThis.fetch, timeoutMs = 30_000 } = {}) {
+export function cardImageRoute({ mirrorDir, fetchImpl = globalThis.fetch, timeoutMs = 30_000 } = {}) {
   const dir = resolve(mirrorDir);
   try {                          // art cached by the old 10THX -> X mapping is another card: drop it once (marker file)
     const mark = join(dir, '.fixed-10thx');
@@ -48,12 +37,11 @@ export function cardImageRoute({ mirrorDir, officialImg = OFFICIAL_IMG, fetchImp
   const inflight = new Map();   // card id -> Promise<Buffer|null>, dedupes concurrent first requests
 
   async function download(id) {
-    for (const name of officialNames(id)) { const buf = await downloadOne(id, name).catch(() => null); if (buf) return buf; }      // a timeout on one name still tries the next
-    const fb = FALLBACK.files[id];
-    return fb ? downloadOne(id, null, `${FALLBACK.base}${fb}/revision/latest?format=webp`).catch(() => null) : null;
+    for (const url of await sourceUrls(id, md5)) { const buf = await downloadOne(id, url).catch(() => null); if (buf) return buf; }      // a timeout on one source still tries the next
+    return null;
   }
 
-  async function downloadOne(id, name, url = `${officialImg}${name}.webp?v2`) {
+  async function downloadOne(id, url) {
     const res = await fetchImpl(url, { headers: { 'user-agent': USER_AGENT, accept: 'image/webp' }, signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) return null;
     // The official site answers a missing card with an HTTP 200 HTML page (its 404 page). Refuse any
@@ -92,7 +80,7 @@ export function cardImageRoute({ mirrorDir, officialImg = OFFICIAL_IMG, fetchImp
     try { raw = decodeURIComponent(pathname.slice(PREFIX.length)); }
     catch (e) { res.writeHead(400); res.end(); return true; }
     // Card ids are letters/digits/hyphens; anything else (separators, leading dot, an extension) is refused.
-    if (!raw || !/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(raw)) {
+    if (!raw || !KEY_RE.test(raw)) {
       res.writeHead(404); res.end(); return true;
     }
     const bytes = await getBytes(raw);

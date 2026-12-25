@@ -1,6 +1,12 @@
 # Card pictures in our own repository: download plan
 
-Status: **plan only** (2026-12-24, asked for by the owner). Nothing has been downloaded except a size sample of 65 pictures outside the repo.
+Status (2026-12-25, owner: pictures before the server): **steps 1-4 running** with `tools/card_images.mjs`; the trial set BS76 (116 cards, 81 other versions) is done and a contact sheet of 60 of them was looked at. The files are on the owner's laptop outside this repository (`CARD_IMAGES=<folder>`). Nothing is uploaded.
+
+Changes to the plan below, decided while doing it:
+- **Main pictures come from the official card site** (complete, 675 px, the pictures the game shows today); the wiki file server only fills the known gaps and gives the other versions. The wiki pages themselves now refuse automatic access.
+- **Host: two free Cloudflare Pages sites** instead of a GitHub repository: one for the 15,947 main pictures (15,661 cards and 286 Rebirth backs), one for the 9,025 other versions. The free limit is 20,000 files a site. Each can be deleted on its own.
+- **The game is prepared:** `functions/_card-files.js` tries the addresses in `data/card-image-host.json` first and the original source after that. Both addresses are empty until the upload; clearing them again is the way back. Other versions go through the same route, so the page no longer asks the wiki directly when it has a server.
+- Originals are kept (about 4 GB), so a new size never needs a second download.
 It adds to `docs/reports/card-image-plan.md` (how pictures reach the game today: a proxy to the official card site, nothing stored by us).
 
 ## What was measured (2026-12-24)

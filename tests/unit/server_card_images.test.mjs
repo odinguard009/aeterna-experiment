@@ -97,6 +97,31 @@ test('CIMG-S6 an old HTML file already in the mirror is dropped and refetched', 
   assert.equal(cached.subarray(0, 4).toString('ascii'), 'RIFF');
 });
 
+test('CIMG-S7 one source list for every host: our own site first, then the source; another version by its number; nothing guessed', async () => {
+  const { sourceUrls, KEY_RE } = await import('../../functions/_card-files.js'), { createHash } = await import('node:crypto'), md5 = s => createHash('md5').update(s).digest('hex');
+  const own = { main: 'https://a.example/', alt: 'https://b.example' }, none = { main: '', alt: '' };
+  assert.deepEqual(await sourceUrls('BS76-001', md5, own), ['https://a.example/BS76/BS76-001.webp', OFFICIAL + 'BS76-001.webp?v2']);
+  assert.deepEqual(await sourceUrls('BS76-001', md5, none), [OFFICIAL + 'BS76-001.webp?v2']);
+  assert.deepEqual(await sourceUrls('BS73-061B', md5, none), ['BS73-061_b', 'BS73-061B'].map(n => OFFICIAL + n + '.webp?v2'));
+  assert.equal((await sourceUrls('BS01-014', md5, none))[0], OFFICIAL + 'BS01-014A.webp?v2');
+  const L = JSON.parse(readFileSync(new URL('../../data/index/art-variants.json', import.meta.url), 'utf8')), id = Object.keys(L).find(k => L[k].length > 1), u = await sourceUrls(id + '_v2', md5, own);
+  assert.equal(u[0], `https://b.example/${id.replace(/-.*$/, '')}/${id}_v2.webp`); assert.ok(u[1].includes('/' + encodeURIComponent(L[id][1][0].replace(/ /g, '_').replace(/^./, c => c.toUpperCase())) + '/')); assert.equal(u.length, 2);
+  assert.deepEqual(await sourceUrls(id + '_v99', md5, own), [], 'a version that is not in the list has no source');
+  assert.deepEqual(['BS76-001', id + '_v2', 'a/b', '.x', 'BS76-001_v0', 'BS76-001_x', 'constructor_v1'].map(k => KEY_RE.test(k)), [true, true, false, false, false, false, true]);
+  assert.deepEqual(await sourceUrls('constructor_v1', md5, none), []);
+});
+
+test('CIMG-S8 the Pages Function: an HTML page or an error of one source falls through to the next; a miss is a 404', async () => {
+  const { onRequestGet } = await import('../../functions/assets/card-images/[file].js'), had = { fetch: globalThis.fetch, caches: globalThis.caches, digest: crypto.subtle.digest }, seen = [], kept = [];
+  const ask = file => onRequestGet({ request: new Request('https://g.example/assets/card-images/' + file + '?a=2'), params: { file }, waitUntil() {} });
+  globalThis.caches = { default: { match: async () => undefined, put: async k => { kept.push(String(k)); } } };
+  try {
+    globalThis.fetch = async u => { seen.push(String(u)); return String(u).includes('_b.webp') ? new Response('<html>404</html>', { status: 200 }) : new Response(WEBP()); };
+    const r = await ask('BS73-061B'); assert.equal(r.status, 200); assert.equal(r.headers.get('Content-Type'), 'image/webp'); assert.equal(seen.length, 2); assert.deepEqual(kept, ['https://g.example/assets/card-images/BS73-061B?cv=4']);
+    globalThis.fetch = async () => { throw new Error('timeout'); }; assert.equal((await ask('BS76-001')).status, 404); assert.equal((await ask('../x')).status, 404); assert.equal(kept.length, 1);
+  } finally { globalThis.fetch = had.fetch; if (had.caches) globalThis.caches = had.caches; else delete globalThis.caches; }
+});
+
 test('CIMG-S3 separators, dot-files and extensions are refused, and non-GET is a 405', async () => {
   const { dir, route } = mount();
   for (const p of ['/assets/card-images/../secret', '/assets/card-images/.hidden', '/assets/card-images/a/b', '/assets/card-images/BS76-001.webp', '/assets/card-images/']) {
@@ -150,7 +175,7 @@ test('CIMG-S6 BS01-014 (The Shaman Dragno) is filed as BS01-014A on the official
   const route = cardImageRoute({ mirrorDir: mkdir(), fetchImpl: async (u) => { urls.push(u.slice(OFFICIAL.length)); return { ok: true, headers: { get: () => 'image/webp' }, arrayBuffer: async () => WEBP() }; } });
   assert.equal((await hit(route, '/assets/card-images/BS01-014')).status, 200);
   assert.deepEqual(urls, ['BS01-014A.webp?v2']);
-  assert.match(readFileSync('functions/assets/card-images/[file].js', 'utf8'), /'BS01-014': 'BS01-014A'/, 'the Pages function carries the same alias');
+  assert.match(readFileSync('functions/assets/card-images/[file].js', 'utf8'), /_card-files\.js/, 'the Pages function uses the same list');
 });
 
 test('CIMG-S7 a card the official site lacks falls back to its Fandom art (21 ids), others stay a 404', async () => {
@@ -165,5 +190,4 @@ test('CIMG-S7 a card the official site lacks falls back to its Fandom art (21 id
   assert.equal((await hit(route, '/assets/card-images/BS18-X012R')).status, 200);
   assert.equal(urls.at(-1), `${fb.base}${fb.files['BS18-X012R']}/revision/latest?format=webp`);
   assert.equal((await hit(route, '/assets/card-images/BS77-005')).status, 404, 'BS77 (unreleased) has no art anywhere');
-  assert.match(readFileSync('functions/assets/card-images/[file].js', 'utf8'), /card-art-fallback\.json/, 'the Pages function uses the same map');
 });
