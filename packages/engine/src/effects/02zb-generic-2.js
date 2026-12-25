@@ -23,6 +23,11 @@ const FX_COND2 = {
     const L = v.type === 'Nexus' ? o.nexus : o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit'), o.spirits.flatMap(s => s.under || []));
     return L.length > 0 && L.every(s => fxMatch(CARDS[s.id], v.match, s)); } },
   haveAny: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).flatMap(s => s.brave ? [s, s.brave] : [s]).concat(o.mirage ? [o.mirage] : []).some(s => fxMatch(CARDS[s.id], v, s)) },
+  /* v673 haveSoul: like haveAny, Spirits only, with the Soul State; nameTotal {n, match}: matching cards on the Field, in the Trash and under Spirits together; selfIs / selfBraved: the card with the effect */
+  haveSoul: { ok: v => hasMatch(v), is: (o, v) => o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit')).some(s => fxMatch(CARDS[s.id], v, s)) },
+  nameTotal: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v) => fieldList(o).flatMap(s => [s].concat(s.under || [])).concat(o.trash).filter(s => fxMatch(CARDS[s.id], v.match)).length >= v.n },
+  selfIs: { ok: v => hasMatch(v), is: (o, v, x) => !!(x && x.selfInst && CARDS[x.selfInst.id]) && fxMatch(CARDS[x.selfInst.id], v, x.selfInst) },
+  selfBraved: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.brave) === v },
   viaFxOf: { ok: v => hasMatch(v), is: (o, v, x) => { const s = x && 'fxSrc' in x ? x.fxSrc : FX_CUR && FX_CUR.p === o ? FX_CUR.src : null; return !!s && !!CARDS[s.id] && fxMatch(CARDS[s.id], v, s); } },      // "when an effect of your <match> sets a Burst"
   peekedOdd: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!x && x.peekCost != null && (x.peekCost % 2 === 1) === v },
   /* viaAdvent 'any' | 'contract' (ALLY_SUMMONED with alsoAdvent: the event is an Advent, not a summon); subjViaHS / subjManifest: how the summoned ally came; ownAttacker: "while your <match> is attacking" */

@@ -48,10 +48,53 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 3 ()}} During Set (Either Attack Step) When your counter increases via your \"Scarlet Flame\" family effect, you can draw a card.",
-   "[LV1][LV2] (When Summoned) You can return one of your \"The PartnerDragon Glow\" in Trash/Soul State to the Hand."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "optional": true,
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "{{mirage|Cost 3 ( (Red Core) (Red Core))}} During Set (Either Attack Step) When your counter increases via your \"Scarlet Flame\" family effect, you can draw a card."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_SOUL_TO_HAND",
+      "match": {
+       "name": [
+        "The PartnerDragon Glow"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can return one of your \"The PartnerDragon Glow\" in Trash/Soul State to the Hand."
+   }
   ]
  },
  {
@@ -214,7 +257,35 @@
   "mechanics": [
    "Mirage"
   ],
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "purple": 2
+   }
+  },
   "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_THIS_MIRAGE"
+     },
+     {
+      "do": "DESTROY_OPP_OWN"
+     },
+     {
+      "do": "DESTROY_OWN",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -241,10 +312,6 @@
      }
     ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ()}} During Set Flash - You can discard this Mirage. When you do, the opponent destroys a Spirit they control. Then, destroy a Spirit you control."
   ]
  },
  {
@@ -273,6 +340,63 @@
    "count": 4,
    "bp": 6000
   }
+ },
+ {
+  "id": "BS61-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "ONCE",
+      "key": "ret",
+      "sameName": true,
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "n": 1,
+        "may": true,
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "Blood Crystal"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Your counters +2. Then, (Once per Turn: Same Name), you can return a \"Blood Crystal\" family Spirit card from the Trash to your Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DESTROY_ANY",
+      "kind": "spirit",
+      "coresLe": 2,
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Your counters +2. Then, you can destroy a Spirit/Ultimate you or the opponent controls with two cores or less on it."
+   }
+  ]
  },
  {
   "id": "BS61-014",

@@ -1358,6 +1358,58 @@
   ]
  },
  {
+  "id": "BS67-081",
+  "fxComplete": true,
+  "handCost": {
+   "n": 5,
+   "if": {
+    "haveSoul": {
+     "keywordAny": [
+      "Curse",
+      "True-Curse"
+     ]
+    }
+   }
+  },
+  "colorlessIf": {
+   "not": {
+    "counterGe": 999
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 2,
+     "nexus": true
+    },
+    {
+     "do": "ONCE",
+     "key": "back",
+     "sameName": true,
+     "then": [
+      {
+       "do": "MAGIC_TO_HAND"
+      }
+     ],
+     "if": {
+      "oppCtrlMatch": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "BS67-085",
   "mechanics": [
    "Type: Vision"

@@ -1012,7 +1012,31 @@
   "mechanics": [
    "Mirage"
   ],
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "blue": 2
+   }
+  },
   "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "highest": true,
+      "match": {
+       "type": "Spirit",
+       "familyAll": [
+        "Primordial",
+        "Soldier"
+       ]
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}} During Set (When Set) During this turn, one of your \"Primordial\" & \"Soldier\" family Spirits is treated as being on its highest level."
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -1028,10 +1052,6 @@
     ],
     "raw": "[LV1-2] (When Summoned) You can destroy an opposing Cost 3 or less Spirit/Ultimate."
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ()}} During Set (When Set) During this turn, one of your \"Primordial\" & \"Soldier\" family Spirits is treated as being on its highest level."
   ]
  },
  {
@@ -1488,6 +1508,76 @@
    ],
    "effect": null,
    "value": 0
+  }
+ },
+ {
+  "id": "BS76-082",
+  "fxComplete": true,
+  "handUnaffected": {
+   "if": {
+    "nameTotal": {
+     "n": 3,
+     "match": {
+      "name": [
+       "The DemonArmyFlagbearer Amon"
+      ]
+     }
+    }
+   }
+  },
+  "handCost": {
+   "n": 3,
+   "if": {
+    "nameTotal": {
+     "n": 3,
+     "match": {
+      "name": [
+       "The DemonArmyFlagbearer Amon"
+      ]
+     }
+    }
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 1,
+     "nexus": true,
+     "if": {
+      "not": {
+       "nameTotal": {
+        "n": 2,
+        "match": {
+         "name": [
+          "The DemonArmyFlagbearer Amon"
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 3,
+     "nexus": true,
+     "if": {
+      "nameTotal": {
+       "n": 2,
+       "match": {
+        "name": [
+         "The DemonArmyFlagbearer Amon"
+        ]
+       }
+      }
+     }
+    }
+   ]
   }
  },
  {

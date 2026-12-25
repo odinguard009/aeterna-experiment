@@ -857,8 +857,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned/Destroyed) You can send a core from your \"Contractor Nyx\" Grandwalker Nexus to the Void. When you've done so, discard a card from your Hand, and draw a card."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -1220,7 +1219,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) You can +1 core to a \"Contractor Nyx\" Grandwalker Nexus you control. When you've done so, you can discard two cards from the opposing Removed Zone, and when discards, you can draw a card. If the opposing Removed Zone has three or more colors, this \"Discard Removed Zone Effect\" can't be prevented by opposing effects."
+    "raw": "Flash - {{Mani|\"Contractor Nyx\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -42273,13 +42272,53 @@
    "bp": 5000,
    "costGe": 5
   },
-  "fxComplete": false,
-  "residual": [
-   "During Brave (When Attacks)",
-   "You can discard five cards from your decktop. When you've done so, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's. Then, once per turn, if this Spirit is \"SunDragon\", this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 5,
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "costLeSelf": true,
+      "may": true,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "refresh",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "self": true,
+        "may": true
+       }
+      ],
+      "if": {
+       "selfIs": {
+        "name": [
+         "The SunDragonGod ShineTres",
+         "The SunDragon Sieg-Apollodragon"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "During Brave (When Attacks) You can discard five cards from your decktop. When you've done so, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's. Then, once per turn, if this Spirit is \"SunDragon\", this Spirit can refresh."
+   }
+  ]
  },
  {
   "id": "BSC50-030",

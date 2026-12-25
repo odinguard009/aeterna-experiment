@@ -1576,7 +1576,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -2315,7 +2316,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Either Attack Step) When you add core from the Void via Core Charge or an effect, once per turn, this Spirit can refresh."
    },
    {
     "trigger": "ATTACKS",

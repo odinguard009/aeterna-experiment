@@ -722,6 +722,73 @@
   ]
  },
  {
+  "id": "BS64-053",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 4,
+   "reduction": {
+    "blue": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "LV_PLUS",
+    "to": "own",
+    "zone": "mirage",
+    "match": {
+     "name": [
+      "WBS"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "handLe": 5
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "handLe": 5
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS64-054",
   "mechanics": [
    "Assault"
@@ -1258,6 +1325,55 @@
    "[LV1][LV2] (Opposing Turn) When the opposing Hand increases to six or more via opposing effects, end that step.",
    "[LV2] This Nexus is unaffected by opposing Green/White/Yellow effects."
   ]
+ },
+ {
+  "id": "BS64-084",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "REVEAL_PICK",
+       "n": 3,
+       "all": true,
+       "match": {
+        "type": "Brave",
+        "family": [
+         "Scarlet Flame"
+        ]
+       },
+       "rest": "either",
+       "if": {
+        "hasNameAny": "The Eagle Partner, Gut"
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick",
+       "match": {
+        "type": "Spirit"
+       }
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "BS64-086",

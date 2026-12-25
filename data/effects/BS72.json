@@ -210,8 +210,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned/Destroyed) You can send a core from your \"Contractor Nyx\" Grandwalker Nexus to the Void. When you've done so, discard a card from your Hand, and draw a card."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -387,7 +386,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) You can +1 core to a \"Contractor Nyx\" Grandwalker Nexus you control. When you've done so, you can discard two cards from the opposing Removed Zone, and when discards, you can draw a card. If the opposing Removed Zone has three or more colors, this \"Discard Removed Zone Effect\" can't be prevented by opposing effects."
+    "raw": "Flash - {{Mani|\"Contractor Nyx\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",

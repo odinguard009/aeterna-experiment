@@ -1,6 +1,7 @@
 /* Generic triggers, conditions and actions added for the BS60+ card input of v0.278.0 (schema 672). */
 /* Which triggers an effect with zone 'hand' / 'trash' may have: read by the parser (02c) and by collectFx (02d). A function, so that it works while the parts load. */
 function zoneHas(zone, trigger) {
+  if (zone === 'soul') return trigger === 'SHOWED_UP';      // v673 a Contract card that works in the Soul State
   const both = ['ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
   return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
 }
@@ -118,13 +119,15 @@ const lvCompare = () => !!G.lvBattle && (G.lvBattle.turn === G.turnNo || (G.lvBa
 FX_ACTIONS.LV_COMPARE = { chk: a => (a.turn == null || a.turn === true) && Object.keys(a).every(k => ['do', 'if', 'turn'].includes(k)), txt: a => `${a.turn ? 'during this turn' : 'when this battle resolves'}, compare LVs instead of BP; the Spirit with the lower or the same level is destroyed`,
   can: (c, a) => !!a.turn || !!G.attacker, run: async (c, a) => { G.lvBattle = a.turn ? { turn: G.turnNo } : { b: G.battleNo || 0 }; c.ctx.did = true; log(`${_nm(c)}: LVs are compared instead of BP.`); } };
 /* ONCE {key, then: [actions]}: "... and, once per turn, <then>" inside one effect (counted per card on the Field) */
-FX_ACTIONS.ONCE = { chk: a => typeof a.key === 'string' && !!a.key && Array.isArray(a.then) && !parseActionList(a.then).error && Object.keys(a).every(k => ['do', 'if', 'key', 'then'].includes(k)), txt: a => 'once per turn, ' + a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then '),
-  can: (c, a) => !(c.src.fxUsed && c.src.fxUsed['once-' + a.key] === G.turnNo),
+FX_ACTIONS.ONCE = { chk: a => typeof a.key === 'string' && !!a.key && (a.sameName == null || a.sameName === true) && Array.isArray(a.then) && !parseActionList(a.then).error && Object.keys(a).every(k => ['do', 'if', 'key', 'then', 'sameName'].includes(k)), txt: a => 'once per turn, ' + a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then '),
+  bag: (c, a) => a.sameName ? (c.p.onceNames = c.p.onceNames || {}) : (c.src.fxUsed = c.src.fxUsed || {}), key: (c, a) => 'once-' + a.key + (a.sameName ? '-' + CARDS[c.src.id].name : ''),      // sameName: "Once per Turn: Same Name"
+  can: (c, a) => FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)] !== G.turnNo,
   run: async (c, a) => {
     if (!FX_ACTIONS.ONCE.can(c, a)) { c.ctx.did = false; return; }
-    (c.src.fxUsed = c.src.fxUsed || {})['once-' + a.key] = G.turnNo; let last = true;
-    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } c.ctx.did = true; await FX_ACTIONS[x.do].run(c, x); last = c.ctx.did !== false; }
-    c.ctx.did = true;
+    FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)] = G.turnNo; let last = true, any = false;
+    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } c.ctx.did = true; await FX_ACTIONS[x.do].run(c, x); last = c.ctx.did !== false; if (last) any = true; }
+    if (!any) delete FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)];      // declined or impossible: not used
+    c.ctx.did = any;
   } };
 /* STATIC MILL_OPP_PLUS {n, crush: true}: "the number of cards discarded by your Crush gets +n" */
 const crushPlus = p => { const seen = new Set(); let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && e.crush && !(e.noStack && seen.has(CARDS[f.id].name)) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) { seen.add(CARDS[f.id].name); n += e.n || 1; } return n; };
@@ -200,3 +203,28 @@ function cpuShowUp(p) {
   for (const f of p.spirits) for (const { idx, e } of activatable(p, f, 'ATTACK')) { const a = e.actions.find(x => x.do === 'SHOW_UP'); if (a && showUpCards({ p, opp: G.p[other(p.key)], src: f, ctx: {} }, a).some(x => CARDS[x.t.id].cost > CARDS[f.id].cost)) return { f, idx }; }
   return null;
 }
+
+/* v673 small actions for BS60+ cards. SELF_CORES_TO_TRASH {n}: "by sending n cores of this card to the Trash". SUBJECT_BOOST {n, symbols, unblockable}: the summoned card gets +n BP and its symbols are fixed this turn.
+   TRASH_SOUL_TO_HAND {match}: a card from the Trash or the Soul State returns to the Hand. EXHAUST_EACH_LV: one opposing Spirit of each level. OPP_CORES_PER_TRASH {match, per}: a core per `per` matching cards in your Trash, from one card. */
+Object.assign(FX_ACTIONS, {
+  SELF_CORES_TO_TRASH: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)), txt: a => `send ${a.n} core(s) from this card to the Trash`, can: (c, a) => fieldList(c.p).includes(c.src) && totalCores(c.src) >= a.n,
+    run: async (c, a) => { c.ctx.did = false; if (!fieldList(c.p).includes(c.src) || totalCores(c.src) < a.n) return; for (let k = 0; k < a.n; k++) if (c.src.cores > 0) { c.src.cores--; c.p.trashCores.n++; } else { c.src.soul = false; c.p.trashCores.soul = true; } log(`${_pn(c)}: ${a.n} core(s) go to the Trash.`); checkDepletion(c.p); io.view({ type: 'board' }); c.ctx.did = true; } },
+  SUBJECT_BOOST: { chk: a => (a.n == null || (Number.isInteger(a.n) && a.n >= 1000)) && (a.symbols == null || [1, 2, 3].includes(a.symbols)) && (a.unblockable == null || a.unblockable === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'symbols', 'unblockable'].includes(k)), txt: a => `it gets ${a.n ? '+' + a.n + ' BP' : ''}${a.symbols ? ' and has ' + a.symbols + ' symbols' : ''}${a.unblockable ? " and can't be blocked by Spirits" : ''} during this turn`, can: c => !!c.ctx.subject,
+    run: async (c, a) => { const t = c.ctx.subject; if (!t || !c.p.spirits.includes(t)) { c.ctx.did = false; return; } if (a.n) t.bpMod += a.n; if (a.symbols) t.symSet = { turn: G.turnNo, battle: 0, n: a.symbols }; if (a.unblockable) t.noBlockTurnBp = { turn: G.turnNo, bpLe: 1e9, noUlt: true }; log(`${_pn(c)}: ${CARDS[t.id].name}${a.n ? ' gets +' + a.n + ' BP' : ''}${a.symbols ? ' and has ' + a.symbols + ' symbols' : ''}${a.unblockable ? " can't be blocked by opposing Spirits" : ''} during this turn.`); io.view({ type: 'board' }); } },
+  TRASH_SOUL_TO_HAND: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'may', 'match'].includes(k)), txt: () => 'return a matching card from your Trash or Soul State to your Hand', cands: (c, a) => c.p.trash.concat(c.p.soulState || []).filter(x => fxMatch(CARDS[x.id], a.match, x) && !(c.p.trash.includes(x) && trashSafe(x, c))), can: (c, a) => FX_ACTIONS.TRASH_SOUL_TO_HAND.cands(c, a).length > 0,
+    run: async (c, a) => { const t = await chooseCard(c, FX_ACTIONS.TRASH_SOUL_TO_HAND.cands(c, a), `✨ ${_pn(c)}`, 'Return a card to your Hand.', false); if (!t) { c.ctx.did = false; return; } removeFrom(c.p.trash.includes(t) ? c.p.trash : c.p.soulState, t); t.inSoulState = false; c.p.hand.push(t); log(`${_pn(c)}: ${CARDS[t.id].name} returns to the Hand.`); handUp(c.p, 1); io.view({ type: 'board' }); } },
+  EXHAUST_EACH_LV: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'exhaust an opposing Spirit of each level', can: c => c.opp.spirits.some(s => CARDS[s.id].type === 'Spirit' && !s.exhausted && !fxImmune(c.opp, s, c)),
+    run: async c => { const T = []; for (const lv of [1, 2, 3, 4]) { const L = c.opp.spirits.filter(s => CARDS[s.id].type === 'Spirit' && lvNo(s) === lv && !s.exhausted && !fxImmune(c.opp, s, c)); if (!L.length) continue; const t = c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a LV${lv} Spirit to exhaust (glowing).`); if (!t) continue; t.exhausted = true; T.push(t); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} is exhausted.`); } c.ctx.did = T.length > 0; c.ctx.exhN = T.length; c.ctx.exhT = T; if (T.length) await exhaustedFx(c.p, c.src, T); } },
+  OPP_CORES_PER_TRASH: { chk: a => hasMatch(a.match) && Number.isInteger(a.per) && a.per >= 1 && a.per <= 10 && Object.keys(a).every(k => ['do', 'if', 'match', 'per'].includes(k)), txt: a => `send a core for every ${a.per} matching cards in your Trash from an opposing Spirit/Ultimate to the Reserve`, can: (c, a) => c.opp.spirits.length > 0 && c.p.trash.filter(x => fxMatch(CARDS[x.id], a.match, x)).length >= a.per,
+    run: async (c, a) => { const n = Math.floor(c.p.trash.filter(x => fxMatch(CARDS[x.id], a.match, x)).length / a.per); if (!n) { c.ctx.did = false; return; } await FX_ACTIONS.OPP_CORES_TO_RESERVE.run(c, { targets: 1, each: n }); } },
+});
+/* DISCARD_THIS_MIRAGE: "you can discard this Mirage" (cost of its own Flash). TRASH_CORE_TO_COUNT: a core (not the Soul Core) from the Trash goes to the Count Area: Counters +1.
+   OPP_NO_END_ATTACK_TURN: during this turn the opponent can't end the Attack Step via effects */
+Object.assign(FX_ACTIONS, {
+  DISCARD_THIS_MIRAGE: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'discard this set Mirage', can: c => c.p.mirage === c.src && !!c.src.mirage,
+    run: async c => { if (!FX_ACTIONS.DISCARD_THIS_MIRAGE.can(c)) { c.ctx.did = false; return; } c.p.mirage = null; c.src.mirage = false; c.p.trash.push(c.src); c.ctx.did = true; log(`${_pn(c)}: the set Mirage is discarded.`); io.view({ type: 'board' }); } },
+  TRASH_CORE_TO_COUNT: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'put a core (not the Soul Core) from your Trash into the Count Area', can: c => c.p.trashCores.n > 0,
+    run: async c => { if (c.p.trashCores.n < 1) { c.ctx.did = false; return; } c.p.trashCores.n--; await FX_ACTIONS.COUNTER.run(c, { n: 1 }); } },
+  OPP_NO_END_ATTACK_TURN: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this turn, the opponent can't end the Attack Step via effects", can: () => true,
+    run: async c => { c.p.noEndTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: the opponent can't end the Attack Step via effects this turn.`); } },
+});

@@ -43,6 +43,59 @@
   ]
  },
  {
+  "id": "CB24-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 12000,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy an opposing 12000 BP or less Spirit, and when destroys, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "noFx": true
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus, and the effects of the destroyed Nexus can't activate. When this effect destroys, this Spirit refreshes."
+   }
+  ]
+ },
+ {
   "id": "CB24-019",
   "fxComplete": true,
   "effects": [

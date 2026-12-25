@@ -437,7 +437,7 @@
  },
  {
   "id": "BSC46-RV004",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ALLY_SUMMONED",
@@ -445,27 +445,44 @@
      1,
      2
     ],
-    "once": true,
-    "sameName": true,
-    "optional": true,
     "alsoAdvent": true,
     "match": {
+     "type": "Spirit",
      "family": [
       "Stage Style"
      ],
+     "costGe": 7,
      "name": [
       "Rose Berry"
-     ],
-     "costGe": 7
+     ]
     },
+    "once": true,
+    "sameName": true,
     "if": {
      "oppTurn": false
     },
     "actions": [
      {
       "do": "VOID_TO_CARD",
-      "n": 3,
+      "n": 1,
       "to": "anySpirit"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "SUBJECT_BOOST",
+      "unblockable": true,
+      "if": {
+       "subjViaShowUp": true
+      }
      }
     ],
     "raw": "[LV2] Solo Part While (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects."
@@ -486,9 +503,59 @@
      "srcSoul": true
     }
    }
-  ],
-  "residual": [
-   "Also, if it was summoned via On Stage/Show Up, during this turn, it can't be blocked by opposing Spirits."
+  ]
+ },
+ {
+  "id": "BSC46-RV005",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_EACH_LV"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust every opposing LV2 or lower Spirit."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Ragnareia Rockwell"
+       ]
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 4 ( (Yellow Core) (Yellow Core))}} During Set (Your Attack Step) When your Absolutes Spirit attacks, return an opposing Spirit with a cost equal or inferior to that Spirit's to the deckbottom."
+   }
   ]
  },
  {

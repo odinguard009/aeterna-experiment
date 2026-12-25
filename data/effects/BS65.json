@@ -1,5 +1,64 @@
 [
  {
+  "id": "BS65-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "The PartnerWingedDragon Terad"
+       ]
+      },
+      "pay": true,
+      "may": true,
+      "from": "soulOrUnder"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon one of your \"The PartnerWingedDragon Terad\" that is in Soul State/pre-advent condition."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "onlyCards": true,
+      "one": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Besides (Soul Core), you can send a core from your Trash to any of your \"Scarlet Flame\" Spirits. When you've done so, draw a card."
+   }
+  ]
+ },
+ {
   "id": "BS65-003",
   "mechanics": [
    "Mirage"

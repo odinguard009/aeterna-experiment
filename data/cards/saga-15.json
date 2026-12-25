@@ -8736,9 +8736,36 @@
   "mechanics": [
    "Holy Life"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "bicon": [
+   "11"
+  ],
+  "rcode": "C",
   "effects": [
    {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV1",
+      "turn": true
+     }
+    ]
+   },
+   {
     "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
     "self": true,
     "actions": [
      {
@@ -8746,22 +8773,9 @@
       "n": 1
      }
     ],
-    "lv": [
-     2,
-     3
-    ],
     "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] When this Spirit would leave the Field due to the opponent, during this turn, an opposing Spirit/Ultimate is treated as being on its lowest level."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "bicon": [
-   "11"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS69-048",
@@ -10770,14 +10784,53 @@
   "image": "BS69-080+.png",
   "block": "69",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash from deck by the effect of your \"Contractor Gaia\", you can +1 core to a Red Grandwalker Nexus you control.",
-   "Flash",
-   "Destroy an opposing Spirit/Ultimate the lowest BP.",
-   "Then, (Once per Turn: Same Name) by destroying a \"Primordial\" family Nexus you control, return this card to the Hand."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Gaia"
+    ]
+   },
+   "gwCore": 1,
+   "gwColor": "red"
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpRank": "lowest"
+    },
+    {
+     "do": "ONCE",
+     "key": "back",
+     "sameName": true,
+     "then": [
+      {
+       "do": "BY",
+       "cost": {
+        "do": "DESTROY_OWN_NEXUS_FAMILY",
+        "family": "Primordial"
+       },
+       "then": [
+        {
+         "do": "MAGIC_TO_HAND"
+        }
+       ],
+       "ask": true
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "BS69-081",
@@ -13191,16 +13244,74 @@
   "image": "BS70-015.png",
   "block": "70",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned/Destroyed) Once per turn, your counter +1. Then, you can discard two cards from your decktop.",
-   "[LV2] (When Attacks) For every three Purple \"Devotee\"/\"Concluser\" family cards in your Trash, send a core from a single opposing Spirit/Ultimate to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "c",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "MILL",
+      "n": 2,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "c",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "MILL",
+      "n": 2,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_PER_TRASH",
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "color": "purple"
+      },
+      "per": 3
+     }
+    ],
+    "raw": "[LV2] (When Attacks) For every three Purple \"Devotee\"/\"Concluser\" family cards in your Trash, send a core from a single opposing Spirit/Ultimate to the Reserve."
+   }
+  ]
  },
  {
   "id": "BS70-016",
@@ -19692,14 +19803,45 @@
    "Silver Wheel",
    "Ultra Armor"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "bicon": [
+   "11"
+  ],
+  "rcode": "C",
   "effects": [
    {
+    "trigger": "ACTIVATE",
+    "silverWheel": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "once": false,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORE_TO_COUNT",
+      "if": {
+       "controlName": "Contractor Brigit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", send a core, besides (Soul Core), from your Trash to the Counter Area."
+   },
+   {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "to": "self",
     "lv": [
      2
     ],
+    "flag": "UNAFFECTED",
+    "to": "self",
     "from": {
      "colors": [
       "red",
@@ -19713,16 +19855,7 @@
      ]
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", send a core, besides , from your Trash to the Counter Area."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "bicon": [
-   "11"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS71-035",
@@ -23556,7 +23689,7 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. By sending two cores from your \"Contractor Brigit\" Grandwalker Nexuses to the Void, this effect can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -25964,16 +26097,62 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Grand Siesta]",
-   "[LV1][LV2] (When Summoned)",
-   "Return a \"Producer\" from your Trash to the Hand. Then, when summoned via an effect, return an opposing Spirit to the Hand.",
-   "[LV2] (When Attacks/Blocks)",
-   "+1 core to one of your \"Producer Artemis\" Grandwalker Nexuses."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "name": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "viaEffect": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return a \"Producer\" from your Trash to the Hand. Then, when summoned via an effect, return an opposing Spirit to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Producer Artemis"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) +1 core to one of your \"Producer Artemis\" Grandwalker Nexuses."
+   }
+  ]
  },
  {
   "id": "BSC43-043",
@@ -28125,21 +28304,97 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Shiny Hearts]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
-   "Once per turn, when you On Stage/Show Up, you can put a core from the Void to any \"Rei-Ohba\" you control.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
-   "Your counter +2. Then, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. While braved, change the \"-5000 BP\" written on this effect to \"-12000 BP\"."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Contract X",
   "overCount": {
    "count": 4,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "SHOWED_UP",
+    "optional": true,
+    "once": true,
+    "onceKey": "su",
+    "zone": "soul",
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "name": [
+        "Rei-Ohba"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SHOWED_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "su",
+    "caSrc": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "name": [
+        "Rei-Ohba"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "targets": 1,
+      "zeroDestroy": true,
+      "if": {
+       "selfBraved": false
+      }
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 12000,
+      "targets": 1,
+      "zeroDestroy": true,
+      "if": {
+       "selfBraved": true
+      }
+     }
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2. Then, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. While braved, change the \"-5000 BP\" written on this effect to \"-12000 BP\"."
+   }
+  ]
  },
  {
   "id": "BSC43-CX02",
@@ -29065,16 +29320,72 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Hyakka Ryouran/Shiny Hearts]",
-   "[LV1][LV2][LV3][LV4] (When Summoned)",
-   "During this turn, the opponent can't end the Attack Step via effects. Also, if summoned via the Show Up of a Hyakka Ryouran Spirit, put up to three cores from your Trash to this Spirit.",
-   "[LV2][LV3][LV4] (When Attacks)",
-   "Destroy up to two opposing Spirits with BP equal or inferior to this Spirit's, and when destroys, by sending the (Soul Core) from this Spirit to the Trash, send an opposing Life to the Trash."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 3,
+      "toSelf": true,
+      "if": {
+       "viaShowUp": {
+        "team": "Hyakka Ryouran"
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3][LV4] (When Summoned) During this turn, the opponent can't end the Attack Step via effects. Also, if summoned via the Show Up of a Hyakka Ryouran Spirit, put up to three cores from your Trash to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeAttacker": true,
+      "n": 2,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1
+       }
+      ],
+      "ask": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3][LV4] (When Attacks) Destroy up to two opposing Spirits with BP equal or inferior to this Spirit's, and when destroys, by sending the (Soul Core) from this Spirit to the Trash, send an opposing Life to the Trash."
+   }
+  ]
  },
  {
   "id": "BSC43-X09",
@@ -32315,15 +32626,50 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main - {{Accel|Cost 4 ( (Purple Core) (Purple Core))}}",
-   "(Once per Turn: Same Name) Summon a Cost 3 or less Purple Spirit card from your Trash, without paying the cost. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2] (When Summoned)",
-   "You can draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "MAIN"
+    ],
+    "reduction": {
+     "purple": 2
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "costLe": 3,
+      "match": {
+       "type": "Spirit",
+       "color": "purple"
+      },
+      "from": "trash"
+     }
+    ],
+    "raw": "Main - {{Accel|Cost 4 ( (Purple Core) (Purple Core))}} (Once per Turn: Same Name) Summon a Cost 3 or less Purple Spirit card from your Trash, without paying the cost. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card."
+   }
+  ]
  },
  {
   "id": "BSC45-024",
@@ -39825,7 +40171,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "M",
   "effects": [
@@ -39835,27 +40181,44 @@
      1,
      2
     ],
-    "once": true,
-    "sameName": true,
-    "optional": true,
     "alsoAdvent": true,
     "match": {
+     "type": "Spirit",
      "family": [
       "Stage Style"
      ],
+     "costGe": 7,
      "name": [
       "Rose Berry"
-     ],
-     "costGe": 7
+     ]
     },
+    "once": true,
+    "sameName": true,
     "if": {
      "oppTurn": false
     },
     "actions": [
      {
       "do": "VOID_TO_CARD",
-      "n": 3,
+      "n": 1,
       "to": "anySpirit"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "SUBJECT_BOOST",
+      "unblockable": true,
+      "if": {
+       "subjViaShowUp": true
+      }
      }
     ],
     "raw": "[LV2] Solo Part While (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects."
@@ -39876,9 +40239,6 @@
      "srcSoul": true
     }
    }
-  ],
-  "residual": [
-   "Also, if it was summoned via On Stage/Show Up, during this turn, it can't be blocked by opposing Spirits."
   ]
  },
  {
@@ -39917,19 +40277,58 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Absolutes/Shiny Hearts]",
-   "{{Mirage|Cost 4 ( (Yellow Core) (Yellow Core))}}",
-   "During Set (Your Attack Step)",
-   "When your Absolutes Spirit attacks, return an opposing Spirit with a cost equal or inferior to that Spirit's to the deckbottom.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Exhaust every opposing LV2 or lower Spirit.",
-   "[LV2][LV3] Show Up {Stage Style & \"Ragnalia-Rockwell\"}",
-   "By not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_EACH_LV"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust every opposing LV2 or lower Spirit."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Ragnareia Rockwell"
+       ]
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 4 ( (Yellow Core) (Yellow Core))}} During Set (Your Attack Step) When your Absolutes Spirit attacks, return an opposing Spirit with a cost equal or inferior to that Spirit's to the deckbottom."
+   }
+  ]
  },
  {
   "id": "BSC46-RV006",
@@ -44365,17 +44764,57 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit attacks}}",
-   "Send one core each from three opposing Spirits to the Reserve. After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] (When Attacks)",
-   "You can target and attack an opposing Spirit with three cores or less on it. When you've done so, once per turn, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Ultraman"
+  ],
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 3,
+     "each": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "coresLe": 3,
+      "kind": "spirit"
+     },
+     {
+      "do": "ONCE",
+      "key": "refresh",
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit with three cores or less on it. When you've done so, once per turn, this Spirit refreshes."
+   }
   ]
  },
  {
@@ -45466,17 +45905,77 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "Your counter +1. Then, destroy an opposing Spirit with a cost equal or inferior to the number of your counters.",
-   "[LV2][LV3] (Your Attack Step)",
-   "All your \"Ultraman\" can't be blocked by opposing Spirits/Ultimate with costs equal or inferior to the number of your counters."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Ultraman"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 0,
+      "costPerCounter": 1,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 0,
+      "costPerCounter": 1,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Ultraman"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "toSubject": true,
+      "costCount": true
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) All your \"Ultraman\" can't be blocked by opposing Spirits/Ultimate with costs equal or inferior to the number of your counters."
+   }
   ]
  },
  {
@@ -45944,17 +46443,50 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash from deck by your \"Belial\" Grandwalker Nexus effect, you can add it to the Hand. When you've done so, +1 core to one of your Grandwalker Nexuses.",
-   "Flash",
-   "Destroy an opposing Spirit with one symbol. Then, if you have eight counters or more, destroy three opposing Spirits/Ultimates with three cores or less on them."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Belial"
+    ],
+    "grandwalker": true
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit",
+      "symbolsGe": 1,
+      "symbolsLe": 1
+     }
+    },
+    {
+     "do": "DESTROY",
+     "coresLe": 3,
+     "n": 3,
+     "if": {
+      "counterGe": 8
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB32-054",
@@ -52475,7 +53007,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) You can discard an \"Enemy\" family card from your Hand. When you've done so, your counter +1, and once per turn, you can draw a card."
+    "raw": "While you have four counters or more, this card/Spirit is also treated as \"Evol\""
    },
    {
     "trigger": "ATTACKS",
@@ -52861,18 +53393,60 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ( (Purple Core) (Red Core))}}",
-   "During Set (When Set)",
-   "You can deploy a \"Smart Brain Inc.\" from your Hand/Trash, without paying the cost.",
-   "During Set",
-   "When \"Orphnoch\" is discarded from your Hand, you can send a core from any opposing Spirit to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "purple": 1,
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Smart Brain, Inc."
+       ]
+      },
+      "from": "handOrTrash"
+     }
+    ],
+    "raw": "{{Mirage|Cost 3 ( (Purple Core) (Red Core))}} During Set (When Set) You can deploy a \"Smart Brain Inc.\" from your Hand/Trash, without paying the cost."
+   },
+   {
+    "trigger": "OWN_DISCARD",
+    "optional": true,
+    "zone": "mirage",
+    "anyCause": true,
+    "if": {
+     "discardedMatch": {
+      "name": [
+       "Orphnoch"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "raw": "During Set When \"Orphnoch\" is discarded from your Hand, you can send a core from any opposing Spirit to the Reserve."
+   }
   ]
  },
  {

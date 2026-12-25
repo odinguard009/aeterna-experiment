@@ -1651,9 +1651,31 @@
   "mechanics": [
    "Holy Life"
   ],
+  "fxComplete": true,
   "effects": [
    {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV1",
+      "turn": true
+     }
+    ]
+   },
+   {
     "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
     "self": true,
     "actions": [
      {
@@ -1661,16 +1683,8 @@
       "n": 1
      }
     ],
-    "lv": [
-     2,
-     3
-    ],
     "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] When this Spirit would leave the Field due to the opponent, during this turn, an opposing Spirit/Ultimate is treated as being on its lowest level."
   ]
  },
  {
@@ -2588,6 +2602,55 @@
      ]
     }
    }
+  }
+ },
+ {
+  "id": "BS69-080",
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Gaia"
+    ]
+   },
+   "gwCore": 1,
+   "gwColor": "red"
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpRank": "lowest"
+    },
+    {
+     "do": "ONCE",
+     "key": "back",
+     "sameName": true,
+     "then": [
+      {
+       "do": "BY",
+       "cost": {
+        "do": "DESTROY_OWN_NEXUS_FAMILY",
+        "family": "Primordial"
+       },
+       "then": [
+        {
+         "do": "MAGIC_TO_HAND"
+        }
+       ],
+       "ask": true
+      }
+     ]
+    }
+   ]
   }
  },
  {

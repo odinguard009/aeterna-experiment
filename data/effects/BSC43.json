@@ -341,6 +341,63 @@
   ]
  },
  {
+  "id": "BSC43-042",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "name": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "viaEffect": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return a \"Producer\" from your Trash to the Hand. Then, when summoned via an effect, return an opposing Spirit to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Producer Artemis"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) +1 core to one of your \"Producer Artemis\" Grandwalker Nexuses."
+   }
+  ]
+ },
+ {
   "id": "BSC43-043",
   "fxComplete": true,
   "effects": [
@@ -822,19 +879,95 @@
  },
  {
   "id": "BSC43-CX01",
-  "fxComplete": false,
-  "residual": [
-   "[Team: Shiny Hearts]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
-   "Once per turn, when you On Stage/Show Up, you can put a core from the Void to any \"Rei-Ohba\" you control.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
-   "Your counter +2. Then, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. While braved, change the \"-5000 BP\" written on this effect to \"-12000 BP\"."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "SHOWED_UP",
+    "optional": true,
+    "once": true,
+    "onceKey": "su",
+    "zone": "soul",
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "name": [
+        "Rei-Ohba"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SHOWED_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "su",
+    "caSrc": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "name": [
+        "Rei-Ohba"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "targets": 1,
+      "zeroDestroy": true,
+      "if": {
+       "selfBraved": false
+      }
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 12000,
+      "targets": 1,
+      "zeroDestroy": true,
+      "if": {
+       "selfBraved": true
+      }
+     }
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2. Then, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. While braved, change the \"-5000 BP\" written on this effect to \"-12000 BP\"."
+   }
+  ]
  },
  {
   "id": "BSC43-CX02",
@@ -927,6 +1060,73 @@
    "count": 6,
    "bp": 6000
   }
+ },
+ {
+  "id": "BSC43-X08",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 3,
+      "toSelf": true,
+      "if": {
+       "viaShowUp": {
+        "team": "Hyakka Ryouran"
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3][LV4] (When Summoned) During this turn, the opponent can't end the Attack Step via effects. Also, if summoned via the Show Up of a Hyakka Ryouran Spirit, put up to three cores from your Trash to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeAttacker": true,
+      "n": 2,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1
+       }
+      ],
+      "ask": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3][LV4] (When Attacks) Destroy up to two opposing Spirits with BP equal or inferior to this Spirit's, and when destroys, by sending the (Soul Core) from this Spirit to the Trash, send an opposing Life to the Trash."
+   }
+  ]
  },
  {
   "id": "BSC43-X09",

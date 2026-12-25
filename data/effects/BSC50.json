@@ -378,10 +378,50 @@
    "bp": 5000,
    "costGe": 5
   },
-  "fxComplete": false,
-  "residual": [
-   "During Brave (When Attacks)",
-   "You can discard five cards from your decktop. When you've done so, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's. Then, once per turn, if this Spirit is \"SunDragon\", this Spirit can refresh."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 5,
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "costLeSelf": true,
+      "may": true,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "refresh",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "self": true,
+        "may": true
+       }
+      ],
+      "if": {
+       "selfIs": {
+        "name": [
+         "The SunDragonGod ShineTres",
+         "The SunDragon Sieg-Apollodragon"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "During Brave (When Attacks) You can discard five cards from your decktop. When you've done so, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's. Then, once per turn, if this Spirit is \"SunDragon\", this Spirit can refresh."
+   }
   ]
  },
  {

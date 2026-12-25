@@ -559,14 +559,40 @@
    "Silver Wheel",
    "Ultra Armor"
   ],
+  "fxComplete": true,
   "effects": [
    {
+    "trigger": "ACTIVATE",
+    "silverWheel": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "once": false,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORE_TO_COUNT",
+      "if": {
+       "controlName": "Contractor Brigit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", send a core, besides (Soul Core), from your Trash to the Counter Area."
+   },
+   {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "to": "self",
     "lv": [
      2
     ],
+    "flag": "UNAFFECTED",
+    "to": "self",
     "from": {
      "colors": [
       "red",
@@ -580,10 +606,6 @@
      ]
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", send a core, besides , from your Trash to the Counter Area."
   ]
  },
  {
@@ -2271,7 +2293,7 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. By sending two cores from your \"Contractor Brigit\" Grandwalker Nexuses to the Void, this effect can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",

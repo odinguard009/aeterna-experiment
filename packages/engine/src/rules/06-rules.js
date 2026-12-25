@@ -72,7 +72,7 @@ let _lp = false;  // v341 re-entrancy guard
 function lvPlusStatic(i) {      // STATIC LV_PLUS: "all your <match> Spirits are treated as being one level higher"
   if (_lp || !G) return false;
   const o = ownerOf(i); if (!o || !o.spirits.includes(i)) return false;
-  if (!fieldList(o).some(f => (CARDS[f.id].effects || []).some(e => e.flag === 'LV_PLUS'))) return false;
+  if (!fieldList(o).concat(o.mirage || []).some(f => (CARDS[f.id].effects || []).some(e => e.flag === 'LV_PLUS'))) return false;
   _lp = true; try { return flagActive(o, 'LV_PLUS', i); } finally { _lp = false; }
 }
 function lvIndex(i) {

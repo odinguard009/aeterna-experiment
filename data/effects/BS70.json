@@ -446,6 +446,72 @@
   ]
  },
  {
+  "id": "BS70-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "c",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "MILL",
+      "n": 2,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "c",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "MILL",
+      "n": 2,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_PER_TRASH",
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "color": "purple"
+      },
+      "per": 3
+     }
+    ],
+    "raw": "[LV2] (When Attacks) For every three Purple \"Devotee\"/\"Concluser\" family cards in your Trash, send a core from a single opposing Spirit/Ultimate to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "BS70-021",
   "mechanics": [
    "Manifest"

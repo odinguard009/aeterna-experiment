@@ -508,6 +508,58 @@
   ]
  },
  {
+  "id": "CB30-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true,
+      "whileIf": {
+       "controlName": "DGP"
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) While you control any \"DGP\", this Spirit can't be blocked."
+   }
+  ]
+ },
+ {
   "id": "CB30-042",
   "fxComplete": false,
   "residual": [

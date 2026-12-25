@@ -134,6 +134,65 @@
   }
  },
  {
+  "id": "SD70-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "other": true,
+    "match": {
+     "name": [
+      "［Gekkoukan High School Uniform］"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Nexus",
+      "Ultimate",
+      "Brave"
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (Your Main Step) (Once per Turn: Same Name) When your other \"Gekkoukan High School Uniform\" is summoned/deployed, you can put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "match": {
+     "family": [
+      "S.E.E.S."
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"S.E.E.S.\" family Spirit attacks, your counter +1."
+   }
+  ]
+ },
+ {
   "id": "SD70-012",
   "fxComplete": true,
   "handCost": {

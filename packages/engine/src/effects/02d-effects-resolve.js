@@ -54,7 +54,7 @@ function collectFx(ev) {
   const opp = G.p[other(owner.key)], out = [];
   const add = (trg, f, e, idx) => { if (trigger === 'ADVENT' && trg === 'ALLY_SUMMONED' && !e.alsoAdvent) return;      // v671 an Advent is not a summon: only "summoned/advents" texts hear it
     if (ctx.noColor && CARDS[f.id].color === ctx.noColor) return; out.push({ owner, opp, f, idx, e, trg, trigger, ctx }); };      // v464 ctx.noColor: the opponent can't activate that colour's effects of this event
-  const collect = (trg, f, zoned) => { for (const { e, idx } of fxEntries(f)) if (e.trigger === trg && (!zoned || (owner.hand.includes(f) ? e.zone === 'hand' : owner.trash.includes(f) ? e.zone === 'trash' : owner.mirage === f && f.mirage ? e.zone === 'mirage' : !e.zone)) && (e.zone !== 'mirage' || (owner.mirage === f && f.mirage))) add(trg, f, e, idx); };      // v468 zone:'mirage' triggered effects ("During Set") count only while the card is the set Mirage
+  const collect = (trg, f, zoned) => { for (const { e, idx } of fxEntries(f)) if (e.trigger === trg && (!zoned || (owner.hand.includes(f) ? e.zone === 'hand' : owner.trash.includes(f) ? e.zone === 'trash' : owner.soulState.includes(f) ? e.zone === 'soul' : owner.mirage === f && f.mirage ? e.zone === 'mirage' : !e.zone)) && (e.zone !== 'mirage' || (owner.mirage === f && f.mirage))) add(trg, f, e, idx); };      // v468 zone:'mirage' triggered effects ("During Set") count only while the card is the set Mirage
   if (trigger === 'ADVENT') { const card = CARDS[src.id]; if (card.effects) card.effects.forEach((e, idx) => { if ((e.trigger === 'ADVENT' && e.zone !== 'trash') || (e.trigger === 'SUMMONED' && e.alsoAdvent)) add(e.trigger, src, e, idx); }); ctx.subject = src; }
   else if (trigger === 'SUMMONED' && ctx.noSelfFx) { /* v0.180: the summoned card's own (When Summoned) effects do not activate */ }
   else if (trigger === 'ATTACKS' && src && blocksAsAtkOn(owner, src)) { collect('ATTACKS', src); for (let k = blocksAsAtkOn(owner, src); k > 0; k--) collect('BLOCKS', src); }      // v218
@@ -64,6 +64,7 @@ function collectFx(ev) {
   else for (const f of fieldList(owner)) collect(trigger, f);
   if ((trigger === 'ALLY_ATTACKS' || trigger === 'OPP_REMOVED' || trigger === 'OWN_DISCARD' || trigger === 'ALLY_SUMMONED' || trigger === 'END_STEP' || trigger === 'OPP_END_STEP' || trigger === 'COUNTER_UP') && owner.mirage && owner.mirage.mirage) for (const { e, idx } of fxEntries(owner.mirage)) if (e.trigger === trigger && e.zone === 'mirage') add(trigger, owner.mirage, e, idx);      // v468 Ichziyon BS74-008
   if (zoneHas('trash', trigger)) for (const t of owner.trash) collect(trigger, t, true);      // v155 zone:'trash'
+  if (zoneHas('soul', trigger)) for (const s of owner.soulState) collect(trigger, s, true);
   if (zoneHas('hand', trigger)) for (const h of owner.hand) collect(trigger, h, true);      // zone:'hand' effects (e.g. deploy this from the Hand)
   if (trigger === 'SUMMONED' || trigger === 'ADVENT') for (const f of [...fieldList(owner), ...owner.hand, ...owner.trash, ...(owner.mirage && owner.mirage.mirage ? [owner.mirage] : [])]) collect('ALLY_SUMMONED', f, true);      // v671 the Hand, the Trash and the set Mirage hear a real summon too
   if (trigger === 'SUMMONED' || trigger === 'ADVENT') for (const f of fieldList(opp)) for (const { e, idx } of fxEntries(f)) if (e.trigger === 'OPP_SUMMONED' && (trigger !== 'ADVENT' || e.alsoAdvent)) out.push({ owner: opp, opp: owner, f, idx, e, trg: 'OPP_SUMMONED', trigger, ctx });      // v515 Contract Field: the opponent's summon/deploy
@@ -87,10 +88,10 @@ function exhaustHeard(owner, e, ctx) {
 function fxValid(it) {
   const { owner, opp, f, idx, e, trg, ctx } = it, subj = ctx.subject || ctx.attacker;
   const isMir = trg === 'MIRAGE_OWN_LIFE' || trg === 'MIRAGE_OPP_LIFE' || trg === 'MIRAGE_SET' || e.zone === 'mirage';
-  const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', dead = trg === 'DESTROYED' || trg === 'LEAVES';
-  if (isMir ? !(owner.mirage === f && f.mirage) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f)) return false;
+  const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', fromSoul = e.zone === 'soul', dead = trg === 'DESTROYED' || trg === 'LEAVES';
+  if (isMir ? !(owner.mirage === f && f.mirage) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f)) return false;
   if (fromHand && handFlashLocked(owner, CARDS[f.id])) return false;
-  if (!isMir && !fromHand && !fromTrash && e.lv && !e.lv.includes(dead ? f.lostLv + lvBase(CARDS[f.id]) : lvNo(f))) return false;
+  if (!isMir && !fromHand && !fromTrash && !fromSoul && e.lv && !e.lv.includes(dead ? f.lostLv + lvBase(CARDS[f.id]) : lvNo(f))) return false;
   if (e.oc && (dead || !ocActive(f))) return false;
   if (ctx.noNexus && CARDS[f.id].type === 'Nexus' && !fromHand && !fromTrash) return false;      // v613 DRAW oppNoNexus
   if (e.braved && !f.brave) return false;
@@ -98,6 +99,7 @@ function fxValid(it) {
   if ((trg === 'BATTLE_WIN' || trg === 'ALLY_BATTLE_WIN') && isUlt(ctx.victimId && { id: ctx.victimId }) && !/Ultimate[^.\n]*destroyed/i.test(CARDS[f.id].desc || '')) return false;      // "only the opposing Spirit is destroyed"
   if (trg === 'OPP_DESTROYED_FX' && isUlt(ctx.victim) && !/destroy[^.\n]*Ultimate|Ultimate[^.\n]*destroy/i.test(CARDS[f.id].desc || '')) return false;
   if (/^ALLY_/.test(trg) && subj && notForUlt(f, subj, e.spiritOnly)) return false;      // v0.264.2 "when your ... Spirit attacks" is not set off by your Ultimate
+  if (trg === 'OWN_DISCARD' && ctx.oppFx && !e.anyCause) return false;
   if ((trg === 'COUNTER_UP' || trg === 'OWN_DISCARD' || trg === 'OPP_MILLED') && e.match && !(ctx.by && fxMatch(CARDS[ctx.by.id], e.match))) return false;      // v485 "via your <X>'s effect"
   if (trg === 'BP_REACHED' && e.match && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;      // v217
   if (trg === 'OPP_DIED' && e.match) {      // v192 the destroyed Spirit's BP when it was destroyed (ctx.bp), not its coreless instance
@@ -438,9 +440,9 @@ async function revealedFx(p) {
 FX_TRIGGER_TEXT.HAND_DISCARDED = 'When this card in Hand is discarded by an opposing effect';
 async function handDiscardedFx(o, d) {
   if (!G || G.over) return;
-  const card = CARDS[d.id]; if (!card.effects) return;
-  for (let idx = 0; idx < card.effects.length; idx++) {
-    const e = card.effects[idx];
+  const card = CARDS[d.id], fx = card.effects || [];
+  for (let idx = 0; idx < fx.length; idx++) {
+    const e = fx[idx];
     if (e.trigger !== 'HAND_DISCARDED' || G.over) continue;
     const c = { p: o, opp: G.p[other(o.key)], src: d, ctx: {} };
     if (!fxIf(o, c.opp, e.if, c.ctx) || !fxCan(c, e)) continue;
@@ -453,6 +455,7 @@ async function handDiscardedFx(o, d) {
     await runActions(c, e, 'HAND_DISCARDED');
     io.view({ type: 'board' }); await wait(300);
   }
+  await fireFx(o, 'OWN_DISCARD', null, { discarded: [d], oppFx: true });      // v673 heard by "when your <X> in Hand is discarded" (anyCause)
 }
 /* v0.35 Saga Brave on a Grandwalker Nexus (manual p. 38): the Nexus gains the Brave's [While Combined with a Nexus] effects (nexusBrave:true), indexed from 100 */
 const NB_IDX = 100;

@@ -1,5 +1,57 @@
 [
  {
+  "id": "CB25-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "NZ"
+       ],
+       "notName": [
+        "Geara Doga"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Besides an exactly-named \"Geara Doga\", add a \"NZ\" family card among them to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Char Aznable"
+       ],
+       "grandwalker": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB25-010",
   "fxComplete": false,
   "residual": [

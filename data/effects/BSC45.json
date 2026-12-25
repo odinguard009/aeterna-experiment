@@ -466,6 +466,51 @@
   ]
  },
  {
+  "id": "BSC45-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "MAIN"
+    ],
+    "reduction": {
+     "purple": 2
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "costLe": 3,
+      "match": {
+       "type": "Spirit",
+       "color": "purple"
+      },
+      "from": "trash"
+     }
+    ],
+    "raw": "Main - {{Accel|Cost 4 ( (Purple Core) (Purple Core))}} (Once per Turn: Same Name) Summon a Cost 3 or less Purple Spirit card from your Trash, without paying the cost. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card."
+   }
+  ]
+ },
+ {
   "id": "BSC45-025",
   "fxComplete": true,
   "burst": {

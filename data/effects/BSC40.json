@@ -206,6 +206,68 @@
   ]
  },
  {
+  "id": "BSC40-012",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 5,
+   "reduction": {
+    "yellow": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "once": true,
+    "zone": "mirage",
+    "match": {
+     "type": "Spirit",
+     "team": "Absolutes"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "subjViaShowUp": true
+    },
+    "actions": [
+     {
+      "do": "SUBJECT_BOOST",
+      "n": 10000
+     },
+     {
+      "do": "SUBJECT_BOOST",
+      "symbols": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Rose Berry"
+       ]
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 5 ( (Yellow Core) (Yellow Core))}} During Set (Your Attack Step) Once per turn, when your Absolutes Spirits are summoned via On Stage/Show Up, during this turn, you can give one of such targets +10000 BP, and have its symbol fixed as two Yellow symbols."
+   }
+  ]
+ },
+ {
   "id": "BSC40-014",
   "fxComplete": false,
   "residual": [
@@ -1004,19 +1066,81 @@
  },
  {
   "id": "BSC40-CX01",
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
-   "Once per turn, when you On Stage/Show Up, your counter +1, and draw a card.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
-   "Your counter +1. Then, you can reveal a card from your decktop. If that's \"Fongneena\", add it to the Hand. Return any remaining card to the deckbottom."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "SHOWED_UP",
+    "once": true,
+    "onceKey": "su",
+    "zone": "soul",
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SHOWED_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "su",
+    "caSrc": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "name": [
+        "Fongneena"
+       ]
+      },
+      "rest": "bottom",
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC40-CX02",

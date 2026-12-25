@@ -169,7 +169,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) You can discard an \"Enemy\" family card from your Hand. When you've done so, your counter +1, and once per turn, you can draw a card."
+    "raw": "While you have four counters or more, this card/Spirit is also treated as \"Evol\""
    },
    {
     "trigger": "ATTACKS",
@@ -210,6 +210,59 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned/Attacks) You can discard an \"Enemy\" family card from your Hand. When you've done so, your counter +1, and once per turn, you can draw a card."
+   }
+  ]
+ },
+ {
+  "id": "CB34-023",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "purple": 1,
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Smart Brain, Inc."
+       ]
+      },
+      "from": "handOrTrash"
+     }
+    ],
+    "raw": "{{Mirage|Cost 3 ( (Purple Core) (Red Core))}} During Set (When Set) You can deploy a \"Smart Brain Inc.\" from your Hand/Trash, without paying the cost."
+   },
+   {
+    "trigger": "OWN_DISCARD",
+    "optional": true,
+    "zone": "mirage",
+    "anyCause": true,
+    "if": {
+     "discardedMatch": {
+      "name": [
+       "Orphnoch"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "raw": "During Set When \"Orphnoch\" is discarded from your Hand, you can send a core from any opposing Spirit to the Reserve."
    }
   ]
  },

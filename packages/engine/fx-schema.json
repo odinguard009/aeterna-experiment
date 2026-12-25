@@ -126,6 +126,7 @@
   "hasNameUnder",
   "hasSymbol",
   "haveAny",
+  "haveSoul",
   "idle",
   "legacyFam",
   "legacyGe",
@@ -140,6 +141,7 @@
   "milledOppTurn",
   "mirageColor",
   "mirageSet",
+  "nameTotal",
   "nexusBraved",
   "nexusGe",
   "not",
@@ -188,7 +190,9 @@
   "selfAttacking",
   "selfBlocked",
   "selfBpGe",
+  "selfBraved",
   "selfExhausted",
+  "selfIs",
   "selfLvGe",
   "selfNameHas",
   "selfReductionGe",
@@ -379,6 +383,7 @@
   "alsoAdvent",
   "alsoBlocks",
   "alsoDepleted",
+  "anyCause",
   "anyLeave",
   "anyType",
   "attackingOnly",
@@ -392,6 +397,7 @@
   "braveSide",
   "braved",
   "burstType",
+  "by",
   "byAttack",
   "bySrc",
   "caSrc",
@@ -463,6 +469,7 @@
   "sameName",
   "self",
   "silverWheel",
+  "soul",
   "soulToo",
   "spiritFx",
   "spiritOnly",
@@ -472,6 +479,7 @@
   "symbol",
   "symbolsGe",
   "targetRefreshed",
+  "then",
   "timing",
   "to",
   "trigger",
@@ -910,6 +918,7 @@
     "bpLe",
     "color",
     "coresLe",
+    "costCount",
     "costGe",
     "costLe",
     "duringLv",
@@ -1128,6 +1137,7 @@
     "costLePer",
     "costLeSelf",
     "costLeSubj",
+    "costPerCounter",
     "costPerOwn",
     "costRank",
     "exhaustedOnly",
@@ -1155,6 +1165,7 @@
    "fields": [
     "bpLe",
     "braveOnly",
+    "coresLe",
     "costLe",
     "costLeSymbol",
     "drawIfDone",
@@ -1376,6 +1387,9 @@
     "perSpirit"
    ]
   },
+  "DISCARD_THIS_MIRAGE": {
+   "fields": []
+  },
   "DISCARD_UNDER": {
    "fields": [
     "ask",
@@ -1456,6 +1470,9 @@
     "costLe",
     "sameCostAttacker"
    ]
+  },
+  "EXHAUST_EACH_LV": {
+   "fields": []
   },
   "EXHAUST_EITHER": {
    "fields": [
@@ -1877,6 +1894,7 @@
   "ONCE": {
    "fields": [
     "key",
+    "sameName",
     "then"
    ]
   },
@@ -1897,6 +1915,12 @@
   },
   "OPP_CORES_DOWN_TO_SELF": {
    "fields": []
+  },
+  "OPP_CORES_PER_TRASH": {
+   "fields": [
+    "match",
+    "per"
+   ]
   },
   "OPP_CORES_TO_RESERVE": {
    "fields": [
@@ -2014,6 +2038,9 @@
    "fields": [
     "minLv"
    ]
+  },
+  "OPP_NO_END_ATTACK_TURN": {
+   "fields": []
   },
   "OPP_NO_HAND_MAGIC": {
    "fields": []
@@ -2378,6 +2405,11 @@
     "per"
    ]
   },
+  "SELF_CORES_TO_TRASH": {
+   "fields": [
+    "n"
+   ]
+  },
   "SELF_CORE_REFRESH": {
    "fields": []
   },
@@ -2530,6 +2562,13 @@
   },
   "SPIRIT_TO_DECKTOP": {
    "fields": []
+  },
+  "SUBJECT_BOOST": {
+   "fields": [
+    "n",
+    "symbols",
+    "unblockable"
+   ]
   },
   "SUMMON_ACCEL_SELF": {
    "fields": []
@@ -2721,6 +2760,9 @@
     "toSelf"
    ]
   },
+  "TRASH_CORE_TO_COUNT": {
+   "fields": []
+  },
   "TRASH_PICK_THREE": {
    "fields": [
     "costLe",
@@ -2734,6 +2776,11 @@
   },
   "TRASH_SELF_TO_HAND": {
    "fields": []
+  },
+  "TRASH_SOUL_TO_HAND": {
+   "fields": [
+    "match"
+   ]
   },
   "TRASH_SUMMON_PAY": {
    "fields": [

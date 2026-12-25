@@ -373,7 +373,6 @@
     "BS75-CX04",
     "BS75-X11",
     "BS76-040",
-    "BS76-053",
     "BS76-056",
     "BS76-057",
     "BS76-059",
@@ -464,7 +463,6 @@
     "BS75-CP02",
     "BS75-X11",
     "BS76-040",
-    "BS76-053",
     "BS76-056",
     "BS76-057",
     "BS76-059",
@@ -1729,7 +1727,6 @@
     "BS75-CP02",
     "BS75-CX04",
     "BS75-X11",
-    "BS76-053",
     "BS76-056",
     "BS76-057",
     "BS76-059",
@@ -3006,7 +3003,6 @@
     "BS54-TCP01",
     "BS55-017",
     "BS58-TCP05",
-    "BS61-013",
     "BS61-015",
     "BS61-X02",
     "BS62-016",
@@ -3016,7 +3012,6 @@
     "BS65-016",
     "BS67-XV01",
     "BS70-013",
-    "BS70-015",
     "BS70-016",
     "BS70-017",
     "BS70-018",
@@ -3080,7 +3075,6 @@
     "BS54-TCP01",
     "BS55-017",
     "BS58-TCP05",
-    "BS61-013",
     "BS61-015",
     "BS61-X02",
     "BS62-016",
@@ -3090,7 +3084,6 @@
     "BS65-016",
     "BS67-XV01",
     "BS70-013",
-    "BS70-015",
     "BS70-016",
     "BS70-017",
     "BS70-018",
@@ -3222,7 +3215,6 @@
     "BS70-NX02",
     "BS70-X04",
     "BS70-X07",
-    "BS71-034",
     "BS71-035",
     "BS71-039",
     "BS71-041",
@@ -3250,7 +3242,6 @@
     "BS70-NX02",
     "BS70-X04",
     "BS70-X07",
-    "BS71-034",
     "BS71-035",
     "BS71-039",
     "BS71-041",
@@ -3513,7 +3504,6 @@
     "BS75-CP02",
     "BS75-CX04",
     "BS75-X11",
-    "BS76-053",
     "BS76-056",
     "BS76-057",
     "BS76-059",
@@ -4074,11 +4064,9 @@
     "SD45-001",
     "SD45-007",
     "BS63-003",
-    "BS65-001",
     "SD66-001",
     "SD66-RV001",
     "BS69-018",
-    "BS69-080",
     "BS70-008",
     "BS70-010",
     "BS70-012",
@@ -4147,7 +4135,6 @@
     "BS75-CX04",
     "BS75-X11",
     "BS76-003",
-    "BS76-053",
     "BS76-056",
     "BS76-057",
     "BS76-059",
@@ -4162,10 +4149,8 @@
     "SD45-001",
     "SD45-007",
     "BS63-003",
-    "BS65-001",
     "SD66-001",
     "SD66-RV001",
-    "BS69-080",
     "BS73-002",
     "BS76-003",
     "BS77-002"
@@ -5302,7 +5287,6 @@
     "BS68-NX03",
     "BS68-X06",
     "BS69-046",
-    "BS69-047",
     "BS69-050",
     "BS69-052",
     "BS69-054",
@@ -5331,7 +5315,6 @@
     "BS68-NX03",
     "BS68-X06",
     "BS69-046",
-    "BS69-047",
     "BS69-050",
     "BS69-052",
     "BS69-054",
@@ -5496,7 +5479,6 @@
     "BS57-015",
     "BS58-TCP01",
     "BS59-CP02",
-    "BS61-009",
     "BS61-020",
     "BS62-015",
     "BS62-017",
@@ -5560,7 +5542,6 @@
     "BS57-015",
     "BS58-TCP01",
     "BS59-CP02",
-    "BS61-009",
     "BS61-020",
     "BS62-015",
     "BS62-017",
@@ -7254,7 +7235,6 @@
     "BS62-060",
     "BS62-XX02",
     "BS63-070",
-    "BS64-053",
     "BS64-056",
     "BS64-X04",
     "BS65-046",
@@ -7576,7 +7556,6 @@
     "BS62-060",
     "BS62-XX02",
     "BS63-070",
-    "BS64-053",
     "BS64-056",
     "BS64-X04",
     "BS65-046",
@@ -8453,7 +8432,6 @@
     "BS63-064",
     "BS63-065",
     "BS64-046",
-    "BS64-053",
     "BS64-056",
     "BS64-X03",
     "BS65-034",
@@ -9323,7 +9301,6 @@
     "SD59-RV004",
     "SD59-TX01",
     "SD59-X01",
-    "BS64-053",
     "BS64-056",
     "BS69-013",
     "BS69-016",
@@ -13866,7 +13843,6 @@
     "BS72-067",
     "BS74-X10",
     "BS76-051",
-    "BS76-053",
     "BS76-055",
     "BS76-058",
     "BS76-067",
@@ -20694,7 +20670,6 @@
     "BS60-009",
     "BS60-011",
     "BS60-X01",
-    "BS61-002",
     "BS61-005",
     "BS61-007",
     "BS61-CP02",
@@ -20719,7 +20694,6 @@
     "BS64-011",
     "BS64-XV01",
     "SD64-RV001",
-    "BS65-001",
     "BS65-004",
     "BS65-007",
     "BS65-XV01",
@@ -20735,7 +20709,6 @@
     "BS66-X01",
     "BS66-XV01",
     "SD66-001",
-    "SD66-003",
     "SD66-004",
     "SD66-005",
     "SD66-RV001",
@@ -20765,7 +20738,6 @@
     "SD68-X01",
     "BS69-003",
     "BS69-010",
-    "BS69-080",
     "BS69-CP01",
     "BS69-CP02",
     "SD69-001",
@@ -20826,7 +20798,6 @@
     "BS47-CP07",
     "SD56-RV001",
     "BS60-X01",
-    "BS61-002",
     "BS61-005",
     "BS62-001",
     "BS62-007",
@@ -20842,7 +20813,6 @@
     "BS65-004",
     "BS66-001",
     "BS66-006",
-    "SD66-003",
     "BS67-001",
     "BS68-003",
     "BS68-X02",
@@ -22583,7 +22553,6 @@
     "BS54-TCP01",
     "BS55-017",
     "BS58-TCP05",
-    "BS61-013",
     "BS61-015",
     "BS61-X02",
     "BS62-016",
@@ -22593,7 +22562,6 @@
     "BS65-016",
     "BS67-XV01",
     "BS70-013",
-    "BS70-015",
     "BS70-016",
     "BS70-017",
     "BS70-018",
@@ -25143,7 +25111,6 @@
     "BS57-015",
     "BS58-TCP01",
     "BS59-CP02",
-    "BS61-009",
     "BS61-020",
     "BS62-015",
     "BS62-017",
@@ -28258,7 +28225,7 @@
     "name": "Garden Eel Band",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-054",
@@ -31258,7 +31225,7 @@
     "name": "The TraitorHero Kurayami-Tameemon",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-056",
@@ -32037,7 +32004,7 @@
     "name": "The TraitorHero Kurayami-Tameemon",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-056",
@@ -36542,7 +36509,7 @@
     "name": "The KanabouOgreMusha Tekkai",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-015",
@@ -36633,7 +36600,7 @@
     "name": "Death Deigos",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-016",
@@ -36915,7 +36882,7 @@
     "name": "The FrostyLittleFairy Tiril",
     "type": "Spirit",
     "cost": 2,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-035",
@@ -37973,7 +37940,7 @@
     "name": "The AirborneTroops Rocket Lizard",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD66-001",
@@ -38071,7 +38038,7 @@
     "name": "Gaia Crush",
     "type": "Magic",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-NX01",
@@ -40538,7 +40505,7 @@
     "name": "Garden Eel Band",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-050",
@@ -40883,7 +40850,7 @@
     "name": "Onmyouja",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-020",
@@ -43333,7 +43300,7 @@
     "name": "The WBS Wrestler Dhruv",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-056",
@@ -46233,7 +46200,7 @@
     "name": "The WBS Wrestler Dhruv",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-056",
@@ -52360,7 +52327,7 @@
     "name": "The TraitorHero Kurayami-Tameemon",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-055",
@@ -58858,7 +58825,7 @@
     "name": "Fire Fin Wyvern",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-005",
@@ -58984,7 +58951,7 @@
     "name": "Skelton-Jaw 15th",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS67-001",

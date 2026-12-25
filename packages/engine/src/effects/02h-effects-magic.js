@@ -8,6 +8,7 @@
    STATIC NO_END_ATTACK flag for the attacker (Sunya Lv3, Crimson Crater Lv2); checked when the Magic is used and again when the battle ends.
    --------------------------------------------------------------------- */
 function endAttackLocked(by, src) {                  // true = "by" can't end the current Attack Step via effects (of card src)
+  if (G && by && G.p[other(by.key)].noEndTurn === G.turnNo) return true;      // v673 OPP_NO_END_ATTACK_TURN
   const att = G && G.attacker, owner = att && ownerOf(att), spirit = !!src && CARDS[src.id].type === 'Spirit';
   return !!owner && owner !== by && (flagActive(owner, 'NO_END_ATTACK', att, e => !e.spiritFx || spirit) || mirageEndLock(owner, att));      // v623 spiritFx: only Spirit effects are locked      // v461 Mirage "During Set" noEnd
 }
@@ -123,8 +124,8 @@ Object.assign(FX_ACTIONS, {
      and pay the cost to use the card from the Hand (its Flash effect).
    - burst.also BRAVE_SUMMONED + burst.thenMain (Dana Draw): braveSummonedFx / maybeBurst / burstFlash(..., 'main').
    --------------------------------------------------------------------- */
-async function gwCorePlus(c, n, nm) {
-  const L = c.p.nexus.filter(isGW); if (!L.length || n <= 0) return 0;
+async function gwCorePlus(c, n, nm, color) {
+  const L = c.p.nexus.filter(x => isGW(x) && (!color || ccolors(CARDS[x.id], x).includes(color))); if (!L.length || n <= 0) return 0;
   const t = L.length === 1 || c.p.cpu ? L[0] : await chooseCard(c, L, `✨ ${nm}`, `Choose the Grandwalker Nexus that gets +${n} core.`, false);
   const m = takeFromVoid(c.p, n); t.cores += m;
   log(`${nm}: +${m} core to ${CARDS[t.id].name}.`); io.view({ type: 'board' }); return m;
@@ -154,7 +155,7 @@ async function sentToTrashFx(c, cards, from) {
       if (!yes) continue;
       removeFrom(c.p.trash, x); c.p.hand.push(x); log(`${card.name} is added to the Hand (${who(c.p)}).`); handUp(c.p, 1);
     }
-    if (tt.gwCore) await gwCorePlus(c, tt.gwCore, card.name);
+    if (tt.gwCore) await gwCorePlus(c, tt.gwCore, card.name, tt.gwColor);
     if (tt.token && FX_ACTIONS.SEND_TOKEN) await FX_ACTIONS.SEND_TOKEN.run(c, { do: 'SEND_TOKEN', token: tt.token, n: 1, ask: true });      // v518 BS73-077: "when you've done so, you can send out one of your Fungal Bed Tokens"
   }
 }

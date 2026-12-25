@@ -219,6 +219,75 @@
   ]
  },
  {
+  "id": "CB23-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Ikari Shinji",
+        "Shikinami"
+       ]
+      },
+      "from": "hand"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can summon/deploy an “Ikari Shinji”/“Shikinami” from your Hand, without paying the cost. When you've done so, draw a card."
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SELF_CORES_TO_TRASH",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "n": 1,
+        "anyType": true,
+        "match": {
+         "name": [
+          "Ikari Shinji",
+          "Shikinami"
+         ]
+        }
+       }
+      ],
+      "ask": true
+     }
+    ],
+    "raw": "[LV2] (Your End Step) By sending a core from this Nexus to the Trash, return an “Ikari Shinji”/“Shikinami” from the Trash to your Hand."
+   }
+  ]
+ },
+ {
   "id": "CB23-057",
   "fxComplete": true,
   "effects": [],

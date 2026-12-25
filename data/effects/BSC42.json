@@ -84,6 +84,97 @@
   ]
  },
  {
+  "id": "BSC42-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "to": "own",
+    "bp": 2000,
+    "match": {
+     "color": [
+      "red",
+      "purple"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "ownCtrlMatch": {
+      "type": "Spirit",
+      "color": "purple"
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "ownCtrlMatch": {
+      "type": "Spirit",
+      "color": "purple"
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_ANY",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV3] (When Attacks) Destroy an exhausted Spirit, and draw a card."
+   }
+  ]
+ },
+ {
   "id": "BSC42-006",
   "fxComplete": true,
   "effects": [
