@@ -1019,7 +1019,6 @@
     "lv": [
      1
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
@@ -1732,7 +1731,8 @@
       "n": 1,
       "if": {
        "oppAllCantAB": true
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -1756,7 +1756,8 @@
       "n": 1,
       "if": {
        "oppAllCantAB": true
-      }
+      },
+      "may": true
      }
     ],
     "raw": "When summoning this card, if there are no opposing Spirits that can attack/block, this card becomes Cost 4."

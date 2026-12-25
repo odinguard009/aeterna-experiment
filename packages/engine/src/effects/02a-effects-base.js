@@ -368,11 +368,12 @@ function staticBp(i) {
   if (!G || !(isSpiritForm(CARDS[i.id]) || i.gpBp)) return 0;      // v446 Grandphosis Nexus
   const o = ownerOf(i); if (!o) return 0;
   const opp = G.p[other(o.key)]; let sum = 0; const seenNS = new Set();
-  for (const src of fieldList(o)) {
+  const mir = o.mirage && o.mirage.mirage ? o.mirage : null;
+  for (const src of mir ? fieldList(o).concat(mir) : fieldList(o)) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
       if (e.trigger === 'STATIC' && e.flag === 'BP_VIA_SHAMAN') { if ((!e.lv || e.lv.includes(L)) && i.viaShamanTurn === G.turnNo) sum += e.n; continue; }      // v201 +N BP to Spirits summoned via Shamanism this turn
-      if (e.trigger !== 'STATIC' || !e.bp) continue;
+      if (e.trigger !== 'STATIC' || !e.bp || (e.zone === 'mirage') !== (src === mir)) continue;
       if (e.lv && !e.lv.includes(L)) continue;
       if (e.oc && !ocActive(src)) continue;
       if ((e.to || 'self') === 'self' ? src !== i : (e.match != null && !fxMatch(CARDS[i.id], e.match, i)) || notForUlt(src, i, e.spiritOnly)) continue;

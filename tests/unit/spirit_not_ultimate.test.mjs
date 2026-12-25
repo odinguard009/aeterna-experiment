@@ -25,7 +25,7 @@ test('a bonus for your Spirits skips your Ultimate, a card naming Ultimates does
 // BS70-002 (Mirage): "Your "Scarlet Flame" family Spirits can't be returned" - a Scarlet Flame Ultimate is not covered.
 test('a Mirage that protects your Spirits does not protect your Ultimate', async () => {
   assert.deepEqual(await run(`const fam = t => Object.keys(CARDS).find(k => CARDS[k].type === t && (CARDS[k].families || []).includes('Scarlet Flame'));
-    const s = put(P, fam('Spirit'), 1), u = put(P, ult, 5); CARDS[ult].families = ['Scarlet Flame']; const m = mkInst('BS70-002'); P.mirage = m; m.mirage = true; return JSON.stringify([flagActive(P, 'NO_RETURN', s), flagActive(P, 'NO_RETURN', u)]);`), [true, false]);
+    const s = put(P, fam('Spirit'), 1), u = put(P, ult, 5); CARDS[ult].families = ['Scarlet Flame']; const m = mkInst('BS70-002'); P.mirage = m; m.mirage = true; G.step = STEPS.indexOf('ATTACK'); return JSON.stringify([flagActive(P, 'NO_RETURN', s), flagActive(P, 'NO_RETURN', u)]);`), [true, false]);
 });
 // BS31-012 prints "Destroy two opposing 8000 BP or less Spirits" next to wording that names Ultimates: its effect carries spiritOnly.
 test('a mixed card is judged by the resolving effect flag', async () => {

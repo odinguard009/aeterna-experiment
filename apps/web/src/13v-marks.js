@@ -86,7 +86,7 @@ function playerFx(key) {
   if (p.noLoseThru != null && p.noLoseThru >= G.turnNo) add('nolose', 'Cannot lose', 'You do not lose by Life or deck loss until the end of the turn it names.');
   if (p.noBlock && p.noBlock.turn === G.turnNo) add('noblock', 'Blockers locked', 'Your Spirits of the named level and up cannot block this turn.');
   if (p.cantAbFree === G.turnNo) add('abfree', 'Locks unstoppable', "This turn, your Can't Attack / Can't Block effects can't be prevented.");
-  if (fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_SYM2'))) add('lifecap', 'Life cap (static)', 'A card on your Field limits Life loss from attacks with two or more symbols to one.');
+  if (fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_EACH'))) add('lifecap', 'Life cap (static)', 'A card on your Field limits the Life each opposing Spirit can take from you to one per turn.');
   return out;
 }
 function playerFxHTML() {

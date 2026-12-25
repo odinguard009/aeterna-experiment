@@ -1278,7 +1278,8 @@
        "family": [
         "Idol"
        ]
-      }
+      },
+      "banish": true
      },
      {
       "do": "DRAW",

@@ -469,7 +469,29 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": true
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "optional": true,
+    "if": {
+     "viaHS": true,
+     "sealed": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Gale-Phoenix"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS37-032",

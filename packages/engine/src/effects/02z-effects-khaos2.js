@@ -83,9 +83,16 @@ FX_ACTIONS.BED_REMOVED_REDRAW = { chk: a => Number.isInteger(a.n) && a.n >= 1 &&
     await FX_ACTIONS.DISCARD_ALL_HAND.run(c, { do: 'DISCARD_ALL_HAND' });
     const k = draw(c.p, a.n); log(`${_nm(c)}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k);
     c.p.removed = c.p.removed.filter(x => x !== c.src); c.p.deck.unshift(c.src); log(`${_nm(c)}: this card returns to the top of ${poss(c.p)} deck.`); io.view({ type: 'board' }); } };
-/* v527 STATIC LIFE_CAP_SYM2 (BS73-070 LV2): "your Life can only be reduced by one per opposing Spirit/Ultimate with two or more symbols per turn". Read by 08-battle; approximated as a cap of one per such attack. */
-STATIC_FLAGS.push('LIFE_CAP_SYM2');
-const lifeSym2Cap = (D, att) => !!att && attackSymbols(att) >= 2 && fieldList(D).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_SYM2' && (!e.lv || e.lv.includes(lvNo(f)))));
+/* STATIC LIFE_CAP_EACH {symbolsGe?, fx?} (opposing Attack Step): "your Life can only be reduced by one per opposing Spirit/Ultimate per turn": by its attacks (BS73-025), with fx also by its effects (BS73-070, official Q&A).
+   inst.lifeDealt {t, atk, fx}: the Life that card has taken this turn. */
+STATIC_FLAGS.push('LIFE_CAP_EACH');
+function lifeDealt(s, n, fx) { if (!s || !n) return; if (!s.lifeDealt || s.lifeDealt.t !== G.turnNo) s.lifeDealt = { t: G.turnNo, atk: 0, fx: 0 }; s.lifeDealt[fx ? 'fx' : 'atk'] += n; }
+function lifeEachLeft(D, s, fx) {
+  if (!s || G.step !== 5 || G.active === D.key || !['Spirit', 'Ultimate'].includes(CARDS[s.id].type)) return 99;
+  const d = s.lifeDealt && s.lifeDealt.t === G.turnNo ? s.lifeDealt : { atk: 0, fx: 0 }; let left = 99;
+  for (const f of fieldList(D)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_EACH' && (!e.lv || e.lv.includes(lvNo(f))) && (!fx || e.fx) && (e.symbolsGe == null || csymbols(CARDS[s.id], s) >= e.symbolsGe)) left = Math.min(left, Math.max(0, 1 - d.atk - (e.fx ? d.fx : 0)));
+  return left;
+}
 /* v528 STATIC NEXUS_SAFE_OPP {match}: "your <match> Nexuses can't be destroyed by opposing effects" (read by nexusShielded, 02w). */
 STATIC_FLAGS.push('NEXUS_SAFE_OPP');
 const nexusGuarded = (p, n) => !!G && !!G.fxBy && G.fxBy !== p.key && p.nexus.includes(n) && fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NEXUS_SAFE_OPP' && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(CARDS[n.id], e.match)));

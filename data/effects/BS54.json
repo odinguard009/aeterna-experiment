@@ -407,7 +407,13 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": true
+  "fxComplete": true,
+  "highSpeedFulfil": {
+   "n": 1,
+   "if": {
+    "counterGe": 1
+   }
+  }
  },
  {
   "id": "BS54-022",

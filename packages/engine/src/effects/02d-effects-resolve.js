@@ -23,7 +23,7 @@ async function runActions0(c, e, trg) {
     if (a.may && !c.p.cpu && FX_ACTIONS[a.do].can && !FX_ACTIONS[a.do].can(c, a)) { last = false; continue; }      // v587 may: nothing to do, nothing to ask
     if (a.may && !c.p.cpu && !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key))) { last = false; continue; }      // v587 "Then, you can <action>"
     c.ctx.did = true;
-    const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
+    const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true || c.ctx.noPrevent === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
     for (const s of G.p[other(c.p.key)].spirits) s.lvWas = lvIndex(s);      // the level before this effect: a card depleted by it leaves from that level (official Q&A of BS57-048)
     const cw = coreWatchBegin(), hs = c.p.hand.slice();
     try { await FX_ACTIONS[a.do].run(c, chargeAction(c, a));
@@ -240,6 +240,7 @@ function lifeTake(p, m, dest, soulFirst) {               // m Life cores leave t
 /* PF5.5 SEAL-48: a Sealed human chooses which Life core leaves (p.49, Soul Core FAQ Q3); the CPU keeps normal cores first.
    shortcut: the sync Life loss of leaveHook (02s REMAIN_LIFE, called from the sync leave path) keeps normal cores first; upgrade with the async leave paths (BRAVE-LEAVE); oppLifeToVoid (02n) needs no choice (the Soul Core never goes to the Void, Soul Core FAQ p. 65) and keep the default, upgrade when they turn async. */
 async function lifeTakeAsk(p, m, dest) {
+  const by = G.fxBy && G.fxBy !== p.key ? G.fxSrc : null; if (by) { m = Math.min(m, lifeEachLeft(p, by, true)); lifeDealt(by, m, true); }      // "only by one per opposing Spirit per turn" (LIFE_CAP_EACH)
   let soulFirst = false;
   if (p && !p.cpu && p.lifeSoul && Math.min(m, p.life) > 0 && Math.min(m, p.life) < p.life)
     soulFirst = await ask({ title: '🔒 Sealed: Life core', html: `Your Life is reduced by ${Math.min(m, p.life)}. Which core leaves first? The Seal ends when the Soul Core leaves.`,

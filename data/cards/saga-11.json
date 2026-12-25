@@ -8777,14 +8777,15 @@
     {
      "do": "DESTROY",
      "nexus": true,
-     "thenDraw": 1
+     "may": true,
+     "if": {
+      "oppNexusGe": 3
+     }
     },
     {
      "do": "DESTROY",
      "nexus": true,
-     "if": {
-      "oppNexusGe": 2
-     }
+     "thenDraw": 1
     }
    ]
   }
@@ -11486,7 +11487,13 @@
   "bicon": [
    "7"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "highSpeedFulfil": {
+   "n": 1,
+   "if": {
+    "counterGe": 1
+   }
+  }
  },
  {
   "id": "BS54-022",

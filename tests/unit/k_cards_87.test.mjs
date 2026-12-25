@@ -259,7 +259,7 @@ test('K-889 BS68-034 summoned: Void core to itself; counter +1 only at five or l
   assert.equal(lo.cnt, 6, r); assert.equal(hi.cnt, 6, r); assert.equal(lo.exh, false, r); assert.equal(hi.exh, false, r);
 });
 
-test('K-890 BS70-005: +1000 BP per counter; Lv3 start of the Attack Step gives every "Glow" Spirit a Red symbol', async () => {
+test('K-890 BS70-005: +1000 BP per counter; Lv3 in your Attack Step gives every "Glow" Spirit a Red symbol', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async () => {
     BS.testSetup(); BS.SETTINGS.speed = 'instant';
@@ -268,11 +268,11 @@ test('K-890 BS70-005: +1000 BP per counter; Lv3 start of the Attack Step gives e
     const gid = Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Spirit' && /glow/i.test(BS.CARDS[id].name));
     const g = BS.mkInst(gid); g.cores = 1; P.spirits.push(g);
     P.count = 0; const b0 = BS.bpOf(s); P.count = 4; const b4 = BS.bpOf(s);
-    await BS.fireFx(P, 'START_ATTACK', s, { subject: s });
-    return { d: b4 - b0, gid, sym: g.symTurn ? g.symTurn.cols : null, own: s.symTurn ? s.symTurn.cols : null };
+    const n0 = BS.attackSymbols(g); G.step = 5;
+    return { d: b4 - b0, gid, sym: BS.attackSymbols(g) - n0 };
   });
   const m = JSON.stringify(r);
-  assert.equal(r.d, 4000, m); assert.deepEqual(r.sym, ['red'], m);
+  assert.equal(r.d, 4000, m); assert.equal(r.sym, 1, m);
 });
 
 test('K-891 BS70-025: Void core when Frau is summoned (once per turn); Lv2 destroyed by the opponent discards a random opposing card', async () => {

@@ -451,15 +451,11 @@
     "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to this Spirit. Then, you can exhaust an opposing Spirit/Ultimate."
    },
    {
-    "trigger": "OPP_START_ATTACK",
+    "trigger": "STATIC",
+    "flag": "LIFE_CAP_EACH",
     "lv": [
      2,
      3
-    ],
-    "actions": [
-     {
-      "do": "LIFE_CAP_ALL"
-     }
     ]
    }
   ]
@@ -1403,8 +1399,9 @@
    "value": 0,
    "actions": [
     {
-     "do": "CANT_ATTACK_BLOCK_ALL",
-     "opp": true
+     "do": "CANT_ATTACK_BLOCK",
+     "n": 1,
+     "turn": true
     }
    ]
   },
@@ -1428,8 +1425,9 @@
       }
      },
      {
-      "do": "CANT_BLOCK_OPP_ALL",
-      "costLe": 30
+      "do": "TARGET_OPP",
+      "n": 1,
+      "mark": "noBlockTurn"
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) +1 core to one of your Yellow Grandwalker Nexuses. Then, during this turn, an opposing Spirit/Ultimate can't block."
@@ -2047,10 +2045,12 @@
    },
    {
     "trigger": "STATIC",
-    "flag": "LIFE_CAP_SYM2",
+    "flag": "LIFE_CAP_EACH",
     "lv": [
      2
-    ]
+    ],
+    "symbolsGe": 2,
+    "fx": true
    }
   ]
  },
@@ -2240,7 +2240,8 @@
      "do": "PUT_SELF_ONTO_FIELD",
      "if": {
       "hasName": "Contractor Morrigan"
-     }
+     },
+     "may": true
     }
    ]
   },

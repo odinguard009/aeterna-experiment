@@ -11421,12 +11421,12 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "DRAW",

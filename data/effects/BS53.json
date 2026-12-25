@@ -1006,14 +1006,15 @@
     {
      "do": "DESTROY",
      "nexus": true,
-     "thenDraw": 1
+     "may": true,
+     "if": {
+      "oppNexusGe": 3
+     }
     },
     {
      "do": "DESTROY",
      "nexus": true,
-     "if": {
-      "oppNexusGe": 2
-     }
+     "thenDraw": 1
     }
    ]
   }

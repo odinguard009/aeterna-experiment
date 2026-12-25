@@ -1374,7 +1374,8 @@
        "rest": "trash",
        "if": {
         "soulPaid": true
-       }
+       },
+       "may": true
       }
      ]
     }

@@ -310,7 +310,11 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ],
   "trueRelease": true

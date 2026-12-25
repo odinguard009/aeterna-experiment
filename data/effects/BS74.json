@@ -158,6 +158,12 @@
     ],
     "actions": [
      {
+      "do": "SOUL_NO_PREVENT",
+      "if": {
+       "controlName": "Contractor Ometeotl"
+      }
+     },
+     {
       "do": "DESTROY",
       "bpLe": 5000
      }
@@ -1212,7 +1218,8 @@
     },
     {
      "do": "HEAVY_EXHAUST_OPP",
-     "n": 2
+     "n": 2,
+     "may": true
     },
     {
      "do": "DEPLOY_NAMED_TRASH_SOUL",
@@ -2127,7 +2134,8 @@
      },
      "rest": "bottom",
      "free": true,
-     "max": 3
+     "max": 3,
+     "may": true
     }
    ]
   },
@@ -2944,7 +2952,8 @@
      "do": "BOUNCE_OPP",
      "to": "deckBottom",
      "kind": "spirit",
-     "exhaustedOnly": true
+     "exhaustedOnly": true,
+     "may": true
     }
    ]
   }

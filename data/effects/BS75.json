@@ -3437,7 +3437,8 @@
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 90000
+      "bpLe": 90000,
+      "may": true
      },
      {
       "do": "SOUL_UNLEASH_SELF",
@@ -3469,7 +3470,8 @@
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 90000
+      "bpLe": 90000,
+      "may": true
      },
      {
       "do": "SOUL_UNLEASH_SELF",

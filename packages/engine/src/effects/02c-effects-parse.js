@@ -185,6 +185,7 @@ function parseEffects(arr) {
         if (!Array.isArray(e.exceptFamily) || !e.exceptFamily.length || e.exceptFamily.some(x => typeof x !== 'string')) return { error: 'TRASH_LOCK needs "exceptFamily" (a list of family names)' };
         o.exceptFamily = e.exceptFamily.slice();
       }
+      if (e.flag === 'LIFE_CAP_EACH') { if (e.symbolsGe != null) { if (!Number.isInteger(e.symbolsGe) || e.symbolsGe < 1 || e.symbolsGe > 9) return { error: 'LIFE_CAP_EACH "symbolsGe" must be 1-9' }; o.symbolsGe = e.symbolsGe; } if (e.fx === true) o.fx = true; }
       if (e.flag === 'DESTROY_UNPREVENTABLE') {                    // v576 "your Destruction Effects can't be prevented by opposing Cost N or less Spirit/Ultimate effects"
         if (!Number.isInteger(e.costLe) || e.costLe < 0 || e.costLe > 30) return { error: 'DESTROY_UNPREVENTABLE needs a whole-number "costLe" (0-30)' };
         o.costLe = e.costLe;
@@ -323,7 +324,7 @@ function parseEffects(arr) {
       }
     } else if (e.trigger === 'STATIC') {
       if (!Number.isInteger(e.bp) || e.bp === 0 || Math.abs(e.bp) > 30000) return { error: 'STATIC effect needs a whole-number "bp"' };
-      o.bp = e.bp; o.to = e.to === 'own' ? 'own' : 'self'; if (e.attackingOnly) o.attackingOnly = true; if (e.blockingOnly) o.blockingOnly = true; if (e.fightingOnly === true) o.fightingOnly = true; if (e.noStack === true) o.noStack = true; if (e.targetRefreshed === true) o.targetRefreshed = true; if (e.other === true && e.to === 'own') o.other = true; if (e.braved === true) o.braved = true;
+      o.bp = e.bp; o.to = e.to === 'own' ? 'own' : 'self'; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.attackingOnly) o.attackingOnly = true; if (e.blockingOnly) o.blockingOnly = true; if (e.fightingOnly === true) o.fightingOnly = true; if (e.noStack === true) o.noStack = true; if (e.targetRefreshed === true) o.targetRefreshed = true; if (e.other === true && e.to === 'own') o.other = true; if (e.braved === true) o.braved = true;
       if (e.per != null) { if (!perOk(e.per) || (o.to !== 'self' && o.to !== 'own')) return { error: 'STATIC "per" must look like {"type":"Spirit","family":"X"} (to: self or own)' }; o.per = JSON.parse(JSON.stringify(e.per)); }   // v0.72
       if (e.besides === true) { if (!o.per) return { error: 'STATIC "besides" needs per' }; o.besides = true; }      // v0.195 "Besides this Spirit, for each X ..."
       if (e.perCores === true) { if (o.to !== 'self' || o.per) return { error: 'STATIC "perCores" needs to: self and no per' }; o.perCores = true; }

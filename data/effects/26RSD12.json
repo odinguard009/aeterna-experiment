@@ -473,7 +473,8 @@
        "family": [
         "Idol"
        ]
-      }
+      },
+      "banish": true
      },
      {
       "do": "REVEAL_PICK",

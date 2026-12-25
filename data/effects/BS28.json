@@ -989,7 +989,8 @@
      4
     ],
     "if": {
-     "step": "MAIN"
+     "step": "MAIN",
+     "oppTurn": false
     }
    }
   ],

@@ -413,7 +413,8 @@
         6,
         7,
         8
-       ]
+       ],
+       "noBraveCost": true
       },
       "armor": true
      },
@@ -443,7 +444,9 @@
         "red",
         "white"
        ]
-      }
+      },
+      "orFaceDown": true,
+      "banish": true
      }
     ],
     "raw": "[LV2] (When Attacks) The opposing Bursts can't activate. Also, you can banish a Red/White/facedown card from the opposing Removed Zone."

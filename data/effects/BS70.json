@@ -64,15 +64,16 @@
    {
     "trigger": "STATIC",
     "zone": "mirage",
-    "lv": [
-     3
-    ],
     "flag": "NO_RETURN",
     "to": "own",
     "match": {
      "family": [
       "Scarlet Flame"
-     ]
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
     }
    },
    {
@@ -260,22 +261,24 @@
     "raw": "[LV1][LV2][LV3] For each counter you have, this Spirit gains +1000 BP."
    },
    {
-    "trigger": "START_ATTACK",
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "red",
+    "n": 1,
+    "to": "own",
     "lv": [
      3
     ],
-    "actions": [
-     {
-      "do": "SYMBOL_PLUS_TURN",
-      "color": "red",
-      "all": true,
-      "match": {
-       "name": [
-        "Glow"
-       ]
-      }
-     }
-    ],
+    "match": {
+     "name": [
+      "Glow"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
     "raw": "[LV3] (Your Attack Step) Give all your \"Glow\" Spirits an extra Red symbol."
    }
   ]
@@ -689,12 +692,12 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "REMOVE_OPP_HAND",
@@ -703,7 +706,8 @@
       "if": {
        "controlName": "Contractor Hermes",
        "oppHandGe": 6
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to this Spirit. Then, if you control any \"Contractor Hermes\", and the opposing Hand is six or more, you can put random cards from the opposing Hand to their Removed Zone so that their Hand becomes three."
@@ -718,7 +722,8 @@
     ],
     "if": {
      "step": "ATTACK",
-     "oppRemovedGe": 3
+     "oppRemovedGe": 3,
+     "oppTurn": false
     }
    }
   ]
@@ -1073,7 +1078,8 @@
       "match": {
        "hasBurst": true
       },
-      "rest": "top"
+      "rest": "top",
+      "may": true
      }
     ],
     "raw": "[LV2] (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's a Burst card, add it to the Hand. Return any remaining cards to the decktop."

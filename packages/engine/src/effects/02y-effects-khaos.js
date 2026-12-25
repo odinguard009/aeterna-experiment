@@ -163,7 +163,7 @@ FX_ACTIONS.TRASH_CORES_PER_NEXUS = { chk: a => Number.isInteger(a.n) && a.n >= 1
     if (!t) { c.ctx.did = false; return; }
     c.p.trashCores.n -= m; t.cores += m; c.ctx.did = true; log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} go from the Trash to ${CARDS[t.id].name}.`); io.view({ type: 'board' });
   } };
-/* v487 DESTROY_OWN_NEXUS_FAMILY {family}: "by destroying one of your <family> Nexuses" (cost half of BS69-011's Mirage Flash; did=false when none); SUMMON_MIRAGE_SELF_PAID: "pay the cost to summon this Mirage" (the paid twin of SUMMON_MIRAGE_SELF) */
+/* v487 DESTROY_OWN_NEXUS_FAMILY {family}: "by destroying one of your <family> Nexuses" (cost half of BS69-011's Mirage Flash; did=false when none); SUMMON_MIRAGE_SELF_PAID {costN?}: "pay the cost / N costs to summon this Mirage" (the paid twin of SUMMON_MIRAGE_SELF) */
 FX_ACTIONS.DESTROY_OWN_NEXUS_FAMILY = { chk: a => typeof a.family === 'string' && Object.keys(a).every(k => ['do', 'family', 'if'].includes(k)), txt: a => `destroy one of your "${a.family}" Nexuses`,
   can: (c, a) => c.p.nexus.some(n => !n.noFx && cfam(CARDS[n.id], n).includes(a.family)),
   run: async (c, a) => {
@@ -172,12 +172,12 @@ FX_ACTIONS.DESTROY_OWN_NEXUS_FAMILY = { chk: a => typeof a.family === 'string' &
     if (!t) { c.ctx.did = false; return; }
     log(`${_nm(c)}: ${CARDS[t.id].name} is destroyed.`); removeNexus(c.p, t, 'destroyed'); c.ctx.did = true; io.view({ type: 'board' });
   } };
-FX_ACTIONS.SUMMON_MIRAGE_SELF_PAID = { chk: () => true, txt: () => 'pay the cost to summon this set Mirage',
+FX_ACTIONS.SUMMON_MIRAGE_SELF_PAID = { chk: a => a.costN == null || (Number.isInteger(a.costN) && a.costN >= 0 && a.costN <= 12), txt: a => `pay ${a.costN == null ? 'the cost' : a.costN + ' cost' + (a.costN === 1 ? '' : 's')} to summon this set Mirage`,
   can: c => c.p.mirage === c.src && !!c.src.mirage,
-  run: async c => {
+  run: async (c, a) => {
     const m = c.src; if (c.p.mirage !== m || !m.mirage) { c.ctx.did = false; return; }
     c.p.mirage = null; m.mirage = false; c.p.hand.push(m);
-    if (await summonPaid(c.p, m)) { log(`${CARDS[m.id].name}: the set Mirage is summoned (cost paid).`); c.ctx.did = true; return; }
+    if (await summonPaid(c.p, m, a.costN != null ? { costN: a.costN } : undefined)) { log(`${CARDS[m.id].name}: the set Mirage is summoned (cost paid).`); c.ctx.did = true; return; }
     removeFrom(c.p.hand, m); m.mirage = true; c.p.mirage = m; c.ctx.did = false;
   } };
 /* v489 DISCARD_FIELD_MAGIC {costLe}: "discard a Cost N or less Magic card from the opposing Field". The engine has no response window while an opposing Magic sits on the Field (it resolves in castMagic at once), so this finds nothing and does nothing; it is kept so the printed clause is data, not residual (BS69-024) */

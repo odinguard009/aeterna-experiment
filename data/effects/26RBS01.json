@@ -5057,7 +5057,8 @@
     "to": "own",
     "n": 2,
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "oppTurn": false
     }
    }
   ],

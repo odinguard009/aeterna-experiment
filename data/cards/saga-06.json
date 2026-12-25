@@ -11018,7 +11018,8 @@
       "all": true,
       "if": {
        "soulPaid": true
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core) is used to pay the summon cost, also, you can reveal four cards from your decktop. Among them, add every Ultimate card to the Hand. Return any remaining cards to the deckbottom in any order.",

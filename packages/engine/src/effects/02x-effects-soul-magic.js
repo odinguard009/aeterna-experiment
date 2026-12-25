@@ -460,9 +460,9 @@ FX_ACTIONS.BANISH_POOL = { chk: a => Object.keys(a).every(k => ['do', 'if'].incl
 FX_ACTIONS.SOUL_NO_PREVENT = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "this effect can't be prevented by opposing effects",
   run: async c => { c.ctx.noPrevent = true; c.ctx.did = true; } };
 
-/* v468 DESTROY_SYMBOLS {n, symbols}: "destroy up to n opposing Spirits/Ultimates/Nexuses with up to a total of <symbols> symbols. This effect can't be prevented by opposing effects" (Aztlan BS74-X13). Printed symbols count (a Nexus without a symbol count is one symbol). */
+/* v468 DESTROY_SYMBOLS {n, symbols}: "destroy up to n opposing Spirits/Ultimates/Nexuses with up to a total of <symbols> symbols. This effect can't be prevented by opposing effects" (Aztlan BS74-X13). Remain-on-Field effects still work (official Q&A). */
 {
-  const symN = x => { const s = CARDS[x.id].symbols; return typeof s === 'number' ? s : s && typeof s === 'object' ? Object.values(s).reduce((u, v) => u + v, 0) : CARDS[x.id].type === 'Nexus' ? 1 : 0; };
+  const symN = x => csymbols(CARDS[x.id], x);
   const pool = (c, left, got) => c.opp.spirits.concat(c.opp.nexus).filter(x => !got.includes(x) && symN(x) <= left);
   FX_ACTIONS.DESTROY_SYMBOLS = { chk: a => Object.keys(a).every(k => ['do', 'if', 'n', 'symbols'].includes(k)) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && Number.isInteger(a.symbols) && a.symbols >= 1 && a.symbols <= 6,
     txt: a => `destroy up to ${a.n} opposing Spirits/Ultimates/Nexuses with up to a total of ${a.symbols} symbols (can't be prevented)`,
@@ -474,6 +474,7 @@ FX_ACTIONS.SOUL_NO_PREVENT = { chk: a => Object.keys(a).every(k => ['do', 'if'].
         if (!t) break; got.push(t); left -= symN(t);
       }
       if (!got.length) { c.ctx.did = false; return; }
+      G.fxUnprev = true;      // runActions restores it
       for (const t of got) { if (c.opp.nexus.includes(t)) removeNexus(c.opp, t, 'destroyed'); else removeSpirit(c.opp, t, 'destroyed', true); }
       checkDepletion(c.opp); c.ctx.destroyedN = got.length; c.ctx.did = true;
     } };

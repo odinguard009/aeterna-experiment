@@ -1696,7 +1696,11 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Can't Stack) When only the opposing Spirit is destroyed by your Red Stella Spirits via BP comparison, draw a card."
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When only the opposing Spirit is destroyed by your Red Stella Spirits via BP comparison, draw a card.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -1914,7 +1918,8 @@
      "costLe": 3
     },
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "step": "MAIN"
     }
    }
   ],

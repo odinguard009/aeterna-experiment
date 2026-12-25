@@ -1432,7 +1432,7 @@
       "byCost": true,
       "total": 15,
       "if": {
-       "oppRemovedGe": 1
+       "oppBanishedGe": 1
       }
      }
     ],

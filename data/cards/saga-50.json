@@ -46997,7 +46997,7 @@
   "families": [
    "Thunder Dragon"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nYou can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it.\n\n[LV2] (True Release) (When Attacks)\nYou can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it.",
+  "text": "[LV1][LV2] (When Summoned)\nTarget an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it.\n\n[LV2] (True Release) (When Attacks)\nTarget an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it.",
   "image": "26RSD05-008.png",
   "block": "A",
   "saga": 50,
@@ -47009,7 +47009,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -47017,14 +47016,13 @@
       "zeroDestroy": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ATTACKS",
     "lv": [
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -47032,7 +47030,7 @@
       "zeroDestroy": true
      }
     ],
-    "raw": "[LV2] (True Release) (When Attacks) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,

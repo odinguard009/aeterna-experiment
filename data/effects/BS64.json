@@ -737,7 +737,8 @@
       "do": "EXHAUST_OPP",
       "n": 1,
       "if": {
-       "step": "ATTACK"
+       "step": "ATTACK",
+       "oppTurn": false
       }
      }
     ],

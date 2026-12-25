@@ -142,7 +142,8 @@ test('B01 index.html without the card pack stays under 2340 KB', () => assert.ok
 // 2026-12-24: raised B02 612 -> 614 KB on purpose (v0.265 phone layout fixes; 224 B over).
 // 2026-12-24: raised B02 614 -> 617 KB on purpose (Random Legal Deck and copy to My Decks; loading animation gate).
 // 2026-12-24 (v0.269.0): raised B02 617 -> 625 KB on purpose (timing and "once" rules for Spirit exhaust events, cost relief, result on one page).
-test('B02 index.html without the card pack, gzipped, stays under 660 KB (625 -> 630 on 2026-12-25: find an opponent, open rooms, watching, clock)', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 660e3, n); });
+// 2026-12-25 (card audit): raised B02 660 -> 670 KB on purpose: Brave values, two kinds of removed cards, Life cap per Spirit (the page was 0.5 KB over).
+test('B02 index.html without the card pack, gzipped, stays under 670 KB (625 -> 630 on 2026-12-25: find an opponent, open rooms, watching, clock)', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 670e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.

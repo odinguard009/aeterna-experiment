@@ -925,11 +925,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "MILL",
-      "n": 2
+      "n": 2,
+      "may": true
      },
      {
       "do": "RETURN_TRASH",
@@ -938,7 +938,8 @@
         "Contractor Hades"
        ]
       },
-      "anyType": true
+      "anyType": true,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can send two cards from your decktop to the Trash. Then, you can return a \"Contractor Hades\" from your Trash to the Hand."
@@ -1386,7 +1387,8 @@
     },
     {
      "do": "MILL",
-     "n": 2
+     "n": 2,
+     "may": true
     },
     {
      "do": "SUMMON_SELF"
@@ -6172,22 +6174,21 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ALLY_ATTACKS",
+    "trigger": "STATIC",
     "zone": "mirage",
+    "bp": 5000,
+    "to": "own",
     "match": {
      "family": [
       "Primordial"
-     ]
+     ],
+     "type": "Spirit"
     },
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "to": "attacker"
-     }
-    ],
-    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) All your \"Primordial\" family Spirits gain +5000 BP.",
-    "spiritOnly": true
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) All your \"Primordial\" family Spirits gain +5000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -6204,7 +6205,8 @@
       "do": "SUMMON_MIRAGE_SELF_PAID",
       "if": {
        "prev": true
-      }
+      },
+      "costN": 1
      },
      {
       "do": "DESTROY",
@@ -6214,7 +6216,10 @@
       }
      }
     ],
-    "raw": "During Set Flash - (Either Attack Step) By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate."
+    "raw": "During Set Flash - (Either Attack Step) By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate.",
+    "if": {
+     "attackStep": true
+    }
    }
   ]
  },
@@ -6933,7 +6938,8 @@
       },
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -6972,7 +6978,8 @@
       },
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -12062,15 +12069,16 @@
    {
     "trigger": "STATIC",
     "zone": "mirage",
-    "lv": [
-     3
-    ],
     "flag": "NO_RETURN",
     "to": "own",
     "match": {
      "family": [
       "Scarlet Flame"
-     ]
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
     }
    },
    {
@@ -13828,12 +13836,12 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "REMOVE_OPP_HAND",
@@ -13842,7 +13850,8 @@
       "if": {
        "controlName": "Contractor Hermes",
        "oppHandGe": 6
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to this Spirit. Then, if you control any \"Contractor Hermes\", and the opposing Hand is six or more, you can put random cards from the opposing Hand to their Removed Zone so that their Hand becomes three."
@@ -14689,7 +14698,8 @@
       "match": {
        "hasBurst": true
       },
-      "rest": "top"
+      "rest": "top",
+      "may": true
      }
     ],
     "raw": "[LV2] (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's a Burst card, add it to the Hand. Return any remaining cards to the decktop."

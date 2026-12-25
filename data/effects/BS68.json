@@ -334,11 +334,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "MILL",
-      "n": 2
+      "n": 2,
+      "may": true
      },
      {
       "do": "RETURN_TRASH",
@@ -347,7 +347,8 @@
         "Contractor Hades"
        ]
       },
-      "anyType": true
+      "anyType": true,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can send two cards from your decktop to the Trash. Then, you can return a \"Contractor Hades\" from your Trash to the Hand."
@@ -578,7 +579,8 @@
     },
     {
      "do": "MILL",
-     "n": 2
+     "n": 2,
+     "may": true
     },
     {
      "do": "SUMMON_SELF"

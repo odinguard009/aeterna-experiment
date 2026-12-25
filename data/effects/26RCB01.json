@@ -2145,7 +2145,8 @@
     },
     "if": {
      "step": "ATTACK",
-     "handLe": 4
+     "handLe": 4,
+     "oppTurn": false
     },
     "actions": [
      {
