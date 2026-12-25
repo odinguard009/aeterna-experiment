@@ -486,7 +486,8 @@
     ],
     "if": {
      "sealed": true
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

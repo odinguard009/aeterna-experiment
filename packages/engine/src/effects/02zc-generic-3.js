@@ -125,7 +125,7 @@ FX_ACTIONS.ONCE = { chk: a => typeof a.key === 'string' && !!a.key && (a.sameNam
   run: async (c, a) => {
     if (!FX_ACTIONS.ONCE.can(c, a)) { c.ctx.did = false; return; }
     FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)] = G.turnNo; let last = true, any = false;
-    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } c.ctx.did = true; await FX_ACTIONS[x.do].run(c, x); last = c.ctx.did !== false; if (last) any = true; }
+    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } if (await maySkip(c, x)) { last = false; continue; } c.ctx.did = true; await FX_ACTIONS[x.do].run(c, x); last = c.ctx.did !== false; if (last) any = true; }
     if (!any) delete FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)];      // declined or impossible: not used
     c.ctx.did = any;
   } };
@@ -135,7 +135,7 @@ const crushPlus = p => { const seen = new Set(); let n = 0; for (const f of fiel
 FX_ACTIONS.REVEALED_TO_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'add this card to the Hand', can: c => c.p.revealed.includes(c.src),
   run: async c => { c.ctx.did = removeFrom(c.p.revealed, c.src); if (!c.ctx.did) return; c.p.hand.push(c.src); handUp(c.p, 1); log(`${_nm(c)} is added to the Hand.`); } };
 /* MAGIC_TO_HAND: "you can return this card to the Hand" at the end of a Magic (castMagic reads toHand) */
-FX_ACTIONS.MAGIC_TO_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'return this card to the Hand', can: () => true, run: async c => { c.src.toHand = true; c.ctx.did = true; } };
+FX_ACTIONS.MAGIC_TO_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if', 'may'].includes(k)), txt: () => 'return this card to the Hand', can: () => true, run: async c => { c.src.toHand = true; c.ctx.did = true; } };
 /* LIFE_LOCK_BATTLE: "during this battle, your Life can't be reduced" (attacks: a symbol shield from 0 symbols; opposing effects: lifeGuardFx) */
 FX_ACTIONS.LIFE_LOCK_BATTLE = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this battle, your Life can't be reduced", can: () => true,
   run: async c => { c.p.symShield = { turn: G.turnNo, b: G.battleNo || 0, ge: 0, all: true }; c.ctx.did = true; log(`${_nm(c)}: ${poss(c.p)} Life can't be reduced in this battle.`); } };
@@ -187,7 +187,7 @@ FX_ACTIONS.SHOW_UP = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => 
       if (p.cpu || (await ask({ title: `✨ ${CARDS[s.src.id].name}`, html: `${s.e.soul ? 'Send its Soul Core to the Trash and leave' : 'Leave'} ${esc(CARDS[f.id].name)} on the Field as if it returned to the Hand?`, buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key))) { stay = s; break; }
     }
     if (stay) { if (stay.e.once) markUsed(p, stay.src, stay.idx, stay.e); if (stay.e.soul) { stay.src.soul = false; p.trashCores.soul = true; checkDepletion(p); } log(`${CARDS[f.id].name} stays on the Field (${CARDS[stay.src.id].name}).`); }
-    for (const w of got) if (w.then) for (const x of w.then) if (!G.over && fxIf(p, c.opp, x.if, c.ctx)) await FX_ACTIONS[x.do].run({ p, opp: c.opp, src: w.src, ctx: {} }, x);
+    for (const w of got) if (w.then) for (const x of w.then) if (!G.over && fxIf(p, c.opp, x.if, c.ctx) && !(await maySkip({ p, opp: c.opp, src: w.src, ctx: {} }, x))) await FX_ACTIONS[x.do].run({ p, opp: c.opp, src: w.src, ctx: {} }, x);
     log(`${CARDS[f.id].name}: Show Up!`);
     if (!stay) { bounceCard(p, f, 'hand'); checkDepletion(p); handUp(p, 1); }
     for (const w of got) {
@@ -209,7 +209,7 @@ function cpuShowUp(p) {
 Object.assign(FX_ACTIONS, {
   SELF_CORES_TO_TRASH: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)), txt: a => `send ${a.n} core(s) from this card to the Trash`, can: (c, a) => fieldList(c.p).includes(c.src) && totalCores(c.src) >= a.n,
     run: async (c, a) => { c.ctx.did = false; if (!fieldList(c.p).includes(c.src) || totalCores(c.src) < a.n) return; for (let k = 0; k < a.n; k++) if (c.src.cores > 0) { c.src.cores--; c.p.trashCores.n++; } else { c.src.soul = false; c.p.trashCores.soul = true; } log(`${_pn(c)}: ${a.n} core(s) go to the Trash.`); checkDepletion(c.p); io.view({ type: 'board' }); c.ctx.did = true; } },
-  SUBJECT_BOOST: { chk: a => (a.n == null || (Number.isInteger(a.n) && a.n >= 1000)) && (a.symbols == null || [1, 2, 3].includes(a.symbols)) && (a.unblockable == null || a.unblockable === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'symbols', 'unblockable'].includes(k)), txt: a => `it gets ${a.n ? '+' + a.n + ' BP' : ''}${a.symbols ? ' and has ' + a.symbols + ' symbols' : ''}${a.unblockable ? " and can't be blocked by Spirits" : ''} during this turn`, can: c => !!c.ctx.subject,
+  SUBJECT_BOOST: { chk: a => (a.n == null || (Number.isInteger(a.n) && a.n >= 1000)) && (a.symbols == null || [1, 2, 3].includes(a.symbols)) && (a.unblockable == null || a.unblockable === true) && Object.keys(a).every(k => ['do', 'if', 'may', 'n', 'symbols', 'unblockable'].includes(k)), txt: a => `it gets ${a.n ? '+' + a.n + ' BP' : ''}${a.symbols ? ' and has ' + a.symbols + ' symbols' : ''}${a.unblockable ? " and can't be blocked by Spirits" : ''} during this turn`, can: c => !!c.ctx.subject,
     run: async (c, a) => { const t = c.ctx.subject; if (!t || !c.p.spirits.includes(t)) { c.ctx.did = false; return; } if (a.n) t.bpMod += a.n; if (a.symbols) t.symSet = { turn: G.turnNo, battle: 0, n: a.symbols }; if (a.unblockable) t.noBlockTurnBp = { turn: G.turnNo, bpLe: 1e9, noUlt: true }; log(`${_pn(c)}: ${CARDS[t.id].name}${a.n ? ' gets +' + a.n + ' BP' : ''}${a.symbols ? ' and has ' + a.symbols + ' symbols' : ''}${a.unblockable ? " can't be blocked by opposing Spirits" : ''} during this turn.`); io.view({ type: 'board' }); } },
   TRASH_SOUL_TO_HAND: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'may', 'match'].includes(k)), txt: () => 'return a matching card from your Trash or Soul State to your Hand', cands: (c, a) => c.p.trash.concat(c.p.soulState || []).filter(x => fxMatch(CARDS[x.id], a.match, x) && !(c.p.trash.includes(x) && trashSafe(x, c))), can: (c, a) => FX_ACTIONS.TRASH_SOUL_TO_HAND.cands(c, a).length > 0,
     run: async (c, a) => { const t = await chooseCard(c, FX_ACTIONS.TRASH_SOUL_TO_HAND.cands(c, a), `✨ ${_pn(c)}`, 'Return a card to your Hand.', false); if (!t) { c.ctx.did = false; return; } removeFrom(c.p.trash.includes(t) ? c.p.trash : c.p.soulState, t); t.inSoulState = false; c.p.hand.push(t); log(`${_pn(c)}: ${CARDS[t.id].name} returns to the Hand.`); handUp(c.p, 1); io.view({ type: 'board' }); } },

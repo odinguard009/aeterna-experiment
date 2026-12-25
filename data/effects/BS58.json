@@ -68,7 +68,10 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 5000 BP or less Spirit/Ultimates, and effects of the destroyed Spirit/Ultimate can't activate. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put a core from the Void to any of your Spirits."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 5000 BP or less Spirit/Ultimates, and effects of the destroyed Spirit/Ultimate can't activate. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put a core from the Void to any of your Spirits.",
+    "spiritOnly": [
+     1
+    ]
    }
   ],
   "fxComplete": true
@@ -617,7 +620,10 @@
       }
      }
     ],
-    "raw": "[LV2] {{ww|2}} (When Attacks) Heavy exhaust two opposing Spirits/Ultimates. heb"
+    "raw": "[LV2] {{ww|2}} (When Attacks) Heavy exhaust two opposing Spirits/Ultimates. heb",
+    "spiritOnly": [
+     0
+    ]
    },
    {
     "trigger": "ATTACKS",

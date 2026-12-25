@@ -144,7 +144,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. If you control any Ultimate, also, destroy an opposing exhausted Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. If you control any Ultimate, also, destroy an opposing exhausted Spirit.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -935,7 +936,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Blocks) When Ultimate Trigger hits, return an opposing Spirit to the Hand. utb"
+    "raw": "Ultimate Trigger [LV4] (When Blocks) When Ultimate Trigger hits, return an opposing Spirit to the Hand. utb",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -1191,7 +1193,10 @@
      }
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "spiritOnly": [
+    0
+   ]
   }
  },
  {

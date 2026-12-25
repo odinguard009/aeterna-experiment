@@ -465,17 +465,24 @@
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "may": true
      },
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "if": {
+       "prev": true
+      }
      },
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "if": {
+       "prev": true
+      }
      },
      {
       "do": "SUBJECT_BOOST",

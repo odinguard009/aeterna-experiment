@@ -5904,7 +5904,10 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Advents) Destroy an opposing Cost 8 or less Spirit/Ultimate. This effect can't be prevented by opposing effects. When this effect destroys, put two cores from the Void to any of your \"Azure Wave\" family Spirits."
+    "raw": "[LV1][LV2] (When Summoned/Advents) Destroy an opposing Cost 8 or less Spirit/Ultimate. This effect can't be prevented by opposing effects. When this effect destroys, put two cores from the Void to any of your \"Azure Wave\" family Spirits.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -13041,6 +13044,9 @@
       "counterGe": 7
      }
     }
+   ],
+   "spiritOnly": [
+    1
    ]
   }
  },
@@ -24172,11 +24178,13 @@
     "actions": [
      {
       "do": "SUBJECT_BOOST",
-      "n": 10000
+      "n": 10000,
+      "may": true
      },
      {
       "do": "SUBJECT_BOOST",
-      "symbols": 2
+      "symbols": 2,
+      "may": true
      }
     ]
    },
@@ -25286,7 +25294,8 @@
     "then": [
      {
       "do": "VOID_TO_RESERVE",
-      "n": 1
+      "n": 1,
+      "may": true
      }
     ]
    }

@@ -160,7 +160,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) For each of your \"Infernal Lord\" family Spirit/Ultimate, send a core from an opposing Spirit to their Reserve."
+    "raw": "[LV1][LV2] (When Summoned) For each of your \"Infernal Lord\" family Spirit/Ultimate, send a core from an opposing Spirit to their Reserve.",
+    "spiritOnly": true
    }
   ]
  },
@@ -366,7 +367,10 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) By exhausting an opposing Spirit, put 1 core from the Void to any Spirit/Ultimate you control."
+    "raw": "[LV1][LV2][LV3] (When Attacks) By exhausting an opposing Spirit, put 1 core from the Void to any Spirit/Ultimate you control.",
+    "spiritOnly": [
+     0
+    ]
    }
   ]
  },

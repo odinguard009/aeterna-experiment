@@ -1936,6 +1936,10 @@
       "type": "Spirit"
      }
     }
+   ],
+   "spiritOnly": [
+    0,
+    2
    ]
   }
  },
@@ -2147,6 +2151,9 @@
       "soulPaid": true
      }
     }
+   ],
+   "spiritOnly": [
+    0
    ]
   }
  },

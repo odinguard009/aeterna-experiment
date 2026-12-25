@@ -1326,7 +1326,10 @@
      }
     ],
     "alsoAdvent": true,
-    "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh."
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -2071,7 +2074,8 @@
      "family": [
       "Thunderive"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },

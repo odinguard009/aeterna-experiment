@@ -482,7 +482,8 @@
      "color": [
       "green"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

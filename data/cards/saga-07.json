@@ -1949,7 +1949,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -4545,6 +4546,9 @@
       "sealed": true
      }
     }
+   ],
+   "spiritOnly": [
+    1
    ]
   }
  },
@@ -14884,7 +14888,8 @@
     ],
     "if": {
      "sealed": true
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -23223,7 +23228,10 @@
      "do": "REFRESH_SPIRIT"
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "spiritOnly": [
+    1
+   ]
   },
   "magic": {
    "timing": [
@@ -24071,7 +24079,8 @@
      "types": [
       "Brave"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,

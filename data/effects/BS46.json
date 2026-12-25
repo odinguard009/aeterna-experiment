@@ -72,7 +72,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -260,6 +261,9 @@
       ]
      }
     }
+   ],
+   "spiritOnly": [
+    2
    ]
   }
  },

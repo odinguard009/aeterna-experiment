@@ -1394,7 +1394,8 @@
      "sameName": true,
      "then": [
       {
-       "do": "MAGIC_TO_HAND"
+       "do": "MAGIC_TO_HAND",
+       "may": true
       }
      ],
      "if": {

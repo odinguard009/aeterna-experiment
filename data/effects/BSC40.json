@@ -231,11 +231,13 @@
     "actions": [
      {
       "do": "SUBJECT_BOOST",
-      "n": 10000
+      "n": 10000,
+      "may": true
      },
      {
       "do": "SUBJECT_BOOST",
-      "symbols": 2
+      "symbols": 2,
+      "may": true
      }
     ]
    },
@@ -541,7 +543,8 @@
     "then": [
      {
       "do": "VOID_TO_RESERVE",
-      "n": 1
+      "n": 1,
+      "may": true
      }
     ]
    }

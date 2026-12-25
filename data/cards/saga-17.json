@@ -4319,24 +4319,13 @@
     {
      "do": "OPP_CORES_TO_RESERVE",
      "total": 1,
-     "nexus": true,
-     "if": {
-      "not": {
-       "nameTotal": {
-        "n": 2,
-        "match": {
-         "name": [
-          "The DemonArmyFlagbearer Amon"
-         ]
-        }
-       }
-      }
-     }
+     "nexus": true
     },
     {
      "do": "OPP_CORES_TO_RESERVE",
-     "total": 3,
+     "total": 2,
      "nexus": true,
+     "may": true,
      "if": {
       "nameTotal": {
        "n": 2,

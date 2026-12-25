@@ -960,7 +960,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Send two cores from any opposing Spirits to their Reserve. If you control any Ultimate, also, draw two cards."
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Send two cores from any opposing Spirits to their Reserve. If you control any Ultimate, also, draw two cards.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -3249,7 +3250,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, exhaust three opposing Spirits."
+    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, exhaust three opposing Spirits.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -6413,7 +6415,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. If you control any Ultimate, also, destroy an opposing exhausted Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. If you control any Ultimate, also, destroy an opposing exhausted Spirit.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -8708,7 +8711,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Blocks) When Ultimate Trigger hits, return an opposing Spirit to the Hand. utb"
+    "raw": "Ultimate Trigger [LV4] (When Blocks) When Ultimate Trigger hits, return an opposing Spirit to the Hand. utb",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -9560,7 +9564,10 @@
      }
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "spiritOnly": [
+    0
+   ]
   }
  },
  {
@@ -12578,7 +12585,8 @@
       "ask": true
      }
     ],
-    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, by destroying an opposing Cost 5 or less Spirit, put a core from Void to your Reserve."
+    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, by destroying an opposing Cost 5 or less Spirit, put a core from Void to your Reserve.",
+    "spiritOnly": true
    }
   ]
  },
@@ -20320,7 +20328,8 @@
      "notName": [
       "Wonderland Trump Pentans"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },
@@ -21470,7 +21479,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit."
+    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit.",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -25206,7 +25216,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit."
+    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -27297,7 +27308,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) For each of your \"Infernal Lord\" family Spirit/Ultimate, send a core from an opposing Spirit to their Reserve."
+    "raw": "[LV1][LV2] (When Summoned) For each of your \"Infernal Lord\" family Spirit/Ultimate, send a core from an opposing Spirit to their Reserve.",
+    "spiritOnly": true
    }
   ]
  },
@@ -27791,7 +27803,10 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) By exhausting an opposing Spirit, put 1 core from the Void to any Spirit/Ultimate you control."
+    "raw": "[LV1][LV2][LV3] (When Attacks) By exhausting an opposing Spirit, put 1 core from the Void to any Spirit/Ultimate you control.",
+    "spiritOnly": [
+     0
+    ]
    }
   ]
  },

@@ -14535,6 +14535,9 @@
       "hasNameAny": "Petit Shack"
      }
     }
+   ],
+   "spiritOnly": [
+    0
    ]
   }
  },
@@ -20132,7 +20135,8 @@
      "sameName": true,
      "then": [
       {
-       "do": "MAGIC_TO_HAND"
+       "do": "MAGIC_TO_HAND",
+       "may": true
       }
      ],
      "if": {
@@ -24325,6 +24329,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "spiritOnly": [
+    0
    ]
   },
   "mechanics": [

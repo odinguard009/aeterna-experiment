@@ -607,7 +607,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,

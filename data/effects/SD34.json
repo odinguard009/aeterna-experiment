@@ -126,7 +126,8 @@
     ],
     "if": {
      "srcSoul": true
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },

@@ -536,7 +536,8 @@
      "family": [
       "War Dragon"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -1955,7 +1956,8 @@
       "GenjiEightKnights",
       "GenjiCommander Muryou"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -11303,7 +11305,8 @@
     ],
     "if": {
      "srcSoul": true
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },
@@ -15155,7 +15158,8 @@
      "color": [
       "green"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -25452,6 +25456,10 @@
       "type": "Spirit"
      }
     }
+   ],
+   "spiritOnly": [
+    0,
+    2
    ]
   }
  },
@@ -26295,6 +26303,9 @@
       "soulPaid": true
      }
     }
+   ],
+   "spiritOnly": [
+    0
    ]
   }
  },

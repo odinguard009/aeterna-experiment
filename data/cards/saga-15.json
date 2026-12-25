@@ -2256,7 +2256,10 @@
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 8 ( (White Core) (White Core) (White Core) (White Core))}} Return three opposing Spirits/Ultimates to the deckbottom, and put two cores from the Void to any \"Concluser\" family Spirits you control. After this effect resolves, put this card onto your Removed Zone."
+    "raw": "Flash - {{Accel|Cost 8 ( (White Core) (White Core) (White Core) (White Core))}} Return three opposing Spirits/Ultimates to the deckbottom, and put two cores from the Void to any \"Concluser\" family Spirits you control. After this effect resolves, put this card onto your Removed Zone.",
+    "spiritOnly": [
+     3
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -4774,7 +4777,8 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "LIFE_UP",
@@ -5587,7 +5591,8 @@
      "family": [
       "Primordial",
       "Reptile Beast"
-     ]
+     ],
+     "noUlt": true
     },
     "if": {
      "nexusGe": {
@@ -11183,6 +11188,10 @@
      },
      "count": 3
     }
+   ],
+   "spiritOnly": [
+    0,
+    1
    ]
   },
   "handCost": {
@@ -11914,7 +11923,8 @@
        ]
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ],
   "manifest": {
@@ -14568,7 +14578,8 @@
      "family": [
       "Frostling"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "bicon": [
@@ -33801,7 +33812,8 @@
       "oppChooses": true
      }
     ],
-    "raw": "[LV1][LV2] {{ws|1}} (When Attacks) When this Spirit is blocked, the opponent exhausts a Spirit they control."
+    "raw": "[LV1][LV2] {{ws|1}} (When Attacks) When this Spirit is blocked, the opponent exhausts a Spirit they control.",
+    "spiritOnly": true
    }
   ]
  },
@@ -36847,7 +36859,10 @@
       "do": "TRASH_SELF_TO_HAND"
      }
     ],
-    "raw": "(Once per Turn: Same Name) When your Spirits are destroyed by the opponent, you can return this card from the Trash to the Hand."
+    "raw": "(Once per Turn: Same Name) When your Spirits are destroyed by the opponent, you can return this card from the Trash to the Hand.",
+    "match": {
+     "type": "Spirit"
+    }
    }
   ],
   "magic": {
@@ -40201,17 +40216,24 @@
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "may": true
      },
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "if": {
+       "prev": true
+      }
      },
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "if": {
+       "prev": true
+      }
      },
      {
       "do": "SUBJECT_BOOST",

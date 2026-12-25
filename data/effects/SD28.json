@@ -93,7 +93,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate-Trigger hits, exhaust two opposing Spirits. utb"
+    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate-Trigger hits, exhaust two opposing Spirits. utb",
+    "spiritOnly": true
    }
   ],
   "summonIf": {

@@ -289,7 +289,7 @@ Object.assign(FX_ACTIONS, {
       let i = ok.indexOf(true);
       if (ok.filter(Boolean).length > 1 && !c.p.cpu) { const v = await ask({ title: `✨ ${esc(_nm(c))}`, peek: true, html: 'Choose one effect.', buttons: a.options.map((o, k) => ok[k] ? { label: cap(FX_ACTIONS.CHOOSE_ONE.txt({ options: [o] })), cls: k ? 'blue' : 'primary', value: k } : null).filter(Boolean) }, c.p.key); i = Number.isInteger(v) ? v : i; }
       c.ctx.did = true; if (i === a.onceOpt) c.src.chOnce = G.turnNo;
-      for (const x of a.options[i]) { if (G.over) return; await FX_ACTIONS[x.do].run(c, x); }
+      for (const x of a.options[i]) { if (G.over) return; if (!(await maySkip(c, x))) await FX_ACTIONS[x.do].run(c, x); }
     } },
   BY: { chk: a => !!a.cost && typeof a.cost === 'object' && a.cost.do !== 'BY' && !parseActionList([a.cost]).error && Array.isArray(a.then) && a.then.length >= 1 && a.then.length <= 4 && a.then.every(x => x && x.do !== 'BY') && !parseActionList(a.then).error && (a.ask == null || typeof a.ask === 'boolean'),
     txt: a => `${a.ask ? 'you can, ' : ''}by ${FX_ACTIONS[a.cost.do].txt(a.cost)}, ${a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then ')}`,
@@ -305,6 +305,7 @@ Object.assign(FX_ACTIONS, {
         if (G.over) return;
         c.ctx.prev = last;
         if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; }
+        if (await maySkip(c, x)) { last = false; continue; }
         c.ctx.did = true; await FX_ACTIONS[x.do].run(c, x); last = c.ctx.did !== false;
       }
       c.ctx.did = true;

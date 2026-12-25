@@ -892,7 +892,10 @@
       }
      }
     ],
-    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -915,7 +918,10 @@
       }
      }
     ],
-    "raw": "During Brave [LV2][LV3] (When Attacks) Unless the opponent discards a Magic card from their Hand, once per turn, this Spirit refreshes."
+    "raw": "During Brave [LV2][LV3] (When Attacks) Unless the opponent discards a Magic card from their Hand, once per turn, this Spirit refreshes.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1418,7 +1424,8 @@
      "do": "MAGIC_TO_HAND",
      "if": {
       "destroyedBpLe": 5000
-     }
+     },
+     "may": true
     }
    ]
   }

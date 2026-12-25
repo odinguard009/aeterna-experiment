@@ -977,7 +977,8 @@
      "family": [
       "Frostling"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },

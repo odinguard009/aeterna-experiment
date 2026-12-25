@@ -93,7 +93,8 @@
      "family": [
       "Primordial",
       "Reptile Beast"
-     ]
+     ],
+     "noUlt": true
     },
     "if": {
      "nexusGe": {
@@ -2745,6 +2746,10 @@
      },
      "count": 3
     }
+   ],
+   "spiritOnly": [
+    0,
+    1
    ]
   },
   "handCost": {
@@ -3286,7 +3291,8 @@
        ]
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ],
   "manifest": {

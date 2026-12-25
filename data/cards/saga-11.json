@@ -12620,6 +12620,9 @@
        }
       ]
      }
+    ],
+    "spiritOnly": [
+     0
     ]
    },
    {
@@ -12650,6 +12653,9 @@
        }
       ]
      }
+    ],
+    "spiritOnly": [
+     0
     ]
    }
   ],
@@ -18048,7 +18054,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,

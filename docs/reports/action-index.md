@@ -230,7 +230,7 @@
 | DESTROY_TOTAL | 244 | boost, byCost, max, total |  |
 | DISCARD_OPP_BURST | 126 | toHand |  |
 | LIFE_CAP_ONE | 107 | match, symbols |  |
-| LIFE_GUARD | 338 | mode, pay |  |
+| LIFE_GUARD | 339 | mode, pay |  |
 | LIFE_TO_RESERVE | 189 | n | 02w-effects-indra.js |
 | NEXUS_CORES_TO_VOID | 214 | family, ignoreImmune, n, orAllIfLifeLe, perCounter, perRemovedColors, perSymColor, spread |  |
 | OPP_DISCARD | 150 | downTo, n |  |

@@ -1128,7 +1128,10 @@
      "do": "REFRESH_SPIRIT"
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "spiritOnly": [
+    1
+   ]
   },
   "magic": {
    "timing": [
@@ -1458,7 +1461,8 @@
      "types": [
       "Brave"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

@@ -1437,7 +1437,8 @@
      "coresGe": 1,
      "coresLe": 1
     },
-    "other": true
+    "other": true,
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

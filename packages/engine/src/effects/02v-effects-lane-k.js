@@ -504,7 +504,7 @@ FX_ACTIONS.SELF_CORE_REFRESH = {
 /* v352 DESTROY_BRAVE: "Destroy a Brave on an opposing Brave Spirit." The chosen opposing Spirit keeps its cores; its combined Brave card goes to its owner's Trash. Protected Spirits (fxImmune) cannot be chosen; ctx.did = false when there is none. */
 Object.assign(FX_ACTIONS, {
   DESTROY_BRAVE: { chk: a => Object.keys(a).every(k => ['do', 'if', 'bpLeSelf'].includes(k)) && (a.bpLeSelf == null || a.bpLeSelf === true), txt: a => `destroy a Brave on an opposing Brave Spirit${a && a.bpLeSelf ? " with BP equal or inferior to this Spirit's" : ''}`,
-    cands: (c, a) => c.opp.spirits.filter(t => t.brave && !fxImmune(c.opp, t) && !(a && a.bpLeSelf && !FX_ACTIONS.DESTROY.cands(c, { do: 'DESTROY', bpLeSelf: true }).includes(t))),
+    cands: (c, a) => c.opp.spirits.filter(t => t.brave && !(isUlt(t) && /opposing Brave Spirit/.test(CARDS[c.src.id].desc || '')) && !fxImmune(c.opp, t) && !(a && a.bpLeSelf && !FX_ACTIONS.DESTROY.cands(c, { do: 'DESTROY', bpLeSelf: true }).includes(t))),
     can: (c, a) => FX_ACTIONS.DESTROY_BRAVE.cands(c, a).length > 0,
     run: async (c, a) => { const L = FX_ACTIONS.DESTROY_BRAVE.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const t = c.p.cpu ? L.slice().sort((a, b) => bpOf(b) - bpOf(a))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Brave Spirit whose Brave is destroyed (glowing).`);

@@ -414,7 +414,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Send two cores from any opposing Spirits to their Reserve. If you control any Ultimate, also, draw two cards."
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Send two cores from any opposing Spirits to their Reserve. If you control any Ultimate, also, draw two cards.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -1065,7 +1066,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, exhaust three opposing Spirits."
+    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, exhaust three opposing Spirits.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

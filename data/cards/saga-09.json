@@ -7449,7 +7449,8 @@
     "match": {
      "family": [
       "Blade Beast"
-     ]
+     ],
+     "noUlt": true
     },
     "if": {
      "step": "ATTACK",
@@ -12241,7 +12242,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -13332,6 +13334,9 @@
       ]
      }
     }
+   ],
+   "spiritOnly": [
+    2
    ]
   }
  },

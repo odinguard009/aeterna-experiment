@@ -968,7 +968,8 @@
       "oppChooses": true
      }
     ],
-    "raw": "[LV1][LV2] {{ws|1}} (When Attacks) When this Spirit is blocked, the opponent exhausts a Spirit they control."
+    "raw": "[LV1][LV2] {{ws|1}} (When Attacks) When this Spirit is blocked, the opponent exhausts a Spirit they control.",
+    "spiritOnly": true
    }
   ]
  },
@@ -1667,7 +1668,10 @@
       "do": "TRASH_SELF_TO_HAND"
      }
     ],
-    "raw": "(Once per Turn: Same Name) When your Spirits are destroyed by the opponent, you can return this card from the Trash to the Hand."
+    "raw": "(Once per Turn: Same Name) When your Spirits are destroyed by the opponent, you can return this card from the Trash to the Hand.",
+    "match": {
+     "type": "Spirit"
+    }
    }
   ],
   "magic": {
