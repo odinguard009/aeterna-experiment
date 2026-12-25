@@ -49,9 +49,9 @@ function turnGrantsOn(p, att) {
 
 /* STATIC MILL_OPP_PLUS {n} ("all your Spirits discard +N cards from the opposing Deck via their effects"): only when at least one card is discarded (Q31968). */
 function millOppPlus(p, src) {
-  if (!G || !src || CARDS[src.id].type !== 'Spirit') return 0;
+  const st = G && src && CARDS[src.id].type; if (st !== 'Spirit' && st !== 'Magic') return 0;
   const opp = G.p[other(p.key)]; let n = 0;
-  for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, opp, e.if, { selfInst: f })) n += e.n || 1;
+  for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && (st === 'Spirit' || e.magic) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, opp, e.if, { selfInst: f })) n += e.n || 1;
   return n;
 }
 /* RUMBLE_BONUS {n}: "target your attacking Spirit; during this battle, the number of its Rumble gets +n" (added before the blocker's cost is subtracted) */

@@ -84212,39 +84212,59 @@
   "image": "SD64-RV005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
    {
     "trigger": "ATTACKS",
-    "alsoBlocks": true,
     "lv": [
      1,
      2,
      3
     ],
+    "alsoBlocks": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 3000
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
      },
      {
-      "do": "DRAW",
-      "n": 1,
+      "do": "DESTROY",
+      "nexus": true,
       "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Ultimate"
+       "ownCtrlMatch": {
+        "family": [
+         "Incarnate"
+        ],
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "if": {
+       "ownCtrlMatch": {
+        "family": [
+         "Incarnate"
+        ],
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
        }
       }
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card."
    }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -86712,9 +86732,15 @@
   "image": "SD67-RV006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
+  "handCost": {
+   "n": 4,
+   "if": {
+    "lifeLe": 3
+   }
+  },
   "magic": {
    "timing": [
     "FLASH"
@@ -86727,25 +86753,21 @@
      "options": [
       [
        {
-        "do": "DESTROY_ANY",
-        "kind": "spirit",
-        "bpLe": 8000,
-        "oppOnly": true
+        "do": "DESTROY_ANY_SYMBOLS",
+        "symbolsGe": 1,
+        "symbolsLe": 1
        }
       ],
       [
        {
         "do": "DESTROY_EVERY",
-        "bpLe": 4000
+        "bpLe": 5000
        }
       ]
      ]
     }
    ]
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  }
  },
  {
   "id": "SD67-X01",

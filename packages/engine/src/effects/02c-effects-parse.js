@@ -293,8 +293,9 @@ function parseEffects(arr) {
       }
       if (e.flag === 'NO_OPP_BURST') {                            // v340 "while your <match> Spirit is attacking/battling, the opponent can't activate Bursts"
         if (!hasMatch(e.match) || !['attacking', 'battling'].includes(e.mode)) return { error: 'NO_OPP_BURST needs a "match" and "mode" attacking/battling' };
-        o.match = e.match; o.mode = e.mode;
+        o.match = e.match; o.mode = e.mode; if (e.burstType === 'Spirit') o.burstType = 'Spirit';
       }
+      if (e.flag === 'MILL_OPP_PLUS') { if (Number.isInteger(e.n) && e.n >= 1 && e.n <= 5) o.n = e.n; if (e.magic === true) o.magic = true; }
       if (e.flag === 'ZERO_BP_DECKBOTTOM') {                      // v221 "opposing Spirits destroyed at 0 BP are returned to the deckbottom"
         if (!hasMatch(e.match)) return { error: 'ZERO_BP_DECKBOTTOM needs a "match"' };
         o.match = e.match;

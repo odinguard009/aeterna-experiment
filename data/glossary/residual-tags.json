@@ -57125,12 +57125,6 @@
   "M_REPLACEMENT",
   "T_SUMMONED"
  ],
- "CB26-046": [
-  "A_DRAW_BOTTOM",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "CB26-047": [
   "A_BP_MINUS",
   "C_LEVEL",
@@ -59718,12 +59712,6 @@
   "M_BY_DOING",
   "M_THEN"
  ],
- "BS65-089": [
-  "A_DISCARD_OPP",
-  "A_RETURN_TRASH",
-  "C_ONCE",
-  "M_OPTIONAL"
- ],
  "BS65-090": [
   "A_DISCARD_OPP"
  ],
@@ -62167,15 +62155,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BSC42-063": [
-  "C_LEVEL",
-  "K_CRUSH"
- ],
- "BSC42-065": [
-  "C_LEVEL",
-  "K_CRUSH",
-  "T_ATTACKS"
- ],
  "BSC42-066": [
   "C_LEVEL",
   "K_CRUSH",
@@ -62212,13 +62191,6 @@
   "A_VOID",
   "C_LEVEL",
   "T_ALLY_LOST"
- ],
- "BSC42-076": [
-  "A_BP_PLUS",
-  "A_EXHAUST",
-  "A_REFRESH",
-  "C_LEVEL",
-  "M_OPTIONAL"
  ],
  "BSC42-077": [
   "A_EXHAUST",
@@ -62258,14 +62230,6 @@
   "C_ONCE",
   "M_IF_YOU_DO",
   "M_OPTIONAL"
- ],
- "BSC42-089": [
-  "A_BANISH",
-  "K_CRUSH",
-  "M_THEN"
- ],
- "BSC42-090": [
-  "C_LIFE"
  ],
  "BSC42-X01": [
   "A_BP_PLUS",
@@ -64058,11 +64022,6 @@
   "M_REPLACEMENT",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "CB30-037": [
-  "C_LEVEL",
-  "M_BY_DOING",
-  "T_ALLY_LOST"
  ],
  "CB30-038": [
   "A_BOUNCE",
@@ -67124,12 +67083,6 @@
   "M_THEN",
   "S_UNAFFECTED"
  ],
- "BS71-012": [
-  "A_DESTROY_COST",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ULTIMATE"
- ],
  "BS71-013": [
   "A_DESTROY_COST",
   "A_VOID",
@@ -68196,11 +68149,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "M_THEN",
-  "T_SUMMONED"
- ],
- "BSC43-035": [
-  "C_LEVEL",
-  "M_OPTIONAL",
   "T_SUMMONED"
  ],
  "BSC43-036": [
@@ -69518,11 +69466,6 @@
  "BSC45-059": [
   "C_LEVEL"
  ],
- "BSC45-060": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "M_OPTIONAL"
- ],
  "BSC45-061": [
   "A_EXHAUST",
   "A_REMOVED_ZONE",
@@ -69755,11 +69698,6 @@
   "M_OPTIONAL",
   "T_ALLY_LOST",
   "T_ALLY_SUMMONED"
- ],
- "BSC45-091": [
-  "A_NO_BURST",
-  "C_LEVEL",
-  "K_BURST"
  ],
  "BSC45-092": [
   "A_DESTROY_COST",
@@ -79948,16 +79886,6 @@
   "K_BRAVE",
   "M_OPTIONAL",
   "T_ALLY_SUMMONED"
- ],
- "BS76-077": [
-  "A_DRAW",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "K_DISCARD_DOWN_TO",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "M_UNSTACKABLE",
-  "S_UNAFFECTED"
  ],
  "BS76-078": [
   "C_LEVEL",
@@ -93965,7 +93893,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "SD64-RV005": [],
  "SD64-RV006": [
   "A_BP_PLUS",
   "A_SYMBOL",
@@ -94416,7 +94343,6 @@
   "K_ULTIMATE",
   "M_OPTIONAL"
  ],
- "SD67-RV006": [],
  "SD67-X01": [
   "A_DESTROY_COST",
   "A_LIFE_TO_RESERVE",

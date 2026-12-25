@@ -276,5 +276,53 @@
     }
    }
   ]
+ },
+ {
+  "id": "CB26-046",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "match": {
+     "name": [
+      "Dragon Kid",
+      "Magical Cat",
+      "Kid's Amulet"
+     ]
+    }
+   }
+  ]
  }
 ]

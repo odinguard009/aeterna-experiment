@@ -12621,7 +12621,6 @@
     "BS70-020",
     "BS70-021",
     "BS70-NX01",
-    "BS71-012",
     "BS71-014",
     "BS71-016",
     "BS71-RV001",
@@ -12683,7 +12682,6 @@
     "BS67-014",
     "BS67-X02",
     "BS68-013",
-    "BS71-012",
     "BS76-013",
     "BS76-019",
     "P057",
@@ -13911,7 +13909,6 @@
     "BS76-058",
     "BS76-067",
     "BS76-068",
-    "BS76-077",
     "BS76-CP06",
     "BS77-043",
     "BS77-045",
@@ -13996,7 +13993,6 @@
     "BS76-058",
     "BS76-067",
     "BS76-068",
-    "BS76-077",
     "BS76-CP06",
     "BS77-043",
     "BS77-045",
@@ -23667,7 +23663,6 @@
     "SD64-CX01",
     "SD64-RV002",
     "SD64-RV004",
-    "SD64-RV005",
     "SD64-RV006",
     "SD64-RV007",
     "SD64-RV008",
@@ -23697,7 +23692,6 @@
     "SD67-007",
     "SD67-CP01",
     "SD67-CX01",
-    "SD67-RV006",
     "SD67-X01",
     "BS68-009",
     "BS70-007",
@@ -23725,7 +23719,6 @@
     "SD64-CX01",
     "SD64-RV002",
     "SD64-RV004",
-    "SD64-RV005",
     "SD64-RV006",
     "SD64-RV007",
     "SD64-RV008",
@@ -23745,7 +23738,6 @@
     "SD67-006",
     "SD67-007",
     "SD67-CX01",
-    "SD67-RV006",
     "SD67-X01",
     "BS68-009",
     "BS70-007"
@@ -27277,7 +27269,7 @@
    "name": "Aizendragon",
    "type": "Spirit",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD64-RV006",
@@ -27453,7 +27445,7 @@
    "name": "Neo-Flame Tempest",
    "type": "Magic",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD68-RV001",
@@ -51109,7 +51101,7 @@
     "name": "The LittleKnight Nychterida",
     "type": "Spirit",
     "cost": 0,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-014",
@@ -52459,7 +52451,7 @@
     "name": "The Abandoned Monolith Quarry",
     "type": "Nexus",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-CP06",
@@ -61505,7 +61497,7 @@
     "name": "Neo-Flame Tempest",
     "type": "Magic",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD67-X01",
@@ -61836,7 +61828,7 @@
     "name": "Aizendragon",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS65-005",

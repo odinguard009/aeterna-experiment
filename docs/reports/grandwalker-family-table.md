@@ -109,14 +109,14 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS50-X10 Grandwalker Anubis | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 11 | 22% | 153 | 67 |
 | BS50-X10 Grandwalker Anubis | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X10 Grandwalker Anubis | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 魔影 | Evil Shadow |  | 90 | 90 | 9 | 10% | 173 | 31 |
+| BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 魔影 | Evil Shadow |  | 90 | 90 | 10 | 11% | 173 | 32 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 妖戒 | Youkai |  | 21 | 21 | 3 | 14% | 55 | 17 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS50-X12 Grandwalker of Preservation Vishnu | Grandwalker | 甲竜 | Armored Dragon |  | 48 | 48 | 7 | 15% | 85 | 19 |
 | BS50-X12 Grandwalker of Preservation Vishnu | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X12 Grandwalker of Preservation Vishnu | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS50-X13 Grandwalker Hephaestus | Grandwalker | 造兵 | Artificial Soldier |  | 81 | 81 | 10 | 12% | 167 | 34 |
+| BS50-X13 Grandwalker Hephaestus | Grandwalker | 造兵 | Artificial Soldier |  | 81 | 81 | 11 | 14% | 167 | 35 |
 | BS50-X13 Grandwalker Hephaestus | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X13 Grandwalker Hephaestus | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS50-XX02 Grandwalker Zeus-Lolo | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |

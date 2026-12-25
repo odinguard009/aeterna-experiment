@@ -35,7 +35,7 @@ fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 ## packages/engine/src/effects/02b-effects-actions.js (156 lines, ~7k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (393 lines, ~14.7k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (394 lines, ~14.7k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
 ## packages/engine/src/effects/02d-effects-resolve.js (561 lines, ~14.1k tokens)
@@ -104,7 +104,7 @@ magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, 
 ## packages/engine/src/effects/02y-effects-khaos.js (454 lines, ~14.9k tokens)
 burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard, removedDrawLocked, noMagicHit, freeRed, costPerCount, nexusSwapSave, flagActive, ownDiscardCheck, isFungalBed, fungalBeds, useFungalBeds, magicToTrash, bedPay, _sendBedToken, _deployPool
 
-## packages/engine/src/effects/02z-effects-khaos2.js (369 lines, ~10.7k tokens)
+## packages/engine/src/effects/02z-effects-khaos2.js (370 lines, ~10.8k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeDealt, lifeEachLeft, nexusGuarded, magicDiscount, cfam, ccolors, _csym, csymbols, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
 ## packages/engine/src/effects/02za-generic-1.js (99 lines, ~2.9k tokens)
@@ -113,7 +113,7 @@ advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, hea
 ## packages/engine/src/effects/02zb-generic-2.js (480 lines, ~13.2k tokens)
 turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, turnGrantAdd, turnGrantsOn, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, bp0Scan, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, taxMagicCands, payTaxMagic, payTaxCore, legacyExFor, EITHER_OPS, eitherOwn, payBlockTax, freeRedSyms, clashGiven, instKeyword, NO_NEXUS, notNexus, alsoNamed, deckGuard
 
-## packages/engine/src/effects/02zc-generic-3.js (62 lines, ~1.6k tokens)
+## packages/engine/src/effects/02zc-generic-3.js (74 lines, ~2k tokens)
 zoneHas, zoneHears, banishInstead, banishSummonOffer
 
 ## packages/engine/src/core/03-imported-cards.js (280 lines, ~9.7k tokens) — IMPORTED CARD DATA

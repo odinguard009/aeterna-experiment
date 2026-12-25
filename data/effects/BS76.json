@@ -1315,6 +1315,45 @@
   ]
  },
  {
+  "id": "BS76-077",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "HAND_UNAFFECTED",
+    "if": {
+     "handLe": 5
+    }
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "controlName": "Contractor Hephaestus"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_DOWN_TO",
+      "n": 3
+     }
+    ],
+    "raw": "[LV2] (Your End Step) (Can't Stack) If you control any \"Contractor Hephaestus\", you can draw two cards. When you've done so, discard cards from your Hand until your Hand is three or less."
+   }
+  ]
+ },
+ {
   "id": "BS76-078",
   "mechanics": [
    "Mirage"

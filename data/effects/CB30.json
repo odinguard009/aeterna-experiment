@@ -258,6 +258,63 @@
   }
  },
  {
+  "id": "CB30-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "NO_BP_COMPARE",
+    "to": "self",
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "END_BATTLE_NOW"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB30-038",
   "fxComplete": false,
   "residual": [

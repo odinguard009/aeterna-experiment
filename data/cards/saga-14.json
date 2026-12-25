@@ -9091,6 +9091,31 @@
   "image": "65-089.png",
   "block": "65",
   "saga": 14,
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "bicon": [
+   "11"
+  ],
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "zone": "trash",
+    "optional": true,
+    "match": {
+     "name": [
+      "The Artificial Partner, Reve"
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   }
+  ],
   "magic": {
    "timing": [
     "MAIN"
@@ -9104,16 +9129,7 @@
      "discard": 1
     }
    ]
-  },
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When cards are discarded from the opposing deck via the effect of your \"The Artificial Partner, Reve\", including those that are in pre-advent condition, you can return this card from the Trash to the Hand."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "bicon": [
-   "11"
-  ],
-  "rcode": "C"
+  }
  },
  {
   "id": "BS65-090",
@@ -24623,15 +24639,49 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "While you control any Spirit with Crush/the \"Fighting Beast\" family, this Spirit is treated as being on its highest level.",
-   "[LV2] (Your Attack Step)",
-   "Your Spirit/Magic's' \"Opposing Deck Discarding\" effects discard +1 card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "TREAT_HIGHEST",
+    "to": "self",
+    "if": {
+     "ownCtrlMatch": {
+      "anyOf": [
+       {
+        "keyword": "Crush",
+        "type": "Spirit"
+       },
+       {
+        "family": [
+         "Fighting Beast"
+        ],
+        "type": "Spirit"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "MILL_OPP_PLUS",
+    "n": 1,
+    "magic": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC42-064",
@@ -24747,15 +24797,40 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Crush (When Attacks)",
-   "Discard a number of cards equal to this Spirit's level from opposing decktop.",
-   "[LV2][LV3] (Your Attack Step)",
-   "Your Spirit/Magic's \"Opposing Deck Discarding effects\" discard +1 card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "MILL_OPP_PLUS",
+    "n": 1,
+    "magic": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC42-066",
@@ -25332,15 +25407,39 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Either Attack Step)",
-   "For each exhausted Spirit you control, one of your attacking/blocking Spirits gains +1000 BP.",
-   "[LV2] (Your End Step)",
-   "You can refresh all your Spirits."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "per": {
+     "type": "Spirit",
+     "state": "exhausted"
+    },
+    "fightingOnly": true
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true
+     }
+    ],
+    "raw": "[LV2] (Your End Step) You can refresh all your Spirits."
+   }
+  ]
  },
  {
   "id": "BSC42-077",
@@ -25838,15 +25937,45 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "Discard five cards from the opposing decktop. For each Spirit with Crush you control, this \"Opposing Deck Discarding\" effect discards +1 card. Then, banish this card.",
-   "Flash",
-   "Destroy an opposing Cost 3 or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "MILL_OPP",
+       "n": 5,
+       "plusPer": {
+        "keyword": "Crush",
+        "type": "Spirit"
+       }
+      },
+      {
+       "do": "MAGIC_BANISH"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY",
+       "costLe": 3,
+       "match": {
+        "type": "Spirit"
+       }
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "BSC42-090",
@@ -25871,14 +26000,51 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While your Life is at three or less, this card in Hand becomes Cost 3.",
-   "Flash",
-   "If you control three or more Spirits, destroy an opposing Spirit. If you control three or less Spirits, destroy an opposing Cost 5 or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "handCost": {
+   "n": 3,
+   "if": {
+    "lifeLe": 3
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "ctrl": {
+       "n": 3,
+       "type": "Spirit"
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 5,
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "not": {
+       "ctrl": {
+        "n": 4,
+        "type": "Spirit"
+       }
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BSC42-X01",
@@ -35983,17 +36149,64 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "While you control any \"DGP\", this Spirit can't be destroyed by the opponent.",
-   "[LV1][LV2] Flash - (Opposing Attack Step)",
-   "By returning this Spirit to the Hand, immediately end the battle."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "NO_BP_COMPARE",
+    "to": "self",
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "END_BATTLE_NOW"
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {

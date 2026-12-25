@@ -1162,6 +1162,26 @@
  },
  {
   "id": "BS65-089",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "zone": "trash",
+    "optional": true,
+    "match": {
+     "name": [
+      "The Artificial Partner, Reve"
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   }
+  ],
   "magic": {
    "timing": [
     "MAIN"
@@ -1175,11 +1195,7 @@
      "discard": 1
     }
    ]
-  },
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When cards are discarded from the opposing deck via the effect of your \"The Artificial Partner, Reve\", including those that are in pre-advent condition, you can return this card from the Trash to the Hand."
-  ]
+  }
  },
  {
   "id": "BS65-CX01",

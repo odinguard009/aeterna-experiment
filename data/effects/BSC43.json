@@ -93,6 +93,37 @@
   ]
  },
  {
+  "id": "BSC43-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "all": true,
+      "rest": "either",
+      "match": {
+       "familyAll": [
+        "Diva"
+       ],
+       "name": [
+        "Rias"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal two cards from your decktop. Among them, you can add every \"Diva\" family \"Rias\" to the Hand. Return any remaining cards to the decktop or the deckbottom only."
+   }
+  ]
+ },
+ {
   "id": "BSC43-041",
   "fxComplete": true,
   "effects": [

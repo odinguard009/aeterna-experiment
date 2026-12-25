@@ -375,6 +375,7 @@
   "bpLe",
   "braveSide",
   "braved",
+  "burstType",
   "byAttack",
   "bySrc",
   "caSrc",
@@ -409,6 +410,7 @@
   "lifeFx",
   "lv",
   "lvLimit",
+  "magic",
   "match",
   "mode",
   "n",
@@ -1430,7 +1432,8 @@
    "fields": [
     "both",
     "bpLe",
-    "costLe"
+    "costLe",
+    "sameCostAttacker"
    ]
   },
   "EXHAUST_EITHER": {
@@ -1670,6 +1673,9 @@
     "beds"
    ]
   },
+  "MAGIC_BANISH": {
+   "fields": []
+  },
   "MAGIC_BOTTOM": {
    "fields": [
     "oppTurn"
@@ -1706,7 +1712,8 @@
     "perLostCores",
     "perMatchSpirit",
     "perOppHand",
-    "perOppMatch"
+    "perOppMatch",
+    "plusPer"
    ]
   },
   "MIRAGE_SET": {

@@ -1203,6 +1203,50 @@
   ]
  },
  {
+  "id": "BSC42-063",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "TREAT_HIGHEST",
+    "to": "self",
+    "if": {
+     "ownCtrlMatch": {
+      "anyOf": [
+       {
+        "keyword": "Crush",
+        "type": "Spirit"
+       },
+       {
+        "family": [
+         "Fighting Beast"
+        ],
+        "type": "Spirit"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "MILL_OPP_PLUS",
+    "n": 1,
+    "magic": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC42-064",
   "fxComplete": true,
   "effects": [
@@ -1242,6 +1286,41 @@
   ],
   "mechanics": [
    "Accel"
+  ]
+ },
+ {
+  "id": "BSC42-065",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "MILL_OPP_PLUS",
+    "n": 1,
+    "magic": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -1378,6 +1457,40 @@
   ]
  },
  {
+  "id": "BSC42-076",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "per": {
+     "type": "Spirit",
+     "state": "exhausted"
+    },
+    "fightingOnly": true
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true
+     }
+    ],
+    "raw": "[LV2] (Your End Step) You can refresh all your Spirits."
+   }
+  ]
+ },
+ {
   "id": "BSC42-080",
   "fxComplete": true,
   "effects": [
@@ -1509,6 +1622,92 @@
      ]
     }
    }
+  }
+ },
+ {
+  "id": "BSC42-089",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "MILL_OPP",
+       "n": 5,
+       "plusPer": {
+        "keyword": "Crush",
+        "type": "Spirit"
+       }
+      },
+      {
+       "do": "MAGIC_BANISH"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY",
+       "costLe": 3,
+       "match": {
+        "type": "Spirit"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BSC42-090",
+  "fxComplete": true,
+  "handCost": {
+   "n": 3,
+   "if": {
+    "lifeLe": 3
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "ctrl": {
+       "n": 3,
+       "type": "Spirit"
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 5,
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "not": {
+       "ctrl": {
+        "n": 4,
+        "type": "Spirit"
+       }
+      }
+     }
+    }
+   ]
   }
  }
 ]

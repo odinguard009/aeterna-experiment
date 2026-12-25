@@ -60,3 +60,15 @@ FX_ACTIONS.DESTROY_NEXUS_ANY = { chk: a => Number.isInteger(a.n) && a.n >= 1 && 
     }
     c.ctx.did = k > 0; io.view({ type: 'board' });
   } };
+
+/* MAGIC_BANISH: "then, banish this card" at the end of a Magic (castMagic puts it in p.banished instead of the Trash) */
+FX_ACTIONS.MAGIC_BANISH = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'banish this card', can: () => true, run: async c => { c.src.toBanish = true; c.ctx.did = true; } };
+/* MILL_OPP n + plusPer <match>: "discard N cards from the opposing decktop, +1 card for each <match> Spirit you control": one discard */
+{ const M = FX_ACTIONS.MILL_OPP, chk = M.chk, run = M.run, rest = a => (({ plusPer, ...r }) => r)(a);
+  M.chk = a => a.plusPer == null ? chk(a) : Number.isInteger(a.n) && hasMatch(a.plusPer) && chk(rest(a));
+  M.run = async (c, a) => a.plusPer == null ? run(c, a) : run(c, Object.assign(rest(a), { n: Math.min(20, a.n + c.p.spirits.filter(x => fxMatch(CARDS[x.id], a.plusPer, x)).length) })); }
+/* EXHAUST_ALL_OPP sameCostAttacker: "exhaust every opposing Spirit with the same Cost as the attacking Spirit" */
+{ const X = FX_ACTIONS.EXHAUST_ALL_OPP, chk = X.chk, cands = X.cands, txt = X.txt, cost = () => (G.attacker ? ccost(CARDS[G.attacker.id], G.attacker) : -1);
+  X.chk = a => a.sameCostAttacker == null ? chk(a) : a.sameCostAttacker === true && Object.keys(a).every(k => ['do', 'if', 'sameCostAttacker'].includes(k));
+  X.txt = a => a.sameCostAttacker ? 'exhaust every opposing Spirit with the same Cost as the attacking Spirit' : txt(a);
+  X.cands = (c, a) => a.sameCostAttacker ? cands(c, { costLe: 99 }).filter(s => CARDS[s.id].type !== 'Ultimate' && ccost(CARDS[s.id], s) === cost()) : cands(c, a); }

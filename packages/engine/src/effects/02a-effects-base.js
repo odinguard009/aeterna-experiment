@@ -91,7 +91,7 @@ function symZeroLocked(p, s) {
 /* v340 NO_OPP_BURST {match, mode:'attacking'|'battling'}: "While your <match> Spirit is attacking/battling, the opponent can't activate Bursts" (read by maybeBurst for the Burst owner) */
 const burstLocked = owner => { if (!G) return false; const opp = G.p[other(owner.key)];
   for (const src of fieldList(opp)) { const L = lvNo(src);
-    for (const { e } of fxEntries(src)) { if (e.trigger !== 'STATIC' || e.flag !== 'NO_OPP_BURST' || (e.lv && !e.lv.includes(L)) || !fxIf(opp, owner, e.if, { selfInst: src, srcInst: src })) continue;
+    for (const { e } of fxEntries(src)) { if (e.trigger !== 'STATIC' || e.flag !== 'NO_OPP_BURST' || (e.burstType && !(owner.burst && CARDS[owner.burst.id].type === e.burstType)) || (e.lv && !e.lv.includes(L)) || !fxIf(opp, owner, e.if, { selfInst: src, srcInst: src })) continue;
       const subj = f => f && fxMatch(CARDS[f.id], e.match, f) && fieldList(opp).includes(f);
       if (subj(G.attacker) || (e.mode === 'battling' && subj(G.blocker))) return true; } }
   return false; };

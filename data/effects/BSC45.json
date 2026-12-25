@@ -726,6 +726,44 @@
   ]
  },
  {
+  "id": "BSC45-060",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_ALL_OPP",
+      "sameCostAttacker": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_ALL_OPP",
+      "sameCostAttacker": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC45-073",
   "fxComplete": true,
   "effects": [
@@ -823,6 +861,42 @@
     ],
     "optional": true,
     "raw": "[LV2] (Your End Step) You can refresh up to ten Spirits/Ultimates you control."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-091",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "SUMMON_TAX",
+    "n": 1,
+    "anyType": true,
+    "match": {
+     "costLe": 3
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "NO_OPP_BURST",
+    "mode": "attacking",
+    "burstType": "Spirit",
+    "match": {
+     "costGe": 6,
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
    }
   ]
  },

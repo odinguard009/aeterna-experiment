@@ -40866,17 +40866,55 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned/Destroyed)",
-   "You can draw a card from the deckbottom.",
-   "[LV2]",
-   "When you are summoning/deploying/using a \"DRAGON KID\"/\"MAGICAL CAT\"/\"Kid's Amulet\", fulfill one of its reduction symbols."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "match": {
+     "name": [
+      "Dragon Kid",
+      "Magical Cat",
+      "Kid's Amulet"
+     ]
+    }
+   }
   ]
  },
  {

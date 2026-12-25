@@ -221,7 +221,13 @@
  },
  {
   "id": "SD67-RV006",
-  "fxComplete": false,
+  "fxComplete": true,
+  "handCost": {
+   "n": 4,
+   "if": {
+    "lifeLe": 3
+   }
+  },
   "magic": {
    "timing": [
     "FLASH"
@@ -234,25 +240,21 @@
      "options": [
       [
        {
-        "do": "DESTROY_ANY",
-        "kind": "spirit",
-        "bpLe": 8000,
-        "oppOnly": true
+        "do": "DESTROY_ANY_SYMBOLS",
+        "symbolsGe": 1,
+        "symbolsLe": 1
        }
       ],
       [
        {
         "do": "DESTROY_EVERY",
-        "bpLe": 4000
+        "bpLe": 5000
        }
       ]
      ]
     }
    ]
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  }
  },
  {
   "id": "SD67-X01",
