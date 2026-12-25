@@ -35,7 +35,7 @@
       "payN": 1
      }
     ],
-    "raw": "(Once per Turn: Sam Name) When your \"Z\" manis, you can pay one cost to summon this card from the Hand."
+    "raw": "(Once per Turn: Same Name) When your \"Z\" manis, you can pay one cost to summon this card from the Hand."
    },
    {
     "trigger": "SUMMONED",
@@ -248,6 +248,63 @@
    "count": 8,
    "bp": 8000
   }
+ },
+ {
+  "id": "BS71-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "subjFromTrash": true
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "untilOne": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS71-021",

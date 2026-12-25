@@ -114624,9 +114624,10 @@
   "A_DESTROY_COST"
  ],
  "SD64-RV005": [
+  "T_ATTACKS",
   "C_LEVEL",
   "K_ULTIMATE",
-  "T_BATTLE_WIN"
+  "M_THEN"
  ],
  "SD64-RV006": [
   "A_BP_PLUS",
@@ -115101,6 +115102,7 @@
  ],
  "SD67-RV002": [
   "T_SUMMONED",
+  "A_COUNTER",
   "A_VOID",
   "C_LEVEL",
   "K_HIGH_SPEED"
@@ -115134,7 +115136,9 @@
   "M_THEN",
   "A_LOOT"
  ],
- "SD67-RV006": [],
+ "SD67-RV006": [
+  "K_ULTIMATE"
+ ],
  "SD67-X01": [
   "T_ATTACKS",
   "T_ADVENT",

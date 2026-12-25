@@ -70,6 +70,51 @@
   }
  },
  {
+  "id": "BSC43-026",
+  "fxComplete": true,
+  "costPer": {
+   "match": {
+    "anyOf": [
+     {
+      "name": [
+       "10th Diva"
+      ],
+      "type": "Spirit"
+     },
+     {
+      "team": "Twilight Gothic",
+      "type": "Spirit"
+     }
+    ]
+   },
+   "n": 1,
+   "max": 3
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "all": true,
+      "match": {
+       "type": "Spirit",
+       "coresLe": 2
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return every opposing Spirit with two cores or less to the deckbottom."
+   }
+  ]
+ },
+ {
   "id": "BSC43-027",
   "fxComplete": false,
   "residual": [
@@ -120,6 +165,49 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can reveal two cards from your decktop. Among them, you can add every \"Diva\" family \"Rias\" to the Hand. Return any remaining cards to the decktop or the deckbottom only."
+   }
+  ]
+ },
+ {
+  "id": "BSC43-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 0,
+      "drawPerDepleted": true,
+      "eachPer": {
+       "type": "Spirit",
+       "match": {
+        "anyOf": [
+         {
+          "name": [
+           "10th Diva"
+          ],
+          "type": "Spirit"
+         },
+         {
+          "team": "Twilight Gothic",
+          "type": "Spirit"
+         },
+         {
+          "team": "Pretty Animals",
+          "type": "Spirit"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) For each \"10th Diva\", or Pretty Animals, or Twilight Gothic Spirit you control, send a core from one single opposing Spirit to the Reserve, and when depletes, draw a card."
    }
   ]
  },
@@ -270,6 +358,54 @@
     "once": true,
     "onceKey": "BSC43-058",
     "optional": true
+   }
+  ]
+ },
+ {
+  "id": "BSC43-060",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "other": true,
+      "match": {
+       "team": "Hyakka Ryouran"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to another Hyakka Ryouran Spirit you control."
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "10th Diva"
+     ]
+    },
+    "if": {
+     "byOppFx": true,
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When your \"10th Diva\" would leave the Field due to opposing effects, you can put a core from the Void to your Reserve."
    }
   ]
  },

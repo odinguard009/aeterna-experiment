@@ -5706,16 +5706,53 @@
   "image": "BS65-011.png",
   "block": "65",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] When you're summoning \"Blood Crystal\" family Spirit card/Brave card, fulfill one of its reduction symbols.",
-   "[LV3] (When Attacks) When this Sprit's attack reduces the opposing Life, your counter +3. Also, the opponent discards a card from their Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "FREE_REDUCTION",
+    "match": {
+     "family": [
+      "Blood Crystal"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave"
+     ]
+    },
+    "colors": [
+     "purple"
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 3
+     },
+     {
+      "do": "OPP_DISCARD",
+      "n": 1
+     }
+    ],
+    "raw": "[LV3] (When Attacks) When this Sprit's attack reduces the opposing Life, your counter +3. Also, the opponent discards a card from their Hand."
+   }
+  ]
  },
  {
   "id": "BS65-012",
@@ -8793,16 +8830,57 @@
   "image": "65-075.png",
   "block": "65",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Attack Step) Once per turn, when cards are discarded from the opposing deck via your \"Azure Wave\" family effect, your counter +1, and put a core from the Void to your Spirits/Reserve.",
-   "[LV2] (Opposing Attack Step) Unless the opponent sends a core from their Reserve to their Trash, they can't attack."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "orReserve": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "ATK_TAX",
+    "to": "own",
+    "costLe": 30,
+    "pay": 1,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ]
  },
  {
   "id": "BS65-076",
@@ -16625,16 +16703,66 @@
   "mechanics": [
    "True-Curse"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Send cores from every opposing Spirit/Ultimate to the Reserve so that one core remains on each of them.",
-   "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "untilOne": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Send cores from every opposing Spirit/Ultimate to the Reserve so that one core remains on each of them."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "untilOne": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "BS67-018",
@@ -22486,17 +22614,49 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2] (When Summoned)",
-   "Send cores from all Spirits/Ultimates to the Reserve so that one core left on each of them.",
-   "[LV2] (When Attacks)",
-   "This Spirit can't be blocked by opposing Spirits with one core on them."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "untilOne": true,
+      "both": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send cores from all Spirits/Ultimates to the Reserve so that one core left on each of them."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "coresLe": 1
+     }
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit can't be blocked by opposing Spirits with one core on them."
+   }
+  ]
  },
  {
   "id": "BSC42-023",

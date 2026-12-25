@@ -46,7 +46,8 @@ Object.assign(FX_ACTIONS, {
     cands: (c, a) => c.opp.spirits.filter(t => (a && a.ignoreImmune === true || !fxImmune(c.opp, t)) && !(a && a.blockerOnly && t !== c.ctx.blocker) && !(a && a.attackingOnly && t !== G.attacker)),      // v646 attackingOnly: "target an opposing attacking Spirit" (26RDB01-030 on Blocks)      // v157 blockerOnly: "target an opposing blocking Spirit"
     can: (c, a) => FX_ACTIONS.BP_MINUS.cands(c, a).length > 0,
     run: async (c, a) => {
-      const L = FX_ACTIONS.BP_MINUS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
+      let L = FX_ACTIONS.BP_MINUS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
+      if (c.p.cpu && a.zeroDestroy && !(a.targets > 1) && L.some(t => bpOf(t) <= a.n)) L = L.filter(t => bpOf(t) <= a.n);      // v672 the CPU takes a target that this destroys
       const T = await pickOppSpirits(c, L, a.targets || 1, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit to give -${a.n} BP (glowing).`);
       if (!T.length) { c.ctx.did = false; return; }
       for (const t of T) { t.bpMod = (t.bpMod || 0) - a.n; log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} gets -${a.n} BP (${bpOf(t)} BP).`); }

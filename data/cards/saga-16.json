@@ -37139,16 +37139,49 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While you control any Nexus, this card in Hand becomes Cost 4.",
-   "[LV1][LV2] {{Assault|1}} (When Attacks)",
-   "This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses.",
-   "[LV2] (When Attacks)",
-   "You can destroy an opposing Spirit with a cost equal or inferior to this Spirit's."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "handCost": {
+   "n": 4,
+   "if": {
+    "nexusGe": {
+     "n": 1
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC49-049",

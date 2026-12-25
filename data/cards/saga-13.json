@@ -36362,17 +36362,59 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can summon one of your \"Aerial\" that is in Soul State, without paying the cost. When you've done so, you can draw a card from the deckbottom.",
-   "[LV2][LV3] (When Attacks)",
-   "During this turn, you can give an opposing Spirit -3000 BP, and destroy it when its BP reaches 0."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Gundam Aerial"
+       ],
+       "type": "Spirit"
+      },
+      "from": "soul"
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon one of your \"Aerial\" that is in Soul State, without paying the cost. When you've done so, you can draw a card from the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) During this turn, you can give an opposing Spirit -3000 BP, and destroy it when its BP reaches 0."
+   }
   ]
  },
  {

@@ -19,30 +19,30 @@
 | Action | Line | Fields | Also in |
 |---|---|---|---|
 | BP_MINUS | 44 | all, attackingOnly, battle, blockerOnly, drawBottom, drawN, ignoreImmune, n (+8) | 02l-effects-invoke.js, 02p-effects-shared-shapes.js |
-| CANT_BLOCK_OPP_ALL | 195 | costLe |  |
-| EXHAUST_EITHER | 66 | costLe, match |  |
+| CANT_BLOCK_OPP_ALL | 196 | costLe |  |
+| EXHAUST_EITHER | 67 | costLe, match |  |
 | EXHAUST_OPP | 30 | bpLe, coresLe, costLe, heavy, lv, n, nexus, noSoul (+4) | 02p-effects-shared-shapes.js, 02zb-generic-2.js |
-| HEAVY_EXHAUST_OPP | 54 | costLe, exhaustedOnly, fighting, n, nexus, oppChooses, per, perRemoved (+1) | 02p-effects-shared-shapes.js, 02y-effects-khaos.js, 02zb-generic-2.js |
-| NO_BURST_BATTLE | 167 | color |  |
-| OPP_CHOOSES_REMOVE_HAND | 93 | counterIfCostLe, n |  |
-| REMOVE_OPP_HAND | 80 | counterIfCostLe, n, toSize |  |
-| REMOVE_OPP_TRASH | 115 | all, n | 02y-effects-khaos.js |
-| SACRIFICE_RUMBLE | 204 |  |  |
-| SEND_REMOVED | 128 | armor, costLe, exhaustedOnly, match, n |  |
-| VOID_TO_MATCHING | 145 | all, counterIfFamily, exhausted, incNexus, match, other, targets |  |
+| HEAVY_EXHAUST_OPP | 55 | costLe, exhaustedOnly, fighting, n, nexus, oppChooses, per, perRemoved (+1) | 02p-effects-shared-shapes.js, 02y-effects-khaos.js, 02zb-generic-2.js |
+| NO_BURST_BATTLE | 168 | color |  |
+| OPP_CHOOSES_REMOVE_HAND | 94 | counterIfCostLe, n |  |
+| REMOVE_OPP_HAND | 81 | counterIfCostLe, n, toSize |  |
+| REMOVE_OPP_TRASH | 116 | all, n | 02y-effects-khaos.js |
+| SACRIFICE_RUMBLE | 205 |  |  |
+| SEND_REMOVED | 129 | armor, costLe, exhaustedOnly, match, n |  |
+| VOID_TO_MATCHING | 146 | all, counterIfFamily, exhausted, incNexus, match, other, targets |  |
 
 ## effects/02f-effects-mill-discard.js (9)
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| COUNTER_ONCE | 164 | n |  |
-| DISCARD_ALL_HAND | 173 |  | 02y-effects-khaos.js, 02z-effects-khaos2.js |
+| COUNTER_ONCE | 166 | n |  |
+| DISCARD_ALL_HAND | 175 |  | 02y-effects-khaos.js, 02z-effects-khaos2.js |
 | DISCARD_ANY_DRAW | 98 | match |  |
 | DISCARD_HAND | 80 | match, n |  |
 | HAND_TO_BOTTOM | 116 | forced, n |  |
 | MILL | 59 | cores, counter, draw, family, n, toRemoved |  |
 | MILL_OPP | 17 | each, n, perCounterMax, perLostCores, perMatchSpirit, perOppHand, perOppMatch, plusPer | 02v-effects-lane-k.js, 02z-effects-khaos2.js, 02zc-generic-3.js |
-| OPP_CORES_TO_RESERVE | 133 | allTargets, blockerOnly, coresLe, costLe, drawOne, drawPerDepleted, each, eachLegacy (+16) | 02n-effects-void-destinations.js, 02zb-generic-2.js |
+| OPP_CORES_TO_RESERVE | 133 | allTargets, blockerOnly, both, coresLe, costLe, drawOne, drawPerDepleted, each (+17) | 02n-effects-void-destinations.js, 02zb-generic-2.js |
 | OPP_CORES_TO_TRASH | 30 | costLe, ignoreImmune, match, nexus, one, perSubjCost, toVoid, total (+1) |  |
 
 ## effects/02g-effects-attack-lock.js (8)
@@ -368,51 +368,51 @@
 | Action | Line | Fields | Also in |
 |---|---|---|---|
 | ATTACK_SPIRIT_ALLY | 137 |  |  |
-| BANISH_SELF | 275 |  |  |
-| BEDS_RETURN_SELF | 439 | beds |  |
+| BANISH_SELF | 276 |  |  |
+| BEDS_RETURN_SELF | 440 | beds |  |
 | BLOCK_MIN | 24 | n |  |
-| BOUNCE_EXHAUSTED_CORES | 371 |  |  |
+| BOUNCE_EXHAUSTED_CORES | 372 |  |  |
 | CORE_SELF_OR_NEXUS | 204 | match |  |
-| COUNTER_OR_CORE_NAMED | 386 | name |  |
-| DECK_LOCK_TURN | 322 |  | 02zb-generic-2.js |
+| COUNTER_OR_CORE_NAMED | 387 | name |  |
+| DECK_LOCK_TURN | 323 |  | 02zb-generic-2.js |
 | DEPLOY_LAST_DISCARDED | 187 | match |  |
-| DEPLOY_NAMED_TRASH_SOUL | 433 | family, name, soulOnly |  |
+| DEPLOY_NAMED_TRASH_SOUL | 434 | family, name, soulOnly |  |
 | DEPLOY_SELF_PAID | 197 | costN |  |
-| DESTROY_FUNGAL_BED | 347 |  |  |
-| DESTROY_NEXUS_FOR_OPP | 228 | unpreventableCounterGe |  |
+| DESTROY_FUNGAL_BED | 348 |  |  |
+| DESTROY_NEXUS_FOR_OPP | 229 | unpreventableCounterGe |  |
 | DESTROY_OWN_NEXUS_FAMILY | 167 | family |  |
-| DESTROY_SELF_NEXUS | 412 |  |  |
+| DESTROY_SELF_NEXUS | 413 |  |  |
 | DISCARD_FIELD_MAGIC | 184 | costLe | 02zb-generic-2.js |
-| DISCARD_HAND_FUNGAL_DRAW | 445 |  |  |
-| DISCARD_UNDER | 297 | ask, family |  |
-| EXHAUST_FUNGAL_BEDS | 361 | coresPer |  |
-| EXHAUST_SUBJECT | 353 |  |  |
-| MAGIC_BACK_HAND | 379 | beds |  |
-| NEGATE_OPP_MAGIC | 339 | color |  |
-| NEXUS_SOUL_TO_TRASH | 317 |  |  |
+| DISCARD_HAND_FUNGAL_DRAW | 446 |  |  |
+| DISCARD_UNDER | 298 | ask, family |  |
+| EXHAUST_FUNGAL_BEDS | 362 | coresPer |  |
+| EXHAUST_SUBJECT | 354 |  |  |
+| MAGIC_BACK_HAND | 380 | beds |  |
+| NEGATE_OPP_MAGIC | 340 | color |  |
+| NEXUS_SOUL_TO_TRASH | 318 |  |  |
 | NO_FLASH_BATTLE | 20 |  |  |
 | OPP_GW_CORES_TO_VOID | 33 | n |  |
-| OPP_HAND_BOTTOM_PER_UP | 415 |  |  |
-| OPP_MAGIC_ACCEL_UNLESS_DESTROY | 243 |  |  |
+| OPP_HAND_BOTTOM_PER_UP | 416 |  |  |
+| OPP_MAGIC_ACCEL_UNLESS_DESTROY | 244 |  |  |
 | OPP_NO_HAND_MAGIC | 134 |  |  |
 | OPP_REMOVED_LOCK | 61 |  |  |
 | OPP_REMOVE_HAND_RANDOM | 7 | thenVoidSelf |  |
 | REFRESH_ATTACKER_ONCE | 126 |  |  |
-| REMOVE_OPP_TRASH_PER_EXH | 418 |  |  |
-| RETURN_OPP_REMOVED | 251 | voidIfCostGe, voidN |  |
+| REMOVE_OPP_TRASH_PER_EXH | 419 |  |  |
+| RETURN_OPP_REMOVED | 252 | voidIfCostGe, voidN |  |
 | RETURN_TRASH_DISTINCT | 145 | match, n |  |
 | REVEAL_SUMMON_PAY_ANY | 101 | match, pay |  |
-| SEND_TOKEN_IF_BANISHED | 357 | costGe, n, token |  |
-| SOUL_DRIVE_VOID | 306 | match, n |  |
-| SOUL_UNLEASH_SELF | 331 | match |  |
-| SUMMON_ACCEL_SELF | 326 |  |  |
+| SEND_TOKEN_IF_BANISHED | 358 | costGe, n, token |  |
+| SOUL_DRIVE_VOID | 307 | match, n |  |
+| SOUL_UNLEASH_SELF | 332 | match |  |
+| SUMMON_ACCEL_SELF | 327 |  |  |
 | SUMMON_MIRAGE_SELF_PAID | 175 | costN |  |
 | SUMMON_SELF_TRASH | 46 | pay |  |
 | SYMBOL_PER_OPP_REMOVED | 74 | color, per |  |
 | TRASH_CORES_PER_NEXUS | 157 | family, n |  |
-| TRASH_SELF_TO_HAND | 453 |  |  |
+| TRASH_SELF_TO_HAND | 454 |  |  |
 | VOID_SPLIT_SELF_GW | 87 | color, n |  |
-| VOID_TO_BEDS | 424 | n |  |
+| VOID_TO_BEDS | 425 | n |  |
 
 ## effects/02z-effects-khaos2.js (23)
 
@@ -459,20 +459,20 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| CANT_ATTACK_BLOCK_ALL | 323 | costIn, costLe, opp |  |
-| CANT_ATTACK_PICK | 335 | match |  |
-| DESTROY_BOTH | 404 | bpLe, draw, n |  |
-| EITHER_SIDE | 357 | n, then, upTo |  |
-| EXHAUST_OWN_NEXUS | 197 | match |  |
-| FIELD_CORE_TO_VOID | 437 |  |  |
-| HAND_DOWN_TO_OPP | 147 |  |  |
-| REVEAL_DISCARD | 136 | match |  |
-| RUMBLE_BONUS | 59 | n |  |
-| SELF_CORES_EXHAUST | 469 | per |  |
-| SELF_SOUL_TO | 425 | to |  |
-| SUMMON_SELF_TRASH_PAID | 159 |  |  |
-| TARGET_OPP | 78 | attacking, bpLe, by, coresGe, coresLe, costLe, exhausted, fighting (+11) |  |
-| TARGET_OWN | 107 | bp, fx, match, n, names, noAttackLe, op, step |  |
+| CANT_ATTACK_BLOCK_ALL | 325 | costIn, costLe, opp |  |
+| CANT_ATTACK_PICK | 337 | match |  |
+| DESTROY_BOTH | 406 | bpLe, draw, n |  |
+| EITHER_SIDE | 359 | n, then, upTo |  |
+| EXHAUST_OWN_NEXUS | 199 | match |  |
+| FIELD_CORE_TO_VOID | 439 |  |  |
+| HAND_DOWN_TO_OPP | 149 |  |  |
+| REVEAL_DISCARD | 138 | match |  |
+| RUMBLE_BONUS | 61 | n |  |
+| SELF_CORES_EXHAUST | 471 | per |  |
+| SELF_SOUL_TO | 427 | to |  |
+| SUMMON_SELF_TRASH_PAID | 161 |  |  |
+| TARGET_OPP | 80 | attacking, bpLe, by, coresGe, coresLe, costLe, exhausted, fighting (+11) |  |
+| TARGET_OWN | 109 | bp, fx, match, n, names, noAttackLe, op, step |  |
 
 ## effects/02zc-generic-3.js (5)
 

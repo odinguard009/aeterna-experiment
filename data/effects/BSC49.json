@@ -601,6 +601,50 @@
   ]
  },
  {
+  "id": "BSC49-048",
+  "fxComplete": true,
+  "handCost": {
+   "n": 4,
+   "if": {
+    "nexusGe": {
+     "n": 1
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC49-051",
   "brave": {
    "bp": 4000,

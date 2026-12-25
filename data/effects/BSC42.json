@@ -496,6 +496,50 @@
   ]
  },
  {
+  "id": "BSC42-022",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "untilOne": true,
+      "both": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send cores from all Spirits/Ultimates to the Reserve so that one core left on each of them."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "coresLe": 1
+     }
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit can't be blocked by opposing Spirits with one core on them."
+   }
+  ]
+ },
+ {
   "id": "BSC42-025",
   "fxComplete": true,
   "effects": [

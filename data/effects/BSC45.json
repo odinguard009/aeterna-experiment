@@ -317,6 +317,52 @@
   ]
  },
  {
+  "id": "BSC45-025",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "untilOne": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send cores from every opposing Spirit/Ultimate to the Reserve so that one core left on each of them."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1,
+      "nexus": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Send a core from the opposing Field to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "BSC45-030",
   "fxComplete": true,
   "effects": [
@@ -543,6 +589,43 @@
       }
      }
     ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-040",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_LOST",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true
+     }
+    ],
+    "raw": "[LV1][LV2] {{ws|1}} (When Attacks) When this Spirit is blocked, the opponent exhausts a Spirit they control."
    }
   ]
  },

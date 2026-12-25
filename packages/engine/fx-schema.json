@@ -196,6 +196,7 @@
   "soulPaid",
   "srcSoul",
   "step",
+  "subjFromTrash",
   "subjManifest",
   "subjViaEffect",
   "subjViaHS",
@@ -212,6 +213,7 @@
   "underName",
   "utHit",
   "viaAdvent",
+  "viaBurst",
   "viaDeck",
   "viaEffect",
   "viaFormChange",
@@ -1866,6 +1868,7 @@
    "fields": [
     "allTargets",
     "blockerOnly",
+    "both",
     "coresLe",
     "costLe",
     "drawOne",
