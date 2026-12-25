@@ -2762,16 +2762,59 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Kinich-Ahau\", during this turn, an opposing Spirit/Ultimate can't block.",
-   "[LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "controlName": "Contractor Kinich-Ahau"
+    },
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "n": 1,
+      "mark": "noBlockTurn"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Kinich-Ahau\", during this turn, an opposing Spirit/Ultimate can't block."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS68-048",
@@ -3000,16 +3043,67 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}}",
-   "During Set",
-   "When your Spirit with \"Holy Life\"-named effects attacks, if you control any \"Contractor Kinich-Ahau\", you can draw a card from the deckbottom.",
-   "Then, during this battle, the effect of every opposing LV1 Nexus can't activate.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; When not blocked, put a core from the Void to your Life."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Holy Life"
+    },
+    "if": {
+     "controlName": "Contractor Kinich-Ahau"
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "NEXUS_LOCK",
+      "lv1": true,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS68-052",
@@ -3171,16 +3265,89 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "(Once per Turn: Same Name) You can return a \"Puppet Beast\" family Spirit card/Magic card from your Trash to the Hand.",
-   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
-   "[LV2][LV3] (Start of Your Attack Step)",
-   "During this turn, a \"Puppet Beast\" family Spirit you control can only be blocked by opposing LV2 Spirits."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "family": [
+        "Puppet Beast"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Magic"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) You can return a \"Puppet Beast\" family Spirit card/Magic card from your Trash to the Hand."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NO_BLOCK_TURN",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Puppet Beast"
+       ]
+      },
+      "onlyLv": [
+       2
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (Start of Your Attack Step) During this turn, a \"Puppet Beast\" family Spirit you control can only be blocked by opposing LV2 Spirits."
+   }
+  ]
  },
  {
   "id": "BS68-055",
@@ -3317,16 +3484,78 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Kinich-Ahau\" & C5 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Manifests/Attacks)",
-   "During this turn, you can give every opposing Spirit/Ultimate -10000 BP, and return them to the deckbottom when they reach 0 BP.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "manifest": {
+   "name": "Contractor Kinich-Ahau",
+   "counterGe": 5,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "all": true,
+      "zeroBottom": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "all": true,
+      "zeroBottom": true
+     }
+    ],
+    "raw": "[LV2][LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS68-058",
@@ -3364,15 +3593,74 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{burst|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}}",
-   "Summon this card without paying the cost.",
-   "Then, return opposing LV1/LV3/LV5 Spirits/Ultimates, one of each, to the deckbottom.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "lv": [
+      1
+     ]
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "lv": [
+      3
+     ]
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "lv": [
+      5
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS68-059",
@@ -6986,7 +7274,10 @@
         "Hermes"
        ]
       },
-      "may": true
+      "may": true,
+      "types": [
+       "Nexus"
+      ]
      },
      {
       "do": "DISCARD_FIELD_MAGIC",
@@ -8693,17 +8984,85 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Kinich-Ahau\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom. When it manis, this effect draws +1 card.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "manifest": {
+   "name": "Contractor Kinich-Ahau",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "viaManifest": false
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom. When it manis, this effect draws +1 card."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "viaManifest": true
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom. When it manis, this effect draws +1 card."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS69-047",
@@ -8945,15 +9304,70 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Your counter +1.",
-   "Then, (Once per Turn: Same Name) if the opposing Life is at two/three, and you control any \"Contractor Kinich-Ahau\", during this battle, this Spirit is unaffected by opposing effects.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "safe",
+      "sameName": true,
+      "then": [
+       {
+        "do": "SELF_UNAFFECTED_TURN",
+        "battle": true
+       }
+      ],
+      "if": {
+       "oppLifeGe": 2,
+       "not": {
+        "oppLifeGe": 4
+       },
+       "controlName": "Contractor Kinich-Ahau"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS69-051",
@@ -9039,17 +9453,21 @@
   "mechanics": [
    "Holy Life"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.49.0: keyword effect wired (session D).",
+  "bicon": [
+   "11"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "ALLY_LIFE_HIT",
-    "self": true,
     "lv": [
      1,
      2,
      3
     ],
+    "self": true,
     "actions": [
      {
       "do": "VOID_TO_LIFE",
@@ -9057,15 +9475,36 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
    }
-  ],
-  "residual": [
-   "LV2-3 Ultra Holy Life (When Attacks): when blocked draw from the deckbottom; when not blocked put a Void core on your Life"
-  ],
-  "bicon": [
-   "11"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS69-053",
@@ -20517,16 +20956,64 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) If your Life is three or more, during this turn, you can give an opposing Spirit/Ultimate -5000 BP. When it is brought to 0 BP via this effect, return it to the deckbottom, and draw a card from the deckbottom.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "lifeGe": 3
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true,
+      "drawN": 1,
+      "drawBottom": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If your Life is three or more, during this turn, you can give an opposing Spirit/Ultimate -5000 BP. When it is brought to 0 BP via this effect, return it to the deckbottom, and draw a card from the deckbottom."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS71-048",
@@ -24651,16 +25138,91 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Put a core from the Void to any \"Diva\" family Spirit you control. Then, put a core from the Void each to \"Siegfreeda\"/\"Delis\"/\"Tauris\"/\"Augeria\" Spirits, one of each, you control.",
-   "[LV3] (When Attacks)",
-   "When not blocked, send an opposing Life to the Trash."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Diva"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Siegfreeda"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Delis"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Tauris"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Augeria"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any \"Diva\" family Spirit you control. Then, put a core from the Void each to \"Siegfreeda\"/\"Delis\"/\"Tauris\"/\"Augeria\" Spirits, one of each, you control."
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV3] (When Attacks) When not blocked, send an opposing Life to the Trash."
+   }
+  ]
  },
  {
   "id": "BSC43-015",
@@ -31348,7 +31910,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -31377,7 +31940,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -32378,7 +32942,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -32406,7 +32971,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -32906,17 +33472,109 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Red/Purple & \"Braver\"|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "For each LV this Spirit has, send a core from the opposing Field to the Reserve.",
-   "[LV2][LV3] (When Attacks)",
-   "For each \"Braver\" Spirit you control, destroy an opposing exhausted Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Braver",
+    "BlazeEmperor Arc",
+    "DarknessEmperor Zanba",
+    "JungleEmperor Volza",
+    "BlizzardEmperor Ullr",
+    "ShiningEmperor Ryute",
+    "StormEmperor Coyo",
+    "VeteranWarrior Ultraman Zero"
+   ],
+   "notName": [
+    "HellBraver",
+    "Mibrock"
+   ],
+   "color": [
+    "red",
+    "purple"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1,
+      "nexus": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1,
+      "nexus": true,
+      "if": {
+       "selfLvGe": 2
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1,
+      "nexus": true,
+      "if": {
+       "selfLvGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "timesPer": {
+       "per": {
+        "type": "Spirit",
+        "name": [
+         "HalberdBraver",
+         "ScytheBraver",
+         "BladeBraver",
+         "BowBraver",
+         "SwordBraver",
+         "AxeBraver",
+         "The Braver",
+         "GiantBraver",
+         "MachBraver",
+         "BlowBraver",
+         "ArtifactBraver",
+         "BlazeEmperor Arc",
+         "DarknessEmperor Zanba",
+         "JungleEmperor Volza",
+         "BlizzardEmperor Ullr",
+         "ShiningEmperor Ryute",
+         "StormEmperor Coyo",
+         "VeteranWarrior Ultraman Zero"
+        ]
+       },
+       "n": 1
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC45-028",
@@ -33592,7 +34250,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -33620,7 +34279,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -33653,7 +34313,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -34398,7 +35059,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -34427,7 +35089,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -34763,17 +35426,69 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|White/Yellow & \"Braver\"|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3]",
-   "Neither player's Life can be reduced by the attacks of Cost 4 or less Spirits/Ultimates.",
-   "[LV2][LV3] {{ua|Red/Purple/White/Blue}}",
-   "This Spirit is unaffected by opposing Red/Purple/White/Blue Spirit/Ultimate/Nexus/Magic effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Braver",
+    "BlazeEmperor Arc",
+    "DarknessEmperor Zanba",
+    "JungleEmperor Volza",
+    "BlizzardEmperor Ullr",
+    "ShiningEmperor Ryute",
+    "StormEmperor Coyo",
+    "VeteranWarrior Ultraman Zero"
+   ],
+   "notName": [
+    "HellBraver",
+    "Mibrock"
+   ],
+   "color": [
+    "white",
+    "yellow"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "LIFE_SAFE_CORES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "costLe": 4,
+    "both": true,
+    "to": "self",
+    "raw": "[LV1][LV2][LV3] Neither player's Life can be reduced by the attacks of Cost 4 or less Spirits/Ultimates."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BSC45-056",
@@ -35175,7 +35890,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -35206,7 +35922,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -35415,15 +36132,63 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
-   "[LV2][LV3] (Start of Your Attack Step)",
-   "During this turn, all your Spirits with \"Holy Life\"-named effects can't be blocked by opposing LV2/LV3 Spirits."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NO_BLOCK_TURN",
+      "all": true,
+      "match": {
+       "type": "Spirit",
+       "keyword": "~Holy Life"
+      },
+      "lvIn": [
+       2,
+       3
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (Start of Your Attack Step) During this turn, all your Spirits with \"Holy Life\"-named effects can't be blocked by opposing LV2/LV3 Spirits."
+   }
+  ]
  },
  {
   "id": "BSC45-068",
@@ -35463,15 +36228,60 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Six-Color Core))}}",
-   "During this turn, an opposing Spirit can't attack/block. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 5,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "yellow": 2,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Six-Color Core))}} During this turn, an opposing Spirit can't attack/block. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC45-069",
@@ -35569,17 +36379,96 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Purple/Yellow & \"Braver\"|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
-   "[LV2][LV3] (Your Attack Step)",
-   "All your \"Braver\" Spirits can't be blocked by opposing LV1 Spirits."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Braver",
+    "BlazeEmperor Arc",
+    "DarknessEmperor Zanba",
+    "JungleEmperor Volza",
+    "BlizzardEmperor Ullr",
+    "ShiningEmperor Ryute",
+    "StormEmperor Coyo",
+    "VeteranWarrior Ultraman Zero"
+   ],
+   "notName": [
+    "HellBraver",
+    "Mibrock"
+   ],
+   "color": [
+    "purple",
+    "yellow"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BLOCK_BY",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock"
+     ],
+     "type": "Spirit"
+    },
+    "lvIn": [
+     1
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC45-071",
@@ -35903,7 +36792,7 @@
     ],
     "optional": true,
     "match": {
-     "keyword": "Assault",
+     "keyword": "~Assault",
      "type": "Spirit"
     },
     "if": {
@@ -36200,15 +37089,55 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Green/Blue & \"Braver\"|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV2][LV3] {{Great Assault|2}} (When Attacks)",
-   "This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses. When refreshed via this effect, discard five cards from the opposing decktop."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Braver",
+    "BlazeEmperor Arc",
+    "DarknessEmperor Zanba",
+    "JungleEmperor Volza",
+    "BlizzardEmperor Ullr",
+    "ShiningEmperor Ryute",
+    "StormEmperor Coyo",
+    "VeteranWarrior Ultraman Zero"
+   ],
+   "notName": [
+    "HellBraver",
+    "Mibrock"
+   ],
+   "color": [
+    "green",
+    "blue"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 2
+     },
+     {
+      "do": "MILL_OPP",
+      "n": 5,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] {{Great Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses. When refreshed via this effect, discard five cards from the opposing decktop."
+   }
+  ]
  },
  {
   "id": "BSC45-083",
@@ -39147,16 +40076,70 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Legendoll]",
-   "[LV1][LV2] (When Summoned)",
-   "(Once per Turn: Same Name) You can put one core from the Void each to every \"Diva\" family \"Asia\"/\"Marika\"/\"Coco\"/\"Mirefa\" you control.",
-   "[LV2] (Your Attack Step)",
-   "When your \"Diva\" family \"Asia\"/\"Marika\"/\"Coco\"/\"Mirefa\" is not blocked, during this battle, that target becomes Cost 3."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "eachSpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Asia",
+        "Marika",
+        "Coco",
+        "Mirefa"
+       ],
+       "familyAll": [
+        "Diva"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can put one core from the Void each to every \"Diva\" family \"Asia\"/\"Marika\"/\"Coco\"/\"Mirefa\" you control."
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Asia",
+      "Marika",
+      "Coco",
+      "Mirefa"
+     ],
+     "familyAll": [
+      "Diva"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUBJECT_COST_BATTLE",
+      "n": 3
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Diva\" family \"Asia\"/\"Marika\"/\"Coco\"/\"Mirefa\" is not blocked, during this battle, that target becomes Cost 3."
+   }
+  ]
  },
  {
   "id": "BSC46-037",
@@ -41492,15 +42475,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Kabuto\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1. Then, you can destroy an opposing 5000 BP or less Spirit.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "When not blocked, you can destroy an opposing one-symbol Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
@@ -41509,7 +42484,60 @@
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Kabuto"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "may": true,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, you can destroy an opposing 5000 BP or less Spirit."
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "oc": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsLe": 1
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB31-006",
@@ -42866,24 +43894,71 @@
   "families": [
    "Kamen"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nYou can reveal five cards from your decktop. Add a \"Kabuto\"-named card among them to the Hand. Return the remaining cards to the deckbottom in any order.\n\n[LV2] (Your Turn)\nWhen you're adventing an exactly-named \"Kamen Rider Kabuto Hyper Form\", you can treat this Spirit as Cost 6.",
+  "text": "[LV1][LV2] (When Summoned)\nYou can reveal four cards from your decktop. Add a \"Kabuto\" among them to the Hand. Return the remaining cards to the deckbottom.\n\n[LV2] Clock Up (When Attacks)\nBy sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects.",
   "image": "CB31-RV001.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal five cards from your decktop. Add a \"Kabuto\"-named card among them to the Hand. Return the remaining cards to the deckbottom in any order.",
-   "[LV2] (Your Turn)",
-   "When you're adventing an exactly-named \"Kamen Rider Kabuto Hyper Form\", you can treat this Spirit as Cost 6."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "name": [
+        "Kabuto",
+        "Kabutokage",
+        "Killikabut",
+        "ArmoredBushin Dynastes",
+        "Dynastes Duke"
+       ],
+       "notName": [
+        "Kabuto Demon-God"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Add a \"Kabuto\" among them to the Hand. Return the remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "reserve"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "notKeyword": "~Clock Up"
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2] Clock Up (When Attacks) By sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects."
+   }
   ]
  },
  {
@@ -42915,25 +43990,76 @@
   "families": [
    "Kamen"
   ],
-  "text": "During either Attack Step, when (Soul Core) is sent to your Reserve, you can pay one cost to summon this card from the Hand.\n\n[LV1][LV2][LV3] Clock Up (When Attacks)\nBy sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects.\n\n[LV2][LV3] (When Attacks)\nThe opponent destroys one of their Spirits.",
+  "text": "(Once per Turn: Same Name) When your \"Kamen\"/\"Enemy\" family Spirit is not blocked, you can pay one cost to summon this card from the Hand.\n\n[LV1][LV2][LV3] Clock Up (When Attacks)\nBy sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects.\n\n[LV2][LV3] (When Attacks)\nThe opponent destroys one of their Spirits.",
   "image": "CB31-RV002.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "During either Attack Step, when (Soul Core) is sent to your Reserve, you can pay one cost to summon this card from the Hand.",
-   "[LV1][LV2][LV3] Clock Up (When Attacks)",
-   "By sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects.",
-   "[LV2][LV3] (When Attacks)",
-   "The opponent destroys one of their Spirits."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Kamen",
+      "Enemy"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "reserve"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "notKeyword": "~Clock Up"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OPP_OWN"
+     }
+    ]
+   }
   ]
  },
  {
@@ -54672,15 +55798,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Geats\" & C5 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents)",
-   "If you control any \"DGP\", return every opposing Nexus to the deckbottom.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "When not blocked, if your Life is at three or less, you can send a core, besides (Soul Core), from your Reserve to your Life."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
@@ -54689,7 +55807,55 @@
   "overCount": {
    "count": 7,
    "bp": 7000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Geats"
+   ],
+   "counterGe": 5,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "DGP"
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "all": true,
+      "kind": "nexus",
+      "to": "deckBottom"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "oc": true,
+    "optional": true,
+    "if": {
+     "advented": true,
+     "lifeLe": 3
+    },
+    "actions": [
+     {
+      "do": "RESERVE_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB34-045",

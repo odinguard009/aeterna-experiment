@@ -83352,13 +83352,15 @@
  ],
  "CB31-RV001": [
   "T_SUMMONED",
+  "T_ATTACKS",
   "A_REVEAL_DECK",
-  "C_OPP_TURN",
   "C_LEVEL",
-  "M_OPTIONAL"
+  "M_OPTIONAL",
+  "M_BY_DOING"
  ],
  "CB31-RV002": [
   "T_ATTACKS",
+  "C_ONCE",
   "C_LEVEL",
   "M_OPTIONAL",
   "M_BY_DOING"

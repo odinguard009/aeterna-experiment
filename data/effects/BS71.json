@@ -834,10 +834,58 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) If your Life is three or more, during this turn, you can give an opposing Spirit/Ultimate -5000 BP. When it is brought to 0 BP via this effect, return it to the deckbottom, and draw a card from the deckbottom.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "lifeGe": 3
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true,
+      "drawN": 1,
+      "drawBottom": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If your Life is three or more, during this turn, you can give an opposing Spirit/Ultimate -5000 BP. When it is brought to 0 BP via this effect, return it to the deckbottom, and draw a card from the deckbottom."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {

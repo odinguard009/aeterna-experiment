@@ -2,7 +2,7 @@
 /* Which triggers an effect with zone 'hand' / 'trash' may have: read by the parser (02c) and by collectFx (02d). A function, so that it works while the parts load. */
 function zoneHas(zone, trigger) {
   if (zone === 'soul') return trigger === 'SHOWED_UP';      // v673 a Contract card that works in the Soul State
-  const both = ['ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
+  const both = ['ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
   return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
@@ -10,6 +10,8 @@ const zoneHears = (p, trigger) => fieldList(p).some(f => fxEntries(f).some(({ e 
   || [['hand', p.hand], ['trash', p.trash]].some(([z, L]) => L.some(h => (CARDS[h.id].effects || []).some(e => e.trigger === trigger && e.zone === z)));
 
 FX_TRIGGERS.push('OPP_MILLED');
+/* ALLY_UNBLOCKED {self|match|other}: "when it isn't blocked": no block was declared against your attack; before the Life is reduced, so symbols gained here count (also when the Life can't be reduced). */
+FX_TRIGGERS.push('ALLY_UNBLOCKED'); FX_TRIGGER_TEXT.ALLY_UNBLOCKED = 'When your attack is not blocked';
 Object.assign(FX_TRIGGER_TEXT, { OPP_MILLED: 'When your effect discards cards from the opposing Deck' });      // match = the card whose effect it was
 
 /* Card field banishTo {to: 'hand' | 'summon', cost?}: "when this card would be banished, instead you can return it to the Hand / summon it (at Cost N)". The card is banished and its owner gets the offer
@@ -151,7 +153,8 @@ const magicOnceKey = (card, ctx) => 'magic:' + card.name + (card.magic.once === 
 for (const [t, x] of Object.entries({ LIFE_GUARD: 'When your Life would go down', FLASH_RESOLVED: 'When a Flash effect resolved', NEXUS_SOUL: 'When the Soul Core is on this Nexus', NEXUS_DOWN: 'When a Nexus is deployed', STATIC: 'Always', END_MAIN: 'End of the Main Step', OWN_RETURNED: 'When your card returned' })) if (!FX_TRIGGER_TEXT[t]) FX_TRIGGER_TEXT[t] = x;      // the log and the prompts said [undefined]
 FX_TRIGGERS.push('SHOWED_UP'); FX_TRIGGER_TEXT.SHOWED_UP = 'When you use Show Up'; STATIC_FLAGS.push('SHOW_UP_ALSO', 'SHOW_UP_STAY', 'SHOW_UP_TWO');
 const STATIC_PARSE = {
-  LIFE_SAFE_CORES: (e, o) => { if (!Number.isInteger(e.coresGe) || e.coresGe < 1 || e.coresGe > 9) return '"coresGe" must be 1-9'; o.coresGe = e.coresGe; },
+  NO_BLOCK_BY: (e, o) => { const r = noBlockSpec(e); if (r) return r; if (!hasMatch(e.match)) return 'needs a "match"'; o.match = e.match; if (e.lvIn) o.lvIn = e.lvIn; if (e.onlyLv) o.onlyLv = e.onlyLv; },
+  LIFE_SAFE_CORES: (e, o) => { if (e.costLe != null) { if (!Number.isInteger(e.costLe) || e.costLe < 0 || e.costLe > 20) return '"costLe" must be 0-20'; o.costLe = e.costLe; if (e.both === true) o.both = true; return; } if (!Number.isInteger(e.coresGe) || e.coresGe < 1 || e.coresGe > 9) return '"coresGe" must be 1-9'; o.coresGe = e.coresGe; },
   SHOW_UP_ALSO: (e, o) => {
     if (!hasMatch(e.match)) return 'needs a "match"';
     if (e.by != null && !hasMatch(e.by)) return '"by" is a match'; if (e.from != null && !['hand', 'trash', 'burst'].includes(e.from)) return '"from" is hand, trash or burst';
@@ -231,4 +234,37 @@ Object.assign(FX_ACTIONS, {
 });
 /* STATIC LIFE_SAFE_CORES {coresGe}: "your Life can't be reduced by the attacks of opposing Spirits/Ultimates with N or more cores on them" (as long as the card is on the Field at that level) */
 STATIC_FLAGS.push('LIFE_SAFE_CORES');
-const lifeSafeCores = (D, att) => fieldList(D).some(s => flagActive(D, 'LIFE_SAFE_CORES', s, e => totalCores(att) >= e.coresGe));
+/* {costLe, both?}: the same for attacks of Cost N or less Spirits/Ultimates; both: neither player's Life (BSC45-055) */
+const lifeSafeCores = (D, att) => [D, G.p[other(D.key)]].some(q => fieldList(q).some(s => flagActive(q, 'LIFE_SAFE_CORES', s, e => (q === D || !!e.both) && (e.costLe != null ? ccost(CARDS[att.id], att) <= e.costLe : totalCores(att) >= e.coresGe))));
+/* keyword '~X' in a match: "with "X"-named effects" (効果名に「X」を含む): Ultra Holy Life and Great Crush are not Holy Life / Crush, but their names contain them. "High Speed" is also printed as "... Swift". */
+/** @type {Record<string, RegExp>} */
+const FX_NAMED_RE = {};
+const fxNamed = (card, w) => cardHasKeyword(card, w) || (w === 'High Speed' && card.highSpeed === true)
+  || (FX_NAMED_RE[w] || (FX_NAMED_RE[w] = new RegExp("(?:^|\\n|[\\])}-] ?|\\{\\{)(?:[A-Z][\\w'-]* )*(?:[A-Z]\\w*-)?" + (w === 'High Speed' ? '(?:High Speed|Swift)' : w.replace(/[^A-Za-z ]/g, '')) + '(?:(?: -)? [A-Z]\\w*)*\\s*(?:\\(|\\||\\}\\}|\\n|$|:)'))).test(card.desc || card.text || '');
+/* "your <match> Spirits can't be blocked by opposing LV<lvIn> Spirits" / "can only be blocked by opposing LV<onlyLv> Spirits" (then an Ultimate can't block either):
+   action NO_BLOCK_TURN {match, lvIn | onlyLv, all?}: during this turn, one Spirit you choose or (all) every one, also those summoned later; STATIC NO_BLOCK_BY {match, lvIn | onlyLv}: while the card is on the Field. */
+const noBlockSpec = a => { const L = a.lvIn || a.onlyLv; return !!a.lvIn === !!a.onlyLv || !Array.isArray(L) || !L.length || !L.every(n => Number.isInteger(n) && n >= 1 && n <= 5) ? 'needs "lvIn" or "onlyLv": a list of levels' : ''; };
+STATIC_FLAGS.push('NO_BLOCK_BY');
+const noBlockHit = (q, s) => q.onlyLv ? isUlt(s) || !q.onlyLv.includes(lvNo(s)) : !isUlt(s) && q.lvIn.includes(lvNo(s));
+const noBlockLv = (A, att, s) => (A.noBlockTurn || []).some(q => q.turn === G.turnNo && (q.uid != null ? q.uid === att.uid : !isUlt(att) && (!q.match || fxMatch(CARDS[att.id], q.match, att))) && noBlockHit(q, s))
+  || fieldList(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NO_BLOCK_BY' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && !isUlt(att) && fxMatch(CARDS[att.id], e.match, att) && fxIf(A, G.p[other(A.key)], e.if || {}, { selfInst: f }) && noBlockHit(e, s)));
+Object.assign(FX_ACTIONS, {
+  NO_BLOCK_TURN: { chk: a => !noBlockSpec(a) && (a.match == null || hasMatch(a.match)) && (a.all == null || a.all === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'lvIn', 'onlyLv', 'all'].includes(k)),
+    txt: a => `during this turn, ${a.all ? 'all your matching Spirits' : 'one of your matching Spirits'} ${a.onlyLv ? 'can only be blocked by opposing LV' + a.onlyLv.join('/') + ' Spirits' : "can't be blocked by opposing LV" + a.lvIn.join('/') + ' Spirits'}`,
+    can: (c, a) => a.all || ownTargetCands(c, { match: a.match }).some(s => !isUlt(s)),
+    run: async (c, a) => {
+      const q = { turn: G.turnNo, lvIn: a.lvIn, onlyLv: a.onlyLv, match: a.match, uid: null };
+      if (!a.all) { const L = ownTargetCands(c, { match: a.match }).filter(s => !isUlt(s)), t = L.length < 2 ? L[0] : c.p.cpu ? L.slice().sort((x, y) => (+!!x.exhausted - +!!y.exhausted) || bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the Spirit that gets it (glowing).`); if (!t) { c.ctx.did = false; return; } q.uid = t.uid; }
+      c.p.noBlockTurn = (c.p.noBlockTurn || []).filter(x => x.turn === G.turnNo).concat(q); c.ctx.did = true; log(`${_pn(c)}: ${FX_ACTIONS.NO_BLOCK_TURN.txt(a)}.`);
+    } },
+  /* SUBJECT_COST_BATTLE {n}: "during this battle, that Spirit becomes Cost N" */
+  SUBJECT_COST_BATTLE: { chk: a => Number.isInteger(a.n) && a.n >= 0 && a.n <= 12 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)), txt: a => `during this battle, that Spirit becomes Cost ${a.n}`, can: c => !!(c.ctx.attacker || c.ctx.subject),
+    run: async (c, a) => { const t = c.ctx.attacker || c.ctx.subject; t.costB = { b: G.battleNo, n: a.n }; c.ctx.did = true; log(`${_pn(c)}: ${CARDS[t.id].name} becomes Cost ${a.n} during this battle.`); } },
+});
+/* is this Nexus of the other player without effects now? q = the locking player: OPP_FX_LOCK this turn, NEXUS_LOCK costLe, NEXUS_LOCK battle (every LV1 Nexus while this battle lasts; `not`: those unaffected by the effect) */
+let nxLockBusy = false;
+function nexusLocked(q, f) {
+  if (q.fxLockTurn === G.turnNo || (q.nexusLockLe != null && CARDS[f.id].cost <= q.nexusLockLe)) return true;
+  const L = q.nexusLockB; if (!L || nxLockBusy || L.b !== G.battleNo || !G.attacker || L.not.includes(f.uid)) return false;
+  nxLockBusy = true; try { return lvNo(f) === 1; } finally { nxLockBusy = false; }
+}

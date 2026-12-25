@@ -31,7 +31,7 @@ async function runActions0(c, e, trg) {
       for (let k = 1; k < tp && !G.over; k++) { const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }
       if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
     } finally { G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
-    await coreWatchEnd(cw, c.src); await ownDiscardCheck(c, hs);
+    await coreWatchEnd(cw); await ownDiscardCheck(c, hs);
     last = c.ctx.did !== false;
     if (a.cost && !last) return;                        // v0.43: a cost that could not be paid stops the rest of the effect
   }
@@ -96,7 +96,7 @@ function fxValid(it) {
   if (e.oc && (dead || !ocActive(f))) return false;
   if (ctx.noNexus && CARDS[f.id].type === 'Nexus' && !fromHand && !fromTrash) return false;      // v613 DRAW oppNoNexus
   if (e.braved && !f.brave) return false;
-  if ((trg === 'ALLY_ATTACKS' || trg === 'OPP_ATTACKS' || trg === 'ALLY_DESTROYS' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_BLOCKS' || trg === 'ALLY_SUMMONED' || trg === 'ALLY_SUMMON_FX' || trg === 'OPP_REFRESHED' || trg === 'OPP_BP0' || trg === 'SPIRIT_DIED' || (trg === 'ALLY_LIFE_HIT' && (ctx.lifeFx !== 'any' || e.match)) || trg === 'ALLY_LOST' || trg === 'ALLY_DIED' || trg === 'SOUL_PLACED' || trg === 'ALLY_BATTLE_WIN' || trg === 'ALLY_BATTLE_END' || trg === 'BP_REACHED' || trg === 'MAGIC_USED' || trg === 'FLASH_RESOLVED' || trg === 'OPP_MAGIC_USED' || trg === 'AMPLIFY' || trg === 'ALLY_LEAVES' || (trg === 'ADVENT' && fromTrash)) && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;
+  if ((trg === 'ALLY_ATTACKS' || trg === 'OPP_ATTACKS' || trg === 'ALLY_DESTROYS' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BLOCKS' || trg === 'ALLY_SUMMONED' || trg === 'ALLY_SUMMON_FX' || trg === 'OPP_REFRESHED' || trg === 'OPP_BP0' || trg === 'SPIRIT_DIED' || (trg === 'ALLY_LIFE_HIT' && (ctx.lifeFx !== 'any' || e.match)) || trg === 'ALLY_LOST' || trg === 'ALLY_DIED' || trg === 'SOUL_PLACED' || trg === 'ALLY_BATTLE_WIN' || trg === 'ALLY_BATTLE_END' || trg === 'BP_REACHED' || trg === 'MAGIC_USED' || trg === 'FLASH_RESOLVED' || trg === 'OPP_MAGIC_USED' || trg === 'AMPLIFY' || trg === 'ALLY_LEAVES' || (trg === 'ADVENT' && fromTrash)) && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;
   if ((trg === 'BATTLE_WIN' || trg === 'ALLY_BATTLE_WIN') && isUlt(ctx.victimId && { id: ctx.victimId }) && !/Ultimate[^.\n]*destroyed/i.test(CARDS[f.id].desc || '')) return false;      // "only the opposing Spirit is destroyed"
   if (trg === 'OPP_DESTROYED_FX' && isUlt(ctx.victim) && !/destroy[^.\n]*Ultimate|Ultimate[^.\n]*destroy/i.test(CARDS[f.id].desc || '')) return false;
   if (/^ALLY_/.test(trg) && subj && notForUlt(f, subj, e.spiritOnly)) return false;      // v0.264.2 "when your ... Spirit attacks" is not set off by your Ultimate
@@ -109,7 +109,7 @@ function fxValid(it) {
     if (e.match.bpLe != null && !(ctx.bp != null ? ctx.bp <= e.match.bpLe : (subj && bpOf(subj) <= e.match.bpLe))) return false;
   }
   if (e.subjBraved && !(subj && subj.brave && [subj, subj.brave].some(x => (CARDS[x.id].families || []).includes(e.subjBraved)))) return false;
-  if (e.self && subj !== f && (trg === 'BP_REACHED' || trg === 'EXHAUSTED_FX' || trg === 'SOUL_PLACED' || trg === 'ALLY_LIFE_HIT' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_BATTLE_END' || trg === 'ALLY_DESTROYS')) return false;
+  if (e.self && subj !== f && (trg === 'BP_REACHED' || trg === 'EXHAUSTED_FX' || trg === 'SOUL_PLACED' || trg === 'ALLY_LIFE_HIT' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BATTLE_END' || trg === 'ALLY_DESTROYS')) return false;
   if (e.other && subj === f) return false;
   if (e.diffName && subj && CARDS[subj.id].name === CARDS[f.id].name) return false;      // v0.197
   if (e.exOnly && !(ctx.exCount > 0)) return false;      // v0.185 RUMBLE_DISCARD "cards with EX Symbols"
@@ -274,7 +274,7 @@ async function soulToNexus(p, t) {
 }
 /* v430 contractAdvent.freeGe: "(Once per Turn: Same Name) with N or more counters, treat the Soul Core as sent to the Trash" = no Soul Core needed */
 const cadvFree = (p, inst) => { const sp = CARDS[inst.id].contractAdvent; return !!sp.freeGe && p.count >= sp.freeGe && !(p.onceUsed && p.onceUsed['cadvfree:' + CARDS[inst.id].name] === G.turnNo); };
-const advTiming = (p, spec, where) => where === 'fx' ? !handFlashLocked(p) : (where === 'flash' ? (spec.turn === 'EITHER' || G.active === p.key) : (G.active === p.key));      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing
+const advTiming = (p, spec, where) => where === 'fx' ? !handFlashLocked(p) : spec.turn === 'EITHER' ? where === 'flash' && G.step === 5 : G.active === p.key;      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing; EITHER = printed (Either Attack Step): not in the Main Step
 const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn === G.turnNo && (CARDS[inst.id].families || []).includes('Awakened Dragon');   // Contract Field: this turn only
 const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);
 /* rules audit 2026-11-12, manual 17.0 FAQ "About Advent", question 2: no Advent onto a Brave or a Nexus that is treated as a Spirit (only a card spec with nexus:true targets p.nexus). */
@@ -283,7 +283,7 @@ function contractAdventTargets(p, inst, where) {
   if (p.count < (spec.counterGe || 0)) return [];
   if (!summonOK(p, CARDS[inst.id])) return [];
   if (spec.soulTo && !p.reserve.soul && !p.trashCores.soul) return [];      // v425 UTadvent: the Soul Core comes from the Reserve/Trash and goes to the target
-  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp)) && (spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && (!spec.name || fxMatch(CARDS[sp.id], { name: spec.name }, sp)) && ccost(CARDS[sp.id], sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp, true))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
+  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp)) && (spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && (!spec.name || fxMatch(CARDS[sp.id], { name: spec.name, notName: spec.notName }, sp)) && (!spec.color || fxMatch(CARDS[sp.id], { color: spec.color }, sp)) && ccost(CARDS[sp.id], sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp, true))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus ? p.nexus.find(n => n.cores > 0 && isGW(n) && (CARDS[n.id].families || []).includes(spec.orNexus)) || null : null;
@@ -473,7 +473,7 @@ function activatable(p, f, timing) {
   const inFM = !!G && (p.fieldMag || []).includes(f);      // v530 Field Flash: a Magic put onto your Field (zone:'field' ACTIVATE)
   if (!G || (!inTrash && !inMir && !inFM && !fieldList(p).includes(f))) return out;
   const opp = G.p[other(p.key)], L = inTrash || inMir || inFM ? 0 : lvNo(f);
-  if (!inTrash && opp.nexusLockLe != null && card.type === 'Nexus' && card.cost <= opp.nexusLockLe) return out;      // NEXUS_LOCK
+  if (!inTrash && card.type === 'Nexus' && nexusLocked(opp, f)) return out;      // NEXUS_LOCK
   actList(f).forEach(({ e, idx }) => {
     if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
     if (timing && !e.timing.includes(timing)) return;

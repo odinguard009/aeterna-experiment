@@ -14449,7 +14449,7 @@
        "do": "SUMMON_HAND",
        "match": {
         "type": "Spirit",
-        "keyword": "Crush"
+        "keyword": "~Crush"
        },
        "costLe": 6,
        "from": "hand",
@@ -15987,13 +15987,13 @@
     "raw": "[LV1][LV2][LV3] XV Crush (When Summoned) (Once per Turn: Same Name) You can discard ten cards from the opposing decktop. Then, if there is any opposing cards being banished, destroy any number of opposing Spirits/Ultimates up to a total cost of 15."
    },
    {
-    "trigger": "ALLY_LIFE_HIT",
+    "trigger": "ALLY_UNBLOCKED",
     "lv": [
      2,
      3
     ],
     "match": {
-     "keyword": "Crush"
+     "keyword": "~Crush"
     },
     "optional": true,
     "actions": [
@@ -20105,10 +20105,7 @@
    "n": 5,
    "if": {
     "haveSoul": {
-     "keywordAny": [
-      "Curse",
-      "True-Curse"
-     ]
+     "keyword": "~Curse"
     }
    }
   },
@@ -24125,7 +24122,7 @@
       },
       {
        "type": "Spirit",
-       "keyword": "High Speed"
+       "keyword": "~High Speed"
       }
      ]
     },

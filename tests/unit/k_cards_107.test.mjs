@@ -223,9 +223,9 @@ test('K-1087 BS66-XV05 Titus XV: Summoned mills ten then destroys opposing Spiri
     await BS.fireFx(P, 'SUMMONED', a, { subject: a });
     const milled = O.trash.length, left = O.spirits.length;
     a.exhausted = true; a.crushRefT = 0; G.attacker = a;
-    await BS.fireFx(P, 'ALLY_LIFE_HIT', null, { attacker: a });
+    await BS.fireFx(P, 'ALLY_UNBLOCKED', null, { attacker: a });
     const ref1 = !a.exhausted; a.exhausted = true;
-    await BS.fireFx(P, 'ALLY_LIFE_HIT', null, { attacker: a });
+    await BS.fireFx(P, 'ALLY_UNBLOCKED', null, { attacker: a });
     return { milled, left, ref1, ref2: !a.exhausted, partial: BS.CARDS['BS66-XV05'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.ok(r.milled >= 10, JSON.stringify(r)); assert.equal(r.left, 0, JSON.stringify(r));
   assert.equal(r.ref1, true, JSON.stringify(r)); assert.equal(r.ref2, false, JSON.stringify(r));

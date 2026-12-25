@@ -8743,7 +8743,7 @@
     ]
    },
    {
-    "trigger": "ALLY_LIFE_HIT",
+    "trigger": "ALLY_UNBLOCKED",
     "other": true,
     "lv": [
      2,
@@ -37013,15 +37013,59 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
-   "[LV2][LV3] (Your Attack Step)",
-   "While your Spirit with \"Holy Life\"-named effects is attacking, unless the opponent sends a core from their Reserve to the Trash, they can't block."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Holy Life"
+    },
+    "pay": 1,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC49-040",
@@ -39186,7 +39230,7 @@
     "optional": true,
     "match": {
      "type": "Spirit",
-     "keyword": "Holy Life"
+     "keyword": "~Holy Life"
     },
     "if": {
      "byOpp": true,

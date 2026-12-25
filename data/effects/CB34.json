@@ -547,19 +547,59 @@
  },
  {
   "id": "CB34-044",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Geats\" & C5 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents)",
-   "If you control any \"DGP\", return every opposing Nexus to the deckbottom.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "When not blocked, if your Life is at three or less, you can send a core, besides (Soul Core), from your Reserve to your Life."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 7,
    "bp": 7000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Geats"
+   ],
+   "counterGe": 5,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "DGP"
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "all": true,
+      "kind": "nexus",
+      "to": "deckBottom"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "oc": true,
+    "optional": true,
+    "if": {
+     "advented": true,
+     "lifeLe": 3
+    },
+    "actions": [
+     {
+      "do": "RESERVE_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB34-047",

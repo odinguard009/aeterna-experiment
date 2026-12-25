@@ -834,6 +834,60 @@
   ]
  },
  {
+  "id": "BSC49-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Holy Life"
+    },
+    "pay": 1,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC49-044",
   "fxComplete": true,
   "effects": [
@@ -1551,7 +1605,7 @@
     "optional": true,
     "match": {
      "type": "Spirit",
-     "keyword": "Holy Life"
+     "keyword": "~Holy Life"
     },
     "if": {
      "byOpp": true,

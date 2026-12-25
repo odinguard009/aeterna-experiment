@@ -94,6 +94,92 @@
   ]
  },
  {
+  "id": "BSC43-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Diva"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Siegfreeda"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Delis"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Tauris"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Augeria"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any \"Diva\" family Spirit you control. Then, put a core from the Void each to \"Siegfreeda\"/\"Delis\"/\"Tauris\"/\"Augeria\" Spirits, one of each, you control."
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV3] (When Attacks) When not blocked, send an opposing Life to the Trash."
+   }
+  ]
+ },
+ {
   "id": "BSC43-023",
   "fxComplete": false,
   "residual": [

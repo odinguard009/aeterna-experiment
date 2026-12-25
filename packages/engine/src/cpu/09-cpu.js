@@ -14,7 +14,7 @@ function cpuLevelUp(p) {
     let best = null;
     for (const f of p.spirits) {
       const k = lvIndex(f), L = CARDS[f.id].levels;
-      if (!L[k] || k + 1 >= L.length) continue;
+      if (!L[k] || k + 1 >= L.length || (!f.exhausted && flagActive(p, 'EXHAUST_ON_CORE_PUT', f))) continue;      // a core put on it would exhaust it (Headspring)
       const need = L[k + 1].cores - totalCores(f);
       if (need <= 0 || need > p.reserve.n - keep) continue;
       const ratio = (L[k + 1].bp - L[k].bp) / need + cpuPolicy(p).levelFlip(p, f, L[k + 1].bp - L[k].bp);

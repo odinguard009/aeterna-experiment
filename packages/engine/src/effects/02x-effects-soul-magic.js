@@ -290,14 +290,16 @@ FX_ACTIONS.MIRAGE_SET_TRASH = { chk: a => hasMatch(a.match) && (a.from == null |
     await fireFx(c.p, 'MIRAGE_SET', t, {});
   } };
 
-/* v452 Headspring (BS73-066): STATIC EXHAUST_ON_CORE_PUT (to:'all') = "Besides via summon, exhaust every Spirit that has cores being put onto it" (Main Steps). runActions snapshots the Spirits' cores around each action in a Main Step; a Spirit already on the field whose cores grew is exhausted (EXHAUSTED_FX fires as for an effect). */
-const coreWatchBegin = () => { if (!G || !isMainStep()) return null; const m = new Map(); for (const s of [G.p.player, G.p.opponent]) for (const sp of s.spirits) m.set(sp, sp.cores); return m; };
-async function coreWatchEnd(m, src) {
+/* v452 Headspring (BS73-066): STATIC EXHAUST_ON_CORE_PUT (to:'all') = "Besides via summon, exhaust every Spirit that has cores being put onto it" (Main Steps). runActions (effects) and intentCore (the player
+   moves cores by hand) snapshot the Spirits; one already on the Field that got a core or the Soul Core is exhausted by the Nexus's effect (EXHAUSTED_FX fires). */
+const coreWatchBegin = () => { if (!G || !isMainStep()) return null; const m = new Map(); for (const s of [G.p.player, G.p.opponent]) for (const sp of s.spirits) m.set(sp, { n: sp.cores, soul: sp.soul }); return m; };
+async function coreWatchEnd(m) {
   if (!m || G.over) return;
   for (const s of [G.p.player, G.p.opponent]) for (const sp of s.spirits) {
-    if (!m.has(sp) || sp.cores <= m.get(sp) || sp.exhausted || !flagActive(s, 'EXHAUST_ON_CORE_PUT', sp)) continue;
-    sp.exhausted = true; log(`${CARDS[sp.id].name} is exhausted (cores were put onto it).`);
-    const by = [s, G.p[other(s.key)]].find(q => fieldList(q).some(f => fxEntries(f).some(({ e }) => e.flag === 'EXHAUST_ON_CORE_PUT' && (!e.lv || e.lv.includes(lvNo(f)))))) || s; await exhaustedFx(by, src, [sp]);      // the effect that exhausts is the Nexus's own
+    const b = m.get(sp); if (!b || (sp.cores <= b.n && (!sp.soul || b.soul)) || sp.exhausted || !flagActive(s, 'EXHAUST_ON_CORE_PUT', sp)) continue;
+    const by = [s, G.p[other(s.key)]].map(q => ({ q, f: fieldList(q).find(f => fxEntries(f).some(({ e }) => e.flag === 'EXHAUST_ON_CORE_PUT' && (!e.lv || e.lv.includes(lvNo(f))))) })).find(x => x.f);
+    if (!by || fxImmune(s, sp, { p: by.q, opp: G.p[other(by.q.key)], src: by.f, ctx: {} })) continue;
+    sp.exhausted = true; log(`${CARDS[sp.id].name} is exhausted (cores were put onto it).`); await exhaustedFx(by.q, by.f, [sp]);
   }
 }
 

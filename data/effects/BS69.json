@@ -702,7 +702,10 @@
         "Hermes"
        ]
       },
-      "may": true
+      "may": true,
+      "types": [
+       "Nexus"
+      ]
      },
      {
       "do": "DISCARD_FIELD_MAGIC",
@@ -1640,11 +1643,79 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Kinich-Ahau\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom. When it manis, this effect draws +1 card.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Kinich-Ahau",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "viaManifest": false
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom. When it manis, this effect draws +1 card."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "viaManifest": true
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom. When it manis, this effect draws +1 card."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -1745,13 +1816,68 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Your counter +1.",
-   "Then, (Once per Turn: Same Name) if the opposing Life is at two/three, and you control any \"Contractor Kinich-Ahau\", during this battle, this Spirit is unaffected by opposing effects.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "safe",
+      "sameName": true,
+      "then": [
+       {
+        "do": "SELF_UNAFFECTED_TURN",
+        "battle": true
+       }
+      ],
+      "if": {
+       "oppLifeGe": 2,
+       "not": {
+        "oppLifeGe": 4
+       },
+       "controlName": "Contractor Kinich-Ahau"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -1775,16 +1901,16 @@
   "mechanics": [
    "Holy Life"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ALLY_LIFE_HIT",
-    "self": true,
     "lv": [
      1,
      2,
      3
     ],
+    "self": true,
     "actions": [
      {
       "do": "VOID_TO_LIFE",
@@ -1792,10 +1918,35 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
    }
-  ],
-  "residual": [
-   "LV2-3 Ultra Holy Life (When Attacks): when blocked draw from the deckbottom; when not blocked put a Void core on your Life"
   ]
  },
  {

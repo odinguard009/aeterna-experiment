@@ -314,6 +314,71 @@
   }
  },
  {
+  "id": "BSC46-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "eachSpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Asia",
+        "Marika",
+        "Coco",
+        "Mirefa"
+       ],
+       "familyAll": [
+        "Diva"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can put one core from the Void each to every \"Diva\" family \"Asia\"/\"Marika\"/\"Coco\"/\"Mirefa\" you control."
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Asia",
+      "Marika",
+      "Coco",
+      "Mirefa"
+     ],
+     "familyAll": [
+      "Diva"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUBJECT_COST_BATTLE",
+      "n": 3
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Diva\" family \"Asia\"/\"Marika\"/\"Coco\"/\"Mirefa\" is not blocked, during this battle, that target becomes Cost 3."
+   }
+  ]
+ },
+ {
   "id": "BSC46-042",
   "brave": {
    "bp": 5000,

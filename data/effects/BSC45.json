@@ -20,7 +20,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -49,7 +50,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -366,7 +368,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -394,7 +397,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -553,6 +557,110 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Send a core from the opposing Field to the Reserve."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-027",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Braver",
+    "BlazeEmperor Arc",
+    "DarknessEmperor Zanba",
+    "JungleEmperor Volza",
+    "BlizzardEmperor Ullr",
+    "ShiningEmperor Ryute",
+    "StormEmperor Coyo",
+    "VeteranWarrior Ultraman Zero"
+   ],
+   "notName": [
+    "HellBraver",
+    "Mibrock"
+   ],
+   "color": [
+    "red",
+    "purple"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1,
+      "nexus": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1,
+      "nexus": true,
+      "if": {
+       "selfLvGe": 2
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1,
+      "nexus": true,
+      "if": {
+       "selfLvGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "timesPer": {
+       "per": {
+        "type": "Spirit",
+        "name": [
+         "HalberdBraver",
+         "ScytheBraver",
+         "BladeBraver",
+         "BowBraver",
+         "SwordBraver",
+         "AxeBraver",
+         "The Braver",
+         "GiantBraver",
+         "MachBraver",
+         "BlowBraver",
+         "ArtifactBraver",
+         "BlazeEmperor Arc",
+         "DarknessEmperor Zanba",
+         "JungleEmperor Volza",
+         "BlizzardEmperor Ullr",
+         "ShiningEmperor Ryute",
+         "StormEmperor Coyo",
+         "VeteranWarrior Ultraman Zero"
+        ]
+       },
+       "n": 1
+      }
+     }
+    ]
    }
   ]
  },
@@ -814,7 +922,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -842,7 +951,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -875,7 +985,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -1116,7 +1227,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -1145,7 +1257,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -1275,6 +1388,70 @@
   ]
  },
  {
+  "id": "BSC45-055",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Braver",
+    "BlazeEmperor Arc",
+    "DarknessEmperor Zanba",
+    "JungleEmperor Volza",
+    "BlizzardEmperor Ullr",
+    "ShiningEmperor Ryute",
+    "StormEmperor Coyo",
+    "VeteranWarrior Ultraman Zero"
+   ],
+   "notName": [
+    "HellBraver",
+    "Mibrock"
+   ],
+   "color": [
+    "white",
+    "yellow"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "LIFE_SAFE_CORES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "costLe": 4,
+    "both": true,
+    "to": "self",
+    "raw": "[LV1][LV2][LV3] Neither player's Life can be reduced by the attacks of Cost 4 or less Spirits/Ultimates."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-060",
   "fxComplete": true,
   "effects": [
@@ -1333,7 +1510,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -1364,7 +1542,8 @@
       "JungleEmperor Volza",
       "BlizzardEmperor Ullr",
       "ShiningEmperor Ryute",
-      "StormEmperor Coyo"
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
      ],
      "notName": [
       "HellBraver",
@@ -1388,6 +1567,210 @@
      }
     ],
     "raw": "[LV2][LV3] (Your Attack Step) When your LV2/LV3 \"Braver\" Spirit attacks, you can draw a card."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-067",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NO_BLOCK_TURN",
+      "all": true,
+      "match": {
+       "type": "Spirit",
+       "keyword": "~Holy Life"
+      },
+      "lvIn": [
+       2,
+       3
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (Start of Your Attack Step) During this turn, all your Spirits with \"Holy Life\"-named effects can't be blocked by opposing LV2/LV3 Spirits."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 5,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "yellow": 2,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Six-Color Core))}} During this turn, an opposing Spirit can't attack/block. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-070",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Braver",
+    "BlazeEmperor Arc",
+    "DarknessEmperor Zanba",
+    "JungleEmperor Volza",
+    "BlizzardEmperor Ullr",
+    "ShiningEmperor Ryute",
+    "StormEmperor Coyo",
+    "VeteranWarrior Ultraman Zero"
+   ],
+   "notName": [
+    "HellBraver",
+    "Mibrock"
+   ],
+   "color": [
+    "purple",
+    "yellow"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BLOCK_BY",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo",
+      "VeteranWarrior Ultraman Zero"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock"
+     ],
+     "type": "Spirit"
+    },
+    "lvIn": [
+     1
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -1467,7 +1850,7 @@
     ],
     "optional": true,
     "match": {
-     "keyword": "Assault",
+     "keyword": "~Assault",
      "type": "Spirit"
     },
     "if": {
@@ -1484,6 +1867,56 @@
      }
     ],
     "raw": "[LV2] (Your Attack Step) When your Spirit with \"Assault\"-named effects attacks, you can destroy an opposing Cost 2 or less Spirit."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-082",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Braver",
+    "BlazeEmperor Arc",
+    "DarknessEmperor Zanba",
+    "JungleEmperor Volza",
+    "BlizzardEmperor Ullr",
+    "ShiningEmperor Ryute",
+    "StormEmperor Coyo",
+    "VeteranWarrior Ultraman Zero"
+   ],
+   "notName": [
+    "HellBraver",
+    "Mibrock"
+   ],
+   "color": [
+    "green",
+    "blue"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 2
+     },
+     {
+      "do": "MILL_OPP",
+      "n": 5,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] {{Great Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses. When refreshed via this effect, discard five cards from the opposing decktop."
    }
   ]
  },

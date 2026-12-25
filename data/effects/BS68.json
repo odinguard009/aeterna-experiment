@@ -1033,10 +1033,53 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Kinich-Ahau\", during this turn, an opposing Spirit/Ultimate can't block.",
-   "[LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "controlName": "Contractor Kinich-Ahau"
+    },
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "n": 1,
+      "mark": "noBlockTurn"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Kinich-Ahau\", during this turn, an opposing Spirit/Ultimate can't block."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -1139,14 +1182,65 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}}",
-   "During Set",
-   "When your Spirit with \"Holy Life\"-named effects attacks, if you control any \"Contractor Kinich-Ahau\", you can draw a card from the deckbottom.",
-   "Then, during this battle, the effect of every opposing LV1 Nexus can't activate.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; When not blocked, put a core from the Void to your Life."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Holy Life"
+    },
+    "if": {
+     "controlName": "Contractor Kinich-Ahau"
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "NEXUS_LOCK",
+      "lv1": true,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -1197,14 +1291,87 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "(Once per Turn: Same Name) You can return a \"Puppet Beast\" family Spirit card/Magic card from your Trash to the Hand.",
-   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
-   "[LV2][LV3] (Start of Your Attack Step)",
-   "During this turn, a \"Puppet Beast\" family Spirit you control can only be blocked by opposing LV2 Spirits."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "family": [
+        "Puppet Beast"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Magic"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) You can return a \"Puppet Beast\" family Spirit card/Magic card from your Trash to the Hand."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NO_BLOCK_TURN",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Puppet Beast"
+       ]
+      },
+      "onlyLv": [
+       2
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (Start of Your Attack Step) During this turn, a \"Puppet Beast\" family Spirit you control can only be blocked by opposing LV2 Spirits."
+   }
   ]
  },
  {
@@ -1240,14 +1407,76 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Kinich-Ahau\" & C5 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Manifests/Attacks)",
-   "During this turn, you can give every opposing Spirit/Ultimate -10000 BP, and return them to the deckbottom when they reach 0 BP.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Kinich-Ahau",
+   "counterGe": 5,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "all": true,
+      "zeroBottom": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "all": true,
+      "zeroBottom": true
+     }
+    ],
+    "raw": "[LV2][LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -1255,13 +1484,72 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{burst|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}}",
-   "Summon this card without paying the cost.",
-   "Then, return opposing LV1/LV3/LV5 Spirits/Ultimates, one of each, to the deckbottom.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "lv": [
+      1
+     ]
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "lv": [
+      3
+     ]
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "lv": [
+      5
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {

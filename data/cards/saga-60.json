@@ -38166,14 +38166,71 @@
   "image": "PC09-X03.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[Team: Luminas]",
-   "Flash - (Your Turn) (Once per Turn: Same Name) You can switch this card from the Hand with a Cost 4/7 \"Shinjou Hinaki\" you control in the same condition. When you've done so, return two Luminas Spirit cards from your Trash to the Hand.",
-   "[LV2][LV3] (Your Attack Step) When your Luminas Spirit is not blocked, during that battle, that Spirit becomes Cost 3."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 0,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SWAP_HAND_WITH_FIELD",
+      "match": {
+       "name": [
+        "Shinjou Hinaki"
+       ],
+       "type": "Spirit",
+       "costIn": [
+        4,
+        7
+       ]
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "team": "Luminas"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "team": "Luminas"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUBJECT_COST_BATTLE",
+      "n": 3
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PC10-001",

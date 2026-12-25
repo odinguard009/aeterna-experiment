@@ -129,7 +129,7 @@ async function intentBraveField(p, f, sep) {
 }
 /* core and Soul Core moves on the own field (Main Step), as the buttons of the field card dialog */
 async function intentCore(p, f, op) {
-  const gw = isGW(f), others = fieldList(p).filter(x => x !== f && !isGW(x));      // nothing can be moved onto a Grandwalker Nexus (p. 22)
+  const cw = coreWatchBegin(), gw = isGW(f), others = fieldList(p).filter(x => x !== f && !isGW(x));      // nothing can be moved onto a Grandwalker Nexus (p. 22)
   let ok = false;
   if (op === 'add') ok = !gw && addCore(p, f);
   else if (op === 'remove') ok = !gw && removeCore(p, f);
@@ -156,6 +156,7 @@ async function intentCore(p, f, op) {
     const target = L.find(x => x.uid === t);
     if (target && seatCan(p.key) && isMainStep() && fieldList(p).includes(f)) { if (op === 'move') moveCore(p, f, target); else swapSoul(p, f, target); ok = true; }
   }
+  if (ok) await coreWatchEnd(cw);
   boardView(); return ok;
 }
 async function intentAttack(key, f) {

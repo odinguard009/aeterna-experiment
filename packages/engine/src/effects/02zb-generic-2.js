@@ -15,6 +15,7 @@ FX_TRIGGERS.push('ALLY_SUMMON_FX', 'OPP_REFRESHED', 'OPP_BP0'); STATIC_FLAGS.pus
 Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its When Summoned effect', OPP_REFRESHED: 'When an opposing Spirit refreshes', OPP_BP0: 'When an opposing Spirit is brought to 0 BP' });
 /* conditions: milledOppTurn (bool), depletedByFam / returnedByFam / lostFam / legacyFam ("<family>"), pickedMatch {match}, pickedBpGe */
 const FX_COND2 = {
+  viaManifest: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'mani') === v },
   /* v673 every: [conditions]: all of them (for two conditions with the same key); subjLvIn: the level of the Spirit the trigger names; onlyOwn {match, type}: "if your only <type>s are <match>" (Soul State and pre-advent cards included for Spirits);
      haveAny <match>: a card on your Field, a Brave combined there or your set Mirage; peekedOdd: the Cost seen by PEEK_OPP_BURST; ownSummonNo: this is your Nth summon this turn */
   every: { ok: v => Array.isArray(v) && v.length > 1 && v.every(x => !!x && typeof x === 'object' && Object.keys(x).every(k => FX_COND_KEYS.has(k))), is: (o, v, x) => v.every(q => fxIf(o, G.p[other(o.key)], q, x)) },

@@ -122,7 +122,7 @@ const removedDrawLocked = () => { const src = G && G.fxSrc, k = src && CARDS[src
   if (G.noDraw && G.noDraw.turn === G.turnNo && (ownerOf(src) || {}).key === G.noDraw.key && (k.colors || [k.symbol]).includes(G.noDraw.color)) return true;      // v522 DEPLOY_SELF_FROM lockOppDraw
   return [G.p.player, G.p.opponent].some(q => q.removed.some(r => (CARDS[r.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'NO_DRAW_REMOVED'))); };
 
-/* v484 REFRESH_ATTACKER_ONCE {}: "your Spirits with Crush-named effects, when they aren't blocked, can refresh once per turn per Spirit" (BS66-XV05; ALLY_LIFE_HIT = an unblocked attack reached the Life). Refreshes ctx.attacker (or the subject) when exhausted and not yet refreshed this turn by this effect. */
+/* v484 REFRESH_ATTACKER_ONCE {}: "your Spirits with Crush-named effects, when they aren't blocked, can refresh once per turn per Spirit" (BS66-XV05, ALLY_UNBLOCKED). Refreshes ctx.attacker (or the subject) when exhausted and not yet refreshed this turn by this effect. */
 FX_ACTIONS.REFRESH_ATTACKER_ONCE = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => 'refresh the attacking Spirit (once per turn per Spirit)',
   can: c => { const t = c.ctx.attacker || c.ctx.subject; return !!t && t.exhausted && t.crushRefT !== G.turnNo; },

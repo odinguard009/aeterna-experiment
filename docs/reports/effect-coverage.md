@@ -5,7 +5,7 @@
 | Tag | Kind | Meaning | Engine | Status | Cards |
 |---|---|---|---|---|---|
 | T_SUMMONED | trigger | (When Summoned) | SUMMONED | wired | 4523 |
-| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5364 |
+| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5365 |
 | T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 430 |
 | T_ALLY_BLOCKED | trigger | When your X is blocked | ALLY_BLOCKED | wired | 160 |
 | T_ALLY_SUMMONED | trigger | When your target Spirit is summoned (Neo-Core Charge) | ALLY_SUMMONED | wired | 441 |
@@ -46,8 +46,8 @@
 | C_LIFE | condition | If your Life is N or less | lifeLe / lifeGe | wired | 228 |
 | C_COUNTER | condition | Counter N or more / C-cost | counterGe | wired | 581 |
 | C_CONTROL | condition | If you control (incl. Soul State) a named card | controlName / hasName | wired | 575 |
-| C_ONCE | condition | (Once per Turn: Same Name) | once / sameName | wired | 847 |
-| C_OPP_TURN | condition | Opposing turn / Your turn | oppTurn | partial | 806 |
+| C_ONCE | condition | (Once per Turn: Same Name) | once / sameName | wired | 848 |
+| C_OPP_TURN | condition | Opposing turn / Your turn | oppTurn | partial | 805 |
 | C_LEVEL | condition | [LV1][LV2] level gating | lv | wired | 12444 |
 | S_MUST_BLOCK | static | Must block if possible | STATIC flag MUST_BLOCK | wired | 189 |
 | S_NO_RETURN | static | Can't be returned from the Field | STATIC flag NO_RETURN | wired | 139 |
@@ -80,7 +80,7 @@
 | T_BLOCKS | trigger | (When Blocks): this Spirit blocks | BLOCKS; ATTACKS with alsoBlocks:true | wired | 252 |
 | T_DESTROYED | trigger | (When Destroyed) | DESTROYED | partial | 656 |
 | M_OPTIONAL | modifier | 'You can' = optional; 'You do' = mandatory | optional:true | wired | 6683 |
-| M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2010 |
+| M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2011 |
 | M_IF_YOU_DO | modifier | 'You can X. If you do / When you've done so, Y' | if:{prev:true} | wired | 1299 |
 | M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2055 |
 | M_UP_TO | modifier | 'Up to X' can be 0 | human may stop / choose 0 | wired | 909 |
@@ -228,7 +228,7 @@
 - **K_GRANDWALKER** (partial, 1466 cards): Grandwalker Nexus core effects. Core Charge, Grand Skill/Field are per card
 - **S_UNAFFECTED** (partial, 1328 cards): Unaffected by opposing effects. Banve, Unnis, Z Thunder
 - **A_REMOVED_ZONE** (partial, 958 cards): Put onto the Removed Zone (hand, Trash, Spirit). {"do":"SEND_REMOVED","n":1}
-- **C_OPP_TURN** (partial, 806 cards): Opposing turn / Your turn. Your Turn limit on Flash only partly
+- **C_OPP_TURN** (partial, 805 cards): Opposing turn / Your turn. Your Turn limit on Flash only partly
 - **T_DESTROYED** (partial, 656 cards): (When Destroyed). {"trigger":"DESTROYED","lv":[2]}
 - **A_REVEAL_DECK** (partial, 620 cards): Reveal N cards from the decktop and pick. Spirit/Nexus reveal-and-deploy not generic yet
 - **K_MIRAGE** (partial, 608 cards): Mirage. 

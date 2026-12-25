@@ -5272,56 +5272,38 @@
    ],
    "deck_incomplete": [
     "BS67-X08",
-    "BS68-047",
     "BS68-049",
     "BS68-050",
-    "BS68-051",
     "BS68-052",
     "BS68-053",
-    "BS68-054",
-    "BS68-057",
-    "BS68-058",
     "BS68-073",
     "BS68-081",
     "BS68-082",
     "BS68-NX03",
     "BS68-X06",
-    "BS69-046",
-    "BS69-050",
-    "BS69-052",
     "BS69-054",
     "BS69-075",
     "BS69-087",
     "BS69-X07",
-    "BS71-047",
     "BS71-CP05",
     "BS71-RV006",
     "P033"
    ],
    "order_cards": [
     "BS67-X08",
-    "BS68-047",
     "BS68-049",
     "BS68-050",
-    "BS68-051",
     "BS68-052",
     "BS68-053",
-    "BS68-054",
-    "BS68-057",
-    "BS68-058",
     "BS68-073",
     "BS68-081",
     "BS68-082",
     "BS68-NX03",
     "BS68-X06",
-    "BS69-046",
-    "BS69-050",
-    "BS69-052",
     "BS69-054",
     "BS69-075",
     "BS69-087",
     "BS69-X07",
-    "BS71-047",
     "BS71-CP05",
     "BS71-RV006",
     "P033"
@@ -27966,14 +27948,14 @@
     "name": "Tortoise Drill",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-057",
     "name": "Vultur Chainsaw",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-NX01",
@@ -28218,7 +28200,7 @@
     "name": "The ElecticToolcraftBird WoodStork-Driver",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-047",
@@ -40393,7 +40375,7 @@
     "name": "Nut kun",
     "type": "Spirit",
     "cost": 2,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-048",
@@ -40421,7 +40403,7 @@
     "name": "Bison Jigsaw",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-052",
@@ -40442,21 +40424,21 @@
     "name": "Tortoise Drill",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-057",
     "name": "Vultur Chainsaw",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-058",
     "name": "Gigant Hammer",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-073",
@@ -40498,7 +40480,7 @@
     "name": "The ElecticToolcraftBird WoodStork-Driver",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-047",
@@ -40512,14 +40494,14 @@
     "name": "Caracara Calipers",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-052",
     "name": "Coati Chisel",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-054",
@@ -40554,7 +40536,7 @@
     "name": "Horse Brush",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-CP05",

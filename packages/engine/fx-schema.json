@@ -78,6 +78,7 @@
   "OPP_REFRESHED",
   "OPP_BP0",
   "OPP_MILLED",
+  "ALLY_UNBLOCKED",
   "SHOWED_UP"
  ],
  "conditions": [
@@ -233,6 +234,7 @@
   "viaHS",
   "viaLegacy",
   "viaMagirrate",
+  "viaManifest",
   "viaShowUp",
   "voidGe"
  ],
@@ -344,7 +346,8 @@
   "SHOW_UP_ALSO",
   "SHOW_UP_STAY",
   "SHOW_UP_TWO",
-  "LIFE_SAFE_CORES"
+  "LIFE_SAFE_CORES",
+  "NO_BLOCK_BY"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -392,6 +395,7 @@
   "besides",
   "blockerType",
   "blockingOnly",
+  "both",
   "bp",
   "bpGe",
   "bpLe",
@@ -434,6 +438,7 @@
   "kind",
   "lifeFx",
   "lv",
+  "lvIn",
   "lvLimit",
   "magic",
   "match",
@@ -453,6 +458,7 @@
   "onceGame",
   "onceKey",
   "oncePer",
+  "onlyLv",
   "oppAtk",
   "optional",
   "other",
@@ -929,6 +935,7 @@
     "keyword",
     "levels",
     "noSoul",
+    "notKeyword",
     "toSubject",
     "whileIf"
    ]
@@ -1847,6 +1854,7 @@
   },
   "NEXUS_LOCK": {
    "fields": [
+    "battle",
     "costLe",
     "lv1"
    ]
@@ -1856,6 +1864,14 @@
   },
   "NO_BLOCK_INFERIOR_BATTLE": {
    "fields": []
+  },
+  "NO_BLOCK_TURN": {
+   "fields": [
+    "all",
+    "lvIn",
+    "match",
+    "onlyLv"
+   ]
   },
   "NO_BP_DESTROY": {
    "fields": []
@@ -2430,7 +2446,9 @@
    "fields": []
   },
   "SELF_UNAFFECTED_TURN": {
-   "fields": []
+   "fields": [
+    "battle"
+   ]
   },
   "SEND_REMOVED": {
    "fields": [
@@ -2573,6 +2591,11 @@
     "n",
     "symbols",
     "unblockable"
+   ]
+  },
+  "SUBJECT_COST_BATTLE": {
+   "fields": [
+    "n"
    ]
   },
   "SUMMON_ACCEL_SELF": {

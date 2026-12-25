@@ -1364,10 +1364,7 @@
    "n": 5,
    "if": {
     "haveSoul": {
-     "keywordAny": [
-      "Curse",
-      "True-Curse"
-     ]
+     "keyword": "~Curse"
     }
    }
   },

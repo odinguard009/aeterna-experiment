@@ -193,9 +193,9 @@ test('RA-14 no Advent onto a Brave or a Nexus treated as a Spirit (Advent FAQ Q2
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${main}
     const br = BS.mkInst('BS10-062'), nx = BS.mkInst('BS01-100'), sp = BS.mkInst('BS60-008'); for (const x of [br, nx, sp]) x.cores = 2;
-    nx.asSpirit = true; P.reserve.soul = true; P.reserve.n = 0; const a = BS.mkInst('BS44-RV002'); P.hand = [a];
-    P.spirits = [br, nx]; const none = contractAdventTargets(P, a, 'main').length;
-    P.spirits = [br, nx, sp]; const T = contractAdventTargets(P, a, 'main');
+    G.step = 5; nx.asSpirit = true; P.reserve.soul = true; P.reserve.n = 0; const a = BS.mkInst('BS44-RV002'); P.hand = [a];
+    P.spirits = [br, nx]; const none = contractAdventTargets(P, a, 'flash').length;
+    P.spirits = [br, nx, sp]; const T = contractAdventTargets(P, a, 'flash');
     return [none, T.length, T[0] === sp];
   })()`);
   assert.deepEqual(r, [0, 1, true]);
