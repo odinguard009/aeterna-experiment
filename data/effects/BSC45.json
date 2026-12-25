@@ -270,6 +270,99 @@
   ]
  },
  {
+  "id": "BSC45-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 6,
+      "may": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Vanity Deity",
+        "Deified General"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can discard six cards from your decktop. Then, return a \"Vanity Deity\"/\"Deified General\" family card from the Trash to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "match": {
+     "family": [
+      "Vanity Deity",
+      "Deified General"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC45-025",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "untilOne": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send cores from every opposing Spirit/Ultimate to the Reserve so that one core left on each of them."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1,
+      "nexus": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Send a core from the opposing Field to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "BSC45-030",
   "fxComplete": true,
   "effects": [
@@ -500,6 +593,43 @@
   ]
  },
  {
+  "id": "BSC45-040",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_LOST",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true
+     }
+    ],
+    "raw": "[LV1][LV2] {{ws|1}} (When Attacks) When this Spirit is blocked, the opponent exhausts a Spirit they control."
+   }
+  ]
+ },
+ {
   "id": "BSC45-046",
   "fxComplete": true,
   "effects": [
@@ -726,6 +856,44 @@
   ]
  },
  {
+  "id": "BSC45-060",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_ALL_OPP",
+      "sameCostAttacker": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_ALL_OPP",
+      "sameCostAttacker": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC45-073",
   "fxComplete": true,
   "effects": [
@@ -773,6 +941,52 @@
   ],
   "mechanics": [
    "Accel"
+  ]
+ },
+ {
+  "id": "BSC45-076",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "keyword": "Assault",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 2,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your Spirit with \"Assault\"-named effects attacks, you can destroy an opposing Cost 2 or less Spirit."
+   }
   ]
  },
  {
@@ -827,6 +1041,47 @@
   ]
  },
  {
+  "id": "BSC45-091",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "SUMMON_TAX",
+    "n": 1,
+    "anyType": true,
+    "match": {
+     "costLe": 3,
+     "typeAny": [
+      "Spirit",
+      "Ultimate",
+      "Brave"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "NO_OPP_BURST",
+    "mode": "attacking",
+    "burstType": "Spirit",
+    "match": {
+     "costGe": 6,
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-094",
   "magic": {
    "timing": [
@@ -839,5 +1094,99 @@
   "residual": [
    "Main (Once per Turn: Same Name) Draw two cards. Then, reveal a card from your decktop. If that's a Red card, after adding it to the Hand, if your Hand is five or less, return this card to the Hand. Return any remaining card to the decktop or deckbottom."
   ]
+ },
+ {
+  "id": "BSC45-095",
+  "fxComplete": true,
+  "handUnaffected": true,
+  "handCost": {
+   "n": 2,
+   "if": {
+    "attackStep": true,
+    "oppTurn": true
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "n": 2,
+        "match": {
+         "symbolsGe": 1,
+         "symbolsLe": 1,
+         "typeAny": [
+          "Spirit",
+          "Ultimate"
+         ]
+        }
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "match": {
+         "symbolsGe": 1,
+         "symbolsLe": 1,
+         "typeAny": [
+          "Spirit",
+          "Ultimate"
+         ]
+        }
+       },
+       {
+        "do": "DESTROY",
+        "nexus": true
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "BSC45-096",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "zone": "trash",
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your Spirits are destroyed by the opponent, you can return this card from the Trash to the Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_ANY",
+     "kind": "spirit",
+     "exhaustedOnly": true,
+     "costLe": 4
+    }
+   ]
+  }
  }
 ]

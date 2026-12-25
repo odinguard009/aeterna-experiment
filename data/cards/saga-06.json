@@ -16218,7 +16218,8 @@
   "block": "34",
   "saga": 6,
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "noText": true
   },
   "fxComplete": false,
   "residual": [
@@ -24454,6 +24455,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -24489,6 +24493,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 3
    }
   ],
@@ -24523,6 +24530,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -24553,6 +24563,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -24589,6 +24602,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -24619,6 +24635,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -24655,6 +24674,9 @@
   "symbols": 2,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 3
    }
   ],
@@ -24690,6 +24712,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 3
    }
   ],
@@ -24723,6 +24748,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -24759,6 +24787,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 3
    }
   ],
@@ -24794,6 +24825,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -24828,6 +24862,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -24868,6 +24905,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -24906,6 +24946,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 3
    }
   ],
@@ -24936,6 +24979,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 4
    }
@@ -24971,6 +25017,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 4
    }
@@ -28190,7 +28239,9 @@
   "saga": 6,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Diva"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -28328,6 +28379,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -28361,6 +28415,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -28396,6 +28453,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -28429,6 +28489,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -30588,6 +30651,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -30618,6 +30684,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -30650,6 +30719,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -30680,6 +30752,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -30712,6 +30787,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -30742,6 +30820,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }

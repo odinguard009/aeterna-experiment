@@ -43,6 +43,52 @@
   ]
  },
  {
+  "id": "CB24-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "OWN_LIFE_TO_VOID",
+      "n": 1,
+      "noBurst": true
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By sending a core from your Life to the Void, draw two cards. You can't activate Burst effects/Rebirth via this effect."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
   "id": "CB24-028",
   "fxComplete": false,
   "residual": [
@@ -57,6 +103,61 @@
    "count": 4,
    "bp": 3000
   }
+ },
+ {
+  "id": "CB24-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 3,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Spirit with three cores or less on it, and when destroys, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OWN",
+      "may": true,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Enemy"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY_OPP_OWN",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can destroy an \"Enemy\" family Spirit you control. When you've done so, the opponent destroys a Spirit they control."
+   }
+  ]
  },
  {
   "id": "CB24-033",
@@ -177,6 +278,58 @@
    "During Brave",
    "While braved to \"Armed Hibiki\", this Spirit gains two Purple symbols."
   ]
+ },
+ {
+  "id": "CB24-074",
+  "fxComplete": true,
+  "handCost": {
+   "n": 4,
+   "if": {
+    "ownAttacker": {
+     "name": [
+      "Drive"
+     ],
+     "notName": [
+      "DriveCat",
+      "Driver",
+      "Driven"
+     ]
+    }
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 15000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "RETURN_TRASH",
+     "n": 1,
+     "match": {
+      "name": [
+       "Tridoron"
+      ],
+      "exact": true,
+      "typeAny": [
+       "Spirit",
+       "Brave",
+       "Nexus",
+       "Magic",
+       "Ultimate"
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB24-CP06",

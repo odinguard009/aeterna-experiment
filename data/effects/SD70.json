@@ -134,6 +134,61 @@
   }
  },
  {
+  "id": "SD70-012",
+  "fxComplete": true,
+  "handCost": {
+   "n": 0,
+   "if": {
+    "ownAttacker": {
+     "family": [
+      "Persona"
+     ],
+     "type": "Spirit"
+    }
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "costLe": 4,
+        "noBraveCost": true
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "costRank": "lowest"
+       }
+      ]
+     ],
+     "if": {
+      "counterGe": 5
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 4,
+     "noBraveCost": true,
+     "if": {
+      "not": {
+       "counterGe": 5
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "SD70-CX01",
   "fxComplete": false,
   "residual": [

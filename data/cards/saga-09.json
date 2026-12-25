@@ -15417,7 +15417,11 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "family": [
+    "Ogre Wizard"
+   ],
+   "costGe": 4
   }
  },
  {
@@ -22410,7 +22414,10 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "family": [
+    "Fusion Beast"
+   ]
   }
  },
  {
@@ -24517,6 +24524,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -28243,6 +28253,9 @@
   ],
   "brave": {
    "bp": 5000,
+   "family": [
+    "Diva"
+   ],
    "costGe": 1
   },
   "fxComplete": false,
@@ -28267,6 +28280,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -28302,6 +28318,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -28336,6 +28355,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -31515,6 +31537,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -31561,6 +31586,9 @@
    "blue"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -35670,6 +35698,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -35708,6 +35739,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -35745,6 +35779,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -35781,6 +35818,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -35827,6 +35867,9 @@
    "white"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -39002,6 +39045,9 @@
   ],
   "brave": {
    "bp": 6000,
+   "family": [
+    "Ruin Dragon"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -39103,7 +39149,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Champion",
+    "Mega",
+    "Rookie",
+    "Ultimate"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39137,6 +39188,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -39175,6 +39229,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -39218,6 +39275,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -39260,6 +39320,9 @@
    "red"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -43493,6 +43556,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -43529,6 +43595,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -43567,6 +43636,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -43603,6 +43675,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }

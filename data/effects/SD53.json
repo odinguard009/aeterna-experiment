@@ -9,6 +9,9 @@
   ],
   "brave": {
    "bp": 2000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   }
  },
@@ -22,6 +25,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   }
  },
@@ -35,6 +41,9 @@
   ],
   "brave": {
    "bp": 2000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   }
  },
@@ -48,6 +57,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   }
  },

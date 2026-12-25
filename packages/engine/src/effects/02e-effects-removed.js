@@ -9,10 +9,10 @@ function refreshOne(t) { if (t.gpNoRefresh || (G && ownerOf(t) && flagActiveFiel
   if (t.heavy) t.heavy = false; else { const was = t.exhausted; t.exhausted = false; if (was) refreshedEv(t); } }          // one Refresh: Heavy Exhaust -> Exhaust, Exhaust -> Ready
 function toRemoved(owner, card) { owner.removed.push(card); if (G && G.evQ && !G.over) G.evQ.push({ type: 'REMOVED', key: owner.key }); }
 /* 2026-12-25: a card banished from the game (JP ゲームから除外) is not in the Removed Zone (JP 手元): it is in p.banished, which nothing brings back and no Removed Zone effect counts */
-function toBanished(owner, card) { owner.banished.push(card); }
+function toBanished(owner, card) { if (!banishInstead(owner, card)) owner.banished.push(card); }
 function fromHandRemoved(owner, card) { removeFrom(owner.hand, card); toRemoved(owner, card); }
 const _nm = c => CARDS[c.src.id].name;
-const handSafe = (h, o, c) => !!CARDS[h.id].handUnaffected || (!!o && handLocked(o, c, h));
+const handSafe = (h, o, c) => (hu => !!hu && (hu === true || (!!o && fxIf(o, G.p[other(o.key)], hu.if, {}))))(CARDS[h.id].handUnaffected) || (!!o && handLocked(o, c, h));
 /* v0.58 STATIC HAND_UNAFFECTED: "your Hand is unaffected by opposing effects" while that Field card (level, condition) is active */
 const handLocked = (o, c, h) => !!c && c.p !== o && fieldList(o).some(f => flagActive(o, 'HAND_UNAFFECTED', f, e => !e.match || (!!h && fxMatch(CARDS[h.id], e.match))));      // v620 match: only matching Hand cards      // v0.47 Lightning Tempest: "this card in Hand/Removed Zone is unaffected by opposing effects"
 /* v0.258 "up to N": after the first target a human may stop (the CPU keeps taking targets) */
@@ -46,7 +46,8 @@ Object.assign(FX_ACTIONS, {
     cands: (c, a) => c.opp.spirits.filter(t => (a && a.ignoreImmune === true || !fxImmune(c.opp, t)) && !(a && a.blockerOnly && t !== c.ctx.blocker) && !(a && a.attackingOnly && t !== G.attacker)),      // v646 attackingOnly: "target an opposing attacking Spirit" (26RDB01-030 on Blocks)      // v157 blockerOnly: "target an opposing blocking Spirit"
     can: (c, a) => FX_ACTIONS.BP_MINUS.cands(c, a).length > 0,
     run: async (c, a) => {
-      const L = FX_ACTIONS.BP_MINUS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
+      let L = FX_ACTIONS.BP_MINUS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
+      if (c.p.cpu && a.zeroDestroy && !(a.targets > 1) && L.some(t => bpOf(t) <= a.n)) L = L.filter(t => bpOf(t) <= a.n);      // v672 the CPU takes a target that this destroys
       const T = await pickOppSpirits(c, L, a.targets || 1, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit to give -${a.n} BP (glowing).`);
       if (!T.length) { c.ctx.did = false; return; }
       for (const t of T) { t.bpMod = (t.bpMod || 0) - a.n; log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} gets -${a.n} BP (${bpOf(t)} BP).`); }

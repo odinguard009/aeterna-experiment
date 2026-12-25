@@ -25496,6 +25496,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "Sleeves"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -25540,6 +25543,10 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -25583,6 +25590,9 @@
   ],
   "brave": {
    "bp": 6000,
+   "family": [
+    "Sleeves"
+   ],
    "costGe": 5
   },
   "fxComplete": false,
@@ -25630,7 +25640,11 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "MS",
+    "Support Fighter"
+   ],
+   "costLe": 5
   },
   "fxComplete": false,
   "residual": [
@@ -25675,6 +25689,11 @@
   ],
   "brave": {
    "bp": 4000,
+   "family": [
+    "MA",
+    "MS",
+    "Support Fighter"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -25763,6 +25782,9 @@
   ],
   "brave": {
    "bp": 6000,
+   "family": [
+    "ZAFT"
+   ],
    "costGe": 5
   },
   "fxComplete": false,
@@ -25809,6 +25831,10 @@
   ],
   "brave": {
    "bp": 2000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 2
   },
   "fxComplete": false,
@@ -25854,6 +25880,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -25900,6 +25929,10 @@
   ],
   "brave": {
    "bp": 2000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -25946,6 +25979,9 @@
   ],
   "brave": {
    "bp": 2000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -25993,6 +26029,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -26084,6 +26123,10 @@
   ],
   "brave": {
    "bp": 7000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 6
   },
   "fxComplete": false,
@@ -29435,6 +29478,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -29473,6 +29519,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -29513,6 +29562,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -29552,6 +29604,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -29590,6 +29645,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -33601,6 +33659,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -33637,6 +33698,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -33675,6 +33739,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -33712,6 +33779,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -33748,6 +33818,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -36955,6 +37028,10 @@
   ],
   "brave": {
    "bp": 1000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 7
   },
   "fxComplete": false,
@@ -37002,6 +37079,10 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -37048,6 +37129,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -37138,6 +37222,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -37227,6 +37314,10 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -37273,7 +37364,9 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "ZAFT"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37364,6 +37457,9 @@
   ],
   "brave": {
    "bp": 4000,
+   "family": [
+    "ZAFT"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -37410,6 +37506,10 @@
   ],
   "brave": {
    "bp": 6000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -37499,6 +37599,9 @@
   ],
   "brave": {
    "bp": 2000,
+   "family": [
+    "MS"
+   ],
    "costGe": 2
   },
   "fxComplete": false,
@@ -37544,6 +37647,10 @@
   ],
   "brave": {
    "bp": 4000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -37619,6 +37726,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -37661,6 +37771,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -37700,6 +37813,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 6
    }
@@ -37743,6 +37859,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -37782,6 +37901,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -37825,6 +37947,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -41471,6 +41596,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -41508,6 +41636,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -41544,6 +41675,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }

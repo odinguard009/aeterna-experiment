@@ -240,12 +240,54 @@
    "bp": 5000,
    "costGe": 5
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can put a core from the Void each to your Reserve and an \"Astral Deity\" family Spirit you control.",
-   "During Brave (When Attacks)",
-   "The opponent can't activate Burst effects. Also, when blocked, this Spirit can refresh."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Astral Deity"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can put a core from the Void each to your Reserve and an \"Astral Deity\" family Spirit you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "raw": "During Brave (When Attacks) The opponent can't activate Burst effects. Also, when blocked, this Spirit can refresh."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "braved": true,
+    "self": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
   ]
  },
  {
@@ -354,5 +396,47 @@
    "During Brave (When Attacks)",
    "Discard two cards from the opposing decktop. Also, if this Spirit is \"SunDragonDeity\", during this battle, cards from the Hand/Removed Zone/Trash that share the same color as the discarded card can't be used by the opponent."
   ]
+ },
+ {
+  "id": "BSC50-034",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY_NEXUS_ANY",
+       "n": 2,
+       "noFx": true
+      },
+      {
+       "do": "DRAW",
+       "n": 1,
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 5000,
+       "to": "pick",
+       "match": {
+        "hasBrave": true
+       }
+      }
+     ]
+    }
+   }
+  }
  }
 ]

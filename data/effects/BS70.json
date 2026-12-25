@@ -1128,10 +1128,64 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{burst|After your Life is reduced}} Summon this card without paying the cost.",
-   "[LV1][LV2] (When Summoned) You can draw a card from the deckbottom. When summoned via a Burst effect, if you control any \"Primordial\" family Nexus, including being in Soul State, this effect draws +1 card."
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "viaBurst": true,
+     "nexusGe": {
+      "n": 1,
+      "family": "Primordial",
+      "soul": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card from the deckbottom. When summoned via a Burst effect, if you control any \"Primordial\" family Nexus, including being in Soul State, this effect draws +1 card."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "not": {
+      "viaBurst": true,
+      "nexusGe": {
+       "n": 1,
+       "family": "Primordial",
+       "soul": true
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card from the deckbottom. When summoned via a Burst effect, if you control any \"Primordial\" family Nexus, including being in Soul State, this effect draws +1 card."
+   }
   ]
  },
  {
@@ -1441,6 +1495,46 @@
    "Main",
    "During this turn, the cost of every \"Gekiha\" family Spirit card in your Hand/Removed Zone becomes the same as your number of Lives, and the (When Summoned) effects of your \"Gekiha\" family Spirits can't activate."
   ]
+ },
+ {
+  "id": "BS70-080",
+  "fxComplete": true,
+  "costPer": {
+   "match": {
+    "family": [
+     "Primordial"
+    ]
+   },
+   "nexus": true,
+   "n": 1,
+   "max": 7
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 20000,
+     "if": {
+      "not": {
+       "counterGe": 8
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 20000,
+     "all": true,
+     "if": {
+      "counterGe": 8
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS70-084",

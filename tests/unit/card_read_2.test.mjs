@@ -38,9 +38,10 @@ T('R1-23 BS72-078 from the Trash: in a Flash of the opposing Attack Step only, o
   G.active = 'opponent'; G.step = STEPS.indexOf('MAIN'); r.push(ok()); G.step = STEPS.indexOf('ATTACK'); r.push(ok()); G.active = 'player'; r.push(ok()); G.active = 'opponent';
   nyx.cores = 0; r.push(ok()); nyx.cores = 3; await castMagic(P, { inst: m, target: null, plan: null, ctx: 'flash', free: true }); r.push(nyx.cores); P.trash = [m]; r.push(ok()); return r;`, [false, true, false, false, 2, false]);
 T('R1-24 Over Count adds its BP while the counter is reached (Magnaliger +5000 at 4), not below; also on an Ultimate', `const r = []; for (const [id, n] of [['BS60-005', 3], ['BS60-005', 4], ['SD67-002', 1], ['SD67-002', 2]]) { P.count = 0; const m = put(P, id, 1), b = bpOf(m); P.count = n; r.push(bpOf(m) - b); } return r;`, [0, 5000, 0, 4000]);
-test('R1-25 every Over Count on an official page is on the card, and not read as a level', () => {
+test('R1-25 every Over Count on an official page is on the card, and not read as a level; a Nexus starts at Level 1 with no core', () => {
   const read = f => JSON.parse(fs.readFileSync(f, 'utf8')), off = { ...read('data/sources/official-fields.json'), ...read('data/sources/official-extra.json').cards }, bad = []; let n = 0;
   for (const f of fs.readdirSync('data/cards').filter(x => /^saga-\d+\.json$/.test(x))) for (const c of read('data/cards/' + f)) {
+    if (c.type === 'Nexus' && c.levels && c.levels.length && c.levels[0].cores !== 0) bad.push(c.id);
     const o = off[c.id] && off[c.id].overCount; if (!o || c.type === 'Magic') continue; n++;
     if (!c.overCount || c.overCount.count !== o.count || c.overCount.bp !== (o.bp || 0) || c.levels.length > off[c.id].levels.length) bad.push(c.id);
   }

@@ -4,6 +4,22 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.278.0
+- **100 more complete cards from BS60 on: 3,557 in all.** They are the easiest ones first across all sets of that time (BS61 to BS76, the BSC and CB boosters, the starter decks). Each was read against its official Japanese text when it was entered and once more before this release; the second reading found three mistakes, all corrected.
+- **The combine condition of 102 Braves was wrong:** the families were missing ("Diva", "MS/MA", "Devotee/Concluser/...") and mostly only "Cost 3 or more" was asked. One of them (BSC49-067) was a new complete card, the others are partial cards. 28 more partial Braves that ask for two families at once still ask only for a cost.
+- Corrected on cards that were already complete:
+  - "a Spirit with Assault / Tribute / Rush / Accel / Advent" did not see the keyword on many newer cards; about 20 cards look for one of these;
+  - BS73-006 also answers when its side destroys by an effect, and when the destroyed Spirit stays on the Field;
+  - BS71-CX03 answers the summon of a Brave;
+  - BS72-077 leaves one core on each Spirit; it left one core and the Soul Core;
+  - SD64-RV005, SD67-RV006 and SD67-RV002 follow the official text; their English text here was wrong, and so was a word in BS71-003.
+- 302 partial Nexus cards had lost their Level 1 (0 cores); it is back.
+- "Return every ... to the bottom of the Deck" goes there and not to the Hand.
+- The CPU aims a BP reduction at a Spirit it destroys with it.
+- New for card effects: reveal and take one card of each name, a cost that falls per matching card, "leave one core on each" for both sides, conditions for "summoned by a Burst" and "summoned from the Trash".
+- All official Standard sets on sale are in the library (checked with the official list on 2026-12-25).
+- Not checked: a real phone. Known limit, as before: a card that says "this card in your Hand can be summoned" at Flash timing is paid from the Reserve only.
+
 ## v0.277.0
 - **Every complete card read against its text: about 200 cards corrected, no new cards.** After the sample of v0.276.0 all 2,971 complete cards and the 10 Rebirth back faces were read, with the Japanese text where it exists. Every doubt and its verdict is in `docs/reports/card-read-2026-12.md`.
 - **New sound, recorded instead of computed:** an orchestral theme in the lobby (supplied by the owner), a win and a lose piece, 27 effects (cards, blades, roars, explosions). All but the lobby track are free to use (CC0), makers in `apps/web/audio/CREDITS.md`. They load from the game's site, or from GitHub for the downloaded file, when first needed (2 MB in all) and stay in the browser; without a connection the first time there is silence.

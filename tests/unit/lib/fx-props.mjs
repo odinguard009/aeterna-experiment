@@ -172,6 +172,7 @@ function simple(card, a) {
       const m = Object.assign({}, a.match, { type: 'Nexus' });
       return { fix: [{ m }], body: `P.hand = [BS.mkInst(${J(mid(m))})]; const n0 = P.nexus.length; await run(src, RA); return P.nexus.length === n0 + 1 && P.hand.length === 0 ? '' : 'nexus ' + n0 + ' -> ' + P.nexus.length + ', hand ' + P.hand.length;` };
     }
+    case 'VOID_TO_SELF': return only(a, ['n']) && Number.isInteger(a.n) && { onField: true, body: `const n0 = src.cores; await run(src, RA); return src.cores === n0 + A.n ? '' : 'cores ' + n0 + ' -> ' + src.cores + ', want +' + A.n;` };
     case 'VOID_TO_RESERVE': return (a.perLv ? only(a, ['perLv']) : only(a, ['n'])) && { body: `const r = P.reserve.n; await run(src, RA); const want = A.perLv ? BS.lvNo(src) : A.n; return P.reserve.n === r + want ? '' : 'reserve ' + r + ' -> ' + P.reserve.n + ', want +' + want;` };      // v242 perLv
     case 'VOID_TO_TRASH': return only(a, ['n']) && { body: `const t = P.trashCores.n, r = P.reserve.n; await run(src, RA); return P.trashCores.n === t + A.n && P.reserve.n === r ? '' : 'trash cores ' + t + ' -> ' + P.trashCores.n;` };
     case 'VOID_TO_LIFE': return only(a, ['n']) && { body: `const l = P.life; await run(src, RA); return P.life === l + A.n ? '' : 'life ' + l + ' -> ' + P.life;` };

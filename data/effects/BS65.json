@@ -161,6 +161,51 @@
   }
  },
  {
+  "id": "BS65-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "FREE_REDUCTION",
+    "match": {
+     "family": [
+      "Blood Crystal"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave"
+     ]
+    },
+    "colors": [
+     "purple"
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 3
+     },
+     {
+      "do": "OPP_DISCARD",
+      "n": 1
+     }
+    ],
+    "raw": "[LV3] (When Attacks) When this Sprit's attack reduces the opposing Life, your counter +3. Also, the opponent discards a card from their Hand."
+   }
+  ]
+ },
+ {
   "id": "BS65-013",
   "fxComplete": true,
   "effects": [
@@ -893,9 +938,46 @@
    ],
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "During Brave (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's a \"Blood Crystal\" family card, send two cores from an opposing Spirit/Ultimate to the Reserve. Add the revealed card to the Hand."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate",
+        "Brave",
+        "Nexus",
+        "Magic"
+       ]
+      },
+      "rest": "top",
+      "may": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2,
+      "if": {
+       "pickedMatch": {
+        "family": [
+         "Blood Crystal"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "During Brave (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's a \"Blood Crystal\" family card, send two cores from an opposing Spirit/Ultimate to the Reserve. Add the revealed card to the Hand."
+   }
   ]
  },
  {
@@ -1026,6 +1108,55 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS65-075",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "orReserve": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "ATK_TAX",
+    "to": "own",
+    "costLe": 30,
+    "pay": 1,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
     }
    }
   ]
@@ -1162,6 +1293,26 @@
  },
  {
   "id": "BS65-089",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "zone": "trash",
+    "optional": true,
+    "match": {
+     "name": [
+      "The Artificial Partner, Reve"
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   }
+  ],
   "magic": {
    "timing": [
     "MAIN"
@@ -1175,11 +1326,7 @@
      "discard": 1
     }
    ]
-  },
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When cards are discarded from the opposing deck via the effect of your \"The Artificial Partner, Reve\", including those that are in pre-advent condition, you can return this card from the Trash to the Hand."
-  ]
+  }
  },
  {
   "id": "BS65-CX01",

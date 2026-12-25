@@ -280,10 +280,60 @@
   "mechanics": [
    "True-Curse"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Send cores from every opposing Spirit/Ultimate to the Reserve so that one core remains on each of them.",
-   "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "untilOne": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Send cores from every opposing Spirit/Ultimate to the Reserve so that one core remains on each of them."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "untilOne": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+   }
   ]
  },
  {
@@ -297,6 +347,51 @@
    "When your \"Curse\"-named effect activates, you can immediately activate this set card.",
    "{{Burst|After your Life is reduced}} Summon this card without paying the cost. Then, send three cores from the opposing Field to the Reserve.",
    "[LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Jade Thunder"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate",
+        "Nexus"
+       ]
+      },
+      {
+       "family": [
+        "Jade Thunder"
+       ],
+       "type": "Brave"
+      }
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SELF_TO_REMOVED"
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
   ]
  },
  {

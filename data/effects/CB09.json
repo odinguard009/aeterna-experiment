@@ -3,6 +3,9 @@
   "id": "CB09-065",
   "brave": {
    "bp": 3000,
+   "family": [
+    "Kamen"
+   ],
    "costGe": 4
   },
   "fxComplete": false,

@@ -3272,7 +3272,8 @@
   "block": "10",
   "saga": 2,
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -3427,7 +3428,8 @@
   "block": "10",
   "saga": 2,
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "fxComplete": false,
   "residual": [
@@ -3545,7 +3547,8 @@
   "block": "10",
   "saga": 2,
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "mechanics": [
    "Assault"
@@ -17762,6 +17765,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -17792,6 +17798,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -17824,6 +17833,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -17854,6 +17866,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }

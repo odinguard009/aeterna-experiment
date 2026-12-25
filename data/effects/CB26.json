@@ -217,5 +217,205 @@
     "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"FIRE EMBLEM\"/\"SKY HIGH\"/\"Fire Emblem Car\" among them to your Hand. Discard any remaining cards."
    }
   ]
+ },
+ {
+  "id": "CB26-026",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "family": [
+         "NEXT"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "VOID_TO_TRASH",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to the Reserve. Also, by discarding a \"NEXT\" family card from your Hand, put a core from the Void to your Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB26-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "core",
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "core",
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "color": "green",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "CB26-046",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "match": {
+     "name": [
+      "Dragon Kid",
+      "Magical Cat",
+      "Kid's Amulet"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "CB26-075",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "family": [
+        "NEXT"
+       ],
+       "type": "Spirit",
+       "costLe": 3
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal four cards from your decktop. Add a Cost 3 or less \"NEXT\" family Spirit card among them to your Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "match": {
+     "family": [
+      "NEXT"
+     ]
+    }
+   }
+  ]
  }
 ]

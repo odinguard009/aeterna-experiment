@@ -26692,7 +26692,9 @@
   ],
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "family": [
+    "Idol"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26734,7 +26736,9 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Diva"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26756,6 +26760,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -27711,6 +27718,9 @@
   ],
   "brave": {
    "bp": 2000,
+   "family": [
+    "School Style"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -27733,6 +27743,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -31288,6 +31301,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "Kamen"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -31627,6 +31643,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -31664,6 +31683,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -31700,6 +31722,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -35541,7 +35566,9 @@
   "saga": 10,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Kamen"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35745,6 +35772,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -35782,6 +35812,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -35828,6 +35861,9 @@
    "red"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -39083,6 +39119,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 7
    }

@@ -133,6 +133,7 @@ function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Bra
 /* v530 Field Flash: a resolved Magic marked inst.toBottom goes to the deckbottom, inst.toField onto the Field (p.fieldMag, activatable via zone:'field' ACTIVATE; cost {discardSelf:true} moves it to the Trash). */
 function magicRest(p, inst) {
   if (inst.chg) return changeRep(p, inst);
+  if (inst.toBanish) { inst.toBanish = false; toBanished(p, inst); log(`${CARDS[inst.id].name} is banished.`); return; }      // MAGIC_BANISH
   if (inst.toField) { inst.toField = false; p.fieldMag = p.fieldMag || []; p.fieldMag.push(inst); log(`${CARDS[inst.id].name} is put onto ${poss(p)} Field.`); }
   else { inst.toBottom = false; p.deck.push(inst); }
 }

@@ -910,7 +910,11 @@
    "Once per battle, when opposing Cost 6 or more Spirits/Ultimates are depleted by this Spirit's effect, send an opposing Life to the Reserve."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "family": [
+    "Dark Snake"
+   ],
+   "costGe": 5
   }
  },
  {
@@ -936,7 +940,11 @@
    "You can summon an \"Armored Beast\" family Spirit card from your Removed Zone, without paying the cost."
   ],
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "family": [
+    "Armored Beast"
+   ],
+   "costGe": 5
   }
  },
  {

@@ -217,9 +217,11 @@ function freeRed(p, card, r, tot) {
 }
 /* v498 costPer {nexusTrash:true}: "for each Nexus you control, and each Nexus card in your Trash and the opposing Trash combined, this card's cost in Hand gets -n (Max -max)" (BS69-NX01); one counting helper for all costPer shapes (06-rules reads it) */
 function costPerCount(p, t) {
+  if (t.coresOnName) return p.spirits.concat(p.nexus).filter(x => fxMatch(CARDS[x.id], { name: [t.coresOnName] }, x)).reduce((n, x) => n + totalCores(x), 0);
   const o = G.p[other(p.key)];
   if (t.oppCantAB) return o.spirits.filter(s => s.noAB).length;
   if (t.soulState) return p.soulState.length;
+  if (t.match) return p[t.nexus ? 'nexus' : 'spirits'].filter(x => fxMatch(CARDS[x.id], t.match, x)).length;
   if (t.nexusTrash) return p.nexus.length + p.trash.concat(o.trash).filter(x => CARDS[x.id].type === 'Nexus').length;
   return p.spirits.filter(s => (CARDS[s.id].families || []).includes(t.family)).length;
 }

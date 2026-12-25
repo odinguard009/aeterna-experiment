@@ -22362,7 +22362,9 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Private Wear"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -22419,6 +22421,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -34912,6 +34917,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -35036,6 +35044,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -35120,6 +35131,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -35297,6 +35311,9 @@
   "symbols": 0,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -35331,6 +35348,9 @@
   "reduction": {},
   "symbols": 0,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -38571,6 +38591,9 @@
   ],
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -38647,6 +38670,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }

@@ -51,6 +51,50 @@
   ]
  },
  {
+  "id": "BS62-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ],
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "ATTACK_SPIRIT",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Besides (Soul Core), you can send a core from your Trash to any of your “Scarlet Flame” family Spirits. When you've done so, you can target and attack an opposing Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 1000,
+    "to": "self",
+    "perCounter": true,
+    "raw": "[LV2] This Spirit gains +1000 BP for every counter you have."
+   }
+  ]
+ },
+ {
   "id": "BS62-007",
   "mechanics": [
    "Contract Advent"
@@ -948,6 +992,50 @@
    "Flash",
    "Refresh a \"Silver Contract\"/\"Astroblazer\" family Spirit you control."
   ]
+ },
+ {
+  "id": "BS62-075",
+  "fxComplete": true,
+  "handCost": {
+   "n": 4,
+   "if": {
+    "counterGe": 5
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 9,
+     "noBraveCost": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 9,
+     "noBraveCost": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "if": {
+      "hasNameAny": "The PartnerLion Raon"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS62-CP01",

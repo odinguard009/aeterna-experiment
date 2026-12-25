@@ -1078,6 +1078,47 @@
   ]
  },
  {
+  "id": "BSC48-049",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "nexus": true
+    },
+    {
+     "do": "DESTROY",
+     "all": true,
+     "bpLe": 5000,
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "not": {
+       "soulPaid": true
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "all": true,
+     "bpLe": 10000,
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "BSC48-052",
   "fxComplete": true,
   "magic": {

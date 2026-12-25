@@ -12,6 +12,114 @@
   ]
  },
  {
+  "id": "BS71-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "-Z-"
+     ]
+    },
+    "if": {
+     "subjManifest": true
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Z\" manis, you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Zeus"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can +1 core to one of your \"Zeus\" Grandwalker Nexuses."
+   }
+  ]
+ },
+ {
+  "id": "BS71-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "keyword": "Mani",
+       "color": "red"
+      },
+      "all": true,
+      "eachName": true,
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add one of each differently named Red cards with Mani to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "subjManifest": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] When you Mani, you can destroy an opposing 7000 BP or less Spirit."
+   }
+  ]
+ },
+ {
   "id": "BS71-005",
   "mechanics": [
    "Manifest"
@@ -79,10 +187,26 @@
   "mechanics": [
    "True-Curse"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] While you have five or less counters, this Spirit's True-Curse can't activate.",
-   "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppTurn": false,
+     "counterGe": 6
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "raw": "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+   }
   ]
  },
  {
@@ -124,6 +248,89 @@
    "count": 8,
    "bp": 8000
   }
+ },
+ {
+  "id": "BS71-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "subjFromTrash": true
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "untilOne": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-021",
+  "fxComplete": true,
+  "banishTo": {
+   "to": "summon",
+   "cost": 5
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 3,
+      "each": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send two cores each from three opposing Spirits/Ultimates to the Reserve."
+   }
+  ]
  },
  {
   "id": "BS71-022",
@@ -366,6 +573,57 @@
   ]
  },
  {
+  "id": "BS71-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ],
+       "hasBurst": true
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Silver Zero\" family Burst card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "match": {
+     "name": [
+      "Stark",
+      "Lobsterk",
+      "Star Cradle",
+      "Hasturk",
+      "Blood Stalk"
+     ],
+     "notName": [
+      "StarKnight"
+     ],
+     "costGe": 9,
+     "noBraveCost": true
+    },
+    "raw": "[LV2] Your originally Cost 9 or more \"Stark\" can't be destroyed by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "BS71-038",
   "mechanics": [
    "Excite"
@@ -447,6 +705,62 @@
   "residual": [
    "{{burst|After an opposing Spirit/Ultimate attacks}} Reveal three cards from your decktop. Among them, add a \"Primordial\" family card to the Hand. Discard any remaining cards. After this effect resolves, summon this card without paying the cost.",
    "[LV1][LV2] When this Spirit would leave the Field due to the opponent, by +1 core to one of your \"Contractor Uranus\" Grandwalker Nexuses, your counter +1."
+  ]
+ },
+ {
+  "id": "BS71-045",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Arcanabeast"
+       ]
+      },
+      "costLe": 0,
+      "costPerCounter": 1,
+      "pay": true,
+      "payN": 1,
+      "from": "hand"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can pay one cost to summon from your Hand an \"Arcanabeast\" with a cost equal or inferior to your number of counters."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "name": [
+      "Arcanabeast"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your \"Arcanabeast\" attacks, you can draw a card."
+   }
   ]
  },
  {
@@ -1229,6 +1543,27 @@
   ]
  },
  {
+  "id": "BS71-076",
+  "fxComplete": true,
+  "banishTo": {
+   "to": "hand"
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "coresLe": 3,
+     "n": 2
+    }
+   ]
+  }
+ },
+ {
   "id": "BS71-077",
   "mechanics": [
    "Mirage"
@@ -1787,7 +2122,10 @@
    "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "family": [
+    "Puppet Beast"
+   ]
   }
  },
  {

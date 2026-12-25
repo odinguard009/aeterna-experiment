@@ -160,6 +160,56 @@
   }
  },
  {
+  "id": "CB30-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OWN",
+      "may": true,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DESTROY_OPP_OWN",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy a Spirit you control, and when destroys, the opponent destroys a Spirit they control."
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Enemy"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] When your \"Enemy\" family Spirits are destroyed, draw a card."
+   }
+  ]
+ },
+ {
   "id": "CB30-020",
   "fxComplete": false,
   "residual": [
@@ -206,6 +256,63 @@
    "count": 2,
    "bp": 2000
   }
+ },
+ {
+  "id": "CB30-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "NO_BP_COMPARE",
+    "to": "self",
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "END_BATTLE_NOW"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB30-038",
@@ -299,6 +406,53 @@
      }
     ],
     "raw": "[LV2] (Your End Step) Refresh all your Spirits."
+   }
+  ]
+ },
+ {
+  "id": "CB30-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 1,
+      "spread": true,
+      "perCounter": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "hasName": "DGP"
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
    }
   ]
  },
@@ -473,6 +627,42 @@
    "During Brave (When Attacks)",
    "You can destroy an opposing Spirit with the lowest cost. Also, while braved to \"Antrooper\", during this battle, this Spirit gains an extra Blue symbol."
   ]
+ },
+ {
+  "id": "CB30-073",
+  "fxComplete": true,
+  "costPer": {
+   "coresOnName": "DGP",
+   "n": 1,
+   "max": 6
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "n": 2,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "n": 2,
+     "match": {
+      "type": "Ultimate"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB30-CX01",

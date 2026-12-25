@@ -2680,7 +2680,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When the opposing Life is reduced, target an opposing Cost 6 or less Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ]
  },

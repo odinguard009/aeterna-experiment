@@ -80,7 +80,8 @@
   "leaveSummon",
   "deckSummon",
   "lifeFlash",
-  "targetSummon"
+  "targetSummon",
+  "banishTo"
  ],
  "meta": [
   "note",

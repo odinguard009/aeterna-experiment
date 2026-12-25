@@ -52,6 +52,53 @@
   }
  },
  {
+  "id": "BS64-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, you can destroy an opposing 3000 BP or less Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "if": {
+     "hasNameAny": "The Eagle Partner, Gut"
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "DRAW_UNTIL",
+      "n": 4
+     }
+    ],
+    "raw": "[LV3] (When Attacks) (Once per Turn: Same Name) Including being in Soul State/pre-advent condition, if you control any “The Eagle Partner, Gut”, draw cards until your have four cards in Hand."
+   }
+  ]
+ },
+ {
   "id": "BS64-006",
   "mechanics": [
    "Contract Advent"
@@ -326,6 +373,36 @@
    "count": 7,
    "bp": 5000
   }
+ },
+ {
+  "id": "BS64-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "timesPer": {
+       "per": {
+        "type": "NameAll",
+        "name": "The Zero Partner, Wiz"
+       },
+       "n": 1
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-031",
@@ -829,10 +906,44 @@
     "Scarlet Flame"
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned) Your counter +1. Then, you can destroy an opposing Nexus.",
-   "During Brave (Your Turn) Including those that are in Soul State/pre-advent condition, while you control any \"The Eagle Partner, Gut\", the effects of opposing Spirits/Ultimates/Nexuses destroyed by your effects can't activate."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true
+     }
+    ],
+    "raw": "[LV1] (When Summoned) Your counter +1. Then, you can destroy an opposing Nexus."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": null,
+    "flag": "OPP_DESTROY_NO_FX",
+    "to": "opp",
+    "braved": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "hasNameAny": "The Eagle Partner, Gut",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -1080,6 +1191,61 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS64-080",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "if": {
+     "handLe": 5
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Silver Zero"
+       ],
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "may": true,
+      "if": {
+       "pickedMatch": {
+        "hasBrave": true
+       }
+      }
+     }
+    ],
+    "raw": "[LV2] Flash - (Opposing Attack Step) Once per turn, you can refresh a \"Silver Zero\" family Spirit you control. When a Brave Spirit is refreshed by this effect, you can return an opposing Spirit/Ultimate to the Hand."
+   }
+  ]
  },
  {
   "id": "BS64-081",

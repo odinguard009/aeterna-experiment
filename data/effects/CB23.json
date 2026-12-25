@@ -1,5 +1,55 @@
 [
  {
+  "id": "CB23-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "cost": {
+       "do": "MILL",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "coresLe": 1,
+        "match": {
+         "type": "Spirit"
+        }
+       }
+      ],
+      "ask": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, by discarding a card from your decktop, destroy an opposing Spirit with one core or less on it."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     3
+    ],
+    "flag": "NO_BP_COMPARE",
+    "to": "self",
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
   "id": "CB23-031",
   "brave": {
    "bp": 5000,
@@ -106,6 +156,66 @@
    "Treat this Spirit as having (Soul Core) on it.",
    "During Brave (When Attacks)",
    "Exhaust an opposing Spirit. Then, while braved to an “Evangelion\", put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "CB23-042",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Suzuhara Toji",
+        "Aida Kensuke",
+        "Ayanami-Rei (Tentative Name)"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can summon/deploy a \"Suzuhara Toji\"/\"Aida Kensuke\"/\"Ayanami-Rei (Tentative Name)\" from your Hand, without paying the cost."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "Ikari Shinji"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Your Main Step) When your \"Ikari Shinji\" is summoned/deployed, you can draw a card."
+   }
   ]
  },
  {

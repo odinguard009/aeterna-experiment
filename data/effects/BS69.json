@@ -1763,6 +1763,70 @@
   ]
  },
  {
+  "id": "BS69-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DESTROYS",
+    "zone": "trash",
+    "optional": true,
+    "match": {
+     "family": [
+      "Roaring Azure"
+     ],
+     "type": "Spirit"
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "onceKey": "destroys"
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "bySrc": {
+     "type": "Spirit",
+     "family": [
+      "Roaring Azure"
+     ]
+    },
+    "onceKey": "destroys"
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Huracan"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can +1 core to one of your \"Contractor Huracan\" Grandwalker Nexuses."
+   }
+  ]
+ },
+ {
   "id": "BS69-057",
   "fxComplete": true,
   "effects": [
@@ -2490,6 +2554,51 @@
      ]
     }
    }
+  }
+ },
+ {
+  "id": "BS69-083",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 2,
+       "name": "Hermes",
+       "gw": true
+      },
+      "then": [
+       {
+        "do": "TRASH_SELF_TO_HAND"
+       }
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your End Step, by sending two cores from any of your \"Hermes\" Grandwalker Nexuses to the Void, return this card from your Trash to the Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "exhaustedOnly": true
+    }
+   ]
   }
  },
  {

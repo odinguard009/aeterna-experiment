@@ -31,6 +31,9 @@
   "id": "BSC33-051",
   "brave": {
    "bp": 5000,
+   "family": [
+    "Diva"
+   ],
    "costGe": 1
   },
   "fxComplete": false,

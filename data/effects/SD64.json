@@ -94,37 +94,57 @@
  },
  {
   "id": "SD64-RV005",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ATTACKS",
-    "alsoBlocks": true,
     "lv": [
      1,
      2,
      3
     ],
+    "alsoBlocks": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 3000
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
      },
      {
-      "do": "DRAW",
-      "n": 1,
+      "do": "DESTROY",
+      "nexus": true,
       "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Ultimate"
+       "ownCtrlMatch": {
+        "family": [
+         "Incarnate"
+        ],
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "if": {
+       "ownCtrlMatch": {
+        "family": [
+         "Incarnate"
+        ],
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
        }
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card."
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) Destroy an opposing 7000 BP or less Spirit. Then, if you control an \"Incarnate\" family Spirit/Ultimate, destroy two opposing Nexuses."
    }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {

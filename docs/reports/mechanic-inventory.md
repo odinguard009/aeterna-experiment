@@ -6,44 +6,44 @@
 
 | Mechanic | Status | Waiting | Playable | Prep | Glossary | Note |
 |---|---|---|---|---|---|---|
-| Soul Core in card text | partial | 862 | 2344 | ··· | - | Soul Core rules done (setup, Seal, Life, Reserve); cards that move or pay with it follow their own keywords |
-| Magic card | partial | 772 | 1779 | RD· | - | Main/Flash, cost, targets, ACTIONS effects (v0.41/v0.47.0); Magic reveals and some types open (rules-coverage) |
-| Brave card | partial | 375 | 920 | RD· | - | Brave part 1 v0.60.0 (combine data, braved effects); part 2 open: summon from Hand first, two-sided Braves, 171 Brave conditions |
-| Mirage | partial | 274 | 601 | R·· | K_MIRAGE | partial: 06-rules.js mirage set/usable, 02d-effects-resolve.js only MIRAGE_OWN_LIFE/OPP_LIFE triggers (subagent grep 2026-10-19) |
+| Soul Core in card text | partial | 861 | 2392 | ··· | - | Soul Core rules done (setup, Seal, Life, Reserve); cards that move or pay with it follow their own keywords |
+| Magic card | partial | 764 | 1779 | RD· | - | Main/Flash, cost, targets, ACTIONS effects (v0.41/v0.47.0); Magic reveals and some types open (rules-coverage) |
+| Brave card | partial | 374 | 920 | RD· | - | Brave part 1 v0.60.0 (combine data, braved effects); part 2 open: summon from Hand first, two-sided Braves, 171 Brave conditions |
+| Mirage | partial | 273 | 606 | R·· | K_MIRAGE | partial: 06-rules.js mirage set/usable, 02d-effects-resolve.js only MIRAGE_OWN_LIFE/OPP_LIFE triggers (subagent grep 2026-10-19) |
 | Ultimate card | partial | 238 | 409 | ··· | - | Ultimate type + Ultra Manifest v0.46.0, compiler v0.56.0; Ultimate Trigger level lines missing in the export (110 cards) |
 | Soul Burst | missing | 97 | 29 | ··· | K_BURST | no engine match (grep 2026-10-19); the K_BURST glossary seed is too broad (the wiki redirects Soul Burst to Burst) |
-| Ultimate Trigger | partial | 94 | 340 | R·· | K_ULTIMATE | partial: ULT_TRIGGER + utHit (02i-effects-keywords.js); Guard and Trigger Counter not wired |
-| Rush | partial | 85 | 321 | R·· | - | partial: per-action if.hasSymbol (02a-effects-base.js), single-symbol forms only; multi-symbol forms open |
-| Rebirth / pre-Rebirth / reborn | missing | 54 | 212 | ··· | - | no engine rule; importer has rebirthTo/rebirthSide (display only, v0.32) but no staged card fills them; rules-coverage: not implemented; the export may lack the Rebirth side link (check, like the Brave combine data) |
+| Ultimate Trigger | partial | 94 | 342 | R·· | K_ULTIMATE | partial: ULT_TRIGGER + utHit (02i-effects-keywords.js); Guard and Trigger Counter not wired |
+| Rush | partial | 85 | 319 | R·· | - | partial: per-action if.hasSymbol (02a-effects-base.js), single-symbol forms only; multi-symbol forms open |
+| Rebirth / pre-Rebirth / reborn | missing | 54 | 213 | ··· | - | no engine rule; importer has rebirthTo/rebirthSide (display only, v0.32) but no staged card fills them; rules-coverage: not implemented; the export may lack the Rebirth side link (check, like the Brave combine data) |
 | Grandwalker Nexus | partial | 51 | 270 | ··· | - | Saga Brave onto a Grandwalker Nexus (v0.35.0); Grandwalker Nexus effects open (roadmap card sessions) |
-| Heavy Armor | partial | 42 | 79 | ··· | K_ARMOR | partial: STATIC UNAFFECTED with from colours/types (v0.58.0, 02a-effects-base.js, 02c-effects-parse.js, compile_effects.py); granted Armor open |
+| Heavy Armor | partial | 42 | 82 | ··· | K_ARMOR | partial: STATIC UNAFFECTED with from colours/types (v0.58.0, 02a-effects-base.js, 02c-effects-parse.js, compile_effects.py); granted Armor open |
 | Core Charge | missing | 40 | 294 | ··· | - | no engine match outside Neo-Core Charge (02b-effects-actions.js), grep 2026-10-19 |
 | Contract card | partial | 38 | 0 | ··· | - | Contract, Contract Advent, Soul State (v0.13+); residual: LV2 Contract Field (issue #3) |
 | Tribute | missing | 34 | 131 | ··· | - | no engine match (grep 2026-10-19) |
-| Grand Field | missing | 31 | 245 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
+| Grand Field | missing | 31 | 243 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Ultra Armor | partial | 30 | 40 | ··· | K_ARMOR | partial: STATIC UNAFFECTED with from colours/types (v0.58.0, 02a-effects-base.js, 02c-effects-parse.js, compile_effects.py); granted Armor open |
 | Catalyze | missing | 29 | 36 | ··· | - | verified 2026-10-19: no engine code |
 | Assault | missing | 26 | 109 | ··· | - | no engine match (grep 2026-10-19) |
 | Unleash | partial | 25 | 117 | ··· | K_UNLEASH | verified 2026-10-19: only card-specific code (02b-effects-actions.js Agateram, 02g-effects-attack-lock.js Vajrawurm cost); no generic handler |
-| Spirit Soul | missing | 24 | 20 | ··· | - | no engine match (grep 2026-10-19) |
-| Trigger Counter | missing | 24 | 43 | ··· | - | 02i-effects-keywords.js says Guard / Trigger Counter cards are not wired (A4 2026-10-19) |
-| Charge | missing | 23 | 444 | ··· | - | no engine match (grep 2026-10-19) |
-| Immortality | missing | 21 | 69 | ··· | - | verified 2026-10-19: no engine code; only K_NETHER_IMMORTALITY in data/glossary/effects.json |
+| Spirit Soul | missing | 24 | 19 | ··· | - | no engine match (grep 2026-10-19) |
+| Trigger Counter | missing | 24 | 42 | ··· | - | 02i-effects-keywords.js says Guard / Trigger Counter cards are not wired (A4 2026-10-19) |
+| Charge | missing | 23 | 441 | ··· | - | no engine match (grep 2026-10-19) |
+| Immortality | missing | 21 | 70 | ··· | - | verified 2026-10-19: no engine code; only K_NETHER_IMMORTALITY in data/glossary/effects.json |
 | AFO | missing | 19 | 33 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Flag Contract Advent | missing | 17 | 29 | ··· | K_ADVENT | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
-| Flag Nexus | missing | 16 | 21 | ··· | - | Flag Nexus (BS76+, Eternal) named in rules-coverage Formats; engine support not checked yet |
+| Flag Nexus | missing | 15 | 21 | ··· | - | Flag Nexus (BS76+, Eternal) named in rules-coverage Formats; engine support not checked yet |
 | Brave Engage | missing | 13 | 1 | ··· | K_BRAVE | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
-| Double Ultimate Trigger | missing | 13 | 27 | ··· | K_ULTIMATE | compile56 test keeps it in review; base ULT_TRIGGER reusable (A4 2026-10-19) |
+| Double Ultimate Trigger | missing | 13 | 26 | ··· | K_ULTIMATE | compile56 test keeps it in review; base ULT_TRIGGER reusable (A4 2026-10-19) |
 | Type: Field | missing | 13 | 20 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Type: Vision | missing | 13 | 13 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Zero Counter | missing | 13 | 2 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
-| Clash | partial | 12 | 123 | ··· | - | verified 2026-10-19: compiler Clash paragraph -> STATIC MUST_BLOCK self (compile_effects.py, v0.49; v0.66 adds (During Attack) / "Opposing Spirits must block") |
+| Clash | partial | 12 | 125 | ··· | - | verified 2026-10-19: compiler Clash paragraph -> STATIC MUST_BLOCK self (compile_effects.py, v0.49; v0.66 adds (During Attack) / "Opposing Spirits must block") |
 | Excite | missing | 12 | 15 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
-| True-Curse | missing | 12 | 32 | ··· | - | no code (BS68-021 residual) (A4 2026-10-19) |
 | Twinkle Seal | missing | 12 | 12 | ··· | A_SEAL | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
 | Astral Unleash | missing | 11 | 1 | ··· | K_UNLEASH | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
 | Neo-Core Charge | partial | 10 | 51 | ··· | T_ALLY_SUMMONED | 9 Contract Nexuses shipped with ALLY_SUMMONED + CORE_TO_NEXUS (tests blue37 B35-B38); no compiler parse; 15 waiting CX Nexuses need the deploy/trash-3 variant and the {{cs}} template (A4 2026-10-19) |
 | Summon Bolt | missing | 10 | 16 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
+| True-Curse | missing | 10 | 32 | ··· | - | no code (BS68-021 residual) (A4 2026-10-19) |
 | Type: Flower | missing | 10 | 17 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Ultimate Hand | missing | 10 | 0 | ··· | K_ULTIMATE | compiler sends the uhand template to review (A4 2026-10-19) |
 | Astromulet | missing | 9 | 1 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
@@ -51,16 +51,16 @@
 | Reload | missing | 9 | 25 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Soul Drive | missing | 9 | 20 | ··· | - | no code (BS74-X12 residual) (A4 2026-10-19) |
 | True-Clash | missing | 9 | 34 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
-| Unsheathe | missing | 9 | 23 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
+| Unsheathe | missing | 9 | 22 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Whirlwind | missing | 9 | 5 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
-| Windstorm | missing | 9 | 26 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
+| Windstorm | missing | 9 | 27 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Bunshin | missing | 8 | 31 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Ice Wall | missing | 8 | 14 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
-| Awaken | partial | 7 | 77 | ··· | A_AWAKEN | AWAKEN action 02b-effects-actions.js and compiler "Flash - Awaken" paragraph; test only tests/suites/red_mechanics_tests.py (Sabecaulus), no unit test; the 11 waiting texts wait on other paragraphs (A4 2026-10-19) |
+| Awaken | partial | 7 | 79 | ··· | A_AWAKEN | AWAKEN action 02b-effects-actions.js and compiler "Flash - Awaken" paragraph; test only tests/suites/red_mechanics_tests.py (Sabecaulus), no unit test; the 11 waiting texts wait on other paragraphs (A4 2026-10-19) |
+| Contract Field | partial | 7 | 76 | ··· | K_CONTRACT | card-specific code (EXTRA_REDUCTION, UNAFFECTED_SOUL, CORE_TO_NEXUS); tests green38 G36/G37; no compiler path; 7 waiting cards on Brave combine data or {{cs}} (A4 2026-10-19) |
 | Grand Skill | missing | 7 | 54 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Load | missing | 7 | 14 | ··· | - | no code; {{Load/n}} not compiled (A4 2026-10-19) |
-| Armor | partial | 6 | 198 | ··· | K_ARMOR | verified 2026-10-19: STATIC UNAFFECTED with from colours (02c-effects-parse.js, v0.58 Armor / Heavy / Ultra Armor) |
-| Contract Field | partial | 6 | 75 | ··· | K_CONTRACT | card-specific code (EXTRA_REDUCTION, UNAFFECTED_SOUL, CORE_TO_NEXUS); tests green38 G36/G37; no compiler path; 7 waiting cards on Brave combine data or {{cs}} (A4 2026-10-19) |
+| Armor | partial | 6 | 201 | ··· | K_ARMOR | verified 2026-10-19: STATIC UNAFFECTED with from colours (02c-effects-parse.js, v0.58 Armor / Heavy / Ultra Armor) |
 | Dispersion | missing | 6 | 3 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Double Drive | missing | 6 | 11 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Grand Advent | missing | 6 | 12 | ··· | K_ADVENT | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
@@ -86,7 +86,7 @@
 | Great Pursuit | missing | 2 | 4 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Mirage Drain | missing | 2 | 1 | ··· | K_MIRAGE | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
 | Showdown | missing | 2 | 14 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
-| Triple Ultimate Trigger | missing | 2 | 2 | ··· | K_ULTIMATE | no code; base ULT_TRIGGER reusable (A4 2026-10-19) |
+| Triple Ultimate Trigger | missing | 2 | 3 | ··· | K_ULTIMATE | no code; base ULT_TRIGGER reusable (A4 2026-10-19) |
 | War Catalyze | missing | 2 | 1 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Absolute Sound Speed | missing | 1 | 3 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Burst Seal | missing | 1 | 0 | ··· | A_SEAL, K_BURST | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
@@ -128,7 +128,7 @@
 | Super Boost | missing | 1 | 1 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Super Seal | missing | 1 | 1 | ··· | A_SEAL | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
 | Thunder Swift | missing | 1 | 1 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
-| Twinkle Clash | missing | 1 | 3 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
+| Twinkle Clash | missing | 1 | 2 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Ultimate Unsheathe | missing | 1 | 6 | ··· | K_ULTIMATE | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
 | Ultra Advent | missing | 1 | 0 | ··· | K_ADVENT | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
 | Ultra Assault | missing | 1 | 1 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
@@ -143,7 +143,7 @@
 | Encore | partial | 0 | 0 | RD· | - | official card text, both products |
 | Fish Troop | missing | 0 | 0 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Form Change | missing | 0 | 0 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
-| Invoke (Standard activation) | partial | 0 | 122 | RDL | K_STANDARD_INVOKE | v0.68.0: Invoke heads, five cost kinds, BP_TARGET / SYMBOL_TARGET; open: conditional costs, core moves, F Change / Amplify / Current / Magirrate templates (Standard activations; v0.64.0 prep) |
+| Invoke (Standard activation) | partial | 0 | 123 | RDL | K_STANDARD_INVOKE | v0.68.0: Invoke heads, five cost kinds, BP_TARGET / SYMBOL_TARGET; open: conditional costs, core moves, F Change / Amplify / Current / Magirrate templates (Standard activations; v0.64.0 prep) |
 | Level Up | missing | 0 | 0 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Magirrate | missing | 0 | 0 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Re Awaken | missing | 0 | 0 | ··· | A_AWAKEN | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
@@ -152,23 +152,23 @@
 | Six Heaven Rush | missing | 0 | 0 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Ultra Thunder Advent | missing | 0 | 0 | ··· | K_ADVENT | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
 | XV Crush | missing | 0 | 0 | ··· | K_CRUSH | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
-| Spirit card | done | 3850 | 11026 | ··· | - | base rules: summon, levels, BP, attack/block (rules-coverage A) |
-| Nexus card | done | 665 | 1527 | ··· | - | deploy, levels, Nexus effects through the effect engine |
-| Burst | done | 396 | 1835 | ··· | K_BURST | v0.55.2 resolution order |
-| Contract Advent | done | 179 | 634 | ··· | K_ADVENT | engine done (CLAUDE.md Done list) |
-| Advent | done | 143 | 1400 | ··· | K_ADVENT | engine done (CLAUDE.md Done list) |
-| Accel | done | 135 | 471 | ··· | K_ACCEL | v0.50.0 |
-| Manifest | done | 74 | 7 | ··· | K_MANIFEST | v0.46.0 Ultra Manifest |
-| High Speed | done | 44 | 232 | ··· | K_HIGH_SPEED | v0.49.0 |
-| Crush | done | 15 | 108 | ··· | K_CRUSH | v0.49.0 |
+| Spirit card | done | 3829 | 11031 | ··· | - | base rules: summon, levels, BP, attack/block (rules-coverage A) |
+| Nexus card | done | 660 | 1527 | ··· | - | deploy, levels, Nexus effects through the effect engine |
+| Burst | done | 395 | 1834 | ··· | K_BURST | v0.55.2 resolution order |
+| Contract Advent | done | 179 | 638 | ··· | K_ADVENT | engine done (CLAUDE.md Done list) |
+| Advent | done | 143 | 1404 | ··· | K_ADVENT | engine done (CLAUDE.md Done list) |
+| Accel | done | 135 | 473 | ··· | K_ACCEL | v0.50.0 |
+| Manifest | done | 74 | 8 | ··· | K_MANIFEST | v0.46.0 Ultra Manifest |
+| High Speed | done | 44 | 230 | ··· | K_HIGH_SPEED | v0.49.0 |
+| Crush | done | 15 | 109 | ··· | K_CRUSH | v0.49.0 |
 | Holy Life | done | 14 | 88 | ··· | K_HOLY_LIFE | v0.49.0 |
-| Seal | done | 9 | 202 | ··· | A_SEAL | v0.48.0 |
+| Seal | done | 9 | 201 | ··· | A_SEAL | v0.48.0 |
 | Silver Wheel | done | 9 | 16 | ··· | K_SILVER_WHEEL | v0.50.0 |
-| Brilliance | done | 8 | 40 | RDL | - | engine action BRILLIANCE in 02o-effects-battle-end.js; test PK78 |
+| Brilliance | done | 8 | 39 | RDL | - | engine action BRILLIANCE in 02o-effects-battle-end.js; test PK78 |
 | Curse | done | 5 | 84 | RDL | - | engine action CURSE in 02o-effects-battle-end.js; test PK78 |
 | Token | done | 3 | 5 | ··· | - | v0.35.0: supply outside the Deck, back to the supply when leaving the Field |
 | Amplify | done | 0 | 0 | RDL | K_AMPLIFY | test AMP-01..04; +6 complete (26RBS01-048/050/051/056/059/060) |
 | Legacy | done | 0 | 0 | RDL | - | = Succession; done in v0.69.0 (legacyPlan/legacyPay in 06-rules.js; automatic, fewest EX cards for the lowest cost; +8 cards). Effects that count "EX Symbol banished via this Legacy" / "summoned using Legacy" (10 cards) still wait (inst.legacyN is recorded). glossary link K_STANDARD_SUCCESSION is shared with Soul Magic |
 | Rumble | done | 0 | 0 | RDL | K_RUMBLE | test RUM-01..05; +4 complete (26RBS01-079/084/087, 26RBS02-067) |
 | Soul Magic | done | 0 | 0 | RDL | K_STANDARD_SUCCESSION | v0.64.0: soulMagicOK/soulMagicPick/soulMagicHolder (06-rules.js), human choice in prepareHumanMagic; tests S64 + scenario soul-magic-tentacle-attack |
-| True Release (= Super Unleash, Standard) | done | 0 | 224 | RDL | - | done v0.66.0: trueRelease field, lvIndex Soul Core = LV2, (During Attack) +BP/Clash; +14 cards (7 with True Release); real recompile re-measure 2026-10-19: True Release alone 1, with (During Attack) 6 |
+| True Release (= Super Unleash, Standard) | done | 0 | 226 | RDL | - | done v0.66.0: trueRelease field, lvIndex Soul Core = LV2, (During Attack) +BP/Clash; +14 cards (7 with True Release); real recompile re-measure 2026-10-19: True Release alone 1, with (During Attack) 6 |

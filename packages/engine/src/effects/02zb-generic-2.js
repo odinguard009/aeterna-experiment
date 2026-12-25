@@ -6,6 +6,7 @@ function turnNote(p, k, inst) {
   if (!p || !G) return;
   if (!p.turnNotes || p.turnNotes.t !== G.turnNo) p.turnNotes = { t: G.turnNo, L: [] };
   p.turnNotes.L.push({ k, fam: inst && CARDS[inst.id] ? (CARDS[inst.id].families || []).slice() : [] });
+  if (k === 'milled' && inst && G.evQ && zoneHears(p, 'OPP_MILLED')) G.evQ.push({ type: 'OPP_MILLED', key: p.key, src: inst });
 }
 const turnNoted = (p, k, fam) => !!G && !!p.turnNotes && p.turnNotes.t === G.turnNo && p.turnNotes.L.some(x => x.k === k && (!fam || x.fam.includes(fam)));
 const fxLeft = (owner, k) => { if (G && G.fxBy && G.fxBy !== owner.key) turnNote(G.p[G.fxBy], k, G.fxSrc); };
@@ -14,6 +15,13 @@ FX_TRIGGERS.push('ALLY_SUMMON_FX', 'OPP_REFRESHED', 'OPP_BP0'); STATIC_FLAGS.pus
 Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its When Summoned effect', OPP_REFRESHED: 'When an opposing Spirit refreshes', OPP_BP0: 'When an opposing Spirit is brought to 0 BP' });
 /* conditions: milledOppTurn (bool), depletedByFam / returnedByFam / lostFam / legacyFam ("<family>"), pickedMatch {match}, pickedBpGe */
 const FX_COND2 = {
+  /* viaAdvent 'any' | 'contract' (ALLY_SUMMONED with alsoAdvent: the event is an Advent, not a summon); subjViaHS / subjManifest: how the summoned ally came; ownAttacker: "while your <match> is attacking" */
+  viaAdvent: { ok: v => ['any', 'contract'].includes(v), is: (o, v, x) => !!x && !!x.adv && (v === 'any' || !!(x.subject && x.subject.caSrc)) },
+  subjViaHS: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaHS) === v },
+  subjManifest: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaKind === 'mani') === v },
+  subjFromTrash: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.fromTrash) === v },      // v672 "when a Spirit is summoned from your Trash"
+  viaBurst: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'burst') === v },      // v672 "if summoned via a Burst effect"
+  ownAttacker: { ok: v => hasMatch(v), is: (o, v) => !!G && !!G.attacker && o.spirits.includes(G.attacker) && fxMatch(CARDS[G.attacker.id], v, G.attacker) },
   milledOppTurn: { ok: v => typeof v === 'boolean', is: (o, v) => turnNoted(o, 'milled') === v },
   depletedByFam: { ok: v => typeof v === 'string' && !!v, is: (o, v) => turnNoted(o, 'depleted', v) },
   returnedByFam: { ok: v => typeof v === 'string' && !!v, is: (o, v) => turnNoted(o, 'returned', v) },
@@ -24,6 +32,7 @@ const FX_COND2 = {
   ownBraveColor: { ok: v => COLORS.includes(v), is: (o, v) => fieldList(o).some(s => [s, s.brave].some(b => b && CARDS[b.id].type === 'Brave' && ccolors(CARDS[b.id], b).includes(v))) },      // v671 "if you have a <color> Brave": combined or in Spirit state
   battleBlocked: { ok: v => typeof v === 'boolean', is: (o, v) => (!!G && G.blockedNo === G.battleNo) === v },      // v671 "at the end of a blocked battle"
   setGe: { ok: v => Number.isInteger(v) && v >= 1 && v <= 3, is: (o, v) => (o.burst ? 1 : 0) + (o.mirage && o.mirage !== o.burst ? 1 : 0) >= v },      // v671 "if you have N or more cards set": the Burst and the Mirage
+  fieldGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 2 && hasMatch(v.match), is: (o, v) => [...new Set(fieldList(o).flatMap(s => [s, s.brave]))].filter(b => b && fxMatch(CARDS[b.id], v.match, b)).length >= v.n },      // v672 "if you have N or more <X> cards in total": combined Braves count
   symbolAny: { ok: v => Array.isArray(v) && v.length >= 1 && v.every(k => COLORS.includes(k)), is: (o, v) => v.some(k => (symbolsOn(o)[k] || 0) >= 1) },      // v671 "if you have a Red/Purple/Yellow symbol"
   pickedBpGe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && !!x.picked && o.spirits.includes(x.picked) && bpOf(x.picked) >= v },
 };
@@ -43,9 +52,9 @@ function turnGrantsOn(p, att) {
 
 /* STATIC MILL_OPP_PLUS {n} ("all your Spirits discard +N cards from the opposing Deck via their effects"): only when at least one card is discarded (Q31968). */
 function millOppPlus(p, src) {
-  if (!G || !src || CARDS[src.id].type !== 'Spirit') return 0;
+  const st = G && src && CARDS[src.id].type; if (st !== 'Spirit' && st !== 'Magic') return 0;
   const opp = G.p[other(p.key)]; let n = 0;
-  for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, opp, e.if, { selfInst: f })) n += e.n || 1;
+  for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && (st === 'Spirit' || e.magic) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, opp, e.if, { selfInst: f })) n += e.n || 1;
   return n;
 }
 /* RUMBLE_BONUS {n}: "target your attacking Spirit; during this battle, the number of its Rumble gets +n" (added before the blocker's cost is subtracted) */

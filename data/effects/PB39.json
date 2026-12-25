@@ -168,7 +168,9 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Pen Contract"
+   ]
   }
  }
 ]

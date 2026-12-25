@@ -1,7 +1,34 @@
 [
  {
   "id": "BS61-001",
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "viaAdvent": "contract",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -12,13 +39,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "[LV1][LV2] (Your Turn) (Can't Stack) When your \"Scarlet Flame\" family Spirit Contract Advent, your counter can +1."
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Turn) (Can't Stack) When your \"Scarlet Flame\" family Spirit Contract Advent, your counter can +1."
   ]
  },
  {
@@ -672,6 +694,56 @@
   }
  },
  {
+  "id": "BS61-034",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "match": {
+        "family": [
+         "Armored Beast"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone. When you've done so, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_REMOVED"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS61-039",
   "mechanics": [
    "Mirage"
@@ -917,6 +989,50 @@
   ]
  },
  {
+  "id": "BS61-064",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Armored Beast"
+     ],
+     "type": "Spirit"
+    },
+    "raw": "[LV1][LV2] Give every \"Armored Beast\" family Spirit you control +5000 BP."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "color": "white",
+    "n": 1,
+    "noStack": true,
+    "match": {
+     "family": [
+      "Armored Beast"
+     ],
+     "type": "Spirit",
+     "costGe": 6,
+     "noBraveCost": true
+    },
+    "if": {
+     "controlName": "Grandwalker Tezcatlipoca"
+    }
+   }
+  ]
+ },
+ {
   "id": "BS61-066",
   "mechanics": [
    "Mirage"
@@ -946,6 +1062,12 @@
  },
  {
   "id": "BS61-071",
+  "fxComplete": true,
+  "handUnaffected": {
+   "if": {
+    "hasNameAny": "The PartnerMachine Stark"
+   }
+  },
   "magic": {
    "timing": [
     "FLASH"
@@ -958,13 +1080,9 @@
      "to": "hand",
      "kind": "spirit"
     }
-   ]
-  },
-  "fxComplete": false,
-  "residual": [
-   "When your Life is reduced by the opponent, you can use this card from the Hand, without paying the cost.",
-   "Including being in Soul State/pre-advent, while you control any \"The PartnerMachine Stark\", this card in your Hand is unaffected by opposing effects."
-  ]
+   ],
+   "lifeHand": {}
+  }
  },
  {
   "id": "BS61-073",

@@ -1,5 +1,69 @@
 [
  {
+  "id": "CB32-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "CORE_TO_NEXUS",
+       "n": 1,
+       "match": {
+        "name": [
+         "Kaiser Belial"
+        ],
+        "family": [
+         "Grandwalker"
+        ],
+        "type": "Nexus"
+       }
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card."
+   }
+  ]
+ },
+ {
   "id": "CB32-003",
   "fxComplete": false,
   "residual": [
@@ -136,6 +200,61 @@
    "count": 7,
    "bp": 8000
   }
+ },
+ {
+  "id": "CB32-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "name": [
+      "First Generation Ultra Kaiju"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "First Generation Ultra Kaiju"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "state": "exhausted",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB32-040",

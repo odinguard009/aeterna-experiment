@@ -5,6 +5,7 @@ function fxMatchExtra(card, m, inst) {
   if (m.heavy && !(inst && inst.heavy)) return false;      // v0.266 'heavily exhausted'
   if (m.grandwalker && !(card.type === 'Nexus' && (card.families || []).some(x => x === 'Grandwalker' || x === 'Grandstone'))) return false;
   if (m.hasEx && !(card.exSymbols > 0)) return false;      // "with EX Symbol"
+  if (m.exact && ![].concat(m.name || []).includes(card.name)) return false;      // JP カード名：「X」, not a name that contains X
   if (m.viaDeckTurn && !(inst && inst.viaDeck && inst.summonedTurn === G.turnNo)) return false;      // "summoned from the deck this turn"
   return true;
 }

@@ -4167,6 +4167,9 @@
   ],
   "brave": {
    "bp": 4000,
+   "family": [
+    "Compass"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -4213,7 +4216,9 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "Compass"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4257,7 +4262,9 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "family": [
+    "Compass"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4303,7 +4310,9 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "family": [
+    "Compass"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4349,6 +4358,9 @@
   ],
   "brave": {
    "bp": 6000,
+   "family": [
+    "Compass"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -4395,6 +4407,9 @@
   ],
   "brave": {
    "bp": 6000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -4460,6 +4475,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -13390,6 +13408,9 @@
   ],
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -13461,6 +13482,9 @@
   },
   "symbols": 0,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -13772,6 +13796,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -13844,6 +13871,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -14181,6 +14211,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -14533,6 +14566,9 @@
   ],
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -14567,6 +14603,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -15139,6 +15178,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -17137,6 +17179,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -17271,6 +17316,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -17665,6 +17713,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -18107,6 +18158,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -18273,6 +18327,9 @@
    "yellow"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -29772,6 +29829,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -30469,6 +30529,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -30499,6 +30562,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -30528,6 +30594,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -31572,7 +31641,9 @@
   "rcode": "X",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Pen Contract"
+   ]
   }
  },
  {
@@ -35526,6 +35597,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -36987,6 +37061,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -37064,6 +37141,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -37134,6 +37214,9 @@
    "ultimate"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -37645,6 +37728,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -37995,6 +38081,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 3
    }
   ],
@@ -38025,6 +38114,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -38691,6 +38783,9 @@
    "red"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -46211,6 +46306,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -46239,6 +46337,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -46269,6 +46370,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -46297,6 +46401,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -46327,6 +46434,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -46355,6 +46465,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -47122,6 +47235,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -47151,6 +47267,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -47179,6 +47298,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -48079,6 +48201,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -48107,6 +48232,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -49052,6 +49180,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -49080,6 +49211,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -50166,6 +50300,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -50194,6 +50331,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -50904,6 +51044,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -50932,6 +51075,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -51878,7 +52024,9 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Parasite"
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -52256,7 +52404,9 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Divine Spirit"
+   ]
   }
  },
  {
@@ -52631,7 +52781,9 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Fighting Spirit"
+   ]
   }
  },
  {
@@ -53267,7 +53419,9 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Terra Dragon"
+   ]
   }
  },
  {
@@ -53282,6 +53436,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -53320,6 +53477,9 @@
    "red"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -54099,6 +54259,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -54135,6 +54298,9 @@
    "red"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -54870,6 +55036,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -54898,6 +55067,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -55638,6 +55810,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -55666,6 +55841,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -56377,6 +56555,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -56405,6 +56586,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -57033,6 +57217,9 @@
   },
   "symbols": 0,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -57768,6 +57955,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -57796,6 +57986,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -58865,6 +59058,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -58893,6 +59089,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -60026,6 +60225,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -60697,6 +60899,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -60725,6 +60930,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -62956,6 +63164,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -62997,6 +63208,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -63678,6 +63892,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -64302,6 +64519,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -64685,6 +64905,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -65292,6 +65515,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -65320,6 +65546,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -65867,6 +66096,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -66504,6 +66736,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -68226,6 +68461,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -70005,6 +70243,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -70033,6 +70274,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -70931,6 +71175,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -70963,6 +71210,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -74744,6 +74994,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -75555,7 +75808,10 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "family": [
+    "MS"
+   ],
+   "costGe": 4
   },
   "collab": [
    "Gundam"
@@ -75596,7 +75852,10 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "family": [
+    "MS"
+   ],
+   "costGe": 4
   },
   "collab": [
    "Gundam"
@@ -76161,6 +76420,9 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   },
   "collab": [
@@ -76202,6 +76464,9 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   },
   "collab": [
@@ -76243,6 +76508,9 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   },
   "collab": [
@@ -76284,6 +76552,9 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   },
   "collab": [
@@ -76984,7 +77255,10 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "family": [
+    "MS"
+   ],
+   "costGe": 4
   },
   "collab": [
    "Gundam"
@@ -77025,6 +77299,9 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   },
   "collab": [
@@ -77702,6 +77979,9 @@
   ],
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -78348,6 +78628,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -78379,6 +78662,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -80358,6 +80644,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -80689,6 +80978,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": null
    }
@@ -81671,6 +81963,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -82021,6 +82316,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": null
    }
@@ -83959,43 +84257,63 @@
    "Scarlet Flame",
    "Dragon"
   ],
-  "text": "[LV1][LV2][LV3] (When Battles)\nDestroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card.",
+  "text": "[LV1][LV2][LV3] (When Attacks/Blocks)\nDestroy an opposing 7000 BP or less Spirit. Then, if you control an \"Incarnate\" family Spirit/Ultimate, destroy two opposing Nexuses.",
   "image": "SD64-RV005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
    {
     "trigger": "ATTACKS",
-    "alsoBlocks": true,
     "lv": [
      1,
      2,
      3
     ],
+    "alsoBlocks": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 3000
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
      },
      {
-      "do": "DRAW",
-      "n": 1,
+      "do": "DESTROY",
+      "nexus": true,
       "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Ultimate"
+       "ownCtrlMatch": {
+        "family": [
+         "Incarnate"
+        ],
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "if": {
+       "ownCtrlMatch": {
+        "family": [
+         "Incarnate"
+        ],
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
        }
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card."
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) Destroy an opposing 7000 BP or less Spirit. Then, if you control an \"Incarnate\" family Spirit/Ultimate, destroy two opposing Nexuses."
    }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -84080,6 +84398,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -84481,6 +84802,9 @@
    "ultimate"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -85244,6 +85568,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -85351,7 +85678,9 @@
   "rcode": "X",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Scarlet Flame"
+   ]
   }
  },
  {
@@ -85564,15 +85893,54 @@
   "image": "SD66-RV004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Reprint of BS02-088 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "C",
-  "residual": [
-   "Main",
-   "The opponent destroys one of their Nexuses. Then, destroy a Nexus you control.",
-   "Flash",
-   "Destroy an opposing 3000 BP or less Spirit, or an opposing 5000 BP or less Ultimate."
-  ]
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "OPP_DESTROYS_NEXUS"
+      },
+      {
+       "do": "DESTROY_OWN_NEXUS"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "CHOOSE_ONE",
+       "options": [
+        [
+         {
+          "do": "DESTROY",
+          "bpLe": 3000,
+          "match": {
+           "type": "Spirit"
+          }
+         }
+        ],
+        [
+         {
+          "do": "DESTROY",
+          "bpLe": 5000,
+          "ultimate": true
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "SD66-RV005",
@@ -85888,6 +86256,9 @@
   ],
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -85898,13 +86269,53 @@
   "image": "SD67-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed) Put a core from the Void to any of your \"Incarnate\" family Spirits/Ultimates.",
-   "[LV2] While you control any \"Incarnate\" family Ultimates, the opponent can't attack unless they send a core from their Reserve to their Trash."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Put a core from the Void to any of your \"Incarnate\" family Spirits/Ultimates."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "ATK_TAX",
+    "to": "own",
+    "costLe": 30,
+    "pay": 1,
+    "if": {
+     "ownCtrlMatch": {
+      "family": [
+       "Incarnate"
+      ],
+      "type": "Ultimate"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "SD67-007",
@@ -86149,13 +86560,17 @@
    "Jade Thunder",
    "Blade Beast"
   ],
-  "text": "Flash - High Speed\nThis Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.\n\n[LV1][LV2] (When Summoned)\nWhen summoned during (Either Attack Step), put a core from the Void to your Reserve.",
+  "text": "Flash - High Speed\nThis Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, your counter +1, and put a core from the Void to this Spirit.",
   "image": "SD67-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ],
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -86163,24 +86578,38 @@
      1,
      2
     ],
-    "if": {
-     "attackStep": true
-    },
+    "once": true,
+    "onceKey": "sa",
     "actions": [
      {
-      "do": "VOID_TO_RESERVE",
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
       "n": 1
      }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
     ],
-    "raw": "[LV1][LV2] (When Summoned) When summoned during (Either Attack Step), put a core from the Void to your Reserve."
+    "once": true,
+    "onceKey": "sa",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     }
+    ]
    }
-  ],
-  "highSpeed": true,
-  "mechanics": [
-   "High Speed"
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -86389,13 +86818,19 @@
   "families": [
    "Incarnate"
   ],
-  "text": "Flash\nDestroy an opposing 8000 BP or less Spirit. Or, destroy all 4000 BP or less Spirits.",
+  "text": "While you have three or less Life, this card in Hand becomes Cost 4.\n\nFlash\nDestroy an opposing Spirit/Ultimate/Nexus with one symbol. Or, destroy all 5000 BP or less Spirits/Ultimates.",
   "image": "SD67-RV006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
+  "handCost": {
+   "n": 4,
+   "if": {
+    "lifeLe": 3
+   }
+  },
   "magic": {
    "timing": [
     "FLASH"
@@ -86408,25 +86843,21 @@
      "options": [
       [
        {
-        "do": "DESTROY_ANY",
-        "kind": "spirit",
-        "bpLe": 8000,
-        "oppOnly": true
+        "do": "DESTROY_ANY_SYMBOLS",
+        "symbolsGe": 1,
+        "symbolsLe": 1
        }
       ],
       [
        {
         "do": "DESTROY_EVERY",
-        "bpLe": 4000
+        "bpLe": 5000
        }
       ]
      ]
     }
    ]
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  }
  },
  {
   "id": "SD67-X01",
@@ -86544,13 +86975,63 @@
   "image": "SD68-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can destroy an opposing Nexus. When you've done so, draw a card.",
-   "[LV2] (When Attacks) Draw a card. By sending a core from any of your \"Apollon\" Grandwalker Nexus to the Void, this effect draws +1 card."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can destroy an opposing Nexus. When you've done so, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 1,
+      "name": "Apollo",
+      "gw": true,
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card. By sending a core from any of your \"Apollon\" Grandwalker Nexus to the Void, this effect draws +1 card."
+   }
+  ]
  },
  {
   "id": "SD68-003",
@@ -86742,6 +87223,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -88040,6 +88524,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -88106,13 +88593,60 @@
   "image": "SD70-012.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "While your \"Persona\" family Spirit is attacking, this card in Hand becomes Cost 0.",
-   "Flash Ignoring the Cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate. Or, if you have five counters or more, destroy an opposing Spirit/Ultimate with the lowest cost."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "handCost": {
+   "n": 0,
+   "if": {
+    "ownAttacker": {
+     "family": [
+      "Persona"
+     ],
+     "type": "Spirit"
+    }
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "costLe": 4,
+        "noBraveCost": true
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "costRank": "lowest"
+       }
+      ]
+     ],
+     "if": {
+      "counterGe": 5
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 4,
+     "noBraveCost": true,
+     "if": {
+      "not": {
+       "counterGe": 5
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "SD70-CX01",

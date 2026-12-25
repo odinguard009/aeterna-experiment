@@ -3,6 +3,9 @@
   "id": "CB07-050",
   "brave": {
    "bp": 6000,
+   "family": [
+    "Ruin Dragon"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -31,7 +34,12 @@
   "id": "CB07-052",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Champion",
+    "Mega",
+    "Rookie",
+    "Ultimate"
+   ]
   },
   "fxComplete": false,
   "residual": [

@@ -1142,7 +1142,10 @@
    "When this effect destroys, discard two cards from the opposing decktop."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "family": [
+    "Fusion Beast"
+   ]
   }
  },
  {

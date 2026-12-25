@@ -413,6 +413,87 @@
   ]
  },
  {
+  "id": "BSC49-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "own",
+    "match": {
+     "color": "red",
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "color": "red",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "color": "red",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC49-034",
   "fxComplete": true,
   "effects": [
@@ -520,6 +601,50 @@
   ]
  },
  {
+  "id": "BSC49-048",
+  "fxComplete": true,
+  "handCost": {
+   "n": 4,
+   "if": {
+    "nexusGe": {
+     "n": 1
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC49-051",
   "brave": {
    "bp": 4000,
@@ -552,7 +677,12 @@
   "id": "BSC49-053",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "Astral Deity",
+    "Astral Soul",
+    "Concluser",
+    "Galaxian"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -720,12 +850,19 @@
    "bp": 4000,
    "costGe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve.",
-   "During Brave (When Attacks/Blocks)",
-   "When only the opposing Spirit/Ultimate is destroyed by comparing BP, refresh this Spirit."
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "braved": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "During Brave (When Attacks/Blocks) When only the opposing Spirit/Ultimate is destroyed by comparing BP, refresh this Spirit."
+   }
   ]
  },
  {
@@ -770,7 +907,13 @@
   "id": "BSC49-064",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Astral Deity",
+    "Astral Soul",
+    "Concluser",
+    "Devotee",
+    "Galaxian"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -802,26 +945,96 @@
    "bp": 3000,
    "costLe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can return an opposing Spirit to the Hand.",
-   "During Brave (Opposing Attack Step)",
-   "When an opposing Spirit/Ultimate attacks, this Spirit can refresh. When you've done so, you can put a core from the Void to this Spirit."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can return an opposing Spirit to the Hand."
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "braved": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "During Brave (Opposing Attack Step) When an opposing Spirit/Ultimate attacks, this Spirit can refresh. When you've done so, you can put a core from the Void to this Spirit."
+   }
   ]
  },
  {
   "id": "BSC49-067",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "Astral Deity",
+    "Astral Soul",
+    "Concluser",
+    "Devotee",
+    "Galaxian"
+   ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "During this turn, all your Brave Spirits can't be blocked.",
-   "During Brave {{ha|Purple/Yellow}}",
-   "This Spirit is unaffected by opposing Purple/Yellow Spirit/Brave/Nexus/Magic effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "all": true,
+      "match": {
+       "hasBrave": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) During this turn, all your Brave Spirits can't be blocked."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "purple",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
   ]
  },
  {
@@ -897,7 +1110,12 @@
   "id": "BSC49-073",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "family": [
+    "Astral Deity",
+    "Astral Soul",
+    "Concluser",
+    "Galaxian"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -911,7 +1129,9 @@
   "id": "BSC49-074",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "family": [
+    "Galaxian"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -977,5 +1197,31 @@
     "raw": "[LV2] (Your Attack Step) When your Purple Spirit attacks, you can send a core from any opposing Spirits to the Reserve."
    }
   ]
+ },
+ {
+  "id": "BSC49-094",
+  "fxComplete": true,
+  "handUnaffected": true,
+  "handCost": {
+   "n": 2,
+   "if": {
+    "attackStep": true,
+    "oppTurn": true
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "all": true,
+     "noAttack": "unbraved"
+    }
+   ]
+  }
  }
 ]

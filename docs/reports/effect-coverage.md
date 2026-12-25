@@ -5,7 +5,7 @@
 | Tag | Kind | Meaning | Engine | Status | Cards |
 |---|---|---|---|---|---|
 | T_SUMMONED | trigger | (When Summoned) | SUMMONED | wired | 4524 |
-| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5363 |
+| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5364 |
 | T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 430 |
 | T_ALLY_BLOCKED | trigger | When your X is blocked | ALLY_BLOCKED | wired | 160 |
 | T_ALLY_SUMMONED | trigger | When your target Spirit is summoned (Neo-Core Charge) | ALLY_SUMMONED | wired | 442 |
@@ -21,7 +21,7 @@
 | T_FROM_HAND_BLOCKED | trigger | Deploy/summon this from the Hand when your X is blocked | ALLY_BLOCKED zone:'hand' + DEPLOY_SELF | wired | 1 |
 | T_ACTIVATE | trigger | [Main] / (Flash) activated abilities | ACTIVATE | wired | 154 |
 | A_DRAW | action | Draw N cards | DRAW | wired | 495 |
-| A_COUNTER | action | Your counter +N | COUNTER | wired | 528 |
+| A_COUNTER | action | Your counter +N | COUNTER | wired | 529 |
 | A_DESTROY_BP | action | Destroy an opposing Spirit with BP N or less | DESTROY | wired | 487 |
 | A_DESTROY_NEXUS | action | Destroy an opposing Nexus | DESTROY nexus:true | wired | 123 |
 | A_BOUNCE | action | Return an opposing Spirit/Nexus to the Hand | BOUNCE_OPP | wired | 228 |
@@ -64,7 +64,7 @@
 | K_GRANDWALKER | keyword | Grandwalker Nexus core effects | (partly via VOID_/NEXUS_ actions) | partial | 1466 |
 | K_OVER_COUNT | keyword | Over Count | card "overCount": {count, bp}; effect modifier oc:true | wired | 4 |
 | K_BRAVE | keyword | Brave (braving) | type Brave + "brave": {bp, family, name, costGe, nexus:{name}}; combineBrave / separateBrave / braveSummon | partial | 2403 |
-| K_ULTIMATE | keyword | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target | type Ultimate, summonIf (v0.56: lifeGe, ctrl = you control N or more colour/cost/family Spirits/Ultimates), lvBase 3, lvNo; v0.56 Ultimate Trigger action ULT_TRIGGER + condition utHit (compiler: inline [LVn] (When Attacks) form only); open: Ultimate Trigger level/timing missing in the Fandom export, Double/Triple Ultimate Trigger, Guard / Trigger Counter, effects printed for Spirits only still reach Ultimates | partial | 3902 |
+| K_ULTIMATE | keyword | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target | type Ultimate, summonIf (v0.56: lifeGe, ctrl = you control N or more colour/cost/family Spirits/Ultimates), lvBase 3, lvNo; v0.56 Ultimate Trigger action ULT_TRIGGER + condition utHit (compiler: inline [LVn] (When Attacks) form only); open: Ultimate Trigger level/timing missing in the Fandom export, Double/Triple Ultimate Trigger, Guard / Trigger Counter, effects printed for Spirits only still reach Ultimates | partial | 3903 |
 | K_TOKEN | keyword | Tokens | data/cards/tokens.json (type "Token Spirit" -> Spirit + token:true); action SEND_TOKEN {token,n,ask}; sendToken / tokenHome; per-player Token supply | wired | 35 |
 | K_HEAVY_EXHAUST | keyword | Heavy Exhaust | HEAVY_EXHAUST_OPP (setHeavy / refreshOne; flag heavy next to exhausted) | wired | 0 |
 | K_STANDARD_SUCCESSION | keyword | Standard: Succession / Soul Magic / Shinkai-ho | (not wired) | missing | 39 |
@@ -82,7 +82,7 @@
 | M_OPTIONAL | modifier | 'You can' = optional; 'You do' = mandatory | optional:true | wired | 6682 |
 | M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2010 |
 | M_IF_YOU_DO | modifier | 'You can X. If you do / When you've done so, Y' | if:{prev:true} | wired | 1299 |
-| M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2054 |
+| M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2055 |
 | M_UP_TO | modifier | 'Up to X' can be 0 | human may stop / choose 0 | wired | 909 |
 | M_UNSTACKABLE | modifier | (Can't Stack): same effect cannot activate more than once at the same timing | noStack (effect field) | wired | 338 |
 | M_REPLACEMENT | modifier | 'Instead' = replacement effect | (Soul State 'instead' only) | partial | 536 |
@@ -135,7 +135,7 @@
 | M_OPP_ATTACK_HAND | trigger | At the start of the opposing Attack Step, by sending N cores from your <X> Grandwalker Nexus to the Void, pay the cost to use this card from the Hand | magic.oppAttackHand {gwToVoid, match}; oppAttackHandFx after START_ATTACK | wired | 1 |
 | K_BURST_THEN_MAIN | keyword | Burst: then by paying the cost, activate the Main effect of this card; also activates when your <family> Brave is summoned (condition) | burst.thenMain -> burstFlash(p, inst, 'main'); burst.also {when:BRAVE_SUMMONED, match, if} -> maybeBurst from braveSummonedFx | wired | 56 |
 | A_BP_MINUS | action | Give opposing Spirits -N BP (this turn) | action BP_MINUS {n} (one opposing Spirit, v0.55) | partial | 478 |
-| T_BATTLE_WIN | trigger | (When Battles) when only the opposing Spirit is destroyed by BP comparison | BATTLE_WIN (v0.55) | partial | 196 |
+| T_BATTLE_WIN | trigger | (When Battles) when only the opposing Spirit is destroyed by BP comparison | BATTLE_WIN (v0.55) | partial | 195 |
 | K_RUSH | keyword | Rush: while you have a X symbol, the following effect activates next | per-action if {hasSymbol: colour} (v0.55) | partial | 258 |
 | T_DESTROYED_OPP | trigger | (When Destroyed by the Opponent) | DESTROYED + if {byOpp:true} (v0.55) | partial | 267 |
 | K_STANDARD_INVOKE | keyword | {{Invoke|Flash}} / {{Invoke|Main}} <cost> ▶ <effect> | ACTIVATE {invoke:true, timing, when, once, oncePer, cost} (v0.68, 02l-effects-invoke.js) | partial | 123 |
@@ -223,7 +223,7 @@
 
 ## Missing / partial tags by number of cards that need them
 
-- **K_ULTIMATE** (partial, 3902 cards): Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target. 
+- **K_ULTIMATE** (partial, 3903 cards): Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target. 
 - **K_BRAVE** (partial, 2403 cards): Brave (braving). {"type":"Brave","brave":{"bp":5000,"family":["Ancient Dragon"]}}
 - **K_GRANDWALKER** (partial, 1466 cards): Grandwalker Nexus core effects. Core Charge, Grand Skill/Field are per card
 - **S_UNAFFECTED** (partial, 1328 cards): Unaffected by opposing effects. Banve, Unnis, Z Thunder
@@ -247,7 +247,7 @@
 - **S_CANT_PREVENT** (partial, 226 cards): Can't be prevented/negated. 
 - **A_CANT_ATTACK_BLOCK** (partial, 222 cards): An opposing Spirit/Ultimate can't attack/block during this game. {"do":"CANT_ATTACK_BLOCK","n":1}
 - **A_VOID_TO_LIFE** (partial, 197 cards): Put a core from the Void on your Life. {"do":"VOID_TO_LIFE","n":1,"lifeLe":3}
-- **T_BATTLE_WIN** (partial, 196 cards): (When Battles) when only the opposing Spirit is destroyed by BP comparison. {"trigger":"BATTLE_WIN","lv":[2]}
+- **T_BATTLE_WIN** (partial, 195 cards): (When Battles) when only the opposing Spirit is destroyed by BP comparison. {"trigger":"BATTLE_WIN","lv":[2]}
 - **A_NO_BURST** (partial, 182 cards): The opponent can't activate Burst effects (this battle). {"do":"NO_BURST_BATTLE"}
 - **K_CHANGE** (partial, 170 cards): a Spirit that can also be cast as Magic with a different cost; the cast replaces one of your Spirits. {"magic":{"alsoMagic":true,"change":{"cost":6,"reduction":{"red":1}}}}
 - **T_REVEALED** (partial, 166 cards): When revealed from the deck. {"trigger":"REVEALED","optional":true,"actions":[{"do":"MIRAGE_SET"}]}

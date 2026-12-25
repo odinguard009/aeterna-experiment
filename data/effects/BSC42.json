@@ -496,6 +496,50 @@
   ]
  },
  {
+  "id": "BSC42-022",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "untilOne": true,
+      "both": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send cores from all Spirits/Ultimates to the Reserve so that one core left on each of them."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "coresLe": 1
+     }
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit can't be blocked by opposing Spirits with one core on them."
+   }
+  ]
+ },
+ {
   "id": "BSC42-025",
   "fxComplete": true,
   "effects": [
@@ -610,6 +654,37 @@
   ]
  },
  {
+  "id": "BSC42-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "keyword": "Crush",
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) (Once per Turn: Same Name) When cards are discarded from the opposing deck via your effect, you can refresh all your Spirits with Crush."
+   }
+  ]
+ },
+ {
   "id": "BSC42-033",
   "fxComplete": true,
   "effects": [
@@ -679,6 +754,41 @@
     "match": {
      "bpGe": 7000
     }
+   }
+  ]
+ },
+ {
+  "id": "BSC42-035",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_LOST",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE_LOST"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) For each core on this Spirit, put a core from the Void to your Reserve."
    }
   ]
  },
@@ -1172,6 +1282,50 @@
   ]
  },
  {
+  "id": "BSC42-063",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "TREAT_HIGHEST",
+    "to": "self",
+    "if": {
+     "ownCtrlMatch": {
+      "anyOf": [
+       {
+        "keyword": "Crush",
+        "type": "Spirit"
+       },
+       {
+        "family": [
+         "Fighting Beast"
+        ],
+        "type": "Spirit"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "MILL_OPP_PLUS",
+    "n": 1,
+    "magic": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC42-064",
   "fxComplete": true,
   "effects": [
@@ -1211,6 +1365,74 @@
   ],
   "mechanics": [
    "Accel"
+  ]
+ },
+ {
+  "id": "BSC42-065",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "MILL_OPP_PLUS",
+    "n": 1,
+    "magic": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC42-067",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Both players draw a card."
+   }
   ]
  },
  {
@@ -1274,6 +1496,228 @@
   ]
  },
  {
+  "id": "BSC42-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "perLostCores": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) For each core on this Spirit, discard a card from the opposing decktop."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "DESTROY_SELF",
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) At the end of battle, you can destroy this Spirit."
+   }
+  ]
+ },
+ {
+  "id": "BSC42-076",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "per": {
+     "type": "Spirit",
+     "state": "exhausted"
+    },
+    "fightingOnly": true
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true
+     }
+    ],
+    "raw": "[LV2] (Your End Step) You can refresh all your Spirits."
+   }
+  ]
+ },
+ {
+  "id": "BSC42-078",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "color": "yellow",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "color": "yellow",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC42-080",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "lifeFx": "any",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When the opposing Life is reduced, you can return this card from your Trash to the Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_ANY",
+     "kind": "spirit",
+     "bpLe": 5000
+    }
+   ]
+  }
+ },
+ {
+  "id": "BSC42-081",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY",
+       "match": {
+        "bpGe": 12000
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY_EVERY",
+       "bpLe": 3000,
+       "drawEach": true
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BSC42-083",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "OPP_CORES_TO_TRASH",
+       "total": 1,
+       "nexus": true,
+       "toVoid": true
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "total": 2,
+       "nexus": true
+      }
+     ]
+    }
+   },
+   "once": "MAIN"
+  }
+ },
+ {
   "id": "BSC42-084",
   "fxComplete": true,
   "magic": {
@@ -1304,6 +1748,92 @@
      ]
     }
    }
+  }
+ },
+ {
+  "id": "BSC42-089",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "MILL_OPP",
+       "n": 5,
+       "plusPer": {
+        "keyword": "Crush",
+        "type": "Spirit"
+       }
+      },
+      {
+       "do": "MAGIC_BANISH"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY",
+       "costLe": 3,
+       "match": {
+        "type": "Spirit"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BSC42-090",
+  "fxComplete": true,
+  "handCost": {
+   "n": 3,
+   "if": {
+    "lifeLe": 3
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "ctrl": {
+       "n": 3,
+       "type": "Spirit"
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 5,
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "not": {
+       "ctrl": {
+        "n": 4,
+        "type": "Spirit"
+       }
+      }
+     }
+    }
+   ]
   }
  }
 ]
