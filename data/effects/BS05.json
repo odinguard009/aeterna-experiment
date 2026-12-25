@@ -52,18 +52,14 @@
   "id": "BS05-008",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) This spirit gets +3000BP until end of turn."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
     "trigger": "DESTROYED",
@@ -387,19 +383,15 @@
   "id": "BS05-035",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": false,

@@ -350,7 +350,7 @@ function parseEffects(arr) {
       if (e.diffName === true && /^ALLY_/.test(e.trigger)) o.diffName = true;      // v0.197 "with a different name from this Spirit's"
       if (e.costLeCounters === true) o.costLeCounters = true; if (e.notBurstMani === true && e.trigger === 'OPP_SUMMONED') o.notBurstMani = true;
       if (e.viaHoly === true && e.trigger === 'LIFE_UP') o.viaHoly = true;      // v578 LIFE_UP only via Holy Life
-      if (e.noStack === true) o.noStack = true;      // v0.40: "your other X" / "(Can't Stack)"
+      if (e.each === true) o.each = true; if (e.noStack === true) o.noStack = true;      // v0.40: "your other X" / "(Can't Stack)"
       if (e.attackingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.attackingOnly = true;   // v0.72 (During Attack): only as the attacker
       if (e.lifeFx != null) { if (e.trigger !== 'ALLY_LIFE_HIT' || !['any', 'by'].includes(e.lifeFx)) return { error: '"lifeFx" (ALLY_LIFE_HIT only) must be "any" or "by"' }; o.lifeFx = e.lifeFx; } if (e.byAttack === true && e.trigger === 'OWN_LIFE_HIT') o.byAttack = true;      // v670
       if (e.blockingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.blockingOnly = true;   // v0.74 (When Blocks) battle result: only as the blocker

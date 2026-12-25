@@ -18,18 +18,14 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ]
  },
@@ -73,16 +69,22 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
      2
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     },
      {
       "do": "DRAW",
       "n": 1,
@@ -354,18 +356,14 @@
     "raw": "[LV1][LV2] (When Summoned) If (Soul Core) was used to pay the summon cost, during this turn, all your \"Terra Dragon\" family Spirits gain an extra Red symbol."
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 6000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +6000 BP."
+    "bp": 6000,
+    "to": "self",
+    "attackingOnly": true
    }
   ]
  },
@@ -1402,22 +1400,17 @@
   "fxComplete": false,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "alsoBlocks": true,
+    "bp": 5000,
+    "to": "self",
     "if": {
      "selfSoul": true
     },
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) When a battling Spirit is depleted/destroyed, refresh this Spirit. If (Soul Core) is on this Spirit, this Spirit gains +5000 BP."
+    "fightingOnly": true
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -1498,16 +1491,21 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 3000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      2
     ],
     "spiritOnly": true,
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     },
      {
       "do": "EXHAUST_OPP",
       "n": 1
@@ -1522,6 +1520,17 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -1529,10 +1538,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     },
      {
       "do": "TRASH_CORES_TO",
       "n": 3,
@@ -1575,16 +1580,22 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
      2
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
      {
       "do": "REFRESH_SPIRIT",
       "match": {
@@ -1605,18 +1616,14 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -1683,6 +1690,16 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
@@ -1690,10 +1707,6 @@
     ],
     "spiritOnly": true,
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
      {
       "do": "BOUNCE_OPP",
       "to": "hand",

@@ -533,22 +533,24 @@
     ],
     "actions": [
      {
-      "do": "DESTROY_OWN_NEXUS_FAMILY",
-      "family": "Primordial"
-     },
-     {
-      "do": "SUMMON_MIRAGE_SELF_PAID",
-      "if": {
-       "prev": true
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY_OWN_NEXUS_FAMILY",
+       "family": "Primordial"
       },
-      "costN": 1
-     },
-     {
-      "do": "DESTROY",
-      "bpLe": 10000,
-      "if": {
-       "prev": true
-      }
+      "then": [
+       {
+        "do": "SUMMON_MIRAGE_SELF_PAID",
+        "costN": 1
+       },
+       {
+        "do": "DESTROY",
+        "bpLe": 10000,
+        "if": {
+         "prev": true
+        }
+       }
+      ]
      }
     ],
     "raw": "During Set Flash - (Either Attack Step) By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate.",

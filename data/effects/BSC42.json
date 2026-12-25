@@ -1775,7 +1775,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "each": true
    },
    {
     "trigger": "ALLY_DIED",
@@ -1795,7 +1796,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "each": true
    }
   ]
  },

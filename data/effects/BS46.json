@@ -976,7 +976,8 @@
      {
       "do": "BP_PLUS",
       "n": 3000,
-      "to": "attacker"
+      "to": "attacker",
+      "battle": true
      },
      {
       "do": "DRAW",

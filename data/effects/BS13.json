@@ -116,21 +116,17 @@
   "id": "BS13-017",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Spirit",
-       "family": "Imp"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Attacks) For each \"Imp\" family Spirit you control, this Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Imp"
+    },
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -140,19 +136,14 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_TARGET",
-      "n": 1000,
-      "to": "self",
-      "perCores": true
-     }
-    ],
-    "raw": "[LV2] (When Attacks) For each core on this Spirit, this Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "perCores": true,
+    "attackingOnly": true
    }
   ]
  },
@@ -248,21 +239,17 @@
   "id": "BS13-031",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "per": {
-       "type": "Spirit",
-       "family": "Armored Dragon"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Blocks) For each \"Armored Dragon\" family Spirit you control, this Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Armored Dragon"
+    },
+    "blockingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -371,16 +358,18 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY_OWN",
-      "match": {
-       "type": "Spirit"
-      }
-     },
-     {
-      "do": "DESTROY_OPP_OWN",
-      "if": {
-       "prev": true
-      }
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY_OWN",
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "DESTROY_OPP_OWN"
+       }
+      ]
      }
     ],
     "raw": "[LV1] (When Summoned) By destroying a Spirit you control, the opponent destroys a Spirit they control."

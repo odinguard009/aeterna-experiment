@@ -51,18 +51,14 @@
   "id": "BS09-003",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -1095,15 +1091,18 @@
      "effect": "ACTIONS",
      "actions": [
       {
-       "do": "OWN_CORES_TO_TRASH",
-       "total": 1
-      },
-      {
-       "do": "OPP_SELF_CORES_TO_TRASH",
-       "total": 1,
-       "if": {
-        "prev": true
-       }
+       "do": "BY",
+       "cost": {
+        "do": "OWN_CORES_TO_TRASH",
+        "total": 1
+       },
+       "then": [
+        {
+         "do": "OPP_SELF_CORES_TO_TRASH",
+         "total": 1,
+         "exact": true
+        }
+       ]
       }
      ]
     }
@@ -1142,18 +1141,14 @@
       "notKeyword": "Tribute"
      },
      "if": {
-      "ctrl": [
+      "twoOf": [
        {
-        "n": 1,
-        "type": "Spirit",
-        "colors": [
+        "color": [
          "red"
         ]
        },
        {
-        "n": 1,
-        "type": "Spirit",
-        "colors": [
+        "color": [
          "purple"
         ]
        }

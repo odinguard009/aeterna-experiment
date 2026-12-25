@@ -111,17 +111,13 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed by comparing BP, for each 3000 BP this Spirit has more than the destroyed Spirit, send a core from the opposing Life to their Reserve. (Max. 3)"
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -411,17 +407,13 @@
   "id": "BS17-028",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV2] (When Blocks) This Spirit gets +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -982,19 +974,15 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3,
      4
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 10000
-     }
-    ],
-    "raw": "[LV2][LV3][LV4] (When Attacks) This Spirit gains +10000 BP."
+    "bp": 10000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,

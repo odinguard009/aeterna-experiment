@@ -634,16 +634,22 @@
   ],
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 4000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
      2
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     },
      {
       "do": "DESTROY",
       "costLe": 5,
@@ -1336,21 +1342,17 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "per": {
-       "type": "Spirit",
-       "family": "Terra Dragon"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Attacks) For each \"Terra Dragon\" family Spirit you control, this Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Terra Dragon"
+    },
+    "attackingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -1379,7 +1381,6 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Once per turn, refresh all \"Terra Dragon\" family Spirits you control.",
     "if": {
      "hasSymbol": "green"
     }

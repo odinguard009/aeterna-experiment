@@ -1169,15 +1169,18 @@
      "effect": "ACTIONS",
      "actions": [
       {
-       "do": "OWN_CORES_TO_TRASH",
-       "total": 5
-      },
-      {
-       "do": "OPP_SELF_CORES_TO_TRASH",
-       "total": 5,
-       "if": {
-        "prev": true
-       }
+       "do": "BY",
+       "cost": {
+        "do": "OWN_CORES_TO_TRASH",
+        "total": 5
+       },
+       "then": [
+        {
+         "do": "OPP_SELF_CORES_TO_TRASH",
+         "total": 5,
+         "exact": true
+        }
+       ]
       }
      ]
     }
@@ -1304,7 +1307,8 @@
      "per": {
       "type": "Spirit",
       "state": "exhausted"
-     }
+     },
+     "live": true
     }
    ]
   }

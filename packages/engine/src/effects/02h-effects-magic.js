@@ -15,8 +15,8 @@ function endAttackLocked(by, src) {                  // true = "by" can't end th
 const _matchTxt = m => m && m.family ? `"${m.family.join('"/"')}" family ` : m && m.name ? `"${m.name.join('"/"')}" ` : '';
 Object.assign(FX_ACTIONS, {
   /* v0.44 "during this turn, give one of your X Spirits/Ultimates an extra <colour> symbol" (Magma Call Flash). Counts for attacks and for reductions. */
-  SYMBOL_PLUS_TURN: { chk: a => COLORS.includes(a.color) && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.all == null || (a.all === true && a.match != null && a.self == null)) && (a.perMilled == null || (a.self === true && hasMatch(a.perMilled))) && (a.targets == null || (a.targets === 2 && !a.self && !a.all)),      // v669 targets: 2 different Spirits; v606 perMilled: "for each <match> card discarded, this Spirit gains an extra <color> symbol" (after MILL)
-    txt: a => a.self ? `during this turn, this card gains an extra ${cap(a.color)} symbol${a.perMilled ? ' for each matching card discarded' : ''}` : a.all ? `during this turn, all your ${_matchTxt(a.match)}Spirits gain an extra ${cap(a.color)} symbol` : `during this turn, give ${a.targets ? 'two' : 'one'} of your ${_matchTxt(a.match)}Spirits/Ultimates an extra ${cap(a.color)} symbol`,
+  SYMBOL_PLUS_TURN: { chk: a => (a.battle == null || (a.battle === true && a.self === true)) && COLORS.includes(a.color) && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.all == null || (a.all === true && a.match != null && a.self == null)) && (a.perMilled == null || (a.self === true && hasMatch(a.perMilled))) && (a.targets == null || (a.targets === 2 && !a.self && !a.all)),      // v669 targets: 2 different Spirits; v606 perMilled: "for each <match> card discarded, this Spirit gains an extra <color> symbol" (after MILL)
+    txt: a => a.self ? `during this ${a.battle ? 'battle' : 'turn'}, this card gains an extra ${cap(a.color)} symbol${a.perMilled ? ' for each matching card discarded' : ''}` : a.all ? `during this turn, all your ${_matchTxt(a.match)}Spirits gain an extra ${cap(a.color)} symbol` : `during this turn, give ${a.targets ? 'two' : 'one'} of your ${_matchTxt(a.match)}Spirits/Ultimates an extra ${cap(a.color)} symbol`,
     cands: (c, a) => a.self ? [c.src].filter(s => c.p.nexus.includes(s) || c.p.spirits.includes(s)) : c.p.spirits.filter(s => !a.match || fxMatch(CARDS[s.id], a.match)),
     can: (c, a) => FX_ACTIONS.SYMBOL_PLUS_TURN.cands(c, a).length > 0,      // v201 also usable outside a battle (When Summoned targets a Spirit)
     run: async (c, a) => {
@@ -27,7 +27,7 @@ Object.assign(FX_ACTIONS, {
       for (let m = a.targets || 1; m > 0 && L.length; m--) {
       const t = a.self ? L[0] : c.p.cpu ? (L.find(s => s === G.attacker) || L.slice().sort((x, y) => (x.exhausted - y.exhausted) || bpOf(y) - bpOf(x))[0]) : await chooseCard(c, L, `✨ ${_pn(c)}`, `Choose your Spirit that gets an extra ${cap(a.color)} symbol this turn.`, false);
       if (!t.symTurn || t.symTurn.turn !== G.turnNo) t.symTurn = { turn: G.turnNo, cols: [] };
-      for (let j = 0; j < k; j++) t.symTurn.cols.push(a.color); log(`${_pn(c)}: ${CARDS[t.id].name} gets ${k === 1 ? 'an extra' : k + ' extra'} ${cap(a.color)} symbol${k === 1 ? '' : 's'} this turn.`); io.view({ type: 'board' }); L.splice(L.indexOf(t), 1);
+      for (let j = 0; j < k; j++) t.symTurn.cols.push(a.battle ? { c: a.color, b: G.battleNo } : a.color); log(`${_pn(c)}: ${CARDS[t.id].name} gets ${k === 1 ? 'an extra' : k + ' extra'} ${cap(a.color)} symbol${k === 1 ? '' : 's'} this ${a.battle ? 'battle' : 'turn'}.`); io.view({ type: 'board' }); L.splice(L.indexOf(t), 1);
       }
     } },
   /* v160 "it has N symbols (during this turn / this battle); the number of symbols can't be increased except via this effect": sets the attack symbol count (attackSymbols), later +symbols do not add */

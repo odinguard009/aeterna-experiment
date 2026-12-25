@@ -707,15 +707,11 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "[When Braved] (When Brave Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,

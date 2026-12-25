@@ -8,7 +8,7 @@ let FX_NOW = '';
 const actionSpiritOnly = (e, a) => (Array.isArray(e.spiritOnly) ? e.spiritOnly.includes(e.actions.indexOf(a)) : e.spiritOnly);
 /* v587 may: "Then, you can <action>"; nothing to do = nothing to ask. True = skipped. Also for the inner actions of ONCE, BY, CHOOSE_ONE and Show Up. */
 const maySkip = async (c, a) => !!a.may && !c.p.cpu && ((!!FX_ACTIONS[a.do].can && !FX_ACTIONS[a.do].can(c, a)) || !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key)));
-async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR; FX_CUR = c; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
+async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR, wave = G.wave; FX_CUR = c; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; G.wave = wave; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
 async function runActions0(c, e, trg) {
   let last = false;
   if (c.src && CARDS[c.src.id]) FX_NOW = CARDS[c.src.id].name;      // the effect source named by reveal views (not game state)
@@ -23,13 +23,13 @@ async function runActions0(c, e, trg) {
     const tp = a.timesPer ? Math.min(10, Math.floor(perCount(c.p, a.timesPer.per, c.opp, c.ctx) / a.timesPer.n)) : 1;      // v592 timesPer: "for every N <per>, <action>" (count read before the first activation)
     if (!tp) { last = false; continue; }
     if (a.may && (await maySkip(c, a))) { last = false; continue; }
-    c.ctx.did = true;
+    c.ctx.did = true; newWave();
     const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; if (!by) G.rbFx = null; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true || c.ctx.noPrevent === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
     for (const s of G.p[other(c.p.key)].spirits) s.lvWas = lvIndex(s);      // the level before this effect: a card depleted by it leaves from that level (official Q&A of BS57-048)
     const cw = coreWatchBegin(), hs = c.p.hand.slice();
     try { await FX_ACTIONS[a.do].run(c, chargeAction(c, a));
-      for (let k = 1; k < tp && !G.over; k++) { const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }
-      if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
+      for (let k = 1; k < tp && !G.over; k++) { newWave(); const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }
+      if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { newWave(); const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
     } finally { G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
     await coreWatchEnd(cw); await ownDiscardCheck(c, hs);
     last = c.ctx.did !== false;
@@ -88,6 +88,7 @@ function exhaustHeard(owner, e, ctx) {
 }
 function fxValid(it) {
   const { owner, opp, f, idx, e, trg, ctx } = it, subj = ctx.subject || ctx.attacker;
+  if (ctx.wv && f.wvUsed && f.wvUsed[idx] === ctx.wv && !e.each && WAVE_TRG.has(trg)) return false;
   const isMir = trg === 'MIRAGE_OWN_LIFE' || trg === 'MIRAGE_OPP_LIFE' || trg === 'MIRAGE_SET' || e.zone === 'mirage';
   const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', fromSoul = e.zone === 'soul', dead = trg === 'DESTROYED' || trg === 'LEAVES';
   if (isMir ? !(owner.mirage === f && f.mirage) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f)) return false;
@@ -141,6 +142,7 @@ function fxValid(it) {
 }
 async function fireFxMulti(events) {
   if (!G || G.over) return;
+  for (const ev of events) if (G.wave && (ev.trigger === 'SUMMONED' || ev.trigger === 'ADVENT')) { ev.ctx = ev.ctx || {}; if (ev.ctx.wv == null) ev.ctx.wv = G.wave; }
   if (G.resolving > 0) { G.derivedQ = (G.derivedQ || []).concat(events); return; }     // derived: waits until the resolving effect has finished
   await resolvePool([].concat(...events.map(collectFx)));
   await braveSummonedEvs(events);                       // v0.47 Dana Draw: a set Burst that activates when a Brave is summoned
@@ -204,6 +206,7 @@ async function resolvePool(pending) {
         buttons: [{ label: 'Resolve', cls: 'primary', value: true }] }, owner.key);
     }
     if (e.once) markUsed(owner, f, idx, e);
+    if (ctx.wv && WAVE_TRG.has(trg)) f.wvUsed = Object.assign(f.wvUsed || {}, { [idx]: ctx.wv });
     log(`${card.name}: [${trigger === 'ADVENT' && trg === 'SUMMONED' ? 'When Advents' : FX_TRIGGER_TEXT[trg]}] ${fxDescribe(e)}.`);
     const nb0 = G.noBurst; if (e.noBurst === true) G.noBurst = 'both'; else if (e.noBurst && fxIf(owner, opp, e.noBurst, c.ctx)) G.noBurst = opp.key;
     G.resolving = (G.resolving || 0) + 1;

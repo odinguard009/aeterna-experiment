@@ -3,18 +3,14 @@
   "id": "BS19-003",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -127,6 +123,17 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -134,11 +141,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "to": "self"
-     },
      {
       "do": "DESTROY",
       "match": {
@@ -1721,19 +1723,15 @@
   "id": "BS19-X01",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3,
      4
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV2][LV3][LV4] (When Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,

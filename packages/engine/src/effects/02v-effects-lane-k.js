@@ -37,7 +37,7 @@ FX_ACTIONS.HAND_TO_REMOVED = {
     removeFrom(c.p.hand.includes(d) ? c.p.hand : c.p.trash, d);
     if (a.banish) { toBanished(c.p, d); log(`${CARDS[c.src.id].name}: ${CARDS[d.id].name} is banished.`); io.view({ type: 'board' }); return; }
     if (a.any) d.faceDown = true; c.p.removed.push(d);
-    if (G && G.evQ && !G.over) G.evQ.push({ type: 'REMOVED', key: c.p.key });
+    if (G && G.evQ && !G.over) evPush({ type: 'REMOVED', key: c.p.key });
     log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'puts' : 'put'} ${a.any ? 'a card face-down' : CARDS[d.id].name + ' face-up'} onto the Removed Zone.`); io.view({ type: 'board' });
   } };
 /* v0.208 REMOVE_ANY_DRAW {match}: "By putting any number of <X> cards from your Hand onto the Removed Zone, for each card you put, draw a card" (the CPU puts every matching card). */
@@ -53,7 +53,7 @@ FX_ACTIONS.REMOVE_ANY_DRAW = {
       const d = c.p.cpu ? L[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Choose a card to put onto the Removed Zone (${n} so far; each draws a card). Skip to finish.`, true);
       if (!d) break;
       removeFrom(c.p.hand, d); c.p.removed.push(d); n++;
-      if (G && G.evQ && !G.over) G.evQ.push({ type: 'REMOVED', key: c.p.key });
+      if (G && G.evQ && !G.over) evPush({ type: 'REMOVED', key: c.p.key });
       log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'puts' : 'put'} ${CARDS[d.id].name} onto the Removed Zone.`);
     }
     c.ctx.did = n > 0;
@@ -113,9 +113,9 @@ Object.assign(FX_ACTIONS, {
     txt: a => `send ${a.total} core${a.total === 1 ? '' : 's'} from your Spirits to the Trash`,
     can: (c, a) => c.p.spirits.reduce((n, x) => n + Math.max(0, x.cores), 0) >= a.total,
     run: async (c, a) => { c.ctx.did = (await coresFromSpirits(c, c.p, a.total, true)) === a.total; } },
-  OPP_SELF_CORES_TO_TRASH: { chk: a => Number.isInteger(a.total) && a.total >= 1 && a.total <= 8 && Object.keys(a).every(k => ['do', 'if', 'total'].includes(k)),
+  OPP_SELF_CORES_TO_TRASH: { chk: a => Number.isInteger(a.total) && a.total >= 1 && a.total <= 8 && Object.keys(a).every(k => ['do', 'if', 'total', 'exact'].includes(k)),
     txt: a => `the opponent sends ${a.total} core${a.total === 1 ? '' : 's'} from their Spirits to their Trash`,
-    can: () => true,
+    can: (c, a) => !a.exact || c.opp.spirits.reduce((n, x) => n + (spiritReach(c.opp, x, c) ? Math.max(0, x.cores) : 0), 0) >= a.total,      // exact: "By ..., the opponent sends N": all N or nothing (official Q&A of BS08-072)
     run: async (c, a) => { c.ctx.did = (await coresFromSpirits(c, c.opp, a.total, false)) > 0; } },
 });
 Object.assign(FX_ACTIONS, {      // v278 "Send a core from your Field or your Trash to the Void." (Field = Reserve; the CPU spends a Trash core first)
@@ -201,13 +201,13 @@ Object.assign(FX_ACTIONS, {      // v282 "Exhaust opposing Spirits until they co
 Object.assign(FX_ACTIONS, {      // v283 "Gain n core(s) on target Spirit you control except this Spirit." (Reserve cores, like CORE_TO_SELF)
   CORE_TO_OTHER: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)),
     txt: a => `+${a.n} core${a.n === 1 ? '' : 's'} to another Spirit of yours`,
-    cands: c => c.p.spirits.filter(s => s !== c.src),
+    cands: c => { const L = c.p.spirits.filter(s => s !== c.src); return L.length ? L : c.opp.spirits.filter(s => !fxImmune(c.opp, s)); },      // official Q&A of BS01-066: with no other Spirit of yours an opposing one gets it
     can: c => FX_ACTIONS.CORE_TO_OTHER.cands(c).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.CORE_TO_OTHER.cands(c); c.ctx.did = false; if (!L.length) return;
       const t = c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap another Spirit of yours to receive the core${a.n === 1 ? '' : 's'} (glowing).`);
       if (!t) return;
-      let k = 0; for (let j = 0; j < a.n; j++) if (voidCore(c.p, t)) k++;
+      let k = 0; for (let j = 0; j < a.n; j++) if (voidCore(ownerOf(t), t)) k++;
       if (k) { c.ctx.did = true; log(`${CARDS[t.id].name} gets +${k} core${k === 1 ? '' : 's'}.`); io.view({ type: 'board' }); }
     } },
   /* v289 "Send all cores from the opposing Reserve to their Trash." */

@@ -3,17 +3,13 @@
   "id": "BS03-002",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000
-     }
-    ],
-    "raw": "[LV2] (When Attacks) This spirit gets +1000 BP until end of turn."
+    "bp": 1000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -90,7 +86,8 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 3000
+      "n": 3000,
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) When this Spirit is blocked by a Spirit with the same LV, this Spirit gains +3000 BP."
@@ -371,18 +368,14 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "perReserve": true
-     }
-    ],
-    "raw": "[LV2] (When Attacks) This spirit gets +1000BP for each core in your Reserve until end of turn."
+    "bp": 1000,
+    "to": "self",
+    "perReserve": true,
+    "attackingOnly": true
    }
   ]
  },
@@ -562,18 +555,14 @@
   "id": "BS03-045",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -582,21 +571,17 @@
   "id": "BS03-046",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Nexus"
-      }
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This spirit gets +1000BP for each nexus you control until end of turn."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Nexus"
+    },
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -872,23 +857,20 @@
   "id": "BS03-067",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Spirit",
-       "name": "Arcana"
-      }
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "name": "Arcana"
+    },
+    "attackingOnly": true,
+    "raw": "[LV2][LV3] All Cost 3 Spirits you control are treated as \"Arcana\"-named."
    }
   ],
   "fxComplete": false,
@@ -950,18 +932,14 @@
   "id": "BS03-074",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This spirit gets +1000BP until end of turn."
+    "bp": 1000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -1135,7 +1113,8 @@
       "n": 5000,
       "if": {
        "prev": true
-      }
+      },
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) You may discard a nexus card from your hand. In that case, this spirit gets +5000BP until end of turn."
@@ -1166,7 +1145,8 @@
       "n": 5000,
       "if": {
        "prev": true
-      }
+      },
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2] (When Blocks) You may discard a nexus card from your hand. In that case, this spirit gets +5000BP until end of turn."
@@ -1178,19 +1158,15 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
    }
   ]
  },

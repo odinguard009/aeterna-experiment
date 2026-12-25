@@ -4,17 +4,13 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV2] (When Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ]
  },

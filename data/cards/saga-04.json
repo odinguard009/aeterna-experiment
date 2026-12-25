@@ -105,18 +105,14 @@
   "saga": 4,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -387,6 +383,17 @@
   "rcode": "C",
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -394,11 +401,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "to": "self"
-     },
      {
       "do": "DESTROY",
       "match": {
@@ -5089,19 +5091,15 @@
   "saga": 4,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3,
      4
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV2][LV3][LV4] (When Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -5616,17 +5614,13 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV2] (When Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true,
@@ -6968,16 +6962,22 @@
   "saga": 4,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 3000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
      2
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     },
      {
       "do": "BP_MINUS",
       "n": 3000,
@@ -7154,19 +7154,25 @@
     }
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "bp": 2000,
+    "to": "self",
+    "per": {
+     "type": "Spirit"
+    },
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      2,
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "per": {
-       "type": "Spirit"
-      }
-     },
      {
       "do": "DRAW",
       "n": 1,
@@ -7842,19 +7848,12 @@
   "note": "",
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "LV_UP_TURN",
-      "self": true
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Treat this Spirit as being one level higher."
+    "trigger": "STATIC",
+    "flag": "LV_PLUS",
+    "to": "self",
+    "if": {
+     "selfAttacking": true
+    }
    }
   ]
  },
@@ -8217,15 +8216,11 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "[When Braved] (When Brave Attacks) This Spirit gains +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true,
@@ -11425,18 +11420,14 @@
   "saga": 4,
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true,
@@ -12085,7 +12076,8 @@
      {
       "do": "BP_PLUS",
       "n": 2000,
-      "to": "attacker"
+      "to": "attacker",
+      "battle": true
      },
      {
       "do": "MILL_OPP",
@@ -12456,15 +12448,11 @@
     "raw": "[LV1] (When Summoned) Destroy an opposing Nexus."
    },
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "When Braved (When Brave Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true,
@@ -12718,15 +12706,11 @@
   },
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "braved": true,
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[When Braved] (When Blocks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "blockingOnly": true
    }
   ]
  },
@@ -15741,16 +15725,22 @@
   ],
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 4000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
      2
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     },
      {
       "do": "DESTROY",
       "costLe": 5,
@@ -17847,21 +17837,17 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "per": {
-       "type": "Spirit",
-       "family": "Terra Dragon"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Attacks) For each \"Terra Dragon\" family Spirit you control, this Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Terra Dragon"
+    },
+    "attackingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -17890,7 +17876,6 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Once per turn, refresh all \"Terra Dragon\" family Spirits you control.",
     "if": {
      "hasSymbol": "green"
     }
@@ -19626,6 +19611,17 @@
   "saga": 4,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 3000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
@@ -19633,10 +19629,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     },
      {
       "do": "DRAW",
       "n": 1,
@@ -19987,18 +19979,14 @@
   "saga": 4,
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": false,
@@ -20641,6 +20629,14 @@
   "rcode": "C",
   "effects": [
    {
+    "trigger": "STATIC",
+    "flag": "LV_PLUS",
+    "to": "self",
+    "if": {
+     "selfAttacking": true
+    }
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -20648,10 +20644,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "LV_UP_TURN",
-      "self": true
-     },
      {
       "do": "VOID_TO_SELF",
       "n": 1,
@@ -21148,15 +21140,11 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "When Braved (When Brave Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,

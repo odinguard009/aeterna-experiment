@@ -274,6 +274,17 @@
   "highSpeed": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -281,10 +292,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
      {
       "do": "DESTROY",
       "nexus": true,
@@ -314,6 +321,17 @@
   ],
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
@@ -321,10 +339,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     },
      {
       "do": "DRAW",
       "n": 2,
@@ -748,7 +762,8 @@
       "n": 10000,
       "if": {
        "utHit": true
-      }
+      },
+      "battle": true
      }
     ]
    }

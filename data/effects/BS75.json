@@ -2392,14 +2392,16 @@
     "once": true,
     "actions": [
      {
-      "do": "NEXUS_SOUL_TO_TRASH"
-     },
-     {
-      "do": "DESTROY",
-      "bpLe": 10000,
-      "if": {
-       "prev": true
-      }
+      "do": "BY",
+      "cost": {
+       "do": "NEXUS_SOUL_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 10000
+       }
+      ]
      }
     ],
     "raw": "[Mirage COST 2] During Set (Flash)(Either Attack Step): once per turn, by sending your Soul Core from your Nexus to the Trash, destroy an opposing 10000 BP or less Spirit. [LV1] When the opponent would activate any Deck-discarding effect, by sending your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus, during this turn, cards can't be discarded from either player's deck.",

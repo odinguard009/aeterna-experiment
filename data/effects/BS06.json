@@ -128,25 +128,20 @@
       },
       "rest": "top"
      }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Reveal a card from your decktop. If that card is a \"Terra Dragon\" family Spirit card, add it to the Hand. If not, return it to the decktop."
+    ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Spirit",
-       "family": "Terra Dragon"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Attacks) For each \"Terra Dragon\" family Spirit you control, this Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Terra Dragon"
+    },
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -155,18 +150,14 @@
   "id": "BS06-009",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -560,21 +551,17 @@
     "raw": "[LV1][LV2] (When Attacks) When this Spirit is blocked, the opponent exhausts one Spirit they control."
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Spirit",
-       "family": "Plant Spirit"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Attacks) This Spirit gains +1000 BP for each \"Plant Spirit\" family Spirit you control."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Plant Spirit"
+    },
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -748,22 +735,18 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Spirit",
-       "state": "exhausted"
-      }
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) For each exhausted Spirit you control, this Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "state": "exhausted"
+    },
+    "blockingOnly": true
    }
   ]
  },
@@ -856,22 +839,17 @@
       "n": 1,
       "to": "self"
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Blocks) Put a core from the Void to this Spirit."
+    ]
    },
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Blocks) This Spirit gains +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -932,27 +910,23 @@
   "id": "BS06-058",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Spirit",
-       "name": [
-        "Arcana",
-        "Aracna-Suit-Dragon"
-       ],
-       "side": "any"
-      }
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "name": [
+      "Arcana",
+      "Aracna-Suit-Dragon"
+     ],
+     "side": "any"
+    },
+    "attackingOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -963,8 +937,7 @@
     ],
     "lv": [
      3
-    ],
-    "raw": "[LV3] Brilliance (When Attacks) At the end of the battle, return every Magic card you used during this battle to your Hand."
+    ]
    }
   ],
   "fxComplete": true

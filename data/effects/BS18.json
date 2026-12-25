@@ -35,19 +35,15 @@
   "id": "BS18-003",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -298,25 +294,20 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) Put a core from the Void to any Spirit you control."
+    ]
    },
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Spirit",
-       "family": "Machine Beast"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Blocks) For each \"Machine Beast\" family Spirit you control, this Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Machine Beast"
+    },
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -373,30 +364,22 @@
     "symbol": true
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     }
-    ],
-    "raw": "[LV2] (When Attacks) This Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     }
-    ],
-    "raw": "[LV3] (When Blocks) This Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true

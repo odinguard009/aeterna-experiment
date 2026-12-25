@@ -215,8 +215,8 @@ function fxIf(owner, opp, c, ctx) {
   if (c.selfExhausted != null && !!(ctx && ctx.selfInst && ctx.selfInst.exhausted) !== c.selfExhausted) return false;      // v143 "if this Spirit is in exhausted state"
   if (c.soulInTrash != null && !!owner.trashCores.soul !== c.soulInTrash) return false;      // v142 "if the Soul Core is in your Trash"
   if (c.soulInReserve != null && !!owner.reserve.soul !== c.soulInReserve) return false;      // v165 "if the Soul Core is in your Reserve"
-  if (c.trashAllMatch != null && !owner.trash.every(t => fxMatch(CARDS[t.id], c.trashAllMatch))) return false;      // v550 "every card in your Trash is <match>" (BSC48-CX02)
-  if (c.trashAllColor != null && !owner.trash.every(t => { const k = CARDS[t.id]; return (k.colors || [k.color, k.symbol]).includes(c.trashAllColor); })) return false;      // v138 "all cards in your Trash are <colour>"
+  if (c.trashAllMatch != null && !(owner.trash.length && owner.trash.every(t => fxMatch(CARDS[t.id], c.trashAllMatch)))) return false;
+  if (c.trashAllColor != null && (!owner.trash.length || !owner.trash.every(t => { const k = CARDS[t.id]; return (k.colors || [k.color, k.symbol]).includes(c.trashAllColor); }))) return false;      // Q&A: not with an empty Trash
   if (c.trashNoEx != null && owner.trash.some(t => hasExSym(t)) === c.trashNoEx) return false;      // v206 "if there are no EX Symbols in your Trash" (true = the Trash holds none)
   if (c.selfNameHas != null && !(ctx && ctx.selfInst && CARDS[ctx.selfInst.id].name.includes(c.selfNameHas))) return false;      // v553 "braved to a God-Sechs-named Spirit" (host name)
   if (c.attackerKeyword != null && !(G.attacker && owner.spirits.includes(G.attacker) && cardHasKeyword(CARDS[G.attacker.id], c.attackerKeyword))) return false;      // v147 "If your Spirit with Clash is attacking"
@@ -381,11 +381,11 @@ function staticBp(i) {
       if (e.other && src === i) continue;
       if (e.targetRefreshed && i.exhausted) continue;      // v132 "Spirits in refreshed state gain +N BP"
       if (e.attackingOnly && G.attacker !== i) continue;
-      if (e.blockingOnly && G.blocker !== i) continue;           // v0.159 (During Block)
+      const bt = !e.blockingOnly || G.blocker === i ? 1 : G.attacker === i ? blocksAsAtkOn(o, i) : 0; if (!bt) continue;      // (During Block); a "When Blocks also at When Attacks" grant counts too
       if (e.fightingOnly && G.attacker !== i && G.blocker !== i) continue;      // v0.168 "attacking/blocking Spirits"
       if (!fxIf(o, opp, e.if, { selfInst: i, srcInst: src, attacker: G.attacker, blocker: G.blocker })) continue;      // v229 ctx for "While ... on this Spirit" style conditions in static BP
       if (e.noStack) { const k = CARDS[src.id].name + ':' + e.bp + ':' + JSON.stringify(e.match || null); if (seenNS.has(k)) continue; seenNS.add(k); }      // v0.168 (Can't Stack): one copy counts
-      sum += e.perCounter ? e.bp * (o.count || 0) : e.perHand ? e.bp * o.hand.length : e.perReserve ? e.bp * o.reserve.n : e.perCores ? e.bp * (i.cores || 0) : e.perSymbolColors ? e.bp * Object.values(symbolsOn(o)).filter(Boolean).length : e.per ? e.bp * (perCount(o, e.per, opp) - (e.besides && perCount({ spirits: [src], nexus: [src] }, e.per) ? 1 : 0)) : e.bp;      // v0.72 "For each X you control, this Spirit gains +N BP" (per)
+      sum += bt * (e.perCounter ? e.bp * (o.count || 0) : e.perHand ? e.bp * o.hand.length : e.perReserve ? e.bp * o.reserve.n : e.perCores ? e.bp * (i.cores || 0) : e.perSymbolColors ? e.bp * Object.values(symbolsOn(o)).filter(Boolean).length : e.per ? e.bp * (perCount(o, e.per, opp) - (e.besides && perCount({ spirits: [src], nexus: [src] }, e.per) ? 1 : 0)) : e.bp);      // v0.72 "For each X you control, this Spirit gains +N BP" (per)
     }
   }
   return sum;

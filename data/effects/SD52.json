@@ -18,20 +18,15 @@
     }
    },
    {
-    "trigger": "ATTACKS",
-    "alsoBlocks": true,
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "fightingOnly": true
    },
    {
     "trigger": "STATIC",

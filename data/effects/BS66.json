@@ -17,8 +17,16 @@
       "do": "DRAW",
       "n": 1
      }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
     ],
-    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, draw a card."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -27,10 +35,6 @@
     ],
     "actions": [
      {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
-     {
       "do": "DESTROY",
       "nexus": true,
       "noFx": true,
@@ -38,8 +42,7 @@
        "ownBraveColor": "red"
       }
      }
-    ],
-    "raw": "[LV2] (When Attacks) This Spirit gains +5000 BP. Also, if you control any Red Brave, destroy an opposing Nexus, and effects of the destroyed Nexus can't activate."
+    ]
    }
   ],
   "fxComplete": true

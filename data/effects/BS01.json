@@ -17,18 +17,14 @@
   "id": "BS01-004",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -72,18 +68,14 @@
   "id": "BS01-010",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -236,18 +228,14 @@
   "id": "BS01-019",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -1101,17 +1089,13 @@
   "id": "BS01-077",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000
-     }
-    ],
-    "raw": "[LV2] (When Blocks) This spirit gets +1000 BP until end of turn."
+    "bp": 1000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -1166,18 +1150,14 @@
   "id": "BS01-080",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -1186,18 +1166,14 @@
   "id": "BS01-081",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This spirit gets +4000BP until end of turn."
+    "bp": 4000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -1248,18 +1224,14 @@
   "id": "BS01-085",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This spirit gets +2000BP until end of turn."
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -1369,19 +1341,15 @@
   "id": "BS01-097",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 6000
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Blocks) This spirit gets +6000BP until end of turn."
+    "bp": 6000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -1683,7 +1651,8 @@
       "n": 1000,
       "to": "summoned"
      }
-    ]
+    ],
+    "each": true
    }
   ]
  },
@@ -2193,7 +2162,8 @@
         "type": "Spirit",
         "side": "opp",
         "state": "exhausted"
-       }
+       },
+       "live": true
       }
      ]
     },
@@ -2209,7 +2179,8 @@
         "type": "Spirit",
         "side": "opp",
         "state": "exhausted"
-       }
+       },
+       "live": true
       }
      ]
     }

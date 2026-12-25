@@ -83,28 +83,30 @@
   "saga": 5,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Ultimate"
-       }
-      }
-     }
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP. While you control any Ultimate, also, this Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Ultimate"
+     }
+    },
+    "attackingOnly": true
    }
   ],
   "fxComplete": true,
@@ -6924,6 +6926,17 @@
   "highSpeed": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -6931,10 +6944,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
      {
       "do": "DESTROY",
       "nexus": true,
@@ -7074,6 +7083,17 @@
   ],
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
@@ -7081,10 +7101,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     },
      {
       "do": "DRAW",
       "n": 2,
@@ -8337,7 +8353,8 @@
       "n": 10000,
       "if": {
        "utHit": true
-      }
+      },
+      "battle": true
      }
     ]
    }
@@ -12621,15 +12638,11 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "[When Braved] (When Brave Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -14329,18 +14342,14 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
     "braved": true,
-    "raw": "When Braved [LV2] (When Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
     "trigger": "SUMMONED",
@@ -15243,16 +15252,22 @@
     "raw": "[LV1][LV2][LV3] (When Summoned) Put three cores from the Void to this Spirit."
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "bp": 10000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      2,
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 10000
-     },
      {
       "do": "DRAW",
       "n": 2,
@@ -15480,6 +15495,17 @@
     }
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true,
+    "bp": 5000,
+    "to": "self",
+    "fightingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "alsoBlocks": true,
     "lv": [
@@ -15491,10 +15517,6 @@
       "do": "BOUNCE_OPP",
       "to": "hand",
       "kind": "nexus"
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 5000
      }
     ],
     "braved": true,
@@ -16213,17 +16235,13 @@
     "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Braved Spirit with cost 8 or below."
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV2] (When Attacks) The Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ]
  },
@@ -26897,7 +26915,8 @@
      {
       "do": "BP_PLUS",
       "n": 3000,
-      "to": "attacker"
+      "to": "attacker",
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (Your Attack Step) When your \"Investigator\" family Spirit attacks, that Spirit gains +3000 BP. Then, if you Hand is four or less, draw a card."
@@ -26961,6 +26980,24 @@
   "saga": 5,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "War Dragon"
+     }
+    },
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -26971,17 +27008,6 @@
      {
       "do": "DRAW",
       "n": 1
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Spirit",
-        "family": "War Dragon"
-       }
-      }
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. While you control any \"War Dragon\" family Spirit, also, this Spirit gains +5000 BP."
@@ -28121,19 +28147,14 @@
   "saga": 5,
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "alsoBlocks": true,
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "fightingOnly": true
    },
    {
     "trigger": "ATTACKS",

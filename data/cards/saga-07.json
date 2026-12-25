@@ -32,21 +32,17 @@
   "rcode": "C",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
+    "bp": 15000,
+    "to": "self",
     "if": {
      "sealed": true
     },
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 15000
-     }
-    ],
-    "raw": "During Seal [LV1][LV2] (When Attacks) This Spirit gains +15000 BP."
+    "attackingOnly": true
    }
   ]
  },
@@ -1622,18 +1618,14 @@
   "saga": 7,
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "blockingOnly": true
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -1728,18 +1720,14 @@
   ],
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -6319,19 +6307,14 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "alsoBlocks": true,
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks/Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "fightingOnly": true
    }
   ],
   "fxComplete": false,
@@ -8130,28 +8113,20 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
     "braveSide": "R",
-    "raw": "When Braved on Right (When Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
-    "trigger": "BLOCKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
     "braveSide": "L",
-    "raw": "When Braved on Left (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true,
@@ -14691,6 +14666,15 @@
     "raw": "[LV1][LV2] (When Attacks/Blocks) If you have a Burst set, put a core from the Void to this Spirit."
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      2
@@ -14698,11 +14682,6 @@
     "actions": [
      {
       "do": "REFRESH"
-     },
-     {
-      "do": "BP_TARGET",
-      "n": 5000,
-      "to": "self"
      }
     ],
     "raw": "[LV2] (When Blocks) This Spirit refreshes, and gains +5000 BP."
@@ -23496,6 +23475,17 @@
   "rcode": "C",
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -23504,17 +23494,12 @@
     ],
     "actions": [
      {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
-     {
       "do": "DESTROY_BRAVE",
       "if": {
        "sealed": true
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP. During Seal Also, destroy an opposing braved Brave."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -23527,8 +23512,7 @@
      {
       "do": "ATTACK_SPIRIT"
      }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate."
+    ]
    }
   ]
  },
@@ -28598,18 +28582,14 @@
   "rcode": "C",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ]
  },

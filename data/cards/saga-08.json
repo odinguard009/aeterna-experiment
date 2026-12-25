@@ -4854,21 +4854,17 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "per": {
-       "type": "Spirit",
-       "family": "Terra Dragon"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Attacks) For each \"Terra Dragon\" family Spirit you control, this Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Terra Dragon"
+    },
+    "attackingOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -4889,8 +4885,7 @@
        "firstAttack": true
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Draw a card. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : If this is the first attack of the turn, this Spirit refreshes."
+    ]
    }
   ],
   "fxComplete": true,
@@ -5004,7 +4999,8 @@
       "self": true,
       "if": {
        "prev": true
-      }
+      },
+      "battle": true
      }
     ]
    }
@@ -5947,18 +5943,14 @@
   "saga": 8,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -7710,17 +7702,13 @@
   "saga": 8,
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 7000
-     }
-    ],
-    "raw": "[LV2] (When Blocks) This Spirit gains +7000 BP."
+    "bp": 7000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true,
@@ -11095,7 +11083,8 @@
         "red",
         "red"
        ]
-      }
+      },
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2] (When Attacks/Blocks) The opponent can't activate their Bursts. {{Rush|Red}} (While you have Red symbols, the following effects activate next) Red: Destroy an opposing Spirit with a BP equal or inferior to this Spirit's. Red + Red: This Spirit gains +10000 BP."
@@ -11123,7 +11112,8 @@
         "red",
         "red"
        ]
-      }
+      },
+      "battle": true
      }
     ]
    }
@@ -22115,7 +22105,8 @@
      {
       "do": "BP_PLUS",
       "n": 5000,
-      "to": "attacker"
+      "to": "attacker",
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2] (Your Attack Step) When your \"Roaring Azure\" family Spirit attacks, that Spirit gains +5000 BP."

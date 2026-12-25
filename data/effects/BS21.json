@@ -602,18 +602,14 @@
   "id": "BS21-035",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -884,7 +880,8 @@
      {
       "do": "BP_PLUS",
       "n": 2000,
-      "to": "attacker"
+      "to": "attacker",
+      "battle": true
      },
      {
       "do": "MILL_OPP",
@@ -996,15 +993,11 @@
     "raw": "[LV1] (When Summoned) Destroy an opposing Nexus."
    },
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "When Braved (When Brave Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -1111,15 +1104,11 @@
   },
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "braved": true,
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[When Braved] (When Blocks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "blockingOnly": true
    }
   ]
  },

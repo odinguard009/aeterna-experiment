@@ -158,6 +158,6 @@ test('B60-23 real card BS10-068 Beam-Beetle: braved Spirit exhausts an opposing 
 });
 test('B60-24 real card BS20-055 Tylok-Cephale: +4000 combine and +4000 when the braved Spirit attacks', async () => {
   const r = await ev(`const s = sp('T60-SP'), b = sp('BS20-055'); BS.combineBrave(P, b, s); const before = BS.bpOf(s);
-    await BS.fireFx(P, 'ATTACKS', s, { attacker: s }); return [before, BS.bpOf(s)];`);
+    G.attacker = s; return [before, BS.bpOf(s)];`);
   assert.deepEqual(r, [8000, 12000]);
 });

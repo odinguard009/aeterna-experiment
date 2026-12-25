@@ -478,18 +478,20 @@
     },
     "actions": [
      {
-      "do": "SOUL_TO_NEXUS",
-      "match": {
-       "name": [
-        "Contractor Ometeotl"
-       ]
-      }
-     },
-     {
-      "do": "SUMMON_MIRAGE_SELF",
-      "if": {
-       "prev": true
-      }
+      "do": "BY",
+      "cost": {
+       "do": "SOUL_TO_NEXUS",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_MIRAGE_SELF"
+       }
+      ]
      }
     ],
     "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) When your \"Lava Fish\" family Spirit/Ultimate attacks, you can send two cores, besides (Soul Core), from your Trash to that target."

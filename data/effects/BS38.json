@@ -389,6 +389,15 @@
     "raw": "[LV1][LV2] (When Attacks/Blocks) If you have a Burst set, put a core from the Void to this Spirit."
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      2
@@ -396,11 +405,6 @@
     "actions": [
      {
       "do": "REFRESH"
-     },
-     {
-      "do": "BP_TARGET",
-      "n": 5000,
-      "to": "self"
      }
     ],
     "raw": "[LV2] (When Blocks) This Spirit refreshes, and gains +5000 BP."

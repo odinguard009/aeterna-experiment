@@ -27,28 +27,30 @@
   "id": "BS24-002",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Ultimate"
-       }
-      }
-     }
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP. While you control any Ultimate, also, this Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Ultimate"
+     }
+    },
+    "attackingOnly": true
    }
   ],
   "fxComplete": true

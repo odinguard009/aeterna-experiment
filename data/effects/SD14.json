@@ -4,18 +4,14 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "perReserve": true
-     }
-    ],
-    "raw": "[LV2] (When Attacks) For each core in your Reserve, this Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "perReserve": true,
+    "attackingOnly": true
    }
   ]
  },

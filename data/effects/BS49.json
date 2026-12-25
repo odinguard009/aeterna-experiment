@@ -968,6 +968,16 @@
     }
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 15000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -976,10 +986,6 @@
     "actions": [
      {
       "do": "NO_BURST_BATTLE"
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 15000
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) The opposing Burst can't activate. Also, this Spirit gains +15000 BP."

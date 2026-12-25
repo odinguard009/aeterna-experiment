@@ -30,7 +30,8 @@
      {
       "do": "BP_PLUS",
       "n": 3000,
-      "to": "attacker"
+      "to": "attacker",
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (Your Attack Step) When your \"Investigator\" family Spirit attacks, that Spirit gains +3000 BP. Then, if you Hand is four or less, draw a card."
@@ -64,6 +65,24 @@
   "id": "BS30-003",
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "War Dragon"
+     }
+    },
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -74,17 +93,6 @@
      {
       "do": "DRAW",
       "n": 1
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Spirit",
-        "family": "War Dragon"
-       }
-      }
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. While you control any \"War Dragon\" family Spirit, also, this Spirit gains +5000 BP."
@@ -433,19 +441,14 @@
   "id": "BS30-026",
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "alsoBlocks": true,
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "fightingOnly": true
    },
    {
     "trigger": "ATTACKS",

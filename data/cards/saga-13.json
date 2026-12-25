@@ -985,7 +985,8 @@
       "self": true,
       "perMilled": {
        "type": "Spirit"
-      }
+      },
+      "battle": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Discard two cards from your decktop, and for each Spirit card discarded, this Spirit gains an extra Red symbol."
@@ -1896,7 +1897,8 @@
       "self": true,
       "if": {
        "prev": true
-      }
+      },
+      "battle": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit/Ultimate with two cores or less on it, and when destroys, this Spirit gains an extra White symbol."
@@ -3102,6 +3104,16 @@
     "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, for every two counters you have, heavy exhaust an opposing Spirit/Nexus."
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "fightingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "alsoBlocks": true,
     "lv": [
@@ -3110,16 +3122,13 @@
     ],
     "actions": [
      {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
-     {
       "do": "SYMBOL_PLUS_TURN",
       "color": "green",
       "self": true,
       "if": {
        "counterGe": 6
-      }
+      },
+      "battle": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks/Blocks) This Spirit gains +5000 BP. Also, while you have six counters or more, this Spirit gains an extra Green symbol."

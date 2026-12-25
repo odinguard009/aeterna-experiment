@@ -81,16 +81,33 @@ function releaseCores(p, i) {                          // official: a Grandwalke
   if (isCountLv(CARDS[i.id])) { p.void += i.cores; if (i.cores) nexusVoided(p, i.uid); } else p.reserve.n += i.cores;
   if (i.soul) p.reserve.soul = true;
 }
-const nexusLeft = (p, n) => { if (nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: n, left: true, byOppFx: !!G.fxBy && G.fxBy !== p.key }); };      // v671 heard by ALLY_NEXUS_DESTROYED entries with anyLeave
+const nexusLeft = (p, n) => { if (nexusDeathHears(p)) evPush({ type: 'NEXUS_DIED', key: p.key, inst: n, left: true, byOppFx: !!G.fxBy && G.fxBy !== p.key }); };      // v671 heard by ALLY_NEXUS_DESTROYED entries with anyLeave
 function removeNexus(p, n, why) {
   if (why === 'destroyed' && nexusShielded(p, n)) return;
   if (why === 'destroyed' && rebirthLeave(p, n)) return;
   if (!removeFrom(p.nexus, n)) return;
   if (why === 'destroyed') { n.lostLv = lvIndex(n); const o = !!G.fxBy && G.fxBy !== p.key; if (!n.noFx && G.evQ && (CARDS[n.id].effects || []).some(e => e.trigger === 'DESTROYED')) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: n, byOpp: o, byOppFx: o }); }      // v608 a Nexus's own (When Destroyed)
   delete n.noFx; if (why !== 'destroyed') nexusLeft(p, n);
-  if (why === 'destroyed' && nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });
+  if (why === 'destroyed' && nexusDeathHears(p)) evPush({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });
   if (why === 'destroyed' && G.fxBy && G.fxBy !== p.key && !n.token && p.burst && ((CARDS[p.burst.id].burst || {}).types || []).includes('Nexus')) G.burstQ.push({ key: p.key, inst: n });
   releaseCores(p, n);
   n.cores = 0; n.soul = false; shedBrave(p, n, p.trash);
   if (n.token) tokenHome(p, n); else p.trash.push(n); log(`${poss(p)} ${CARDS[n.id].name} is ${why}.`);
+}
+/* Official Q&A (BS05-037, BS06-076, BS09-002, BS09-050, BS17-013, BSC16-013, ...): several cards destroyed, deployed, summoned or removed at the
+   same time are ONE event, so a "when ... is destroyed" effect activates once. One action of an effect (and the BP comparison) is one wave: its
+   events carry ctx.wv and each listening effect runs once per wave. e.each: "for each of them" (BS01-109, BSC42-078) still hears every card.
+   shortcut: a mandatory effect takes the first card of the wave, upgrade to a choice when it matters which one. */
+const WAVE_TRG = new Set(['ALLY_DIED', 'ALLY_LOST', 'OPP_DIED', 'SPIRIT_DIED', 'OPP_DESTROYED_FX', 'ALLY_NEXUS_DESTROYED', 'ALLY_LEAVES', 'ALLY_SUMMONED', 'OPP_SUMMONED', 'ALLY_SUMMON_FX', 'OPP_REMOVED']);
+function newWave() { G.waveN = (G.waveN || 0) + 1; G.wave = G.waveN; }
+function evPush(ev) { if (G.wave) ev.wv = G.wave; G.evQ.push(ev); }
+/* "During this turn, +N BP for each X" follows the number of X all turn long (Q&A BS07-082, BS08-075): action field live:true.
+   t null = every matching Spirit of the player, also one that arrives later. */
+function liveBpAdd(c, a, t) {
+  (G.liveBp = (G.liveBp || []).filter(x => x.t === G.turnNo)).push({ t: G.turnNo, by: c.p.key, uid: t && t.uid, match: a.match, src: c.src, so: c.spiritOnly, n: a.n, per: a.per });
+  log(`Effect · ${CARDS[c.src.id].name}: ${t ? CARDS[t.id].name : 'the matching Spirits'} +${a.n * perCount(c.p, a.per, c.opp)} BP this turn.`);
+}
+function liveBp(i) {
+  let n = 0; if (G && G.liveBp) for (const x of G.liveBp) if (x.t === G.turnNo && (x.uid ? x.uid === i.uid : G.p[x.by].spirits.includes(i) && (!x.match || fxMatch(CARDS[i.id], x.match, i)) && !notForUlt(x.src, i, x.so))) n += x.n * perCount(G.p[x.by], x.per, G.p[other(x.by)]);
+  return n;
 }

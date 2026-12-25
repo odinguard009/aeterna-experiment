@@ -1246,7 +1246,8 @@
      {
       "do": "BP_PLUS",
       "n": 5000,
-      "to": "attacker"
+      "to": "attacker",
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2] (Your Attack Step) When your \"Roaring Azure\" family Spirit attacks, that Spirit gains +5000 BP."
