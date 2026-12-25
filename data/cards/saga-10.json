@@ -31349,7 +31349,10 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31393,7 +31396,10 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31437,7 +31443,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31483,7 +31492,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31527,7 +31539,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35611,7 +35626,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Evil Shadow"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35656,7 +35674,10 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35700,7 +35721,10 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35744,7 +35768,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [

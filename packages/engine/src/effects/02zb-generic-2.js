@@ -15,6 +15,16 @@ FX_TRIGGERS.push('ALLY_SUMMON_FX', 'OPP_REFRESHED', 'OPP_BP0'); STATIC_FLAGS.pus
 Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its When Summoned effect', OPP_REFRESHED: 'When an opposing Spirit refreshes', OPP_BP0: 'When an opposing Spirit is brought to 0 BP' });
 /* conditions: milledOppTurn (bool), depletedByFam / returnedByFam / lostFam / legacyFam ("<family>"), pickedMatch {match}, pickedBpGe */
 const FX_COND2 = {
+  /* v673 every: [conditions]: all of them (for two conditions with the same key); subjLvIn: the level of the Spirit the trigger names; onlyOwn {match, type}: "if your only <type>s are <match>" (Soul State and pre-advent cards included for Spirits);
+     haveAny <match>: a card on your Field, a Brave combined there or your set Mirage; peekedOdd: the Cost seen by PEEK_OPP_BURST; ownSummonNo: this is your Nth summon this turn */
+  every: { ok: v => Array.isArray(v) && v.length > 1 && v.every(x => !!x && typeof x === 'object' && Object.keys(x).every(k => FX_COND_KEYS.has(k))), is: (o, v, x) => v.every(q => fxIf(o, G.p[other(o.key)], q, x)) },
+  subjLvIn: { ok: v => Array.isArray(v) && v.length > 0 && v.every(Number.isInteger), is: (o, v, x) => !!(x && x.subject) && v.includes(lvNo(x.subject)) },
+  onlyOwn: { ok: v => !!v && ['Spirit', 'Nexus'].includes(v.type) && hasMatch(v.match), is: (o, v) => {
+    const L = v.type === 'Nexus' ? o.nexus : o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit'), o.spirits.flatMap(s => s.under || []));
+    return L.length > 0 && L.every(s => fxMatch(CARDS[s.id], v.match, s)); } },
+  haveAny: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).flatMap(s => s.brave ? [s, s.brave] : [s]).concat(o.mirage ? [o.mirage] : []).some(s => fxMatch(CARDS[s.id], v, s)) },
+  viaFxOf: { ok: v => hasMatch(v), is: (o, v, x) => !!x && !!x.fxSrc && !!CARDS[x.fxSrc.id] && fxMatch(CARDS[x.fxSrc.id], v, x.fxSrc) },      // "when an effect of your <match> sets a Burst"
+  peekedOdd: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!x && x.peekCost != null && (x.peekCost % 2 === 1) === v },
   /* viaAdvent 'any' | 'contract' (ALLY_SUMMONED with alsoAdvent: the event is an Advent, not a summon); subjViaHS / subjManifest: how the summoned ally came; ownAttacker: "while your <match> is attacking" */
   viaAdvent: { ok: v => ['any', 'contract'].includes(v), is: (o, v, x) => !!x && !!x.adv && (v === 'any' || !!(x.subject && x.subject.caSrc)) },
   subjViaHS: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaHS) === v },
@@ -444,10 +454,12 @@ FX_ACTIONS.FIELD_CORE_TO_VOID = { chk: a => Object.keys(a).every(k => ['do', 'if
     else { const t = L.length === 1 ? L[0] : p.cpu ? L.slice().sort((x, y) => y.cores - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the card that loses a core (glowing).`) || L[0]; coreEvN(p, t.uid, 'void', 1, false); t.cores--; }
     p.void += 1; c.ctx.did = true; log(`${_nm(c)}: a core from ${poss(p)} ${trash ? 'Trash' : 'Field'} goes to the Void.`); checkDepletion(p); io.view({ type: 'board' });
   } };
-/* v671 card field alsoNamed {name, trashGe} (CB34-RV011): "while there are N or more <name> Spirit cards in your Trash, this card/Nexus is also treated as <name>"; also in the Hand and the Trash */
+/* v671 card field alsoNamed {name, trashGe} (CB34-RV011): "while there are N or more <name> Spirit cards in your Trash, this card/Nexus is also treated as <name>"; also in the Hand and the Trash.
+   v673 without trashGe: always; counterGe: with N or more counters; field: only on the Field */
 function alsoNamed(card, inst) {
   const q = card.alsoNamed; if (!q || !G || !inst) return '';
   const o = ownerOf(inst) || ['player', 'opponent'].map(k => G.p[k]).find(p => p.hand.includes(inst) || p.trash.includes(inst)), nm = q.name.toLowerCase();
+  if (q.trashGe == null) return !!o && (q.counterGe == null || o.count >= q.counterGe) && (!q.field || fieldList(o).includes(inst)) ? ' ' + q.name : '';
   return o && o.trash.filter(x => CARDS[x.id].type === 'Spirit' && CARDS[x.id].name.toLowerCase().includes(nm)).length >= q.trashGe ? ' ' + q.name : '';
 }
 /* v671 every opposing-Deck discard (MILL_OPP, Crush, Rumble, SACRIFICE_RUMBLE) asks here first: true = nothing may be discarded.

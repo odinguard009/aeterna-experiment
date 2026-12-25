@@ -28,13 +28,13 @@ async function banishSummonOffer(p, inst) {
 }
 
 /* SUMMON_THIS {payN?}: "you can summon this card": from the Hand or the Trash, paying its cost (payN = paying N cost instead) */
-FX_ACTIONS.SUMMON_THIS = { chk: a => (a.payN == null || (Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 9)) && Object.keys(a).every(k => ['do', 'if', 'payN'].includes(k)),
-  txt: a => `summon this card (paying ${a.payN != null ? a.payN + ' cost' : 'its cost'})`, zone: c => [c.p.hand, c.p.trash].find(z => z.includes(c.src)),
-  can: (c, a) => !!FX_ACTIONS.SUMMON_THIS.zone(c) && (a.payN != null ? canPlaceN(c.p, c.src, a.payN) : canPlaceN(c.p, c.src, effCost(c.p, CARDS[c.src.id]))),
+FX_ACTIONS.SUMMON_THIS = { chk: a => (a.payN == null || (Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 9)) && (a.free == null || (a.free === true && a.payN == null)) && Object.keys(a).every(k => ['do', 'if', 'payN', 'free'].includes(k)),
+  txt: a => a.free ? 'summon this card without paying the cost' : `summon this card (paying ${a.payN != null ? a.payN + ' cost' : 'its cost'})`, zone: c => [c.p.hand, c.p.trash].find(z => z.includes(c.src)),
+  can: (c, a) => !!FX_ACTIONS.SUMMON_THIS.zone(c) && (a.free ? canPlaceFree(c.p, c.src) : a.payN != null ? canPlaceN(c.p, c.src, a.payN) : canPlaceN(c.p, c.src, effCost(c.p, CARDS[c.src.id]))),
   run: async (c, a) => {
     c.ctx.did = false; if (!FX_ACTIONS.SUMMON_THIS.can(c, a)) return;
     const z = FX_ACTIONS.SUMMON_THIS.zone(c), t = z === c.p.trash; if (t) { removeFrom(z, c.src); c.p.hand.push(c.src); }
-    if (await summonPaid(c.p, c.src, { costN: a.payN != null ? a.payN : effCost(c.p, CARDS[c.src.id]) })) c.ctx.did = true; else if (t) { removeFrom(c.p.hand, c.src); z.push(c.src); }
+    if (a.free ? await summonFree(c.p, c.src) : await summonPaid(c.p, c.src, { costN: a.payN != null ? a.payN : effCost(c.p, CARDS[c.src.id]) })) c.ctx.did = true; else if (t) { removeFrom(c.p.hand, c.src); z.push(c.src); }
   } };
 /* SELF_TO_REMOVED: "put this card (from the Hand, or as it leaves the Field) onto the Removed Zone" */
 FX_ACTIONS.SELF_TO_REMOVED = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'put this card onto your Removed Zone',
@@ -72,3 +72,45 @@ FX_ACTIONS.MAGIC_BANISH = { chk: a => Object.keys(a).every(k => ['do', 'if'].inc
   X.chk = a => a.sameCostAttacker == null ? chk(a) : a.sameCostAttacker === true && Object.keys(a).every(k => ['do', 'if', 'sameCostAttacker'].includes(k));
   X.txt = a => a.sameCostAttacker ? 'exhaust every opposing Spirit with the same Cost as the attacking Spirit' : txt(a);
   X.cands = (c, a) => a.sameCostAttacker ? cands(c, { costLe: 99 }).filter(s => CARDS[s.id].type !== 'Ultimate' && ccost(CARDS[s.id], s) === cost()) : cands(c, a); }
+
+/* UNAFFECTED from.kind (v673): only this kind of effect is stopped ("can't be destroyed / returned / exhausted by opposing red effects", "their cores can't be moved by opposing purple effects").
+   FX_CUR.act is the action that is resolving. */
+const FROM_KINDS = { destroy: /DESTROY/, return: /BOUNCE|RETURN|ALL_TO_HAND|TO_DECKTOP/, exhaust: /EXHAUST/, cores: /CORE|BUT_ONE_TO_RESERVE/ };
+let KIND_ONLY = null;
+const fromKind = f => KIND_ONLY ? f.kind === KIND_ONLY : !f.kind || (!!FX_CUR && !!FX_CUR.act && FROM_KINDS[f.kind].test(FX_CUR.act));
+/* the same guard where a Spirit is destroyed by an effect that is no Destruction action (0 BP after BP-N): asked by removeSpirit */
+function kindSafe(p, s, kind) {
+  if (!FX_CUR || !FX_CUR.src || !FX_CUR.p || FX_CUR.p === p) return false;
+  KIND_ONLY = kind; try { return unaffectedBy(p, s, FX_CUR.src); } finally { KIND_ONLY = null; }
+}
+/* SUMMON_HAND from: a pre-advent card may lie under any of your Spirits */
+const UNDER_FROM = { handSoulUnder: 'Hand/Soul State/pre-advent cards', anyUnder: 'pre-advent cards', soulOrUnder: 'Soul State/pre-advent cards' };
+const underZone = (p, from) => p.spirits.flatMap(s => s.under || []).concat(from === 'anyUnder' ? [] : p.soulState, from === 'handSoulUnder' ? p.hand : []);
+/* PEEK_OPP_BURST {}: "look at the contents of an opposing Burst"; the condition peekedOdd reads its Cost */
+FX_ACTIONS.PEEK_OPP_BURST = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'look at the opposing Burst', can: c => !!c.opp.burst && !c.opp.burst.mirage && !burstSetSafe(c.opp),
+  run: async c => {
+    c.ctx.peekCost = null; if (!FX_ACTIONS.PEEK_OPP_BURST.can(c)) { c.ctx.did = false; return; }
+    const b = c.opp.burst; c.ctx.peekCost = CARDS[b.id].cost;
+    if (!c.p.cpu) await ask({ title: `✨ ${esc(_nm(c))}`, peek: true, html: `The opposing Burst is <b>${esc(CARDS[b.id].name)}</b> (Cost ${CARDS[b.id].cost}).`, cards: cardIds([b]), buttons: [{ label: 'OK', cls: 'primary', value: true }] }, c.p.key);
+    log(`${_nm(c)}: ${who(c.p)} ${c.p.cpu ? 'looks' : 'look'} at the opposing Burst.`); c.ctx.did = true;
+  } };
+/* BOUNCE_BRAVE {}: "return a Brave of an opposing Brave Spirit to the Hand" */
+FX_ACTIONS.BOUNCE_BRAVE = { chk: a => Object.keys(a).every(k => ['do', 'if', 'may'].includes(k)), txt: () => 'return a Brave of an opposing Brave Spirit to the Hand',
+  cands: c => c.opp.spirits.filter(t => t.brave && CARDS[t.id].type === 'Spirit' && !fxImmune(c.opp, t, c) && !flagActive(c.opp, 'NO_RETURN', t)), can: c => FX_ACTIONS.BOUNCE_BRAVE.cands(c).length > 0,
+  run: async c => {
+    const L = FX_ACTIONS.BOUNCE_BRAVE.cands(c); c.ctx.did = false; if (!L.length) return;
+    const t = c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Brave Spirit whose Brave returns to the Hand (glowing).`);
+    if (!t || !t.brave) return;
+    const b = t.brave; t.brave = null; for (const h of braveHosts(c.opp, b)) h.brave = null;
+    c.opp.hand.push(b); handUp(c.opp, 1); c.ctx.did = true; log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} returns to the Hand.`); checkDepletion(c.opp); io.view({ type: 'board' });
+  } };
+/* OPP_HAND_DISCARD_LOOK match: "look at the entire opposing Hand and discard a <match> card from among them" */
+{ const X = FX_ACTIONS.OPP_HAND_DISCARD_LOOK, chk = X.chk, run = X.run, txt = X.txt;
+  X.chk = a => (a.match == null || hasMatch(a.match)) && chk(Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'match'))); X.txt = a => a.match ? txt(a).replace(/cards? from/, m => 'matching ' + m) : txt(a);
+  X.run = async (c, a) => { if (!a.match) return run(c, a); const o = c.opp, skip = o.hand.filter(h => !fxMatch(CARDS[h.id], a.match)); o.hand = o.hand.filter(h => !skip.includes(h)); try { await run(c, a); } finally { o.hand.push(...skip); } }; }
+/* REVEAL_PICK nPer {per, max}: "for each <per>, reveal a card from your decktop (up to N)" */
+{ const X = FX_ACTIONS.REVEAL_PICK, chk = X.chk, run = X.run, can = X.can, num = (c, a) => Math.min(a.nPer.max, perCount(c.p, a.nPer.per, c.opp, c.ctx)), rest = a => { const q = Object.assign({}, a); delete q.nPer; return q; };
+  X.chk = a => a.nPer ? perOk(a.nPer.per) && Number.isInteger(a.nPer.max) && a.nPer.max <= 10 && chk(rest(a)) : chk(a);
+  X.can = (c, a) => a.nPer ? num(c, a) > 0 && (!can || can(c, Object.assign(rest(a), { n: num(c, a) }))) : !can || can(c, a);
+  X.run = async (c, a) => { if (!a.nPer) return run(c, a); const n = num(c, a); if (!n) { c.ctx.did = false; return; } return run(c, Object.assign(rest(a), { n })); }; }
+

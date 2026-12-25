@@ -264,7 +264,7 @@ function unaffectedBy(owner, t, src) {
   const k = CARDS[src.id]; if (!k) return false;
   const cols = k.colorlessIf && G && fxIf(G.p[other(owner.key)], owner, k.colorlessIf, {}) ? [] : ccolors(k, src).concat(alsoTreated(src, 'color'));      // v384 ALSO_TREATED; v618 colorlessIf
   const lim = e => e.costLe == null ? Infinity : e.costLe === 'self' ? (CARDS[t.id] ? ccost(CARDS[t.id], t) : undefined) : e.costLe === 'counters' ? owner.count : e.costLe;     
-  return flagActive(owner, 'UNAFFECTED', t, (e, h) => !(FX_DESTROY && destroyUnpreventable(other(owner.key), h)) && (!e.from || (fromCols(e.from, cols, owner) && (!e.from.types || e.from.types.includes(k.type)) && ccost(k, src) <= lim(e.from))));
+  return flagActive(owner, 'UNAFFECTED', t, (e, h) => !(FX_DESTROY && destroyUnpreventable(other(owner.key), h)) && (!e.from || (fromKind(e.from) && fromCols(e.from, cols, owner) && (!e.from.types || e.from.types.includes(k.type)) && ccost(k, src) <= lim(e.from))));
 }
 /* v0.181 STATIC DRAW_PLUS {n} ("(Your Draw Step) You draw +N card(s)" / "increase the number of cards you draw by +N", optionally "If <cond>,"): extra cards in the owner's Draw Step */
 function drawPlusOf(p) {

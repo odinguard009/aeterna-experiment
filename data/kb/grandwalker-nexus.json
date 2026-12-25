@@ -1263,7 +1263,6 @@
    ],
    "revival_open": [],
    "deck_incomplete": [
-    "BS61-035",
     "BS62-037",
     "BS62-042",
     "BS63-040",
@@ -1298,7 +1297,6 @@
    ],
    "order_cards": [
     "BS73-CX03",
-    "BS61-035",
     "BS62-037",
     "BS62-042",
     "BS63-040",
@@ -2437,7 +2435,6 @@
     "BS71-001",
     "BS71-002",
     "BS71-005",
-    "BS71-006",
     "BS71-007",
     "BS71-009",
     "BS71-011",
@@ -2535,7 +2532,6 @@
     "BS71-001",
     "BS71-002",
     "BS71-005",
-    "BS71-006",
     "BS71-007",
     "BS71-009",
     "BS71-011",
@@ -22387,7 +22383,6 @@
     "BS71-001",
     "BS71-002",
     "BS71-005",
-    "BS71-006",
     "BS71-007",
     "BS71-009",
     "BS71-011",
@@ -24553,7 +24548,6 @@
     "BS59-054",
     "BS59-057",
     "BS61-056",
-    "BS61-058",
     "BS62-055",
     "BS62-056",
     "BS62-058",
@@ -24630,7 +24624,6 @@
     "BS59-054",
     "BS59-057",
     "BS61-056",
-    "BS61-058",
     "BS62-055",
     "BS62-056",
     "BS62-058",
@@ -33407,7 +33400,7 @@
     "name": "The Anti-GravityRobo Byaal",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-037",
@@ -35566,7 +35559,7 @@
     "name": "Thunder-Z-Tapir",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-007",
@@ -63043,7 +63036,7 @@
     "name": "The MartialArtsMaster Ashikanosuke",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-055",

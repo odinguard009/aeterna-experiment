@@ -238,7 +238,11 @@
   "id": "CB24-066",
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "costGe": 4,
+   "familyAll": [
+    "Kamen",
+    "Roaring Azure"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -253,7 +257,10 @@
   "id": "CB24-067",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Beast Head"
+   ]
   },
   "fxComplete": false,
   "residual": [

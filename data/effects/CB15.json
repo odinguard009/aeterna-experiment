@@ -133,7 +133,11 @@
   "id": "CB15-065",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "costGe": 4,
+   "familyAll": [
+    "Kamen",
+    "Mounted Warrior"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -146,7 +150,11 @@
   "id": "CB15-066",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "costGe": 5,
+   "familyAll": [
+    "Kamen",
+    "Mounted Warrior"
+   ]
   },
   "fxComplete": false,
   "residual": [

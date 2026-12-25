@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not in this repository or the file. The web version shows official art, loaded from the official card site; you can also import your own images (Library).
 
 ## Status
-Current build: **v0.278.0** (15,666 of 15,668 cards playable, 3,557 complete). Download `aeterna-v0.278.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.278.0** (15,666 of 15,668 cards playable, 3,578 complete). Download `aeterna-v0.278.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 

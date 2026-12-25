@@ -18,7 +18,10 @@
   "id": "CB08-070",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Magician"
+   ]
   },
   "fxComplete": false,
   "residual": [

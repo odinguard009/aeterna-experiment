@@ -34726,17 +34726,58 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal five cards from your decktop. Add a \"Henshin!! Kamen Rider Drive\" among them to the Hand. Return any remaining cards to the deckbottom.",
-   "[LV2]",
-   "Add one \"Tridoron\" revealed from the deck by this Spirit's effect to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "name": [
+        "Henshin!! Kamen Rider Drive"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Add a \"Henshin!! Kamen Rider Drive\" among them to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "name": [
+        "Henshin!! Kamen Rider Drive"
+       ]
+      },
+      "also": {
+       "name": [
+        "Tridoron"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Add a \"Henshin!! Kamen Rider Drive\" among them to the Hand. Return any remaining cards to the deckbottom."
+   }
   ]
  },
  {
@@ -37757,7 +37798,10 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37801,7 +37845,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37847,7 +37894,10 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37893,7 +37943,10 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37937,7 +37990,10 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37983,7 +38039,10 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [

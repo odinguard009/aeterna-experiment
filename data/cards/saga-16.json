@@ -857,7 +857,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Destroyed) You can send a core from your \"Contractor Nyx\" Grandwalker Nexus to the Void. When you've done so, discard a card from your Hand, and draw a card."
    },
    {
     "trigger": "DESTROYED",
@@ -1219,7 +1220,7 @@
       }
      }
     ],
-    "raw": "Flash - {{Mani|\"Contractor Nyx\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can +1 core to a \"Contractor Nyx\" Grandwalker Nexus you control. When you've done so, you can discard two cards from the opposing Removed Zone, and when discards, you can draw a card. If the opposing Removed Zone has three or more colors, this \"Discard Removed Zone Effect\" can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -34987,15 +34988,65 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Accel|Cost 4 ( (Purple Core) (White Core) (Six-Color Core))}}",
-   "Destroy an opposing Spirit with one core or less, or return it to the deckbottom. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2]",
-   "This Spirit's color and symbol are also treated as White."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "purple": 1,
+     "white": 1,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "coresLe": 1,
+         "match": {
+          "type": "Spirit"
+         }
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "to": "deckBottom",
+         "kind": "spirit",
+         "match": {
+          "type": "Spirit",
+          "coresLe": 1
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "{{Accel|Cost 4 ( (Purple Core) (White Core) (Six-Color Core))}} Destroy an opposing Spirit with one core or less, or return it to the deckbottom. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "BSC49-010",
@@ -35668,15 +35719,31 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV1][LV2] (When Summoned)",
-   "You can return a Brave on an opposing Brave Spirit to the Hand. After this effect resolves, you can exhaust an opposing Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_BRAVE",
+      "may": true
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can return a Brave on an opposing Brave Spirit to the Hand. After this effect resolves, you can exhaust an opposing Spirit."
+   }
+  ]
  },
  {
   "id": "BSC49-023",
@@ -37012,14 +37079,45 @@
    "12"
   ],
   "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them.",
-   "[LV2]",
-   "All the cards in either player's Trash are unaffected by effects except this one, and their effects can't be used."
-  ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     },
+     {
+      "do": "OPP_HAND_DISCARD_LOOK",
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Magic"
+        },
+        {
+         "keyword": "Accel"
+        }
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them."
+   }
+  ],
+  "residual": [
+   "[LV2] All the cards in either player's Trash are unaffected by effects except this one, and their effects can't be used."
+  ]
  },
  {
   "id": "BSC49-046",
@@ -39530,15 +39628,57 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "Discard four cards from your decktop. Then, deploy every \"Ancient Battleship\" from your Trash, without paying the cost.",
-   "Flash",
-   "You can summon a \"The AncientBattleship Argo-Golem\" from your Hand. Then, during this turn, give one Spirit/Ultimate +5000 BP."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "MILL",
+       "n": 4
+      },
+      {
+       "do": "DEPLOY_TRASH",
+       "all": true,
+       "match": {
+        "name": [
+         "Ancient Battleship"
+        ],
+        "type": "Nexus"
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "SUMMON_HAND",
+       "match": {
+        "name": [
+         "The AncientBattleship Argo-Golem"
+        ]
+       },
+       "pay": true,
+       "may": true,
+       "from": "hand"
+      },
+      {
+       "do": "BP_TARGET",
+       "n": 5000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "BSC49-102",

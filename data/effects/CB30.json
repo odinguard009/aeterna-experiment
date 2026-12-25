@@ -1,5 +1,56 @@
 [
  {
+  "id": "CB30-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "name": [
+        "Henshin!! Kamen Rider Drive"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Add a \"Henshin!! Kamen Rider Drive\" among them to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "name": [
+        "Henshin!! Kamen Rider Drive"
+       ]
+      },
+      "also": {
+       "name": [
+        "Tridoron"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Add a \"Henshin!! Kamen Rider Drive\" among them to the Hand. Return any remaining cards to the deckbottom."
+   }
+  ]
+ },
+ {
   "id": "CB30-002",
   "fxComplete": false,
   "residual": [
@@ -540,7 +591,10 @@
   "id": "CB30-057",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -554,7 +608,10 @@
   "id": "CB30-058",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -570,7 +627,10 @@
   "id": "CB30-059",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -586,7 +646,10 @@
   "id": "CB30-060",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -600,7 +663,10 @@
   "id": "CB30-061",
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -616,7 +682,10 @@
   "id": "CB30-062",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [

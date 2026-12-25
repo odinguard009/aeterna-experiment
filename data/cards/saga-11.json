@@ -33501,7 +33501,11 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "costGe": 4,
+   "familyAll": [
+    "Kamen",
+    "Mounted Warrior"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33545,7 +33549,11 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "costGe": 5,
+   "familyAll": [
+    "Kamen",
+    "Mounted Warrior"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37178,7 +37186,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Tekkadan"
+   ],
+   "family": [
+    "MS",
+    "Support Fighter"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37271,7 +37285,13 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "familyAll": [
+    "Tekkadan"
+   ],
+   "family": [
+    "MS",
+    "Support Fighter"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41431,7 +41451,11 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "costGe": 4,
+   "familyAll": [
+    "Kamen",
+    "Fencer"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41478,7 +41502,11 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 3,
+   "familyAll": [
+    "Kamen",
+    "Ogre Wizard"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41520,7 +41548,11 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "costGe": 4,
+   "familyAll": [
+    "Kamen",
+    "Fencer"
+   ]
   },
   "fxComplete": false,
   "residual": [

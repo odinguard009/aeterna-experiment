@@ -1,5 +1,65 @@
 [
  {
+  "id": "CB34-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "Kuuga",
+      "BlackUgarurum"
+     ],
+     "costGe": 3
+    },
+    "once": true,
+    "sameName": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "CORE_TO_NEXUS",
+         "n": 1,
+         "match": {
+          "name": [
+           "Henshin!! Kamen Rider Kuuga"
+          ],
+          "grandwalker": true
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Either draw a card, or +1 core to one of your \"Henshin!! Kamen Rider Kuuga\" Grandwalker Nexuses."
+   }
+  ]
+ },
+ {
   "id": "CB34-006",
   "fxComplete": false,
   "residual": [

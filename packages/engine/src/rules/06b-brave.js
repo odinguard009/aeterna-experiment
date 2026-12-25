@@ -22,7 +22,7 @@ function braveFits(b, s) {
   if (k.type === 'Spirit' && (k.effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'CANT_BRAVE' && (!e.lv || e.lv.includes(lvNo(s))))) return false;      // v554 "can't Brave"
   if (bc.costGeR && !rightFits(b, s)) { const o = ownerOf(s), h = o ? braveHosts(o, b).filter(x => x !== s)[0] : null; if (h && h.braveSide === 'L') return false; }      // only the Right side is left
   if (bc.symbol && !hasSymbolColor(s, bc.symbol)) return false;
-  return k.type === 'Spirit' && fxMatch(k, { name: bc.name, family: bc.family, costGe: bc.costGe, costLe: bc.costLe, noText: bc.noText, keyword: bc.keyword });
+  return k.type === 'Spirit' && fxMatch(k, { name: bc.name, family: bc.family, familyAll: bc.familyAll, costGe: bc.costGe, costLe: bc.costLe, noText: bc.noText, keyword: bc.keyword });
 }
 const braveTargets = (p, b) => p.spirits.concat(p.nexus).filter(s => braveFits(b, s));
 function combineBrave(p, b, s, side) {             // from the Field (Spirit form) or straight from the Hand (cost already paid); the Brave's cores move onto the Spirit

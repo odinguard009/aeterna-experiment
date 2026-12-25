@@ -18,7 +18,10 @@
   "id": "CB10-067",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Evil Shadow"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33,7 +36,10 @@
   "id": "CB10-068",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -47,7 +53,10 @@
   "id": "CB10-069",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -61,7 +70,10 @@
   "id": "CB10-070",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [

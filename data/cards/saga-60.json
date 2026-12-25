@@ -3476,16 +3476,70 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Can't Stack) When your \"Compass\" family Spirit Contract Advents, you can summon this card from the Hand without paying the cost.",
-   "[LV1][LV2] (Opposing End Step)",
-   "If you have any \"Compass\" family Brave/Nexus/Mirage, you can +1 counter."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "alsoAdvent": true,
+    "match": {
+     "family": [
+      "Compass"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "viaAdvent": "contract"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "haveAny": {
+      "anyOf": [
+       {
+        "family": [
+         "Compass"
+        ],
+        "typeAny": [
+         "Brave",
+         "Nexus"
+        ]
+       },
+       {
+        "family": [
+         "Compass"
+        ],
+        "keyword": "Mirage"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -30953,14 +31007,54 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "PB",
-  "residual": [
-   "[LV1][LV2]",
-   "When this Spirit leaves the Field by the opponent, your counter +1, and draw a card from your deckbottom.",
-   "[LV2] (Opposing Start Step)",
-   "If your only Spirits, including Soul State and being pre-advent, are \"Pentan\", put up to two cores from your Trash to the Reserve."
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] When this Spirit leaves the Field by the opponent, your counter +1, and draw a card from your deckbottom."
+   },
+   {
+    "trigger": "OPP_START_STEP",
+    "lv": [
+     2
+    ],
+    "if": {
+     "onlyOwn": {
+      "type": "Spirit",
+      "match": {
+       "name": [
+        "Pentan"
+       ],
+       "notName": [
+        "Trump Pentans"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "TRASH_TO_RESERVE",
+      "n": 2
+     }
+    ],
+    "raw": "[LV2] (Opposing Start Step) If your only Spirits, including Soul State and being pre-advent, are \"Pentan\", put up to two cores from your Trash to the Reserve."
+   }
   ]
  },
  {
@@ -31042,18 +31136,61 @@
   "image": "PB39-RV003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3]",
-   "This Spirit is also treated as having the name \"The Kaiser Empereur\".",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can summon a \"Pentan\" Spirit card from your Hand or beside your Hand, or your \"The Partner Pentan\" in Soul State or being pre-advent, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Reprint of BS13-037 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "bicon": [
    "4"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "alsoNamed": {
+   "name": "The Kaiser Empereur",
+   "field": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "SUMMON_HAND_REMOVED",
+         "free": true,
+         "match": {
+          "name": [
+           "Pentan"
+          ],
+          "notName": [
+           "Trump Pentans"
+          ],
+          "type": "Spirit"
+         }
+        }
+       ],
+       [
+        {
+         "do": "SUMMON_HAND",
+         "match": {
+          "name": [
+           "The Partner Pentan"
+          ]
+         },
+         "from": "soulOrUnder"
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon a \"Pentan\" Spirit card from your Hand or beside your Hand, or your \"The Partner Pentan\" in Soul State or being pre-advent, without paying the cost."
+   }
+  ]
  },
  {
   "id": "PB39-RV004",

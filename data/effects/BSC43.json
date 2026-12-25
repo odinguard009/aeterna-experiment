@@ -314,6 +314,75 @@
   ]
  },
  {
+  "id": "BSC43-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "CANT_BLOCK",
+    "to": "opp",
+    "match": {
+     "costIn": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ],
+     "noBraveCost": true,
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) Opposing originally Cost 2/3/5/7/11 Spirits can't block."
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "10th Diva"
+     ]
+    },
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_SUBJECT"
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC43-058",
   "fxComplete": true,
   "effects": [
@@ -406,6 +475,59 @@
      }
     ],
     "raw": "[LV2] (Opposing Attack Step) When your \"10th Diva\" would leave the Field due to opposing effects, you can put a core from the Void to your Reserve."
+   }
+  ]
+ },
+ {
+  "id": "BSC43-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "Pentan"
+     ],
+     "notName": [
+      "Trump Pentans"
+     ],
+     "type": "Spirit"
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Pentan\" Spirit is summoned, you can summon this card from the Hand, without paying the cost."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "name": [
+        "Pentan"
+       ],
+       "notName": [
+        "Trump Pentans"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any \"Pentan\" you control."
    }
   ]
  },

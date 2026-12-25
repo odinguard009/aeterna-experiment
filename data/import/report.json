@@ -1,6 +1,6 @@
 {
  "stats": {
-  "cards": 5865,
+  "cards": 5861,
   "per_saga": {
    "1": 451,
    "2": 246,
@@ -14,22 +14,22 @@
    "10": 469,
    "11": 272,
    "12": 303,
-   "13": 289,
+   "13": 286,
    "14": 398,
-   "15": 299,
+   "15": 298,
    "16": 250,
    "17": 102
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 2954,
+  "skipped_curated": 2958,
   "nexus_levels_added": 623,
   "nexus_levels_missing": 37,
   "merged": 99,
   "image_problems": 380,
   "brave_unparsed": 150,
   "ut_lines_added": 106,
-  "odd_reduction": 739,
+  "odd_reduction": 738,
   "brave_no_data": 2,
   "ut_lines_missing": 1,
   "without_image": 378
@@ -1853,6 +1853,9 @@
   "BS61-022",
   "BS61-023",
   "BS61-034",
+  "BS61-035",
+  "BS61-050",
+  "BS61-058",
   "BS61-064",
   "BS61-071",
   "BS61-074",
@@ -2007,6 +2010,7 @@
   "BS70-X03",
   "BS71-003",
   "BS71-004",
+  "BS71-006",
   "BS71-012",
   "BS71-020",
   "BS71-021",
@@ -9524,12 +9528,6 @@
   },
   {
    "id": "BS71-005",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
-   "id": "BS71-006",
    "dropped": [
     "god"
    ]

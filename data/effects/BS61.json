@@ -744,6 +744,69 @@
   ]
  },
  {
+  "id": "BS61-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "The PartnerMachine Stark"
+       ]
+      },
+      "from": "handSoulUnder"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon one of your \"The PartnerMachine Stark\" that is in Hand/Soul State/pre-advent condition, without paying the cost."
+   },
+   {
+    "trigger": "BURST_SET",
+    "lv": [
+     2
+    ],
+    "if": {
+     "viaFxOf": {
+      "family": [
+       "Silver Zero"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "to": "hand",
+         "kind": "spirit",
+         "match": {
+          "type": "Spirit"
+         }
+        }
+       ],
+       [
+        {
+         "do": "COUNTER",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "[LV2] When your \"Silver Zero\" family effect sets a Burst, either return an opposing Spirit to the Hand, or your counter +1."
+   }
+  ]
+ },
+ {
   "id": "BS61-039",
   "mechanics": [
    "Mirage"
@@ -873,6 +936,7 @@
  },
  {
   "id": "BS61-050",
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -888,11 +952,34 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card from the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "PEEK_OPP_BURST"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "peekedOdd": true
+      }
+     },
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true,
+      "if": {
+       "peekedOdd": false
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Look at the contents of an opposing Burst, and if that card's cost is an odd number, you counter +1. If it is an even number, this Spirit can't be blocked."
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2][LV3] (When Attacks) Look at the contents of an opposing Burst, and if that card's cost is an odd number, you counter +1. If it is an even number, this Spirit can't be blocked."
   ]
  },
  {
@@ -959,6 +1046,56 @@
   "residual": [
    "[LV1][LV2] {{SSoul|Blue}} When you're summoning an Ultimate card, this Spirit gains an extra Blue symbol.",
    "[LV2] (Your Attack Step) When your “Incarnate” family Spirit/Ultimate refreshes, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BS61-058",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "The PartnerShark Shack"
+       ]
+      },
+      "may": true,
+      "from": "anyUnder",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can destroy an opposing Cost 4 or less Spirit. When you've done so, you can summon one of your pre-advent condition \"The PartnerShark Shack\", without paying the cost."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "blue",
+    "n": 1,
+    "if": {
+     "oppBurstSet": true
+    }
+   }
   ]
  },
  {

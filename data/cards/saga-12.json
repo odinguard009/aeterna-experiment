@@ -32130,7 +32130,11 @@
   ],
   "brave": {
    "bp": 8000,
-   "costGe": 5
+   "costGe": 5,
+   "familyAll": [
+    "Kamen",
+    "Fencer"
+   ]
   },
   "fxComplete": false,
   "residual": [

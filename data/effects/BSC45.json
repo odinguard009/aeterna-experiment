@@ -1,5 +1,81 @@
 [
  {
+  "id": "BSC45-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "white"
+     ],
+     "kind": "return"
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Braver\" Spirit attacks, you can destroy an opposing Spirit with BP equal or inferior to this Spirit's."
+   }
+  ]
+ },
+ {
   "id": "BSC45-004",
   "fxComplete": true,
   "effects": [
@@ -267,6 +343,79 @@
   ],
   "mechanics": [
    "True-Curse"
+  ]
+ },
+ {
+  "id": "BSC45-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "green"
+     ],
+     "kind": "exhaust"
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     3
+    ],
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "raw": "[LV3] (Your Attack Step) When your \"Braver\" Spirit attacks, you can send a core from any opposing Spirit to the Reserve."
+   }
   ]
  },
  {
@@ -555,6 +704,155 @@
   ]
  },
  {
+  "id": "BSC45-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 3,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "green": 1,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 3 ( (Green Core) (Six-Color Core))}} Exhaust an opposing Spirit. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "ADVENT_SOURCE",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2] When adventing onto this Spirit, put two cores from the Void to your Spirits/Reserve."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "purple"
+     ],
+     "kind": "cores"
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "subject"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "subject"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC45-039",
   "fxComplete": true,
   "effects": [
@@ -752,6 +1050,81 @@
   ]
  },
  {
+  "id": "BSC45-050",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "red"
+     ],
+     "kind": "destroy"
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLeSubject": true
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Braver\" Spirit attacks, you can return to the Hand an opposing Spirit/Ultimate with a cost equal or inferior to that Spirit's."
+   }
+  ]
+ },
+ {
   "id": "BSC45-052",
   "fxComplete": true,
   "effects": [
@@ -890,6 +1263,85 @@
       "sameCostAttacker": true
      }
     ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-063",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "blue"
+     ],
+     "types": [
+      "Nexus"
+     ]
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Braver",
+      "BlazeEmperor Arc",
+      "DarknessEmperor Zanba",
+      "JungleEmperor Volza",
+      "BlizzardEmperor Ullr",
+      "ShiningEmperor Ryute",
+      "StormEmperor Coyo"
+     ],
+     "notName": [
+      "HellBraver",
+      "Mibrock-Braver"
+     ],
+     "type": "Spirit"
+    },
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "subjLvIn": [
+      2,
+      3
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your LV2/LV3 \"Braver\" Spirit attacks, you can draw a card."
    }
   ]
  },
