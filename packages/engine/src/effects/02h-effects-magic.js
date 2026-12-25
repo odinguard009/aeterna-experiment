@@ -8,7 +8,7 @@
    STATIC NO_END_ATTACK flag for the attacker (Sunya Lv3, Crimson Crater Lv2); checked when the Magic is used and again when the battle ends.
    --------------------------------------------------------------------- */
 function endAttackLocked(by, src) {                  // true = "by" can't end the current Attack Step via effects (of card src)
-  if (G && by && G.p[other(by.key)].noEndTurn === G.turnNo) return true;      // v673 OPP_NO_END_ATTACK_TURN
+  if (G && by && (G.p[other(by.key)].noEndTurn === G.turnNo || (G.attacker && G.p[other(by.key)].noEndBattle === G.battleNo))) return true;      // v673 OPP_NO_END_ATTACK_TURN
   const att = G && G.attacker, owner = att && ownerOf(att), spirit = !!src && CARDS[src.id].type === 'Spirit';
   return !!owner && owner !== by && (flagActive(owner, 'NO_END_ATTACK', att, e => !e.spiritFx || spirit) || mirageEndLock(owner, att));      // v623 spiritFx: only Spirit effects are locked      // v461 Mirage "During Set" noEnd
 }

@@ -236,6 +236,7 @@ function handButtons(p, inst, withDetail) {
     }
     for (const { e, idx } of accelList(card)) { const ok = accelOK(p, inst, idx, 'MAIN');   // v0.50 Accel
       buttons.push({ label: ok ? `⚡ Accel (Pay ${accelCost(p, e)}): ${fxDescribe(e)}`.slice(0, 140) : `Accel: not usable now (needs ${accelCost(p, e)} cores and a target)`, cls: 'primary', value: 'accel:' + idx, dis: !ok }); }
+    for (const { idx, e } of activatable(p, inst, 'MAIN')) buttons.push({ label: `⚡ Activate: ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
     if (card.burst) buttons.push({ label: p.burstSetThisTurn ? '🂠 Burst already set this turn' : '🂠 Set as Burst', cls: 'blue', value: 'burst', dis: p.burstSetThisTurn });
     if (card.mirage) { const mu = mirageUsable(p, inst);
       buttons.push({ label: p.mirageSetThisTurn ? '🌀 Mirage already set this turn' : (mu ? `🌀 Set as Mirage (Pay ${mirageCost(p, card)})` : `Mirage: not enough cores (needs ${mirageCost(p, card)})`), cls: 'purple', value: 'mirage', dis: !mu }); }
@@ -246,6 +247,7 @@ const HAND_INTENTS = { play: 'summon', burst: 'burst', cadvent: 'cadvent', manif
 function runHandAction(p, inst, v) {
   if (!G || !G.p.player.hand.includes(inst)) return;
   if (HAND_INTENTS[v]) sendIntent({ type: HAND_INTENTS[v], uid: inst.uid });
+  else if (typeof v === 'string' && v.startsWith('act:')) sendIntent({ type: 'act', uid: inst.uid, idx: Number(v.slice(4)) });
   else if (typeof v === 'string' && v.startsWith('accel:')) sendIntent({ type: 'accel', uid: inst.uid, idx: Number(v.slice(6)) });
 }
 /* entry points kept for the Python suite (humanCast, v20) and the console (window.BS): each sends one intent and resolves when it was applied */

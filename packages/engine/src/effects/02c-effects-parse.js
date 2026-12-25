@@ -227,7 +227,7 @@ function parseEffects(arr) {
         o.n = e.n;
       }
       if (e.flag === 'COST_PLUS') {                               // v529 "the cost of every <match> Spirit in refreshed state you control gets +n" (ccost, 02z)
-        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3 || !o.match) return { error: 'COST_PLUS needs "n" (1-3) and a "match"' };
+        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3 || (!o.match && o.to !== 'self')) return { error: 'COST_PLUS needs "n" (1-3) and a "match" or to: self' };
         o.n = e.n;
       }
       if (e.flag === 'MAGIC_COST_EXHAUST') {                      // v528 "treat up to n costs of a <match> Magic as paid by exhausting this Nexus" (magicDiscount, 02z)
@@ -361,7 +361,7 @@ function parseEffects(arr) {
         if (e.zeroBp === true) o.zeroBp = true;
         if (e.bySrc != null) { const b = e.bySrc; if (!b || typeof b !== 'object' || (b.type != null && !['Spirit', 'Magic'].includes(b.type)) || (b.family != null && !(Array.isArray(b.family) && b.family.length && b.family.length <= 4 && b.family.every(x => typeof x === 'string'))) || (b.type == null && b.family == null && b.self !== true)) return { error: '"bySrc" must look like {"type":"Spirit","family":["X"]}' }; o.bySrc = { type: b.type, family: b.family, self: b.self === true || undefined }; }
       }
-      if (e.zone === 'hand' && zoneHas('hand', e.trigger)) o.zone = 'hand';
+      if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';
       if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field' && e.trigger === 'ACTIVATE') o.zone = 'field'; if (e.zone === 'mirage' && (e.trigger === 'ACTIVATE' || e.trigger === 'END_STEP' || e.trigger === 'OPP_END_STEP' || e.trigger === 'ALLY_ATTACKS' || e.trigger === 'OPP_REMOVED' || e.trigger === 'OWN_DISCARD' || e.trigger === 'ALLY_SUMMONED' || e.trigger === 'COUNTER_UP')) o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
            // v432 ACTIVATE from the Trash (BS75-028)
       if (['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")

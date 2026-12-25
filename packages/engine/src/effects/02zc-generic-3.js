@@ -3,7 +3,7 @@
 function zoneHas(zone, trigger) {
   if (zone === 'soul') return trigger === 'SHOWED_UP';      // v673 a Contract card that works in the Soul State
   const both = ['ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
-  return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
+  return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
 const zoneHears = (p, trigger) => fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === trigger && !e.zone))
@@ -229,8 +229,17 @@ Object.assign(FX_ACTIONS, {
     run: async c => { if (!FX_ACTIONS.DISCARD_THIS_MIRAGE.can(c)) { c.ctx.did = false; return; } c.p.mirage = null; c.src.mirage = false; c.p.trash.push(c.src); c.ctx.did = true; log(`${_pn(c)}: the set Mirage is discarded.`); io.view({ type: 'board' }); } },
   TRASH_CORE_TO_COUNT: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'put a core (not the Soul Core) from your Trash into the Count Area', can: c => c.p.trashCores.n > 0,
     run: async c => { if (c.p.trashCores.n < 1) { c.ctx.did = false; return; } c.p.trashCores.n--; await FX_ACTIONS.COUNTER.run(c, { n: 1 }); } },
-  OPP_NO_END_ATTACK_TURN: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this turn, the opponent can't end the Attack Step via effects", can: () => true,
-    run: async c => { c.p.noEndTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: the opponent can't end the Attack Step via effects this turn.`); } },
+  OPP_NO_END_ATTACK_TURN: { chk: a => (a.battle == null || a.battle === true) && Object.keys(a).every(k => ['do', 'if', 'battle'].includes(k)), txt: a => `during this ${a.battle ? 'battle' : 'turn'}, the opponent can't end the Attack Step via effects`, can: (c, a) => !a || !a.battle || !!G.attacker,
+    run: async (c, a) => { if (a.battle) c.p.noEndBattle = G.battleNo; else c.p.noEndTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: the opponent can't end the Attack Step via effects this ${a.battle ? 'battle' : 'turn'}.`); } },
+  /* NO_BURST_TURN: "during this turn, the opponent can't activate Burst effects" */
+  NO_BURST_TURN: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this turn, the opponent can't activate Burst effects", can: () => true,
+    run: async c => { c.opp.noBurstTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: ${poss(c.opp)} Burst effects can't be activated this turn.`); } },
+  /* REVEAL_OPP_TOP: "you can reveal a card from the opposing decktop ... return it to the deckbottom"; the next actions read its cost with if {pickedCostIn} (odd / even) */
+  REVEAL_OPP_TOP: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'reveal a card from the opposing decktop, then return it to the deckbottom', can: c => c.opp.deck.length > 0,
+    run: async c => { const t = c.opp.deck.shift(); c.ctx.did = !!t; c.ctx.picked = t || null; if (!t) return; c.opp.deck.push(t); log(`${_pn(c)} reveals ${CARDS[t.id].name} (cost ${CARDS[t.id].cost || 0}) from ${poss(c.opp)} decktop; it returns to the deckbottom.`); io.view({ type: 'board' }); } },
+  /* COUNTER_PAY {n}: "by -N your counters" (the cost of a BY); the counters go to the Void */
+  COUNTER_PAY: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)), txt: a => `counter -${a.n}`, can: (c, a) => c.p.count >= a.n,
+    run: async (c, a) => { c.ctx.did = c.p.count >= a.n; if (!c.ctx.did) return; c.p.count -= a.n; c.p.void += a.n; log(`${_pn(c)}: ${poss(c.p)} counter -${a.n}.`); io.view({ type: 'board' }); } },
 });
 /* STATIC LIFE_SAFE_CORES {coresGe}: "your Life can't be reduced by the attacks of opposing Spirits/Ultimates with N or more cores on them" (as long as the card is on the Field at that level) */
 STATIC_FLAGS.push('LIFE_SAFE_CORES');

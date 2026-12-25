@@ -3097,7 +3097,7 @@ const normCardNo = id => String(id || '').trim().toUpperCase();
 const BAN_LISTS = { eternal: { banned: BANNED, limit1: LIMITED1 }, standard: { banned: new Set(), limit1: new Set() } };
 const banStatus = (id, format) => { const L = BAN_LISTS[format === 'standard' ? 'standard' : 'eternal'], k = normCardNo(id); return L.banned.has(k) ? 'banned' : L.limit1.has(k) ? 'limit1' : null; };      // no format = Eternal list
 /* PF2: printed deck limits beat the 3-copy rule ('any number' = Infinity); the official list (Limited<1>, Limited<20> P16-26) beats card text */
-const COPY_LIMIT = Object.assign({ 'BS46-058': 20, 'BS67-085': 20, 'CB07-043': 20, 'CB13-048': 29, 'CB15-012': 5, 'CB27-007': 5, 'P16-26': 20, 'P21-G01': 1, 'P21-G02': 1, 'P21-G03': 1, 'SJ15-02': 1 },
+const COPY_LIMIT = Object.assign({ 'BS46-058': 20, 'BS67-085': 20, 'CB07-043': 20, 'CB13-048': 29, 'CB15-012': 5, 'CB25-002': 40, 'CB27-007': 5, 'P16-26': 20, 'P21-G01': 1, 'P21-G02': 1, 'P21-G03': 1, 'SJ15-02': 1 },
   Object.fromEntries('BS28-020 BS40-023 BS68-024 BS75-021 CB01-032 CB02-060 CB02-061 CB04-014 CB05-053 CB08-061 CB08-077 CB12-017 CB18-003 CB23-018 CB24-X03 CB24-X05 CB25-002 CB28-002 CB29-020 CP13-01 P15-17 SD54-004'.split(' ').map(i => [i, Infinity])));
 const maxCopies = (id, format) => { const s = banStatus(id, format); return s === 'banned' ? 0 : s === 'limit1' ? 1 : COPY_LIMIT[normCardNo(id)] || 3; };
 function standardLegal(id) { const b = CARDS[id] && CARDS[id].block; return !!b && STANDARD_BLOCKS.includes(String(b).toUpperCase()); }
@@ -3482,7 +3482,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.279.0';
-const ENGINE_FP = '7d1c8f35d84f';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = '6de436892d1f';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -4630,7 +4630,7 @@ function parseEffects(arr) {
         o.n = e.n;
       }
       if (e.flag === 'COST_PLUS') {                               // v529 "the cost of every <match> Spirit in refreshed state you control gets +n" (ccost, 02z)
-        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3 || !o.match) return { error: 'COST_PLUS needs "n" (1-3) and a "match"' };
+        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3 || (!o.match && o.to !== 'self')) return { error: 'COST_PLUS needs "n" (1-3) and a "match" or to: self' };
         o.n = e.n;
       }
       if (e.flag === 'MAGIC_COST_EXHAUST') {                      // v528 "treat up to n costs of a <match> Magic as paid by exhausting this Nexus" (magicDiscount, 02z)
@@ -4764,7 +4764,7 @@ function parseEffects(arr) {
         if (e.zeroBp === true) o.zeroBp = true;
         if (e.bySrc != null) { const b = e.bySrc; if (!b || typeof b !== 'object' || (b.type != null && !['Spirit', 'Magic'].includes(b.type)) || (b.family != null && !(Array.isArray(b.family) && b.family.length && b.family.length <= 4 && b.family.every(x => typeof x === 'string'))) || (b.type == null && b.family == null && b.self !== true)) return { error: '"bySrc" must look like {"type":"Spirit","family":["X"]}' }; o.bySrc = { type: b.type, family: b.family, self: b.self === true || undefined }; }
       }
-      if (e.zone === 'hand' && zoneHas('hand', e.trigger)) o.zone = 'hand';
+      if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';
       if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field' && e.trigger === 'ACTIVATE') o.zone = 'field'; if (e.zone === 'mirage' && (e.trigger === 'ACTIVATE' || e.trigger === 'END_STEP' || e.trigger === 'OPP_END_STEP' || e.trigger === 'ALLY_ATTACKS' || e.trigger === 'OPP_REMOVED' || e.trigger === 'OWN_DISCARD' || e.trigger === 'ALLY_SUMMONED' || e.trigger === 'COUNTER_UP')) o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
       if (['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")
       if (e.trigger === 'BP_REACHED') { if (e.rise === true && e.bpGe == null) o.rise = true; else if (e.rise != null || !(Number.isInteger(e.bpGe) && e.bpGe >= 1000 && e.bpGe <= 100000)) return { error: 'BP_REACHED needs bpGe (1000-100000) or rise: true' }; else o.bpGe = e.bpGe; if (e.self === true) o.self = true; if (e.match != null) { if (!hasMatch(e.match)) return { error: 'BP_REACHED "match" must look like {"team":"GAIM"}' }; o.match = e.match; } }      // v217
@@ -5271,11 +5271,12 @@ function activatable(p, f, timing) {
   const inTrash = !!G && p.trash.includes(f);      // v432 zone:'trash' ACTIVATE (BS75-028): works from the Trash only
   const inMir = !!G && p.mirage === f && !!f.mirage;      // v449 zone:'mirage' ACTIVATE: works only while this card is your set Mirage
   const inFM = !!G && (p.fieldMag || []).includes(f);      // v530 Field Flash: a Magic put onto your Field (zone:'field' ACTIVATE)
-  if (!G || (!inTrash && !inMir && !inFM && !fieldList(p).includes(f))) return out;
-  const opp = G.p[other(p.key)], L = inTrash || inMir || inFM ? 0 : lvNo(f);
+  const inHand = !!G && p.hand.includes(f);      // zone:'hand' ACTIVATE: "you can summon this card from the Hand"
+  if (!G || (!inTrash && !inMir && !inFM && !inHand && !fieldList(p).includes(f))) return out;
+  const opp = G.p[other(p.key)], L = inTrash || inMir || inFM || inHand ? 0 : lvNo(f);
   if (!inTrash && card.type === 'Nexus' && nexusLocked(opp, f)) return out;      // NEXUS_LOCK
   actList(f).forEach(({ e, idx }) => {
-    if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
+    if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'hand') !== inHand || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
     if (timing && !e.timing.includes(timing)) return;
     if (e.lv && !e.nexusBrave && !e.lv.includes(L)) return;
     if (e.oc && !ocActive(f)) return;
@@ -5324,10 +5325,11 @@ async function activateFx(p, f, idx) {
   io.view({ type: 'board' }); await wait(350); await flushBursts();
   return true;
 }
+const zoneActs = p => p.trash.concat(p.hand).filter(x => (CARDS[x.id].effects || []).some(e => e.trigger === 'ACTIVATE' && (e.zone === 'trash' || e.zone === 'hand')));      // cards outside the Field with an effect to activate
 async function cpuActivate(p) {
   for (let g = 0; g < 8 && !G.over; g++) {
     let did = false;
-    for (const f of fieldList(p).concat(p.trash.filter(x => (CARDS[x.id].effects || []).some(e => e.zone === 'trash'))).slice()) {
+    for (const f of fieldList(p).concat(zoneActs(p))) {
       const a = activatable(p, f, 'MAIN').find(x => !x.e.cpuSkip && !x.e.silverWheel && (!x.e.invoke || cpuInvokeOK(p, f, x.e, 'MAIN')));   // v0.50: Silver Wheel waits for the opposing Attack Step (cpuSilverWheel)
       if (!a) continue;
       const v = await portCpu(p.key, 'activate', [f.uid]);                // v0.105.0 (M6 step 3): the host's cpuAnswer re-derives {uid, idx}
@@ -5871,7 +5873,7 @@ Object.assign(FX_ACTIONS, {
    STATIC NO_END_ATTACK flag for the attacker (Sunya Lv3, Crimson Crater Lv2); checked when the Magic is used and again when the battle ends.
    --------------------------------------------------------------------- */
 function endAttackLocked(by, src) {                  // true = "by" can't end the current Attack Step via effects (of card src)
-  if (G && by && G.p[other(by.key)].noEndTurn === G.turnNo) return true;      // v673 OPP_NO_END_ATTACK_TURN
+  if (G && by && (G.p[other(by.key)].noEndTurn === G.turnNo || (G.attacker && G.p[other(by.key)].noEndBattle === G.battleNo))) return true;      // v673 OPP_NO_END_ATTACK_TURN
   const att = G && G.attacker, owner = att && ownerOf(att), spirit = !!src && CARDS[src.id].type === 'Spirit';
   return !!owner && owner !== by && (flagActive(owner, 'NO_END_ATTACK', att, e => !e.spiritFx || spirit) || mirageEndLock(owner, att));      // v623 spiritFx: only Spirit effects are locked      // v461 Mirage "During Set" noEnd
 }
@@ -9881,7 +9883,7 @@ Object.assign(FX_ACTIONS, {
   /* v438 ACTIVATE_SET_BURST {thenSet}: "Immediately activate one of your set Bursts" (Grandwalker Kei): ignores the Burst's own timing (force), its other conditions still apply; thenSet = "after that Burst activates, you can set a Burst card from your Hand" */
   ACTIVATE_SET_BURST: { chk: a => Object.keys(a).every(k => ['do', 'if', 'thenSet', 'match'].includes(k)) && (a.thenSet == null || a.thenSet === true) && (a.match == null || hasMatch(a.match)),      // v636 match: "one of your set <X> family Bursts"
     txt: a => 'immediately activate your set ' + (a.match ? 'matching ' : '') + 'Burst' + (a.thenSet ? '; after that you can set a Burst card from your Hand' : ''),
-    can: (c, a) => !!c.p.burst && !c.p.burst.mirage && !!CARDS[c.p.burst.id].burst && (!a || !a.match || fxMatch(CARDS[c.p.burst.id], a.match)) && !burstLocked(c.p) && G.noBurst !== c.p.key && !burstKindLocked(c.p, c.p.burst),
+    can: (c, a) => !!c.p.burst && !c.p.burst.mirage && !!CARDS[c.p.burst.id].burst && (!a || !a.match || fxMatch(CARDS[c.p.burst.id], a.match)) && !burstLocked(c.p) && c.p.noBurstTurn !== G.turnNo && G.noBurst !== c.p.key && !burstKindLocked(c.p, c.p.burst),
     run: async (c, a) => {
       const b = c.p.burst; if (!b || b.mirage || (a.match && !fxMatch(CARDS[b.id], a.match))) { c.ctx.did = false; return; }
       const ok = await maybeBurst1(c.p, 'FORCE', { force: true }); c.ctx.did = ok; if (!ok || !a.thenSet || G.over) return;
@@ -10862,9 +10864,9 @@ function csymbols(card, inst) {
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
   const bc = !noBrave && inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
-  if (!inst || !G || G.step !== 5 || inst.exhausted || card.type !== 'Spirit') return card.cost + bc;
+  if (!inst || !G || G.step !== 5 || card.type !== 'Spirit') return card.cost + bc;
   const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
-  let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (card.families || []).some(x => (e.match.family || []).includes(x))) n += e.n;
+  let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (e.to === 'self' ? f === inst : !inst.exhausted && (card.families || []).some(x => (e.match.family || []).includes(x)))) n += e.n;      // to self: exhausted too (BSC49-019)
   return card.cost + n + bc;
 }
 
@@ -11715,7 +11717,7 @@ FX_ACTIONS.SELF_CORES_EXHAUST = { chk: a => Number.isInteger(a.per) && a.per >= 
 function zoneHas(zone, trigger) {
   if (zone === 'soul') return trigger === 'SHOWED_UP';      // v673 a Contract card that works in the Soul State
   const both = ['ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
-  return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
+  return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
 const zoneHears = (p, trigger) => fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === trigger && !e.zone))
@@ -11941,8 +11943,17 @@ Object.assign(FX_ACTIONS, {
     run: async c => { if (!FX_ACTIONS.DISCARD_THIS_MIRAGE.can(c)) { c.ctx.did = false; return; } c.p.mirage = null; c.src.mirage = false; c.p.trash.push(c.src); c.ctx.did = true; log(`${_pn(c)}: the set Mirage is discarded.`); io.view({ type: 'board' }); } },
   TRASH_CORE_TO_COUNT: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'put a core (not the Soul Core) from your Trash into the Count Area', can: c => c.p.trashCores.n > 0,
     run: async c => { if (c.p.trashCores.n < 1) { c.ctx.did = false; return; } c.p.trashCores.n--; await FX_ACTIONS.COUNTER.run(c, { n: 1 }); } },
-  OPP_NO_END_ATTACK_TURN: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this turn, the opponent can't end the Attack Step via effects", can: () => true,
-    run: async c => { c.p.noEndTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: the opponent can't end the Attack Step via effects this turn.`); } },
+  OPP_NO_END_ATTACK_TURN: { chk: a => (a.battle == null || a.battle === true) && Object.keys(a).every(k => ['do', 'if', 'battle'].includes(k)), txt: a => `during this ${a.battle ? 'battle' : 'turn'}, the opponent can't end the Attack Step via effects`, can: (c, a) => !a || !a.battle || !!G.attacker,
+    run: async (c, a) => { if (a.battle) c.p.noEndBattle = G.battleNo; else c.p.noEndTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: the opponent can't end the Attack Step via effects this ${a.battle ? 'battle' : 'turn'}.`); } },
+  /* NO_BURST_TURN: "during this turn, the opponent can't activate Burst effects" */
+  NO_BURST_TURN: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this turn, the opponent can't activate Burst effects", can: () => true,
+    run: async c => { c.opp.noBurstTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: ${poss(c.opp)} Burst effects can't be activated this turn.`); } },
+  /* REVEAL_OPP_TOP: "you can reveal a card from the opposing decktop ... return it to the deckbottom"; the next actions read its cost with if {pickedCostIn} (odd / even) */
+  REVEAL_OPP_TOP: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'reveal a card from the opposing decktop, then return it to the deckbottom', can: c => c.opp.deck.length > 0,
+    run: async c => { const t = c.opp.deck.shift(); c.ctx.did = !!t; c.ctx.picked = t || null; if (!t) return; c.opp.deck.push(t); log(`${_pn(c)} reveals ${CARDS[t.id].name} (cost ${CARDS[t.id].cost || 0}) from ${poss(c.opp)} decktop; it returns to the deckbottom.`); io.view({ type: 'board' }); } },
+  /* COUNTER_PAY {n}: "by -N your counters" (the cost of a BY); the counters go to the Void */
+  COUNTER_PAY: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)), txt: a => `counter -${a.n}`, can: (c, a) => c.p.count >= a.n,
+    run: async (c, a) => { c.ctx.did = c.p.count >= a.n; if (!c.ctx.did) return; c.p.count -= a.n; c.p.void += a.n; log(`${_pn(c)}: ${poss(c.p)} counter -${a.n}.`); io.view({ type: 'board' }); } },
 });
 /* STATIC LIFE_SAFE_CORES {coresGe}: "your Life can't be reduced by the attacks of opposing Spirits/Ultimates with N or more cores on them" (as long as the card is on the Field at that level) */
 STATIC_FLAGS.push('LIFE_SAFE_CORES');
@@ -12764,7 +12775,7 @@ async function prepareHumanMagic0(p, inst, ctx, free) {
 async function humanFlashChoice(p, attKey, att, blk) {
   for (let g = 0; g < 6; g++) {
     const usable = magicSources(p, 'flash').filter(h => magicUsable(p, h, 'flash'));
-    const acts = []; for (const f of fieldList(p).concat(p.mirage ? [p.mirage] : [], p.fieldMag || [])) for (const x of activatable(p, f, 'FLASH')) acts.push({ f, idx: x.idx, e: x.e });
+    const acts = []; for (const f of fieldList(p).concat(p.mirage ? [p.mirage] : [], p.fieldMag || [], zoneActs(p))) for (const x of activatable(p, f, 'FLASH')) acts.push({ f, idx: x.idx, e: x.e });
     const cadv = cadvSources(p).filter(h => contractAdventTargets(p, h, 'flash').length);
     const mani = p.hand.filter(h => CARDS[h.id].manifest && manifestTargets(p, h, 'flash').length);
     const hsp = highSpeedSources(p);                                   // v0.49 High Speed
@@ -13005,7 +13016,7 @@ async function applyIntent(key, it) {
     }
     case 'summonRemoved': { const t = removedSummonable(p).find(x => x.uid === uid); if (!t) return false; const ok = await summonFromRemoved(p, t); boardView(); return !!ok; }
     case 'act': {
-      const f = fieldOf(p, uid) || p.trash.find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
+      const f = fieldOf(p, uid) || zoneActs(p).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
       await activateFx(p, f, idx); boardView(); return true;
     }
     case 'bcombine': case 'bseparate': { const f = fieldOf(p, uid); return !!f && intentBraveField(p, f, it.type === 'bseparate'); }
@@ -13061,7 +13072,7 @@ function cpuAnswer(seat, d) {
         return c && c.uid != null ? c.uid : null;
       }
       if (d.cpuK === 'activate') {              // v0.105.0 (M6 step 3): the CPU activation pick of the main step (02d-effects-resolve.js cpuActivate)
-        for (const f of fieldList(p)) {
+        for (const f of fieldList(p).concat(zoneActs(p))) {
           const a = activatable(p, f, 'MAIN').find(x => !x.e.cpuSkip && !x.e.silverWheel && (!x.e.invoke || cpuInvokeOK(p, f, x.e, 'MAIN')));
           if (a) return { uid: f.uid, idx: a.idx };
         }
@@ -14263,7 +14274,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeHandFx(owner);      // v411 magic.lifeHand
   const b = (ctx && ctx.fromSoul) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)
   if (G.noBurst === owner.key || G.noBurst === 'both') return false;           // v0.38 "the opponent can't activate Burst effects" (this battle)
-  if (burstLocked(owner)) return false;      // v340 static NO_OPP_BURST
+  if (burstLocked(owner) || owner.noBurstTurn === G.turnNo) return false;      // v340 static NO_OPP_BURST
   if (burstKindLocked(owner, b)) return false;
   const def = CARDS[b.id].burst, opp = G.p[other(owner.key)];
   if (def && def.when === 'LIFE_ANY' && (trigger === 'LIFE_DECREASE' || trigger === 'OPP_LIFE_DECREASE')) trigger = 'LIFE_ANY'; else if (trigger === 'OPP_LIFE_DECREASE') return false;
@@ -14425,6 +14436,7 @@ function cpuBurstFlash(p, inst, ctx) {                     // v0.44: pay after t
 function cpuFlashChoice(p, attKey, att, blk) {
   const isAtt = p.key === attKey, opp = G.p[other(p.key)];
   const hs = cpuHighSpeed(p, attKey, att, blk); if (hs) return { hs };   // v0.49 High Speed
+  if (!isAtt && !blk && !p.spirits.some(s => !s.exhausted && !s.noAB)) for (const f of zoneActs(p)) { const x = activatable(p, f, 'FLASH').find(y => !y.e.cpuSkip && y.e.actions.some(a => a.do === 'SUMMON_THIS')); if (x) return { act: { f, idx: x.idx } }; }      // no Spirit can block: summon one from the Hand / Trash
   const ac = cpuAccelFlash(p, att, blk); if (ac) return ac;              // v0.50 Accel
   const sw = cpuSilverWheel(p, attKey, att, blk); if (sw) return sw;     // v0.50 Silver Wheel
   for (const h of magicSources(p, 'flash')) {
@@ -15459,6 +15471,7 @@ function handButtons(p, inst, withDetail) {
     }
     for (const { e, idx } of accelList(card)) { const ok = accelOK(p, inst, idx, 'MAIN');   // v0.50 Accel
       buttons.push({ label: ok ? `⚡ Accel (Pay ${accelCost(p, e)}): ${fxDescribe(e)}`.slice(0, 140) : `Accel: not usable now (needs ${accelCost(p, e)} cores and a target)`, cls: 'primary', value: 'accel:' + idx, dis: !ok }); }
+    for (const { idx, e } of activatable(p, inst, 'MAIN')) buttons.push({ label: `⚡ Activate: ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
     if (card.burst) buttons.push({ label: p.burstSetThisTurn ? '🂠 Burst already set this turn' : '🂠 Set as Burst', cls: 'blue', value: 'burst', dis: p.burstSetThisTurn });
     if (card.mirage) { const mu = mirageUsable(p, inst);
       buttons.push({ label: p.mirageSetThisTurn ? '🌀 Mirage already set this turn' : (mu ? `🌀 Set as Mirage (Pay ${mirageCost(p, card)})` : `Mirage: not enough cores (needs ${mirageCost(p, card)})`), cls: 'purple', value: 'mirage', dis: !mu }); }
@@ -15469,6 +15482,7 @@ const HAND_INTENTS = { play: 'summon', burst: 'burst', cadvent: 'cadvent', manif
 function runHandAction(p, inst, v) {
   if (!G || !G.p.player.hand.includes(inst)) return;
   if (HAND_INTENTS[v]) sendIntent({ type: HAND_INTENTS[v], uid: inst.uid });
+  else if (typeof v === 'string' && v.startsWith('act:')) sendIntent({ type: 'act', uid: inst.uid, idx: Number(v.slice(4)) });
   else if (typeof v === 'string' && v.startsWith('accel:')) sendIntent({ type: 'accel', uid: inst.uid, idx: Number(v.slice(6)) });
 }
 /* entry points kept for the Python suite (humanCast, v20) and the console (window.BS): each sends one intent and resolves when it was applied */

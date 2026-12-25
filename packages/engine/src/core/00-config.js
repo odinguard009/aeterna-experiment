@@ -27,7 +27,7 @@ const normCardNo = id => String(id || '').trim().toUpperCase();
 const BAN_LISTS = { eternal: { banned: BANNED, limit1: LIMITED1 }, standard: { banned: new Set(), limit1: new Set() } };
 const banStatus = (id, format) => { const L = BAN_LISTS[format === 'standard' ? 'standard' : 'eternal'], k = normCardNo(id); return L.banned.has(k) ? 'banned' : L.limit1.has(k) ? 'limit1' : null; };      // no format = Eternal list
 /* PF2: printed deck limits beat the 3-copy rule ('any number' = Infinity); the official list (Limited<1>, Limited<20> P16-26) beats card text */
-const COPY_LIMIT = Object.assign({ 'BS46-058': 20, 'BS67-085': 20, 'CB07-043': 20, 'CB13-048': 29, 'CB15-012': 5, 'CB27-007': 5, 'P16-26': 20, 'P21-G01': 1, 'P21-G02': 1, 'P21-G03': 1, 'SJ15-02': 1 },
+const COPY_LIMIT = Object.assign({ 'BS46-058': 20, 'BS67-085': 20, 'CB07-043': 20, 'CB13-048': 29, 'CB15-012': 5, 'CB25-002': 40, 'CB27-007': 5, 'P16-26': 20, 'P21-G01': 1, 'P21-G02': 1, 'P21-G03': 1, 'SJ15-02': 1 },
   Object.fromEntries('BS28-020 BS40-023 BS68-024 BS75-021 CB01-032 CB02-060 CB02-061 CB04-014 CB05-053 CB08-061 CB08-077 CB12-017 CB18-003 CB23-018 CB24-X03 CB24-X05 CB25-002 CB28-002 CB29-020 CP13-01 P15-17 SD54-004'.split(' ').map(i => [i, Infinity])));
 const maxCopies = (id, format) => { const s = banStatus(id, format); return s === 'banned' ? 0 : s === 'limit1' ? 1 : COPY_LIMIT[normCardNo(id)] || 3; };
 function standardLegal(id) { const b = CARDS[id] && CARDS[id].block; return !!b && STANDARD_BLOCKS.includes(String(b).toUpperCase()); }

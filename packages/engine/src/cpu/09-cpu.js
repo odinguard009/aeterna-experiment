@@ -36,6 +36,7 @@ function cpuBurstFlash(p, inst, ctx) {                     // v0.44: pay after t
 function cpuFlashChoice(p, attKey, att, blk) {
   const isAtt = p.key === attKey, opp = G.p[other(p.key)];
   const hs = cpuHighSpeed(p, attKey, att, blk); if (hs) return { hs };   // v0.49 High Speed
+  if (!isAtt && !blk && !p.spirits.some(s => !s.exhausted && !s.noAB)) for (const f of zoneActs(p)) { const x = activatable(p, f, 'FLASH').find(y => !y.e.cpuSkip && y.e.actions.some(a => a.do === 'SUMMON_THIS')); if (x) return { act: { f, idx: x.idx } }; }      // no Spirit can block: summon one from the Hand / Trash
   const ac = cpuAccelFlash(p, att, blk); if (ac) return ac;              // v0.50 Accel
   const sw = cpuSilverWheel(p, attKey, att, blk); if (sw) return sw;     // v0.50 Silver Wheel
   for (const h of magicSources(p, 'flash')) {
