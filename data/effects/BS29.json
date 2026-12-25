@@ -34,7 +34,7 @@
      3
     ],
     "if": {
-     "step": "ATTACK"
+     "selfAttacking": true
     }
    }
   ],

@@ -22,7 +22,7 @@
     const gone = c.src.lostLv >= 0 && !c.p.spirits.includes(c.src), me = gone ? CARDS[c.src.id].levels[c.src.lostLv].bp + (c.src.bpMod || 0) : ownerOf(c.src) ? bpOf(c.src) : null, lim = a.costLePer ? perCount(c.p, a.costLePer) : a.costLeBraves ? a.costLeBraves.base + fieldList(c.p).filter(f => f.brave && CARDS[f.brave.id] && (CARDS[f.brave.id].families || []).some(x => a.costLeBraves.family.includes(x))).length : null;
     return dCands(c, base(a)).filter(t => !fxImmune(c.opp, t)
       && (!a.bpLeSelf || (me != null && bpOf(t) <= me)) && (!a.bpEqSelf || (me != null && bpOf(t) === me))
-      && (a.symbolsGe == null || CARDS[t.id].symbols >= a.symbolsGe) && (lim == null || CARDS[t.id].cost <= lim) && (a.costIn == null || a.costIn.includes(CARDS[t.id].cost))
+      && (a.symbolsGe == null || csymbols(CARDS[t.id], t) >= a.symbolsGe) && (lim == null || ccost(CARDS[t.id], t, a.noBraveCost) <= lim) && (a.costIn == null || a.costIn.includes(ccost(CARDS[t.id], t, a.noBraveCost)))
       && (a.bpPerLegacy == null || bpOf(t) <= (a.bpLe || 0) + a.bpPerLegacy.n * legacyCount(c, a.bpPerLegacy.family)));
   };
   D.txt = a => {

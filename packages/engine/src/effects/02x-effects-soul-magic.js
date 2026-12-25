@@ -291,9 +291,9 @@ function ownReturned(p, t) {
   if (!G || !G.evQ || G.over) return;
   for (const n of p.nexus) if (fxEntries(n).some(({ e }) => e.trigger === 'OWN_RETURNED')) G.evQ.push({ type: 'OWN_RETURNED', key: p.key, inst: n, subj: t });
 }
-const bounceCost = (p, t) => CARDS[t.id].cost + (fxEntries(t).some(({ e }) => e.flag === 'BOUNCE_COST_PLUS') ? p.count : 0);
+const bounceCost = (p, t) => ccost(CARDS[t.id], t) + (fxEntries(t).some(({ e }) => e.flag === 'BOUNCE_COST_PLUS') ? p.count : 0);
 FX_ACTIONS.MORRIGAN_BOUNCE_SUMMON = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'match', 'if'].includes(k)), txt: () => 'return one of your non-battling Yellow-only Spirits to the Hand, then summon/deploy a cheaper matching card from the Hand without paying the cost',
-  cands: (c, a) => c.p.spirits.filter(s => s !== G.attacker && s !== G.blocker && fxMatch(CARDS[s.id], { mono: true, color: 'yellow' }) && c.p.hand.some(h => CARDS[h.id].cost < bounceCost(c.p, s) && fxMatch(CARDS[h.id], a.match) && canPlaceFree(c.p, h))),
+  cands: (c, a) => c.p.spirits.filter(s => s !== G.attacker && s !== G.blocker && fxMatch(CARDS[s.id], { mono: true, color: 'yellow' }, s) && c.p.hand.some(h => CARDS[h.id].cost < bounceCost(c.p, s) && fxMatch(CARDS[h.id], a.match) && canPlaceFree(c.p, h))),
   can: (c, a) => FX_ACTIONS.MORRIGAN_BOUNCE_SUMMON.cands(c, a).length > 0,
   run: async (c, a) => {
     c.ctx.did = false; const L = FX_ACTIONS.MORRIGAN_BOUNCE_SUMMON.cands(c, a); if (!L.length) return;

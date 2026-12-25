@@ -45,7 +45,7 @@ function invokeParse(e, o) {
 }
 const invokeWhenOK = (p, f, w) => !w || (!!G && !!INVOKE_WHEN[w] && INVOKE_WHEN[w](p, f));
 const exhaustOwnCands = (p, f, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => !t.exhausted && fxMatch(CARDS[t.id], x.match));
-const returnOwnCands = (p, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => fxMatch(CARDS[t.id], x.match) && !(x.nonBlocking && t === G.blocker));      // nonBlocking: "one of your Spirits that isn't blocking"
+const returnOwnCands = (p, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => fxMatch(CARDS[t.id], x.match, t) && !(x.nonBlocking && t === G.blocker));      // nonBlocking: "one of your Spirits that isn't blocking"
 const discardCands = (p, x) => p.hand.filter(h => fxMatch(CARDS[h.id], x.match));
 /* v224 STATIC COST_RELIEF, v661 forTeam ("when you would pay costs via your <team> effects, you can exhaust this Nexus: treat one cost as paid"; Can't Stack:
    one Nexus per payment). costReliefNexus: the Nexus that could be used for a payment by an effect of src; costRelief asks the human, the CPU uses it. */

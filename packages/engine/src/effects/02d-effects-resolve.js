@@ -57,7 +57,7 @@ function collectFx(ev) {
   if (trigger === 'ADVENT') { const card = CARDS[src.id]; if (card.effects) card.effects.forEach((e, idx) => { if ((e.trigger === 'ADVENT' && e.zone !== 'trash') || (e.trigger === 'SUMMONED' && e.alsoAdvent)) add(e.trigger, src, e, idx); }); ctx.subject = src; }
   else if (trigger === 'SUMMONED' && ctx.noSelfFx) { /* v0.180: the summoned card's own (When Summoned) effects do not activate */ }
   else if (trigger === 'ATTACKS' && src && blocksAsAtkOn(owner, src)) { collect('ATTACKS', src); for (let k = blocksAsAtkOn(owner, src); k > 0; k--) collect('BLOCKS', src); }      // v218
-  else if (trigger === 'SUMMONED' || trigger === 'REBORN' || trigger === 'REFRESHED' || trigger === 'ATTACKS' || trigger === 'MANIFEST' || trigger === 'DESTROYED' || trigger === 'LEAVES' || trigger === 'BATTLE_WIN' || trigger === 'TRIBUTED' || trigger === 'NEXUS_EXHAUST') collect(trigger, src);
+  else if (trigger === 'SUMMONED' || trigger === 'REBORN' || trigger === 'REFRESHED' || trigger === 'ATTACKS' || trigger === 'MANIFEST' || trigger === 'DESTROYED' || trigger === 'LEAVES' || trigger === 'BATTLE_WIN' || trigger === 'TRIBUTED' || trigger === 'NEXUS_EXHAUST' || trigger === 'ADVENT_SOURCE') collect(trigger, src);
   else if (trigger === 'BLOCKS') { for (const { e, idx } of fxEntries(src)) { if (e.trigger === 'BLOCKS' || (e.trigger === 'ATTACKS' && e.alsoBlocks)) add('BLOCKS', src, e, idx); } }
   else if (trigger === 'MIRAGE_OWN_LIFE' || trigger === 'MIRAGE_OPP_LIFE' || trigger === 'MIRAGE_SET') { if (owner.mirage) collect(trigger, owner.mirage); }
   else for (const f of fieldList(owner)) collect(trigger, f);
@@ -109,7 +109,7 @@ function fxValid(it) {
   if (e.attackingOnly && (trg === 'BATTLE_WIN' || trg === 'ALLY_BATTLE_WIN') && !ctx.attacking) return false;     // v0.72 (During Attack) battle result: only as the attacker
   if (e.blockingOnly && (trg === 'BATTLE_WIN' || trg === 'ALLY_BATTLE_WIN') && ctx.attacking) return false;     // v0.74 (When Blocks) battle result: only as the blocker
   if (e.viaHoly && !ctx.holyLife) return false;      // v578 "Holy Life"-named effects only
-  if (trg === 'OPP_SUMMONED' && !(subj && fxMatch(CARDS[subj.id], e.match, subj) && (!e.costLeCounters || CARDS[subj.id].cost <= owner.count) && !(e.notBurstMani && subj.viaKind))) return false;      // v515 costLeCounters: cost <= your counters
+  if (trg === 'OPP_SUMMONED' && !(subj && fxMatch(CARDS[subj.id], e.match, subj) && (!e.costLeCounters || ccost(CARDS[subj.id], subj) <= owner.count) && !(e.notBurstMani && subj.viaKind))) return false;      // v515 costLeCounters: cost <= your counters
   if (trg === 'ALLY_SUMMONED' && subj === f && CARDS[f.id].type === 'Nexus' && (e.actions || []).some(x => x.do === 'CORE_TO_SELF')) return false;      // PF1: a Nexus' Core Charge does not answer its own deploy (the deploy charge is its own effect)
   if (trg === 'ALLY_SUMMONED' && subj && CARDS[subj.id].type === 'Brave' && !(e.match && (e.match.type === 'Brave' || (e.match.anyOf || []).some(x => x.type === 'Brave')))) return false;     // a Brave summon is not a Spirit summon (manual p. 35)
   if (trg === 'OWN_LIFE_HIT' && e.match && !(ctx.attacker && fxMatch(CARDS[ctx.attacker.id], e.match))) return false;      // v0.177 "by opposing Spirits / Ultimates"
@@ -291,6 +291,7 @@ async function doContractAdvent(p, adv, src, where) {
   if (nxc) { /* the Nexus core is paid below */ } else if (free) { if (!fxFree) { p.onceUsed = p.onceUsed || {}; p.onceUsed['cadvfree:' + CARDS[adv.id].name] = G.turnNo; } }      // the Soul Core stays where it is
   else if (toTarget) { if (!src.soul) { if (p.reserve.soul) p.reserve.soul = false; else p.trashCores.soul = false; } }      // v425 the Soul Core ends up on the adventing card
   else if (CARDS[adv.id].contractAdvent.seal) soulToLife(p, sh); else soulToTrash(p, sh);   // v0.48 Seal Contract Advent: the Soul Core goes to the Life
+  await fireFx(p, 'ADVENT_SOURCE', src, { subject: adv }); if (G.over || !fieldList(p).includes(src)) return true;      // "when a card is stacked on this Spirit via Advent": while the source is still on the Field (BS42-039)
   const fromSoul = p.soulState.includes(adv);
   removeFrom(p.hand, adv); removeFrom(p.soulState, adv); adv.inSoulState = false;
   const nx = p.nexus.indexOf(src), idx = nx >= 0 ? -1 : p.spirits.indexOf(src);

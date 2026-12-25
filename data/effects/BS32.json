@@ -291,6 +291,19 @@
   "highSpeed": true,
   "effects": [
    {
+    "trigger": "SUMMONED",
+    "if": {
+     "viaHS": true,
+     "soulPaid": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
     "trigger": "ATTACKS",
     "alsoBlocks": true,
     "lv": [

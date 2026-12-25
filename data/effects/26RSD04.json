@@ -392,7 +392,8 @@
        "match": {
         "family": [
          "Mineroid"
-        ]
+        ],
+        "color": "white"
        },
        "drawEach": true
       }

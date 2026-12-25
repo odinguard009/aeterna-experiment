@@ -49,7 +49,7 @@ function allHaveOK(owner, q) {
   if (!allHaveShapeOK(q)) return fxUnknown('condition', 'allHave');
   const L = q.spiritsOnly ? owner.spirits : q.nexusOnly ? owner.nexus : fieldList(owner);
   return L.length > 0 && L.every(f => { const k = CARDS[f.id];
-    return (!q.family || (k.families || []).includes(q.family)) && (!q.familyAny || q.familyAny.some(x => (k.families || []).includes(x))) && (!q.team || cardTeams(k).includes(q.team)) && (!q.costIn || q.costIn.includes(k.cost)) && (!q.color || (k.colors || [k.symbol]).every(x => x === q.color)); });
+    return (!q.family || (k.families || []).includes(q.family)) && (!q.familyAny || q.familyAny.some(x => (k.families || []).includes(x))) && (!q.team || cardTeams(k).includes(q.team)) && (!q.costIn || q.costIn.includes(ccost(k, f))) && (!q.color || ccolors(k, f).every(x => x === q.color)); });
 }
 (() => {
   const E = FX_ACTIONS.EXHAUST_OPP, eChk = E.chk, eCands = E.cands, eTxt = E.txt;
@@ -353,9 +353,9 @@ Object.assign(FX_ACTIONS, {
         : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits to destroy (glowing).`);
       if (!t || !c.p.spirits.includes(t)) { c.ctx.did = false; return; }
       log(`${CARDS[c.src.id].name}: ${poss(c.p)} ${CARDS[t.id].name} is destroyed.`);
-      const lv = lvNo(t); removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p);
+      const lv = lvNo(t), cost = ccost(CARDS[t.id], t); removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p);
       if (a.drawLv) draw(c.p, lv);
-      if (a.voidByCost) { const m = takeFromVoid(c.p, CARDS[t.id].cost); c.p.reserve.n += m; log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} move from the Void to the Reserve.`); }      // v0.183 (schema 46)
+      if (a.voidByCost) { const m = takeFromVoid(c.p, cost); c.p.reserve.n += m; log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} move from the Void to the Reserve.`); }      // v0.183 (schema 46)
     } } });
 /* v0.197 ACTIVATE_SUMMONED {match}: "Target one of your <X> Spirits. Activate one of its (When Summoned) effects." The first effect it can resolve at its level is used (house reading of "one of"). */
 FX_ACTIONS.ACTIVATE_SUMMONED = {
@@ -480,7 +480,7 @@ const blockTaxOK = (D, att, s) => { const q = att.blockTax; if (blockTaxStatic(a
 async function payAtkTax(A, D, att) {
   let q = null;
   if (D) for (const f of fieldList(D)) { const L = lvNo(f); for (const { e } of actList(f)) if (e.trigger === 'STATIC' && e.flag === 'ATK_TAX'
-    && (!e.lv || e.lv.includes(L)) && (e.costLe != null ? CARDS[att.id].cost <= e.costLe : e.lvLimit === lvNo(att)) && (!e.oc || ocActive(f)) && fxIf(D, A, e.if || {}, { selfInst: f })) { q = { pay: e.pay }; break; } if (q) break; }
+    && (!e.lv || e.lv.includes(L)) && (e.costLe != null ? ccost(CARDS[att.id], att) <= e.costLe : e.lvLimit === lvNo(att)) && (!e.oc || ocActive(f)) && fxIf(D, A, e.if || {}, { selfInst: f })) { q = { pay: e.pay }; break; } if (q) break; }
   if (!q) return true;
   const need = q.pay || 1;
   if (A.reserve.n < need) { log(`${CARDS[att.id].name} can't attack: ${poss(A)} Reserve cannot pay ${need} cost${need === 1 ? '' : 's'}.`); return false; }
@@ -514,11 +514,11 @@ const shamanNoBlock = (att, s) => {      // v201 NO_BLOCK_SHAMAN: Spirits summon
   if (!G || att.viaShamanTurn !== G.turnNo) return false;
   const ow = ownerOf(att); if (!ow) return false;
   for (const src of fieldList(ow)) { const L = lvNo(src);
-    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'NO_BLOCK_SHAMAN' && !(e.lv && !e.lv.includes(L)) && CARDS[s.id].cost <= (e.costLe || 0) && fxIf(ow, G.p[other(ow.key)], e.if, { selfInst: src })) return true; }
+    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'NO_BLOCK_SHAMAN' && !(e.lv && !e.lv.includes(L)) && ccost(CARDS[s.id], s) <= (e.costLe || 0) && fxIf(ow, G.p[other(ow.key)], e.if, { selfInst: src })) return true; }
   return false;
 };
-const blockedByMark = (att, s) => { const q2 = att.noBlockTurnCost; if (q2 && q2.turn === G.turnNo && CARDS[s.id].cost >= q2.costGe) return true; const q = att.noBlockTurnBp; if (q && q.turn === G.turnNo && bpOf(s) <= q.bpLe) return true; if (att.noBlockInferiorBattle != null && att.noBlockInferiorBattle === G.battleNo && bpOf(s) <= bpOf(att)) return true; const m = att.noBlockBy; if (shamanNoBlock(att, s)) return true; if (!m || m.battleNo !== G.battleNo || (m.lv && !m.lv.includes(lvNo(att)))) return false; const k = CARDS[s.id];      // duringLv: '(During Attack)' reads the level when the block is declared (Text Changes Q9)
-  return m.all || (m.color == null || fxMatch(k, { color: m.color })) && (m.levels == null || m.levels.includes(lvNo(s))) && (m.keyword == null || cardHasKeyword(k, m.keyword)) && (!m.highSpeed || k.highSpeed === true) && (m.costLe == null || k.cost <= m.costLe) && (m.costGe == null || k.cost >= m.costGe) && (m.bpLe == null || bpOf(s) <= m.bpLe) && (m.bpGe == null || bpOf(s) >= m.bpGe) && (m.coresLe == null || totalCores(s) <= m.coresLe) && (!m.noSoul || !s.soul); };      // v0.196 "without (Soul Core) on it"      // v0.185 "N BP or less" / "N cores or less on it"      // v0.179 "Cost N or less/more"
+const blockedByMark = (att, s) => { const q2 = att.noBlockTurnCost; if (q2 && q2.turn === G.turnNo && ccost(CARDS[s.id], s) >= q2.costGe) return true; const q = att.noBlockTurnBp; if (q && q.turn === G.turnNo && bpOf(s) <= q.bpLe) return true; if (att.noBlockInferiorBattle != null && att.noBlockInferiorBattle === G.battleNo && bpOf(s) <= bpOf(att)) return true; const m = att.noBlockBy; if (shamanNoBlock(att, s)) return true; if (!m || m.battleNo !== G.battleNo || (m.lv && !m.lv.includes(lvNo(att)))) return false; const k = CARDS[s.id];      // duringLv: '(During Attack)' reads the level when the block is declared (Text Changes Q9)
+  return m.all || (m.color == null || fxMatch(k, { color: m.color }, s)) && (m.levels == null || m.levels.includes(lvNo(s))) && (m.keyword == null || cardHasKeyword(k, m.keyword)) && (!m.highSpeed || k.highSpeed === true) && (m.costLe == null || ccost(k, s) <= m.costLe) && (m.costGe == null || ccost(k, s) >= m.costGe) && (m.bpLe == null || bpOf(s) <= m.bpLe) && (m.bpGe == null || bpOf(s) >= m.bpGe) && (m.coresLe == null || totalCores(s) <= m.coresLe) && (!m.noSoul || !s.soul); };      // v0.196 "without (Soul Core) on it"      // v0.185 "N BP or less" / "N cores or less on it"      // v0.179 "Cost N or less/more"
 /* v189 "during this battle, all your Spirits can't be blocked by opposing Spirits with BP equal or inferior to theirs": every own Spirit carries the mark for this battle */
 FX_ACTIONS.NO_BLOCK_INFERIOR_BATTLE = {
   chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),

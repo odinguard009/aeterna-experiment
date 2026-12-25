@@ -4165,7 +4165,8 @@
        "do": "REVEAL_PICK",
        "n": 1,
        "match": {
-        "type": "Magic"
+        "type": "Magic",
+        "color": "yellow"
        },
        "rest": "either"
       }

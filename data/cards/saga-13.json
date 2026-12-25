@@ -7780,7 +7780,8 @@
    "actions": [
     {
      "do": "DESTROY",
-     "costLe": 6
+     "costLe": 6,
+     "noBraveCost": true
     },
     {
      "do": "LIFE_SYMBOL_SHIELD",

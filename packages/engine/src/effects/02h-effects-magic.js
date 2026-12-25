@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------
    v0.41 MAGIC effect types (Dana Draw, Whirling Tide, Magic Bullet, Hades Disaster, Thunder Counter, Lightning Tempest).
    A Magic card runs engine actions through MAGIC_FX.ACTIONS (00-config.js). New actions here:
-   - DESTROY_EACH_COST: destroy one opposing Spirit of each listed cost (Magic Bullet). A Spirit's cost is its own card cost; Braves on it do not change it.
+   - DESTROY_EACH_COST: destroy one opposing Spirit of each listed cost (Magic Bullet). noBraveCost: "ignoring the cost of Braves".
    - SYMBOLS_ZERO_OPP: every opposing Spirit's symbol count is fixed as zero for this turn (flag symZeroTurn, read by attackSymbols).
    v0.43 END_ATTACK_AFTER_BATTLE (Crimson Meteor Defense Flash): "when this battle ends, end the Attack Step". Sets G.endAttackAfter; doBattle (08-battle.js)
    turns it into G.attackEnded = turnNo when the battle ends, and the human/CPU attack loops stop. Blocked while the attacking side has an active
@@ -76,8 +76,8 @@ Object.assign(FX_ACTIONS, {
   DESTROY_EACH_COST: { chk: a => Array.isArray(a.costs) && a.costs.length >= 1 && a.costs.length <= 6 && a.costs.every(k => Number.isInteger(k) && k >= 0 && k <= 30)
       && (a.plus == null || (Number.isInteger(a.plus.counterGe) && a.plus.counterGe >= 0 && Number.isInteger(a.plus.costGe) && a.plus.costGe >= 0)),
     txt: a => `destroy one opposing Spirit/Ultimate of each cost ${a.costs.join(' and ')}${a.plus ? `; with ${a.plus.counterGe} counters or more, also one of cost ${a.plus.costGe} or more` : ''}`,
-    classes: (c, a) => a.costs.map(k => ({ label: 'cost ' + k, ok: s => CARDS[s.id].cost === k }))
-      .concat(a.plus && c.p.count >= a.plus.counterGe ? [{ label: `cost ${a.plus.costGe} or more`, ok: s => CARDS[s.id].cost >= a.plus.costGe }] : []),
+    classes: (c, a) => a.costs.map(k => ({ label: 'cost ' + k, ok: s => ccost(CARDS[s.id], s, a.noBraveCost) === k }))
+      .concat(a.plus && c.p.count >= a.plus.counterGe ? [{ label: `cost ${a.plus.costGe} or more`, ok: s => ccost(CARDS[s.id], s) >= a.plus.costGe }] : []),
     can: (c, a) => FX_ACTIONS.DESTROY_EACH_COST.classes(c, a).some(k => c.opp.spirits.some(s => !fxImmune(c.opp, s) && k.ok(s))),
     run: async (c, a) => {
       const picked = [];

@@ -113,7 +113,25 @@
  {
   "id": "BS33-022",
   "highSpeed": true,
-  "fxComplete": true
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "if": {
+     "viaHS": true,
+     "soulPaid": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "color": "red"
+      }
+     }
+    ],
+    "spiritOnly": true
+   }
+  ]
  },
  {
   "id": "BS33-028",

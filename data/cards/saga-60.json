@@ -46438,7 +46438,8 @@
        5,
        7,
        9
-      ]
+      ],
+      "noBraveCost": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) Ignoring the cost of Braves, destroy opposing Cost 1/3/5/7/9 Spirits, one of each."

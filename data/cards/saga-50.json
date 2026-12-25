@@ -7890,7 +7890,8 @@
        "do": "REVEAL_PICK",
        "n": 1,
        "match": {
-        "type": "Magic"
+        "type": "Magic",
+        "color": "yellow"
        },
        "rest": "either"
       }
@@ -46297,7 +46298,8 @@
        "match": {
         "family": [
          "Mineroid"
-        ]
+        ],
+        "color": "white"
        },
        "drawEach": true
       }

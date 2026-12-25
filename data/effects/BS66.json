@@ -733,7 +733,8 @@
      {
       "do": "MILL_OPP",
       "perOppMatch": {
-       "costLe": 8
+       "costLe": 8,
+       "noBraveCost": true
       },
       "each": 3
      }

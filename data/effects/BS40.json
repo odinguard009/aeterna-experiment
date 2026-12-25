@@ -422,7 +422,7 @@
     "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve, and exhaust an opposing Spirit/Ultimate."
    },
    {
-    "trigger": "ADVENT",
+    "trigger": "ALLY_SUMMONED",
     "lv": [
      2
     ],
@@ -436,7 +436,11 @@
       "n": 2
      }
     ],
-    "raw": "[LV2] (Your Attack Step) When you're stacking a Red card via Advent, draw two cards."
+    "raw": "[LV2] (Your Attack Step) When you're stacking a Red card via Advent, draw two cards.",
+    "match": {
+     "color": "red",
+     "advented": true
+    }
    }
   ],
   "fxComplete": true
@@ -652,7 +656,7 @@
     }
    },
    {
-    "trigger": "ADVENT",
+    "trigger": "ALLY_SUMMONED",
     "lv": [
      2
     ],
@@ -666,7 +670,11 @@
       "n": 2
      }
     ],
-    "raw": "[LV2] (Your Attack Step) When you're stacking a Purple card via Advent, draw two cards."
+    "raw": "[LV2] (Your Attack Step) When you're stacking a Purple card via Advent, draw two cards.",
+    "match": {
+     "color": "purple",
+     "advented": true
+    }
    }
   ],
   "fxComplete": true

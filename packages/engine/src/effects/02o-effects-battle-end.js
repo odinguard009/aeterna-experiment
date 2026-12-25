@@ -216,7 +216,7 @@ Object.assign(FX_ACTIONS, {
   /* v541 DESTROY_ANY_SYMBOLS {symbolsLe}: "destroy an opposing Spirit/Nexus with N symbol(s) or less" (BSC48-009). */
   DESTROY_ANY_SYMBOLS: { chk: a => Number.isInteger(a.symbolsLe) && a.symbolsLe >= 0 && a.symbolsLe <= 5 && (a.symbolsGe == null || (Number.isInteger(a.symbolsGe) && a.symbolsGe >= 1 && a.symbolsGe <= a.symbolsLe)) && (a.noFx == null || a.noFx === true) && Object.keys(a).every(k => ['do', 'if', 'symbolsLe', 'symbolsGe', 'noFx'].includes(k)),
     txt: a => `destroy an opposing Spirit/Nexus with ${a.symbolsGe === a.symbolsLe ? 'exactly ' + a.symbolsLe + ' symbol(s)' : a.symbolsLe + ' symbol(s) or less'}` + (a.noFx ? "; its effects can't activate" : ''),
-    cands: (c, a) => c.opp.spirits.concat(c.opp.nexus).filter(t => CARDS[t.id].symbols <= a.symbolsLe && CARDS[t.id].symbols >= (a.symbolsGe || 0) && (c.ctx.noPrevent || !fxImmune(c.opp, t, { p: c.p, src: c.src }))),
+    cands: (c, a) => c.opp.spirits.concat(c.opp.nexus).filter(t => csymbols(CARDS[t.id], t) <= a.symbolsLe && csymbols(CARDS[t.id], t) >= (a.symbolsGe || 0) && (c.ctx.noPrevent || !fxImmune(c.opp, t, { p: c.p, src: c.src }))),
     can: (c, a) => FX_ACTIONS.DESTROY_ANY_SYMBOLS.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.DESTROY_ANY_SYMBOLS.cands(c, a); c.ctx.did = false; if (!L.length) return;

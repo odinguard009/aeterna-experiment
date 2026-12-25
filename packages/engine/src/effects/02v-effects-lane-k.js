@@ -513,9 +513,9 @@ FX_ACTIONS.SELF_CORE_REFRESH = {
 /* v350 DESTROY_EVERY match: "Destroy every opposing Cost 11 or less Brave Spirit" (match {hasBrave:true}) */
 (() => {
   const D = FX_ACTIONS.DESTROY_EVERY, dChk = D.chk, dRun = D.run;
-  D.chk = a => a.match != null ? (a.opposing === true && hasMatch(a.match) && dChk((({ match, ...r }) => r)(a)) && Object.keys(a).every(k => ['do', 'bpLe', 'costLe', 'costIs', 'opposing', 'match', 'if'].includes(k))) : dChk(a);
+  D.chk = a => a.match != null ? (a.opposing === true && hasMatch(a.match) && dChk((({ match, ...r }) => r)(a)) && Object.keys(a).every(k => ['do', 'bpLe', 'costLe', 'costIs', 'opposing', 'noBraveCost', 'match', 'if'].includes(k))) : dChk(a);
   D.run = async (c, a) => { if (a.match == null) return dRun(c, a);
-    const hit = s => (a.bpLe != null ? bpOf(s) <= a.bpLe : a.costLe != null ? CARDS[s.id].cost <= a.costLe : CARDS[s.id].cost === a.costIs) && fxMatch(CARDS[s.id], a.match, s);
+    const hit = s => (a.bpLe != null ? bpOf(s) <= a.bpLe : a.costLe != null ? ccost(CARDS[s.id], s, a.noBraveCost) <= a.costLe : ccost(CARDS[s.id], s, a.noBraveCost) === a.costIs) && fxMatch(CARDS[s.id], a.match, s);
     for (const s of c.opp.spirits.filter(hit)) removeSpirit(c.opp, s, 'destroyed', true);
     checkDepletion(c.opp); };
 })();

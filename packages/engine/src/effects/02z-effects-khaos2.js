@@ -103,8 +103,19 @@ FX_ACTIONS.MAGIC_RELIEF_EXHAUST = { chk: a => Object.keys(a).every(k => ['do', '
 STATIC_FLAGS.push('COST_PLUS');
 /* a Nexus combined with a Saga Brave also has the Brave's Family (manual p. 38-39); a braved Spirit does not (p. 35) */
 const cfam = (card, inst) => (card.families || []).concat(inst && inst.brave && card.type === 'Nexus' && CARDS[inst.brave.id] ? CARDS[inst.brave.id].families || [] : []);
-function ccost(card, inst) {
-  const bc = inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
+/* a combined Spirit / Nexus also has its Brave's colours and symbols (official Q&A BS12-X04, BS51-084; manual p. 33-34) */
+function ccolors(card, inst) {
+  const own = card.colors || [card.symbol], b = inst && inst.brave && CARDS[inst.brave.id];
+  return b ? [...new Set(own.concat(b.colors || [b.symbol]).filter(x => COLORS.includes(x)))] : own;
+}
+let _csym = false;      // re-entrancy guard: attackSymbols reads static effects, whose match may ask for a symbol count again
+function csymbols(card, inst) {
+  const plain = (card.symbols || 0) + (inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].symbols || 0 : 0);
+  if (_csym || !inst || !G || !(G.p.player.spirits.includes(inst) || G.p.opponent.spirits.includes(inst))) return plain;
+  _csym = true; try { return attackSymbols(inst); } finally { _csym = false; }
+}
+function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
+  const bc = !noBrave && inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (!inst || !G || G.step !== 5 || inst.exhausted || card.type !== 'Spirit') return card.cost + bc;
   const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
   let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (card.families || []).some(x => (e.match.family || []).includes(x))) n += e.n;
@@ -342,5 +353,5 @@ FX_ACTIONS.NO_LOSE_NEXT_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if'
   const M = FX_ACTIONS.MILL_OPP, mChk = M.chk, mTxt = M.txt, mRun = M.run;
   M.chk = a => a.perOppMatch != null ? (a.n == null && hasMatch(a.perOppMatch) && Number.isInteger(a.each) && a.each >= 1 && a.each <= 5 && Object.keys(a).every(k => ['do', 'perOppMatch', 'each', 'if'].includes(k))) : mChk(a);
   M.txt = a => a.perOppMatch ? `send ${a.each} cards from the top of the opposing Deck to the Trash for each matching opposing Spirit` : mTxt(a);
-  M.run = async (c, a) => { if (a.perOppMatch == null) return mRun(c, a); const n = c.opp.spirits.filter(x => fxMatch(CARDS[x.id], a.perOppMatch)).length * a.each; if (!n) { c.ctx.did = false; return; } return mRun(c, { do: 'MILL_OPP', n }); };
+  M.run = async (c, a) => { if (a.perOppMatch == null) return mRun(c, a); const n = c.opp.spirits.filter(x => fxMatch(CARDS[x.id], a.perOppMatch, x)).length * a.each; if (!n) { c.ctx.did = false; return; } return mRun(c, { do: 'MILL_OPP', n }); };
 })();

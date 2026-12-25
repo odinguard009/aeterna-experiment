@@ -2620,7 +2620,10 @@
      "soulOn": "Contractor Ometeotl"
     },
     "match": {
-     "type": "Spirit"
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
     }
    }
   ]

@@ -50,11 +50,11 @@ Object.assign(FX_ACTIONS, {
     } },
   /* v0.183 (schema 42) "Destroy every N BP / Cost N or less / Cost N Spirit" (opposing:true = "every opposing ..."): otherwise both sides, this Spirit included when it qualifies */
   DESTROY_EVERY: { chk: a => [a.bpLe, a.costLe, a.costIs].filter(x => x != null).length === 1 && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000)) && [a.costLe, a.costIs].every(x => x == null || (Number.isInteger(x) && x >= 0 && x <= 30))
-      && (a.opposing == null || a.opposing === true) && Object.keys(a).every(k => ['do', 'bpLe', 'costLe', 'costIs', 'opposing', 'if'].includes(k)),
+      && (a.opposing == null || a.opposing === true) && Object.keys(a).every(k => ['do', 'bpLe', 'costLe', 'costIs', 'opposing', 'noBraveCost', 'if'].includes(k)),
     txt: a => `destroy every ${a.opposing ? 'opposing ' : ''}${a.bpLe != null ? a.bpLe + ' BP or less' : a.costLe != null ? 'Cost ' + a.costLe + ' or less' : 'Cost ' + a.costIs} Spirit${a.opposing ? '' : ' (both sides)'}`,
     can: () => true,
     run: async (c, a) => {
-      const hit = s => a.bpLe != null ? bpOf(s) <= a.bpLe : a.costLe != null ? CARDS[s.id].cost <= a.costLe : CARDS[s.id].cost === a.costIs, Q = a.opposing ? [c.opp] : [c.opp, c.p];
+      const hit = s => a.bpLe != null ? bpOf(s) <= a.bpLe : a.costLe != null ? ccost(CARDS[s.id], s, a.noBraveCost) <= a.costLe : ccost(CARDS[s.id], s, a.noBraveCost) === a.costIs, Q = a.opposing ? [c.opp] : [c.opp, c.p];
       for (const q of Q) for (const s of q.spirits.filter(x => hit(x) && !ultOutOfReach(q, x, c) && !(q === c.p && notForUlt(c.src, x, c.spiritOnly)))) removeSpirit(q, s, 'destroyed', q === c.opp);      // this walks the field itself, so the Spirit-only rule is applied here
       for (const q of Q) checkDepletion(q);
     } },
@@ -105,7 +105,7 @@ Object.assign(FX_ACTIONS, {
   /* v196 LIFE_CAP_ONE "Target an opposing <match> Spirit. During this turn, your Life can only be reduced by one by that" (inst.lifeCapTurn, read by 08-battle) */
   LIFE_CAP_ONE: { chk: a => hasMatch(a.match) && (a.symbols == null || (Number.isInteger(a.symbols) && a.symbols >= 1 && a.symbols <= 3)),
     txt: () => 'target an opposing Spirit; during this turn, your Life can only be reduced by one by that Spirit',
-    cands: (c, a) => c.opp.spirits.filter(s => fxMatch(CARDS[s.id], a.match, s) && (a.symbols == null || CARDS[s.id].symbols === a.symbols)),
+    cands: (c, a) => c.opp.spirits.filter(s => fxMatch(CARDS[s.id], a.match, s) && (a.symbols == null || csymbols(CARDS[s.id], s) === a.symbols)),
     can: (c, a) => FX_ACTIONS.LIFE_CAP_ONE.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.LIFE_CAP_ONE.cands(c, a); if (!L.length) { c.ctx.did = false; return; }

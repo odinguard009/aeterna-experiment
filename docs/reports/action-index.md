@@ -8,7 +8,7 @@
 |---|---|---|---|
 | ASSAULT | 102 | n |  |
 | BOUNCE_OPP | 3 | all, attackingOnly, blockedOnly, bpLe, bpLeOwnLv1, bpLeSelf, bpOrGe, bpPer (+21) | 02j-effects-accel.js, 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02p-effects-shared-shapes.js (+2) |
-| DESTROY | 36 | all, banishOpt, blockingSelf, bpCounter, bpEqSelf, bpLe, bpLeAttacker, bpLeReturned (+34) | 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02t-effects-actions-opp.js, 02x-effects-soul-magic.js |
+| DESTROY | 36 | all, banishOpt, blockingSelf, bpCounter, bpEqSelf, bpLe, bpLeAttacker, bpLeReturned (+35) | 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02t-effects-actions-opp.js, 02x-effects-soul-magic.js |
 | EXHAUST_SELF | 100 |  |  |
 | REFRESH | 97 | to | 02o-effects-battle-end.js |
 | SUMMON_HAND | 112 | allowBrave, costLe, costPerCounter, from, match, noFx, noTribute, pay (+3) | 02p-effects-shared-shapes.js |
@@ -63,7 +63,7 @@
 | Action | Line | Fields | Also in |
 |---|---|---|---|
 | AB_CORE_TAX_TURN | 232 |  |  |
-| DESTROY_EACH_COST | 76 | costs, plus |  |
+| DESTROY_EACH_COST | 76 | costs, noBraveCost, plus |  |
 | END_ATTACK_AFTER_BATTLE | 70 |  |  |
 | END_ATTACK_NOW | 64 |  |  |
 | NO_BP_DESTROY_TURN | 41 | match |  |
@@ -225,7 +225,7 @@
 | CORES_ANY_TO_RESERVE | 11 | excludeSelf, thenVoidCore, total |  |
 | DESTROY_ANY | 41 | bpLe, braveOnly, costLe, costLeSymbol, drawIfDone, drawIfOpp, exhaustedOnly, kind (+2) |  |
 | DESTROY_EITHER | 71 | one, two |  |
-| DESTROY_EVERY | 52 | bpLe, costIs, costLe, match, opposing | 02v-effects-lane-k.js |
+| DESTROY_EVERY | 52 | bpLe, costIs, costLe, match, noBraveCost, opposing | 02v-effects-lane-k.js |
 | DESTROY_NEXUS_ALL | 62 | drawEach, lv, opposing, withCore |  |
 | DESTROY_TOTAL | 243 | boost, byCost, max, total |  |
 | DISCARD_OPP_BURST | 125 | toHand |  |
@@ -368,78 +368,78 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| ATTACK_SPIRIT_ALLY | 140 |  |  |
-| BANISH_SELF | 277 |  |  |
-| BEDS_RETURN_SELF | 441 | beds |  |
+| ATTACK_SPIRIT_ALLY | 137 |  |  |
+| BANISH_SELF | 274 |  |  |
+| BEDS_RETURN_SELF | 438 | beds |  |
 | BLOCK_MIN | 24 | n |  |
-| BOUNCE_EXHAUSTED_CORES | 373 |  |  |
-| CORE_SELF_OR_NEXUS | 207 | match |  |
-| COUNTER_OR_CORE_NAMED | 388 | name |  |
-| DECK_LOCK_TURN | 324 |  |  |
-| DEPLOY_LAST_DISCARDED | 190 | match |  |
-| DEPLOY_NAMED_TRASH_SOUL | 435 | family, name, soulOnly |  |
-| DEPLOY_SELF_PAID | 200 | costN |  |
-| DESTROY_FUNGAL_BED | 349 |  |  |
-| DESTROY_NEXUS_FOR_OPP | 230 | unpreventableCounterGe |  |
-| DESTROY_OWN_NEXUS_FAMILY | 170 | family |  |
-| DESTROY_SELF_NEXUS | 414 |  |  |
-| DISCARD_FIELD_MAGIC | 187 | costLe |  |
-| DISCARD_HAND_FUNGAL_DRAW | 447 |  |  |
-| DISCARD_UNDER | 299 | ask, family |  |
-| EXHAUST_FUNGAL_BEDS | 363 | coresPer |  |
-| EXHAUST_SUBJECT | 355 |  |  |
-| MAGIC_BACK_HAND | 381 | beds |  |
-| NEGATE_OPP_MAGIC | 341 | color |  |
-| NEXUS_SOUL_TO_TRASH | 319 |  |  |
+| BOUNCE_EXHAUSTED_CORES | 370 |  |  |
+| CORE_SELF_OR_NEXUS | 204 | match |  |
+| COUNTER_OR_CORE_NAMED | 385 | name |  |
+| DECK_LOCK_TURN | 321 |  |  |
+| DEPLOY_LAST_DISCARDED | 187 | match |  |
+| DEPLOY_NAMED_TRASH_SOUL | 432 | family, name, soulOnly |  |
+| DEPLOY_SELF_PAID | 197 | costN |  |
+| DESTROY_FUNGAL_BED | 346 |  |  |
+| DESTROY_NEXUS_FOR_OPP | 227 | unpreventableCounterGe |  |
+| DESTROY_OWN_NEXUS_FAMILY | 167 | family |  |
+| DESTROY_SELF_NEXUS | 411 |  |  |
+| DISCARD_FIELD_MAGIC | 184 | costLe |  |
+| DISCARD_HAND_FUNGAL_DRAW | 444 |  |  |
+| DISCARD_UNDER | 296 | ask, family |  |
+| EXHAUST_FUNGAL_BEDS | 360 | coresPer |  |
+| EXHAUST_SUBJECT | 352 |  |  |
+| MAGIC_BACK_HAND | 378 | beds |  |
+| NEGATE_OPP_MAGIC | 338 | color |  |
+| NEXUS_SOUL_TO_TRASH | 316 |  |  |
 | NO_FLASH_BATTLE | 20 |  |  |
 | OPP_GW_CORES_TO_VOID | 33 | n |  |
-| OPP_HAND_BOTTOM_PER_UP | 417 |  |  |
-| OPP_MAGIC_ACCEL_UNLESS_DESTROY | 245 |  |  |
-| OPP_NO_HAND_MAGIC | 137 |  |  |
+| OPP_HAND_BOTTOM_PER_UP | 414 |  |  |
+| OPP_MAGIC_ACCEL_UNLESS_DESTROY | 242 |  |  |
+| OPP_NO_HAND_MAGIC | 134 |  |  |
 | OPP_REMOVED_LOCK | 61 |  |  |
 | OPP_REMOVE_HAND_RANDOM | 7 | thenVoidSelf |  |
-| REFRESH_ATTACKER_ONCE | 129 |  |  |
-| REMOVE_OPP_TRASH_PER_EXH | 420 |  |  |
-| RETURN_OPP_REMOVED | 253 | voidIfCostGe, voidN |  |
-| RETURN_TRASH_DISTINCT | 148 | match, n |  |
-| REVEAL_SUMMON_PAY_ANY | 104 | match, pay |  |
-| SEND_TOKEN_IF_BANISHED | 359 | costGe, n, token |  |
-| SOUL_DRIVE_VOID | 308 | match, n |  |
-| SOUL_UNLEASH_SELF | 333 | match |  |
-| SUMMON_ACCEL_SELF | 328 |  |  |
-| SUMMON_MIRAGE_SELF_PAID | 178 |  |  |
+| REFRESH_ATTACKER_ONCE | 126 |  |  |
+| REMOVE_OPP_TRASH_PER_EXH | 417 |  |  |
+| RETURN_OPP_REMOVED | 250 | voidIfCostGe, voidN |  |
+| RETURN_TRASH_DISTINCT | 145 | match, n |  |
+| REVEAL_SUMMON_PAY_ANY | 101 | match, pay |  |
+| SEND_TOKEN_IF_BANISHED | 356 | costGe, n, token |  |
+| SOUL_DRIVE_VOID | 305 | match, n |  |
+| SOUL_UNLEASH_SELF | 330 | match |  |
+| SUMMON_ACCEL_SELF | 325 |  |  |
+| SUMMON_MIRAGE_SELF_PAID | 175 |  |  |
 | SUMMON_SELF_TRASH | 46 | pay |  |
 | SYMBOL_PER_OPP_REMOVED | 74 | color, per |  |
-| TRASH_CORES_PER_NEXUS | 160 | family, n |  |
-| TRASH_SELF_TO_HAND | 455 |  |  |
+| TRASH_CORES_PER_NEXUS | 157 | family, n |  |
+| TRASH_SELF_TO_HAND | 452 |  |  |
 | VOID_SPLIT_SELF_GW | 87 | color, n |  |
-| VOID_TO_BEDS | 426 | n |  |
+| VOID_TO_BEDS | 423 | n |  |
 
 ## effects/02z-effects-khaos2.js (22)
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
 | BED_REMOVED_REDRAW | 76 | n |  |
-| BOUNCE_ALL_OTHERS | 132 |  |  |
-| CHANGE_BOUNCE_OPP | 184 | noNexus, to |  |
-| CHANGE_REPLACE | 175 | costLe, family |  |
-| CHANGE_SELF | 167 | pay |  |
-| CONTRACT_SKILL_RUN | 126 | name |  |
+| BOUNCE_ALL_OTHERS | 143 |  |  |
+| CHANGE_BOUNCE_OPP | 195 | noNexus, to |  |
+| CHANGE_REPLACE | 186 | costLe, family |  |
+| CHANGE_SELF | 178 | pay |  |
+| CONTRACT_SKILL_RUN | 137 | name |  |
 | DEPLOY_SELF_FROM | 3 | lockOppDraw, minOppHandRemoved |  |
-| DESTROY_OPP_SPIRIT_AND_GW | 273 |  |  |
-| DISCARD_OPP_HAND_REMOVED | 218 | geTotal, leaveTotal |  |
-| EXHAUST_NEXUS_BRAVE_TRASH | 239 | match, nexusName |  |
+| DESTROY_OPP_SPIRIT_AND_GW | 284 |  |  |
+| DISCARD_OPP_HAND_REMOVED | 229 | geTotal, leaveTotal |  |
+| EXHAUST_NEXUS_BRAVE_TRASH | 250 | match, nexusName |  |
 | FLOOR_EXH_TARGETS | 25 | n |  |
 | MAGIC_RELIEF_EXHAUST | 98 |  |  |
-| NO_LOSE_NEXT_TURN | 338 |  |  |
+| NO_LOSE_NEXT_TURN | 349 |  |  |
 | NO_REFRESH_PER_BED | 28 |  |  |
-| PUT_SELF_ONTO_FIELD | 120 |  |  |
+| PUT_SELF_ONTO_FIELD | 131 |  |  |
 | REMOVE_TRASH_BOTH | 37 | n |  |
-| RETURN_OPP_SUN | 201 | to |  |
-| REVEAL_BED_SUMMON | 308 | match, n |  |
-| SELF_UNAFFECTED_TURN | 335 |  |  |
+| RETURN_OPP_SUN | 212 | to |  |
+| REVEAL_BED_SUMMON | 319 | match, n |  |
+| SELF_UNAFFECTED_TURN | 346 |  |  |
 | SYMBOL_ATTACKER_PLUS | 71 | color |  |
-| TRASH_PICK_THREE | 257 | costLe, nameHas |  |
+| TRASH_PICK_THREE | 268 | costLe, nameHas |  |
 | VOID_TO_FAMILY_OTHERS | 11 | family, n |  |
 
 ## effects/02za-generic-1.js (8)

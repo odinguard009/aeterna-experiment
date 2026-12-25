@@ -775,6 +775,18 @@
      }
     ],
     "raw": "[LV1] (When Summoned) Your counter +1. Also, including being in Soul State/pre-advent condition, if you control any \"The Infernal Partner, Camus\", draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

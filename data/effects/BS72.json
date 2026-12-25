@@ -789,7 +789,8 @@
     "actions": [
      {
       "do": "DESTROY",
-      "costLeSelf": true
+      "costLeSelf": true,
+      "noBraveCost": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Ignoring the cost of Braves, destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's."
@@ -997,7 +998,16 @@
   "fxComplete": true,
   "residual": null,
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "family": [
+    "Darkling"
+   ],
+   "costGe": 5,
+   "nexus": {
+    "name": [
+     "Contractor Nyx"
+    ]
+   }
   },
   "effects": [
    {
@@ -1171,7 +1181,16 @@
   ],
   "fxComplete": true,
   "brave": {
-   "bp": 10000
+   "bp": 10000,
+   "family": [
+    "Scalostle"
+   ],
+   "costGe": 5,
+   "nexus": {
+    "name": [
+     "Contractor Nuadha"
+    ]
+   }
   },
   "effects": [
    {
@@ -1458,7 +1477,8 @@
      "plus": {
       "counterGe": 7,
       "costGe": 7
-     }
+     },
+     "noBraveCost": true
     }
    ]
   },
