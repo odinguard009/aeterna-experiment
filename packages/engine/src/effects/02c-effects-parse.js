@@ -268,7 +268,7 @@ function parseEffects(arr) {
         else if (e.noSoul != null) { if (e.noSoul !== true || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "noSoul" must be true and replaces "bpLe"' }; o.noSoul = true; }      // v546 "can't be blocked by opposing Spirits/Ultimates without (Soul Core)"
         else if (e.notHighest != null) { if (e.notHighest !== true || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "notHighest" must be true and replaces "bpLe"' }; o.notHighest = true; }      // v0.219 "the opponent can only block with their Spirit with the highest BP"
         else if (e.coresLe != null) { if (e.bpLe != null || !Number.isInteger(e.coresLe) || e.coresLe < 0 || e.coresLe > 10) return { error: 'UNBLOCKABLE_LOW "coresLe" (0-10) replaces "bpLe"' }; o.coresLe = e.coresLe; }      // v408 "can't be blocked by opposing Spirits with N cores or less"
-        else { if (!Number.isInteger(e.bpLe) || e.bpLe < 0 || e.bpLe > 30000) return { error: 'UNBLOCKABLE_LOW needs a whole-number "bpLe"' };
+        else { if (!Number.isInteger(e.bpLe) || e.bpLe < 0 || e.bpLe > 999999) return { error: 'UNBLOCKABLE_LOW needs a whole-number "bpLe"' };
         o.bpLe = e.bpLe; }
       }
       if (e.flag === 'LOW_ATK_ONCE') {                            // v214 "Cost N or less Spirits can only attack once per turn in total"

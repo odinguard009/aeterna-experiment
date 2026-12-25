@@ -209,7 +209,7 @@ test('K-111 26RBS02-078 Great Shield of Bubbles: green Floodragon Life hit heavy
     await BS.fireFx(P, 'ALLY_LIFE_HIT', null, { attacker: a });
     const heavy = !!v.heavy;
     const rr = BS.mkInst('26RBS02-089'); P.trash.push(rr); const h0 = P.hand.length;
-    await BS.fireFx(P, 'EXHAUSTED_FX', null, { side: 'opp', fxSrc: a });
+    await BS.fireFx(P, 'EXHAUSTED_FX', null, { side: 'opp', fxSrc: a, all: [v], subjects: [v] });
     return [heavy, P.hand.length - h0, P.hand.includes(rr)]; })()`);
   assert.deepEqual(r, [true, 1, true], JSON.stringify(r));
 });
@@ -258,13 +258,14 @@ test('K-113 zone:trash triggers: 032 returns from the Trash on a heavy exhaust o
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${SETUP}
     G.active = P.key; G.turnNo = G.turnNo || 1;
+    const v = BS.mkInst('26RBS01-001'); O.spirits.push(v);
     const e = BS.mkInst('26RBS02-032'); P.trash.push(e); const h0 = P.hand.length;
-    await BS.fireFx(P, 'EXHAUSTED_FX', null, { side: 'opp', heavy: true });
+    await BS.fireFx(P, 'EXHAUSTED_FX', null, { side: 'opp', subjects: [v], heavy: true });
     const noCtl = P.hand.length - h0;
     const a = BS.mkInst('26RBS02-029'); a.cores = 2; P.spirits.push(a);
-    await BS.fireFx(P, 'EXHAUSTED_FX', null, { side: 'opp', heavy: false });
+    await BS.fireFx(P, 'EXHAUSTED_FX', null, { side: 'opp', subjects: [v], heavy: false });
     const light = P.hand.length - h0;
-    await BS.fireFx(P, 'EXHAUSTED_FX', null, { side: 'opp', heavy: true });
+    await BS.fireFx(P, 'EXHAUSTED_FX', null, { side: 'opp', subjects: [v], heavy: true });
     const ok = [P.hand.includes(e), P.trash.includes(e)];
     const m = BS.mkInst('26RSD05-012'); P.trash.push(m); const h1 = P.hand.length;
     const td = BS.mkInst('26RBS01-066'); td.cores = 1; P.spirits.push(td);

@@ -414,22 +414,6 @@ function activeLowAtk() {
 }
 function lowAtkLocked(p, s) { const lim = activeLowAtk(); return !!lim && !!G && CARDS[s.id].cost <= lim && G.lowAtkTurn === G.turnNo; }
 function takeFromVoid(p, n) { if (n <= 0) return 0; if (p.void < n) { p.made += n - p.void; p.void = n; } p.void -= n; return n; }
-function releaseCores(p, i) {                          // official: a Grandwalker Nexus' cores go to the Void, other cards' cores to the Reserve
-  if (isCountLv(CARDS[i.id])) { p.void += i.cores; if (i.cores) nexusVoided(p, i.uid); } else p.reserve.n += i.cores;
-  if (i.soul) p.reserve.soul = true;
-}
-function removeNexus(p, n, why) {
-  if (why === 'destroyed' && nexusShielded(p, n)) return;
-  if (why === 'destroyed' && rebirthLeave(p, n)) return;
-  if (!removeFrom(p.nexus, n)) return;
-  if (why === 'destroyed') { n.lostLv = lvIndex(n); const o = !!G.fxBy && G.fxBy !== p.key; if (!n.noFx && G.evQ && (CARDS[n.id].effects || []).some(e => e.trigger === 'DESTROYED')) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: n, byOpp: o, byOppFx: o }); }      // v608 a Nexus's own (When Destroyed)
-  delete n.noFx;
-  if (why === 'destroyed' && nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });
-  if (why === 'destroyed' && G.fxBy && G.fxBy !== p.key && !n.token && p.burst && ((CARDS[p.burst.id].burst || {}).types || []).includes('Nexus')) G.burstQ.push({ key: p.key, inst: n });
-  releaseCores(p, n);
-  n.cores = 0; n.soul = false; shedBrave(p, n, p.trash);
-  if (n.token) tokenHome(p, n); else p.trash.push(n); log(`${poss(p)} ${CARDS[n.id].name} is ${why}.`);
-}
 async function fxPickTarget(c, cands, text) {      // v574: fxPickRaw (02w) is the plain pick; tenmaRedirect (02w) is SD57-X02
   const t = await fxPickRaw(c, cands, text);
   return t && c.src && c.ctx && !c.ctx.tenmaDone ? tenmaRedirect(c, t) : t;

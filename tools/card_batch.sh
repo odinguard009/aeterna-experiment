@@ -13,7 +13,7 @@ step "fx_schema"           node tools/fx_schema.mjs
 step "action_index"        node tools/action_index.mjs
 step "fx_types"            node tools/fx_types.mjs
 [ ${#ids[@]} -gt 0 ] && { node tools/k_sweep_check.mjs "${ids[@]}" || fail=1; }
-step "fx_validate"         node tools/fx_validate.mjs --static
+step "fx_validate"         node tools/fx_validate.mjs --staged
 step "clause_audit"        python3 tools/clause_audit.py --check
 step "card_heads"          python3 tools/card_heads.py --check
 step "staging_sync"        python3 tools/staging_sync.py
