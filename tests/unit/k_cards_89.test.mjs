@@ -11,8 +11,7 @@ test('K-917 SD01-004: attack gives this Spirit +2000 BP', async () => {
     BS.testSetup(); BS.SETTINGS.speed = 'instant';
     const G = BS.G, P = G.p.player; G.active = P.key; P.cpu = true; P.spirits.length = 0;
     const s = BS.mkInst('SD01-004'); s.cores = 1; P.spirits.push(s);
-    const b0 = BS.bpOf(s);
-    await BS.fireFx(P, 'ATTACKS', s, {});
+    const b0 = BS.bpOf(s); G.attacker = s;    await BS.fireFx(P, 'ATTACKS', s, {});
     return { d: BS.bpOf(s) - b0 };
   });
   assert.equal(r.d, 2000, JSON.stringify(r));
@@ -38,8 +37,7 @@ test('K-919 SD03-003 attack +2000; K-920 SD03-007 also counts as Red', async () 
     BS.testSetup(); BS.SETTINGS.speed = 'instant';
     const G = BS.G, P = G.p.player; G.active = P.key; P.cpu = true; P.spirits.length = 0;
     const s = BS.mkInst('SD03-003'); s.cores = 1; P.spirits.push(s);
-    const b0 = BS.bpOf(s);
-    await BS.fireFx(P, 'ATTACKS', s, {});
+    const b0 = BS.bpOf(s); G.attacker = s;    await BS.fireFx(P, 'ATTACKS', s, {});
     const d = BS.bpOf(s) - b0, c = BS.mkInst('SD03-007'); c.cores = 1; P.spirits = [c];
     return { d, colors: ['blue', 'red', 'green'].filter(x => BS.fxMatch(BS.CARDS[c.id], { color: x }, c)) };
   });
@@ -53,8 +51,7 @@ test('K-921 SD26-001 attack +3000 at Lv2; SD23-004 summon -3000 BP on a foe', as
     BS.testSetup(); BS.SETTINGS.speed = 'instant';
     const G = BS.G, P = G.p.player, O = G.p.opponent; G.active = P.key; P.cpu = true; O.cpu = true; P.spirits.length = 0; O.spirits.length = 0;
     const s = BS.mkInst('SD26-001'); s.cores = 2; P.spirits.push(s);
-    const b0 = BS.bpOf(s);
-    await BS.fireFx(P, 'ATTACKS', s, {});
+    const b0 = BS.bpOf(s); G.attacker = s;    await BS.fireFx(P, 'ATTACKS', s, {});
     const f = BS.mkInst('BS01-002'); f.cores = 2; O.spirits.push(f);
     const f0 = BS.bpOf(f);
     const m = BS.mkInst('SD23-004'); m.cores = 1; P.spirits.push(m);

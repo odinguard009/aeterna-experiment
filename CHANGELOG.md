@@ -11,6 +11,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
   - several cards destroyed, summoned, deployed or removed at the same time are one event: "when your Spirit is destroyed, draw a card" draws once, not once per card. "For each of them" still counts every card;
   - "by doing A, do B": A is no longer paid when B cannot be done (9 cards);
   - a leading condition ("while you have X, do A. Then do B") also decides about B (4 cards);
+  - a Brave with a Left and a Right side gives its attack BP only from the Right and its block BP only from the Left (BS36-060); "Spirits with a When Blocks effect" also finds those that only gain BP or print "When Attacks/Blocks";
   - "during this turn, BP+N for each X" follows the number of X all turn long;
   - two "one level higher" effects give two levels; Build Up works on a Spirit that is treated as LV1;
   - "a red and a purple Spirit" needs two Spirits; an empty Trash is not "only red cards";

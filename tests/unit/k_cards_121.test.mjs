@@ -675,8 +675,8 @@ test('K-1750 SYMBOL_PLUS_TURN perMilled + counter-switched DESTROY (BS60-012)', 
     const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
     const mag = ids.find(id => BS.CARDS[id].type === 'Magic' && !BS.CARDS[id].burst);
     const bp = v => ids.find(id => sp(id) && BS.CARDS[id].levels[0].bp === v && BS.CARDS[id].levels[0].cores <= 1);
-    const atk = async top => { ${setup} const s = BS.mkInst('BS60-012'); s.cores = 3; P.spirits = [s]; P.deck = top.map(id => BS.mkInst(id)).concat([BS.mkInst(mag)]);
-      await BS.fireFx(P, 'ATTACKS', s); return BS.symbolsOn(P).red || 0; };
+    const atk = async top => { ${setup} const s = BS.mkInst('BS60-012'); s.cores = 3; P.spirits = [s]; P.deck = top.map(id => BS.mkInst(id)).concat([BS.mkInst(mag)]); G.attacker = s;
+      await BS.fireFx(P, 'ATTACKS', s); return BS.attackSymbols(s); };
     const des = async cnt => { ${setup} const s = BS.mkInst('BS60-012'); s.cores = 1; P.spirits = [s]; P.count = cnt; const a = BS.mkInst(bp(9000)), b = BS.mkInst(bp(15000)); a.cores = b.cores = 1; O.spirits = [a, b];
       await BS.fireFx(P, 'SUMMONED', s); return [O.spirits.includes(a), O.spirits.includes(b)]; };
     const spi = ids.find(sp);

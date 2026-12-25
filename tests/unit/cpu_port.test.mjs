@@ -20,8 +20,8 @@ after(async () => { await closeBrowser(); });
 
 test('M6-01 CPU decisions answer the port with the unchanged CPU policy: sims stay bit-identical', async () => {
   for (const [seed, winner, hash, asks] of [
-    [2, 'opponent', 'f6399980', { block: 0, summon: 8, activate: 4, revive: 0, advent: 1, brave: 5, attack: 10 }],
-    [3, 'player', 'b58cea1d', { block: 3, summon: 14, activate: 10, revive: 0, advent: 1, brave: 6, attack: 13 }],
+    [2, 'player', '98c077a4', { block: 0, summon: 10, activate: 4, revive: 0, advent: 0, brave: 6, attack: 13 }],   // 2026-12-26 (seeds 2, 3): "When Attacks: BP+N" lasts one battle, cards leaving together are one event
+    [3, 'player', '786e5891', { block: 2, summon: 14, activate: 10, revive: 0, advent: 0, brave: 6, attack: 12 }],
     [8, 'player', '3dfe7de9', { block: 2, summon: 8, activate: 4, revive: 0, advent: 0, brave: 6, attack: 12 }],   // 2026-12-25: hashes follow the corrected core charge of the Contractor Nexuses (same winners, same number of asks)
     [11, 'opponent', '2ff84e9a', { block: 2, summon: 10, activate: 3, revive: 0, advent: 0, brave: 6, attack: 9 }],
   ]) {

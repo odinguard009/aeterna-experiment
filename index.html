@@ -3482,7 +3482,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.279.0';
-const ENGINE_FP = '7d1c8f35d84f';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = 'a1e84ee950b7';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -3720,7 +3720,7 @@ function fxMatch(card, m, inst) {
   if (m.costLe != null && ccost(card, inst, m.noBraveCost) > m.costLe) return false;
   if (m.costIn && !m.costIn.includes(ccost(card, inst, m.noBraveCost))) return false;
   if (m.type && card.type !== m.type) return false;
-  if (m.hasTrigger && !(card.effects || []).some(e => e.trigger === m.hasTrigger)) return false;
+  if (m.hasTrigger && !hasHead(card, m.hasTrigger)) return false;
   if (m.typeAny && !m.typeAny.includes(card.type)) return false;
   if (m.team && !cardTeams(card).includes(m.team)) return false;
   if (m.originalNexus && card.type !== 'Nexus') return false;      // v214 originally a Nexus; v0.184 [Team: X] head line
@@ -3904,7 +3904,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.outsideDraw != null && (G.step !== STEPS.indexOf('DRAW')) !== c.outsideDraw) return false;      // v236 "outside of the Draw Step"
   if (c.firstBattle != null && (G.battleNo === 1) !== c.firstBattle) return false;      // v230 "the first battle during this turn"
   if (c.oppLifeGe != null && opp.life < c.oppLifeGe) return false;      // v230 "the opposing Life is N or more"
-  if (c.blocksGe != null && owner.spirits.filter(f => (CARDS[f.id].effects || []).some(x => x.trigger === 'BLOCKS')).length < c.blocksGe) return false;      // v218 "three or more Spirits with When Blocks effects"
+  if (c.blocksGe != null && owner.spirits.filter(f => hasHead(CARDS[f.id], 'BLOCKS')).length < c.blocksGe) return false;      // v218 "three or more Spirits with When Blocks effects"
   if (c.idle != null && !!(G && ctx && (ctx.subject === G.attacker || ctx.subject === G.blocker)) === c.idle) return false;     
   if (c.ctrlFamily != null && (c.ctrlFamily.withNexus ? fieldList(owner) : owner.spirits).concat(c.ctrlFamily.withMirage && owner.mirage ? [owner.mirage] : []).some(f => (!c.ctrlFamily.soul || f.soul) && c.ctrlFamily.any.some(x => cfam(CARDS[f.id], f).includes(x))) !== c.ctrlFamily.is) return false;   // v0.89 S1 "if you control any X/Y family Spirit"
   if (c.magicUsed != null && !(owner.magicTurn && owner.magicTurn.turn === G.turnNo && owner.magicTurn.cards.some((id, k) => fxMatch(CARDS[id], c.magicUsed) && (!c.magicUsed.main || (owner.magicTurn.main || []).includes(k))))) return false;   // v0.116
@@ -4227,6 +4227,9 @@ function symStrip(i, L) {
 /* D3: match keys that fxMatch (02a) hands over here, kept in their own part because 02a is at its size limit.
    grandwalker: true  a Grandwalker / Grandstone Nexus (BS69-027 "Green-only Grandwalker Nexus", with mono + color).
    Before schema v645 no code read it, so the filter let every card of the rest of the match through. */
+/* a card that prints a (When Blocks) / (When Attacks) effect; one that only gives BP for the battle is a STATIC blockingOnly / attackingOnly in the data, "(When Attacks/Blocks)" an ATTACKS with alsoBlocks */
+const HEAD_RE = { BLOCKS: /\(When [^)]*Block/, ATTACKS: /\(When [^)]*Attack/ };
+const hasHead = (card, t) => (card.effects || []).some(e => e.trigger === t) || !!(HEAD_RE[t] && HEAD_RE[t].test(card.desc || card.text || ''));
 function fxMatchExtra(card, m, inst) {
   if (m.heavy && !(inst && inst.heavy)) return false;      // v0.266 'heavily exhausted'
   if (m.grandwalker && !(card.type === 'Nexus' && (card.families || []).some(x => x === 'Grandwalker' || x === 'Grandstone'))) return false;
@@ -4733,7 +4736,7 @@ function parseEffects(arr) {
       }
     } else if (e.trigger === 'STATIC') {
       if (!Number.isInteger(e.bp) || e.bp === 0 || Math.abs(e.bp) > 30000) return { error: 'STATIC effect needs a whole-number "bp"' };
-      o.bp = e.bp; o.to = e.to === 'own' ? 'own' : 'self'; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.attackingOnly) o.attackingOnly = true; if (e.blockingOnly) o.blockingOnly = true; if (e.fightingOnly === true) o.fightingOnly = true; if (e.noStack === true) o.noStack = true; if (e.targetRefreshed === true) o.targetRefreshed = true; if (e.other === true && e.to === 'own') o.other = true; if (e.braved === true) o.braved = true;
+      o.bp = e.bp; o.to = e.to === 'own' ? 'own' : 'self'; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.attackingOnly) o.attackingOnly = true; if (e.blockingOnly) o.blockingOnly = true; if (e.fightingOnly === true) o.fightingOnly = true; if (e.noStack === true) o.noStack = true; if (e.targetRefreshed === true) o.targetRefreshed = true; if (e.other === true && e.to === 'own') o.other = true; if (e.braved === true) o.braved = true; if (e.braveSide) o.braveSide = e.braveSide;
       if (e.per != null) { if (!perOk(e.per) || (o.to !== 'self' && o.to !== 'own')) return { error: 'STATIC "per" must look like {"type":"Spirit","family":"X"} (to: self or own)' }; o.per = JSON.parse(JSON.stringify(e.per)); }   // v0.72
       if (e.besides === true) { if (!o.per) return { error: 'STATIC "besides" needs per' }; o.besides = true; }      // v0.195 "Besides this Spirit, for each X ..."
       if (e.perCores === true) { if (o.to !== 'self' || o.per) return { error: 'STATIC "perCores" needs to: self and no per' }; o.perCores = true; }
@@ -5962,7 +5965,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       if (!c.opp.spirits.length) { c.ctx.did = false; return; }
       if (a.pick && a.bpLe == null) {      // "an opposing Spirit's symbols become zero"
-        const L = c.opp.spirits.filter(t => !isUlt(t) && !fxImmune(c.opp, t, c)), t = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => (y === G.attacker) - (x === G.attacker) || attackSymbols(y) - attackSymbols(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit; its symbols become zero (glowing).`);
+        const L = c.opp.spirits.filter(t => !isUlt(t) && !fxImmune(c.opp, t, c)), t = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => +(y === G.attacker) - +(x === G.attacker) || attackSymbols(y) - attackSymbols(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit; its symbols become zero (glowing).`);
         if (!t) { c.ctx.did = false; return; }
         t.symZeroTurn = G.turnNo; log(`${_pn(c)}: the symbols of ${poss(c.opp)} ${CARDS[t.id].name} are zero until the end of the turn.`); io.view({ type: 'board' }); return;
       }
@@ -11949,7 +11952,7 @@ STATIC_FLAGS.push('LIFE_SAFE_CORES');
 /* {costLe, both?}: the same for attacks of Cost N or less Spirits/Ultimates; both: neither player's Life (BSC45-055) */
 const lifeSafeCores = (D, att) => [D, G.p[other(D.key)]].some(q => fieldList(q).some(s => flagActive(q, 'LIFE_SAFE_CORES', s, e => (q === D || !!e.both) && (e.costLe != null ? ccost(CARDS[att.id], att) <= e.costLe : totalCores(att) >= e.coresGe))));
 /* keyword '~X' in a match: "with "X"-named effects" (効果名に「X」を含む): Ultra Holy Life and Great Crush are not Holy Life / Crush, but their names contain them. "High Speed" is also printed as "... Swift". */
-/** @type {Record<string, RegExp>} */
+/** @type {Record<string, any>} */
 const FX_NAMED_RE = {};
 const fxNamed = (card, w) => cardHasKeyword(card, w) || (w === 'High Speed' && card.highSpeed === true)
   || (FX_NAMED_RE[w] || (FX_NAMED_RE[w] = new RegExp("(?:^|\\n|[\\])}-] ?|\\{\\{)(?:[A-Z][\\w'-]* )*(?:[A-Z]\\w*-)?" + (w === 'High Speed' ? '(?:High Speed|Swift)' : w.replace(/[^A-Za-z ]/g, '')) + '(?:(?: -)? [A-Z]\\w*)*\\s*(?:\\(|\\||\\}\\}|\\n|$|:)'))).test(card.desc || card.text || '');

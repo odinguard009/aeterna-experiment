@@ -63,6 +63,7 @@ def audit(c, r):
             for cls in want:
                 cand = [e for t in ALT[cls] for e in trig.get(t, []) if t != 'ATTACKS' or cls == 'attack' or e.get('alsoBlocks')]
                 if cls == 'attack': cand += [e for e in trig.get('MAGIC_USED', []) if (e.get('if') or {}).get('attackStep')]      # "when this Spirit attacks, whenever you use a Magic": MAGIC_USED gated by attackStep
+                cand += [e for e in trig.get('STATIC', []) if e.get('fightingOnly') or e.get({'attack': 'attackingOnly', 'block': 'blockingOnly'}.get(cls, '')) or cls == 'attack' and (e.get('if') or {}).get('selfAttacking')]      # BP only while it attacks / blocks (v0.279)
                 if not cand:
                     probs.append('head 『%s』 has no %s effect' % (m.group(2), '/'.join(sorted(ALT[cls]))))
                 elif lv and len(want) == 1 and not any(e.get('lv') is None or sorted(e['lv']) == lv for e in cand):

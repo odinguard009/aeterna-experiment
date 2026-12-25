@@ -29,13 +29,13 @@ FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_IDX, fxEntries, nexusDeathHears, 
 ## packages/engine/src/effects/02aa-effects-zones.js (126 lines, ~3k tokens)
 toSoulState, chooseCard, bounceCard, deadFx, shedBrave, braveStayOffer, underHas, releaseCores, nexusLeft, removeNexus, WAVE_TRG, newWave, evPush, liveBpAdd, liveBp, symZeroBusy, symZeroOn, symStrip
 
-## packages/engine/src/effects/02ab-effects-match-extra.js (22 lines, ~0.4k tokens)
-fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
+## packages/engine/src/effects/02ab-effects-match-extra.js (25 lines, ~0.5k tokens)
+HEAD_RE, hasHead, fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 
 ## packages/engine/src/effects/02b-effects-actions.js (157 lines, ~7.1k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (396 lines, ~14.9k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (396 lines, ~15k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
 ## packages/engine/src/effects/02d-effects-resolve.js (569 lines, ~14.5k tokens)

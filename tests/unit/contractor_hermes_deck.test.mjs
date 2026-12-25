@@ -115,9 +115,9 @@ test('G21 Eudoros with Hermes: two cores, the whole opposing Trash is banished, 
   const r = await ev(`nx('${HERMES}', P, 2); const e = sp('${EUDO}', P, 1); for (let i = 0; i < 4; i++) O.trash.push(BS.mkInst('${T4}')); hd('${T5}', O); await BS.fireFx(P, 'SUMMONED', e); return [e.cores, O.trash.length, O.banished.length, O.removed.length, O.hand.length];`);
   assert.deepEqual(r, [3, 0, 4, 1, 0]);
 });
-test('G22 Eudoros: three banished cards put no Hand card away; without Hermes no cores are added', async () => {
-  const r = await ev(`const e = sp('${EUDO}', P, 1); for (let i = 0; i < 3; i++) O.trash.push(BS.mkInst('${T4}')); hd('${T5}', O); await BS.fireFx(P, 'SUMMONED', e); return [e.cores, O.banished.length, O.hand.length];`);
-  assert.deepEqual(r, [1, 3, 1]);
+test('G22 Eudoros: three banished cards put no Hand card away; without Hermes nothing happens (the leading condition gates both sentences)', async () => {
+  const go = pre => ev(`${pre} const e = sp('${EUDO}', P, 1); for (let i = 0; i < 3; i++) O.trash.push(BS.mkInst('${T4}')); hd('${T5}', O); await BS.fireFx(P, 'SUMMONED', e); return [e.cores, O.banished.length, O.hand.length];`);
+  assert.deepEqual([await go(''), await go(`nx('${HERMES}', P, 2);`)], [[1, 0, 1], [3, 3, 1]]);
 });
 test('G23b PF5.5 REMOVED-ZONE: RETURN_TRASH from removed returns a matching card from the Removed Zone to the Hand; a match only in the Trash is not taken', async () => {
   const r = await ev(`const s = sp('${MEDON}'), A = BS.FX_ACTIONS.RETURN_TRASH, a = { do: 'RETURN_TRASH', from: 'removed', match: { costLe: 1 } }, c = { p: P, opp: O, src: s, ctx: {} };

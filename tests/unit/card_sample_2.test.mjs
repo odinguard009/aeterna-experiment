@@ -7,7 +7,7 @@ const NAMED = n => `Object.keys(CARDS).find(k => CARDS[k].name.includes(${JSON.s
 
 T('SD18-006 Clash, draw at LV2 only', `const r = []; for (const lv of [1, 2]) { P.spirits = []; P.hand = []; const s = at(P, 'SD18-006', lv); await attack(s); r.push([P.hand.length, !!flagActive(P, 'MUST_BLOCK', s)]); } return r;`, [[0, true], [1, true]]);
 T('BS19-038 no Deck is discarded; own refresh effects +1', `const s = at(P, 'BS19-038', 1); const a = deckDiscardLocked(); P.spirits = []; return [a, deckDiscardLocked()];`, [true, false]);
-T('BS01-085 +2000 when it blocks, not when it attacks', `const s = at(P, 'BS01-085', 1), b = bpOf(s); await fireFx(P, 'BLOCKS', s, { blocker: s }); const x = bpOf(s) - b; const t = at(P, 'BS01-085', 1), c = bpOf(t); await attack(t); return [x, bpOf(t) - c];`, [2000, 0]);
+T('BS01-085 +2000 when it blocks, not when it attacks', `const s = at(P, 'BS01-085', 1), b = bpOf(s); G.blocker = s; await fireFx(P, 'BLOCKS', s, { blocker: s }); const x = bpOf(s) - b; G.blocker = null; const t = at(P, 'BS01-085', 1), c = bpOf(t); await attack(t); return [x, bpOf(t) - c];`, [2000, 0]);
 T('BS40-002 +4000 only with the Soul Core', `const s = at(P, 'BS40-002', 1), b = bpOf(s); s.soul = true; s.cores = 0; return bpOf(s) - b;`, 4000);
 T('BS01-032 returns to the Hand at LV2 only', `const r = []; for (const lv of [1, 2]) { P.hand = []; P.trash = []; await kill(P, at(P, 'BS01-032', lv)); r.push([P.hand.length, P.trash.length]); } return r;`, [[0, 1], [1, 0]]);
 T('BS05-001 destroys a Spirit with exactly 1 core', `const two = put(O, plain, 2), one = put(O, plain, 1); await kill(P, at(P, 'BS05-001', 1)); return [O.spirits.includes(two), O.spirits.includes(one)];`, [true, false]);

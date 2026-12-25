@@ -1,6 +1,9 @@
 /* D3: match keys that fxMatch (02a) hands over here, kept in their own part because 02a is at its size limit.
    grandwalker: true  a Grandwalker / Grandstone Nexus (BS69-027 "Green-only Grandwalker Nexus", with mono + color).
    Before schema v645 no code read it, so the filter let every card of the rest of the match through. */
+/* a card that prints a (When Blocks) / (When Attacks) effect; one that only gives BP for the battle is a STATIC blockingOnly / attackingOnly in the data, "(When Attacks/Blocks)" an ATTACKS with alsoBlocks */
+const HEAD_RE = { BLOCKS: /\(When [^)]*Block/, ATTACKS: /\(When [^)]*Attack/ };
+const hasHead = (card, t) => (card.effects || []).some(e => e.trigger === t) || !!(HEAD_RE[t] && HEAD_RE[t].test(card.desc || card.text || ''));
 function fxMatchExtra(card, m, inst) {
   if (m.heavy && !(inst && inst.heavy)) return false;      // v0.266 'heavily exhausted'
   if (m.grandwalker && !(card.type === 'Nexus' && (card.families || []).some(x => x === 'Grandwalker' || x === 'Grandstone'))) return false;

@@ -99,7 +99,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       if (!c.opp.spirits.length) { c.ctx.did = false; return; }
       if (a.pick && a.bpLe == null) {      // "an opposing Spirit's symbols become zero"
-        const L = c.opp.spirits.filter(t => !isUlt(t) && !fxImmune(c.opp, t, c)), t = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => (y === G.attacker) - (x === G.attacker) || attackSymbols(y) - attackSymbols(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit; its symbols become zero (glowing).`);
+        const L = c.opp.spirits.filter(t => !isUlt(t) && !fxImmune(c.opp, t, c)), t = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => +(y === G.attacker) - +(x === G.attacker) || attackSymbols(y) - attackSymbols(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit; its symbols become zero (glowing).`);
         if (!t) { c.ctx.did = false; return; }
         t.symZeroTurn = G.turnNo; log(`${_pn(c)}: the symbols of ${poss(c.opp)} ${CARDS[t.id].name} are zero until the end of the turn.`); io.view({ type: 'board' }); return;
       }

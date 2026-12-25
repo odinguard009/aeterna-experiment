@@ -111,15 +111,15 @@ test('K-80 highSpeedIf/highSpeedOnce/trashAllColor: Lira-Rali needs a reduced Li
     const l = BS.mkInst('26RBS03-047'); P.hand.push(l);
     const y = BS.mkInst('26RBS03-047'), nonY = BS.mkInst('26RBS01-X10');
     const a = BS.highSpeedOK(P, l);
-    P.lifeRedTurn = G.turnNo; const b = BS.highSpeedOK(P, l);
+    P.lifeRedTurn = G.turnNo; const none = BS.highSpeedOK(P, l); P.trash.push(y); const b = BS.highSpeedOK(P, l);
     P.trash.push(nonY); const c = BS.highSpeedOK(P, l);
     const n = BS.mkInst('26RDB01-032'); P.hand.push(n); P.trash.length = 0;
     const d = BS.highSpeedOK(P, n);
     const se = Object.values(BS.CARDS).find(k => (k.families || []).includes('Sword Eye')); P.trash.push(BS.mkInst(se.id));
     const e = BS.highSpeedOK(P, n); const ok = await BS.highSpeedSummon(P, n);
     const n2 = BS.mkInst('26RDB01-032'); P.hand.push(n2); const f = BS.highSpeedOK(P, n2);
-    return [a, b, c, d, e, ok, f]; })()`);
-  assert.deepEqual(r, [false, true, false, false, true, true, false]);
+    return [a, none, b, c, d, e, ok, f]; })()`);
+  assert.deepEqual(r, [false, false, true, false, false, true, true, false]);
 });
 
 test('K-81 REFRESH_SPIRIT nexusPer: Misty Forest boosts attacking Ferobeasts and refreshes one per two Nexuses', async () => {

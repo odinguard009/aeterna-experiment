@@ -14,7 +14,7 @@ test('K-487 data: both Eternal cards carry their printed clauses', async () => {
     const c = BS.CARDS[id];
     return [id, c.implemented === true, (c.effects || []).map(e => e.trigger).join(',')];
   }));
-  assert.deepEqual(r, [['BS62-029', true, 'SUMMONED'], ['BS07-003', true, 'ATTACKS']], JSON.stringify(r));
+  assert.deepEqual(r, [['BS62-029', true, 'SUMMONED'], ['BS07-003', true, 'STATIC']], JSON.stringify(r));
 });
 
 test('K-488 BS62-029 (When Summoned): exhausts an opposing Spirit only while Gataru is on your field', async () => {
@@ -39,11 +39,11 @@ test('K-489 BS07-003 (When Attacks): +1000 BP for each opposing Cost 3 or less S
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player, O = G.p.opponent, t = window.SC.counter;
     G.step = 5; G.active = P.key;
-    const bp0 = BS.bpOf(t);
+    const bp0 = BS.bpOf(t); G.attacker = t;
     await BS.fireFx(P, 'ATTACKS', t);
     const withOne = BS.bpOf(t) - bp0;
-    const extra = BS.mkInst('BS01-006'); extra.cores = 1; O.spirits.push(extra);      // a second Cost 2 Spirit
-    const bp1 = BS.bpOf(t);
+    const extra = BS.mkInst('BS01-006'); extra.cores = 1; O.spirits.push(extra); G.attacker = null;      // a second Cost 2 Spirit
+    const bp1 = BS.bpOf(t); G.attacker = t;
     await BS.fireFx(P, 'ATTACKS', t);
     return [withOne, BS.bpOf(t) - bp1];
   }, SPEC('gataru-and-costs'));

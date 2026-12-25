@@ -250,7 +250,7 @@ test('RA-18 "during this turn, all your <family> Spirits gain +N BP" reaches a m
     await BS.FX_ACTIONS.BP_PLUS.run({ p: P, opp: O, src: BS.mkInst('BS04-029'), ctx: {} }, { n: 3000, to: 'own', match: { family: ['Shell Insect'] } });
     const y = mk('BS01-051', 1), q = mk('BS01-028', 1); P.spirits.push(y, q);
     const fam = [BS.bpOf(y), BS.bpOf(q)];
-    const s = mk('BS03-088', 1), o = mk('BS01-028', 1); P.spirits = [s, o]; G.turnAll = [];
+    const s = mk('BS03-088', 1), o = mk('BS01-028', 1); P.spirits = [s, o]; G.turnAll = []; G.attacker = s;
     const a = BS.CARDS['BS03-088'].effects[0].actions[1];
     await BS.FX_ACTIONS.BP_PLUS.run({ p: P, opp: O, src: s, ctx: {} }, a);
     const late = mk('BS01-028', 1); P.spirits.push(late);
