@@ -98,7 +98,7 @@ CSS keyframes: 92
 | coin-spin | styles.css | 1228 |
 | aeMagic | styles.css | 1251 |
 
-Functions in 13g-anim.js: 31
+Functions in 13g-anim.js: 33
 
 | Function | Line | Comment above it |
 | --- | --- | --- |
@@ -131,5 +131,7 @@ Functions in 13g-anim.js: 31
 | cpuSide | 162 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
 | focusNew | 163 |  |
 | keyCut | 166 |  |
-| animCues | 174 |  |
-| animPlay | 193 | Plays the difference of two boards. net: the online board; nothing on that way may read G (an offline match ca |
+| turnSlot | 171 |  |
+| keyCutShow | 172 |  |
+| animCues | 178 |  |
+| animPlay | 197 | Plays the difference of two boards. net: the online board; nothing on that way may read G (an offline match ca |

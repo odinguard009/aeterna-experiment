@@ -4,6 +4,16 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.275.0
+- **Music, composed for Aeterna:** a lobby track, a battle track with a second layer that grows when a side has 3 Life or less, two climax tracks and a piece for a win and for a loss. When a Key Card enters the Field the music stops, the Key Card has its own sound, and the climax takes over until the match ends (one track for your Key Card, a darker one for the other side's). Offline and online.
+- A deck without a marked Key Card: against the CPU its most expensive Spirit or Ultimate (cost 6 or more) starts the climax. Online only a marked Key Card does.
+- **A sound for the battle animations:** opening gate, coin toss, turn and step, draw, played card, summon, Nexus, Brave, Magic, effect card, reveal, Burst, attack, block, Life hit, destruction, core and Soul Core, exhaust and refresh, level, BP up and down, Key Card, last Life, emoticon. Each one plays when its picture appears.
+- **Settings > Animation And Sound:** music on or off, effects on or off, a volume for each, and your own files for lobby, battle and climax (they stay on this device).
+- Music and effects are switched on once for everybody with this version; after that your choice stays. Browsers start sound only after the first tap or key, and a hidden page is silent.
+- No audio files: the device computes the tracks once (in the background, effects first) and keeps them in the browser. On a phone the first visit can take a minute until every track is ready.
+- Checked: levels, clipping, loop seams and notes against their chords by measurement, a live match and two browsers online in tests. Not checked: how it sounds to the ear (samples went to the owner), a real phone.
+- Revert: revert this release's merge commit.
+
 ## v0.274.0
 - **The online board shows what happens**, as the offline one does: the attack arrow, played cards, effect cards, activated Bursts, revealed cards, destroyed cards, Life hits, cores that move, level and BP changes, and sounds. A watcher sees the names of the players on them. The result opens after the last attack.
 - **Drag to play and the keys 1-9** work in an online match too.
