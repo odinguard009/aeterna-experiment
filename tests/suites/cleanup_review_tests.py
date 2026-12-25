@@ -66,7 +66,7 @@ with sync_playwright() as p:
     # and the same invariant runs in the quick loop as tests/unit/offline_bundle.test.mjs (this Python-only check missed the
     # regressions from v0.108.0 to v0.116.0).
     NET = re.compile(r'\bfetch\s*\(|\bWebSocket\s*\(|XMLHttpRequest|\beval\s*\(|new\s+Function\s*\(|sendBeacon\s*\(|importScripts\s*\(')
-    ONLINE_MODULES = {'13i-online.js', '13j-online-lobby.js'}
+    ONLINE_MODULES = {'13i-online.js', '13j-online-lobby.js', '13xa-result-online.js', '13va-audio.js'}      # 13va (v0.277.0): a GET of the game's own sound files
     def _read(p): return open(p, encoding='utf-8').read()
     engine_net = []
     for d in ('packages/protocol/src', 'packages/engine/src'):

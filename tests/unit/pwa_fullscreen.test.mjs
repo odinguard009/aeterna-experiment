@@ -11,7 +11,7 @@ test('PWA-1 manifest, icons and head links exist', () => {
   const html = readFileSync('apps/web/index.template.html', 'utf8');
   assert.match(html, /rel="manifest" href="pwa\/manifest\.webmanifest"/);
   assert.match(html, /rel="apple-touch-icon" href="pwa\/apple-touch-icon\.png"/);
-  assert.match(readFileSync('.github/workflows/deploy-pages.yml', 'utf8'), /cp -r functions pwa dist/);
+  assert.match(readFileSync('.github/workflows/deploy-pages.yml', 'utf8'), /cp -r functions pwa apps\/web\/audio dist/);
 });
 
 test('FS-1 fullscreen buttons sit next to the colour buttons (PC and phone) and are wired', () => {
