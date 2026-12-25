@@ -287,7 +287,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => FX_ACTIONS.GRANT_BLOCKS_AS_ATTACKS.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.GRANT_BLOCKS_AS_ATTACKS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-      for (const t of L) t.blocksAsAtkTurn = G.turnNo;
+      for (const t of L) { t.blocksAsAtkN = t.blocksAsAtkTurn === G.turnNo ? (t.blocksAsAtkN || 1) + 1 : 1; t.blocksAsAtkTurn = G.turnNo; }
       log(`${CARDS[c.src.id].name}: ${L.length} Spirit${L.length === 1 ? '' : 's'} activate their When Blocks effects at When Attacks this turn.`);
     } } });
 Object.assign(FX_ACTIONS, {

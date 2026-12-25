@@ -23,7 +23,7 @@ VERSION, ENGINE_FP, CARDS, defCard, TRAIN, PRESET_DECK
 ## packages/engine/src/core/01a-card-pack.js (167 lines, ~2.4k tokens) — CARD PACK CODEC (v0.51.0; this part must load before 03-imported-cards.js: its consts are used at load): compact, synchronous format of the built-in card pack
 packBlockOf, packCards, unpackCards, INF_LBASE, INF_LEXT, INF_DBASE, INF_DEXT, INF_ORDER, inflateRaw, packBytes, loadFlavor, loadPack
 
-## packages/engine/src/effects/02a-effects-base.js (435 lines, ~14.8k tokens) — EFFECT ENGINE
+## packages/engine/src/effects/02a-effects-base.js (435 lines, ~14.9k tokens) — EFFECT ENGINE
 FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_IDX, fxEntries, nexusDeathHears, fxMatch, oppAttackLock, symZeroLocked, burstLocked, cantAttack, canBlockState, drawLocked, fxIf, fxNoText, ctrlCount, spiritCount, PER_TYPES, perOk, onlyCol, perCount, ownerOf, STATIC_FLAGS, fxImmune, fxImmune0, unaffectedBy, drawPlusOf, attackLifeLocked, deckDiscardLocked, bpCompareLocked, flagActiveField, coreSafeMode, coreTakeCap, costDestroyBonus, coresSent, rumblePlusOf, staticBp, blocksAsAtkOn, activeLowAtk, lowAtkLocked, takeFromVoid, releaseCores, removeNexus, fxPickTarget, SOUL_SRC, hasMatch
 
 ## packages/engine/src/effects/02aa-effects-zones.js (75 lines, ~1.8k tokens)
@@ -38,7 +38,7 @@ DESTROY_LIMITS, FX_ACTIONS
 ## packages/engine/src/effects/02c-effects-parse.js (387 lines, ~14.3k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (550 lines, ~13.6k tokens)
+## packages/engine/src/effects/02d-effects-resolve.js (551 lines, ~13.7k tokens)
 fxCan, FX_NOW, actionSpiritOnly, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, exhaustHeard, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/effects/02e-effects-removed.js (217 lines, ~6k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
@@ -59,8 +59,8 @@ hsCost, highSpeedOK, fsNexus, highSpeedSources, highSpeedSummon, cpuHighSpeed, _
 ## packages/engine/src/effects/02j-effects-accel.js (121 lines, ~2.2k tokens) — v0.50 KEYWORD EFFECTS part 2 (session D): Accel and Silver Wheel.
 accelList, accelCost, accelMainStep, accelOK, accelSources, accelLabel, useAccel, removedSummonable, summonFromRemoved, immortalCands, immortalOffer, humanAccel, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel
 
-## packages/engine/src/effects/02k-effects-immunity.js (70 lines, ~1.7k tokens)
-trashSafe, camouBlocks, ultFree, bareSpirit, ANY_SPIRIT, oppSpiritText, ownSpiritText, textMemo, cardSays, spiritOnly, notForUlt, spiritReach, FX_CUR, ultOutOfReach, wrapImmunity, ifWhy, fxImmuneWhy
+## packages/engine/src/effects/02k-effects-immunity.js (75 lines, ~1.8k tokens)
+trashSafe, camouBlocks, ultFree, bareSpirit, ANY_SPIRIT, oppSpiritText, ownSpiritText, textMemo, cardSays, spiritOnly, notForUlt, spiritReach, FX_DESTROY, FX_CUR, ultOutOfReach, wrapImmunity, ifWhy, fxImmuneWhy
 
 ## packages/engine/src/effects/02l-effects-invoke.js (305 lines, ~8.1k tokens) — v0.68 INVOKE (Standard activations): "{{Invoke|Flash}}" / "{{Invoke|Main}}" + "<cost> ▶ <effect>".
 INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnCands, returnOwnCands, discardCands, costReliefNexus, coresForFx, costRelief, exhaustedEvs, exhaustedFx, exhaustedLater, invokeCostOK, payInvokeCost, usedThisBattle, markUsedBattle, bpBattle, addBattleBp, invokeCostText, ownTargetCands, cpuInvokeOK
@@ -101,7 +101,7 @@ symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonFits, leaveSummonOffer, mirag
 ## packages/engine/src/effects/02x-effects-soul-magic.js (490 lines, ~12.7k tokens)
 magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, gpShield, gpBattleSafe, drawOneOnly, nyxNexus, lvCostUp, nexusCoresDown, trashCoreGw, muddyDraw, coreWatchBegin, coreWatchEnd, ownReturned, bounceCost, magicLike, trashFlashOK, handUpLocked, soulUnaff, mirageEndLock, nsfOK, nsfPay
 
-## packages/engine/src/effects/02y-effects-khaos.js (456 lines, ~14.8k tokens)
+## packages/engine/src/effects/02y-effects-khaos.js (453 lines, ~14.8k tokens)
 burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard, removedDrawLocked, noMagicHit, freeRed, costPerCount, nexusSwapSave, flagActive, ownDiscardCheck, isFungalBed, fungalBeds, useFungalBeds, magicToTrash, bedPay, _sendBedToken, _deployPool
 
 ## packages/engine/src/effects/02z-effects-khaos2.js (346 lines, ~10.1k tokens)

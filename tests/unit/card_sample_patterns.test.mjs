@@ -1,6 +1,7 @@
 // Mistakes found by the December 2026 audit and searched in every complete card (docs/reports/card-sample-2026-12.md).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { run } from './lib/card_sample.mjs';
 const is = async (code, want, decide) => assert.deepEqual(await run(code, decide), want);
 // a destroyed card really leaves the Field, destroyed by an opposing effect
@@ -50,4 +51,11 @@ test('BS46-RV001 locks the Attack Step for its own attack only', async () => {
 });
 test('BS74-052 stops the opponent from ending the Attack Step also when an Ultimate attacks', async () => {
   await is(`const con = Object.keys(CARDS).find(k => CARDS[k].name.includes('Contractor Morrigan')); at(P, 'BS74-052', 2); const u = put(P, def({ type: 'Ultimate' })); G.step = STEPS.indexOf('ATTACK'); G.attacker = u; const a = !!endAttackLocked(O, null); put(P, con, 2); return [a, !!endAttackLocked(O, null)];`, [false, true]);
+});
+test('True Release: the Soul Core alone gives LV2, on every card that prints it (113 cards missed the marker)', async () => {
+  await is(`const r = []; for (const id of ['26RBS03-044', '26RBS02-086']) for (const soul of [true, false]) { const s = mkInst(id); s.cores = 1; s.soul = soul; (CARDS[id].type === 'Nexus' ? P.nexus : P.spirits).push(s); r.push(lvNo(s)); } return r;`, [2, 1, 2, 1]);
+  const jp = JSON.parse(readFileSync('data/sources/official-fields.json', 'utf8')), O = jp.cards || jp;
+  const flag = new Set(await run(`return Object.keys(CARDS).filter(k => CARDS[k].trueRelease);`));
+  const printed = await run(`return Object.keys(CARDS).filter(k => CARDS[k].levels && CARDS[k].levels.length > 1);`);
+  assert.deepEqual(printed.filter(id => O[id] && /\[Lv[0-9-]+\]《真界放》/.test((O[id].textJp || []).join(' ')) && !flag.has(id)), []);
 });

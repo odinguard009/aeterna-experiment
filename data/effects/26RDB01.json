@@ -350,7 +350,8 @@
     ],
     "raw": "[LV2] (True Release) (Your End Step) If you control two or more exhausted Red Stella Spirits, refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-011",
@@ -515,7 +516,8 @@
      }
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-015",
@@ -843,7 +845,8 @@
     "raw": "[LV2] (True Release) (Start of Opposing Attack Step) If all your Spirits/Nexuses have Green Wave, you can target an opposing Cost 3 or less Spirit. Exhaust it."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RDB01-026",
@@ -1049,7 +1052,8 @@
      }
     ]
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-030",
@@ -1086,7 +1090,8 @@
     ],
     "raw": "[LV2] (True Release) (When Blocks) Target an opposing attacking Spirit. During this battle, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-031",
@@ -1135,7 +1140,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target one of your \"Rei-Ohba\". During this turn, give it +5000 BP."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-032",
@@ -1494,7 +1500,8 @@
     ],
     "raw": "[LV2] (True Release) {{RC|\"Gail Fenique\"}} (During Attack) At the end of battle, you can target one of your \"Gail Fenique\". Refresh it. You can only use Ringing Charge once per turn."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-044",
@@ -1592,7 +1599,8 @@
   "mechanics": [
    "Ringing Charge"
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RDB01-046",
@@ -1809,7 +1817,8 @@
      "oppTurn": false
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-052",
@@ -1908,7 +1917,8 @@
      "oppTurn": true
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-054",
@@ -2435,7 +2445,8 @@
     ],
     "raw": "[LV2] (True Release) (When Attacks) If you control three or more exhausted Red Stella Spirits, during this battle, this Spirit gains an extra Red symbol."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-X03",
@@ -2545,7 +2556,8 @@
     ],
     "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When this Spirit's attack reduces the opposing Life, if all your Spirits/Nexuses have Green Wave, and you pay two costs, refresh this Spirit."
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-X05",
@@ -2606,7 +2618,8 @@
      }
     }
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RDB01-X06",

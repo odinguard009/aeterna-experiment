@@ -44218,7 +44218,8 @@
    "When blocked, you can target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "P"
+  "rcode": "P",
+  "trueRelease": true
  },
  {
   "id": "RP26-04",
@@ -44257,7 +44258,8 @@
    "For each exhausted Spirit you control, this Spirit gains +1000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "P"
+  "rcode": "P",
+  "trueRelease": true
  },
  {
   "id": "RP26-05",
@@ -44295,7 +44297,8 @@
    "Target an opposing 1000 BP or less Spirit. Destroy it. Besides this Spirit, for each \"Purgatory Wings\" family Spirit you control, the targeting BP gets +2000."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "P"
+  "rcode": "P",
+  "trueRelease": true
  },
  {
   "id": "RPX26-01",
@@ -44335,7 +44338,8 @@
    "This Spirit gains +4000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page \"The LeoDragon Lion-Howl (RPX26-01)\", found by card number; not compared with the official Japanese text.",
-  "rcode": "PX"
+  "rcode": "PX",
+  "trueRelease": true
  },
  {
   "id": "SD01-001",

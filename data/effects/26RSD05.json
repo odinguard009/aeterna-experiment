@@ -133,7 +133,8 @@
     "noStack": true
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "trueRelease": true
  },
  {
   "id": "26RSD05-007",
@@ -291,7 +292,8 @@
     "once": true,
     "sameName": true
    }
-  ]
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD05-011",

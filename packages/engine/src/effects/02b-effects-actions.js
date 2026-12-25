@@ -41,12 +41,12 @@ const FX_ACTIONS = {
         return FX_ACTIONS.DESTROY.cands(c, rest).filter(s => (!a.ultimate || CARDS[s.id].type === 'Ultimate') && (!a.match || fxMatch(CARDS[s.id], a.match, s)));
       }
       if (a.match && !a.nexus) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && fxMatch(CARDS[s.id], a.match, s));
-      if (a.bpRank) { const all = c.opp.spirits; if (!all.length) return []; const bs = all.map(bpOf), m = a.bpRank === 'lowest' ? Math.min(...bs) : Math.max(...bs); return all.filter(s => bpOf(s) === m && !fxImmune(c.opp, s)); }      // v388 "the opposing Spirit/Ultimate with the lowest BP"
+      if (a.bpRank) { const all = c.opp.spirits.filter(s => !fxImmune(c.opp, s, c)); if (!all.length) return []; const bs = all.map(bpOf), m = a.bpRank === 'lowest' ? Math.min(...bs) : Math.max(...bs); return all.filter(s => bpOf(s) === m); }      // v388 "the opposing Spirit/Ultimate with the lowest BP"
       if (a.ultimate) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && CARDS[s.id].type === 'Ultimate');      // v237 "destroy an opposing Ultimate"
       if (a.nexus) return c.opp.nexus.filter(n => (c.ctx.noPrevent || !fxImmune(c.opp, n)) && (a.costLe == null || ccost(CARDS[n.id], n) <= a.costLe) && (!a.match || fxMatch(CARDS[n.id], a.match, n)) && !(a.noTR && CARDS[n.id].trueRelease && lvNo(n) >= 2));      // v0.196 noTR: "a Nexus that isn't during True Release"
       if (a.costIs != null) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && ccost(CARDS[s.id], s) === a.costIs);      // v174 costIs: "Cost N Spirit" exactly
       if (a.costRank || a.costLe != null || a.costLeSelf || a.costLeDiscarded) {                    // v0.37 cost based destruction ("Cost Destruction effect")
-        const all = c.opp.spirits.filter(s => a.ignoreImmune === true || !fxImmune(c.opp, s));      // v589 ignoreImmune: "this effect can't be prevented by opposing effects"
+        const all = c.opp.spirits.filter(s => a.ignoreImmune === true || !fxImmune(c.opp, s, c));      // v589 ignoreImmune: "this effect can't be prevented by opposing effects"
         if (a.costRank) { if (!all.length) return []; const cs = all.map(s => CARDS[s.id].cost), m = a.costRank === 'lowest' ? Math.min(...cs) : Math.max(...cs); return all.filter(s => CARDS[s.id].cost === m); }
         const base = a.costLe != null ? a.costLe : a.costLeSelf ? CARDS[c.src.id].cost : (c.ctx.discardedCost == null ? -1 : c.ctx.discardedCost);
         if (base < 0) return [];

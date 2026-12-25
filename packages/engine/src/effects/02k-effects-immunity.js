@@ -39,13 +39,14 @@ function notForUlt(src, t, flag) {
 }
 /** field walkers: may the resolving effect touch this Spirit-form card of `q` (either side)? */
 const spiritReach = (q, t, c) => !ultOutOfReach(q, t, c) && !(c && q === c.p && notForUlt(c.src, t, c.spiritOnly));
+let FX_DESTROY = false;      // a destroy action is choosing its targets (DESTROY_UNPREVENTABLE, 02w)
 let FX_CUR = null;      // the context of the resolving effect, for actions that test immunity without passing it
 const ultOutOfReach = (owner, t, c) => !!c && !!c.p && !!c.src && c.p !== owner && !!CARDS[t.id] && CARDS[t.id].type === 'Ultimate' && spiritOnly(c.src.id, c.spiritOnly);
 function wrapImmunity(actions) {
 for (const A of actions) {
   if (typeof A.cands !== 'function' || A.cands.immunityWrapped) continue;
   const raw = A.cands;
-  A.cands = function (c, ...rest) {
+  const inner = function (c, ...rest) {
     const L = raw.call(this, c, ...rest);
     if (!Array.isArray(L) || !c || !c.p || !G) return L;
     const a = rest.find(x => x && typeof x === 'object' && typeof x.do === 'string');
@@ -56,6 +57,10 @@ for (const A of actions) {
       && !(x && !(a && a.ignoreImmune === true) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
       && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x, c.spiritOnly))
       && !(x && !(a && a.ignoreImmune === true) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
+  };
+  A.cands = function (c, ...rest) {
+    const was = FX_DESTROY; FX_DESTROY = rest.some(x => x && typeof x === 'object' && /^DESTROY(?!_OWN)/.test(x.do));
+    try { return inner.call(this, c, ...rest); } finally { FX_DESTROY = was; }
   };
   A.cands.immunityWrapped = true;
 }

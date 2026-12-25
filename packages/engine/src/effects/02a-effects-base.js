@@ -262,7 +262,7 @@ function unaffectedBy(owner, t, src) {
   const k = CARDS[src.id]; if (!k) return false;
   const cols = k.colorlessIf && G && fxIf(G.p[other(owner.key)], owner, k.colorlessIf, {}) ? [] : (k.colors || [k.symbol]).concat(alsoTreated(src, 'color'));      // v384 ALSO_TREATED; v618 colorlessIf
   const lim = e => e.costLe == null ? Infinity : e.costLe === 'self' ? (CARDS[t.id] || {}).cost : e.costLe === 'counters' ? owner.count : e.costLe;     
-  return flagActive(owner, 'UNAFFECTED', t, e => !e.from || (fromCols(e.from, cols, owner) && (!e.from.types || e.from.types.includes(k.type)) && (k.cost || 0) <= lim(e.from)));
+  return flagActive(owner, 'UNAFFECTED', t, (e, h) => !(FX_DESTROY && destroyUnpreventable(other(owner.key), h)) && (!e.from || (fromCols(e.from, cols, owner) && (!e.from.types || e.from.types.includes(k.type)) && (k.cost || 0) <= lim(e.from))));
 }
 /* v0.181 STATIC DRAW_PLUS {n} ("(Your Draw Step) You draw +N card(s)" / "increase the number of cards you draw by +N", optionally "If <cond>,"): extra cards in the owner's Draw Step */
 function drawPlusOf(p) {
@@ -394,10 +394,10 @@ function staticBp(i) {
 /* v218 "All the When Blocks effects of your X Spirits activate at When Attacks as well": a STATIC flag or a one-turn grant makes the
    Spirit's BLOCKS effects fire from its ATTACKS trigger too (collectFx appends them). */
 function blocksAsAtkOn(owner, s) {
-  if (!G || !owner || !s) return false;
-  if (s.blocksAsAtkTurn === G.turnNo) return true;
+  if (!G || !owner || !s) return 0;
+  const n = s.blocksAsAtkTurn === G.turnNo ? s.blocksAsAtkN || 1 : 0;      // official Q&A of 26RBS03-044: two grants run it twice
   const opp = G.p[other(owner.key)];
-  return fieldList(owner).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCKS_AS_ATTACKS'
+  return n + fieldList(owner).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCKS_AS_ATTACKS'
     && (!e.lv || e.lv.includes(lvNo(f))) && (!e.to || e.to !== 'self' || f === s) && (!e.oc || ocActive(f)) && fxIf(owner, opp, e.if, { selfInst: f })
     && (!e.match || fxMatch(CARDS[s.id], e.match, s))));
 }

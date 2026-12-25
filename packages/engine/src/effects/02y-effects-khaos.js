@@ -83,20 +83,17 @@ FX_ACTIONS.SYMBOL_PER_OPP_REMOVED = { chk: a => COLORS.includes(a.color) && Numb
 async function burstOnDiscard(owner, b) {
   if (!b || b.mirage || !(CARDS[b.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'BURST_ON_DISCARD')) return false;
   return await maybeBurst1(owner, 'DISCARD', { force: true }) && owner.burst !== b; }
-/* v480 VOID_SPLIT_SELF_GW {n, color}: "take N cores from the Void and, in any way you like, put them to this Spirit or to one <color>-only Grandwalker Nexus you control" (BS49-033). Human: asks per core; the CPU puts all on the Nexus when it has one (Grandwalker levels pay off most), else on this Spirit. */
+/* v480 VOID_SPLIT_SELF_GW {n, color}: "put N cores from the Void on this Spirit or on one <color>-only Grandwalker Nexus you control" (BS49-033; all on ONE card, official text). Human: asks once; the CPU puts all on the Nexus when it has one (Grandwalker levels pay off most), else on this Spirit. */
 FX_ACTIONS.VOID_SPLIT_SELF_GW = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && COLORS.includes(a.color) && Object.keys(a).every(k => ['do', 'if', 'n', 'color'].includes(k)),
-  txt: a => `take ${a.n} cores from the Void and put them, in any way you like, to this Spirit or to one ${cap(a.color)} Grandwalker Nexus you control`,
+  txt: a => `put ${a.n} cores from the Void on this Spirit or on one mono-${cap(a.color)} Grandwalker Nexus you control`,
   can: c => c.p.spirits.includes(c.src),
   run: async (c, a) => {
     const m = a.n; c.ctx.did = false; if (m <= 0 || !c.p.spirits.includes(c.src)) return;
     const N = c.p.nexus.filter(x => isGwNexus(x) && onlyCol(CARDS[x.id], a.color)), nm = CARDS[c.src.id].name;
     let nx = N[0] || null; if (N.length > 1 && !c.p.cpu) nx = (await fxPickTarget(c, N, `✨ <b>${esc(nm)}</b><br>Tap the ${cap(a.color)} Grandwalker Nexus that may receive the cores (glowing).`)) || N[0];
-    let toS = 0, toN = 0;
-    for (let i = 0; i < m; i++) {
-      let dest = nx ? 'nexus' : 'self';
-      if (nx && !c.p.cpu) dest = await ask({ title: `✨ ${esc(nm)}`, peek: true, html: `Core ${i + 1}/${m} from the Void goes to:`, buttons: [{ label: 'This Spirit', cls: 'primary', value: 'self' }, { label: CARDS[nx.id].name, cls: 'blue', value: 'nexus' }] }, c.p.key) || 'self';
-      if (dest === 'nexus') toN++; else toS++;
-    }
+    let dest = nx ? 'nexus' : 'self';      // all of them on ONE card: "on this Spirit or one mono-<color> Grandwalker Nexus"
+    if (nx && !c.p.cpu) dest = await ask({ title: `✨ ${esc(nm)}`, peek: true, html: `${m} cores from the Void go to:`, buttons: [{ label: 'This Spirit', cls: 'primary', value: 'self' }, { label: CARDS[nx.id].name, cls: 'blue', value: 'nexus' }] }, c.p.key) || 'self';
+    const toN = dest === 'nexus' ? m : 0, toS = m - toN;
     takeFromVoid(c.p, m); c.src.cores += toS; if (nx) nx.cores += toN; else c.src.cores += toN; c.ctx.did = true;
     log(`${nm}: ${m} core${m === 1 ? '' : 's'} taken from the Void (${toS} to this Spirit${nx ? `, ${toN} to ${CARDS[nx.id].name}` : ''}).`); io.view({ type: 'board' }); } };
 

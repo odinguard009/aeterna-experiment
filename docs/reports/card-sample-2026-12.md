@@ -80,3 +80,20 @@ Found while searching for these patterns:
 | SD25-007 | Burst on Life loss: destroy any number of opposing Spirits up to 7000 BP in total, then may pay for the Flash; Flash: one Spirit / Ultimate +3000, or destroy a Brave of an opposing Brave Spirit | 8000 BP in total is not reached |
 | BS17-017 | own Main Step: when the own Burst is set, 1 core of an opposing Spirit to the opposing Trash | not outside the own Main Step |
 | BS72-054 | Mani; summoned / attack: destroy the opposing Spirit / Ultimate of the lowest cost, then 1 Void core on an own Spirit; braved LV2-3 attack: unless the opponent discards a Magic card from the Hand, refresh, once a turn | no core when nothing was destroyed; no refresh when a Magic is discarded, unbraved or at LV1 |
+
+## Batch 2: result (19 right, 6 wrong of 25)
+
+Judged against the build before this audit (6e08840e). Tests: `tests/unit/card_sample_2.test.mjs`; BS36-059, 26RBS01-054 and the Advent part of BS44-RV005 were compared by reading only.
+
+| ID | What was wrong | Same mistake elsewhere |
+|---|---|---|
+| 26RBS02-086, 26RBS03-044 | True Release: the Soul Core alone did not give LV2 (Standard rule 12-2-1-1) | 117 cards in total printed the head without the marker |
+| 26RBS03-044 | also: summoned twice, the When Blocks effect still ran once (official Q&A: twice) | the action itself |
+| BS49-033 | a player could split the 2 cores; the text puts both on one card | only this card |
+| BS57-048 | did not return to the Hand when an opposing effect took its last cores (official Q&A) | every "leaves the Field" effect printed at LV2 or higher |
+| BS72-054 | an unaffected Spirit with the lowest cost made the effect fail; official Q&A: the next lowest one is destroyed | every "lowest / highest cost or BP" effect |
+| BS74-064 | "unaffected" on a card of cost 4 or less still stopped the destroy effects (official Q&A) | the flag itself |
+
+## Decision (cards 1-50)
+
+11 of 50 were wrong, more than 10 before the sample was finished, so the plan's last row applies: **no new cards until every complete card was checked by pattern**. Cards 51-100 stay unopened (three of them are already known to be wrong by a pattern) and measure the result after the pattern checks.
