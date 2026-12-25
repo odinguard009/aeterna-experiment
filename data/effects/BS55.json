@@ -89,7 +89,13 @@
      "match": {
       "name": [
        "HeavenlyDemon",
-       "Six Heaven"
+       "Six Heaven",
+       "Divine Demon-God",
+       "Tenma Nobunaga",
+       "Dairokuten Maou"
+      ],
+      "notName": [
+       "Six Heaven Castle"
       ]
      },
      "if": {
@@ -545,12 +551,14 @@
       {
        "name": [
         "Six Heaven"
-       ]
+       ],
+       "type": "Spirit"
       },
       {
        "name": [
         "The Owari World"
-       ]
+       ],
+       "type": "Nexus"
       }
      ]
     },
@@ -936,7 +944,8 @@
       "match": {
        "name": [
         "HeavenlyDemon",
-        "Tenma Nobunaga"
+        "Tenma Nobunaga",
+        "Dairokuten Maou"
        ]
       },
       "pay": false
@@ -959,7 +968,8 @@
       "match": {
        "name": [
         "HeavenlyDemon",
-        "Tenma Nobunaga"
+        "Tenma Nobunaga",
+        "Dairokuten Maou"
        ]
       },
       "pay": false
@@ -1186,7 +1196,15 @@
      "do": "DESTROY",
      "exhaustedOnly": true,
      "if": {
-      "controlName": "DragonKnight"
+      "ownCtrlMatch": {
+       "name": [
+        "DragonKnight",
+        "DinosaurKnight Rajiard"
+       ],
+       "notName": [
+        "The DragonKnight Wagner"
+       ]
+      }
      }
     }
    ]

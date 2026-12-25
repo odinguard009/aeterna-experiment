@@ -432,7 +432,8 @@
  {
   "id": "BS11-028",
   "mechanics": [
-   "Armor"
+   "Armor",
+   "Ice Wall"
   ],
   "effects": [
    {
@@ -667,8 +668,7 @@
     ],
     "braved": true,
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {

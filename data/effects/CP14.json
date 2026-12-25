@@ -28,6 +28,19 @@
   ]
  },
  {
+  "id": "CP14-X03",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) You can reveal four cards from your decktop.",
+   "Add an Ultimate card among them to your Hand.",
+   "Return the remaining cards to the bottom of your deck in any order you like.",
+   "[LV1][LV2][LV3] Spirit Soul: Red - When you summon an Ultimate, this Spirit gets 1 extra Red Symbol."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
   "id": "CP14-X04",
   "mechanics": [
    "Spirit Soul"
@@ -55,6 +68,45 @@
    "Return any remaining cards to the deckbottom in any order.",
    "[LV1][LV2] {{SSoul|Green}}",
    "When you're summoning an Ultimate card, this Spirit gains  (an extra Green Symbol)."
+  ]
+ },
+ {
+  "id": "CP14-X06",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop.",
+   "Add an Ultimate card among them to your Hand.",
+   "Return any remaining cards to the deckbottom in any order.",
+   "[LV1][LV2] Spirit Soul: White - When you are summoning an Ultimate card, this Spirit gains an extra White Symbol."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
+  "id": "CP14-X07",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)  You can reveal four cards from your decktop.",
+   "Add an Ultimate card among them to your Hand.",
+   "Return the remaining cards to the bottom of your deck in any order you like.",
+   "[LV1][LV2][LV3] Spirit Soul: Yellow - When you summon an Ultimate, this Spirit gets 1 extra Yellow Symbol."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
+  "id": "CP14-X08",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop.",
+   "Add an Ultimate card among them to your Hand.",
+   "Return the remaining cards to your deckbottom in any order.",
+   "[LV1][LV2] Spirit Soul: Blue - When you are summoning an Ultimate card, this Spirit gains an extra Blue Symbol."
+  ],
+  "mechanics": [
+   "Spirit Soul"
   ]
  },
  {

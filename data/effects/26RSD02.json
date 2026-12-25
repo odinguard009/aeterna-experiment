@@ -202,7 +202,9 @@
      ]
     },
     "if": {
-     "oppDepleted": true
+     "oppDepleted": true,
+     "step": "MAIN",
+     "oppTurn": false
     },
     "lv": [
      2
@@ -317,7 +319,8 @@
      "do": "OPP_CORES_TO_RESERVE",
      "targets": 1,
      "each": 1,
-     "untilOne": true
+     "untilOne": true,
+     "soulToo": true
     }
    ]
   },
@@ -396,7 +399,8 @@
       "untilOne": true,
       "soulToo": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send cores from it to the Reserve until one core remains. (The opponent chooses which cores to send.)"
    },
    {
     "trigger": "ATTACKS",
@@ -425,7 +429,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "OPP_CORES_TO_RESERVE",
@@ -446,7 +449,6 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 2,
-      "each": 1,
       "if": {
        "ctrl": {
         "n": 1,
@@ -455,7 +457,8 @@
         "exhausted": true
        }
       },
-      "soulToo": true
+      "soulToo": true,
+      "pool": 2
      }
     ],
     "raw": "[LV1-2] (When Summoned) Target an opposing Spirit. Send a total of two cores from it to the Reserve. If you control any exhausted \"Bloodrouse\" family Spirit, target up to two Spirits instead. (The opponent chooses which cores to send.)"
@@ -465,13 +468,13 @@
     "lv": [
      2
     ],
-    "if": {
-     "oppDepleted": true
-    },
     "actions": [
      {
       "do": "CANT_BE_BLOCKED_BY",
-      "costLe": 4
+      "costLe": 4,
+      "whileIf": {
+       "oppDepleted": true
+      }
      }
     ],
     "raw": "[LV2] (True Release) (During Attacks) If any opposing Spirit is depleted by your effects this turn, this Spirit can't be blocked by opposing Cost 4 or less Spirits."

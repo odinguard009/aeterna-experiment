@@ -16,7 +16,7 @@
        "ctrl": {
         "n": 1,
         "type": "Spirit",
-        "keyword": "Evolution"
+        "keyword": "Awaken"
        }
       }
      }
@@ -88,9 +88,11 @@
     "actions": [
      {
       "do": "REFRESH_SPIRIT",
-      "other": true,
       "match": {
-       "keyword": "Awaken"
+       "keyword": "Awaken",
+       "notName": [
+        "DarkDinohound"
+       ]
       }
      }
     ]
@@ -571,7 +573,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "lv": [
      1,
@@ -650,7 +652,8 @@
       "name": [
        "Pentan",
        "Empereur"
-      ]
+      ],
+      "notName": "Wonderland Trump Pentans"
      },
      "step": "DRAW",
      "oppTurn": false
@@ -842,7 +845,8 @@
       "keyword": "Awaken"
      }
     }
-   ]
+   ],
+   "noMain": true
   }
  },
  {
@@ -928,7 +932,8 @@
       {
        "do": "OPP_CORES_TO_RESERVE",
        "targets": 1,
-       "each": 1
+       "each": 1,
+       "toVoid": true
       }
      ]
     },
@@ -950,22 +955,14 @@
    "value": 0,
    "actions": [
     {
-     "do": "GRANT_FX",
-     "to": "all",
-     "until": "turn",
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own",
+     "battle": "attacking",
      "match": {
       "family": [
        "Winged Beast",
        "Plant Spirit"
-      ]
-     },
-     "fx": {
-      "trigger": "ATTACKS",
-      "actions": [
-       {
-        "do": "BP_PLUS",
-        "n": 3000
-       }
       ]
      }
     }

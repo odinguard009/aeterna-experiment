@@ -15,7 +15,10 @@
      "name": [
       "Wurm"
      ],
-     "color": "red"
+     "color": "red",
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
+     ]
     },
     "optional": true,
     "actions": [
@@ -39,8 +42,19 @@
     "to": "own",
     "match": {
      "name": [
-      "Crimson",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
+      "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     }
    }
@@ -70,6 +84,9 @@
       "match": {
        "name": [
         "Wurm"
+       ],
+       "notName": [
+        "SengokuSuperDragon Siegwurm-Nova"
        ]
       },
       "from": "handOrSoul"
@@ -85,8 +102,19 @@
     ],
     "match": {
      "name": [
-      "Crimson",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
+      "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     },
     "optional": true,
@@ -115,8 +143,19 @@
     "optional": true,
     "match": {
      "name": [
-      "Crimson",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
+      "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     },
     "actions": [
@@ -147,7 +186,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "CORE_TO_NEXUS",
@@ -156,7 +194,8 @@
        "name": [
         "Contractor Ometeotl"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "SOUL_TO_NEXUS",
@@ -408,7 +447,10 @@
      2,
      3
     ],
-    "flag": "CORES_DRAW"
+    "flag": "CORES_DRAW",
+    "if": {
+     "step": "ATTACK"
+    }
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -419,6 +461,9 @@
     "match": {
      "name": [
       "Wurm"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     },
     "optional": true,
@@ -427,11 +472,25 @@
       "do": "RETURN_TRASH",
       "match": {
        "name": [
-        "Crimson"
+        "CrimsonDragonStar",
+        "CrimsonS",
+        "CrimsonT",
+        "Crimson Meteor Defense",
+        "Crimson Howling Effect",
+        "Crimson Lavafalls",
+        "Ruby Empty Sky",
+        "Crimson Crater",
+        "Crimson Flame"
        ]
-      }
+      },
+      "anyType": true
      }
-    ]
+    ],
+    "lifeFx": "by",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ],
   "fxComplete": true,
@@ -451,11 +510,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 7000
+      "bpLe": 7000,
+      "may": true
      },
      {
       "do": "SOUL_TO_NEXUS",
@@ -481,11 +540,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 7000
+      "bpLe": 7000,
+      "may": true
      },
      {
       "do": "SOUL_TO_NEXUS",
@@ -608,8 +667,19 @@
      "n": 10000,
      "match": {
       "name": [
-       "Crimson",
+       "CrimsonDragonStar",
+       "CrimsonS",
+       "CrimsonT",
+       "Crimson Meteor Defense",
+       "Crimson Howling Effect",
+       "Crimson Lavafalls",
+       "Ruby Empty Sky",
+       "Crimson Crater",
+       "Crimson Flame",
        "Wurm"
+      ],
+      "notName": [
+       "SengokuSuperDragon Siegwurm-Nova"
       ]
      }
     },
@@ -635,8 +705,19 @@
       "n": 5,
       "match": {
        "name": [
-        "Crimson",
+        "CrimsonDragonStar",
+        "CrimsonS",
+        "CrimsonT",
+        "Crimson Meteor Defense",
+        "Crimson Howling Effect",
+        "Crimson Lavafalls",
+        "Ruby Empty Sky",
+        "Crimson Crater",
+        "Crimson Flame",
         "Wurm"
+       ],
+       "notName": [
+        "SengokuSuperDragon Siegwurm-Nova"
        ]
       },
       "onlyCards": true,
@@ -955,7 +1036,11 @@
    "{{Burst|After your Life is reduced}} Either summon this card without paying the cost, or Contract Advent it, treating (Soul Core) as being sent to the Trash.",
    "[LV1][LV2] (When Summoned/Advents) You can heavy exhaust three opposing Spirits/Ultimates.",
    "[LV2] Flash - (Either Attack Step) Once per turn, by sending a core, besides , from your Field/Trash to the Void, refresh one of your \"Argent\"."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "BS75-028",
@@ -1150,20 +1235,20 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
       "kind": "any",
-      "to": "hand"
+      "to": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
       "n": 1,
       "if": {
-       "oppHandGe": 6,
-       "prev": true
-      }
+       "oppHandGe": 6
+      },
+      "may": true
      }
     ],
     "spiritOnly": true
@@ -1174,20 +1259,20 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
       "kind": "any",
-      "to": "hand"
+      "to": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
       "n": 1,
       "if": {
-       "oppHandGe": 6,
-       "prev": true
-      }
+       "oppHandGe": 6
+      },
+      "may": true
      }
     ],
     "spiritOnly": true
@@ -1225,7 +1310,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -1277,7 +1361,11 @@
    "[LV1][LV2] (When Advents/Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. If you have six counters or more, this effect can't be prevented by opposing effects.",
    "[LV1][LV2] {{uha|∞}} This Spirit is unaffected by opposing effects with the same color as the symbols on their Field.",
    "[LV2] (When Attacks/Blocks) During this battle, this Spirit can gain the BP and all symbols of another exhausted Spirit you control."
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS75-039",
@@ -1289,7 +1377,11 @@
    "Flash - {{Contract Advent|\"Argent\" & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (Start of Opposing Attack Step) You can target an opposing Spirit/Ultimate. That target must attack at the start of this step if possible.",
    "During OC [LV2] (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the Hand. After this effect resolves, if the number of cards in your Hand is equal or inferior to the opponent's, you can draw a card."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS75-040",
@@ -1301,7 +1393,11 @@
    "Flash - {{Contract Advent|\"Argent\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents/Blocks) You can discard your entire Hand. When any \"Argent\" is discarded via this effect, banish all cards in the opposing Trash, and you draw three cards.",
    "During OC [LV2] You can pay one cost to summon a Cost 7 or less \"Argent\" discarded from the Hand via this Spirit's effect."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS75-041",
@@ -1381,6 +1477,12 @@
   ],
   "mirageNexus": {
    "name": "Contractor Indra"
+  },
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
   }
  },
  {
@@ -1427,7 +1529,7 @@
       "cost": {
        "do": "OWN_NEXUS_CORE_TO_VOID",
        "n": 1,
-       "name": "Indra"
+       "name": "Contractor Indra"
       },
       "then": [
        {
@@ -1776,7 +1878,8 @@
        }
       ]
      }
-    ]
+    ],
+    "noBurst": true
    }
   ],
   "residual": []
@@ -1861,7 +1964,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -1870,12 +1972,14 @@
       "lv": [
        2,
        3
-      ]
+      ],
+      "may": true
      },
      {
       "do": "VOID_TO_LIFE",
       "n": 1,
-      "lifeLe": 3
+      "lifeLe": 3,
+      "may": true
      }
     ]
    },
@@ -1886,7 +1990,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -1895,12 +1998,14 @@
       "lv": [
        2,
        3
-      ]
+      ],
+      "may": true
      },
      {
       "do": "VOID_TO_LIFE",
       "n": 1,
-      "lifeLe": 3
+      "lifeLe": 3,
+      "may": true
      }
     ]
    },
@@ -2265,7 +2370,10 @@
    "Grandwalker Nexus"
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
   },
   "effects": [
    {
@@ -2287,33 +2395,24 @@
       }
      }
     ],
-    "raw": "[Mirage COST 2] During Set (Flash)(Either Attack Step): once per turn, by sending your Soul Core from your Nexus to the Trash, destroy an opposing 10000 BP or less Spirit. [LV1] When the opponent would activate any Deck-discarding effect, by sending your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus, during this turn, cards can't be discarded from either player's deck."
+    "raw": "[Mirage COST 2] During Set (Flash)(Either Attack Step): once per turn, by sending your Soul Core from your Nexus to the Trash, destroy an opposing 10000 BP or less Spirit. [LV1] When the opponent would activate any Deck-discarding effect, by sending your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus, during this turn, cards can't be discarded from either player's deck.",
+    "if": {
+     "attackStep": true
+    }
    },
    {
-    "trigger": "ACTIVATE",
+    "trigger": "STATIC",
+    "flag": "DECK_LOCK_ON_MILL",
+    "to": "self",
     "lv": [
      1
     ],
-    "timing": [
-     "FLASH"
-    ],
-    "once": true,
-    "actions": [
-     {
-      "do": "SOUL_TO_NEXUS",
-      "match": {
-       "name": [
-        "Contractor Ometeotl"
-       ]
-      }
-     },
-     {
-      "do": "DECK_LOCK_TURN",
-      "if": {
-       "prev": true
-      }
-     }
-    ]
+    "match": {
+     "name": [
+      "Contractor Ometeotl"
+     ],
+     "type": "Nexus"
+    }
    }
   ],
   "fxComplete": true
@@ -2741,7 +2840,8 @@
        "Lava Fish"
       ]
      },
-     "costLe": 8
+     "costLe": 8,
+     "may": true
     }
    ],
    "thenFlash": true,
@@ -2816,7 +2916,8 @@
        "to": "deckBottom",
        "kind": "nexus"
       }
-     ]
+     ],
+     "ask": true
     }
    ]
   }
@@ -2977,10 +3078,10 @@
      3
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      },
      {
       "do": "LIFE_TO_RESERVE_PER_CAB",
@@ -2988,7 +3089,8 @@
        "underCostGe": 6,
        "attackStep": true,
        "oppTurn": false
-      }
+      },
+      "may": true
      }
     ],
     "onceKey": "ref"
@@ -3001,10 +3103,10 @@
      3
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      },
      {
       "do": "LIFE_TO_RESERVE_PER_CAB",
@@ -3012,7 +3114,8 @@
        "underCostGe": 6,
        "attackStep": true,
        "oppTurn": false
-      }
+      },
+      "may": true
      }
     ],
     "onceKey": "ref",
@@ -3131,8 +3234,7 @@
        ]
       ]
      }
-    ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) By exhausting two \"Fungal Bed\" you control, either heavy exhaust an opposing Spirit/Ultimate, or refresh one of your Spirits/Ultimates."
+    ]
    }
   ]
  },
@@ -3183,10 +3285,10 @@
        "family": [
         "Prismwing"
        ]
-      }
+      },
+      "may": true
      }
-    ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, during this turn, an opposing Spirit/Ultimate becomes 1000 BP. Then, you can immediately use one of the Flash effects of a \"Prismwing\" family Magic card from your Trash, without paying the cost."
+    ]
    }
   ]
  },
@@ -3219,7 +3321,11 @@
    "While you control no Spirits, this card becomes Cost 3.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - You can exhaust one of your \"Argent\". When you've done so, return an opposing Spirit/Ultimate with a cost equal or inferior to the target exhausted by this effect to the deckbottom, and once per turn, your counters +2.",
    "Contract Pre-Advent/Spirit [LV1][LV2] {{Armor|Red/White/Yellow|Knight}} All your \"Argent\" Spirits are unaffected by opposing Red/White/Yellow effects, and can block while exhausted."
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS75-CX03",
@@ -3550,7 +3656,11 @@
    "Flash - {{Contract Advent|Knight Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents/Attacks) Either heavy exhaust up to three opposing Spirits/Ultimates, or once per turn, you can refresh up to three of your Spirits. Then, once per game, if there is any \"Yggdrasil\" among this Spirit's pre-advent cards, you can put six cores from the Void to this Spirit.",
    "During Advent [LV2] (Your Turn) The opponent can't activate Burst effects. Also, when your Spirits are refreshed via an effect, during this turn, all those targets gain an extra Green symbol."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS75-X08",
@@ -3572,7 +3682,7 @@
       "perDistinctSoul": true
      },
      {
-      "do": "SOUL_CORE_TO_TRASH",
+      "do": "SOUL_CORE_TO_SELF",
       "if": {
        "putGe": 3,
        "viaEffect": true
@@ -3587,7 +3697,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "CORE_TO_NEXUS",
@@ -3596,7 +3705,8 @@
        "name": [
         "Contractor Mitra"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "BY",
@@ -3612,7 +3722,8 @@
        {
         "do": "REFRESH"
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "alsoBlocks": true,
@@ -3635,7 +3746,11 @@
    "Flash - {{Contract Advent|\"Argent\" & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "(Once per Turn: Same Name) When the opponent uses any Magic card during Flash Timing, before its effect resolves, you can Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash. When you've done so, immediately negate that effect.",
    "During Advent [LV2] When your other \"Argent\" Spirits are exhausted, you can refresh this Spirit. When you've done so, during this turn, the opponent can't end the Attack Step via effects."
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS75-X10",

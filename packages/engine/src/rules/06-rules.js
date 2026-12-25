@@ -154,7 +154,7 @@ function extraSymbolsOf(owner, i) {
   const seen = new Set();      // v661 (Can't Stack): one copy per card name
   for (const src of fieldList(owner)) { const SL = lvNo(src);      // v358 to:'own' + match: "all your Cost 6 or more Thunderive Spirits gain an extra Yellow symbol"
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== 'EXTRA_SYMBOL' || e.to !== 'own' || (e.lv && !e.lv.includes(SL)) || !fxMatch(CARDS[i.id], e.match, i) || notForUlt(src, i) || !fxIf(owner, opp, e.if, { selfInst: src })) continue;
+      if (e.trigger !== 'STATIC' || e.flag !== 'EXTRA_SYMBOL' || e.to !== 'own' || (e.lv && !e.lv.includes(SL)) || !fxMatch(CARDS[i.id], e.match, i) || notNexus(e, i) || notForUlt(src, i) || !fxIf(owner, opp, e.if, { selfInst: src })) continue;
       if (e.noStack) { const nk = CARDS[src.id].name; if (seen.has(nk)) continue; seen.add(nk); }
       for (let k = 0; k < (e.n || 1); k++) out.push([e.color]); } }
   return out;
@@ -255,7 +255,7 @@ function effCost(p, card) {                       // cost reduction is mandatory
   let syms; SUM_CARD = card; try { syms = fieldSymbols(p, card.soulReduce, true); } finally { SUM_CARD = null; }
   if (trashSymsOn(p, card)) for (const t of p.trash) for (const x of symbolAttrs(CARDS[t.id])) syms.push(x);   // v0.47 Lightning Tempest: "you can also use symbols from your Trash to reduce the cost; v192 trashSymbolsIf {attacksGe} ("if you've made N or more attacks this turn")
   for (const x of summonSymbols(p, card)) syms.push(x);
-  symFixedOnSummon(p, card, syms);
+  symFixedOnSummon(p, card, syms); syms.push(...freeRedSyms(p, card));
   const extra = extraReduction(p, card), lp = legacyPlan(p, card, syms, extra);
   const r = lp ? lp.total : reductionOf(card, syms, extra);
   const hc = handCostSet(p, card), base = hc == null ? card.cost : hc;
@@ -418,7 +418,7 @@ function draw(p, n) {
   return k;
 }
 /* the owner's Hand grew by k through an own effect: the opponent sees an "opposing Hand increase" */
-function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k }); }
+function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key) }); }
 function summon(p, inst, plan, opts) {
   if (CARDS[inst.id].type === 'Magic') return;      // PF1: a Magic is never summoned/deployed
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);
@@ -455,7 +455,8 @@ function setBurst(p, inst, mirage) {          // the Burst Area holds one card: 
 }
 /* v382 "When you / the opponent set(s) a Burst": BURST_SET for the setter's Field, OPP_BURST_SET for the other side (face-up Mirages do not count) */
 async function fireBurstSet(p) { if (!G || G.over) return; await fireFxBoth([{ owner: p, trigger: 'BURST_SET', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_BURST_SET', src: null, ctx: {} }]); }
-const mirageUsable = (p, inst) => !!CARDS[inst.id].mirage && !p.mirageSetThisTurn && CARDS[inst.id].mirage.cost <= coresAvailable(p);
+const mirageCost = (p, card) => Math.max(0, card.mirage.cost - reductionOf({ reduction: card.mirage.reduction }, fieldSymbols(p, false, true)));      // v669 the Mirage cost has its own reduction symbols, filled by the Field like any cost
+const mirageUsable = (p, inst) => !!CARDS[inst.id].mirage && !p.mirageSetThisTurn && mirageCost(p, CARDS[inst.id]) <= coresAvailable(p);
 
 /* Magic cards: [Main] in the Main Step, [Flash] also in the Flash Timings of a battle */
 function magicFx(card, ctx) {                       // a Magic card can have a different effect for Main and Flash: magic.by = { MAIN: {...}, FLASH: {...} }
@@ -469,7 +470,14 @@ function magicFxAt(p, inst, ctx) {
   const card = CARDS[inst.id], m = magicFx(card, ctx), tu = card.magic && card.magic.trashUse;
   return m && tu && tu.actions && magicFromTrash(p, inst) ? Object.assign({}, m, { effect: 'ACTIONS', actions: tu.actions }) : m;
 }
-function magicTrashOK(p, inst) { const tu = CARDS[inst.id].magic && CARDS[inst.id].magic.trashUse; return !!tu && (!tu.if || fxIf(p, G.p[other(p.key)], tu.if)); }
+function magicTrashOK(p, inst) { const tu = CARDS[inst.id].magic && CARDS[inst.id].magic.trashUse; return !!tu && (!tu.if || fxIf(p, G.p[other(p.key)], tu.if)) && (!tu.gwToVoid || !!trashUseNexus(p, tu)) && !(tu.onceGame && p.onceGame && p.onceGame['trashuse:' + CARDS[inst.id].name]); }
+const trashUseNexus = (p, tu) => p.nexus.find(n => isGW(n) && n.cores >= tu.gwToVoid && fxMatch(CARDS[n.id], tu.match));
+function payTrashUse(p, card) {      // v671 the printed price of a use from the Trash
+  const tu = card.magic.trashUse; if (!tu) return;
+  if (tu.onceGame) (p.onceGame = p.onceGame || {})['trashuse:' + card.name] = true;
+  const n = tu.gwToVoid && trashUseNexus(p, tu); if (!n) return;
+  n.cores -= tu.gwToVoid; p.void += tu.gwToVoid; nexusVoided(p, n.uid); log(`${who(p)} ${p.cpu ? 'sends' : 'send'} ${tu.gwToVoid} core${tu.gwToVoid === 1 ? '' : 's'} from ${CARDS[n.id].name} to the Void.`);
+}
 const magicSources = (p, ctx) => p.hand.concat(p.trash.filter(t => CARDS[t.id].type === 'Magic' && magicTrashOK(p, t) && magicUsable(p, t, ctx))).concat(magicSoulSrc(p, ctx));
 function magicTargets(p, inst, ctx) {                    // null = no target needed, [] = needed but none available
   const m = magicFx(CARDS[inst.id], ctx); if (!m || !m.effect) return null;
@@ -552,7 +560,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   if (card.magic && card.magic.once) { p.onceUsed = p.onceUsed || {}; p.onceUsed['magic:' + card.name] = G.turnNo; }      // v303
   inst.soulPaid = false;
   const smHolder = sm ? soulMagicHolder(p) : null;              // chosen before the card leaves the Hand (symbols stay as they are)
-  removeFrom(p.hand, inst); if (fromTrash) removeFrom(p.trash, inst); if (magicFromSoul(p, inst)) { removeFrom(p.soulState, inst); inst.inSoulState = false; }
+  removeFrom(p.hand, inst); if (fromTrash) { removeFrom(p.trash, inst); payTrashUse(p, card); } if (magicFromSoul(p, inst)) { removeFrom(p.soulState, inst); inst.inSoulState = false; }
   if (sm) {                                                     // v0.64 Soul Magic: the whole cost is the Soul Core, which goes to the Trash
     inst.soulPaid = true;
     if (smHolder === 'reserve') p.reserve.soul = false; else smHolder.soul = false;
@@ -584,8 +592,8 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   if (G && G.attacker && G.battleMagic) G.battleMagic.push({ key: p.key, inst });      // v0.78 Brilliance: Magic used during this battle
   /* v0.116 "When you use a <family>/<colour> Magic card": the Magic is in the Trash by now; a Burst is not a use of a Magic card */
   if (!fromBurst && G && !G.over) {
-    p.magicTurn = (p.magicTurn && p.magicTurn.turn === G.turnNo) ? p.magicTurn : { turn: G.turnNo, cards: [] };
-    p.magicTurn.cards.push(inst.id);
+    p.magicTurn = (p.magicTurn && p.magicTurn.turn === G.turnNo) ? p.magicTurn : { turn: G.turnNo, cards: [], main: [] };
+    p.magicTurn.cards.push(inst.id); if (ch.ctx === 'main') (p.magicTurn.main = p.magicTurn.main || []).push(p.magicTurn.cards.length - 1);      // v670 main: cast for its Main effect
     await fireFx(p, 'MAGIC_USED', null, { subject: inst });
     if (ch.ctx === 'flash') await fireFx(p, 'FLASH_RESOLVED', null, { subject: inst });      // v582 "after your Flash effect resolves" (Release)
     if (!G.over) await bpReachedCheck(p, 'fire', ch.ctx === 'flash');

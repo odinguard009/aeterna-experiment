@@ -36,7 +36,7 @@ async function doBattleInner(attKey, att) {
   if (att.exhausted && !att.heavy) { att.heavy = true; log(`${CARDS[att.id].name}: Pursuit, heavily exhausted to attack.`); }      // v408 PURSUIT
   att.exhausted = true; G.battleNo = (G.battleNo || 0) + 1; G.blocker = null;      // v0.68: battle counter for (Once Per Battle) / "during this battle" (02l)
   log(`${who(A)} ${A.cpu ? 'attacks' : 'attack'} with ${CARDS[att.id].name} (${bpOf(att)} BP).`);
-  G.attacker = att;
+  G.attacker = att; turnGrantsOn(A, att);
   io.view({ type: 'board' }); await wait(450);
   await fireFxMulti([{ owner: A, trigger: 'ATTACKS', src: att, ctx: { attacker: att } }, { owner: A, trigger: 'ALLY_ATTACKS', src: att, ctx: { attacker: att } }, { owner: D, trigger: 'OPP_ATTACKS', src: att, ctx: { attacker: att } }].concat(exhaustedEvs(null, null, [att], att.heavy)));   // one simultaneous pool
   if (G.over) { G.attacker = null; return; }
@@ -62,7 +62,7 @@ async function doBattleInner(attKey, att) {
   if (blk && !atkT && !(await payAbTax(D, blk, 'block'))) blk = null;
   if (blk && !atkT && !(await payBlockTax(D, att, blk))) blk = null;
   if (blk) {
-    G.blocker = blk; const tired = exhaustedEvs(null, null, [blk].concat(team).filter((x, i, L) => !x.exhausted && L.indexOf(x) === i));      // v661 the block declaration exhausts them
+    G.blocker = blk; G.blockedNo = G.battleNo; const tired = exhaustedEvs(null, null, [blk].concat(team).filter((x, i, L) => !x.exhausted && L.indexOf(x) === i));      // v661 the block declaration exhausts them
     if (atkT) { blk.exhausted = true; log(`${CARDS[att.id].name} attacks ${CARDS[blk.id].name} (${bpOf(blk)} BP) directly.`); }      // official Q&A BS59-011 / Q31705: the targeted Spirit is treated as declaring a block, so a refreshed one is exhausted (it cannot block again this turn)
     else { blk.exhausted = true; for (const x of team) x.exhausted = true; D.blocksThisTurn = (D.blocksThisTurn || 0) + 1;
     log(`${who(D)} ${D.cpu ? 'blocks' : 'block'} with ${CARDS[blk.id].name} (${bpOf(blk)} BP).`);
@@ -99,14 +99,22 @@ async function doBattleInner(attKey, att) {
   io.view({ type: 'board' });
   if (D.life <= 0) { win(attKey, `${poss(D)} Life reached 0`); return; }
   if (dmg > 0 && att.lifeHitNexus && att.lifeHitNexus.turn === G.turnNo) await runActions({ p: A, opp: D, src: att, ctx: {} }, { actions: [{ do: 'DESTROY', nexus: true, costLe: att.lifeHitNexus.costLe }] });      // v167 LIFE_HIT_NEXUS
-  if (dmg > 0) { await fireFxMulti([{ owner: A, trigger: 'ALLY_LIFE_HIT', src: null, ctx: { attacker: att } }, { owner: A, trigger: 'MIRAGE_OPP_LIFE', src: null, ctx: {} }, { owner: D, trigger: 'OWN_LIFE_HIT', src: null, ctx: { attacker: att } }, { owner: D, trigger: 'MIRAGE_OWN_LIFE', src: null, ctx: {} }]); if (G.over) return; }
+  if (dmg > 0) { await fireFxMulti([{ owner: A, trigger: 'ALLY_LIFE_HIT', src: null, ctx: { attacker: att } }, { owner: A, trigger: 'MIRAGE_OPP_LIFE', src: null, ctx: {} }, { owner: D, trigger: 'OWN_LIFE_HIT', src: null, ctx: { attacker: att, byOpp: true } }, { owner: D, trigger: 'MIRAGE_OWN_LIFE', src: null, ctx: {} }]); if (G.over) return; }
   if (dmg > 0 && D.lifeHitDestroy === G.turnNo && !CARDS[att.id].tribute && A.spirits.includes(att) && !fxImmune(A, att)) { log(`${CARDS[att.id].name} is destroyed by ${poss(D)} trap.`); removeSpirit(A, att, 'destroyed', true); checkDepletion(A); if (G.over) return; }      // v329 LIFE_HIT_DESTROY_TURN
   await maybeBurst(D, 'LIFE_DECREASE', { attacker: att });
   await flushBursts();
   io.view({ type: 'board' });
 }
 /* Burst: a face-down card in the Burst Area flips when its condition happens. All effects are engine actions (card.burst = {when, actions}). */
+/* v670 Life reduced by an effect (not by the attack itself): the "when your / the opposing Life is reduced" effects answer too, before the Burst. lifeFx 'any' = "when the opposing Life is reduced",
+   'by' = "when your X Spirit reduces it" (the Spirit whose effect did it), byAttack = printed "by the attack". own = the player paid the Life as a cost. */
+async function lifeFxHit(D, own) {
+  const A = G.p[other(D.key)], src = !own && FX_CUR && FX_CUR.src, sp = src && ['Spirit', 'Ultimate'].includes(CARDS[src.id].type) ? src : null, ev = (owner, trigger, ctx) => ({ owner, trigger, src: null, ctx });
+  await fireFxMulti([ev(A, 'ALLY_LIFE_HIT', { attacker: G.attacker, lifeFx: 'any' }), ...(sp ? [ev(A, 'ALLY_LIFE_HIT', { attacker: sp, lifeFx: 'by' })] : []), ev(A, 'MIRAGE_OPP_LIFE', {}),
+    ev(D, 'OWN_LIFE_HIT', { attacker: sp, byOpp: !own, lifeFx: 'any' }), ev(D, 'MIRAGE_OWN_LIFE', {})]);
+}
 async function maybeBurst(owner, trigger, ctx) {      // v435 LIFE_ANY: a Life reduction also lets the other player's "your Life or the opposing Life" Burst answer
+  if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.attacker) && G && !G.over) { await lifeFxHit(owner, !!(ctx && ctx.selfCost)); if (G.over) return; }
   const r = await maybeBurst1(owner, trigger, ctx);
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await maybeBurst1(G.p[other(owner.key)], 'OPP_LIFE_DECREASE', {});
   if (!r && trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeFlashDiscard(owner);
@@ -134,7 +142,7 @@ const burstKindLocked = (p, b) => { const k = G.noBurstType, c = CARDS[b.id]; re
 async function maybeBurst1(owner, trigger, ctx) {
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeHandFx(owner);      // v411 magic.lifeHand
   const b = (ctx && ctx.fromSoul) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)
-  if (G.noBurst === owner.key) return false;           // v0.38 "the opponent can't activate Burst effects" (this battle)
+  if (G.noBurst === owner.key || G.noBurst === 'both') return false;           // v0.38 "the opponent can't activate Burst effects" (this battle)
   if (burstLocked(owner)) return false;      // v340 static NO_OPP_BURST
   if (burstKindLocked(owner, b)) return false;
   const def = CARDS[b.id].burst, opp = G.p[other(owner.key)];
@@ -215,8 +223,8 @@ async function flushBursts() {                         // queued Bursts and even
     } else if (ev.type === 'HAND_UP') {
       const q = G.p[other(ev.key)];
       if (handUpLocked(ev.key)) continue;      // v456 NO_OPP_HANDUP (Yellodianna)
-      if (!(ev.noColor && q.burst && CARDS[q.burst.id].color === ev.noColor)) G.burstQ.push({ key: q.key, when: 'OPP_HAND_UP' });
-      await fireFx(q, 'OPP_HAND_UP', null, { noColor: ev.noColor, handN: ev.k, noNexus: ev.noNexus });
+      if (ev.byOppFx && !(ev.noColor && q.burst && CARDS[q.burst.id].color === ev.noColor)) G.burstQ.push({ key: q.key, when: 'OPP_HAND_UP' });
+      await fireFx(q, 'OPP_HAND_UP', null, { noColor: ev.noColor, handN: ev.k, byOppFx: ev.byOppFx, noNexus: ev.noNexus });
     } else if (ev.type === 'REMOVED') {
       { const q = G.p[other(ev.key)]; if (q.burst && CARDS[q.burst.id].burst && CARDS[q.burst.id].burst.also && CARDS[q.burst.id].burst.also.when === 'OPP_REMOVED') G.burstQ.push({ key: q.key, when: 'OPP_REMOVED' }); }      // v497 "When cards are put onto the opposing Removed Zone, you can immediately activate this set card"
       await fireFx(G.p[other(ev.key)], 'OPP_REMOVED', null, {});
@@ -234,7 +242,7 @@ async function flushBursts() {                         // queued Bursts and even
     } else if (ev.type === 'NEXUS_SOUL') {
       await fireFx(G.p[ev.key], 'NEXUS_SOUL', ev.inst, { subject: ev.inst, byOppFx: !!ev.byOppFx });      // v521 "When your Grandwalker Nexuses enter Soul State due to opposing effects"
     } else if (ev.type === 'NEXUS_DIED') {
-      await fireFx(G.p[ev.key], 'ALLY_NEXUS_DESTROYED', ev.inst, { subject: ev.inst, byBattle: !!ev.byBattle, byOppFx: !!ev.byOppFx });      // v189 "When your Nexuses ... are destroyed"
+      await fireFx(G.p[ev.key], 'ALLY_NEXUS_DESTROYED', ev.inst, { subject: ev.inst, left: !!ev.left, byBattle: !!ev.byBattle, byOppFx: !!ev.byOppFx });      // v189 "When your Nexuses ... are destroyed"
     } else if (ev.type === 'OPP_DIED') {
       await fireFx(G.p[other(ev.key)], 'OPP_DIED', ev.inst, { subject: ev.inst, bp: ev.bp });      // v192 "When opposing Spirits are destroyed"
     } else if (ev.type === 'DESTROYED') await fireFx(G.p[ev.key], 'DESTROYED', ev.inst, { subject: ev.inst, byOpp: !!ev.byOpp, byOppFx: !!ev.byOppFx, depl: !!ev.depl });

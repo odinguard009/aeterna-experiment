@@ -9,6 +9,8 @@
 // 2026-11-12 (v0.233.2): seed 11 re-pinned 'player' / '15d4bfc' -> 'opponent' / '6029246d' after the Soul Core on a Grandwalker Nexus stopped paying costs (rules audit RA-03); checked: reverting only that engine change gives the old pin back.
 // 2026-11-13 (PF1): all six re-pinned after '+N core' / Core Charge took cores from the Void instead of the Reserve and a Nexus' Core Charge stopped answering its own deploy (winners unchanged; seeds 3 and 11 pick counts changed with the extra cores; seed 8 summon 9 -> 8 because a Magic is no longer a summon option).
 // 2026-12-24 (v0.269.0): seed 11 '95ba4830' -> 'e0457ce9' and yellow vs mitra '8b914b6' -> 'f5432e9c' after card data and exhaust / once rules were corrected from the official text (winners and pick counts unchanged; which card shifted it was not bisected).
+// 2026-12-25 (v0.277.0): seed 3 '2cc3a5ce' -> '83ad9309' and yellow vs mitra 'f5432e9c' -> '6c4300ca', 'e0457ce9' -> '2ff84e9a', '16d52596' -> 'c56b3ccb' after about 200 cards were corrected from their text.
+// 2026-12-25 (v671): seed 2 '1959edc4' -> 'f6399980' and seed 3 '83ad9309' -> 'b58cea1d': an Advent no longer gives Contractor Mitra a core (official rule, Neo-Core Charge); all CPU decisions identical.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { playHeadless, firstAnswer, loadEngine } from '../../packages/engine/headless.mjs';
@@ -18,10 +20,10 @@ after(async () => { await closeBrowser(); });
 
 test('M6-01 CPU decisions answer the port with the unchanged CPU policy: sims stay bit-identical', async () => {
   for (const [seed, winner, hash, asks] of [
-    [2, 'opponent', '1959edc4', { block: 0, summon: 8, activate: 4, revive: 0, advent: 1, brave: 5, attack: 10 }],
-    [3, 'player', '2cc3a5ce', { block: 3, summon: 14, activate: 10, revive: 0, advent: 1, brave: 6, attack: 13 }],
-    [8, 'player', 'e490564c', { block: 2, summon: 8, activate: 4, revive: 0, advent: 0, brave: 6, attack: 12 }],   // 2026-11-15: lethal defence (cpuRev 2), was 9eea206d
-    [11, 'opponent', 'e0457ce9', { block: 2, summon: 10, activate: 3, revive: 0, advent: 0, brave: 6, attack: 9 }],
+    [2, 'opponent', 'f6399980', { block: 0, summon: 8, activate: 4, revive: 0, advent: 1, brave: 5, attack: 10 }],
+    [3, 'player', 'b58cea1d', { block: 3, summon: 14, activate: 10, revive: 0, advent: 1, brave: 6, attack: 13 }],
+    [8, 'player', '3dfe7de9', { block: 2, summon: 8, activate: 4, revive: 0, advent: 0, brave: 6, attack: 12 }],   // 2026-12-25: hashes follow the corrected core charge of the Contractor Nexuses (same winners, same number of asks)
+    [11, 'opponent', '2ff84e9a', { block: 2, summon: 10, activate: 3, revive: 0, advent: 0, brave: 6, attack: 9 }],
   ]) {
     const r = await playHeadless({ seed });
     assert.deepEqual(r.errors, [], 'seed ' + seed);
@@ -35,8 +37,8 @@ test('M6-01 CPU decisions answer the port with the unchanged CPU policy: sims st
 
 test('M6-02 a human seat vs CPU: the CPU defender block pick reaches the host as a cpu-marked record and the match is unchanged', async () => {
   for (const [deckA, deckB, seed, winner, hash, asks] of [
-    ['yellow', 'mitra', 7, 'player', 'f5432e9c', 1],
-    ['mitra', 'yellow', 10, 'opponent', '16d52596', 3],
+    ['yellow', 'mitra', 7, 'player', '6c4300ca', 1],
+    ['mitra', 'yellow', 10, 'opponent', 'c56b3ccb', 3],
   ]) {
     const r = await playHeadless({ seed, deckA, deckB, human: true });
     const cpu = r.decisions.filter(d => d.cpu);

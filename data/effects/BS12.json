@@ -32,8 +32,21 @@
     ],
     "actions": [
      {
-      "do": "DESTROY",
-      "bpLeSelf": true
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLeSelf": true
+        }
+       ],
+       [
+        {
+         "do": "DESTROY_BRAVE",
+         "bpLeSelf": true
+        }
+       ]
+      ]
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit/Brave with BP equal or inferior to this Spirit's."
@@ -234,6 +247,17 @@
     ],
     "raw": "[LV1][LV2][LV3] All your \"Parasite\"/\"Shell Insect\"/\"Shellman\" family Spirits gain +1000 BP."
    }
+  ]
+ },
+ {
+  "id": "BS12-023",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Windstorm: 2 - (When Attacks) When this Spirit is blocked, the opponent exhausts two Spirits they control.",
+   "[LV2] When your Spirits are destroyed by opposing Spirit/Brave/Magic effects, refresh all your Spirits with Windstorm."
+  ],
+  "mechanics": [
+   "Windstorm"
   ]
  },
  {
@@ -883,16 +907,24 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "raw": "[LV1] (When Summoned) Draw three cards. Then, discard two cards from your Hand."
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS12-061",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] When you would Tribute, by exhausting this Nexus, treat all the cores on a Cost 3 \"Astral Soul\" family Spirit you control are sent to the specified area.",
+   "[LV2] (Your Main Step) When Braves are summoned, you draw a card."
+  ],
+  "mechanics": [
+   "Tribute"
+  ]
  },
  {
   "id": "BS12-063",
@@ -933,6 +965,28 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS12-064",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] When you would Tribute, by exhausting this Nexus, treat all the cores on a Cost 3 \"Astral Soul\" family Spirit you control are sent to the specified area.",
+   "[LV2] When your Spirit is exhausted by an opposing Spirit/Brave/Magic effect, for each Spirit exhausted, exhaust an opposing Spirit."
+  ],
+  "mechanics": [
+   "Tribute"
+  ]
+ },
+ {
+  "id": "BS12-066",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] When you would Tribute, by exhausting this Nexus, treat all the cores on a Cost 3 \"Astral Soul\" family Spirit you control are sent to the specified area.",
+   "[LV2] When your \"Astral Deity\"/\"Astral Soul\" family Spirit is destroyed, put a core from the Void to your Reserve."
+  ],
+  "mechanics": [
+   "Tribute"
+  ]
  },
  {
   "id": "BS12-074",
@@ -1038,7 +1092,8 @@
           ]
          }
         ]
-       }
+       },
+       "later": true
       }
      ]
     }

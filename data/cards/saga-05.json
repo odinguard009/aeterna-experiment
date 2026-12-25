@@ -443,7 +443,8 @@
   "block": "24",
   "saga": 5,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Charge"
   ],
   "fxComplete": false,
   "residual": [
@@ -755,7 +756,11 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ],
   "fxComplete": true,
@@ -1247,7 +1252,8 @@
   "block": "24",
   "saga": 5,
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Bunshin"
   ],
   "highSpeed": true,
   "fxComplete": false,
@@ -1649,6 +1655,9 @@
     ],
     "raw": "[LV2] (When Attacks) Return an opposing Nexus to the Hand. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Send cores from an opposing Spirit to the Reserve until only one core remains."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -2428,7 +2437,7 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 1
      }
     ],
@@ -2670,7 +2679,10 @@
    "[LV2] Assault: 2 - (When Attacks) This spirit can, twice per turn, be refreshed by exhausting one of your Nexuses."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Assault"
+  ]
  },
  {
   "id": "BS24-056",
@@ -6561,7 +6573,8 @@
   "block": "25",
   "saga": 5,
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Spirit Soul"
   ],
   "highSpeed": true,
   "fxComplete": true,
@@ -6902,7 +6915,8 @@
   "block": "25",
   "saga": 5,
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Rush"
   ],
   "highSpeed": true,
   "effects": [
@@ -7460,7 +7474,8 @@
   "block": "25",
   "saga": 5,
   "mechanics": [
-   "Spirit Soul"
+   "Spirit Soul",
+   "Charge"
   ],
   "fxComplete": false,
   "residual": [
@@ -7658,7 +7673,8 @@
   "block": "25",
   "saga": 5,
   "mechanics": [
-   "Holy Life"
+   "Holy Life",
+   "Rush"
   ],
   "effects": [
    {
@@ -9682,7 +9698,8 @@
   "block": "25",
   "saga": 5,
   "mechanics": [
-   "Ultra Armor"
+   "Ultra Armor",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -10825,7 +10842,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS26-018",
@@ -11793,7 +11813,10 @@
    "[LV2] (When Destroyed by the Opponent) Activate this Spirit's \"Summon Bolt\"."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Summon Bolt"
+  ]
  },
  {
   "id": "BS26-040",
@@ -11987,7 +12010,10 @@
    "[LV2] (When Attacks) This Spirit gets BP+ (Total BP of all your exhausted Ultimates)."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Assault"
+  ]
  },
  {
   "id": "BS26-045",
@@ -12548,7 +12574,8 @@
       ],
       "if": {
        "utHit": true
-      }
+      },
+      "ask": true
      }
     ],
     "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, by destroying an opposing Cost 5 or less Spirit, put a core from Void to your Reserve."
@@ -12603,7 +12630,10 @@
    "█ Destroy 1 opposing Ultimate in battle with 10000 BP or below."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Trigger Counter"
+  ]
  },
  {
   "id": "BS26-053",
@@ -12678,7 +12708,10 @@
    "[When Braved] When opposing Ultimates are depleted by your effects, draw a card from your deck."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Trigger Counter"
+  ]
  },
  {
   "id": "BS26-055",
@@ -12844,7 +12877,10 @@
    "[When Braved] (When Blocks) This Spirit gains +5000 BP. If it is blocking an opposing Ultimate, also, this Spirit gains +5000 BP."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Ultra Armor"
+  ]
  },
  {
   "id": "BS26-059",
@@ -12883,7 +12919,10 @@
    "[When Braved] (When Battles) This Spirit gains +3000 BP."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Trigger Counter"
+  ]
  },
  {
   "id": "BS26-060",
@@ -12922,7 +12961,10 @@
    "[When Braved] (When Blocks) During this battle, give an opposing Ultimate -3000 BP."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Trigger Counter"
+  ]
  },
  {
   "id": "BS26-061",
@@ -13334,7 +13376,10 @@
    "█ Destroy 1 opposing Ultimate in battle with 20000 BP or above."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Trigger Counter"
+  ]
  },
  {
   "id": "BS26-073",
@@ -13387,7 +13432,10 @@
    "Flash- Move 1 core from any opposing Spirits to the Reserve.",
    "If a Spirit with cost 5 or more is depleted by this effect, move 1 core from your Trash to your Life."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Trigger Counter"
+  ]
  },
  {
   "id": "BS26-075",
@@ -13439,7 +13487,10 @@
    "In addition, if the hit card is a Spirit card, the Ultimate Trigger is guarded.",
    "Flash- Exhaust 2 Cost 5 or below Opposing Spirits."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Trigger Counter"
+  ]
  },
  {
   "id": "BS26-077",
@@ -13567,7 +13618,10 @@
    "Flash- Target an opposing Spirit/Ultimate.",
    "During this turn, that Spirit/Ultimate can't attack/block."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Trigger Counter"
+  ]
  },
  {
   "id": "BS26-081",
@@ -14068,7 +14122,10 @@
    "[LV1][LV2][LV3] Spirit Soul: Red - When you are summoning an Ultimate card, this Spirit gains an extra Red symbol."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "BS27-002",
@@ -14224,7 +14281,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "U"
+  "rcode": "U",
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS27-005",
@@ -14920,7 +14980,10 @@
    "[LV2] When you summon an \"Incarnate\" family Ultimate, move 1 core from Void to that Ultimate."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "U"
+  "rcode": "U",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "BS27-020",
@@ -16338,7 +16401,10 @@
    "[LV2][LV3] (Your Attack Step) When your Nexuses are exhausted by the \"Assault\" effect of your Spirits/Ultimates, destroy an opposing Nexus."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Assault"
+  ]
  },
  {
   "id": "BS27-049",
@@ -17404,7 +17470,12 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "byAttack": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -17417,7 +17488,12 @@
       "n": 2
      }
     ],
-    "braved": true
+    "braved": true,
+    "byAttack": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true,
@@ -17472,7 +17548,8 @@
         "do": "VOID_TO_SELF",
         "n": 1
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "When Braved (When Brave Attack) By destroying an opposing Cost 3 or less Spirit, put a core from Void to this Spirit."
@@ -17735,7 +17812,8 @@
   "block": "27",
   "saga": 5,
   "mechanics": [
-   "Trigger Counter"
+   "Trigger Counter",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -18029,7 +18107,10 @@
    "[LV2][LV3] (When Attacks) The opponent can't use Cost 3/4 Magic."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "mechanics": [
+   "Assault"
+  ]
  },
  {
   "id": "BS27-X03",
@@ -18498,7 +18579,10 @@
    "[LV1][LV2][LV3] True-Clash (When Attacks) The opponent must block with their Spirits/Ultimates if possible. {{Rush|Green}} (While you have Green symbols, the following effect activates next) : Put a core from the Void to this Spirit. : The opponent can't activate their Bursts."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS28-005",
@@ -19161,7 +19245,8 @@
   "block": "28",
   "saga": 5,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Poison Blade"
   ],
   "fxComplete": false,
   "residual": [
@@ -20231,6 +20316,9 @@
     "match": {
      "name": [
       "Pentan"
+     ],
+     "notName": [
+      "Wonderland Trump Pentans"
      ]
     }
    }
@@ -20471,7 +20559,10 @@
    "[LV2] (Your Attack Step) All your \"Beastman\"-named Spirits gain +2000 BP."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "BS28-046",
@@ -20636,7 +20727,8 @@
   "block": "28",
   "saga": 5,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Summon Bolt"
   ],
   "fxComplete": false,
   "residual": [
@@ -20716,7 +20808,10 @@
    "[LV1][LV2] Assault: 3 - (When Attacks) This spirit can, three times per turn, be refreshed by exhausting one of your Nexuses."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Assault"
+  ]
  },
  {
   "id": "BS28-052",
@@ -22164,7 +22259,10 @@
    "[LV2][LV3] Ultra Armor: Variable - This Spirit is unaffected by opposing Spirit/Ultimate/Nexus/Magic effects of the Color(s) this Spirit currently holds."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "mechanics": [
+   "Ultra Armor"
+  ]
  },
  {
   "id": "BS28-X03",
@@ -22599,7 +22697,10 @@
    "[LV2] Change the Hit effect text of the Ultimate-Trigger of \"Overray\"/\"Ryuuman\"-named Brave Ultimates you control from \"Opposing Spirit(s)\" to \"Opposing Spirit(s)/Ultimate(s)\""
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "BS29-003",
@@ -23709,7 +23810,10 @@
    "[When Braved] [LV2] (Opposing Attack Step) Your life can only be decreased by 1 per turn per opposing Spirit/non-braved Ultimate."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Ultra Armor"
+  ]
  },
  {
   "id": "BS29-027",
@@ -26052,7 +26156,10 @@
    "█ During this turn, targeted Spirit you control gains +10000 BP. Also, if the hit card is a Green card, treat it as guard."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Trigger Counter"
+  ]
  },
  {
   "id": "BS29-077",
@@ -26081,7 +26188,10 @@
    ": Destroy a Brave on an opposing Brave Spirit.",
    ": Destroy an opposing Cost 6/7 non-braved Ultimate."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS29-078",
@@ -26243,7 +26353,8 @@
   "block": "29",
   "saga": 5,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -26712,7 +26823,10 @@
    "[LV2] Spirit Soul: Red - When you summon an Ultimate card, this Spirit gets (1 extra Red Symbol)."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "BS30-002",
@@ -27527,7 +27641,8 @@
   "block": "30",
   "saga": 5,
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Rush"
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
@@ -27545,7 +27660,7 @@
       "n": 2,
       "if": {
        "hasSymbol": "blue",
-       "viaHS": true
+       "step": "ATTACK"
       }
      },
      {
@@ -27553,7 +27668,7 @@
       "n": 1,
       "if": {
        "hasSymbol": "blue",
-       "viaHS": true
+       "step": "ATTACK"
       }
      }
     ]
@@ -27855,7 +27970,9 @@
     "bp": 5000
    }
   ],
-  "families": [],
+  "families": [
+   "Machine Beast"
+  ],
   "text": "[LV1][LV2] (When Summoned) Return an opposing Spirit to their hand. Alternatively, return 2 opposing Spirits with (When Summoned) effects to the deckbottom in any order you like.",
   "image": "Airraid-Eagle.png",
   "block": "30",
@@ -28124,7 +28241,8 @@
      ]
     },
     "if": {
-     "byOpp": true
+     "byOpp": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -32882,7 +33000,9 @@
   "saga": 5,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "Diva"
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
@@ -36718,7 +36838,10 @@
        "name": [
         "Godzilla"
        ],
-       "color": "red"
+       "color": "red",
+       "notName": [
+        "God Incarnate Godzilla"
+       ]
       },
       "from": "trash"
      }
@@ -38594,7 +38717,10 @@
    "Return the remaining cards to the bottom of your deck in any order you like.",
    "[LV1][LV2][LV3] Spirit Soul: Red - When you summon an Ultimate, this Spirit gets 1 extra Red Symbol."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "CP14-X04",
@@ -38722,7 +38848,10 @@
    "Return any remaining cards to the deckbottom in any order.",
    "[LV1][LV2] Spirit Soul: White - When you are summoning an Ultimate card, this Spirit gains an extra White Symbol."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "CP14-X07",
@@ -38764,7 +38893,10 @@
    "Return the remaining cards to the bottom of your deck in any order you like.",
    "[LV1][LV2][LV3] Spirit Soul: Yellow - When you summon an Ultimate, this Spirit gets 1 extra Yellow Symbol."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "CP14-X08",
@@ -38802,7 +38934,10 @@
    "Return the remaining cards to your deckbottom in any order.",
    "[LV1][LV2] Spirit Soul: Blue - When you are summoning an Ultimate card, this Spirit gains an extra Blue Symbol."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "CP14-X10",

@@ -157,7 +157,10 @@
       "n": 1
      }
     ],
-    "raw": "Main - {{Accel|Cost 3 ( (Green Core) (Green Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Main - {{Accel|Cost 3 ( (Green Core) (Green Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "green": 2
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -935,6 +938,17 @@
   ]
  },
  {
+  "id": "BS45-RV005",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Add an Ultimate card among them to your Hand. By paying one cost, instead of Ultimate card, add a Blue-only Grandwalker Nexus card to your Hand. Return the remaining cards to your deckbottom in any order.",
+   "[LV1][LV2] Spirit Soul: Blue - When you are summoning an Ultimate card, this Spirit gains an extra Blue Symbol."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
   "id": "BS45-RV006",
   "fxComplete": false,
   "residual": [
@@ -1217,7 +1231,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",

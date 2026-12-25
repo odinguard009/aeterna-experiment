@@ -49,7 +49,7 @@ test('K-1121 BS72-078 Amorphous Body: Trash copy is usable once per game, return
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${pre}
     const m = BS.CARDS['BS72-078'].magic;
-    return { rtn: m.rtn, trash: m.oppAttackHand && m.oppAttackHand.trash, partial: BS.CARDS['BS72-078'].partial }; })()`);
+    return { rtn: m.rtn, trash: !!(m.trashUse && m.trashUse.onceGame && m.trashUse.gwToVoid === 1 && !m.oppAttackHand), partial: BS.CARDS['BS72-078'].partial }; })()`);
   assert.equal(r.rtn, true, JSON.stringify(r)); assert.equal(r.trash, true, JSON.stringify(r)); assert.equal(r.partial, false, JSON.stringify(r));
 });
 
@@ -66,7 +66,7 @@ test('K-1122 BS73-075 Muddy Swing: Flash drops a Spirit to 1 core', async () => 
 test('K-1123 BS60-014 Jellime: set Mirage Flash discards the decktop; a Blood Crystal card sends 2 cores from an opposing Spirit; once per turn', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${pre}
-    const j = BS.mkInst('BS60-014'); j.mirage = true; P.mirage = j; P.nexus = [];
+    const j = BS.mkInst('BS60-014'); j.mirage = true; P.mirage = j; P.nexus = []; G.step = 5;
     const t = BS.mkInst(sp(c => c.cost >= 3)); t.cores = 4; O.spirits = [t]; O.reserve.n = 0;
     P.deck = [BS.mkInst('BS60-014'), BS.mkInst(sp(c => !(c.families || []).includes('Blood Crystal')))];
     const idx = BS.CARDS['BS60-014'].effects.findIndex(e => e.trigger === 'ACTIVATE');

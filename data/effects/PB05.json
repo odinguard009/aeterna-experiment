@@ -1,0 +1,50 @@
+[
+ {
+  "id": "PB05-D01",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Absolutes]",
+   "Flash - {{Accel|Cost 4 ((Yellow Core)(Yellow Core))}} You can refresh a \"Fongneena\" you control. When you've done so, return an opposing Spirit to the Hand. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) Draw a card from the deckbottom."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "PB05-D02",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Shiny Hearts]",
+   "Flash - {{Accel|Cost 5 ((Yellow Core)(Yellow Core)(Yellow Core))}} Return every opposing 5000 BP or less Spirit to the deckbottom, and for each target returned by this effect, draw a card. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV1][LV2][LV3] (When Summoned) Draw a card from the deckbottom."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "PB05-D03",
+  "fxComplete": false,
+  "residual": [
+   "[Teams: Pretty Animals/Twilight Gothic]",
+   "Main - {{Accel|Cost 3 ((Yellow Core))}} You can reveal three cards from your decktop. Add a \"Riolu Tida\"/\"Rias Urovorun\" among them to the Hand. Return the remaining cards to either only the decktop or the deckbottom. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV2][LV3] (Your Attack Step) Your \"Riolu Tida\"/\"Rias Urovorun\" can't be blocked by opposing Spirits."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "PB05-D04",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Shiny Hearts]",
+   "Main - {{Accel|Cost 3 ((Yellow Core))}} You can reveal three cards from your decktop. Add every \"Noah-Fleur\" among them to the Hand. Discard any remaining cards. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV3] (Your Attack Step) Every Cost 7 or more \"Noah-Fleur\" you control gains an extra Yellow symbol."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ }
+]

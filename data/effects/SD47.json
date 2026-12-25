@@ -1,0 +1,49 @@
+[
+ {
+  "id": "SD47-001",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
+   "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. During Seal Also, return an opposing exhausted Spirit to the Hand."
+  ],
+  "mechanics": [
+   "High Speed"
+  ]
+ },
+ {
+  "id": "SD47-004",
+  "fxComplete": false,
+  "residual": [
+   "Main- {{Accel|Cost 3 ((Green Core))}} You can reveal four cards from your decktop. Among them, add a Green \"Ten Crown\"/\"Worldswalker\"/\"Avatar\" family Spirit card, and a Green \"Imagine\"/\"Worldswalker\" family Brave card to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "During Seal [LV1][LV2][LV3] (When Summoned) Put two cores from the Void to this Spirit."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "SD47-006",
+  "fxComplete": false,
+  "residual": [
+   "{{sumcon|Your Life is at two or more}}",
+   "When this card is revealed from the deck, you can use its Accel.",
+   "Flash - {{Accel|Cost 4 ((Green Core)(Green Core))}} Return an opposing exhausted Spirit/Ultimate to the Hand. After this effect resolves, put this card face-up onto the Removed Zone. Or, instead of putting it onto the Removed Zone, summon it by paying one cost.",
+   "[LV3][LV4] (When Summoned) Put two cores from the Void to this Ultimate."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "SD47-X03",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Seal|Seal}} (When Summoned/Attacks) You can send (Soul Core) from this Spirit to your Life.",
+   "{{Seal|During Seal}} [LV1][LV2][LV3] Grand Soar (When Attacks) At the end of battle, by either paying one cost, or putting a core from any Green Grandwalker Nexus you control to this Spirit, this Spirit refreshes.",
+   "{{Seal|During Seal}} [LV2][LV3] {{ww|2}} (When Attacks) Heavy exhaust two opposing Spirits/Ultimates. heb"
+  ],
+  "mechanics": [
+   "Whirlwind"
+  ]
+ }
+]

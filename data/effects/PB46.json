@@ -1,5 +1,86 @@
 [
  {
+  "id": "PB46-001",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Den-O\"|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Your counter +1, and put a core from the Void to any of your Spirits.",
+   "During OC [LV1][LV2] (When Attacks) Return an opposing Spirit to the deckbottom."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "PB46-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Den-O\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, return an opposing Spirit/Ultimate to the deckbottom.",
+   "During OC [LV1][LV2] All your \"Den-O\", and all your \"Taros\" Braves can't be destroyed by opposing effects."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "PB46-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Den-O\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, you can return an opposing Burst to the deckbottom.",
+   "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit can refresh."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "PB46-004",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Den-O\" & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) You can reveal three cards from your decktop. Among them, put every \"Taros\" to the Removed Zone. Discard any remaining cards.",
+   "During OC [LV1][LV2] You can add a \"DenLiner\" revealed from deck by this Spirit's effect to the Hand."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "PB46-008",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Zero-One\" & C6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit is also treated as \"Zero-One\".",
+   "When your Green Spirits/ \"Izu\" Grandwalker Nexuses are depleted/destroyed by the opponent and sent to the Trash, you can Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents/Attacks) Once per turn, you can reveal two cards from your decktop. For each Spirit card among them, send a core from any opposing Spirits to the Reserve. Add the revealed cards to the Hand."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 12000
+  }
+ },
+ {
+  "id": "PB46-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Start of Your Attack Step)",
+   "(Can't Stack) You can return a \"Den-O\" with Contract Advent from your Trash to the Hand.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Summoned/Attacks)",
+   "Your counter +1. Then, you can reveal two cards from your decktop. Among them, put a \"Taros\" to your Removed Zone. Discard any remaining cards."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
   "id": "PB46-RV001",
   "fxComplete": false,
   "residual": [
@@ -61,6 +142,19 @@
   "brave": {
    "bp": 6000,
    "costGe": 3
+  }
+ },
+ {
+  "id": "PB46-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Den-O\" & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) You can put a \"Den-O\"/\"Taros\" from your Hand/Trash onto the Removed Zone. When you've done so, you can return an opposing Spirit to the deckbottom.",
+   "During OC [LV1][LV2] (When Attacks) By returning a \"Taros\" from your Removed Zone to the deckbottom, activate one of the During Brave (When Attacks) effects written on that card as this Spirit's effect, ignoring During Brave. After that effect resolves, this Spirit refreshes."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 12000
   }
  }
 ]

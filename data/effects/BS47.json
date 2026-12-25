@@ -188,6 +188,9 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] (When Destroyed/Depleted by the Opponent) Exhaust an opposing Spirit/Ultimate. Also, put one core from the Void to your Green-only Grandwalker Nexus."
+  ],
+  "mechanics": [
+   "High Speed"
   ]
  },
  {
@@ -282,7 +285,8 @@
  {
   "id": "BS47-031",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -400,7 +404,8 @@
  {
   "id": "BS47-042",
   "mechanics": [
-   "Horoscoping"
+   "Horoscoping",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -1542,7 +1547,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "BURST_SET",
@@ -1603,7 +1609,10 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    }
   ]
  },
@@ -1656,7 +1665,8 @@
      }
     ],
     "once": true,
-    "raw": "Grand Field [LV2] (Your Main Step) This Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue."
+    "raw": "Grand Field [LV2] (Your Main Step) This Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",

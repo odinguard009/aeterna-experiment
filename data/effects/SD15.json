@@ -15,6 +15,32 @@
     "n": 1000,
     "raw": "[LV1][LV2] Charge Your “BP- effect” decreases 1000 further."
    }
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
+  "id": "SD15-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Charge Your “BP- effect” decreases 1000 further.",
+   "[LV2] When opposing Spirits are brought to 0 BP, exhaust all those Spirits that had their BP brought to 0."
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
+  "id": "SD15-005",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Charge Your “BP- effect” decreases 1000 further.",
+   "[LV2][LV3] (Opposing Attack Step) Your Life can't be reduced by the attacks of opposing 4000 BP or less Spirits.",
+   "[LV3] (When Destroyed) Return this Spirit to the Hand."
+  ],
+  "mechanics": [
+   "Charge"
   ]
  },
  {

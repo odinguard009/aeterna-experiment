@@ -1,16 +1,5 @@
 [
  {
-  "id": "SD01-003",
-  "mechanics": [
-   "Accel"
-  ],
-  "fxComplete": false,
-  "residual": [
-   "Main - {{Accel|Cost 4 ()}} During this turn, the cost of all your \"Wurm\"-named Spirit card in your Hand is the same as your life. After this effect resolves, put this card face-up onto the Removed Zone.",
-   "[LV2][LV3] While you control any other \"Terra Dragon\"/\"Astral Dragon\" family Spirit, this Spirit gains +5000 BP."
-  ]
- },
- {
   "id": "SD01-004",
   "fxComplete": true,
   "effects": [
@@ -69,6 +58,9 @@
      3
     ]
    }
+  ],
+  "mechanics": [
+   "Awaken"
   ]
  },
  {
@@ -128,26 +120,14 @@
  {
   "id": "SD01-016",
   "fxComplete": true,
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "SD01-017",
   "effects": [
-   {
-    "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "VOID_TO_CARD",
-      "n": 1,
-      "to": "anySpirit"
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to any of your Spirits."
-   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -157,74 +137,14 @@
     "actions": [
      {
       "do": "EXHAUST_ALL_OPP",
-      "costLe": 3,
+      "costLe": 1,
       "both": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Exhaust every Cost 3 or less Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Exhaust all Cost 1 or less Spirits."
    }
   ],
   "fxComplete": true
- },
- {
-  "id": "SD01-018",
-  "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "ATTACKS",
-    "alsoBlocks": true,
-    "lv": [
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "VOID_TO_CARD",
-      "n": 1,
-      "to": "anySpirit"
-     }
-    ]
-   },
-   {
-    "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "once": true,
-    "actions": [
-     {
-      "do": "REFRESH",
-      "if": {
-       "lifeGe": 3
-      }
-     }
-    ]
-   },
-   {
-    "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "BOUNCE_OPP",
-      "to": "deckBottom",
-      "kind": "spirit",
-      "exhaustedOnly": true,
-      "if": {
-       "lifeLe": 3
-      }
-     }
-    ]
-   }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
  },
  {
   "id": "SD01-020",
@@ -262,6 +182,9 @@
     ],
     "raw": "[LV2] (When Blocks) This Spirit gains +2000 BP."
    }
+  ],
+  "mechanics": [
+   "Armor"
   ]
  },
  {
@@ -305,75 +228,6 @@
      ]
     },
     "raw": "[LV2][LV3] All your White Spirits gain +1000 BP."
-   }
-  ]
- },
- {
-  "id": "SD01-025",
-  "fxComplete": true,
-  "effects": [
-   {
-    "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "VOID_TO_CARD",
-      "n": 1,
-      "to": "self"
-     }
-    ]
-   },
-   {
-    "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "VOID_TO_CARD",
-      "n": 1,
-      "to": "self"
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Once per turn, this Spirit refreshes."
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "to": "self",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "from": {
-     "types": [
-      "Spirit"
-     ]
-    },
-    "if": {
-     "counterGe": 2
-    }
-   },
-   {
-    "trigger": "ATTACKS",
-    "lv": [
-     2,
-     3
-    ],
-    "once": true,
-    "actions": [
-     {
-      "do": "REFRESH"
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Once per turn, this Spirit refreshes."
    }
   ]
  },

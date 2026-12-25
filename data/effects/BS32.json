@@ -160,6 +160,9 @@
   "residual": [
    "[LV1][LV2][LV3] (When Attacks) Destroy any number of opposing Spirits up to a total of 5000 BP.",
    "[LV2][LV3] While there is (Soul Core) on this Spirit, increase the limit of your Spirit/Brave/Magic's \"BP destruction effects\" by +10000 BP."
+  ],
+  "mechanics": [
+   "Awaken"
   ]
  },
  {
@@ -235,7 +238,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send two cores from one opposing Spirit to their Reserve."
    }
   ],
   "fxComplete": false,
@@ -281,6 +285,9 @@
   "fxComplete": false,
   "residual": [
    "[LV1]{LV2] (When Summoned) You can move the (Soul Core) from a Spirit you control to another Spirit you control."
+  ],
+  "mechanics": [
+   "High Speed"
   ]
  },
  {
@@ -702,7 +709,8 @@
  {
   "id": "BS32-054",
   "mechanics": [
-   "Soul Burst"
+   "Soul Burst",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [

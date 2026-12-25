@@ -387,7 +387,6 @@ function updateLogDrawer() {
   body.innerHTML = rows.map(t => /^Effect · /.test(t) ? `<div class="ld-fx" data-a="log-why" data-why="${esc(t.replace(/^Effect · /, 'Why: '))}">${esc(t)}</div>` : `<div${/^(Turn|--- Turn|=== )/.test(t) ? ' class="ld-turn"' : ''}>${esc(t)}</div>`).join('');      // task B: tap an effect line to see the reason
   if (atEnd) body.scrollTop = body.scrollHeight;
 }
-function toggleFullscreen() { const d = document; try { if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => {}); } catch (e) { /* not supported */ } }
 function toggleLog(force) { LOG_OPEN = typeof force === 'boolean' ? force : !LOG_OPEN; const b = $('ld-body'); if (b) delete b.dataset.sig; updateLogDrawer(); }
 /* v0.31: the automatic hover / long-press preview is replaced by a magnifier button on every card (issue #6) */
 const magBtnHTML = (id, uid) => `<button class="mag-btn" data-a="mag" data-v="${esc(id)}"${uid != null ? ` data-u="${uid}"` : ''} aria-label="Card details" title="Card details">${icoSVG('🔍')}</button>`;

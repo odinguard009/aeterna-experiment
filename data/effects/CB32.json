@@ -25,6 +25,170 @@
   ]
  },
  {
+  "id": "CB32-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Ultraman Arc\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Your counter +1. Then, once per turn, you can draw a card.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "You can destroy an opposing 7000 BP or less Spirit, and when destroys, during this battle, this Spirit gains +5000 BP."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB32-007",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Ultraman Arc\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, you can return an opposing Spirit to the Hand. If this Spirit has 20000 BP or more, return it to the deckbottom instead of the Hand.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "You can destroy an opposing Nexus."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB32-008",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Ultraman Arc\" & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can destroy an opposing Spirit with the lowest BP, and when destroys, you can return a Red/White Spirit card/Brave card from your Trash to the Hand.",
+   "During OC [LV1][LV2] (When Attacks/Blocks)",
+   "You can return an opposing Spirit with a BP equal or inferior to this Spirit's to the deckbottom."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB32-017",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geed\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "By discarding a Purple \"Geed\"/\"Zero\"/\"Zett\"/\"Pega\" from your Hand, your counter +1, and draw two cards.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Send two cores from an opposing Spirit to the Reserve."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB32-018",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geed\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, send cores from an opposing Spirit to the Reserve until one core remains.",
+   "During OC [LV1][LV2] (Your Attack Step)",
+   "(Once per Turn: Same Name) When opposing Spirits/Ultimates are depleted by your \"Geed\"/\"Zero\"/\"Zett\" effects, you can return a Purple Spirit card from your Trash to the Hand."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB32-019",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geed\" & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) If the opponent controls any Spirit, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Treat this Spirit's color as colorless, and send two cores from any opposing Spirits/Ultimates to the Reserve.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Destroy an opposing exhausted Spirit."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB32-022",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geed\" & C5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can send up to six cores from two opposing Spirits/Ultimates to the Reserve.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "Besides \"Royal Megamaster\", you can summon a \"Fighting Spirit\" family \"Geed\"/\"Zero\"/\"Zett\" from your Trash, without paying the cost."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB32-040",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & \"Ultraman Zero\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit is also treated as \"Ultraman Zero\".",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "Put a core from the Void to this Spirit. Then, including being in Soul State/pre-advent condition, if you control any \"Zero\" Contract Spirit, your counter +1.",
+   "[LV2] (When Attacks)",
+   "Unless the opponent sends a core from their Reserve to their Trash, they can't block."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB32-043",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & \"Ultraman Zero\" & C1 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit is also treated as \"Ultraman Zero\".",
+   "[LV1][LV2] (When Attacks)",
+   "Draw two cards, then discard two cards from your Hand. For each \"Ultraman\" discarded by this effect, your counter +1.",
+   "[LV2] (When Attacks)",
+   "Destroy an opposing Cost 6 or less Spirit."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB32-045",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & \"Ultraman Zero\" & C5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit is also treated as \"Ultraman Zero\".",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing Spirit/Ultimate with the lowest cost, and when destroys, you can return an \"Aegis\" from your Trash to the Hand.",
+   "During Advent [LV2] (When Attacks)",
+   "By separating an \"Ultimate Aegis\" from this Spirit, destroy an opposing Spirit/Ultimate. When you've done so, if you have eight counters or more, send two opposing Lives to the Reserve."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
   "id": "CB32-046",
   "brave": {
    "bp": 3000,
@@ -54,5 +218,98 @@
    "During Advent & During Brave (Your Attack Step)",
    "This Spirit is unaffected by opposing Spirit/Ultimate/Nexus effects with a cost equal or inferior to your number of counters."
   ]
+ },
+ {
+  "id": "CB32-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
+   "For each counter you have, this Spirit gains +1000 BP. Also, while this Spirit is at 30000 BP or more, it's unaffected by opposing Spirit/Ultimate/Nexus effects.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, for each 10000 BP this Spirit has, draw a card (Max. 3)."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB32-CX02",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
+   "(Once per Turn: Same Name) When the \"Core Removal effects\" of your \"Ultraman\" activates, send three cores from an opposing Grandwalker Nexus to the Void, and you draw a card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, send two cores from an opposing Spirit/Ultimate to the Reserve."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB32-CX03",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
+   "When your \"Ultraman\" attacks, you can destroy an opposing Spirit/Ultimate with a cost equal or inferior to that Spirit's.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, target a card type. During this turn, the opponent can't activate Burst effects of the targeted card type."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB32-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Ultraman Arc\" & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "You can return up to three opposing Spirits with up to a total of (this Spirit's BP) BP to the deckbottom. While braved to a Brave, the targets returned by this effect can't remain on the Field with \"remaining on Field\" effects.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "At the end of battle, for every 15000 BP this Spirit has, send an opposing Life to the Reserve."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB32-X03",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geed\" & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "You can send up to one core per number of counters you have from any opposing Spirits/Ultimates to the Reserve. When this effect depletes, this Spirit can refresh.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
+   "When the opponent would use Magic cards/Accel, costs can only be paid from one Spirit/Ultimate."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "CB32-X06",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & \"Ultraman Zero\" & C7 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] Flash - (When Attacks)",
+   "By returning a Blue \"Zero\"/\"Seven\"/\"Zett\"/\"Geed\" from your Trash to the decktop, destroy an opposing Spirit/Ultimate with the highest cost. This effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
+   "During OC & During Advent [LV1][LV2] Flash - (When Attacks)",
+   "During this battle, this Spirit's symbol is fixed as three Blue symbols."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  }
 ]

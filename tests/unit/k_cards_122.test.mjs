@@ -83,7 +83,7 @@ test('K-1784 BS60-CX06 The PartnerShark Shack: on your turn your Azure Wave Spir
   assert.deepEqual(r, { az: true, no: true, oppTurn: 2, hit: [2, 1, 1, 'Spirit'], miss: [1, null] }, JSON.stringify(r));
 });
 
-test('K-1785 BS60-039 Shoebilloader: on summon swaps the revealed Silver Zero cards with Hand cards and returns the rest to the deckbottom; OC 3 gives Silver Zero Spirits +5000 BP (not at two counters, not a non-Silver Zero Spirit)', async () => {
+test('K-1785 BS60-039 Shoebilloader: on summon swaps the revealed Silver Zero cards with Hand cards and returns the rest to the deckbottom; OC 3 gives itself +4000 and Silver Zero Spirits +5000 BP (not at two counters, not a non-Silver Zero Spirit)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${setup}
     const sz = Object.keys(BS.CARDS).filter(i => (BS.CARDS[i].families || []).includes('Silver Zero') && BS.CARDS[i].type === 'Magic')[0], no = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Magic' && !(BS.CARDS[i].families || []).length);
@@ -94,7 +94,7 @@ test('K-1785 BS60-039 Shoebilloader: on summon swaps the revealed Silver Zero ca
     const plain = BS.mkInst(Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && !(BS.CARDS[i].families || []).includes('Silver Zero') && (BS.CARDS[i].levels || []).length)); plain.cores = 1; P.spirits.push(plain);
     P.count = 2; const b2 = [bpOf(sb), bpOf(plain)]; P.count = 3; const b3 = [bpOf(sb), bpOf(plain)];
     return { sz: !!sz, swap, oc: [b3[0] - b2[0], b3[1] - b2[1]] }; })()`);
-  assert.deepEqual(r, { sz: true, swap: [true, true, 2, true, true, 5], oc: [5000, 0] }, JSON.stringify(r));
+  assert.deepEqual(r, { sz: true, swap: [true, true, 2, true, true, 5], oc: [9000, 0] }, JSON.stringify(r));
 });
 
 test('K-1786 BS60-X08 The PhoenixPrincess Feaniel: on Advent draws four from the deckbottom and summons every Golden Cloud Spirit in the Hand free; OC 8 attack uses a Yellow Magic Flash (cost paid), then an opposing Life goes to the Void; not below OC', async () => {

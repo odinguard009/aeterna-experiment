@@ -224,11 +224,7 @@
    {
     "trigger": "STATIC",
     "flag": "BURST_ON_DISCARD",
-    "to": "self",
-    "lv": [
-     1,
-     2
-    ]
+    "to": "self"
    },
    {
     "trigger": "BATTLE_WIN",
@@ -284,7 +280,10 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed/Depleted by the Opponent) Refresh a Spirit you control."
+    "raw": "[LV1][LV2] (When Destroyed/Depleted by the Opponent) Refresh a Spirit you control.",
+    "if": {
+     "byOpp": true
+    }
    }
   ]
  },
@@ -411,7 +410,8 @@
  {
   "id": "BS46-051",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -959,7 +959,8 @@
     "match": {
      "family": [
       "Investigator"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -1007,7 +1008,8 @@
      ]
     },
     "if": {
-     "byOppFx": true
+     "byOppFx": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -1144,7 +1146,8 @@
      ]
     },
     "if": {
-     "byOpp": true
+     "byOpp": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -1170,9 +1173,11 @@
       "match": {
        "family": [
         "Investigator"
-       ]
+       ],
+       "type": "Spirit"
       },
-      "pay": true
+      "pay": true,
+      "payN": 1
      }
     ]
    }
@@ -1534,7 +1539,8 @@
       "max": 6
      }
     ],
-    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
+    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",

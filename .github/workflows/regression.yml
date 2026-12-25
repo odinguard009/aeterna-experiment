@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install Playwright (Python)
-        run: pip install playwright && python -m playwright install --with-deps chromium
+        run: pip install playwright==1.66.1 && python -m playwright install --with-deps chromium
       - name: Paths the suites expect
         run: sudo mkdir -p /mnt/user-data/outputs && sudo chown -R "$USER" /mnt/user-data
       - name: Fixtures

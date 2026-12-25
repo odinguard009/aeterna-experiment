@@ -100,5 +100,5 @@ test('LV73-05 promoted cards carry the read effects (12 cards, v0.73.0)', async 
   for (const id of ids) assert.ok(by[id] && (by[id].effects || by[id].magic), id);
   assert.deepEqual([by['BS47-053'].effects[0].trigger, by['BS47-053'].effects[0].if], ['LEAVES', { byOppFx: true }]);
   assert.deepEqual([by['BS60-050'].effects[1].trigger, by['BS60-050'].effects[1].lv], ['LEAVES', [2]]);
-  assert.deepEqual(by['BS67-027'].effects[1].actions[1].if, { prev: true });
+  assert.equal(by['BS67-027'].effects[1].actions[1].if, undefined);      // v671: "Then, ..." does not wait for the counters
 });

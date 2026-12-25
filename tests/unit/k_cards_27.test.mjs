@@ -16,7 +16,7 @@ test('K-368 data: the bundle cards carry their printed clauses', async () => {
     return [id, (c.effects || []).map(e => e.trigger).join(','), c.implemented === true];
   }));
   assert.deepEqual(r, [
-    ['26RBS02-073', 'ATTACKS,START_ATTACK', true],
+    ['26RBS02-073', 'ATTACKS,START_ATTACK,OPP_START_ATTACK', true],
     ['26RDB01-X02', 'SUMMONED,ATTACKS', true],
   ], JSON.stringify(r));
 });
@@ -53,28 +53,28 @@ test('K-371 26RDB01-X02 LV1-2 (When Summoned): three or more Legacy-banished Red
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player, O = G.p.opponent, t = window.SC.noa;
     G.step = 5; G.active = P.key;
-    t.legacyN = 2;
+    t.legacyN = 3; t.legacyCards = ['26RDB01-X02', '26RDB01-X02', '26RDB01-X02'].slice(1);
     await BS.fireFx(P, 'SUMMONED', t);                     // only two Legacy cards: nothing happens
     const off = O.spirits.length;
-    t.legacyN = 3;
+    t.legacyCards = ['26RDB01-X02', '26RDB01-X02', '26RDB01-X02'];
     await BS.fireFx(P, 'SUMMONED', t);
     return [off, O.spirits.length];
   }, SPEC('ordolily-and-noa'));
   assert.deepEqual(r, [2, 0], JSON.stringify(r));
 });
 
-test('K-372 26RDB01-X02 LV2 (When Attacks): three exhausted Red Stella Spirits give it an extra Red symbol', async () => {
+test('K-372 26RDB01-X02 LV2 (When Attacks): three exhausted Red Stella Spirits give it an extra symbol for this battle', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async spec => {
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player, t = window.SC.noa;
-    G.step = 5; G.active = P.key;
+    G.step = 5; G.active = P.key; G.attacker = t;
     for (const id of ['26RDB01-001', '26RDB01-002', '26RDB01-003']) {
       const a = BS.mkInst(id); a.cores = 1; a.exhausted = true; P.spirits.push(a);
     }
-    const red0 = BS.symbolsOn(P).red || 0;
+    const red0 = t.symBattle || 0;
     await BS.fireFx(P, 'ATTACKS', t);
-    return [1, (BS.symbolsOn(P).red || 0) - red0];
+    return [1, t.symBattle - red0];
   }, SPEC('ordolily-and-noa'));
   assert.deepEqual(r, [1, 1], JSON.stringify(r));      // the extra Red symbol lands on Noa only
 });

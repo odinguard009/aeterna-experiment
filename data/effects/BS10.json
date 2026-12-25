@@ -97,7 +97,10 @@
     ]
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS10-006",
@@ -355,7 +358,8 @@
  {
   "id": "BS10-026",
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Windstorm"
   ],
   "highSpeed": true,
   "fxComplete": true,
@@ -505,7 +509,10 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] When your \"Astral Soul\" family Spirits are destroyed, put a core from the Void to your Life."
+    "raw": "[LV2] When your \"Astral Soul\" family Spirits are destroyed, put a core from the Void to your Life.",
+    "if": {
+     "depleted": false
+    }
    }
   ],
   "fxComplete": true
@@ -571,7 +578,8 @@
       "to": "hand",
       "kind": "spirit",
       "bpLe": 4000,
-      "all": true
+      "all": true,
+      "both": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Return every 4000 BP or less Spirit to the Hand."
@@ -809,7 +817,8 @@
  {
   "id": "BS10-054",
   "mechanics": [
-   "Crush"
+   "Crush",
+   "Assault"
   ],
   "effects": [
    {
@@ -877,7 +886,8 @@
  {
   "id": "BS10-061",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -947,7 +957,8 @@
  {
   "id": "BS10-064",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -1003,7 +1014,8 @@
  {
   "id": "BS10-067",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -1060,7 +1072,8 @@
    "costGe": 5
   },
   "mechanics": [
-   "Whirlwind"
+   "Whirlwind",
+   "Windstorm"
   ],
   "fxComplete": false,
   "residual": [
@@ -1118,6 +1131,9 @@
      ]
     }
    }
+  ],
+  "mechanics": [
+   "Armor"
   ]
  },
  {
@@ -1663,7 +1679,8 @@
           "n": 10
          }
         ]
-       }
+       },
+       "later": true
       }
      ]
     },

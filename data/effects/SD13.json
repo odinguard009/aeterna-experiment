@@ -47,6 +47,30 @@
     ],
     "raw": "[LV2][LV3] (When Destroyed) Destroy an opposing exhausted Spirit. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) (Yellow Core): Draw a card."
    }
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD13-004",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Draw a card. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) (Yellow Core): During this turn, an opposing Spirit is treated as being LV1."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD13-005",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Draw a card. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) (Yellow Core): Exhaust an opposing Spirit with the highest LV.",
+   "[LV2] (When Attacks) Destroy an opposing exhausted Spirit."
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -78,6 +102,9 @@
     ],
     "raw": "[LV1][LV2] (When Attacks) Destroy an opposing exhausted Cost 6 or less Spirit. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) (Yellow Core): This Spirit can't be blocked by opposing LV2/LV3 Spirits."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -85,7 +112,9 @@
   "fxComplete": true,
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Zombie"
+   ]
   },
   "effects": [
    {
@@ -115,6 +144,16 @@
     ],
     "raw": "When Braved (When Brave Attacks) Destroy an opposing exhausted non-braved Spirit."
    }
+  ]
+ },
+ {
+  "id": "SD13-008",
+  "fxComplete": false,
+  "residual": [
+   "Flash Destroy an opposing exhausted Cost 4 or less Spirit. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) (Yellow Core): Choose a color among Red/Purple/Green/White/Blue/Yellow. During this turn, a Spirit you control is treated as the chosen color."
+  ],
+  "mechanics": [
+   "Rush"
   ]
  }
 ]

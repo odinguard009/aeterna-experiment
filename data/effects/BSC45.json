@@ -60,6 +60,9 @@
      ]
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -94,12 +97,19 @@
     ],
     "actions": [
      {
-      "do": "DESTROY",
-      "bpLe": 5000
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpLe": 5000
+      }
      }
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "reduction": {
+     "red": 1,
+     "all": 1
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -115,6 +125,10 @@
     ],
     "raw": "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
+  ],
+  "mechanics": [
+   "Awaken",
+   "Accel"
   ]
  },
  {
@@ -169,6 +183,9 @@
     ],
     "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
+  ],
+  "mechanics": [
+   "True-Curse"
   ]
  },
  {
@@ -193,6 +210,9 @@
     ],
     "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
+  ],
+  "mechanics": [
+   "True-Curse"
   ]
  },
  {
@@ -244,6 +264,9 @@
     },
     "raw": "[LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
+  ],
+  "mechanics": [
+   "True-Curse"
   ]
  },
  {
@@ -311,7 +334,10 @@
     "raw": "[LV2] (When Attacks) Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BSC45-032",
@@ -333,7 +359,10 @@
     "raw": "[LV2][LV3] (When Destroyed) During this turn, give all your Spirits +5000 BP."
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BSC45-033",
@@ -359,6 +388,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}} Return an opposing exhausted Cost 6 or less Spirit to the Hand. After this effect resolves, put this card onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -374,8 +406,9 @@
     ],
     "actions": [
      {
-      "do": "VOID_TO_SELF",
-      "n": 1
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
      },
      {
       "do": "VOID_TO_MATCHING",
@@ -389,7 +422,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to this Spirit and another \"Devotee\"/\"Concluser\" family Spirit you control."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to a Spirit you control and a \"Devotee\"/\"Concluser\" family Spirit you control other than this Spirit."
    }
   ]
  },
@@ -510,6 +543,9 @@
      "step": "ATTACK"
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -580,7 +616,10 @@
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Ultra Armor"
+  ]
  },
  {
   "id": "BSC45-052",
@@ -681,6 +720,9 @@
      "selfExhausted": false
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -722,8 +764,15 @@
       "discard": 2
      }
     ],
-    "raw": "Main - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Six-Color Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Main - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Six-Color Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "blue": 2,
+     "all": 1
+    }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -769,7 +818,7 @@
     "actions": [
      {
       "do": "REFRESH_SPIRIT",
-      "n": 10
+      "all": true
      }
     ],
     "optional": true,

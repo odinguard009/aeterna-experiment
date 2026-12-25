@@ -85,7 +85,10 @@
    }
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
   }
  },
  {
@@ -392,8 +395,7 @@
       }
      }
     ],
-    "raw": "[LV2] {{Astmu|1}} (When Attacks) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, destroy an opposing one-symbol Spirit.",
-    "optional": true
+    "raw": "[LV2] {{Astmu|1}} (When Attacks) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, destroy an opposing one-symbol Spirit."
    }
   ],
   "reductionAllColors": true
@@ -506,7 +508,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 5000
   }
  },
  {
@@ -672,7 +675,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 5
+   "count": 5,
+   "bp": 5000
   }
  },
  {
@@ -1129,7 +1133,10 @@
   ],
   "rcode": "C",
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "purple": 2
+   }
   },
   "effects": [
    {
@@ -1144,10 +1151,14 @@
       "do": "MILL",
       "n": 1,
       "family": "Blood Crystal",
-      "cores": 2
+      "cores": 2,
+      "may": true
      }
     ],
-    "raw": "{{Mirage|Cost 3 ( (Purple Core) (Purple Core))}} During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a \"Blood Crystal\" family card, send two cores from an opposing Spirit/Ultimate to the Reserve."
+    "raw": "{{Mirage|Cost 3 ( (Purple Core) (Purple Core))}} During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a \"Blood Crystal\" family card, send two cores from an opposing Spirit/Ultimate to the Reserve.",
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "DESTROYED",
@@ -1222,8 +1233,7 @@
       "may": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Blood Contract\" family Spirit card from the Trash to your Hand.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Blood Contract\" family Spirit card from the Trash to your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1246,8 +1256,7 @@
       "may": true
      }
     ],
-    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, if you don't have a Mirage set, you can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost.",
-    "optional": true
+    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, if you don't have a Mirage set, you can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost."
    }
   ]
  },
@@ -1324,7 +1333,7 @@
     "if": {
      "ctrl": {
       "type": "Spirit",
-      "name": "Oracle"
+      "name": "OracleTwentyOne"
      }
     },
     "actions": [
@@ -1402,7 +1411,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-018",
@@ -1489,8 +1502,7 @@
       "coresLe": 2
      }
     ],
-    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, destroy an opposing Spirit with two cores or less on it.",
-    "optional": true
+    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, destroy an opposing Spirit with two cores or less on it."
    }
   ]
  },
@@ -1545,7 +1557,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "total": 2,
-      "may": true
+      "may": true,
+      "nexus": true
      },
      {
       "do": "DESTROY",
@@ -1617,8 +1630,7 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) You can discard two cards from your decktop. After this effect resolves, you can pay one cost to summon a Cost 4 or less \"Blood Crystal\" family Spirit card from your Trash.",
-    "optional": true
+    "raw": "[LV2][LV3] (When Attacks) You can discard two cards from your decktop. After this effect resolves, you can pay one cost to summon a Cost 4 or less \"Blood Crystal\" family Spirit card from your Trash."
    }
   ]
  },
@@ -1666,7 +1678,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-021",
@@ -1718,10 +1734,14 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "perSubjCost": true
+      "perSubjCost": true,
+      "nexus": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] When opposing Spirits are summoned by an effect, send a number of cores from the opposing Field to the Trash equal to the cost of one of those Spirits."
+    "raw": "[LV1][LV2][LV3] When opposing Spirits are summoned by an effect, send a number of cores from the opposing Field to the Trash equal to the cost of one of those Spirits.",
+    "match": {
+     "noUlt": true
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -1883,7 +1903,11 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "purple": 1,
+    "white": 1
+   }
   }
  },
  {
@@ -1978,7 +2002,13 @@
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy two opposing Spirits/Ultimates with five cores or less on them."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "purple": 1
+   }
+  }
  },
  {
   "id": "BS60-024",
@@ -2233,8 +2263,7 @@
        "anyOf": [
         {
          "family": [
-          "Grandwalker",
-          "Grandstone"
+          "Grandwalker"
          ],
          "type": "Nexus",
          "costLe": 3,
@@ -2242,8 +2271,7 @@
         },
         {
          "family": [
-          "Grandwalker",
-          "Grandstone"
+          "Grandwalker"
          ],
          "type": "Nexus",
          "symbolsGe": 2
@@ -2346,7 +2374,8 @@
       "n": 1,
       "if": {
        "counterGe": 4
-      }
+      },
+      "nexus": true
      }
     ]
    },
@@ -2371,7 +2400,8 @@
       "n": 1,
       "if": {
        "counterGe": 4
-      }
+      },
+      "nexus": true
      }
     ]
    }
@@ -2501,7 +2531,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 5
+   "count": 5,
+   "bp": 4000
   }
  },
  {
@@ -2573,8 +2604,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can discard your entire Hand. When this effect discards any \"Jade Thunder\" family cards, draw a card for each Spirit/Nexus the opponent controls. The opponent can't activate Nexus effects via this draw.",
-    "optional": true
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can discard your entire Hand. When this effect discards any \"Jade Thunder\" family cards, draw a card for each Spirit/Nexus the opponent controls. The opponent can't activate Nexus effects via this draw."
    },
    {
     "trigger": "ACTIVATE",
@@ -2759,7 +2789,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 5000
   }
  },
  {
@@ -3195,7 +3226,13 @@
     ],
     "raw": "[LV2][LV3] (When Depleted/Destroyed by the Opponent) You can return this Spirit to the Hand."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS60-037",
@@ -3432,8 +3469,7 @@
       },
       "with": "hand"
      }
-    ],
-    "raw": "Flash - {{Contract Advent|Silver Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+    ]
    },
    {
     "trigger": "ADVENT",
@@ -3453,8 +3489,7 @@
       },
       "with": "hand"
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal four cards from your decktop. Swap any number of \"Silver Zero\" family cards among them with cards from your Hand. Return the revealed cards to the deckbottom."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -3479,7 +3514,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 3
+   "count": 3,
+   "bp": 4000
   }
  },
  {
@@ -3865,8 +3901,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, discard an opposing Burst.",
-    "optional": true
+    "raw": "[LV1][LV2] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, discard an opposing Burst."
    },
    {
     "trigger": "STATIC",
@@ -3980,7 +4015,8 @@
   "block": "60",
   "saga": 13,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Heavy Armor"
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
@@ -4092,7 +4128,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 7000
   }
  },
  {
@@ -4336,7 +4373,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 6000
   }
  },
  {
@@ -4412,7 +4450,10 @@
   ],
   "rcode": "C",
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
   }
  },
  {
@@ -4775,7 +4816,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-055",
@@ -4825,10 +4870,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, draw a card."
@@ -5048,7 +5090,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 5000
   }
  },
  {
@@ -5220,7 +5263,10 @@
   ],
   "rcode": "C",
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "blue": 1
+   }
   }
  },
  {
@@ -5552,7 +5598,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 9000
   }
  },
  {
@@ -5598,7 +5645,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-066",
@@ -5884,7 +5935,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 5000
   }
  },
  {
@@ -5953,8 +6005,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to any of your Spirits/Nexuses. For each \"The PartnerShark Shack\" you control, including those being pre-advents, this effect puts +1 core.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to any of your Spirits/Nexuses. For each \"The PartnerShark Shack\" you control, including those being pre-advents, this effect puts +1 core."
    },
    {
     "trigger": "ATTACKS",
@@ -6237,7 +6288,10 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
   }
  },
  {
@@ -6417,7 +6471,10 @@
    }
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "purple": 1
+   }
   }
  },
  {
@@ -6488,8 +6545,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Deployed) (Once per turn: Same Name) You can discard a card from your decktop. If that's a \"Blood Crystal\" family card, you can draw two cards.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Deployed) (Once per turn: Same Name) You can discard a card from your decktop. If that's a \"Blood Crystal\" family card, you can draw two cards."
    },
    {
     "trigger": "STATIC",
@@ -6787,7 +6843,13 @@
     ],
     "raw": "[LV1] (Start of Opposing Attack Step) If you have a number of counters equal or greater than that of the opponent's, during this turn, your Life would only be reduced by one per attack."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS60-081",
@@ -7132,7 +7194,10 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
   },
   "magic": {
    "timing": [
@@ -7349,7 +7414,8 @@
        "family": "Blood Crystal"
       },
       "n": 1
-     }
+     },
+     "nexus": true
     }
    ]
   }
@@ -7390,7 +7456,10 @@
    }
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
   },
   "magic": {
    "timing": [
@@ -7632,7 +7701,8 @@
    "actions": [
     {
      "do": "BP_MINUS",
-     "n": 7000
+     "n": 7000,
+     "zeroDestroy": true
     },
     {
      "do": "ADVENT_HAND",
@@ -7916,7 +7986,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-CX02",
@@ -7957,7 +8031,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-CX03",
@@ -7998,6 +8076,20 @@
   "effects": [
    {
     "trigger": "STATIC",
+    "flag": "OPP_HAND_FLASH_ONLY",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "family": [
+      "Jade Thunder"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
     "flag": "NO_OPP_BURST",
     "lv": [
      1,
@@ -8030,7 +8122,11 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your Counters +2, and put a core from the Void to this Spirit."
    }
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-CX04",
@@ -8128,7 +8224,11 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Once per game, by banishing a \"Silver Zero\" family card from your Hand/Trash, immediately activate one of your set \"Silver Zero\" family Bursts."
    }
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 7000
+  }
  },
  {
   "id": "BS60-CX05",
@@ -8224,7 +8324,11 @@
      }
     ]
    }
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-CX06",
@@ -8316,7 +8420,11 @@
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2, and you draw two cards, then discard two cards from your Hand. When this effect discards any \"Azure Wave\" family card, the opponent can't activate Burst effects of Spirit cards."
    }
   ],
-  "contract": true
+  "contract": true,
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "BS60-X01",
@@ -8361,7 +8469,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS60-X02",
@@ -8406,7 +8518,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS60-X03",
@@ -8495,7 +8611,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "BS60-X05",
@@ -8645,7 +8765,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 8
+   "count": 8,
+   "bp": 11000
   }
  },
  {
@@ -8755,7 +8876,8 @@
       "match": {
        "family": [
         "Golden Cloud"
-       ]
+       ],
+       "type": "Spirit"
       }
      }
     ]
@@ -8795,7 +8917,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 8
+   "count": 8,
+   "bp": 8000
   }
  },
  {
@@ -8880,7 +9003,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 9
+   "count": 9,
+   "bp": 7000
   }
  },
  {
@@ -9243,7 +9367,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS61-006",
@@ -9348,7 +9476,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS61-008",
@@ -9623,7 +9755,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
  },
  {
   "id": "BS61-013",
@@ -9837,7 +9973,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS61-017",
@@ -9882,7 +10022,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS61-018",
@@ -9967,7 +10111,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS61-020",
@@ -10066,7 +10214,7 @@
       "n": 1,
       "if": {
        "not": {
-        "hasNameAny": "The PartnerBug Gataru"
+        "hasNameUnder": "The PartnerBug Gataru"
        }
       }
      },
@@ -10074,7 +10222,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1,
       "if": {
-       "hasNameAny": "The PartnerBug Gataru"
+       "hasNameUnder": "The PartnerBug Gataru"
       }
      }
     ],
@@ -10156,7 +10304,7 @@
       "do": "VOID_TO_TRASH",
       "n": 1,
       "if": {
-       "hasNameAny": "The PartnerBug Gataru"
+       "hasNameUnder": "The PartnerBug Gataru"
       },
       "may": true
      }
@@ -10212,10 +10360,7 @@
      },
      {
       "do": "EXHAUST_OPP",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, exhaust an opposing Spirit.",
@@ -10305,7 +10450,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS61-025",
@@ -10550,7 +10699,8 @@
   "block": "61",
   "saga": 13,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -10607,7 +10757,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BS61-031",
@@ -10765,7 +10919,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS61-034",
@@ -11055,7 +11213,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS61-041",
@@ -11667,7 +11829,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
  },
  {
   "id": "BS61-053",
@@ -11761,7 +11927,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS61-055",
@@ -12014,7 +12184,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS61-061",
@@ -12584,10 +12758,11 @@
    }
   ],
   "families": [
+   "Incarnate",
    "Tri-Dragon Deity",
    "Dragon Warrior"
   ],
-  "text": "{{sumcon|You control one or more Red Spirits}}\n\n{{Burst|After an opposing Spirit/Ultimate attacks}}\nIf your Life is three or less, send a core, besides , from your Reserve to your Life. After this effect resolves, summon this card without paying the cost.\n\nUltimate Trigger [LV4][LV5] (When Attacks/Blocks)\nWhen Ultimate Trigger hits, by setting a card with Burst effects from your Hand, refresh this Ultimate.\nutb",
+  "text": "{{sumcon|You control one or more Incarnate Spirits, including Soul State and being pre-advent}}\n\n{{Burst|After an opposing Spirit/Ultimate attacks}}\nSummon this card without paying the cost. Then, you can put a core other than the (Soul Core) from your Reserve/Trash to your Life.\n\nUltimate Trigger [LV4][LV5] (When Attacks/Blocks)\nWhen Ultimate Trigger hits, by setting a Burst card from your Hand, refresh this Ultimate. Then, once per turn, you can draw a card.",
   "image": "BS61-CP01.png",
   "block": "61",
   "saga": 13,
@@ -12596,14 +12771,13 @@
   ],
   "fxComplete": false,
   "residual": [
-   "{{sumcon|You control one or more Red Spirits}}",
+   "{{sumcon|You control one or more Incarnate Spirits, including Soul State and being pre-advent}}",
    "{{Burst|After an opposing Spirit/Ultimate attacks}}",
-   "If your Life is three or less, send a core, besides , from your Reserve to your Life. After this effect resolves, summon this card without paying the cost.",
+   "Summon this card without paying the cost. Then, you can put a core other than the (Soul Core) from your Reserve/Trash to your Life.",
    "Ultimate Trigger [LV4][LV5] (When Attacks/Blocks)",
-   "When Ultimate Trigger hits, by setting a card with Burst effects from your Hand, refresh this Ultimate.",
-   "utb"
+   "When Ultimate Trigger hits, by setting a Burst card from your Hand, refresh this Ultimate. Then, once per turn, you can draw a card."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP"
  },
  {
@@ -12628,7 +12802,7 @@
   "families": [
    "Scarlet Flame"
   ],
-  "text": "[LV1][LV2] (Your Draw Step)\nIncrease the amount of cards you draw by +1. After you draw, discard a card from your Hand.\n\n[LV2] (Your Attack Step)\nEvery Spirit you control gains +1000 BP.",
+  "text": "{{mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set\nWhen the opponent increases cores from the Void by an effect, you can return a Red-only card from your Trash to the Hand.\n\n[LV1] (Your Draw Step)\nDraw one more card. After drawing, discard a card from your Hand.",
   "image": "BS61-CP04.png",
   "block": "61",
   "saga": 13,
@@ -12636,42 +12810,14 @@
    "9"
   ],
   "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "effects": [
-   {
-    "trigger": "DRAW_STEP",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "DRAW",
-      "n": 1
-     },
-     {
-      "do": "DISCARD_HAND",
-      "n": 1
-     }
-    ],
-    "raw": "[LV1][LV2] (Your Draw Step) Increase the amount of cards you draw by +1. After you draw, discard a card from your Hand."
-   },
-   {
-    "trigger": "STATIC",
-    "bp": 1000,
-    "to": "own",
-    "lv": [
-     2
-    ],
-    "if": {
-     "step": "ATTACK",
-     "oppTurn": false
-    }
-   }
-  ],
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "{{mirage|Cost 3 ( (Red Core) (Red Core))}}",
+   "During Set",
+   "When the opponent increases cores from the Void by an effect, you can return a Red-only card from your Trash to the Hand.",
+   "[LV1] (Your Draw Step)",
+   "Draw one more card. After drawing, discard a card from your Hand."
   ]
  },
  {
@@ -12696,7 +12842,7 @@
   "families": [
    "Silver Zero"
   ],
-  "text": "[LV1][LV2]\nYour Hand is unaffected by opposing Spirit/Brave/Nexus/Magic effects.\n\n[LV2] (Opposing Turn)\nWhen the opponent draws outside of Draw Step, you can draw a card.",
+  "text": "{{mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set\nYour set \"Silver Zero\" family Bursts are unaffected by opposing effects. Also, while you have five or less cards in your Hand, all White-only cards in your Hand are unaffected by opposing Spirit/Brave/Nexus/Magic effects.\n\n[LV1] (Opponent's Turn)\nWhen the opponent draws outside of the Draw Step, you can draw a card.",
   "image": "BS61-CP05.png",
   "block": "61",
   "saga": 13,
@@ -12704,38 +12850,14 @@
    "9"
   ],
   "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "effects": [
-   {
-    "trigger": "STATIC",
-    "lv": [
-     1,
-     2
-    ],
-    "flag": "HAND_UNAFFECTED"
-   },
-   {
-    "trigger": "OPP_DRAWS",
-    "lv": [
-     2
-    ],
-    "optional": true,
-    "if": {
-     "oppTurn": true,
-     "outsideDraw": true
-    },
-    "actions": [
-     {
-      "do": "DRAW",
-      "n": 1
-     }
-    ],
-    "raw": "[LV2] (Opposing Turn) When the opponent draws outside of Draw Step, you can draw a card."
-   }
-  ],
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "{{mirage|Cost 3 ( (White Core) (White Core))}}",
+   "During Set",
+   "Your set \"Silver Zero\" family Bursts are unaffected by opposing effects. Also, while you have five or less cards in your Hand, all White-only cards in your Hand are unaffected by opposing Spirit/Brave/Nexus/Magic effects.",
+   "[LV1] (Opponent's Turn)",
+   "When the opponent draws outside of the Draw Step, you can draw a card."
   ]
  },
  {
@@ -12753,7 +12875,7 @@
   "families": [
    "Azure Wave"
   ],
-  "text": "[LV1][LV2]\nThe (When Summoned) effects of Spirits/Braves, and (When Deployed) effects of Nexuses can't activate.\n\n[LV2] Flash - (Your Attack Step)\nBy sending a core from this Nexus to your Trash, once per turn, refresh this Nexus.",
+  "text": "{{mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (Your Turn)\nWhen a Cost 8 or more Blue-only Spirit card is discarded from your Hand, put a core from the Void to a Spirit/Nexus you control.\n\n[LV1]\n(When Summoned) effects of Spirits/Braves and (When Deployed) effects of Nexuses can't activate.",
   "image": "BS61-CP06.png",
   "block": "61",
   "saga": 13,
@@ -12762,12 +12884,13 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2]",
-   "The (When Summoned) effects of Spirits/Braves, and (When Deployed) effects of Nexuses can't activate.",
-   "[LV2] Flash - (Your Attack Step)",
-   "By sending a core from this Nexus to your Trash, once per turn, refresh this Nexus."
+   "{{mirage|Cost 3 ( (Blue Core) (Blue Core))}}",
+   "During Set (Your Turn)",
+   "When a Cost 8 or more Blue-only Spirit card is discarded from your Hand, put a core from the Void to a Spirit/Nexus you control.",
+   "[LV1]",
+   "(When Summoned) effects of Spirits/Braves and (When Deployed) effects of Nexuses can't activate."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP"
  },
  {
@@ -12809,7 +12932,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS61-CX02",
@@ -12850,7 +12977,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS61-X01",
@@ -12940,7 +13071,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS61-X03",
@@ -13033,7 +13168,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 9,
+   "bp": 11000
+  }
  },
  {
   "id": "BS61-X05",
@@ -13249,7 +13388,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 10,
+   "bp": 15000
+  }
  },
  {
   "id": "BS61-X09",
@@ -13337,7 +13480,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 11000
+  }
  },
  {
   "id": "BS61-XX02",
@@ -13382,7 +13529,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 9000
+  }
  },
  {
   "id": "BS62-001",
@@ -13727,7 +13878,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS62-008",
@@ -13817,7 +13972,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-010",
@@ -13862,7 +14021,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS62-011",
@@ -14004,7 +14167,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 3000
   }
  },
  {
@@ -14140,10 +14304,7 @@
      {
       "do": "DESTROY",
       "costLe": 4,
-      "exhaustedOnly": true,
-      "if": {
-       "prev": true
-      }
+      "exhaustedOnly": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Your counters +1. Then, destroy an opposing exhausted Cost 4 or less Spirit."
@@ -14392,7 +14553,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS62-020",
@@ -14524,7 +14689,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-023",
@@ -14612,7 +14781,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-025",
@@ -14989,7 +15162,7 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 2,
       "if": {
-       "hasNameAny": "The PartnerWolf Lampo"
+       "hasNameUnder": "The PartnerWolf Lampo"
       }
      }
     ],
@@ -15104,7 +15277,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS62-034",
@@ -15150,7 +15327,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 9,
+   "bp": 6000
+  }
  },
  {
   "id": "BS62-035",
@@ -15195,7 +15376,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS62-036",
@@ -15397,7 +15582,8 @@
   "block": "62",
   "saga": 13,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "handUnaffected": true,
   "fxComplete": false,
@@ -15410,7 +15596,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-041",
@@ -15497,7 +15687,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS62-043",
@@ -15754,7 +15948,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-048",
@@ -15842,7 +16040,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-050",
@@ -15887,7 +16089,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS62-051",
@@ -16105,7 +16311,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "BS62-056",
@@ -16283,7 +16493,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-060",
@@ -16419,7 +16633,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-063",
@@ -16464,7 +16682,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 9,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-064",
@@ -16900,17 +17122,14 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 3,
-    "bp": 5000
    }
   ],
   "families": [
-   "Astral Deity",
-   "Armed Machine"
+   "Silver Contract",
+   "Silver Zero",
+   "Astral Deity"
   ],
-  "text": "[LV1][LV2][LV3] (Opposing Attack Step)\nWhen an opposing Spirit attacks, refresh this Spirit.\n\n[LV2][LV3] (When Blocks)\nWhen only the opposing Spirit is destroyed via BP comparison, return all opposing Spirits with BP inferior to that Spirit's to the Hand.\n\nWhen Braved [LV3] (Opposing Attack Step)\nAt the start of the step, target an opposing non-brave Spirit. That Spirit must attack if possible.",
+  "text": "You can {{Contract Advent}} onto this card in Soul State. When you do, put any number of cores from your Field/Reserve onto the card that advents.\n\nContract Pre-advent / Spirit [LV1][LV2] (Opposing Attack Step)\nWhen an opposing Spirit is exhausted, you can refresh a Spirit you control. Then, (Once per Turn: Same Name) your counter +3.\n\nContract Pre-advent / Spirit [LV1][LV2] Contract Armor: Red/Purple/Green + White/Blue\nThis Spirit is unaffected by opposing Red/Purple/Green Spirit/Brave/Nexus/Magic effects. While a \"Strikewurm\" is contract-advented onto this card, add White/Blue to this effect.",
   "image": "BS62-CP01.png",
   "block": "62",
   "saga": 13,
@@ -16919,15 +17138,18 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2][LV3] (Opposing Attack Step)",
-   "When an opposing Spirit attacks, refresh this Spirit.",
-   "[LV2][LV3] (When Blocks)",
-   "When only the opposing Spirit is destroyed via BP comparison, return all opposing Spirits with BP inferior to that Spirit's to the Hand.",
-   "When Braved [LV3] (Opposing Attack Step)",
-   "At the start of the step, target an opposing non-brave Spirit. That Spirit must attack if possible."
+   "You can {{Contract Advent}} onto this card in Soul State. When you do, put any number of cores from your Field/Reserve onto the card that advents.",
+   "Contract Pre-advent / Spirit [LV1][LV2] (Opposing Attack Step)",
+   "When an opposing Spirit is exhausted, you can refresh a Spirit you control. Then, (Once per Turn: Same Name) your counter +3.",
+   "Contract Pre-advent / Spirit [LV1][LV2] Contract Armor: Red/Purple/Green + White/Blue",
+   "This Spirit is unaffected by opposing Red/Purple/Green Spirit/Brave/Nexus/Magic effects. While a \"Strikewurm\" is contract-advented onto this card, add White/Blue to this effect."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "rcode": "CP",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-CP02",
@@ -16948,17 +17170,14 @@
    {
     "cores": 3,
     "bp": 14000
-   },
-   {
-    "cores": 5,
-    "bp": 6000
    }
   ],
   "families": [
+   "Silver Zero",
    "Astral Deity",
    "Armed Machine"
   ],
-  "text": "[LV1][LV2][LV3] {{ha|Variable}}\nThis Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the color(s) this Spirit currently has.\n\n[LV1][LV2][LV3] (Opposing Attack Step)\nWhen an opposing Spirit attacks, this Spirit refreshes.\n\nDuring Brave [LV2][LV3] (When Attacks/Blocks)\nReturn an opposing Spirit with BP equal or inferior to this Spirit's to the Hand.",
+  "text": "Flash - {{Contract Advent|Silver Zero/Astral Deity & Cost 5 or more|(Your Turn)}}\nBy sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.\n\n[LV1][LV2] (When Advents/Attacks/Blocks)\nYou can give your counter +1. Then, once per turn, you can return an opposing Spirit/Ultimate to the deckbottom.\n\n{{OC Condition|Five or more counters}}\nDuring OC [LV1][LV2] (When Attacks)\nDuring this turn, this Spirit can't be blocked. Also, once per turn, you can refresh this Spirit.",
   "image": "BS62-CP02.png",
   "block": "62",
   "saga": 13,
@@ -16967,15 +17186,20 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2][LV3] {{ha|Variable}}",
-   "This Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the color(s) this Spirit currently has.",
-   "[LV1][LV2][LV3] (Opposing Attack Step)",
-   "When an opposing Spirit attacks, this Spirit refreshes.",
-   "During Brave [LV2][LV3] (When Attacks/Blocks)",
-   "Return an opposing Spirit with BP equal or inferior to this Spirit's to the Hand."
+   "Flash - {{Contract Advent|Silver Zero/Astral Deity & Cost 5 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks/Blocks)",
+   "You can give your counter +1. Then, once per turn, you can return an opposing Spirit/Ultimate to the deckbottom.",
+   "{{OC Condition|Five or more counters}}",
+   "During OC [LV1][LV2] (When Attacks)",
+   "During this turn, this Spirit can't be blocked. Also, once per turn, you can refresh this Spirit."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "rcode": "CP",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BS62-CP04",
@@ -16999,7 +17223,7 @@
   "families": [
    "Blood Crystal"
   ],
-  "text": "[LV1][LV2] (When Deployed)\nDraw a card.\n\n[LV2] (Your Attack Step)\nWhen your \"Zombie\" family Spirit attacks, send a core from any opposing Spirits to the Reserve.",
+  "text": "{{mirage|Cost 3 ( (Purple Core) (Purple Core))}}\nDuring Set Flash - (Your Attack Step)\nOnce per turn, you can discard a Purple-only card from your Hand. If it is a \"Blood Crystal\" family card, send a core from any opposing Spirit to the Reserve. If it is a Cost 7 or more card without \"Blood Crystal\" family, send two cores from any opposing Spirits to the Reserve.\n\n[LV1] (When Deployed)\nDraw a card.",
   "image": "BS62-CP04.png",
   "block": "62",
   "saga": 13,
@@ -17007,46 +17231,14 @@
    "9"
   ],
   "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "effects": [
-   {
-    "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "DRAW",
-      "n": 1
-     }
-    ],
-    "raw": "[LV1][LV2] (When Deployed) Draw a card."
-   },
-   {
-    "trigger": "ALLY_ATTACKS",
-    "lv": [
-     2
-    ],
-    "match": {
-     "family": [
-      "Zombie"
-     ],
-     "noUlt": true
-    },
-    "actions": [
-     {
-      "do": "OPP_CORES_TO_RESERVE",
-      "targets": 1,
-      "each": 1
-     }
-    ],
-    "raw": "[LV2] (Your Attack Step) When your \"Zombie\" family Spirit attacks, send a core from any opposing Spirits to the Reserve."
-   }
-  ],
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "{{mirage|Cost 3 ( (Purple Core) (Purple Core))}}",
+   "During Set Flash - (Your Attack Step)",
+   "Once per turn, you can discard a Purple-only card from your Hand. If it is a \"Blood Crystal\" family card, send a core from any opposing Spirit to the Reserve. If it is a Cost 7 or more card without \"Blood Crystal\" family, send two cores from any opposing Spirits to the Reserve.",
+   "[LV1] (When Deployed)",
+   "Draw a card."
   ]
  },
  {
@@ -17064,7 +17256,7 @@
   "families": [
    "Jade Thunder"
   ],
-  "text": "[LV1][LV2] (Your Core Step)\nBy not putting a core from the Void to your Reserve, draw a card.\n\n[LV2] (Opposing Attack Step)\nWhen your Life is reduced by the opponent, put a core from the Void each to every Brave Spirit you control.",
+  "text": "{{mirage|Cost 2 ( (Green Core))}}\nDuring Set (Opposing Attack Step)\nWhen the opponent reduces your Life, you can put a core from the Void to each of your Green Contract Spirits and each of your Spirits with a Green Contract card among its pre-advent cards.\n\n[LV1] (Your Core Step)\nBy not putting a core from the Void to your Reserve, draw a card.",
   "image": "BS62-CP05.png",
   "block": "62",
   "saga": 13,
@@ -17073,12 +17265,13 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2] (Your Core Step)",
-   "By not putting a core from the Void to your Reserve, draw a card.",
-   "[LV2] (Opposing Attack Step)",
-   "When your Life is reduced by the opponent, put a core from the Void each to every Brave Spirit you control."
+   "{{mirage|Cost 2 ( (Green Core))}}",
+   "During Set (Opposing Attack Step)",
+   "When the opponent reduces your Life, you can put a core from the Void to each of your Green Contract Spirits and each of your Spirits with a Green Contract card among its pre-advent cards.",
+   "[LV1] (Your Core Step)",
+   "By not putting a core from the Void to your Reserve, draw a card."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP"
  },
  {
@@ -17096,7 +17289,7 @@
   "families": [
    "Golden Cloud"
   ],
-  "text": "[LV1][LV2] (Opposing Turn)\nWhen your Yellow Spirits are destroyed, you can summon a \"Pentan\"-named Spirit card from your Hand, without paying the cost. However, any (When Summoned) effects of that Spirit can't activate.\n\n[LV2] (Your Attack Step)\nWhen your attacking \"Pentan\"/\"Empereur\"-named Spirit is blocked by an opposing Spirit with the same LV, refresh the attacking Spirit.",
+  "text": "{{mirage|Cost 2 ( (Yellow Core))}}\nDuring Set (Opponent's Turn)\nWhen your Yellow-only Spirit is destroyed by an opposing effect, you can summon a \"Pentan\"/\"Empereur\" from your Hand, without paying the cost.\n\n[LV1] (Your Attack Step)\nWhile your \"Song Bird\" family Spirit, or your Spirit with a Yellow Contract card among its pre-advent cards, attacks, the opponent can't end the Attack Step by effects.",
   "image": "BS62-CP06.png",
   "block": "62",
   "saga": 13,
@@ -17105,12 +17298,13 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2] (Opposing Turn)",
-   "When your Yellow Spirits are destroyed, you can summon a \"Pentan\"-named Spirit card from your Hand, without paying the cost. However, any (When Summoned) effects of that Spirit can't activate.",
-   "[LV2] (Your Attack Step)",
-   "When your attacking \"Pentan\"/\"Empereur\"-named Spirit is blocked by an opposing Spirit with the same LV, refresh the attacking Spirit."
+   "{{mirage|Cost 2 ( (Yellow Core))}}",
+   "During Set (Opponent's Turn)",
+   "When your Yellow-only Spirit is destroyed by an opposing effect, you can summon a \"Pentan\"/\"Empereur\" from your Hand, without paying the cost.",
+   "[LV1] (Your Attack Step)",
+   "While your \"Song Bird\" family Spirit, or your Spirit with a Yellow Contract card among its pre-advent cards, attacks, the opponent can't end the Attack Step by effects."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP"
  },
  {
@@ -17152,7 +17346,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS62-CX02",
@@ -17193,7 +17391,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-X01",
@@ -17286,7 +17488,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "BS62-X03",
@@ -17561,7 +17767,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS62-X09",
@@ -17649,7 +17859,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS62-XX02",
@@ -17694,7 +17908,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS63-001",
@@ -17755,7 +17973,7 @@
      2
     ],
     "if": {
-     "hasName": "Wanderer Dan's Bladra"
+     "hasNameUnder": "Wanderer Dan's Bladra"
     },
     "actions": [
      {
@@ -17810,7 +18028,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS63-003",
@@ -18149,7 +18371,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS63-011",
@@ -18241,7 +18467,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-013",
@@ -18286,7 +18516,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-014",
@@ -18375,7 +18609,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS63-016",
@@ -18740,7 +18978,8 @@
        "name": [
         "The PartnerMusha Oboro"
        ]
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) (Once per Turn: Same Name) Your counters +2. Then, you can return a \"The PartnerMusha Oboro\" from your Trash to the Hand.",
@@ -19006,7 +19245,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS63-028",
@@ -19051,7 +19294,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-029",
@@ -19631,7 +19878,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-039",
@@ -19938,7 +20189,8 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -19950,7 +20202,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS63-046",
@@ -20042,7 +20298,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BS63-048",
@@ -20087,7 +20347,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-049",
@@ -20123,7 +20387,8 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -20170,7 +20435,8 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -20217,7 +20483,9 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Load",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -20262,7 +20530,8 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "handUnaffected": true,
   "fxComplete": false,
@@ -20275,7 +20544,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
  },
  {
   "id": "BS63-053",
@@ -20409,7 +20682,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS63-056",
@@ -20671,7 +20948,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS63-062",
@@ -20849,7 +21130,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS63-066",
@@ -20939,7 +21224,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS63-068",
@@ -21263,7 +21552,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-075",
@@ -21649,7 +21942,9 @@
   },
   "symbols": 0,
   "levels": [],
-  "families": [],
+  "families": [
+   "Blood Crystal"
+  ],
   "text": "{{mirage|Cost 3 ( (Purple Core) (Purple Core))}}\nDuring Set (When Set)\nSend a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.\n\nDuring Set Flash - (Either Attack Step)\nOnce per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains.\n\nFlash\nDraw a card.",
   "image": "BS63 084.png",
   "block": "63",
@@ -21781,7 +22076,9 @@
   },
   "symbols": 0,
   "levels": [],
-  "families": [],
+  "families": [
+   "Azure Wave"
+  ],
   "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nLook at the contents of an opposing Burst, and if it's a Magic card, discard that Burst.\n\nDuring Set\nWhile your “Azure Wave” family Spirit is attacking, you choose the steps of your Enchain.\n\nFlash\nIgnoring the cost of Braves, destroy an opposing Cost 6 or less Spirit/Ultimate.",
   "image": "BS63-088.png",
   "block": "63",
@@ -21902,10 +22199,6 @@
    {
     "cores": 2,
     "bp": 2000
-   },
-   {
-    "cores": 4,
-    "bp": 3000
    }
   ],
   "families": [
@@ -21928,7 +22221,11 @@
    "Your Counters +2. Then, you can summon a Cost 3 or less \"Scarlet Flame\" family Spirit card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 4,
+   "bp": 3000
+  }
  },
  {
   "id": "BS63-CP10",
@@ -21943,7 +22240,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Main\nDestroy every LV1 Nexus.\n\nFlash\nDuring this turn, give a Spirit +3000 BP.",
+  "text": "{{mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (When this Mirage is Set)\nSend five cores from an opposing Grandwalker Nexus to the Void.\n\nMain\nDestroy all opposing LV1 Nexuses, and the effects of the destroyed Nexuses can't activate. Or, draw a card.",
   "image": "BS63-CP10.png",
   "block": "63",
   "saga": 13,
@@ -21951,34 +22248,14 @@
    "9"
   ],
   "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "magic": {
-   "timing": [
-    "MAIN",
-    "FLASH"
-   ],
-   "effect": null,
-   "value": 0,
-   "by": {
-    "MAIN": {
-     "effect": "ACTIONS",
-     "value": 0,
-     "actions": [
-      {
-       "do": "DESTROY_NEXUS_ALL",
-       "lv": 1
-      }
-     ]
-    },
-    "FLASH": {
-     "effect": "BP_PLUS",
-     "value": 3000
-    }
-   }
-  },
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "{{mirage|Cost 3 ( (Red Core) (Red Core))}}",
+   "During Set (When this Mirage is Set)",
+   "Send five cores from an opposing Grandwalker Nexus to the Void.",
+   "Main",
+   "Destroy all opposing LV1 Nexuses, and the effects of the destroyed Nexuses can't activate. Or, draw a card."
   ]
  },
  {
@@ -22023,7 +22300,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS63-CX02",
@@ -22064,7 +22345,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 6000
+  }
  },
  {
   "id": "BS63-X01",
@@ -22108,7 +22393,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BS63-X02",
@@ -22322,7 +22611,8 @@
   "block": "63",
   "saga": 13,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -22335,7 +22625,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 11000
+  }
  },
  {
   "id": "BS63-X07",
@@ -22380,7 +22674,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS63-X08",
@@ -22536,7 +22834,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS63-XX02",
@@ -22581,7 +22883,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 11000
+  }
  },
  {
   "id": "BSC22-114",
@@ -23250,7 +23556,11 @@
    "Return an opposing exhausted Spirit to the deckbottom. If you have five counters or more, this effect returns +1 body to the deck."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC40-015",
@@ -23271,10 +23581,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 5,
-    "bp": 6000
    }
   ],
   "families": [
@@ -23299,7 +23605,11 @@
    "While your \"Fongneena\" is attacking, when the opponent would use a Magic card, they can't pay the cost from the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BSC40-016",
@@ -24330,7 +24640,11 @@
    "You can send a core from any opposing Spirits to the Reserve at each step. For every three counters you have, this effect sends +1 core to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "BSC40-038",
@@ -24351,10 +24665,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -24379,7 +24689,11 @@
    "(Once per Turn: Same Name) When this Spirit would leave the Field due to the opponent, send the (Soul Core) from your Trash to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC40-039",
@@ -25395,10 +25709,6 @@
    {
     "cores": 3,
     "bp": 4000
-   },
-   {
-    "cores": 4,
-    "bp": 3000
    }
   ],
   "families": [
@@ -25422,7 +25732,11 @@
    "Your counter +1. Then, you can reveal a card from your decktop. If that's \"Fongneena\", add it to the Hand. Return any remaining card to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 3000
+  }
  },
  {
   "id": "BSC40-CX02",
@@ -25443,10 +25757,6 @@
    {
     "cores": 2,
     "bp": 3000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -25470,7 +25780,11 @@
    "For every two counters you have, send a core from any opposing Spirits to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BSC40-RV001",
@@ -25712,10 +26026,6 @@
    {
     "cores": 2,
     "bp": 12000
-   },
-   {
-    "cores": 6,
-    "bp": 5000
    }
   ],
   "families": [
@@ -25740,7 +26050,11 @@
    "You can reveal two cards from your decktop. For each \"Stage Style\" family \"Riolu\"/\"Rias\" among them, send an opposing Life to the Reserve. Add the revealed cards to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC40-X06",
@@ -30363,10 +30677,6 @@
    {
     "cores": 3,
     "bp": 5000
-   },
-   {
-    "cores": 4,
-    "bp": 3000
    }
   ],
   "families": [
@@ -30394,7 +30704,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 3000
+  }
  },
  {
   "id": "CB24-029",
@@ -30687,10 +31001,6 @@
    {
     "cores": 3,
     "bp": 7000
-   },
-   {
-    "cores": 8,
-    "bp": 4000
    }
   ],
   "families": [
@@ -30722,7 +31032,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 4000
+  }
  },
  {
   "id": "CB24-035",
@@ -30949,10 +31263,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 6,
-    "bp": 5000
    }
   ],
   "families": [
@@ -30980,7 +31290,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "CB24-040",
@@ -33226,7 +33540,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB24-X01",
@@ -33347,10 +33665,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -33379,7 +33693,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB24-X04",
@@ -34044,10 +34362,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 3,
-    "bp": 6000
    }
   ],
   "families": [
@@ -34074,7 +34388,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "CB25-011",
@@ -34894,7 +35212,10 @@
     "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash. Also, if it's either Attack Step, refresh a \"Flash\" family Spirit you control."
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "CB25-027",
@@ -34991,7 +35312,11 @@
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "CB25-029",
@@ -35479,7 +35804,11 @@
   "rcode": "C",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 4000
+  }
  },
  {
   "id": "CB25-039",
@@ -35674,7 +36003,11 @@
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 5000
+  }
  },
  {
   "id": "CB25-043",
@@ -37262,7 +37595,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "CB25-CX02",
@@ -37308,7 +37645,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "CB25-CX03",
@@ -37353,7 +37694,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 4000
+  }
  },
  {
   "id": "CB25-X01",
@@ -37423,10 +37768,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 9,
-    "bp": 10000
    }
   ],
   "families": [
@@ -37454,7 +37795,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "CB25-X03",
@@ -37525,10 +37870,6 @@
    {
     "cores": 4,
     "bp": 14000
-   },
-   {
-    "cores": 6,
-    "bp": 7000
    }
   ],
   "families": [
@@ -37555,7 +37896,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "CB25-X05",
@@ -37653,7 +37998,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "CB25-XX01",
@@ -37674,10 +38023,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 7,
-    "bp": 8000
    }
   ],
   "families": [
@@ -37705,7 +38050,11 @@
   "rcode": "XX",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "CB26-001",
@@ -37763,9 +38112,18 @@
       "n": 1,
       "to": "anySpirit",
       "match": {
-       "name": [
-        "WILD TIGER",
-        "BARNABY BROOKS Jr."
+       "anyOf": [
+        {
+         "name": [
+          "WILD TIGER"
+         ]
+        },
+        {
+         "name": [
+          "BARNABY BROOKS Jr."
+         ],
+         "costGe": 4
+        }
        ]
       }
      }
@@ -38081,10 +38439,19 @@
       "do": "REVEAL_PICK",
       "n": 3,
       "match": {
-       "name": [
-        "WILD TIGER",
-        "BARNABY BROOKS Jr.",
-        "Double Chaser"
+       "anyOf": [
+        {
+         "name": [
+          "WILD TIGER",
+          "Double Chaser"
+         ]
+        },
+        {
+         "name": [
+          "BARNABY BROOKS Jr."
+         ],
+         "costGe": 4
+        }
        ]
       },
       "rest": "trash"
@@ -42561,7 +42928,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "CB27-004",
@@ -43504,10 +43875,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 7,
-    "bp": 9000
    }
   ],
   "families": [
@@ -43535,7 +43902,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 9000
+  }
  },
  {
   "id": "CB27-X02",
@@ -43683,7 +44054,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 8000
+  }
  },
  {
   "id": "CB27-X05",

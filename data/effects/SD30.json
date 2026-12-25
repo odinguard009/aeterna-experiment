@@ -25,5 +25,16 @@
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core) (Soul Core) on it, also, draw a card."
    }
   ]
+ },
+ {
+  "id": "SD30-X01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Flash [Awakening] You can place any number of your Spirits' cores on this Spirit. [LV1][LV2][LV3] (When Attacks) Destroy an opposing Spirit/Ultimate with 10000 BP or less.",
+   "[LV2][LV3] While a {soulcore} (Soul Core) is on this Spirit, add 1 Red symbol to this Spirit."
+  ],
+  "mechanics": [
+   "Awaken"
+  ]
  }
 ]

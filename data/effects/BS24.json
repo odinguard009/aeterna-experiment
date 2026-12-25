@@ -181,7 +181,8 @@
  {
   "id": "BS24-008",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Charge"
   ],
   "fxComplete": false,
   "residual": [
@@ -302,7 +303,11 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ],
   "fxComplete": true
@@ -486,7 +491,8 @@
  {
   "id": "BS24-024",
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Bunshin"
   ],
   "highSpeed": true,
   "fxComplete": false,
@@ -610,6 +616,9 @@
     ],
     "raw": "[LV2] (When Attacks) Return an opposing Nexus to the Hand. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Send cores from an opposing Spirit to the Reserve until only one core remains."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -713,7 +722,7 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 1
      }
     ],
@@ -788,6 +797,17 @@
   "residual": [
    "[LV1][LV2] (Either Attack Step) When your White/Blue Ultimate battles, put a core from the Void to this Spirit.",
    "[LV1][LV2] (Either Attack Step) All your \"Artificial Soldier\" family Ultimates are treated as being one LV higher. {{Rush|White}} (While you have a White symbol, the following effect activates next) : This Spirit is unaffected by opposing Spirit effects."
+  ]
+ },
+ {
+  "id": "BS24-055",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Destroy 1 opposing cost 5 or less Spirit. For each of your Ultimates, increase the cost limit for this destruction effect by +5.",
+   "[LV2] Assault: 2 - (When Attacks) This spirit can, twice per turn, be refreshed by exhausting one of your Nexuses."
+  ],
+  "mechanics": [
+   "Assault"
   ]
  },
  {

@@ -1,0 +1,13 @@
+[
+ {
+  "id": "EX006",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks) You can target and attack an opposing Cost 4 or less Spirit.",
+   "[LV2] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
+  ],
+  "mechanics": [
+   "Assault"
+  ]
+ }
+]

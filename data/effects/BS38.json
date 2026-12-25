@@ -13,7 +13,8 @@
  {
   "id": "BS38-004",
   "mechanics": [
-   "True-Clash"
+   "True-Clash",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -685,10 +686,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Draw a card. Then, discard a card from your Hand."
@@ -792,7 +790,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV4][LV5] (When Attacks) Destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": false,
@@ -1252,6 +1251,17 @@
   ]
  },
  {
+  "id": "BS38-RV005",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Send cores from an opposing Cost 5 or less Spirit to their Reserve until only one core remains.",
+   "[LV2][LV3] (When Destroyed) Destroy an opposing Spirit with two or less cores on it."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
   "id": "BS38-RV007",
   "mechanics": [
    "Accel"
@@ -1338,19 +1348,16 @@
      1,
      2
     ],
-    "once": true,
+    "optional": true,
     "actions": [
      {
-      "do": "BY",
-      "cost": {
-       "do": "CORE_TO_SELF",
-       "n": 1
-      },
-      "then": [
-       {
-        "do": "REFRESH"
-       }
-      ]
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "REFRESH",
+      "oncePerTurn": true
      }
     ],
     "raw": "[LV1][LV2] (When Blocks) You can put a core from the Void to this Spirit. When you've done so, once per turn, this Spirit refreshes."
@@ -1415,7 +1422,8 @@
  {
   "id": "BS38-RV021",
   "mechanics": [
-   "Soul Burst"
+   "Soul Burst",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -1554,7 +1562,8 @@
      "family": [
       "Galaxian",
       "Astral Soul"
-     ]
+     ],
+     "noUlt": true
     },
     "if": {
      "sealed": true

@@ -13,20 +13,19 @@ const run = async code => {
     ${code} })()`));
 };
 
-test('CB28-RV005 destroys three opposing small Spirits', async () => {
-  assert.deepEqual(await run(`const me = put(P, 'CB28-RV005', 1); for (let i = 0; i < 4; i++) put(O, vanilla, 1); await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([O.spirits.length]);`), [1]);
+test('CB28-RV005 advents: counter +2, then three opposing small Spirits are destroyed', async () => {
+  assert.deepEqual(await run(`const me = put(P, 'CB28-RV005', 1); for (let i = 0; i < 4; i++) put(O, vanilla, 1); await fireFx(P, 'ADVENT', me, {}); return JSON.stringify([O.spirits.length, P.count]);`), [1, 2]);
 });
-test('CB28-RV013: +5000 only while blocking; blocks while exhausted only in the opposing Attack Step', async () => {
-  const r = await run(`const me = put(P, 'CB28-RV013', 1); const a = bpOf(me); G.blocker = me; const b = bpOf(me); G.blocker = null;
-    me.cores = 2; G.step = 4; G.active = 'player'; const c = flagActive(P, 'BLOCK_EXHAUSTED', me); G.active = 'opponent'; G.step = STEPS.indexOf('ATTACK'); const d = flagActive(P, 'BLOCK_EXHAUSTED', me);
+test('CB28-RV013: +5000 and blocks while exhausted only at LV2 in the opposing Attack Step', async () => {
+  const r = await run(`const me = put(P, 'CB28-RV013', 2); G.step = 4; G.active = 'player'; const a = bpOf(me), c = flagActive(P, 'BLOCK_EXHAUSTED', me); G.active = 'opponent'; G.step = STEPS.indexOf('ATTACK'); const b = bpOf(me), d = flagActive(P, 'BLOCK_EXHAUSTED', me);
     return JSON.stringify([b - a, c, d]);`);
   assert.deepEqual(r, [5000, false, true]);
 });
-test('CB28-RV011 returns an opposing Spirit when summoned', async () => {
-  assert.deepEqual(await run(`const me = put(P, 'CB28-RV011', 1); put(O, vanilla, 1); await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([O.spirits.length, O.hand.length > 0]);`), [0, true]);
+test('CB28-RV011 summoned: counter +1 and a core on itself', async () => {
+  assert.deepEqual(await run(`const me = put(P, 'CB28-RV011', 1); await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([P.count, me.cores]);`), [1, 2]);
 });
-test('CB28-RV004 is also green and draws when attacking at LV2', async () => {
-  assert.deepEqual(await run(`const me = put(P, 'CB28-RV004', 2); const h = P.hand.length; await fireFx(P, 'ATTACKS', me, { attacker: me }); return JSON.stringify([P.hand.length - h, alsoTreated(me, 'color').includes('green')]);`), [1, true]);
+test('CB28-RV004 draws when attacking; counter +2 only with Baby Godzilla', async () => {
+  assert.deepEqual(await run(`const me = put(P, 'CB28-RV004', 1); const h = P.hand.length; await fireFx(P, 'ATTACKS', me, { attacker: me }); const a = [P.hand.length - h, P.count]; put(P, Object.keys(CARDS).find(k => CARDS[k].name.includes('Baby Godzilla')), 1); await fireFx(P, 'ATTACKS', me, { attacker: me }); return JSON.stringify([a, P.count]);`), [[1, 0], 2]);
 });
 test('BSC49-056 draws when summoned', async () => {
   assert.deepEqual(await run(`const me = put(P, 'BSC49-056', 1); const h = P.hand.length; await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([P.hand.length - h]);`), [1]);
@@ -92,9 +91,9 @@ test('SD70-002 adds a matching card and discards the rest, never its own name', 
 test('BSC43-069 returns a 10th Diva when attacking at LV2', async () => {
   assert.deepEqual(await run(`const me = put(P, 'BSC43-069', 3); P.hand = []; P.trash = [mkInst('BSC43-069'), mkInst(vanilla)]; await fireFx(P, 'ATTACKS', me, { attacker: me }); return JSON.stringify([P.hand.map(c => c.id)]);`), [['BSC43-069']]);
 });
-test('SD67-RV005 draws then discards, and is at top level only beside an Ultimate', async () => {
-  assert.deepEqual(await run(`const me = put(P, 'SD67-RV005', 1); P.hand = []; P.trash = []; await fireFx(P, 'SUMMONED', me, {}); const a = lvNo(me);
-    const u = Object.keys(CARDS).find(k => CARDS[k].type === 'Ultimate'); put(P, u, 5); return JSON.stringify([P.trash.length, a, lvNo(me)]);`), [1, 1, 3]);
+test('SD67-RV005 draws two and discards two; with an Ultimate it draws three', async () => {
+  assert.deepEqual(await run(`const me = put(P, 'SD67-RV005', 1), go = async () => { P.hand = []; P.trash = []; for (let i = 0; i < 4; i++) P.deck.push(mkInst(vanilla)); await fireFx(P, 'SUMMONED', me, {}); return [P.hand.length, P.trash.length]; };
+    const a = await go(); put(P, Object.keys(CARDS).find(k => CARDS[k].type === 'Ultimate'), 5); return JSON.stringify([a, await go(), P.count]);`), [[0, 2], [1, 2], 2]);
 });
 test('BSC45-052 gives white Spirits +3000 at LV2 and not before', async () => {
   assert.deepEqual(await run(`const me = put(P, 'BSC45-052', 1); const a = bpOf(me); me.cores = 3; const lv = CARDS['BSC45-052'].levels; return JSON.stringify([bpOf(me) - lv[lvIndex(me)].bp, a - lv[0].bp]);`), [3000, 0]);
@@ -119,10 +118,8 @@ test('BSC42-084 discards the Hand and draws one per opposing card', async () => 
 test('CB34-033 exhausts normally, heavily only at six counters', async () => {
   assert.deepEqual(await run(`const me = put(P, 'CB34-033', 3), t = put(O, vanilla, 1); P.count = 0; await fireFx(P, 'ATTACKS', me, { attacker: me }); const a = [t.exhausted, !!t.heavy]; const u = put(O, vanilla, 1); O.spirits = [u]; P.count = 6; await fireFx(P, 'ATTACKS', me, { attacker: me }); return JSON.stringify([a, !!u.heavy]);`), [[true, false], true]);
 });
-test('BSC47-RV001 draws once a turn for a Cost 4 Yomi, cores itself for Kamiumi, not for others', async () => {
-  assert.deepEqual(await run(`const me = put(P, 'BSC47-RV001', 1); const q = n => Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && CARDS[k].name.includes(n) && CARDS[k].cost >= 4 && k !== 'BSC47-RV001' && !(CARDS[k].effects || []).length);
-    const ev = async id => { const x = put(P, id, 8), h = P.hand.length, c = me.cores; P.deck.push(mkInst(vanilla), mkInst(vanilla)); await fireFx(P, 'SUMMONED', x, {}); return [P.hand.length - h, me.cores - c]; };
-    return JSON.stringify([await ev(vanilla), await ev(q('Yomi')), await ev(q('Yomi')), await ev(q('Kamiumi'))]);`), [[0, 0], [1, 0], [0, 0], [0, 1]]);
+test('BSC47-RV001 exhausts an opposing Spirit when summoned (its Mirage does not run yet)', async () => {
+  assert.deepEqual(await run(`const me = put(P, 'BSC47-RV001', 1), x = put(O, vanilla, 1); await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([x.exhausted, CARDS['BSC47-RV001'].partial]);`), [true, true]);
 });
 test('CB29-010 puts a core on itself when summoned', async () => {
   assert.deepEqual(await run(`const me = put(P, 'CB29-010', 1); await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([me.cores]);`), [2]);

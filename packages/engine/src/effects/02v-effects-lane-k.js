@@ -1,11 +1,11 @@
 /* Lane K actions added after 02p reached its size budget (one file per ~60 KB, tests/unit/budget.test.mjs B08). */
 /* v274 DESTROY_OPP_OWN: "The opponent destroys a Spirit they control." (the opponent chooses: the CPU gives up its weakest, a human taps one; ctx.did = false when they control none). */
 FX_ACTIONS.DESTROY_OPP_OWN = {
-  chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
-  txt: () => 'the opponent destroys one Spirit they control',
-  can: c => c.opp.spirits.length > 0,
+  chk: a => Object.keys(a).every(k => ['do', 'if', 'ultimate'].includes(k)) && (a.ultimate == null || a.ultimate === true),
+  txt: a => `the opponent destroys one ${a.ultimate ? 'Ultimate' : 'Spirit'} they control`,
+  can: (c, a) => c.opp.spirits.some(x => !a || !a.ultimate || isUlt(x)),
   run: async (c, a) => {
-    const L = c.opp.spirits.filter(x => !ultOutOfReach(c.opp, x, c)); if (!L.length) { c.ctx.did = false; return; }
+    const L = c.opp.spirits.filter(x => (a.ultimate ? isUlt(x) : !ultOutOfReach(c.opp, x, c))); if (!L.length) { c.ctx.did = false; return; }
     const t = c.opp.cpu ? L.sort((x, y) => (bpOf(x) - bpOf(y)) || (x.cores - y.cores))[0]
       : await fxPickTarget(Object.assign({}, c, { p: c.opp }), L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Choose one of your Spirits to destroy (glowing).`);
     if (!t || !c.opp.spirits.includes(t)) { c.ctx.did = false; return; }
@@ -22,7 +22,7 @@ FX_ACTIONS.OWN_LIFE_TO_VOID = {
     coreEvN(c.p, 'life', 'void', a.n, false); c.p.life -= a.n; c.p.void += a.n; c.p.lifeRedTurn = G.turnNo;
     log(`${CARDS[c.src.id].name}: ${a.n} core${a.n === 1 ? '' : 's'} move from ${poss(c.p)} Life to the Void.`); io.view({ type: 'board' });
     if (c.p.life <= 0) { win(c.opp.key, `${poss(c.p)} Life reached 0`); return; }
-    if (!a.noBurst) await maybeBurst(c.p, 'LIFE_DECREASE', { selfCost: true });
+    if (!a.noBurst) await maybeBurst(c.p, 'LIFE_DECREASE', { selfCost: true }); else await lifeFxHit(c.p, true);
   } };
 /* v275 HAND_TO_REMOVED {match}: cost "By putting a <X> card from your Hand face-up onto the Removed Zone, ..." (ctx.did = false when the Hand has no such card). */
 FX_ACTIONS.HAND_TO_REMOVED = {
@@ -213,13 +213,13 @@ Object.assign(FX_ACTIONS, {      // v283 "Gain n core(s) on target Spirit you co
   /* v289 "Send all cores from the opposing Reserve to their Trash." */
   OPP_RESERVE_TO_TRASH: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
     txt: () => 'send all cores from the opposing Reserve to their Trash',
-    can: c => c.opp.reserve.n > 0,
-    run: async (c, a) => { const m = c.opp.reserve.n; c.ctx.did = m > 0; if (!m) return; coreEvN(c.opp, 'reserve', 'trash', m, false); c.opp.reserve.n -= m; c.opp.trashCores.n += m; log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} Reserve go to the Trash.`); io.view({ type: 'board' }); } },
+    can: c => c.opp.reserve.n > 0 || !!c.opp.reserve.soul,
+    run: async (c, a) => { const m = c.opp.reserve.n, so = !!c.opp.reserve.soul; c.ctx.did = m > 0 || so; if (so) { c.opp.reserve.soul = false; c.opp.trashCores.soul = true; log(`${_nm(c)}: ${poss(c.opp)} Soul Core goes from the Reserve to the Trash.`); } if (!m) return; coreEvN(c.opp, 'reserve', 'trash', m, false); c.opp.reserve.n -= m; c.opp.trashCores.n += m; log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} Reserve go to the Trash.`); io.view({ type: 'board' }); } },
   /* v291 "Send all cores from your Trash to your Reserve." */
   TRASH_TO_RESERVE: { chk: a => Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 5)),
     txt: a => a && a.n ? `send ${a.n} core${a.n === 1 ? '' : 's'} from your Trash to your Reserve` : 'send all cores from your Trash to your Reserve',
-    can: c => c.p.trashCores.n > 0,
-    run: async (c, a) => { const m = a.n ? Math.min(a.n, c.p.trashCores.n) : c.p.trashCores.n; c.ctx.did = m > 0; if (!m) return; coreEvN(c.p, 'trash', 'reserve', m, false); c.p.trashCores.n -= m; c.p.reserve.n += m; log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} from the Trash go to ${poss(c.p)} Reserve.`); io.view({ type: 'board' }); } },
+    can: (c, a) => c.p.trashCores.n > 0 || !!(a && !a.n && c.p.trashCores.soul),
+    run: async (c, a) => { const m = a.n ? Math.min(a.n, c.p.trashCores.n) : c.p.trashCores.n, so = !a.n && !!c.p.trashCores.soul; c.ctx.did = m > 0 || so; if (so) { c.p.trashCores.soul = false; c.p.reserve.soul = true; log(`${_nm(c)}: ${poss(c.p)} Soul Core goes from the Trash to the Reserve.`); } if (!m) return; coreEvN(c.p, 'trash', 'reserve', m, false); c.p.trashCores.n -= m; c.p.reserve.n += m; log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} from the Trash go to ${poss(c.p)} Reserve.`); io.view({ type: 'board' }); } },
   /* v290 "Put a core from the Void to this Nexus/Spirit." */
   VOID_TO_SELF: { chk: a => Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 3)),
     txt: a => `put ${a.n || 1} core${(a.n || 1) === 1 ? '' : 's'} from the Void to this card`,
@@ -251,11 +251,13 @@ FX_ACTIONS.BLOCK_EXHAUSTED_TURN = {
 FX_ACTIONS.NEXUS_CORES_ALL_TO_TRASH = {
   chk: a => Object.keys(a).every(k => ['do', 'if', 'oppOnly'].includes(k)) && (a.oppOnly == null || a.oppOnly === true),
   txt: () => "move all cores from all Nexuses to their owner's Trash",
-  can: (c, a) => (!(a && a.oppOnly) && c.p.nexus.some(x => x.cores > 0)) || c.opp.nexus.some(x => x.cores > 0),
+  can: (c, a) => (!(a && a.oppOnly) && c.p.nexus.some(x => x.cores > 0 || x.soul)) || c.opp.nexus.some(x => x.cores > 0 || x.soul),
   run: async (c, a) => {
     let k = 0;
     for (const side of (a && a.oppOnly ? [c.opp] : [c.p, c.opp])) for (const x of side.nexus) {
-      if (x.cores <= 0 || (side === c.opp && fxImmune(side, x))) continue;
+      if (side === c.opp && fxImmune(side, x)) continue;
+      if (x.soul && !coreSafeMode(side, x)) { x.soul = false; side.trashCores.soul = true; k++; }      // v671 "all cores": the Soul Core too
+      if (x.cores <= 0) continue;
       const m = Math.min(x.cores, coreTakeCap(side, x, x.cores)); if (!m) continue;
       coreEvN(side, x.uid, 'trash', m, false); x.cores -= m; side.trashCores.n += m; k += m;
     }
@@ -501,10 +503,10 @@ FX_ACTIONS.SELF_CORE_REFRESH = {
 })();
 /* v352 DESTROY_BRAVE: "Destroy a Brave on an opposing Brave Spirit." The chosen opposing Spirit keeps its cores; its combined Brave card goes to its owner's Trash. Protected Spirits (fxImmune) cannot be chosen; ctx.did = false when there is none. */
 Object.assign(FX_ACTIONS, {
-  DESTROY_BRAVE: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'destroy a Brave on an opposing Brave Spirit',
-    cands: c => c.opp.spirits.filter(t => t.brave && !fxImmune(c.opp, t)),
-    can: c => FX_ACTIONS.DESTROY_BRAVE.cands(c).length > 0,
-    run: async (c) => { const L = FX_ACTIONS.DESTROY_BRAVE.cands(c); if (!L.length) { c.ctx.did = false; return; }
+  DESTROY_BRAVE: { chk: a => Object.keys(a).every(k => ['do', 'if', 'bpLeSelf'].includes(k)) && (a.bpLeSelf == null || a.bpLeSelf === true), txt: a => `destroy a Brave on an opposing Brave Spirit${a && a.bpLeSelf ? " with BP equal or inferior to this Spirit's" : ''}`,
+    cands: (c, a) => c.opp.spirits.filter(t => t.brave && !fxImmune(c.opp, t) && !(a && a.bpLeSelf && !FX_ACTIONS.DESTROY.cands(c, { do: 'DESTROY', bpLeSelf: true }).includes(t))),
+    can: (c, a) => FX_ACTIONS.DESTROY_BRAVE.cands(c, a).length > 0,
+    run: async (c, a) => { const L = FX_ACTIONS.DESTROY_BRAVE.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const t = c.p.cpu ? L.slice().sort((a, b) => bpOf(b) - bpOf(a))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Brave Spirit whose Brave is destroyed (glowing).`);
       if (!t || !t.brave) { c.ctx.did = false; return; }
       const b = t.brave; t.brave = null; for (const h of braveHosts(c.opp, b)) h.brave = null; c.opp.trash.push(b); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} is destroyed.`); checkDepletion(c.opp); } },

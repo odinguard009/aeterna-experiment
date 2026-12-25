@@ -783,7 +783,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 10
+      "total": 10,
+      "one": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send 10 cores from an opposing Spirit to their Trash."
@@ -1189,7 +1190,8 @@
        {
         "do": "SELF_TO_HAND"
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "[LV2] (When Destroyed) By exhausting an opposing Spirit, return this Spirit to the Hand."
@@ -1523,7 +1525,8 @@
     "match": {
      "color": "red",
      "advented": true
-    }
+    },
+    "alsoAdvent": true
    }
   ],
   "fxComplete": true,
@@ -1563,7 +1566,8 @@
   "block": "40",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -2061,7 +2065,8 @@
     "match": {
      "color": "purple",
      "advented": true
-    }
+    },
+    "alsoAdvent": true
    }
   ],
   "fxComplete": true,
@@ -4135,12 +4140,12 @@
    "actions": [
     {
      "do": "REFRESH_SPIRIT",
-     "n": 2,
      "match": {
       "family": [
        "Winged Beast"
       ]
-     }
+     },
+     "count": 2
     }
    ]
   }
@@ -5111,7 +5116,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -5121,7 +5125,8 @@
         "Antman"
        ]
       },
-      "from": "hand"
+      "from": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
@@ -6934,7 +6939,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards."
    }
   ],
   "fxComplete": false,
@@ -7422,7 +7428,8 @@
   "block": "41",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -7904,7 +7911,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -7918,7 +7924,8 @@
         "white"
        ]
       },
-      "from": "hand"
+      "from": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
@@ -9951,7 +9958,11 @@
     "to": "own",
     "match": {
      "name": [
-      "Pirate"
+      "Pirate",
+      "KaizokuRessya"
+     ],
+     "notName": [
+      "PirateDeity Piscegalleon"
      ]
     }
    },
@@ -9971,9 +9982,13 @@
       ],
       "match": {
        "name": [
-        "Pirate"
+        "Pirate",
+        "KaizokuRessya"
        ],
-       "costLe": 6
+       "costLe": 6,
+       "notName": [
+        "PirateDeity Piscegalleon"
+       ]
       }
      }
     ],
@@ -10821,7 +10836,14 @@
      "name": [
       "Wurm"
      ],
-     "type": "Spirit"
+     "type": "Spirit",
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
     }
    }
   ]
@@ -11140,7 +11162,8 @@
   "block": "41",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -11561,7 +11584,8 @@
   "block": "41",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -12388,7 +12412,8 @@
   "block": "42",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Accel"
   ],
   "fxComplete": false,
   "residual": [
@@ -12446,7 +12471,16 @@
       "do": "RETURN_TRASH",
       "match": {
        "name": [
-        "Makai"
+        "Makai",
+        "SevenShogun",
+        "EvilTactician Hellmia",
+        "Marquis Cocytus",
+        "Count Wyhl",
+        "EvilAdmiral Negapluto",
+        "IceBeastShogun Pande-Morl"
+       ],
+       "notName": [
+        "The Makai Star"
        ]
       }
      }
@@ -12669,7 +12703,10 @@
       "toLife": true
      }
     ],
-    "raw": "Flash - {{Accel|Cost 5 ( (Purple Core) (Purple Core) (Purple Core))}} Send a core, other than Soul Core, from your Trash to your Life. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 5 ( (Purple Core) (Purple Core) (Purple Core))}} Send a core, other than Soul Core, from your Trash to your Life. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "purple": 3
+    }
    }
   ],
   "fxComplete": true,
@@ -13105,12 +13142,19 @@
     ],
     "optional": true,
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "byOppFx": true
     },
     "actions": [
      {
       "do": "VOID_TO_RESERVE",
-      "n": 1
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "EventN"
+       }
+      }
      }
     ],
     "raw": "[LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each increased card, you can put a core from the Void to your Reserve."
@@ -13215,7 +13259,8 @@
         "do": "EXHAUST_OPP",
         "n": 1
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) You can put a core from the Void to this Spirit. When you've done so, exhaust an opposing Spirit."
@@ -13445,7 +13490,8 @@
   "block": "42",
   "saga": 8,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -13598,15 +13644,25 @@
    },
    {
     "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
     "lv": [
      1,
      2
     ],
-    "flag": "EXTRA_SYMBOL",
-    "color": "blue",
-    "n": 1,
     "if": {
      "selfSoul": true
+    },
+    "from": {
+     "colors": [
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
     }
    }
   ],
@@ -14014,7 +14070,8 @@
       "kind": "spirit"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2][LV3] (When Attacks) Return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -14691,7 +14748,10 @@
       "zeroDestroy": true
      }
     ],
-    "raw": "Flash - {{Accel|Cost 6 ( (Yellow Core) (Yellow Core) (Yellow Core))}} During this turn, give every opposing Spirit -6000 BP. Destroy every Spirit whose BP is brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 6 ( (Yellow Core) (Yellow Core) (Yellow Core))}} During this turn, give every opposing Spirit -6000 BP. Destroy every Spirit whose BP is brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "yellow": 3
+    }
    }
   ]
  },
@@ -15498,7 +15558,8 @@
   "block": "42",
   "saga": 8,
   "mechanics": [
-   "Reload"
+   "Reload",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -16527,7 +16588,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -16575,7 +16637,8 @@
   "block": "42",
   "saga": 8,
   "mechanics": [
-   "Twinkle Trace"
+   "Twinkle Trace",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -16764,7 +16827,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards. Then, discard two cards from your Hand."
    }
   ],
   "fxComplete": false,
@@ -19178,7 +19242,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -19234,7 +19299,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Whirlwind"
+   "Whirlwind",
+   "Rush"
   ],
   "effects": [
    {
@@ -20024,7 +20090,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -20780,10 +20847,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, discard a card from your Hand."
@@ -20801,12 +20865,19 @@
       "to": "own",
       "match": {
        "name": [
-        "Pirate"
+        "Pirate",
+        "KaizokuRessya"
+       ],
+       "notName": [
+        "PirateDeity Piscegalleon"
        ]
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 2 ( (Blue Core))}} During this turn, all your \"Pirate\" -named Spirits gain +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 2 ( (Blue Core))}} During this turn, all your \"Pirate\" -named Spirits gain +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "blue": 1
+    }
    }
   ],
   "fxComplete": true,
@@ -21022,7 +21093,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -21109,7 +21181,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -21835,12 +21908,19 @@
      2
     ],
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "byOppFx": true
     },
     "actions": [
      {
       "do": "OPP_DISCARD",
-      "n": 1
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "EventN"
+       }
+      }
      }
     ],
     "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each card increased, the opponent discards a card from their Hand."
@@ -22661,7 +22741,8 @@
     "match": {
      "coresGe": 1,
      "coresLe": 1
-    }
+    },
+    "other": true
    }
   ],
   "fxComplete": true,
@@ -23042,7 +23123,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Rush"
   ],
   "highSpeed": true,
   "fxComplete": true,
@@ -23942,7 +24024,8 @@
   "block": "43",
   "saga": 8,
   "mechanics": [
-   "Rush"
+   "Rush",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [

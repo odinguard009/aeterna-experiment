@@ -2,7 +2,20 @@
  {
   "id": "SD28-001",
   "fxComplete": true,
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
+ },
+ {
+  "id": "SD28-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] [Spirit Soul: Green] When you summon an Ultimate card, add {green} (1 Green symbol) to this Spirit. [LV1][LV2] (When Destroyed) Exhaust 1 opposing Ultimate that is not united."
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "SD28-005",
@@ -82,7 +95,14 @@
     ],
     "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate-Trigger hits, exhaust two opposing Spirits. utb"
    }
-  ]
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "costGe": 1
+   }
+  }
  },
  {
   "id": "SD28-010",
@@ -94,7 +114,10 @@
   "brave": {
    "bp": 2000,
    "costGe": 3
-  }
+  },
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "SD28-011",
@@ -110,14 +133,27 @@
   }
  },
  {
+  "id": "SD28-013",
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter When an opposing Ultimate Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
+   "█ If the Hit card is Green, treat it as a Guard.",
+   "Flash Exhaust an opposing Spirit."
+  ],
+  "mechanics": [
+   "Trigger Counter"
+  ]
+ },
+ {
   "id": "SD28-X02",
   "fxComplete": false,
   "residual": [
-   "When your Ultimate is summoned, you can summon this card from the Hand by paying one cost.",
-   "During Brave",
-   "While braved to an Ultimate without Cross Ultimate Trigger, this Brave becomes Cost 0.",
-   "During Brave (When this Ultimate Attacks/Blocks)",
-   "The opposing Burst can't activate."
+   "When your Ultimate is summoned, you can summon this Brave card from your Hand, without paying the cost.",
+   "{{bracon|Cost 5 or more Ultimate}}",
+   "When Braved",
+   "While braved with an Ultimate without Cross Ultimate Trigger, treat this Brave as Cost 0.",
+   "When Braved (When Battles)",
+   "The opponent can't activate Bursts."
   ],
   "brave": {
    "bp": 5000,

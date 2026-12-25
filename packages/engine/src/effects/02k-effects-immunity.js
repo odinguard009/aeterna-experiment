@@ -19,6 +19,9 @@ const trashSafe = (t, c) => {
    so the parts that load after this one call wrapImmunity() again once they have added their
    entries (the flag makes it idempotent, so calling it more often costs nothing). */
 /* v158 Camou N: an opposing Spirit effect can't target this Spirit unless its owner pays N costs; shortcut: the payment is not modelled, so it is never targetable by Spirit effects. */
+/* v670 NO_TARGET {from:{types}}: an opposing effect of that card type can't target this card; an effect that names no target ("every", all:true) still reaches it. */
+const targetBlocked = (owner, t, c, a) => !!c.src && !!CARDS[c.src.id] && c.p !== owner && !(a && (a.all === true || /EVERY|_ALL(_|$)/.test(a.do)))
+  && ((t.noMagicB != null && t.noMagicB === G.battleNo && CARDS[c.src.id].type === 'Magic') || flagActive(owner, 'NO_TARGET', t, e => !e.from || !e.from.types || e.from.types.includes(CARDS[c.src.id].type)));
 const camouBlocks = (owner, t, c) => !!c.src && !!CARDS[c.src.id] && CARDS[c.src.id].type === 'Spirit' && c.p !== owner && flagActive(owner, 'CAMOU', t);
 /* v0.257 Official Rule Manual [Eternal] 17.0 p.40: Ultimates are not Spirits, "effects that target Spirits do not affect Ultimates" (cards on the Field and cores still count).
    A source whose text names Spirits and never an Ultimate, a card or a core on the Field can't pick an Ultimate. v0.258: a card that names both
@@ -61,7 +64,7 @@ for (const A of actions) {
     const only = c.ctx && c.ctx.only;      // TARGET_OPP (02zb): the targets are already chosen
     return L.filter(x => !(only && !only.includes(x)) && !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
       && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id, c.spiritOnly))
-      && !(x && !pierces(a, c) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
+      && !(x && !pierces(a, c) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c) || targetBlocked(opp, x, c, a)))
       && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x, c.spiritOnly))
       && !(x && !pierces(a, c) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
   };

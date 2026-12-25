@@ -25,9 +25,9 @@ test('G01 the 17 green cards of the deck are in the pack, all green, with an ima
   const r = await g.page.evaluate(L => L.map(i => { const c = BS.CARDS[i]; return !!c && (c.colors || [c.symbol]).includes('green') && !!c.image; }), GREEN);
   assert.deepEqual(r, GREEN.map(() => true));
 });
-test('G02 Contractor Hermes: Contract Grandwalker Nexus (cost 2, one symbol), Revive, Lv2 at 2 cores', async () => {
+test('G02 Contractor Hermes: Contract Grandwalker Nexus (cost 2, one symbol), Revive, Lv2 at Count 6', async () => {
   const r = await g.page.evaluate(i => { const c = BS.CARDS[i]; return [c.type, c.cost, c.symbols, c.contract, c.revive, c.levels.map(l => l.cores), c.families.includes('Grandwalker'), c.reduction]; }, HERMES);
-  assert.deepEqual(r, ['Nexus', 2, 1, true, true, [0, 2], true, { green: 1 }]);
+  assert.deepEqual(r, ['Nexus', 2, 1, true, true, [0, 6], true, { green: 1 }]);
 });
 test('G03 the prebuilt green deck has 40 cards, is legal in Eternal and uses only pack cards', async () => {
   const r = await g.page.evaluate(() => { const d = BS.PREBUILT.find(x => x.id === 'green'); const v = BS.validateDeck(d.cards, 'eternal'); return [v.total, v.errors, Object.keys(d.cards).every(i => !!BS.CARDS[i]), Object.keys(d.cards).length]; });
@@ -68,7 +68,7 @@ test('G10 Medon summon: a core from the Void each to two Devotee/Concluser Spiri
   assert.equal(r[1], 1); assert.equal(r[0], 6); assert.equal(r[2], 1);
 });
 test('G11 Medon summon: no counter when the cores go to Devotee Spirits that are not Blade Beast', async () => {
-  const r = await ev(`const m = sp('${MEDON}', P, 1), i = sp('${IPH}', P, 1), j = sp('${IPH}', P, 1); await BS.fireFx(P, 'SUMMONED', m); return [i.cores, j.cores, m.cores, P.count];`);
+  const r = await ev(`const dv = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].families.includes('Devotee') && BS.CARDS[k].symbol === 'green' && !BS.CARDS[k].families.includes('Blade Beast')); const m = sp('${MEDON}', P, 1), i = sp(dv, P, 1), j = sp(dv, P, 1); await BS.fireFx(P, 'SUMMONED', m); return [i.cores, j.cores, m.cores, P.count];`);
   assert.deepEqual(r.slice(0, 2), [2, 2]);
   assert.equal(r[3], 0);
 });
@@ -142,7 +142,7 @@ test('G26 Leonteus: sends the strongest opposing Spirit to the Removed Zone and 
   assert.deepEqual(r, [[T3], [T8], [], 3]);
 });
 test('G27 Messenger Post LV2: exhausts an opposing Spirit when cards go onto the opposing Removed Zone', async () => {
-  const r = await ev(`nx('${POST}', P, 1); const s = sp('${T3}', O); BS.toRemoved(O, BS.mkInst('${T0}')); await BS.flushBursts(); return [s.exhausted, !!s.heavy];`);
+  const r = await ev(`nx('${POST}', P, 2); const s = sp('${T3}', O); BS.toRemoved(O, BS.mkInst('${T0}')); await BS.flushBursts(); return [s.exhausted, !!s.heavy];`);
   assert.deepEqual(r, [true, false]);
 });
 test('G28 Messenger Post LV1 (opposing turn): the opposing Hand grows by an effect, the opponent puts a card onto their Removed Zone (Hermes needed)', async () => {
@@ -153,7 +153,7 @@ test('G28 Messenger Post LV1 (opposing turn): the opposing Hand grows by an effe
 // ---- Autolycus / Hermaphros / Guneus ----
 test('G29 Autolycus summon: a core from the Void each to up to five Blade Beast Spirits/Nexuses', async () => {
   const r = await ev(`const m = sp('${MEDON}', P, 1), e = sp('${EURY}', P, 1), p = sp('${PRIA}', P, 1), i = sp('${IPH}', P, 1), a = sp('${AUTO}', P, 1), n = nx('${SPIRAL}', P, 0); await BS.fireFx(P, 'SUMMONED', a); return [m.cores, e.cores, p.cores, i.cores, a.cores, n.cores];`);
-  assert.deepEqual(r, [2, 2, 2, 1, 2, 1]);
+  assert.deepEqual(r, [1, 2, 2, 2, 2, 1]);      // Iphicles is a Blade Beast too (official families), so six could take a core and one goes without
 });
 test('G30 Autolycus LV2: when a Devotee attacks, an opposing EXHAUSTED Spirit returns to the bottom of the Deck, a ready one stays', async () => {
   const r = await ev(`sp('${AUTO}', P, 3); const m = sp('${MEDON}', P, 1); const a = sp('${T3}', O), b = sp('${T4}', O); a.exhausted = true; await BS.fireFx(P, 'ALLY_ATTACKS', m, { attacker: m }); return [ids(O.spirits), ids(O.deck)];`);
@@ -183,7 +183,7 @@ test('G35 Hermes Contract Skill needs two cores on the Nexus', async () => {
   assert.equal(r, 0);
 });
 test('G36 Hermes Contract Field LV2: during the battle the opponent cannot activate Burst effects; the lock ends with the battle', async () => {
-  const r = await ev(`nx('${HERMES}', P, 2); P.count = 2; const a = sp('${T3}', P); O.burst = BS.mkInst('BS71-061'); O.burst.mirage = false; G.attacker = a; await BS.fireFx(P, 'ALLY_ATTACKS', a, { attacker: a }); const lock = G.noBurst; const used = await BS.maybeBurst(O, 'LIFE_DECREASE', {}); return [lock, used, !!O.burst];`);
+  const r = await ev(`nx('${HERMES}', P, 2); P.count = 6; const a = sp('${T3}', P); O.burst = BS.mkInst('BS71-061'); O.burst.mirage = false; G.attacker = a; await BS.fireFx(P, 'ALLY_ATTACKS', a, { attacker: a }); const lock = G.noBurst; const used = await BS.maybeBurst(O, 'LIFE_DECREASE', {}); return [lock, used, !!O.burst];`);
   assert.deepEqual(r, ['opponent', false, true]);
 });
 test('G37 Hermes Contract Field at LV1 gives no Burst lock', async () => {
@@ -191,7 +191,7 @@ test('G37 Hermes Contract Field at LV1 gives no Burst lock', async () => {
   assert.equal(r, null);
 });
 test('G38 Hermes Contract Field LV2: a Devotee/Concluser attacker also puts a random opposing Hand card onto the Removed Zone', async () => {
-  const r = await ev(`nx('${HERMES}', P, 2); P.count = 2; const m = sp('${MEDON}', P, 1); hd('${T3}', O); hd('${T4}', O); G.attacker = m; await BS.fireFx(P, 'ALLY_ATTACKS', m, { attacker: m }); return [O.hand.length, O.removed.length];`);
+  const r = await ev(`nx('${HERMES}', P, 2); P.count = 6; const m = sp('${MEDON}', P, 1); hd('${T3}', O); hd('${T4}', O); G.attacker = m; await BS.fireFx(P, 'ALLY_ATTACKS', m, { attacker: m }); return [O.hand.length, O.removed.length];`);
   assert.deepEqual(r, [1, 1]);
 });
 

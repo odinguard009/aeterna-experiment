@@ -28,14 +28,14 @@ test('K-1047 BS58-025 Leodoros: Attacks puts two Void cores on Spirits; with a R
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.put, 2, JSON.stringify(r)); assert.equal(r.ultra, true, JSON.stringify(r));
 });
 
-test('K-1048 BS59-001 Helmet-Streamer-Dragon: Attacks sets Ultra Clash; with two Red and two Green symbols it gains +5000 BP and refreshes on the first battle only', async () => {
+test('K-1048 BS59-001 Helmet-Streamer-Dragon: Attacks sets Ultra Clash; with two Red and two Green symbols it gains +5000 BP and refreshes on the first attack of the turn only', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5; G.fxBy = P.key;
-    const h = BS.mkInst('BS59-001'); h.cores = 4; const a = BS.mkInst(${symSpirit('red')}), b = BS.mkInst(${symSpirit('green')}); a.cores = b.cores = 1; const a2 = BS.mkInst(a.id), b2 = BS.mkInst(b.id); a2.cores = b2.cores = 1; P.spirits = [h, a, a2, b, b2]; O.spirits = []; G.attacker = h; G.battleNo = 1;
+    const h = BS.mkInst('BS59-001'); h.cores = 4; const a = BS.mkInst(${symSpirit('red')}), b = BS.mkInst(${symSpirit('green')}); a.cores = b.cores = 1; const a2 = BS.mkInst(a.id), b2 = BS.mkInst(b.id); a2.cores = b2.cores = 1; P.spirits = [h, a, a2, b, b2]; O.spirits = []; G.attacker = h; G.battleNo = 1; P.attacksThisTurn = 1;
     const bp0 = BS.bpOf(h); h.exhausted = true;
     await BS.fireFx(P, 'ATTACKS', h, { attacker: h, subject: h });
     const first = { bp: BS.bpOf(h) - bp0, ref: !h.exhausted, ultra: h.ultraB === 1 };
-    h.exhausted = true; G.battleNo = 2; await BS.fireFx(P, 'ATTACKS', h, { attacker: h, subject: h });
+    h.exhausted = true; G.battleNo = 2; P.attacksThisTurn = 2; await BS.fireFx(P, 'ATTACKS', h, { attacker: h, subject: h });
     return { first, secondRef: !h.exhausted, partial: BS.CARDS['BS59-001'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.first.bp, 5000, JSON.stringify(r)); assert.equal(r.first.ref, true, JSON.stringify(r)); assert.equal(r.first.ultra, true, JSON.stringify(r)); assert.equal(r.secondRef, false, JSON.stringify(r));
 });

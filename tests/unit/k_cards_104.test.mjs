@@ -200,13 +200,13 @@ test('K-1149 BS73-052 Perid: When Attacks puts a Void core to Life, or with seve
   assert.deepEqual(r.a, { pl: 4, ol: 4 }, JSON.stringify(r)); assert.equal(r.pl, 4, JSON.stringify(r)); assert.equal(r.ol, 3, JSON.stringify(r));
 });
 
-test('K-1150 BS73-052 Perid: Lv2 When Attacks returns every Yellow Prismwing Magic and Yellow Grandstone Nexus from the Trash', async () => {
+test('K-1150 BS73-052 Perid: Lv2 When Attacks returns every Yellow Prismwing Magic or every Yellow Grandstone Nexus from the Trash', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${pre}
     const s = BS.mkInst('BS73-052'); s.cores = 3; P.spirits = [s]; P.void = 0; P.hand = [];
     P.trash = [BS.mkInst('BS73-080'), BS.mkInst('BS73-TX04'), BS.mkInst('BS73-045')];
     await BS.fireFx(P, 'ATTACKS', s, {}); return { hand: P.hand.length, trash: P.trash.length }; })()`);
-  assert.deepEqual(r, { hand: 2, trash: 1 });
+  assert.deepEqual(r, { hand: 1, trash: 2 });
 });
 
 test('K-1151 BS73-AX02 Dragonic-Arthur: Cost 5 at five counters; Flash -20000 BP bottoms its target even if unaffected (a plain zeroBottom does not)', async () => {

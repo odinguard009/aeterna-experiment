@@ -104,7 +104,11 @@
       "targets": 1,
       "each": 3
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "raw": "[LV1][LV2][LV3] (When Depleted/Destroyed by the Opponent) Send three cores from an opposing Spirit/Ultimate to their Reserve."
    },
    {
     "trigger": "STATIC",
@@ -121,7 +125,7 @@
      3
     ],
     "if": {
-     "selfSoul": true
+     "srcSoul": true
     }
    }
   ]
@@ -131,7 +135,7 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4
   },
   "effects": [
    {

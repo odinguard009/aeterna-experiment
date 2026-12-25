@@ -370,7 +370,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy an opposing Nexus."
    }
   ],
   "fxComplete": false,
@@ -1611,8 +1612,7 @@
       "to": "deckBottom",
       "kind": "nexus"
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) You can return an opposing Nexus to the deckbottom."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1658,8 +1658,7 @@
       "to": "hand",
       "bpLe": 7000
      }
-    ],
-    "raw": "[LV2] Flash - (Either Attack Step) Once per turn, by paying two costs, return an opposing 7000 BP or less Spirit to the Hand."
+    ]
    }
   ],
   "fxComplete": true,
@@ -6309,7 +6308,8 @@
   "block": "53",
   "saga": 11,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Immortality"
   ],
   "fxComplete": false,
   "residual": [
@@ -6867,18 +6867,30 @@
     "lv": [
      2
     ],
-    "once": true,
     "actions": [
      {
       "do": "NO_BURST_BATTLE"
-     },
+     }
+    ],
+    "raw": "[LV2] (When Attacks) The opponent can't activate Burst effects. Also, at the end of battle, if you have two/three counters, once per turn, refresh this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "actions": [
      {
       "do": "END_BATTLE",
       "then": [
        {
         "do": "REFRESH",
         "if": {
-         "counterGe": 2
+         "counterIn": [
+          2,
+          3
+         ]
         }
        }
       ]
@@ -7102,7 +7114,10 @@
       "to": "deckBottom",
       "exhaustedOnly": true,
       "if": {
-       "counterGe": 2
+       "counterIn": [
+        2,
+        3
+       ]
       }
      }
     ],
@@ -7284,7 +7299,8 @@
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "self"
+      "to": "self",
+      "may": true
      }
     ],
     "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Cost 5 or less Spirit attacks, this Spirit refreshes, and you can put a core from the Void to this Spirit.",
@@ -10415,7 +10431,17 @@
     "actions": [
      {
       "do": "ATTACK_SPIRIT"
-     },
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. Also, if you have one counter or more, this Spirit gains +3000 BP.",
+    "actions": [
      {
       "do": "BP_PLUS",
       "n": 3000,
@@ -10423,8 +10449,7 @@
        "counterGe": 1
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. Also, if you have one counter or more, this Spirit gains +3000 BP."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -10439,8 +10464,7 @@
        "selfSoul": true
       }
      }
-    ],
-    "raw": "[LV2] (When Attacks) If (Soul Core) is on this Spirit, draw cards until you have four cards in Hand."
+    ]
    }
   ]
  },
@@ -11153,7 +11177,21 @@
    {
     "trigger": "ATTACKS",
     "lv": [
-     1,
+     1
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "drawPerDepleted": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from any opposing Spirits to the Reserve, and when depletes, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
      2,
      3
     ],
@@ -11162,12 +11200,18 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "drawPerDepleted": true
+      "drawPerDepleted": true,
+      "if": {
+       "not": {
+        "counterGe": 2
+       }
+      }
      },
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1,
+      "each": 2,
+      "drawPerDepleted": true,
       "if": {
        "counterGe": 2
       }
@@ -12200,7 +12244,9 @@
       "type": "Both",
       "nexus": true,
       "family": "Grandstone"
-     }
+     },
+     "step": "ATTACK",
+     "oppTurn": true
     },
     "from": {
      "types": [
@@ -12396,18 +12442,27 @@
     "lv": [
      2
     ],
-    "once": true,
     "actions": [
      {
       "do": "SYMBOLS_SET",
       "n": 2,
       "self": true
-     },
+     }
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit's symbol becomes two White symbols. Also, if you have three counters or more, once per turn, refresh this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "counterGe": 3
+    },
+    "actions": [
      {
-      "do": "REFRESH",
-      "if": {
-       "counterGe": 3
-      }
+      "do": "REFRESH"
      }
     ],
     "raw": "[LV2] (When Attacks) This Spirit's symbol becomes two White symbols. Also, if you have three counters or more, once per turn, refresh this Spirit."
@@ -15378,6 +15433,7 @@
   ],
   "families": [
    "Primal",
+   "Rouse Emperor",
    "Dark Artes"
   ],
   "text": "Flash - (Opposing Attack Step)\nYou can summon this card from your Hand. When summoning via this effect, by banishing up to four Yellow-only \"Primal\" family cards from your Trash, for each card banished, this card's cost gets -1. When summoned via this effect, during this turn, three opposing Spirits/Ultimates can't attack.\n\n[LV2][LV3] (When Attacks/Blocks)\nOnce per turn, discard two cards from your decktop, and put a core from the Void to your Life.",
@@ -16114,7 +16170,13 @@
      "match": {
       "name": [
        "HeavenlyDemon",
-       "Six Heaven"
+       "Six Heaven",
+       "Divine Demon-God",
+       "Tenma Nobunaga",
+       "Dairokuten Maou"
+      ],
+      "notName": [
+       "Six Heaven Castle"
       ]
      },
      "if": {
@@ -17852,12 +17914,14 @@
       {
        "name": [
         "Six Heaven"
-       ]
+       ],
+       "type": "Spirit"
       },
       {
        "name": [
         "The Owari World"
-       ]
+       ],
+       "type": "Nexus"
       }
      ]
     },
@@ -18947,7 +19011,8 @@
       "match": {
        "name": [
         "HeavenlyDemon",
-        "Tenma Nobunaga"
+        "Tenma Nobunaga",
+        "Dairokuten Maou"
        ]
       },
       "pay": false
@@ -18970,7 +19035,8 @@
       "match": {
        "name": [
         "HeavenlyDemon",
-        "Tenma Nobunaga"
+        "Tenma Nobunaga",
+        "Dairokuten Maou"
        ]
       },
       "pay": false
@@ -19438,7 +19504,15 @@
      "do": "DESTROY",
      "exhaustedOnly": true,
      "if": {
-      "controlName": "DragonKnight"
+      "ownCtrlMatch": {
+       "name": [
+        "DragonKnight",
+        "DinosaurKnight Rajiard"
+       ],
+       "notName": [
+        "The DragonKnight Wagner"
+       ]
+      }
      }
     }
    ]
@@ -20626,6 +20700,7 @@
    }
   ],
   "families": [
+   "Grandwalker",
    "Primal"
   ],
   "text": "This card's reduction symbols are also treated as Yellow.\n\n[LV1][LV2][LV3] (When Summoned)\nDuring this turn, an opposing Spirit/Nexus can't activate its effects, and return that Spirit/Nexus to the Hand.\n\n[LV1][LV2][LV3]\nThis Spirit's symbol is also treated as Yellow.\n\n[LV2][LV3] Rebirth5\nWhen the opposing Life is reduced, or this Spirit would leave the Field due to the opponent, you can flip it (Cores on it are sent to the Reserve).",
@@ -20692,8 +20767,8 @@
    }
   ],
   "families": [
-   "Grandstone",
-   "Primal"
+   "Primal",
+   "Navigator"
   ],
   "text": "GSTrule\n\nRelease: (When your Life or the opposing Life is reduced)\n◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.\n\n[LV1] Rebirth5\nWhen the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all but one cores on it are sent to the Void).\n\nGrand Mystery [LV1]\nEvery Cost 3 or less Nexus/Grandwalker Nexus has zero symbols. Also, effects of six-colored Nexuses/Grandwalker Nexuses can't activate.",
   "image": "BS55-TX04.png",
@@ -42607,6 +42682,7 @@
    "Heavenly Demon King"
   ],
   "mechanics": [
+   "Rebirth",
    "Six Heaven Rebirth"
   ],
   "text": "This card/Spirit is also treated as being named \"The HeavenlyDemonKing God-Sechs\".\n\n[LV1][LV2][LV3]\nThis Spirit is unaffected by opposing Spirit/Magic effects.\n\n[LV1][LV2][LV3] (When Attacks)\nDiscard an opposing Burst, and once per turn, refresh this Spirit.\n\n[LV2][LV3] <span style=\"background:radial-gradient(#000000,#0053a6,#e5000f)\">Six Heaven Rebirth:</span><span style=\"background:linear-gradient(#e5000f 25%, #0053a6 75%)\"> 5 or less Counters (Only one Rebirth can be used at a time)</span>\nWhen this Spirit attacks, you can flip it. If you have five or more colors of symbols, instead, you can flip it, sending an opposing Life to the Trash.",

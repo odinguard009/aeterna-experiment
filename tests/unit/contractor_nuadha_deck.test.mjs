@@ -25,9 +25,9 @@ test('B01 the 18 blue cards of the deck are in the pack, all blue, with an image
   const r = await g.page.evaluate(L => L.map(i => { const c = BS.CARDS[i]; return !!c && (c.colors || [c.symbol]).includes('blue') && !!c.image; }), BLUE);
   assert.deepEqual(r, BLUE.map(() => true));
 });
-test('B02 Contractor Nuadha: Contract Grandwalker Nexus (cost 2, one symbol), Revive, Lv2 at 2 cores', async () => {
+test('B02 Contractor Nuadha: Contract Grandwalker Nexus (cost 2, one symbol), Revive, Lv2 at Count 4', async () => {
   const r = await g.page.evaluate(i => { const c = BS.CARDS[i]; return [c.type, c.cost, c.symbols, c.contract, c.revive, c.levels.map(l => l.cores), c.families.includes('Grandwalker'), c.reduction]; }, NUA);
-  assert.deepEqual(r, ['Nexus', 2, 1, true, true, [0, 2], true, { blue: 1 }]);
+  assert.deepEqual(r, ['Nexus', 2, 1, true, true, [0, 4], true, { blue: 1 }]);
 });
 test('B03 the four Saga Braves carry the BP+ and the combine conditions read from cardrush-bs.jp', async () => {
   const r = await g.page.evaluate(L => L.map(i => BS.CARDS[i].brave), [SPEAR, RIFLE, SWORD, RAIL]);
@@ -139,7 +139,7 @@ test('B26 Nexus Brave: Beam Spear (5 cores to the Void) destroys the highest cos
   assert.deepEqual(r, [1, [T3], 0]);
 });
 test('B27 Nexus Brave Beam Spear cannot be used without five cores on Nuadha', async () => {
-  const r = await ev(`const n = nx('${NUA}', P, 4); const b = hd('${SPEAR}'); BS.combineBrave(P, b, n); sp('${T8}', O); G.step = 5; return BS.activatable(P, n, 'FLASH').length;`);
+  const r = await ev(`const n = nx('${NUA}', P, 2); const b = hd('${SPEAR}'); BS.combineBrave(P, b, n); sp('${T8}', O); G.step = 5; return BS.activatable(P, n, 'FLASH').length;`);
   assert.equal(r, 0);
 });
 test('B28 Nexus Brave Rifle (2 cores): destroys a Cost 5 Spirit, not a Cost 8', async () => {

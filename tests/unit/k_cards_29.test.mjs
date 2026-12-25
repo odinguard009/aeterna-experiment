@@ -24,10 +24,10 @@ test('K-379 26RDB01-028 LV1-2 (When Summoned): three Legacy-banished Green Wave 
     const G = BS.G, P = G.p.player, t = window.SC.ragnareia;
     G.step = 5; G.active = P.key;
     const c0 = t.cores, v0 = P.void;
-    t.legacyN = 2;
+    t.legacyN = 3; t.legacyCards = ['26RDB01-028', '26RDB01-028', '26RDB01-028'].slice(1);
     await BS.fireFx(P, 'SUMMONED', t);              // only two: nothing
     const off = [t.cores - c0, v0 - P.void];
-    t.legacyN = 3;
+    t.legacyCards = ['26RDB01-028', '26RDB01-028', '26RDB01-028'];
     await BS.fireFx(P, 'SUMMONED', t);
     return [off, t.cores - c0, v0 - P.void];
   }, SPEC('ragnareia'));

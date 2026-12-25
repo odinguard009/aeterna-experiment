@@ -52,6 +52,24 @@
   ]
  },
  {
+  "id": "BSC43-023",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Rei-Ohba\" & C1 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Twilight Gothic/Shiny Hearts]",
+   "This card/Spirit is also treated as \"Rei-Ohba\".",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "Return two opposing Spirits to the Hand. If this Spirit was advented, this effect can't be prevented by opposing effects.",
+   "During Advent [LV2] (When Attacks)",
+   "(Once per Turn: Same Name) Send the (Soul Core) from your Trash to this Spirit."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
+ },
+ {
   "id": "BSC43-027",
   "fxComplete": false,
   "residual": [
@@ -314,5 +332,147 @@
    "During Left Brave (Your Attack Step)",
    "This Spirit becomes Cost 3."
   ]
+ },
+ {
+  "id": "BSC43-CX01",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Shiny Hearts]",
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
+   "Once per turn, when you On Stage/Show Up, you can put a core from the Void to any \"Rei-Ohba\" you control.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. While braved, change the \"-5000 BP\" written on this effect to \"-12000 BP\"."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BSC43-CX02",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Legendoll]",
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2]",
+   "Once per turn, when your \"Diva\" family Spirit attacks, you can draw a card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, during this battle, this Spirit can't be blocked by opposing LV1 Spirits."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "BSC43-RV001",
+  "fxComplete": false,
+  "residual": [
+   "[Teams: Shiny Hearts/Sacred Swords]",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can reveal two cards from your decktop. Among them, you can summon a Shiny Hearts or Absolutes or Twilight Gothic Spirit card, without paying the cost. When you've done so, refresh this Spirit. Return any remaining cards to the decktop in any order."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BSC43-RV009",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Legendoll]",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Besides any exactly-named \"［Summer Holiday］Trickster\", you can summon up to three \"Private Wear\" family Spirit cards from your Trash, without paying the cost.",
+   "[LV2][LV3] (Your Attack Step)",
+   "When your \"Private Wear\" family Spirits would compare BP, by discarding a card from your Hand, treat the attack as not being blocked without comparing BP."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BSC43-RV010",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{myu|2}} (When Attacks)",
+   "By arranging two refreshed \"Diva\" family Spirits you control on both sides of this Spirit, during this turn, give two opposing Spirits/Ultimates -5000 BP.",
+   "[LV2][LV3] (When Attacks)",
+   "When a \"Private Wear\" family Spirit is aligned beside this Spirit via My Unit, return an opposing 5000 BP or less Spirit/Ultimate to the deckbottom. If a \"Stage Style\" family Spirit is aligned beside this Spirit, this Spirit gains an extra Yellow symbol."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "BSC43-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Fongneena\" & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Team: Absolutes]",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Exhaust any number of opposing Spirits up to a total of 20000 BP.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
+   "(Can't Stack) At the end of the battle of your \"10th Diva\"/\"Fongneena\", send an opposing Life to the Trash."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "BSC43-X04",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Rias Urovorun\" & C5 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Pretty Animals/Twilight Gothic]",
+   "During Advent [LV1][LV2] (When Attacks)",
+   "You can reveal a card from your decktop. For every three cost the card has, during this turn, all your \"Diva\" family \"Riolu\"/\"Rias\" gain an extra Yellow symbol. Discard the revealed card.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "This Spirit can't be blocked."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "BSC43-X09",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Trickster\"/\"Blackster\" & C3 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit is also treated as \"Blackster\", and has every team.",
+   "During Advent [LV1][LV2] (Your Attack Step)",
+   "Every Cost 6 or more \"Diva\" family Spirit you control gets an extra Yellow symbol, and can't be blocked.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "You can pay one cost to summon a \"Diva\" family Spirit card from your Hand."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "BSC43-XX01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Rei-Ohba\" & C5 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Team: Shiny Hearts]",
+   "During Advent [LV1][LV2] (When Attacks)",
+   "You can summon a \"Rei-Ohba\" or a Yellow Brave card from your Hand without paying the cost. At the end of battle, if braved to a Brave, send an opposing Life to the Reserve.",
+   "[LV2] (When Attacks)",
+   "Unless the opponent sends one of their Lives to the Reserve, they can't use any Magic cards/Accel."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  }
 ]

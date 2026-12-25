@@ -259,7 +259,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "U"
+  "rcode": "U",
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS10-006",
@@ -1184,7 +1187,8 @@
   "block": "10",
   "saga": 2,
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Windstorm"
   ],
   "highSpeed": true,
   "fxComplete": true,
@@ -1620,7 +1624,10 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] When your \"Astral Soul\" family Spirits are destroyed, put a core from the Void to your Life."
+    "raw": "[LV2] When your \"Astral Soul\" family Spirits are destroyed, put a core from the Void to your Life.",
+    "if": {
+     "depleted": false
+    }
    }
   ],
   "fxComplete": true,
@@ -1786,7 +1793,8 @@
       "to": "hand",
       "kind": "spirit",
       "bpLe": 4000,
-      "all": true
+      "all": true,
+      "both": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Return every 4000 BP or less Spirit to the Hand."
@@ -2545,7 +2553,8 @@
   "block": "10",
   "saga": 2,
   "mechanics": [
-   "Crush"
+   "Crush",
+   "Assault"
   ],
   "effects": [
    {
@@ -2841,7 +2850,8 @@
   "block": "10",
   "saga": 2,
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -2986,7 +2996,8 @@
   "block": "10",
   "saga": 2,
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -3117,7 +3128,8 @@
   "block": "10",
   "saga": 2,
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -3225,7 +3237,8 @@
    "costGe": 5
   },
   "mechanics": [
-   "Whirlwind"
+   "Whirlwind",
+   "Windstorm"
   ],
   "fxComplete": false,
   "residual": [
@@ -3334,6 +3347,9 @@
      ]
     }
    }
+  ],
+  "mechanics": [
+   "Armor"
   ]
  },
  {
@@ -3689,7 +3705,14 @@
    "red": 3
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 1
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2] (Either Attack Step) When opposing Spirits are destroyed, for each Spirit destroyed, draw a card from your deck.\n\n [LV2] All your \"Astral Dragon\"/\"Astral Deity\" family Spirits gain the effect: \"Awaken- During flash Timing, you can move any number of cores from your Spirits to this Spirit.\"",
   "image": "The Burning Battle Star Canyon.jpg",
@@ -3810,7 +3833,14 @@
    "green": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 1
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2] (Your Attack Step) When your Spirit with no printed effects attacks, put a core from the Void to that Spirit.\n\n [LV2] All Spirit cards with no printed effects in your Hand gain the effect: \"High Speed- You can summon this Spirit card from your Hand by paying the cost from your Reserve and putting cores onto it from the Reserve.\"",
   "image": "The Floating Rock.jpg",
@@ -4915,7 +4945,8 @@
           "n": 10
          }
         ]
-       }
+       },
+       "later": true
       }
      ]
     },
@@ -6554,7 +6585,8 @@
   "block": "11",
   "saga": 2,
   "mechanics": [
-   "Armor"
+   "Armor",
+   "Ice Wall"
   ],
   "effects": [
    {
@@ -7198,8 +7230,7 @@
     ],
     "braved": true,
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -9317,8 +9348,21 @@
     ],
     "actions": [
      {
-      "do": "DESTROY",
-      "bpLeSelf": true
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLeSelf": true
+        }
+       ],
+       [
+        {
+         "do": "DESTROY_BRAVE",
+         "bpLeSelf": true
+        }
+       ]
+      ]
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit/Brave with BP equal or inferior to this Spirit's."
@@ -10205,7 +10249,10 @@
    "[LV2] When your Spirits are destroyed by opposing Spirit/Brave/Magic effects, refresh all your Spirits with Windstorm."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Windstorm"
+  ]
  },
  {
   "id": "BS12-024",
@@ -11987,10 +12034,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "raw": "[LV1] (When Summoned) Draw three cards. Then, discard two cards from your Hand."
@@ -12030,7 +12074,10 @@
    "[LV2] (Your Main Step) When Braves are summoned, you draw a card."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "U"
+  "rcode": "U",
+  "mechanics": [
+   "Tribute"
+  ]
  },
  {
   "id": "BS12-062",
@@ -12161,7 +12208,10 @@
    "[LV2] When your Spirit is exhausted by an opposing Spirit/Brave/Magic effect, for each Spirit exhausted, exhaust an opposing Spirit."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "U"
+  "rcode": "U",
+  "mechanics": [
+   "Tribute"
+  ]
  },
  {
   "id": "BS12-065",
@@ -12225,7 +12275,10 @@
    "[LV2] When your \"Astral Deity\"/\"Astral Soul\" family Spirit is destroyed, put a core from the Void to your Reserve."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Tribute"
+  ]
  },
  {
   "id": "BS12-067",
@@ -12624,7 +12677,8 @@
           ]
          }
         ]
-       }
+       },
+       "later": true
       }
      ]
     }
@@ -13219,6 +13273,10 @@
     "match": {
      "costGe": 7,
      "type": "Spirit"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
     }
    }
   ]
@@ -15370,7 +15428,8 @@
     "actions": [
      {
       "do": "EXHAUST_OPP",
-      "n": 2
+      "n": 2,
+      "oppChooses": true
      }
     ],
     "raw": "[LV1] (When Summoned) The opponent exhaust two Spirits they control."
@@ -15825,7 +15884,8 @@
     ],
     "match": {
      "noUlt": true
-    }
+    },
+    "byAttack": true
    }
   ]
  },
@@ -16281,7 +16341,18 @@
      "to": "hand",
      "kind": "spirit",
      "if": {
-      "controlName": "Strike"
+      "ownCtrlMatch": {
+       "type": "Spirit",
+       "name": [
+        "Strike-Siegwurm",
+        "Strikewurm",
+        "Strike Gundam",
+        "Strike Freedom",
+        "Strike Rouge",
+        "Strike-Apollodragon",
+        "Bloody Strike"
+       ]
+      }
      }
     }
    ]
@@ -17636,6 +17707,9 @@
      ]
     }
    }
+  ],
+  "mechanics": [
+   "Armor"
   ]
  },
  {

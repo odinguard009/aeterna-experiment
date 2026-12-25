@@ -13,7 +13,7 @@
      3
     ],
     "colors": [
-     "white"
+     "red"
     ],
     "symbol": true,
     "color": true
@@ -85,6 +85,20 @@
      ]
     }
    }
+  ],
+  "mechanics": [
+   "Heavy Armor"
+  ]
+ },
+ {
+  "id": "SD20-005",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{ha|Red}} This Spirit is unaffected by opposing Red Spirit/Brave/Nexus/Magic effects.",
+   "[LV2][LV3] (When Blocks) Put a core from the Void to any of your White Spirits."
+  ],
+  "mechanics": [
+   "Heavy Armor"
   ]
  },
  {

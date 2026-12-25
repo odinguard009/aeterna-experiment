@@ -481,7 +481,8 @@
       "targets": 1,
       "each": 1,
       "keepOne": true,
-      "costLe": 6
+      "costLe": 6,
+      "soulToo": true
      }
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) When your \"Dark Puce\" family Spirit attacks, target an opposing Cost 6 or less Spirit. Send a core from it to the Reserve. Its number of cores can't be brought to less than one. (The opponent chooses which core to send)"
@@ -646,14 +647,16 @@
     "optional": true,
     "actions": [
      {
-      "do": "DEPLOY_TRASH",
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "pay": true,
       "match": {
        "type": "Spirit",
        "family": [
         "Beastleptic"
-       ],
-       "costLe": 4
-      }
+       ]
+      },
+      "costLe": 4
      }
     ],
     "raw": "[LV1-2] {{Shaman|Beastleptic & Cost 4 or less}} (When Destroyed) You can target a Cost 4 or less \"Beastleptic\" family Spirit card in your Trash. Summon it."
@@ -699,9 +702,9 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 2,
-      "each": 1,
       "costLe": 4,
-      "drawPerDepleted": true
+      "pool": 2,
+      "drawOne": true
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target up to two opposing Cost 4 or less Spirits. Send a total of two cores, besides (Soul Core), from them to the Reserve. If it depletes, draw a card."
@@ -888,7 +891,7 @@
     "if": {
      "ctrl": {
       "type": "Spirit",
-      "team": "Primeval Floodragon",
+      "family": "Primeval Floodragon",
       "costGe": 8
      }
     },
@@ -912,7 +915,7 @@
      "not": {
       "ctrl": {
        "type": "Spirit",
-       "team": "Primeval Floodragon",
+       "family": "Primeval Floodragon",
        "costGe": 8
       }
      }
@@ -1061,7 +1064,7 @@
         "ctrl": {
          "n": 1,
          "type": "Spirit",
-         "team": "Primeval Floodragon",
+         "family": "Primeval Floodragon",
          "costGe": 8
         }
        }
@@ -1075,7 +1078,7 @@
        "ctrl": {
         "n": 1,
         "type": "Spirit",
-        "team": "Primeval Floodragon",
+        "family": "Primeval Floodragon",
         "costGe": 8
        }
       }
@@ -1098,7 +1101,8 @@
     "actions": [
      {
       "do": "HEAVY_EXHAUST_OPP",
-      "n": 1
+      "n": 1,
+      "fighting": true
      }
     ],
     "raw": "[LV2] (True Release) (During Attack/Block) {{Invoke|Flash}} Target an opposing attacking/blocking Spirit. Heavy exhaust it."
@@ -1364,7 +1368,10 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV1-2] (During Attack) When this Spirit refreshes, target an opposing Cost 3 or less exhausted Spirit. Return it to the deckbottom."
+    "raw": "[LV1-2] (During Attack) When this Spirit refreshes, target an opposing Cost 3 or less exhausted Spirit. Return it to the deckbottom.",
+    "if": {
+     "selfAttacking": true
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -1597,12 +1604,12 @@
      {
       "do": "CANT_BE_BLOCKED_BY",
       "costLe": 7,
-      "if": {
-       "onlySymbols": "white"
-      },
       "duringLv": [
        2
-      ]
+      ],
+      "whileIf": {
+       "onlySymbols": "white"
+      }
      }
     ],
     "raw": "[LV2] (True Release) (During Attack) If there is only White symbols on your Field, this Spirit can't be blocked by opposing Cost 7 or less Spirits."
@@ -2347,7 +2354,8 @@
         "n": 1,
         "forced": true
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "[LV1-2] (Your Attack Step) (Once Per Turn) When your \"Cyantree\" family Spirit attacks, if all your Nexuses have the \"Cyantree\" family, you can destroy one of your Nexuses. If destroyed, draw two cards, then return a card from your Hand to the deckbottom."
@@ -2598,7 +2606,7 @@
       "battle": true
      }
     ],
-    "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)"
+    "raw": "[LV1-2] (Opposing Attack Step) {{Invoke|Flash}} Destroy this Nexus ▶ During this battle, your Life can't be reduced by the attacks of opposing Spirits with one core on them."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -2622,7 +2630,11 @@
       "soulToo": true
      }
     ],
-    "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)"
+    "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "trueRelease": true
@@ -2645,7 +2657,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "keepOne": true
+      "keepOne": true,
+      "soulToo": true
      }
     ]
    },
@@ -2662,7 +2675,12 @@
       "each": 1,
       "costLe": 6
      }
-    ]
+    ],
+    "lifeFx": "any",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -2745,7 +2763,7 @@
      1,
      2
     ],
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "from": {
      "types": [
@@ -2852,7 +2870,7 @@
     },
     "if": {
      "oppTurn": true,
-     "byOpp": true
+     "byOppFx": true
     },
     "actions": [
      {
@@ -2956,7 +2974,11 @@
     "lv": [
      2
     ],
-    "raw": "[LV1-2] All your Cost 2/4/6/8 \"Topaz\" family Spirits gain +1000 BP."
+    "raw": "[LV1-2] All your Cost 2/4/6/8 \"Topaz\" family Spirits gain +1000 BP.",
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -2978,7 +3000,11 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -3047,7 +3073,7 @@
       "costIs": 3
      }
     ],
-    "raw": "[LV2] (True Release) (Your End Step) You can target one of your \"Venabeast\"/\"Sylvareign\" family Spirits. Refresh it."
+    "raw": "[LV1-2] (Opposing Attack Step) {{Invoke|Flash}} If your Life was reduced this turn, exhaust two of your \"Cyantree\" family Nexuses ▶ Target opposing Cost 2 and Cost 3 Spirits, one of each. Destroy them."
    },
    {
     "trigger": "END_STEP",
@@ -3103,7 +3129,9 @@
      "noText": true
     },
     "if": {
-     "handLe": 4
+     "handLe": 4,
+     "step": "ATTACK",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -3114,7 +3142,8 @@
      }
     ],
     "raw": "[LV2] (Your Attack Step) (CSOPT) When your Blue Spirits with no printed effects reduce the opposing Life, if your Hand is four or less, draw two cards, then return a card from your Hand to the deckbottom.",
-    "sameName": true
+    "sameName": true,
+    "lifeFx": "by"
    }
   ]
  },
@@ -3347,7 +3376,8 @@
          "magicUsed": {
           "name": [
            "Luminous Recovery"
-          ]
+          ],
+          "main": true
          }
         }
        }
@@ -3409,7 +3439,8 @@
     }
    }
   },
-  "fxComplete": true
+  "fxComplete": true,
+  "soulMagic": "white"
  },
  {
   "id": "26RBS03-095",
@@ -3667,7 +3698,9 @@
       "do": "SOUL_AWAKEN"
      }
     ],
-    "raw": "[LV1-2] Soul Awaken (When Attacks) You can send the (Soul Core) from your Field/Trash to this Spirit. If you've done so, refresh this Spirit. You can only use Soul Awaken once per turn."
+    "raw": "[LV1-2] Soul Awaken (When Attacks) You can send the (Soul Core) from your Field/Trash to this Spirit. If you've done so, refresh this Spirit. You can only use Soul Awaken once per turn.",
+    "sameName": true,
+    "onceKey": "kw-soulawaken"
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -3908,6 +3941,11 @@
         "Primeval Floodragon"
        ],
        "costGe": 8
+      },
+      "if": {
+       "not": {
+        "legacyGe": 2
+       }
       }
      },
      {
@@ -3919,6 +3957,7 @@
        ],
        "costGe": 8
       },
+      "targets": 2,
       "if": {
        "legacyGe": 2
       }
@@ -4375,7 +4414,7 @@
       "self": true
      }
     ],
-    "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Cyantree\" family Nexuses with one or more core on it. During this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
+    "raw": "[LV1-2] (Either Attack Step) When your Nexuses, or your Spirits that are originally Nexuses are destroyed, refresh this Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -4400,7 +4439,7 @@
       }
      }
     ],
-    "raw": "[LV1-2] (Either Attack Step) When your Nexuses, or your Spirits that are originally Nexuses are destroyed, refresh this Spirit."
+    "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Cyantree\" family Nexuses with one or more core on it. During this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    }
   ],
   "mechanics": [

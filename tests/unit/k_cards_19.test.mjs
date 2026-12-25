@@ -36,7 +36,7 @@ test('K-329 26RCB01-X06 Level Up: the first attack of the turn treats it as LV2 
   assert.deepEqual(r, [1, [2, true], 1], JSON.stringify(r));
 });
 
-test('K-330 26RCB01-X06 Form Change cost: Cost 5 while either Life is three or less', async () => {
+test('K-330 26RCB01-X06 Form Change cost: a normal summon always pays the printed cost (Form Change: card_read_1)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async spec => {
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
@@ -47,7 +47,7 @@ test('K-330 26RCB01-X06 Form Change cost: Cost 5 while either Life is three or l
     const high = BS.effCost(P, card);
     O.life = 2;
     const oppLow = BS.effCost(P, card);
-    return [low, high, oppLow, low < high, oppLow === low];
+    return [low, high, oppLow, low === high, oppLow === high];
   }, SPEC('para-dx-and-formulia'));
   assert.deepEqual(r.slice(3), [true, true], JSON.stringify(r));
 });

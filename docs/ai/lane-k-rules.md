@@ -21,6 +21,7 @@
 ## Contract data rule (2026-11-12)
 
 - **"<family> & C N or more"** in a Contract / Advent condition (《契約煌臨：雲契約＆C3以上》) means **your counter is N or more** (official Q&A on BS65-005 / BS65-077: "自分のカウント5以下でも" for a C6 card), so it is `contractAdvent.counterGe`, never `costGe` ("Cost N or more" written out stays `costGe`). **OC** (`overCount.count`) comes from the official line 《OC条件：カウントN以上》 in `data/sources/official-fields.json` (textJp); "During OC" effects carry `"oc": true`. Fixed 2026-11-12: BS60-045, BS60-057, BS62-011, BS75-AX02 had `costGe`.
+- **Official text first (2026-12-25):** a card becomes complete only after its official page was compared (`tools/official_check.py`) and its record is in `data/sources/official-extra.json`. About 5,100 partial cards have no official text in the repository yet; an old import copied some of them from another card of the same name.
 
 ## Family data rule (owner, 2026-11-05):
 

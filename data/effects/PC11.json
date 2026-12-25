@@ -1,0 +1,14 @@
+[
+ {
+  "id": "PC11-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can return an opposing Spirit to the deckbottom. When you've done so, draw a card.",
+   "[LV2][LV3] {{ua|Red/Green/Blue}} This Spirit is unaffected by opposing Red/Green/Blue Spirit/Ultimate/Nexus/Magic effects.",
+   "[LV3] (When Attacks) By discarding two \"MechaGodzilla\"/\"Type-3 Kiryu\" from your Hand, destroy an opposing Spirit/Ultimate."
+  ],
+  "mechanics": [
+   "Ultra Armor"
+  ]
+ }
+]

@@ -110,7 +110,8 @@
  {
   "id": "BS71-019",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -118,12 +119,17 @@
    "[LV1][LV2] (When Advents) You can discard three cards from your decktop. This effect can't be prevented by opposing effects. Then, you can draw a card.",
    "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
    "During Advent [LV2] This Spirit is also treated as \"The PartnerKnight Bat\"."
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS71-022",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -177,7 +183,13 @@
     "spiritOnly": true
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
+  }
  },
  {
   "id": "BS71-025",
@@ -473,7 +485,11 @@
    "Flash - {{Contract Advent|Number Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents) (Once per Turn: Same Name) The opponent draws 2~4 cards from their deck. Then, you draw a card for each card the opponent draws. Neither player can activate \"When drawing/when draw/when increase Hand\" effects via these effects.",
    "During OC & During Advent [LV1][LV2] (When Attacks) If the opposing Hand is eight or more, this Spirit can refresh."
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS71-052",
@@ -578,7 +594,8 @@
     "match": {
      "name": [
       "Contractor Nuadha"
-     ]
+     ],
+     "type": "Nexus"
     },
     "from": {
      "costLe": 3
@@ -824,7 +841,7 @@
       "rest": "either"
      }
     ],
-    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal four cards from your decktop. You can summon a Saga Brave card among them, without paying the cost. Return any remaining cards to only the decktop or deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -866,7 +883,10 @@
       "costLe": 99
      }
     ],
-    "raw": "[LV2][LV3] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can discard a Magic card on the opposing Field."
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can discard a Magic card on the opposing Field.",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },
@@ -883,6 +903,9 @@
      "Scalostle"
     ],
     "hasBrave": true
+   },
+   "reduction": {
+    "blue": 2
    }
   },
   "effects": [
@@ -1420,7 +1443,10 @@
   "brave": {
    "bp": 5000,
    "costGe": 3
-  }
+  },
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS71-CP05",
@@ -1507,32 +1533,26 @@
     ],
     "optional": true,
     "match": {
-     "family": [
-      "Scalostle",
-      "Devotee",
-      "Concluser"
-     ],
-     "costGe": 3
-    },
-    "actions": [
-     {
-      "do": "CORE_OR_COUNTER",
-      "n": 1
-     }
-    ]
-   },
-   {
-    "trigger": "ALLY_SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "optional": true,
-    "match": {
-     "family": [
-      "Scalostle"
-     ],
-     "type": "Brave"
+     "anyOf": [
+      {
+       "family": [
+        "Scalostle",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ]
+      },
+      {
+       "type": "Brave",
+       "family": [
+        "Scalostle"
+       ]
+      }
+     ]
     },
     "actions": [
      {
@@ -1555,13 +1575,24 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "family": [
-        "Scalostle",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3
-      }
+       "anyOf": [
+        {
+         "family": [
+          "Scalostle",
+          "Devotee",
+          "Concluser"
+         ],
+         "costGe": 3
+        },
+        {
+         "type": "Brave",
+         "family": [
+          "Scalostle"
+         ]
+        }
+       ]
+      },
+      "orCounter": true
      }
     ]
    },
@@ -1631,6 +1662,9 @@
      "mono": true,
      "name": [
       "Contractor"
+     ],
+     "notName": [
+      "Contractor Kai"
      ]
     }
    }
@@ -1680,7 +1714,8 @@
  {
   "id": "BS71-RV003",
   "mechanics": [
-   "Manifest"
+   "Manifest",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -1825,7 +1860,11 @@
    "Flash - {{Contract Advent|Silver Zero & C1 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "This card/Spirit gains the families: \"Silver Zero\"/\"Silver Contract\"/\"Steel Contract\". When this card is discarded by your Fast Draw, you can add it to the Hand.",
    "[LV1][LV2] (When Advents/Attacks) You can set a Burst card from your Hand. Then, if this Spirit has any \"Stark\"/\"Vrick\" among its pre-advent cards, target a color. During this turn, every opposing Spirit/Ultimate loses one symbol of that color."
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 7000
+  }
  },
  {
   "id": "BS71-X06",
@@ -1979,23 +2018,18 @@
     "raw": "[LV2][LV3] (Your Attack Step) Unless the opponent discards a Magic card from their Hand, they can't block."
    },
    {
-    "trigger": "START_ATTACK",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "OPP_DISCARD_MAGIC_OR"
-     },
-     {
-      "do": "OPP_NO_BLOCK",
-      "minLv": 2,
-      "if": {
-       "prev": true
-      }
-     }
-    ]
+    "flag": "BLOCK_TAX",
+    "kind": "magic",
+    "to": "own",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  }

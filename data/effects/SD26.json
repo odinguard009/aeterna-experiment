@@ -47,7 +47,8 @@
     ],
     "match": {
      "name": [
-      "Ryuuman"
+      "Ryuuman",
+      "Buzz Ryuman"
      ]
     },
     "raw": "[LV2][LV3] All your \"Ryuuman\"-named Spirits/Ultimates gain +1000 BP."
@@ -136,6 +137,18 @@
   }
  },
  {
+  "id": "SD26-015",
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter When an opposing Ultimate Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
+   "█ Draw two cards. Also, if the hit card is a Red card, treat it as a Guard.",
+   "Flash During this turn, when only the opposing Spirit/Ultimate is destroyed by comparing BP with your Brave Spirits/Brave Ultimates, send a core from the opposing Life to their Reserve."
+  ],
+  "mechanics": [
+   "Trigger Counter"
+  ]
+ },
+ {
   "id": "SD26-X02",
   "fxComplete": false,
   "residual": [
@@ -145,7 +158,7 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4
   }
  }
 ]

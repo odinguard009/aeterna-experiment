@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not in this repository or the file. The web version shows official art, loaded from the official card site; you can also import your own images (Library).
 
 ## Status
-Current build: **v0.276.0** (15,661 of 15,663 cards playable, 3,470 complete). Download `aeterna-v0.276.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.277.0** (15,666 of 15,668 cards playable, 3,457 complete). Download `aeterna-v0.277.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.277.0 | 2026-12-25 | All complete cards read against their text; about 200 corrected; new recorded music and effects |
 | v0.276.0 | 2026-12-25 | About 180 cards corrected after an audit; Active Effects with their text; tidier battle result; import in Settings |
 | v0.275.0 | 2026-12-25 | Original music with a climax for Key Cards, a sound for every battle animation, volumes and own files |
 | v0.274.0 | 2026-12-25 | Online board and result screen like the offline ones; cards wait for their turn; anime X-Rare profile pictures |
@@ -88,7 +89,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.235.6 | 2026-11-13 | Lane: PF fix plan (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.235.5 | 2026-11-13 | Lane: PF7, owner requests of 2026-11-13 (phone and Play page). No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.235.4 | 2026-11-13 | Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
-| v0.235.3 | 2026-11-13 | Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
 
 ## Architecture
 ```mermaid

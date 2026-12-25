@@ -12,7 +12,7 @@ test('K-1703 BS73-026 SheeSheep Symbiotic: complete, flips when a Fungal Bed is 
       const s = BS.mkInst('BS73-026'); s.cores = 3; P.spirits = [s];
       const bed = BS.mkInst('BS73-T001'); bed.token = true; P.nexus = [bed];
       if (withYk) { const y = BS.mkInst('BS73-CX01'); y.cores = 1; P.nexus.push(y); }
-      P.void = 3; P.count = 0;
+      P.void = 3; P.count = 1;
       BS.removeNexus(P, bed, 'destroyed'); await BS.fireFx(P, 'ALLY_NEXUS_DESTROYED', s, { subject: bed });
       return s.id;
     };
@@ -27,7 +27,7 @@ test('K-1704 BS73-026 Rebirth on leave: an opposing effect that would remove it 
   const r = await page.evaluate(`(async () => { ${setup}
     const run = withYk => {
       BS.testSetup(); const P = BS.G.p.player; P.cpu = true; BS.G.active = P.key; BS.G.fxBy = BS.G.p.opponent.key;
-      const s = BS.mkInst('BS73-026'); s.cores = 3; P.spirits = [s]; P.nexus = [];
+      const s = BS.mkInst('BS73-026'); s.cores = 3; P.spirits = [s]; P.nexus = []; P.count = 1;
       if (withYk) { const y = BS.mkInst('BS73-CX01'); y.cores = 1; P.nexus.push(y); }
       return BS.rebirthLeave(P, s) ? s.id : 'left';
     };

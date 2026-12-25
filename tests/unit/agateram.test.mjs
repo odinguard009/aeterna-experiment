@@ -28,9 +28,9 @@ test('AG02 Unleash effect: ALLY_ATTACKS, Lv1-3, subjBraved Scalostle, optional, 
   const r = await g.page.evaluate(i => { const e = BS.CARDS[i].effects[0]; return [e.trigger, e.lv.join(''), e.subjBraved, !!e.optional, e.actions[0].do, e.actions[0].cost.do, e.actions[0].cost.n, e.actions[0].then.map(x => x.do).join('>')]; }, AGA);
   assert.deepEqual(r, ['ALLY_ATTACKS', '123', 'Scalostle', true, 'BY', 'NEXUS_CORES_TO_SELF', 3, 'OPP_DISCARD_MAGIC_OR>OPP_LIFE_TO_TRASH']);
 });
-test('AG03 block-lock effect: START_ATTACK, Lv2-3, discard-or then OPP_NO_BLOCK', async () => {
-  const r = await g.page.evaluate(i => { const e = BS.CARDS[i].effects[1]; return [e.trigger, e.lv.join(''), e.actions.map(x => x.do).join('>')]; }, AGA);
-  assert.deepEqual(r, ['START_ATTACK', '23', 'OPP_DISCARD_MAGIC_OR>OPP_NO_BLOCK']);
+test('AG03 block tax: static, Lv2-3, own Attack Step, a Magic card for every block', async () => {
+  const r = await g.page.evaluate(i => { const e = BS.CARDS[i].effects[1]; return [e.trigger, e.lv.join(''), e.flag, e.kind]; }, AGA);
+  assert.deepEqual(r, ['STATIC', '23', 'BLOCK_TAX', 'magic']);      // audit 2026-12: "can't block unless they discard a Magic card" is paid per block, not once at the start of the step
 });
 test('AG04 Unleash: 3 cores move from Nuadha to Agateram', async () => {
   assert.deepEqual(await ev(setup() + unleash + ' return [n.cores, a.cores];'), [0, 4]);
@@ -73,30 +73,12 @@ test('AG16 OPP_LIFE_TO_TRASH counts combined and Field Braves by distinct name',
   const r = await ev(setup({ extra: [RIFLE] }) + ` const b = BS.mkInst('${SWORD}'); b.cores = 1; P.spirits.push(b); ` + unleash + ' return O.life;');
   assert.equal(r, 2);
 });
-test('AG17 block lock at Lv2: the opponent without Magic cards cannot block this turn', async () => {
-  const r = await ev(setup({ agaCores: 3 }) + ` await BS.fireFx(P, 'START_ATTACK', a, {}); return BS.noBlockActive(O);`);
-  assert.equal(r, true);
-});
-test('AG18 block lock at Lv1 does not apply', async () => {
-  assert.equal(await ev(setup({ agaCores: 1 }) + ` await BS.fireFx(P, 'START_ATTACK', a, {}); return BS.noBlockActive(O);`), false);
-});
-test('AG19 block lock: the CPU with two Magic cards discards one and may block', async () => {
-  assert.deepEqual(await ev(setup({ agaCores: 3, oppMagic: [M2, M1] }) + ` await BS.fireFx(P, 'START_ATTACK', a, {}); return [BS.noBlockActive(O), O.hand.length];`), [false, 1]);
-});
-test('AG20 block lock ends when Agateram leaves the Field', async () => {
-  assert.equal(await ev(setup({ agaCores: 3 }) + ` await BS.fireFx(P, 'START_ATTACK', a, {}); P.spirits.splice(P.spirits.indexOf(a), 1); return BS.noBlockActive(O);`), false);
-});
-test('AG21 block lock ends with the turn', async () => {
-  assert.equal(await ev(setup({ agaCores: 3 }) + ` await BS.fireFx(P, 'START_ATTACK', a, {}); G.turnNo++; return BS.noBlockActive(O);`), false);
-});
-test('AG22 block lock ends when Agateram drops below Lv2', async () => {
-  assert.equal(await ev(setup({ agaCores: 3 }) + ` await BS.fireFx(P, 'START_ATTACK', a, {}); a.cores = 1; return BS.noBlockActive(O);`), false);
-});
-test('AG23 a real battle: the opposing untapped Spirit does not block and the Life is hit', async () => {
-  const r = await ev(setup({ agaCores: 3 }) + ` const d = sp('${HOUND}', O, 1); await BS.fireFx(P, 'START_ATTACK', a, {}); const life = O.life;
-    await BS.doBattle(P.key, a); return [d.exhausted, O.life < life];`);
-  assert.deepEqual(r, [false, true]);
-});
-test('AG24 the lock does not affect the player who owns Agateram', async () => {
-  assert.equal(await ev(setup({ agaCores: 3 }) + ` await BS.fireFx(P, 'START_ATTACK', a, {}); return BS.noBlockActive(P);`), false);
+// the opponent has one Life, so its CPU blocks whenever it may: [Life lost, Magic cards left]
+const attack = (o, mid = '') => ev(setup({ nc: 0, oppLife: 1, ...o }) + ` G.step = 5; O.reserve.n = 0; const y = sp('${SCOUT}', P, 1), z = sp('${SCOUT}', P, 1); sp('${HOUND}', O, 1); ${mid} await BS.doBattle(P.key, y); return [O.life < 1, O.hand.length];`);
+test('AG17 block tax at Lv2: the opponent without Magic cards cannot block', async () => { assert.deepEqual(await attack({ agaCores: 3 }), [true, 0]); });
+test('AG18 no block tax at Lv1', async () => { assert.deepEqual(await attack({ agaCores: 1, oppMagic: [M2, M1] }), [false, 2]); });
+test('AG19 block tax: one Magic card is discarded for the block', async () => { assert.deepEqual(await attack({ agaCores: 3, oppMagic: [M2, M1] }), [false, 1]); });
+test('AG20 the block tax ends when Agateram leaves the Field', async () => { assert.deepEqual(await attack({ agaCores: 3, oppMagic: [M2, M1] }, 'P.spirits.splice(P.spirits.indexOf(a), 1);'), [false, 2]); });
+test('AG21 a second block costs a second Magic card', async () => {
+  assert.deepEqual(await attack({ agaCores: 3, oppMagic: [M2, M1] }, `{ await BS.doBattle(P.key, z); for (const x of O.spirits) x.exhausted = false; if (!O.spirits.length) sp('${HOUND}', O, 1); }`), [false, 0]);
 });

@@ -329,7 +329,7 @@ function onlineHandMenu(uidStr, drag) {
     }
     for (const { e, idx } of accelList(card)) buttons.push({ label: `⚡ Accel: ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'accel:' + idx });
     if (card.burst) buttons.push({ label: '🂠 Set as Burst', cls: 'blue', value: 'burst' });
-    if (card.mirage) buttons.push({ label: `🌀 Set as Mirage (Pay ${card.mirage.cost})`, cls: 'purple', value: 'mirage' });
+    if (card.mirage) buttons.push({ label: `🌀 Set as Mirage (Cost ${card.mirage.cost})`, cls: 'purple', value: 'mirage' });
   }
   const plays = buttons.filter(b => b.value !== 'burst' && b.value !== 'mirage');
   buttons.push({ label: '🔎 Full Card Details', cls: 'blue', value: 'detail' });

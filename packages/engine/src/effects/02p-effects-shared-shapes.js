@@ -321,8 +321,8 @@ Object.assign(FX_ACTIONS, {
       && (a.bpLe != null || a.costLe != null) && (a.both == null || a.both === true) && Object.keys(a).every(k => ['do', 'if', 'bpLe', 'costLe', 'both'].includes(k)),
     txt: a => `exhaust every ${a.both ? '' : 'opposing '}${a.costLe != null ? 'Cost ' + a.costLe + ' or less ' : ''}${a.bpLe != null ? a.bpLe + ' BP or less ' : ''}Spirit`,
     can: (c, a) => FX_ACTIONS.EXHAUST_ALL_OPP.cands(c, a).length > 0,
-    cands: (c, a) => (a.both ? c.p.spirits.concat(c.opp.spirits) : c.opp.spirits).filter(s => !s.exhausted
-      && (a.bpLe == null || bpOf(s) <= a.bpLe) && (a.costLe == null || CARDS[s.id].cost <= a.costLe)),
+    cands: (c, a) => (a.both ? c.p.spirits.concat(c.opp.spirits) : c.opp.spirits).filter(s => !s.exhausted && spiritReach(c.p.spirits.includes(s) ? c.p : c.opp, s, c)
+      && (a.bpLe == null || bpOf(s) <= a.bpLe) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe)),
     run: async (c, a) => {
       const L = FX_ACTIONS.EXHAUST_ALL_OPP.cands(c, a);
       if (!L.length) { c.ctx.did = false; return; }
@@ -468,14 +468,14 @@ FX_ACTIONS.CANT_BLOCK_OPP = { ...fxOppMark('CANT_BLOCK_OPP', 'noBlockB', () => G
   };
 })();
 // v0.175.0: "This Spirit can't be blocked by <colour> / LV<n> / High Speed / Curse Spirits" (this battle): the attacker carries noBlockBy for the battle; the block list (08-battle) skips matching Spirits
-FX_ACTIONS.CANT_BE_BLOCKED_BY = { chk: a => (a.toSubject == null || a.toSubject === true) && (a.duringLv == null || Array.isArray(a.duringLv)) && (a.color == null || (Array.isArray(a.color) && a.color.length > 0)) && (a.levels == null || (Array.isArray(a.levels) && a.levels.length > 0 && a.levels.every(Number.isInteger))) && (a.keyword == null || typeof a.keyword === 'string') && (a.highSpeed == null || a.highSpeed === true) && (a.costLe == null || Number.isInteger(a.costLe)) && (a.costGe == null || Number.isInteger(a.costGe)) && (a.bpLe == null || Number.isInteger(a.bpLe)) && (a.coresLe == null || Number.isInteger(a.coresLe)) && (a.noSoul == null || a.noSoul === true) && (a.bpGe == null || Number.isInteger(a.bpGe)) && (a.bpGe != null || a.noSoul === true || a.color != null || a.levels != null || a.keyword != null || a.highSpeed === true || a.costLe != null || a.costGe != null || a.bpLe != null || a.coresLe != null || a.all === true),
+FX_ACTIONS.CANT_BE_BLOCKED_BY = { chk: a => (a.whileIf == null || !parseCond(a.whileIf).error) && (a.toSubject == null || a.toSubject === true) && (a.duringLv == null || Array.isArray(a.duringLv)) && (a.color == null || (Array.isArray(a.color) && a.color.length > 0 && a.color.every(x => COLORS.includes(x)))) && (a.levels == null || (Array.isArray(a.levels) && a.levels.length > 0 && a.levels.every(Number.isInteger))) && (a.keyword == null || typeof a.keyword === 'string') && (a.highSpeed == null || a.highSpeed === true) && (a.costLe == null || Number.isInteger(a.costLe)) && (a.costGe == null || Number.isInteger(a.costGe)) && (a.bpLe == null || Number.isInteger(a.bpLe)) && (a.coresLe == null || Number.isInteger(a.coresLe)) && (a.noSoul == null || a.noSoul === true) && (a.hasText == null || a.hasText === true) && (a.bpGe == null || Number.isInteger(a.bpGe)) && (a.hasText === true || a.bpGe != null || a.noSoul === true || a.color != null || a.levels != null || a.keyword != null || a.highSpeed === true || a.costLe != null || a.costGe != null || a.bpLe != null || a.coresLe != null || a.all === true),
   txt: () => "can't be blocked by Spirits with the printed trait during this battle", can: () => true,
-  run: async (c, a) => { const t = a.toSubject ? c.ctx.attacker : c.src; if (!t) return; t.noBlockBy = { battleNo: G.battleNo, color: a.color, levels: a.levels, keyword: a.keyword, highSpeed: a.highSpeed === true, costLe: a.costLe, costGe: a.costGe, bpLe: a.bpLe, bpGe: a.bpGe, coresLe: a.coresLe, noSoul: a.noSoul === true, all: a.all === true, lv: a.duringLv, noUlt: blockedByNoUlt(c.src.id) }; log(`${CARDS[t.id].name} can't be blocked by some Spirits during this battle.`); } };      // v0.199 toSubject: an ALLY_ATTACKS effect gives it to the attacking ally
+  run: async (c, a) => { const t = a.toSubject ? c.ctx.attacker : c.src; if (!t) return; t.noBlockBy = { battleNo: G.battleNo, color: a.color, levels: a.levels, keyword: a.keyword, highSpeed: a.highSpeed === true, costLe: a.costLe, costGe: a.costGe, bpLe: a.bpLe, bpGe: a.bpGe, coresLe: a.coresLe, noSoul: a.noSoul === true, hasText: a.hasText === true, all: a.all === true, lv: a.duringLv, live: a.whileIf, src: c.src, noUlt: blockedByNoUlt(c.src.id) }; log(`${CARDS[t.id].name} can't be blocked by some Spirits during this battle.`); } };      // v0.199 toSubject: an ALLY_ATTACKS effect gives it to the attacking ally
 // v178 "When the opponent would block, unless they <send a core from their Reserve to the Trash | exhaust a Spirit other than the blocker>, they can't block": the attacker carries blockTax for the battle
 FX_ACTIONS.BLOCK_TAX = { chk: a => (a.kind === 'reserve' || a.kind === 'exhaust') && Object.keys(a).every(k => ['do', 'kind', 'toSubject'].includes(k)) && (a.toSubject == null || a.toSubject === true),
   txt: a => `when the opponent would block, unless they ${a.kind === 'reserve' ? 'send a core from their Reserve to the Trash' : 'exhaust another Spirit they control'}, they can't block`, can: () => true,
   run: async (c, a) => { const t = a.toSubject ? c.ctx.attacker : c.src; if (!t) return; t.blockTax = { battleNo: G.battleNo, kind: a.kind }; } };
-const blockTaxOK = (D, att, s) => { const q = att.blockTax; if (blockTaxStatic(att) && !taxCoreCands(D, s).length) return false; return !q || q.battleNo !== G.battleNo || (q.kind === 'reserve' ? D.reserve.n >= 1 : D.spirits.some(x => x !== s && !x.exhausted)); };
+const blockTaxOK = (D, att, s) => { const q = att.blockTax; if ((blockTaxStatic(att, 'spiritCore') && !taxCoreCands(D, s).length) || (blockTaxStatic(att, 'magic') && !taxMagicCands(D).length)) return false; return !q || q.battleNo !== G.battleNo || (q.kind === 'reserve' ? D.reserve.n >= 1 : D.spirits.some(x => x !== s && !x.exhausted)); };
 /* v223 STATIC ATK_TAX on the defender's field: the attacker's owner sends N Reserve cores to the Trash or the attack is cancelled. */
 async function payAtkTax(A, D, att) {
   const seen = new Set();                              // every tax is its own effect and is paid on its own; (Can't Stack) copies count once
@@ -488,21 +488,6 @@ async function payAtkTax(A, D, att) {
     log(`${who(A)} ${A.cpu ? 'pays' : 'pay'} ${need} core${need === 1 ? '' : 's'} to attack.`); io.view({ type: 'board' });
   } }
   return true;
-}
-async function payBlockTax(D, att, s) {                // true = the Spirit may block (tax paid or none)
-  if (blockTaxStatic(att) && !(await payTaxCore(D, att, s))) return false;      // 02zb
-  let q = att.blockTax; if (!q || q.battleNo !== G.battleNo) q = null;
-  if (!q) {      // v219 STATIC BLOCK_TAX on the attacker's owner ("they can't block unless they pay N costs")
-    const A = ownerOf(att), opp = A && G.p[other(A.key)];
-    if (A) for (const f of fieldList(A)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'BLOCK_TAX' && !e.kind && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && fxIf(A, opp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[att.id], e.match, att)) { q = { kind: 'reserve', pay: e.pay }; break; }
-  }
-  if (!q) return true;
-  const verb = q.kind === 'reserve' ? 'send a core from your Reserve to the Trash' : 'exhaust another Spirit';
-  const go = D.cpu ? true : await ask({ title: '🛡 Block cost', html: `${esc(CARDS[s.id].name)} can only block if you ${verb}. Pay?`, buttons: [{ label: 'Pay and block', cls: 'primary', value: true }, { label: 'Cancel', cls: 'cancel', value: false }] }, D.key);
-  if (!go) return false;
-  if (q.kind === 'reserve') { const n = Math.min(q.pay || 1, D.reserve.n); D.reserve.n -= n; D.trashCores.n += n; return n > 0; }
-  else D.spirits.filter(x => x !== s && !x.exhausted).sort((x, y) => bpOf(x) - bpOf(y))[0].exhausted = true;      // shortcut: the weakest other Spirit is exhausted automatically, offer a pick if a card needs it
-  log(`${who(D)} ${D.cpu ? 'pays' : 'pay'} to block: ${verb}.`); io.view({ type: 'board' }); return true;
 }
 const blockedInferior = (D, att, s) => flagActive(D, 'NO_BLOCK_INFERIOR', s, (e, h) => !(h && isUlt(att) && clauseNoUlt(h.id, /can.t block [^.\n]*Spirits/i))) && bpOf(att) < bpOf(s);
 /* v213 STATIC UNBLOCKABLE_LOW {bpLe} ("all your Spirits can't be blocked by opposing N BP or less Spirits"): the blocker filter
@@ -518,7 +503,7 @@ const shamanNoBlock = (att, s) => {      // v201 NO_BLOCK_SHAMAN: Spirits summon
     for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'NO_BLOCK_SHAMAN' && !(e.lv && !e.lv.includes(L)) && ccost(CARDS[s.id], s) <= (e.costLe || 0) && fxIf(ow, G.p[other(ow.key)], e.if, { selfInst: src })) return true; }
   return false;
 };
-const blockedByMark = (att, s) => { const u = isUlt(s), q2 = att.noBlockTurnCost; if (q2 && q2.turn === G.turnNo && !(u && q2.noUlt) && ccost(CARDS[s.id], s) >= q2.costGe) return true; const q = att.noBlockTurnBp; if (q && q.turn === G.turnNo && !(u && q.noUlt) && bpOf(s) <= q.bpLe) return true; if (att.noBlockInferiorBattle != null && att.noBlockInferiorBattle === G.battleNo && !u && bpOf(s) <= bpOf(att)) return true; const m = att.noBlockBy; if (shamanNoBlock(att, s)) return true; if (!m || m.battleNo !== G.battleNo || (u && m.noUlt) || (m.lv && !m.lv.includes(lvNo(att)))) return false; const k = CARDS[s.id];      // duringLv: '(During Attack)' reads the level when the block is declared (Text Changes Q9)
+const blockedByMark = (att, s) => { const u = isUlt(s), q2 = att.noBlockTurnCost; if (q2 && q2.turn === G.turnNo && !(u && q2.noUlt) && ccost(CARDS[s.id], s) >= q2.costGe) return true; const q = att.noBlockTurnBp; if (q && q.turn === G.turnNo && !(u && q.noUlt) && bpOf(s) <= q.bpLe) return true; if (att.noBlockInferiorBattle != null && att.noBlockInferiorBattle === G.battleNo && !u && bpOf(s) <= bpOf(att)) return true; const m = att.noBlockBy; if (shamanNoBlock(att, s)) return true; if (!m || m.battleNo !== G.battleNo || (u && m.noUlt) || (m.lv && !m.lv.includes(lvNo(att))) || (m.live && !fxIf(ownerOf(att), G.p[other(ownerOf(att).key)], m.live, { selfInst: m.src }))) return false; const k = CARDS[s.id]; if (m.hasText) return !fxMatch(k, { noText: true });      // duringLv: '(During Attack)' reads the level when the block is declared (Text Changes Q9)
   return m.all || (m.color == null || fxMatch(k, { color: m.color }, s)) && (m.levels == null || m.levels.includes(lvNo(s))) && (m.keyword == null || cardHasKeyword(k, m.keyword)) && (!m.highSpeed || k.highSpeed === true) && (m.costLe == null || ccost(k, s) <= m.costLe) && (m.costGe == null || ccost(k, s) >= m.costGe) && (m.bpLe == null || bpOf(s) <= m.bpLe) && (m.bpGe == null || bpOf(s) >= m.bpGe) && (m.coresLe == null || totalCores(s) <= m.coresLe) && (!m.noSoul || !s.soul); };      // v0.196 "without (Soul Core) on it"      // v0.185 "N BP or less" / "N cores or less on it"      // v0.179 "Cost N or less/more"
 /* v189 "during this battle, all your Spirits can't be blocked by opposing Spirits with BP equal or inferior to theirs": every own Spirit carries the mark for this battle */
 FX_ACTIONS.NO_BLOCK_INFERIOR_BATTLE = {
@@ -549,7 +534,7 @@ Object.assign(FX_ACTIONS, {
       await fireFx(c.p, 'LIFE_UP', null, {});      // v191 "When your Life increases"
     } } });
 
-/* v0.205 MAGIC_SHIELD {match}: "Target one of your <X> Spirits. During this battle, it can't be targeted by opposing Magic effects." Mark noMagicB = the battle number, read by fxImmune (house reading: opposing Magic effects do not affect it, like Armor for Magic only). */
+/* v0.205 MAGIC_SHIELD {match}: "Target one of your <X> Spirits. During this battle, it can't be targeted by opposing Magic effects." Mark noMagicB = the battle number, read by targetBlocked (02k): Magic that names no target still affects it. */
 FX_ACTIONS.MAGIC_SHIELD = {
   chk: a => a.match == null || hasMatch(a.match),
   txt: () => "during this battle, one of your matching Spirits can't be targeted by opposing Magic effects",
@@ -576,11 +561,12 @@ FX_ACTIONS.SYMBOL_LOSE_OPP = {
 
 /* v0.205 GRANT_FX {to: 'pick'|'all', match?, until: 'turn'|'battle', fx: <one effect>}: "During this turn/battle, give [target / all your <X> Spirits]: \"(During Attack) When blocked, ...\"". The effect is stored on the instance (grantFx) and read by fxEntries while the turn/battle number matches. */
 FX_ACTIONS.GRANT_FX = {
-  chk: a => (a.to === 'pick' || a.to === 'all') && (a.until === 'turn' || a.until === 'battle') && (a.match == null || hasMatch(a.match)) && !!a.fx && typeof a.fx === 'object' && !parseEffects([a.fx]).error && a.fx.trigger !== 'STATIC',
+  chk: a => (a.to === 'pick' || a.to === 'all') && (a.until === 'turn' || a.until === 'battle') && (a.match == null || hasMatch(a.match)) && !!a.fx && typeof a.fx === 'object' && !parseEffects([a.fx]).error && a.fx.trigger !== 'STATIC' && (a.later == null || (a.later === true && a.to === 'all' && a.until === 'turn')),
   txt: a => `${a.until === 'turn' ? 'this turn' : 'this battle'}, ${a.to === 'all' ? 'all your matching Spirits gain' : 'one of your matching Spirits gains'} an effect`,
   cands: (c, a) => c.p.spirits.filter(s => !a.match || fxMatch(CARDS[s.id], a.match, s)),
-  can: (c, a) => FX_ACTIONS.GRANT_FX.cands(c, a).length > 0,
+  can: (c, a) => a.later === true || FX_ACTIONS.GRANT_FX.cands(c, a).length > 0,
   run: async (c, a) => {
+    if (a.later) { turnGrantAdd(c, a); return; }
     const L = FX_ACTIONS.GRANT_FX.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
     const e = parseEffects([a.fx]).effects[0];
     const T = a.to === 'all' ? L : [c.p.cpu || L.length === 1 ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits to give the effect (glowing).`)];

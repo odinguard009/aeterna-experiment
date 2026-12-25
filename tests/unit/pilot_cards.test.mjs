@@ -19,11 +19,11 @@ test('BSC46-RV004: the Soul Core on one Rose Berry protects every Rose Berry; wi
 });
 
 test('BSC46-RV004: two copies give three cores once, only on your turn', async () => {
-  const r = await run(`const id = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && CARDS[k].cost >= 8 && (CARDS[k].families || []).includes('Stage Style') && !(CARDS[k].effects || []).length);
+  const r = await run(`const id = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && CARDS[k].cost >= 7 && CARDS[k].name.includes('Rose Berry') && (CARDS[k].families || []).includes('Stage Style') && !(CARDS[k].effects || []).length);
     if (!id) return JSON.stringify({ none: true });
     const out = [];
     for (const active of ['player', 'opponent']) { P.spirits = []; const a = put('BSC46-RV004', 1), b = put('BSC46-RV004', 1), s = put(id, 1); G.active = active;
-      await fireFx(P, 'SUMMONED', s, {}); out.push(a.cores + b.cores - 2); }
+      await fireFx(P, 'SUMMONED', s, {}); out.push(a.cores + b.cores + s.cores - 3); }
     return JSON.stringify({ out });`);
   assert.deepEqual(r, { out: [3, 0] });
 });

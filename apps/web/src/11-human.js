@@ -135,7 +135,7 @@ function effectTextHTML(card, head) {
 function cardDetailHTML(card, noArt) {
   const col = `var(--color-${card.symbol})`;
   const pills = (card.keywords || []).map(k => `<span class="glossary-pill" data-a="gloss" data-v="${k}">${esc(termCase(k))}</span>`).join(' ');
-  const lv = card.type === 'Magic' ? `Timing: ${(card.magic ? card.magic.timing : ['MAIN']).map(x => x === 'MAIN' ? 'Main' : 'Flash').join(' / ')}` : card.levels.map((L, i) => card.countLv ? `LV${i + 1}: Count ${L.cores}` : `LV${i + lvBase(card)}: ${L.cores} core${L.cores === 1 ? '' : 's'}${L.bp != null ? ' / ' + L.bp + ' BP' : ''}`).join('<br>');
+  const lv = card.type === 'Magic' ? `Timing: ${(card.magic ? card.magic.timing : ['MAIN']).map(x => x === 'MAIN' ? 'Main' : 'Flash').join(' / ')}` : card.levels.map((L, i) => card.countLv ? `LV${i + 1}: Count ${L.cores}` : `LV${i + lvBase(card)}: ${L.cores} core${L.cores === 1 ? '' : 's'}${L.bp != null ? ' / ' + L.bp + ' BP' : ''}`).concat(card.overCount ? `OC: Count ${card.overCount.count} / +${card.overCount.bp} BP` : []).join('<br>');
   const red = Object.entries(card.reduction || {}).map(([k, n]) => `${cap(k)} ×${n}`).join(', ') || 'none';
   const art = noArt ? '' : `<div class="art-thumb" data-a="zoom" data-v="${esc(card.id)}" title="Tap to enlarge">${cardFaceHTML(card, false)}<span class="zoom-ic">${icoSVG('🔍')}</span></div>`;
   const fam = `<div class="cd-fam" style="font-size:calc(8.5px*var(--t));margin-top:3px;"><b>Family:</b> ${(card.families || []).length ? card.families.map(f => esc(f)).join(', ') : 'None'}</div>`;
@@ -238,7 +238,7 @@ function handButtons(p, inst, withDetail) {
       buttons.push({ label: ok ? `⚡ Accel (Pay ${accelCost(p, e)}): ${fxDescribe(e)}`.slice(0, 140) : `Accel: not usable now (needs ${accelCost(p, e)} cores and a target)`, cls: 'primary', value: 'accel:' + idx, dis: !ok }); }
     if (card.burst) buttons.push({ label: p.burstSetThisTurn ? '🂠 Burst already set this turn' : '🂠 Set as Burst', cls: 'blue', value: 'burst', dis: p.burstSetThisTurn });
     if (card.mirage) { const mu = mirageUsable(p, inst);
-      buttons.push({ label: p.mirageSetThisTurn ? '🌀 Mirage already set this turn' : (mu ? `🌀 Set as Mirage (Pay ${card.mirage.cost})` : `Mirage: not enough cores (needs ${card.mirage.cost})`), cls: 'purple', value: 'mirage', dis: !mu }); }
+      buttons.push({ label: p.mirageSetThisTurn ? '🌀 Mirage already set this turn' : (mu ? `🌀 Set as Mirage (Pay ${mirageCost(p, card)})` : `Mirage: not enough cores (needs ${mirageCost(p, card)})`), cls: 'purple', value: 'mirage', dis: !mu }); }
   }
   return buttons;
 }

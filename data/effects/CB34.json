@@ -1,5 +1,102 @@
 [
  {
+  "id": "CB34-006",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Faiz\"/\"Orphnoch\"|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing 7000 BP or less Spirit. By discarding a card from your Hand, increase the limit of this \"BP Destruction Effect\" by +5000.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "Draw two cards."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB34-007",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Agito\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "Including being in Soul State, if you control another \"Agito\", you can, for each counter you have, send one core from an opposing Grandwalker Nexus to the Void.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Destroy up to three opposing 5000 BP or less Spirits."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB34-009",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Faiz\"/\"Orphnoch\" & C1 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "By discarding a card from your Hand, draw two cards.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "(Once per Turn: Same Name) By sending the (Soul Core) from your Trash to this Spirit, this Spirit can't be blocked by opposing Spirits with BP equal or inferior to this Spirit's."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB34-015",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Agito\" & C5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "During this battle, this Spirit is unaffected by opposing effects, and can block while exhausted.",
+   "During OC [LV1][LV2] (When Attacks/Blocks)",
+   "You can return an \"Agito\" from your Trash to your Hand."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "CB34-027",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Faiz\" & C5 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "When this card is discarded from the Hand by your Red effect, you can Contract Advent it.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Once per turn, by discarding a card from your Hand, destroy an opposing Spirit with the lowest BP.",
+   "During OC [LV1][LV2] Flash - (Either Attack Step)",
+   "Once per turn, this Spirit can refresh."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "CB34-029",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Enemy & C6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "During this turn, treat this Spirit's color as colorless. Then, for every two Spirit cards in your Trash, send one core from two opposing Spirits/Ultimates to the Reserve (Max. 5). When this effect depletes, your counter +1.",
+   "During OC & During Advent [LV1][LV2] (Either Attack Step)",
+   "When you're summoning \"Enemy\" family Spirit cards, besides (Soul Core), you can also pay the cost with cores in the opposing Reserve."
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
+ },
+ {
   "id": "CB34-031",
   "fxComplete": true,
   "effects": [
@@ -90,7 +187,10 @@
     "onceKey": "CB34-032"
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "CB34-033",
@@ -138,6 +238,121 @@
     ]
    }
   ]
+ },
+ {
+  "id": "CB34-034",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Zero-One\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1, Then, you can put a core from the Void to any of your Spirits.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "You can reveal a card from your decktop. You can switch that card with a \"Kamen\" family card from your Hand. Return the revealed card to either the decktop or deckbottom."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB34-037",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Zero-One\" & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Once per turn, your counter +1, Then, you can reveal a card from your decktop. You can heavy exhaust an opposing Spirit with a cost equal or inferior to that card's. Discard the revealed card.",
+   "During OC [LV1][LV2] (Either Attack Step)",
+   "Once per turn, when cards are revealed from your deck via your effects, you can exhaust an opposing Spirit."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB34-040",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Zero-One\" & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "Send five cores from any opposing Grandwalker Nexuses to the Void. Also, return up to two opposing exhausted Spirits to the deckbottom.",
+   "During OC [LV1][LV2] (When Attacks/Blocks)",
+   "Once per turn, you can reveal a card from your decktop. If that's a Spirit card, put two cores from the Void to any of your Spirits. Discard the revealed card."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB34-044",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geats\" & C5 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "If you control any \"DGP\", return every opposing Nexus to the deckbottom.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "When not blocked, if your Life is at three or less, you can send a core, besides (Soul Core), from your Reserve to your Life."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "CB34-047",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Agito\" & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit's symbol and reduction symbols are also treated as Red.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "During this turn, you can give an opposing Spirit -10000 BP, and return it to the deckbottom when it is brought to 0 BP.",
+   "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step)",
+   "Once per turn, during this turn, treat an opposing Spirit/Nexus as being LV1."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB34-048",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Agito\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit's symbol and reduction symbols are also treated as Red.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing Spirit with a cost equal or inferior to this Spirit's.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, draw two cards, and then discard two cards from your Hand."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB34-050",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Gotchard\" & C5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) If you have six counters or more, you can Contract Advent this card from your hand, treating your (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "If you control any \"Chemy\", during this turn, unless the opponent sends two cores from their Reserve to the Trash, they can't attack/block.",
+   "During OC & During Brave [LV1][LV2] (When Attacks)",
+   "Once per turn, when any opposing Spirits would leave the Field due to this Spirit's effect, this Spirit can refresh."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "CB34-055",
@@ -218,6 +433,51 @@
   ]
  },
  {
+  "id": "CB34-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
+   "(Can't Stack) When \"Faiz\"/\"Kaixa\"/\"Delta\"/\"Orphnoch\" in your Hand is discarded by your effect, your counter +1.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +1, and draw a card. Then, you can discard a card from your Hand. When you've done so, send two cores from an opposing Spirit to the Reserve."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB34-CX02",
+  "fxComplete": false,
+  "residual": [
+   "While in Soul State, this card can't be Contract Advent onto, but can be switched places via Chou Henshin. When you do, send any number of cores from your Field/Reserve to the card that switches in place.",
+   "Soul State/Spirit [LV1][LV2]",
+   "For each counter you have, this Spirit/card's cost gets +1. (Max. +4) Also, when you used Chou Henshin, if you used (Soul Core) to pay for the cost, your counter +1.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, you can reveal two cards from your decktop. Among them, add a \"Kuuga\" to the Hand. Discard any remaining cards."
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB34-CX03",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
+   "(Can't Stack) When cards are revealed from the deck via your \"Zero-One\"/\"Izu\" effect, from among them, you can add one \"Zero-One\" with Contract Advent to the Hand, or you can summon a Purple/Green \"Vulcan\"/\"Valkyrie\"/\"Horobi\"/\"Naki\"/\"Jin\"/\"Ikazuchi\" by paying one cost.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
+   "Your counter +2. Then, you can reveal one card from your decktop. If that's a Spirit card, put a core from the Void to this Spirit. Discard the revealed card."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
   "id": "CB34-RV011",
   "fxComplete": true,
   "effects": [
@@ -259,18 +519,97 @@
    },
    {
     "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
     "lv": [
      2
     ],
-    "actions": [],
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "colors": [
-     "red"
-    ],
-    "symbol": true,
-    "color": true
+    "color": "red",
+    "n": 1
    }
-  ]
+  ],
+  "alsoNamed": {
+   "name": "Orphnoch",
+   "trashGe": 3
+  }
+ },
+ {
+  "id": "CB34-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Agito\" & C6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "Return opposing LV1/LV2/LV3 Spirits, one of each, to the deckbottom. Then, you can deploy a Red Nexus card from your Trash.",
+   "During OC & During Advent [LV1][LV2] Flash - (Your Attack Step)",
+   "Once per turn, by exhausting three Nexuses/Grandwalker Nexuses you control, negate an opposing active White Magic effect, besides any on-field effects."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB34-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Faiz\"/\"Orphnoch\" & C5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks)",
+   "You can draw two cards. Then, you can send up to two cores from the opposing Field to the Reserve. By discarding any amount of cards from your Hand, for each card discarded, this effect sends +1 core to the Reserve.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "By sending three cores from the opposing Reserve to the Trash, during this battle, this Spirit gains an extra Purple symbol."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "CB34-X04",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Zero-One\" & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (Either Attack Step)",
+   "When cards are revealed from your deck via your effect, you can heavy exhaust an opposing Spirit. Also, when \"Zero-One\"/\"Izu\" is revealed, this Spirit can refresh.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
+   "When the opponent uses Magic card, before that effect activates, by -4 counters you have, immediately negate that effect."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
+ },
+ {
+  "id": "CB34-X05",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geats\" & C8 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) By returning five differently-named \"Kamen\" & \"Imp\" family cards from your Trash to the deckbottom, Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash. When you've done so, return five opposing Spirits to the deckbottom.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
+   "The opponent can't end the Attack Step via effects. Also, (Can't Stack) all your \"Kamen\" & \"Imp\" family Spirits can refresh once per turn per Spirit at the end of battle."
+  ],
+  "overCount": {
+   "count": 11,
+   "bp": 15000
+  }
+ },
+ {
+  "id": "CB34-X06",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Gotchard\" & C7 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "You can summon/deploy any number of differently-named \"Chemy\", up to one of each, from your Hand/Trash, without paying the cost. Then, if you control five or more differently-named \"Chemy\", during this turn, the colors of all your Spirits/Braves are treated as being Red/Purple/Green/White/Yellow/Blue.",
+   "During OC & During Brave [LV1][LV2] (Your Attack Step)",
+   "When the opponent would use Magic cards from their Hand, unless they pay one extra cost for every six-colored \"Chemy\" you control, they can't use it."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  }
 ]

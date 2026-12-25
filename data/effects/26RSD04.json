@@ -248,7 +248,11 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    },
    {
     "trigger": "END_STEP",
@@ -491,7 +495,7 @@
         "Mineroid"
        ]
       },
-      "n": 2
+      "count": 2
      }
     ],
     "raw": "[LV1][LV2] (Your End Step) You can target up to two \"Mineroid\" family Spirits you control. Refresh them."
@@ -537,7 +541,8 @@
         "family": "Mineroid",
         "exhausted": true
        }
-      }
+      },
+      "may": true
      },
      {
       "do": "BOUNCE_OPP",

@@ -527,7 +527,8 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "During Seal [LV2] (When Attacks) When the opposing Life is reduced, refresh this Spirit."
+    "raw": "During Seal [LV2] (When Attacks) When the opposing Life is reduced, refresh this Spirit.",
+    "lifeFx": "any"
    }
   ]
  },
@@ -1639,7 +1640,6 @@
     "lv": [
      2
     ],
-    "noStack": true,
     "optional": true,
     "actions": [
      {
@@ -2871,10 +2871,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Draw two cards. Then, discard two cards from your Hand."
@@ -4218,7 +4215,8 @@
         "not": {
          "soulPaid": true
         }
-       }
+       },
+       "may": true
       },
       {
        "do": "SUMMON_HAND",
@@ -4229,7 +4227,8 @@
        "from": "trash",
        "if": {
         "soulPaid": true
-       }
+       },
+       "may": true
       }
      ]
     }
@@ -8342,10 +8341,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "braved": true,
@@ -8402,7 +8398,7 @@
     "trigger": "ATTACKS",
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 3
      }
     ],
@@ -9557,7 +9553,11 @@
       ]
      }
     ],
-    "raw": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (White Core) (White Core))}} By destroying an opposing 6000 BP or less Spirit, draw a card. After this effect resolves, put this card face-up on the Removed Zone."
+    "raw": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (White Core) (White Core))}} By destroying an opposing 6000 BP or less Spirit, draw a card. After this effect resolves, put this card face-up on the Removed Zone.",
+    "reduction": {
+     "red": 2,
+     "white": 2
+    }
    }
   ],
   "fxComplete": true,
@@ -12402,10 +12402,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "raw": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} Draw three cards. Then, discard two cards from your Hand. After this effect resolves, put this card face-up on the Removed Zone."
@@ -12786,7 +12783,8 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "costGe": 4,
+   "costGeR": 5
   },
   "effects": [
    {
@@ -13618,7 +13616,8 @@
   "block": "38",
   "saga": 7,
   "mechanics": [
-   "True-Clash"
+   "True-Clash",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -15579,10 +15578,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Draw a card. Then, discard a card from your Hand."
@@ -16007,7 +16003,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV4][LV5] (When Attacks) Destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": false,
@@ -17542,8 +17539,9 @@
    }
   ],
   "families": [
-   "Zombie",
-   "Astral Soul"
+   "Ten Crown",
+   "Astral Soul",
+   "Zombie"
   ],
   "text": "[LV1][LV2][LV3] (When Attacks)\nSend cores from an opposing Cost 5 or less Spirit to their Reserve until only one core remains.\n\n[LV2][LV3] (When Destroyed)\nDestroy an opposing Spirit with two or less cores on it.",
   "image": "EX13-02.jpg",
@@ -17558,7 +17556,10 @@
   "bicon": [
    "5"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS38-RV006",
@@ -17928,19 +17929,16 @@
      1,
      2
     ],
-    "once": true,
+    "optional": true,
     "actions": [
      {
-      "do": "BY",
-      "cost": {
-       "do": "CORE_TO_SELF",
-       "n": 1
-      },
-      "then": [
-       {
-        "do": "REFRESH"
-       }
-      ]
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "REFRESH",
+      "oncePerTurn": true
      }
     ],
     "raw": "[LV1][LV2] (When Blocks) You can put a core from the Void to this Spirit. When you've done so, once per turn, this Spirit refreshes."
@@ -18282,7 +18280,8 @@
   "block": "38",
   "saga": 7,
   "mechanics": [
-   "Soul Burst"
+   "Soul Burst",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -18646,7 +18645,8 @@
      "family": [
       "Galaxian",
       "Astral Soul"
-     ]
+     ],
+     "noUlt": true
     },
     "if": {
      "sealed": true
@@ -22787,10 +22787,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "braved": true,
@@ -22845,7 +22842,12 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true,
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -23218,10 +23220,7 @@
      "n": 1
     },
     {
-     "do": "REFRESH_SPIRIT",
-     "if": {
-      "prev": true
-     }
+     "do": "REFRESH_SPIRIT"
     }
    ],
    "thenFlash": true
@@ -23708,8 +23707,9 @@
    }
   ],
   "families": [
-   "Dark Snake",
-   "Astral Soul"
+   "Ten Crown",
+   "Astral Soul",
+   "Dark Snake"
   ],
   "text": "{{Immortality|Cost 7/8}} (Either Attack Step)\nYou can summon this Spirit card from the Trash when your Cost 7/8 Spirit is destroyed.\n\n[LV1][LV2][LV3] (When Destroyed)\nSend a core from any opposing Spirits to the Trash.",
   "image": "Jainagant.png",
@@ -23821,7 +23821,10 @@
       "n": 1
      }
     ],
-    "raw": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}} Exhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}} Exhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "green": 2
+    }
    },
    {
     "trigger": "SUMMONED",
@@ -24379,7 +24382,8 @@
   "block": "39",
   "saga": 7,
   "mechanics": [
-   "Trigger Counter"
+   "Trigger Counter",
+   "Accel"
   ],
   "fxComplete": false,
   "residual": [
@@ -24443,7 +24447,10 @@
       "opp": true
      }
     ],
-    "raw": "Flash {{Accel|Cost 7 ( (Yellow Core) (Yellow Core))}} During this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash {{Accel|Cost 7 ( (Yellow Core) (Yellow Core))}} During this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "yellow": 2
+    }
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -24688,8 +24695,9 @@
    }
   ],
   "families": [
-   "Dark Snake",
-   "Astral Soul"
+   "Imagine",
+   "Astral Soul",
+   "Dark Snake"
   ],
   "text": "[LV1] (When Summoned)\nSend two cores from an opposing Spirit to their Reserve. When the number of cores on that Spirit is brought to 0 by this effect, draw a card.\n\nWhen Braved (When Attacks)\nSend a core from any opposing non-braved Spirit to their Reserve.",
   "image": "The KnightSnake Pendragon.gif",
@@ -24831,7 +24839,7 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 3
      }
     ],
@@ -29668,7 +29676,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
-   "white": 1
+   "white": 2
   },
   "symbols": 1,
   "levels": [

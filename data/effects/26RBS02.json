@@ -40,7 +40,8 @@
     ],
     "self": true,
     "if": {
-     "selfBpGe": 10000
+     "selfBpGe": 10000,
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -48,7 +49,8 @@
       "bpLe": 7000
      }
     ],
-    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, if this Spirit has 10000 BP or more, target an opposing 7000 BP or less Spirit. Destroy it."
+    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, if this Spirit has 10000 BP or more, target an opposing 7000 BP or less Spirit. Destroy it.",
+    "lifeFx": "by"
    }
   ]
  },
@@ -638,7 +640,8 @@
       "discard": true
      }
     ],
-    "raw": "[LV1-2] (When Summoned) For each EX Symbol banished via this Legacy, you can reveal a card from your decktop. Discard a card among them. Return any remaining cards to the deckbottom in any order."
+    "raw": "[LV1-2] (When Summoned) For each EX Symbol banished via this Legacy, you can reveal a card from your decktop. Discard a card among them. Return any remaining cards to the deckbottom in any order.",
+    "optional": true
    }
   ]
  },
@@ -1124,7 +1127,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "lifeFx": "any"
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -1189,7 +1193,8 @@
       }
      }
     ],
-    "raw": "[LV2] (During Attack) When the opposing Life is reduced, you can discard your entire Hand. When one or more card is discarded, draw three cards."
+    "raw": "[LV2] (During Attack) When the opposing Life is reduced, you can discard your entire Hand. When one or more card is discarded, draw three cards.",
+    "lifeFx": "any"
    }
   ]
  },
@@ -1843,8 +1848,7 @@
      "type": "Spirit"
     },
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -2383,7 +2387,7 @@
     },
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 6
      }
     ],
@@ -2509,8 +2513,29 @@
       "sendCore": "reserve",
       "n": 1
      }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2
     ],
-    "raw": "[LV2] (True Release) (Start of Either Attack Step) You can target one of your \"Cyantree\" family Nexuses. Send one or more cores from your Field/Reserve to it, and during this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
+    "optional": true,
+    "if": {
+     "step": "ATTACK"
+    },
+    "actions": [
+     {
+      "do": "NEXUS_AS_SPIRIT",
+      "match": {
+       "family": [
+        "Cyantree"
+       ]
+      },
+      "sendCore": "reserve",
+      "n": 1
+     }
+    ]
    }
   ],
   "trueRelease": true
@@ -2696,7 +2721,12 @@
      }
     ],
     "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your Green \"Primeval Floodragon\" family Spirit reduces the opposing Life, target an opposing Cost 5 or less exhausted Spirit. Heavy exhaust it.",
-    "sameName": true
+    "sameName": true,
+    "lifeFx": "by",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -2939,7 +2969,8 @@
     "if": {
      "byOpp": true,
      "idle": true,
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "depleted": false
     },
     "actions": [
      {
@@ -2995,7 +3026,11 @@
       "costLe": 3
      }
     ],
-    "raw": "[LV2] (Opposing Attack Step) When your Life is reduced, target an opposing Cost 3 or less Spirit. Destroy it."
+    "raw": "[LV2] (Opposing Attack Step) When your Life is reduced, target an opposing Cost 3 or less Spirit. Destroy it.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true
@@ -3226,7 +3261,8 @@
     }
    }
   },
-  "fxComplete": true
+  "fxComplete": true,
+  "soulMagic": "white"
  },
  {
   "id": "26RBS02-091",
@@ -3323,7 +3359,8 @@
       "type": "Nexus"
      },
      "battle": true,
-     "sendCore": "reserve"
+     "sendCore": "reserve",
+     "may": true
     },
     {
      "do": "BP_TARGET",
@@ -3336,7 +3373,8 @@
       ]
      }
     }
-   ]
+   ],
+   "noMain": true
   }
  },
  {
@@ -3426,7 +3464,12 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When the opposing Life is reduced by your 10000 BP or more Spirit, you can reveal a card from your decktop. If that's a \"Red Cloud\" family Spirit card, add it to the Hand. Return any remaining card to the deckbottom."
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When the opposing Life is reduced by your 10000 BP or more Spirit, you can reveal a card from your decktop. If that's a \"Red Cloud\" family Spirit card, add it to the Hand. Return any remaining card to the deckbottom.",
+    "lifeFx": "by",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ],
   "trueRelease": true
@@ -3548,7 +3591,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "untilOne": true
+      "untilOne": true,
+      "soulToo": true
      }
     ],
     "raw": "[LV1-2] (When Destroyed) Target an opposing Spirit. Send cores from it to the Reserve until one core remains. (The opponent choses which cores to send)"
@@ -3563,7 +3607,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 2,
-      "each": 1
+      "each": 1,
+      "soulToo": true
      }
     ],
     "raw": "[LV2] (During Attack) When blocked, target two opposing Spirits. Send one core each from them to the Reserve. (The opponent choses which cores to send)"
@@ -3686,6 +3731,7 @@
     "trigger": "ACTIVATE",
     "invoke": true,
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "when": "yourTurn",
@@ -3768,7 +3814,8 @@
       "do": "SYMBOL_PLUS",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your Spirits with Current ▶ During this battle, this Spirit gains an extra Green symbol."
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -3788,7 +3835,8 @@
        "costLe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When your Spirit with two or more symbols is blocked, you can refresh all your Cost 5 or less Spirits."
    }
   ],
   "trueRelease": true
@@ -3808,14 +3856,15 @@
      2
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
       "do": "EXHAUST_OPP",
-      "n": 1
+      "n": 1,
+      "may": true
      },
      {
-      "do": "REFRESH_SPIRIT"
+      "do": "REFRESH_SPIRIT",
+      "may": true
      }
     ]
    },
@@ -4182,7 +4231,8 @@
       "do": "DESTROY",
       "costLeSubj": true
      }
-    ]
+    ],
+    "optional": true
    }
   ],
   "trueRelease": true

@@ -90,13 +90,14 @@ async function intentCast(p, inst) {
 async function intentMirage(p, inst) {
   const card = CARDS[inst.id];
   if (!card.mirage || p.mirageSetThisTurn || !mirageUsable(p, inst)) return false;
-  const c = card.mirage.cost; let plan = null;
+  const c = mirageCost(p, card); let plan = null;
   const zone = () => p.hand.includes(inst) ? p.hand : card.mirageNexus && card.mirageNexus.soul && p.soulState.includes(inst) ? p.soulState : null;      // v433 Sat: set from Soul State
   if (!zone()) return false;
   if (wantPayChoice(p, c, 0)) { plan = await askPayment(p, card, c, 0); if (!plan) return false; }
   if (!seatCan(p.key) || !isMainStep() || !zone() || p.mirageSetThisTurn) return false;
+  const old = zone() === p.soulState ? p.mirage : null;
   removeFrom(zone(), inst); inst.inSoulState = false; payCost(p, c, plan); checkDepletion(p);
-  setBurst(p, inst, true); boardView();
+  setBurst(p, inst, true); if (old) toSoulState(p, old); boardView();      // set from Soul State: the replaced Mirage enters Soul State (official Q&A BS74-047)
   await fireFx(p, 'MIRAGE_SET', inst, {});      // v341 During Set (When Set)
   return true;
 }
@@ -109,7 +110,7 @@ async function intentBraveSummon(p, inst) {
   if (!t || !seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) { boardView(); return false; }
   const c = effCost(p, card); let plan = null;
   if (wantPayChoice(p, c, 0)) { plan = await askPayment(p, card, c, 0); if (!plan) { boardView(); return false; } }
-  const side = await askBraveSide(p, inst);
+  const side = await askBraveSide(p, inst, t);
   if (!seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) return false;
   braveSummon(p, inst, t, plan, side); boardView(); await braveSummonedFx(p, inst);
   return true;
@@ -121,7 +122,7 @@ async function intentBraveField(p, f, sep) {
   if (card.type !== 'Brave' || !card.brave || !(host || p.spirits.includes(f))) return false;
   const L = braveTargets(p, f); if (!L.length) return false;
   const uid = await pickFromField({ text: `🗡 <b>${esc(card.name)}</b><br>Tap the Spirit to combine with.`, uids: L.map(s => s.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] }, p.key);
-  const t = L.find(s => s.uid === uid), side = t && !host ? await askBraveSide(p, f) : undefined;
+  const t = L.find(s => s.uid === uid), side = t && !host ? await askBraveSide(p, f, t) : undefined;
   const ok = !!t && seatCan(p.key) && isMainStep() && (host ? host.brave === f && imagineFree(p, host) : p.spirits.includes(f)) && braveFits(f, t);
   if (ok) combineBrave(p, f, t, side);
   boardView(); return ok;

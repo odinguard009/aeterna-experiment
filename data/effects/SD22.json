@@ -2,7 +2,10 @@
  {
   "id": "SD22-002",
   "fxComplete": true,
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "SD22-004",
@@ -103,6 +106,18 @@
     "symbol": true,
     "color": true
    }
+  ]
+ },
+ {
+  "id": "SD22-008",
+  "fxComplete": false,
+  "residual": [
+   "{{Sumcon|You control one or more Green Spirits}}",
+   "Flash - High Speed This Ultimate card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Ultimate must also be from the Reserve.",
+   "Ultimate Trigger [LV4] (When Battles) When Ultimate Trigger hits, if only the opposing Spirit is destroyed via comparing BP, refresh this Ultimate. utb"
+  ],
+  "mechanics": [
+   "High Speed"
   ]
  },
  {

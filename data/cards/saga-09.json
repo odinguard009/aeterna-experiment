@@ -378,7 +378,10 @@
   "bicon": [
    "5"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS44-009",
@@ -857,7 +860,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "soulToo": true
      },
      {
       "do": "DRAW",
@@ -1507,7 +1511,11 @@
   "bicon": [
    "5"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "High Speed",
+   "Whirlwind"
+  ]
  },
  {
   "id": "BS44-032",
@@ -1998,7 +2006,8 @@
        "costLe": 5
       },
       "pay": true,
-      "rest": "either"
+      "rest": "either",
+      "payN": 1
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Summon one Cost 5 or less \"Machine Beast\" family Spirit card among them by paying one cost. Return any remaining cards to either the decktop or deckbottom, in any order."
@@ -3209,7 +3218,10 @@
   "bicon": [
    "5"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Assault"
+  ]
  },
  {
   "id": "BS44-065",
@@ -3508,7 +3520,10 @@
     "bp": 3000
    }
   ],
-  "families": [],
+  "families": [
+   "Artificial Soldier",
+   "Beast Head"
+  ],
   "text": "During Brave (When Attacks)\nDraw a card. Then, discard a card from your Hand. When this effect discards a Blue card, ignoring the costs of Braves, destroy an opposing Cost 5 or less Spirit.",
   "image": "Jackal-Arms.png",
   "block": "44",
@@ -4182,7 +4197,8 @@
      "to": "hand",
      "kind": "spirit",
      "bpLe": 7000,
-     "all": true
+     "all": true,
+     "noBraveBp": true
     }
    ]
   }
@@ -4572,7 +4588,8 @@
      }
     ],
     "once": true,
-    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to your Reserve."
+    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to your Reserve.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",
@@ -4884,7 +4901,8 @@
   "block": "44",
   "saga": 9,
   "mechanics": [
-   "Rush"
+   "Rush",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -5862,7 +5880,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",
@@ -5912,7 +5931,11 @@
      "white",
      "yellow",
      "blue"
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -6998,7 +7021,10 @@
       "n": 1
      }
     ],
-    "raw": "Main - {{Accel|Cost 3 ( (Green Core) (Green Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Main - {{Accel|Cost 3 ( (Green Core) (Green Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "green": 2
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -10734,7 +10760,10 @@
   "bicon": [
    "5"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "BS45-RV006",
@@ -11555,7 +11584,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",
@@ -13266,11 +13296,7 @@
    {
     "trigger": "STATIC",
     "flag": "BURST_ON_DISCARD",
-    "to": "self",
-    "lv": [
-     1,
-     2
-    ]
+    "to": "self"
    },
    {
     "trigger": "BATTLE_WIN",
@@ -13396,7 +13422,10 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed/Depleted by the Opponent) Refresh a Spirit you control."
+    "raw": "[LV1][LV2] (When Destroyed/Depleted by the Opponent) Refresh a Spirit you control.",
+    "if": {
+     "byOpp": true
+    }
    }
   ]
  },
@@ -13950,7 +13979,8 @@
   "block": "46",
   "saga": 9,
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -16263,7 +16293,8 @@
     "match": {
      "family": [
       "Investigator"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -16352,7 +16383,8 @@
      ]
     },
     "if": {
-     "byOppFx": true
+     "byOppFx": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -16608,7 +16640,8 @@
      ]
     },
     "if": {
-     "byOpp": true
+     "byOpp": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -16634,9 +16667,11 @@
       "match": {
        "family": [
         "Investigator"
-       ]
+       ],
+       "type": "Spirit"
       },
-      "pay": true
+      "pay": true,
+      "payN": 1
      }
     ]
    }
@@ -17690,7 +17725,8 @@
       "max": 6
      }
     ],
-    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
+    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",
@@ -18925,7 +18961,10 @@
   "bicon": [
    "5"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BS47-026",
@@ -19244,7 +19283,8 @@
   "block": "47",
   "saga": 9,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -19784,7 +19824,8 @@
   "block": "47",
   "saga": 9,
   "mechanics": [
-   "Horoscoping"
+   "Horoscoping",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -23857,7 +23898,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "BURST_SET",
@@ -23918,7 +23960,10 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    }
   ]
  },
@@ -24005,7 +24050,8 @@
      }
     ],
     "once": true,
-    "raw": "Grand Field [LV2] (Your Main Step) This Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue."
+    "raw": "Grand Field [LV2] (Your Main Step) This Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",

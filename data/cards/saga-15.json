@@ -202,7 +202,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS68-004",
@@ -720,7 +724,8 @@
   "block": "68",
   "saga": 15,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Immortality"
   ],
   "fxComplete": false,
   "residual": [
@@ -733,7 +738,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS68-014",
@@ -1589,7 +1598,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS68-027",
@@ -1715,7 +1728,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS68-030",
@@ -2385,7 +2402,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 8000
+  }
  },
  {
   "id": "BS68-042",
@@ -3172,7 +3193,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS68-057",
@@ -3249,7 +3274,6 @@
    }
   ],
   "families": [
-   "Devotee",
    "Puppet Beast"
   ],
   "text": "{{burst|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}}\nSummon this card without paying the cost. Then, return opposing LV1/LV3/LV5 Spirits/Ultimates, one of each, to the deckbottom.\n\n[LV2][LV3] Ultra Holy Life (When Attacks)\nWhen blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
@@ -3612,7 +3636,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS68-066",
@@ -4101,7 +4129,7 @@
    ],
    "trashUse": {
     "if": {
-     "hasName": "Contractor Hades"
+     "controlName": "Contractor Hades"
     }
    }
   },
@@ -4146,7 +4174,7 @@
    ],
    "trashUse": {
     "if": {
-     "hasName": "Contractor Hades"
+     "controlName": "Contractor Hades"
     },
     "actions": [
      {
@@ -4504,7 +4532,14 @@
    "white": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 8
+   }
+  ],
   "families": [
    "Grandwalker",
    "Olym"
@@ -4547,7 +4582,7 @@
     "cores": 0
    },
    {
-    "cores": 2
+    "cores": 6
    }
   ],
   "families": [
@@ -4601,26 +4636,12 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "anyOf": [
-        {
-         "family": [
-          "Puppet Beast",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Puppet Beast",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
-        }
-       ]
+       "family": [
+        "Puppet Beast",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3
       }
      }
     ]
@@ -4650,10 +4671,15 @@
       ],
       "ultLv": [
        3
-      ]
+      ],
+      "may": true
      }
     ],
-    "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve."
+    "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve.",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ]
    },
    {
     "trigger": "STATIC",
@@ -4685,7 +4711,11 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
    }
   ],
   "revive": true
@@ -4943,7 +4973,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "BS68-X03",
@@ -5040,7 +5074,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS68-X05",
@@ -5187,7 +5225,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS68-X08",
@@ -5801,7 +5843,8 @@
     "match": {
      "family": [
       "Primordial"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -6224,7 +6267,13 @@
      "attackStep": true
     }
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS69-012",
@@ -6356,7 +6405,11 @@
       "match": {
        "name": [
         "DragonKnight",
+        "DinosaurKnight Rajiard",
         "Camelot"
+       ],
+       "notName": [
+        "The DragonKnight Wagner"
        ]
       }
      }
@@ -6841,23 +6894,24 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
       "from": "handOrSoul",
       "match": {
        "name": [
-        "Contractor Hermes"
+        "Hermes"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "DISCARD_FIELD_MAGIC",
       "costLe": 4,
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can deploy a \"Hermes\" from your Hand/Soul State, without paying the cost. Then, if you control any \"Contractor Hermes\", you can discard a Cost 4 or less Magic card from the opposing Field."
@@ -6935,12 +6989,13 @@
         "family": [
          "Devotee",
          "Concluser"
-        ]
+        ],
+        "color": "green"
        },
        "lv": 1
       },
       "if": {
-       "controlName": "Contractor Hermes"
+       "controlName": "Hermes"
       },
       "may": true
      }
@@ -6975,12 +7030,13 @@
         "family": [
          "Devotee",
          "Concluser"
-        ]
+        ],
+        "color": "green"
        },
        "lv": 1
       },
       "if": {
-       "controlName": "Contractor Hermes"
+       "controlName": "Hermes"
       },
       "may": true
      }
@@ -7216,7 +7272,13 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You can send an opposing exhausted Spirit/Ultimate to the Removed Zone. When you've done so, put a core from the Void onto this Spirit, or +1 core to a Green-only Grandwalker Nexus you control."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "green": 1
+   }
+  }
  },
  {
   "id": "BS69-028",
@@ -7257,7 +7319,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
@@ -7265,16 +7326,19 @@
       "to": "anySpirit",
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      },
      {
       "do": "REMOVE_OPP_TRASH",
-      "all": true
+      "all": true,
+      "may": true
      },
      {
       "do": "OPP_CHOOSES_REMOVE_HAND",
       "n": 1,
       "if": {
+       "prev": true,
        "removedGe": 4
       }
      }
@@ -7347,12 +7411,12 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "OPP_CHOOSES_REMOVE_HAND",
@@ -7459,7 +7523,8 @@
       "Devotee",
       "Concluser"
      ],
-     "color": "green"
+     "color": "green",
+     "noUlt": true
     },
     "actions": [
      {
@@ -7671,7 +7736,8 @@
        ]
       },
       "pay": false,
-      "rest": "trash"
+      "rest": "trash",
+      "maxSummon": 2
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal two cards from your decktop. Among them, you can summon/deploy any number of \"Primordial\"/\"Gaudy Trooper\" family Spirit cards/Nexus cards, without paying the cost. Discard any remaining cards."
@@ -8052,7 +8118,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS69-039",
@@ -8193,7 +8263,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS69-042",
@@ -8258,8 +8332,9 @@
      2
     ],
     "match": {
-     "family": [
-      "Primordial"
+     "familyAll": [
+      "Primordial",
+      "Grandwalker"
      ],
      "type": "Nexus"
     },
@@ -8267,6 +8342,7 @@
      "types": [
       "Spirit",
       "Ultimate",
+      "Brave",
       "Nexus",
       "Magic"
      ],
@@ -8687,7 +8763,8 @@
     "if": {
      "nexusGe": {
       "n": 1,
-      "family": "Primordial"
+      "family": "Primordial",
+      "soul": true
      }
     },
     "optional": true,
@@ -8790,7 +8867,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS69-052",
@@ -9891,7 +9972,11 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "colors": [
+     "red",
+     "yellow"
+    ]
    }
   ]
  },
@@ -10138,7 +10223,12 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "colors": [
+     "red",
+     "green",
+     "yellow"
+    ]
    },
    {
     "trigger": "STATIC",
@@ -10380,7 +10470,12 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "colors": [
+     "red",
+     "yellow",
+     "blue"
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -10464,7 +10559,8 @@
        },
        "if": {
         "controlName": "Contractor Gaia"
-       }
+       },
+       "may": true
       }
      ]
     },
@@ -10811,16 +10907,15 @@
    "actions": [
     {
      "do": "REFRESH_SPIRIT",
-     "n": 3,
      "match": {
       "family": [
        "Roaring Azure"
       ]
-     }
+     },
+     "count": 3
     },
     {
      "do": "REFRESH_SPIRIT",
-     "n": 3,
      "match": {
       "family": [
        "Roaring Azure"
@@ -10828,7 +10923,8 @@
      },
      "if": {
       "counterGe": 8
-     }
+     },
+     "count": 3
     }
    ]
   },
@@ -10925,17 +11021,7 @@
           "Primordial",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Reptile Beast",
-          "Primordial",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
+         "costGe": 3
         },
         {
          "family": [
@@ -11023,7 +11109,10 @@
      }
     ],
     "raw": "{{cs|4}} [LV2] Flash - (Either Attack Step) (Send four cores from this Nexus to the Void) Destroy a Nexus you or the opponent controls, and when destroys, if your counter is six or more, you can refresh a \"Primordial\" family Spirit you control.",
-    "once": false
+    "once": false,
+    "if": {
+     "attackStep": true
+    }
    }
   ],
   "revive": true,
@@ -11045,7 +11134,7 @@
     "cores": 0
    },
    {
-    "cores": 2
+    "cores": 6
    }
   ],
   "families": [
@@ -11191,7 +11280,14 @@
    "blue": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 2
+   }
+  ],
   "families": [
    "Grandwalker",
    "Vulrica"
@@ -11461,7 +11557,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -11472,7 +11567,8 @@
       },
       "types": [
        "Nexus"
-      ]
+      ],
+      "may": true
      },
      {
       "do": "BY",
@@ -11503,7 +11599,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -11514,7 +11609,8 @@
       },
       "types": [
        "Nexus"
-      ]
+      ],
+      "may": true
      },
      {
       "do": "BY",
@@ -11552,7 +11648,8 @@
     },
     "actions": [
      {
-      "do": "SYMBOL_PLUS_TURN",
+      "do": "SYMBOL_TARGET",
+      "n": 1,
       "color": "red",
       "match": {
        "family": [
@@ -11807,7 +11904,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS69-X07",
@@ -11884,7 +11985,7 @@
   ],
   "families": [
    "Golden Cloud",
-   "Imaginary Beast"
+   "Fairy"
   ],
   "text": "Flash - (Opposing Attack Step)\nIf every card in your Trash has \"Golden Cloud\" family, you can summon this card from the Hand, treating all reduction symbols as fulfilled. When you've done so, if there is any face-up card in your deck,  during this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits/Ultimates.\n\n[LV2][LV3] (When Attacks/Blocks)\nReturn an opposing Spirit/Ultimate that isn't on its lowest LV to the deckbottom, and when returns, draw two cards from the deckbottom.",
   "image": "BS69-X08+.png",
@@ -12008,10 +12109,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Attacks) Your counter +1. Then, draw a card."
@@ -12140,7 +12238,13 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) Destroy two opposing Cost 3 or less Nexuses. Including being pre-advent, if you control any \"Glow\", effects of the Nexuses destroyed by this effect can't activate."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS70-003",
@@ -12197,10 +12301,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Attacks) Your counter +1. Then, draw a card."
@@ -12316,7 +12417,8 @@
     ],
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "anyLeave": true
    }
   ]
  },
@@ -12577,7 +12679,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS70-010",
@@ -12666,7 +12772,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS70-012",
@@ -13641,7 +13751,8 @@
   ],
   "families": [
    "Devotee",
-   "Soldier"
+   "Soldier",
+   "Blade Beast"
   ],
   "text": "(Cant' Stack) When your Spirit manis, if you control any \"Contractor Hermes\", you can summon this card from your Hand without paying the cost.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, you can put a card from the opposing Trash onto the Removed Zone. When you've done so, your counter +1, and draw a card.\n\n[LV2] (Your Attack Step)\nWhen your \"Blade Beast\" family Spirit attacks, put a random card from the opposing Hand to their Removed Zone. After this effect resolves, return a card in the opposing Removed Zone to the Hand.",
   "image": "BS70-031.png",
@@ -13973,7 +14084,8 @@
   "block": "70",
   "saga": 15,
   "mechanics": [
-   "Silver Wheel"
+   "Silver Wheel",
+   "Ultra Armor"
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2).",
@@ -14520,7 +14632,8 @@
   "block": "70",
   "saga": 15,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Silver Wheel"
   ],
   "fxComplete": false,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2).",
@@ -15490,7 +15603,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS70-065",
@@ -15824,7 +15941,7 @@
     "cores": 0
    },
    {
-    "cores": 1
+    "cores": 2
    }
   ],
   "families": [
@@ -16540,7 +16657,14 @@
    "purple": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 6
+   }
+  ],
   "families": [
    "Grandwalker",
    "Olym"
@@ -16579,7 +16703,14 @@
    "white": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 4
+   }
+  ],
   "families": [
    "Grandwalker",
    "Celtica"
@@ -16618,7 +16749,14 @@
    "yellow": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [
    "Grandwalker",
    "Primordial"
@@ -16834,7 +16972,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS70-X02",
@@ -17447,8 +17589,7 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) By sending a core, besides (Soul Core), from your Reserve to the Void, refresh a Spirit you control."
+    ]
    }
   ],
   "fxComplete": false,
@@ -18317,7 +18458,8 @@
   "block": "71",
   "saga": 15,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -18330,7 +18472,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS71-020",
@@ -18443,7 +18589,8 @@
   "block": "71",
   "saga": 15,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -18531,7 +18678,13 @@
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
+  }
  },
  {
   "id": "BS71-024",
@@ -19723,7 +19876,7 @@
   "families": [
    "Number Contract",
    "Golden Cloud",
-   "Magician"
+   "Dark Artes"
   ],
   "text": "Flash - {{Contract Advent|Number Contract & C2 or more|(Your Turn)}}\nBy sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.\n\n[LV1][LV2] (When Advents)\n(Once per Turn: Same Name) The opponent draws 2~4 cards from their deck. Then, you draw a card  for each card the opponent draws. Neither player can activate \"When drawing/when draw/when increase Hand\" effects via these effects.\n\nDuring OC & During Advent [LV1][LV2] (When Attacks)\nIf the opposing Hand is eight or more, this Spirit can refresh.",
   "image": "BS71-050.png",
@@ -19742,7 +19895,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS71-051",
@@ -19994,7 +20151,8 @@
     "match": {
      "name": [
       "Contractor Nuadha"
-     ]
+     ],
+     "type": "Nexus"
     },
     "from": {
      "costLe": 3
@@ -20376,7 +20534,7 @@
       "rest": "either"
      }
     ],
-    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal four cards from your decktop. You can summon a Saga Brave card among them, without paying the cost. Return any remaining cards to only the decktop or deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -20418,7 +20576,10 @@
       "costLe": 99
      }
     ],
-    "raw": "[LV2][LV3] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can discard a Magic card on the opposing Field."
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can discard a Magic card on the opposing Field.",
+    "match": {
+     "noUlt": true
+    }
    }
   ],
   "bicon": [
@@ -20471,6 +20632,9 @@
      "Scalostle"
     ],
     "hasBrave": true
+   },
+   "reduction": {
+    "blue": 2
    }
   },
   "effects": [
@@ -21796,7 +21960,11 @@
    "green": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Grandwalker",
    "Egyt"
@@ -21841,7 +22009,7 @@
     "cores": 0
    },
    {
-    "cores": 2
+    "cores": 4
    }
   ],
   "families": [
@@ -21871,32 +22039,26 @@
     ],
     "optional": true,
     "match": {
-     "family": [
-      "Scalostle",
-      "Devotee",
-      "Concluser"
-     ],
-     "costGe": 3
-    },
-    "actions": [
-     {
-      "do": "CORE_OR_COUNTER",
-      "n": 1
-     }
-    ]
-   },
-   {
-    "trigger": "ALLY_SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "optional": true,
-    "match": {
-     "family": [
-      "Scalostle"
-     ],
-     "type": "Brave"
+     "anyOf": [
+      {
+       "family": [
+        "Scalostle",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ]
+      },
+      {
+       "type": "Brave",
+       "family": [
+        "Scalostle"
+       ]
+      }
+     ]
     },
     "actions": [
      {
@@ -21919,13 +22081,24 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "family": [
-        "Scalostle",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3
-      }
+       "anyOf": [
+        {
+         "family": [
+          "Scalostle",
+          "Devotee",
+          "Concluser"
+         ],
+         "costGe": 3
+        },
+        {
+         "type": "Brave",
+         "family": [
+          "Scalostle"
+         ]
+        }
+       ]
+      },
+      "orCounter": true
      }
     ]
    },
@@ -22114,6 +22287,9 @@
      "mono": true,
      "name": [
       "Contractor"
+     ],
+     "notName": [
+      "Contractor Kai"
      ]
     }
    }
@@ -22279,7 +22455,8 @@
   "block": "71",
   "saga": 15,
   "mechanics": [
-   "Manifest"
+   "Manifest",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -22682,7 +22859,11 @@
   "bicon": [
    "11"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 7000
+  }
  },
  {
   "id": "BS71-X06",
@@ -22978,23 +23159,18 @@
     "raw": "[LV2][LV3] (Your Attack Step) Unless the opponent discards a Magic card from their Hand, they can't block."
    },
    {
-    "trigger": "START_ATTACK",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "OPP_DISCARD_MAGIC_OR"
-     },
-     {
-      "do": "OPP_NO_BLOCK",
-      "minLv": 2,
-      "if": {
-       "prev": true
-      }
-     }
-    ]
+    "flag": "BLOCK_TAX",
+    "kind": "magic",
+    "to": "own",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ],
   "bicon": [
@@ -24066,10 +24242,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 3,
-    "bp": 4000
    }
   ],
   "families": [
@@ -24095,7 +24267,11 @@
    "(Once per Turn: Same Name) Send the (Soul Core) from your Trash to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "BSC43-024",
@@ -26910,10 +27086,6 @@
    {
     "cores": 3,
     "bp": 4000
-   },
-   {
-    "cores": 4,
-    "bp": 3000
    }
   ],
   "families": [
@@ -26937,7 +27109,11 @@
    "Your counter +2. Then, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. While braved, change the \"-5000 BP\" written on this effect to \"-12000 BP\"."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 3000
+  }
  },
  {
   "id": "BSC43-CX02",
@@ -26981,7 +27157,11 @@
    "Your counter +1. Then, during this battle, this Spirit can't be blocked by opposing LV1 Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "BSC43-CX03",
@@ -27069,7 +27249,11 @@
    "You can reveal two cards from your decktop. Among them, you can summon a Shiny Hearts or Absolutes or Twilight Gothic Spirit card, without paying the cost. When you've done so, refresh this Spirit. Return any remaining cards to the decktop in any order."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BSC43-RV002",
@@ -27430,7 +27614,11 @@
    "When your \"Private Wear\" family Spirits would compare BP, by discarding a card from your Hand, treat the attack as not being blocked without comparing BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BSC43-RV010",
@@ -27472,7 +27660,11 @@
    "When a \"Private Wear\" family Spirit is aligned beside this Spirit via My Unit, return an opposing 5000 BP or less Spirit/Ultimate to the deckbottom. If a \"Stage Style\" family Spirit is aligned beside this Spirit, this Spirit gains an extra Yellow symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC43-X01",
@@ -27540,10 +27732,6 @@
    {
     "cores": 3,
     "bp": 13000
-   },
-   {
-    "cores": 4,
-    "bp": 5000
    }
   ],
   "families": [
@@ -27568,7 +27756,11 @@
    "(Can't Stack) At the end of the battle of your \"10th Diva\"/\"Fongneena\", send an opposing Life to the Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC43-X03",
@@ -27636,10 +27828,6 @@
    {
     "cores": 3,
     "bp": 11000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -27664,7 +27852,11 @@
    "This Spirit can't be blocked."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BSC43-X05",
@@ -27877,10 +28069,6 @@
    {
     "cores": 3,
     "bp": 11000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -27905,7 +28093,11 @@
    "You can pay one cost to summon a \"Diva\" family Spirit card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC43-XX01",
@@ -27926,10 +28118,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 5000
    }
   ],
   "families": [
@@ -27954,7 +28142,11 @@
    "Unless the opponent sends one of their Lives to the Reserve, they can't use any Magic cards/Accel."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC43-XX02",
@@ -29929,6 +30121,9 @@
      ]
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -30098,12 +30293,19 @@
     ],
     "actions": [
      {
-      "do": "DESTROY",
-      "bpLe": 5000
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpLe": 5000
+      }
      }
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "reduction": {
+     "red": 1,
+     "all": 1
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -30119,6 +30321,10 @@
     ],
     "raw": "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
+  ],
+  "mechanics": [
+   "Awaken",
+   "Accel"
   ]
  },
  {
@@ -30540,6 +30746,9 @@
     ],
     "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
+  ],
+  "mechanics": [
+   "True-Curse"
   ]
  },
  {
@@ -30601,6 +30810,9 @@
     ],
     "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
+  ],
+  "mechanics": [
+   "True-Curse"
   ]
  },
  {
@@ -30689,6 +30901,9 @@
     },
     "raw": "[LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
+  ],
+  "mechanics": [
+   "True-Curse"
   ]
  },
  {
@@ -31350,7 +31565,10 @@
     "raw": "[LV2] (When Attacks) Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BSC45-032",
@@ -31408,7 +31626,10 @@
     "raw": "[LV2][LV3] (When Destroyed) During this turn, give all your Spirits +5000 BP."
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BSC45-033",
@@ -31468,6 +31689,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}} Return an opposing exhausted Cost 6 or less Spirit to the Hand. After this effect resolves, put this card onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -31499,7 +31723,7 @@
    "Devotee",
    "Song Bird"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nPut a core from the Void each to this Spirit and another \"Devotee\"/\"Concluser\" family Spirit you control.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nPut a core from the Void each to a Spirit you control and a \"Devotee\"/\"Concluser\" family Spirit you control other than this Spirit.",
   "image": "BSC45-034.png",
   "block": "11",
   "saga": 15,
@@ -31519,8 +31743,9 @@
     ],
     "actions": [
      {
-      "do": "VOID_TO_SELF",
-      "n": 1
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
      },
      {
       "do": "VOID_TO_MATCHING",
@@ -31534,7 +31759,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to this Spirit and another \"Devotee\"/\"Concluser\" family Spirit you control."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to a Spirit you control and a \"Devotee\"/\"Concluser\" family Spirit you control other than this Spirit."
    }
   ]
  },
@@ -32164,6 +32389,9 @@
      "step": "ATTACK"
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -32270,7 +32498,10 @@
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Ultra Armor"
+  ]
  },
  {
   "id": "BSC45-048",
@@ -32676,6 +32907,9 @@
      "selfExhausted": false
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -33647,8 +33881,15 @@
       "discard": 2
      }
     ],
-    "raw": "Main - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Six-Color Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Main - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Six-Color Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "blue": 2,
+     "all": 1
+    }
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -34272,7 +34513,7 @@
     "actions": [
      {
       "do": "REFRESH_SPIRIT",
-      "n": 10
+      "all": true
      }
     ],
     "optional": true,
@@ -35410,7 +35651,11 @@
    "(Once per Turn: Same Name) You can put a Magic card with Song from your Hand onto the Field. When you've done so, send the (Soul Core) from your Trash to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BSC46-010",
@@ -35431,10 +35676,6 @@
    {
     "cores": 2,
     "bp": 12000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -35459,7 +35700,11 @@
    "Once per turn, you can summon up to three \"Witch Quartet\" with different Stage Names from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BSC46-011",
@@ -35740,7 +35985,11 @@
    "Send two cores from an opposing Spirit to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BSC46-017",
@@ -35809,10 +36058,6 @@
    {
     "cores": 2,
     "bp": 4000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -35837,7 +36082,11 @@
    "The cost of every \"Muu\" Spirit you control gets +1."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BSC46-019",
@@ -35858,10 +36107,6 @@
    {
     "cores": 2,
     "bp": 5000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -35886,7 +36131,11 @@
    "You can summon a \"Stage Style\" family \"An\"/\"Choco\" from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BSC46-020",
@@ -36108,7 +36357,8 @@
        "team": "CoZ12"
       }
      ]
-    }
+    },
+    "other": true
    }
   ]
  },
@@ -36318,10 +36568,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 3,
-    "bp": 3000
    }
   ],
   "families": [
@@ -36346,7 +36592,11 @@
    "While you control three or more Spirits with different team names, return an opposing Cost 3 or less Nexus to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BSC46-028",
@@ -36367,10 +36617,6 @@
    {
     "cores": 3,
     "bp": 7000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -36397,7 +36643,11 @@
    "Once per turn, draw two cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC46-029",
@@ -36418,10 +36668,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -36448,7 +36694,11 @@
    "Opposing Spirits with three cores or less on them can't block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC46-030",
@@ -37441,7 +37691,11 @@
    "Your counter +1. Then, you can destroy an opposing Spirit with a BP equal or inferior to this Spirit's, and when destroys, once per turn, you can return a Magic card with Song from your Field/Trash to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 1,
+   "bp": 3000
+  }
  },
  {
   "id": "BSC46-CX02",
@@ -37461,10 +37715,6 @@
    },
    {
     "cores": 2,
-    "bp": 4000
-   },
-   {
-    "cores": 4,
     "bp": 4000
    }
   ],
@@ -37489,7 +37739,11 @@
    "Your counter +2. Then, you can return an opposing Spirit with a cost equal or inferior to this Spirit's to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BSC46-CX03",
@@ -37509,10 +37763,6 @@
    },
    {
     "cores": 2,
-    "bp": 4000
-   },
-   {
-    "cores": 4,
     "bp": 4000
    }
   ],
@@ -37537,7 +37787,11 @@
    "Your counter +2. Then, for each Spirit with a different team you control, send one core from one single opposing Spirit to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BSC46-CX04",
@@ -37745,15 +37999,15 @@
    "Diva",
    "Stage Style"
   ],
-  "text": "[Team: Absolutes]\n\n[LV1][LV2] (Your Turn)\nWhen your Cost 8 or more \"Stage Style\" family Spirit is summoned, put three cores from the Void to this Spirit. This effect doesn't stack.\n\n[LV2] Solo Part\nIf (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects.",
+  "text": "[Team: Absolutes]\n\n[LV1][LV2] (Your Turn)\n(Once per turn: Same Name) When your Cost 7 or more \"Stage Style\" family \"Rose Berry\" is summoned/advents, you can put three cores from the Void to your Spirit. Also, if it was summoned via On Stage/Show Up, during this turn, it can't be blocked by opposing Spirits.\n\n[LV2] Solo Part\nWhile (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects.",
   "image": "BSC46-RV004.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "M",
   "effects": [
    {
@@ -37762,40 +38016,50 @@
      1,
      2
     ],
-    "if": {
-     "oppTurn": false
-    },
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "alsoAdvent": true,
     "match": {
-     "type": "Spirit",
      "family": [
       "Stage Style"
      ],
-     "costGe": 8
+     "name": [
+      "Rose Berry"
+     ],
+     "costGe": 7
     },
-    "noStack": true,
+    "if": {
+     "oppTurn": false
+    },
     "actions": [
      {
-      "do": "VOID_TO_SELF",
-      "n": 3
+      "do": "VOID_TO_CARD",
+      "n": 3,
+      "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] Solo Part While (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects."
    },
    {
     "trigger": "STATIC",
-    "flag": "NO_DESTROY_OPP",
-    "to": "own",
     "lv": [
      2
     ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
     "match": {
      "name": [
       "Rose Berry"
      ]
     },
     "if": {
-     "selfSoul": true
+     "srcSoul": true
     }
    }
+  ],
+  "residual": [
+   "Also, if it was summoned via On Stage/Show Up, during this turn, it can't be blocked by opposing Spirits."
   ]
  },
  {
@@ -38064,15 +38328,15 @@
    "School Style",
    "Stage Style"
   ],
-  "text": "[Teams: Grand Siesta/Absolutes]\n\n{{Burst|After an opposing Spirit/Ultimate attacks}}\nDuring this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. After this effect resolves, summon this card without paying the cost.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nDuring this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP.",
+  "text": "[Teams: Grand Siesta/Absolutes]\n\n{{Burst|After your Spirit is destroyed by the opponent}}\nSummon this card without paying the cost.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nOnce per turn, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP.\n\n[LV2][LV3] Show Up (Cost 5 or more & \"Saclaire Metum\")\nBy returning this Spirit to the Hand instead of attacking, summon the target card from your Hand, without paying the cost.",
   "image": "BSC46-RV010.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -38082,16 +38346,17 @@
      2,
      3
     ],
+    "once": true,
+    "onceKey": "sa",
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_MINUS",
-      "n": 3000,
+      "n": 5000,
       "targets": 1,
       "zeroDestroy": true
      }
-    ],
-    "spiritOnly": true,
-    "raw": "{{Burst|After an opposing Spirit/Ultimate attacks}} During this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. After this effect resolves, summon this card without paying the cost."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -38100,35 +38365,33 @@
      2,
      3
     ],
+    "once": true,
+    "onceKey": "sa",
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_MINUS",
-      "n": 3000,
+      "n": 5000,
       "targets": 1,
       "zeroDestroy": true
      }
-    ],
-    "spiritOnly": true,
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+    ]
    }
   ],
   "burst": {
-   "spiritOnly": [
-    0
-   ],
-   "when": "OPP_ATTACK",
+   "when": "ALLY_DESTROYED",
    "actions": [
-    {
-     "do": "BP_MINUS",
-     "n": 5000,
-     "targets": 1,
-     "zeroDestroy": true
-    },
     {
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Burst"
+  ],
+  "residual": [
+   "[LV2][LV3] Show Up (Cost 5 or more & \"Saclaire Metum\")\nBy returning this Spirit to the Hand instead of attacking, summon the target card from your Hand, without paying the cost."
+  ]
  },
  {
   "id": "BSC46-RV011",
@@ -38283,10 +38546,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 4,
-    "bp": 6000
    }
   ],
   "families": [
@@ -38311,7 +38570,11 @@
    "All your During Advent \"Rei-Ohba\" can brave with up to two Braves. Also, when those targets attack, send three cores from any opposing Grandwalker Nexuses to the Void."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
  },
  {
   "id": "BSC46-X02",
@@ -38380,10 +38643,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 9,
-    "bp": 9000
    }
   ],
   "families": [
@@ -38408,7 +38667,11 @@
    "While you control any During Advent \"Flamme Sandria\", the opponent can't use any Cost 4 or less Magic cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "BSC46-X04",
@@ -38429,10 +38692,6 @@
    {
     "cores": 3,
     "bp": 11000
-   },
-   {
-    "cores": 7,
-    "bp": 7000
    }
   ],
   "families": [
@@ -38457,7 +38716,11 @@
    "At the end of battle, ignoring the cost of Braves, for every 4 cost this Spirit has, send an opposing Life to the Reserve. (Max. 3)"
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BSC46-X05",
@@ -38478,10 +38741,6 @@
    {
     "cores": 2,
     "bp": 13000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -38508,7 +38767,11 @@
    "If you control five or more Spirits with different team names, send an opposing Life to the Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BSC46-X06",
@@ -38913,10 +39176,6 @@
    {
     "cores": 3,
     "bp": 6000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -38942,7 +39201,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB31-006",
@@ -38963,10 +39226,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -38992,7 +39251,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB31-007",
@@ -39192,7 +39455,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 2000
+  }
  },
  {
   "id": "CB31-011",
@@ -39286,7 +39553,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB31-013",
@@ -39365,10 +39636,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -39395,7 +39662,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB31-015",
@@ -39536,7 +39807,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB31-018",
@@ -39607,10 +39882,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 3,
-    "bp": 3000
    }
   ],
   "families": [
@@ -39637,7 +39908,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB31-020",
@@ -39707,10 +39982,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -39737,7 +40008,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB31-022",
@@ -40084,10 +40359,6 @@
    {
     "cores": 2,
     "bp": 4000
-   },
-   {
-    "cores": 3,
-    "bp": 4000
    }
   ],
   "families": [
@@ -40112,7 +40383,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "CB31-CX02",
@@ -40157,7 +40432,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB31-CX03",
@@ -40203,7 +40482,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB31-CX04",
@@ -40249,7 +40532,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB31-RV001",
@@ -40466,10 +40753,6 @@
    {
     "cores": 3,
     "bp": 15000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -40499,7 +40782,11 @@
   "rcode": "M",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB31-RV006",
@@ -40520,10 +40807,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -40548,7 +40831,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB31-RV007",
@@ -40747,10 +41034,6 @@
    {
     "cores": 3,
     "bp": 13000
-   },
-   {
-    "cores": 7,
-    "bp": 8000
    }
   ],
   "families": [
@@ -40776,7 +41059,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "CB31-X02",
@@ -40797,10 +41084,6 @@
    {
     "cores": 3,
     "bp": 13000
-   },
-   {
-    "cores": 8,
-    "bp": 9000
    }
   ],
   "families": [
@@ -40826,7 +41109,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 9000
+  }
  },
  {
   "id": "CB31-X03",
@@ -40903,10 +41190,6 @@
    {
     "cores": 2,
     "bp": 12000
-   },
-   {
-    "cores": 7,
-    "bp": 10000
    }
   ],
   "families": [
@@ -40933,7 +41216,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "CB31-X05",
@@ -40958,10 +41245,6 @@
    {
     "cores": 3,
     "bp": 15000
-   },
-   {
-    "cores": 9,
-    "bp": 10000
    }
   ],
   "families": [
@@ -40996,7 +41279,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "CB31-XX01",
@@ -41333,7 +41620,11 @@
   "rcode": "R",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB32-006",
@@ -41417,10 +41708,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 4,
-    "bp": 5000
    }
   ],
   "families": [
@@ -41451,7 +41738,11 @@
   "rcode": "C",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "CB32-008",
@@ -41476,10 +41767,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -41510,7 +41797,11 @@
   "rcode": "R",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB32-009",
@@ -41989,7 +42280,11 @@
   "rcode": "C",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB32-018",
@@ -42010,10 +42305,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 3,
-    "bp": 3000
    }
   ],
   "families": [
@@ -42039,7 +42330,11 @@
   "rcode": "C",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB32-019",
@@ -42060,10 +42355,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 8000
    }
   ],
   "families": [
@@ -42090,7 +42381,11 @@
   "rcode": "R",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 8000
+  }
  },
  {
   "id": "CB32-020",
@@ -42208,10 +42503,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 7,
-    "bp": 8000
    }
   ],
   "families": [
@@ -42237,7 +42528,11 @@
   "rcode": "M",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "CB32-023",
@@ -43098,7 +43393,11 @@
   "rcode": "R",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB32-041",
@@ -43211,10 +43510,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 3,
-    "bp": 4000
    }
   ],
   "families": [
@@ -43241,7 +43536,11 @@
   "rcode": "R",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "CB32-044",
@@ -43308,10 +43607,6 @@
    {
     "cores": 2,
     "bp": 12000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -43338,7 +43633,11 @@
   "rcode": "M",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "CB32-046",
@@ -44038,7 +44337,11 @@
   "rcode": "Contract X",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB32-CX02",
@@ -44083,7 +44386,11 @@
   "rcode": "Contract X",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB32-CX03",
@@ -44128,7 +44435,11 @@
   "rcode": "Contract X",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "CB32-CX04",
@@ -44205,10 +44516,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 9,
-    "bp": 8000
    }
   ],
   "families": [
@@ -44239,7 +44546,11 @@
   "rcode": "X",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 8000
+  }
  },
  {
   "id": "CB32-X02",
@@ -44320,10 +44631,6 @@
    {
     "cores": 2,
     "bp": 13000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -44349,7 +44656,11 @@
   "rcode": "X",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "CB32-X04",
@@ -44469,10 +44780,6 @@
    {
     "cores": 3,
     "bp": 13000
-   },
-   {
-    "cores": 9,
-    "bp": 10000
    }
   ],
   "families": [
@@ -44498,7 +44805,11 @@
   "rcode": "X",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "CB32-XX01",
@@ -44641,10 +44952,6 @@
    {
     "cores": 2,
     "bp": 6000
-   },
-   {
-    "cores": 3,
-    "bp": 4000
    }
   ],
   "families": [
@@ -44676,7 +44983,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "CB33-003",
@@ -44701,10 +45012,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -44736,7 +45043,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB33-004",
@@ -44761,10 +45072,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -44796,7 +45103,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB33-005",
@@ -44869,10 +45180,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -44903,7 +45210,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB33-007",
@@ -44976,10 +45287,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 4,
-    "bp": 5000
    }
   ],
   "families": [
@@ -45010,7 +45317,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "CB33-009",
@@ -45164,7 +45475,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB33-012",
@@ -45189,10 +45504,6 @@
    {
     "cores": 2,
     "bp": 9000
-   },
-   {
-    "cores": 5,
-    "bp": 6000
    }
   ],
   "families": [
@@ -45223,7 +45534,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "CB33-013",
@@ -45248,10 +45563,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 5,
-    "bp": 6000
    }
   ],
   "families": [
@@ -45282,7 +45593,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "CB33-014",
@@ -45436,7 +45751,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB33-017",
@@ -45461,10 +45780,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -45496,7 +45811,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB33-018",
@@ -45521,10 +45840,6 @@
    {
     "cores": 3,
     "bp": 9000
-   },
-   {
-    "cores": 6,
-    "bp": 7000
    }
   ],
   "families": [
@@ -45555,7 +45870,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "CB33-019",
@@ -45702,7 +46021,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 2000
+  }
  },
  {
   "id": "CB33-022",
@@ -45759,7 +46082,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB33-023",
@@ -45784,10 +46111,6 @@
    {
     "cores": 3,
     "bp": 11000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -45819,7 +46142,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB33-024",
@@ -45965,7 +46292,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB33-027",
@@ -46020,7 +46351,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB33-028",
@@ -46045,10 +46380,6 @@
    {
     "cores": 2,
     "bp": 6000
-   },
-   {
-    "cores": 5,
-    "bp": 4000
    }
   ],
   "families": [
@@ -46079,7 +46410,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
  },
  {
   "id": "CB33-029",
@@ -46104,10 +46439,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 6,
-    "bp": 5000
    }
   ],
   "families": [
@@ -46138,7 +46469,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "CB33-030",
@@ -46163,10 +46498,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -46198,7 +46529,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB33-031",
@@ -46349,7 +46684,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB33-034",
@@ -46374,10 +46713,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -46408,7 +46743,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB33-035",
@@ -46433,10 +46772,6 @@
    {
     "cores": 3,
     "bp": 9000
-   },
-   {
-    "cores": 6,
-    "bp": 7000
    }
   ],
   "families": [
@@ -46467,7 +46802,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "CB33-036",
@@ -46492,10 +46831,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 7,
-    "bp": 8000
    }
   ],
   "families": [
@@ -46527,7 +46862,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "CB33-037",
@@ -46664,7 +47003,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB33-040",
@@ -46818,7 +47161,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB33-043",
@@ -46843,10 +47190,6 @@
    {
     "cores": 3,
     "bp": 9000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -46878,7 +47221,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB33-044",
@@ -46976,7 +47323,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB33-046",
@@ -47001,10 +47352,6 @@
    {
     "cores": 3,
     "bp": 9000
-   },
-   {
-    "cores": 5,
-    "bp": 3000
    }
   ],
   "families": [
@@ -47036,7 +47383,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 3000
+  }
  },
  {
   "id": "CB33-047",
@@ -47138,7 +47489,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB33-049",
@@ -47163,10 +47518,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -47198,7 +47549,11 @@
   "rcode": "R",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB33-050",
@@ -47828,10 +48183,6 @@
    {
     "cores": 3,
     "bp": 7000
-   },
-   {
-    "cores": 5,
-    "bp": 4000
    }
   ],
   "families": [
@@ -47859,7 +48210,11 @@
   "rcode": "C",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
  },
  {
   "id": "CB33-063",
@@ -48476,10 +48831,6 @@
    {
     "cores": 3,
     "bp": 5000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -48504,7 +48855,11 @@
   "rcode": "Contract X",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB33-CX02",
@@ -48584,10 +48939,6 @@
    {
     "cores": 3,
     "bp": 13000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -48619,7 +48970,11 @@
   "rcode": "X",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB33-X02",
@@ -48644,10 +48999,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 7,
-    "bp": 7000
    }
   ],
   "families": [
@@ -48679,7 +49030,11 @@
   "rcode": "X",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "CB33-X03",
@@ -48705,10 +49060,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 8,
-    "bp": 9000
    }
   ],
   "families": [
@@ -48739,7 +49090,11 @@
   "rcode": "X",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 9000
+  }
  },
  {
   "id": "CB33-X04",
@@ -48764,10 +49119,6 @@
    {
     "cores": 3,
     "bp": 13000
-   },
-   {
-    "cores": 8,
-    "bp": 12000
    }
   ],
   "families": [
@@ -48799,7 +49150,11 @@
   "rcode": "X",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "CB33-X05",
@@ -48825,10 +49180,6 @@
    {
     "cores": 3,
     "bp": 14000
-   },
-   {
-    "cores": 7,
-    "bp": 8000
    }
   ],
   "families": [
@@ -48859,7 +49210,11 @@
   "rcode": "X",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "CB33-X06",
@@ -48885,10 +49240,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 7,
-    "bp": 7000
    }
   ],
   "families": [
@@ -48919,7 +49270,11 @@
   "rcode": "X",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "CB33-X07",
@@ -48944,10 +49299,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -48978,7 +49329,11 @@
   "rcode": "X",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB33-X08",
@@ -48999,10 +49354,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 7,
-    "bp": 7000
    }
   ],
   "families": [
@@ -49028,7 +49379,11 @@
   "rcode": "X",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "CB33-X09",
@@ -49103,10 +49458,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -49137,7 +49488,11 @@
   "rcode": "XX",
   "collab": [
    "Persona"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB33-XX02",
@@ -49455,7 +49810,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB34-007",
@@ -49476,10 +49835,6 @@
    {
     "cores": 2,
     "bp": 6000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -49505,7 +49860,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB34-008",
@@ -49576,10 +49935,6 @@
    {
     "cores": 3,
     "bp": 6000
-   },
-   {
-    "cores": 4,
-    "bp": 5000
    }
   ],
   "families": [
@@ -49605,7 +49960,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "CB34-010",
@@ -49875,10 +50234,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -49908,7 +50263,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "CB34-016",
@@ -50482,10 +50841,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 7,
-    "bp": 7000
    }
   ],
   "families": [
@@ -50517,7 +50872,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "CB34-028",
@@ -50597,10 +50956,6 @@
    {
     "cores": 3,
     "bp": 14000
-   },
-   {
-    "cores": 10,
-    "bp": 10000
    }
   ],
   "families": [
@@ -50628,7 +50983,11 @@
   "rcode": "M",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
  },
  {
   "id": "CB34-030",
@@ -50841,7 +51200,10 @@
     "onceKey": "CB34-032"
    }
   ],
-  "highSpeed": true
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "CB34-033",
@@ -50969,7 +51331,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB34-035",
@@ -51087,10 +51453,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 4,
-    "bp": 5000
    }
   ],
   "families": [
@@ -51116,7 +51478,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "CB34-038",
@@ -51243,10 +51609,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -51272,7 +51634,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB34-041",
@@ -51446,10 +51812,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 7,
-    "bp": 7000
    }
   ],
   "families": [
@@ -51476,7 +51838,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "CB34-045",
@@ -51597,10 +51963,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -51627,7 +51989,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB34-048",
@@ -51674,7 +52040,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB34-049",
@@ -51746,10 +52116,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 7,
-    "bp": 7000
    }
   ],
   "families": [
@@ -51777,7 +52143,11 @@
   "rcode": "M",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "CB34-051",
@@ -52771,7 +53141,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB34-CX02",
@@ -52816,7 +53190,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 2000
+  }
  },
  {
   "id": "CB34-CX03",
@@ -52861,7 +53239,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "CB34-RV001",
@@ -53380,7 +53762,7 @@
    }
   ],
   "families": [],
-  "text": "[LV1][LV2] (Your Draw Step)\nBy discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.\n\n[LV2]\nThis Nexus' color and symbol are also treated as Red.",
+  "text": "While there are three or more \"Orphnoch\"-named Spirit cards in your Trash, this card/Nexus is also treated as \"Orphnoch\".\n\n[LV1][LV2] (Your Draw Step)\nBy discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.\n\n[LV2]\nAdd one Red symbol to this Nexus.",
   "image": "CB34-RV011.png",
   "block": "11",
   "saga": 15,
@@ -53436,19 +53818,19 @@
    },
    {
     "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
     "lv": [
      2
     ],
-    "actions": [],
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "colors": [
-     "red"
-    ],
-    "symbol": true,
-    "color": true
+    "color": "red",
+    "n": 1
    }
-  ]
+  ],
+  "alsoNamed": {
+   "name": "Orphnoch",
+   "trashGe": 3
+  }
  },
  {
   "id": "CB34-RV012",
@@ -53540,10 +53922,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -53574,7 +53952,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB34-X02",
@@ -53598,10 +53980,6 @@
    },
    {
     "cores": 2,
-    "bp": 10000
-   },
-   {
-    "cores": 8,
     "bp": 10000
    }
   ],
@@ -53632,7 +54010,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "CB34-X03",
@@ -53701,10 +54083,6 @@
    {
     "cores": 3,
     "bp": 13000
-   },
-   {
-    "cores": 8,
-    "bp": 12000
    }
   ],
   "families": [
@@ -53730,7 +54108,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "CB34-X05",
@@ -53750,10 +54132,6 @@
    },
    {
     "cores": 3,
-    "bp": 15000
-   },
-   {
-    "cores": 11,
     "bp": 15000
    }
   ],
@@ -53780,7 +54158,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 11,
+   "bp": 15000
+  }
  },
  {
   "id": "CB34-X06",
@@ -53804,10 +54186,6 @@
    {
     "cores": 3,
     "bp": 13000
-   },
-   {
-    "cores": 9,
-    "bp": 10000
    }
   ],
   "families": [
@@ -53842,7 +54220,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "CB34-XX01",

@@ -1,5 +1,85 @@
 [
  {
+  "id": "PB41-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Ultraman Zett\"|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) (Once per Turn: Same Name) Your counter +1. After this effect resolves, you can reveal three cards from your decktop. Among them, add a White \"Ultraman\"/\"Special Aircraft\" to the Hand. Discard any remaining cards.",
+   "During OC [LV1][LV2] Either set, or add to the Hand a \"STORAGE\"/\"Zestium\" revealed from the deck by this Spirit's effect."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "PB41-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Ultraman Zett\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, once per turn, you can put a core from the Void to any of your Spirits. When core is put onto this Spirit via this effect, during this battle, this Spirit gains +3000 BP.",
+   "During OC [LV1][LV2] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, you can send an opposing Life to the Reserve."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "PB41-004",
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}} Summon this card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned) Ignoring the cost of Braves, you can return an opposing Cost 4 or less Spirit/Nexus to the deckbottom. For every two counters you have, increase the cost limit of this \"Deck Returning Effect\" by +1.",
+   "[LV2][LV3] {{ha|Green/Blue}} This Spirit is unaffected by opposing Green/Blue Spirit/Brave/Nexus/Magic effects."
+  ],
+  "mechanics": [
+   "Heavy Armor"
+  ]
+ },
+ {
+  "id": "PB41-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Ultraman Zett\"& C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents) You can return an opposing Spirit to the deckbottom.",
+   "During OC [LV1][LV2] When your \"Special Aircraft\" is summoned, send up to four cores from an opposing Grandwalker Nexus to the Void."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "PB41-007",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Ultraman Zett\" & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Return an opposing Brave to the deckbottom. After this effect resolves, you can destroy an opposing Spirit/Ultimate with four cores or less on it.",
+   "During OC [LV1][LV2] (Either Attack Step) This Spirit's effect is treated as colorless."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "PB41-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Either Attack Step)",
+   "Once per turn, you can pay one cost to summon from your Hand a \"Special Aircraft\" with a cost equal or inferior to your number of counters.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, return an opposing Burst to the deckbottom. When this effect couldn't return, you can put a core from the Void to any of your Spirits."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
   "id": "PB41-RV002",
   "fxComplete": false,
   "residual": [
@@ -10,6 +90,19 @@
   "brave": {
    "bp": 6000,
    "costGe": 3
+  }
+ },
+ {
+  "id": "PB41-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Ultraman Zett\" & C7 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Attacks) Return any number of opposing Spirits up to a total of Cost 15 to the deckbottom, and for every 5 costs of the targets returned, discard a random card from the opposing Hand.",
+   "During OC [LV1][LV2] Flash - (Your Attack Step) Once per turn, this Spirit can refresh. When you've done so, you can send a core, besides (Soul Core), from the opposing Trash to the Void."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
   }
  }
 ]

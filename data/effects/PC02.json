@@ -1,23 +1,72 @@
 [
  {
+  "id": "PC02-001",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Cloud Contract/Incarnate|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, you can return an \"Incarnate\" family Magic card from the Trash to your Hand.",
+   "During OC [LV1][LV2] (Either Attack Step) When your \"Incarnate\" family Spirit/Ultimate makes the first attack/block of the turn, during this turn, you can give every opposing Spirit/Ultimate -5000 BP, and destroy any target that reaches BP 0."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "PC02-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Cloud Contract/Incarnate & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) You can draw two cards from the deckbottom.",
+   "During OC [LV1][LV2] (Either Attack Step) When your \"Incarnate\" family Spirit/Ultimate makes the first attack/block of the turn, during this turn, the effects of every opposing Nexus/Grandwalker Nexus can't activate."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "PC02-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
+   "(Once per turn: Same Name) When your counter increases via your \"Incarnate\" family effects, you can draw a card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counters +2. Then, during this turn, you can give an opposing Spirit/Ultimate -6000 BP, and destroy it when its brought to 0 BP."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
+ },
+ {
   "id": "PC02-RV001",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
+    "flag": "SUMMON_SYMBOL",
     "to": "self",
     "lv": [
      1,
      2,
      3
     ],
-    "symbol": true,
-    "color": true,
-    "colors": [
-     "red"
-    ]
+    "color": "yellow",
+    "n": 1,
+    "match": {
+     "type": "Ultimate"
+    }
    }
+  ],
+  "residual": [
+   "{{mirage|Cost 2 ( (Yellow Core))}}",
+   "During Set (Your Attack Step)",
+   "When your \"Incarnate\" family Spirit attacks, send a card from the opposing decktop to the Trash. If that card's cost is lower than the attacking Spirit's, during that battle, that Spirit can't be blocked."
+  ],
+  "mechanics": [
+   "Spirit Soul"
   ]
  },
  {
@@ -40,5 +89,18 @@
   "residual": [
    "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
+ },
+ {
+  "id": "PC02-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Cloud Contract/Incarnate & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, for every two counters you have, during this turn, an opposing Spirit can't attack/block.",
+   "During OC & During Advent [LV1][LV2] Flash- (When Attacks) Once per turn, return every opposing Spirit under the effect of \"can't block\" effects to the deckbottom. If there is any \"Choco\" among this Spirit's pre-advent cards, for each Spirit returned by this effect, send an opposing Life to the Reserve. (Max. 3)"
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  }
 ]

@@ -28,9 +28,10 @@ test('K-1150 BS34-075 The HeavenlyDemonKing Advents: returns a purple/white Spir
     const back = P.hand.some(h => h.id === 'BS34-016');
     P.trash = [BS.mkInst('BS34-016')]; P.hand = [d];
     const c = { p: P, opp: O, src: m, ctx: {} }; const a = BS.CARDS['BS34-075'].magic.actions[1];
-    await BS.runActions(c, { actions: [a] });
-    return { back, summoned: P.spirits.some(s => s.id === 'BS34-XX02'), partial: BS.CARDS['BS34-075'].partial }; })()`);
-  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.back, true, JSON.stringify(r)); assert.equal(r.summoned, true, JSON.stringify(r));
+    await BS.runActions(c, { actions: [a] }); const zero = P.spirits.length;      // v671: -Type Zero- is not the exactly named card
+    P.trash = [BS.mkInst(Object.keys(BS.CARDS).find(k => BS.CARDS[k].name === 'The HeavenlyDemonKing God-Sechs'))]; await BS.runActions(c, { actions: [a] });
+    return { back, zero, summoned: P.spirits.some(s => s.id === 'BS34-XX02'), partial: BS.CARDS['BS34-075'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.back, true, JSON.stringify(r)); assert.equal(r.zero, 0, JSON.stringify(r)); assert.equal(r.summoned, true, JSON.stringify(r));
 });
 
 test('K-1151 BS34-XX02 Type Destroy: summoned free from the Hand by returning a God-Sechs after its attack; Rush 4 destroys one opposing Spirit per symbol colour', async () => {
@@ -335,9 +336,9 @@ test('K-1172 BSC48-056: costAlt.exhaust needs and exhausts a Heavenly Demon King
     P.nexus = []; const none = BS.costAltActive(P, K);
     const n = BS.mkInst(nx); P.nexus = [n]; const have = BS.costAltActive(P, K);
     n.exhausted = true; const spent = BS.costAltActive(P, K); n.exhausted = false;
-    K.costAlt.if = saved; const gated = BS.costAltActive(P, K);
-    return { none, have, spent, gated, fc: K.partial === false, tu: K.trashUnaffected, burst: !!K.burst }; })()`);
-  assert.equal(r.none, false, JSON.stringify(r)); assert.equal(r.have, true, JSON.stringify(r)); assert.equal(r.spent, false, JSON.stringify(r)); assert.equal(r.gated, false, JSON.stringify(r)); assert.equal(r.fc, true); assert.equal(r.tu, true); assert.equal(r.burst, true);
+    K.costAlt.if = saved; const six = BS.costAltActive(P, K), N = BS.CARDS[nx], all = N.effects; N.effects = all.filter(e => e.flag !== 'ALSO_TREATED'); const gated = BS.costAltActive(P, K); N.effects = all;      // v671: BSC48-CP03 has all six colours by itself
+    return { none, have, spent, six, gated, fc: K.partial === false, tu: K.trashUnaffected, burst: !!K.burst }; })()`);
+  assert.equal(r.none, false, JSON.stringify(r)); assert.equal(r.have, true, JSON.stringify(r)); assert.equal(r.spent, false, JSON.stringify(r)); assert.equal(r.six, true, JSON.stringify(r)); assert.equal(r.gated, false, JSON.stringify(r)); assert.equal(r.fc, true); assert.equal(r.tu, true); assert.equal(r.burst, true);
 });
 test('K-1173 BSC48-055: Burst takes one opposing core per own symbol color; Flash returns an opposing Spirit to the deckbottom', async () => {
   const { page } = await sharedBoard();
@@ -354,8 +355,8 @@ test('K-1174 BSC48-CP03: Grand Field adds a colour to symColorsGe; Core Charge t
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
     const K = BS.CARDS['BSC48-CP03'], n = BS.mkInst('BSC48-CP03'); n.cores = 6; P.nexus = [n]; P.spirits = [];
-    const lv = BS.lvNo ? BS.lvNo(n) : null;
-    const ok = BS.fxIf(P, O, { symColorsGe: 6 }), plain = BS.fxIf(P, O, { symColorsGe: 6, symColorsPlain: true });
+    const lv = BS.lvNo ? BS.lvNo(n) : null, six = BS.fxIf(P, O, { symColorsGe: 6, symColorsPlain: true }), all = K.effects; K.effects = all.filter(e => e.flag !== 'ALSO_TREATED');      // v671: with its own five extra colours it has all six
+    const ok = six && BS.fxIf(P, O, { symColorsGe: 2 }), plain = BS.fxIf(P, O, { symColorsGe: 2, symColorsPlain: true }); K.effects = all;
     return { fc: K.partial === false, lv, ok, plain }; })()`);
-  assert.equal(r.fc, true, JSON.stringify(r)); assert.equal(r.plain, false, JSON.stringify(r));
+  assert.equal(r.fc, true, JSON.stringify(r)); assert.equal(r.ok, true, JSON.stringify(r)); assert.equal(r.plain, false, JSON.stringify(r));
 });

@@ -1,41 +1,44 @@
 [
  {
-  "id": "PB39-RV001",
+  "id": "PB39-001",
   "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "OPP_START_STEP",
-    "lv": [
-     2
-    ],
-    "if": {
-     "allHave": {
-      "color": "yellow"
-     }
-    },
-    "actions": [
-     {
-      "do": "TRASH_TO_RESERVE",
-      "n": 2
-     }
-    ],
-    "raw": "[LV2] (Opposing Start Step) If you control only Yellow Spirits/Nexuses, send two cores from your Trash to your Reserve."
-   }
-  ],
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+   "Flash - {{Contract Advent|Pen Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, during this turn, give an opposing Spirit/Ultimate -5000 BP. When it is brought to 0 BP by this effect, you can return it to the deckbottom.",
+   "During OC [LV1][LV2] (When Attacks) During this turn, an opposing Spirit/Ultimate can't block."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
-  "id": "PB39-RV005",
-  "mechanics": [
-   "Burst"
-  ],
+  "id": "PB39-002",
   "fxComplete": false,
   "residual": [
-   "{{Burst|After your Life is reduced}} If you control three or more Yellow Spirits, summon this Spirit card without paying the cost.",
-   "[LV2][LV3] (When Destroyed) Discard a card from your decktop. If the card discard via this effect is a Yellow Spirit card, this Spirit remains on the Field, refreshed. Also, if the discarded card is \"Pentan\"-named, add it to your Hand."
-  ]
+   "Flash - {{Contract Advent|Pen Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) Draw two cards. Then, by discarding up to two cards from your Hand, for each card discarded, return an opposing Spirit/Ultimate that is at its highest LV to the deckbottom.",
+   "During OC [LV1][LV2] Flash - (When Attacks) During this turn, this Spirit can't be blocked by opposing Spirits/Ultimates with the lowest LV."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "PB39-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
+   "While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, you can reveal a card from your decktop. If that's a \"Song Bird\" family card with a cost equal or inferior to your number of counters, you can summon it without paying the cost. Add any remaining card to the Hand."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "PB39-RVX02",
@@ -73,7 +76,8 @@
      "ctrl": {
       "type": "Spirit",
       "name": "Pentan",
-      "n": 6
+      "n": 6,
+      "notName": "Wonderland Trump Pentans"
      }
     }
    },
@@ -86,6 +90,9 @@
     "match": {
      "name": [
       "Pentan"
+     ],
+     "notName": [
+      "Wonderland Trump Pentans"
      ]
     },
     "actions": [
@@ -124,6 +131,31 @@
    "You can Advent onto this Spirit-condition Brave. When Advent onto this Brave, you can Brave this pre-Advent card to that Spirit.",
    "When Braved Flash - (When Attacks)",
    "By exhausting one \"Pentan\"-named Spirit you control, return an opposing Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "PB39-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Pen Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] Flash - (Either Attack Step) You can add a \"Pentan\" Spirit/Ultimate you control to underneath this Spirit as a pre-advent card. When you've done so, refresh this Spirit, and return an opposing Spirit/Ultimate to the deckbottom.",
+   "During OC & During Advent [LV1][LV2] (Either Attack Step) When this Spirit would leave the Field due to the opponent, by summoning a \"Song Bird\" family card among this Spirit's pre-advent cards without paying the cost, it remains on the Field, exhausted."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "PB39-X03",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ((Yellow Core)(Yellow Core)(Yellow Core))}} Exhaust opposing Spirits/Ultimates up to a total of LV9. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV1][LV2][LV3] (When Summoned) During this turn, every opposing Spirit/Ultimate can't attack/block. Then, when summoned via an effect, refresh three \"Pentan\" Spirits/Ultimates you control.",
+   "[LV2][LV3] (Either Attack Step) Every \"Pentan\" you control gains +10000 BP."
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {

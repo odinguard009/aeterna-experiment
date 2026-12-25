@@ -70,10 +70,10 @@ test('K-393 26RSD05-010 LV2 (Your Attack Step): destroying an opposing 0 BP Spir
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player, t = window.SC.utmost;
     G.step = 5; G.active = P.key;
-    const h0 = P.hand.length;
-    await BS.fireFx(P, 'OPP_DESTROYED_FX', null, { bp: 5000, fxSrc: t });      // not a 0 BP Spirit: nothing
+    const h0 = P.hand.length, src = BS.mkInst(Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit'));      // "by your Spirit's effect"
+    await BS.fireFx(P, 'OPP_DESTROYED_FX', null, { bp: 5000, fxSrc: src });      // not a 0 BP Spirit: nothing
     const off = P.hand.length - h0;
-    await BS.fireFx(P, 'OPP_DESTROYED_FX', null, { bp: 0, fxSrc: t });
+    await BS.fireFx(P, 'OPP_DESTROYED_FX', null, { bp: 0, fxSrc: src });
     return [off, P.hand.length - h0];
   }, SPEC('garaja-and-utmost'));
   assert.deepEqual(r, [0, 1], JSON.stringify(r));

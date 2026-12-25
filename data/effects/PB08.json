@@ -24,6 +24,17 @@
   ]
  },
  {
+  "id": "PB08-003",
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from deck by your \"Kaiju\"/\"Seijin\"-named Spirit effect, or sent to the Trash by your exactly-named \"Personification of Evil Ultraman Belia\"'s effect, you can add it to the Hand.",
+   "Flash - {{Accel|Cost 5 ((Red Core)(Red Core)(Purple Core)(Purple Core))}} Destroy an opposing 12000 BP or less Spirit, and when destroys, draw a card. After this effect resolves, put this card face-up onto the Removed Zone."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
   "id": "PB08-008",
   "fxComplete": false,
   "residual": [
@@ -44,6 +55,17 @@
      "oppTurn": false
     }
    }
+  ]
+ },
+ {
+  "id": "PB08-010",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to this Spirit, and to another \"Kaiju\"/\"Seijin\"-named Spirit you control.",
+   "[LV2][LV3] {{Bunshin|1}} (When Attacks) By putting one card from your decktop facedown onto the Field, and putting one or more cores from your Reserve onto it, during this game, that card becomes a \"Cost 0/Family: Bunshin/LV1 BP 3000/(Green Core)\" Green Bunshin Spirit. (Bunshin Spirits can't be braved/advented onto/switched in place, and are discarded if returned to the Hand/Removed Zone/Deck.)"
+  ],
+  "mechanics": [
+   "Bunshin"
   ]
  },
  {

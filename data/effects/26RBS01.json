@@ -798,7 +798,8 @@
  {
   "id": "26RBS01-030",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Shamanism"
   ],
   "legacy": true,
   "effects": [
@@ -1580,7 +1581,7 @@
         "Leucomyst"
        ]
       },
-      "n": 2
+      "count": 2
      }
     ],
     "raw": "[LV2] (Your End Step) You can target up to two \"Leucomyst\" family Spirits you control. Refresh them."
@@ -2428,7 +2429,8 @@
  {
   "id": "26RBS01-075",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Magirrate"
   ],
   "legacy": true,
   "effects": [
@@ -2858,7 +2860,8 @@
  {
   "id": "26RBS01-089",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Rumble"
   ],
   "legacy": true,
   "effects": [
@@ -3173,7 +3176,8 @@
      }
     ],
     "raw": "[LV2] (Your Attack Step) (CSOPT) When the opposing Life is reduced by your Spirit with Shamanism, you can draw a card.",
-    "sameName": true
+    "sameName": true,
+    "lifeFx": "by"
    }
   ]
  },
@@ -3387,7 +3391,12 @@
       }
      }
     ],
-    "raw": "[LV2] (Opposing Attack Step) (Can't Stack) When your Life is reduced by the opponent, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it."
+    "raw": "[LV2] (Opposing Attack Step) (Can't Stack) When your Life is reduced by the opponent, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it.",
+    "if": {
+     "byOpp": true,
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true
@@ -3457,7 +3466,7 @@
         "Mineroid"
        ]
       },
-      "n": 2
+      "count": 2
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can target up to two of your \"Mineroid\" family Spirits. Refresh them."
@@ -4426,7 +4435,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When blocked by an opposing 5000 BP or less Spirit, refresh this Spirit."
    }
   ],
   "fxComplete": true
@@ -4552,20 +4562,16 @@
     "raw": "[LV1-2] (When Summoned) Target up to three opposing Spirits. Send one core from each of them to the Reserve. (The opponent chooses which cores to send.)"
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
+    "flag": "LIFE_HIT_PLUS",
     "lv": [
      2
     ],
+    "n": 1,
+    "to": "self",
     "if": {
      "oppDepleted": true
-    },
-    "actions": [
-     {
-      "do": "SYMBOL_PLUS",
-      "n": 1
-     }
-    ],
-    "raw": "[LV2] (During Attacks) When this Spirit's attack would reduce the opposing Life, if any opposing Spirit is depleted by your effects this turn, reduce +1 core."
+    }
    }
   ]
  },
@@ -4887,8 +4893,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When you use a Yellow Magic card, you can target an \"Echochant\" family Spirit you control. During this turn, it can't be blocked."
+    ]
    },
    {
     "trigger": "MAGIC_USED",
@@ -4967,7 +4972,8 @@
  {
   "id": "26RBS01-X15",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Magirrate"
   ],
   "legacy": true,
   "trueRelease": true,
@@ -5095,7 +5101,8 @@
  {
   "id": "26RBS01-X18",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Rumble"
   ],
   "legacy": true,
   "trueRelease": true,

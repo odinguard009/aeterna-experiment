@@ -125,7 +125,7 @@ test("K-1203 BS72-066: a Nexus holding this Brave taxes opposing low-cost attack
     const att = BS.mkInst(cheap); att.cores = 1; O.spirits = [att]; O.reserve.n = 0;
     const broke = await BS.payAtkTax(O, P, att); O.reserve.n = 2; const paid = await BS.payAtkTax(O, P, att);
     nx.brave = null; O.reserve.n = 2; const free = await BS.payAtkTax(O, P, att);
-    return { fc: k.partial === false, broke, paid, free, left: O.reserve.n }; })()`);
+    return { fc: k.partial === true, broke, paid, free, left: O.reserve.n }; })()`);      // partial: a second Brave on one Nexus is not supported
   assert.equal(r.fc, true, JSON.stringify(r)); assert.equal(r.broke, false, JSON.stringify(r)); assert.equal(r.paid, true, JSON.stringify(r)); assert.equal(r.free, true, JSON.stringify(r)); assert.equal(r.left, 2, JSON.stringify(r));
 });
 

@@ -364,13 +364,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "to": "self",
+    "flag": "SET_UNAFFECTED",
     "if": {
      "controlName": "Contractor Dairokuten Maou"
     }
@@ -586,11 +580,8 @@
     ],
     "n": 6,
     "match": {
-     "family": [
-      "Heavenly Demon King"
-     ],
      "name": [
-      "God-Sechs"
+      "The HeavenlyDemonKing God-Sechs"
      ],
      "costIn": [
       8,
@@ -677,10 +668,11 @@
      ]
     },
     "match": {
-     "family": [
+     "type": "Nexus",
+     "familyAll": [
+      "Heavenly Demon King",
       "Grandwalker"
-     ],
-     "type": "Nexus"
+     ]
     }
    }
   ]
@@ -787,9 +779,10 @@
     },
     "actions": [
      {
-      "do": "SELF_TO_HAND"
+      "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "alsoAdvent": true
    }
   ]
  },
@@ -987,14 +980,10 @@
      2
     ],
     "if": {
-     "counterIn": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-     ]
+     "not": {
+      "counterGe": 6,
+      "handLe": 5
+     }
     },
     "actions": [
      {
@@ -1286,16 +1275,17 @@
         "Heavenly Demon King",
         "Evil Shadow",
         "Clever Machine",
-        "Machine Beast"
+        "Machine Beast",
+        "Vassal"
        ],
-       "costGe": 3
+       "costGe": 2
       },
       "void": true,
       "max": 15,
       "fresh": true
      }
     ],
-    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) For each symbol color you have, send a core from an opposing Spirit to the Reserve."
+    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Send cores from one opposing Spirit to the Reserve, up to the number of symbol colors you have."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1309,9 +1299,10 @@
       "Heavenly Demon King",
       "Evil Shadow",
       "Clever Machine",
-      "Machine Beast"
+      "Machine Beast",
+      "Vassal"
      ],
-     "costGe": 3,
+     "costGe": 2,
      "type": "Spirit"
     },
     "actions": [
@@ -1321,7 +1312,7 @@
       "max": 15
      }
     ],
-    "raw": "{{tk|Core Charge:|(Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more)}} ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus."
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",
@@ -1333,9 +1324,9 @@
     ],
     "symbol": true,
     "colors": [
-     "red",
      "purple",
      "green",
+     "white",
      "yellow",
      "blue"
     ]
@@ -1359,10 +1350,11 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_RESERVE",
-      "perSource": "ownSymColors"
+      "perSource": "ownSymColors",
+      "one": true
      }
     ],
-    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) For each symbol color you have, send a core from an opposing Spirit to the Reserve."
+    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Send cores from one opposing Spirit to the Reserve, up to the number of symbol colors you have."
    },
    {
     "trigger": "STATIC",
@@ -1417,30 +1409,14 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "anyOf": [
-        {
-         "family": [
-          "Heavenly Demon King",
-          "Evil Shadow",
-          "Clever Machine",
-          "Machine Beast",
-          "Vassal"
-         ],
-         "costGe": 2,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Heavenly Demon King",
-          "Evil Shadow",
-          "Clever Machine",
-          "Machine Beast",
-          "Vassal"
-         ],
-         "costGe": 2,
-         "type": "Ultimate"
-        }
-       ]
+       "family": [
+        "Heavenly Demon King",
+        "Evil Shadow",
+        "Clever Machine",
+        "Machine Beast",
+        "Vassal"
+       ],
+       "costGe": 2
       }
      }
     ]
@@ -1506,17 +1482,25 @@
     ],
     "once": true,
     "sameName": true,
-    "cost": {
-     "nexusToVoid": 5
-    },
     "actions": [
      {
-      "do": "MAGIC_SOUL_TAX_TURN",
-      "match": {
-       "name": [
-        "God-Sechs"
-       ]
-      }
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 5,
+       "name": "The HeavenWheelContractor Dairokuten Maou"
+      },
+      "then": [
+       {
+        "do": "MAGIC_SOUL_TAX_TURN",
+        "match": {
+         "name": [
+          "God-Sechs"
+         ]
+        }
+       }
+      ]
      }
     ]
    }
@@ -1527,7 +1511,7 @@
   "id": "BSC48-X08",
   "fxComplete": true,
   "manifest": {
-   "name": "Dairokuten Maou",
+   "name": "Contractor Dairokuten Maou",
    "counterGe": 3,
    "turn": "EITHER_ATTACK"
   },
@@ -1588,7 +1572,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 2
+      "total": 2,
+      "nexus": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks/Blocks) You can send two cores from the opposing Field to the Trash."
@@ -1603,7 +1588,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 2
+      "total": 2,
+      "nexus": true
      }
     ],
     "raw": "Flash - {{Mani|\"Contractor Dairokuten Maou\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
@@ -1778,8 +1764,7 @@
      }
     ],
     "alsoBlocks": false,
-    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each).",
-    "spiritOnly": true
+    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each)."
    },
    {
     "trigger": "STATIC",

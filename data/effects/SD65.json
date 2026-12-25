@@ -1,5 +1,35 @@
 [
  {
+  "id": "SD65-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Hell Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Ultimate.",
+   "{{SuAdcon| You control one or more “The PartnerDemonLord Javad”, including being in Soul State/pre-advent condition}}",
+   "[LV3][LV4] (When Summoned/Advents) By discarding a card from your Hand, draw two cards. When this effect discards any \"Evil God\" family card, send two cores from the opposing Field to the Reserve.",
+   "During OC [LV3][LV4] (When Attacks) Once per turn, at the end of battle, by sending the (Soul Core) from your Trash to this Ultimate, this Ultimate refreshes."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "SD65-CX01",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "{{Sumcon|Your Life is at two or more}}",
+   "Soul StateContract Pre-Advent/Ultimate [LV3][LV4]",
+   "(Can't Stack) When your cores or the opposing cores are sent to the Void/Trash from the Life/Field/Reserve/Trash by your \"Evil God\" family effects, your counters +2. Also, if that's a \"DemonLord\" effect, you can draw a card.",
+   "Contract Pre-Advent/Ultimate [LV3][LV4] Flash - (Either Attack Step)",
+   "Once per turn, you can send a core from your Field/Reserve to the Trash. When you've done so, send two cores from an opposing Spirit/Ultimate to the Reserve."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
   "id": "SD65-RV001",
   "fxComplete": false,
   "effects": [
@@ -79,21 +109,6 @@
   },
   "residual": [
    "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
- },
- {
-  "id": "SD65-RV003",
-  "mechanics": [
-   "Soul Burst"
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After your Life is reduced}}",
-   "Destroy two opposing one-symbol Spirits/Ultimates.",
-   "Then, by paying the cost, activate this card's Flash effect.",
-   "Flash",
-   "Destroy any number of opposing Spirits up to a total of 5000 BP.",
-   "If you control no Spirits, instead, destroy any number of opposing Spirits up to a total of 10000 BP."
   ]
  }
 ]

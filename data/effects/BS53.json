@@ -276,7 +276,8 @@
  {
   "id": "BS53-019",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Immortality"
   ],
   "fxComplete": false,
   "residual": [
@@ -439,18 +440,30 @@
     "lv": [
      2
     ],
-    "once": true,
     "actions": [
      {
       "do": "NO_BURST_BATTLE"
-     },
+     }
+    ],
+    "raw": "[LV2] (When Attacks) The opponent can't activate Burst effects. Also, at the end of battle, if you have two/three counters, once per turn, refresh this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "actions": [
      {
       "do": "END_BATTLE",
       "then": [
        {
         "do": "REFRESH",
         "if": {
-         "counterGe": 2
+         "counterIn": [
+          2,
+          3
+         ]
         }
        }
       ]
@@ -525,7 +538,10 @@
       "to": "deckBottom",
       "exhaustedOnly": true,
       "if": {
-       "counterGe": 2
+       "counterIn": [
+        2,
+        3
+       ]
       }
      }
     ],
@@ -591,7 +607,8 @@
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "self"
+      "to": "self",
+      "may": true
      }
     ],
     "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Cost 5 or less Spirit attacks, this Spirit refreshes, and you can put a core from the Void to this Spirit.",

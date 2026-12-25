@@ -1,5 +1,16 @@
 [
  {
+  "id": "SD38-001",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
+   "[LV2] (When Destroyed by the Opponent) By sending two cores from your Reserve to your Trash, return this Spirit to the Hand."
+  ],
+  "mechanics": [
+   "High Speed"
+  ]
+ },
+ {
   "id": "SD38-002",
   "fxComplete": true,
   "effects": [
@@ -35,6 +46,17 @@
     ],
     "raw": "[LV2][LV3] (When Destroyed by the Opponent) Exhaust an opposing Spirit/Ultimate."
    }
+  ]
+ },
+ {
+  "id": "SD38-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
+   "[LV2] (When Attacks) Return an opposing exhausted Spirit/Ultimate to the Hand."
+  ],
+  "mechanics": [
+   "High Speed"
   ]
  }
 ]

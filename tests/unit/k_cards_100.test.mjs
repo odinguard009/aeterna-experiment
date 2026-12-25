@@ -131,15 +131,15 @@ test('K-1080 BS75-037 Iktalis: with 7+ counters the Contract Advent needs no Sou
   assert.equal(r.lo, 0, JSON.stringify(r)); assert.equal(r.hi, 1, JSON.stringify(r)); assert.equal(r.ok, true); assert.equal(r.onField, true); assert.equal(r.again, 0, JSON.stringify(r));
 });
 
-test('K-1081 BS75-X08 Hazaar: cores per differently-named Soul State card; 3+ cores via an effect also sends the Soul Core to the Trash', async () => {
+test('K-1081 BS75-X08 Hazaar: cores per differently-named Soul State card; 3+ cores via an effect can also put the Soul Core on it (official text)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5; G.fxBy = P.key;
     const run = async (via, n) => { const h = BS.mkInst('BS75-X08'); h.cores = 3; if (via) h.viaFx = true; P.spirits = [h]; P.soulState = []; for (let i = 0; i < n; i++) P.soulState.push(BS.mkInst(['BS74-048','BS74-042','BS74-040','BS74-030'][i]));
-      P.voidCores = 9; if (P.void != null) P.void = 9; P.reserve.soul = true; P.trashCores.soul = false; await BS.fireFx(P, 'SUMMONED', h, { subject: h, selfInst: h }); return { soulTrash: P.trashCores.soul, cores: h.cores }; };
+      P.voidCores = 9; if (P.void != null) P.void = 9; P.reserve.soul = true; P.trashCores.soul = false; await BS.fireFx(P, 'SUMMONED', h, { subject: h, selfInst: h }); return { soulOn: !!h.soul, cores: h.cores }; };
     const a = await run(true, 3), b = await run(false, 3), c = await run(true, 2);
     return { a, b, c };
   })()`);
-  assert.equal(r.a.soulTrash, true, JSON.stringify(r)); assert.equal(r.b.soulTrash, false, JSON.stringify(r)); assert.equal(r.c.soulTrash, false, JSON.stringify(r));
+  assert.equal(r.a.soulOn, true, JSON.stringify(r)); assert.equal(r.b.soulOn, false, JSON.stringify(r)); assert.equal(r.c.soulOn, false, JSON.stringify(r));
 });
 
 test('K-1082 BS75-067 Sage\'s Sanctuary: deploy lets up to three Mitra/Awakened Dragon cards of five enter Soul State; Flash returns five AD cards and summons one revealed AD by paying its cost', async () => {
@@ -335,10 +335,10 @@ test('K-1205 SD68-005 Star Dragon Draw: draws one, then adds one Apollon Nexus o
   assert.deepEqual(r, { added: true, hand: 2, deck: 3, partial: false });
 });
 
-test('K-1206 BS70-037 Disel and BS64-002 Firemingbird: opposing effects leave at least three cores on the named Spirits only', async () => {
+test('K-1206 BS70-037 Disel and BS64-002 Firemingbird: opposing effects leave three / two cores on the named Spirits only', async () => {
   const r = await kBoard(`const d = put('BS70-037', 4), f = put('BS64-002', 4), o = put('BS01-001', 4); P.spirits = [d, f, o]; G.fxBy = O.key;
     const got = [d, f, o].map(x => BS.coreSafeMode(P, x)); G.fxBy = P.key; return { opp: got, own: BS.coreSafeMode(P, f), partial: [BS.CARDS['BS70-037'].partial, BS.CARDS['BS64-002'].partial] };`);
-  assert.deepEqual(r, { opp: ['floor3', 'floor3', null], own: null, partial: [false, false] });
+  assert.deepEqual(r, { opp: ['floor3', 'floor2', null], own: null, partial: [false, false] });
 });
 
 test('K-1207 BS70-060 Servakya: a heavily exhausted Roaring Azure Spirit counts as its highest level, a merely exhausted one does not', async () => {
@@ -361,7 +361,7 @@ test('K-1209 negatives of the v0.266 batch: own effects, opposing-effects wordin
     const f = put('BS64-002', 4); const sig = c => Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && BS.CARDS[i].name.includes('Siegfried') && (BS.CARDS[i].colors || [BS.CARDS[i].symbol]).includes('red') === c);
     const red = put(sig(true), 4), other = sig(false) ? put(sig(false), 4) : null; P.spirits = [f, red].concat(other ? [other] : []); G.fxBy = O.key;
     return { ownFx, yellow, count, apollon, red: BS.coreSafeMode(P, red), other: other ? BS.coreSafeMode(P, other) : null };`);
-  assert.deepEqual(r, { ownFx: 0, yellow: 0, count: 0, apollon: true, red: 'floor3', other: null });
+  assert.deepEqual(r, { ownFx: 0, yellow: 0, count: 0, apollon: true, red: 'floor2', other: null });
 });
 
 const heavyMine = `const hit = async t => { const src = BS.mkInst('BS01-002'); src.cores = 1; G.fxBy = O.key; await BS.runActions({ p: O, opp: P, src, ctx: {} }, { actions: [{ do: 'HEAVY_EXHAUST_OPP', n: 1 }] }); G.fxBy = null; await BS.flushBursts(); };`;

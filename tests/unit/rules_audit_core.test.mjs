@@ -350,7 +350,7 @@ test('RA-25 a "<colour>-only" card never matches a multi-colour or six-colour ca
     const ax03 = BS.CARDS['BS74-AX03'].summonIf;      // "You control one or more White-only Contract Grandwalker Nexus"
     const sumIf = ids => { P.nexus = ids.map(k => BS.mkInst(k)); return !!BS.fxIf(P, O, ax03); };
     return [BS.fxMatch(BS.CARDS['BS55-063'], chr), BS.fxMatch(BS.CARDS['SD55-TX01'], chr),
-      pick(['BS48-SP01']), pick(['CB12-CP02']), sumIf(['BS48-SP02']), sumIf(['CB09-CP01'])];
+      pick(['BS48-SP01']), pick(['CB12-CP02']), sumIf(['BS68-CX02']), sumIf(['CB09-CP01'])];
   })()`);
   assert.deepEqual(r, [true, false, 1, 0, true, false]);
 });

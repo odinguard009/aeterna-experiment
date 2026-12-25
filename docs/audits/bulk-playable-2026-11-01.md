@@ -44,7 +44,7 @@ The other five were repaired from their Fandom pages (Fandom titles by card name
   turned into plain keyword text). The BS58 / BS59 inner `[LV1]/[LV2]` tags were written as `LV1/LV2` because
   the effect formatter would otherwise add a space (U19).
 
-`python3 tools/promote_playable_bulk.py --dry-run` prints every skipped id with its reason. After the Fandom
+(One-off script of that pass, removed from the repo afterwards; see the git history.) `python3 tools/promote_playable_bulk.py --dry-run` prints every skipped id with its reason. After the Fandom
 page is restored, rerun the pass (it is idempotent).
 
 ## Tests updated for the new state

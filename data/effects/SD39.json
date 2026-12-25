@@ -51,6 +51,9 @@
      "oppTurn": true
     }
    }
+  ],
+  "mechanics": [
+   "Ultra Armor"
   ]
  },
  {
@@ -69,6 +72,18 @@
     ],
     "raw": "[LV2] (When Attacks) Discard an opposing Burst."
    }
+  ]
+ },
+ {
+  "id": "SD39-007",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Armed Machine & Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] {{ua|Purple/White/Yellow/Blue}} This Spirit is unaffected by opposing Purple/White/Yellow/Blue Spirit/Ultimate/Nexus/Magic effects.",
+   "During Advent [LV2][LV3] (Opposing Attack Step) This Spirit can block while exhausted."
+  ],
+  "mechanics": [
+   "Ultra Armor"
   ]
  },
  {
@@ -93,7 +108,7 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "costGe": 5
   }
  }
 ]

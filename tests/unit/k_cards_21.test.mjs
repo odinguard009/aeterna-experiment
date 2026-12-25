@@ -37,7 +37,7 @@ test('K-339 26RBS03-019 (Your Attack Step): a destroyed Dark Puce Spirit makes a
   assert.deepEqual(r, [[1, 1], true], JSON.stringify(r));
 });
 
-test('K-340 26RBS03-019 (When Attacks): one core each from two opposing Cost 4 or less Spirits, and a depletion draws', async () => {
+test('K-340 26RBS03-019 (When Attacks): a total of two cores: the CPU takes both from one Spirit, which is depleted and draws', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async spec => {
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
@@ -48,7 +48,7 @@ test('K-340 26RBS03-019 (When Attacks): one core each from two opposing Cost 4 o
     await BS.fireFx(P, 'ATTACKS', t);
     return [a.cores, b.cores, O.reserve.n - res0, P.hand.length - h0];
   }, SPEC('jackalpio-and-panjang'));
-  assert.deepEqual(r, [1, 1, 2, 0], JSON.stringify(r));
+  assert.deepEqual(r, [0, 2, 2, 1], JSON.stringify(r));
 });
 
 test('K-341 26RBS01-X16 (When Summoned): reveal three, add a Rumble Spirit to the Hand, rest to the deckbottom', async () => {

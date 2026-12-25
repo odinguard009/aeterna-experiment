@@ -62,7 +62,11 @@
    "Flash - {{Contract Advent|Blade Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, destroy an opposing 5000 BP or less Spirit/Ultimate, and draw a card.",
    "During OC [LV1][LV2] (Your Main Step) (Once per Turn: Same Name) You can Contract Advent a \"Blade Contract\" family Spirit card from your Hand."
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS68-004",
@@ -230,7 +234,8 @@
  {
   "id": "BS68-013",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Immortality"
   ],
   "fxComplete": false,
   "residual": [
@@ -238,7 +243,11 @@
    "{{immortality|Cost 8/9}} (Either Attack Step) You can summon/set this card from the Trash when your Cost 8/9 Spirit is destroyed.",
    "[LV1][LV2] (When Summoned/Advents) Draw a card. Then, when it is advented, or summoned via an effect, you can send two cores from an opposing Spirit/Ultimate to the Reserve.",
    "During OC [LV1][LV2] (Opposing Turn) All your True-Curse also activate at (Opposing Turn)."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS68-014",
@@ -646,7 +655,11 @@
    "Flash - {{Contract Advent|Thunder Contract/Jade Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) You can exhaust an opposing Spirit/Ultimate. When summoned from the deck, instead, you can heavy exhaust an opposing Spirit/Ultimate.",
    "During OC [LV1][LV2] (When Attacks) You can banish up to two cards from the opposing Trash."
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS68-029",
@@ -658,7 +671,11 @@
    "Flash - {{Contract Advent|Thunder Contract/Jade Contract & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) Your counter +1, and put two cores from the Void to your Spirits.",
    "During OC [LV1][LV2] Flash - (Either Attack Step) By returning this Spirit to the Hand, exhaust an opposing Spirit/Ultimate."
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS68-031",
@@ -903,7 +920,11 @@
    "Flash - {{Contract Advent|Machine Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (Opposing Attack Step) This Spirit can block every opposing \"can't be blocked\" Spirits/Ultimates.",
    "During OC [LV1][LV2] (When Blocks) At the end of battle, you can draw a card. Then, you can target an opposing Spirit/Ultimate. During this turn, that target must attack next if possible."
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 8000
+  }
  },
  {
   "id": "BS68-043",
@@ -1166,7 +1187,11 @@
    "(Once per Turn: Same Name) When drawing this face-up card from the deck, instead of adding it to the Hand, you can Contract Advent it, treating your (Soul Core) as being sent to the Trash.",
    "[LV1][LV2] (When Advents/Attacks) You can return an opposing LV2/LV4 Spirit/Ultimate to the deckbottom.",
    "During OC [LV1][LV2] (When Attacks/Blocks) Your counter +1. Then, draw a card."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS68-057",
@@ -1295,7 +1320,11 @@
    "Flash - {{Contract Advent|Azure Contract/Wave Contract & C4 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents/Attacks) You can discard two cards from the opposing decktop. Destroy an opposing Spirit/Ultimate with a cost equal or inferior to the total cost of the cards discarded by this effect.",
    "During OC [LV1][LV2] (When Attacks) Put two cores from the Void to this Spirit."
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS68-066",
@@ -1428,7 +1457,7 @@
    ],
    "trashUse": {
     "if": {
-     "hasName": "Contractor Hades"
+     "controlName": "Contractor Hades"
     }
    }
   },
@@ -1451,7 +1480,7 @@
    ],
    "trashUse": {
     "if": {
-     "hasName": "Contractor Hades"
+     "controlName": "Contractor Hades"
     },
     "actions": [
      {
@@ -1663,26 +1692,12 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "anyOf": [
-        {
-         "family": [
-          "Puppet Beast",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Puppet Beast",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
-        }
-       ]
+       "family": [
+        "Puppet Beast",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3
       }
      }
     ]
@@ -1712,10 +1727,15 @@
       ],
       "ultLv": [
        3
-      ]
+      ],
+      "may": true
      }
     ],
-    "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve."
+    "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve.",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1747,7 +1767,11 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
    }
   ],
   "revive": true
@@ -1815,7 +1839,11 @@
    "Flash - {{Ultra Contract Advent|\"Wanderer Dan's Bladra\" & C8 or more|(Your Turn)}} (Once per Turn: Same Name) By stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition, send your (Soul Core) to this Spirit.",
    "During OC & During Advent [LV1][LV2][LV3] (When Advents/Attacks) You can destroy an opposing Spirit/Ultimate with two symbols or less.",
    "During OC & During Advent [LV1][LV2][LV3] (Your Attack Step) Unless the opponent sends one of their Lives to the Trash, they can't use cards from the Hand. Also, when your \"Scarlet Flame\" family Spirit is summoned, this Spirit refreshes."
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "BS68-X03",
@@ -1845,7 +1873,11 @@
    "Flash - {{Contract Advent|Jade Contract & C6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents/Attacks) Once per turn, you can reveal two cards from your decktop. Among them, you can summon/deploy any number of \"Jade Thunder\" family cards, paying one cost each. Discard any remaining cards.",
    "During OC & During Advent [LV1][LV2] Opposing heavily exhausted Spirits/Ultimates can't activate any effects, and can't refresh."
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS68-X05",
@@ -1893,7 +1925,11 @@
    "(Once per Turn: Same Name) When this card is discarded from your Hand by an effect, if you have seven counters or more, you can Contract Advent this card, treating your (Soul Core) as being sent to the Trash.",
    "[LV1][LV2] (When Advents/Attacks) You can destroy an opposing Spirit/Ultimate with the lowest cost.",
    "During OC [LV1][LV2] (When Attacks) (Once per Turn: Same Name) Target a cost. During this turn, the opponent can't activate Burst effects of that cost."
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS68-X08",

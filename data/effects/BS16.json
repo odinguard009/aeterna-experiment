@@ -219,7 +219,10 @@
     "raw": "[LV1][LV2] (When Destroyed) Draw 2 cards from your deck."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Immortality"
+  ]
  },
  {
   "id": "BS16-017",
@@ -524,7 +527,8 @@
  {
   "id": "BS16-036",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Ice Wall"
   ],
   "fxComplete": false,
   "residual": [
@@ -755,6 +759,9 @@
   "residual": [
    "[LV1] (When Summoned) During this turn, neither player can summon a Spirit through Burst effects.",
    "[When Braved] Heavy Armor: Red/Green/White- This Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the listed colors."
+  ],
+  "mechanics": [
+   "Heavy Armor"
   ]
  },
  {
@@ -853,8 +860,7 @@
       "type": "Spirit",
       "color": "green"
      },
-     "from": "hand",
-     "pay": true
+     "from": "hand"
     }
    ],
    "thenFlash": true
@@ -908,7 +914,10 @@
       },
       {
        "do": "DRAW",
-       "n": 3
+       "n": 3,
+       "if": {
+        "prev": true
+       }
       }
      ]
     },

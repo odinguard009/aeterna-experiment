@@ -1,14 +1,104 @@
 [
  {
   "id": "RPX26-01",
-  "fxComplete": false,
-  "residual": [
-   "(Legacy)",
-   "[LV1-2] (When Summoned)",
-   "Target a total of five 4000 BP or less Spirits you or the opponent controls. Destroy them. For each Spirit destroyed, draw a card.",
-   "[LV2] (True Release) (During Attack)",
-   "This Spirit gains +4000 BP."
+  "fxComplete": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BOTH",
+      "n": 5,
+      "bpLe": 4000,
+      "draw": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target a total of five 4000 BP or less Spirits you or the opponent controls. Destroy them. For each Spirit destroyed, draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     2
+    ]
+   }
   ],
-  "trueRelease": true
+  "legacy": true,
+  "mechanics": [
+   "Legacy"
+  ]
+ },
+ {
+  "id": "RPX26-02",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "costLe": 5,
+      "may": true,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Swordish"
+       }
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Put a core from the Void to your Trash. Then, if you control any \"Swordish\", you can target an opposing Cost 5 or less Spirit. Exhaust it."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "handToBottom": {
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Abyssen"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "26RSD10-T001",
+      "n": 1,
+      "ask": true
+     }
+    ],
+    "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Show an \"Abyssen\" family Spirit card in your Hand to the opponent. Return it to the deckbottom ▶ You can send out one of your \"Swordish\" Tokens by putting cores from the Reserve onto it."
+   }
+  ],
+  "fxComplete": true
  }
 ]

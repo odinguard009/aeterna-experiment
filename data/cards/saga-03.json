@@ -447,7 +447,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "U"
+  "rcode": "U",
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS14-010",
@@ -686,7 +689,10 @@
    "[LV2] (When Destroyed) By discarding your set Burst, destroy an opposing exhausted Spirit."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Immortality"
+  ]
  },
  {
   "id": "BS14-016",
@@ -954,7 +960,10 @@
    "[LV1][LV2][LV3] (When Summoned) Draw from your deck the same amount of cards as this Spirit's level."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "M"
+  "rcode": "M",
+  "mechanics": [
+   "Immortality"
+  ]
  },
  {
   "id": "BS14-022",
@@ -2637,7 +2646,7 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 1
      },
      {
@@ -3463,7 +3472,14 @@
    "green": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 2
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2] When you summon a Spirit, during that turn, the summoned Spirit gains +2000 BP.\n\n{LV2] (Your Attack Step) When only the opposing Spirit is destroyed by comparing BP, put a core from the void to your Reserve.",
   "image": "The Green Gojo Bridge.png",
@@ -3816,7 +3832,14 @@
    "blue": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2] (Either Attack Step) Either player can only attack with Cost 3 or less Spirits once per turn.\n\n[LV2] (Opposing Main Step)  (When Summoned) effects of all opposing Spirits/Braves cannot be activated.",
   "image": "The Sapphire Huge Labyrinth.png",
@@ -4248,10 +4271,7 @@
      "n": 1
     },
     {
-     "do": "REFRESH_SPIRIT",
-     "if": {
-      "prev": true
-     }
+     "do": "REFRESH_SPIRIT"
     }
    ]
   },
@@ -4852,7 +4872,8 @@
   "block": "14",
   "saga": 3,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "High Speed"
   ],
   "highSpeed": true,
   "fxComplete": false,
@@ -5486,7 +5507,10 @@
    "Immortality: Cost 4 (Either Attack Step) - This Spirit card in your Trash can be summoned when your Cost 4 Spirit is destroyed."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Immortality"
+  ]
  },
  {
   "id": "BS15-012",
@@ -5895,7 +5919,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Windstorm"
+  ]
  },
  {
   "id": "BS15-021",
@@ -6003,7 +6030,10 @@
    "[LV2] (Your End Step) By sending 1 core from this Spirit to your Trash, refresh a Spirit you control with Windstorm."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Windstorm"
+  ]
  },
  {
   "id": "BS15-024",
@@ -6410,7 +6440,10 @@
    "[LV2] Ice Wall: Green - (Opposing Turn) When the opponent uses the effect of a Green Magic, by exhausting this Spirit, negate that effect."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Ice Wall"
+  ]
  },
  {
   "id": "BS15-033",
@@ -7614,7 +7647,14 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 1
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2] (Your Attack Step) While the opponent controls two or more colors of Spirits/Nexuses, all your Red Spirits gain +3000 BP.\n\n[Lv2] When your Spirit is destroyed by the opponent, for each Spirit destroyed, destroy an opposing Nexus.",
   "image": "The Cradle of Baby Dragon.png",
@@ -7829,7 +7869,14 @@
    "green": 3
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 1
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2] (Either Attack Step) While you control only Green Spirits/Nexuses, when only the opposing Spirit is destroyed by comparing BP with your Spirits in battle, refresh that Spirit you control.\n\n[LV2] (Your Attack Step) All your Spirits with Windstorm gain +3000 BP.",
   "image": "The Infinite Stairway of the Deserted Temple.png",
@@ -8112,10 +8159,7 @@
       "type": "Spirit",
       "color": "red"
      },
-     "rest": "top",
-     "if": {
-      "prev": true
-     }
+     "rest": "top"
     }
    ]
   },
@@ -9488,7 +9532,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "U"
+  "rcode": "U",
+  "mechanics": [
+   "Immortality"
+  ]
  },
  {
   "id": "BS16-017",
@@ -10417,7 +10464,8 @@
   "block": "16",
   "saga": 3,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Ice Wall"
   ],
   "fxComplete": false,
   "residual": [
@@ -11358,7 +11406,10 @@
    "[When Braved] Heavy Armor: Red/Green/White- This Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the listed colors."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Heavy Armor"
+  ]
  },
  {
   "id": "BS16-059",
@@ -12013,8 +12064,7 @@
       "type": "Spirit",
       "color": "green"
      },
-     "from": "hand",
-     "pay": true
+     "from": "hand"
     }
    ],
    "thenFlash": true
@@ -12116,7 +12166,10 @@
       },
       {
        "do": "DRAW",
-       "n": 3
+       "n": 3,
+       "if": {
+        "prev": true
+       }
       }
      ]
     },
@@ -12592,21 +12645,17 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true,
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "if": {
-       "burstSet": true
-      }
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) While you have a Burst set, this Spirit gets +2000 BP."
+    "if": {
+     "burstSet": true
+    }
    }
   ],
   "fxComplete": true,
@@ -13095,8 +13144,11 @@
     },
     "actions": [
      {
-      "do": "DESTROY",
-      "costLe": 3
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "costLe": 3
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] When your Cost 3 Spirits are destroyed by the opponent, you can destroy a Cost 3 or less Spirit."
@@ -13189,7 +13241,10 @@
    }
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "U"
+  "rcode": "U",
+  "mechanics": [
+   "Immortality"
+  ]
  },
  {
   "id": "BS17-016",
@@ -13221,7 +13276,8 @@
   "block": "17",
   "saga": 3,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Immortality"
   ],
   "effects": [
    {
@@ -13424,7 +13480,8 @@
     "actions": [
      {
       "do": "EXHAUST_OPP",
-      "n": 1
+      "n": 1,
+      "oppChooses": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Your opponent exhaust a Spirit they control."
@@ -13576,7 +13633,10 @@
    "[LV2] Windstorm: 1 - (When Attacks) When this Spirit is blocked, your opponent exhausts the specified number of Spirits they control."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Windstorm"
+  ]
  },
  {
   "id": "BS17-024",
@@ -14378,7 +14438,10 @@
    "[LV3] Brilliance (When Attacks) At the end of battle, return all Magic cards you used during this battle to your Hand."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Brilliance"
+  ]
  },
  {
   "id": "BS17-042",
@@ -16594,7 +16657,7 @@
    }
   ],
   "families": [
-   "Emperor Beast"
+   "Reptile Beast"
   ],
   "text": "",
   "image": "Yaksamori.jpg",
@@ -18675,7 +18738,8 @@
   "block": "18",
   "saga": 3,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -19017,7 +19081,14 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 2
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2] (Your Turn) All your Red Spirits gain +1000 BP.\n\n[LV2] (Your Attack Step) When only the opposing Spirit is destroyed by comparing BP with your Spirit, destroy an opposing Nexus.",
   "image": "The Highest Mountain Top.jpg",
@@ -19297,7 +19368,14 @@
    "yellow": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 2
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2] (Opposing Attack Step) Attacks from opposing Spirits with 1 core on them cannot reduce your life.\n\n[LV2] All your \"Dark Artes\" family Spirits gain: Holy Life (When Attacks) When the attack of this Spirit reduces the opposing life, put a core from the Void to your life\".",
   "image": "The Walpurgis Night.png",
@@ -20515,7 +20593,8 @@
   "block": "18",
   "saga": 3,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [

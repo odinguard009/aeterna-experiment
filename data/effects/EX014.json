@@ -1,0 +1,14 @@
+[
+ {
+  "id": "EX014",
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 5 or more → Void}} After paying for the summoning cost, you must send all cores from a Cost 5 or more Spirit you control to the Void.",
+   "[LV1][LV2][LV3] (Your Attack Step) All your Spirits can target and attack one opposing Spirit when they attack.",
+   "When Braved [LV3] (When Brave Attacks) During this battle, all cores on opposing destroyed Spirits are sent to the Void."
+  ],
+  "mechanics": [
+   "Tribute"
+  ]
+ }
+]

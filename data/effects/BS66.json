@@ -15,10 +15,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, draw a card."
@@ -38,13 +35,7 @@
       "nexus": true,
       "noFx": true,
       "if": {
-       "ctrl": {
-        "type": "Spirit",
-        "colors": [
-         "red"
-        ],
-        "braved": true
-       }
+       "ownBraveColor": "red"
       }
      }
     ],
@@ -85,7 +76,11 @@
   "residual": [
    "Flash - {{Contract Advent|Heat Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "During OC [LV1][LV2] (Start of Your Attack Step) You can return a \"Scarlet Flame\" family Brave card from your Trash to the Hand."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-005",
@@ -97,7 +92,11 @@
    "Flash - {{Contract Advent|Heat Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents) Your counter +1. Then, destroy two opposing 7000 BP or less Spirits/Ultimates.",
    "During OC & During Advent [LV1][LV2] Flash - (Your Turn) Once per turn, by exhausting this Spirit, draw two cards."
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS66-008",
@@ -121,7 +120,11 @@
    "Flash - {{Contract Advent|Heat Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents) You can send up to three cores from your Trash to this Spirit. Then, you can destroy two opposing 15000 BP or less Spirits/Ultimates.",
    "During OC [LV1][LV2] Your \"Heat Contract\" family \"Destruction effects\" can only be prevented by \"Armor\"-named effects."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-010",
@@ -133,7 +136,11 @@
    "Flash - {{Contract Advent|Assault Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, destroy an opposing 10000 BP or less Spirit/Ultimate. For each counter you have, increase the limit of this \"BP Destruction effect\" by +2000.",
    "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step) Once per turn, by destroying an opposing Nexus, draw two cards."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-011",
@@ -212,7 +219,11 @@
    "Flash - {{Contract Advent|Infernal Contract & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "(Once per turn: Same Name) You can Contract Advent this card from the Removed Zone, treating your (Soul Core) as being sent to the Trash.",
    "[LV1][LV2] (When Advents/Attacks) If there is any \"The Infernal Partner, Camus\" among this Spirit's pre-advent cards, you can activate one of this Spirit's Contract Pre-Advent (When Attacks) effects. Your counter can't increase via this effect."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-018",
@@ -342,7 +353,11 @@
    "Flash - {{Contract Advent|Jade Contract & C1 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, heavy exhaust an opposing Spirit/Ultimate.",
    "During OC [LV1][LV2] (Your Attack Step) The opponent can't end the Attack Step via effects."
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-027",
@@ -354,7 +369,11 @@
    "Flash - {{Contract Advent|Jade Contract & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, for every two counters you have, exhaust an opposing Spirit/Ultimate. This \"exhaustion effect\" can't be prevented by opposing effects.",
    "During OC [LV1][LV2] (When Attacks) Return an opposing exhausted Spirit/Ultimate to the deckbottom."
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-030",
@@ -446,7 +465,8 @@
  {
   "id": "BS66-034",
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -472,7 +492,8 @@
   "id": "BS66-036",
   "mechanics": [
    "Contract Advent",
-   "Ultra Armor"
+   "Ultra Armor",
+   "Fast Draw"
   ],
   "effects": [
    {
@@ -502,7 +523,11 @@
   "residual": [
    "Flash - {{Contract Advent|Steel Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "During OC [LV1][LV2] Flash - {{Fast Draw|2}} (Opposing Attack Step) By discarding two facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, refresh this Spirit, and during this battle, this Spirit gains +5000 BP."
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-037",
@@ -523,7 +548,8 @@
  {
   "id": "BS66-039",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -552,7 +578,11 @@
    "Flash - {{Contract Advent|Phantom Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents) Return opposing LV1 and LV2 Spirits, or opposing LV3 and LV4 Ultimates, one of each, to the deckbottom.",
    "During OC [LV1][LV2] Flash - (Either Attack Step) Once per turn, you can refresh a \"Golden Cloud\"/\"Diva\" family Spirit you control."
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 6000
+  }
  },
  {
   "id": "BS66-042",
@@ -586,7 +616,7 @@
      3
     ],
     "if": {
-     "hasName": "Petit Shack"
+     "hasNameAny": "Petit Shack"
     }
    }
   ],
@@ -614,7 +644,11 @@
    "Main - {{Contract Advent|Wave Contract|(Your Main Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] Crush (When Advents/Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop.",
    "During OC [LV1][LV2] (When Attacks) Destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's."
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS66-047",
@@ -626,7 +660,11 @@
    "Flash - {{Contract Advent|Artificial Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, unless the opponent discards two cards from their decktop, put two cores from the Void to any of your Spirits.",
    "During OC [LV1][LV2] (When Attacks) Return an \"Azure Wave\" family Nexus card from your Trash to the Hand."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-049",
@@ -822,7 +860,11 @@
    "For each Ultimate Trigger hit, put a core from the Void to your Life.",
    "Double Hit When it hits twice, during this turn, effects of every opposing Grandwalker Nexus can't activate.",
    "wutb"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-061",
@@ -838,7 +880,11 @@
    "When Ultimate Trigger hits, destroy any number of opposing Spirits up to a total cost of 8.",
    "Critical Hit If the hit card is a Magic card, Refresh Step doesn't occur for the opponent next turn.",
    "utb"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS66-062",
@@ -925,7 +971,7 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 1
      }
     ],
@@ -933,28 +979,22 @@
    },
    {
     "trigger": "ATTACKS",
-    "lv": [
-     1
-    ],
     "braved": true,
     "actions": [
      {
       "do": "CRUSH",
-      "n": 1
+      "n": "lv"
      }
     ],
     "raw": "During Brave Crush (When Attacks/Blocks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
    },
    {
     "trigger": "BLOCKS",
-    "lv": [
-     1
-    ],
     "braved": true,
     "actions": [
      {
       "do": "CRUSH",
-      "n": 1
+      "n": "lv"
      }
     ]
    }
@@ -1161,13 +1201,120 @@
         "keyword": "Crush"
        },
        "costLe": 6,
-       "from": "hand"
+       "from": "hand",
+       "may": true
       }
      ]
     }
    }
   },
   "fxComplete": true
+ },
+ {
+  "id": "BS66-CP01A",
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more → Trash}}",
+   "After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy every 3000 BP or less Spirit. For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks)",
+   "This Spirit gains +5000 BP."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "BS66-CP01D",
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more → Trash}}",
+   "After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy every 3000 BP or less Spirit. For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks)",
+   "This Spirit gains +5000 BP."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "BS66-CP01E",
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more → Trash}}",
+   "After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy every 3000 BP or less Spirit. For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks)",
+   "This Spirit gains +5000 BP."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "BS66-CP01S",
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more → Trash}}",
+   "After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy every 3000 BP or less Spirit. For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks)",
+   "This Spirit gains +5000 BP."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "BS66-CP01T",
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more → Trash}}",
+   "After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy every 3000 BP or less Spirit. For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks)",
+   "This Spirit gains +5000 BP."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "BS66-CX01",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1. (Max. +6) Also, once per turn, when your counter increases, you can destroy an opposing Nexus/Grandwalker Nexus.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and draw a card. The opponent can't activate Nexus effects via this draw."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "BS66-CX02",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) You can switch a card from Hand with a \"Jade Thunder\" family Spirit card revealed from deck by this Spirit's effect.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can reveal a card from your decktop. For each six counters you have, this effect reveals +1 card. You can pay one cost to summon/deploy one \"Jade Thunder\" family card among them. Discard any remaining cards."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-CX03",
@@ -1179,7 +1326,11 @@
    "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effect, your counter +1, draw a card, then discard a card from your Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] Wave Crush (When Attacks) Banish a card from the opposing decktop. For each 4 cost this Spirit has, this effect banishes +1 card. Also, this Spirit's symbol is fixed as zero."
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS66-RV001",
@@ -1195,7 +1346,13 @@
     "optional": true,
     "match": {
      "name": [
-      "Sieg"
+      "Sieg",
+      "G Clef Cat"
+     ],
+     "notName": [
+      "SiegeTrooper",
+      "Musha Siegfried",
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     },
     "if": {
@@ -1226,7 +1383,11 @@
    "When Ultimate Trigger hits, return three opposing Spirits to the Hand.",
    "Critical Hit If the hit card is Cost 3 or more, discard an opposing Burst, and return three opposing Ultimates to the Hand.",
    "utb"
-  ]
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-RV003",
@@ -1243,7 +1404,11 @@
    "utb",
    "During OC [LV3][LV4] (Your Attack Step)",
    "All your \"Holies\"/\"Incarnate\" family Spirits/Ultimates are unaffected by opposing Magic effects."
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 7000
+  }
  },
  {
   "id": "BS66-X01",
@@ -1255,7 +1420,11 @@
    "Flash - {{Contract Advent|Heat Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] This Spirit can brave with up to three Braves. Also, when your Brave Spirit attacks, for each Brave on that Spirit, send an opposing Life to the Reserve.",
    "[LV2] (When Attacks) Destroy an opposing Spirit/Ultimate with a number of symbols equal or inferior to this Spirit's. Also, during this turn, the cores to be sent from the opposing Life to their Reserve by your Spirit effects are sent to the Trash instead."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-X02",
@@ -1268,7 +1437,11 @@
    "This card/Spirit gains the families: \"Blood Crystal\"/\"Blood Contract\"/\"Curse Contract\".",
    "[LV1][LV2] (When Advents/Attacks) Once per turn, you can summon a Cost 4 or less Purple-only Spirit card from your Trash, treating all reduction symbols as fulfilled.",
    "During OC [LV1][LV2] Flash - Once per turn, treat this Spirit's color as colorless, and you can destroy an exhausted Spirit/Ultimate you or the opponent controls."
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-X04",
@@ -1280,19 +1453,28 @@
    "Flash - {{Contract Advent|Jade Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Attacks) The opponent can't activate Burst effects. Also, heavy exhaust two opposing Spirits/Ultimates/Nexuses.",
    "[LV2] (When Attacks) You can return any number of opposing exhausted Spirits/Ultimates/Nexuses to the deckbottom. At the end of battle, while braved to a \"Jade Thunder\" family Brave, by paying one cost, this Spirit refreshes."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 11000
+  }
  },
  {
   "id": "BS66-X05",
   "mechanics": [
-   "Reverse Contract Advent"
+   "Reverse Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
    "Flash - {{Reverse Contract Advent|\"The PartnerBurai Vrick\" & C7 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.",
    "During OC [LV1][LV2][LV3] Steel Load (When Advents) You can put cards from your decktop facedown under one of your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, until there are five cards under it.",
    "During OC [LV1][LV2][LV3] {{Fast Draw|X}} (When Attacks) Discard any number of facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, and for every three cards discarded, during this turn, all your \"Silver Zero\" family Spirits gain an extra White symbol."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 13000
+  }
  },
  {
   "id": "BS66-X07",
@@ -1304,7 +1486,11 @@
    "Flash - {{Contract Advent|Wave Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Attacks) Draw three cards, then discard three cards from your Hand. Summon any number of Spirit cards with Crush/Wave Crush/XV Crush discarded by this effect, without paying the cost.",
    "During Advent [LV2] (Your Attack Step) When the opponent would use cards from their Hand/Removed Zone, for each Spirit with \"Crush\"-named effects you control, they can't use it unless they pay one extra cost. This effect can't be prevented by opposing effects."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-X08",
@@ -1421,11 +1607,11 @@
     ],
     "once": true,
     "sameName": true,
-    "optional": true,
     "actions": [
      {
       "do": "MILL_OPP",
-      "n": 10
+      "n": 10,
+      "may": true
      },
      {
       "do": "DESTROY_TOTAL",

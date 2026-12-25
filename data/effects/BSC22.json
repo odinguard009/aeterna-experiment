@@ -26,10 +26,10 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 2000
+      "n": 5000
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP."
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +5000 BP."
    }
   ]
  },
@@ -46,10 +46,10 @@
     ],
     "actions": [
      {
-      "do": "OWN_CORE_TO_VOID"
+      "do": "FIELD_CORE_TO_VOID"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from your Field or your Trash to the Void."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from your Field or Trash to the Void."
    }
   ]
  },
@@ -82,9 +82,16 @@
      {
       "do": "BP_PLUS",
       "n": 4000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP."
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP. If (Soul Core) is on this Spirit, also, draw a card."
    }
   ]
  },
@@ -99,13 +106,24 @@
      2,
      3
     ],
+    "spiritOnly": true,
     "actions": [
      {
-      "do": "DESTROY_ANY",
-      "kind": "nexus"
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "if": {
+       "ownCtrlMatch": {
+        "type": "Spirit",
+        "hasSoul": true
+       }
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy a Nexus."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus. If the Soul Core is on your Spirit, also, destroy an opposing 3000 BP or less Spirit."
    }
   ]
  },
@@ -115,17 +133,33 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "NO_BLOCK_INFERIOR",
-    "to": "self",
+    "lv": [
+     1
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Terra Dragon"
+     ]
+    },
+    "if": {
+     "srcSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
     "lv": [
      2
-    ]
+    ],
+    "flag": "NO_BLOCK_INFERIOR",
+    "to": "self"
    }
   ]
  },
  {
   "id": "BSC22-013",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -145,11 +179,15 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] (Either Attack Step) Once per turn, when (Soul Core) is put on this Spirit via Awaken, destroy an opposing Nexus."
    }
   ],
   "mechanics": [
    "Awaken"
+  ],
+  "residual": [
+   "[LV2][LV3] (Either Attack Step)\nOnce per turn, when (Soul Core) is put on this Spirit via Awaken, destroy an opposing Nexus."
   ]
  },
  {
@@ -167,10 +205,27 @@
       "do": "RETURN_TRASH",
       "match": {
        "type": "Spirit"
+      },
+      "if": {
+       "soulPaid": false
+      }
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Ancient Dragon"
+       ]
+      },
+      "may": true,
+      "from": "trash",
+      "if": {
+       "soulPaid": true
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Return a Spirit card from your Trash to the Hand."
+    "raw": "[LV1][LV2] (When Summoned) Return a Spirit card from your Trash to the Hand. If (Soul Core) was used to pay the summon cost, instead, you can summon an \"Ancient Dragon\" family Spirit card from your Trash, without paying the cost."
    }
   ]
  },
@@ -186,11 +241,21 @@
     ],
     "actions": [
      {
-      "do": "CANT_BE_BLOCKED_BY",
-      "highSpeed": true
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "hasText": true
+       }
+      ]
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit can't be blocked by Spirits with High Speed."
+    "raw": "[LV1][LV2] (When Attacks) By sending the (Soul Core) on this Spirit to your Trash, this Spirit can't be blocked by opposing Spirits with effect text."
    }
   ]
  },
@@ -204,15 +269,24 @@
      1,
      2
     ],
-    "optional": true,
+    "spiritOnly": true,
     "actions": [
      {
-      "do": "DESTROY_ANY",
-      "kind": "spirit",
-      "bpLe": 2000
+      "do": "DESTROY",
+      "bpLe": 2000,
+      "if": {
+       "soulPaid": false
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "if": {
+       "soulPaid": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can destroy a 2000 BP or less Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 2000 BP or less Spirit. If (Soul Core) was used to pay the summon cost, instead, destroy an opposing 10000 BP or less Spirit."
    }
   ]
  },
@@ -222,13 +296,32 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "NO_BLOCK_INFERIOR",
-    "to": "self",
     "lv": [
      1,
      2,
      3
-    ]
+    ],
+    "flag": "NO_BLOCK_INFERIOR",
+    "to": "self"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "if": {
+     "selfSoul": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeAttacker": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) If (Soul Core) is on this Spirit, destroy an opposing Spirit with BP equal or inferior to this Spirit's."
    }
   ]
  },
@@ -236,6 +329,30 @@
   "id": "BSC22-019",
   "fxComplete": true,
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "soulPaid": true
+    },
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "red",
+      "match": {
+       "family": [
+        "Terra Dragon"
+       ],
+       "type": "Spirit"
+      },
+      "all": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If (Soul Core) was used to pay the summon cost, during this turn, all your \"Terra Dragon\" family Spirits gain an extra Red symbol."
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -245,10 +362,10 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 4000
+      "n": 6000
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP."
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +6000 BP."
    }
   ]
  },
@@ -273,7 +390,19 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV2] While (Soul Core) is on this Spirit, this Spirit gains +10000 BP."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 10000,
+    "to": "self",
+    "if": {
+     "selfSoul": true
+    }
    }
   ],
   "mechanics": [
@@ -286,18 +415,49 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "self",
     "lv": [
      1,
      2,
      3
     ],
+    "bp": 5000,
+    "to": "self",
     "per": {
      "type": "Spirit",
      "family": "Dragon"
     },
-    "raw": "[LV1][LV2][LV3] For each \"Dragon\" family Spirit on your Field, this Spirit gains +1000 BP."
+    "raw": "[LV1][LV2][LV3] For each of your \"Dragon\" family Spirits, this Spirit gains +5000 BP."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "ally"
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 10000 BP or less Spirit. When this effect destroys a Spirit, by sending the (Soul Core) on this Spirit to another of your Spirits, refresh this Spirit."
    }
   ]
  },
@@ -310,15 +470,33 @@
     "lv": [
      2
     ],
-    "optional": true,
+    "spiritOnly": true,
     "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 13000
+       }
+      ]
+     },
      {
       "do": "DESTROY_ANY",
       "kind": "spirit",
-      "bpLe": 3000
+      "bpLe": 3000,
+      "may": true,
+      "if": {
+       "prev": false
+      }
      }
     ],
-    "raw": "[LV2] (When Attacks) You can destroy a 3000 BP or less Spirit."
+    "raw": "[LV2] (When Attacks) You can destroy a 3000 BP or less Spirit. By sending the (Soul Core) on this Spirit to your Trash, instead, destroy an opposing 13000 BP or less Spirit."
    }
   ]
  },
@@ -332,27 +510,37 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "DESTROY_EVERY",
-      "bpLe": 3000
+      "bpLe": 6000,
+      "opposing": true
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy every 3000 BP or less Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Destroy all opposing 6000 BP or less Spirits. When this effect destroys any Spirit, put two cores from the Void to your Reserve."
    },
    {
-    "trigger": "BATTLE_WIN",
+    "trigger": "ATTACKS",
     "lv": [
      2
     ],
+    "alsoBlocks": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "self"
+      "to": "anySpirit"
      }
     ],
-    "raw": "[LV2] (When Battles) When only the opposing Spirit is destroyed by comparing BP, put a core from the Void to this Spirit."
+    "raw": "[LV2] (When Attacks/Blocks) Put a core from the Void to your Spirit."
    }
   ]
  },
@@ -364,18 +552,19 @@
     "trigger": "SUMMONED",
     "lv": [
      1,
-     2
+     2,
+     3
     ],
     "actions": [
      {
       "do": "DESTROY",
       "match": {
-       "keyword": "High Speed"
+       "type": "Spirit",
+       "hasSoul": false
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can destroy a Spirit with High Speed.",
-    "optional": true
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Spirit without the Soul Core on it."
    }
   ]
  },
@@ -398,21 +587,16 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "self",
     "lv": [
      1,
      2
     ],
+    "bp": 8000,
+    "to": "self",
     "if": {
-     "ctrl": {
-      "n": 1,
-      "type": "Spirit",
-      "colors": [
-       "red"
-      ],
-      "nexus": true
-     }
+     "symbolAny": [
+      "red"
+     ]
     }
    }
   ]
@@ -427,13 +611,21 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "DRAW",
       "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "coresLe": 1,
+      "if": {
+       "soulPaid": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. If (Soul Core) was used to pay the summon cost, also, destroy an opposing Spirit with one core on it."
    }
   ]
  },
@@ -446,12 +638,17 @@
     "lv": [
      2
     ],
+    "spiritOnly": true,
     "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2
+     },
      {
       "do": "SELF_TO_HAND"
      }
     ],
-    "raw": "[LV2] (When Destroyed) Return this Spirit to your Hand."
+    "raw": "[LV2] (When Destroyed) Send two cores from any opposing Spirits to the Reserve, and return this Spirit to your Hand."
    }
   ]
  },
@@ -481,11 +678,21 @@
     ],
     "actions": [
      {
-      "do": "DRAW",
-      "n": 1
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ]
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Draw a card."
+    "raw": "[LV1][LV2] (When Attacks) By sending the (Soul Core) on this Spirit to your Trash, draw two cards."
    }
   ]
  },
@@ -504,11 +711,12 @@
      {
       "do": "CANT_BE_BLOCKED_BY",
       "color": [
-       "Green"
+       "green",
+       "white"
       ]
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit can't be blocked by Green Spirits."
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit can't be blocked by opposing Green and White Spirits."
    }
   ]
  },
@@ -522,14 +730,29 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
-      "do": "EXHAUST_OPP",
+      "do": "EITHER_SIDE",
       "n": 2,
-      "upTo": true
+      "upTo": true,
+      "then": {
+       "do": "EXHAUST_OPP",
+       "n": 1
+      },
+      "if": {
+       "soulInTrash": false
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2,
+      "if": {
+       "soulInTrash": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) Exhaust up to two Spirits."
+    "raw": "[LV1][LV2] (When Destroyed) Exhaust up to two Spirits. If the Soul Core is in your Trash, instead, send two cores from any opposing Spirits to the Reserve."
    }
   ]
  },
@@ -537,6 +760,24 @@
   "id": "BSC22-037",
   "fxComplete": true,
   "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Spiritual Beast"
+     ]
+    },
+    "if": {
+     "srcSoul": true
+    }
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -551,7 +792,7 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) You can target an opposing exhausted Spirit and attack it."
+    "raw": "[LV2][LV3] (When Attacks) This Spirit can target and attack an opposing exhausted Spirit."
    }
   ]
  },
@@ -572,6 +813,23 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Dark Snake"
+     ]
+    },
+    "if": {
+     "srcSoul": true
+    }
    }
   ]
  },
@@ -579,6 +837,24 @@
   "id": "BSC22-040",
   "fxComplete": true,
   "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Ogre Wizard"
+     ]
+    },
+    "if": {
+     "srcSoul": true
+    }
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -592,7 +868,7 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an exhausted Spirit you or the opponent controls."
+    "raw": "[LV2][LV3] (When Attacks) Destroy an exhausted Spirit."
    }
   ]
  },
@@ -608,16 +884,19 @@
     ],
     "actions": [
      {
-      "do": "SPIRIT_BUT_ONE_TO_RESERVE"
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "untilOne": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Leaving only one core on a Spirit, and send every other core from it to its owner's Reserve."
+    "raw": "[LV1][LV2] (When Summoned) Send cores from an opposing Spirit/Ultimate to the Reserve until one core remains on it."
    }
   ]
  },
  {
   "id": "BSC22-042",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "DESTROYED",
@@ -633,11 +912,14 @@
     ],
     "raw": "[LV1][LV2] (When Destroyed) Draw three cards."
    }
+  ],
+  "residual": [
+   "This Spirit card in the Trash is treated as Cost 2."
   ]
  },
  {
   "id": "BSC22-044",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -653,9 +935,11 @@
       "coresLe": 1,
       "coresGe": 1
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) You can target an opposing Spirit with only one core on it and attack it."
+    ]
    }
+  ],
+  "residual": [
+   "[LV2][LV3] (When Attacks)\nWhen BP is compared, if (Soul Core) is on this Spirit, the Spirit with higher BP is destroyed instead of the Spirit with lower BP. When their BP is the same, both Spirits are destroyed."
   ]
  },
  {
@@ -668,33 +952,42 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3
+     },
      {
       "do": "SELF_TO_HAND"
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) Return this Spirit to your Hand."
+    "raw": "[LV1][LV2] (When Destroyed) Send three cores from any opposing Spirits to the Reserve, and return this Spirit to your Hand."
    }
   ]
  },
  {
   "id": "BSC22-047",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
-    "trigger": "BATTLE_WIN",
+    "trigger": "ATTACKS",
     "lv": [
      1,
      2
     ],
+    "alsoBlocks": true,
     "actions": [
      {
-      "do": "EXHAUST_OPP",
-      "n": 1
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2
      }
     ],
-    "raw": "[LV1][LV2] (When Battles) When only the opposing Spirit is destroyed by comparing BP, exhaust an opposing Spirit."
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Send two cores from any opposing Spirits/Ultimates to the Reserve. Exhaust every Spirit/Ultimate from which this effect moved a core."
    }
+  ],
+  "residual": [
+   "Exhaust every Spirit/Ultimate from which this effect moved a core."
   ]
  },
  {
@@ -710,18 +1003,32 @@
     ],
     "actions": [
      {
-      "do": "DESTROY_ANY",
-      "kind": "spirit",
-      "exhaustedOnly": true
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit",
+       "exhausted": true
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "color": [
+        "purple"
+       ]
+      },
+      "if": {
+       "soulPaid": true
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an exhausted Spirit you or the opponent controls."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing exhausted Spirit. If (Soul Core) was used to pay the summon cost, also, return a Purple Spirit card from your Trash to the Hand."
    }
   ]
  },
  {
   "id": "BSC22-049",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -731,13 +1038,26 @@
     ],
     "actions": [
      {
-      "do": "DESTROY_ANY",
-      "kind": "spirit",
-      "exhaustedOnly": true
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DESTROY_ANY",
+       "kind": "spirit",
+       "exhaustedOnly": true
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "all": true
+       }
+      ]
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an exhausted Spirit you or the opponent controls."
+    "raw": "[LV2][LV3] (When Attacks) By destroying an exhausted Spirit, this Spirit can't be blocked by opposing Spirits."
    }
+  ],
+  "residual": [
+   "When your Purple Spirit is destroyed by the opponent, you can summon this Spirit card from your Hand, without paying the cost."
   ]
  },
  {
@@ -749,10 +1069,10 @@
     "lv": [
      2
     ],
-    "bp": 2000,
+    "bp": 6000,
     "to": "self",
     "if": {
-     "reserveGe": 1
+     "soulInReserve": true
     }
    }
   ]
@@ -762,6 +1082,22 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "CORE_SAFE",
+    "mode": "floor",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "green"
+     ]
+    }
+   },
+   {
     "trigger": "DESTROYED",
     "lv": [
      1,
@@ -770,11 +1106,11 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 1000,
+      "n": 3000,
       "to": "own"
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) During this turn, give all your Spirits +1000 BP."
+    "raw": "[LV1][LV2] (When Destroyed) During this turn, all your Spirits gain +3000 BP."
    }
   ]
  },
@@ -788,13 +1124,16 @@
      1,
      2
     ],
+    "if": {
+     "soulPaid": true
+    },
     "actions": [
      {
-      "do": "OPP_DISCARD",
+      "do": "OPP_DISCARD_RANDOM",
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) The opponent discards a card from their Hand."
+    "raw": "[LV1][LV2] (When Summoned) If (Soul Core) was used to pay the summon cost, discard a random card from the opposing Hand."
    }
   ]
  },
@@ -808,12 +1147,20 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "REFRESH"
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] When the opponent would draw cards from the deck, refresh this Spirit."
+    "raw": "[LV1][LV2] When the opponent draws, refresh this Spirit. If (Soul Core) is on this Spirit, also, exhaust an opposing Spirit."
    }
   ]
  },
@@ -826,14 +1173,19 @@
     "lv": [
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
+      "do": "EXHAUST_OPP",
+      "n": 2
+     },
+     {
       "do": "BP_PLUS",
-      "n": 2000,
+      "n": 5000,
       "to": "own"
      }
     ],
-    "raw": "[LV2] (When Destroyed) During this turn, all your Spirits gain +2000 BP."
+    "raw": "[LV2] (When Destroyed) Exhaust two opposing Spirits, and during this turn, all your Spirits gain +5000 BP."
    }
   ]
  },
@@ -851,9 +1203,16 @@
      {
       "do": "VOID_TO_RESERVE",
       "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 2,
+      "if": {
+       "soulPaid": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve."
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve. If (Soul Core) was used to pay the summon cost, also, put two cores from the Void to your Trash."
    }
   ]
  },
@@ -867,13 +1226,24 @@
      1,
      2
     ],
+    "alsoDepleted": true,
+    "if": {
+     "byOpp": true
+    },
     "actions": [
      {
-      "do": "OPP_DISCARD",
+      "do": "OPP_DISCARD_RANDOM",
       "n": 1
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 2,
+      "if": {
+       "oppHandGe": 5
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) The opponent discards a card from their Hand."
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Discard a random card from the opposing Hand. After this effect resolves, if the opposing Hand is five or more, also, discard two random cards from the opposing Hand."
    }
   ]
  },
@@ -893,7 +1263,22 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Exhaust an opposing Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "CORE_SAFE",
+    "mode": "floor3",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "green"
+     ]
+    }
    }
   ]
  },
@@ -910,14 +1295,27 @@
     ],
     "actions": [
      {
-      "do": "VOID_TO_MATCHING",
-      "targets": 1,
-      "match": {
-       "type": "Spirit"
-      }
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to a Spirit you control."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to your Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Exhaust an opposing Spirit."
    }
   ]
  },
@@ -938,9 +1336,22 @@
       "match": {
        "type": "Spirit"
       }
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "reserve"
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
      }
     ],
-    "raw": "[LV2] (When Attacks) Put a core from the Void to another Spirit."
+    "raw": "[LV2] (When Attacks) Put a core from the Void to your Spirit, besides this Spirit. By sending the (Soul Core) on this Spirit to your Reserve, refresh this Spirit."
    }
   ]
  },
@@ -957,11 +1368,11 @@
     "actions": [
      {
       "do": "VOID_TO_CARD",
-      "n": 1,
+      "n": 2,
       "to": "anySpirit"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to one of your Spirits."
+    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to your Spirit."
    }
   ]
  },
@@ -978,30 +1389,53 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 2000,
+      "n": 10000,
       "to": "own"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) During this turn, all your Spirits gain +2000 BP."
+    "raw": "[LV1][LV2] (When Summoned) During this turn, all your Spirits gain +10000 BP."
    }
   ]
  },
  {
   "id": "BSC22-071",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
-    "trigger": "BATTLE_WIN",
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoBlocks": true,
+    "if": {
+     "selfSoul": true
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) When a battling Spirit is depleted/destroyed, refresh this Spirit. If (Soul Core) is on this Spirit, this Spirit gains +5000 BP."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
     "lv": [
      2
     ],
+    "self": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
      }
     ],
-    "raw": "[LV2] (When Battles) When only the opposing Spirit is destroyed by BP comparison, refresh this Spirit."
+    "raw": "[LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
    }
+  ],
+  "residual": [
+   "[LV1][LV2] (When Attacks/Blocks)\nWhen a battling Spirit is depleted/destroyed, refresh this Spirit."
   ]
  },
  {
@@ -1009,15 +1443,31 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SELF_CORES_EXHAUST",
+      "per": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Put any number of cores from this Spirit in your Reserve. For every two cores put in the Reserve this way, exhaust an opposing Spirit."
+   },
+   {
     "trigger": "STATIC",
-    "bp": 1000,
+    "bp": 3000,
     "perReserve": true,
     "to": "self",
     "lv": [
      2,
      3
     ],
-    "raw": "[LV2][LV3] This Spirit gains +1000 BP for each core in your Reserve."
+    "raw": "[LV2][LV3] This Spirit gains +3000 BP for each core in your Reserve."
    }
   ]
  },
@@ -1027,12 +1477,12 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "self",
     "lv": [
      1,
      2
     ],
+    "bp": 5000,
+    "to": "self",
     "if": {
      "ctrl": {
       "n": 1,
@@ -1052,13 +1502,18 @@
     "lv": [
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 1000
+      "n": 3000
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
      }
     ],
-    "raw": "[LV2] (When Blocks) This Spirit gains +1000 BP."
+    "raw": "[LV2] (When Blocks) This Spirit gains +3000 BP, and exhaust an opposing Spirit."
    }
   ]
  },
@@ -1075,12 +1530,19 @@
     ],
     "actions": [
      {
+      "do": "BP_PLUS",
+      "n": 3000
+     },
+     {
       "do": "TRASH_CORES_TO",
-      "n": 1,
-      "toReserve": true
+      "n": 3,
+      "toReserve": true,
+      "if": {
+       "selfSoul": true
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from your Trash to your Reserve."
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP. If (Soul Core) is on this Spirit, also, send three cores from your Trash to your Reserve."
    }
   ]
  },
@@ -1090,12 +1552,12 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "self",
     "lv": [
      1,
      2
     ],
+    "bp": 8000,
+    "to": "self",
     "if": {
      "ctrl": {
       "n": 1,
@@ -1121,10 +1583,20 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 1000
+      "n": 5000
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit",
+       "color": [
+        "white"
+       ]
+      },
+      "other": true
      }
     ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +1000 BP."
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP, and refresh your White Spirit, besides this Spirit."
    }
   ]
  },
@@ -1141,16 +1613,28 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 4000
+      "n": 5000
      }
     ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +4000 BP."
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ]
  },
  {
   "id": "BSC22-082",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -1166,6 +1650,9 @@
     ],
     "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to your Reserve."
    }
+  ],
+  "residual": [
+   "[LV2] (When Destroyed)\nWhile (Soul Core) is on this Spirit, this Spirit remains on the Field, exhausted."
   ]
  },
  {
@@ -1182,11 +1669,12 @@
      {
       "do": "CANT_BE_BLOCKED_BY",
       "color": [
-       "Red"
+       "red",
+       "purple"
       ]
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit can't be blocked by Red Spirits."
+    "raw": "[LV1][LV2] (When Attacks) This Spirit can't be blocked by opposing Red and Purple Spirits."
    }
   ]
  },
@@ -1200,13 +1688,19 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 2000
+      "n": 5000
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
      }
     ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +2000 BP."
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP, and return an opposing Spirit to the Hand."
    }
   ]
  },
@@ -1216,22 +1710,22 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "self",
     "lv": [
      1,
      2
     ],
+    "bp": 5000,
+    "to": "self",
     "per": {
      "type": "Nexus"
     },
-    "raw": "[LV1][LV2] This Spirit gains +1000 BP for each Nexus you control."
+    "raw": "[LV1][LV2] For each of your Nexuses, this Spirit gains +5000 BP."
    }
   ]
  },
  {
   "id": "BSC22-090",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -1239,6 +1733,7 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -1246,8 +1741,11 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Return a Spirit to its owner's Hand."
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core) was used to pay the summon cost, also, return your Spirit to the Hand."
    }
+  ],
+  "residual": [
+   "If (Soul Core) was used to pay the summon cost, also, return your Spirit to the Hand."
   ]
  },
  {
@@ -1256,15 +1754,17 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "own",
-    "match": {
-     "color": "white"
-    },
     "lv": [
      2
     ],
-    "raw": "[LV2] All your White Spirits gain +1000 BP."
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "color": [
+      "white"
+     ]
+    },
+    "raw": "[LV2] All your White Spirits gain +5000 BP."
    }
   ]
  },
@@ -1280,8 +1780,33 @@
    "value": 0,
    "by": {
     "MAIN": {
-     "effect": "DRAW",
-     "value": 2
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "SUMMON_HAND",
+       "match": {
+        "type": "Spirit",
+        "name": [
+         "The DragonEmperor Siegfried"
+        ],
+        "notName": [
+         "The DragonEmperor Siegfried XV",
+         "The DragonEmperor Siegfried 30",
+         "The DragonEmperor Siegfried 50"
+        ]
+       },
+       "may": true,
+       "from": "hand",
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
     },
     "FLASH": {
      "effect": "BP_PLUS",
@@ -1311,8 +1836,17 @@
      ]
     },
     "FLASH": {
-     "effect": "BP_PLUS",
-     "value": 4000
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY_NEXUS_ALL",
+       "opposing": true,
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
     }
    }
   }
@@ -1330,7 +1864,17 @@
     {
      "do": "DESTROY_ANY",
      "kind": "spirit",
-     "bpLe": 4000
+     "bpLe": 4000,
+     "if": {
+      "soulPaid": false
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "if": {
+      "soulPaid": true
+     }
     }
    ]
   }
@@ -1347,7 +1891,18 @@
    "actions": [
     {
      "do": "DESTROY_EVERY",
-     "bpLe": 3000
+     "bpLe": 3000,
+     "if": {
+      "soulPaid": false
+     }
+    },
+    {
+     "do": "DESTROY_EVERY",
+     "bpLe": 7000,
+     "opposing": true,
+     "if": {
+      "soulPaid": true
+     }
     }
    ]
   }
@@ -1359,35 +1914,45 @@
    "timing": [
     "FLASH"
    ],
-   "by": {
-    "FLASH": {
-     "effect": "ACTIONS",
-     "actions": [
-      {
-       "do": "DESTROY_OWN",
-       "match": {
-        "type": "Spirit"
-       }
-      },
-      {
-       "do": "DESTROY_OPP_OWN"
-      }
-     ]
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_OPP_OWN",
+     "if": {
+      "soulPaid": false
+     }
+    },
+    {
+     "do": "DESTROY_OPP_OWN",
+     "ultimate": true,
+     "if": {
+      "soulPaid": true
+     }
+    },
+    {
+     "do": "DESTROY_OWN",
+     "match": {
+      "type": "Spirit"
+     }
     }
-   }
+   ]
   }
  },
  {
   "id": "BSC22-127",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "MAIN",
     "FLASH"
    ],
+   "effect": null,
+   "value": 0,
    "by": {
     "MAIN": {
      "effect": "ACTIONS",
+     "value": 0,
      "actions": [
       {
        "do": "DRAW",
@@ -1405,11 +1970,14 @@
      "value": 3000
     }
    }
-  }
+  },
+  "residual": [
+   "If (Soul Core) was used to pay the cost, instead, destroy all opposing exhausted Spirits, and for each Spirit destroyed, draw a card."
+  ]
  },
  {
   "id": "BSC22-128",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -1418,12 +1986,18 @@
    "value": 0,
    "actions": [
     {
-     "do": "OPP_CORES_TO_RESERVE",
-     "targets": 1,
-     "each": 1
+     "do": "EITHER_SIDE",
+     "then": {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
     }
    ]
-  }
+  },
+  "residual": [
+   "If (Soul Core) was used to pay the cost, also, send two cores from the same Spirit to its owner's Reserve."
+  ]
  },
  {
   "id": "BSC22-136",
@@ -1433,9 +2007,12 @@
     "MAIN",
     "FLASH"
    ],
+   "effect": null,
+   "value": 0,
    "by": {
     "MAIN": {
      "effect": "ACTIONS",
+     "value": 0,
      "actions": [
       {
        "do": "DISCARD_ALL_HAND"
@@ -1443,6 +2020,13 @@
       {
        "do": "DRAW",
        "perOppHand": true
+      },
+      {
+       "do": "DRAW",
+       "n": 1,
+       "if": {
+        "soulPaid": true
+       }
       }
      ]
     },
@@ -1455,7 +2039,7 @@
  },
  {
   "id": "BSC22-137",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -1467,7 +2051,10 @@
      "do": "BLOCKER_UNAFFECTED"
     }
    ]
-  }
+  },
+  "residual": [
+   "Your attacking Spirit/Ultimate (only a blocking one is protected)."
+  ]
  },
  {
   "id": "BSC22-142",
@@ -1481,9 +2068,24 @@
    "actions": [
     {
      "do": "BP_PLUS",
-     "n": 3000,
+     "n": 6000,
      "to": "own",
      "battle": "blocking"
+    },
+    {
+     "do": "BLOCK_EXHAUSTED_TURN",
+     "to": "all",
+     "match": {
+      "name": [
+       "The ImpregnableFortress Odin"
+      ],
+      "notName": [
+       "Odin XV"
+      ]
+     },
+     "if": {
+      "soulPaid": true
+     }
     }
    ]
   }
@@ -1500,6 +2102,14 @@
    "actions": [
     {
      "do": "END_BATTLE_NOW"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "if": {
+      "soulPaid": true
+     }
     }
    ]
   }
@@ -1516,13 +2126,33 @@
    "actions": [
     {
      "do": "UNBLOCKABLE_PICK"
+    },
+    {
+     "do": "SYMBOL_PLUS_TURN",
+     "color": "white",
+     "match": {
+      "name": [
+       "Odin"
+      ],
+      "notName": [
+       "Kamen Rider",
+       "Apollodinos",
+       "Bracchio",
+       "Schrodinger",
+       "Vurgannon"
+      ]
+     },
+     "all": true,
+     "if": {
+      "soulPaid": true
+     }
     }
    ]
   }
  },
  {
   "id": "BSC22-X01",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -1545,42 +2175,30 @@
     ]
    },
    {
-    "trigger": "DESTROYED",
+    "trigger": "STATIC",
     "lv": [
+     1,
+     2,
      3
     ],
-    "actions": [
-     {
-      "do": "VOID_TO_LIFE",
-      "n": 1
-     }
-    ],
-    "raw": "[LV3] (When Destroyed) Put a core from the Void to your Life."
+    "flag": "TREAT_LV3",
+    "to": "self",
+    "if": {
+     "selfSoul": true
+    }
    }
   ],
   "mechanics": [
    "Awaken"
+  ],
+  "residual": [
+   "[LV3] (When Destroyed by the Opponent)\nWhen your Life is five or less, put two cores from the Void to your Life, and this Spirit remains on the Field in the same state."
   ]
  },
  {
   "id": "BSC22-X03",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
-   {
-    "trigger": "BATTLE_WIN",
-    "lv": [
-     2,
-     3
-    ],
-    "attackingOnly": true,
-    "actions": [
-     {
-      "do": "LIFE_TO_RESERVE",
-      "n": 1
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, send an opposing Life to their Reserve."
-   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -1593,11 +2211,19 @@
       "do": "VOID_TO_CARD",
       "n": 1,
       "to": "self",
-      "perOtherSpirit": true
+      "timesPer": {
+       "per": {
+        "type": "Spirit"
+       },
+       "n": 1
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) For each other Spirit you control, put a core from the Void to this Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) For each of your Spirits, put a core from the Void to this Spirit."
    }
+  ],
+  "residual": [
+   "[LV2][LV3] (When Attacks)\nWhen the opposing battling Spirit is depleted/destroyed, send an opposing Life to the Trash. By sending the (Soul Core) on this Spirit to your Reserve, during this battle, the opponent can't use Flash effects."
   ]
  }
 ]

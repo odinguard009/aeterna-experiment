@@ -286,7 +286,8 @@
     "match": {
      "family": [
       "Primordial"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -554,7 +555,13 @@
      "attackStep": true
     }
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS69-014",
@@ -576,7 +583,11 @@
       "match": {
        "name": [
         "DragonKnight",
+        "DinosaurKnight Rajiard",
         "Camelot"
+       ],
+       "notName": [
+        "The DragonKnight Wagner"
        ]
       }
      }
@@ -681,23 +692,24 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
       "from": "handOrSoul",
       "match": {
        "name": [
-        "Contractor Hermes"
+        "Hermes"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "DISCARD_FIELD_MAGIC",
       "costLe": 4,
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can deploy a \"Hermes\" from your Hand/Soul State, without paying the cost. Then, if you control any \"Contractor Hermes\", you can discard a Cost 4 or less Magic card from the opposing Field."
@@ -738,12 +750,13 @@
         "family": [
          "Devotee",
          "Concluser"
-        ]
+        ],
+        "color": "green"
        },
        "lv": 1
       },
       "if": {
-       "controlName": "Contractor Hermes"
+       "controlName": "Hermes"
       },
       "may": true
      }
@@ -778,12 +791,13 @@
         "family": [
          "Devotee",
          "Concluser"
-        ]
+        ],
+        "color": "green"
        },
        "lv": 1
       },
       "if": {
-       "controlName": "Contractor Hermes"
+       "controlName": "Hermes"
       },
       "may": true
      }
@@ -948,7 +962,13 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You can send an opposing exhausted Spirit/Ultimate to the Removed Zone. When you've done so, put a core from the Void onto this Spirit, or +1 core to a Green-only Grandwalker Nexus you control."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "green": 1
+   }
+  }
  },
  {
   "id": "BS69-028",
@@ -960,7 +980,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
@@ -968,16 +987,19 @@
       "to": "anySpirit",
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      },
      {
       "do": "REMOVE_OPP_TRASH",
-      "all": true
+      "all": true,
+      "may": true
      },
      {
       "do": "OPP_CHOOSES_REMOVE_HAND",
       "n": 1,
       "if": {
+       "prev": true,
        "removedGe": 4
       }
      }
@@ -1012,12 +1034,12 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "OPP_CHOOSES_REMOVE_HAND",
@@ -1091,7 +1113,8 @@
       "Devotee",
       "Concluser"
      ],
-     "color": "green"
+     "color": "green",
+     "noUlt": true
     },
     "actions": [
      {
@@ -1226,7 +1249,8 @@
        ]
       },
       "pay": false,
-      "rest": "trash"
+      "rest": "trash",
+      "maxSummon": 2
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal two cards from your decktop. Among them, you can summon/deploy any number of \"Primordial\"/\"Gaudy Trooper\" family Spirit cards/Nexus cards, without paying the cost. Discard any remaining cards."
@@ -1409,7 +1433,11 @@
    "Flash - {{Contract Advent|Machine Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "During Advent [LV1][LV2] (When Blocks) Your counter +2. Then, you can put a core from the Void to this Spirit.",
    "During OC [LV1][LV2] (When Blocks) Return an opposing Nexus to the deckbottom. Then, you can put a core from the Void to your Trash."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS69-039",
@@ -1448,7 +1476,11 @@
    "Flash - {{Contract Advent|Silver Contract/Machine Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents) Your counter +1. Then, you can reveal three cards from your decktop. Among them, add either a White Brave card, or a Cost 5 or more \"Silver Zero\" family card to the Hand. Return any remaining cards to the deckbottom.",
    "During OC [LV1][LV2] (Opposing Turn) This Spirit is unaffected by opposing Magic effects. Also, while you have six counters or more, this Spirit is unaffected by opposing Spirit/Ultimate effects."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS69-042",
@@ -1485,8 +1517,9 @@
      2
     ],
     "match": {
-     "family": [
-      "Primordial"
+     "familyAll": [
+      "Primordial",
+      "Grandwalker"
      ],
      "type": "Nexus"
     },
@@ -1494,6 +1527,7 @@
      "types": [
       "Spirit",
       "Ultimate",
+      "Brave",
       "Nexus",
       "Magic"
      ],
@@ -1642,7 +1676,8 @@
     "if": {
      "nexusGe": {
       "n": 1,
-      "family": "Primordial"
+      "family": "Primordial",
+      "soul": true
      }
     },
     "optional": true,
@@ -1680,7 +1715,11 @@
    "Flash - {{Contract Advent|Cloud Contract/Heaven Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) Draw a card. Then, during this turn, give an opposing Spirit/Ultimate -10000 BP, and return it to the deckbottom when it reaches 0 BP.",
    "During OC [LV1][LV2] (When Attacks) (Once per Turn: Same Name) Send a core, besides , from your Trash to your Life."
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS69-052",
@@ -2206,7 +2245,11 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "colors": [
+     "red",
+     "yellow"
+    ]
    }
   ]
  },
@@ -2322,7 +2365,12 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "colors": [
+     "red",
+     "green",
+     "yellow"
+    ]
    },
    {
     "trigger": "STATIC",
@@ -2354,7 +2402,12 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "colors": [
+     "red",
+     "yellow",
+     "blue"
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -2416,7 +2469,8 @@
        },
        "if": {
         "controlName": "Contractor Gaia"
-       }
+       },
+       "may": true
       }
      ]
     },
@@ -2466,16 +2520,15 @@
    "actions": [
     {
      "do": "REFRESH_SPIRIT",
-     "n": 3,
      "match": {
       "family": [
        "Roaring Azure"
       ]
-     }
+     },
+     "count": 3
     },
     {
      "do": "REFRESH_SPIRIT",
-     "n": 3,
      "match": {
       "family": [
        "Roaring Azure"
@@ -2483,7 +2536,8 @@
      },
      "if": {
       "counterGe": 8
-     }
+     },
+     "count": 3
     }
    ]
   },
@@ -2585,17 +2639,7 @@
           "Primordial",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Reptile Beast",
-          "Primordial",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
+         "costGe": 3
         },
         {
          "family": [
@@ -2683,7 +2727,10 @@
      }
     ],
     "raw": "{{cs|4}} [LV2] Flash - (Either Attack Step) (Send four cores from this Nexus to the Void) Destroy a Nexus you or the opponent controls, and when destroys, if your counter is six or more, you can refresh a \"Primordial\" family Spirit you control.",
-    "once": false
+    "once": false,
+    "if": {
+     "attackStep": true
+    }
    }
   ],
   "revive": true,
@@ -2933,7 +2980,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -2944,7 +2990,8 @@
       },
       "types": [
        "Nexus"
-      ]
+      ],
+      "may": true
      },
      {
       "do": "BY",
@@ -2975,7 +3022,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -2986,7 +3032,8 @@
       },
       "types": [
        "Nexus"
-      ]
+      ],
+      "may": true
      },
      {
       "do": "BY",
@@ -3024,7 +3071,8 @@
     },
     "actions": [
      {
-      "do": "SYMBOL_PLUS_TURN",
+      "do": "SYMBOL_TARGET",
+      "n": 1,
       "color": "red",
       "match": {
        "family": [
@@ -3097,7 +3145,11 @@
    "{{Contract Advent|Machine Contract & C5 or more|(Start of Opposing Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents/Blocks) Look at the entire opposing Hand, and summon a Cost 5 or more Spirit card/Ultimate card among them, without paying the cost. However, any (When Summoned) effects of the Spirit/Ultimate can't activate, and the opponent decides the cores to be put onto the target. That target must attack next if possible.",
    "[LV2] (When Blocks) Send the (Soul Core) from your Trash to this Spirit."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS69-X07",

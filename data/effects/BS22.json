@@ -2,7 +2,8 @@
  {
   "id": "BS22-002",
   "mechanics": [
-   "Clash"
+   "Clash",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -360,7 +361,8 @@
  {
   "id": "BS22-024",
   "mechanics": [
-   "Charge"
+   "Charge",
+   "Bunshin"
   ],
   "fxComplete": false,
   "residual": [
@@ -802,7 +804,8 @@
  {
   "id": "BS22-042",
   "mechanics": [
-   "Holy Life"
+   "Holy Life",
+   "Rush"
   ],
   "effects": [
    {
@@ -1321,13 +1324,15 @@
       "hasSymbol": "white"
      }
     }
-   ]
+   ],
+   "noMain": true
   }
  },
  {
   "id": "BS22-X01",
   "mechanics": [
-   "Clash"
+   "Clash",
+   "Rush"
   ],
   "effects": [
    {
@@ -1371,13 +1376,13 @@
        "family": [
         "Terra Dragon"
        ]
-      },
-      "if": {
-       "hasSymbol": "green"
       }
      }
     ],
-    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Once per turn, refresh all \"Terra Dragon\" family Spirits you control."
+    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Once per turn, refresh all \"Terra Dragon\" family Spirits you control.",
+    "if": {
+     "hasSymbol": "green"
+    }
    }
   ],
   "fxComplete": true
@@ -1385,7 +1390,8 @@
  {
   "id": "BS22-X03",
   "mechanics": [
-   "Bunshin"
+   "Bunshin",
+   "Charge"
   ],
   "effects": [
    {
@@ -1422,7 +1428,8 @@
  {
   "id": "BS22-X05",
   "mechanics": [
-   "Holy Life"
+   "Holy Life",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [

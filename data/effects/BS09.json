@@ -555,7 +555,11 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by opposing Spirits, refresh a Yellow Spirit you control."
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by opposing Spirits, refresh a Yellow Spirit you control.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true
@@ -614,6 +618,17 @@
   "fxComplete": true
  },
  {
+  "id": "BS09-031",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] When a Spirit with only 3000BP or less attacks, neither player loses Life Cores.",
+   "[LV2] Ice Wall: Green - (Opponent's Turn) When the opponent uses the effect of a Green Magic, by exhausting this Spirit, negate that effect."
+  ],
+  "mechanics": [
+   "Ice Wall"
+  ]
+ },
+ {
   "id": "BS09-033",
   "fxComplete": true,
   "effects": [
@@ -641,6 +656,17 @@
      "noUlt": true
     }
    }
+  ]
+ },
+ {
+  "id": "BS09-034",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Ice Wall: Green/Blue - (Opponent's Turn) When the opponent uses the effect of a Green/Blue Magic, by exhausting this Spirit, negate that effect.",
+   "[LV2] This Spirit gains +2000BP for every \"Ice Princess\" Attribute Spirit on your Field."
+  ],
+  "mechanics": [
+   "Ice Wall"
   ]
  },
  {
@@ -956,7 +982,8 @@
  {
   "id": "BS09-054",
   "mechanics": [
-   "Tribute"
+   "Tribute",
+   "Assault"
   ],
   "fxComplete": true,
   "tribute": {
@@ -1365,6 +1392,18 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3] (When Summoned) If the opponent has six or more cards in Hand, return three opposing Spirits without Tribute to the decktop in any order."
+  ]
+ },
+ {
+  "id": "BS09-X40",
+  "fxComplete": false,
+  "residual": [
+   "Tribute: Cost 5 or more &rarr; Void - After paying for the summon cost, you must send all cores from a Cost 5 or more Spirit you control to the Void.",
+   "[LV1][LV2] (When Attacks) When only the opposing Spirit is destroyed by BP comparison, discard 15 cards from the opposing decktop.",
+   "[LV2] (When Attacks) Cores on the Spirit blocking this Spirit cannot be removed."
+  ],
+  "mechanics": [
+   "Tribute"
   ]
  }
 ]

@@ -43,16 +43,18 @@ Object.assign(FX_ACTIONS, {
       if (!t) { c.ctx.did = false; return; }
       removeFrom(c.p.soulState, t); t.inSoulState = false; c.p.hand.push(t); handUp(c.p, 1); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} returns from Soul State to the Hand.`);
     } },
-  SOUL_SUMMON: { chk: a => hasMatch(a.match) && (a.pay == null || typeof a.pay === 'boolean') && (a.once == null || a.once === true) && (a.reduceAll == null || (a.reduceAll === true && a.pay === true)), txt: a => `summon/deploy a matching card from Soul State${a.pay ? ' (paying its cost)' : ''}${a.orReturn ? ', or return it to the Hand' : ''}`,
-    cands: (c, a) => c.p.soulState.filter(x => fxMatch(CARDS[x.id], a.match) && (a.orReturn || (a.reduceAll ? canPlaceN(c.p, x, reducedCost(CARDS[x.id])) : canPlaceBy(c.p, x, a.pay)))),
+  SOUL_SUMMON: { chk: a => hasMatch(a.match) && (a.pay == null || typeof a.pay === 'boolean') && (a.once == null || a.once === true) && (a.reduceAll == null || (a.reduceAll === true && a.pay === true)) && (a.payN == null || (a.pay === true && !a.reduceAll && Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 5)), txt: a => `summon/deploy a matching card from Soul State${a.payN != null ? ` (paying ${a.payN} cost)` : a.pay ? ' (paying its cost)' : ''}${a.orReturn ? ', or return it to the Hand' : ''}`,
+    costN: (a, x) => a.payN != null ? a.payN : a.reduceAll ? reducedCost(CARDS[x.id]) : null,
+    fits: (c, a, x) => { const n = FX_ACTIONS.SOUL_SUMMON.costN(a, x); return n != null ? canPlaceN(c.p, x, n) : canPlaceBy(c.p, x, a.pay); },
+    cands: (c, a) => c.p.soulState.filter(x => fxMatch(CARDS[x.id], a.match) && (a.orReturn || FX_ACTIONS.SOUL_SUMMON.fits(c, a, x))),
     can: (c, a) => FX_ACTIONS.SOUL_SUMMON.cands(c, a).length > 0 && !(a.once && c.p.onceUsed && c.p.onceUsed['ssum:' + CARDS[c.src.id].name] === G.turnNo),      // v429 once: "(Once per Turn: Same Name)"
     run: async (c, a) => {
       if (a.once && !FX_ACTIONS.SOUL_SUMMON.can(c, a)) { c.ctx.did = false; return; }
       const t = await chooseCard(c, FX_ACTIONS.SOUL_SUMMON.cands(c, a), `✨ ${CARDS[c.src.id].name}`, 'Choose a card in Soul State.', true);
       if (!t) { c.ctx.did = false; return; }
-      let summon = a.reduceAll ? canPlaceN(c.p, t, reducedCost(CARDS[t.id])) : canPlaceBy(c.p, t, a.pay);
+      let summon = FX_ACTIONS.SOUL_SUMMON.fits(c, a, t); const costN = FX_ACTIONS.SOUL_SUMMON.costN(a, t);
       if (summon && a.orReturn && !c.p.cpu) summon = (await ask({ title: `✨ ${CARDS[t.id].name}`, peek: true, wide: true, html: 'Summon/deploy it, or return it to your Hand?', cards: cardIds([t]), buttons: [{ label: 'Summon / deploy', cls: 'primary', value: true }, { label: 'Return to Hand', cls: 'blue', value: false }] }, c.p.key)) !== false;
-      if (summon) { if (!(await summonBy(c.p, t, a.pay, a.reduceAll ? { costN: reducedCost(CARDS[t.id]) } : undefined))) { c.ctx.did = false; return; } if (a.once) { c.p.onceUsed = c.p.onceUsed || {}; c.p.onceUsed['ssum:' + CARDS[c.src.id].name] = G.turnNo; } }
+      if (summon) { if (!(await summonBy(c.p, t, a.pay, costN != null ? { costN } : undefined))) { c.ctx.did = false; return; } if (a.once) { c.p.onceUsed = c.p.onceUsed || {}; c.p.onceUsed['ssum:' + CARDS[c.src.id].name] = G.turnNo; } }
       else { removeFrom(c.p.soulState, t); t.inSoulState = false; c.p.hand.push(t); handUp(c.p, 1); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} returns from Soul State to the Hand.`); }
     } },
   /* v217 Soul Awaken: "send the Soul Core from your Field/Trash to this Spirit; if you did, refresh this Spirit, once per turn." */
@@ -150,6 +152,7 @@ Object.assign(FX_ACTIONS, {
         if (CARDS[x.id].trashCore) await trashCoreGw(c);      // v447 Acid Shot: "When you've done so, +1 core to one of your Grandwalker Nexuses"
       }
       await sentToTrashFx(c, top, 'deck');               // v0.47 Whirling Tide / Thunder Counter / Hades Disaster
+      if (a.orCounter && k > 0 && (c.p.cpu ? c.p.count < 5 : await ask({ title: `✨ ${CARDS[c.src.id].name}`, html: `Neo-Core Charge: +${k} core${k === 1 ? '' : 's'}. Take +1 counter in place of one of them?`, buttons: [{ label: '+1 counter', cls: 'primary', value: true }, { label: 'Cores only', cls: 'cancel', value: false }] }, c.p.key))) { k--; await FX_ACTIONS.COUNTER.run(c, { n: 1 }); }      // v671 Contract Field "instead of +1 core, you can +1 counter": once per Charge (official Q&A of BS71-CX03)
       let got = 0; if (fieldList(c.p).includes(c.src)) for (let j = 0; j < k; j++) { if (a.void ? (!a.max || c.src.cores < a.max) && (takeFromVoid(c.p, 1), c.src.cores++, true) : voidCore(c.p, c.src)) got++; }      // v420 void:true = Oracle (cores come from the Void, max = cap on this Nexus)
       c.ctx.did = got > 0; if (got) log(`${CARDS[c.src.id].name}: +${got} core${got === 1 ? '' : 's'}.`);
       if (a.pickToHand) {      // v442 "add one of the cards sent to the Trash by this Nexus' Core Charge to the Hand" (Grandwalker Alex-Lolo)
@@ -163,7 +166,7 @@ Object.assign(FX_ACTIONS, {
   /* "send your Soul Core to any <name> Nexus": from the Trash, the Reserve or a card where it can leave without depleting a Spirit.
      ask:true = "you can" inside the effect (the human is asked, the CPU does it). Fires SOUL_PLACED for the Nexus. */
   TRASH_CORES_TO: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (hasMatch(a.match) || a.toAttacker === true || a.toReserve === true || a.toLife === true || a.toSelf === true || a.toPick === true) && (a.notAttacker == null || a.notAttacker === true) && (a.perDestroyed == null || (a.perDestroyed === true && a.toSelf === true)) && (a.all == null || (a.all === true && a.toPick === true)), txt: a => a.toLife ? `send ${a.n} core (not the Soul Core) from your Trash to your Life` : a.toSelf ? `send ${a.perDestroyed ? 'a core for each Spirit destroyed' : a.n + ' core(s)'} (not the Soul Core) from your Trash to this Spirit` : a.toReserve ? `send ${a.n} core (not the Soul Core) from your Trash to your Reserve` : a.toAttacker ? `send up to ${a.n} cores (not the Soul Core) from your Trash to the attacking Spirit` : `send up to ${a.n} cores (not the Soul Core) from your Trash to ${a.onlyCards ? '' : 'your Reserve and '}your matching Spirits/Nexuses${a.thenDestroyNexus ? '; when you do, destroy an opposing Nexus' : ''}`,
-    can: c => c.p.trashCores.n > 0,
+    can: (c, a) => c.p.trashCores.n > 0 || !!(a && a.all && c.p.trashCores.soul),
     run: async (c, a) => {
       let moved = 0, fixed; const got = new Map();      // fixed: a.one picks the one target for every core
       if (a.toAttacker) {
@@ -174,6 +177,7 @@ Object.assign(FX_ACTIONS, {
         const t = L.length === 1 ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit that receives the Trash cores (glowing).`);
         if (!t) { c.ctx.did = false; return; }
         const m = a.all ? c.p.trashCores.n : Math.min(a.n, c.p.trashCores.n); c.p.trashCores.n -= m; t.cores += m; moved = m; got.set(t, m);
+        if (a.all && c.p.trashCores.soul) { c.p.trashCores.soul = false; t.soul = true; moved++; }      // v671 "every core": the Soul Core too
       } else if (a.toSelf) {      // v0.197 "send a core from your Trash to this Spirit" (perDestroyed: for each Spirit the effect destroyed)
         const t = c.src; if (!c.p.spirits.includes(t)) { c.ctx.did = false; return; }
         const m = Math.min(a.perDestroyed ? a.n * (c.ctx.destroyedN || 0) : a.n, c.p.trashCores.n); c.p.trashCores.n -= m; t.cores += m; moved = m; got.set(t, m);
@@ -188,7 +192,7 @@ Object.assign(FX_ACTIONS, {
         let t = null;
         if (a.onlyCards && !L.length) break;
         if (a.one && fixed !== undefined) t = fixed;
-        else if (c.p.cpu) t = L.filter(x => CARDS[x.id].type === 'Spirit').sort((x, y) => bpOf(y) - bpOf(x))[0] || null;
+        else if (c.p.cpu) t = L.filter(x => CARDS[x.id].type === 'Spirit').sort((x, y) => bpOf(y) - bpOf(x))[0] || (a.onlyCards ? L[0] : null);
         else if (a.onlyCards && L.length === 1) t = L[0];
         else {
           const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Core ${j + 1} of up to ${a.n} from your Trash: where does it go?`,

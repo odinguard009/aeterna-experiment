@@ -85,7 +85,7 @@ test('K-1160 BS74-001 Eurymeteos: High Speed on the opposing turn only; When Sum
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${pre}
     const e = BS.mkInst('BS74-001'); P.hand = [e]; P.reserve.n = 5; P.nexus = []; P.trash = [BS.mkInst('BS74-CX01')];
-    G.active = P.key; const mine = highSpeedOK(P, e); G.active = O.key; const theirs = highSpeedOK(P, e);
+    G.step = 5; G.active = P.key; const mine = highSpeedOK(P, e); G.active = O.key; const theirs = highSpeedOK(P, e);
     await highSpeedSummon(P, e);
     return { mine, theirs, nexus: P.nexus.length, trash: P.trash.length, partial: BS.CARDS['BS74-001'].partial }; })()`);
   assert.deepEqual(r, { mine: false, theirs: true, nexus: 1, trash: 3, partial: false }); // the revived Nexus' own When Summoned trashes 3 deck cards
@@ -128,7 +128,7 @@ test('K-1163 BS74-008 Ichziyon: set Mirage sends 2 Trash cores to an attacking L
     const at = BS.mkInst('BS74-006'); at.cores = 3; P.spirits = [at]; P.trashCores.n = 5; P.trashCores.soul = true; P.reserve.soul = false;
     await BS.fireFx(P, 'ALLY_ATTACKS', at, { attacker: at });
     const cores = at.cores, tr = P.trashCores.n;
-    G.active = O.key; const listed = BS.activatable(P, m, 'FLASH').length; G.active = P.key; const mine = BS.activatable(P, m, 'FLASH').length; G.active = O.key;
+    G.step = 5; G.active = O.key; const listed = BS.activatable(P, m, 'FLASH').length; G.active = P.key; const mine = BS.activatable(P, m, 'FLASH').length; G.active = O.key;
     const idx = BS.CARDS['BS74-008'].effects.findIndex(e => e.trigger === 'ACTIVATE');
     const ok = await BS.activateFx(P, m, idx);
     return { cores, tr, listed, mine, ok, onField: P.spirits.includes(m), mir: !!P.mirage, soul: nx.soul, partial: BS.CARDS['BS74-008'].partial }; })()`);

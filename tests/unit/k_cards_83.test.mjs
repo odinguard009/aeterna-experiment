@@ -49,19 +49,19 @@ test('K-890 BS27-008 reveals 7, summons an Astral Guardian Spirit free and disca
   assert.deepEqual(r, [2, true, 6, 1], JSON.stringify(r));
 });
 
-test('K-891 BS03-050 gains +1000 BP per Magic use in your Attack Step (LV2)', async () => {
+test('K-891 BS03-050 gains +1000 BP per Magic use while it attacks (LV2)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true;
-    const a = BS.mkInst('BS03-050'); a.cores = 3; P.spirits = [a]; G.active = P.key; G.step = 5; const m = BS.mkInst('BS01-129'); const b = BS.bpOf(a);
+    const a = BS.mkInst('BS03-050'); a.cores = 3; P.spirits = [a]; G.active = P.key; G.step = 5; G.attacker = a; const m = BS.mkInst('BS01-129'); const b = BS.bpOf(a);
     await BS.fireFx(P, 'MAGIC_USED', null, { subject: m }); const d1 = BS.bpOf(a) - b;
-    G.step = 3; const b2 = BS.bpOf(a); await BS.fireFx(P, 'MAGIC_USED', null, { subject: m }); return [d1, BS.bpOf(a) - b2]; })()`);
+    G.attacker = null; const b2 = BS.bpOf(a); await BS.fireFx(P, 'MAGIC_USED', null, { subject: m }); return [d1, BS.bpOf(a) - b2]; })()`);
   assert.deepEqual(r.map(x => Math.max(x, 0) === 0 ? 0 : 1), [1, 0], JSON.stringify(r));
 });
 
 test('K-892 BS11-040 refreshes on your Magic use only while braved (LV2)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true;
-    const a = BS.mkInst('BS11-040'); a.cores = 3; a.exhausted = true; P.spirits = [a]; G.active = P.key; G.step = 5; const m = BS.mkInst('BS01-129'); const out = [];
+    const a = BS.mkInst('BS11-040'); a.cores = 3; a.exhausted = true; P.spirits = [a]; G.active = P.key; G.step = 5; G.attacker = a; const m = BS.mkInst('BS01-129'); const out = [];
     await BS.fireFx(P, 'MAGIC_USED', null, { subject: m }); out.push(a.exhausted);
     a.brave = BS.mkInst('BS10-061'); await BS.fireFx(P, 'MAGIC_USED', null, { subject: m }); out.push(a.exhausted); return out; })()`);
   assert.deepEqual(r, [true, false], JSON.stringify(r));

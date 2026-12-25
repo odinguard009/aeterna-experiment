@@ -43,7 +43,7 @@ test('K-458 BS42-029 (When Attacks): a Void core, then an opposing Spirit is exh
   assert.deepEqual(r, [1, true], JSON.stringify(r));
 });
 
-test('K-459 BS38-RV013 (When Blocks): a Void core, then it refreshes once per turn', async () => {
+test('K-459 BS38-RV013 (When Blocks): a Void core, every time; the refresh is once per turn', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async spec => {
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
@@ -59,5 +59,5 @@ test('K-459 BS38-RV013 (When Blocks): a Void core, then it refreshes once per tu
     return [on, t.cores - c1, t.exhausted];
   }, SPEC('core-by-three'));
   assert.deepEqual(r[0], [1, false], JSON.stringify(r));
-  assert.deepEqual(r[1], 0, JSON.stringify(r));
+  assert.deepEqual(r[1], 1, JSON.stringify(r));
 });

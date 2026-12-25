@@ -25,6 +25,18 @@
   ]
  },
  {
+  "id": "SD44-003",
+  "fxComplete": false,
+  "residual": [
+   "While your Life is three or less, this card becomes Cost 4.",
+   "[LV1][LV2][LV3] (Either Attack Step) All your \"Fencer\" family Spirits gain +3000 BP.",
+   "[LV2][LV3] (When Attacks) Destroy an opposing 10000 BP or less Spirit. {{Rush|God}} (While you have a God symbol, the following effect activates next.) : At the end of battle, send an opposing Life to their Reserve."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
   "id": "SD44-004",
   "fxComplete": true,
   "effects": [
@@ -51,30 +63,49 @@
     ],
     "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) (Red Core): Draw a card."
    }
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD44-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 4 ()}} Return an opposing 7000 BP or less Spirit to the deckbottom. When any Spirit is returned to the deckbottom by this effect, put a core from Void to any Red-only Grandwalker Nexus you control. After this effect resolves, put this card face-up on your Removed Zone."
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
   "id": "SD44-RV001",
-  "effects": [
-   {
-    "trigger": "ATTACKS",
-    "lv": [
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "DESTROY",
-      "bpLe": 6000
-     }
-    ],
-    "braved": true,
-    "raw": "When Braved [LV2][LV3] (When This Spirit Brave Attacks) Destroy an opposing 6000 BP or less Spirit."
-   }
-  ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2][LV3] (Your Attack Step) All your Red Spirits can't be returned to your Hand/deck due to opposing Magic effects."
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Draw a card.",
+   "{{Rush|White}}",
+   "(While you have a White symbol, the following effect activates next)",
+   ": Return an opposing 6000 BP or less Spirit to the Hand.",
+   "[LV2][LV3]",
+   "All your \"Fencer\" family Spirits can't return from the Field to the Hand/Deck by opposing effects."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD44-RV002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks)",
+   "Return an opposing 12000 BP or less Spirit to the Hand.",
+   "{{Rush|God}}",
+   "(While you have a God symbol, the following effect activates next)",
+   ": Draw a card. Then, you can summon an \"Exalted Sword\" family Brave card from your Hand or beside your Hand by paying one cost."
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -87,8 +118,11 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
-  }
+   "costGe": 5
+  },
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "SD44-RV004",
@@ -96,13 +130,29 @@
    "bp": 5000,
    "costGe": 5
   },
-  "mechanics": [
-   "Heavy Armor"
-  ],
   "fxComplete": false,
   "residual": [
-   "When Braved {{ha|Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Green/White/Yellow/Blue Spirit/Brave/Nexus/Magic effects.",
-   "When Braved This Spirit's Rush effects activate, ignoring the conditions."
+   "Flash - {{Accel|Cost 4 ( (White Core) (White Core) (God Core))}}",
+   "Return an opposing Spirit/Ultimate to the Hand. After this effect resolves, put this card face-up beside your Hand.",
+   "{{bracon|Cost 5 or more}}",
+   "When Braved Heavy Armor: Red/Green/Yellow/Blue",
+   "This Spirit is unaffected by opposing Red/Green/Yellow/Blue Spirit/Brave/Nexus/Magic effects.",
+   "When Braved",
+   "This Spirit's Rush activates ignoring its condition."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "SD44-X02",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Besides (Soul Core), you can send two cores from your Trash to one of your White Grandwalker Nexuses. Also, discard an opposing Burst. {{Rush|God}} (While you have a God symbol, the effect below activates next) : Return two opposing Spirits/Ultimates to the Hand.",
+   "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit can refresh. {{Rush|God}} (While you have a God symbol, the effect below activates next.) : You can draw a card."
+  ],
+  "mechanics": [
+   "Rush"
   ]
  }
 ]

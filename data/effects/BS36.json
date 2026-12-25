@@ -700,10 +700,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "braved": true,
@@ -735,7 +732,7 @@
     "trigger": "ATTACKS",
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 3
      }
     ],

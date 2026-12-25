@@ -211,8 +211,8 @@ FX_ACTIONS.CORE_SELF_OR_NEXUS = { chk: a => hasMatch(a.match) && Object.keys(a).
   } };
 /* v494 STATIC flag FREE_REDUCTION {n, match, lv}: "when you're summoning/deploying a <match> card, fulfill n of its reduction symbols" (v582 oppAtk: n in the opposing Attack Step) */
 function freeRed(p, card, r, tot) {
-  let n = 0; if (!G || tot < 1) return 0;
-  for (const src of fieldList(p)) { const L = lvNo(src); for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && (!e.lv || e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) n += e.oppAtk && G.step === 5 && G.active !== p.key ? e.oppAtk : e.n || 1; }
+  let n = 0; if (!G || tot < 1) return 0; const seen = new Set();      // v669 noStack: one copy of a (Can't Stack) card counts
+  for (const src of fieldList(p)) { const L = lvNo(src); for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && !e.colors && !(e.noStack && seen.has(CARDS[src.id].name)) && (!e.lv || e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) { n += e.oppAtk && G.step === 5 && G.active !== p.key ? e.oppAtk : e.n || 1; seen.add(CARDS[src.id].name); } }
   return n ? Math.min(tot, r + n) : 0;
 }
 /* v498 costPer {nexusTrash:true}: "for each Nexus you control, and each Nexus card in your Trash and the opposing Trash combined, this card's cost in Hand gets -n (Max -max)" (BS69-NX01); one counting helper for all costPer shapes (06-rules reads it) */
@@ -277,7 +277,7 @@ FX_ACTIONS.BANISH_SELF = { chk: a => Object.keys(a).every(k => ['do', 'if'].incl
 
 /* v505 STATIC with zone:'mirage' ("During Set ..." statics, BS70-002): flagActive also reads the owner's set Mirage, to 'own' + match only (no level; the Mirage is not on the Field). */
 function flagActive(owner, flag, subject, pred) {
-  return flagActiveField(owner, flag, subject, pred) || (!!G && !!owner && !!subject && !!owner.mirage && !!owner.mirage.mirage && fxEntries(owner.mirage).some(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === flag && e.to === 'own' && (!pred || pred(e)) && fxMatch(CARDS[subject.id], e.match, subject) && !notForUlt(owner.mirage, subject) && fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: owner.mirage })));
+  return flagActiveField(owner, flag, subject, pred) || (!!G && !!owner && !!subject && !!owner.mirage && !!owner.mirage.mirage && fxEntries(owner.mirage).some(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === flag && e.to === 'own' && (!pred || pred(e)) && fxMatch(CARDS[subject.id], e.match, subject) && !notNexus(e, subject) && !notForUlt(owner.mirage, subject) && fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: owner.mirage })));
 }
 
 /* v506 OWN_DISCARD ("When your Hand is discarded via your <X> effect", BS65-003): fired by runActions after an action whose own effect moved cards from the Hand to the Trash; ctx.by = the effect's source (the trigger's match tests it), ctx.discarded = the cards.

@@ -1,5 +1,18 @@
 [
  {
+  "id": "X13-03",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed - This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve.",
+   "In this case, cores to be put on this Spirit must also be from the Reserve.",
+   "[LV2][LV3] (When Attacks) Exhaust an opposing Spirit.",
+   "[LV3] (When Attacks) Once per turn, by sending a core from your Reserve to the Void, refresh this Spirit."
+  ],
+  "mechanics": [
+   "High Speed"
+  ]
+ },
+ {
   "id": "X13-04",
   "mechanics": [
    "Heavy Armor"
@@ -95,7 +108,9 @@
     ],
     "match": {
      "name": [
-      "Beach"
+      "Beach Trickster",
+      "The BeachVirgo Vielje",
+      "Nagisa Kaworu"
      ]
     },
     "if": {

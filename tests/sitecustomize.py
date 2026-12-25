@@ -7,7 +7,7 @@ try:
     _JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'prototype_cards.js'), encoding='utf-8').read()
     _orig = Page.goto
     def _file_url(url):
-        # Windows checkout (2026-10-31): the suites and tools/run_all.py use the Linux paths /mnt/... and /tmp/...; Python maps
+        # Windows checkout (2026-10-31): the suites and tests/run_all.py use the Linux paths /mnt/... and /tmp/...; Python maps
         # them to C:\mnt and C:\tmp, but a file:/// URL has no drive and Chromium cannot open it. Add the drive when the file exists.
         if sys.platform != 'win32' or not isinstance(url, str) or not url.startswith('file:///'):
             return url

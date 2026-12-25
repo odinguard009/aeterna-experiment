@@ -16,6 +16,10 @@
     "match": {
      "costGe": 7,
      "type": "Spirit"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
     }
    }
   ]
@@ -423,7 +427,8 @@
     "actions": [
      {
       "do": "EXHAUST_OPP",
-      "n": 2
+      "n": 2,
+      "oppChooses": true
      }
     ],
     "raw": "[LV1] (When Summoned) The opponent exhaust two Spirits they control."
@@ -544,7 +549,8 @@
     ],
     "match": {
      "noUlt": true
-    }
+    },
+    "byAttack": true
    }
   ]
  },
@@ -652,7 +658,18 @@
      "to": "hand",
      "kind": "spirit",
      "if": {
-      "controlName": "Strike"
+      "ownCtrlMatch": {
+       "type": "Spirit",
+       "name": [
+        "Strike-Siegwurm",
+        "Strikewurm",
+        "Strike Gundam",
+        "Strike Freedom",
+        "Strike Rouge",
+        "Strike-Apollodragon",
+        "Bloody Strike"
+       ]
+      }
      }
     }
    ]

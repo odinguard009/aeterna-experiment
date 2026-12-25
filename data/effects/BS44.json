@@ -68,6 +68,17 @@
   ]
  },
  {
+  "id": "BS44-008",
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 5 ()}} Destroy an opposing 12000 BP or less Spirit. After this effect resolves, put this card face-up on your Removed Zone. If you control any \"Terra Dragon\" family Spirit with Advent, instead of sending it to the Removed Zone, you can add this card as a pre-advent to it.",
+   "[LV1][LV2] While you control any Spirit with Advent, this Spirit gains an extra Red symbol."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
   "id": "BS44-011",
   "effects": [
    {
@@ -221,7 +232,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "soulToo": true
      },
      {
       "do": "DRAW",
@@ -341,6 +353,10 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] Whirlwind: 1 - (When Summoned) Heavy exhaust one opposing Spirit/Ultimate. (Heavily exhausted cards are turned upside down and become exhausted after refreshing once.)"
+  ],
+  "mechanics": [
+   "High Speed",
+   "Whirlwind"
   ]
  },
  {
@@ -594,7 +610,8 @@
        "costLe": 5
       },
       "pay": true,
-      "rest": "either"
+      "rest": "either",
+      "payN": 1
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Summon one Cost 5 or less \"Machine Beast\" family Spirit card among them by paying one cost. Return any remaining cards to either the decktop or deckbottom, in any order."
@@ -849,6 +866,18 @@
   ]
  },
  {
+  "id": "BS44-064",
+  "fxComplete": false,
+  "residual": [
+   "While you have any \"Beast Head\" family Spirit card in your Trash, this set Burst is unaffected by opposing effects.",
+   "☼[ Burst: After Your Life Decreases] Ignoring the Cost of Braves, destroy one opposing Cost 8 or less Spirit. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] Assault: 1 - (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
+  ],
+  "mechanics": [
+   "Assault"
+  ]
+ },
+ {
   "id": "BS44-066",
   "mechanics": [
    "Advent"
@@ -1018,7 +1047,8 @@
      "to": "hand",
      "kind": "spirit",
      "bpLe": 7000,
-     "all": true
+     "all": true,
+     "noBraveBp": true
     }
    ]
   }
@@ -1110,7 +1140,8 @@
      }
     ],
     "once": true,
-    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to your Reserve."
+    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to your Reserve.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",
@@ -1255,7 +1286,8 @@
  {
   "id": "BS44-RV004",
   "mechanics": [
-   "Rush"
+   "Rush",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -1672,7 +1704,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",
@@ -1722,7 +1755,11 @@
      "white",
      "yellow",
      "blue"
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ]
  }

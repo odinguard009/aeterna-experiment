@@ -27,6 +27,7 @@
  ],
  "effect": [
   "fxComplete",
+  "alsoNamed",
   "residual",
   "effects",
   "magic",
@@ -36,6 +37,7 @@
   "legacy",
   "highSpeed",
   "highSpeedIf",
+  "highSpeedLv",
   "highSpeedOnce",
   "highSpeedCost",
   "highSpeedBeds",

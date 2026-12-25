@@ -29,7 +29,7 @@
      "ctrl": {
       "n": 1,
       "type": "Spirit",
-      "keyword": "Evolution"
+      "keyword": "Awaken"
      }
     },
     "lv": [
@@ -39,6 +39,17 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS03-006",
+  "fxComplete": false,
+  "residual": [
+   "Eng Version= [LV1][LV2][LV3] (Flash Step) Evolution - You may move any number of cores from spirits you control to this spirit.",
+   "[LV2][LV3] (When Attacks) You may destroy target spirit with the same BP as this spirits BP."
+  ],
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS03-007",
@@ -118,8 +129,11 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "bpLe": 2000
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpLe": 2000
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) You can destroy an opposing 2000 BP or less Spirit."
@@ -219,10 +233,13 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "match": {
-       "coresGe": 2,
-       "coresLe": 2
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "match": {
+        "coresGe": 2,
+        "coresLe": 2
+       }
       }
      }
     ],
@@ -613,8 +630,7 @@
      2
     ],
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -763,7 +779,8 @@
     "to": "own",
     "match": {
      "name": [
-      "Arcana"
+      "Arcana",
+      "Aracna-Suit-Dragon"
      ]
     },
     "lv": [
@@ -1543,7 +1560,8 @@
      "actions": [
       {
        "do": "EXHAUST_ALL_OPP",
-       "bpLe": 2000
+       "bpLe": 2000,
+       "both": true
       }
      ]
     },
@@ -1795,7 +1813,8 @@
           "n": 1
          }
         ]
-       }
+       },
+       "later": true
       }
      ]
     },
@@ -1822,7 +1841,7 @@
      "value": 0,
      "actions": [
       {
-       "do": "CRUSH",
+       "do": "MILL_OPP",
        "n": 5
       }
      ]

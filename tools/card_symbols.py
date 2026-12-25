@@ -85,7 +85,9 @@ def tables():
         d = json.load(open(f'{SRC}{f}.json', encoding='utf-8'))
         for c in (d['cards'] if 'cards' in d else [dict(v, id=k) for k, v in d.items() if isinstance(v, dict)]) if isinstance(d, dict) else d:
             if c.get('source'): src[c['id']] = urllib.parse.unquote(c['source'].split('/wiki/')[-1]).replace('_', ' ')
-    return img, page, name, src, json.load(open(SRC + 'official-fields.json', encoding='utf-8'))
+    off = json.load(open(SRC + 'official-fields.json', encoding='utf-8'))
+    extra = json.load(open(SRC + 'official-extra.json', encoding='utf-8'))['cards']      # a two-sided card (id with a T) is its BACK side there
+    return img, page, name, src, {**{k: v for k, v in extra.items() if '-T' not in k}, **off}
 
 
 # read from the card picture: the wiki infobox has no symbol for these

@@ -111,20 +111,6 @@
   "id": "BS72-014",
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "lv": [
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "DESTROY",
-      "bpLeSelf": true
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
-   },
-   {
     "trigger": "SUMMONED",
     "lv": [
      1,
@@ -165,6 +151,20 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
    }
   ],
   "fxComplete": true
@@ -197,7 +197,7 @@
       "cost": {
        "do": "OWN_NEXUS_CORE_TO_VOID",
        "n": 1,
-       "name": "Nyx"
+       "name": "Contractor Nyx"
       },
       "then": [
        {
@@ -225,7 +225,7 @@
       "cost": {
        "do": "OWN_NEXUS_CORE_TO_VOID",
        "n": 1,
-       "name": "Nyx"
+       "name": "Contractor Nyx"
       },
       "then": [
        {
@@ -1177,7 +1177,7 @@
   "mechanics": [
    "Contract Field"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "brave": {
    "bp": 10000,
    "family": [
@@ -1213,6 +1213,9 @@
     },
     "noStack": true
    }
+  ],
+  "residual": [
+   "This card/Brave is not counted in the number of Braves your mono-blue \"Contractor Nuadha\" can be combined with."
   ]
  },
  {
@@ -1400,15 +1403,6 @@
    "effect": "ACTIONS",
    "value": 0,
    "rtn": true,
-   "oppAttackHand": {
-    "gwToVoid": 1,
-    "match": {
-     "name": [
-      "Contractor Nyx"
-     ]
-    },
-    "trash": true
-   },
    "actions": [
     {
      "do": "SUMMON_HAND",
@@ -1421,10 +1415,22 @@
      "costLe": 7
     },
     {
-     "do": "MAGIC_BOTTOM",
-     "oppTurn": true
+     "do": "MAGIC_BOTTOM"
     }
-   ]
+   ],
+   "trashUse": {
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "gwToVoid": 1,
+    "match": {
+     "name": [
+      "Contractor Nyx"
+     ]
+    },
+    "onceGame": true
+   }
   }
  },
  {
@@ -1617,17 +1623,7 @@
           "Primordial",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
-        },
-        {
-         "family": [
-          "Darkling",
-          "Primordial",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
+         "costGe": 3
         },
         {
          "family": [
@@ -1806,7 +1802,8 @@
      "allowBrave": true,
      "types": [
       "Brave"
-     ]
+     ],
+     "may": true
     },
     {
      "do": "DESTROY",

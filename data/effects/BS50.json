@@ -148,6 +148,18 @@
   ]
  },
  {
+  "id": "BS50-020",
+  "fxComplete": false,
+  "residual": [
+   "Immortality: 0/1/2 - (Either Attack Step) You can summon this card from your Trash when your Cost 0/1/2 Spirit is destroyed.",
+   "[LV1][LV2] (When Attacks) Send a core from any opposing Spirit/Ultimate to the Reserve. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) : During this battle, an opposing Spirit can't block."
+  ],
+  "mechanics": [
+   "Immortality",
+   "Rush"
+  ]
+ },
+ {
   "id": "BS50-022",
   "mechanics": [
    "Rush"
@@ -255,7 +267,8 @@
       "do": "OPP_REMOVE_HAND_RANDOM"
      }
     ],
-    "raw": "[LV1][LV2] (Your Attack Step) When your \"Blade Beast\" family Spirit attacks, put a random card from the opposing Hand face-up onto the Removed Zone. This effect doesn't stack."
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Blade Beast\" family Spirit attacks, put a random card from the opposing Hand face-up onto the Removed Zone. This effect doesn't stack.",
+    "noStack": true
    },
    {
     "trigger": "ATTACKS",
@@ -350,7 +363,11 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced, exhaust an opposing Spirit."
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced, exhaust an opposing Spirit.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true
@@ -446,10 +463,15 @@
       "match": {
        "family": [
         "Armed Machine"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
        ]
       },
       "pay": true,
-      "rest": "trash"
+      "rest": "trash",
+      "payN": 1
      }
     ],
     "raw": "[LV2] (When Attacks) You can reveal a card from your decktop. If it's an \"Armed Machine\" family Spirit/Ultimate card, you can pay one cost to summon it. Discard any remaining cards."
@@ -905,8 +927,7 @@
       "do": "DECK_TO_TRASH_CORES",
       "n": 3,
       "match": {
-       "costGe": 3,
-       "type": "Spirit"
+       "costGe": 3
       },
       "void": true,
       "max": 5,
@@ -932,7 +953,8 @@
       "n": 1,
       "max": 5
      }
-    ]
+    ],
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",
@@ -1138,7 +1160,8 @@
  {
   "id": "BS50-X04",
   "mechanics": [
-   "Grand Advent"
+   "Grand Advent",
+   "Heavy Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -1350,7 +1373,8 @@
       "n": 1,
       "max": 15
      }
-    ]
+    ],
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",

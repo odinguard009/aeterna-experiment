@@ -72,7 +72,7 @@ test('K-937 BS01-087 each player moves 1 core from a Spirit to the Trash', async
   assert.deepEqual(r, [1, 2, [1, 2]]);
 });
 
-test('K-938 BS03-143 / BS06-102 / BS10-113 / BS04-097 grant turn-long effects to the matching Spirits', async () => {
+test('K-938 BS03-143 / BS06-102 / BS10-113 grant turn-long effects to the matching Spirits; BS04-097 gives +3000 BP to the attacking one', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.turnNo = 11;
     const find = f => Object.keys(BS.CARDS).find(k => /^BS0/.test(k) && BS.CARDS[k].type === 'Spirit' && f(BS.CARDS[k]));
@@ -80,15 +80,15 @@ test('K-938 BS03-143 / BS06-102 / BS10-113 / BS04-097 grant turn-long effects to
     const fs = BS.mkInst(find(k => (k.families || []).includes('Fighting Spirit'))), wb = BS.mkInst(find(k => (k.families || []).includes('Winged Beast')));
     P.spirits = [crush, plain, fs, wb];
     const run = async id => BS.FX_ACTIONS.GRANT_FX.run({ p: P, opp: O, src: BS.mkInst(id), ctx: {} }, (BS.CARDS[id].magic.by ? BS.CARDS[id].magic.by.MAIN : BS.CARDS[id].magic).actions[0]);
-    await run('BS03-143'); const a = P.spirits.map(s => (s.grantFx || []).length);
-    P.spirits.forEach(s => { s.grantFx = []; });
-    await run('BS06-102'); const b = P.spirits.map(s => (s.grantFx || []).length);
-    P.spirits.forEach(s => { s.grantFx = []; });
-    await run('BS10-113'); const c = P.spirits.map(s => (s.grantFx || []).length);
-    P.spirits.forEach(s => { s.grantFx = []; });
-    await run('BS04-097'); const d = P.spirits.map(s => (s.grantFx || []).length);
+    await run('BS03-143'); const a = (G.battleNo = (G.battleNo || 0) + 1, P.spirits.map(s => { BS.turnGrantsOn(P, s); return (s.grantFx || []).length; }));
+    P.spirits.forEach(s => { s.grantFx = []; }); P.turnGrants = [];
+    await run('BS06-102'); const b = (G.battleNo = (G.battleNo || 0) + 1, P.spirits.map(s => { BS.turnGrantsOn(P, s); return (s.grantFx || []).length; }));
+    P.spirits.forEach(s => { s.grantFx = []; }); P.turnGrants = [];
+    await run('BS10-113'); const c = (G.battleNo = (G.battleNo || 0) + 1, P.spirits.map(s => { BS.turnGrantsOn(P, s); return (s.grantFx || []).length; }));
+    P.spirits.forEach(s => { s.grantFx = []; }); P.turnGrants = [];
+    wb.cores = 1; const d0 = P.spirits.map(s => BS.bpOf(s)); G.attacker = wb; G.step = 5; await BS.FX_ACTIONS.BP_PLUS.run({ p: P, opp: O, src: BS.mkInst('BS04-097'), ctx: {} }, BS.CARDS['BS04-097'].magic.actions[0]); const d = P.spirits.map((s, i) => BS.bpOf(s) - d0[i]);
     return [a, b, c, d]; })()`);
-  assert.deepEqual(r, [[1, 0, 0, 0], [1, 1, 1, 1], [0, 0, 1, 0], [0, 0, 0, 1]], JSON.stringify(r));
+  assert.deepEqual(r, [[1, 0, 0, 0], [1, 1, 1, 1], [0, 0, 1, 0], [0, 0, 0, 3000]], JSON.stringify(r));
 });
 
 test('K-939 BS12-077 Main grants a turn-long attack effect to Parasite / Shell Insect / Shellman Spirits', async () => {
@@ -99,7 +99,7 @@ test('K-939 BS12-077 Main grants a turn-long attack effect to Parasite / Shell I
     P.spirits = [ins, plain];
     const m = BS.CARDS['BS12-077'].magic;
     await BS.FX_ACTIONS.GRANT_FX.run({ p: P, opp: O, src: BS.mkInst('BS12-077'), ctx: {} }, m.by.MAIN.actions[0]);
-    return [P.spirits.map(s => (s.grantFx || []).length), m.timing]; })()`);
+    return [(G.battleNo = (G.battleNo || 0) + 1, P.spirits.map(s => { BS.turnGrantsOn(P, s); return (s.grantFx || []).length; })), m.timing]; })()`);
   assert.deepEqual(r, [[1, 0], ['MAIN', 'FLASH']], JSON.stringify(r));
 });
 
@@ -469,7 +469,7 @@ test('K-970 BS01-129 sends one core from an opposing Spirit to its owner Reserve
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; O.spirits.length = 0;
     const sp = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit'); const s = BS.mkInst(sp); s.cores = 3; O.spirits.push(s);
     const rs = O.reserve.n;
-    await BS.FX_ACTIONS.OPP_CORES_TO_RESERVE.run({ p: P, opp: O, src: BS.mkInst('BS01-129'), ctx: {} }, BS.CARDS['BS01-129'].magic.actions[0]);
+    await BS.FX_ACTIONS.EITHER_SIDE.run({ p: P, opp: O, src: BS.mkInst('BS01-129'), ctx: {} }, BS.CARDS['BS01-129'].magic.actions[0]);
     return [s.cores, O.reserve.n - rs]; })()`);
   assert.deepEqual(r, [2, 1], JSON.stringify(r));
 });
@@ -730,7 +730,7 @@ test('K-996 static BP: BS43-RV005 reaches one-core Spirits in the own attack ste
     const ids = Object.keys(BS.CARDS).filter(i => BS.CARDS[i].type === 'Spirit' && i !== 'BS43-RV005'); const t = BS.mkInst(ids[0]); t.cores = 1; P.spirits.push(t);
     const s = BS.mkInst('BS43-RV005'); s.cores = BS.CARDS['BS43-RV005'].levels[1].cores; P.spirits.push(s);
     G.turn = 'player'; G.step = 'attack'; const b0 = BS.bpOf(t); const e = BS.CARDS['BS43-RV005'].effects.filter(x => x.bp === 12000).length;
-    const w = BS.CARDS['BS31-011'].effects.find(x => x.bp === 10000); return [e, w.bp, w.if.selfSoul, w.match.family[0], typeof b0]; })()`);
+    const w = BS.CARDS['BS31-011'].effects.find(x => x.bp === 10000); return [e, w.bp, w.if.srcSoul, w.match.family[0], typeof b0]; })()`);
   assert.deepEqual(r, [2, 10000, true, 'War Dragon', 'number'], JSON.stringify(r));
 });
 

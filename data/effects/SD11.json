@@ -1,5 +1,27 @@
 [
  {
+  "id": "SD11-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] [Heavy Armor: Red] This Spirit is not affected by the effects of opposing Red Spirits/Braves/Nexuses/Magic.",
+   "[LV2] This Spirit is also treated as a Green Spirit."
+  ],
+  "mechanics": [
+   "Heavy Armor"
+  ]
+ },
+ {
+  "id": "SD11-003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Blocks) This Spirit gains +3000 BP.",
+   "[LV2] (When Blocks) Place 1 core from the Void on this Spirit. [Chain: Condition <Green Symbol>] (If you have a Green symbol, continue to activate the effect below.) Green: Exhaust an opposing Spirit."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
   "id": "SD11-004",
   "fxComplete": true,
   "effects": [
@@ -30,6 +52,23 @@
   ]
  },
  {
+  "id": "SD11-005",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Return an opposing 2000 BP or less Spirit to the Hand.",
+   "{{Rush|Green}}",
+   "(While you have a Green symbol, the following effect activates next)",
+   ": Put a core from the Void to this Spirit.",
+   "[LV2] Heavy Armor: Red/Blue",
+   "This Spirit is unaffected by opposing Red/Blue Spirit/Brave/Nexus/Magic effects."
+  ],
+  "mechanics": [
+   "Heavy Armor",
+   "Rush"
+  ]
+ },
+ {
   "id": "SD11-006",
   "fxComplete": true,
   "effects": [
@@ -50,6 +89,38 @@
   ]
  },
  {
+  "id": "SD11-007",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Opposing Attack Step) The opponent must attack at least once if possible.",
+   "[LV2] (When Blocks) This Spirit gets +3000 BP. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): Exhaust an opposing Spirit."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD11-009",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Blocks) When only the opposing Spirit is destroyed by comparing BP, send a core from the opposing Life to their Reserve. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): The opponent can't activate their Burst."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD11-010",
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] This Spirit is also treated as a Green Spirit.",
+   "When Braved [LV2][LV3] (When Brave Attacks) By exhausting an opposing 7000 BP or more Spirit, refresh this Spirit. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): Put a core from the Void to any of your Spirits."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
   "id": "SD11-011",
   "fxComplete": false,
   "residual": [
@@ -58,7 +129,7 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -82,7 +153,10 @@
      }
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "SD11-015",
@@ -109,7 +183,21 @@
      }
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "SD11-X01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Blocks) When only the opposing Spirit is destroyed by comparing BP, refresh this Spirit, and during this turn, this Spirit gains +3000 BP.",
+   "[LV3] (When Battles) Return an opposing Cost 6 or less Spirit to the Hand. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): Exhaust an opposing Spirit."
+  ],
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "SD11-X02",

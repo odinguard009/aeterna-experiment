@@ -1,5 +1,46 @@
 [
  {
+  "id": "PB44-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Hoshimiya Ichigo\"|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] Starlight Appeal (When Summoned/Advents) You can return an opposing 7000 BP or less Spirit to the deckbottom. Then, you can send a core from this Spirit to the Trash. When you've done so, your counter +1, and put a core from the Void to this Spirit.",
+   "During OC [LV1][LV2] (When Attacks) Return an opposing 10000 BP or less Spirit to the deckbottom."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "PB44-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Hoshimiya Ichigo\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) You can return two opposing 10000 BP or less Spirits to the deckbottom. If you have four counters or more, the \"10000 BP or less\" written in this effect changes to \"15000 BP or less\".",
+   "During OC & During Advent [LV1][LV2] Starlight Appeal When your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" would leave the Field due to the opponent, you can send a core from this Spirit to the Trash. When you've done so, all those targets remain on the Field, exhausted."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "PB44-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
+   "(Once per Turn: Same Name) When your \"Idol\" family Spirit attacks, your counters +2, and draw a card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "You can summon a Cost 4 or less \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" from your Hand, without paying the cost. If you have six counters or more, change the \"Cost 4 or less\" written in this effect to \"Cost 7 or less\""
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
+ },
+ {
   "id": "PB44-RV001",
   "fxComplete": false,
   "residual": [
@@ -26,7 +67,7 @@
  },
  {
   "id": "PB44-RV006",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -38,6 +79,35 @@
      "do": "END_ATTACK_AFTER_BATTLE"
     }
    ]
+  },
+  "residual": [
+   "Or, if you control \"Hoshimiya Ichigo\", including Soul State and being pre-advent, during this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits."
+  ]
+ },
+ {
+  "id": "PB44-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Hoshimiya Ichigo\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Return opposing LV1/LV2 Spirits, one of each, to the deckbottom.",
+   "During OC [LV1][LV2] Starlight Appeal (When Attacks) (Once per Turn: Same Name) You can send a core from this Spirit to the Trash. When you've done so, put a core from the Void to your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\", one of each."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "PB44-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Hoshimiya Ichigo\" & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] Starlight Appeal (When Advents/Attacks) You can return an opposing Spirit to the decktop. Then, you can send a core from this Spirit to the Trash. When you've done so, you can summon an \"Idol\" family Spirit card from your Hand, without paying the cost.",
+   "During OC & During Advent [LV1][LV2] (Your Turn) Every \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" you control gains an extra Yellow symbol, and is unaffected by opposing effects."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 10000
   }
  }
 ]

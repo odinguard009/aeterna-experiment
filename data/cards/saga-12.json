@@ -106,10 +106,12 @@
          "prev": true
         }
        }
-      ]
+      ],
+      "ask": true
      }
     ],
-    "raw": "[LV1][LV2] (Start of Your Attack Step) You can exhaust this Spirit. When you have done so, draw a card and destroy an opposing 3000 BP or less Spirit. When this effect destroys, refresh this Spirit. This effect doesn't stack."
+    "raw": "[LV1][LV2] (Start of Your Attack Step) You can exhaust this Spirit. When you have done so, draw a card and destroy an opposing 3000 BP or less Spirit. When this effect destroys, refresh this Spirit. This effect doesn't stack.",
+    "noStack": true
    }
   ],
   "fxComplete": true,
@@ -745,11 +747,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "MILL",
-      "n": 3
+      "n": 3,
+      "may": true
      },
      {
       "do": "RETURN_TRASH",
@@ -762,7 +764,8 @@
         "purple",
         "blue"
        ]
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. Then, you can return a Purple/Blue \"Astroblazer\" family Spirit card from your Trash to the Hand."
@@ -3998,8 +4001,8 @@
    }
   ],
   "families": [
-   "Primal",
-   "Evil Shadow"
+   "Grandwalker",
+   "Primal"
   ],
   "text": "[LV1][LV2][LV3] Rebirth5\nWhen your Cost 5 or more \"DragonKnight\"/\"DragonRideEmperor\"-named Spirit reduces the opposing Life, or this Spirit would leave the Field due to the opponent, you can flip this Spirit (Cores on it are sent to the Reserve).\n\n[LV2][LV3] (Your Attack Step)\nWhen your \"DragonKnight\"/\"DragonRideEmperor\"-named Spirit attacks, the opponent can't block unless they, for each counter you have, send a core from any of their Spirits to the Trash.",
   "image": "BS56-TX02.png",
@@ -7581,7 +7584,7 @@
   "symbols": 1,
   "levels": [],
   "families": [
-   "Proximate",
+   "Astroblazer",
    "Nightling"
   ],
   "text": "[LV1] (When Deployed)\nBy discarding a \"Nightling\" family card from your Hand, draw two cards.\n\n[LV1] Rebirth3\nWhen opposing Spirits/Ultimates are depleted/destroyed, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus. When you do, you can put a core from your Field/Reserve to this now-Reborn Spirit.",
@@ -8370,7 +8373,8 @@
    }
   ],
   "families": [
-   "Exalted Sword"
+   "Exalted Sword",
+   "Zombie"
   ],
   "text": "{{Immortality|Cost 2/4/6/8}} (Either Attack Step)\nWhen your Cost 2/4/6/8 Spirits are destroyed, you can summon this card from the Trash.\n\nDuring Brave (When Attacks)\nYou can destroy a Spirit you control, and when destroys, the opponent destroys a Spirit/Ultimate they control.\n\nDuring Brave Rebirth5\nWhen this Spirit is destroyed, you can separate and flip this Brave.",
   "image": "BS57-TCP01.png",
@@ -8417,7 +8421,8 @@
    }
   ],
   "families": [
-   "Exalted Sword"
+   "Exalted Sword",
+   "Machine Beast"
   ],
   "text": "During Brave {{ha|Red/Purple/White/Yellow}}\nThis Spirit is unaffected by opposing Red/Purple/White/Yellow Spirit/Brave/Nexus/Magic effects.\n\nDuring Brave Rebirth5\nWhen this Spirit would leave the Field due to the opponent, you can separate and flip this Brave.",
   "image": "BS57-TCP02.png",
@@ -8441,7 +8446,8 @@
   "rcode": "CP",
   "rebirthTo": "BS57-TCP02B",
   "mechanics": [
-   "Rebirth"
+   "Rebirth",
+   "Ultra Armor"
   ]
  },
  {
@@ -8462,7 +8468,8 @@
    }
   ],
   "families": [
-   "Exalted Sword"
+   "Exalted Sword",
+   "Divine Spirit"
   ],
   "text": "During Brave (When Attacks)\nDuring this turn, give an opposing Spirit/Ultimate -10000 BP, and if its BP is brought down to 0, refresh this Spirit. Also, this Spirit can't be blocked by opposing Spirits/Ultimates with BP equal or inferior to this Spirit's.\n\nDuring Brave Rebirth5\nWhen this Spirit would leave the Field due to the opponent, you can separate and flip this Brave.",
   "image": "BS57-TCP03.png",
@@ -8515,9 +8522,9 @@
    }
   ],
   "families": [
+   "Grandwalker",
    "Primal",
-   "Proximate",
-   "Terra Dragon"
+   "Proximate"
   ],
   "text": "This card is also treated as being exactly-named \"Grandwalker Anubis\".\n\nWhile this card is in the Trash, increase the limit of your exactly-named \"Grandwalker Anubis\"s and \"Terra Dragon\" family Spirits' \"BP Destruction effects\" by +5000. This effect doesn't stack.\n\n[LV2][LV3] Rebirth5\nWhen either the opposing Life is reduced, or this Spirit would leave the Field due to the opponent, you can flip it. (Cores on it are sent to the Reserve.)",
   "image": "BS57-TCP04.png",
@@ -8566,9 +8573,9 @@
    }
   ],
   "families": [
+   "Grandwalker",
    "Primal",
-   "Proximate",
-   "Dark Snake"
+   "Proximate"
   ],
   "text": "This card is also treated as being exactly-named \"Grandwalker Osiris\".\n\n[LV1][LV2][LV3] (When Summoned)\nDraw a card.\n\n[LV2][LV3] Rebirth5\nWhen either the opposing Life is reduced, or this Spirit would leave the Field due to the opponent, you can flip it. (Cores on it are sent to the Reserve.)",
   "image": "BS57-TCP05.png",
@@ -8619,9 +8626,9 @@
    }
   ],
   "families": [
+   "Grandwalker",
    "Primal",
-   "Proximate",
-   "Imaginary Beast"
+   "Proximate"
   ],
   "text": "This card is also treated as being exactly-named \"Grandwalker Ra\".\n\n[LV1][LV2][LV3] (When Attacks)\nYou can summon an “Imaginary Beast” family Spirit card from your Hand. When you've done so, draw a card.\n\n[LV3] Rebirth5\nWhen this Spirit would leave the Field due to the opponent, you can flip it. (Cores on it are sent to the Reserve.)",
   "image": "BS57-TCP06.png",
@@ -8667,9 +8674,9 @@
    }
   ],
   "families": [
+   "Grandwalker",
    "Primal",
-   "Proximate",
-   "Winged Beast"
+   "Proximate"
   ],
   "text": "{{sumcon|Your Life is at two or more}}\n\nThis card is also treated as being exactly-named “Grandwalker Horus”, and the symbol and reduction symbols of this card/Ultimate are also treated as Green.\n\n[LV3][LV4] (When Summoned)\nPut a core from the Void to your Trash.\n\n[LV4] Rebirth5\nWhen the opposing Life is reduced, or this Ultimate would leave the Field due to the opponent, you can flip this Ultimate. (Cores on it are sent to the Reserve.)",
   "image": "BS57-TCP07.png",
@@ -8716,9 +8723,9 @@
    }
   ],
   "families": [
+   "Grandwalker",
    "Primal",
-   "Astroblazer",
-   "Armed Machine"
+   "Proximate"
   ],
   "text": "{{sumcon|Your Life is at two or more}}\n\nThis card is also treated as being exactly-named “Grandwalker Thoth”, and the symbol and reduction symbols of this card/Ultimate are also treated as White.\n\n[LV3][LV4] (When Summoned)\nReturn an opposing Spirit with three cores or less on it to the deckbottom.\n\n[LV4] Rebirth5\nWhen the opposing Life is reduced, or this Ultimate would leave the Field due to the opponent, you can flip this Ultimate. (Cores on it are sent to the Reserve.)",
   "image": "BS57-TCP08.png",
@@ -8769,9 +8776,9 @@
    }
   ],
   "families": [
+   "Grandwalker",
    "Primal",
-   "Astroblazer",
-   "Divine Spirit"
+   "Proximate"
   ],
   "text": "{{sumcon|Your Life is at six or less}}\n\nThis card is also treated as being exactly-named \"Grandwalker Isis\", and the symbol and reduction symbols of this card/Ultimate are also treated as Yellow.\n\n[LV3][LV4][LV5] (When Summoned)\nYou can draw a card from the deckbottom.\n\n[LV3][LV4][LV5] Rebirth5\nWhen the opposing Life is reduced, or this Ultimate would leave the Field due to the opponent, you can flip this Ultimate. (Cores on it are sent to the Reserve.)",
   "image": "BS57-TCP09.png",
@@ -8818,9 +8825,9 @@
    }
   ],
   "families": [
+   "Grandwalker",
    "Primal",
-   "Astroblazer",
-   "Beast Head"
+   "Proximate"
   ],
   "text": "{{sumcon|Your Life is at two or more}}\n\nThis card is also treated as being exactly-named \"Grandwalker Set\", and the symbol and reduction symbols of this card/Ultimate are also treated as Blue.\n\n[LV3][LV4] Rebirth5\nWhen the opposing Life is reduced, or this Ultimate would leave the Field due to the opponent, You can flip it. (Send all cores on it to the Reserve.)\n\n[LV4] (When Attacks)\nDestroy an opposing Spirit with the lowest cost.",
   "image": "BS57-TCP10.png",
@@ -9389,7 +9396,11 @@
    "Mirage"
   ],
   "mirage": {
-   "cost": 4
+   "cost": 4,
+   "reduction": {
+    "red": 2,
+    "green": 1
+   }
   },
   "effects": [
    {
@@ -13695,7 +13706,9 @@
    }
   ],
   "families": [
-   "Exalted Sword"
+   "Exalted Sword",
+   "Nightling",
+   "Dark Snake"
   ],
   "text": "[LV1] (When Summoned)\nSend three cores from the opposing Field to the Reserve, and draw a card.\n\nDuring Brave (When Attacks)\nTreat this Spirit's color as colorless. Also, send two cores from an opposing Spirit/Ultimate to the Reserve.\n\nDuring Brave Rebirth5\nWhen this Spirit would leave the Field due to the opponent, you can separate and flip this Brave.",
   "image": "BS58-TCP01.png",
@@ -13742,7 +13755,8 @@
    }
   ],
   "families": [
-   "Exalted Sword"
+   "Exalted Sword",
+   "Armed Machine"
   ],
   "text": "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can add it to the Hand. When you've done so, discard a card from your Hand.\n\nDuring Brave (When Attacks/Blocks)\nOnce per turn, this Spirit can refresh.\n\nDuring Brave Rebirth5\nWhen this Spirit would leave the Field due to the opponent, this Brave can separate and flip.",
   "image": "BS58-TCP02.png",
@@ -14204,7 +14218,8 @@
   "block": "58",
   "saga": 12,
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -14733,7 +14748,8 @@
   "block": "59",
   "saga": 12,
   "mechanics": [
-   "Ultra Clash"
+   "Ultra Clash",
+   "Rush"
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
@@ -14769,7 +14785,7 @@
         "green",
         "green"
        ],
-       "firstBattle": true
+       "firstAttack": true
       }
      }
     ],
@@ -15007,7 +15023,8 @@
   "block": "59",
   "saga": 12,
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -15363,7 +15380,7 @@
   ],
   "families": [
    "Proximate",
-   "Nightling"
+   "Exalted Sword"
   ],
   "text": "[LV1][LV2] (When Attacks)\nDestroy an opposing Spirit/Ultimate with two cores or less on it, and when destroys, draw a card.\n\n[LV2] Rebirth3\nEither by paying one cost during the Flash Timing of Either Attack Step, or when this Spirit would leave the Field due to opposing effects, you can flip it. When you do, this Reborn Brave can either refresh and brave to a Spirit you control, or remain in Spirit condition by putting a core from your Reserve/Spirit onto it.",
   "image": "BS59-014.png",
@@ -15986,7 +16003,8 @@
   "block": "59",
   "saga": 12,
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Rush"
   ],
   "effects": [
    {
@@ -16096,7 +16114,8 @@
   "block": "59",
   "saga": 12,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -17894,7 +17913,7 @@
     "cores": 0
    },
    {
-    "cores": 2
+    "cores": 1
    }
   ],
   "families": [],
@@ -18432,7 +18451,10 @@
   },
   "symbols": 0,
   "levels": [],
-  "families": [],
+  "families": [
+   "Astroblazer",
+   "Exalted Sword"
+  ],
   "text": "Flash\nReturn two opposing LV2 Spirits to the Hand, and draw a card from the deckbottom. After this effect resolves, you can activate this card's Rebirth.\n\nRebirth3\nIf you have a Yellow Mirage set, this card can be flipped. When it is, this Reborn Brave can either brave to a Spirit you control, or stay in Spirit condition by putting a core from your Spirit/Reserve onto it.",
   "image": "BS59-076.png",
   "block": "59",
@@ -18554,10 +18576,11 @@
    }
   ],
   "families": [
+   "Astroblazer",
    "Fencer",
    "Astral Dragon"
   ],
-  "text": "This card is treated as having Charge.\n\n[LV1][LV2][LV3]\nEvery \"Fencer\" family Spirit you control can brave with up to two Braves.\n\n[LV1][LV2][LV3] (When Attacks)\nFor each symbol on this Spirit, destroy an opposing 5000 BP or less Spirit.\n\n[LV2][LV3] (When Attacks)\nDestroy an opposing 10000 BP or less Spirit.\n\n[LV3]\nGive every Red Spirit you control the effect: \"Charge Increase the limit of your non-Ultimate \"BP Destruction effects\" by +1000.\"",
+  "text": "Main - {{Accel|Cost 5 ( (Red Core) (Red Core) (Red Core) (Red Core))}}\nSummon any number of \"Exalted Sword\" family Rebirth Brave cards from your Hand, without paying the cost. After this effect resolves, put this card face-up beside your Hand.\n\n[LV1][LV2][LV3]\nAll your \"Fencer\" family Spirits can be braved with up to two Braves.\n\n[LV2][LV3] (When Attacks)\nYou can destroy an opposing 15000 BP or less Spirit/Ultimate, and when you've done so, refresh this Spirit.",
   "image": "BS59-CP01.png",
   "block": "59",
   "saga": 12,
@@ -18566,18 +18589,18 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card is treated as having Charge.",
+   "Main - {{Accel|Cost 5 ( (Red Core) (Red Core) (Red Core) (Red Core))}}",
+   "Summon any number of \"Exalted Sword\" family Rebirth Brave cards from your Hand, without paying the cost. After this effect resolves, put this card face-up beside your Hand.",
    "[LV1][LV2][LV3]",
-   "Every \"Fencer\" family Spirit you control can brave with up to two Braves.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "For each symbol on this Spirit, destroy an opposing 5000 BP or less Spirit.",
+   "All your \"Fencer\" family Spirits can be braved with up to two Braves.",
    "[LV2][LV3] (When Attacks)",
-   "Destroy an opposing 10000 BP or less Spirit.",
-   "[LV3]",
-   "Give every Red Spirit you control the effect: \"Charge Increase the limit of your non-Ultimate \"BP Destruction effects\" by +1000.\""
+   "You can destroy an opposing 15000 BP or less Spirit/Ultimate, and when you've done so, refresh this Spirit."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "rcode": "CP",
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS59-CP03",
@@ -18601,9 +18624,11 @@
    }
   ],
   "families": [
-   "Parasite"
+   "Astroblazer",
+   "Parasite",
+   "Blade Insect"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nExhaust an opposing Spirit.\n{{Rush|Blue}}\n(While you have a Blue symbol, the following effect activates next)\n: Draw two cards. Then, discard two cards from your Hand.\n\n[LV2] (Your Attack Step)\nWhen the attack of this Spirit or your Spirits with High Speed reduces the opposing Life, send a core from the opposing Life to their Reserve.",
+  "text": "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}}\nReturn an opposing exhausted Spirit to the deckbottom. After this effect resolves, put this card face-up beside your Hand.\nFlash Speed: Then, if you paid the whole cost from your Reserve during either Attack Step, you can summon this card without paying the cost.\n\n[LV2] (Your Attack Step)\nWhen the attack of your Spirit with an effect whose name includes \"High Speed\" reduces the opposing Life, send an opposing Life to the Trash.",
   "image": "BS59-CP03.png",
   "block": "59",
   "saga": 12,
@@ -18611,71 +18636,17 @@
    "8"
   ],
   "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "effects": [
-   {
-    "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "EXHAUST_OPP",
-      "n": 1
-     },
-     {
-      "do": "DRAW",
-      "n": 2,
-      "if": {
-       "hasSymbol": "blue"
-      }
-     },
-     {
-      "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "hasSymbol": "blue"
-      }
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Exhaust an opposing Spirit. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Draw two cards. Then, discard two cards from your Hand."
-   },
-   {
-    "trigger": "ALLY_LIFE_HIT",
-    "lv": [
-     2
-    ],
-    "self": true,
-    "actions": [
-     {
-      "do": "LIFE_TO_RESERVE",
-      "n": 1
-     }
-    ]
-   },
-   {
-    "trigger": "ALLY_LIFE_HIT",
-    "lv": [
-     2
-    ],
-    "match": {
-     "keyword": "High Speed"
-    },
-    "actions": [
-     {
-      "do": "LIFE_TO_RESERVE",
-      "n": 1
-     }
-    ]
-   }
+  "residual": [
+   "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}}",
+   "Return an opposing exhausted Spirit to the deckbottom. After this effect resolves, put this card face-up beside your Hand.",
+   "Flash Speed: Then, if you paid the whole cost from your Reserve during either Attack Step, you can summon this card without paying the cost.",
+   "[LV2] (Your Attack Step)",
+   "When the attack of your Spirit with an effect whose name includes \"High Speed\" reduces the opposing Life, send an opposing Life to the Trash."
   ],
   "mechanics": [
-   "Rush"
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "Accel"
   ]
  },
  {
@@ -18704,9 +18675,10 @@
    }
   ],
   "families": [
+   "Astroblazer",
    "Machine Beast"
   ],
-  "text": "When your White Cost 6 or more Spirit is destroyed by the opponent, you can summon this Spirit card from the Hand, without paying the cost.\n\n[LV2][LV3] (When Battles)\nReturn any number of opposing Spirits to the Hand up to a total BP of this Spirit's BP.\n{{Rush|Green/Yellow}}\n(While you have a Green/Yellow symbol, the following effect activate next)\n: The opponent can't activate their Burst.\n: This Spirit can't be blocked by opposing Spirits.",
+  "text": "When your Cost 5 or more White Spirit would leave the Field by the opponent, you can summon this card from your Hand or beside your Hand, without paying the cost.\n\nFlash - {{Accel|Cost 5 ( (White Core) (White Core))}}\nReturn an opposing Spirit and an opposing Nexus to the deckbottom. After this effect resolves, put this card face-up beside your Hand.\n\n[LV2][LV3] (When Attacks/Blocks)\nReturn any number of opposing Spirits to the Hand, up to a BP total equal to this Spirit's BP. Also, while braved, this Spirit can't be blocked and the opponent can't activate Burst effects.",
   "image": "BS59-CP04.png",
   "block": "59",
   "saga": 12,
@@ -18715,16 +18687,17 @@
   ],
   "fxComplete": false,
   "residual": [
-   "When your White Cost 6 or more Spirit is destroyed by the opponent, you can summon this Spirit card from the Hand, without paying the cost.",
-   "[LV2][LV3] (When Battles)",
-   "Return any number of opposing Spirits to the Hand up to a total BP of this Spirit's BP.",
-   "{{Rush|Green/Yellow}}",
-   "(While you have a Green/Yellow symbol, the following effect activate next)",
-   ": The opponent can't activate their Burst.",
-   ": This Spirit can't be blocked by opposing Spirits."
+   "When your Cost 5 or more White Spirit would leave the Field by the opponent, you can summon this card from your Hand or beside your Hand, without paying the cost.",
+   "Flash - {{Accel|Cost 5 ( (White Core) (White Core))}}",
+   "Return an opposing Spirit and an opposing Nexus to the deckbottom. After this effect resolves, put this card face-up beside your Hand.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Return any number of opposing Spirits to the Hand, up to a BP total equal to this Spirit's BP. Also, while braved, this Spirit can't be blocked and the opponent can't activate Burst effects."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "rcode": "CP",
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS59-CP05",
@@ -18752,9 +18725,10 @@
    }
   ],
   "families": [
+   "Astroblazer",
    "Imaginary Beast"
   ],
-  "text": "[LV1][LV2][LV3] (Your Attack Step)\nInstead of increasing your Life via Holy Life, you can send an opposing life to their Trash.\n\n[LV3] Holy Life (When Attacks)\nWhen this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activate next)\n: Return a Spirit card from your Trash to the Hand.",
+  "text": "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Yellow Core))}}\nReturn a Yellow-only Spirit/Brave card from your Trash to the Hand. When you've done so, immediately end the battle. After this effect resolves, put this card face-up beside your Hand.\n\n[LV1][LV2][LV3] Chaos Holy Life (When Attacks)\nWhen blocked, and at the end of the battle, put a core from the Void to your Life.\n\n[LV3] (Your Attack Step)\nWhen this Spirit's effect increases your Life, you can send an opposing Life to the Reserve.",
   "image": "BS59-CP05.png",
   "block": "59",
   "saga": 12,
@@ -18763,16 +18737,18 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2][LV3] (Your Attack Step)",
-   "Instead of increasing your Life via Holy Life, you can send an opposing life to their Trash.",
-   "[LV3] Holy Life (When Attacks)",
-   "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.",
-   "{{Rush|Red}}",
-   "(While you have a Red symbol, the following effect activate next)",
-   ": Return a Spirit card from your Trash to the Hand."
+   "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Yellow Core))}}",
+   "Return a Yellow-only Spirit/Brave card from your Trash to the Hand. When you've done so, immediately end the battle. After this effect resolves, put this card face-up beside your Hand.",
+   "[LV1][LV2][LV3] Chaos Holy Life (When Attacks)",
+   "When blocked, and at the end of the battle, put a core from the Void to your Life.",
+   "[LV3] (Your Attack Step)",
+   "When this Spirit's effect increases your Life, you can send an opposing Life to the Reserve."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "rcode": "CP",
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS59-CP06",
@@ -18800,9 +18776,10 @@
    }
   ],
   "families": [
+   "Astroblazer",
    "Fighting Spirit"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nDiscard five cards from opposing decktop, and when any Magic card is discarded, this Spirit gains an extra Blue symbol.\n\n[LV2][LV3] Charge\nYour \"opposing-deck-discarding effects\" discard +1 card.\n\n[LV3] (When Attacks)\nWhen this Spirit activates an opposing-deck-discarding effect, and no cards are discarded due to opposing effects, up to three times per turn, this Spirit can refresh.",
+  "text": "Flash - {{Accel|Cost 5 ( (Blue Core) (Blue Core) (Blue Core) (Blue Core))}}\nDuring this turn, all your \"Proximate\"/\"Astroblazer\" family Spirits/Nexuses discard two more cards with their effects that discard the opposing Deck. This effect doesn't stack. After this effect resolves, put this card face-up beside your Hand.\n\n[LV2][LV3] (When Attacks)\nDiscard five cards from the opposing decktop, and for each Magic card discarded, during this battle, this Spirit gains an extra Blue symbol.",
   "image": "BS59-CP06.png",
   "block": "59",
   "saga": 12,
@@ -18811,15 +18788,16 @@
   ],
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Discard five cards from opposing decktop, and when any Magic card is discarded, this Spirit gains an extra Blue symbol.",
-   "[LV2][LV3] Charge",
-   "Your \"opposing-deck-discarding effects\" discard +1 card.",
-   "[LV3] (When Attacks)",
-   "When this Spirit activates an opposing-deck-discarding effect, and no cards are discarded due to opposing effects, up to three times per turn, this Spirit can refresh."
+   "Flash - {{Accel|Cost 5 ( (Blue Core) (Blue Core) (Blue Core) (Blue Core))}}",
+   "During this turn, all your \"Proximate\"/\"Astroblazer\" family Spirits/Nexuses discard two more cards with their effects that discard the opposing Deck. This effect doesn't stack. After this effect resolves, put this card face-up beside your Hand.",
+   "[LV2][LV3] (When Attacks)",
+   "Discard five cards from the opposing decktop, and for each Magic card discarded, during this battle, this Spirit gains an extra Blue symbol."
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "rcode": "CP",
+  "mechanics": [
+   "Accel"
+  ]
  },
  {
   "id": "BS59-RV001",
@@ -19176,7 +19154,8 @@
    }
   ],
   "families": [
-   "Exalted Sword"
+   "Exalted Sword",
+   "Terra Dragon"
   ],
   "text": "[LV1] (When Summoned)\nYou can destroy an opposing Nexus, and the effects of the Nexus destroyed can't activate. When this effect destroys, draw two cards.\n\nDuring Brave (When Attacks)\nYou can target and attack an opposing Spirit/Ultimate.\n\nDuring Brave Rebirth5\nWhen this Spirit would leave the Field due to the opponent, you can separate and flip this Brave.",
   "image": "BS59-TCP01.png",
@@ -19223,7 +19202,8 @@
    }
   ],
   "families": [
-   "Exalted Sword"
+   "Exalted Sword",
+   "Winged Beast"
   ],
   "text": "[LV1] (When Summoned)\nYou can exhaust an opposing Spirit/Ultimate, and when exhausts, put two cores from the Void to your Reserve.\n\nDuring Brave (When Attacks)\nOnce per turn, by exhausting an opposing Spirit/Ultimate, this Spirit refreshes.\n\nDuring Brave Rebirth5\nWhen this Spirit would leave the Field due to the opponent, this Brave can separate and flip.",
   "image": "BS59-TCP02.png",
@@ -19270,7 +19250,8 @@
    }
   ],
   "families": [
-   "Exalted Sword"
+   "Exalted Sword",
+   "Fighting Spirit"
   ],
   "text": "[LV1] (When Summoned)\nDuring this turn, you can increase the number of cards to be discarded by the \"opposing-deck-discarding effects\" of your Spirits by +1.\n\nDuring Brave {{Assault|2}} (When Attacks)\nThis Spirit can, up to twice per turn, be refreshed by exhausting a Nexus you control.\n\nDuring Brave Rebirth5\nWhen this Spirit would leave the Field due to the opponent, this Brave can separate and flip.",
   "image": "BS59-TCP03.png",

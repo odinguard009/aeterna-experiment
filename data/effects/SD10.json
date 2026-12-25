@@ -16,6 +16,20 @@
     "n": 1000,
     "raw": "[LV1][LV2][LV3] Charge Increase the limit of your \"BP Destruction effects\" by +1000."
    }
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
+  "id": "SD10-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP.",
+   "[LV2] Charge Increase the limit of your \"BP Destruction effects\" by +1000."
+  ],
+  "mechanics": [
+   "Charge"
   ]
  },
  {
@@ -75,6 +89,9 @@
     "n": 1000,
     "raw": "[LV1][LV2][LV3] Charge Increase the limit of your \"BP Destruction effects\" by +1000."
    }
+  ],
+  "mechanics": [
+   "Charge"
   ]
  },
  {
@@ -99,11 +116,33 @@
   ]
  },
  {
+  "id": "SD10-008",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Attack Step) All your Spirits with Charge gain +2000 BP.",
+   "[LV2] Charge Increase the limit of your \"BP Destruction effects\" by +1000."
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
+  "id": "SD10-009",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Return an \"Astral Dragon\" family Spirit card/Brave card from your Trash to the Hand.",
+   "[LV2] Charge Increase the limit of your non-Ultimate \"BP Destruction effects\" by +1000."
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
   "id": "SD10-011",
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "keyword": "Charge"
   },
   "effects": [
    {
@@ -199,6 +238,18 @@
   }
  },
  {
+  "id": "SD10-X01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) You can summon a Red Brave card from your Hand, without paying the cost.",
+   "[LV2][LV3] (When Attacks) Destroy an opposing 5000 BP or less Spirit.",
+   "[LV3] Charge Increase the limit of your \"BP Destruction effects\" by +1000."
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
   "id": "SD10-X02",
   "fxComplete": false,
   "residual": [
@@ -208,7 +259,10 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
-  }
+   "costGe": 5
+  },
+  "mechanics": [
+   "Charge"
+  ]
  }
 ]

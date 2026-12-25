@@ -1,0 +1,659 @@
+[
+ {
+  "id": "CB33-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Wild|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Your counter +1. Then, you can destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's.",
+   "[LV2] (Your Attack Step)",
+   "While your \"S.E.E.S.\"/\"Persona\" family Spirit is attacking, the opponent can't end the Attack Step via effects."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB33-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Wild & C3 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can send all cores from an opposing Grandwalker Nexus to the Void. You can draw a card for each two cores sent via this effect.",
+   "[LV2] (When Attacks)",
+   "Destroy any number of opposing Spirits up to a total cost of six."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB33-004",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Wild & C5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "{{Burst|After your Life is reduced}}",
+   "Return up to two Cost 7 or less \"S.E.E.S.\"/\"Persona\" family cards from your Trash to the Hand. After this effect resolves, either summon this card without paying the cost, or Contract Advent this card, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can discard a card from the opposing decktop. For each cost of the cards discarded by this effect combined, send a core from one single opposing Spirit to the Reserve."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB33-006",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Lovers Arcana & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Exhaust an opposing Spirit. Also, once per turn, you can refresh one of your \"Wild\"/\"Lovers Arcana\"/\"Empress Arcana\" family Spirits, or one of your \"Priestess Arcana\" family Nexuses.",
+   "[LV2] (When Attacks/Blocks)",
+   "Once per turn, by exhausting a Nexus/Grandwalker Nexus you control, put a core from the Void to any of your Spirits, and this Spirit refreshes."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB33-008",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Magician Arcana & C3 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Your counter +1. Then, once per turn, draw two cards, then discard two cards from your Hand. For each pre-advent card this Spirit has, this effect discards -1 card.",
+   "[LV2] (When Attacks)",
+   "Discard a card from the opposing decktop, and for each symbol on the discarded cards, ignoring the \"BP+\" of Braves, destroy an opposing 12000 BP or less Spirit/Ultimate."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB33-011",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Emperor Arcana|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "Flash - (Either Attack Step)",
+   "By discarding this card from your Hand, during this turn, one of your \"Emperor Arcana\" family Spirits gain +10000 BP.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Your counter +1, and during this turn, one of your Spirits gain +10000 BP. Then, besides (Soul Core), send up to one core for each 10000 BP this Spirit has from your Trash to the attacking Spirit."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB33-012",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Emperor Arcana & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Destroy an opposing Spirit with a BP equal or inferior to this Spirit's.",
+   "[LV2] (Your Attack Step)",
+   "When the opponent would use any Magic card from their Hand/Removed Zone, unless they pay one extra cost for every 10000 BP your attacking \"Emperor Arcana\" family Spirit has, they can't use it."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB33-013",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Emperor Arcana & C4 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "For each pre-advent card this Spirit has, during this turn, one of your Spirits gain +10000 BP. After this effect resolves, if this Spirit has 30000 BP or more, you can destroy an opposing Nexus.",
+   "[LV2] (When Attacks)",
+   "Draw two cards, then discard two cards from your Hand. For every 20000 BP this Spirit has, this effect discards -1 card."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB33-016",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Empress Arcana|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "Your counter +1. Also, if it's the opposing Attack Step, when this battle ends, end the Attack Step.",
+   "[LV2] (When Attacks)",
+   "You can return an opposing Cost 3 or less Spirit to the deckbottom. For every two counters you have, increase the cost limit of this \"deck-returning\" effect by +1."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB33-017",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Empress Arcana & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) If you have five counters or more, you can Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents/Blocks)",
+   "During this turn, an opposing refreshed Spirit can't attack/block. Or, return an opposing exhausted Spirit to the deckbottom.",
+   "[LV2] (Opposing Attack Step)",
+   "This Spirit can block while exhausted."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB33-018",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Empress Arcana & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Once per turn, return an opposing Spirit/Nexus/Burst to the Hand, and when returns, put a core from the Void to this Spirit.",
+   "During Advent [LV2] (When Attacks/Blocks)",
+   "Once per turn, at the end of battle, this Spirit can refresh."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "CB33-021",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Strength Arcana|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Destroyed)",
+   "Your counter +1, and send a core from any opposing Spirit to the Reserve.",
+   "[LV2] (When Attacks)",
+   "You can discard three cards from your decktop. When you've done so, return a Blue Cost 3 or less Spirit card/Nexus card from your Trash to the Hand."
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB33-022",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Strength Arcana & C1 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) If the opposing Life is at three or less, you can Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Your counter +1. Then, once per turn, you can destroy an opposing exhausted Spirit with a cost equal or inferior to your number of counters.",
+   "[LV2] (When Attacks)",
+   "Send a core from any opposing Spirit/Ultimate to the Reserve."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB33-023",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Strength Arcana & C5 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "{{Burst|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}}",
+   "Destroy an opposing Cost 8 or less Spirit, and when destroys, draw two cards. After this effect resolves, either summon this card without paying the cost, or Contract Advent it, treating (Soul Core) as being sent to the Trash.",
+   "During Advent [LV2] (When Attacks)",
+   "You can destroy an opposing Spirit with three cores or less on it."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB33-026",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Chariot Arcana|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "Your counter +1. Then you can reveal three cards from your decktop. Add every Spirit card from among them to beneath this Spirit as pre-advent cards. Return any remaining cards to the deckbottom.",
+   "During Advent [LV2] Flash - (When Attacks)",
+   "Once per turn, for each pre-advent card this Spirit has, you can destroy an opposing Cost 4 or less Spirit/Ultimate."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB33-027",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Chariot Arcana & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks)",
+   "Your counter +1. Then, draw two cards, and then discard two cards from your Hand. You can add every Cost 3 or more Spirit card discarded via this effect to beneath this Spirit as pre-advent cards.",
+   "During Advent [LV2] Flash - (Either Attack Step)",
+   "Once per turn, for every three pre-advent card this Spirit has, you can return an opposing Spirit to the Hand."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB33-028",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Chariot Arcana & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Your counter +1. Then, you can return an opposing Spirit/Nexus with a cost equal or inferior to your number of counters to the Hand.",
+   "[LV2] (When Depleted/Destroyed by the Opponent)",
+   "Once per turn, put a core from the Void to this Spirit, and it remains on the Field in the same condition."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB33-029",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Chariot Arcana & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Discard an opposing Burst. When this effect couldn't discard, you can destroy an opposing Spirit with the lowest cost.",
+   "During Advent [LV2] Flash - (Either Attack Step)",
+   "Once per turn, by returning one of this Spirit's pre-advent cards to the Hand, refresh a \"S.E.E.S.\"/\"Persona\" family Spirit you control."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB33-030",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Wild/Chariot Arcana & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can summon one of your \"S.E.E.S.\" family Spirit cards that is in Soul State/pre-advent condition, without paying the cost. Then, put a core from the Void to \"Wild\"/\"Chariot Arcana\"/\"Hierophant Arcana\"/\"Aeon Arcana\" family Spirits, one of each, you control.",
+   "[LV2] Flash - (Either Attack Step)",
+   "Once per turn, if your \"Wild\"/\"Chariot Arcana\" family Spirit is attacking/blocking, you can return an opposing Spirit/Ultimate to the Hand. When you've done so, discard an opposing Burst."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB33-033",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Justice Arcana|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Your counter +1. Then, during this turn, give an opposing Spirit/Ultimate -5000 BP, and return it to the deckbottom when it reaches 0 BP.",
+   "[LV2] (Opposing Attack Step)",
+   "When an opposing 5000 BP or less Spirit attacks, discard two cards from the opposing decktop, and this Spirit refreshes."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB33-034",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Justice Arcana & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "Your counter +1. Then, during this turn, give an opposing Spirit/Ultimate -10000 BP, and return it to the deckbottom when it is brought to 0 BP.",
+   "[LV2] Flash - (Either Attack Step)",
+   "Once per turn, by discarding a Magic card from your Hand, activate this Spirit's (When Advents) effect."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB33-035",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Justice Arcana & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "(Once per Turn: Same Name) Return a \"Justice Arcana\" family card and a \"Persona\" family Magic card from your Trash to the Hand.",
+   "[LV2] Flash - (Either Attack Step)",
+   "Once per turn, during this turn, you can give an opposing Spirit/Ultimate -7000 BP, and return it to the deckbottom when it reaches 0 BP."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "CB33-036",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Justice Arcana & C6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "When your \"Justice Arcana\" family Spirit is destroyed by the opponent, by having that Spirit remains on the Field in the same condition, Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents)",
+   "Refresh all your Spirits. Then, return any number of \"Makarakan\"/\"Tetrakan\" from your Trash to the Hand.",
+   "[LV2] Flash - (Either Attack Step)",
+   "Once per turn, you can use the Flash effect of a Yellow/Blue Magic card from your Hand, without paying the cost."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB33-039",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Hierophant Arcana|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Destroyed)",
+   "Your counter +1. Then, discard a card from the opposing decktop, and for each symbol on the discarded cards combined, destroy an opposing Nexus.",
+   "[LV2] (Opposing Turn)",
+   "When your \"Strength Arcana\"/\"Justice Arcana\" family Spirits are depleted/destroyed, you can destroy an opposing Spirit/Ultimate that depleted/destroyed the targets."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB33-042",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Purple & Fortune Arcana & C1 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can reveal three cards from your decktop. Among them, add \"Dark Hour\" family Nexus card/Mirage card, one of each, to the Hand. Discard any remaining cards. When card is added to the Hand via this effect, your counter +1.",
+   "[LV2] (Your Attack Step)",
+   "When your Spirit attacks, you can deploy a \"Dark Hour\" family Nexus card from your Trash, without paying the cost."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB33-043",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Purple & Fortune Arcana & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "For each \"Dark Hour\" family Spirit/Nexus you control, send one core from any opposing Spirit/Ultimate to the Reserve.",
+   "[LV2] (Your Attack Step)",
+   "Your attacking \"Dark Hour\" family Spirits can't be blocked by opposing Spirits with one core or less on them."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB33-045",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Purple & Hermit Arcana|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "Your counter +1/+2. Then, you can destroy a Spirit/Ultimate you or the opponent controls with two or less cores on it."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB33-046",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Purple & Hermit Arcana & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "(Once per Turn: Same Name) During this turn, give a Spirit you or the opponent controls +10000 BP, and an extra Purple symbol. At the end of the battle of that target, destroy that target.",
+   "[LV2] Flash - (Your Attack Step)",
+   "Once per turn, you can discard three cards from your decktop. When you've done so, look at the contents of an opposing Burst, and if that's a Magic card, discard it."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB33-048",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Purple & Hanged Man Arcana|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "{{Burst|After your Spirit is destroyed by the Opponent}}",
+   "Either summon this card without paying the cost, or Contract Advent it, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can destroy an opposing 5000 BP or less Spirit. When this Spirit Contract Advents, increase the limit of this \"BP Destruction effect\" by +5000."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB33-049",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Purple & Hanged Man Arcana & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "{{Burst|After your Life is reduced}}",
+   "Summon a \"Junpei\" or Red/Purple Spirit card, with Cost 4 or less, from your Trash, without paying the cost. After this effect resolves, either summon this card without paying the cost, or Contract Advent it, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents)",
+   "Send two cores from one single opposing Spirit/Ultimate to the Reserve. Also, if you control any \"Junpei\", put a core from the Void to your Life."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB33-062",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Hierophant Arcana & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) Including being in Soul State/pre-advent condition, if you control any \"Aigis\", you can Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents)",
+   "You can destroy any number of opposing Spirits, up to a total of Cost 6.",
+   "[LV2] (When Attacks)",
+   "You can return a pre-advent card of your other Spirits to the Hand."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB33-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "When this card in Soul State/pre-advent condition would be returned to the Hand by your effect, if you have three counters or more, you can summon it instead of returning it to the Hand.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
+   "Your counters +2. Then, by paying one cost, Contract Advent a \"Persona\"/\"Chariot Arcana\" family card from your Hand, treating (Soul Core) as being sent to the Trash, onto this Spirit, or any \"S.E.E.S.\" family Spirit you control."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB33-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Wild & C7 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Send two cores each from every opposing Spirit to the Reserve. Then, during this turn, unless the opponent sends two cards from their Hand and two cores from their Field to the Trash, they can't attack/block.",
+   "During Advent [LV2]",
+   "When this Spirit would leave the Field due to opposing effects, unless the opponent sends two cores from their Life to the Void, it remains on the Field, in the same condition."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB33-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Lovers Arcana & C6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) During your End Step, by sending a core from your \"Protagonist\" Grandwalker Nexus to the Trash, return this card from your Trash to the Hand.",
+   "[LV1][LV2] (When Advents/Destroyed)",
+   "Put a core from the Void each to every Spirit you control. Then, refresh all your Spirits.",
+   "[LV2] (Your Attack Step)",
+   "When your \"S.E.E.S.\"/\"Persona\" family Spirit's attack reduces the opposing Life, you can send an opposing Life to the Reserve."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "CB33-X03",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Magician Arcana & C6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing 30000 BP or less Spirit/Ultimate. Also, (Once per Game: Same Name) you can add a \"Hanged Man Arcana\" family card from your Trash to underneath this Spirit as this Spirit's pre-advent card. When you've done so, put two cores from the Void to your Life.",
+   "[LV2] (Your Attack Step)",
+   "The opponent can't end the Attack Step via effects, and all your \"S.E.E.S.\"/\"Persona\" family Spirits gain an extra Red symbol."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 9000
+  }
+ },
+ {
+  "id": "CB33-X04",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Emperor Arcana & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) At the end of the attack of your Spirits, you can Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing Spirit with the highest BP. Then, during this turn, this Spirit gains +10000 BP.",
+   "During Advent [LV2] (When Attacks)",
+   "For every 20000 BP this Spirit has, this Spirit gains an extra Red symbol. Also, once per turn, when this Spirit's symbol becomes four or more, you can refresh it."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
+ },
+ {
+  "id": "CB33-X05",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Empress Arcana & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (Your Attack Step)",
+   "This Spirit can't be blocked by opposing Cost 5 or less Spirits/Ultimates, and is unaffected by opposing Spirit/Nexus effects.",
+   "[LV2] (When Attacks)",
+   "Return up to two opposing Spirits to the deckbottom. Spirits can't remain on the Field due to this effect. Then, (Once per Game: Same Name) by discarding two of this Spirit's pre-advent cards, Attack Step doesn't occur for the opponent next turn."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB33-X06",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Chariot Arcana & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "(Once per Turn: Same Name) You can return pre-advent cards from all your Spirits, one of each, to the Hand. When you've done so, you can summon up to three \"S.E.E.S.\" family cards from your Hand, without paying the cost. Then, you can Contract Advent a \"Wild\" family card from your Hand, treating (Soul Core) as being sent to the Trash.",
+   "[LV2]",
+   "This Spirit is unaffected by opposing Spirit/Nexus effects."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "CB33-X07",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Chariot Arcana & C7 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can return an opposing Spirit/Nexus to the deckbottom. Then, you can add up to two Blue Spirit cards from your Hand/Trash to beneath this Spirit as pre-advent cards.",
+   "[LV2] Flash - (When Attacks)",
+   "(Once per Turn: Same Name) You can return up to three of this Spirit's pre-advent cards to the Hand. When this effect returns three, for every four counters you have, send an opposing Life to the Trash. (Max. 2)"
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB33-X08",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Hierophant Arcana & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) When this card becomes the pre-advent card of your \"Chariot Arcana\" family Spirit, you can summon it without paying the cost, or Contract Advent it, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Destroy an opposing Spirit with the highest cost. When this effect couldn't destroy, draw two cards. Then, you can add a Blue Spirit card from your Hand to underneath any of your Spirits as a pre-advent card."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "CB33-XX01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Chariot Arcana & C7 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "You can return any number of your Spirits' pre-advent cards to the Hand. Then, (Once per Turn: Same Name) you can Contract Advent any number of \"Persona\" family Spirit cards from your Hand, up to the number of Spirits you control, treating (Soul Core) as being sent to the Trash.",
+   "[LV2]",
+   "When your other Spirits are summoned/Contract Advents, during this turn, all those Spirits gain +10000 BP, and an extra White symbol."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
+ }
+]

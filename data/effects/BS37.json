@@ -128,7 +128,11 @@
       ]
      }
     ],
-    "raw": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (White Core) (White Core))}} By destroying an opposing 6000 BP or less Spirit, draw a card. After this effect resolves, put this card face-up on the Removed Zone."
+    "raw": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (White Core) (White Core))}} By destroying an opposing 6000 BP or less Spirit, draw a card. After this effect resolves, put this card face-up on the Removed Zone.",
+    "reduction": {
+     "red": 2,
+     "white": 2
+    }
    }
   ],
   "fxComplete": true
@@ -1042,10 +1046,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "raw": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} Draw three cards. Then, discard two cards from your Hand. After this effect resolves, put this card face-up on the Removed Zone."
@@ -1097,7 +1098,8 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "costGe": 4,
+   "costGeR": 5
   },
   "effects": [
    {

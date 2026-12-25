@@ -20,9 +20,18 @@
       "n": 1,
       "to": "anySpirit",
       "match": {
-       "name": [
-        "WILD TIGER",
-        "BARNABY BROOKS Jr."
+       "anyOf": [
+        {
+         "name": [
+          "WILD TIGER"
+         ]
+        },
+        {
+         "name": [
+          "BARNABY BROOKS Jr."
+         ],
+         "costGe": 4
+        }
        ]
       }
      }
@@ -103,10 +112,19 @@
       "do": "REVEAL_PICK",
       "n": 3,
       "match": {
-       "name": [
-        "WILD TIGER",
-        "BARNABY BROOKS Jr.",
-        "Double Chaser"
+       "anyOf": [
+        {
+         "name": [
+          "WILD TIGER",
+          "Double Chaser"
+         ]
+        },
+        {
+         "name": [
+          "BARNABY BROOKS Jr."
+         ],
+         "costGe": 4
+        }
        ]
       },
       "rest": "trash"

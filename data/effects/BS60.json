@@ -49,7 +49,10 @@
    }
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
   }
  },
  {
@@ -257,8 +260,7 @@
       }
      }
     ],
-    "raw": "[LV2] {{Astmu|1}} (When Attacks) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, destroy an opposing one-symbol Spirit.",
-    "optional": true
+    "raw": "[LV2] {{Astmu|1}} (When Attacks) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, destroy an opposing one-symbol Spirit."
    }
   ]
  },
@@ -337,7 +339,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 5000
   }
  },
  {
@@ -426,7 +429,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 5
+   "count": 5,
+   "bp": 5000
   }
  },
  {
@@ -635,7 +639,10 @@
   ],
   "fxComplete": true,
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "purple": 2
+   }
   },
   "effects": [
    {
@@ -650,10 +657,14 @@
       "do": "MILL",
       "n": 1,
       "family": "Blood Crystal",
-      "cores": 2
+      "cores": 2,
+      "may": true
      }
     ],
-    "raw": "{{Mirage|Cost 3 ( (Purple Core) (Purple Core))}} During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a \"Blood Crystal\" family card, send two cores from an opposing Spirit/Ultimate to the Reserve."
+    "raw": "{{Mirage|Cost 3 ( (Purple Core) (Purple Core))}} During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a \"Blood Crystal\" family card, send two cores from an opposing Spirit/Ultimate to the Reserve.",
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "DESTROYED",
@@ -696,8 +707,7 @@
       "may": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Blood Contract\" family Spirit card from the Trash to your Hand.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Blood Contract\" family Spirit card from the Trash to your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -720,8 +730,7 @@
       "may": true
      }
     ],
-    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, if you don't have a Mirage set, you can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost.",
-    "optional": true
+    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, if you don't have a Mirage set, you can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost."
    }
   ]
  },
@@ -765,7 +774,7 @@
     "if": {
      "ctrl": {
       "type": "Spirit",
-      "name": "Oracle"
+      "name": "OracleTwentyOne"
      }
     },
     "actions": [
@@ -810,7 +819,11 @@
    "Flash - {{Contract Advent|Blood Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] When your “Blood Crystal” family Spirits would leave the Field due to opposing effects, you can discard a card from your decktop. Once per turn, if that's a “Blood Crystal” family card, one of those Spirits can remain on the Field, exhausted.",
    "During OC [LV1][LV2] (Either Attack Step) Increase the LV costs of every opposing Nexus by +1"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-018",
@@ -865,8 +878,7 @@
       "coresLe": 2
      }
     ],
-    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, destroy an opposing Spirit with two cores or less on it.",
-    "optional": true
+    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, destroy an opposing Spirit with two cores or less on it."
    }
   ]
  },
@@ -885,7 +897,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "total": 2,
-      "may": true
+      "may": true,
+      "nexus": true
      },
      {
       "do": "DESTROY",
@@ -957,8 +970,7 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) You can discard two cards from your decktop. After this effect resolves, you can pay one cost to summon a Cost 4 or less \"Blood Crystal\" family Spirit card from your Trash.",
-    "optional": true
+    "raw": "[LV2][LV3] (When Attacks) You can discard two cards from your decktop. After this effect resolves, you can pay one cost to summon a Cost 4 or less \"Blood Crystal\" family Spirit card from your Trash."
    }
   ]
  },
@@ -973,7 +985,11 @@
    "(Once per turn: Same Name) If you have four counters or more, you can Contract Advent this card from your Hand, treating your (Soul Core) as being sent to the Trash.",
    "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, treat this Spirit's color as colorless, and send three cores from an opposing Spirit/Nexus to the Reserve.",
    "During OC [LV1][LV2] (Either Attack Step) Increase the LV costs of every opposing Nexus by +1."
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-021",
@@ -994,10 +1010,14 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "perSubjCost": true
+      "perSubjCost": true,
+      "nexus": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] When opposing Spirits are summoned by an effect, send a number of cores from the opposing Field to the Trash equal to the cost of one of those Spirits."
+    "raw": "[LV1][LV2][LV3] When opposing Spirits are summoned by an effect, send a number of cores from the opposing Field to the Trash equal to the cost of one of those Spirits.",
+    "match": {
+     "noUlt": true
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -1110,7 +1130,11 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "purple": 1,
+    "white": 1
+   }
   }
  },
  {
@@ -1169,7 +1193,13 @@
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy two opposing Spirits/Ultimates with five cores or less on them."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "purple": 1
+   }
+  }
  },
  {
   "id": "BS60-025",
@@ -1285,8 +1315,7 @@
        "anyOf": [
         {
          "family": [
-          "Grandwalker",
-          "Grandstone"
+          "Grandwalker"
          ],
          "type": "Nexus",
          "costLe": 3,
@@ -1294,8 +1323,7 @@
         },
         {
          "family": [
-          "Grandwalker",
-          "Grandstone"
+          "Grandwalker"
          ],
          "type": "Nexus",
          "symbolsGe": 2
@@ -1361,7 +1389,8 @@
       "n": 1,
       "if": {
        "counterGe": 4
-      }
+      },
+      "nexus": true
      }
     ]
    },
@@ -1386,7 +1415,8 @@
       "n": 1,
       "if": {
        "counterGe": 4
-      }
+      },
+      "nexus": true
      }
     ]
    }
@@ -1483,7 +1513,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 5
+   "count": 5,
+   "bp": 4000
   }
  },
  {
@@ -1519,8 +1550,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can discard your entire Hand. When this effect discards any \"Jade Thunder\" family cards, draw a card for each Spirit/Nexus the opponent controls. The opponent can't activate Nexus effects via this draw.",
-    "optional": true
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can discard your entire Hand. When this effect discards any \"Jade Thunder\" family cards, draw a card for each Spirit/Nexus the opponent controls. The opponent can't activate Nexus effects via this draw."
    },
    {
     "trigger": "ACTIVATE",
@@ -1672,7 +1702,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 5000
   }
  },
  {
@@ -1930,7 +1961,13 @@
     ],
     "raw": "[LV2][LV3] (When Depleted/Destroyed by the Opponent) You can return this Spirit to the Hand."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS60-037",
@@ -2066,8 +2103,7 @@
       },
       "with": "hand"
      }
-    ],
-    "raw": "Flash - {{Contract Advent|Silver Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+    ]
    },
    {
     "trigger": "ADVENT",
@@ -2087,8 +2123,7 @@
       },
       "with": "hand"
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal four cards from your decktop. Swap any number of \"Silver Zero\" family cards among them with cards from your Hand. Return the revealed cards to the deckbottom."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -2113,7 +2148,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 3
+   "count": 3,
+   "bp": 4000
   }
  },
  {
@@ -2366,8 +2402,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, discard an opposing Burst.",
-    "optional": true
+    "raw": "[LV1][LV2] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, discard an opposing Burst."
    },
    {
     "trigger": "STATIC",
@@ -2410,7 +2445,8 @@
  {
   "id": "BS60-045",
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Heavy Armor"
   ],
   "fxComplete": true,
   "effects": [
@@ -2517,7 +2553,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 7000
   }
  },
  {
@@ -2692,7 +2729,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 6000
   }
  },
  {
@@ -2736,7 +2774,10 @@
   ],
   "fxComplete": true,
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
   }
  },
  {
@@ -2884,7 +2925,11 @@
    "Flash - {{Contract Advent|Cloud Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) You can summon up to three of your \"The PartnerBird Feaniel\" that are in Soul State/pre-advent condition, without paying the cost. Then, your counter +1.",
    "During OC [LV1][LV2] (Your Turn) When your counter increases, during this turn, while your \"Golden Cloud\" family Spirit is attacking, the opponent can't end the Attack Step via effects."
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-055",
@@ -2902,10 +2947,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, draw a card."
@@ -3050,7 +3092,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 5000
   }
  },
  {
@@ -3124,7 +3167,10 @@
   ],
   "fxComplete": true,
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "blue": 1
+   }
   }
  },
  {
@@ -3319,7 +3365,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 9000
   }
  },
  {
@@ -3332,7 +3379,11 @@
    "Flash - {{Contract Advent|Azure Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) Draw two cards, then discard two cards from your Hand. Then, including being pre-advent, for each Blue Contract Spirit you control, destroy an opposing Grandwalker Nexus with two symbols originally.",
    "During OC [LV1][LV2] (When Attacks) You can deploy an \"Azure Wave\" family Nexus card from your Trash, without paying the cost."
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-066",
@@ -3513,7 +3564,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 5000
   }
  },
  {
@@ -3550,8 +3602,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to any of your Spirits/Nexuses. For each \"The PartnerShark Shack\" you control, including those being pre-advents, this effect puts +1 core.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to any of your Spirits/Nexuses. For each \"The PartnerShark Shack\" you control, including those being pre-advents, this effect puts +1 core."
    },
    {
     "trigger": "ATTACKS",
@@ -3705,7 +3756,10 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
   }
  },
  {
@@ -3830,7 +3884,10 @@
    }
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "purple": 1
+   }
   }
  },
  {
@@ -3872,8 +3929,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Deployed) (Once per turn: Same Name) You can discard a card from your decktop. If that's a \"Blood Crystal\" family card, you can draw two cards.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Deployed) (Once per turn: Same Name) You can discard a card from your decktop. If that's a \"Blood Crystal\" family card, you can draw two cards."
    },
    {
     "trigger": "STATIC",
@@ -4061,7 +4117,13 @@
     ],
     "raw": "[LV1] (Start of Opposing Attack Step) If you have a number of counters equal or greater than that of the opponent's, during this turn, your Life would only be reduced by one per attack."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS60-081",
@@ -4264,7 +4326,10 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
   },
   "magic": {
    "timing": [
@@ -4400,7 +4465,8 @@
        "family": "Blood Crystal"
       },
       "n": 1
-     }
+     },
+     "nexus": true
     }
    ]
   }
@@ -4423,7 +4489,10 @@
    }
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
   },
   "magic": {
    "timing": [
@@ -4589,7 +4658,8 @@
    "actions": [
     {
      "do": "BP_MINUS",
-     "n": 7000
+     "n": 7000,
+     "zeroDestroy": true
     },
     {
      "do": "ADVENT_HAND",
@@ -4734,27 +4804,13 @@
   ]
  },
  {
-  "id": "BS60-CP01",
-  "fxComplete": false,
-  "magic": {
-   "timing": [
-    "FLASH"
-   ],
-   "effect": "ACTIONS",
-   "value": 0,
-   "actions": [
-    {
-     "do": "DISCARD_ANY_CORES"
-    }
-   ]
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
- },
- {
   "id": "BS60-CP02",
   "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ( (Green Core) (Green Core))}}",
+   "During Set (Either Attack Step)",
+   "When an opposing Spirit attacks/blocks, exhaust an opposing Cost 5 or less Spirit."
+  ],
   "magic": {
    "timing": [
     "FLASH"
@@ -4766,12 +4822,16 @@
      "do": "REFRESH_SPIRIT",
      "count": 3,
      "sameFamily": true
+    },
+    {
+     "do": "EXHAUST_OPP",
+     "n": 3,
+     "if": {
+      "counterGe": 4
+     }
     }
    ]
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  }
  },
  {
   "id": "BS60-CP03",
@@ -4793,10 +4853,50 @@
   ]
  },
  {
+  "id": "BS60-CX01",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) All your \"Scarlet Flame\" family Spirit/Nexus/Magic's \"BP destruction effects\" can't be prevented by opposing White effects.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and you draw a card. The opponent can't activate Nexus effects due to this draw."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "BS60-CX02",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When \"Blood Crystal\" family cards are discarded from your deck, your counter +1. Also, your deck is unaffected by opposing \"cards can't be discarded from deck\" effects.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Summoned/Attacks) You can discard a card from your decktop. Then, if you have four counters or more, you can send a core from any opposing Spirit to the Reserve."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
+ },
+ {
   "id": "BS60-CX03",
   "fxComplete": true,
   "contract": true,
   "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_HAND_FLASH_ONLY",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "family": [
+      "Jade Thunder"
+     ]
+    }
+   },
    {
     "trigger": "STATIC",
     "flag": "NO_OPP_BURST",
@@ -4831,7 +4931,11 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your Counters +2, and put a core from the Void to this Spirit."
    }
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-CX04",
@@ -4897,7 +5001,11 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Once per game, by banishing a \"Silver Zero\" family card from your Hand/Trash, immediately activate one of your set \"Silver Zero\" family Bursts."
    }
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 7000
+  }
  },
  {
   "id": "BS60-CX05",
@@ -4961,7 +5069,11 @@
      }
     ]
    }
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-CX06",
@@ -5021,7 +5133,11 @@
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2, and you draw two cards, then discard two cards from your Hand. When this effect discards any \"Azure Wave\" family card, the opponent can't activate Burst effects of Spirit cards."
    }
   ],
-  "contract": true
+  "contract": true,
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "BS60-X01",
@@ -5033,7 +5149,11 @@
    "Flash - {{Contract Advent|Flame Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "During Advent [LV1][LV2] (When Attacks) Destroy an opposing 20000 BP or less Spirit/Ultimate. Then, by having your counters -3, this Spirit's Life reduction can't be prevented by opposing White effects.",
    "During OC [LV1][LV2] (When Attacks) You can discard a pre-advent card under this Spirit. When you've done so, this Spirit refreshes, and send up to two opposing Lives to the Trash."
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS60-X02",
@@ -5045,7 +5165,11 @@
    "Flash - {{Contract Advent|Blood Contract & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "During Advent [LV1][LV2] (When Advents/Attacks) Once per turn, summon from your Trash any number of \"Blood Crystal\" family Spirit cards up to a total cost of your number of counters, without paying the cost. For each Spirit summoned by this effect, you can send a core from the opposing Field to the Reserve.",
    "During OC [LV1][LV2] Flash - (When Attacks) Once per turn, send three cores from opposing Spirits/Reserve to the Trash."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS60-X03",
@@ -5068,7 +5192,11 @@
    "Flash - {{Contract Advent|Thunder Contract & C7 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "During Advent [LV1][LV2] (When Attacks) Heavy exhaust two opposing Spirits/Nexuses. Then, you can return two opposing heavily exhausted Spirits/Nexuses to the deckbottom. For each Spirit returned by this effect, send an opposing Life to the Reserve.",
    "During OC [LV1][LV2] Your \"Opposing Spirit/Nexus heavy-exhausting/deckbottom-returning\" effect can't be prevented by opposing effects."
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "BS60-X05",
@@ -5148,7 +5276,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 8
+   "count": 8,
+   "bp": 11000
   }
  },
  {
@@ -5188,7 +5317,8 @@
       "match": {
        "family": [
         "Golden Cloud"
-       ]
+       ],
+       "type": "Spirit"
       }
      }
     ]
@@ -5228,7 +5358,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 8
+   "count": 8,
+   "bp": 8000
   }
  },
  {
@@ -5280,7 +5411,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 9
+   "count": 9,
+   "bp": 7000
   }
  },
  {

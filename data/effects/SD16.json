@@ -15,7 +15,8 @@
      ]
     },
     "if": {
-     "byOpp": true
+     "byOpp": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -24,6 +25,28 @@
      }
     ]
    }
+  ]
+ },
+ {
+  "id": "SD16-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Charge Your non-Ultimate \"opposing-deck-discarding effects\" discard +1 card.",
+   "[LV2] (When Destroyed) Destroy an opposing Cost 4 or less Spirit."
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
+  "id": "SD16-003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Charge Your non-Ultimate \"opposing-deck-discarding effects\" discard +1 card.",
+   "[LV2] All your Blue Nexuses can't be destroyed by opposing Spirit/Brave/Nexus/Magic effects."
+  ],
+  "mechanics": [
+   "Charge"
   ]
  },
  {

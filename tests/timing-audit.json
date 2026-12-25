@@ -8,9 +8,7 @@
   "BS73-025",
   "BS73-042",
   "BS73-070",
-  "BS73-AX02",
   "BS74-037",
-  "BS75-008",
   "BS75-012",
   "BSC42-034"
  ],
@@ -20,6 +18,8 @@
  ],
  "mandatory effect can be skipped": [
   "26RSD03-X01",
+  "BSC22-020",
+  "BSC22-072",
   "BSC48-013"
  ],
  "no effect at this level": [

@@ -135,7 +135,7 @@ test('K-231 26RBS01-055 LV2: the Life cores an Amplify Spirit\'s attack takes go
   assert.deepEqual(r, [[5, 3, 0], [4, 3, 1], [4, 4, 1]], JSON.stringify(r));
 });
 
-test('K-232 26RSD02-X02 LV1-2: two cores from one opposing Spirit, or one from each of two with an exhausted Bloodrouse Spirit', async () => {
+test('K-232 26RSD02-X02 LV1-2: two cores from one opposing Spirit, or a total of two from up to two with an exhausted Bloodrouse Spirit', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async spec => {
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
@@ -149,7 +149,7 @@ test('K-232 26RSD02-X02 LV1-2: two cores from one opposing Spirit, or one from e
     await BS.runActions({ p: P, opp: O, src: x, ctx: {} }, { actions: acts });
     return [one, [a.cores, b.cores]];
   }, SPEC('perigorouge-two-targets'));
-  assert.deepEqual(r, [[1, 3], [2, 2]], JSON.stringify(r));
+  assert.deepEqual(r, [[1, 3], [1, 3]], JSON.stringify(r));
 });
 
 test('K-233 26RSD02-X02 LV2: after an opposing depletion this turn, Cost 4 or less Spirits cannot block it', async () => {

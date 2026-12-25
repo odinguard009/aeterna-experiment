@@ -23,7 +23,10 @@
     ]
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS07-003",
@@ -329,6 +332,17 @@
   ]
  },
  {
+  "id": "BS07-020",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Flash- High Speed- You can summon this Spirit card from the Hand during Flash Timing. When you do, the cost and cores to be put on this Spirit must be paid and put from your Reserve.",
+   "[LV1][LV2][LV3] (When Summoned) During this turn, all \"Blade Beast\" family Spirits you control gain +1000 BP."
+  ],
+  "mechanics": [
+   "High Speed"
+  ]
+ },
+ {
   "id": "BS07-023",
   "effects": [
    {
@@ -348,7 +362,22 @@
     "raw": "[LV1][LV2] (When Attacks) When this Spirit is blocked, the opponent exhausts one Spirit they control."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Windstorm"
+  ]
+ },
+ {
+  "id": "BS07-026",
+  "fxComplete": false,
+  "residual": [
+   "Tribute: Cost 3 or more &rarr; Trash - After paying for the summoning cost, you must send all core from one of your Cost 3 or more Spirits to the Trash.",
+   "[LV1][LV2] (When Attacks) When only the opposing Spirit is destroyed through BP comparison, send a core from the opposing Life to the Reserve.",
+   "[LV2] All your \"Blade Beast\" family Spirits get +1000 BP."
+  ],
+  "mechanics": [
+   "Tribute"
+  ]
  },
  {
   "id": "BS07-027",
@@ -921,7 +950,19 @@
        "to": "own",
        "pick": 1,
        "match": {
-        "name": "Braver"
+        "name": [
+         "Braver",
+         "BlazeEmperor Arc",
+         "DarknessEmperor Zanba",
+         "JungleEmperor Volza",
+         "BlizzardEmperor Ullr",
+         "ShiningEmperor Ryute",
+         "StormEmperor Coyo"
+        ],
+        "notName": [
+         "HellBraver",
+         "Mibrock"
+        ]
        }
       }
      ]

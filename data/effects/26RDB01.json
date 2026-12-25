@@ -47,8 +47,11 @@
       "n": 1,
       "match": {
        "team": "Red Stella",
-       "exhausted": true
-      }
+       "exhausted": true,
+       "type": "Spirit"
+      },
+      "onlyCards": true,
+      "one": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) If all your Spirits/Nexuses have Red Stella, send a core, besides (Soul Core), from your Trash to this Spirit. Then, target one of your exhausted Red Stella Spirits. Send a core, besides (Soul Core), from your Trash to it."
@@ -514,7 +517,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) {{Invoke|Flash}} (Once Per Turn) Show two Red Stella cards in your Hand to the opponent. Return them to the deckbottom in any order ▶ Refresh this Spirit."
    }
   ],
   "trueRelease": true
@@ -782,8 +786,7 @@
       "do": "EXHAUST_OPP",
       "n": 2
      }
-    ],
-    "raw": "[LV1-2] (During Attack) When blocked, you can target two opposing Spirits. Exhaust them."
+    ]
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -806,8 +809,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV2] (During Attack) When this Spirit's attack reduces the opposing Life, if you pay two costs, the opponent returns a card from their Hand to the deckbottom."
+    ]
    }
   ]
  },
@@ -962,7 +964,12 @@
      2
     ],
     "if": {
-     "legacyGe": 3
+     "legacyMatchGe": {
+      "n": 3,
+      "match": {
+       "team": "Green Wave"
+      }
+     }
     },
     "actions": [
      {
@@ -1021,7 +1028,8 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) (Once Per Turn) When only the opposing Spirit is destroyed via BP comparison, refresh this Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -1050,7 +1058,8 @@
       "self": true,
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) {{Invoke|Flash}} If all your Spirits/Nexuses have Green Wave, pay two costs ▶ During this battle, this Spirit has two Green symbols. The number of symbols can't be increased except via this effect."
    }
   ],
   "trueRelease": true
@@ -1072,7 +1081,11 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    },
    {
     "trigger": "BLOCKS",
@@ -1369,7 +1382,8 @@
     "if": {
      "allHave": {
       "team": "Blue Beat"
-     }
+     },
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -1407,7 +1421,8 @@
    "allHave": {
     "team": "Blue Beat"
    },
-   "soulInReserve": true
+   "soulInReserve": true,
+   "step": "ATTACK"
   },
   "effects": [
    {
@@ -1499,7 +1514,9 @@
       }
      }
     ],
-    "raw": "[LV2] (True Release) {{RC|\"Gail Fenique\"}} (During Attack) At the end of battle, you can target one of your \"Gail Fenique\". Refresh it. You can only use Ringing Charge once per turn."
+    "raw": "[LV2] (True Release) {{RC|\"Gail Fenique\"}} (During Attack) At the end of battle, you can target one of your \"Gail Fenique\". Refresh it. You can only use Ringing Charge once per turn.",
+    "sameName": true,
+    "onceKey": "kw-songrun"
    }
   ],
   "trueRelease": true
@@ -1594,7 +1611,8 @@
      }
     ],
     "raw": "[LV2] (True Release) {{RC|\"Formulia Execeeda\"}} (During Attack) At the end of battle, you can target one of your \"Formulia Execeeda\". Refresh it. You can only use Ringing Charge once per turn.",
-    "once": true
+    "once": true,
+    "onceKey": "kw-songrun"
    }
   ],
   "mechanics": [
@@ -1727,7 +1745,7 @@
    },
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "own",
     "lv": [
      2
@@ -1810,7 +1828,7 @@
     "bp": 3000,
     "to": "own",
     "match": {
-     "family": [
+     "familyAll": [
       "Diva"
      ],
      "name": [
@@ -1905,8 +1923,7 @@
        "team": "Blue Beat"
       }
      }
-    ],
-    "raw": "[LV2] (True Release) (Opposing Main Step) When the opponent would summon any Cost 3 or less Spirit card, they can't summon it unless they pay one extra cost."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -2255,7 +2272,11 @@
       {
        "do": "RETURN_TRASH",
        "match": {
-        "team": "Blue Beat"
+        "team": "Blue Beat",
+        "typeAny": [
+         "Spirit",
+         "Nexus"
+        ]
        },
        "anyType": true,
        "if": {
@@ -2400,7 +2421,8 @@
        "team": "Red Stella"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Clash (During Attack) Opposing Spirits must block if possible."
    }
   ],
   "fxComplete": true
@@ -2419,7 +2441,12 @@
      2
     ],
     "if": {
-     "legacyGe": 3
+     "legacyMatchGe": {
+      "n": 3,
+      "match": {
+       "team": "Red Stella"
+      }
+     }
     },
     "actions": [
      {
@@ -2444,9 +2471,8 @@
     },
     "actions": [
      {
-      "do": "SYMBOL_PLUS_TURN",
-      "color": "red",
-      "self": true
+      "do": "SYMBOL_PLUS",
+      "n": 1
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) If you control three or more exhausted Red Stella Spirits, during this battle, this Spirit gains an extra Red symbol."
@@ -2674,7 +2700,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "cost": true
    }
   ]
  },

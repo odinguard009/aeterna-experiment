@@ -4,7 +4,7 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4
   },
   "effects": [
    {
@@ -23,6 +23,9 @@
      ]
     }
    }
+  ],
+  "mechanics": [
+   "Armor"
   ]
  }
 ]

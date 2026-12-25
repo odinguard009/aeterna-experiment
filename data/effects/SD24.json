@@ -99,6 +99,27 @@
   ]
  },
  {
+  "id": "SD24-004",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses.",
+   "[LV2][LV3] (Your Attack Step) When your Spirit with Assault is blocked by opposing Ultimates, that Spirit gains +10000 BP."
+  ],
+  "mechanics": [
+   "Assault"
+  ]
+ },
+ {
+  "id": "SD24-006",
+  "fxComplete": false,
+  "residual": [
+   "Burst: After your Life is reduced Summon this Spirit card. [LV1][LV2][LV3] [Assault: 1] (When Attacks) Once per turn, this Spirit can be Refreshed by Exhausting 1 of your Nexuses."
+  ],
+  "mechanics": [
+   "Assault"
+  ]
+ },
+ {
   "id": "SD24-007",
   "fxComplete": false,
   "residual": [
@@ -125,6 +146,9 @@
      "blue"
     ]
    }
+  ],
+  "mechanics": [
+   "Spirit Soul"
   ]
  },
  {

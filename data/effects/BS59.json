@@ -2,7 +2,8 @@
  {
   "id": "BS59-001",
   "mechanics": [
-   "Ultra Clash"
+   "Ultra Clash",
+   "Rush"
   ],
   "fxComplete": true,
   "effects": [
@@ -33,7 +34,7 @@
         "green",
         "green"
        ],
-       "firstBattle": true
+       "firstAttack": true
       }
      }
     ],
@@ -97,7 +98,8 @@
  {
   "id": "BS59-006",
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -372,7 +374,8 @@
  {
   "id": "BS59-026",
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Rush"
   ],
   "effects": [
    {
@@ -441,7 +444,8 @@
  {
   "id": "BS59-027",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -1203,83 +1207,90 @@
   ]
  },
  {
-  "id": "BS59-CP02",
-  "mechanics": [
-   "Charge"
-  ],
+  "id": "BS59-CP01",
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Send three cores from any opposing Spirits to the Reserve. For each Spirit that has its number of core brought to 0 by this effect, put a core from the Void to your Reserve.",
-   "[LV2][LV3] (When Attacks) Send a core from the opposing Field to the Reserve.",
-   "[LV3] Charge Your non-Ultimate \"core removal effects\" send +1 core to the Reserve."
+   "Main - {{Accel|Cost 5 ( (Red Core) (Red Core) (Red Core) (Red Core))}}",
+   "Summon any number of \"Exalted Sword\" family Rebirth Brave cards from your Hand, without paying the cost. After this effect resolves, put this card face-up beside your Hand.",
+   "[LV1][LV2][LV3]",
+   "All your \"Fencer\" family Spirits can be braved with up to two Braves.",
+   "[LV2][LV3] (When Attacks)",
+   "You can destroy an opposing 15000 BP or less Spirit/Ultimate, and when you've done so, refresh this Spirit."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "BS59-CP02",
+  "fxComplete": false,
+  "residual": [
+   "When you summon this card from beside your Hand, treat it as Cost 6.",
+   "Flash - {{Accel|Cost 7 ( (Purple Core) (Purple Core) (Purple Core) (Purple Core))}}",
+   "Activate this card's (When Summoned) effect. After this effect resolves, put this card face-up beside your Hand.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Send three cores from any opposing Spirits to the Reserve, and for each Spirit depleted, put a core from the Void to your Reserve.",
+   "[LV2][LV3] (When Attacks)",
+   "Send three cores from the opposing Field to the Reserve."
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
   "id": "BS59-CP03",
   "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "EXHAUST_OPP",
-      "n": 1
-     },
-     {
-      "do": "DRAW",
-      "n": 2,
-      "if": {
-       "hasSymbol": "blue"
-      }
-     },
-     {
-      "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "hasSymbol": "blue"
-      }
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Exhaust an opposing Spirit. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Draw two cards. Then, discard two cards from your Hand."
-   },
-   {
-    "trigger": "ALLY_LIFE_HIT",
-    "lv": [
-     2
-    ],
-    "self": true,
-    "actions": [
-     {
-      "do": "LIFE_TO_RESERVE",
-      "n": 1
-     }
-    ]
-   },
-   {
-    "trigger": "ALLY_LIFE_HIT",
-    "lv": [
-     2
-    ],
-    "match": {
-     "keyword": "High Speed"
-    },
-    "actions": [
-     {
-      "do": "LIFE_TO_RESERVE",
-      "n": 1
-     }
-    ]
-   }
+  "residual": [
+   "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}}",
+   "Return an opposing exhausted Spirit to the deckbottom. After this effect resolves, put this card face-up beside your Hand.",
+   "Flash Speed: Then, if you paid the whole cost from your Reserve during either Attack Step, you can summon this card without paying the cost.",
+   "[LV2] (Your Attack Step)",
+   "When the attack of your Spirit with an effect whose name includes \"High Speed\" reduces the opposing Life, send an opposing Life to the Trash."
   ],
   "mechanics": [
-   "Rush"
-  ],
+   "Accel"
+  ]
+ },
+ {
+  "id": "BS59-CP04",
+  "fxComplete": false,
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+   "When your Cost 5 or more White Spirit would leave the Field by the opponent, you can summon this card from your Hand or beside your Hand, without paying the cost.",
+   "Flash - {{Accel|Cost 5 ( (White Core) (White Core))}}",
+   "Return an opposing Spirit and an opposing Nexus to the deckbottom. After this effect resolves, put this card face-up beside your Hand.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Return any number of opposing Spirits to the Hand, up to a BP total equal to this Spirit's BP. Also, while braved, this Spirit can't be blocked and the opponent can't activate Burst effects."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "BS59-CP05",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Yellow Core))}}",
+   "Return a Yellow-only Spirit/Brave card from your Trash to the Hand. When you've done so, immediately end the battle. After this effect resolves, put this card face-up beside your Hand.",
+   "[LV1][LV2][LV3] Chaos Holy Life (When Attacks)",
+   "When blocked, and at the end of the battle, put a core from the Void to your Life.",
+   "[LV3] (Your Attack Step)",
+   "When this Spirit's effect increases your Life, you can send an opposing Life to the Reserve."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "BS59-CP06",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ( (Blue Core) (Blue Core) (Blue Core) (Blue Core))}}",
+   "During this turn, all your \"Proximate\"/\"Astroblazer\" family Spirits/Nexuses discard two more cards with their effects that discard the opposing Deck. This effect doesn't stack. After this effect resolves, put this card face-up beside your Hand.",
+   "[LV2][LV3] (When Attacks)",
+   "Discard five cards from the opposing decktop, and for each Magic card discarded, during this battle, this Spirit gains an extra Blue symbol."
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {

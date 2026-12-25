@@ -110,6 +110,17 @@
   ]
  },
  {
+  "id": "BS15-011",
+  "fxComplete": false,
+  "residual": [
+   "Flash- (Either Attack Step) By discarding this Spirit card from your Hand, during this turn, target Spirit gains +2000 BP. This effect is treated as a Spirit effect.",
+   "Immortality: Cost 4 (Either Attack Step) - This Spirit card in your Trash can be summoned when your Cost 4 Spirit is destroyed."
+  ],
+  "mechanics": [
+   "Immortality"
+  ]
+ },
+ {
   "id": "BS15-012",
   "mechanics": [
    "Immortality"
@@ -226,7 +237,21 @@
     "raw": "[LV1][LV2] (When Attacks) When this Spirit is blocked, the opponent exhausts one Spirit they control."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Windstorm"
+  ]
+ },
+ {
+  "id": "BS15-023",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Windstorm: 1 - (When Attacks) When this Spirit is blocked, your opponent exhausts the specified number of Spirits they control.",
+   "[LV2] (Your End Step) By sending 1 core from this Spirit to your Trash, refresh a Spirit you control with Windstorm."
+  ],
+  "mechanics": [
+   "Windstorm"
+  ]
  },
  {
   "id": "BS15-024",
@@ -338,6 +363,17 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3] While you have a Burst set, the Life of either player can only be reduced by one per Spirit per turn."
+  ]
+ },
+ {
+  "id": "BS15-032",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Opposing Attack Step) At the start of the step, by sending a core from your Reserve to your Trash, target an opposing Spirit. That Spirit must attack if possible.",
+   "[LV2] Ice Wall: Green - (Opposing Turn) When the opponent uses the effect of a Green Magic, by exhausting this Spirit, negate that effect."
+  ],
+  "mechanics": [
+   "Ice Wall"
   ]
  },
  {
@@ -752,10 +788,7 @@
       "type": "Spirit",
       "color": "red"
      },
-     "rest": "top",
-     "if": {
-      "prev": true
-     }
+     "rest": "top"
     }
    ]
   },

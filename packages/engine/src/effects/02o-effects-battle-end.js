@@ -42,7 +42,7 @@
   R.txt = a => a.to === 'subject' ? 'refresh that Spirit' : rTxt();
   R.can = (c, a) => a.to === 'subject' ? !!(subj(c) && subj(c).exhausted) : rCan(c);
   R.run = async (c, a) => {
-    if (a.to !== 'subject') return rRun(c);
+    if (a.to !== 'subject') return rRun(c, a);
     const t = subj(c); if (!t || !t.exhausted) { c.ctx.did = false; return; }
     refreshOne(t); log(`${CARDS[t.id].name} is refreshed.`);
   };
@@ -73,6 +73,7 @@ async function endOfBattle() {
       const b = G.blocker;
       if (b && q.opp.trash.includes(b) && CARDS[b.id].type === 'Spirit') n -= CARDS[b.id].cost;   // FAQ 31592/31621: only a Spirit blocker in the Trash reduces the mill
       if (n <= 0) { log(`${name}: Rumble discards nothing (the blocker's cost covers it).`); continue; }
+      if (await deckGuard(q.opp)) { log(`${name}: cards can't be discarded from a Deck.`); continue; }
       const top = q.opp.deck.splice(0, Math.min(n + millOppPlus(q.p, q.src), q.opp.deck.length));
       for (const x of top) q.opp.trash.push(x);
       if (top.length) turnNote(q.p, 'milled', q.src);

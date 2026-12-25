@@ -24,7 +24,10 @@
     "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing 4000 BP or less Spirit. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Exhaust an opposing Spirit."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS23-002",
@@ -229,7 +232,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -240,7 +242,8 @@
        ]
       },
       "from": "trash",
-      "pay": true
+      "pay": true,
+      "may": true
      },
      {
       "do": "DRAW",
@@ -343,6 +346,10 @@
      }
     ]
    }
+  ],
+  "mechanics": [
+   "High Speed",
+   "Rush"
   ]
  },
  {
@@ -378,6 +385,9 @@
     ],
     "raw": "[LV1][LV2] (When Destroyed) Put a core from the Void to this Spirit. {{Rush|Red/White}} (While you have Red/White symbols, the following effects activate next) Red: Destroy an opposing 4000 BP or less Spirit. White: Return an opposing Nexus to the Hand."
    }
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -474,7 +484,10 @@
     "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +3000 BP. {{Rush|Purple/Green}} (While you have a Purple/Green symbol, the following effect activates next) Purple: Draw a card from your deck. Green: Put a core from the Void to this Spirit."
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mechanics": [
+   "Rush"
+  ]
  },
  {
   "id": "BS23-031",
@@ -603,6 +616,17 @@
   ]
  },
  {
+  "id": "BS23-041",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Charge - Your “BP- effect” decreases 1000 further.",
+   "[LV2][LV3] (Your Attack Step) When an opposing Spirit has its BP brought down to 0 for the first time this turn, put a core from the Void to your Life."
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
   "id": "BS23-045",
   "effects": [
    {
@@ -670,7 +694,11 @@
      1,
      2,
      3
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -832,6 +860,9 @@
   "fxComplete": false,
   "residual": [
    "[When Braved] (When Braved Attacks) You can send any number of cores from this Spirit to the Trash. For each core sent, this Spirit gains +3000 BP. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Destroy an opposing Cost 2 or less Spirit."
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {

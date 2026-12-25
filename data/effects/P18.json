@@ -10,5 +10,17 @@
    "bp": 5000,
    "costGe": 3
   }
+ },
+ {
+  "id": "P18-08",
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} Summon this card without paying the cost.",
+   "[LV1][LV2][LV3] {{ww|1}} (When Summoned/Attacks) Heavy exhaust an opposing Spirit/Ultimate. heb",
+   "[LV2][LV3] (When Attacks) You can immediately activate one of your \"Supreme Hero\"/\"Winged Beast\" family Bursts. After that Burst activates, refresh this Spirit."
+  ],
+  "mechanics": [
+   "Whirlwind"
+  ]
  }
 ]

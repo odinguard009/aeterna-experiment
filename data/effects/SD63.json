@@ -1,51 +1,5 @@
 [
  {
-  "id": "SD63-RV001",
-  "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "OPP_ATTACKS",
-    "lv": [
-     2
-    ],
-    "match": {
-     "noUlt": true
-    },
-    "actions": [
-     {
-      "do": "REFRESH_SPIRIT",
-      "match": {
-       "family": [
-        "Machine Beast"
-       ]
-      }
-     }
-    ],
-    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit attacks, refresh a \"Machine Beast\" family Spirit you control."
-   },
-   {
-    "trigger": "OPP_HAND_UP",
-    "lv": [
-     1,
-     2
-    ],
-    "if": {
-     "oppTurn": true
-    },
-    "actions": [
-     {
-      "do": "OPP_DISCARD",
-      "n": 1
-     }
-    ],
-    "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each card increased, the opponent discards a card from their Hand."
-   }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
- },
- {
   "id": "SD63-TCP01",
   "mechanics": [
    "Rebirth"

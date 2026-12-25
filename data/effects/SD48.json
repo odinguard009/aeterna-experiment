@@ -4,7 +4,8 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4,
+   "nexus": true
   },
   "effects": [
    {
@@ -43,7 +44,7 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 5
   }
  }
 ]

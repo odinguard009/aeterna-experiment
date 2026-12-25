@@ -152,7 +152,8 @@
  {
   "id": "BS25-018",
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Spirit Soul"
   ],
   "highSpeed": true,
   "fxComplete": true,
@@ -266,7 +267,8 @@
  {
   "id": "BS25-025",
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Rush"
   ],
   "highSpeed": true,
   "effects": [
@@ -472,7 +474,8 @@
  {
   "id": "BS25-035",
   "mechanics": [
-   "Spirit Soul"
+   "Spirit Soul",
+   "Charge"
   ],
   "fxComplete": false,
   "residual": [
@@ -529,7 +532,8 @@
  {
   "id": "BS25-039",
   "mechanics": [
-   "Holy Life"
+   "Holy Life",
+   "Rush"
   ],
   "effects": [
    {
@@ -1193,7 +1197,8 @@
  {
   "id": "BS25-X01",
   "mechanics": [
-   "Ultra Armor"
+   "Ultra Armor",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [

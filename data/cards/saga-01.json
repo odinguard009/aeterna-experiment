@@ -1103,9 +1103,12 @@
     ],
     "actions": [
      {
-      "do": "DESTROY",
-      "match": {
-       "keyword": "High Speed"
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "match": {
+        "keyword": "High Speed"
+       }
       }
      }
     ],
@@ -1588,7 +1591,7 @@
      {
       "do": "CANT_BE_BLOCKED_BY",
       "color": [
-       "Green"
+       "green"
       ]
      }
     ],
@@ -1639,9 +1642,13 @@
     ],
     "actions": [
      {
-      "do": "EXHAUST_OPP",
+      "do": "EITHER_SIDE",
       "n": 2,
-      "upTo": true
+      "upTo": true,
+      "then": {
+       "do": "EXHAUST_OPP",
+       "n": 1
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Exhaust up to two Spirits."
@@ -3045,7 +3052,8 @@
   "highSpeed": true,
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "U"
+  "rcode": "U",
+  "highSpeedLv": 2
  },
  {
   "id": "BS01-069",
@@ -3849,7 +3857,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "lv": [
      1,
@@ -4031,9 +4039,12 @@
     ],
     "actions": [
      {
-      "do": "BOUNCE_OPP",
-      "to": "hand",
-      "kind": "spirit"
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "BOUNCE_OPP",
+       "to": "hand",
+       "kind": "spirit"
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Return a Spirit to its owner's Hand."
@@ -4745,7 +4756,10 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true
+    }
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -4757,7 +4771,10 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true
+    }
    }
   ],
   "fxComplete": true,
@@ -4899,7 +4916,14 @@
    "white": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 2
+   }
+  ],
   "families": [],
   "text": "Original (Jap Version) = [LV1][LV2] (Opposing Attack Step) All blocking Spirits you control get +1000 BP.\n\n [LV2] (Opposing Start Step) Target an opposing Spirit. That Spirit must attack this turn.",
   "image": "The Timeless Ice Field.jpg",
@@ -4994,9 +5018,12 @@
     ],
     "actions": [
      {
-      "do": "BOUNCE_OPP",
-      "to": "hand",
-      "kind": "spirit"
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "BOUNCE_OPP",
+       "to": "hand",
+       "kind": "spirit"
+      }
      }
     ]
    }
@@ -5622,9 +5649,12 @@
    "value": 0,
    "actions": [
     {
-     "do": "OPP_CORES_TO_RESERVE",
-     "targets": 1,
-     "each": 1
+     "do": "EITHER_SIDE",
+     "then": {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
     }
    ]
   }
@@ -6843,8 +6873,11 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "bpEqSelf": true
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpEqSelf": true
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You may destroy target spirit with the same BP as this spirit's BP."
@@ -7077,7 +7110,10 @@
    "[LV2][LV3] (When Attacks) You may destroy target spirit with 2000BP or less."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS02-012",
@@ -7762,7 +7798,10 @@
   "highSpeed": true,
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BS02-027",
@@ -8409,7 +8448,8 @@
    }
   ],
   "families": [
-   "Flying Fish"
+   "Flying Fish",
+   "Armed Machine"
   ],
   "text": "[LV1][LV2] {{Armor|Red}}\nThis Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the specified color.",
   "image": "Lobsterk.png",
@@ -10051,7 +10091,14 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [],
   "text": "Eng Version= [LV1][LV2] (During Your Battle Phase) All attacking spirits you control with a cost of 2 get +2000BP\n\n [LV2] (During the Battle Phase) Each time you destroy a spirit your opponent controls, draw 1 card.",
   "image": "The Ancient Fault.jpg",
@@ -10872,7 +10919,8 @@
       "type": "Spirit"
      }
     }
-   ]
+   ],
+   "noMain": true
   }
  },
  {
@@ -11667,7 +11715,7 @@
      "ctrl": {
       "n": 1,
       "type": "Spirit",
-      "keyword": "Evolution"
+      "keyword": "Awaken"
      }
     },
     "lv": [
@@ -11754,7 +11802,10 @@
    "[LV2][LV3] (When Attacks) You may destroy target spirit with the same BP as this spirits BP."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS03-007",
@@ -11989,8 +12040,11 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "bpLe": 2000
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpLe": 2000
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) You can destroy an opposing 2000 BP or less Spirit."
@@ -12284,10 +12338,13 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "match": {
-       "coresGe": 2,
-       "coresLe": 2
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "match": {
+        "coresGe": 2,
+        "coresLe": 2
+       }
       }
      }
     ],
@@ -13736,8 +13793,7 @@
      2
     ],
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -14175,7 +14231,8 @@
     "to": "own",
     "match": {
      "name": [
-      "Arcana"
+      "Arcana",
+      "Aracna-Suit-Dragon"
      ]
     },
     "lv": [
@@ -16131,7 +16188,14 @@
    "purple": 3
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [],
   "text": "Eng Version= [LV1][LV2] (During Your Turn) All spirits with 2 or less cores on them are treated as spirits with no characteristics and cannot get any characteristics.\n\n [LV2] (During Your Battle Phase) All spirits you control with a cost of 2 get Curse.\n\n [Any LV] Curse (During Your Battle Phase) Each time this spirit is blocked, destroy the spirit that blocked this spirit at End of Battle Step.",
   "image": "The Dark Reef Sea Area.jpg",
@@ -16955,7 +17019,8 @@
      "actions": [
       {
        "do": "EXHAUST_ALL_OPP",
-       "bpLe": 2000
+       "bpLe": 2000,
+       "both": true
       }
      ]
     },
@@ -17514,7 +17579,8 @@
           "n": 1
          }
         ]
-       }
+       },
+       "later": true
       }
      ]
     },
@@ -17558,7 +17624,7 @@
      "value": 0,
      "actions": [
       {
-       "do": "CRUSH",
+       "do": "MILL_OPP",
        "n": 5
       }
      ]
@@ -18026,7 +18092,7 @@
        "ctrl": {
         "n": 1,
         "type": "Spirit",
-        "keyword": "Evolution"
+        "keyword": "Awaken"
        }
       }
      }
@@ -18194,9 +18260,11 @@
     "actions": [
      {
       "do": "REFRESH_SPIRIT",
-      "other": true,
       "match": {
-       "keyword": "Awaken"
+       "keyword": "Awaken",
+       "notName": [
+        "DarkDinohound"
+       ]
       }
      }
     ]
@@ -19976,7 +20044,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "lv": [
      1,
@@ -20370,7 +20438,8 @@
       "name": [
        "Pentan",
        "Empereur"
-      ]
+      ],
+      "notName": "Wonderland Trump Pentans"
      },
      "step": "DRAW",
      "oppTurn": false
@@ -21324,7 +21393,14 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [],
   "text": "Eng Version= [LV1][LV2] (During Your Battle Phase) \"Winged Dragon\" and \"Flying Fang\" spirits you control get +2000BP.\n\n [LV2] (During Your Battle Phase) Each time a \"Winged Dragon\" or \"Flying Fang\" spirit you control attacks, your opponent must block if possible.",
   "image": "The Airspace of Pterosaurs.jpg",
@@ -21762,7 +21838,8 @@
       "keyword": "Awaken"
      }
     }
-   ]
+   ],
+   "noMain": true
   }
  },
  {
@@ -21936,7 +22013,8 @@
       {
        "do": "OPP_CORES_TO_RESERVE",
        "targets": 1,
-       "each": 1
+       "each": 1,
+       "toVoid": true
       }
      ]
     },
@@ -22001,22 +22079,14 @@
    "value": 0,
    "actions": [
     {
-     "do": "GRANT_FX",
-     "to": "all",
-     "until": "turn",
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own",
+     "battle": "attacking",
      "match": {
       "family": [
        "Winged Beast",
        "Plant Spirit"
-      ]
-     },
-     "fx": {
-      "trigger": "ATTACKS",
-      "actions": [
-       {
-        "do": "BP_PLUS",
-        "n": 3000
-       }
       ]
      }
     }
@@ -22916,7 +22986,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS05-003",
@@ -23577,7 +23650,7 @@
      {
       "do": "CANT_BE_BLOCKED_BY",
       "color": [
-       "Green"
+       "green"
       ]
      }
     ],
@@ -23592,8 +23665,8 @@
      {
       "do": "CANT_BE_BLOCKED_BY",
       "color": [
-       "White",
-       "Blue"
+       "white",
+       "blue"
       ]
      }
     ],
@@ -23608,8 +23681,8 @@
      {
       "do": "CANT_BE_BLOCKED_BY",
       "color": [
-       "Red",
-       "Yellow"
+       "red",
+       "yellow"
       ]
      }
     ],
@@ -25237,7 +25310,14 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 2
+   }
+  ],
   "families": [],
   "text": "Eng Version=\n[LV1][LV2] (During Your Main Phase) Each time you summon a spirit with Tribute, destroy target spirit your opponent controls with 6000BP or less.\n\n [LV2] (During Your Battle Phase) Each time a spirit you control with 2 or more Gems attacks, it may attack target spirit your opponent controls with 4000BP or more.",
   "image": "The Great Ancient Dragon's Jaw.jpg",
@@ -25427,7 +25507,14 @@
    "white": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [],
   "text": "Eng Version= [LV1][LV2] (During the Battle Phase) Spirits with of cost of 0 or 1 cannot attack or block.\n\n [LV2] (Permanent) Spirits you control with Tribute get Immunity: Red, Purple, Green and White:\n\n[Any LV] Immunity: Red, Purple, Green and White (Permanent) This spirit is unaffected by the effects of cards your opponent controls with the listed color(s).",
   "image": "The Diamond Empty Sky.jpg",
@@ -25485,7 +25572,14 @@
    "yellow": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [],
   "text": "Eng Version= [LV1][LV2] (During Opponent's Battle Phase) While you control a \"Dragon Emperor\", \"Dragon Knight\" and/or \"Vanity Deity\" spirit, spirits you control get +2000BP\n\n [LV2] (Permanent) Spirits you control with Tribute get Brilliance.",
   "image": null,
@@ -29160,7 +29254,11 @@
       "n": 1000,
       "per": {
        "type": "Spirit",
-       "name": "Arcana"
+       "name": [
+        "Arcana",
+        "Aracna-Suit-Dragon"
+       ],
+       "side": "any"
       }
      }
     ],
@@ -29931,7 +30029,14 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 2
+   }
+  ],
   "families": [],
   "text": "Eng Version = [LV1][LV2] (Permanent) Each time a \"Terra Dragon\" spirit you control is defeated or moved to its owner's hand, destroy target spirit your opponent controls with 3000BP or less.\n\n [LV2] (Permanent) Red spirits you control get the following effect text:\n\n [Any LV] (When Attacks) You may exhaust target \"Terra Dragon\" spirit you control. In that case, that exhausted spirit's BP is added to this spirit's until end of turn.",
   "image": "The Ruby Volcanic Bombs.jpg",
@@ -30939,7 +31044,8 @@
           "n": 2
          }
         ]
-       }
+       },
+       "later": true
       }
      ]
     },
@@ -31597,7 +31703,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS07-003",
@@ -32478,7 +32587,10 @@
    "[LV1][LV2][LV3] (When Summoned) During this turn, all \"Blade Beast\" family Spirits you control gain +1000 BP."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BS07-021",
@@ -32600,7 +32712,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Windstorm"
+  ]
  },
  {
   "id": "BS07-024",
@@ -32713,7 +32828,10 @@
    "[LV2] All your \"Blade Beast\" family Spirits get +1000 BP."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Tribute"
+  ]
  },
  {
   "id": "BS07-027",
@@ -34323,7 +34441,14 @@
    "green": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2] All your \"Blade Beast\" family Spirits gain the effect: \"Windstorm:1 (When Attacks) When this Spirit is blocked, the opponent exhaust a Spirit they control.\"\n\n [LV2] (Either Attack Step) When only the opposing Spirit is destroyed by comparing BP with your \"Blade Beast\" family Spirit, refresh that Spirit you control.",
   "image": "The Ruins of Strange Shaped Rocks.jpg",
@@ -34595,7 +34720,19 @@
        "to": "own",
        "pick": 1,
        "match": {
-        "name": "Braver"
+        "name": [
+         "Braver",
+         "BlazeEmperor Arc",
+         "DarknessEmperor Zanba",
+         "JungleEmperor Volza",
+         "BlizzardEmperor Ullr",
+         "ShiningEmperor Ryute",
+         "StormEmperor Coyo"
+        ],
+        "notName": [
+         "HellBraver",
+         "Mibrock"
+        ]
        }
       }
      ]
@@ -35885,7 +36022,17 @@
       "match": {
        "type": "Spirit",
        "name": [
-        "Braver"
+        "Braver",
+        "BlazeEmperor Arc",
+        "DarknessEmperor Zanba",
+        "JungleEmperor Volza",
+        "BlizzardEmperor Ullr",
+        "ShiningEmperor Ryute",
+        "StormEmperor Coyo"
+       ],
+       "notName": [
+        "HellBraver",
+        "Mibrock"
        ]
       },
       "from": "trash",
@@ -36303,6 +36450,12 @@
        "family": [
         "Blade Beast"
        ]
+      },
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "EventN"
+       }
       }
      }
     ],
@@ -36562,7 +36715,8 @@
   "block": "08",
   "saga": 1,
   "mechanics": [
-   "Tribute"
+   "Tribute",
+   "Windstorm"
   ],
   "effects": [
    {
@@ -37444,7 +37598,10 @@
     ],
     "per": {
      "type": "Spirit",
-     "name": "Arcana"
+     "name": [
+      "Arcana",
+      "Aracna-Suit-Dragon"
+     ]
     },
     "raw": "[LV2] For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
    },
@@ -37461,7 +37618,8 @@
       "match": {
        "type": "Spirit",
        "name": [
-        "Arcana"
+        "Arcana",
+        "Aracna-Suit-Dragon"
        ]
       }
      }
@@ -38197,7 +38355,14 @@
    "white": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 1
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2]\nThe (When Summoned) effects of Cost 4 or less Spirits can't activate.\n\n[LV2] (Opposing Turn)\nWhen the opponent draws outside of Draw Step, you can draw a card.",
   "image": "The Resonant Tuning Fork Tower.jpg",
@@ -38308,7 +38473,10 @@
    "[LV2] When cards would be discarded from your deck by an opposing non-Crush Spirit effect, by sending a core from your Life to the Reserve, negate that effect."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Crush"
+  ]
  },
  {
   "id": "BS08-065",
@@ -38500,7 +38668,8 @@
     {
      "do": "DESTROY_OPP_DOWN_TO_OWN"
     }
-   ]
+   ],
+   "noMain": true
   }
  },
  {
@@ -38705,8 +38874,90 @@
      "to": "own",
      "match": {
       "name": [
-       "Dark",
-       "Black"
+       "darkw",
+       "darkness-griffon",
+       "blackm",
+       "dark-squalo",
+       "dark-dober",
+       "darkskull",
+       "blackster",
+       "blackpa",
+       "darkdi",
+       "the ninththunderclap threesacredhorses byerley-dark-z",
+       "the fifth's fourdragonhorsemen black rider",
+       "the dinosauralliance bladewings pterodark",
+       "the grimreaperswordmaster darkness-mare",
+       "black emperor general darkness griffon",
+       "ultraman orb dark noir black schwarz",
+       "the darkgreatemperor kaiser-darkness",
+       "the blacksuperstarapostle blackwurm",
+       "kamen rider cronus chronicle gamer",
+       "the masterdragonrider dark-crimson",
+       "the darkdragon dark-tyrannosaura",
+       "the heelgiant titus-the-black",
+       "the darkemperor ninetail-dark",
+       "the armoredbeast blackhorn",
+       "the greatking blacktaurus",
+       "thunder-z-black leopard",
+       "arcanadarkknight sith",
+       "the grün∴baum spidark",
+       "black treenite lizard",
+       "darkness-cocadrille",
+       "black dwarf dragon",
+       "darkankillersaurus",
+       "dark matter dragon",
+       "darkknight-dragon",
+       "dark-dinonychusaw",
+       "blackcaracalossom",
+       "darkness wyvern",
+       "blackonyx-golem",
+       "darkness-count",
+       "dark-swordoll",
+       "blackugarurum",
+       "darkziga-wasp",
+       "dark-gadphant",
+       "blackamenborg",
+       "darkdemo-bone",
+       "darkchunpopo",
+       "dark caribou",
+       "dark-iberix",
+       "darkgoradon",
+       "dark-uranus",
+       "dark-machg",
+       "dark-bison",
+       "blackshar",
+       "darkpiyon",
+       "booblack",
+       "cross-z",
+       "kuuga",
+       "evol black hole",
+       "black knight squad",
+       "blackwargreymon",
+       "dark graphite",
+       "dark lugiel",
+       "dark-cerbelord",
+       "dark-liorider",
+       "overrex",
+       "darkbrontrident",
+       "darklops",
+       "darkmitsujarashi",
+       "darkrib-reaper",
+       "darksnopard",
+       "darktyrannomon",
+       "dark ghost",
+       "dark kabuto",
+       "dark kiva",
+       "xross saber",
+       "blackdragonrider darks",
+       "black king",
+       "dark-blade",
+       "dark zagi",
+       "dark-dragon-bazzel",
+       "dark-clymenus",
+       "king joe black",
+       "dark baltan",
+       "trigger dark",
+       "［black hound］"
       ]
      },
      "per": {
@@ -39238,7 +39489,8 @@
   "block": "08",
   "saga": 1,
   "mechanics": [
-   "Tribute"
+   "Tribute",
+   "Ice Wall"
   ],
   "fxComplete": false,
   "residual": [
@@ -39325,7 +39577,8 @@
   "block": "08",
   "saga": 1,
   "mechanics": [
-   "Crush"
+   "Crush",
+   "Assault"
   ],
   "effects": [
    {
@@ -40860,7 +41113,11 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by opposing Spirits, refresh a Yellow Spirit you control."
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by opposing Spirits, refresh a Yellow Spirit you control.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true,
@@ -40983,7 +41240,10 @@
    "[LV2] Ice Wall: Green - (Opponent's Turn) When the opponent uses the effect of a Green Magic, by exhausting this Spirit, negate that effect."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Ice Wall"
+  ]
  },
  {
   "id": "BS09-032",
@@ -41117,7 +41377,10 @@
    "[LV2] This Spirit gains +2000BP for every \"Ice Princess\" Attribute Spirit on your Field."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Ice Wall"
+  ]
  },
  {
   "id": "BS09-035",
@@ -42134,7 +42397,8 @@
   "block": "09",
   "saga": 1,
   "mechanics": [
-   "Tribute"
+   "Tribute",
+   "Assault"
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
@@ -42236,7 +42500,14 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [],
   "text": "[LV1][LV2] Every Spirit with Immortality you control gains +1000 BP.\n\n [LV2] Give all your Spirits with Immortality the effect: \"Curse (When Attacks) Destroy an opposing Spirit that battled with this Spirit at the end of battle.\"",
   "image": "The Shadow Hiding Clock Tower.jpg",
@@ -43487,6 +43758,9 @@
    "[LV2] (When Attacks) Cores on the Spirit blocking this Spirit cannot be removed."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "mechanics": [
+   "Tribute"
+  ]
  }
 ]

@@ -434,7 +434,11 @@
       }
      }
     ],
-    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Shirakaba Risa\" in your Trash. Return it to the Hand."
+    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Shirakaba Risa\" in your Trash. Return it to the Hand.",
+    "lifeFx": "by",
+    "if": {
+     "selfAttacking": true
+    }
    }
   ]
  },
@@ -507,7 +511,11 @@
       }
      }
     ],
-    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Daichi Nono\" in your Trash. Return it to the Hand."
+    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Daichi Nono\" in your Trash. Return it to the Hand.",
+    "lifeFx": "by",
+    "if": {
+     "selfAttacking": true
+    }
    }
   ]
  },
@@ -600,7 +608,8 @@
        "name": [
         "Let's Do Our Purin Best"
        ]
-      }
+      },
+      "anyType": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) When summoned from the deck, target one \"Let's Do Our Purin Best\" in your Trash. Return it to the Hand."
@@ -2033,7 +2042,7 @@
     "lv": [
      2
     ],
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "from": {
      "types": [
@@ -3631,7 +3640,11 @@
       "self": true
      }
     ],
-    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When this Spirit reduces the opposing Life, refresh this Spirit."
+    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When this Spirit reduces the opposing Life, refresh this Spirit.",
+    "lifeFx": "by",
+    "if": {
+     "selfAttacking": true
+    }
    }
   ],
   "trueRelease": true,
@@ -3733,7 +3746,11 @@
       "targets": 2
      }
     ],
-    "raw": "[LV2] (True Release) (During Attack) When this Spirit reduces the opposing Life, target two opposing Spirits. During this turn, give them -2000 BP. Then, if they have 0 BP, destroy them."
+    "raw": "[LV2] (True Release) (During Attack) When this Spirit reduces the opposing Life, target two opposing Spirits. During this turn, give them -2000 BP. Then, if they have 0 BP, destroy them.",
+    "lifeFx": "by",
+    "if": {
+     "selfAttacking": true
+    }
    }
   ],
   "trueRelease": true,

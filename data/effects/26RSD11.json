@@ -490,7 +490,8 @@
  {
   "id": "26RSD11-X02",
   "mechanics": [
-   "Legacy"
+   "Legacy",
+   "Rumble"
   ],
   "fxComplete": true,
   "effects": [

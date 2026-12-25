@@ -41,6 +41,17 @@
   "fxComplete": true
  },
  {
+  "id": "BS29-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Spirit Soul:Red - When you summon an Ultimate card, this Spirit gets (1 extra Red Symbol).",
+   "[LV2] Change the Hit effect text of the Ultimate-Trigger of \"Overray\"/\"Ryuuman\"-named Brave Ultimates you control from \"Opposing Spirit(s)\" to \"Opposing Spirit(s)/Ultimate(s)\""
+  ],
+  "mechanics": [
+   "Spirit Soul"
+  ]
+ },
+ {
   "id": "BS29-006",
   "mechanics": [
    "Awaken"
@@ -307,6 +318,17 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS29-026",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Ultra Armor: Red/Yellow/Blue - This Spirit is unaffected by opposing Red/White/Blue Spirit/Ultimate/Nexus/Magic effects.",
+   "[When Braved] [LV2] (Opposing Attack Step) Your life can only be decreased by 1 per turn per opposing Spirit/non-braved Ultimate."
+  ],
+  "mechanics": [
+   "Ultra Armor"
+  ]
  },
  {
   "id": "BS29-027",
@@ -1160,6 +1182,23 @@
   "residual": [
    "Trigger Counter When opponent's Ultimate Trigger hits, if this Magic card is in your hand, you can activate the following effect before the \"When hits\" effect activates.",
    "█ During this turn, targeted Spirit you control gains +10000 BP. Also, if the hit card is a Green card, treat it as guard."
+  ],
+  "mechanics": [
+   "Trigger Counter"
+  ]
+ },
+ {
+  "id": "BS29-077",
+  "fxComplete": false,
+  "residual": [
+   "Flash - Exhaust an opposing non-braved Ultimate.",
+   "{{Rush|Red/Blue/Ultimate}}",
+   "(While you have Red/Blue/Ultimate symbols, the following effects activate next)",
+   ": Destroy a Brave on an opposing Brave Spirit.",
+   ": Destroy an opposing Cost 6/7 non-braved Ultimate."
+  ],
+  "mechanics": [
+   "Rush"
   ]
  },
  {
@@ -1193,7 +1232,8 @@
  {
   "id": "BS29-083",
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [

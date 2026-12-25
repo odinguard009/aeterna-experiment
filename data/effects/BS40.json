@@ -209,7 +209,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 10
+      "total": 10,
+      "one": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send 10 cores from an opposing Spirit to their Trash."
@@ -328,7 +329,8 @@
        {
         "do": "SELF_TO_HAND"
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "[LV2] (When Destroyed) By exhausting an opposing Spirit, return this Spirit to the Hand."
@@ -440,7 +442,8 @@
     "match": {
      "color": "red",
      "advented": true
-    }
+    },
+    "alsoAdvent": true
    }
   ],
   "fxComplete": true
@@ -448,7 +451,8 @@
  {
   "id": "BS40-031",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -674,7 +678,8 @@
     "match": {
      "color": "purple",
      "advented": true
-    }
+    },
+    "alsoAdvent": true
    }
   ],
   "fxComplete": true
@@ -1208,12 +1213,12 @@
    "actions": [
     {
      "do": "REFRESH_SPIRIT",
-     "n": 2,
      "match": {
       "family": [
        "Winged Beast"
       ]
-     }
+     },
+     "count": 2
     }
    ]
   }
@@ -1422,7 +1427,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -1432,7 +1436,8 @@
         "Antman"
        ]
       },
-      "from": "hand"
+      "from": "hand",
+      "may": true
      },
      {
       "do": "DRAW",

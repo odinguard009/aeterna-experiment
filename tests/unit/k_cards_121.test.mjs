@@ -693,7 +693,7 @@ test('K-1751 BS60-016: Purple/White discard draw; Oracle-gated self-destroy for 
   const r = await page.evaluate(`(async () => {
     const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
     const col = k => ids.find(id => sp(id) && BS.CARDS[id].symbol === k && (BS.CARDS[id].colors || [k]).length === 1);
-    const oracle = ids.find(id => BS.CARDS[id].type === 'Spirit' && BS.CARDS[id].name.includes('Oracle'));
+    const oracle = ids.find(id => BS.CARDS[id].type === 'Spirit' && BS.CARDS[id].name.includes('OracleTwentyOne'));
     const gw = cl => ids.find(id => BS.CARDS[id].type === 'Nexus' && (BS.CARDS[id].families || []).includes('Grandwalker') && cl(BS.CARDS[id].cost));
     const dr = async hid => { ${setup} const s = BS.mkInst('BS60-016'); s.cores = 1; P.spirits = [s]; P.hand = [BS.mkInst(hid)]; P.deck = [BS.mkInst(hid)];
       await BS.fireFx(P, 'ATTACKS', s); return [P.trash.length, P.hand.length]; };
@@ -858,7 +858,7 @@ test('K-1760 BS60-030: discard the Hand, draw per opposing Spirit/Nexus if Jade 
     const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token && BS.CARDS[id].levels.length;
     const jt = ids.find(id => sp(id) && (BS.CARDS[id].families || []).includes('Jade Thunder')), plain = ids.find(id => sp(id) && !(BS.CARDS[id].families || []).includes('Jade Thunder'));
     const go = async (hid, lock) => { ${setup} const x = BS.mkInst('BS60-030'); x.cores = 1; P.spirits = [x]; P.hand = [BS.mkInst(hid), BS.mkInst(plain)]; P.trash = []; P.deck = [0, 1, 2, 3, 4, 5].map(() => BS.mkInst(plain));
-      const n = BS.mkInst('SD63-RV001'); n.cores = 2; O.nexus = [n]; O.spirits = [BS.mkInst(plain), BS.mkInst(plain)]; O.spirits.forEach(s => { s.cores = 1; });
+      const n = BS.mkInst('BS43-084'); n.cores = 2; O.nexus = [n]; O.spirits = [BS.mkInst(plain), BS.mkInst(plain)]; O.spirits.forEach(s => { s.cores = 1; });
       if (!lock) BS.CARDS['BS60-030'].effects[0].actions.forEach(a => { if (a.do === 'DRAW') delete a.oppNoNexus; });
       await BS.fireFx(P, 'SUMMONED', x); await BS.flushBursts();
       if (!lock) BS.CARDS['BS60-030'].effects[0].actions.forEach(a => { if (a.do === 'DRAW') a.oppNoNexus = true; });
@@ -867,7 +867,7 @@ test('K-1760 BS60-030: discard the Hand, draw per opposing Spirit/Nexus if Jade 
   })()`);
   const j = JSON.stringify(r);
   assert.equal(r.partial, false, j);
-  assert.deepEqual(r.jt, [3, 2], j); assert.deepEqual(r.ctl, [2, 3], j); assert.deepEqual(r.none, [0, 2], j);
+  assert.deepEqual(r.jt, [3, 2], j); assert.deepEqual(r.ctl, [0, 5], j); assert.deepEqual(r.none, [0, 2], j);      // v671 BS43-084 discards one card for each card drawn
 });
 
 test('K-1761 BS60-041: Void cores on summon; refresh an Astroblazer/Proximate Armed Machine Spirit only when summoned from the deck', async () => {

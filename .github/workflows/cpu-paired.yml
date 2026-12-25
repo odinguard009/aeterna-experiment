@@ -17,6 +17,8 @@ on:
       weights:
         description: "vs=weights only: JSON of weights over the balanced profile, e.g. {\"risk\":0.5}"
         default: '{}'
+permissions:
+  contents: read
 jobs:
   shard:
     runs-on: ubuntu-24.04
@@ -45,6 +47,7 @@ jobs:
   summary:
     needs: shard
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4

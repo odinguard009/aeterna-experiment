@@ -1,5 +1,224 @@
 [
  {
+  "id": "CB31-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Kabuto\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, you can destroy an opposing 5000 BP or less Spirit.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "When not blocked, you can destroy an opposing one-symbol Spirit/Ultimate."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB31-006",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Kabuto\" & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing 10000 BP or less Spirit. For each counter you have, increase the limit of this \"BP Destruction effect\" by +1000.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Destroy an opposing Nexus, and when you couldn't destroy, send five cores from an opposing Grandwalker Nexus to the Void."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB31-010",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider W\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1, and put a core from the Void to any of your Spirit. Then, if the opposing Hand is four or more, exhaust an opposing Spirit.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "During this battle, the opponent can't activate Burst effects."
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB31-012",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider W\" & C1 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can discard your entire Hand. When this effect discards any \"Kamen\" family card, draw a card for each card in the opposing Hand + Removed Zone.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Your counter +1. Also, during this battle, the opponent can't activate Burst effects."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB31-014",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider W\" & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) If you have six counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents)",
+   "Return up to two opposing exhausted Spirits/Ultimates to the Hand or deckbottom.",
+   "During OC [LV1][LV2] (When Attacks/Blocks)",
+   "Heavy exhaust an opposing Spirit/Ultimate."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB31-017",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Blade\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can put a \"Kamen\" family card from your Hand onto your Removed Zone. When you've done so, draw a card.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "During this turn, give an opposing Spirit -5000 BP, and return it to the deckbottom when it is brought to 0 BP."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB31-019",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Gaim\" & C1 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "Your counter +1. Then, draw a card from the deckbottom. If you have seven counters or more, this effect draws +1 card.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "When this Spirit's attack reduces the opposing Life, your counters +2, and you can send the Soul Core from your Trash to this Spirit."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB31-021",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Gaim\" & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "During this turn, give an opposing Spirit/Ultimate -12000 BP. When it is brought to 0 BP via this effect, return it to the deckbottom, and once per turn, you can return an \"Arms\" from your Trash to the Hand.",
+   "During OC [LV1][LV2] (Either Attack Step)",
+   "When this Spirit would activate any \"BP -\" effect, change its target to all."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB31-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
+   "When your Spirits would Clock Up, you can activate it treating your (Soul Core) as being sent to the Reserve. When you've done so, once per turn, your counters +2. Then, you can draw a card.",
+   "Contract Pre-Advent Flash Clock Up (When Attacks)",
+   "By sending (Soul Core) from this Spirit to the Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB31-CX02",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2] (Start of Your Attack Step)",
+   "(Can't Stack) For every four cards in the opposing Hand, you can put a core from the Void to any of your \"Kamen\" family Spirits.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, either exhaust an opposing Spirit/Ultimate with a cost equal or inferior to your number of counters, or you can return an opposing exhausted Spirit/Ultimate with a cost equal or inferior to your number of counters to the Hand."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB31-CX03",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
+   "When you Contract Advent onto this Spirit, you can pay one cost to summon a \"Baron\"/\"Arms\" from your Hand with a cost equal or inferior to this Spirit's cost.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
+   "Your counter +2. Then, during this turn, you can give an opposing Spirit/Ultimate -4000 BP for each color of \"Baron\"/\"Arms\" Spirit you control, and return it to the deckbottom when it is brought to 0 BP."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB31-CX04",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
+   "When any \"Kamen\" & \"Magician\" family card is put onto your Removed Zone, during this turn, you can give an opposing Spirit/Ultimate -3000 BP, and return it to the deckbottom when it is brought to 0 BP. Then, (Once per Turn: Same Name) your counter +1.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, you can reveal a card from your decktop. If that's a \"Magician\" family card, you can put it onto your Removed Zone. Return any remaining cards to the deckbottom."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB31-RV005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 7 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core)to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Summoned/Advents)",
+   "Return all opposing exhausted Spirits to the deckbottom. Also, when advents onto a During Advent Spirit, put two cores from the Void to this Spirit, and draw two cards.",
+   "[LV2][LV3] Flash - (Your Attack Step)",
+   "By paying three costs, refresh this Spirit."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB31-RV006",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Change|Cost 3 ( (Yellow Core) (Yellow Core))}}",
+   "Either discard this card or replace one of your Cost 6 or less \"Kamen\" family Spirits with this card in refreshed condition. If the Spirit is currently battling, continue the battle.",
+   "[LV2][LV3] (When Attacks)",
+   "Put a \"Magician\" family card from your Trash face-up onto the Removed Zone."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
   "id": "CB31-RV008",
   "brave": {
    "bp": 4000,
@@ -13,5 +232,69 @@
    "During Brave (When Blocks)",
    "This Spirit gains +5000 BP."
   ]
+ },
+ {
+  "id": "CB31-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Kabuto\" & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing Spirit/Ultimate with the highest BP. Then, once per turn, if you have seven counters or more, you can pay one cost to summon a \"Gatack\" from your Hand.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "When the opponent would use Flash effects, it can't be used unless the opponent send a core from their Life to the Trash, and pay three extra costs."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB31-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider W\" & C7 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Attacks)",
+   "Heavy exhaust two opposing Spirits/Ultimates. When this effect couldn't heavy exhaust, during this battle, the opponent can't use cards with a cost equal or inferior to the number of cards in the opposing Hand.",
+   "During OC [LV1][LV2] Flash - (Either Attack Step)",
+   "By banishing two cards from the opposing Trash, refresh this Spirit."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 9000
+  }
+ },
+ {
+  "id": "CB31-X04",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Blade\" & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "During this turn, you can give up to two opposing Spirits/Ultimates -20000 BP, and return them to the deckbottom when they reach 0 BP.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "For every four counters you have, this Spirit gains an extra Yellow symbol. Also, when this Spirit would leave the Field due to opposing effects, by discarding two cards from your Removed Zone, it remains on the Field, exhausted."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "CB31-X05",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Gaim\" & C7 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks)",
+   "You can return an opposing Spirit/Ultimate to the deckbottom. This effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
+   "When the opposing Life is reduced by the attack of your \"Kamen\" family Spirit, send an opposing Life to the Reserve."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  }
 ]

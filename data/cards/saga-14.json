@@ -76,7 +76,7 @@
    {
     "trigger": "STATIC",
     "flag": "CORE_SAFE",
-    "mode": "floor3",
+    "mode": "floor2",
     "lv": [
      1,
      2
@@ -86,7 +86,7 @@
    {
     "trigger": "STATIC",
     "flag": "CORE_SAFE",
-    "mode": "floor3",
+    "mode": "floor2",
     "lv": [
      1,
      2
@@ -96,7 +96,11 @@
      "name": [
       "Siegfried"
      ],
-     "color": "red"
+     "color": "red",
+     "notName": [
+      "Siegfrieden",
+      "Musha Siegfried"
+     ]
     }
    }
   ]
@@ -188,7 +192,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "BS64-005",
@@ -277,7 +285,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "BS64-007",
@@ -413,7 +425,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
  },
  {
   "id": "BS64-010",
@@ -462,10 +478,7 @@
      },
      {
       "do": "DESTROY",
-      "bpLe": 10000,
-      "if": {
-       "prev": true
-      }
+      "bpLe": 10000
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, destroy an opposing 10000 BP or less Spirit."
@@ -550,7 +563,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
  },
  {
   "id": "BS64-012",
@@ -854,7 +871,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS64-018",
@@ -1242,7 +1263,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS64-027",
@@ -1287,7 +1312,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 7,
+   "bp": 5000
+  }
  },
  {
   "id": "BS64-028",
@@ -1443,7 +1472,8 @@
   "block": "64",
   "saga": 14,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -1455,7 +1485,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 1,
+   "bp": 3000
+  }
  },
  {
   "id": "BS64-032",
@@ -1807,7 +1841,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
  },
  {
   "id": "BS64-039",
@@ -1840,7 +1878,8 @@
   "block": "64",
   "saga": 14,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -1853,7 +1892,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS64-040",
@@ -1886,7 +1929,8 @@
   "block": "64",
   "saga": 14,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -1898,7 +1942,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS64-041",
@@ -2022,7 +2070,8 @@
   "block": "64",
   "saga": 14,
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -2363,7 +2412,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS64-051",
@@ -2583,7 +2636,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS64-056",
@@ -2802,7 +2859,11 @@
    "During OC [LV3][LV4] Flash - (Either Attack Step)",
    "(Once per Turn: Same Name) You can summon a Cost 6 or less \"Evil God\" family Ultimate card from your Hand, without paying the cost."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS64-060",
@@ -4129,7 +4190,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS64-CX02",
@@ -4171,7 +4236,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS64-CX03",
@@ -4213,7 +4282,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS64-X01",
@@ -4262,7 +4335,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 13000
+  }
  },
  {
   "id": "BS64-X02",
@@ -4306,7 +4383,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS64-X03",
@@ -4336,7 +4417,7 @@
   "families": [
    "Number Contract",
    "Golden Cloud",
-   "Magician"
+   "Dark Artes"
   ],
   "text": "Flash - {{Reverse Contract Advent|\"The PartnerCat Fermat\" & C7 or more|(Your Turn)}}\n(Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.\n\nDuring OC [LV1][LV2][LV3] (When Advents)\nYou can return two Yellow-only cards from your Trash to the Hand. Also, if it's your Main Step, you can negate an opposing active effect, besides any on-field effects.\n\nDuring OC & During Advent [LV1][LV2][LV3] (Your Attack Step)\nWhile you have summoned for four times or more in this turn, neither player can use cards with an odd number cost from the Hand/Removed Zone. This effect can't be prevented by opposing effects.",
   "image": "BS64-x03.png",
@@ -4355,7 +4436,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 13000
+  }
  },
  {
   "id": "BS64-X04",
@@ -4400,7 +4485,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BS64-X05",
@@ -4502,7 +4591,11 @@
    "Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols.",
    "qutb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 10,
+   "bp": 12000
+  }
  },
  {
   "id": "BS64-X07",
@@ -4709,7 +4802,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS64-XV02",
@@ -4800,7 +4897,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "BS64-XV04",
@@ -4849,7 +4950,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 8,
+   "bp": 9000
+  }
  },
  {
   "id": "BS64-XV05",
@@ -5034,7 +5139,10 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "OWN_DISCARD",
@@ -5051,7 +5159,10 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -5072,9 +5183,18 @@
        }
       ]
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS65-004",
@@ -5204,7 +5324,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS65-007",
@@ -5249,7 +5373,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-008",
@@ -5342,7 +5470,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-010",
@@ -5611,7 +5743,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-015",
@@ -5757,7 +5893,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS65-018",
@@ -5851,7 +5991,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS65-020",
@@ -6062,7 +6206,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-025",
@@ -6107,7 +6255,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-026",
@@ -6463,7 +6615,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 8000
+  }
  },
  {
   "id": "BS65-033",
@@ -6549,7 +6705,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "BS65-035",
@@ -6594,7 +6754,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS65-036",
@@ -6685,7 +6849,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 7,
+   "bp": 9000
+  }
  },
  {
   "id": "BS65-038",
@@ -6810,10 +6978,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      },
      {
       "do": "DISCARD_HAND",
@@ -6827,11 +6992,11 @@
     "lv": [
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "MILL_OPP",
-      "n": 3
+      "n": 3,
+      "may": true
      },
      {
       "do": "DESTROY",
@@ -6978,7 +7143,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS65-044",
@@ -7072,7 +7241,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-046",
@@ -7177,7 +7350,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "BS65-048",
@@ -7311,7 +7488,11 @@
    "During OC [LV3][LV4] (When Attacks/Blocks)",
    "You can return an opposing exhausted Spirit to the deckbottom."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-051",
@@ -7439,7 +7620,11 @@
    "When Ultimate Trigger hits, immediately end the Attack Step.",
    "utb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-054",
@@ -7485,7 +7670,11 @@
    "Double Hit When it hits twice, during this turn, all your Ultimates can't be blocked.",
    "wutb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS65-055",
@@ -7576,7 +7765,11 @@
    "When Ultimate Trigger hits, put a core from the Void to your Life.",
    "utb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-057",
@@ -7715,7 +7908,11 @@
    "During OC & During Advent [LV3][LV4] (Your Attack Step)",
    "When your Ultimate attacks, you can activate one of this Ultimate's Ultimate Trigger."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-060",
@@ -8962,7 +9159,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-CX02",
@@ -9004,7 +9205,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-CX03",
@@ -9046,7 +9251,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS65-CX04",
@@ -9087,7 +9296,11 @@
    "The opponent can't activate Burst effects.",
    "Also, your counters +2, and put a core from the Void to any of your Ultimates."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-X01",
@@ -9181,7 +9394,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 15000
+  }
  },
  {
   "id": "BS65-X03",
@@ -9274,7 +9491,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 13000
+  }
  },
  {
   "id": "BS65-X05",
@@ -9383,7 +9604,11 @@
    "Double Hit When it hits twice, during this battle, the opponent can't use cards from their Hand outside Flash Timing.",
    "wutb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS65-X07",
@@ -9635,7 +9860,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS65-XV03",
@@ -9728,7 +9957,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "BS65-XV05",
@@ -9773,7 +10006,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 12,
+   "bp": 12000
+  }
  },
  {
   "id": "BS66-001",
@@ -9863,10 +10100,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, draw a card."
@@ -9886,13 +10120,7 @@
       "nexus": true,
       "noFx": true,
       "if": {
-       "ctrl": {
-        "type": "Spirit",
-        "colors": [
-         "red"
-        ],
-        "braved": true
-       }
+       "ownBraveColor": "red"
       }
      }
     ],
@@ -10016,7 +10244,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-005",
@@ -10061,7 +10293,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS66-006",
@@ -10239,7 +10475,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-010",
@@ -10284,7 +10524,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-011",
@@ -10629,7 +10873,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-018",
@@ -11082,7 +11330,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-027",
@@ -11127,7 +11379,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-028",
@@ -11454,7 +11710,8 @@
   "block": "66",
   "saga": 14,
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -11542,7 +11799,8 @@
   "saga": 14,
   "mechanics": [
    "Contract Advent",
-   "Ultra Armor"
+   "Ultra Armor",
+   "Fast Draw"
   ],
   "effects": [
    {
@@ -11577,7 +11835,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-037",
@@ -11701,7 +11963,8 @@
   "block": "66",
   "saga": 14,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -11804,7 +12067,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 8,
+   "bp": 6000
+  }
  },
  {
   "id": "BS66-042",
@@ -11869,7 +12136,7 @@
      3
     ],
     "if": {
-     "hasName": "Petit Shack"
+     "hasNameAny": "Petit Shack"
     }
    }
   ],
@@ -12051,7 +12318,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS66-047",
@@ -12096,7 +12367,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-048",
@@ -12739,7 +13014,11 @@
    "Double Hit When it hits twice, during this turn, effects of every opposing Grandwalker Nexus can't activate.",
    "wutb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 7,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-061",
@@ -12785,7 +13064,11 @@
    "Critical Hit If the hit card is a Magic card, Refresh Step doesn't occur for the opponent next turn.",
    "utb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS66-062",
@@ -13028,7 +13311,7 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 1
      }
     ],
@@ -13036,28 +13319,22 @@
    },
    {
     "trigger": "ATTACKS",
-    "lv": [
-     1
-    ],
     "braved": true,
     "actions": [
      {
       "do": "CRUSH",
-      "n": 1
+      "n": "lv"
      }
     ],
     "raw": "During Brave Crush (When Attacks/Blocks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
    },
    {
     "trigger": "BLOCKS",
-    "lv": [
-     1
-    ],
     "braved": true,
     "actions": [
      {
       "do": "CRUSH",
-      "n": 1
+      "n": "lv"
      }
     ]
    }
@@ -13746,7 +14023,8 @@
         "keyword": "Crush"
        },
        "costLe": 6,
-       "from": "hand"
+       "from": "hand",
+       "may": true
       }
      ]
     }
@@ -13840,10 +14118,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -13871,7 +14145,11 @@
    "This Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-CP01D",
@@ -13897,10 +14175,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -13928,7 +14202,11 @@
    "This Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-CP01E",
@@ -13954,10 +14232,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -13985,7 +14259,11 @@
    "This Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-CP01S",
@@ -14011,10 +14289,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -14042,7 +14316,11 @@
    "This Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-CP01T",
@@ -14068,10 +14346,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -14099,7 +14373,11 @@
    "This Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-CX01",
@@ -14140,7 +14418,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-CX02",
@@ -14181,7 +14463,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-CX03",
@@ -14225,7 +14511,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS66-RV001",
@@ -14283,7 +14573,13 @@
     "optional": true,
     "match": {
      "name": [
-      "Sieg"
+      "Sieg",
+      "G Clef Cat"
+     ],
+     "notName": [
+      "SiegeTrooper",
+      "Musha Siegfried",
+      "SengokuSuperDragon Siegwurm-Nova"
      ]
     },
     "if": {
@@ -14344,7 +14640,11 @@
    "Critical Hit If the hit card is Cost 3 or more, discard an opposing Burst, and return three opposing Ultimates to the Hand.",
    "utb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-RV003",
@@ -14391,7 +14691,11 @@
    "During OC [LV3][LV4] (Your Attack Step)",
    "All your \"Holies\"/\"Incarnate\" family Spirits/Ultimates are unaffected by opposing Magic effects."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 8,
+   "bp": 7000
+  }
  },
  {
   "id": "BS66-X01",
@@ -14436,7 +14740,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-X02",
@@ -14480,7 +14788,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-X03",
@@ -14569,7 +14881,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 11000
+  }
  },
  {
   "id": "BS66-X05",
@@ -14606,7 +14922,8 @@
   "block": "66",
   "saga": 14,
   "mechanics": [
-   "Reverse Contract Advent"
+   "Reverse Contract Advent",
+   "Fast Draw"
   ],
   "fxComplete": false,
   "residual": [
@@ -14618,7 +14935,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 13000
+  }
  },
  {
   "id": "BS66-X06",
@@ -14707,7 +15028,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-X08",
@@ -15197,11 +15522,11 @@
     ],
     "once": true,
     "sameName": true,
-    "optional": true,
     "actions": [
      {
       "do": "MILL_OPP",
-      "n": 10
+      "n": 10,
+      "may": true
      },
      {
       "do": "DESTROY_TOTAL",
@@ -15364,7 +15689,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS67-004",
@@ -15882,7 +16211,8 @@
   "block": "67",
   "saga": 14,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -15982,7 +16312,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS67-016",
@@ -16140,7 +16474,8 @@
   "block": "67",
   "saga": 14,
   "mechanics": [
-   "Burst"
+   "Burst",
+   "True-Curse"
   ],
   "fxComplete": false,
   "residual": [
@@ -16380,7 +16715,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS67-024",
@@ -16478,7 +16817,7 @@
     ],
     "optional": true,
     "if": {
-     "hasName": "Petit Stark"
+     "hasNameAny": "Petit Stark"
     },
     "actions": [
      {
@@ -16613,10 +16952,7 @@
       "do": "BP_TARGET",
       "n": 5000,
       "to": "self",
-      "battle": true,
-      "if": {
-       "prev": true
-      }
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2] (When Blocks) Your counter +2. Then, during this battle, this Spirit gains +5000 BP."
@@ -16728,7 +17064,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS67-030",
@@ -16761,7 +17101,8 @@
   "block": "67",
   "saga": 14,
   "mechanics": [
-   "Contract Advent"
+   "Contract Advent",
+   "Ultra Armor"
   ],
   "fxComplete": false,
   "residual": [
@@ -16773,7 +17114,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS67-031",
@@ -16938,7 +17283,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS67-034",
@@ -17221,7 +17570,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS67-040",
@@ -18129,7 +18482,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 12,
+   "bp": 12000
+  }
  },
  {
   "id": "BS67-057",
@@ -18407,7 +18764,11 @@
    "During OC [LV3][LV4] (Your Attack Step)",
    "When your Ultimate Trigger hits, during this turn, increase the cost of every card in the opposing Hand by +1."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS67-063",
@@ -19479,7 +19840,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
  },
  {
   "id": "BS67-CX02",
@@ -19520,7 +19885,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS67-CX03",
@@ -19561,7 +19930,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
  },
  {
   "id": "BS67-RV001",
@@ -19613,7 +19986,11 @@
    "During OC & During Advent [LV3][LV4] Flash - (Either Attack Step)",
    "By discarding two Ultimate cards from your Hand, refresh this Ultimate."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS67-X01",
@@ -19702,7 +20079,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS67-X03",
@@ -19746,7 +20127,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS67-X04",
@@ -19856,7 +20241,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
  },
  {
   "id": "BS67-X06",
@@ -19901,7 +20290,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "BS67-X07",
@@ -19950,7 +20343,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 13000
+  }
  },
  {
   "id": "BS67-X08",
@@ -20593,6 +20990,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -20956,7 +21356,8 @@
         "type": "Spirit",
         "color": "purple"
        }
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV2] (When Attacks) Draw a card. Then, if you control any Purple Spirit, you can send a core from any opposing Spirit to the Reserve."
@@ -21035,7 +21436,10 @@
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BSC42-009",
@@ -21088,8 +21492,11 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "bpEqSelf": true
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpEqSelf": true
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You can destroy a Spirit with the same BP as this Spirit."
@@ -21448,6 +21855,9 @@
     "trigger": "ATTACKS",
     "raw": "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22001,6 +22411,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22595,7 +23008,11 @@
       "n": 1
      }
     ],
-    "raw": "Flash - {{Accel|Cost 4 ( (Green Core) (Six-Color Core))}} Heavy exhaust an opposing Spirit. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 4 ( (Green Core) (Six-Color Core))}} Heavy exhaust an opposing Spirit. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "green": 1,
+     "all": 1
+    }
    },
    {
     "trigger": "BATTLE_WIN",
@@ -22611,6 +23028,9 @@
     ],
     "raw": "[LV2][LV3] (When Attacks/Blocks) When only the opposing Spirit is destroyed via BP comparison, this Spirit refreshes."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22708,6 +23128,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Return an opposing Spirit to the Hand. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22771,6 +23194,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 3 ( (White Core) (White Core))}} Refresh an \"Armed Machine\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22868,6 +23294,9 @@
     ],
     "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -22986,6 +23415,9 @@
     "raw": "[LV2] (When Blocks) When only the opposing Spirit is destroyed by BP comparison, this Spirit refreshes.",
     "spiritOnly": true
    }
+  ],
+  "mechanics": [
+   "Ultra Armor"
   ]
  },
  {
@@ -23065,7 +23497,10 @@
      "do": "SUMMON_SELF"
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Ultra Armor"
+  ]
  },
  {
   "id": "BSC42-045",
@@ -23113,7 +23548,8 @@
     "actions": [
      {
       "do": "EXHAUST_OPP",
-      "n": 1
+      "n": 1,
+      "notBattling": true
      },
      {
       "do": "VOID_TO_CARD",
@@ -23558,6 +23994,9 @@
     },
     "raw": "[LV1][LV2][LV3] When your Cost 2 Spirits are destroyed, you can draw a card."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -23770,7 +24209,10 @@
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 2 ( (Yellow Core))}} Refresh a Cost 2 Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 2 ( (Yellow Core))}} Refresh a Cost 2 Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "yellow": 1
+    }
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -23787,6 +24229,9 @@
     ],
     "raw": "[LV2][LV3] (Start of Opposing Attack Step) Send two cores from your Trash to this Spirit."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -24051,12 +24496,15 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Discard a card from the opposing decktop."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -24153,7 +24601,11 @@
       "costRank": "highest"
      }
     ],
-    "raw": "Flash - {{Accel|Cost 6 ( (Blue Core) (Blue Core) (Six-Color Core))}} Destroy an opposing Spirit with the highest cost. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 6 ( (Blue Core) (Blue Core) (Six-Color Core))}} Destroy an opposing Spirit with the highest cost. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "blue": 2,
+     "all": 1
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -24170,6 +24622,9 @@
     ],
     "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {
@@ -25772,7 +26227,8 @@
     "once": true,
     "if": {
      "counterGe": 4
-    }
+    },
+    "optional": true
    }
   ]
  },
@@ -25821,7 +26277,11 @@
   "rcode": "R",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB28-006",
@@ -25964,7 +26424,11 @@
   "rcode": "C",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "CB28-009",
@@ -26031,10 +26495,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -26060,7 +26520,11 @@
   "rcode": "C",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB28-011",
@@ -26222,10 +26686,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -26251,7 +26711,11 @@
   "rcode": "M",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB28-015",
@@ -26693,10 +27157,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -26723,7 +27183,11 @@
   "rcode": "C",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB28-024",
@@ -26748,10 +27212,6 @@
    {
     "cores": 4,
     "bp": 12000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -26782,7 +27242,11 @@
   "rcode": "R",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB28-025",
@@ -26803,10 +27267,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -26832,7 +27292,11 @@
   "rcode": "R",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB28-026",
@@ -27037,7 +27501,11 @@
   "rcode": "Contract X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "CB28-CX02",
@@ -27082,7 +27550,11 @@
   "rcode": "Contract X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB28-CX03",
@@ -27185,7 +27657,11 @@
   "rcode": "Contract X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB28-RV001",
@@ -27259,17 +27735,73 @@
    "Astral Dragon",
    "Ocean Emperor"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing 4000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, draw a card.",
+  "text": "Flash\nWhile you have \"The Future Pet, Dorat\", including being in Soul State/pre-advent, by paying Cost 4 ((Red Core)(Red Core)) to discard this card from your Hand, activate the (When Summoned/Attacks) effect written on this card.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\n(Once per turn: Same Name) Destroy an opposing 7000 BP or less Spirit, and when destroys, draw a card. If you have seven counters or more, instead, destroy an opposing Spirit with one symbol, and draw two cards.",
   "image": "CB28-RV002.png",
   "block": "10",
   "saga": 14,
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ],
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "sa",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit",
+       "bpLe": 7000
+      },
+      "if": {
+       "not": {
+        "counterGe": 7
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true,
+       "not": {
+        "counterGe": 7
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit",
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      },
+      "if": {
+       "counterGe": 7
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "counterGe": 7
+      }
+     }
+    ]
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -27277,24 +27809,55 @@
      2,
      3
     ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "sa",
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 4000
+      "match": {
+       "type": "Spirit",
+       "bpLe": 7000
+      },
+      "if": {
+       "not": {
+        "counterGe": 7
+       }
+      }
      },
      {
       "do": "DRAW",
       "n": 1,
       "if": {
-       "selfSoul": true
+       "prev": true,
+       "not": {
+        "counterGe": 7
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit",
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      },
+      "if": {
+       "counterGe": 7
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "counterGe": 7
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, draw a card."
+    ]
    }
   ],
-  "collab": [
-   "Godzilla"
+  "residual": [
+   "Flash\nWhile you have \"The Future Pet, Dorat\", including being in Soul State/pre-advent, by paying Cost 4 ((Red Core)(Red Core)) to discard this card from your Hand, activate the (When Summoned/Attacks) effect written on this card."
   ]
  },
  {
@@ -27326,15 +27889,15 @@
   "families": [
    "Ancient Dragon"
   ],
-  "text": "[LV1][LV2][LV3]\nWhen this Spirit is destroyed by opposing effects, it remains on the Field, exhausted.\n\n[LV2][LV3] (When Attacks)\nDestroy an opposing 6000 BP or less Spirit, and draw a card.",
+  "text": "[LV1][LV2][LV3]\nWhen this Spirit would leave the Field by an opposing effect, it can remain on the Field, exhausted.\n\n[LV1][LV2][LV3] (Your Turn)\nWhen an opposing Spirit is summoned, besides via Burst effects, by discarding any number of cards from your Hand, for each card discarded, destroy one of those Spirits.",
   "image": "CB28-RV003.png",
   "block": "10",
   "saga": 14,
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -27342,32 +27905,27 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "REMAIN_DESTROY",
-    "to": "self",
     "lv": [
      1,
      2,
      3
-    ]
+    ],
+    "flag": "REMAIN_DESTROY",
+    "to": "self"
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
+     1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "DESTROY",
-      "bpLe": 6000
-     },
-     {
-      "do": "DRAW",
-      "n": 1
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 6000 BP or less Spirit, and draw a card."
+    "flag": "REMAIN_RETURN",
+    "to": "self"
    }
+  ],
+  "residual": [
+   "[LV1][LV2][LV3] (Your Turn)\nWhen an opposing Spirit is summoned, besides via Burst effects, by discarding any number of cards from your Hand, for each card discarded, destroy one of those Spirits."
   ]
  },
  {
@@ -27399,7 +27957,7 @@
   "families": [
    "Ancient Dragon"
   ],
-  "text": "[LV1][LV2][LV3]\nThis Spirit's color and symbol are also treated as Green.\n\n[LV2][LV3] (When Attacks)\nDraw a card.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nDraw a card. Then, if you have \"Baby Godzilla\", including being in Soul State/pre-advent, your counter +2.\n\n[LV2][LV3] (Your Attack Step)\nWhile your \"Godzilla\" is attacking, the opponent can't end the Attack Step via effects.",
   "image": "CB28-RV004.png",
   "block": "10",
   "saga": 14,
@@ -27407,30 +27965,16 @@
    "10"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
   ],
   "effects": [
    {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "colors": [
-     "green"
-    ],
-    "symbol": true,
-    "color": true
-   },
-   {
     "trigger": "ATTACKS",
     "lv": [
+     1,
      2,
      3
     ],
@@ -27438,9 +27982,36 @@
      {
       "do": "DRAW",
       "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "hasNameAny": "Baby Godzilla"
+      }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Draw a card."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. Then, if you have \"Baby Godzilla\", including being in Soul State/pre-advent, your counter +2."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "match": {
+     "name": [
+      "Godzilla"
+     ],
+     "notName": [
+      "God Incarnate Godzilla"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -27463,17 +28034,13 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
    "Astral Dragon",
    "Ocean Emperor"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy three opposing 7000 BP or less Spirits/Ultimates.\n\n[LV2][LV3] {{Assault|2}} (When Attacks)\nThis Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses.",
+  "text": "Flash - {{Contract Advent|\"Dorat\"/\"Ghidorah\" & C2 or more|(Your Turn)}}\nBy sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2] (When Advents)\nYour counter +2. Then, you can destroy three opposing 7000 BP or less Spirits/Ultimates.\n\n{{OC|Counter 5 or more}}\nDuring OC & During Advent [LV1][LV2] (When Attacks)\n(Once per turn: Same Name) By paying three costs, send the (Soul Core) from your Trash to this Spirit.",
   "image": "CB28-RV005.png",
   "block": "10",
   "saga": 14,
@@ -27481,43 +28048,86 @@
    "10"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "M",
   "collab": [
    "Godzilla"
   ],
   "effects": [
    {
-    "trigger": "SUMMONED",
+    "trigger": "ADVENT",
     "lv": [
      1,
-     2,
-     3
+     2
     ],
     "actions": [
      {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
       "do": "DESTROY",
       "bpLe": 7000,
-      "n": 3
+      "n": 3,
+      "may": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy three opposing 7000 BP or less Spirits/Ultimates."
+    "raw": "[LV1][LV2] (When Advents) Your counter +2. Then, you can destroy three opposing 7000 BP or less Spirits/Ultimates."
    },
    {
     "trigger": "ATTACKS",
     "lv": [
-     2,
-     3
+     1,
+     2
     ],
+    "oc": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "advented": true,
+     "soulInTrash": true
+    },
     "actions": [
      {
-      "do": "ASSAULT",
-      "n": 2
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 3
+      },
+      "then": [
+       {
+        "do": "SOUL_TRASH_TO",
+        "self": true
+       }
+      ]
      }
-    ],
-    "optional": true,
-    "raw": "[LV2][LV3] {{Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses."
+    ]
    }
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Dorat",
+    "SpaceSuperKaiju King Ghidorah",
+    "Mecha-King Ghidorah",
+    "Keizer Ghidorah",
+    "Desghidorah",
+    "HighDimensionalKaiju Ghidorah",
+    "ApostleKing King Ghidorah",
+    "King Ghidorah (",
+    "King Ghidorah -",
+    "King Ghidorah ［"
+   ],
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  },
+  "mechanics": [
+   "Contract Advent"
   ]
  },
  {
@@ -27795,7 +28405,7 @@
   "families": [
    "Machine Beast"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nReturn an opposing Spirit to the Hand.\n\n[LV2] {{ua|Red}}\nThis Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects.",
+  "text": "[LV1][LV2] (When Summoned)\nYour counter +1, and put a core from the Void to this Spirit.\n\n[LV2]\nGive all your \"MechaGodzilla\"/\"Type-3 Kiryu\" Spirits \"{{ua|Red/White}} This Spirit is unaffected by opposing Red/White Spirit/Ultimate/Nexus/Magic effects.\"",
   "image": "CB28-RV011.png",
   "block": "10",
   "saga": 14,
@@ -27803,7 +28413,7 @@
    "10"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -27817,24 +28427,35 @@
     ],
     "actions": [
      {
-      "do": "BOUNCE_OPP",
-      "to": "hand",
-      "kind": "spirit"
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand.",
-    "spiritOnly": true
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "to": "self",
     "lv": [
      2
     ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "MechaGodzilla",
+      "Type-3 Kiryu"
+     ],
+     "type": "Spirit"
+    },
     "from": {
      "colors": [
-      "red"
+      "red",
+      "white"
      ],
      "types": [
       "Spirit",
@@ -27842,7 +28463,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] Give all your \"MechaGodzilla\"/\"Type-3 Kiryu\" Spirits \"{{ua|Red/White}} This Spirit is unaffected by opposing Red/White Spirit/Ultimate/Nexus/Magic effects.\""
    }
   ]
  },
@@ -27920,15 +28542,15 @@
    "Machine Beast",
    "Armed Machine"
   ],
-  "text": "[LV1][LV2][LV3] {{ua|Red/Green/Blue}}\nThis Spirit is unaffected by opposing Red/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\n\n[LV1][LV2][LV3] (When Blocks)\nThis Spirit gains +5000 BP.\n\n[LV2][LV3] (Opposing Attack Step)\nThis Spirit can block while exhausted.",
+  "text": "{{Mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set (Your Main Step)\nWhen you're summoning/deploying \"MechaGodzilla\"/\"Type-3 Kiryu\", fulfill three of its White reduction symbols.\n\n[LV1][LV2][LV3] {{ua|Red/Green/Blue}}\nThis Spirit is unaffected by opposing Red/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\n\n[LV2][LV3] (Opposing Attack Step)\nThis Spirit gains +5000 BP, and can block while exhausted.",
   "image": "CB28-RV013.png",
   "block": "10",
   "saga": 14,
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "collab": [
    "Godzilla"
@@ -27936,13 +28558,13 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "to": "self",
     "lv": [
      1,
      2,
      3
     ],
+    "flag": "UNAFFECTED",
+    "to": "self",
     "from": {
      "colors": [
       "red",
@@ -27959,28 +28581,37 @@
    },
    {
     "trigger": "STATIC",
-    "bp": 5000,
-    "to": "self",
-    "blockingOnly": true,
-    "lv": [
-     1,
-     2,
-     3
-    ]
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "BLOCK_EXHAUSTED",
-    "to": "self",
     "lv": [
      2,
      3
     ],
+    "bp": 5000,
+    "to": "self",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
     "if": {
      "step": "ATTACK",
      "oppTurn": true
     }
    }
+  ],
+  "mechanics": [
+   "Mirage",
+   "Ultra Armor"
+  ],
+  "residual": [
+   "{{Mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set (Your Main Step)\nWhen you're summoning/deploying \"MechaGodzilla\"/\"Type-3 Kiryu\", fulfill three of its White reduction symbols."
   ]
  },
  {
@@ -28233,7 +28864,7 @@
    }
   ],
   "families": [],
-  "text": "[LV1][LV2] (When Deployed)\nYou can reveal four cards from your decktop. Add a \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirit card among them to the Hand. Return any remaining cards to the deckbottom in any order.\n\n[LV2] (Opposing Attack Step)\nWhen your White Spirit blocks, put a core from the Void to any of your Spirits.",
+  "text": "[LV1][LV2] (When Deployed)\nYou can reveal five cards from your decktop. Among them, add a \"MechaGodzilla\"/\"Type-3 Kiryu\" Spirit card to the Hand. Return any remaining cards to the deckbottom.\n\n[LV2] (Opposing Attack Step)\nAll your White Spirits gain +3000 BP. Also, all your \"MechaGodzilla\"/\"Type-3 Kiryu\" can block while exhausted.",
   "image": "CB28-RV019.png",
   "block": "10",
   "saga": 14,
@@ -28241,7 +28872,7 @@
    "10"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -28253,10 +28884,11 @@
      1,
      2
     ],
+    "optional": true,
     "actions": [
      {
       "do": "REVEAL_PICK",
-      "n": 4,
+      "n": 5,
       "match": {
        "name": [
         "MechaGodzilla",
@@ -28267,28 +28899,40 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV1][LV2] (When Deployed) You can reveal four cards from your decktop. Add a \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirit card among them to the Hand. Return any remaining cards to the deckbottom in any order.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Deployed) You can reveal five cards from your decktop. Among them, add a \"MechaGodzilla\"/\"Type-3 Kiryu\" Spirit card to the Hand. Return any remaining cards to the deckbottom."
    },
    {
-    "trigger": "ALLY_BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "VOID_TO_CARD",
-      "n": 1,
-      "to": "anySpirit"
-     }
-    ],
-    "raw": "[LV2] (Opposing Attack Step) When your White Spirit blocks, put a core from the Void to any of your Spirits.",
+    "bp": 3000,
+    "to": "own",
     "match": {
      "color": [
       "white"
      ]
     },
     "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "MechaGodzilla",
+      "Type-3 Kiryu"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
      "oppTurn": true
     }
    }
@@ -28340,15 +28984,15 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nDestroy an opposing 10000 BP or less Spirit/Ultimate. After this effect resolves, return any number of \"Destoroyah\"-named Spirit cards from your Trash to the Hand.",
+  "text": "This card, revealed from your deck by your Red Spirit's effect, can be set without paying the cost. In this case, return your Mirage already set to the Hand.\n\n{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Opposing Attack Step)\n(Once per turn: Same Name) When an opposing Spirit attacks, you can reveal two cards from your decktop. Return the revealed cards to the deckbottom.\n\nFlash\nDestroy any number of opposing Spirits/Ultimates, up to a BP total of 15000.",
   "image": "CB28-RV021.png",
   "block": "10",
   "saga": 14,
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -28361,21 +29005,18 @@
    "value": 0,
    "actions": [
     {
-     "do": "DESTROY",
-     "bpLe": 10000
-    },
-    {
-     "do": "RETURN_TRASH",
-     "all": true,
-     "match": {
-      "name": [
-       "Destoroyah"
-      ],
-      "type": "Spirit"
-     }
+     "do": "DESTROY_TOTAL",
+     "total": 15000
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Mirage"
+  ],
+  "residual": [
+   "This card, revealed from your deck by your Red Spirit's effect, can be set without paying the cost. In this case, return your Mirage already set to the Hand.",
+   "{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Opposing Attack Step)\n(Once per turn: Same Name) When an opposing Spirit attacks, you can reveal two cards from your decktop. Return the revealed cards to the deckbottom."
+  ]
  },
  {
   "id": "CB28-RV022",
@@ -28390,15 +29031,15 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nRefresh one of your White Spirits. Then, refresh all \"Type-3 Kiryu\"/\"MechaGodzilla\"-named Spirits you control.",
+  "text": "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit.\n\nFlash\nRefresh your White Spirit. Then, during this turn, all your \"MechaGodzilla\"/\"Type-3 Kiryu\" Spirits gain an extra White symbol.",
   "image": "CB28-RV022.png",
   "block": "10",
   "saga": 14,
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -28413,21 +29054,32 @@
     {
      "do": "REFRESH_SPIRIT",
      "match": {
-      "color": "white"
+      "type": "Spirit",
+      "color": [
+       "white"
+      ]
      }
     },
     {
-     "do": "REFRESH_SPIRIT",
-     "all": true,
+     "do": "SYMBOL_PLUS_TURN",
+     "color": "white",
      "match": {
       "name": [
-       "Type-3 Kiryu",
-       "MechaGodzilla"
-      ]
-     }
+       "MechaGodzilla",
+       "Type-3 Kiryu"
+      ],
+      "type": "Spirit"
+     },
+     "all": true
     }
    ]
-  }
+  },
+  "mechanics": [
+   "Mirage"
+  ],
+  "residual": [
+   "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
+  ]
  },
  {
   "id": "CB28-X01",
@@ -28502,10 +29154,6 @@
    {
     "cores": 5,
     "bp": 22000
-   },
-   {
-    "cores": 9,
-    "bp": 9000
    }
   ],
   "families": [
@@ -28535,7 +29183,11 @@
   "rcode": "X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "CB28-X03",
@@ -28606,10 +29258,6 @@
    {
     "cores": 3,
     "bp": 13000
-   },
-   {
-    "cores": 9,
-    "bp": 9000
    }
   ],
   "families": [
@@ -28635,7 +29283,11 @@
   "rcode": "X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "CB28-X05",
@@ -28711,10 +29363,6 @@
    {
     "cores": 4,
     "bp": 18000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -28745,7 +29393,11 @@
   "rcode": "X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB28-XX01",
@@ -28869,10 +29521,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -28900,7 +29548,11 @@
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB29-003",
@@ -28972,10 +29624,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 10,
-    "bp": 8000
    }
   ],
   "families": [
@@ -29003,7 +29651,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 8000
+  }
  },
  {
   "id": "CB29-005",
@@ -29886,7 +30538,11 @@
   "rcode": "C",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 4000
+  }
  },
  {
   "id": "CB29-023",
@@ -30161,7 +30817,11 @@
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "CB29-029",
@@ -30206,7 +30866,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "CB29-030",
@@ -30653,10 +31317,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 7,
-    "bp": 8000
    }
   ],
   "families": [
@@ -30683,7 +31343,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "CB29-040",
@@ -30851,10 +31515,6 @@
    {
     "cores": 3,
     "bp": 11000
-   },
-   {
-    "cores": 7,
-    "bp": 5000
    }
   ],
   "families": [
@@ -30882,7 +31542,11 @@
   "rcode": "C",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 5000
+  }
  },
  {
   "id": "CB29-044",
@@ -32506,7 +33170,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "CB29-CX02",
@@ -32527,10 +33195,6 @@
    {
     "cores": 3,
     "bp": 4000
-   },
-   {
-    "cores": 7,
-    "bp": 8000
    }
   ],
   "families": [
@@ -32556,7 +33220,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "CB29-X01",
@@ -32627,10 +33295,6 @@
    {
     "cores": 3,
     "bp": 15000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -32658,7 +33322,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB29-X03",
@@ -32782,10 +33450,6 @@
    {
     "cores": 2,
     "bp": 16000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -32811,7 +33475,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "CB29-X06",
@@ -32857,7 +33525,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 7000
+  }
  },
  {
   "id": "CB29-X07",
@@ -32878,10 +33550,6 @@
    {
     "cores": 3,
     "bp": 16000
-   },
-   {
-    "cores": 9,
-    "bp": 10000
    }
   ],
   "families": [
@@ -32908,7 +33576,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "CB29-X08",
@@ -33045,10 +33717,6 @@
    {
     "cores": 3,
     "bp": 18000
-   },
-   {
-    "cores": 10,
-    "bp": 12000
    }
   ],
   "families": [
@@ -33076,7 +33744,11 @@
   "rcode": "XX",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 12000
+  }
  },
  {
   "id": "CB29-XX02",
@@ -33218,7 +33890,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB30-003",
@@ -33238,10 +33914,6 @@
    },
    {
     "cores": 2,
-    "bp": 5000
-   },
-   {
-    "cores": 3,
     "bp": 5000
    }
   ],
@@ -33268,7 +33940,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "CB30-004",
@@ -33392,10 +34068,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -33421,7 +34093,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB30-007",
@@ -33442,10 +34118,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -33471,7 +34143,11 @@
   "rcode": "M",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB30-008",
@@ -33876,7 +34552,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB30-015",
@@ -33948,10 +34628,6 @@
    {
     "cores": 2,
     "bp": 6000
-   },
-   {
-    "cores": 6,
-    "bp": 7000
    }
   ],
   "families": [
@@ -33979,7 +34655,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "CB30-017",
@@ -34152,10 +34832,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -34183,7 +34859,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB30-021",
@@ -34501,10 +35181,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 9,
-    "bp": 9000
    }
   ],
   "families": [
@@ -34532,7 +35208,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "CB30-028",
@@ -34912,7 +35592,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB30-036",
@@ -35028,10 +35712,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -35058,7 +35738,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB30-039",
@@ -35292,10 +35976,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -35322,7 +36002,11 @@
   "rcode": "M",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB30-043",
@@ -35569,7 +36253,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB30-048",
@@ -35685,10 +36373,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -35715,7 +36399,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB30-051",
@@ -35736,10 +36424,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -35766,7 +36450,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB30-052",
@@ -35891,10 +36579,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 5000
    }
   ],
   "families": [
@@ -35921,7 +36605,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "CB30-055",
@@ -37007,7 +37695,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "CB30-CX02",
@@ -37053,7 +37745,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB30-CX03",
@@ -37073,10 +37769,6 @@
    },
    {
     "cores": 2,
-    "bp": 4000
-   },
-   {
-    "cores": 3,
     "bp": 4000
    }
   ],
@@ -37103,7 +37795,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "CB30-CX04",
@@ -37151,7 +37847,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB30-X01",
@@ -37172,10 +37872,6 @@
    {
     "cores": 2,
     "bp": 12000
-   },
-   {
-    "cores": 9,
-    "bp": 13000
    }
   ],
   "families": [
@@ -37202,7 +37898,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 13000
+  }
  },
  {
   "id": "CB30-X02",
@@ -37223,10 +37923,6 @@
    {
     "cores": 2,
     "bp": 12000
-   },
-   {
-    "cores": 9,
-    "bp": 9000
    }
   ],
   "families": [
@@ -37255,7 +37951,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "CB30-X03",
@@ -37326,10 +38026,6 @@
    {
     "cores": 6,
     "bp": 19000
-   },
-   {
-    "cores": 10,
-    "bp": 9000
    }
   ],
   "families": [
@@ -37356,7 +38052,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 9000
+  }
  },
  {
   "id": "CB30-X05",
@@ -37427,10 +38127,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 7,
-    "bp": 7000
    }
   ],
   "families": [
@@ -37457,7 +38153,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "CB30-XX01",

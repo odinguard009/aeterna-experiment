@@ -530,7 +530,7 @@
     "bp": 10000,
     "to": "own",
     "if": {
-     "selfSoul": true
+     "srcSoul": true
     },
     "match": {
      "family": [
@@ -943,7 +943,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card from your deck."
    }
   ],
   "fxComplete": false,
@@ -1215,7 +1216,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BS31-026",
@@ -1948,7 +1952,8 @@
     },
     "match": {
      "name": [
-      "Genji"
+      "GenjiEightKnights",
+      "GenjiCommander Muryou"
      ]
     }
    }
@@ -1999,12 +2004,19 @@
      2
     ],
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "byOppFx": true
     },
     "actions": [
      {
       "do": "OPP_DISCARD",
-      "n": 1
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "EventN"
+       }
+      }
      }
     ],
     "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand is increased due to an opposing effect, for each card increased, the opponent discards a card from their Hand."
@@ -4752,8 +4764,10 @@
           "type": "Spirit",
           "name": [
            "WisdomKing",
-           "Douji"
-          ]
+           "Douji",
+           "The Advent Wisdom King"
+          ],
+          "soul": true
          }
         }
        }
@@ -4766,8 +4780,10 @@
          "type": "Spirit",
          "name": [
           "WisdomKing",
-          "Douji"
-         ]
+          "Douji",
+          "The Advent Wisdom King"
+         ],
+         "soul": true
         }
        }
       }
@@ -4919,7 +4935,8 @@
       "match": {
        "family": [
         "Vassal"
-       ]
+       ],
+       "type": "Spirit"
       },
       "from": "trash",
       "costLe": 6,
@@ -5067,7 +5084,8 @@
       "if": {
        "selfSoul": true
       },
-      "costLe": 6
+      "costLe": 6,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) Draw a card. If (Soul Core) is on this Spirit, also, you can summon a Cost 6 or less \"Vassal\" family Spirit card from your Hand, without paying the cost."
@@ -5997,7 +6015,10 @@
    "[LV2][LV3] While there is (Soul Core) on this Spirit, increase the limit of your Spirit/Brave/Magic's \"BP destruction effects\" by +10000 BP."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "M"
+  "rcode": "M",
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS32-010",
@@ -6242,7 +6263,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send two cores from one opposing Spirit to their Reserve."
    }
   ],
   "fxComplete": false,
@@ -6502,7 +6524,10 @@
    "[LV1]{LV2] (When Summoned) You can move the (Soul Core) from a Spirit you control to another Spirit you control."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "High Speed"
+  ]
  },
  {
   "id": "BS32-021",
@@ -8094,7 +8119,8 @@
   "block": "32",
   "saga": 6,
   "mechanics": [
-   "Soul Burst"
+   "Soul Burst",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -9604,6 +9630,10 @@
       "Souldragon"
      ],
      "type": "Spirit"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
     }
    }
   ]
@@ -9683,7 +9713,10 @@
    "[LV1][LV2][LV3] (Your Attack Step) When your Spirit with Awaken/ True-Clash/ Showdown/ Consecutive Blade/ Infinite Blade attacks, draw a card."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS33-004",
@@ -9844,7 +9877,10 @@
    "■ When your life is three or less, send an opposing life to the Reserve."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "U"
+  "rcode": "U",
+  "mechanics": [
+   "Showdown"
+  ]
  },
  {
   "id": "BS33-008",
@@ -9906,7 +9942,10 @@
    "[LV3] (When Attacks) When (Soul Core) is put on this Spirit by Awaken, once per turn, destroy an opposing 20000 BP or less Spirit/Ultimate."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS33-009",
@@ -9948,7 +9987,10 @@
    "■ Target a symbol. During this turn, every opposing Spirits/Ultimates loses one of the designated symbols."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "rcode": "R",
+  "mechanics": [
+   "Showdown"
+  ]
  },
  {
   "id": "BS33-010",
@@ -10443,7 +10485,10 @@
    "[LV2] After your Soul Drive effect resolves, put three cores from the void to your Reserve."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Spirit Soul"
+  ]
  },
  {
   "id": "BS33-022",
@@ -10494,6 +10539,9 @@
     ],
     "spiritOnly": true
    }
+  ],
+  "mechanics": [
+   "High Speed"
   ]
  },
  {
@@ -10809,7 +10857,8 @@
   "block": "33",
   "saga": 6,
   "mechanics": [
-   "Soul Burst"
+   "Soul Burst",
+   "Bunshin"
   ],
   "fxComplete": false,
   "residual": [
@@ -11837,10 +11886,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      },
      {
       "do": "DESTROY",
@@ -12061,7 +12107,8 @@
   "block": "33",
   "saga": 6,
   "mechanics": [
-   "Soul Burst"
+   "Soul Burst",
+   "Summon Bolt"
   ],
   "fxComplete": false,
   "residual": [
@@ -13756,7 +13803,10 @@
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "mechanics": [
+   "Awaken"
+  ]
  },
  {
   "id": "BS34-008",
@@ -14086,7 +14136,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] {{catl|Purple}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Purple Soul Bursts."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -14839,7 +14889,10 @@
     ],
     "per": {
      "type": "Spirit",
-     "name": "Genji"
+     "name": [
+      "GenjiEightKnights",
+      "GenjiCommander Muryou"
+     ]
     },
     "raw": "[LV1][LV2][LV3] For each \"Genji\"-named Spirit you control, this Spirit gains +3000 BP."
    }
@@ -16309,7 +16362,8 @@
       "do": "REFRESH_SPIRIT",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] When the opponent draws, refresh a Spirit/Ultimate you control."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -16829,10 +16883,15 @@
        "match": {
         "name": [
          "The HeavenlyDemonKing God-Sechs"
+        ],
+        "notName": [
+         "-Type",
+         "Sechs X"
         ]
        }
       }
-     }
+     },
+     "may": true
     }
    ]
   }
@@ -16901,7 +16960,8 @@
         ]
        }
       }
-     ]
+     ],
+     "ask": true
     },
     {
      "do": "VOID_TO_RESERVE",
@@ -19687,12 +19747,12 @@
   "families": [
    "Dragon"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nThis Spirit gains +2000 BP.",
+  "text": "[LV1][LV2] (When Attacks)\nThis Spirit gains +5000 BP.",
   "image": "BSC22-004.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-004, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -19704,10 +19764,10 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 2000
+      "n": 5000
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP."
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +5000 BP."
    }
   ]
  },
@@ -19810,12 +19870,12 @@
   "families": [
    "Terra Dragon"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nSend a core from your Field or your Trash to the Void.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nSend a core from your Field or Trash to the Void.",
   "image": "BSC22-007.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Completed in the Lane K sweep (2026-11): same printed text as BS01-007, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -19827,10 +19887,10 @@
     ],
     "actions": [
      {
-      "do": "OWN_CORE_TO_VOID"
+      "do": "FIELD_CORE_TO_VOID"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from your Field or your Trash to the Void."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from your Field or Trash to the Void."
    }
   ]
  },
@@ -19940,12 +20000,12 @@
   "families": [
    "Flying Fang"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nThis Spirit gains +4000 BP.",
+  "text": "[LV1][LV2] (When Attacks)\nThis Spirit gains +4000 BP. If (Soul Core) is on this Spirit, also, draw a card.",
   "image": "BSC22-010.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-010, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -19958,9 +20018,16 @@
      {
       "do": "BP_PLUS",
       "n": 4000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP."
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP. If (Soul Core) is on this Spirit, also, draw a card."
    }
   ]
  },
@@ -19992,7 +20059,7 @@
   "families": [
    "Reptile Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy a Nexus.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing Nexus. If the Soul Core is on your Spirit, also, destroy an opposing 3000 BP or less Spirit.",
   "image": "BSC22-011.png",
   "block": "5",
   "saga": 6,
@@ -20000,7 +20067,7 @@
    "5"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-011, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "effects": [
    {
@@ -20010,13 +20077,24 @@
      2,
      3
     ],
+    "spiritOnly": true,
     "actions": [
      {
-      "do": "DESTROY_ANY",
-      "kind": "nexus"
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "if": {
+       "ownCtrlMatch": {
+        "type": "Spirit",
+        "hasSoul": true
+       }
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy a Nexus."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus. If the Soul Core is on your Spirit, also, destroy an opposing 3000 BP or less Spirit."
    }
   ]
  },
@@ -20044,21 +20122,37 @@
   "families": [
    "Terra Dragon"
   ],
-  "text": "[LV2] (Opposing Attack Step)\nThis Spirit can't block Spirits with BP inferior to this Spirit's.",
+  "text": "[LV1]\nWhile (Soul Core) is on this Spirit, all your \"Terra Dragon\" family Spirits gain +5000 BP.\n\n[LV2] (Opposing Attack Step)\nThis Spirit can't block Spirits with BP inferior to this Spirit's.",
   "image": "BSC22-012.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Completed in the Lane K sweep (2026-11): same printed text as BS01-012, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "NO_BLOCK_INFERIOR",
-    "to": "self",
+    "lv": [
+     1
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Terra Dragon"
+     ]
+    },
+    "if": {
+     "srcSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
     "lv": [
      2
-    ]
+    ],
+    "flag": "NO_BLOCK_INFERIOR",
+    "to": "self"
    }
   ]
  },
@@ -20090,12 +20184,12 @@
   "families": [
    "Mounted Warrior"
   ],
-  "text": "[LV1][LV2][LV3] Flash - Awaken\nYou can send any number of cores from your Spirits to this Spirit.",
+  "text": "[LV1][LV2][LV3] Flash - {{Awaken}}\nSend any number of cores from your Spirits to this Spirit.\n\n[LV2][LV3] (Either Attack Step)\nOnce per turn, when (Soul Core) is put on this Spirit via Awaken, destroy an opposing Nexus.",
   "image": "BSC22-013.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-013, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -20116,11 +20210,15 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] (Either Attack Step) Once per turn, when (Soul Core) is put on this Spirit via Awaken, destroy an opposing Nexus."
    }
   ],
   "mechanics": [
    "Awaken"
+  ],
+  "residual": [
+   "[LV2][LV3] (Either Attack Step)\nOnce per turn, when (Soul Core) is put on this Spirit via Awaken, destroy an opposing Nexus."
   ]
  },
  {
@@ -20147,7 +20245,7 @@
   "families": [
    "Dragon"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nReturn a Spirit card from your Trash to the Hand.",
+  "text": "[LV1][LV2] (When Summoned)\nReturn a Spirit card from your Trash to the Hand. If (Soul Core) was used to pay the summon cost, instead, you can summon an \"Ancient Dragon\" family Spirit card from your Trash, without paying the cost.",
   "image": "BSC22-014.png",
   "block": "6",
   "saga": 6,
@@ -20155,7 +20253,7 @@
    "6"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-014, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "effects": [
    {
@@ -20169,10 +20267,27 @@
       "do": "RETURN_TRASH",
       "match": {
        "type": "Spirit"
+      },
+      "if": {
+       "soulPaid": false
+      }
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Ancient Dragon"
+       ]
+      },
+      "may": true,
+      "from": "trash",
+      "if": {
+       "soulPaid": true
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Return a Spirit card from your Trash to the Hand."
+    "raw": "[LV1][LV2] (When Summoned) Return a Spirit card from your Trash to the Hand. If (Soul Core) was used to pay the summon cost, instead, you can summon an \"Ancient Dragon\" family Spirit card from your Trash, without paying the cost."
    }
   ]
  },
@@ -20200,12 +20315,12 @@
   "families": [
    "Terra Dragon"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nThis Spirit can't be blocked by Spirits with High Speed.",
+  "text": "[LV1][LV2] (When Attacks)\nBy sending the (Soul Core) on this Spirit to your Trash, this Spirit can't be blocked by opposing Spirits with effect text.",
   "image": "BSC22-015.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-015, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -20216,11 +20331,21 @@
     ],
     "actions": [
      {
-      "do": "CANT_BE_BLOCKED_BY",
-      "highSpeed": true
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "hasText": true
+       }
+      ]
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit can't be blocked by Spirits with High Speed."
+    "raw": "[LV1][LV2] (When Attacks) By sending the (Soul Core) on this Spirit to your Trash, this Spirit can't be blocked by opposing Spirits with effect text."
    }
   ]
  },
@@ -20290,12 +20415,12 @@
   "families": [
    "Terra Dragon"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nYou can destroy a 2000 BP or less Spirit.",
+  "text": "[LV1][LV2] (When Summoned)\nDestroy an opposing 2000 BP or less Spirit. If (Soul Core) was used to pay the summon cost, instead, destroy an opposing 10000 BP or less Spirit.",
   "image": "BSC22-017.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-017, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -20304,15 +20429,24 @@
      1,
      2
     ],
-    "optional": true,
+    "spiritOnly": true,
     "actions": [
      {
-      "do": "DESTROY_ANY",
-      "kind": "spirit",
-      "bpLe": 2000
+      "do": "DESTROY",
+      "bpLe": 2000,
+      "if": {
+       "soulPaid": false
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "if": {
+       "soulPaid": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can destroy a 2000 BP or less Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 2000 BP or less Spirit. If (Soul Core) was used to pay the summon cost, instead, destroy an opposing 10000 BP or less Spirit."
    }
   ]
  },
@@ -20344,23 +20478,42 @@
   "families": [
    "Reptile Beast"
   ],
-  "text": "[LV1][LV2][LV3] (Opposing Attack Step)\nThis Spirit can't block Spirits with BP inferior to this Spirit's.",
+  "text": "[LV1][LV2][LV3] (Opposing Attack Step)\nThis Spirit can't block opposing Spirits with BP inferior to this Spirit's.\n\n[LV1][LV2][LV3] (When Attacks)\nIf (Soul Core) is on this Spirit, destroy an opposing Spirit with BP equal or inferior to this Spirit's.",
   "image": "BSC22-018.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-018, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "NO_BLOCK_INFERIOR",
-    "to": "self",
     "lv": [
      1,
      2,
      3
-    ]
+    ],
+    "flag": "NO_BLOCK_INFERIOR",
+    "to": "self"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "if": {
+     "selfSoul": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeAttacker": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) If (Soul Core) is on this Spirit, destroy an opposing Spirit with BP equal or inferior to this Spirit's."
    }
   ]
  },
@@ -20388,14 +20541,38 @@
   "families": [
    "Terra Dragon"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nThis Spirit gains +4000 BP.",
+  "text": "[LV1][LV2] (When Summoned)\nIf (Soul Core) was used to pay the summon cost, during this turn, all your \"Terra Dragon\" family Spirits gain an extra Red symbol.\n\n[LV1][LV2] (When Attacks)\nThis Spirit gains +6000 BP.",
   "image": "BSC22-019.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-010, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "soulPaid": true
+    },
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "red",
+      "match": {
+       "family": [
+        "Terra Dragon"
+       ],
+       "type": "Spirit"
+      },
+      "all": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If (Soul Core) was used to pay the summon cost, during this turn, all your \"Terra Dragon\" family Spirits gain an extra Red symbol."
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -20405,10 +20582,10 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 4000
+      "n": 6000
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP."
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +6000 BP."
    }
   ]
  },
@@ -20436,12 +20613,12 @@
   "families": [
    "Winged Dragon"
   ],
-  "text": "[LV1][LV2] Flash - Awaken\nYou can send any number of cores from your Spirits to this Spirit.",
+  "text": "[LV1][LV2] Flash - {{Awaken}}\nSend any number of cores from your Spirits to this Spirit.\n\n[LV2]\nWhile (Soul Core) is on this Spirit, this Spirit gains +10000 BP.",
   "image": "BSC22-020.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-020, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "effects": [
    {
@@ -20461,7 +20638,19 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV2] While (Soul Core) is on this Spirit, this Spirit gains +10000 BP."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 10000,
+    "to": "self",
+    "if": {
+     "selfSoul": true
+    }
    }
   ],
   "mechanics": [
@@ -20497,28 +20686,59 @@
    "Dragon",
    "Ancient Dragon"
   ],
-  "text": "[LV1][LV2][LV3]\nFor each \"Dragon\" family Spirit on your Field, this Spirit gains +1000 BP.",
+  "text": "[LV1][LV2][LV3]\nFor each of your \"Dragon\" family Spirits, this Spirit gains +5000 BP.\n\n[LV2][LV3] (When Attacks)\nDestroy an opposing 10000 BP or less Spirit. When this effect destroys a Spirit, by sending the (Soul Core) on this Spirit to another of your Spirits, refresh this Spirit.",
   "image": "BSC22-021.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-021, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "M",
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "self",
     "lv": [
      1,
      2,
      3
     ],
+    "bp": 5000,
+    "to": "self",
     "per": {
      "type": "Spirit",
      "family": "Dragon"
     },
-    "raw": "[LV1][LV2][LV3] For each \"Dragon\" family Spirit on your Field, this Spirit gains +1000 BP."
+    "raw": "[LV1][LV2][LV3] For each of your \"Dragon\" family Spirits, this Spirit gains +5000 BP."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "ally"
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 10000 BP or less Spirit. When this effect destroys a Spirit, by sending the (Soul Core) on this Spirit to another of your Spirits, refresh this Spirit."
    }
   ]
  },
@@ -20546,12 +20766,12 @@
   "families": [
    "Clown"
   ],
-  "text": "[LV2] (When Attacks)\nYou can destroy a 3000 BP or less Spirit.",
+  "text": "[LV2] (When Attacks)\nYou can destroy a 3000 BP or less Spirit. By sending the (Soul Core) on this Spirit to your Trash, instead, destroy an opposing 13000 BP or less Spirit.",
   "image": "BSC22-022.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-022, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "effects": [
    {
@@ -20559,15 +20779,33 @@
     "lv": [
      2
     ],
-    "optional": true,
+    "spiritOnly": true,
     "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 13000
+       }
+      ]
+     },
      {
       "do": "DESTROY_ANY",
       "kind": "spirit",
-      "bpLe": 3000
+      "bpLe": 3000,
+      "may": true,
+      "if": {
+       "prev": false
+      }
      }
     ],
-    "raw": "[LV2] (When Attacks) You can destroy a 3000 BP or less Spirit."
+    "raw": "[LV2] (When Attacks) You can destroy a 3000 BP or less Spirit. By sending the (Soul Core) on this Spirit to your Trash, instead, destroy an opposing 13000 BP or less Spirit."
    }
   ]
  },
@@ -20595,12 +20833,12 @@
   "families": [
    "Flying Fang"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nDestroy every 3000 BP or less Spirit.\n\n[LV2] (When Battles)\nWhen only the opposing Spirit is destroyed by comparing BP, put a core from the Void to this Spirit.",
+  "text": "[LV1][LV2] (When Summoned)\nDestroy all opposing 6000 BP or less Spirits. When this effect destroys any Spirit, put two cores from the Void to your Reserve.\n\n[LV2] (When Attacks/Blocks)\nPut a core from the Void to your Spirit.",
   "image": "BSC22-023.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-023, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "M",
   "effects": [
    {
@@ -20609,27 +20847,37 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "DESTROY_EVERY",
-      "bpLe": 3000
+      "bpLe": 6000,
+      "opposing": true
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy every 3000 BP or less Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Destroy all opposing 6000 BP or less Spirits. When this effect destroys any Spirit, put two cores from the Void to your Reserve."
    },
    {
-    "trigger": "BATTLE_WIN",
+    "trigger": "ATTACKS",
     "lv": [
      2
     ],
+    "alsoBlocks": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 1,
-      "to": "self"
+      "to": "anySpirit"
      }
     ],
-    "raw": "[LV2] (When Battles) When only the opposing Spirit is destroyed by comparing BP, put a core from the Void to this Spirit."
+    "raw": "[LV2] (When Attacks/Blocks) Put a core from the Void to your Spirit."
    }
   ]
  },
@@ -20661,30 +20909,31 @@
   "families": [
    "Giant Beast"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nYou can destroy a Spirit with High Speed.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing Spirit without the Soul Core on it.",
   "image": "BSC22-024.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-024, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "effects": [
    {
     "trigger": "SUMMONED",
     "lv": [
      1,
-     2
+     2,
+     3
     ],
     "actions": [
      {
       "do": "DESTROY",
       "match": {
-       "keyword": "High Speed"
+       "type": "Spirit",
+       "hasSoul": false
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can destroy a Spirit with High Speed.",
-    "optional": true
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Spirit without the Soul Core on it."
    }
   ]
  },
@@ -20855,31 +21104,26 @@
   "families": [
    "Zombie"
   ],
-  "text": "[LV1][LV2]\nWhile there is any Red Spirit/Nexus on your Field, this Spirit gains +1000 BP.",
+  "text": "[LV1][LV2]\nWhile you have a Red symbol on your Field, this Spirit gains +8000 BP.",
   "image": "BSC22-029.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "self",
     "lv": [
      1,
      2
     ],
+    "bp": 8000,
+    "to": "self",
     "if": {
-     "ctrl": {
-      "n": 1,
-      "type": "Spirit",
-      "colors": [
-       "red"
-      ],
-      "nexus": true
-     }
+     "symbolAny": [
+      "red"
+     ]
     }
    }
   ]
@@ -20908,12 +21152,12 @@
   "families": [
    "Darkling"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nDraw a card.",
+  "text": "[LV1][LV2] (When Summoned)\nDraw a card. If (Soul Core) was used to pay the summon cost, also, destroy an opposing Spirit with one core on it.",
   "image": "BSC22-030.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-030, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -20922,13 +21166,21 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "DRAW",
       "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "coresLe": 1,
+      "if": {
+       "soulPaid": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. If (Soul Core) was used to pay the summon cost, also, destroy an opposing Spirit with one core on it."
    }
   ]
  },
@@ -20988,12 +21240,12 @@
   "families": [
    "Zombie"
   ],
-  "text": "[LV2] (When Destroyed)\nReturn this Spirit to your Hand.",
+  "text": "[LV2] (When Destroyed)\nSend two cores from any opposing Spirits to the Reserve, and return this Spirit to your Hand.",
   "image": "BSC22-032.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-032, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -21001,12 +21253,17 @@
     "lv": [
      2
     ],
+    "spiritOnly": true,
     "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2
+     },
      {
       "do": "SELF_TO_HAND"
      }
     ],
-    "raw": "[LV2] (When Destroyed) Return this Spirit to your Hand."
+    "raw": "[LV2] (When Destroyed) Send two cores from any opposing Spirits to the Reserve, and return this Spirit to your Hand."
    }
   ]
  },
@@ -21080,7 +21337,7 @@
   "families": [
    "Dark Snake"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nDraw a card.",
+  "text": "[LV1][LV2] (When Attacks)\nBy sending the (Soul Core) on this Spirit to your Trash, draw two cards.",
   "image": "BSC22-034.png",
   "block": "5",
   "saga": 6,
@@ -21088,7 +21345,7 @@
    "5"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-034, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "effects": [
    {
@@ -21099,11 +21356,21 @@
     ],
     "actions": [
      {
-      "do": "DRAW",
-      "n": 1
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ]
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Draw a card."
+    "raw": "[LV1][LV2] (When Attacks) By sending the (Soul Core) on this Spirit to your Trash, draw two cards."
    }
   ]
  },
@@ -21135,7 +21402,7 @@
   "families": [
    "Ogre Wizard"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nThis Spirit can't be blocked by Green Spirits.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nThis Spirit can't be blocked by opposing Green and White Spirits.",
   "image": "BSC22-035.png",
   "block": "4",
   "saga": 6,
@@ -21143,7 +21410,7 @@
    "4"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-035, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -21157,11 +21424,12 @@
      {
       "do": "CANT_BE_BLOCKED_BY",
       "color": [
-       "Green"
+       "green",
+       "white"
       ]
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit can't be blocked by Green Spirits."
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit can't be blocked by opposing Green and White Spirits."
    }
   ]
  },
@@ -21189,12 +21457,12 @@
   "families": [
    "Spiritual Beast"
   ],
-  "text": "[LV1][LV2] (When Destroyed)\nExhaust up to two Spirits.",
+  "text": "[LV1][LV2] (When Destroyed)\nExhaust up to two Spirits. If the Soul Core is in your Trash, instead, send two cores from any opposing Spirits to the Reserve.",
   "image": "BSC22-036.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-036, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -21203,14 +21471,29 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
-      "do": "EXHAUST_OPP",
+      "do": "EITHER_SIDE",
       "n": 2,
-      "upTo": true
+      "upTo": true,
+      "then": {
+       "do": "EXHAUST_OPP",
+       "n": 1
+      },
+      "if": {
+       "soulInTrash": false
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2,
+      "if": {
+       "soulInTrash": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) Exhaust up to two Spirits."
+    "raw": "[LV1][LV2] (When Destroyed) Exhaust up to two Spirits. If the Soul Core is in your Trash, instead, send two cores from any opposing Spirits to the Reserve."
    }
   ]
  },
@@ -21242,14 +21525,32 @@
   "families": [
    "Spiritual Beast"
   ],
-  "text": "[LV2][LV3] (When Attacks)\nYou can target an opposing exhausted Spirit and attack it.",
+  "text": "[LV1][LV2][LV3]\nWhile (Soul Core) is on this Spirit, all your \"Spiritual Beast\" family Spirits gain +5000 BP.\n\n[LV2][LV3] (When Attacks)\nThis Spirit can target and attack an opposing exhausted Spirit.",
   "image": "BSC22-037.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-037, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Spiritual Beast"
+     ]
+    },
+    "if": {
+     "srcSoul": true
+    }
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -21264,7 +21565,7 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) You can target an opposing exhausted Spirit and attack it."
+    "raw": "[LV2][LV3] (When Attacks) This Spirit can target and attack an opposing exhausted Spirit."
    }
   ]
  },
@@ -21292,12 +21593,12 @@
   "families": [
    "Dark Snake"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nDraw a card.",
+  "text": "[LV1][LV2] (When Summoned)\nDraw a card.\n\n[LV1][LV2]\nWhile (Soul Core) is on this Spirit, all your \"Dark Snake\" family Spirits gain +5000 BP.",
   "image": "BSC22-038.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-030, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -21313,6 +21614,23 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Dark Snake"
+     ]
+    },
+    "if": {
+     "srcSoul": true
+    }
    }
   ]
  },
@@ -21376,14 +21694,32 @@
   "families": [
    "Ogre Wizard"
   ],
-  "text": "[LV2][LV3] (When Attacks)\nDestroy an exhausted Spirit you or the opponent controls.",
+  "text": "[LV1][LV2][LV3]\nWhile (Soul Core) is on this Spirit, all your \"Ogre Wizard\" family Spirits gain +5000 BP.\n\n[LV2][LV3] (When Attacks)\nDestroy an exhausted Spirit.",
   "image": "BSC22-040.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-040, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Ogre Wizard"
+     ]
+    },
+    "if": {
+     "srcSoul": true
+    }
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -21397,7 +21733,7 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an exhausted Spirit you or the opponent controls."
+    "raw": "[LV2][LV3] (When Attacks) Destroy an exhausted Spirit."
    }
   ]
  },
@@ -21425,12 +21761,12 @@
   "families": [
    "Dark Snake"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nLeaving only one core on a Spirit, and send every other core from it to its owner's Reserve.",
+  "text": "[LV1][LV2] (When Summoned)\nSend cores from an opposing Spirit/Ultimate to the Reserve until one core remains on it.",
   "image": "BSC22-041.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-041, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -21441,10 +21777,13 @@
     ],
     "actions": [
      {
-      "do": "SPIRIT_BUT_ONE_TO_RESERVE"
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "untilOne": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Leaving only one core on a Spirit, and send every other core from it to its owner's Reserve."
+    "raw": "[LV1][LV2] (When Summoned) Send cores from an opposing Spirit/Ultimate to the Reserve until one core remains on it."
    }
   ]
  },
@@ -21472,12 +21811,12 @@
   "families": [
    "Spiritual Beast"
   ],
-  "text": "[LV1][LV2] (When Destroyed)\nDraw three cards.",
+  "text": "This Spirit card in the Trash is treated as Cost 2.\n\n[LV1][LV2] (When Destroyed)\nDraw three cards.",
   "image": "BSC22-042.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-042, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -21494,6 +21833,9 @@
     ],
     "raw": "[LV1][LV2] (When Destroyed) Draw three cards."
    }
+  ],
+  "residual": [
+   "This Spirit card in the Trash is treated as Cost 2."
   ]
  },
  {
@@ -21560,12 +21902,12 @@
   "families": [
    "Spiritual Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nYou can target an opposing Spirit with only one core on it and attack it.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nThis Spirit can target and attack an opposing Spirit with one core on it.\n\n[LV2][LV3] (When Attacks)\nWhen BP is compared, if (Soul Core) is on this Spirit, the Spirit with higher BP is destroyed instead of the Spirit with lower BP. When their BP is the same, both Spirits are destroyed.",
   "image": "BSC22-044.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-044, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "effects": [
    {
@@ -21582,9 +21924,11 @@
       "coresLe": 1,
       "coresGe": 1
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) You can target an opposing Spirit with only one core on it and attack it."
+    ]
    }
+  ],
+  "residual": [
+   "[LV2][LV3] (When Attacks)\nWhen BP is compared, if (Soul Core) is on this Spirit, the Spirit with higher BP is destroyed instead of the Spirit with lower BP. When their BP is the same, both Spirits are destroyed."
   ]
  },
  {
@@ -21611,12 +21955,12 @@
   "families": [
    "Zombie"
   ],
-  "text": "[LV1][LV2] (When Destroyed)\nReturn this Spirit to your Hand.",
+  "text": "[LV1][LV2] (When Destroyed)\nSend three cores from any opposing Spirits to the Reserve, and return this Spirit to your Hand.",
   "image": "BSC22-045.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-045, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -21625,12 +21969,17 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3
+     },
      {
       "do": "SELF_TO_HAND"
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) Return this Spirit to your Hand."
+    "raw": "[LV1][LV2] (When Destroyed) Send three cores from any opposing Spirits to the Reserve, and return this Spirit to your Hand."
    }
   ]
  },
@@ -21697,28 +22046,32 @@
   "families": [
    "Evil Deity"
   ],
-  "text": "[LV1][LV2] (When Battles)\nWhen only the opposing Spirit is destroyed by comparing BP, exhaust an opposing Spirit.",
+  "text": "[LV1][LV2] (When Attacks/Blocks)\nSend two cores from any opposing Spirits/Ultimates to the Reserve. Exhaust every Spirit/Ultimate from which this effect moved a core.",
   "image": "BSC22-047.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-047, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "effects": [
    {
-    "trigger": "BATTLE_WIN",
+    "trigger": "ATTACKS",
     "lv": [
      1,
      2
     ],
+    "alsoBlocks": true,
     "actions": [
      {
-      "do": "EXHAUST_OPP",
-      "n": 1
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2
      }
     ],
-    "raw": "[LV1][LV2] (When Battles) When only the opposing Spirit is destroyed by comparing BP, exhaust an opposing Spirit."
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Send two cores from any opposing Spirits/Ultimates to the Reserve. Exhaust every Spirit/Ultimate from which this effect moved a core."
    }
+  ],
+  "residual": [
+   "Exhaust every Spirit/Ultimate from which this effect moved a core."
   ]
  },
  {
@@ -21749,12 +22102,12 @@
   "families": [
    "Nightling"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy an exhausted Spirit you or the opponent controls.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing exhausted Spirit. If (Soul Core) was used to pay the summon cost, also, return a Purple Spirit card from your Trash to the Hand.",
   "image": "BSC22-048.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-048, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "effects": [
    {
@@ -21766,12 +22119,26 @@
     ],
     "actions": [
      {
-      "do": "DESTROY_ANY",
-      "kind": "spirit",
-      "exhaustedOnly": true
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit",
+       "exhausted": true
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "color": [
+        "purple"
+       ]
+      },
+      "if": {
+       "soulPaid": true
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an exhausted Spirit you or the opponent controls."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing exhausted Spirit. If (Soul Core) was used to pay the summon cost, also, return a Purple Spirit card from your Trash to the Hand."
    }
   ]
  },
@@ -21803,15 +22170,15 @@
   "families": [
    "Mounted Warrior"
   ],
-  "text": "[LV2][LV3] (When Attacks)\nDestroy an exhausted Spirit you or the opponent controls.",
+  "text": "When your Purple Spirit is destroyed by the opponent, you can summon this Spirit card from your Hand, without paying the cost.\n\n[LV2][LV3] (When Attacks)\nBy destroying an exhausted Spirit, this Spirit can't be blocked by opposing Spirits.",
   "image": "BSC22-049.png",
   "block": "4",
   "saga": 6,
   "bicon": [
    "4"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-040, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "M",
   "effects": [
    {
@@ -21822,13 +22189,26 @@
     ],
     "actions": [
      {
-      "do": "DESTROY_ANY",
-      "kind": "spirit",
-      "exhaustedOnly": true
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DESTROY_ANY",
+       "kind": "spirit",
+       "exhaustedOnly": true
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "all": true
+       }
+      ]
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an exhausted Spirit you or the opponent controls."
+    "raw": "[LV2][LV3] (When Attacks) By destroying an exhausted Spirit, this Spirit can't be blocked by opposing Spirits."
    }
+  ],
+  "residual": [
+   "When your Purple Spirit is destroyed by the opponent, you can summon this Spirit card from your Hand, without paying the cost."
   ]
  },
  {
@@ -21915,12 +22295,12 @@
   "families": [
    "Song Bird"
   ],
-  "text": "[LV2]\nWhile there is any core in your Reserve, this Spirit gains +2000 BP.",
+  "text": "[LV2]\nWhile the Soul Core is in your Reserve, this Spirit gains +6000 BP.",
   "image": "BSC22-052.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-052, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -21928,10 +22308,10 @@
     "lv": [
      2
     ],
-    "bp": 2000,
+    "bp": 6000,
     "to": "self",
     "if": {
-     "reserveGe": 1
+     "soulInReserve": true
     }
    }
   ]
@@ -22032,14 +22412,30 @@
   "families": [
    "Parasite"
   ],
-  "text": "[LV1][LV2] (When Destroyed)\nDuring this turn, give all your Spirits +1000 BP.",
+  "text": "[LV1][LV2]\nThe cores on all your Green Spirits can't be brought to zero by the opponent.\n\n[LV1][LV2] (When Destroyed)\nDuring this turn, all your Spirits gain +3000 BP.",
   "image": "BSC22-055.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-055, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "CORE_SAFE",
+    "mode": "floor",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "green"
+     ]
+    }
+   },
    {
     "trigger": "DESTROYED",
     "lv": [
@@ -22049,11 +22445,11 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 1000,
+      "n": 3000,
       "to": "own"
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) During this turn, give all your Spirits +1000 BP."
+    "raw": "[LV1][LV2] (When Destroyed) During this turn, all your Spirits gain +3000 BP."
    }
   ]
  },
@@ -22081,12 +22477,12 @@
   "families": [
    "Parasite"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nThe opponent discards a card from their Hand.",
+  "text": "[LV1][LV2] (When Summoned)\nIf (Soul Core) was used to pay the summon cost, discard a random card from the opposing Hand.",
   "image": "BSC22-056.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-056, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -22095,13 +22491,16 @@
      1,
      2
     ],
+    "if": {
+     "soulPaid": true
+    },
     "actions": [
      {
-      "do": "OPP_DISCARD",
+      "do": "OPP_DISCARD_RANDOM",
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) The opponent discards a card from their Hand."
+    "raw": "[LV1][LV2] (When Summoned) If (Soul Core) was used to pay the summon cost, discard a random card from the opposing Hand."
    }
   ]
  },
@@ -22201,12 +22600,12 @@
   "families": [
    "Winged Beast"
   ],
-  "text": "[LV1][LV2]\nWhen the opponent would draw cards from the deck, refresh this Spirit.",
+  "text": "[LV1][LV2]\nWhen the opponent draws, refresh this Spirit. If (Soul Core) is on this Spirit, also, exhaust an opposing Spirit.",
   "image": "BSC22-059.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-059, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -22215,12 +22614,20 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "REFRESH"
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] When the opponent would draw cards from the deck, refresh this Spirit."
+    "raw": "[LV1][LV2] When the opponent draws, refresh this Spirit. If (Soul Core) is on this Spirit, also, exhaust an opposing Spirit."
    }
   ]
  },
@@ -22248,12 +22655,12 @@
   "families": [
    "Winged Beast"
   ],
-  "text": "[LV2] (When Destroyed)\nDuring this turn, all your Spirits gain +2000 BP.",
+  "text": "[LV2] (When Destroyed)\nExhaust two opposing Spirits, and during this turn, all your Spirits gain +5000 BP.",
   "image": "BSC22-060.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-060, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -22261,14 +22668,19 @@
     "lv": [
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
+      "do": "EXHAUST_OPP",
+      "n": 2
+     },
+     {
       "do": "BP_PLUS",
-      "n": 2000,
+      "n": 5000,
       "to": "own"
      }
     ],
-    "raw": "[LV2] (When Destroyed) During this turn, all your Spirits gain +2000 BP."
+    "raw": "[LV2] (When Destroyed) Exhaust two opposing Spirits, and during this turn, all your Spirits gain +5000 BP."
    }
   ]
  },
@@ -22296,7 +22708,7 @@
   "families": [
    "Imp"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nPut a core from the Void to your Reserve.",
+  "text": "[LV1][LV2] (When Summoned)\nPut a core from the Void to your Reserve. If (Soul Core) was used to pay the summon cost, also, put two cores from the Void to your Trash.",
   "image": "BSC22-061.png",
   "block": "7",
   "saga": 6,
@@ -22304,7 +22716,7 @@
    "7"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-061, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "effects": [
    {
@@ -22317,9 +22729,16 @@
      {
       "do": "VOID_TO_RESERVE",
       "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 2,
+      "if": {
+       "soulPaid": true
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve."
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve. If (Soul Core) was used to pay the summon cost, also, put two cores from the Void to your Trash."
    }
   ]
  },
@@ -22347,12 +22766,12 @@
   "families": [
    "Plant Spirit"
   ],
-  "text": "[LV1][LV2] (When Destroyed)\nThe opponent discards a card from their Hand.",
+  "text": "[LV1][LV2] (When Depleted/Destroyed by the Opponent)\nDiscard a random card from the opposing Hand. After this effect resolves, if the opposing Hand is five or more, also, discard two random cards from the opposing Hand.",
   "image": "BSC22-062.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-062, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "effects": [
    {
@@ -22361,13 +22780,24 @@
      1,
      2
     ],
+    "alsoDepleted": true,
+    "if": {
+     "byOpp": true
+    },
     "actions": [
      {
-      "do": "OPP_DISCARD",
+      "do": "OPP_DISCARD_RANDOM",
       "n": 1
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 2,
+      "if": {
+       "oppHandGe": 5
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) The opponent discards a card from their Hand."
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Discard a random card from the opposing Hand. After this effect resolves, if the opposing Hand is five or more, also, discard two random cards from the opposing Hand."
    }
   ]
  },
@@ -22395,12 +22825,12 @@
   "families": [
    "Parasite"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nExhaust an opposing Spirit.",
+  "text": "[LV1][LV2] (When Summoned)\nExhaust an opposing Spirit/Ultimate.\n\n[LV2]\nThe cores on all your Green Spirits can't be brought to two or less by the opponent.",
   "image": "BSC22-063.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-063, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -22415,7 +22845,22 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Exhaust an opposing Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "CORE_SAFE",
+    "mode": "floor3",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "green"
+     ]
+    }
    }
   ]
  },
@@ -22483,12 +22928,12 @@
   "families": [
    "Parasite"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nPut a core from the Void to a Spirit you control.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nPut a core from the Void to your Spirit.\n\n[LV2][LV3] (When Attacks)\nExhaust an opposing Spirit.",
   "image": "BSC22-065.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -22500,14 +22945,27 @@
     ],
     "actions": [
      {
-      "do": "VOID_TO_MATCHING",
-      "targets": 1,
-      "match": {
-       "type": "Spirit"
-      }
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to a Spirit you control."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to your Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Exhaust an opposing Spirit."
    }
   ]
  },
@@ -22535,12 +22993,12 @@
   "families": [
    "Imp"
   ],
-  "text": "[LV2] (When Attacks)\nPut a core from the Void to another Spirit.",
+  "text": "[LV2] (When Attacks)\nPut a core from the Void to your Spirit, besides this Spirit. By sending the (Soul Core) on this Spirit to your Reserve, refresh this Spirit.",
   "image": "BSC22-066.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "effects": [
    {
@@ -22556,9 +23014,22 @@
       "match": {
        "type": "Spirit"
       }
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "reserve"
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
      }
     ],
-    "raw": "[LV2] (When Attacks) Put a core from the Void to another Spirit."
+    "raw": "[LV2] (When Attacks) Put a core from the Void to your Spirit, besides this Spirit. By sending the (Soul Core) on this Spirit to your Reserve, refresh this Spirit."
    }
   ]
  },
@@ -22658,12 +23129,12 @@
   "families": [
    "Winged Beast"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nPut a core from the Void to one of your Spirits.",
+  "text": "[LV1][LV2] (When Summoned)\nPut two cores from the Void to your Spirit.",
   "image": "BSC22-069.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-069, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -22675,11 +23146,11 @@
     "actions": [
      {
       "do": "VOID_TO_CARD",
-      "n": 1,
+      "n": 2,
       "to": "anySpirit"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to one of your Spirits."
+    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to your Spirit."
    }
   ]
  },
@@ -22707,12 +23178,12 @@
   "families": [
    "Shellman"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nDuring this turn, all your Spirits gain +2000 BP.",
+  "text": "[LV1][LV2] (When Summoned)\nDuring this turn, all your Spirits gain +10000 BP.",
   "image": "BSC22-070.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-070, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -22724,11 +23195,11 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 2000,
+      "n": 10000,
       "to": "own"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) During this turn, all your Spirits gain +2000 BP."
+    "raw": "[LV1][LV2] (When Summoned) During this turn, all your Spirits gain +10000 BP."
    }
   ]
  },
@@ -22756,26 +23227,49 @@
   "families": [
    "Blade Beast"
   ],
-  "text": "[LV2] (When Battles)\nWhen only the opposing Spirit is destroyed by BP comparison, refresh this Spirit.",
+  "text": "[LV1][LV2] (When Attacks/Blocks)\nWhen a battling Spirit is depleted/destroyed, refresh this Spirit. If (Soul Core) is on this Spirit, this Spirit gains +5000 BP.\n\n[LV2] (When Attacks)\nWhen this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve.",
   "image": "BSC22-071.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS04-032, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "effects": [
    {
-    "trigger": "BATTLE_WIN",
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoBlocks": true,
+    "if": {
+     "selfSoul": true
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) When a battling Spirit is depleted/destroyed, refresh this Spirit. If (Soul Core) is on this Spirit, this Spirit gains +5000 BP."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
     "lv": [
      2
     ],
+    "self": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
      }
     ],
-    "raw": "[LV2] (When Battles) When only the opposing Spirit is destroyed by BP comparison, refresh this Spirit."
+    "raw": "[LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
    }
+  ],
+  "residual": [
+   "[LV1][LV2] (When Attacks/Blocks)\nWhen a battling Spirit is depleted/destroyed, refresh this Spirit."
   ]
  },
  {
@@ -22806,7 +23300,7 @@
   "families": [
    "Blade Beast"
   ],
-  "text": "[LV2][LV3]\nThis Spirit gains +1000 BP for each core in your Reserve.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nPut any number of cores from this Spirit in your Reserve. For every two cores put in the Reserve this way, exhaust an opposing Spirit.\n\n[LV2][LV3]\nThis Spirit gains +3000 BP for each core in your Reserve.",
   "image": "BSC22-072.png",
   "block": "P",
   "saga": 6,
@@ -22815,15 +23309,31 @@
   "rcode": "M",
   "effects": [
    {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SELF_CORES_EXHAUST",
+      "per": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Put any number of cores from this Spirit in your Reserve. For every two cores put in the Reserve this way, exhaust an opposing Spirit."
+   },
+   {
     "trigger": "STATIC",
-    "bp": 1000,
+    "bp": 3000,
     "perReserve": true,
     "to": "self",
     "lv": [
      2,
      3
     ],
-    "raw": "[LV2][LV3] This Spirit gains +1000 BP for each core in your Reserve."
+    "raw": "[LV2][LV3] This Spirit gains +3000 BP for each core in your Reserve."
    }
   ]
  },
@@ -22947,22 +23457,22 @@
   "families": [
    "Flying Fish"
   ],
-  "text": "[LV1][LV2]\nWhile you control any \"Armored Dragon\" family Spirit, this Spirit gains +1000 BP.",
+  "text": "[LV1][LV2]\nWhile you have an \"Armored Dragon\" family Spirit, this Spirit gains +5000 BP.",
   "image": "BSC22-076.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "self",
     "lv": [
      1,
      2
     ],
+    "bp": 5000,
+    "to": "self",
     "if": {
      "ctrl": {
       "n": 1,
@@ -22997,12 +23507,12 @@
   "families": [
    "Machine"
   ],
-  "text": "[LV2] (When Blocks)\nThis Spirit gains +1000 BP.",
+  "text": "[LV2] (When Blocks)\nThis Spirit gains +3000 BP, and exhaust an opposing Spirit.",
   "image": "BSC22-077.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -23010,13 +23520,18 @@
     "lv": [
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 1000
+      "n": 3000
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
      }
     ],
-    "raw": "[LV2] (When Blocks) This Spirit gains +1000 BP."
+    "raw": "[LV2] (When Blocks) This Spirit gains +3000 BP, and exhaust an opposing Spirit."
    }
   ]
  },
@@ -23048,12 +23563,12 @@
   "families": [
    "Ice Princess"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nSend a core from your Trash to your Reserve.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nThis Spirit gains +3000 BP. If (Soul Core) is on this Spirit, also, send three cores from your Trash to your Reserve.",
   "image": "BSC22-078.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -23065,12 +23580,19 @@
     ],
     "actions": [
      {
+      "do": "BP_PLUS",
+      "n": 3000
+     },
+     {
       "do": "TRASH_CORES_TO",
-      "n": 1,
-      "toReserve": true
+      "n": 3,
+      "toReserve": true,
+      "if": {
+       "selfSoul": true
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from your Trash to your Reserve."
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP. If (Soul Core) is on this Spirit, also, send three cores from your Trash to your Reserve."
    }
   ]
  },
@@ -23098,22 +23620,22 @@
   "families": [
    "Glow Insect"
   ],
-  "text": "[LV1][LV2]\nWhile you control any Green spirit, this Spirit gains +1000 BP.",
+  "text": "[LV1][LV2]\nWhile you have a Green Spirit, this Spirit gains +8000 BP.",
   "image": "BSC22-079.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "self",
     "lv": [
      1,
      2
     ],
+    "bp": 8000,
+    "to": "self",
     "if": {
      "ctrl": {
       "n": 1,
@@ -23150,12 +23672,12 @@
   "families": [
    "Machine Beast"
   ],
-  "text": "[LV1][LV2] (When Blocks)\nThis Spirit gains +1000 BP.",
+  "text": "[LV1][LV2] (When Blocks)\nThis Spirit gains +5000 BP, and refresh your White Spirit, besides this Spirit.",
   "image": "BSC22-080.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-080, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -23167,10 +23689,20 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 1000
+      "n": 5000
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit",
+       "color": [
+        "white"
+       ]
+      },
+      "other": true
      }
     ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +1000 BP."
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP, and refresh your White Spirit, besides this Spirit."
    }
   ]
  },
@@ -23199,12 +23731,12 @@
    "Armored Dragon",
    "Armored Beast"
   ],
-  "text": "[LV1][LV2] (When Blocks)\nThis Spirit gains +4000 BP.",
+  "text": "[LV1][LV2] (When Blocks)\nThis Spirit gains +5000 BP.\n\n[LV2] (Opposing Attack Step)\nThis Spirit can block while exhausted.",
   "image": "BSC22-081.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -23216,10 +23748,22 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 4000
+      "n": 5000
      }
     ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +4000 BP."
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ]
  },
@@ -23247,15 +23791,15 @@
   "families": [
    "Evil Deity"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nPut a core from the Void to your Reserve.",
+  "text": "[LV1][LV2] (When Attacks)\nPut a core from the Void to your Reserve.\n\n[LV2] (When Destroyed)\nWhile (Soul Core) is on this Spirit, this Spirit remains on the Field, exhausted.",
   "image": "BSC22-082.png",
   "block": "5",
   "saga": 6,
   "bicon": [
    "5"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -23272,6 +23816,9 @@
     ],
     "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to your Reserve."
    }
+  ],
+  "residual": [
+   "[LV2] (When Destroyed)\nWhile (Soul Core) is on this Spirit, this Spirit remains on the Field, exhausted."
   ]
  },
  {
@@ -23298,12 +23845,12 @@
   "families": [
    "Drifting Spirit"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nThis Spirit can't be blocked by Red Spirits.",
+  "text": "[LV1][LV2] (When Attacks)\nThis Spirit can't be blocked by opposing Red and Purple Spirits.",
   "image": "BSC22-083.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
@@ -23316,11 +23863,12 @@
      {
       "do": "CANT_BE_BLOCKED_BY",
       "color": [
-       "Red"
+       "red",
+       "purple"
       ]
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit can't be blocked by Red Spirits."
+    "raw": "[LV1][LV2] (When Attacks) This Spirit can't be blocked by opposing Red and Purple Spirits."
    }
   ]
  },
@@ -23383,12 +23931,12 @@
   "families": [
    "Armored Beast"
   ],
-  "text": "[LV1][LV2] (When Blocks)\nThis Spirit gains +2000 BP.",
+  "text": "[LV1][LV2] (When Blocks)\nThis Spirit gains +5000 BP, and return an opposing Spirit to the Hand.",
   "image": "BSC22-085.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "effects": [
    {
@@ -23397,13 +23945,19 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 2000
+      "n": 5000
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
      }
     ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +2000 BP."
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP, and return an opposing Spirit to the Hand."
    }
   ]
  },
@@ -23503,26 +24057,26 @@
   "families": [
    "Giant Beast"
   ],
-  "text": "[LV1][LV2]\nThis Spirit gains +1000 BP for each Nexus you control.",
+  "text": "[LV1][LV2]\nFor each of your Nexuses, this Spirit gains +5000 BP.",
   "image": "BSC22-088.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "self",
     "lv": [
      1,
      2
     ],
+    "bp": 5000,
+    "to": "self",
     "per": {
      "type": "Nexus"
     },
-    "raw": "[LV1][LV2] This Spirit gains +1000 BP for each Nexus you control."
+    "raw": "[LV1][LV2] For each of your Nexuses, this Spirit gains +5000 BP."
    }
   ]
  },
@@ -23583,12 +24137,12 @@
   "families": [
    "Android"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nReturn a Spirit to its owner's Hand.",
+  "text": "[LV1][LV2] (When Summoned)\nReturn an opposing Spirit to the Hand. If (Soul Core) was used to pay the summon cost, also, return your Spirit to the Hand.",
   "image": "BSC22-090.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-090, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "effects": [
    {
@@ -23597,6 +24151,7 @@
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -23604,8 +24159,11 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Return a Spirit to its owner's Hand."
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core) was used to pay the summon cost, also, return your Spirit to the Hand."
    }
+  ],
+  "residual": [
+   "If (Soul Core) was used to pay the summon cost, also, return your Spirit to the Hand."
   ]
  },
  {
@@ -23632,25 +24190,27 @@
   "families": [
    "Android"
   ],
-  "text": "[LV2]\nAll your White Spirits gain +1000 BP.",
+  "text": "[LV2]\nAll your White Spirits gain +5000 BP.",
   "image": "BSC22-091.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-091, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "effects": [
    {
     "trigger": "STATIC",
-    "bp": 1000,
-    "to": "own",
-    "match": {
-     "color": "white"
-    },
     "lv": [
      2
     ],
-    "raw": "[LV2] All your White Spirits gain +1000 BP."
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "color": [
+      "white"
+     ]
+    },
+    "raw": "[LV2] All your White Spirits gain +5000 BP."
    }
   ]
  },
@@ -24503,7 +25063,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Main\nDraw two cards.\n\nFlash\nDuring this turn, give a Spirit +2000 BP.",
+  "text": "Main\nDraw two cards. If (Soul Core) was used to pay the cost, also, you can summon a [The DragonEmperor Siegfried] from your Hand, without paying the cost.\n\nFlash\nDuring this turn, give a Spirit +2000 BP.",
   "image": "BSC22-117.png",
   "block": "4",
   "saga": 6,
@@ -24511,7 +25071,7 @@
    "4"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-117, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "magic": {
    "timing": [
@@ -24522,8 +25082,33 @@
    "value": 0,
    "by": {
     "MAIN": {
-     "effect": "DRAW",
-     "value": 2
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "SUMMON_HAND",
+       "match": {
+        "type": "Spirit",
+        "name": [
+         "The DragonEmperor Siegfried"
+        ],
+        "notName": [
+         "The DragonEmperor Siegfried XV",
+         "The DragonEmperor Siegfried 30",
+         "The DragonEmperor Siegfried 50"
+        ]
+       },
+       "may": true,
+       "from": "hand",
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
     },
     "FLASH": {
      "effect": "BP_PLUS",
@@ -24604,12 +25189,12 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Main\nDestroy all Nexuses.\n\nFlash\nDuring this turn, give a Spirit +4000 BP.",
+  "text": "Main\nDestroy all Nexuses.\n\nFlash\nIf (Soul Core) was used to pay the cost, destroy all opposing Nexuses.",
   "image": "BSC22-120.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-120, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "magic": {
    "timing": [
@@ -24629,8 +25214,17 @@
      ]
     },
     "FLASH": {
-     "effect": "BP_PLUS",
-     "value": 4000
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY_NEXUS_ALL",
+       "opposing": true,
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
     }
    }
   }
@@ -24648,7 +25242,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nDestroy a 4000 BP or less Spirit.",
+  "text": "Flash\nDestroy a 4000 BP or less Spirit/Ultimate. If (Soul Core) was used to pay the cost, instead, destroy an opposing 10000 BP or less Spirit/Ultimate.",
   "image": "BSC22-121.png",
   "block": "5",
   "saga": 6,
@@ -24656,7 +25250,7 @@
    "5"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-121, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "magic": {
    "timing": [
@@ -24668,7 +25262,17 @@
     {
      "do": "DESTROY_ANY",
      "kind": "spirit",
-     "bpLe": 4000
+     "bpLe": 4000,
+     "if": {
+      "soulPaid": false
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "if": {
+      "soulPaid": true
+     }
     }
    ]
   }
@@ -24686,12 +25290,12 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nDestroy all 3000 BP or less Spirits.",
+  "text": "Flash\nDestroy all 3000 BP or less Spirits/Ultimates. If (Soul Core) was used to pay the cost, instead, destroy all opposing 7000 BP or less Spirits/Ultimates.",
   "image": "BSC22-122.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-122, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "magic": {
    "timing": [
@@ -24702,7 +25306,18 @@
    "actions": [
     {
      "do": "DESTROY_EVERY",
-     "bpLe": 3000
+     "bpLe": 3000,
+     "if": {
+      "soulPaid": false
+     }
+    },
+    {
+     "do": "DESTROY_EVERY",
+     "bpLe": 7000,
+     "opposing": true,
+     "if": {
+      "soulPaid": true
+     }
     }
    ]
   }
@@ -24752,7 +25367,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nBoth players destroy a Spirit they control.",
+  "text": "Flash\nThe opponent destroys an opposing Spirit. Then, destroy your Spirit. If (Soul Core) was used to pay the cost, instead, the opponent destroys an opposing Ultimate, then, destroy your Spirit.",
   "image": "BSC22-124.png",
   "block": "6",
   "saga": 6,
@@ -24760,28 +25375,35 @@
    "6"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-125, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "magic": {
    "timing": [
     "FLASH"
    ],
-   "by": {
-    "FLASH": {
-     "effect": "ACTIONS",
-     "actions": [
-      {
-       "do": "DESTROY_OWN",
-       "match": {
-        "type": "Spirit"
-       }
-      },
-      {
-       "do": "DESTROY_OPP_OWN"
-      }
-     ]
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_OPP_OWN",
+     "if": {
+      "soulPaid": false
+     }
+    },
+    {
+     "do": "DESTROY_OPP_OWN",
+     "ultimate": true,
+     "if": {
+      "soulPaid": true
+     }
+    },
+    {
+     "do": "DESTROY_OWN",
+     "match": {
+      "type": "Spirit"
+     }
     }
-   }
+   ]
   }
  },
  {
@@ -24856,21 +25478,24 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{#tag:tabber|\nStandard = Main\nDraw a card for each opposing exhausted Spirit.\n\nFlash\nTarget a Spirit you or the opponent controls. During this turn, give it +3000 BP.\n{{!}}-{{!}}\nEternal = Main\nDraw a card from deck for each exhausted Spirit the opponent controls.\n\nFlash\nDuring this turn, give a Spirit +3000 BP.\n}}",
+  "text": "Main\nFor each opposing exhausted Spirit, draw a card. If (Soul Core) was used to pay the cost, instead, destroy all opposing exhausted Spirits, and for each Spirit destroyed, draw a card.\n\nFlash\nDuring this turn, give a Spirit +3000 BP.",
   "image": "BSC22-127.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-128, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "magic": {
    "timing": [
     "MAIN",
     "FLASH"
    ],
+   "effect": null,
+   "value": 0,
    "by": {
     "MAIN": {
      "effect": "ACTIONS",
+     "value": 0,
      "actions": [
       {
        "do": "DRAW",
@@ -24888,7 +25513,10 @@
      "value": 3000
     }
    }
-  }
+  },
+  "residual": [
+   "If (Soul Core) was used to pay the cost, instead, destroy all opposing exhausted Spirits, and for each Spirit destroyed, draw a card."
+  ]
  },
  {
   "id": "BSC22-128",
@@ -24903,12 +25531,12 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nSend a core from a Spirit to its owner's Reserve.",
+  "text": "Flash\nSend a core from a Spirit to its owner's Reserve. If (Soul Core) was used to pay the cost, also, send two cores from the same Spirit to its owner's Reserve.",
   "image": "BSC22-128.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-129, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "magic": {
    "timing": [
@@ -24918,12 +25546,18 @@
    "value": 0,
    "actions": [
     {
-     "do": "OPP_CORES_TO_RESERVE",
-     "targets": 1,
-     "each": 1
+     "do": "EITHER_SIDE",
+     "then": {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
     }
    ]
-  }
+  },
+  "residual": [
+   "If (Soul Core) was used to pay the cost, also, send two cores from the same Spirit to its owner's Reserve."
+  ]
  },
  {
   "id": "BSC22-129",
@@ -25126,7 +25760,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Main\nDiscard your entire Hand. Then, draw a card for each card in the opposing Hand.\n\nFlash\nDuring this turn, give a Spirit +3000 BP.",
+  "text": "Main\nDiscard all cards (at least one) from your Hand. Then, for each card in the opposing Hand, draw a card. If (Soul Core) was used to pay the cost, also, draw a card.\n\nFlash\nDuring this turn, give a Spirit +3000 BP.",
   "image": "BSC22-136.png",
   "block": "5",
   "saga": 6,
@@ -25134,16 +25768,19 @@
    "5"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-138, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "U",
   "magic": {
    "timing": [
     "MAIN",
     "FLASH"
    ],
+   "effect": null,
+   "value": 0,
    "by": {
     "MAIN": {
      "effect": "ACTIONS",
+     "value": 0,
      "actions": [
       {
        "do": "DISCARD_ALL_HAND"
@@ -25151,6 +25788,13 @@
       {
        "do": "DRAW",
        "perOppHand": true
+      },
+      {
+       "do": "DRAW",
+       "n": 1,
+       "if": {
+        "soulPaid": true
+       }
       }
      ]
     },
@@ -25174,12 +25818,12 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nDuring this turn, a blocking Spirit you control is unaffected by opposing cards' effects.",
+  "text": "Flash\nDuring this turn, one of your battling Spirits/Ultimates is unaffected by all opposing effects.",
   "image": "BSC22-137.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-139, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "magic": {
    "timing": [
@@ -25192,7 +25836,10 @@
      "do": "BLOCKER_UNAFFECTED"
     }
    ]
-  }
+  },
+  "residual": [
+   "Your attacking Spirit/Ultimate (only a blocking one is protected)."
+  ]
  },
  {
   "id": "BSC22-138",
@@ -25320,12 +25967,12 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{#tag:tabber|\nStandard = Flash\nDuring this turn, give all your blocking Spirits +3000 BP.\n{{!}}-{{!}}\nEternal = Flash\nDuring this turn, all your blocking Spirits gain +3000 BP.\n}}",
+  "text": "Flash\nDuring this turn, all your blocking Spirits gain +6000 BP. If (Soul Core) was used to pay the cost, also, all your [The ImpregnableFortress Odin] can block while exhausted.",
   "image": "BSC22-142.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-145, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "magic": {
    "timing": [
@@ -25336,9 +25983,24 @@
    "actions": [
     {
      "do": "BP_PLUS",
-     "n": 3000,
+     "n": 6000,
      "to": "own",
      "battle": "blocking"
+    },
+    {
+     "do": "BLOCK_EXHAUSTED_TURN",
+     "to": "all",
+     "match": {
+      "name": [
+       "The ImpregnableFortress Odin"
+      ],
+      "notName": [
+       "Odin XV"
+      ]
+     },
+     "if": {
+      "soulPaid": true
+     }
     }
    ]
   }
@@ -25416,12 +26078,12 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nImmediately end the current battle.",
+  "text": "Flash\nImmediately end the battle. If (Soul Core) was used to pay the cost, also, return an opposing Spirit/Ultimate to the Hand.",
   "image": "BSC22-145.png",
   "block": "P",
   "saga": 6,
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-148, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "magic": {
    "timing": [
@@ -25432,6 +26094,14 @@
    "actions": [
     {
      "do": "END_BATTLE_NOW"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "if": {
+      "soulPaid": true
+     }
     }
    ]
   }
@@ -25536,7 +26206,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nTarget a Spirit. During this turn, the targeted Spirit can't be blocked.",
+  "text": "Flash\nDuring this turn, one of your Spirits can't be blocked. If (Soul Core) was used to pay the cost, also, all your Spirits/Ultimates with \"Odin\" in their names gain an extra White symbol.",
   "image": "BSC22-CP03.png",
   "block": "10",
   "saga": 6,
@@ -25544,7 +26214,7 @@
    "10"
   ],
   "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page \"Invisible Cloak\", found by card number; not compared with the official Japanese text. Completed in the Lane K sweep (2026-11): same printed text as BS01-141, effects copied from it.",
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page \"Invisible Cloak\", found by card number; not compared with the official Japanese text. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "R",
   "magic": {
    "timing": [
@@ -25555,6 +26225,26 @@
    "actions": [
     {
      "do": "UNBLOCKABLE_PICK"
+    },
+    {
+     "do": "SYMBOL_PLUS_TURN",
+     "color": "white",
+     "match": {
+      "name": [
+       "Odin"
+      ],
+      "notName": [
+       "Kamen Rider",
+       "Apollodinos",
+       "Bracchio",
+       "Schrodinger",
+       "Vurgannon"
+      ]
+     },
+     "all": true,
+     "if": {
+      "soulPaid": true
+     }
     }
    ]
   }
@@ -25587,15 +26277,15 @@
   "families": [
    "Ancient Dragon"
   ],
-  "text": "[LV1][LV2][LV3] Flash - Awaken\nYou can send any number of cores from your Spirits to this Spirit.\n\n[LV3] (When Destroyed)\nPut a core from the Void to your Life.",
+  "text": "[LV1][LV2][LV3] Flash - {{Awaken}}\nSend any number of cores from your Spirits to this Spirit.\n\n[LV1][LV2][LV3]\nWhile (Soul Core) is on this Spirit, this Spirit is treated as its highest LV.\n\n[LV3] (When Destroyed by the Opponent)\nWhen your Life is five or less, put two cores from the Void to your Life, and this Spirit remains on the Field in the same state.",
   "image": "BSC22-X01.png",
   "block": "2",
   "saga": 6,
   "bicon": [
    "2"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS01-X01, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "X",
   "effects": [
    {
@@ -25619,21 +26309,24 @@
     ]
    },
    {
-    "trigger": "DESTROYED",
+    "trigger": "STATIC",
     "lv": [
+     1,
+     2,
      3
     ],
-    "actions": [
-     {
-      "do": "VOID_TO_LIFE",
-      "n": 1
-     }
-    ],
-    "raw": "[LV3] (When Destroyed) Put a core from the Void to your Life."
+    "flag": "TREAT_LV3",
+    "to": "self",
+    "if": {
+     "selfSoul": true
+    }
    }
   ],
   "mechanics": [
    "Awaken"
+  ],
+  "residual": [
+   "[LV3] (When Destroyed by the Opponent)\nWhen your Life is five or less, put two cores from the Void to your Life, and this Spirit remains on the Field in the same state."
   ]
  },
  {
@@ -25704,32 +26397,17 @@
    "Shell Insect",
    "Blade Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nFor each other Spirit you control, put a core from the Void to this Spirit.\n\n[LV2][LV3] (When Attacks)\nWhen only the opposing Spirit is destroyed via BP comparison, send an opposing Life to their Reserve.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nFor each of your Spirits, put a core from the Void to this Spirit.\n\n[LV2][LV3] (When Attacks)\nWhen the opposing battling Spirit is depleted/destroyed, send an opposing Life to the Trash. By sending the (Soul Core) on this Spirit to your Reserve, during this battle, the opponent can't use Flash effects.",
   "image": "BSC22-X03.png",
   "block": "5",
   "saga": 6,
   "bicon": [
    "5"
   ],
-  "fxComplete": true,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Completed in the Lane K sweep (2026-11): same printed text as BS01-X03, effects copied from it.",
+  "fxComplete": false,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "X",
   "effects": [
-   {
-    "trigger": "BATTLE_WIN",
-    "lv": [
-     2,
-     3
-    ],
-    "attackingOnly": true,
-    "actions": [
-     {
-      "do": "LIFE_TO_RESERVE",
-      "n": 1
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, send an opposing Life to their Reserve."
-   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -25742,11 +26420,19 @@
       "do": "VOID_TO_CARD",
       "n": 1,
       "to": "self",
-      "perOtherSpirit": true
+      "timesPer": {
+       "per": {
+        "type": "Spirit"
+       },
+       "n": 1
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) For each other Spirit you control, put a core from the Void to this Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) For each of your Spirits, put a core from the Void to this Spirit."
    }
+  ],
+  "residual": [
+   "[LV2][LV3] (When Attacks)\nWhen the opposing battling Spirit is depleted/destroyed, send an opposing Life to the Trash. By sending the (Soul Core) on this Spirit to your Reserve, during this battle, the opponent can't use Flash effects."
   ]
  },
  {

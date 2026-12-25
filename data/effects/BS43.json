@@ -384,7 +384,8 @@
  {
   "id": "BS43-030",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Whirlwind"
   ],
   "fxComplete": false,
   "residual": [
@@ -396,7 +397,8 @@
  {
   "id": "BS43-031",
   "mechanics": [
-   "Whirlwind"
+   "Whirlwind",
+   "Rush"
   ],
   "effects": [
    {
@@ -672,7 +674,8 @@
  {
   "id": "BS43-046",
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -908,10 +911,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, discard a card from your Hand."
@@ -929,12 +929,19 @@
       "to": "own",
       "match": {
        "name": [
-        "Pirate"
+        "Pirate",
+        "KaizokuRessya"
+       ],
+       "notName": [
+        "PirateDeity Piscegalleon"
        ]
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 2 ( (Blue Core))}} During this turn, all your \"Pirate\" -named Spirits gain +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 2 ( (Blue Core))}} During this turn, all your \"Pirate\" -named Spirits gain +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "blue": 1
+    }
    }
   ],
   "fxComplete": true
@@ -976,7 +983,8 @@
  {
   "id": "BS43-066",
   "mechanics": [
-   "Advent"
+   "Advent",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [
@@ -997,7 +1005,8 @@
  {
   "id": "BS43-068",
   "mechanics": [
-   "Accel"
+   "Accel",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [
@@ -1198,12 +1207,19 @@
      2
     ],
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "byOppFx": true
     },
     "actions": [
      {
       "do": "OPP_DISCARD",
-      "n": 1
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "EventN"
+       }
+      }
      }
     ],
     "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each card increased, the opponent discards a card from their Hand."
@@ -1420,7 +1436,8 @@
     "match": {
      "coresGe": 1,
      "coresLe": 1
-    }
+    },
+    "other": true
    }
   ],
   "fxComplete": true
@@ -1540,7 +1557,8 @@
  {
   "id": "BS43-RV012",
   "mechanics": [
-   "High Speed"
+   "High Speed",
+   "Rush"
   ],
   "highSpeed": true,
   "fxComplete": true,
@@ -1779,7 +1797,8 @@
  {
   "id": "BS43-RV029",
   "mechanics": [
-   "Rush"
+   "Rush",
+   "Assault"
   ],
   "fxComplete": false,
   "residual": [

@@ -20,7 +20,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "noStack": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -45,7 +46,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "noStack": true
    },
    {
     "trigger": "ATTACKS",
@@ -103,7 +105,14 @@
       "n": 1,
       "if": {
        "not": {
-        "controlName": "Bashin Dan"
+        "ownCtrlMatch": {
+         "name": [
+          "Bashin Dan"
+         ],
+         "notName": [
+          "Grandwalker Bashin Dan"
+         ]
+        }
        }
       }
      },
@@ -111,11 +120,21 @@
       "do": "VOID_TO_RESERVE",
       "n": 1,
       "if": {
-       "controlName": "Bashin Dan"
+       "ownCtrlMatch": {
+        "name": [
+         "Bashin Dan"
+        ],
+        "notName": [
+         "Grandwalker Bashin Dan"
+        ]
+       }
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 3 ( (Six-Color Core))}} Put a core from the Void to your Trash. If you control any \"Bashin Dan\", instead, put a core from the Void to your Reserve. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 3 ( (Six-Color Core))}} Put a core from the Void to your Trash. If you control any \"Bashin Dan\", instead, put a core from the Void to your Reserve. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "all": 1
+    }
    },
    {
     "trigger": "STATIC",
@@ -131,6 +150,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "mechanics": [
+   "Accel"
   ]
  },
  {

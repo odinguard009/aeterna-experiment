@@ -22,6 +22,67 @@
      "oppTurn": false
     }
    }
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "SD46-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 4 ((Red Core)(White Core))}} Destroy an opposing Brave, and draw a card. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) Destroy an opposing Nexus. Also, when summoned from the Removed Zone, destroy an opposing 10000 BP or more Spirit/Ultimate."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "SD46-004",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ((Red Core)(Red Core)(White Core))}} Destroy any amount of opposing Spirits/Ultimates, up to a total of 8000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Attacks) Destroy an opposing 5000 BP or less Spirit, and draw a card. Effects of the Spirit destroyed by this effect can't activate."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "SD46-006",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 6 ((White Core)(White Core)(Red Core))}} Return an opposing Spirit to the deckbottom. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) For each three cards in the opposing Hand, put a core from the Void to this Spirit.",
+   "[LV2] (When Destroyed by the Opponent) You can return this Spirit to the Hand."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "SD46-007",
+  "fxComplete": false,
+  "residual": [
+   "Main - {{Accel|Cost 3 ((White Core)(Red Core))}} Draw a card. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Nexus effects.",
+   "[LV2][LV3] (Opposing Attack Step) This Spirit gains +3000 BP, and can block while exhausted."
+  ],
+  "mechanics": [
+   "Accel"
+  ]
+ },
+ {
+  "id": "SD46-X03",
+  "fxComplete": false,
+  "residual": [
+   "When your Life would be reduced by an opposing effect, by paying one cost to summon this card from your Hand/Removed Zone, your Life won't be reduced.",
+   "Flash - {{Accel|Cost 6 ((White Core)(White Core)(Red Core)(Red Core))}} Return three opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV2][LV3] (When Attacks/Blocks) Destroy an opposing 10000 BP or less Spirit/Ultimate. Also, this attacking Spirit can't be blocked by opposing Spirits."
+  ],
+  "mechanics": [
+   "Accel"
   ]
  }
 ]

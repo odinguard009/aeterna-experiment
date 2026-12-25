@@ -5,7 +5,11 @@
    "Mirage"
   ],
   "mirage": {
-   "cost": 4
+   "cost": 4,
+   "reduction": {
+    "red": 2,
+    "green": 1
+   }
   },
   "effects": [
    {
@@ -1773,7 +1777,8 @@
  {
   "id": "BS58-X01",
   "mechanics": [
-   "Mirage"
+   "Mirage",
+   "Rush"
   ],
   "fxComplete": false,
   "residual": [

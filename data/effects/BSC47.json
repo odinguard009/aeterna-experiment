@@ -15,53 +15,42 @@
  },
  {
   "id": "BSC47-RV001",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
-    "trigger": "ALLY_SUMMONED",
+    "trigger": "SUMMONED",
     "lv": [
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
-      "do": "DRAW",
+      "do": "EXHAUST_OPP",
       "n": 1
      }
-    ],
-    "once": true,
-    "onceKey": "yomi",
-    "match": {
-     "name": [
-      "Yomi"
-     ],
-     "costGe": 4,
-     "type": "Spirit"
-    }
+    ]
    },
    {
-    "trigger": "ALLY_SUMMONED",
+    "trigger": "DESTROYED",
     "lv": [
      1,
      2
     ],
+    "spiritOnly": true,
     "actions": [
      {
-      "do": "VOID_TO_CARD",
-      "n": 1,
-      "to": "self"
+      "do": "EXHAUST_OPP",
+      "n": 1
      }
-    ],
-    "once": true,
-    "onceKey": "kamiumi",
-    "match": {
-     "name": [
-      "Kamiumi"
-     ],
-     "costGe": 4,
-     "type": "Spirit"
-    }
+    ]
    }
+  ],
+  "mechanics": [
+   "Mirage"
+  ],
+  "residual": [
+   "{{Mirage|Cost 3 ( (Green Core) (Purple Core))}}\nDuring Set\n(Once per turn: Same Name) When your Cost 4 or more \"Yomi\" is summoned, you can draw a card.\nDuring Set\n(Once per turn: Same Name) When your Cost 4 or more \"Kamiumi\" is summoned, you can put a core from the Void to your Reserve."
   ]
  },
  {
@@ -80,7 +69,7 @@
  },
  {
   "id": "BSC47-RV006",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -95,6 +84,12 @@
     ],
     "raw": "[LV2] (When Attacks) Draw a card from the deckbottom."
    }
+  ],
+  "mechanics": [
+   "Mirage"
+  ],
+  "residual": [
+   "{{Mirage|Cost 4 ( (Yellow Core) (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhen any of your Cost 4 or more \"Hunter Beast\" family Spirits attacks, you can send the top card of your deck to the Trash. If that card's cost is equal or inferior to the attacking Spirit's, that Spirit refreshes, once per turn each."
   ]
  },
  {

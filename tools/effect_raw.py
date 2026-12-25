@@ -32,7 +32,7 @@ def split_lv(p):
 
 def heads_of(body):
     """Every timing head near the start: bracketed ("(When Attacks)") and the first "When ..." clause."""
-    out = [m.group(1) for m in re.finditer(r'(\([^)]{2,60}\))', body[:90]) if not re.match(r'\((?:Can.t Stack|Once per Turn[^)]*)\)$', m.group(1))]
+    out = [m.group(1) for m in re.finditer(r'(\([^)]{2,60}\))', body[:90]) if not re.match(r'\((?:Can.t Stack|Once per Turn[^)]*|Soul Core)\)$', m.group(1))]
     m = re.search(r'((?:When|While|At|During)[^,.:]{0,50})[,:]', body[:140])
     if m and m.group(1) not in out: out.append(m.group(1))
     return out
@@ -78,6 +78,7 @@ def score(e, p, ok):
     if e.get('trigger') == 'STATIC':
         s += 0.8 if not p['heads'] else -1.0
     elif any(e['trigger'] in ok.get(h, ()) for h in p['heads']): s += 2.5
+    if ('{{Invoke|' in p['raw']) != bool(e.get('invoke')): s -= 3.0      # an Invoke clause and an Invoke effect belong together
     lv = set(e.get('lv') or [])
     if lv and p['lv']: s += 1.0 if lv & p['lv'] else -2.0
     ne = set(); leaf_nums({k: v for k, v in e.items() if k != 'raw'}, ne)

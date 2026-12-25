@@ -34,8 +34,11 @@
     "if": {
      "ctrl": {
       "type": "Spirit",
-      "name": "Pentan",
-      "n": 6
+      "name": [
+       "Pentan"
+      ],
+      "n": 6,
+      "notName": "Wonderland Trump Pentans"
      }
     }
    },
@@ -48,6 +51,9 @@
     "match": {
      "name": [
       "Pentan"
+     ],
+     "notName": [
+      "Wonderland Trump Pentans"
      ]
     },
     "actions": [
@@ -70,7 +76,7 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -82,7 +88,7 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 5
   }
  }
 ]
