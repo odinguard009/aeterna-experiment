@@ -2122,7 +2122,10 @@
    "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "family": [
+    "Puppet Beast"
+   ]
   }
  },
  {

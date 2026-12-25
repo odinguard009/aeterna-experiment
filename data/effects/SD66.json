@@ -108,7 +108,9 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Scarlet Flame"
+   ]
   }
  },
  {

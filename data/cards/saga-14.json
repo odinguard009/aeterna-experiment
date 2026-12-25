@@ -13421,7 +13421,11 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "family": [
+    "Dark Snake"
+   ],
+   "costGe": 5
   }
  },
  {
@@ -13500,7 +13504,11 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "family": [
+    "Armored Beast"
+   ],
+   "costGe": 5
   }
  },
  {
@@ -32404,6 +32412,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -32449,6 +32460,9 @@
   ],
   "brave": {
    "bp": 4000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -32494,6 +32508,9 @@
   ],
   "brave": {
    "bp": 5000,
+   "family": [
+    "MS"
+   ],
    "costGe": 5
   },
   "fxComplete": false,
@@ -32678,6 +32695,10 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -32723,7 +32744,9 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "School"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -32815,6 +32838,9 @@
   ],
   "brave": {
    "bp": 4000,
+   "family": [
+    "School"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -32907,7 +32933,9 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "family": [
+    "School"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -32954,7 +32982,9 @@
   ],
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "family": [
+    "MS"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33001,6 +33031,9 @@
   ],
   "brave": {
    "bp": 5000,
+   "family": [
+    "MS"
+   ],
    "costGe": 5
   },
   "fxComplete": false,
@@ -33048,6 +33081,9 @@
   ],
   "brave": {
    "bp": 5000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -33142,6 +33178,9 @@
   ],
   "brave": {
    "bp": 5000,
+   "family": [
+    "MS"
+   ],
    "costGe": 5
   },
   "fxComplete": false,

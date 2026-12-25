@@ -1106,7 +1106,11 @@
    "(Once per Turn: Same Name) By +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses, during this turn, every \"Weapon Insect\" Spirit you control becomes Cost 3."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "family": [
+    "Weapon Insect"
+   ],
+   "costGe": 3
   }
  },
  {
@@ -1137,7 +1141,11 @@
    "Then, put a core from the Void to any of your Spirit."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "family": [
+    "Machine Beast"
+   ],
+   "costGe": 4
   }
  },
  {

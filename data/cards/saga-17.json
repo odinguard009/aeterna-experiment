@@ -3327,7 +3327,11 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "family": [
+    "Bannerace"
+   ],
+   "costGe": 4
   }
  },
  {

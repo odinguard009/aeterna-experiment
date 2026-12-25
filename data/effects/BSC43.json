@@ -460,6 +460,9 @@
   "id": "BSC43-070",
   "brave": {
    "bp": 4000,
+   "family": [
+    "Diva"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -476,6 +479,9 @@
   "id": "BSC43-071",
   "brave": {
    "bp": 5000,
+   "family": [
+    "Diva"
+   ],
    "costGe": 5
   },
   "fxComplete": false,

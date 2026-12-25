@@ -3,7 +3,9 @@
   "id": "BSC31-048",
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "family": [
+    "Private Wear"
+   ]
   },
   "fxComplete": false,
   "residual": [

@@ -26692,7 +26692,9 @@
   ],
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "family": [
+    "Idol"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26734,7 +26736,9 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Diva"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27714,6 +27718,9 @@
   ],
   "brave": {
    "bp": 2000,
+   "family": [
+    "School Style"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -31294,6 +31301,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "Kamen"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -35556,7 +35566,9 @@
   "saga": 10,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Kamen"
+   ]
   },
   "fxComplete": false,
   "residual": [

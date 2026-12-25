@@ -16218,7 +16218,8 @@
   "block": "34",
   "saga": 6,
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "noText": true
   },
   "fxComplete": false,
   "residual": [
@@ -28238,7 +28239,9 @@
   "saga": 6,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Diva"
+   ]
   },
   "fxComplete": false,
   "residual": [

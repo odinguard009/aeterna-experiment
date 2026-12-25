@@ -32498,7 +32498,9 @@
   "saga": 7,
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "School Style"
+   ]
   },
   "fxComplete": false,
   "residual": [

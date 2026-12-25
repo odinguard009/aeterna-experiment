@@ -130,7 +130,7 @@ test('K-1874 BSC45-060 exhausts every opposing Spirit with the Cost of the attac
 test('K-1875 BSC45-091: Cost 3 cards cost the opponent one more; Bursts of Spirit cards wait while your Cost 6 Spirit attacks', async () => {
   const r = await run(`const k = o => CARDS[def(o)], a = k({ cost: 3 }), b = k({ cost: 4 }), n = k({ cost: 3, type: 'Nexus' }), c0 = [a, b, n].map(x => effCost(O, x)); put(P, 'BSC45-091', 3); const c1 = [a, b, n].map(x => effCost(O, x)), out = [c1.map((x, i) => x - c0[i])];
     G.step = STEPS.indexOf('ATTACK'); const big = put(P, def({ cost: 6 })), low = put(P, def({ cost: 5 })), sp = mkInst(plain), mg = mkInst(def({ type: 'Magic' })); for (const [at, bu] of [[big, sp], [low, sp], [big, mg]]) { G.attacker = at; O.burst = bu; out.push(burstLocked(O)); } return out;`);
-  assert.deepEqual(r, [[1, 0, 1], true, false, false]);
+  assert.deepEqual(r, [[1, 0, 0], true, false, false]);      // a Nexus is deployed, not summoned
 });
 
 test('K-1876 BS65-089 returns from the Trash after a discard by The Artificial Partner, Reve only; its Main draws two and discards one', async () => {
@@ -428,4 +428,9 @@ test('K-1932 BSC43-026: up to three less for 10th Diva Spirits; every two-core S
 test('K-1933 BS70-080: one less per Primordial Nexus; one target, all of them with eight counters', async () => {
   const r = await run(`const q = Object.assign({}, CARDS['BS70-080'], { reduction: {} }), pn = def({ type: 'Nexus', families: ['Primordial'], levels: [{ cores: 0 }] }), out = [effCost(P, q)]; put(P, pn, 0); put(P, pn, 0); put(P, def({ type: 'Nexus', levels: [{ cores: 0 }] }), 0); out.push(effCost(P, q)); for (let i = 0; i < 7; i++) put(P, pn, 0); out.push(effCost(P, q)); const fill = () => { O.spirits = []; put(O, def({ bp: 20000 })); put(O, def({ bp: 21000 })); put(O, plain); }; fill(); await cast('BS70-080', 'flash'); out.push(on(O)); P.count = 8; fill(); await cast('BS70-080', 'flash'); out.push(on(O)); return out;`);
   assert.deepEqual(r, [8, 6, 1, 2, 1]);
+});
+
+test('K-1934 a combine condition with several families takes any of them and nothing else (BSC49-067, CB13-056)', async () => {
+  const r = await run(`const b = CARDS['BSC49-067'], f = fam => braveFits(b, CARDS[def({ families: [fam], cost: 5 })]); return [['Devotee', 'Galaxian', 'Sample'].map(f), CARDS['CB13-056'].brave.family, CARDS['CB13-056'].brave.costGe];`);
+  assert.deepEqual(r, [[true, true, false], ['MA', 'MS'], 3]);
 });

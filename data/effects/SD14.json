@@ -102,7 +102,9 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Parasite"
+   ]
   },
   "mechanics": [
    "High Speed"

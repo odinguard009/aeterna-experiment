@@ -3,7 +3,9 @@
   "id": "BSC23-041",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Diva"
+   ]
   },
   "fxComplete": false,
   "residual": [

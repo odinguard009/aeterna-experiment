@@ -26956,7 +26956,8 @@
          "type": "Spirit"
         }
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, by discarding a card from your decktop, destroy an opposing Spirit with one core or less on it."
@@ -36694,7 +36695,10 @@
   ],
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "family": [
+    "MS",
+    "Support Fighter"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36740,7 +36744,9 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "MS"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36786,6 +36792,10 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -36877,6 +36887,10 @@
   ],
   "brave": {
    "bp": 7000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -37015,7 +37029,10 @@
   ],
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "family": [
+    "MS",
+    "Support Fighter"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37060,6 +37077,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -37106,6 +37126,9 @@
   ],
   "brave": {
    "bp": 5000,
+   "family": [
+    "MS"
+   ],
    "costGe": 5
   },
   "fxComplete": false,
@@ -37150,6 +37173,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -37196,7 +37222,9 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "School"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37327,7 +37355,9 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "School"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37373,6 +37403,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "School"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -37419,6 +37452,9 @@
   ],
   "brave": {
    "bp": 3000,
+   "family": [
+    "School"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -44351,6 +44387,9 @@
   ],
   "brave": {
    "bp": 6000,
+   "family": [
+    "MS"
+   ],
    "costGe": 5
   },
   "fxComplete": false,
@@ -44396,6 +44435,9 @@
   ],
   "brave": {
    "bp": 6000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -44442,7 +44484,9 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "School"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44488,7 +44532,9 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "School"
+   ]
   },
   "fxComplete": false,
   "residual": [

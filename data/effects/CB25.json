@@ -292,7 +292,10 @@
   "id": "CB25-043",
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "family": [
+    "MS",
+    "Support Fighter"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -307,7 +310,9 @@
   "id": "CB25-044",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "MS"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -322,6 +327,10 @@
   "id": "CB25-045",
   "brave": {
    "bp": 3000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -351,6 +360,10 @@
   "id": "CB25-047",
   "brave": {
    "bp": 7000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -396,7 +409,10 @@
   "id": "CB25-050",
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "family": [
+    "MS",
+    "Support Fighter"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -410,6 +426,9 @@
   "id": "CB25-051",
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -425,6 +444,9 @@
   "id": "CB25-052",
   "brave": {
    "bp": 5000,
+   "family": [
+    "MS"
+   ],
    "costGe": 5
   },
   "fxComplete": false,
@@ -438,6 +460,9 @@
   "id": "CB25-053",
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -453,7 +478,9 @@
   "id": "CB25-054",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "School"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -522,7 +549,9 @@
   "id": "CB25-056",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "School"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -537,6 +566,9 @@
   "id": "CB25-057",
   "brave": {
    "bp": 3000,
+   "family": [
+    "School"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -552,6 +584,9 @@
   "id": "CB25-058",
   "brave": {
    "bp": 3000,
+   "family": [
+    "School"
+   ],
    "costGe": 4
   },
   "fxComplete": false,

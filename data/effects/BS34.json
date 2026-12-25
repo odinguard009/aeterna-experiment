@@ -719,7 +719,8 @@
  {
   "id": "BS34-059",
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "noText": true
   },
   "fxComplete": false,
   "residual": [

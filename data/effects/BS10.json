@@ -1083,7 +1083,8 @@
  {
   "id": "BS10-070",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -1163,7 +1164,8 @@
  {
   "id": "BS10-073",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "fxComplete": false,
   "residual": [
@@ -1207,7 +1209,8 @@
  {
   "id": "BS10-076",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "mechanics": [
    "Assault"

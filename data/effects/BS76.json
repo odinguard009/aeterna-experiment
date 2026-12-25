@@ -1171,7 +1171,11 @@
    "Then, you can return an opposing exhausted Spirit/Nexus to the deckbottom."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "family": [
+    "Bannerace"
+   ],
+   "costGe": 4
   }
  },
  {

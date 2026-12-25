@@ -3,7 +3,9 @@
   "id": "BSC35-033",
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "family": [
+    "Idol"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -17,7 +19,9 @@
   "id": "BSC35-034",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Diva"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -29,6 +33,9 @@
   "id": "BSC35-A017",
   "brave": {
    "bp": 2000,
+   "family": [
+    "School Style"
+   ],
    "costGe": 3
   },
   "fxComplete": false,

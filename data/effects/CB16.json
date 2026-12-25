@@ -117,6 +117,10 @@
   "id": "CB16-051",
   "brave": {
    "bp": 1000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 7
   },
   "fxComplete": false,
@@ -133,6 +137,10 @@
   "id": "CB16-052",
   "brave": {
    "bp": 3000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -148,6 +156,9 @@
   "id": "CB16-053",
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -176,6 +187,9 @@
   "id": "CB16-055",
   "brave": {
    "bp": 3000,
+   "family": [
+    "MS"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -204,6 +218,10 @@
   "id": "CB16-057",
   "brave": {
    "bp": 3000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -219,7 +237,9 @@
   "id": "CB16-058",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "ZAFT"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -248,6 +268,9 @@
   "id": "CB16-060",
   "brave": {
    "bp": 4000,
+   "family": [
+    "ZAFT"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -263,6 +286,10 @@
   "id": "CB16-061",
   "brave": {
    "bp": 6000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,
@@ -292,6 +319,9 @@
   "id": "CB16-063",
   "brave": {
    "bp": 2000,
+   "family": [
+    "MS"
+   ],
    "costGe": 2
   },
   "fxComplete": false,
@@ -307,6 +337,10 @@
   "id": "CB16-064",
   "brave": {
    "bp": 4000,
+   "family": [
+    "MA",
+    "MS"
+   ],
    "costGe": 4
   },
   "fxComplete": false,

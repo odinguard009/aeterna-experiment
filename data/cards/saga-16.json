@@ -3283,7 +3283,11 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "family": [
+    "Weapon Insect"
+   ],
+   "costGe": 3
   }
  },
  {
@@ -3365,7 +3369,11 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "family": [
+    "Machine Beast"
+   ],
+   "costGe": 4
   }
  },
  {
@@ -37392,7 +37400,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "Astral Deity",
+    "Astral Soul",
+    "Concluser",
+    "Galaxian"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37942,7 +37955,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Astral Deity",
+    "Astral Soul",
+    "Concluser",
+    "Devotee",
+    "Galaxian"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -38108,7 +38127,13 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "family": [
+    "Astral Deity",
+    "Astral Soul",
+    "Concluser",
+    "Devotee",
+    "Galaxian"
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -38400,7 +38425,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "family": [
+    "Astral Deity",
+    "Astral Soul",
+    "Concluser",
+    "Galaxian"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -38443,7 +38473,9 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "family": [
+    "Galaxian"
+   ]
   },
   "fxComplete": false,
   "residual": [

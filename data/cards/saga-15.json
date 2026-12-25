@@ -23113,7 +23113,10 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "family": [
+    "Puppet Beast"
+   ]
   }
  },
  {
@@ -27220,6 +27223,9 @@
   ],
   "brave": {
    "bp": 4000,
+   "family": [
+    "Diva"
+   ],
    "costGe": 3
   },
   "fxComplete": false,
@@ -27264,6 +27270,9 @@
   ],
   "brave": {
    "bp": 5000,
+   "family": [
+    "Diva"
+   ],
    "costGe": 5
   },
   "fxComplete": false,
@@ -35487,7 +35496,12 @@
     "n": 1,
     "anyType": true,
     "match": {
-     "costLe": 3
+     "costLe": 3,
+     "typeAny": [
+      "Spirit",
+      "Ultimate",
+      "Brave"
+     ]
     }
    },
    {

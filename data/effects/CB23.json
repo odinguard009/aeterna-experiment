@@ -29,7 +29,8 @@
          "type": "Spirit"
         }
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, by discarding a card from your decktop, destroy an opposing Spirit with one core or less on it."

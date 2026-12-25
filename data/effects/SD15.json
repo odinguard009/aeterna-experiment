@@ -52,7 +52,9 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Divine Spirit"
+   ]
   }
  }
 ]

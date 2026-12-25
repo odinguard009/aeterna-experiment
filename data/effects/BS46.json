@@ -707,7 +707,11 @@
    "Activate one of this Spirit's (When Destroyed) effects without destroying it."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "family": [
+    "Ogre Wizard"
+   ],
+   "costGe": 4
   }
  },
  {

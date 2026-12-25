@@ -35878,7 +35878,9 @@
   "saga": 5,
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Diva"
+   ]
   },
   "fxComplete": false,
   "residual": [

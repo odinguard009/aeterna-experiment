@@ -1054,7 +1054,12 @@
     "n": 1,
     "anyType": true,
     "match": {
-     "costLe": 3
+     "costLe": 3,
+     "typeAny": [
+      "Spirit",
+      "Ultimate",
+      "Brave"
+     ]
     }
    },
    {

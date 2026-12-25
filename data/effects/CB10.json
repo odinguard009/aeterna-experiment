@@ -3,7 +3,9 @@
   "id": "CB10-066",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "Kamen"
+   ]
   },
   "fxComplete": false,
   "residual": [

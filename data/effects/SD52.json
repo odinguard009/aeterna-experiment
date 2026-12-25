@@ -91,7 +91,10 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "family": [
+    "MS"
+   ],
+   "costGe": 4
   }
  },
  {
@@ -104,7 +107,10 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "family": [
+    "MS"
+   ],
+   "costGe": 4
   }
  }
 ]
