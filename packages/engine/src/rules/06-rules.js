@@ -573,7 +573,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
       else log(`${card.name}: no valid target remains.`);
     } else log(`${card.name}: this effect is not implemented in this build.`);
   } finally { if (!fromBurst && p.limbo === inst) p.limbo = prevLimbo; }
-  if (fromTrash && !card.magic.rtn) { toRemoved(p, inst); log(`${card.name} is banished (used from the Trash).`); }
+  if (fromTrash && !card.magic.rtn) { toBanished(p, inst); log(`${card.name} is banished (used from the Trash).`); }
   else if (!fromBurst) {
     const sa = card.magic && card.magic.summonAfter && !G.over && canPlaceFree(p, inst) && !(card.magic.summonOnce && p.onceUsed && p.onceUsed['sumafter:' + card.name] === G.turnNo);      // v373 alsoMagic: may be summoned free instead of going to the Trash
     if (sa && (p.cpu || await ask({ title: '✨ ' + esc(card.name), html: 'Summon this card without paying the cost?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }, p.key))) {

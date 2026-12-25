@@ -111,7 +111,7 @@ test('S557-15 "banish one destroyed by this effect" can take the card from Stand
   const r = await ev(`const src = sp('T557-VAN'), t = sp('T557-DIE', O); BS.removeSpirit(O, t, 'destroyed', true);
     const c = { p: P, opp: O, src, ctx: { destroyed: [t] } }; const n = BS.FX_ACTIONS.BANISH_DESTROYED.cands(c).length;
     await BS.FX_ACTIONS.BANISH_DESTROYED.run(c, {}); await BS.flushBursts();
-    return [n, O.standby.length, O.trash.includes(t), O.removed.filter(x => x === t).length];`);
+    return [n, O.standby.length, O.trash.includes(t), O.banished.filter(x => x === t).length];`);
   assert.deepEqual(r, [1, 0, false, 1]);
 });
 test('S557-16 a card summoned out of Standby by an effect leaves Standby and stays on the Field', async () => {

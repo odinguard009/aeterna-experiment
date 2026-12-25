@@ -23,7 +23,7 @@ Object.assign(FX_ACTIONS, {
       let t;
       if (p.cpu) t = L.slice().sort((x, y) => (CARDS[y.id].levels[0].bp || 0) - (CARDS[x.id].levels[0].bp || 0) || CARDS[y.id].cost - CARDS[x.id].cost)[0];
       else {
-        const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
+        const ids = Array.from(new Set(L.map(x => x.id)));
         const id = ids.length === 1 ? ids[0] : await ask({ title: `✨ ${CARDS[src.id].name}`, peek: true, wide: true, html: 'Form Change: choose a card to summon without paying the cost.', cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, p.key);
         t = L.find(x => x.id === id) || L[0];
       }

@@ -43,7 +43,8 @@ function openZoneModal(key, zone) {
       }
       break; }
     case 'removed': {
-      desc = `Banished cards: ${p.removed.length}`; list = p.removed.slice();
+      const hid = mine ? 0 : p.removed.filter(x => x.faceDown).length;      // two places, one box: the Removed Zone (cards that can still be used) and cards banished from the game
+      desc = `Removed Zone: ${p.removed.length}${hid ? ` (${hid} face-down)` : ''}. Banished from the game: ${p.banished.length}.`; list = p.removed.filter(x => mine || !x.faceDown).concat(p.banished);
       const rs = mine && humanCan() && isMainStep() ? removedSummonable(p) : [];      // v0.50: Accel Spirits can be summoned from here
       if (rs.length) {
         modal({ uiOnly: true, title: `${label} REMOVED ZONE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: rs.map(t => ({ label: `🎴 Summon ${CARDS[t.id].name} (Pay ${effCost(p, CARDS[t.id])})`, cls: 'primary', value: 'z' + t.uid })).concat([{ label: 'Close', cls: 'cancel', value: null }]) })

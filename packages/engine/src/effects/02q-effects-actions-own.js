@@ -92,7 +92,7 @@ Object.assign(FX_ACTIONS, {
       let t;
       if (c.p.cpu) t = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
       else {
-        const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
+        const ids = Array.from(new Set(L.map(x => x.id)));
         const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: `Choose a card to return from your ${a.from === 'removed' ? 'Removed Zone' : 'Trash'} to your Hand.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, c.p.key);
         t = L.find(x => x.id === id) || L[0];
       }
@@ -134,7 +134,7 @@ Object.assign(FX_ACTIONS, {
       let t;
       if (c.p.cpu) t = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
       else {
-        const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
+        const ids = Array.from(new Set(L.map(x => x.id)));
         const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: `Choose a ${a.match.type === 'Spirit' ? 'Spirit to summon' : 'Nexus to deploy'} from your Trash.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, c.p.key);
         t = L.find(x => x.id === id) || L[0];
       }

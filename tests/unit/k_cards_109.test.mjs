@@ -166,7 +166,7 @@ test('K-1118 BS60-003 Ryuukin: Summoned destroys a 3000 BP or less Spirit or a N
     await BS.fireFx(P, 'SUMMONED', a, { subject: a }); const killed = !O.spirits.includes(t);
     P.count = 6; P.hand = []; P.deck = [1,2,3,4].map(() => BS.mkInst(any)); G.attacker = a;
     await BS.fireFx(P, 'ATTACKS', a, { attacker: a, subject: a });
-    return { killed, hand: P.hand.length, banished: P.removed.includes(a), gone: !P.spirits.includes(a), partial: BS.CARDS['BS60-003'].partial }; })()`);
+    return { killed, hand: P.hand.length, banished: P.banished.includes(a), gone: !P.spirits.includes(a), partial: BS.CARDS['BS60-003'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.killed, true, JSON.stringify(r)); assert.equal(r.hand, 3, JSON.stringify(r));
   assert.equal(r.banished, true, JSON.stringify(r)); assert.equal(r.gone, true, JSON.stringify(r));
 });

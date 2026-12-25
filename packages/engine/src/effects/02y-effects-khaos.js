@@ -270,10 +270,10 @@ function nexusSwapSave(p, n) {
   log(`${CARDS[src.id].name} is destroyed instead: ${CARDS[n.id].name} remains on the Field.`); return true;
 }
 
-/* v504 BANISH_SELF {}: "by banishing this Spirit" (BS60-003 Ryuukin): the source leaves the Field to your Removed Zone (not destroyed, no Destroyed effects). */
+/* v504 BANISH_SELF {}: "by banishing this Spirit" (BS60-003 Ryuukin): the source leaves the game (not destroyed, no Destroyed effects). */
 FX_ACTIONS.BANISH_SELF = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'banish this Spirit', can: c => c.p.spirits.includes(c.src),
   run: async c => { c.ctx.did = false; if (!c.p.spirits.includes(c.src)) return;
-    removeSpirit(c.p, c.src, 'banished', false); const i = c.p.trash.lastIndexOf(c.src); if (i < 0) return; c.p.trash.splice(i, 1); toRemoved(c.p, c.src); c.ctx.did = true; log(`${CARDS[c.src.id].name} is banished.`); } };
+    removeSpirit(c.p, c.src, 'banished', false); const i = c.p.trash.lastIndexOf(c.src); if (i < 0) return; c.p.trash.splice(i, 1); toBanished(c.p, c.src); c.ctx.did = true; log(`${CARDS[c.src.id].name} is banished.`); } };
 
 /* v505 STATIC with zone:'mirage' ("During Set ..." statics, BS70-002): flagActive also reads the owner's set Mirage, to 'own' + match only (no level; the Mirage is not on the Field). */
 function flagActive(owner, flag, subject, pred) {

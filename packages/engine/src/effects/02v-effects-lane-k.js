@@ -26,17 +26,19 @@ FX_ACTIONS.OWN_LIFE_TO_VOID = {
   } };
 /* v275 HAND_TO_REMOVED {match}: cost "By putting a <X> card from your Hand face-up onto the Removed Zone, ..." (ctx.did = false when the Hand has no such card). */
 FX_ACTIONS.HAND_TO_REMOVED = {
-  chk: a => (hasMatch(a.match) || a.any === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'any', 'from'].includes(k)) && (a.from == null || a.from === 'handOrTrash'),      // v445 any: a card of any kind (face-down); v636 from 'handOrTrash' ("by banishing a <X> card from your Hand/Trash")
-  txt: a => `put a matching card from your ${a.from ? 'Hand/Trash' : 'Hand'} face-up onto the Removed Zone`,
+  chk: a => (hasMatch(a.match) || a.any === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'any', 'from', 'banish'].includes(k)) && (a.banish == null || a.banish === true) && (a.from == null || a.from === 'handOrTrash'),      // v445 any: a card of any kind (face-down); v636 from 'handOrTrash' ("by banishing a <X> card from your Hand/Trash")
+  txt: a => a.banish ? `banish a matching card from your ${a.from ? 'Hand/Trash' : 'Hand'}` : `put a ${a.any ? '' : 'matching '}card from your ${a.from ? 'Hand/Trash' : 'Hand'} face-${a.any ? 'down' : 'up'} onto the Removed Zone`,
   cands: (c, a) => c.p.hand.concat(a.from ? c.p.trash : []).filter(h => h !== c.src && fxMatch(CARDS[h.id], a.match)),
   can: (c, a) => FX_ACTIONS.HAND_TO_REMOVED.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.HAND_TO_REMOVED.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-    const d = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Choose a card from your Hand to put onto the Removed Zone.', false);
+    const d = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, a.banish ? 'Choose a card to banish.' : 'Choose a card from your Hand to put onto the Removed Zone.', false);
     if (!d || (!c.p.hand.includes(d) && !c.p.trash.includes(d))) { c.ctx.did = false; return; }
-    removeFrom(c.p.hand.includes(d) ? c.p.hand : c.p.trash, d); c.p.removed.push(d);
+    removeFrom(c.p.hand.includes(d) ? c.p.hand : c.p.trash, d);
+    if (a.banish) { toBanished(c.p, d); log(`${CARDS[c.src.id].name}: ${CARDS[d.id].name} is banished.`); io.view({ type: 'board' }); return; }
+    if (a.any) d.faceDown = true; c.p.removed.push(d);
     if (G && G.evQ && !G.over) G.evQ.push({ type: 'REMOVED', key: c.p.key });
-    log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'puts' : 'put'} ${CARDS[d.id].name} face-up onto the Removed Zone.`); io.view({ type: 'board' });
+    log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'puts' : 'put'} ${a.any ? 'a card face-down' : CARDS[d.id].name + ' face-up'} onto the Removed Zone.`); io.view({ type: 'board' });
   } };
 /* v0.208 REMOVE_ANY_DRAW {match}: "By putting any number of <X> cards from your Hand onto the Removed Zone, for each card you put, draw a card" (the CPU puts every matching card). */
 FX_ACTIONS.REMOVE_ANY_DRAW = {
@@ -345,19 +347,20 @@ FX_ACTIONS.CANT_ATTACK_PICK = {
     if (!t) { c.ctx.did = false; return; }
     t.noAtkTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${CARDS[t.id].name} can't attack during this turn.`); io.view({ type: 'board' });
   } };
-/* v360 DISCARD_OPP_REMOVED {n | all | perSpirit, match?, exact?}: "discard a card / N cards / every <match> card from the opposing Removed Zone" (the cards go to their Trash).
+/* 2026-12-25 orFaceDown: also a face-down card; banish: the cards leave the game instead.
+   v360 DISCARD_OPP_REMOVED {n | all | perSpirit, match?, exact?}: "discard a card / N cards / every <match> card from the opposing Removed Zone" (the cards go to their Trash).
    perSpirit: one card per Spirit/Ultimate you control. exact: all n cards must be available, otherwise nothing happens ("by discarding two cards ..."). Sets ctx.did and ctx.removedN. */
 FX_ACTIONS.DISCARD_OPP_REMOVED = {
-  chk: a => ((Number.isInteger(a.n) && a.n >= 1 && a.n <= 10) || a.all === true || a.perSpirit === true) && (a.match == null || hasMatch(a.match)) && (a.exact == null || (a.exact === true && Number.isInteger(a.n))) && Object.keys(a).every(k => ['do', 'if', 'n', 'all', 'perSpirit', 'match', 'exact'].includes(k)),
-  txt: a => `discard ${a.all ? 'every' : a.perSpirit ? 'one per Spirit you control' : a.n} ${a.match ? 'matching ' : ''}card${a.n === 1 ? '' : 's'} from the opposing Removed Zone`,
-  cands: (c, a) => c.opp.removed.filter(t => !a.match || fxMatch(CARDS[t.id], a.match)),
+  chk: a => ((Number.isInteger(a.n) && a.n >= 1 && a.n <= 10) || a.all === true || a.perSpirit === true) && (a.match == null || hasMatch(a.match)) && (a.exact == null || (a.exact === true && Number.isInteger(a.n))) && (a.orFaceDown == null || a.orFaceDown === true) && (a.banish == null || a.banish === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'all', 'perSpirit', 'match', 'exact', 'orFaceDown', 'banish'].includes(k)),
+  txt: a => `${a.banish ? 'banish' : 'discard'} ${a.all ? 'every' : a.perSpirit ? 'one per Spirit you control' : a.n} ${a.match ? 'matching ' : ''}card${a.n === 1 ? '' : 's'} from the opposing Removed Zone`,
+  cands: (c, a) => c.opp.removed.filter(t => !a.match || (t.faceDown ? !!a.orFaceDown : fxMatch(CARDS[t.id], a.match))),
   can: (c, a) => { const L = FX_ACTIONS.DISCARD_OPP_REMOVED.cands(c, a); return L.length >= (a.exact ? a.n : 1); },
   run: async (c, a) => {
     const L = FX_ACTIONS.DISCARD_OPP_REMOVED.cands(c, a), want = a.all ? L.length : a.perSpirit ? c.p.spirits.length : a.n;
     if (!L.length || want < 1 || (a.exact && L.length < want)) { c.ctx.did = false; c.ctx.removedN = 0; return; }
     let k = 0;
-    for (let j = 0; j < Math.min(want, L.length); j++) { const pool = FX_ACTIONS.DISCARD_OPP_REMOVED.cands(c, a); const t = a.all || pool.length <= want - j ? pool[0] : await chooseCard(c, pool, `✨ ${CARDS[c.src.id].name}`, 'Choose a card from the opposing Removed Zone to discard.', false); if (!t) break; removeFrom(c.opp.removed, t); c.opp.trash.push(t); k++; }
-    c.ctx.did = k > 0; c.ctx.removedN = k; if (k) { log(`${CARDS[c.src.id].name}: ${k} card${k === 1 ? '' : 's'} from ${poss(c.opp)} Removed Zone go to their Trash.`); io.view({ type: 'board' }); }
+    for (let j = 0; j < Math.min(want, L.length); j++) { const pool = FX_ACTIONS.DISCARD_OPP_REMOVED.cands(c, a); const t = a.all || pool.length <= want - j ? pool[0] : await chooseCard(c, pool, `✨ ${CARDS[c.src.id].name}`, `Choose a card from the opposing Removed Zone to ${a.banish ? 'banish' : 'discard'}.`, false); if (!t) break; removeFrom(c.opp.removed, t); if (a.banish) toBanished(c.opp, t); else c.opp.trash.push(t); k++; }
+    c.ctx.did = k > 0; c.ctx.removedN = k; if (k) { log(`${CARDS[c.src.id].name}: ${k} card${k === 1 ? '' : 's'} from ${poss(c.opp)} Removed Zone ${a.banish ? 'leave the game' : 'go to their Trash'}.`); io.view({ type: 'board' }); }
   } };
 /* v325 SPIRITS_ALL_TO_HAND {costLe}: "Return every Cost N or less Spirit to its owner's Hand." Both sides; protected opposing Spirits are skipped (fxImmune). */
 FX_ACTIONS.SPIRITS_ALL_TO_HAND = {

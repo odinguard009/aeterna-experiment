@@ -39,6 +39,8 @@ function notForUlt(src, t, flag) {
 }
 /** field walkers: may the resolving effect touch this Spirit-form card of `q` (either side)? */
 const spiritReach = (q, t, c) => !ultOutOfReach(q, t, c) && !(c && q === c.p && notForUlt(c.src, t, c.spiritOnly));
+/* actions that look at immunity themselves ("only Armor-named effects can prevent it"): the shared filter must not undo that */
+const pierces = a => !!a && (a.ignoreImmune === true || a.pierceArmor === true || /_PIERCE(_|$)/.test(a.do));
 let FX_DESTROY = false;      // a destroy action is choosing its targets (DESTROY_UNPREVENTABLE, 02w)
 let FX_CUR = null;      // the context of the resolving effect, for actions that test immunity without passing it
 const ultOutOfReach = (owner, t, c) => !!c && !!c.p && !!c.src && c.p !== owner && !!CARDS[t.id] && CARDS[t.id].type === 'Ultimate' && spiritOnly(c.src.id, c.spiritOnly);
@@ -54,9 +56,9 @@ for (const A of actions) {
     const only = c.ctx && c.ctx.only;      // TARGET_OPP (02zb): the targets are already chosen
     return L.filter(x => !(only && !only.includes(x)) && !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
       && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id, c.spiritOnly))
-      && !(x && !(a && a.ignoreImmune === true) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
+      && !(x && !pierces(a) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
       && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x, c.spiritOnly))
-      && !(x && !(a && a.ignoreImmune === true) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
+      && !(x && !pierces(a) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
   };
   A.cands = function (c, ...rest) {
     const was = FX_DESTROY; FX_DESTROY = rest.some(x => x && typeof x === 'object' && /^DESTROY(?!_OWN)/.test(x.do));

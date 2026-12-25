@@ -9404,7 +9404,8 @@
     "to": "own",
     "n": 2,
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "oppTurn": false
     }
    }
   ],
@@ -9854,7 +9855,8 @@
      "keyword": "Clash"
     },
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -14543,7 +14545,8 @@
      2
     ],
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -29367,7 +29370,8 @@
     },
     "if": {
      "step": "ATTACK",
-     "handLe": 4
+     "handLe": 4,
+     "oppTurn": false
     },
     "actions": [
      {
@@ -33494,7 +33498,8 @@
        "family": [
         "Idol"
        ]
-      }
+      },
+      "banish": true
      },
      {
       "do": "DRAW",
@@ -40850,7 +40855,11 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Can't Stack) When only the opposing Spirit is destroyed by your Red Stella Spirits via BP comparison, draw a card."
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When only the opposing Spirit is destroyed by your Red Stella Spirits via BP comparison, draw a card.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -41228,7 +41237,8 @@
      "costLe": 3
     },
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "step": "MAIN"
     }
    }
   ],
@@ -46170,7 +46180,11 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ],
   "trueRelease": true
@@ -54564,7 +54578,8 @@
        "family": [
         "Idol"
        ]
-      }
+      },
+      "banish": true
      },
      {
       "do": "REVEAL_PICK",

@@ -191,7 +191,7 @@ Object.assign(FX_ACTIONS, {
         let t;
         if (c.p.cpu) t = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
         else {
-          const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
+          const ids = Array.from(new Set(L.map(x => x.id)));
           const id = await ask({ title: `✨ ${esc(_pn(c))}`, peek: true, wide: true, html: `Summon a card from the ${a.from ? 'Hand' : 'Trash'}${a.totalLe < 99 ? ` (total cost left: ${left})` : ''}.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, cls: 'primary', value: i })).concat([{ label: 'Stop', cls: 'cancel', value: null }]) }, c.p.key);
           if (!id) break; t = L.find(x => x.id === id) || L[0];
         }
@@ -244,7 +244,7 @@ Object.assign(FX_ACTIONS, {
   /* v539 DESTROY_PIERCE_ARMOR {costLe}: "destroy an opposing Cost N or less Spirit. This effect can only be prevented by 'Armor'-named effects" (BS74-059). A target is skipped only when it is immune AND has an Armor-named keyword; any other immunity is pierced. */
   DESTROY_PIERCE_ARMOR: { chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)),
     txt: a => `destroy an opposing Cost ${a.costLe} or less Spirit; only Armor-named effects can prevent it`,
-    cands: (c, a) => c.opp.spirits.filter(t => ccost(CARDS[t.id], t) <= a.costLe && !(fxImmune(c.opp, t, { p: c.p, src: c.src }) && ['Armor', 'Heavy Armor', 'Ultra Heavy Armor'].some(k => cardHasKeyword(CARDS[t.id], k)))),
+    cands: (c, a) => c.opp.spirits.filter(t => ccost(CARDS[t.id], t) <= a.costLe && !armorOnlyImmune(c, t)),
     can: (c, a) => FX_ACTIONS.DESTROY_PIERCE_ARMOR.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.DESTROY_PIERCE_ARMOR.cands(c, a); c.ctx.did = false; if (!L.length) return;
@@ -253,11 +253,13 @@ Object.assign(FX_ACTIONS, {
       removeSpirit(c.opp, t, 'destroyed', true); checkDepletion(c.opp); c.ctx.did = true; log(`${_nm(c)}: ${CARDS[t.id].name} is destroyed.`); io.view({ type: 'board' }); } },
   BOUNCE_DECKBOTTOM_PIERCE: { chk: a => typeof a.pierceName === 'string' && !!a.pierceName && Object.keys(a).every(k => ['do', 'if', 'pierceName'].includes(k)),
     txt: a => `return an opposing Spirit/Nexus to the deckbottom; with an LV2 "${a.pierceName}" it can only be prevented by Heavy Armor/Ultra Heavy Armor`,
-    cands: (c, a) => { const pierce = c.p.spirits.some(s => lvNo(s) === 2 && CARDS[s.id].name.includes(a.pierceName));
-      return c.opp.spirits.concat(c.opp.nexus).filter(t => !flagActive(c.opp, 'NO_RETURN', t) && !(fxImmune(c.opp, t, { p: c.p, src: c.src }) && (!pierce || cardHasKeyword(CARDS[t.id], 'Heavy Armor') || cardHasKeyword(CARDS[t.id], 'Ultra Heavy Armor')))); },
+    cands: (c, a) => { const pierce = fieldList(c.p).some(s => lvNo(s) === 2 && CARDS[s.id].name.includes(a.pierceName));      // the named card can be a Grandwalker Nexus; official Q30108: also through "can't return to the Deck"
+      return c.opp.spirits.concat(c.opp.nexus).filter(t => !(!pierce && flagActive(c.opp, 'NO_RETURN', t)) && !isGwNexus(t) && !(fxImmune(c.opp, t, { p: c.p, src: c.src }) && (!pierce || cardHasKeyword(CARDS[t.id], 'Heavy Armor') || cardHasKeyword(CARDS[t.id], 'Ultra Heavy Armor')))); },
     can: (c, a) => FX_ACTIONS.BOUNCE_DECKBOTTOM_PIERCE.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.BOUNCE_DECKBOTTOM_PIERCE.cands(c, a); c.ctx.did = false; if (!L.length) return;
       const t = c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing card to return to the deckbottom (glowing).`);
       if (!t) return;
       bounceCard(c.opp, t, 'deckBottom'); checkDepletion(c.opp); c.ctx.did = true; log(`${_nm(c)}: ${CARDS[t.id].name} returns to the deckbottom.`); io.view({ type: 'board' }); } } });
+/* "only Armor-named effects can prevent it": is this opposing target protected by one of those? */
+const armorOnlyImmune = (c, t) => fxImmune(c.opp, t, { p: c.p, src: c.src }) && ['Armor', 'Heavy Armor', 'Ultra Heavy Armor'].some(k => cardHasKeyword(CARDS[t.id], k));

@@ -90,7 +90,7 @@ function checkInvariants() {
     if (normal !== p.made) throw new Error(`Core mismatch for ${p.name}: ${normal}`);
     const soul = (p.reserve.soul ? 1 : 0) + (p.lifeSoul ? 1 : 0) + (p.trashCores.soul ? 1 : 0) + fieldList(p).filter(i => i.soul).length;
     if (soul !== (p.soulGone ? 0 : 1)) throw new Error(`Soul Core count for ${p.name}: ${soul}`);
-    const cards = p.deck.length + p.hand.length + p.spirits.filter(i => !i.token).length + p.nexus.filter(i => !i.token).length + p.soulState.length + p.standby.length + p.trash.length + p.removed.length + (p.burst ? 1 : 0) + (p.mirage ? 1 : 0) + (p.fieldMag ? p.fieldMag.length : 0) + (p.limbo ? 1 : 0) + p.revealed.length + fieldList(p).reduce((s, i) => s + i.under.length, 0) + new Set(fieldList(p).filter(i => i.brave).map(i => i.brave)).size;      // an Imagine Brave combined on both sides is one card held by two hosts (06b-brave.js)
+    const cards = p.deck.length + p.hand.length + p.spirits.filter(i => !i.token).length + p.nexus.filter(i => !i.token).length + p.soulState.length + p.standby.length + p.trash.length + p.removed.length + p.banished.length + (p.burst ? 1 : 0) + (p.mirage ? 1 : 0) + (p.fieldMag ? p.fieldMag.length : 0) + (p.limbo ? 1 : 0) + p.revealed.length + fieldList(p).reduce((s, i) => s + i.under.length, 0) + new Set(fieldList(p).filter(i => i.brave).map(i => i.brave)).size;      // an Imagine Brave combined on both sides is one card held by two hosts (06b-brave.js)
     if (cards !== p.deckSize) throw new Error(`Card mismatch for ${p.name}: ${cards} vs ${p.deckSize}`);
     for (const s of p.spirits) if (totalCores(s) < CARDS[s.id].levels[0].cores) throw new Error(`Undepleted spirit ${CARDS[s.id].name}`);
     if (p.void < 0 || p.count < 0 || p.reserve.n < 0) throw new Error(`Negative core zone for ${p.name}`);
@@ -98,7 +98,7 @@ function checkInvariants() {
     /* referee (task E): every card instance sits in exactly one zone, and a Field Spirit's level follows from its cores */
     for (const x of [...p.hand, ...p.deck, ...p.trash]) if (x.cores > 0) throw new Error(`Cores left on a ${p.hand.includes(x) ? 'Hand' : p.deck.includes(x) ? 'Deck' : 'Trash'} card for ${p.name}: ${CARDS[x.id].name}`);      // cores must go to the Reserve when a card leaves the Field
     const seen = new Set();
-    for (const x of [...p.deck, ...p.hand, ...p.spirits, ...p.nexus, ...p.soulState, ...p.standby, ...p.trash, ...p.removed, ...p.revealed, ...fieldList(p).flatMap(i => i.under)]) {
+    for (const x of [...p.deck, ...p.hand, ...p.spirits, ...p.nexus, ...p.soulState, ...p.standby, ...p.trash, ...p.removed, ...p.banished, ...p.revealed, ...fieldList(p).flatMap(i => i.under)]) {
       if (!x || x.token) continue;
       if (seen.has(x.uid)) throw new Error(`Card in two zones for ${p.name}: ${CARDS[x.id].name}`);
       seen.add(x.uid);

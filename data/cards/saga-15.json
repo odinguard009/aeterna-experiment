@@ -7160,7 +7160,8 @@
     "once": true,
     "optional": true,
     "if": {
-     "attackStep": true
+     "attackStep": true,
+     "oppTurn": false
     },
     "actions": [
      {
@@ -12355,22 +12356,24 @@
     "raw": "[LV1][LV2][LV3] For each counter you have, this Spirit gains +1000 BP."
    },
    {
-    "trigger": "START_ATTACK",
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "red",
+    "n": 1,
+    "to": "own",
     "lv": [
      3
     ],
-    "actions": [
-     {
-      "do": "SYMBOL_PLUS_TURN",
-      "color": "red",
-      "all": true,
-      "match": {
-       "name": [
-        "Glow"
-       ]
-      }
-     }
-    ],
+    "match": {
+     "name": [
+      "Glow"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
     "raw": "[LV3] (Your Attack Step) Give all your \"Glow\" Spirits an extra Red symbol."
    }
   ]
@@ -13854,7 +13857,8 @@
     ],
     "if": {
      "step": "ATTACK",
-     "oppRemovedGe": 3
+     "oppRemovedGe": 3,
+     "oppTurn": false
     }
    }
   ],

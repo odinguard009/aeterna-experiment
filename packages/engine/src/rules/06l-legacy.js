@@ -28,7 +28,7 @@ function legacyPlan(p, card, syms, extra) {
 function legacyPay(p, inst) {                     // v0.69: banish the Legacy cards (call once, before the cost is paid: the state must still be the one effCost saw)
   const lp = legacyPlan(p, CARDS[inst.id]); p.legacyOff = null; inst.legacyN = lp ? lp.n : 0; inst.legacyCards = lp ? lp.cards.map(t => t.id) : [];      // v193: the banished ids ("EX Symbols of <family> cards banished via this Legacy")
   if (!lp) return 0;
-  for (const t of lp.cards) { removeFrom(p.trash, t); p.removed.push(t); }
+  for (const t of lp.cards) { removeFrom(p.trash, t); toBanished(p, t); }
   log(`${who(p)} ${p.cpu ? 'banishes' : 'banish'} ${lp.n} EX-symbol card${lp.n === 1 ? '' : 's'} from the Trash via Legacy.`);
   return lp.n;
 }

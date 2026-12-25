@@ -24042,7 +24042,11 @@
      "white",
      "yellow",
      "blue"
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ]
  },

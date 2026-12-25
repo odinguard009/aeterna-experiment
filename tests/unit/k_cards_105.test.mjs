@@ -45,7 +45,7 @@ test('K-1156 BS74-077 Magma Breaker: destroys a one-symbol Spirit; with six coun
     const one = BS.mkInst(sp(x => (x.symbols|0) === 1 && x.levels[0].bp > 0)); one.cores = 1; const big = mk(9000);
     O.spirits = [one, big]; P.count = 6; O.trash = [];
     await run(m, 'BS74-077');
-    return { opp: O.spirits.length, trash: O.trash.length, removed: (O.removed || []).length }; })()`);
+    return { opp: O.spirits.length, trash: O.trash.length, removed: O.banished.length }; })()`);
   assert.equal(r.opp, 0, JSON.stringify(r));
   assert.ok(r.trash + r.removed >= 2, JSON.stringify(r));
 });

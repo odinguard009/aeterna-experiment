@@ -2486,7 +2486,8 @@
      ]
     },
     "if": {
-     "step": "MAIN"
+     "step": "MAIN",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -7909,7 +7910,8 @@
     "color": "white",
     "n": 2,
     "if": {
-     "step": "MAIN"
+     "step": "MAIN",
+     "oppTurn": false
     }
    }
   ]
@@ -21386,7 +21388,8 @@
      4
     ],
     "if": {
-     "step": "MAIN"
+     "step": "MAIN",
+     "oppTurn": false
     }
    }
   ],

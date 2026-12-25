@@ -6,7 +6,7 @@
    The online result (13xa-result-online.js) is the same screen, filled from the last board and the match record.
    --------------------------------------------------------------------- */
 function sideIds(p) {                                    // every card of one side in this match (its whole deck), one entry per copy
-  const L = [].concat(p.deck, p.hand, p.trash, fieldList(p), p.soulState || [], p.removed || [], p.burst ? [p.burst] : [], p.mirage ? [p.mirage] : []);
+  const L = [].concat(p.deck, p.hand, p.trash, fieldList(p), p.soulState || [], p.removed || [], p.banished || [], p.burst ? [p.burst] : [], p.mirage ? [p.mirage] : []);
   const out = []; for (const x of L) { if (!x) continue; out.push(x.id); for (const u of x.under || []) out.push(u.id); if (x.brave) out.push(x.brave.id); }
   return out.filter(id => CARDS[id] && !CARDS[id].token);
 }

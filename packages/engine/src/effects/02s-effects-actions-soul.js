@@ -192,7 +192,7 @@ Object.assign(FX_ACTIONS, {
         else if (a.onlyCards && L.length === 1) t = L[0];
         else {
           const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Core ${j + 1} of up to ${a.n} from your Trash: where does it go?`,
-            buttons: L.slice(0, 6).map(x => ({ label: `${CARDS[x.id].name} (${x.cores} cores)`, cls: 'primary', value: x.uid })).concat(a.onlyCards ? [] : [{ label: 'Reserve', cls: 'blue', value: 'res' }]).concat([{ label: 'Stop', cls: 'cancel', value: null }]) }, c.p.key);
+            buttons: L.map(x => ({ label: `${CARDS[x.id].name} (${x.cores} cores)`, cls: 'primary', value: x.uid })).concat(a.onlyCards ? [] : [{ label: 'Reserve', cls: 'blue', value: 'res' }]).concat([{ label: 'Stop', cls: 'cancel', value: null }]) }, c.p.key);
           if (v == null) break;
           t = L.find(x => x.uid === v) || null;
         }

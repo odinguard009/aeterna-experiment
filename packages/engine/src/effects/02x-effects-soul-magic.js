@@ -225,8 +225,8 @@ Object.assign(FX_ACTIONS, {
       coreEvN(c.p, t.uid, 'void', a.n, false); t.cores -= a.n; c.p.void += a.n; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${a.n} cores from ${CARDS[t.id].name} go to the Void.`); io.view({ type: 'board' });
     } },
   /* DESTROY_CORES_GE {n}: "destroy an opposing Spirit/Ultimate with n or more cores on it" (only Armor-style immunity stops it: fxImmune) */
-  DESTROY_CORES_GE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 9 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)), txt: a => `destroy an opposing Spirit/Ultimate with ${a.n} or more cores on it`,
-    cands: (c, a) => c.opp.spirits.filter(t => totalCores(t) >= a.n && !fxImmune(c.opp, t)), can: (c, a) => FX_ACTIONS.DESTROY_CORES_GE.cands(c, a).length > 0,
+  DESTROY_CORES_GE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 9 && (a.pierceArmor == null || a.pierceArmor === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'pierceArmor'].includes(k)), txt: a => `destroy an opposing Spirit/Ultimate with ${a.n} or more cores on it${a.pierceArmor ? '; only Armor-named effects can prevent it' : ''}`,
+    cands: (c, a) => c.opp.spirits.filter(t => totalCores(t) >= a.n && !(a.pierceArmor ? armorOnlyImmune(c, t) : fxImmune(c.opp, t))), can: (c, a) => FX_ACTIONS.DESTROY_CORES_GE.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.DESTROY_CORES_GE.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const t = L.length === 1 || c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit to destroy (glowing).`);
@@ -452,7 +452,7 @@ FX_ACTIONS.BANISH_POOL = { chk: a => Object.keys(a).every(k => ['do', 'if'].incl
     const L = (c.ctx.bpool || []).filter(t => c.opp.trash.includes(t)); c.ctx.bpool = []; c.ctx.did = false; if (!L.length) return;
     const yes = c.p.cpu ? true : await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: `Banish the destroyed Spirit${L.length === 1 ? '' : 's'}?`, cards: cardIds(L), buttons: [{ label: 'Banish', cls: 'primary', value: true }, { label: 'Keep in the Trash', cls: 'cancel', value: false }] }, c.p.key);
     if (!yes) return;
-    for (const t of L) { removeFrom(c.opp.trash, t); toRemoved(c.opp, t); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is banished.`); }
+    for (const t of L) { removeFrom(c.opp.trash, t); toBanished(c.opp, t); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is banished.`); }
     c.ctx.did = true; io.view({ type: 'board' });
   } };
 

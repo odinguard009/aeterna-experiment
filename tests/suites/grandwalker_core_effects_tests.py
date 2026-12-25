@@ -106,7 +106,7 @@ with sync_playwright() as p:
     left = ev(pg, "[a,c,d].filter(x=>O.spirits.includes(x)).map(x=>BS.bpOf(x))")
     gone = sum(bps) - sum(left)
     chk('35 When Manifests: destroys opposing Spirits up to a total of 20000 BP', gone <= 20000 and len(left) < 3, [bps, left])
-    chk('36 ... Soul Core goes from the Trash to Ometeotl and one destroyed card is banished', ev(pg, "om.soul&&!P.trashCores.soul&&O.removed.length===1&&inv()==='ok'"), ev(pg, "[om.soul,O.removed.length,inv()]"))
+    chk('36 ... Soul Core goes from the Trash to Ometeotl and one destroyed card is banished', ev(pg, "om.soul&&!P.trashCores.soul&&O.banished.length===1&&inv()==='ok'"), ev(pg, "[om.soul,O.banished.length,inv()]"))
     pg, errs = sph()
     run(pg, "BS.CARDS['BS75-013'].manifest.turn='YOURS'; BS.G.step=4; await BS.doManifest(P,sh,om,'main'); BS.CARDS['BS75-013'].manifest.turn='EITHER_ATTACK';", 1500)
     chk('37 official rule: a Manifest in the Main Step does not activate When Manifests', ev(pg, "P.spirits.includes(sh)&&O.spirits.length===3&&inv()==='ok'"), ev(pg, "[P.spirits.includes(sh),O.spirits.length]"))

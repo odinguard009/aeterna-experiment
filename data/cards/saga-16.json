@@ -1207,7 +1207,6 @@
      {
       "do": "DISCARD_OPP_REMOVED",
       "n": 2,
-      "exact": true,
       "if": {
        "prev": true
       }
@@ -1242,7 +1241,6 @@
      {
       "do": "DISCARD_OPP_REMOVED",
       "n": 2,
-      "exact": true,
       "if": {
        "prev": true
       }
@@ -4023,7 +4021,8 @@
      "n": 4,
      "if": {
       "prev": true
-     }
+     },
+     "pierceArmor": true
     }
    ]
   }
@@ -34009,7 +34008,6 @@
     "from": {
      "types": [
       "Spirit",
-      "Ultimate",
       "Nexus",
       "Magic"
      ]

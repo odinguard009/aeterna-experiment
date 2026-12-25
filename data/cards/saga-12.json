@@ -10669,8 +10669,9 @@
     ],
     "actions": [
      {
-      "do": "REMOVE_OPP_TRASH",
-      "n": 5
+      "do": "REMOVE_TRASH_BOTH",
+      "n": 5,
+      "oneSide": true
      },
      {
       "do": "DRAW",

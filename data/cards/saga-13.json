@@ -1556,7 +1556,8 @@
        "family": [
         "Grandwalker"
        ],
-       "costLe": 3
+       "costLe": 3,
+       "noBraveCost": true
       },
       "timesPer": {
        "per": {
@@ -1575,7 +1576,8 @@
        "family": [
         "Grandwalker"
        ],
-       "costLe": 3
+       "costLe": 3,
+       "noBraveCost": true
       },
       "timesPer": {
        "per": {
@@ -2231,7 +2233,8 @@
           "Grandstone"
          ],
          "type": "Nexus",
-         "costLe": 3
+         "costLe": 3,
+         "noBraveCost": true
         },
         {
          "family": [
@@ -3259,7 +3262,8 @@
      {
       "do": "CANT_ATTACK_PICK",
       "match": {
-       "costLe": 6
+       "costLe": 6,
+       "noBraveCost": true
       },
       "if": {
        "prev": true
@@ -6681,7 +6685,8 @@
       "may": true,
       "match": {
        "type": "Spirit",
-       "costLe": 6
+       "costLe": 6,
+       "noBraveCost": true
       },
       "if": {
        "hasNameAny": "The PartnerMachine Stark"
@@ -6867,7 +6872,8 @@
       5,
       7
      ],
-     "noUlt": true
+     "noUlt": true,
+     "noBraveCost": true
     },
     "if": {
      "oppCounterLe": 4
@@ -8095,7 +8101,8 @@
         "family": [
          "Silver Zero"
         ]
-       }
+       },
+       "banish": true
       },
       "then": [
        {

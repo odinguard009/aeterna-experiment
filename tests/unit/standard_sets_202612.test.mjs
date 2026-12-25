@@ -137,7 +137,7 @@ test('SS30 26RCB02-039 LV2: a White "Idol" When Summoned effect refreshes a Spir
   for (const [id, want] of [["Q + '045'", false], ["Q + '037'", true]]) await ck(`G.step = 4; const n = put(P, Q + '039', 9), e = put(P, any(3), 1, { exhausted: true }); await sum(P, ${id}, 1); ${J('e.exhausted')}`, want);
 });
 test('SS31 26RCB02-036 LV2: banish and draw only after an "Idol" effect returned a card', async () => {
-  for (const [a, want] of [[true, [1, 1]], [false, [0, 1]]]) await ck(`G.step = 6; deck(P, [any(2), any(2)]); const s = put(P, Q + '036', 9), t = put(O, any(3), 1); P.hand = [mkInst(Q + '037')]; if (${a}) await runActions({ p: P, opp: O, src: s, ctx: {} }, { actions: [{ do: 'BOUNCE_OPP', to: 'hand', kind: 'spirit' }] }, 'SUMMONED'); await fireFx(P, 'END_STEP', null, {}); ${J('[P.removed.length, P.hand.length]')}`, want);
+  for (const [a, want] of [[true, [1, 1]], [false, [0, 1]]]) await ck(`G.step = 6; deck(P, [any(2), any(2)]); const s = put(P, Q + '036', 9), t = put(O, any(3), 1); P.hand = [mkInst(Q + '037')]; if (${a}) await runActions({ p: P, opp: O, src: s, ctx: {} }, { actions: [{ do: 'BOUNCE_OPP', to: 'hand', kind: 'spirit' }] }, 'SUMMONED'); await fireFx(P, 'END_STEP', null, {}); ${J('[P.banished.length, P.hand.length]')}`, want);
 });
 test('SS32 26RCB02-056 LV2: an "Idol" card with EX Symbol is discarded, another card goes back', async () => {
   for (const [id, want] of [["Q + '002'", 1], ['any(3)', 0]]) await ck(`G.active = 'opponent'; deck(P, [Object.keys(CARDS).find(k => ${want} ? CARDS[k].exSymbols > 0 && CARDS[k].families.includes('Idol') : k === ${id}), any(2)]); put(P, Q + '056', 9); const t = put(O, any(3), 1); await doBattle('opponent', t); ${J('[P.trash.length, P.deck.length]')}`, [want, 2 - want]);

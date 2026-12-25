@@ -39,13 +39,13 @@ test('K-1782 BS60-CX04 The PartnerMachine Stark: Main Step Activate (counter +1,
     const mk = async (burstId) => { ${setup} const cx = BS.mkInst('BS60-CX04'); cx.cores = 1; P.spirits = [cx]; P.count = 0; P.void = 20; P.reserve.n = 5;
       const b = BS.mkInst(burstId); b.face = false; P.burst = b; P.hand = [BS.mkInst('BS60-042')]; P.removed = []; return { G, P, O, cx }; };
     let { G, P, cx } = await mk(other);
-    await BS.fireFx(P, 'ATTACKS', cx, {}); const neg = [!!P.burst, P.hand.length, P.removed.length];
+    await BS.fireFx(P, 'ATTACKS', cx, {}); const neg = [!!P.burst, P.hand.length, P.banished.length];
     ({ G, P, cx } = await mk('BS60-092'));
     const act = activatable(P, cx, 'MAIN'); const t0 = P.trashCores.n; await activateFx(P, cx, act[0].idx);
     const main = [act.length, P.count, P.trashCores.n - t0, activatable(P, cx, 'MAIN').length];
-    await BS.fireFx(P, 'ATTACKS', cx, {}); const first = [P.burst === null, P.removed.length, P.hand.length];
+    await BS.fireFx(P, 'ATTACKS', cx, {}); const first = [P.burst === null, P.banished.length, P.hand.length];
     G.turnNo++; P.burst = BS.mkInst('BS60-092'); P.hand = [BS.mkInst('BS60-042')];
-    await BS.fireFx(P, 'ATTACKS', cx, {}); const second = [!!P.burst, P.removed.length];
+    await BS.fireFx(P, 'ATTACKS', cx, {}); const second = [!!P.burst, P.banished.length];
     return { other: !!other, neg, main, first, second, partial: BS.CARDS['BS60-CX04'].partial }; })()`);
   assert.deepEqual(r, { other: true, neg: [true, 1, 0], main: [1, 1, 1, 0], first: [true, 1, 0], second: [true, 1], partial: false }, JSON.stringify(r));
 });

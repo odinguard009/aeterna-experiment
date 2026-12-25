@@ -220,7 +220,7 @@ Object.assign(FX_ACTIONS, {
         const t = best.tg && best.tg.slice().sort((x, y) => bpOf(y) - bpOf(x))[0];
         ch = { inst: best.h, target: t || null, plan: null, ctx: 'flash', free: !a.pay };
       } else {
-        const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
+        const ids = Array.from(new Set(L.map(x => x.id)));
         const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: `Use the Flash effect of which Magic card${a.pay ? '' : ' (no cost)'}?`, cards: cardIds(ids), buttons: [...ids.map(i => ({ label: CARDS[i].name, value: i })), { label: 'Do not use', cls: 'cancel', value: null }] }, c.p.key);
         const h = L.find(x => x.id === id); if (!h) { c.ctx.did = false; return; }
         ch = await prepareHumanMagic(c.p, h, 'flash', !a.pay); if (!ch) { c.ctx.did = false; return; }

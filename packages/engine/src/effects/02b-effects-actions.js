@@ -119,7 +119,7 @@ const FX_ACTIONS = {
       let t;
       if (c.p.cpu) t = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
       else {
-        const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
+        const ids = Array.from(new Set(L.map(x => x.id)));
         const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: (a.pay ? 'Choose a card to summon/deploy (you pay its cost).' : 'Choose a card to summon/deploy without paying the cost.'), cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, c.p.key);
         t = L.find(x => x.id === id) || L[0];
       }

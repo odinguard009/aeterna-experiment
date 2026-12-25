@@ -34,15 +34,16 @@ FX_ACTIONS.NO_REFRESH_PER_BED = { chk: a => Object.keys(a).every(k => ['do', 'if
       removeNexus(c.p, B[0], 'destroyed'); t.noRefreshT = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} can't refresh this Refresh Step.`);
     } } };
 /* v523 REMOVE_TRASH_BOTH {n}: "banish up to N cards in total from your Trash and the opposing Trash" (BS73-AX01); keeps ctx.removedN / ctx.removedCards like REMOVE_OPP_TRASH so HEAVY_EXHAUST_OPP perRemoved follows. The human picks card by card (cancel stops); the CPU banishes only opposing cards. "Their effects can't activate" is not modelled. */
-FX_ACTIONS.REMOVE_TRASH_BOTH = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)), txt: a => `banish up to ${a.n} cards in total from your Trash and the opposing Trash`,
+FX_ACTIONS.REMOVE_TRASH_BOTH = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && (a.oneSide == null || a.oneSide === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'oneSide'].includes(k)), txt: a => `banish up to ${a.n} cards ${a.oneSide ? 'from your Trash or the opposing Trash (one of them)' : 'in total from your Trash and the opposing Trash'}`,
   can: c => c.p.trash.length + c.opp.trash.length > 0,
   run: async (c, a) => {
     c.ctx.did = false; c.ctx.removedCards = []; c.ctx.removedN = 0;
     const own = () => c.p.trash.filter(t => t !== c.src), opp = () => c.opp.trash.filter(t => !trashSafe(t, c));
     for (let j = 0; j < a.n; j++) {
-      const L = c.p.cpu ? opp() : own().concat(opp()); if (!L.length) break;
+      const side0 = a.oneSide && c.ctx.removedSide;      // oneSide (official Q9245): every card comes from the Trash of the first pick
+      const L = c.p.cpu ? opp() : side0 ? (side0 === c.p.key ? own() : opp()) : own().concat(opp()); if (!L.length) break;
       const t = c.p.cpu ? L[0] : await chooseCard(c, L, `✨ ${esc(CARDS[c.src.id].name)}`, `Choose a card from either Trash to banish (${j + 1}/${a.n}).`, j > 0); if (!t) break;
-      const side = c.p.trash.includes(t) ? c.p : c.opp; if (removeFrom(side.trash, t)) { toRemoved(side, t); c.ctx.removedCards.push(t); c.ctx.removedN++; }
+      const side = c.p.trash.includes(t) ? c.p : c.opp; if (removeFrom(side.trash, t)) { c.ctx.removedSide = side.key; toBanished(side, t); c.ctx.removedCards.push(t); c.ctx.removedN++; }
     }
     c.ctx.did = c.ctx.removedN > 0; if (c.ctx.did) log(`${CARDS[c.src.id].name}: ${c.ctx.removedN} card${c.ctx.removedN === 1 ? '' : 's'} are banished from the Trashes.`); } };
 
@@ -238,7 +239,7 @@ FX_ACTIONS.DISCARD_OPP_HAND_REMOVED = {
       if (!L.length) break;
       let d;
       if (o.cpu) d = L.slice().sort((u, v) => CARDS[u.x.id].cost - CARDS[v.x.id].cost)[0];
-      else { const v = await ask({ title: `✨ ${nm}`, peek: true, html: `Choose a card from your Hand or Removed Zone to discard (${o.hand.length + o.removed.length - a.leaveTotal} more).`, buttons: L.slice(0, 14).map(u => ({ label: `${CARDS[u.x.id].name} (${u.z === 'hand' ? 'Hand' : 'Removed'})`, cls: 'primary', value: u.x.uid })) }, o.key || 'player'); d = L.find(u => u.x.uid === v) || L[0]; }
+      else { const v = await ask({ title: `✨ ${nm}`, peek: true, html: `Choose a card from your Hand or Removed Zone to discard (${o.hand.length + o.removed.length - a.leaveTotal} more).`, buttons: L.map(u => ({ label: `${CARDS[u.x.id].name} (${u.z === 'hand' ? 'Hand' : 'Removed'})`, cls: 'primary', value: u.x.uid })) }, o.key || 'player'); d = L.find(u => u.x.uid === v) || L[0]; }
       removeFrom(d.z === 'hand' ? o.hand : o.removed, d.x); o.trash.push(d.x); k++;
       log(`${nm}: ${who(o)} ${o.cpu ? 'discards' : 'discard'} ${CARDS[d.x.id].name} from ${d.z === 'hand' ? 'the Hand' : 'the Removed Zone'}.`);
       if (d.z === 'hand') await handDiscardedFx(o, d.x);

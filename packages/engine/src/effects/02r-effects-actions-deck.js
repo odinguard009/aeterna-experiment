@@ -90,7 +90,7 @@ Object.assign(FX_ACTIONS, {
         let d;
         if (c.p.cpu) d = c.p.hand.slice().sort((x, y) => (CARDS[x.id].cost - CARDS[y.id].cost) || (+(CARDS[x.id].type === 'Nexus') - +(CARDS[y.id].type === 'Nexus')))[0];
         else {
-          const v = await ask({ title: `✨ ${nm}`, peek: true, html: `${a.to === 'deckBottom' ? 'Return a card from your Hand to the deckbottom' : 'Discard a card from your Hand'} (${m - j} left).`, buttons: c.p.hand.slice(0, 12).map(x => ({ label: `${CARDS[x.id].name} (cost ${CARDS[x.id].cost})`, cls: 'primary', value: x.uid })) }, c.p.key);
+          const v = await ask({ title: `✨ ${nm}`, peek: true, html: `${a.to === 'deckBottom' ? 'Return a card from your Hand to the deckbottom' : 'Discard a card from your Hand'} (${m - j} left).`, buttons: c.p.hand.map(x => ({ label: `${CARDS[x.id].name} (cost ${CARDS[x.id].cost})`, cls: 'primary', value: x.uid })) }, c.p.key);
           d = c.p.hand.find(x => x.uid === v) || c.p.hand[0];
         }
         removeFrom(c.p.hand, d); (a.to === 'deckBottom' ? c.p.deck : c.p.trash).push(d); last = d; if (a.famAny && (CARDS[d.id].families || []).includes(a.famAny)) hitAny = true;
@@ -115,7 +115,7 @@ Object.assign(FX_ACTIONS, {
         let d;
         if (c.p.cpu) d = L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0];
         else {
-          const v = await ask({ title: `✨ ${nm}`, peek: true, html: `Show a card from your Hand and return it to the deckbottom (${a.max - j} left).`, buttons: L.slice(0, 12).map(x => ({ label: `${CARDS[x.id].name} (cost ${CARDS[x.id].cost})`, cls: 'primary', value: x.uid })).concat(k >= (a.min || 1) ? [{ label: 'Done', cls: '', value: 'done' }] : []) }, c.p.key);
+          const v = await ask({ title: `✨ ${nm}`, peek: true, html: `Show a card from your Hand and return it to the deckbottom (${a.max - j} left).`, buttons: L.map(x => ({ label: `${CARDS[x.id].name} (cost ${CARDS[x.id].cost})`, cls: 'primary', value: x.uid })).concat(k >= (a.min || 1) ? [{ label: 'Done', cls: '', value: 'done' }] : []) }, c.p.key);
           d = c.p.hand.find(x => x.uid === v); if (!d) break;
         }
         removeFrom(c.p.hand, d); c.p.deck.push(d); k++;
