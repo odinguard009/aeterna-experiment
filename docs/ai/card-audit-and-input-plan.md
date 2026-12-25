@@ -8,7 +8,7 @@ The audit half of the first plan is done: five samples (22, 13, 3, 2, 2 wrong of
 
 - 3,471 open cards in scope. Length of the open text: 77 up to 170 characters, 208 up to 250, 1,346 up to 400, 1,824 longer; 16 wait in the ledger for a mechanic.
 - Official Japanese text in the repository for 1,769 of them; the official pages of 1,590 more are read and go in with the first batch. 112 have no page yet (most of BS77, some Revival numbers) and wait.
-- Compared with those 1,590 pages, the numbers of 15 cards are wrong, 13 of them BSC47 Revival cards that hold another card. They are corrected before anything else.
+- Compared with those 1,590 pages, the numbers of 2 cards were wrong (corrected). 13 BSC47 cards first looked wrong too, but they are two-sided (Rebirth) cards and the reader had taken the back side: our numbers were right. A twin of a card is found by its Japanese text; English texts of twins differ.
 
 ## What went wrong before, and the gate for it
 
