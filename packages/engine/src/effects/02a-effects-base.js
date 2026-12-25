@@ -298,7 +298,7 @@ function flagActiveField(owner, flag, subject, pred) {
       if (side !== owner ? e.to !== 'all' && e.to !== 'opp' : e.to === 'opp') continue;     
       if (e.lv && !e.lv.includes(L)) continue;
       if (e.oc && !ocActive(src)) continue;
-      if (e.to === 'own' || e.to === 'all' || e.to === 'opp' ? !fxMatch(CARDS[subject.id], e.match, subject) || notForUlt(src, subject, e.spiritOnly) : src !== subject) continue;
+      if (e.to === 'own' || e.to === 'all' || e.to === 'opp' ? !fxMatch(CARDS[subject.id], e.match, subject) || notNexus(e, subject) || notForUlt(src, subject, e.spiritOnly) : src !== subject) continue;
       if (!fxIf(side, sideOpp, e.if, { selfInst: src, srcInst: src })) continue;
       return true;
     }
@@ -321,7 +321,7 @@ function coreSafeMode(owner, target) {
       if (!fxIf(side, sideOpp, e.if, { selfInst: src, srcInst: src })) continue;
       if (side === owner) {
         if (!G.fxBy || G.fxBy === owner.key) continue;      // only opposing effects
-        if (e.to === 'self' ? src === target : e.to === 'own' ? fxMatch(CARDS[target.id], e.match, target) : false) return e.mode;
+        if (e.to === 'self' ? src === target : e.to === 'own' ? fxMatch(CARDS[target.id], e.match, target) && !notNexus(e, target) : false) return e.mode;
       } else if (e.to === 'oppBlockers') {
         if (G.blocker !== target || !G.attacker || !fieldList(side).includes(G.attacker) || !fxMatch(CARDS[G.attacker.id], e.match, G.attacker)) continue;
         return e.mode;

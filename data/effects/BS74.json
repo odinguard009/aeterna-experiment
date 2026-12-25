@@ -2653,6 +2653,11 @@
     "match": {
      "family": [
       "Lava Fish"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate",
+      "Nexus"
      ]
     }
    },

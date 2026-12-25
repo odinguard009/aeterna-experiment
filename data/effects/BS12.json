@@ -32,8 +32,21 @@
     ],
     "actions": [
      {
-      "do": "DESTROY",
-      "bpLeSelf": true
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLeSelf": true
+        }
+       ],
+       [
+        {
+         "do": "DESTROY_BRAVE",
+         "bpLeSelf": true
+        }
+       ]
+      ]
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit/Brave with BP equal or inferior to this Spirit's."

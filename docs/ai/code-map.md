@@ -83,7 +83,7 @@ voidCore
 ## packages/engine/src/effects/02r-effects-actions-deck.js (148 lines, ~5.5k tokens)
 
 
-## packages/engine/src/effects/02s-effects-actions-soul.js (260 lines, ~7.2k tokens)
+## packages/engine/src/effects/02s-effects-actions-soul.js (261 lines, ~7.3k tokens)
 leaveHook, sealHolder
 
 ## packages/engine/src/effects/02t-effects-actions-opp.js (336 lines, ~9.4k tokens)
@@ -92,7 +92,7 @@ dtBoost, lifeGuardFx
 ## packages/engine/src/effects/02u-effects-form-change.js (55 lines, ~1.7k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
 fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, _hasKw, magicTaxOn, magicTaxHit, magicTaxPay
 
-## packages/engine/src/effects/02v-effects-lane-k.js (599 lines, ~14.4k tokens)
+## packages/engine/src/effects/02v-effects-lane-k.js (601 lines, ~14.6k tokens)
 coresFromSpirits, canPursuit
 
 ## packages/engine/src/effects/02w-effects-indra.js (338 lines, ~7.9k tokens)
@@ -110,8 +110,8 @@ coreFloorMark, lifeBedSave, coreMoveLocked, lifeDealt, lifeEachLeft, nexusGuarde
 ## packages/engine/src/effects/02za-generic-1.js (99 lines, ~2.9k tokens)
 advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, heavyBusy, heavyLocked
 
-## packages/engine/src/effects/02zb-generic-2.js (398 lines, ~10.9k tokens)
-turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, bp0Scan, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, taxMagicCands, payTaxMagic, payTaxCore, legacyExFor, EITHER_OPS, eitherOwn, payBlockTax, freeRedSyms, clashGiven, instKeyword
+## packages/engine/src/effects/02zb-generic-2.js (403 lines, ~11.1k tokens)
+turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, bp0Scan, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, taxMagicCands, payTaxMagic, payTaxCore, legacyExFor, EITHER_OPS, eitherOwn, payBlockTax, freeRedSyms, clashGiven, instKeyword, NO_NEXUS, notNexus
 
 ## packages/engine/src/core/03-imported-cards.js (278 lines, ~9.4k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens

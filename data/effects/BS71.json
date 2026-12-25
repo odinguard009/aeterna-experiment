@@ -584,7 +584,8 @@
     "match": {
      "name": [
       "Contractor Nuadha"
-     ]
+     ],
+     "type": "Nexus"
     },
     "from": {
      "costLe": 3

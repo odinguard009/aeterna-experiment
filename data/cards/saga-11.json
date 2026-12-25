@@ -17907,12 +17907,14 @@
       {
        "name": [
         "Six Heaven"
-       ]
+       ],
+       "type": "Spirit"
       },
       {
        "name": [
         "The Owari World"
-       ]
+       ],
+       "type": "Nexus"
       }
      ]
     },

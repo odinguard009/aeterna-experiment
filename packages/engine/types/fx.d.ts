@@ -101,7 +101,7 @@ export interface Fx_DESTROY extends FxActionBase { do: "DESTROY"; all?: boolean;
 export interface Fx_DESTROY_ANY extends FxActionBase { do: "DESTROY_ANY"; bpLe?: number; braveOnly?: boolean; costLe?: number; costLeSymbol?: string; drawIfDone?: boolean; drawIfOpp?: boolean; exhaustedOnly?: boolean; kind?: string; noTR?: boolean; oppOnly?: boolean; }
 export interface Fx_DESTROY_ANY_SYMBOLS extends FxActionBase { do: "DESTROY_ANY_SYMBOLS"; noFx?: boolean; symbolsGe?: number; symbolsLe?: number; }
 export interface Fx_DESTROY_BOTH extends FxActionBase { do: "DESTROY_BOTH"; bpLe?: number; draw?: boolean; n?: number; }
-export interface Fx_DESTROY_BRAVE extends FxActionBase { do: "DESTROY_BRAVE";  }
+export interface Fx_DESTROY_BRAVE extends FxActionBase { do: "DESTROY_BRAVE"; bpLeSelf?: boolean; }
 export interface Fx_DESTROY_CORES_GE extends FxActionBase { do: "DESTROY_CORES_GE"; n?: number; pierceArmor?: boolean; }
 export interface Fx_DESTROY_EACH_COST extends FxActionBase { do: "DESTROY_EACH_COST"; costs?: number[]; noBraveCost?: boolean; plus?: Record<string, any>; }
 export interface Fx_DESTROY_EITHER extends FxActionBase { do: "DESTROY_EITHER"; one?: number; two?: number; }

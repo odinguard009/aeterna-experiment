@@ -498,7 +498,7 @@ test('ON27 browser: online, the Key Card is told only while it is on the Field; 
         BS.SETTINGS.music = BS.SETTINGS.sound = true; BS.SETTINGS.anim = 'full'; S.log = []; BS.sndStart(); await Promise.all(Object.values(S.wait)); for (const n of ['key', 'lobby', 'battle', 'climax', 'rival', 'win', 'lose']) S.buf[n] = S.ac.createBuffer(1, 441000, 44100);      // silent stand-ins: no network in tests
         BS.fxCueReset();
         const f = onlineViewFrame(o.frame, seat), id = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit'), key = side === 'mine' ? seat : seat === 'player' ? 'opponent' : 'player';      // back to the server's view, then one more card
-        const put = async uid => { const g = JSON.parse(JSON.stringify(f)); f.n++; g.n = f.n; f.p[key].spirits.push({ id, uid, c: 1, s: 0, x: 0, h: 0, lv: 1, bp: 3000 }); f.p[key].ks = id; onlineShow({ t: 'view', frame: JSON.parse(JSON.stringify(f)) }); await w(3200); };
+        const put = async uid => { const g = JSON.parse(JSON.stringify(f)); f.n++; g.n = f.n; f.p[key].spirits.push({ id, uid, c: 1, s: 0, x: 0, h: 0, lv: 1, bp: 3000 }); f.p[key].ks = id; f.p[key === 'player' ? 'opponent' : 'player'].life = 2; onlineShow({ t: 'view', frame: JSON.parse(JSON.stringify(f)) }); await w(3200); };
         onlineShow({ t: 'view', frame: JSON.parse(JSON.stringify(f)) }); BS.musicTick(); await put(9001); out.side = S.key && S.key.side; await w(1800); BS.musicTick(); out.track = S.cur && S.cur.n; await put(9002); out.keys = S.log.filter(x => x === 'key').length;
         onlineMsg({ t: 'over', summary: { winner: 'player' } }); BS.aeQueueReset(); await w(300); BS.musicTick(); out.end = S.cur && S.cur.n; return out;
       }, [me, me === 'player' ? 'theirs' : 'mine']);

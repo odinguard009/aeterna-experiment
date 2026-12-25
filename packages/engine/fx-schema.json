@@ -1145,7 +1145,9 @@
    ]
   },
   "DESTROY_BRAVE": {
-   "fields": []
+   "fields": [
+    "bpLeSelf"
+   ]
   },
   "DESTROY_CORES_GE": {
    "fields": [

@@ -8,7 +8,7 @@
 |---|---|---|---|
 | ASSAULT | 102 | n |  |
 | BOUNCE_OPP | 3 | all, attackingOnly, blockedOnly, both, bpLe, bpLeOwnLv1, bpLeSelf, bpOrGe (+23) | 02j-effects-accel.js, 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02p-effects-shared-shapes.js (+2) |
-| DESTROY | 36 | all, banishOpt, blockingSelf, bpCounter, bpEqSelf, bpLe, bpLeAttacker, bpLeReturned (+35) | 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02t-effects-actions-opp.js, 02x-effects-soul-magic.js |
+| DESTROY | 36 | all, banishOpt, blockingSelf, bpCounter, bpEqSelf, bpLe, bpLeAttacker, bpLeReturned (+35) | 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02t-effects-actions-opp.js, 02v-effects-lane-k.js (+1) |
 | EXHAUST_SELF | 100 |  |  |
 | REFRESH | 97 | oncePerTurn, to | 02o-effects-battle-end.js |
 | SUMMON_HAND | 112 | allowBrave, costLe, costPerCounter, from, match, noFx, noTribute, pay (+3) | 02p-effects-shared-shapes.js |
@@ -211,9 +211,9 @@
 | SOUL_RETURN | 38 | match |  |
 | SOUL_SUMMON | 46 | match, once, orReturn, pay, payN, reduceAll |  |
 | SOUL_TO_NEXUS | 78 | ask, match |  |
-| SOUL_TRASH_TO | 211 | match, self |  |
+| SOUL_TRASH_TO | 212 | match, self |  |
 | TRASH_CORES_TO | 167 | all, match, n, notAttacker, one, onlyCards, perDestroyed, thenDestroyNexus (+5) |  |
-| TRASH_SAFE_TURN | 247 | family |  |
+| TRASH_SAFE_TURN | 248 | family |  |
 
 ## effects/02t-effects-actions-opp.js (23)
 
@@ -254,54 +254,54 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| ATTACK_SPIRIT | 514 | bpLe, coresGe, coresLe, highest, kind, state |  |
+| ATTACK_SPIRIT | 516 | bpLe, coresGe, coresLe, highest, kind, state |  |
 | BLOCKER_UNAFFECTED | 231 |  |  |
 | BLOCK_EXHAUSTED_TURN | 237 | battle, match, to |  |
 | BOTH_DESTROY_NEXUS | 158 |  |  |
 | BOTH_RESET_HAND | 64 | n |  |
-| CANT_AB_UNPREVENTABLE | 553 |  |  |
+| CANT_AB_UNPREVENTABLE | 555 |  |  |
 | CANT_BLOCK_PER | 146 | per |  |
 | CORE_TO_OTHER | 202 | n |  |
-| DESTROY_BRAVE | 504 |  |  |
-| DESTROY_FAMILY_THEN_ALL | 447 | family, n |  |
-| DESTROY_OPP_DOWN_TO_OWN | 300 |  |  |
+| DESTROY_BRAVE | 506 | bpLeSelf |  |
+| DESTROY_FAMILY_THEN_ALL | 449 | family, n |  |
+| DESTROY_OPP_DOWN_TO_OWN | 302 |  |  |
 | DESTROY_OPP_OWN | 3 |  |  |
-| DESTROY_SAME_FAMILY | 266 |  |  |
-| DISCARD_ANY_CORES | 368 |  |  |
-| DISCARD_OPP_REMOVED | 330 | all, banish, exact, match, n, orFaceDown, perSpirit |  |
+| DESTROY_SAME_FAMILY | 268 |  |  |
+| DISCARD_ANY_CORES | 370 |  |  |
+| DISCARD_OPP_REMOVED | 332 | all, banish, exact, match, n, orFaceDown, perSpirit |  |
 | DRAW_BOTH | 90 | n |  |
 | EXHAUST_OPP_MATCH | 187 |  |  |
 | HAND_TO_REMOVED | 28 | any, banish, from, match |  |
 | LIFE_CAP_ALL | 141 |  |  |
-| LIFE_HIT_DESTROY_TURN | 393 |  |  |
-| LIFE_SYMBOL_SHIELD | 547 | battle, printed, symbolsGe |  |
-| LV_UP_TURN | 354 | self |  |
-| MUST_ATTACK_ALL_OPP | 289 | costLe |  |
-| NEXUS_ALL_TO_HAND | 278 |  |  |
+| LIFE_HIT_DESTROY_TURN | 395 |  |  |
+| LIFE_SYMBOL_SHIELD | 549 | battle, printed, symbolsGe |  |
+| LV_UP_TURN | 356 | self |  |
+| MUST_ATTACK_ALL_OPP | 291 | costLe |  |
+| NEXUS_ALL_TO_HAND | 280 |  |  |
 | NEXUS_CORES_ALL_TO_TRASH | 251 | oppOnly |  |
-| NEXUS_DESTROY_FOR_SPIRITS | 458 |  |  |
-| NEXUS_LOCK | 540 | costLe, lv1 |  |
-| OPP_CORES_DOWN_TO_SELF | 565 |  |  |
+| NEXUS_DESTROY_FOR_SPIRITS | 460 |  |  |
+| NEXUS_LOCK | 542 | costLe, lv1 |  |
+| OPP_CORES_DOWN_TO_SELF | 567 |  |  |
 | OPP_DISCARD_RANDOM | 80 | n | 02za-generic-1.js |
-| OPP_NO_MAGIC | 596 | color |  |
+| OPP_NO_MAGIC | 598 | color |  |
 | OPP_RESERVE_TO_TRASH | 214 |  |  |
 | OPP_SELF_CORES_TO_TRASH | 116 | total |  |
-| ORACLE_CORE | 581 | max, n |  |
+| ORACLE_CORE | 583 | max, n |  |
 | OWN_CORES_TO_TRASH | 112 | total |  |
 | OWN_CORE_TO_VOID | 122 |  |  |
 | OWN_LIFE_TO_VOID | 16 | n, noBurst |  |
-| OWN_NEXUS_CORE_TO_VOID | 525 | gwColor, n, name |  |
+| OWN_NEXUS_CORE_TO_VOID | 527 | gwColor, n, name |  |
 | OWN_SPIRIT_CORES_TO_VOID | 171 | bpGe |  |
-| REFRESH_PUT_CORE | 585 | match |  |
+| REFRESH_PUT_CORE | 587 | match |  |
 | REMOVE_ANY_DRAW | 44 | match |  |
-| RESERVE_TRASH_MIRROR | 432 |  |  |
-| SELF_CORE_REFRESH | 473 |  |  |
-| SPIRITS_ALL_TO_HAND | 343 | costLe |  |
-| SPIRIT_BUT_ONE_TO_RESERVE | 416 |  |  |
-| SPIRIT_TO_DECKTOP | 400 |  |  |
+| RESERVE_TRASH_MIRROR | 434 |  |  |
+| SELF_CORE_REFRESH | 475 |  |  |
+| SPIRITS_ALL_TO_HAND | 345 | costLe |  |
+| SPIRIT_BUT_ONE_TO_RESERVE | 418 |  |  |
+| SPIRIT_TO_DECKTOP | 402 |  |  |
 | TRASH_TO_RESERVE | 219 | n |  |
-| TREAT_HIGHEST_ALL | 316 |  |  |
-| TURN_SUMMON_TAX | 557 | match, n |  |
+| TREAT_HIGHEST_ALL | 318 |  |  |
+| TURN_SUMMON_TAX | 559 | match, n |  |
 | VOID_TO_RESERVE_LOST | 135 |  |  |
 | VOID_TO_SELF | 224 | n | 02y-effects-khaos.js |
 

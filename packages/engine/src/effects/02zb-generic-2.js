@@ -396,3 +396,8 @@ FX_ACTIONS.DESTROY_BOTH = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <
     checkDepletion(c.opp); checkDepletion(c.p); c.ctx.did = k > 0; c.ctx.destroyedN = k; io.view({ type: 'board' });
     if (a.draw && k) await FX_ACTIONS.DRAW.run(c, { do: 'DRAW', n: k });
   } };
+
+/* v671 "All your Green Spirits are unaffected by ...": a STATIC protection, level or symbol effect given to several cards reaches a Nexus on the Field only when its match names the type (type / typeAny, also inside anyOf). */
+const NO_NEXUS = new Set(['UNAFFECTED', 'NO_TARGET', 'NO_RETURN', 'NO_DESTROY_OPP', 'CORE_SAFE', 'REMAIN_DESTROY', 'REMAIN_RETURN', 'REMAIN_LIFE', 'LV_PLUS', 'TREAT_HIGHEST', 'LV_COST_FIXED', 'EXTRA_SYMBOL', 'SOUL_TREATED']);
+const notNexus = (e, t) => NO_NEXUS.has(e.flag) && CARDS[t.id].type === 'Nexus' && !t.asSpirit && [G.p.player, G.p.opponent].some(p => p.nexus.includes(t))
+  && ![e.match || {}].concat((e.match && e.match.anyOf) || []).some(m => m.type || m.typeAny);

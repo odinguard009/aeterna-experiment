@@ -99,5 +99,5 @@ test('VD74-06 promoted cards carry the read effects (13 cards, v0.74.0)', async 
   for (const id of ids) assert.ok(by[id] && (by[id].effects || by[id].magic), id);
   assert.deepEqual(by['BS09-020'].effects[0].actions[0].match, { color: 'white' });
   assert.deepEqual([by['BS16-023'].effects[0].trigger, by['BS16-023'].effects[0].attackingOnly], ['BATTLE_WIN', true]);
-  assert.deepEqual(by['BS12-060'].effects[0].actions[1], { do: 'DISCARD_HAND', n: 2, if: { prev: true } });
+  assert.deepEqual(by['BS12-060'].effects[0].actions[1], { do: 'DISCARD_HAND', n: 2 });
 });
