@@ -67,7 +67,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_MATCHING",
@@ -77,7 +76,8 @@
        "family": [
         "Armored Fish"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "REFRESH_SPIRIT",
@@ -88,7 +88,8 @@
         "family": "Armored Fish",
         "exhausted": true
        }
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) Besides this Spirit, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it. Then, if you control any exhausted \"Armored Fish\" family Spirit, you can target one of your Spirits. Refresh it."

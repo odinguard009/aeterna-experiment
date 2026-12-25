@@ -1237,10 +1237,10 @@
     "actions": [
      {
       "do": "VOID_TO_MATCHING",
-      "targets": 5,
       "match": {
        "keyword": "Rush"
-      }
+      },
+      "all": true
      }
     ],
     "raw": "[LV1] (When Summoned) Put a core from the Void each to every Spirit with Rush you control."

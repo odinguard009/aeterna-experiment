@@ -418,7 +418,7 @@ function draw(p, n) {
   return k;
 }
 /* the owner's Hand grew by k through an own effect: the opponent sees an "opposing Hand increase" */
-function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k }); }
+function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key) }); }
 function summon(p, inst, plan, opts) {
   if (CARDS[inst.id].type === 'Magic') return;      // PF1: a Magic is never summoned/deployed
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);
@@ -455,7 +455,8 @@ function setBurst(p, inst, mirage) {          // the Burst Area holds one card: 
 }
 /* v382 "When you / the opponent set(s) a Burst": BURST_SET for the setter's Field, OPP_BURST_SET for the other side (face-up Mirages do not count) */
 async function fireBurstSet(p) { if (!G || G.over) return; await fireFxBoth([{ owner: p, trigger: 'BURST_SET', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_BURST_SET', src: null, ctx: {} }]); }
-const mirageUsable = (p, inst) => !!CARDS[inst.id].mirage && !p.mirageSetThisTurn && CARDS[inst.id].mirage.cost <= coresAvailable(p);
+const mirageCost = (p, card) => Math.max(0, card.mirage.cost - reductionOf({ reduction: card.mirage.reduction }, fieldSymbols(p, false, true)));      // v669 the Mirage cost has its own reduction symbols, filled by the Field like any cost
+const mirageUsable = (p, inst) => !!CARDS[inst.id].mirage && !p.mirageSetThisTurn && mirageCost(p, CARDS[inst.id]) <= coresAvailable(p);
 
 /* Magic cards: [Main] in the Main Step, [Flash] also in the Flash Timings of a battle */
 function magicFx(card, ctx) {                       // a Magic card can have a different effect for Main and Flash: magic.by = { MAIN: {...}, FLASH: {...} }

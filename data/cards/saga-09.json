@@ -857,7 +857,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "soulToo": true
      },
      {
       "do": "DRAW",
@@ -1998,7 +1999,8 @@
        "costLe": 5
       },
       "pay": true,
-      "rest": "either"
+      "rest": "either",
+      "payN": 1
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Summon one Cost 5 or less \"Machine Beast\" family Spirit card among them by paying one cost. Return any remaining cards to either the decktop or deckbottom, in any order."
@@ -4182,7 +4184,8 @@
      "to": "hand",
      "kind": "spirit",
      "bpLe": 7000,
-     "all": true
+     "all": true,
+     "noBraveBp": true
     }
    ]
   }
@@ -5912,7 +5915,11 @@
      "white",
      "yellow",
      "blue"
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -6998,7 +7005,10 @@
       "n": 1
      }
     ],
-    "raw": "Main - {{Accel|Cost 3 ( (Green Core) (Green Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Main - {{Accel|Cost 3 ( (Green Core) (Green Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "green": 2
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -13396,7 +13406,10 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed/Depleted by the Opponent) Refresh a Spirit you control."
+    "raw": "[LV1][LV2] (When Destroyed/Depleted by the Opponent) Refresh a Spirit you control.",
+    "if": {
+     "byOpp": true
+    }
    }
   ]
  },
@@ -16634,9 +16647,11 @@
       "match": {
        "family": [
         "Investigator"
-       ]
+       ],
+       "type": "Spirit"
       },
-      "pay": true
+      "pay": true,
+      "payN": 1
      }
     ]
    }

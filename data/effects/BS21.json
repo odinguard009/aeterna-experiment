@@ -9,7 +9,8 @@
      2
     ],
     "match": {
-     "color": "green"
+     "color": "green",
+     "noUlt": true
     },
     "if": {
      "byOpp": true,
@@ -21,7 +22,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Either Attack Step) When your Green Spirits are destroyed by the opponent, draw a card from your deck. This effect doesn't stack."
+    "raw": "[LV2] (Either Attack Step) When your Green Spirits are destroyed by the opponent, draw a card from your deck. This effect doesn't stack.",
+    "noStack": true
    }
   ]
  },
@@ -858,7 +860,7 @@
       "to": "attacker"
      },
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 1
      }
     ],

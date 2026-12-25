@@ -571,7 +571,8 @@
       "to": "hand",
       "kind": "spirit",
       "bpLe": 4000,
-      "all": true
+      "all": true,
+      "both": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Return every 4000 BP or less Spirit to the Hand."

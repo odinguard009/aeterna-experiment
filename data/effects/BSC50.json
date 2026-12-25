@@ -115,7 +115,10 @@
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 3 ( (Six-Color Core))}} Put a core from the Void to your Trash. If you control any \"Bashin Dan\", instead, put a core from the Void to your Reserve. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 3 ( (Six-Color Core))}} Put a core from the Void to your Trash. If you control any \"Bashin Dan\", instead, put a core from the Void to your Reserve. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "all": 1
+    }
    },
    {
     "trigger": "STATIC",

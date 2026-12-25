@@ -1407,7 +1407,8 @@
    "allHave": {
     "team": "Blue Beat"
    },
-   "soulInReserve": true
+   "soulInReserve": true,
+   "step": "ATTACK"
   },
   "effects": [
    {
@@ -2255,7 +2256,11 @@
       {
        "do": "RETURN_TRASH",
        "match": {
-        "team": "Blue Beat"
+        "team": "Blue Beat",
+        "typeAny": [
+         "Spirit",
+         "Nexus"
+        ]
        },
        "anyType": true,
        "if": {
@@ -2444,9 +2449,8 @@
     },
     "actions": [
      {
-      "do": "SYMBOL_PLUS_TURN",
-      "color": "red",
-      "self": true
+      "do": "SYMBOL_PLUS",
+      "n": 1
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) If you control three or more exhausted Red Stella Spirits, during this battle, this Spirit gains an extra Red symbol."

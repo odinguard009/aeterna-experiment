@@ -925,7 +925,7 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 1
      }
     ],
@@ -940,7 +940,7 @@
     "actions": [
      {
       "do": "CRUSH",
-      "n": 1
+      "n": "lv"
      }
     ],
     "raw": "During Brave Crush (When Attacks/Blocks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
@@ -954,7 +954,7 @@
     "actions": [
      {
       "do": "CRUSH",
-      "n": 1
+      "n": "lv"
      }
     ]
    }
@@ -1161,7 +1161,8 @@
         "keyword": "Crush"
        },
        "costLe": 6,
-       "from": "hand"
+       "from": "hand",
+       "may": true
       }
      ]
     }

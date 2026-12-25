@@ -979,7 +979,8 @@
  {
   "id": "BS01-068",
   "highSpeed": true,
-  "fxComplete": true
+  "fxComplete": true,
+  "highSpeedLv": 2
  },
  {
   "id": "BS01-069",

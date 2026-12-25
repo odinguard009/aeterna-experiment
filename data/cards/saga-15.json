@@ -4650,7 +4650,8 @@
       ],
       "ultLv": [
        3
-      ]
+      ],
+      "may": true
      }
     ],
     "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve."
@@ -6224,7 +6225,13 @@
      "attackStep": true
     }
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS69-012",
@@ -6841,7 +6848,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -6850,14 +6856,16 @@
        "name": [
         "Contractor Hermes"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "DISCARD_FIELD_MAGIC",
       "costLe": 4,
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can deploy a \"Hermes\" from your Hand/Soul State, without paying the cost. Then, if you control any \"Contractor Hermes\", you can discard a Cost 4 or less Magic card from the opposing Field."
@@ -6935,7 +6943,8 @@
         "family": [
          "Devotee",
          "Concluser"
-        ]
+        ],
+        "color": "green"
        },
        "lv": 1
       },
@@ -6975,7 +6984,8 @@
         "family": [
          "Devotee",
          "Concluser"
-        ]
+        ],
+        "color": "green"
        },
        "lv": 1
       },
@@ -7216,7 +7226,13 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You can send an opposing exhausted Spirit/Ultimate to the Removed Zone. When you've done so, put a core from the Void onto this Spirit, or +1 core to a Green-only Grandwalker Nexus you control."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "green": 1
+   }
+  }
  },
  {
   "id": "BS69-028",
@@ -7257,7 +7273,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
@@ -7265,16 +7280,19 @@
       "to": "anySpirit",
       "if": {
        "controlName": "Contractor Hermes"
-      }
+      },
+      "may": true
      },
      {
       "do": "REMOVE_OPP_TRASH",
-      "all": true
+      "all": true,
+      "may": true
      },
      {
       "do": "OPP_CHOOSES_REMOVE_HAND",
       "n": 1,
       "if": {
+       "prev": true,
        "removedGe": 4
       }
      }
@@ -7671,7 +7689,8 @@
        ]
       },
       "pay": false,
-      "rest": "trash"
+      "rest": "trash",
+      "maxSummon": 2
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal two cards from your decktop. Among them, you can summon/deploy any number of \"Primordial\"/\"Gaudy Trooper\" family Spirit cards/Nexus cards, without paying the cost. Discard any remaining cards."
@@ -10464,7 +10483,8 @@
        },
        "if": {
         "controlName": "Contractor Gaia"
-       }
+       },
+       "may": true
       }
      ]
     },
@@ -11552,7 +11572,8 @@
     },
     "actions": [
      {
-      "do": "SYMBOL_PLUS_TURN",
+      "do": "SYMBOL_TARGET",
+      "n": 1,
       "color": "red",
       "match": {
        "family": [
@@ -12140,7 +12161,13 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) Destroy two opposing Cost 3 or less Nexuses. Including being pre-advent, if you control any \"Glow\", effects of the Nexuses destroyed by this effect can't activate."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS70-003",
@@ -18531,7 +18558,13 @@
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
+  }
  },
  {
   "id": "BS71-024",
@@ -20471,6 +20504,9 @@
      "Scalostle"
     ],
     "hasBrave": true
+   },
+   "reduction": {
+    "blue": 2
    }
   },
   "effects": [
@@ -22978,23 +23014,18 @@
     "raw": "[LV2][LV3] (Your Attack Step) Unless the opponent discards a Magic card from their Hand, they can't block."
    },
    {
-    "trigger": "START_ATTACK",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "OPP_DISCARD_MAGIC_OR"
-     },
-     {
-      "do": "OPP_NO_BLOCK",
-      "minLv": 2,
-      "if": {
-       "prev": true
-      }
-     }
-    ]
+    "flag": "BLOCK_TAX",
+    "kind": "magic",
+    "to": "own",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ],
   "bicon": [
@@ -30103,7 +30134,11 @@
      }
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "reduction": {
+     "red": 1,
+     "all": 1
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -33647,7 +33682,11 @@
       "discard": 2
      }
     ],
-    "raw": "Main - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Six-Color Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Main - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Six-Color Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "blue": 2,
+     "all": 1
+    }
    }
   ]
  },
@@ -36108,7 +36147,8 @@
        "team": "CoZ12"
       }
      ]
-    }
+    },
+    "other": true
    }
   ]
  },
@@ -37793,7 +37833,7 @@
      ]
     },
     "if": {
-     "selfSoul": true
+     "srcSoul": true
     }
    }
   ]

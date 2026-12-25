@@ -3481,10 +3481,10 @@
     "actions": [
      {
       "do": "VOID_TO_MATCHING",
-      "targets": 5,
       "match": {
        "keyword": "Rush"
-      }
+      },
+      "all": true
      }
     ],
     "raw": "[LV1] (When Summoned) Put a core from the Void each to every Spirit with Rush you control."
@@ -9653,7 +9653,8 @@
      2
     ],
     "match": {
-     "color": "green"
+     "color": "green",
+     "noUlt": true
     },
     "if": {
      "byOpp": true,
@@ -9665,7 +9666,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Either Attack Step) When your Green Spirits are destroyed by the opponent, draw a card from your deck. This effect doesn't stack."
+    "raw": "[LV2] (Either Attack Step) When your Green Spirits are destroyed by the opponent, draw a card from your deck. This effect doesn't stack.",
+    "noStack": true
    }
   ]
  },
@@ -11986,7 +11988,7 @@
       "to": "attacker"
      },
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 1
      }
     ],
@@ -17669,7 +17671,8 @@
       "hasSymbol": "white"
      }
     }
-   ]
+   ],
+   "noMain": true
   }
  },
  {
@@ -17770,13 +17773,13 @@
        "family": [
         "Terra Dragon"
        ]
-      },
-      "if": {
-       "hasSymbol": "green"
       }
      }
     ],
-    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Once per turn, refresh all \"Terra Dragon\" family Spirits you control."
+    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Once per turn, refresh all \"Terra Dragon\" family Spirits you control.",
+    "if": {
+     "hasSymbol": "green"
+    }
    }
   ],
   "fxComplete": true,

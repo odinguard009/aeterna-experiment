@@ -42,7 +42,7 @@
   R.txt = a => a.to === 'subject' ? 'refresh that Spirit' : rTxt();
   R.can = (c, a) => a.to === 'subject' ? !!(subj(c) && subj(c).exhausted) : rCan(c);
   R.run = async (c, a) => {
-    if (a.to !== 'subject') return rRun(c);
+    if (a.to !== 'subject') return rRun(c, a);
     const t = subj(c); if (!t || !t.exhausted) { c.ctx.did = false; return; }
     refreshOne(t); log(`${CARDS[t.id].name} is refreshed.`);
   };

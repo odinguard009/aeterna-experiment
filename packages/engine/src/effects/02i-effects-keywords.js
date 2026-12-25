@@ -8,13 +8,14 @@
    --------------------------------------------------------------------- */
 const hsFulfil = (p, card) => { const f = card.highSpeedFulfil; return f && (!f.if || fxIf(p, G.p[other(p.key)], f.if, {})) ? Math.max(Math.min(effCost(p, card), card.cost - Object.values(card.reduction || {}).reduce((x, y) => x + y, 0)), effCost(p, card) - f.n) : effCost(p, card); };      // highSpeedFulfil {n, if}: "when summoning via this effect, fulfill n of its reduction symbols" (BS54-021)
 const hsCost = (p, card) => card.highSpeedCost != null ? card.highSpeedCost : card.highSpeedAsCost != null ? Math.max(0, effCost(p, card) - (card.cost - card.highSpeedAsCost)) : hsFulfil(p, card);;      // v592 highSpeedAsCost: "summon this card from the Hand as Cost N" (reductions still apply)
+const hsCores = card => (card.highSpeedLv ? card.levels[card.highSpeedLv - 1].cores : minCores(card));      // v669 highSpeedLv: "[LV2] High Speed" = summoned with the cores of that level (official Q&A BS01-068)
 function highSpeedOK(p, inst) {
   const card = CARDS[inst.id];
   if (!card || !(card.highSpeed || card.flashSummon) || !isSpiritForm(card) || !p.hand.includes(inst) || !summonOK(p, card)) return false;
   if (card.highSpeedIf && !fxIf(p, G.p[other(p.key)], card.highSpeedIf, {})) return false;      // v138 "Flash - <condition>, you can summon this card from the Hand"
   if (card.highSpeedOnce && p.hsOnce && p.hsOnce[card.name] === G.turnNo) return false;      // "only once per turn per card name"
   if (card.flashSummon) return !!fsNexus(p, card);      // v465 flashSummon: Soul Core to the Nexus instead of paying
-  return Math.max(0, hsCost(p, card) - (card.highSpeedBeds ? fungalBeds(p, card.highSpeedBeds).length : 0)) + minCores(card) <= reserveTotal(p);      // v516 highSpeedBeds: each Fungal Bed destroyed/exhausted pays one cost
+  return Math.max(0, hsCost(p, card) - (card.highSpeedBeds ? fungalBeds(p, card.highSpeedBeds).length : 0)) + hsCores(card) <= reserveTotal(p);      // v516 highSpeedBeds: each Fungal Bed destroyed/exhausted pays one cost
 }
 /* v465 card field flashSummon {counterGe?, nexus: match}: "Flash: (Once per Turn: Same Name) [if N counters,] by sending your Soul Core to a matching Nexus, summon this card from the Hand, treating all summon costs as paid". Returns the Nexus that receives the Soul Core. */
 function fsNexus(p, card) {
@@ -26,14 +27,14 @@ function fsNexus(p, card) {
 const highSpeedSources = p => p.hand.filter(h => highSpeedOK(p, h));
 async function highSpeedSummon(p, inst) {
   if (!highSpeedOK(p, inst)) return false;
-  const card = CARDS[inst.id], fs = card.flashSummon ? fsNexus(p, card) : null, c0 = fs ? 0 : hsCost(p, card), bu = !fs && card.highSpeedBeds ? Math.min(c0, Math.max(0, c0 + minCores(card) - reserveTotal(p))) : 0, c = c0 - bu; if (bu) useFungalBeds(p, card, bu); if (!fs) legacyPay(p, inst);
+  const card = CARDS[inst.id], fs = card.flashSummon ? fsNexus(p, card) : null, c0 = fs ? 0 : hsCost(p, card), bu = !fs && card.highSpeedBeds ? Math.min(c0, Math.max(0, c0 + hsCores(card) - reserveTotal(p))) : 0, c = c0 - bu; if (bu) useFungalBeds(p, card, bu); if (!fs) legacyPay(p, inst);
   const fromN0 = fs && card.flashSummon.fromNexus, vc = fs && card.flashSummon.voidCores; if (vc) { fs.cores -= vc; log(`${poss(p)} ${CARDS[fs.id].name}: ${vc} cores are sent to the Void.`); } else if (fs) { (p.fsOnce = p.fsOnce || {})[card.name] = G.turnNo; if (fromN0) { fs.soul = false; log(`${poss(p)} Soul Core moves from ${CARDS[fs.id].name} to ${card.name}.`); } else await soulToNexus(p, fs); }
   if (card.highSpeedOnce) (p.hsOnce = p.hsOnce || {})[card.name] = G.turnNo;
   const fromN = Math.min(c, p.reserve.n), plan = { reserve: fromN, by: {}, rsoul: c > fromN, fsoul: null };
   removeFrom(p.hand, inst); inst.mirage = false;
   const soulPaid = payCost(p, c, plan);
   inst.viaFC = false; inst.viaHS = true; inst.viaFx = false; inst.viaKind = null; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = !!fromN0; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
-  let need = card.levels[0].cores - (fromN0 ? 1 : 0);                       // Lv1 cores also come from the Reserve only
+  let need = hsCores(card) - (fromN0 ? 1 : 0);                       // Lv1 cores also come from the Reserve only
   while (need > 0 && p.reserve.n > 0) { p.reserve.n--; inst.cores++; need--; }
   if (need > 0 && p.reserve.soul) { p.reserve.soul = false; inst.soul = true; need--; }
   p.spirits.push(inst);

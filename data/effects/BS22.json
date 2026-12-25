@@ -1321,7 +1321,8 @@
       "hasSymbol": "white"
      }
     }
-   ]
+   ],
+   "noMain": true
   }
  },
  {
@@ -1371,13 +1372,13 @@
        "family": [
         "Terra Dragon"
        ]
-      },
-      "if": {
-       "hasSymbol": "green"
       }
      }
     ],
-    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Once per turn, refresh all \"Terra Dragon\" family Spirits you control."
+    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Once per turn, refresh all \"Terra Dragon\" family Spirits you control.",
+    "if": {
+     "hasSymbol": "green"
+    }
    }
   ],
   "fxComplete": true

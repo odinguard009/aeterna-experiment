@@ -244,7 +244,7 @@ FX_ACTIONS.NEXUS_AS_SPIRIT = {
     for (let j = 0; j < a.n; j++) {
       const L = R.cands(c, a); if (!L.length) break;
       const t = await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an exhausted Spirit to refresh (${j + 1}/${a.n}, glowing).`);
-      if (!t) break; refreshOne(t); k++; log(`${CARDS[t.id].name} is refreshed.`);
+      if (!t) break; refreshOne(t); k++; log(`${CARDS[t.id].name} is refreshed.`); if (a.noAttack) t.noAtkTurn = G.turnNo; await fireFx(ownerOf(t) || c.p, 'REFRESHED', t, {});
     }
     if (!k) c.ctx.did = false;
   };

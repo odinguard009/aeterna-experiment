@@ -288,7 +288,10 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you destroy any opposing 0 BP Spirit via your Spirit effects, draw a card.",
     "once": true,
-    "sameName": true
+    "sameName": true,
+    "bySrc": {
+     "type": "Spirit"
+    }
    }
   ],
   "trueRelease": true

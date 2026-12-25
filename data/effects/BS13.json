@@ -423,7 +423,8 @@
     "actions": [
      {
       "do": "EXHAUST_OPP",
-      "n": 2
+      "n": 2,
+      "oppChooses": true
      }
     ],
     "raw": "[LV1] (When Summoned) The opponent exhaust two Spirits they control."

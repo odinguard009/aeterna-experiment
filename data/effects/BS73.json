@@ -1121,6 +1121,9 @@
     "family": [
      "Prismwing"
     ]
+   },
+   "reduction": {
+    "yellow": 1
    }
   },
   "effects": [
@@ -1454,7 +1457,8 @@
       "notName": [
        "The GarnetWanderwelFairy Garneta"
       ]
-     }
+     },
+     "anyType": true
     },
     {
      "do": "SUMMON_SELF"
@@ -2295,7 +2299,8 @@
       "family": [
        "Prismwing"
       ]
-     }
+     },
+     "may": true
     }
    ],
    "thenFlash": true,
@@ -3110,7 +3115,6 @@
    {
     "trigger": "STATIC",
     "flag": "FREE_REDUCTION",
-    "n": 1,
     "oppAtk": 3,
     "match": {
      "family": [
@@ -3119,7 +3123,8 @@
     },
     "lv": [
      1
-    ]
+    ],
+    "noStack": true
    }
   ]
  },

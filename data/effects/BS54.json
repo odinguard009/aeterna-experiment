@@ -298,7 +298,21 @@
    {
     "trigger": "ATTACKS",
     "lv": [
-     1,
+     1
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "drawPerDepleted": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from any opposing Spirits to the Reserve, and when depletes, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
      2,
      3
     ],
@@ -307,12 +321,18 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "drawPerDepleted": true
+      "drawPerDepleted": true,
+      "if": {
+       "not": {
+        "counterGe": 2
+       }
+      }
      },
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1,
+      "each": 2,
+      "drawPerDepleted": true,
       "if": {
        "counterGe": 2
       }
@@ -753,18 +773,27 @@
     "lv": [
      2
     ],
-    "once": true,
     "actions": [
      {
       "do": "SYMBOLS_SET",
       "n": 2,
       "self": true
-     },
+     }
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit's symbol becomes two White symbols. Also, if you have three counters or more, once per turn, refresh this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "counterGe": 3
+    },
+    "actions": [
      {
-      "do": "REFRESH",
-      "if": {
-       "counterGe": 3
-      }
+      "do": "REFRESH"
      }
     ],
     "raw": "[LV2] (When Attacks) This Spirit's symbol becomes two White symbols. Also, if you have three counters or more, once per turn, refresh this Spirit."

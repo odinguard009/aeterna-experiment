@@ -1712,7 +1712,8 @@
       ],
       "ultLv": [
        3
-      ]
+      ],
+      "may": true
      }
     ],
     "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve."

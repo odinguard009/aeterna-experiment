@@ -285,7 +285,7 @@
       "n": 2,
       "if": {
        "hasSymbol": "blue",
-       "viaHS": true
+       "step": "ATTACK"
       }
      },
      {
@@ -293,7 +293,7 @@
       "n": 1,
       "if": {
        "hasSymbol": "blue",
-       "viaHS": true
+       "step": "ATTACK"
       }
      }
     ]

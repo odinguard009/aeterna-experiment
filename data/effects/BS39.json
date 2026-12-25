@@ -1123,10 +1123,7 @@
      "n": 1
     },
     {
-     "do": "REFRESH_SPIRIT",
-     "if": {
-      "prev": true
-     }
+     "do": "REFRESH_SPIRIT"
     }
    ],
    "thenFlash": true
@@ -1349,7 +1346,10 @@
       "n": 1
      }
     ],
-    "raw": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}} Exhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}} Exhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "green": 2
+    }
    },
    {
     "trigger": "SUMMONED",
@@ -1570,7 +1570,10 @@
       "opp": true
      }
     ],
-    "raw": "Flash {{Accel|Cost 7 ( (Yellow Core) (Yellow Core))}} During this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash {{Accel|Cost 7 ( (Yellow Core) (Yellow Core))}} During this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "yellow": 2
+    }
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -1667,7 +1670,7 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 3
      }
     ],

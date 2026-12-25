@@ -284,7 +284,10 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed/Depleted by the Opponent) Refresh a Spirit you control."
+    "raw": "[LV1][LV2] (When Destroyed/Depleted by the Opponent) Refresh a Spirit you control.",
+    "if": {
+     "byOpp": true
+    }
    }
   ]
  },
@@ -1170,9 +1173,11 @@
       "match": {
        "family": [
         "Investigator"
-       ]
+       ],
+       "type": "Spirit"
       },
-      "pay": true
+      "pay": true,
+      "payN": 1
      }
     ]
    }

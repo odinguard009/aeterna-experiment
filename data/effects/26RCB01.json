@@ -429,7 +429,8 @@
       "n": 1,
       "type": "Spirit",
       "family": "GAIM",
-      "other": true
+      "other": true,
+      "nexus": true
      }
     },
     "actions": [
@@ -1138,7 +1139,8 @@
       "n": 2000,
       "to": "pick",
       "battle": true,
-      "attacking": true
+      "attacking": true,
+      "may": true
      },
      {
       "do": "SYMBOL_TARGET",
@@ -1170,7 +1172,6 @@
      2
     ],
     "once": true,
-    "optional": true,
     "match": {
      "name": [
       "Kamen Rider Knight"
@@ -1181,12 +1182,17 @@
       "do": "BP_TARGET",
       "n": 2000,
       "to": "pick",
-      "battle": true
+      "battle": true,
+      "may": true,
+      "blocking": true
      },
      {
       "do": "GRANT_WIN_BOUNCE",
       "costIs": 8,
-      "bpLe": 5000
+      "bpLe": 5000,
+      "if": {
+       "prev": true
+      }
      }
     ],
     "raw": "[LV1-2] (Opposing Attack Step) (Once Per Turn) When your \"Kamen Rider Knight\" blocks, you can target one of your blocking Spirits. During this battle, it gains +2000 BP. Then, if it's Cost 8, during this battle, when only the opposing Spirit is destroyed by comparing BP with it, target an opposing 5000 BP or less Spirit. Return it to the Hand."
@@ -1785,15 +1791,14 @@
     "raw": "[LV1-2] (Start of Your Attack Step) You can exhaust this Spirit. If you've done so, target one of your \"EX-AID\" family Spirits. During this turn, it can't be blocked by opposing Cost 8 or more Spirits."
    },
    {
-    "trigger": "ALLY_ATTACKS",
+    "trigger": "ATTACKS",
     "lv": [
      2
     ],
     "actions": [
      {
       "do": "BLOCK_TAX",
-      "kind": "reserve",
-      "toSubject": true
+      "kind": "reserve"
      }
     ],
     "raw": "[LV2] (During Attack) When the opponent would block, unless they send a core from their Reserve to the Trash, they can't block."
@@ -3007,7 +3012,8 @@
    "cost": 5,
    "if": {
     "anyLifeLe": 3
-   }
+   },
+   "formChange": true
   }
  },
  {

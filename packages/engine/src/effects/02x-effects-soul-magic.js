@@ -55,9 +55,9 @@ FX_ACTIONS.REVEAL_SUMMON_PAY = { chk: a => Object.keys(a).every(k => ['do', 'if'
 FX_ACTIONS.LIFE_COST_SHIELD = { chk: a => Object.keys(a).every(k => ['do', 'if', 'costGe'].includes(k)) && Number.isInteger(a.costGe) && a.costGe >= 1 && a.costGe <= 20,
   txt: a => `during this turn, your Life can't be reduced by the attacks of opposing Cost ${a.costGe} or more Spirits/Ultimates`, can: () => true,
   run: async (c, a) => { c.p.costShield = { turn: G.turnNo, ge: a.costGe }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.p)} Life can't be reduced by the attacks of opposing Cost ${a.costGe} or more Spirits this turn.`); } };
-FX_ACTIONS.MAGIC_BOTTOM = { chk: a => Object.keys(a).every(k => ['do', 'if', 'oppTurn'].includes(k)) && a.oppTurn === true,
-  txt: () => "if it's the opposing turn, return this card to the bottom of the Deck", can: () => true,
-  run: async c => { c.ctx.did = G.active !== c.p.key; if (c.ctx.did) c.src.toBottom = true; } };      // castMagic puts the card on the deckbottom instead of the Trash
+FX_ACTIONS.MAGIC_BOTTOM = { chk: a => Object.keys(a).every(k => ['do', 'if', 'oppTurn'].includes(k)) && (a.oppTurn == null || a.oppTurn === true),
+  txt: a => (a.oppTurn ? "if it's the opposing turn, " : '') + "return this card to the bottom of the Deck", can: () => true,
+  run: async (c, a) => { c.ctx.did = !a.oppTurn || G.active !== c.p.key; if (c.ctx.did) c.src.toBottom = true; } };      // castMagic puts the card on the deckbottom instead of the Trash
 FX_ACTIONS.OPP_FX_LOCK_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => "the effects of every opposing Spirit/Nexus can't activate (this turn)", can: () => true,
   run: async c => { c.p.fxLockTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: the effects of every opposing Spirit/Nexus can't activate.`); } };

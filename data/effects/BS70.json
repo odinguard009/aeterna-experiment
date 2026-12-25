@@ -126,7 +126,13 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) Destroy two opposing Cost 3 or less Nexuses. Including being pre-advent, if you control any \"Glow\", effects of the Nexuses destroyed by this effect can't activate."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS70-003",

@@ -491,7 +491,13 @@
     ],
     "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) When your \"Lava Fish\" family Spirit/Ultimate attacks, you can send two cores, besides (Soul Core), from your Trash to that target."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS74-009",
@@ -640,18 +646,19 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 12000
+      "bpLe": 12000,
+      "may": true
      },
      {
       "do": "DRAW",
       "n": 1,
       "if": {
        "soulOn": "Contractor Ometeotl"
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
@@ -663,18 +670,19 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 12000
+      "bpLe": 12000,
+      "may": true
      },
      {
       "do": "DRAW",
       "n": 1,
       "if": {
        "soulOn": "Contractor Ometeotl"
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
@@ -1075,7 +1083,10 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "green": 2
+   }
   },
   "trashTrigger": {
    "from": [
@@ -1492,7 +1503,10 @@
        ]
       }
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true
+    }
    }
   ],
   "trashSoul": true
@@ -1717,7 +1731,10 @@
  {
   "id": "BS74-047",
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
   },
   "fxComplete": true,
   "effects": [
@@ -1737,7 +1754,8 @@
         "Awakened Dragon",
         "Hindida"
        ]
-      }
+      },
+      "payN": 1
      }
     ],
     "raw": "During your Main Step, you can set this card from Soul State. Mirage COST 2 (you can set this card from your Hand). During Set: When your \"Contractor Mitra\" enters Soul State, you can pay one cost to summon this Mirage. Also, while you control only one \"Contractor Mitra\" Grandwalker Nexus, that target can not be destroyed nor have its cores moved by opposing effects. [LV1][LV2] (When Summoned) You can pay one cost to summon/deploy one of your \"Awakened Dragon\"/\"Hindida\" family cards from Soul State."
@@ -1759,11 +1777,11 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "NEXUS_CORES_TO_VOID",
-      "family": "Grandwalker"
+      "family": "Grandwalker",
+      "may": true
      },
      {
       "do": "BOUNCE_OPP",
@@ -1771,7 +1789,8 @@
       "to": "deckBottom",
       "if": {
        "soulGe": 3
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -1782,11 +1801,11 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "NEXUS_CORES_TO_VOID",
-      "family": "Grandwalker"
+      "family": "Grandwalker",
+      "may": true
      },
      {
       "do": "BOUNCE_OPP",
@@ -1794,7 +1813,8 @@
       "to": "deckBottom",
       "if": {
        "soulGe": 3
-      }
+      },
+      "may": true
      }
     ],
     "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
@@ -2194,7 +2214,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -2208,12 +2227,14 @@
         "Vassal"
        ],
        "costLe": 4
-      }
+      },
+      "may": true
      },
      {
       "do": "LOOT",
       "draw": 2,
-      "discard": 2
+      "discard": 2,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can deploy up to one Cost 4 or less \"Heavenly Demon King\"/\"Vassal\" family Nexus card from your Hand/Trash, without paying the cost. After this effect resolves, you can draw two cards. When you've done so, discard two cards from your Hand."
@@ -2271,7 +2292,8 @@
       "to": "self",
       "if": {
        "prev": true
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -2295,7 +2317,8 @@
       "to": "self",
       "if": {
        "prev": true
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV2] (When Attacks/Blocks) You can summon a \"BirdBeastForceFighter NumberTen Mez\" from your Hand/Trash by paying one cost."
@@ -2315,7 +2338,8 @@
        ]
       },
       "from": "hand",
-      "pay": true
+      "pay": true,
+      "payN": 1
      },
      {
       "do": "SUMMON_HAND",
@@ -2330,7 +2354,8 @@
        "not": {
         "prev": true
        }
-      }
+      },
+      "payN": 1
      }
     ],
     "raw": "[LV2] (When Attacks/Blocks) You can summon a \"BirdBeastForceFighter NumberTen Mez\" from your Hand/Trash by paying one cost."
@@ -2350,7 +2375,8 @@
        ]
       },
       "from": "hand",
-      "pay": true
+      "pay": true,
+      "payN": 1
      },
      {
       "do": "SUMMON_HAND",
@@ -2365,7 +2391,8 @@
        "not": {
         "prev": true
        }
-      }
+      },
+      "payN": 1
      }
     ]
    }
@@ -2398,7 +2425,10 @@
    }
   ],
   "mirage": {
-   "cost": 5
+   "cost": 5,
+   "reduction": {
+    "blue": 2
+   }
   },
   "mirageNexus": {
    "name": "Contractor Nuadha",
@@ -2863,7 +2893,8 @@
          "do": "DESTROY",
          "bpLe": 12000
         }
-       ]
+       ],
+       "ask": true
       }
      ]
     }
@@ -3050,7 +3081,8 @@
        "do": "LIFE_COST_SHIELD",
        "costGe": 4
       }
-     ]
+     ],
+     "ask": true
     },
     {
      "do": "MAGIC_BOTTOM",
@@ -3801,13 +3833,11 @@
    "actions": [
     {
      "do": "NEXUS_CORE_TO_RESERVE",
-     "family": "Grandwalker"
+     "family": "Grandwalker",
+     "may": true
     },
     {
-     "do": "SUMMON_SELF",
-     "if": {
-      "prev": true
-     }
+     "do": "SUMMON_SELF"
     }
    ]
   },
@@ -3889,7 +3919,8 @@
        "Prismwing",
        "Celtica"
       ]
-     }
+     },
+     "anyType": true
     }
    ]
   },

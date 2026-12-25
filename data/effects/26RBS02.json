@@ -638,7 +638,8 @@
       "discard": true
      }
     ],
-    "raw": "[LV1-2] (When Summoned) For each EX Symbol banished via this Legacy, you can reveal a card from your decktop. Discard a card among them. Return any remaining cards to the deckbottom in any order."
+    "raw": "[LV1-2] (When Summoned) For each EX Symbol banished via this Legacy, you can reveal a card from your decktop. Discard a card among them. Return any remaining cards to the deckbottom in any order.",
+    "optional": true
    }
   ]
  },
@@ -1843,8 +1844,7 @@
      "type": "Spirit"
     },
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -2383,7 +2383,7 @@
     },
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 6
      }
     ],
@@ -2509,8 +2509,29 @@
       "sendCore": "reserve",
       "n": 1
      }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2
     ],
-    "raw": "[LV2] (True Release) (Start of Either Attack Step) You can target one of your \"Cyantree\" family Nexuses. Send one or more cores from your Field/Reserve to it, and during this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
+    "optional": true,
+    "if": {
+     "step": "ATTACK"
+    },
+    "actions": [
+     {
+      "do": "NEXUS_AS_SPIRIT",
+      "match": {
+       "family": [
+        "Cyantree"
+       ]
+      },
+      "sendCore": "reserve",
+      "n": 1
+     }
+    ]
    }
   ],
   "trueRelease": true
@@ -3226,7 +3247,8 @@
     }
    }
   },
-  "fxComplete": true
+  "fxComplete": true,
+  "soulMagic": "white"
  },
  {
   "id": "26RBS02-091",
@@ -3323,7 +3345,8 @@
       "type": "Nexus"
      },
      "battle": true,
-     "sendCore": "reserve"
+     "sendCore": "reserve",
+     "may": true
     },
     {
      "do": "BP_TARGET",
@@ -3548,7 +3571,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "untilOne": true
+      "untilOne": true,
+      "soulToo": true
      }
     ],
     "raw": "[LV1-2] (When Destroyed) Target an opposing Spirit. Send cores from it to the Reserve until one core remains. (The opponent choses which cores to send)"
@@ -3563,7 +3587,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 2,
-      "each": 1
+      "each": 1,
+      "soulToo": true
      }
     ],
     "raw": "[LV2] (During Attack) When blocked, target two opposing Spirits. Send one core each from them to the Reserve. (The opponent choses which cores to send)"
@@ -3686,6 +3711,7 @@
     "trigger": "ACTIVATE",
     "invoke": true,
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "when": "yourTurn",
@@ -3808,14 +3834,15 @@
      2
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
       "do": "EXHAUST_OPP",
-      "n": 1
+      "n": 1,
+      "may": true
      },
      {
-      "do": "REFRESH_SPIRIT"
+      "do": "REFRESH_SPIRIT",
+      "may": true
      }
     ]
    },
@@ -4182,7 +4209,8 @@
       "do": "DESTROY",
       "costLeSubj": true
      }
-    ]
+    ],
+    "optional": true
    }
   ],
   "trueRelease": true

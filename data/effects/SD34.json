@@ -104,7 +104,10 @@
       "targets": 1,
       "each": 3
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true
+    }
    },
    {
     "trigger": "STATIC",
@@ -121,7 +124,7 @@
      3
     ],
     "if": {
-     "selfSoul": true
+     "srcSoul": true
     }
    }
   ]

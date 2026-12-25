@@ -85,7 +85,10 @@
    }
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
   }
  },
  {
@@ -1129,7 +1132,10 @@
   ],
   "rcode": "C",
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "purple": 2
+   }
   },
   "effects": [
    {
@@ -1144,10 +1150,14 @@
       "do": "MILL",
       "n": 1,
       "family": "Blood Crystal",
-      "cores": 2
+      "cores": 2,
+      "may": true
      }
     ],
-    "raw": "{{Mirage|Cost 3 ( (Purple Core) (Purple Core))}} During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a \"Blood Crystal\" family card, send two cores from an opposing Spirit/Ultimate to the Reserve."
+    "raw": "{{Mirage|Cost 3 ( (Purple Core) (Purple Core))}} During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a \"Blood Crystal\" family card, send two cores from an opposing Spirit/Ultimate to the Reserve.",
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "DESTROYED",
@@ -1883,7 +1893,11 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "purple": 1,
+    "white": 1
+   }
   }
  },
  {
@@ -1978,7 +1992,13 @@
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy two opposing Spirits/Ultimates with five cores or less on them."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "purple": 1
+   }
+  }
  },
  {
   "id": "BS60-024",
@@ -2233,8 +2253,7 @@
        "anyOf": [
         {
          "family": [
-          "Grandwalker",
-          "Grandstone"
+          "Grandwalker"
          ],
          "type": "Nexus",
          "costLe": 3,
@@ -2242,8 +2261,7 @@
         },
         {
          "family": [
-          "Grandwalker",
-          "Grandstone"
+          "Grandwalker"
          ],
          "type": "Nexus",
          "symbolsGe": 2
@@ -2346,7 +2364,8 @@
       "n": 1,
       "if": {
        "counterGe": 4
-      }
+      },
+      "nexus": true
      }
     ]
    },
@@ -2371,7 +2390,8 @@
       "n": 1,
       "if": {
        "counterGe": 4
-      }
+      },
+      "nexus": true
      }
     ]
    }
@@ -3195,7 +3215,13 @@
     ],
     "raw": "[LV2][LV3] (When Depleted/Destroyed by the Opponent) You can return this Spirit to the Hand."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS60-037",
@@ -4412,7 +4438,10 @@
   ],
   "rcode": "C",
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
   }
  },
  {
@@ -5220,7 +5249,10 @@
   ],
   "rcode": "C",
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "blue": 1
+   }
   }
  },
  {
@@ -6237,7 +6269,10 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
   }
  },
  {
@@ -6417,7 +6452,10 @@
    }
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "purple": 1
+   }
   }
  },
  {
@@ -6787,7 +6825,13 @@
     ],
     "raw": "[LV1] (Start of Opposing Attack Step) If you have a number of counters equal or greater than that of the opponent's, during this turn, your Life would only be reduced by one per attack."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS60-081",
@@ -7132,7 +7176,10 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
   },
   "magic": {
    "timing": [
@@ -7390,7 +7437,10 @@
    }
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
   },
   "magic": {
    "timing": [
@@ -7632,7 +7682,8 @@
    "actions": [
     {
      "do": "BP_MINUS",
-     "n": 7000
+     "n": 7000,
+     "zeroDestroy": true
     },
     {
      "do": "ADVENT_HAND",
@@ -8755,7 +8806,8 @@
       "match": {
        "family": [
         "Golden Cloud"
-       ]
+       ],
+       "type": "Spirit"
       }
      }
     ]
@@ -18740,7 +18792,8 @@
        "name": [
         "The PartnerMusha Oboro"
        ]
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) (Once per Turn: Same Name) Your counters +2. Then, you can return a \"The PartnerMusha Oboro\" from your Trash to the Hand.",

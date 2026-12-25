@@ -1338,19 +1338,16 @@
      1,
      2
     ],
-    "once": true,
+    "optional": true,
     "actions": [
      {
-      "do": "BY",
-      "cost": {
-       "do": "CORE_TO_SELF",
-       "n": 1
-      },
-      "then": [
-       {
-        "do": "REFRESH"
-       }
-      ]
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "REFRESH",
+      "oncePerTurn": true
      }
     ],
     "raw": "[LV1][LV2] (When Blocks) You can put a core from the Void to this Spirit. When you've done so, once per turn, this Spirit refreshes."

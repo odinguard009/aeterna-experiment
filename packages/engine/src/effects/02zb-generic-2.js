@@ -179,29 +179,60 @@ FX_ACTIONS.EXHAUST_OWN_NEXUS = { chk: a => Object.keys(a).every(k => ['do', 'if'
     if (!t) { c.ctx.did = false; return; } t.exhausted = true; log(`${_nm(c)}: ${CARDS[t.id].name} is exhausted.`); io.view({ type: 'board' });
   } };
 /* OPP_CORES_TO_RESERVE soulToo: true = "(The opponent chooses which core to send)" without "besides (Soul Core)": the Soul Core goes when no normal core is left, so a
-   Spirit that holds only the Soul Core can be targeted and depleted. The opponent is assumed to keep the Soul Core as long as possible. */
+   Spirit that holds only the Soul Core can be targeted and depleted. The opponent is assumed to keep the Soul Core as long as possible.
+   v669 pool: N (instead of each) = "a total of N cores from up to <targets> Spirits"; drawOne: "if any is depleted, draw a card" (one card, not one per target). */
 (() => {
-  const O = FX_ACTIONS.OPP_CORES_TO_RESERVE, chk = O.chk, cands = O.cands, can = O.can, run = O.run, txt = O.txt, KEYS = ['do', 'if', 'may', 'cost', 'soulToo', 'targets', 'each', 'costLe', 'coresLe', 'exhaustedOnly', 'blockerOnly', 'fighting', 'untilOne', 'eachPer', 'eachLegacy'];
-  const strip = a => { const o = Object.assign({}, a); delete o.soulToo; return o; };
-  O.chk = a => a.soulToo == null ? chk(a) : a.soulToo === true && Object.keys(a).every(k => KEYS.includes(k)) && Number.isInteger(a.targets) && chk(strip(a));
-  O.txt = a => txt(a && a.soulToo ? strip(a) : a);
-  O.cands = (c, a) => !a || !a.soulToo ? cands(c, a) : c.opp.spirits.filter(t => totalCores(t) > (a.untilOne ? 1 : 0) && !fxImmune(c.opp, t) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (a.coresLe == null || totalCores(t) <= a.coresLe)
+  const O = FX_ACTIONS.OPP_CORES_TO_RESERVE, chk = O.chk, cands = O.cands, can = O.can, run = O.run, txt = O.txt, KEYS = ['do', 'if', 'may', 'cost', 'soulToo', 'pool', 'drawOne', 'targets', 'each', 'costLe', 'coresLe', 'exhaustedOnly', 'blockerOnly', 'fighting', 'keepOne', 'untilOne', 'eachPer', 'eachLegacy'];
+  const own = a => !!a && (!!a.soulToo || a.pool != null || !!a.drawOne), strip = a => { const o = Object.assign({ each: 1 }, a); delete o.soulToo; delete o.pool; delete o.drawOne; return o; };
+  const has = (t, a) => a.soulToo ? totalCores(t) : t.cores, floor = a => a.untilOne || a.keepOne ? 1 : 0;
+  O.chk = a => !own(a) ? chk(a) : [a.soulToo, a.drawOne].every(v => v == null || v === true) && (a.pool == null || (Number.isInteger(a.pool) && a.pool >= 1 && a.pool <= 7 && a.each == null && !a.untilOne)) && Object.keys(a).every(k => KEYS.includes(k)) && Number.isInteger(a.targets) && chk(strip(a));
+  O.txt = a => !own(a) ? txt(a) : a.pool != null ? `send a total of ${a.pool} cores from up to ${a.targets} opposing ${a.costLe != null ? 'Cost ' + a.costLe + ' or less ' : ''}Spirits to the Reserve${a.drawOne ? '; if any is depleted, draw a card' : ''}` : txt(strip(a)) + (a.drawOne ? '; if any is depleted, draw a card' : '');
+  O.cands = (c, a) => !own(a) ? cands(c, a) : c.opp.spirits.filter(t => has(t, a) > 0 && totalCores(t) > floor(a) && !fxImmune(c.opp, t) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (a.coresLe == null || totalCores(t) <= a.coresLe)
     && (!a.exhaustedOnly || t.exhausted) && (!a.blockerOnly || t === G.blocker) && (!a.fighting || t === G.attacker || t === G.blocker));
-  O.can = (c, a) => !a || !a.soulToo ? can(c, a) : O.cands(c, a).length > 0;
+  O.can = (c, a) => !own(a) ? can(c, a) : O.cands(c, a).length > 0;
   O.run = async (c, a) => {
-    if (!a.soulToo) return run(c, a);
-    const L = O.cands(c, a), T = L.length ? await pickOppSpirits(c, L, a.targets, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit${a.targets > 1 ? 's' : ''} to send cores from (glowing).`) : []; let moved = 0;
-    for (const t of T) {
-      const all = totalCores(t), n = Math.min(a.untilOne ? all - 1 : a.each + (a.eachPer ? perCount(c.p, a.eachPer) : 0) + (a.eachLegacy ? c.src.legacyN || 0 : 0), all, coreSafeMode(c.opp, t) ? coreTakeCap(c.opp, t, Infinity) : Infinity);
+    if (!own(a)) return run(c, a);
+    const ttl = `✨ <b>${esc(_nm(c))}</b><br>`, L = O.cands(c, a), T = L.length ? await pickOppSpirits(c, L, a.targets, `${ttl}Tap the opposing Spirit${a.targets > 1 ? 's' : ''} to send cores from (glowing).`) : []; let moved = 0;
+    const max = t => Math.max(0, Math.min(has(t, a), totalCores(t) - floor(a), coreSafeMode(c.opp, t) ? coreTakeCap(c.opp, t, Infinity) : Infinity)), amount = new Map();
+    if (a.pool == null) for (const t of T) amount.set(t, Math.min(max(t), a.untilOne ? Infinity : a.each + (a.eachPer ? perCount(c.p, a.eachPer) : 0) + (a.eachLegacy ? c.src.legacyN || 0 : 0)));
+    else for (let k = a.pool; k > 0; k--) {
+      const R = T.filter(t => (amount.get(t) || 0) < max(t)); if (!R.length) break;
+      const need = t => totalCores(t) - (amount.get(t) || 0) - minCores(CARDS[t.id]) + 1, t = R.length === 1 ? R[0] : c.p.cpu ? R.slice().sort((x, y) => Number(need(x) > k) - Number(need(y) > k) || bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, R, `${ttl}Tap the Spirit that loses a core (${a.pool - k + 1}/${a.pool}).`) || R[0];
+      amount.set(t, (amount.get(t) || 0) + 1);
+    }
+    for (const [t, n] of amount) {
       if (n < 1) continue;
       const m = Math.min(n, t.cores), soul = n > m && !!t.soul;
       coreEvN(c.opp, t.uid, 'reserve', m, soul); t.cores -= m; c.opp.reserve.n += m; if (soul) { t.soul = false; c.opp.reserve.soul = true; }
       moved += n; log(`${_nm(c)}: ${n} core${n === 1 ? '' : 's'}${soul ? ' (with the Soul Core)' : ''} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`);
     }
     if (!moved) { c.ctx.did = false; return; }
-    checkDepletion(c.opp); io.view({ type: 'board' });
+    checkDepletion(c.opp);
+    if (a.drawOne && T.some(t => !c.opp.spirits.includes(t))) handUp(c.p, draw(c.p, 1));
+    io.view({ type: 'board' });
   };
 })();
+
+/* v669 small filters: BOUNCE_OPP noBraveBp ("ignoring the BP+ of Braves"), BOUNCE_OPP both (with all: "return all N BP or less Spirits", either side);
+   EXHAUST_OPP notBattling, HEAVY_EXHAUST_OPP fighting ("an attacking/blocking Spirit") */
+(() => {
+  const inBattle = t => t === G.attacker || t === G.blocker;
+  const E = FX_ACTIONS.EXHAUST_OPP, eChk = E.chk, eCands = E.cands, H = FX_ACTIONS.HEAVY_EXHAUST_OPP, hChk = H.chk, hCands = H.cands;
+  E.chk = a => (a.notBattling == null || a.notBattling === true) && eChk(Object.assign({}, a, { notBattling: undefined }));
+  E.cands = (c, a) => eCands(c, a).filter(t => !a || !a.notBattling || !inBattle(t));
+  H.chk = a => (a.fighting == null || a.fighting === true) && hChk(Object.assign({}, a, { fighting: undefined }));
+  H.cands = (c, a) => hCands(c, a).filter(t => !a || !a.fighting || inBattle(t));
+  const B = FX_ACTIONS.BOUNCE_OPP, chk = B.chk, cands = B.cands, run = B.run, can = B.can;
+  B.chk = a => [a.noBraveBp, a.both].every(v => v == null || v === true) && (!a.both || (a.all === true && a.kind === 'spirit')) && chk(a);
+  B.cands = (c, a) => !a.noBraveBp ? cands(c, a) : cands(c, Object.assign({}, a, { bpLe: undefined })).filter(t => bpOf(t) - braveBp(t) <= a.bpLe);
+  const mine = (c, a) => !a.both ? [] : c.p.spirits.filter(t => bpOf(t) <= a.bpLe && spiritReach(c.p, t, c));
+  B.can = (c, a) => can(c, a) || mine(c, a).length > 0;
+  B.run = async (c, a) => { const own = mine(c, a); if (!a.both || B.cands(c, a).length) await run(c, a); for (const t of own) bounceCard(c.p, t, a.to); if (own.length) { c.ctx.did = true; io.view({ type: 'board' }); } };
+})();
+FX_ACTIONS.DISCARD_FIELD_MAGIC.cands = (c, a) => (c.opp.fieldMag || []).filter(x => CARDS[x.id].cost <= a.costLe);
+FX_ACTIONS.DISCARD_FIELD_MAGIC.can = (c, a) => FX_ACTIONS.DISCARD_FIELD_MAGIC.cands(c, a).length > 0;
+FX_ACTIONS.DISCARD_FIELD_MAGIC.run = async (c, a) => { const L = FX_ACTIONS.DISCARD_FIELD_MAGIC.cands(c, a), t = L.length < 2 ? L[0] : await chooseCard(c, L, `✨ ${_nm(c)}`, 'Choose the Magic card on the opposing Field to discard.'); c.ctx.did = !!t; if (!t) return;
+  removeFrom(c.opp.fieldMag, t); c.opp.trash.push(t); log(`${_nm(c)}: ${CARDS[t.id].name} is discarded from ${poss(c.opp)} Field.`); io.view({ type: 'board' }); };
 
 /* Invoke costs of these sets (called from 02l):
    coreFromOwn {match, exhausted}: "Send a core from one of your exhausted <X> to the Trash"; exhaustSelfOr {kind, match}: "Exhaust this Spirit or one of your <X>" */
@@ -229,9 +260,18 @@ const cpuCostOK2 = (p, f, c) => { const k = invokeCost2(c); return !k || (k === 
 
 /* STATIC BLOCK_TAX kind 'spiritCore' (26RCB02-X03, Q31985): "the opponent can't block unless they send a core from their Spirits to the Reserve"; not the blocker's only core */
 const taxCoreCands = (D, s) => D.spirits.filter(x => (x === s ? totalCores(x) > 1 : totalCores(x) > 0));
-function blockTaxStatic(att) {
+function blockTaxStatic(att, kind) {
   const A = ownerOf(att), opp = A && G.p[other(A.key)];
-  return !!A && fieldList(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCK_TAX' && e.kind === 'spiritCore' && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(A, opp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[att.id], e.match, att)));
+  return !!A && fieldList(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCK_TAX' && e.kind === kind && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(A, opp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[att.id], e.match, att)));
+}
+/* v669 kind 'magic' (BS71-X09): "the opponent can't block unless they discard a Magic card from their Hand" */
+const taxMagicCands = D => D.hand.filter(x => CARDS[x.id].type === 'Magic');
+async function payTaxMagic(D, att) {
+  const L = taxMagicCands(D); if (!L.length) return false;
+  let t = D.cpu ? L.slice().sort((a, b) => CARDS[a.id].cost - CARDS[b.id].cost)[0] : null;
+  if (!D.cpu) { const v = await ask({ title: '🛡 Block cost', peek: true, html: `Discard a Magic card from your Hand to block ${esc(CARDS[att.id].name)}?`, buttons: L.map(x => ({ label: `Discard ${CARDS[x.id].name}`, cls: 'primary', value: x.uid })).concat([{ label: 'Do not block', cls: 'cancel', value: 'no' }]) }, D.key); t = L.find(x => x.uid === v) || null; }
+  if (!t) return false;
+  removeFrom(D.hand, t); D.trash.push(t); log(`${who(D)} ${D.cpu ? 'discards' : 'discard'} ${CARDS[t.id].name} to block.`); await handDiscardedFx(D, t); return true;
 }
 async function payTaxCore(D, att, s) {
   const L = taxCoreCands(D, s); if (!L.length) return false;

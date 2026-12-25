@@ -8,7 +8,7 @@
    --------------------------------------------------------------------- */
 const fcCands = (p, src, a, extraCores) => p.hand.filter(h => {
   const k = CARDS[h.id];
-  return k.type === 'Spirit' && fxMatch(k, a.match) && a.costIn.includes(k.cost) && k.name !== CARDS[src.id].name && summonOK(p, k) && minCores(k) <= coresAvailable(p) + extraCores;
+  return k.type === 'Spirit' && fxMatch(k, a.match) && (a.costIn.includes(k.cost) || (!!k.costAlt && k.costAlt.formChange && a.costIn.includes(k.costAlt.cost) && fxIf(p, G.p[other(p.key)], k.costAlt.if))) && k.name !== CARDS[src.id].name && summonOK(p, k) && minCores(k) <= coresAvailable(p) + extraCores;
 });
 Object.assign(FX_ACTIONS, {
   FORM_CHANGE: { chk: a => hasMatch(a.match) && Array.isArray(a.costIn) && a.costIn.length >= 1 && a.costIn.length <= 3 && a.costIn.every(n => Number.isInteger(n) && n >= 0 && n <= 30),
@@ -32,7 +32,7 @@ Object.assign(FX_ACTIONS, {
     } } });
 function costAltExhaustPick(p, a) { return p.nexus.find(n => isGW(n) && !n.exhausted && fxMatch(CARDS[n.id], a.exhaust.match)); }   // v547 costAlt.exhaust: "by exhausting one of your <match> Grandwalker Nexuses"
 function costAltActive(p, card) {                 // e.g. Wurm Draw: "(Once per Turn: Same Name) when using this card, if you control any Wurm, this card can become Cost 3"
-  const a = card.costAlt; if (!a || !G) return false;
+  const a = card.costAlt; if (!a || !G || a.formChange) return false;      // v669 formChange: "when you would activate Form Change" (fcCands), never a payment
   if (a.once && p.onceUsed && p.onceUsed['costalt:' + card.name] === G.turnNo) return false;
   if (a.bed && !fungalBeds(p).length) return false;
   if (a.exhaust && !costAltExhaustPick(p, a)) return false;
@@ -41,7 +41,8 @@ function costAltActive(p, card) {                 // e.g. Wurm Draw: "(Once per 
 /* v549 STATIC SIX_HEAVEN_COLOR (Grand Field): "fulfill one symbol color for the conditions of your Six Heaven Rush/Rebirth": +1 colour for every symColorsGe check unless the condition says symColorsPlain */
 function grandFieldColors(p) { return p.nexus.filter(n => fxEntries(n).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'SIX_HEAVEN_COLOR' && (!e.lv || e.lv.includes(lvNo(n))))).length; }
 /* v550: moved here from 02a (part size budget B08) */
-const cardHasKeyword = (card, kw) => (card.keywords || []).some(k => String(k).toUpperCase() === String(kw).toUpperCase()) || (card.mechanics || []).some(k => String(k).toUpperCase() === String(kw).toUpperCase()) || new RegExp('(^|[\\]\\)\\s])' + String(kw).replace(/[^A-Za-z ]/g, '') + ' \\(').test(card.desc || card.text || '') || new RegExp('\\(' + String(kw).replace(/[^A-Za-z ]/g, '') + '\\)', 'i').test(card.desc || card.text || '')
+const cardHasKeyword = (card, kw) => /^(clash|rage)$/i.test(kw) ? _hasKw(card, 'Clash') || _hasKw(card, 'Rage') : _hasKw(card, kw);      // v669 one keyword (激突), two English names
+const _hasKw = (card, kw) => (card.keywords || []).some(k => String(k).toUpperCase() === String(kw).toUpperCase()) || (card.mechanics || []).some(k => String(k).toUpperCase() === String(kw).toUpperCase()) || new RegExp('(^|[\\]\\)\\s])' + String(kw).replace(/[^A-Za-z ]/g, '') + ' \\(').test(card.desc || card.text || '') || new RegExp('\\(' + String(kw).replace(/[^A-Za-z ]/g, '') + '\\)', 'i').test(card.desc || card.text || '')
   || (String(kw).toUpperCase() === 'LEGACY' && (card.legacy === true || /^\(Legacy\)/.test(card.desc || card.text || '')))      // v0.167 "Spirit with Legacy": the (Legacy) head line / legacy flag
   || (String(kw).toUpperCase() === 'CURRENT' && /\{\{Current\|/.test(card.desc || card.text || ''))
   || (String(kw).toUpperCase() === 'SIX HEAVEN RUSH' && /\{\{Six Heaven Rush\|/.test(card.desc || card.text || ''))      // v550 the head template also counts when the card lists another mechanic first (BS46-10THX02)

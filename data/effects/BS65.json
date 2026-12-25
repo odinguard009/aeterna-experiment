@@ -19,7 +19,10 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "OWN_DISCARD",
@@ -36,7 +39,10 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -57,9 +63,18 @@
        }
       ]
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS65-006",

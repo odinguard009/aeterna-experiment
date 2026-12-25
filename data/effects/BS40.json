@@ -209,7 +209,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 10
+      "total": 10,
+      "one": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send 10 cores from an opposing Spirit to their Trash."
@@ -328,7 +329,8 @@
        {
         "do": "SELF_TO_HAND"
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "[LV2] (When Destroyed) By exhausting an opposing Spirit, return this Spirit to the Hand."

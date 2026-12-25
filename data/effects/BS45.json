@@ -157,7 +157,10 @@
       "n": 1
      }
     ],
-    "raw": "Main - {{Accel|Cost 3 ( (Green Core) (Green Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Main - {{Accel|Cost 3 ( (Green Core) (Green Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "green": 2
+    }
    },
    {
     "trigger": "ATTACKS",

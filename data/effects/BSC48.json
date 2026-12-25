@@ -364,13 +364,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "to": "self",
+    "flag": "SET_UNAFFECTED",
     "if": {
      "controlName": "Contractor Dairokuten Maou"
     }
@@ -677,10 +671,11 @@
      ]
     },
     "match": {
-     "family": [
+     "type": "Nexus",
+     "familyAll": [
+      "Heavenly Demon King",
       "Grandwalker"
-     ],
-     "type": "Nexus"
+     ]
     }
    }
   ]
@@ -1506,17 +1501,25 @@
     ],
     "once": true,
     "sameName": true,
-    "cost": {
-     "nexusToVoid": 5
-    },
     "actions": [
      {
-      "do": "MAGIC_SOUL_TAX_TURN",
-      "match": {
-       "name": [
-        "God-Sechs"
-       ]
-      }
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 5,
+       "name": "The HeavenWheelContractor Dairokuten Maou"
+      },
+      "then": [
+       {
+        "do": "MAGIC_SOUL_TAX_TURN",
+        "match": {
+         "name": [
+          "God-Sechs"
+         ]
+        }
+       }
+      ]
      }
     ]
    }
@@ -1588,7 +1591,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 2
+      "total": 2,
+      "nexus": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks/Blocks) You can send two cores from the opposing Field to the Trash."
@@ -1603,7 +1607,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 2
+      "total": 2,
+      "nexus": true
      }
     ],
     "raw": "Flash - {{Mani|\"Contractor Dairokuten Maou\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
@@ -1778,8 +1783,7 @@
      }
     ],
     "alsoBlocks": false,
-    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each).",
-    "spiritOnly": true
+    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each)."
    },
    {
     "trigger": "STATIC",

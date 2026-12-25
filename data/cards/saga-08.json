@@ -783,7 +783,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 10
+      "total": 10,
+      "one": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send 10 cores from an opposing Spirit to their Trash."
@@ -1189,7 +1190,8 @@
        {
         "do": "SELF_TO_HAND"
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "[LV2] (When Destroyed) By exhausting an opposing Spirit, return this Spirit to the Hand."
@@ -12669,7 +12671,10 @@
       "toLife": true
      }
     ],
-    "raw": "Flash - {{Accel|Cost 5 ( (Purple Core) (Purple Core) (Purple Core))}} Send a core, other than Soul Core, from your Trash to your Life. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 5 ( (Purple Core) (Purple Core) (Purple Core))}} Send a core, other than Soul Core, from your Trash to your Life. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "purple": 3
+    }
    }
   ],
   "fxComplete": true,
@@ -13105,12 +13110,19 @@
     ],
     "optional": true,
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "byOppFx": true
     },
     "actions": [
      {
       "do": "VOID_TO_RESERVE",
-      "n": 1
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "EventN"
+       }
+      }
      }
     ],
     "raw": "[LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each increased card, you can put a core from the Void to your Reserve."
@@ -13215,7 +13227,8 @@
         "do": "EXHAUST_OPP",
         "n": 1
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) You can put a core from the Void to this Spirit. When you've done so, exhaust an opposing Spirit."
@@ -13598,15 +13611,25 @@
    },
    {
     "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
     "lv": [
      1,
      2
     ],
-    "flag": "EXTRA_SYMBOL",
-    "color": "blue",
-    "n": 1,
     "if": {
      "selfSoul": true
+    },
+    "from": {
+     "colors": [
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
     }
    }
   ],
@@ -14691,7 +14714,10 @@
       "zeroDestroy": true
      }
     ],
-    "raw": "Flash - {{Accel|Cost 6 ( (Yellow Core) (Yellow Core) (Yellow Core))}} During this turn, give every opposing Spirit -6000 BP. Destroy every Spirit whose BP is brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 6 ( (Yellow Core) (Yellow Core) (Yellow Core))}} During this turn, give every opposing Spirit -6000 BP. Destroy every Spirit whose BP is brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "yellow": 3
+    }
    }
   ]
  },
@@ -20806,7 +20832,10 @@
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 2 ( (Blue Core))}} During this turn, all your \"Pirate\" -named Spirits gain +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 2 ( (Blue Core))}} During this turn, all your \"Pirate\" -named Spirits gain +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "blue": 1
+    }
    }
   ],
   "fxComplete": true,
@@ -21835,12 +21864,19 @@
      2
     ],
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "byOppFx": true
     },
     "actions": [
      {
       "do": "OPP_DISCARD",
-      "n": 1
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "EventN"
+       }
+      }
      }
     ],
     "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each card increased, the opponent discards a card from their Hand."

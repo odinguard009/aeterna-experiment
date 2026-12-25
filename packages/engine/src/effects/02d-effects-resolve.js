@@ -198,12 +198,13 @@ async function resolvePool(pending) {
     }
     if (e.once) markUsed(owner, f, idx, e);
     log(`${card.name}: [${trigger === 'ADVENT' && trg === 'SUMMONED' ? 'When Advents' : FX_TRIGGER_TEXT[trg]}] ${fxDescribe(e)}.`);
+    const nb0 = G.noBurst; if (e.noBurst && fxIf(owner, opp, e.noBurst, c.ctx)) G.noBurst = opp.key;
     G.resolving = (G.resolving || 0) + 1;
     try { await runActions(c, e, trigger === 'ADVENT' ? 'SUMMONED' : trg); } finally { G.resolving--; }
     if (trg === 'SUMMONED') summonFxDone(owner, f);
     io.view({ type: 'board' }); await wait(350);
     if (trg === 'SUMMONED' && (trigger === 'SUMMONED' || trigger === 'ADVENT') && !G.over) await maybeBurst(opp, trigger === 'ADVENT' ? 'OPP_ADVENT_FX' : 'OPP_SUMMON_FX', { summoned: f });   // v0.71: an Advent's (When Summoned) effect only answers the "/Advents" condition
-    await flushBursts();
+    await flushBursts(); if (e.noBurst) G.noBurst = nb0;
     await flushDerived();                                   // effects caused by this one resolve before the ones still pending
   }
 }

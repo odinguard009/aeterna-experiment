@@ -142,14 +142,14 @@ Object.assign(FX_ACTIONS, {
       checkDepletion(c.opp);
     } },
   /* "put a core from the Void each to N of your <family> Spirits (/Nexuses)": one core per target, distinct targets; counterIfFamily: when a core goes to ANOTHER Spirit of that family, your counter +1 (once) */
-  VOID_TO_MATCHING: { chk: a => Number.isInteger(a.targets) && a.targets >= 1 && a.targets <= 5 && hasMatch(a.match) && (a.incNexus == null || typeof a.incNexus === 'boolean') && (a.exhausted == null || a.exhausted === true) && (a.other == null || a.other === true) && (a.counterIfFamily == null || (typeof a.counterIfFamily === 'string' && a.counterIfFamily.length > 0)),
-    txt: a => `put a core from the Void each to up to ${a.targets} of your matching Spirits${a.incNexus ? '/Nexuses' : ''}${a.counterIfFamily ? '; when that puts a core to another "' + a.counterIfFamily + '" Spirit, your counter +1' : ''}`,
+  VOID_TO_MATCHING: { chk: a => (a.all === true ? a.targets == null : a.all == null && Number.isInteger(a.targets) && a.targets >= 1 && a.targets <= 5) && hasMatch(a.match) && (a.incNexus == null || typeof a.incNexus === 'boolean') && (a.exhausted == null || a.exhausted === true) && (a.other == null || a.other === true) && (a.counterIfFamily == null || (typeof a.counterIfFamily === 'string' && a.counterIfFamily.length > 0)),
+    txt: a => `put a core from the Void each to ${a.all ? 'all' : 'up to ' + a.targets + ' of'} your matching Spirits${a.incNexus ? '/Nexuses' : ''}${a.counterIfFamily ? '; when that puts a core to another "' + a.counterIfFamily + '" Spirit, your counter +1' : ''}`,
     cands: (c, a) => c.p.spirits.concat(a.incNexus || a.match.type === 'Nexus' ? c.p.nexus : []).filter(t => fxMatch(CARDS[t.id], a.match, t) && (!a.exhausted || t.exhausted) && !(a.other && t === c.src)),      // v0.196 exhausted: "your exhausted <X>"
     can: (c, a) => FX_ACTIONS.VOID_TO_MATCHING.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.VOID_TO_MATCHING.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-      const T = [];
-      for (let j = 0; j < a.targets; j++) {
+      const T = a.all ? L.slice() : [];
+      for (let j = 0; j < (a.targets || 0); j++) {
         const left = L.filter(t => !T.includes(t)); if (!left.length) break;
         const t = c.p.cpu ? left.slice().sort((x, y) => (x.cores - y.cores) || (bpOf(y) - bpOf(x)))[0] : await fxPickTarget(c, left, `✨ <b>${esc(_nm(c))}</b><br>Tap a card that receives a core from the Void (glowing). ${j + 1}/${Math.min(a.targets, L.length)}`);
         if (!t) break; T.push(t);

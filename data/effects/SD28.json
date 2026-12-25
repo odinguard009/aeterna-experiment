@@ -82,7 +82,14 @@
     ],
     "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate-Trigger hits, exhaust two opposing Spirits. utb"
    }
-  ]
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "costGe": 1
+   }
+  }
  },
  {
   "id": "SD28-010",

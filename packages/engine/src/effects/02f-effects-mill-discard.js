@@ -27,9 +27,9 @@ Object.assign(FX_ACTIONS, {
       log(`${_pn(c)}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`);
       io.view({ type: 'board' });
     } },
-  OPP_CORES_TO_TRASH: { chk: a => a.untilOne === true ? (a.total == null && a.costLe == null && a.perSubjCost == null) : (a.untilOne == null && (a.perSubjCost === true ? a.total == null : Number.isInteger(a.total) && a.total >= 1 && a.total <= 10) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30))) && (a.ignoreImmune == null || (a.ignoreImmune === true && a.untilOne == null)),      // v572 ignoreImmune "can't be prevented by opposing effects" (no soul immunity, no core-safe cap); v271 untilOne: "send all but one of the Cores on one of the opposing Spirits to the Trash"
-    txt: a => a.untilOne ? 'send all but one core from an opposing Spirit to the Trash' : a.perSubjCost ? "send cores equal to that Spirit's cost from any opposing Spirits/Ultimates to the Trash" : `send ${a.total} core${a.total === 1 ? '' : 's'} from any opposing Spirits/Ultimates to the Trash`,      // v630 perSubjCost: as many cores as the subject's cost
-    cands: (c, a) => c.opp.spirits.filter(t => t.cores > (a && a.untilOne ? 1 : 0) && (a && a.ignoreImmune || !fxImmune(c.opp, t)) && (a == null || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),
+  OPP_CORES_TO_TRASH: { chk: a => a.untilOne === true ? (a.total == null && a.costLe == null && a.perSubjCost == null) : (a.untilOne == null && (a.perSubjCost === true ? a.total == null : Number.isInteger(a.total) && a.total >= 1 && a.total <= 10) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30))) && (a.ignoreImmune == null || (a.ignoreImmune === true && a.untilOne == null)) && (a.match == null || hasMatch(a.match)) && [a.nexus, a.one].every(v => v == null || (v === true && a.untilOne == null)),      // v669 match; nexus: "from the opposing Field"; one: every core from one target; v572 ignoreImmune "can't be prevented by opposing effects" (no soul immunity, no core-safe cap); v271 untilOne: "send all but one of the Cores on one of the opposing Spirits to the Trash"
+    txt: a => a.untilOne ? 'send all but one core from an opposing Spirit to the Trash' : a.perSubjCost ? "send cores equal to that Spirit's cost from any opposing Spirits/Ultimates to the Trash" : `send ${a.total} core${a.total === 1 ? '' : 's'} from ${a.one ? 'an opposing Spirit' : 'any opposing Spirits/Ultimates' + (a.nexus ? '/Nexuses' : '')} to the Trash`,      // v630 perSubjCost: as many cores as the subject's cost
+    cands: (c, a) => c.opp.spirits.concat(a && a.nexus ? c.opp.nexus : []).filter(t => t.cores > (a && a.untilOne ? 1 : 0) && (a && a.ignoreImmune || !fxImmune(c.opp, t)) && (!a || !a.match || fxMatch(CARDS[t.id], a.match, t)) && (a == null || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),
     can: (c, a) => FX_ACTIONS.OPP_CORES_TO_TRASH.cands(c, a).length > 0,
     run: async (c, a) => {
       let moved = 0;
@@ -43,10 +43,11 @@ Object.assign(FX_ACTIONS, {
         io.view({ type: 'board' }); return;
       }
       const total = a.perSubjCost ? (c.ctx.subject ? CARDS[c.ctx.subject.id].cost : 0) : a.total;
+      let one = null;
       for (let j = 0; j < total; j++) {
-        const L = FX_ACTIONS.OPP_CORES_TO_TRASH.cands(c, a); if (!L.length) break;
-        const t = c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit to take a core from (${j + 1}/${total}).`);
-        if (!t) break;
+        const L = one ? [one].filter(x => x.cores > 0) : FX_ACTIONS.OPP_CORES_TO_TRASH.cands(c, a); if (!L.length) break;
+        const t = one || (c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit to take a core from (${j + 1}/${total}).`));
+        if (!t) break; if (a.one) one = t;
         const m = Math.min(1, t.cores, a.ignoreImmune ? 1 : coreTakeCap(c.opp, t, 1)); if (!m) continue;
         coreEvN(c.opp, t.uid, 'trash', m, false); t.cores -= m; c.opp.trashCores.n += m; moved += m;
         log(`${_pn(c)}: ${m} core from ${poss(c.opp)} ${CARDS[t.id].name} goes to the Trash.`);

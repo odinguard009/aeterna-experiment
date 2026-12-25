@@ -297,7 +297,8 @@
        "name": [
         "The PartnerMusha Oboro"
        ]
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) (Once per Turn: Same Name) Your counters +2. Then, you can return a \"The PartnerMusha Oboro\" from your Trash to the Hand.",

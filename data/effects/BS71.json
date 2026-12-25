@@ -177,7 +177,13 @@
     "spiritOnly": true
    }
   ],
-  "fxComplete": true
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
+  }
  },
  {
   "id": "BS71-025",
@@ -883,6 +889,9 @@
      "Scalostle"
     ],
     "hasBrave": true
+   },
+   "reduction": {
+    "blue": 2
    }
   },
   "effects": [
@@ -1979,23 +1988,18 @@
     "raw": "[LV2][LV3] (Your Attack Step) Unless the opponent discards a Magic card from their Hand, they can't block."
    },
    {
-    "trigger": "START_ATTACK",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "OPP_DISCARD_MAGIC_OR"
-     },
-     {
-      "do": "OPP_NO_BLOCK",
-      "minLv": 2,
-      "if": {
-       "prev": true
-      }
-     }
-    ]
+    "flag": "BLOCK_TAX",
+    "kind": "magic",
+    "to": "own",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  }

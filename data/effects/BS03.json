@@ -1543,7 +1543,8 @@
      "actions": [
       {
        "do": "EXHAUST_ALL_OPP",
-       "bpLe": 2000
+       "bpLe": 2000,
+       "both": true
       }
      ]
     },
@@ -1822,7 +1823,7 @@
      "value": 0,
      "actions": [
       {
-       "do": "CRUSH",
+       "do": "MILL_OPP",
        "n": 5
       }
      ]

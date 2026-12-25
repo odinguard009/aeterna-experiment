@@ -4,6 +4,21 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.277.0
+- **Every complete card read against its text: about 200 cards corrected, no new cards.** After the sample of v0.276.0 all 2,971 complete cards and the 10 Rebirth back faces were read, with the Japanese text where it exists. Every doubt and its verdict is in `docs/reports/card-read-2026-12.md`.
+- Corrected for groups of cards:
+  - Mirage: the cost was missing or ignored its reduction symbols on 27 cards; the menu and the online board show the price you pay. A Mirage set from Soul State sends the replaced one to Soul State;
+  - Accel: the reduction symbols were missing on 18 cards;
+  - "Then, you can ..." and "you can, by ..." ask for each part on its own;
+  - "by an opposing effect" no longer includes a lost battle; "the opponent chooses" lets the opponent choose, also the Soul Core;
+  - "exhaust every ..." and "return every ..." include your own Spirits; Tribute, Nexus and Ultimate limits follow the text;
+  - "can't block unless they discard a Magic card" is paid for every block (BS71-X09), "(Can't Stack)" and "once per turn" hold where they were missing.
+- Costs that were printed but never paid: BSC48-CX02 (five cores from the Nexus) and BS77-005 (two cost). BS72-058 now works while combined with a Nexus; BS71-057 answers only for itself.
+- Clash and its first English name Rage are one keyword.
+- New checks for every complete card: no field of its effect data is dropped on load, and its keyword heads (Mirage, Accel, Soul Magic, summon condition, Burst, Manifest, Contract Advent) agree with its data.
+- Known small differences, left as they are: 11 old cards that say "a Spirit" (BS01-024, BS01-036, BS01-090 ...) offer only opposing Spirits; 26RBS01-026, 26RSD02-009, 26RBS03-093 and SD01-005 differ in one rare case each.
+- Not checked: a real phone. A new sample of 100 cards comes next.
+
 ## v0.276.0
 - **Card audit: about 180 complete cards corrected, no new cards.** 100 random complete cards were compared with their official text and run in the real engine: **22 of 100 did not follow it exactly**, mostly in side cases. The same mistakes were then looked for in every complete card and fixed. The cards outside the sample were checked for those patterns only, not read one by one yet; that comes next, and new cards wait for it.
 - Rules corrected for all cards:

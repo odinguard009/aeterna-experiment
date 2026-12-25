@@ -495,15 +495,14 @@
     "raw": "[LV1-2] (When Summoned) Target an opposing Cost 4 or less Spirit. Destroy it. If you control three or more Nexuses, the targeting Cost becomes 6 or less instead."
    },
    {
-    "trigger": "ALLY_ATTACKS",
+    "trigger": "ATTACKS",
     "lv": [
      2
     ],
     "actions": [
      {
       "do": "BLOCK_TAX",
-      "kind": "exhaust",
-      "toSubject": true
+      "kind": "exhaust"
      }
     ],
     "raw": "[LV2] (True Release) (During Attack) When the opponent would block, unless they exhaust a Spirit they control other than the blocking Spirit, they can't block."

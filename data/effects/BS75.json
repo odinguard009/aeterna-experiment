@@ -147,7 +147,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "CORE_TO_NEXUS",
@@ -156,7 +155,8 @@
        "name": [
         "Contractor Ometeotl"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "SOUL_TO_NEXUS",
@@ -429,7 +429,8 @@
        "name": [
         "Crimson"
        ]
-      }
+      },
+      "anyType": true
      }
     ]
    }
@@ -451,11 +452,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 7000
+      "bpLe": 7000,
+      "may": true
      },
      {
       "do": "SOUL_TO_NEXUS",
@@ -481,11 +482,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 7000
+      "bpLe": 7000,
+      "may": true
      },
      {
       "do": "SOUL_TO_NEXUS",
@@ -1150,12 +1151,12 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
       "kind": "any",
-      "to": "hand"
+      "to": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
@@ -1163,7 +1164,8 @@
       "if": {
        "oppHandGe": 6,
        "prev": true
-      }
+      },
+      "may": true
      }
     ],
     "spiritOnly": true
@@ -1174,12 +1176,12 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
       "kind": "any",
-      "to": "hand"
+      "to": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
@@ -1187,7 +1189,8 @@
       "if": {
        "oppHandGe": 6,
        "prev": true
-      }
+      },
+      "may": true
      }
     ],
     "spiritOnly": true
@@ -1381,6 +1384,12 @@
   ],
   "mirageNexus": {
    "name": "Contractor Indra"
+  },
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
   }
  },
  {
@@ -1861,7 +1870,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -1870,12 +1878,14 @@
       "lv": [
        2,
        3
-      ]
+      ],
+      "may": true
      },
      {
       "do": "VOID_TO_LIFE",
       "n": 1,
-      "lifeLe": 3
+      "lifeLe": 3,
+      "may": true
      }
     ]
    },
@@ -1886,7 +1896,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -1895,12 +1904,14 @@
       "lv": [
        2,
        3
-      ]
+      ],
+      "may": true
      },
      {
       "do": "VOID_TO_LIFE",
       "n": 1,
-      "lifeLe": 3
+      "lifeLe": 3,
+      "may": true
      }
     ]
    },
@@ -2265,7 +2276,10 @@
    "Grandwalker Nexus"
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
   },
   "effects": [
    {
@@ -2741,7 +2755,8 @@
        "Lava Fish"
       ]
      },
-     "costLe": 8
+     "costLe": 8,
+     "may": true
     }
    ],
    "thenFlash": true,
@@ -2816,7 +2831,8 @@
        "to": "deckBottom",
        "kind": "nexus"
       }
-     ]
+     ],
+     "ask": true
     }
    ]
   }
@@ -2977,10 +2993,10 @@
      3
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      },
      {
       "do": "LIFE_TO_RESERVE_PER_CAB",
@@ -2988,7 +3004,8 @@
        "underCostGe": 6,
        "attackStep": true,
        "oppTurn": false
-      }
+      },
+      "may": true
      }
     ],
     "onceKey": "ref"
@@ -3001,10 +3018,10 @@
      3
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      },
      {
       "do": "LIFE_TO_RESERVE_PER_CAB",
@@ -3012,7 +3029,8 @@
        "underCostGe": 6,
        "attackStep": true,
        "oppTurn": false
-      }
+      },
+      "may": true
      }
     ],
     "onceKey": "ref",
@@ -3183,7 +3201,8 @@
        "family": [
         "Prismwing"
        ]
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, during this turn, an opposing Spirit/Ultimate becomes 1000 BP. Then, you can immediately use one of the Flash effects of a \"Prismwing\" family Magic card from your Trash, without paying the cost."
@@ -3587,7 +3606,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "CORE_TO_NEXUS",
@@ -3596,7 +3614,8 @@
        "name": [
         "Contractor Mitra"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "BY",
@@ -3612,7 +3631,8 @@
        {
         "do": "REFRESH"
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "alsoBlocks": true,

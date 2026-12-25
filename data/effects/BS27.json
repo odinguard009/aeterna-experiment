@@ -1108,7 +1108,8 @@
         "do": "VOID_TO_SELF",
         "n": 1
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "When Braved (When Brave Attack) By destroying an opposing Cost 3 or less Spirit, put a core from Void to this Spirit."

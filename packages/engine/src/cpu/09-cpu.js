@@ -122,8 +122,8 @@ async function cpuMain(p) {
   await cpuRevive(p);
   await cpuAdvents(p);
   if (!p.mirageSetThisTurn && !p.mirage) {
-    const mh = p.hand.find(h => CARDS[h.id].mirage && (CARDS[h.id].effects || []).some(e => e.trigger === 'MIRAGE_OWN_LIFE' || e.trigger === 'MIRAGE_OPP_LIFE' || e.trigger === 'MIRAGE_SET') && CARDS[h.id].mirage.cost <= reserveTotal(p) && mirageUsable(p, h));
-    if (mh) { removeFrom(p.hand, mh); payCost(p, CARDS[mh.id].mirage.cost, null); checkDepletion(p); setBurst(p, mh, true); await fireFx(p, 'MIRAGE_SET', mh, {}); io.view({ type: 'board' }); await wait(400); }
+    const mh = p.hand.find(h => CARDS[h.id].mirage && (CARDS[h.id].effects || []).some(e => e.trigger === 'MIRAGE_OWN_LIFE' || e.trigger === 'MIRAGE_OPP_LIFE' || e.trigger === 'MIRAGE_SET') && mirageCost(p, CARDS[h.id]) <= reserveTotal(p) && mirageUsable(p, h));
+    if (mh) { removeFrom(p.hand, mh); payCost(p, mirageCost(p, CARDS[mh.id]), null); checkDepletion(p); setBurst(p, mh, true); await fireFx(p, 'MIRAGE_SET', mh, {}); io.view({ type: 'board' }); await wait(400); }
   }
   const setBurstCard = async () => { if (!p.burstSetThisTurn && !p.burst) { const b = cpuBurstPick(p); if (b) { setBurst(p, b); io.view({ type: 'board' }); await fireBurstSet(p); await wait(400); } } };
   if (cpuPolicy(p).burstBeforeSummons) await setBurstCard();

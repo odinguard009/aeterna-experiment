@@ -42,7 +42,8 @@
        "team": "CoZ12"
       }
      ]
-    }
+    },
+    "other": true
    }
   ]
  },
@@ -159,7 +160,7 @@
      ]
     },
     "if": {
-     "selfSoul": true
+     "srcSoul": true
     }
    }
   ]

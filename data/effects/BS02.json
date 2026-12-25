@@ -1290,7 +1290,8 @@
       "type": "Spirit"
      }
     }
-   ]
+   ],
+   "noMain": true
   }
  },
  {

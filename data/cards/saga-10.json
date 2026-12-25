@@ -7137,8 +7137,7 @@
          "to": "anyNexus",
          "match": {
           "family": [
-           "Grandwalker",
-           "Grandstone"
+           "Grandwalker"
           ],
           "color": [
            "green"
@@ -7657,7 +7656,8 @@
        ]
       },
       "orFaceDown": true,
-      "banish": true
+      "banish": true,
+      "may": true
      }
     ],
     "raw": "[LV2] (When Attacks) The opposing Bursts can't activate. Also, you can banish a Red/White/facedown card from the opposing Removed Zone."
@@ -13139,7 +13139,8 @@
       "do": "OPP_REMOVE_HAND_RANDOM"
      }
     ],
-    "raw": "[LV1][LV2] (Your Attack Step) When your \"Blade Beast\" family Spirit attacks, put a random card from the opposing Hand face-up onto the Removed Zone. This effect doesn't stack."
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Blade Beast\" family Spirit attacks, put a random card from the opposing Hand face-up onto the Removed Zone. This effect doesn't stack.",
+    "noStack": true
    },
    {
     "trigger": "ATTACKS",
@@ -13330,7 +13331,11 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced, exhaust an opposing Spirit."
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced, exhaust an opposing Spirit.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true,
@@ -13563,10 +13568,15 @@
       "match": {
        "family": [
         "Armed Machine"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
        ]
       },
       "pay": true,
-      "rest": "trash"
+      "rest": "trash",
+      "payN": 1
      }
     ],
     "raw": "[LV2] (When Attacks) You can reveal a card from your decktop. If it's an \"Armed Machine\" family Spirit/Ultimate card, you can pay one cost to summon it. Discard any remaining cards."

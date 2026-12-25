@@ -239,7 +239,16 @@
       "to": "self"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to this Spirit. If you control any Green Grandwalker Nexus, the opposing Burst can't activate via this effect."
+    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to this Spirit. If you control any Green Grandwalker Nexus, the opposing Burst can't activate via this effect.",
+    "noBurst": {
+     "nexusGe": {
+      "n": 1,
+      "family": "Grandwalker",
+      "colors": [
+       "green"
+      ]
+     }
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -5643,7 +5652,7 @@
    "Ancient Dragon",
    "Scarlet Flame"
   ],
-  "text": "| jpeffect =",
+  "text": "",
   "image": "EX003.png",
   "block": "P",
   "saga": 60,
@@ -9447,7 +9456,7 @@
    "Ancient Dragon",
    "Scarlet Flame"
   ],
-  "text": "| jpeffect =",
+  "text": "",
   "image": "P006.png",
   "block": "P",
   "saga": 60,
@@ -45330,7 +45339,7 @@
   "families": [
    "Glow Insect"
   ],
-  "text": "| jpeffect =",
+  "text": "",
   "image": "SD01-022.png",
   "block": "P",
   "saga": 60,
@@ -46753,7 +46762,10 @@
      {
       "do": "DESTROY",
       "n": 2,
-      "bpLe": 4000
+      "bpLe": 4000,
+      "match": {
+       "notKeyword": "Tribute"
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] When this Spirit becomes the target of Tribute, destroy two opposing 4000 BP or less Spirits without Tribute."
@@ -46806,7 +46818,10 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 2
+      "total": 2,
+      "match": {
+       "notKeyword": "Tribute"
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] When this Spirit becomes the target of Tribute, send two cores from any opposing Spirits without Tribute to their Trash."
@@ -46904,7 +46919,10 @@
       "do": "BOUNCE_OPP",
       "to": "deckTop",
       "kind": "spirit",
-      "bpLe": 5000
+      "bpLe": 5000,
+      "match": {
+       "notKeyword": "Tribute"
+      }
      }
     ],
     "raw": "[LV1][LV2] When this Spirit becomes the target of Tribute, return an opposing 5000 BP or less Spirit without Tribute to the decktop."
@@ -46937,7 +46955,7 @@
   "families": [
    "Winged Dragon"
   ],
-  "text": "| jpeffect =",
+  "text": "",
   "image": "SD03-001.png",
   "block": "P",
   "saga": 60,
@@ -48063,7 +48081,7 @@
   "families": [
    "Winged Dragon"
   ],
-  "text": "| jpeffect =",
+  "text": "",
   "image": "SD06-001.png",
   "block": "P",
   "saga": 60,
@@ -54499,7 +54517,7 @@
   "families": [
    "Armed Machine"
   ],
-  "text": "| jpeffect =",
+  "text": "",
   "image": "SD20-001.png",
   "block": "P",
   "saga": 60,
@@ -59154,7 +59172,14 @@
     ],
     "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate-Trigger hits, exhaust two opposing Spirits. utb"
    }
-  ]
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "costGe": 1
+   }
+  }
  },
  {
   "id": "SD28-008",
@@ -62693,7 +62718,10 @@
       "targets": 1,
       "each": 3
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true
+    }
    },
    {
     "trigger": "STATIC",
@@ -62710,7 +62738,7 @@
      3
     ],
     "if": {
-     "selfSoul": true
+     "srcSoul": true
     }
    }
   ]
@@ -66542,7 +66570,10 @@
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 3 ((Purple Core)(Purple Core))}} Summon a Cost 1 or less Purple Spirit card from your Trash, without paying the cost. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 3 ((Purple Core)(Purple Core))}} Summon a Cost 1 or less Purple Spirit card from your Trash, without paying the cost. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "purple": 2
+    }
    }
   ]
  },
@@ -68666,7 +68697,7 @@
   "families": [
    "Winged Dragon"
   ],
-  "text": "| jpeffect =",
+  "text": "",
   "image": "SD43-RV001.png",
   "block": "P",
   "saga": 60,
@@ -78800,7 +78831,8 @@
         ]
        }
       }
-     }
+     },
+     "may": true
     }
    ]
   }

@@ -2428,7 +2428,7 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 1
      }
     ],
@@ -12548,7 +12548,8 @@
       ],
       "if": {
        "utHit": true
-      }
+      },
+      "ask": true
      }
     ],
     "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, by destroying an opposing Cost 5 or less Spirit, put a core from Void to your Reserve."
@@ -17472,7 +17473,8 @@
         "do": "VOID_TO_SELF",
         "n": 1
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "When Braved (When Brave Attack) By destroying an opposing Cost 3 or less Spirit, put a core from Void to this Spirit."
@@ -27545,7 +27547,7 @@
       "n": 2,
       "if": {
        "hasSymbol": "blue",
-       "viaHS": true
+       "step": "ATTACK"
       }
      },
      {
@@ -27553,7 +27555,7 @@
       "n": 1,
       "if": {
        "hasSymbol": "blue",
-       "viaHS": true
+       "step": "ATTACK"
       }
      }
     ]

@@ -302,8 +302,7 @@
          "to": "anyNexus",
          "match": {
           "family": [
-           "Grandwalker",
-           "Grandstone"
+           "Grandwalker"
           ],
           "color": [
            "green"
@@ -446,7 +445,8 @@
        ]
       },
       "orFaceDown": true,
-      "banish": true
+      "banish": true,
+      "may": true
      }
     ],
     "raw": "[LV2] (When Attacks) The opposing Bursts can't activate. Also, you can banish a Red/White/facedown card from the opposing Removed Zone."
@@ -945,7 +945,16 @@
       "to": "self"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to this Spirit. If you control any Green Grandwalker Nexus, the opposing Burst can't activate via this effect."
+    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to this Spirit. If you control any Green Grandwalker Nexus, the opposing Burst can't activate via this effect.",
+    "noBurst": {
+     "nexusGe": {
+      "n": 1,
+      "family": "Grandwalker",
+      "colors": [
+       "green"
+      ]
+     }
+    }
    },
    {
     "trigger": "ATTACKS",

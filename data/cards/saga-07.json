@@ -4218,7 +4218,8 @@
         "not": {
          "soulPaid": true
         }
-       }
+       },
+       "may": true
       },
       {
        "do": "SUMMON_HAND",
@@ -4229,7 +4230,8 @@
        "from": "trash",
        "if": {
         "soulPaid": true
-       }
+       },
+       "may": true
       }
      ]
     }
@@ -8402,7 +8404,7 @@
     "trigger": "ATTACKS",
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 3
      }
     ],
@@ -9557,7 +9559,11 @@
       ]
      }
     ],
-    "raw": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (White Core) (White Core))}} By destroying an opposing 6000 BP or less Spirit, draw a card. After this effect resolves, put this card face-up on the Removed Zone."
+    "raw": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (White Core) (White Core))}} By destroying an opposing 6000 BP or less Spirit, draw a card. After this effect resolves, put this card face-up on the Removed Zone.",
+    "reduction": {
+     "red": 2,
+     "white": 2
+    }
    }
   ],
   "fxComplete": true,
@@ -17928,19 +17934,16 @@
      1,
      2
     ],
-    "once": true,
+    "optional": true,
     "actions": [
      {
-      "do": "BY",
-      "cost": {
-       "do": "CORE_TO_SELF",
-       "n": 1
-      },
-      "then": [
-       {
-        "do": "REFRESH"
-       }
-      ]
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "REFRESH",
+      "oncePerTurn": true
      }
     ],
     "raw": "[LV1][LV2] (When Blocks) You can put a core from the Void to this Spirit. When you've done so, once per turn, this Spirit refreshes."
@@ -23218,10 +23221,7 @@
      "n": 1
     },
     {
-     "do": "REFRESH_SPIRIT",
-     "if": {
-      "prev": true
-     }
+     "do": "REFRESH_SPIRIT"
     }
    ],
    "thenFlash": true
@@ -23821,7 +23821,10 @@
       "n": 1
      }
     ],
-    "raw": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}} Exhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}} Exhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "green": 2
+    }
    },
    {
     "trigger": "SUMMONED",
@@ -24443,7 +24446,10 @@
       "opp": true
      }
     ],
-    "raw": "Flash {{Accel|Cost 7 ( (Yellow Core) (Yellow Core))}} During this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone."
+    "raw": "Flash {{Accel|Cost 7 ( (Yellow Core) (Yellow Core))}} During this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone.",
+    "reduction": {
+     "yellow": 2
+    }
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -24831,7 +24837,7 @@
     ],
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 3
      }
     ],

@@ -646,20 +646,6 @@
   "saga": 16,
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "lv": [
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "DESTROY",
-      "bpLeSelf": true
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
-   },
-   {
     "trigger": "SUMMONED",
     "lv": [
      1,
@@ -697,6 +683,20 @@
       "per": {
        "type": "NexusBrave"
       }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
@@ -4077,8 +4077,7 @@
      "costLe": 7
     },
     {
-     "do": "MAGIC_BOTTOM",
-     "oppTurn": true
+     "do": "MAGIC_BOTTOM"
     }
    ]
   }
@@ -5050,7 +5049,8 @@
      "allowBrave": true,
      "types": [
       "Brave"
-     ]
+     ],
+     "may": true
     },
     {
      "do": "DESTROY",
@@ -7809,6 +7809,9 @@
     "family": [
      "Prismwing"
     ]
+   },
+   "reduction": {
+    "yellow": 1
    }
   },
   "effects": [
@@ -8349,7 +8352,8 @@
       "notName": [
        "The GarnetWanderwelFairy Garneta"
       ]
-     }
+     },
+     "anyType": true
     },
     {
      "do": "SUMMON_SELF"
@@ -10148,7 +10152,8 @@
       "family": [
        "Prismwing"
       ]
-     }
+     },
+     "may": true
     }
    ],
    "thenFlash": true,
@@ -11597,7 +11602,6 @@
    {
     "trigger": "STATIC",
     "flag": "FREE_REDUCTION",
-    "n": 1,
     "oppAtk": 3,
     "match": {
      "family": [
@@ -11606,7 +11610,8 @@
     },
     "lv": [
      1
-    ]
+    ],
+    "noStack": true
    }
   ]
  },
@@ -12674,7 +12679,13 @@
     ],
     "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) When your \"Lava Fish\" family Spirit/Ultimate attacks, you can send two cores, besides (Soul Core), from your Trash to that target."
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS74-009",
@@ -12921,18 +12932,19 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 12000
+      "bpLe": 12000,
+      "may": true
      },
      {
       "do": "DRAW",
       "n": 1,
       "if": {
        "soulOn": "Contractor Ometeotl"
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
@@ -12944,18 +12956,19 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 12000
+      "bpLe": 12000,
+      "may": true
      },
      {
       "do": "DRAW",
       "n": 1,
       "if": {
        "soulOn": "Contractor Ometeotl"
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
@@ -13926,7 +13939,10 @@
    }
   ],
   "mirage": {
-   "cost": 3
+   "cost": 3,
+   "reduction": {
+    "green": 2
+   }
   },
   "trashTrigger": {
    "from": [
@@ -14765,7 +14781,10 @@
        ]
       }
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true
+    }
    }
   ],
   "trashSoul": true,
@@ -15224,7 +15243,10 @@
   "block": "74",
   "saga": 16,
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
@@ -15249,7 +15271,8 @@
         "Awakened Dragon",
         "Hindida"
        ]
-      }
+      },
+      "payN": 1
      }
     ],
     "raw": "During your Main Step, you can set this card from Soul State. Mirage COST 2 (you can set this card from your Hand). During Set: When your \"Contractor Mitra\" enters Soul State, you can pay one cost to summon this Mirage. Also, while you control only one \"Contractor Mitra\" Grandwalker Nexus, that target can not be destroyed nor have its cores moved by opposing effects. [LV1][LV2] (When Summoned) You can pay one cost to summon/deploy one of your \"Awakened Dragon\"/\"Hindida\" family cards from Soul State."
@@ -15301,11 +15324,11 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "NEXUS_CORES_TO_VOID",
-      "family": "Grandwalker"
+      "family": "Grandwalker",
+      "may": true
      },
      {
       "do": "BOUNCE_OPP",
@@ -15313,7 +15336,8 @@
       "to": "deckBottom",
       "if": {
        "soulGe": 3
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -15324,11 +15348,11 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "NEXUS_CORES_TO_VOID",
-      "family": "Grandwalker"
+      "family": "Grandwalker",
+      "may": true
      },
      {
       "do": "BOUNCE_OPP",
@@ -15336,7 +15360,8 @@
       "to": "deckBottom",
       "if": {
        "soulGe": 3
-      }
+      },
+      "may": true
      }
     ],
     "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
@@ -16123,7 +16148,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -16137,12 +16161,14 @@
         "Vassal"
        ],
        "costLe": 4
-      }
+      },
+      "may": true
      },
      {
       "do": "LOOT",
       "draw": 2,
-      "discard": 2
+      "discard": 2,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can deploy up to one Cost 4 or less \"Heavenly Demon King\"/\"Vassal\" family Nexus card from your Hand/Trash, without paying the cost. After this effect resolves, you can draw two cards. When you've done so, discard two cards from your Hand."
@@ -16284,7 +16310,8 @@
       "to": "self",
       "if": {
        "prev": true
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -16308,7 +16335,8 @@
       "to": "self",
       "if": {
        "prev": true
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV2] (When Attacks/Blocks) You can summon a \"BirdBeastForceFighter NumberTen Mez\" from your Hand/Trash by paying one cost."
@@ -16328,7 +16356,8 @@
        ]
       },
       "from": "hand",
-      "pay": true
+      "pay": true,
+      "payN": 1
      },
      {
       "do": "SUMMON_HAND",
@@ -16343,7 +16372,8 @@
        "not": {
         "prev": true
        }
-      }
+      },
+      "payN": 1
      }
     ],
     "raw": "[LV2] (When Attacks/Blocks) You can summon a \"BirdBeastForceFighter NumberTen Mez\" from your Hand/Trash by paying one cost."
@@ -16363,7 +16393,8 @@
        ]
       },
       "from": "hand",
-      "pay": true
+      "pay": true,
+      "payN": 1
      },
      {
       "do": "SUMMON_HAND",
@@ -16378,7 +16409,8 @@
        "not": {
         "prev": true
        }
-      }
+      },
+      "payN": 1
      }
     ]
    }
@@ -16514,7 +16546,10 @@
    }
   ],
   "mirage": {
-   "cost": 5
+   "cost": 5,
+   "reduction": {
+    "blue": 2
+   }
   },
   "mirageNexus": {
    "name": "Contractor Nuadha",
@@ -17339,7 +17374,8 @@
          "do": "DESTROY",
          "bpLe": 12000
         }
-       ]
+       ],
+       "ask": true
       }
      ]
     }
@@ -17676,7 +17712,8 @@
        "do": "LIFE_COST_SHIELD",
        "costGe": 4
       }
-     ]
+     ],
+     "ask": true
     },
     {
      "do": "MAGIC_BOTTOM",
@@ -18864,13 +18901,11 @@
    "actions": [
     {
      "do": "NEXUS_CORE_TO_RESERVE",
-     "family": "Grandwalker"
+     "family": "Grandwalker",
+     "may": true
     },
     {
-     "do": "SUMMON_SELF",
-     "if": {
-      "prev": true
-     }
+     "do": "SUMMON_SELF"
     }
    ]
   },
@@ -18985,7 +19020,8 @@
        "Prismwing",
        "Celtica"
       ]
-     }
+     },
+     "anyType": true
     }
    ]
   },
@@ -19864,7 +19900,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "CORE_TO_NEXUS",
@@ -19873,7 +19908,8 @@
        "name": [
         "Contractor Ometeotl"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "SOUL_TO_NEXUS",
@@ -20280,7 +20316,8 @@
        "name": [
         "Crimson"
        ]
-      }
+      },
+      "anyType": true
      }
     ]
    }
@@ -20332,11 +20369,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 7000
+      "bpLe": 7000,
+      "may": true
      },
      {
       "do": "SOUL_TO_NEXUS",
@@ -20362,11 +20399,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 7000
+      "bpLe": 7000,
+      "may": true
      },
      {
       "do": "SOUL_TO_NEXUS",
@@ -21933,12 +21970,12 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
       "kind": "any",
-      "to": "hand"
+      "to": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
@@ -21946,7 +21983,8 @@
       "if": {
        "oppHandGe": 6,
        "prev": true
-      }
+      },
+      "may": true
      }
     ],
     "spiritOnly": true
@@ -21957,12 +21995,12 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
       "kind": "any",
-      "to": "hand"
+      "to": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
@@ -21970,7 +22008,8 @@
       "if": {
        "oppHandGe": 6,
        "prev": true
-      }
+      },
+      "may": true
      }
     ],
     "spiritOnly": true
@@ -22417,6 +22456,12 @@
   "rcode": "C",
   "mirageNexus": {
    "name": "Contractor Indra"
+  },
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
   }
  },
  {
@@ -23175,7 +23220,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -23184,12 +23228,14 @@
       "lv": [
        2,
        3
-      ]
+      ],
+      "may": true
      },
      {
       "do": "VOID_TO_LIFE",
       "n": 1,
-      "lifeLe": 3
+      "lifeLe": 3,
+      "may": true
      }
     ]
    },
@@ -23200,7 +23246,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -23209,12 +23254,14 @@
       "lv": [
        2,
        3
-      ]
+      ],
+      "may": true
      },
      {
       "do": "VOID_TO_LIFE",
       "n": 1,
-      "lifeLe": 3
+      "lifeLe": 3,
+      "may": true
      }
     ]
    },
@@ -23960,7 +24007,10 @@
   "image": "BS75-062.png",
   "block": "75",
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
   },
   "saga": 16,
   "bicon": [
@@ -24817,7 +24867,8 @@
        "Lava Fish"
       ]
      },
-     "costLe": 8
+     "costLe": 8,
+     "may": true
     }
    ],
    "thenFlash": true,
@@ -25010,7 +25061,8 @@
        "to": "deckBottom",
        "kind": "nexus"
       }
-     ]
+     ],
+     "ask": true
     }
    ]
   }
@@ -25374,10 +25426,10 @@
      3
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      },
      {
       "do": "LIFE_TO_RESERVE_PER_CAB",
@@ -25385,7 +25437,8 @@
        "underCostGe": 6,
        "attackStep": true,
        "oppTurn": false
-      }
+      },
+      "may": true
      }
     ],
     "onceKey": "ref"
@@ -25398,10 +25451,10 @@
      3
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      },
      {
       "do": "LIFE_TO_RESERVE_PER_CAB",
@@ -25409,7 +25462,8 @@
        "underCostGe": 6,
        "attackStep": true,
        "oppTurn": false
-      }
+      },
+      "may": true
      }
     ],
     "onceKey": "ref",
@@ -25822,7 +25876,8 @@
        "family": [
         "Prismwing"
        ]
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, during this turn, an opposing Spirit/Ultimate becomes 1000 BP. Then, you can immediately use one of the Flash effects of a \"Prismwing\" family Magic card from your Trash, without paying the cost."
@@ -26855,7 +26910,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "CORE_TO_NEXUS",
@@ -26864,7 +26918,8 @@
        "name": [
         "Contractor Mitra"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "BY",
@@ -26880,7 +26935,8 @@
        {
         "do": "REFRESH"
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "alsoBlocks": true,
@@ -30098,13 +30154,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "to": "self",
+    "flag": "SET_UNAFFECTED",
     "if": {
      "controlName": "Contractor Dairokuten Maou"
     }
@@ -30565,10 +30615,11 @@
      ]
     },
     "match": {
-     "family": [
+     "type": "Nexus",
+     "familyAll": [
+      "Heavenly Demon King",
       "Grandwalker"
-     ],
-     "type": "Nexus"
+     ]
     }
    }
   ]
@@ -33197,17 +33248,25 @@
     ],
     "once": true,
     "sameName": true,
-    "cost": {
-     "nexusToVoid": 5
-    },
     "actions": [
      {
-      "do": "MAGIC_SOUL_TAX_TURN",
-      "match": {
-       "name": [
-        "God-Sechs"
-       ]
-      }
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 5,
+       "name": "The HeavenWheelContractor Dairokuten Maou"
+      },
+      "then": [
+       {
+        "do": "MAGIC_SOUL_TAX_TURN",
+        "match": {
+         "name": [
+          "God-Sechs"
+         ]
+        }
+       }
+      ]
      }
     ]
    }
@@ -33706,7 +33765,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 2
+      "total": 2,
+      "nexus": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks/Blocks) You can send two cores from the opposing Field to the Trash."
@@ -33721,7 +33781,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 2
+      "total": 2,
+      "nexus": true
      }
     ],
     "raw": "Flash - {{Mani|\"Contractor Dairokuten Maou\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
@@ -34021,8 +34082,7 @@
      }
     ],
     "alsoBlocks": false,
-    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each).",
-    "spiritOnly": true
+    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each)."
    },
    {
     "trigger": "STATIC",
@@ -34916,7 +34976,11 @@
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 4 ( (Purple Core) (Six-Color Core))}} The opponent destroys a Spirit they control. Then, you destroy a Spirit you control. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 4 ( (Purple Core) (Six-Color Core))}} The opponent destroys a Spirit they control. Then, you destroy a Spirit you control. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "purple": 1,
+     "all": 1
+    }
    },
    {
     "trigger": "SUMMONED",
@@ -35599,7 +35663,12 @@
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (Red Core) (Six-Color Core))}} By returning an opposing non-braved Spirit to the Hand, draw a card. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (Red Core) (Six-Color Core))}} By returning an opposing non-braved Spirit to the Hand, draw a card. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "white": 1,
+     "red": 1,
+     "all": 1
+    }
    },
    {
     "trigger": "STATIC",
@@ -35938,7 +36007,11 @@
       "kind": "spirit"
      }
     ],
-    "raw": "Flash - {{Accel|Cost 6 ( (White Core) (White Core) (Six-Color Core))}} Return an opposing Spirit to the deckbottom. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 6 ( (White Core) (White Core) (Six-Color Core))}} Return an opposing Spirit to the deckbottom. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "white": 2,
+     "all": 1
+    }
    },
    {
     "trigger": "STATIC",
@@ -36463,7 +36536,11 @@
       "noFx": true
      }
     ],
-    "raw": "Flash - {{Accel|Cost 3 ( (Blue Core) (Red Core))}} Destroy an opposing Cost 3/4 Spirit, and the effects of the target destroyed by this effect can't activate. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 3 ( (Blue Core) (Red Core))}} Destroy an opposing Cost 3/4 Spirit, and the effects of the target destroyed by this effect can't activate. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "blue": 1,
+     "red": 1
+    }
    },
    {
     "trigger": "STATIC",
@@ -40092,7 +40169,10 @@
       }
      }
     ],
-    "raw": "Flash - {{Accel|Cost 3 ( (Six-Color Core))}} Put a core from the Void to your Trash. If you control any \"Bashin Dan\", instead, put a core from the Void to your Reserve. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 3 ( (Six-Color Core))}} Put a core from the Void to your Trash. If you control any \"Bashin Dan\", instead, put a core from the Void to your Reserve. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "all": 1
+    }
    },
    {
     "trigger": "STATIC",

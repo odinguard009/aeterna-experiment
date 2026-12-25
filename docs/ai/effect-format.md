@@ -711,4 +711,9 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - Action `CAN_SUMMON_TURN`: opposing "can't summon" effects don't activate this turn (BS73-TX02B). `FLASH_COST_LOCK` also stops Accel.
   - Trigger `OPP_BP0` (an opposing Spirit was brought to 0 BP, `match` as usual); it does not wait for its destruction.
   - Ultimates are not Spirits, also on the other side of a battle: `BATTLE_WIN` / `ALLY_BATTLE_WIN` / `OPP_DESTROYED_FX`, Curse, Clash, "can't block" and "can't be blocked by" read the printed clause (02k `clauseNoUlt`); opposing-side triggers carry `match.noUlt`; `burst.types` lists the card types a Burst condition names (without it: anything but a Nexus). Test `ultimate_triggers.test.mjs`.
-  - "Do A. Then, you can do B": put `may: true` on B; `optional` on the whole effect is only right when the first action is the optional one and the rest hangs on it.
+  - "Do A. Then, you can do B": put `may: true` on B; `optional` on the whole effect is only right when the first action is the optional one and the rest hangs on it.- v669 (audit 2026-12, all complete cards read):
+  - Card fields: `mirage.reduction`, `highSpeedLv` (cores of that level needed for High Speed), `costAlt.formChange` (only for Form Change).
+  - Effect fields: `noBurst: <cond>` (an opposing Burst can't answer this effect), `nexusBrave` on triggered effects, `self` on `ALLY_DESTROYS`, `noStack` on `FREE_REDUCTION`; condition `byOppFx` (opposing effects only; `byOpp` includes a lost battle).
+  - Amounts: `EventN` counts per card; `payN` = pay exactly N.
+  - Actions: `REFRESH oncePerTurn` (only the refresh is limited), `BP_TARGET blocking`, `SYMBOL_PLUS_TURN targets:2`, `VOID_TO_MATCHING all`, `OPP_CORES_TO_TRASH match/nexus/one`, `OPP_CORES_TO_RESERVE soulToo/keepOne/pool/drawOne`, `BOUNCE_OPP noBraveBp/both` (`kind:"any"` = Spirit or Nexus), `EXHAUST_OPP notBattling`, `HEAVY_EXHAUST_OPP fighting`, `CANT_BE_BLOCKED_BY whileIf`, `BLOCK_TAX kind:"magic"`.
+  - A cost belongs in a `BY` action (`cost` on the effect is read for ACTIVATE and ACCEL only); `tests/unit/card_fields_kept.test.mjs` fails when the parser drops a field.

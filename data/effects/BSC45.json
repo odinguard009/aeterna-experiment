@@ -99,7 +99,11 @@
      }
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "reduction": {
+     "red": 1,
+     "all": 1
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -722,7 +726,11 @@
       "discard": 2
      }
     ],
-    "raw": "Main - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Six-Color Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Main - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Six-Color Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone.",
+    "reduction": {
+     "blue": 2,
+     "all": 1
+    }
    }
   ]
  },

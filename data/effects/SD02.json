@@ -159,7 +159,10 @@
      {
       "do": "DESTROY",
       "n": 2,
-      "bpLe": 4000
+      "bpLe": 4000,
+      "match": {
+       "notKeyword": "Tribute"
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] When this Spirit becomes the target of Tribute, destroy two opposing 4000 BP or less Spirits without Tribute."
@@ -180,7 +183,10 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "total": 2
+      "total": 2,
+      "match": {
+       "notKeyword": "Tribute"
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] When this Spirit becomes the target of Tribute, send two cores from any opposing Spirits without Tribute to their Trash."
@@ -222,7 +228,10 @@
       "do": "BOUNCE_OPP",
       "to": "deckTop",
       "kind": "spirit",
-      "bpLe": 5000
+      "bpLe": 5000,
+      "match": {
+       "notKeyword": "Tribute"
+      }
      }
     ],
     "raw": "[LV1][LV2] When this Spirit becomes the target of Tribute, return an opposing 5000 BP or less Spirit without Tribute to the decktop."

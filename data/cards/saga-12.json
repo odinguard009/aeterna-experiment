@@ -106,10 +106,12 @@
          "prev": true
         }
        }
-      ]
+      ],
+      "ask": true
      }
     ],
-    "raw": "[LV1][LV2] (Start of Your Attack Step) You can exhaust this Spirit. When you have done so, draw a card and destroy an opposing 3000 BP or less Spirit. When this effect destroys, refresh this Spirit. This effect doesn't stack."
+    "raw": "[LV1][LV2] (Start of Your Attack Step) You can exhaust this Spirit. When you have done so, draw a card and destroy an opposing 3000 BP or less Spirit. When this effect destroys, refresh this Spirit. This effect doesn't stack.",
+    "noStack": true
    }
   ],
   "fxComplete": true,
@@ -745,11 +747,11 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "MILL",
-      "n": 3
+      "n": 3,
+      "may": true
      },
      {
       "do": "RETURN_TRASH",
@@ -762,7 +764,8 @@
         "purple",
         "blue"
        ]
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. Then, you can return a Purple/Blue \"Astroblazer\" family Spirit card from your Trash to the Hand."
@@ -9389,7 +9392,11 @@
    "Mirage"
   ],
   "mirage": {
-   "cost": 4
+   "cost": 4,
+   "reduction": {
+    "red": 2,
+    "green": 1
+   }
   },
   "effects": [
    {

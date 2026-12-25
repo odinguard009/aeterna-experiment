@@ -19,7 +19,10 @@
    "Counter"
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
   },
   "effects": [
    {
@@ -795,7 +798,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -803,7 +805,8 @@
       "to": "deckBottom",
       "lv": [
        1
-      ]
+      ],
+      "may": true
      },
      {
       "do": "BOUNCE_OPP",
@@ -814,7 +817,8 @@
       ],
       "if": {
        "oppNoAB": true
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1-2-3] (When Summoned) You can return an opposing LV1 Spirit to the deckbottom. Then, if there is any opposing Spirit under \"can't attack/block\" effects, you can return an opposing LV2 Spirit to the deckbottom."

@@ -317,7 +317,8 @@
      "do": "OPP_CORES_TO_RESERVE",
      "targets": 1,
      "each": 1,
-     "untilOne": true
+     "untilOne": true,
+     "soulToo": true
     }
    ]
   },
@@ -446,7 +447,6 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 2,
-      "each": 1,
       "if": {
        "ctrl": {
         "n": 1,
@@ -455,7 +455,8 @@
         "exhausted": true
        }
       },
-      "soulToo": true
+      "soulToo": true,
+      "pool": 2
      }
     ],
     "raw": "[LV1-2] (When Summoned) Target an opposing Spirit. Send a total of two cores from it to the Reserve. If you control any exhausted \"Bloodrouse\" family Spirit, target up to two Spirits instead. (The opponent chooses which cores to send.)"
@@ -465,13 +466,13 @@
     "lv": [
      2
     ],
-    "if": {
-     "oppDepleted": true
-    },
     "actions": [
      {
       "do": "CANT_BE_BLOCKED_BY",
-      "costLe": 4
+      "costLe": 4,
+      "whileIf": {
+       "oppDepleted": true
+      }
      }
     ],
     "raw": "[LV2] (True Release) (During Attacks) If any opposing Spirit is depleted by your effects this turn, this Spirit can't be blocked by opposing Cost 4 or less Spirits."

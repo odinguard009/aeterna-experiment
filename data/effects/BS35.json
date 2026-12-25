@@ -1412,7 +1412,8 @@
         "not": {
          "soulPaid": true
         }
-       }
+       },
+       "may": true
       },
       {
        "do": "SUMMON_HAND",
@@ -1423,7 +1424,8 @@
        "from": "trash",
        "if": {
         "soulPaid": true
-       }
+       },
+       "may": true
       }
      ]
     }

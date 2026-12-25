@@ -71,16 +71,22 @@
      2,
      3
     ],
-    "optional": true,
     "once": true,
     "sameName": true,
-    "cost": {
-     "pay": 2
-    },
     "actions": [
      {
-      "do": "DESTROY",
-      "nexus": true
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "nexus": true
+       }
+      ]
      }
     ]
    }

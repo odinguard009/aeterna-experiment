@@ -8581,20 +8581,16 @@
     "raw": "[LV1-2] (When Summoned) Target up to three opposing Spirits. Send one core from each of them to the Reserve. (The opponent chooses which cores to send.)"
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
+    "flag": "LIFE_HIT_PLUS",
     "lv": [
      2
     ],
+    "n": 1,
+    "to": "self",
     "if": {
      "oppDepleted": true
-    },
-    "actions": [
-     {
-      "do": "SYMBOL_PLUS",
-      "n": 1
-     }
-    ],
-    "raw": "[LV2] (During Attacks) When this Spirit's attack would reduce the opposing Life, if any opposing Spirit is depleted by your effects this turn, reduce +1 core."
+    }
    }
   ]
  },
@@ -10765,7 +10761,8 @@
       "discard": true
      }
     ],
-    "raw": "[LV1-2] (When Summoned) For each EX Symbol banished via this Legacy, you can reveal a card from your decktop. Discard a card among them. Return any remaining cards to the deckbottom in any order."
+    "raw": "[LV1-2] (When Summoned) For each EX Symbol banished via this Legacy, you can reveal a card from your decktop. Discard a card among them. Return any remaining cards to the deckbottom in any order.",
+    "optional": true
    }
   ]
  },
@@ -13161,8 +13158,7 @@
      "type": "Spirit"
     },
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -14185,7 +14181,7 @@
     },
     "actions": [
      {
-      "do": "CRUSH",
+      "do": "MILL_OPP",
       "n": 6
      }
     ],
@@ -14411,8 +14407,29 @@
       "sendCore": "reserve",
       "n": 1
      }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2
     ],
-    "raw": "[LV2] (True Release) (Start of Either Attack Step) You can target one of your \"Cyantree\" family Nexuses. Send one or more cores from your Field/Reserve to it, and during this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
+    "optional": true,
+    "if": {
+     "step": "ATTACK"
+    },
+    "actions": [
+     {
+      "do": "NEXUS_AS_SPIRIT",
+      "match": {
+       "family": [
+        "Cyantree"
+       ]
+      },
+      "sendCore": "reserve",
+      "n": 1
+     }
+    ]
    }
   ],
   "trueRelease": true
@@ -15606,7 +15623,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "soulMagic": "white"
  },
  {
   "id": "26RBS02-091",
@@ -15744,7 +15762,8 @@
       "type": "Nexus"
      },
      "battle": true,
-     "sendCore": "reserve"
+     "sendCore": "reserve",
+     "may": true
     },
     {
      "do": "BP_TARGET",
@@ -16118,7 +16137,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "untilOne": true
+      "untilOne": true,
+      "soulToo": true
      }
     ],
     "raw": "[LV1-2] (When Destroyed) Target an opposing Spirit. Send cores from it to the Reserve until one core remains. (The opponent choses which cores to send)"
@@ -16133,7 +16153,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 2,
-      "each": 1
+      "each": 1,
+      "soulToo": true
      }
     ],
     "raw": "[LV2] (During Attack) When blocked, target two opposing Spirits. Send one core each from them to the Reserve. (The opponent choses which cores to send)"
@@ -16349,6 +16370,7 @@
     "trigger": "ACTIVATE",
     "invoke": true,
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "when": "yourTurn",
@@ -16534,14 +16556,15 @@
      2
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
       "do": "EXHAUST_OPP",
-      "n": 1
+      "n": 1,
+      "may": true
      },
      {
-      "do": "REFRESH_SPIRIT"
+      "do": "REFRESH_SPIRIT",
+      "may": true
      }
     ]
    },
@@ -17133,7 +17156,8 @@
       "do": "DESTROY",
       "costLeSubj": true
      }
-    ]
+    ],
+    "optional": true
    }
   ],
   "trueRelease": true
@@ -18229,7 +18253,8 @@
       "targets": 1,
       "each": 1,
       "keepOne": true,
-      "costLe": 6
+      "costLe": 6,
+      "soulToo": true
      }
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) When your \"Dark Puce\" family Spirit attacks, target an opposing Cost 6 or less Spirit. Send a core from it to the Reserve. Its number of cores can't be brought to less than one. (The opponent chooses which core to send)"
@@ -18526,14 +18551,16 @@
     "optional": true,
     "actions": [
      {
-      "do": "DEPLOY_TRASH",
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "pay": true,
       "match": {
        "type": "Spirit",
        "family": [
         "Beastleptic"
-       ],
-       "costLe": 4
-      }
+       ]
+      },
+      "costLe": 4
      }
     ],
     "raw": "[LV1-2] {{Shaman|Beastleptic & Cost 4 or less}} (When Destroyed) You can target a Cost 4 or less \"Beastleptic\" family Spirit card in your Trash. Summon it."
@@ -18610,9 +18637,9 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 2,
-      "each": 1,
       "costLe": 4,
-      "drawPerDepleted": true
+      "pool": 2,
+      "drawOne": true
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target up to two opposing Cost 4 or less Spirits. Send a total of two cores, besides (Soul Core), from them to the Reserve. If it depletes, draw a card."
@@ -19401,7 +19428,8 @@
     "actions": [
      {
       "do": "HEAVY_EXHAUST_OPP",
-      "n": 1
+      "n": 1,
+      "fighting": true
      }
     ],
     "raw": "[LV2] (True Release) (During Attack/Block) {{Invoke|Flash}} Target an opposing attacking/blocking Spirit. Heavy exhaust it."
@@ -19928,7 +19956,10 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV1-2] (During Attack) When this Spirit refreshes, target an opposing Cost 3 or less exhausted Spirit. Return it to the deckbottom."
+    "raw": "[LV1-2] (During Attack) When this Spirit refreshes, target an opposing Cost 3 or less exhausted Spirit. Return it to the deckbottom.",
+    "if": {
+     "selfAttacking": true
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -20348,12 +20379,12 @@
      {
       "do": "CANT_BE_BLOCKED_BY",
       "costLe": 7,
-      "if": {
-       "onlySymbols": "white"
-      },
       "duringLv": [
        2
-      ]
+      ],
+      "whileIf": {
+       "onlySymbols": "white"
+      }
      }
     ],
     "raw": "[LV2] (True Release) (During Attack) If there is only White symbols on your Field, this Spirit can't be blocked by opposing Cost 7 or less Spirits."
@@ -21824,7 +21855,8 @@
         "n": 1,
         "forced": true
        }
-      ]
+      ],
+      "ask": true
      }
     ],
     "raw": "[LV1-2] (Your Attack Step) (Once Per Turn) When your \"Cyantree\" family Spirit attacks, if all your Nexuses have the \"Cyantree\" family, you can destroy one of your Nexuses. If destroyed, draw two cards, then return a card from your Hand to the deckbottom."
@@ -22448,7 +22480,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "keepOne": true
+      "keepOne": true,
+      "soulToo": true
      }
     ]
    },
@@ -22771,7 +22804,7 @@
     },
     "if": {
      "oppTurn": true,
-     "byOpp": true
+     "byOppFx": true
     },
     "actions": [
      {
@@ -23646,7 +23679,8 @@
   "bicon": [
    "A"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "soulMagic": "white"
  },
  {
   "id": "26RBS03-095",
@@ -24479,6 +24513,11 @@
         "Primeval Floodragon"
        ],
        "costGe": 8
+      },
+      "if": {
+       "not": {
+        "legacyGe": 2
+       }
       }
      },
      {
@@ -24490,6 +24529,7 @@
        ],
        "costGe": 8
       },
+      "targets": 2,
       "if": {
        "legacyGe": 2
       }
@@ -26110,7 +26150,8 @@
       "n": 1,
       "type": "Spirit",
       "family": "GAIM",
-      "other": true
+      "other": true,
+      "nexus": true
      }
     },
     "actions": [
@@ -27449,7 +27490,8 @@
       "n": 2000,
       "to": "pick",
       "battle": true,
-      "attacking": true
+      "attacking": true,
+      "may": true
      },
      {
       "do": "SYMBOL_TARGET",
@@ -27525,7 +27567,6 @@
      2
     ],
     "once": true,
-    "optional": true,
     "match": {
      "name": [
       "Kamen Rider Knight"
@@ -27536,12 +27577,17 @@
       "do": "BP_TARGET",
       "n": 2000,
       "to": "pick",
-      "battle": true
+      "battle": true,
+      "may": true,
+      "blocking": true
      },
      {
       "do": "GRANT_WIN_BOUNCE",
       "costIs": 8,
-      "bpLe": 5000
+      "bpLe": 5000,
+      "if": {
+       "prev": true
+      }
      }
     ],
     "raw": "[LV1-2] (Opposing Attack Step) (Once Per Turn) When your \"Kamen Rider Knight\" blocks, you can target one of your blocking Spirits. During this battle, it gains +2000 BP. Then, if it's Cost 8, during this battle, when only the opposing Spirit is destroyed by comparing BP with it, target an opposing 5000 BP or less Spirit. Return it to the Hand."
@@ -28786,15 +28832,14 @@
     "raw": "[LV1-2] (Start of Your Attack Step) You can exhaust this Spirit. If you've done so, target one of your \"EX-AID\" family Spirits. During this turn, it can't be blocked by opposing Cost 8 or more Spirits."
    },
    {
-    "trigger": "ALLY_ATTACKS",
+    "trigger": "ATTACKS",
     "lv": [
      2
     ],
     "actions": [
      {
       "do": "BLOCK_TAX",
-      "kind": "reserve",
-      "toSubject": true
+      "kind": "reserve"
      }
     ],
     "raw": "[LV2] (During Attack) When the opponent would block, unless they send a core from their Reserve to the Trash, they can't block."
@@ -30835,7 +30880,8 @@
    "cost": 5,
    "if": {
     "anyLifeLe": 3
-   }
+   },
+   "formChange": true
   }
  },
  {
@@ -40377,7 +40423,8 @@
    "allHave": {
     "team": "Blue Beat"
    },
-   "soulInReserve": true
+   "soulInReserve": true,
+   "step": "ATTACK"
   },
   "effects": [
    {
@@ -41780,7 +41827,11 @@
       {
        "do": "RETURN_TRASH",
        "match": {
-        "team": "Blue Beat"
+        "team": "Blue Beat",
+        "typeAny": [
+         "Spirit",
+         "Nexus"
+        ]
        },
        "anyType": true,
        "if": {
@@ -42098,9 +42149,8 @@
     },
     "actions": [
      {
-      "do": "SYMBOL_PLUS_TURN",
-      "color": "red",
-      "self": true
+      "do": "SYMBOL_PLUS",
+      "n": 1
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) If you control three or more exhausted Red Stella Spirits, during this battle, this Spirit gains an extra Red symbol."
@@ -44349,7 +44399,8 @@
      "do": "OPP_CORES_TO_RESERVE",
      "targets": 1,
      "each": 1,
-     "untilOne": true
+     "untilOne": true,
+     "soulToo": true
     }
    ]
   },
@@ -44585,7 +44636,6 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 2,
-      "each": 1,
       "if": {
        "ctrl": {
         "n": 1,
@@ -44594,7 +44644,8 @@
         "exhausted": true
        }
       },
-      "soulToo": true
+      "soulToo": true,
+      "pool": 2
      }
     ],
     "raw": "[LV1-2] (When Summoned) Target an opposing Spirit. Send a total of two cores from it to the Reserve. If you control any exhausted \"Bloodrouse\" family Spirit, target up to two Spirits instead. (The opponent chooses which cores to send.)"
@@ -44604,13 +44655,13 @@
     "lv": [
      2
     ],
-    "if": {
-     "oppDepleted": true
-    },
     "actions": [
      {
       "do": "CANT_BE_BLOCKED_BY",
-      "costLe": 4
+      "costLe": 4,
+      "whileIf": {
+       "oppDepleted": true
+      }
      }
     ],
     "raw": "[LV2] (True Release) (During Attacks) If any opposing Spirit is depleted by your effects this turn, this Spirit can't be blocked by opposing Cost 4 or less Spirits."
@@ -44896,7 +44947,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_MATCHING",
@@ -44906,7 +44956,8 @@
        "family": [
         "Armored Fish"
        ]
-      }
+      },
+      "may": true
      },
      {
       "do": "REFRESH_SPIRIT",
@@ -44917,7 +44968,8 @@
         "family": "Armored Fish",
         "exhausted": true
        }
-      }
+      },
+      "may": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) Besides this Spirit, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it. Then, if you control any exhausted \"Armored Fish\" family Spirit, you can target one of your Spirits. Refresh it."
@@ -46586,7 +46638,8 @@
         "family": "Mineroid",
         "exhausted": true
        }
-      }
+      },
+      "may": true
      },
      {
       "do": "BOUNCE_OPP",
@@ -47206,7 +47259,10 @@
     ],
     "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you destroy any opposing 0 BP Spirit via your Spirit effects, draw a card.",
     "once": true,
-    "sameName": true
+    "sameName": true,
+    "bySrc": {
+     "type": "Spirit"
+    }
    }
   ],
   "trueRelease": true
@@ -48529,15 +48585,14 @@
     "raw": "[LV1-2] (When Summoned) Target an opposing Cost 4 or less Spirit. Destroy it. If you control three or more Nexuses, the targeting Cost becomes 6 or less instead."
    },
    {
-    "trigger": "ALLY_ATTACKS",
+    "trigger": "ATTACKS",
     "lv": [
      2
     ],
     "actions": [
      {
       "do": "BLOCK_TAX",
-      "kind": "exhaust",
-      "toSubject": true
+      "kind": "exhaust"
      }
     ],
     "raw": "[LV2] (True Release) (During Attack) When the opponent would block, unless they exhaust a Spirit they control other than the blocking Spirit, they can't block."

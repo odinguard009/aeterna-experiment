@@ -90,13 +90,14 @@ async function intentCast(p, inst) {
 async function intentMirage(p, inst) {
   const card = CARDS[inst.id];
   if (!card.mirage || p.mirageSetThisTurn || !mirageUsable(p, inst)) return false;
-  const c = card.mirage.cost; let plan = null;
+  const c = mirageCost(p, card); let plan = null;
   const zone = () => p.hand.includes(inst) ? p.hand : card.mirageNexus && card.mirageNexus.soul && p.soulState.includes(inst) ? p.soulState : null;      // v433 Sat: set from Soul State
   if (!zone()) return false;
   if (wantPayChoice(p, c, 0)) { plan = await askPayment(p, card, c, 0); if (!plan) return false; }
   if (!seatCan(p.key) || !isMainStep() || !zone() || p.mirageSetThisTurn) return false;
+  const old = zone() === p.soulState ? p.mirage : null;
   removeFrom(zone(), inst); inst.inSoulState = false; payCost(p, c, plan); checkDepletion(p);
-  setBurst(p, inst, true); boardView();
+  setBurst(p, inst, true); if (old) toSoulState(p, old); boardView();      // set from Soul State: the replaced Mirage enters Soul State (official Q&A BS74-047)
   await fireFx(p, 'MIRAGE_SET', inst, {});      // v341 During Set (When Set)
   return true;
 }

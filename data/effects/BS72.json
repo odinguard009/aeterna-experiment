@@ -111,20 +111,6 @@
   "id": "BS72-014",
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "lv": [
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "DESTROY",
-      "bpLeSelf": true
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
-   },
-   {
     "trigger": "SUMMONED",
     "lv": [
      1,
@@ -162,6 +148,20 @@
       "per": {
        "type": "NexusBrave"
       }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
@@ -1421,8 +1421,7 @@
      "costLe": 7
     },
     {
-     "do": "MAGIC_BOTTOM",
-     "oppTurn": true
+     "do": "MAGIC_BOTTOM"
     }
    ]
   }
@@ -1806,7 +1805,8 @@
      "allowBrave": true,
      "types": [
       "Brave"
-     ]
+     ],
+     "may": true
     },
     {
      "do": "DESTROY",

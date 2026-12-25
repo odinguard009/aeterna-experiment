@@ -158,7 +158,7 @@
     "bp": 10000,
     "to": "own",
     "if": {
-     "selfSoul": true
+     "srcSoul": true
     },
     "match": {
      "family": [
@@ -547,12 +547,19 @@
      2
     ],
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "byOppFx": true
     },
     "actions": [
      {
       "do": "OPP_DISCARD",
-      "n": 1
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "EventN"
+       }
+      }
      }
     ],
     "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand is increased due to an opposing effect, for each card increased, the opponent discards a card from their Hand."
@@ -1202,7 +1209,8 @@
           "name": [
            "WisdomKing",
            "Douji"
-          ]
+          ],
+          "soul": true
          }
         }
        }
@@ -1216,7 +1224,8 @@
          "name": [
           "WisdomKing",
           "Douji"
-         ]
+         ],
+         "soul": true
         }
        }
       }

@@ -537,7 +537,8 @@
         "family": "Mineroid",
         "exhausted": true
        }
-      }
+      },
+      "may": true
      },
      {
       "do": "BOUNCE_OPP",

@@ -4552,20 +4552,16 @@
     "raw": "[LV1-2] (When Summoned) Target up to three opposing Spirits. Send one core from each of them to the Reserve. (The opponent chooses which cores to send.)"
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
+    "flag": "LIFE_HIT_PLUS",
     "lv": [
      2
     ],
+    "n": 1,
+    "to": "self",
     "if": {
      "oppDepleted": true
-    },
-    "actions": [
-     {
-      "do": "SYMBOL_PLUS",
-      "n": 1
-     }
-    ],
-    "raw": "[LV2] (During Attacks) When this Spirit's attack would reduce the opposing Life, if any opposing Spirit is depleted by your effects this turn, reduce +1 core."
+    }
    }
   ]
  },

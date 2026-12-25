@@ -825,7 +825,8 @@
      {
       "do": "BP_MINUS",
       "n": 10000,
-      "targets": 3
+      "targets": 3,
+      "zeroDestroy": true
      }
     ]
    },
@@ -844,7 +845,8 @@
     "actions": [
      {
       "do": "BP_MINUS",
-      "n": 10000
+      "n": 10000,
+      "zeroDestroy": true
      }
     ]
    },
