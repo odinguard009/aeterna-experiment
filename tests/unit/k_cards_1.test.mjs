@@ -180,7 +180,7 @@ test('K-109 26RBS02-X01 Gene-Rose: LV1 gives a Red Spirit +3000 BP at Start of A
   const r = await page.evaluate(`(async () => { ${SETUP}
     const g = BS.mkInst('26RBS02-X01'); g.cores = 3; P.spirits.push(g);
     const b0 = bpOf(g); await BS.fireFx(P, 'START_ATTACK', null, {}); const up = bpOf(g) - b0;
-    g.bpMod = 10000; P.deck.unshift(BS.mkInst('26RBS03-005')); const h = P.hand.length;
+    g.bpMod = 10000; G.active = P.key; G.step = 5; P.deck.unshift(BS.mkInst('26RBS03-005')); const h = P.hand.length;
     await BS.fireFx(P, 'ALLY_LIFE_HIT', null, { attacker: g });
     return [up, P.hand.length - h, P.deck.length]; })()`);
   assert.equal(r[0], 3000, JSON.stringify(r));
@@ -205,7 +205,7 @@ test('K-111 26RBS02-078 Great Shield of Bubbles: green Floodragon Life hit heavy
     const n = BS.mkInst('26RBS02-078'); n.cores = 3; P.nexus.push(n);
     const a = BS.mkInst('26RBS02-029'); a.cores = 2; P.spirits.push(a);
     const v = BS.mkInst('26RBS01-001'); v.cores = 1; v.exhausted = true; O.spirits.push(v);
-    G.active = P.key; G.turnNo = G.turnNo || 1;
+    G.active = P.key; G.step = 5; G.turnNo = G.turnNo || 1;
     await BS.fireFx(P, 'ALLY_LIFE_HIT', null, { attacker: a });
     const heavy = !!v.heavy;
     const rr = BS.mkInst('26RBS02-089'); P.trash.push(rr); const h0 = P.hand.length;
@@ -326,7 +326,7 @@ test('K-116 26RBS03-054: LV1 picks another own Spirit that opposing 8000 BP or l
 test('K-117 26RBS03-077: LV1 purple Spirit blocked -> 1 core from an opposing Spirit (keeps one); LV2 life hit -> 1 core from a Cost 6 or less Spirit', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${SETUP}
-    G.active = P.key; G.turnNo = G.turnNo || 1;
+    G.active = P.key; G.step = 5; G.turnNo = G.turnNo || 1;
     const n = BS.mkInst('26RBS03-077'); n.cores = BS.CARDS['26RBS03-077'].levels[1].cores; P.nexus.push(n);
     const pid = Object.keys(BS.CARDS).find(k => { const c = BS.CARDS[k]; return c.type === 'Spirit' && (c.colors || [c.symbol]).includes('purple') && c.cost <= 3; });
     const att = BS.mkInst(pid); att.cores = 1; P.spirits.push(att);

@@ -549,7 +549,7 @@ Object.assign(FX_ACTIONS, {
       await fireFx(c.p, 'LIFE_UP', null, {});      // v191 "When your Life increases"
     } } });
 
-/* v0.205 MAGIC_SHIELD {match}: "Target one of your <X> Spirits. During this battle, it can't be targeted by opposing Magic effects." Mark noMagicB = the battle number, read by fxImmune (house reading: opposing Magic effects do not affect it, like Armor for Magic only). */
+/* v0.205 MAGIC_SHIELD {match}: "Target one of your <X> Spirits. During this battle, it can't be targeted by opposing Magic effects." Mark noMagicB = the battle number, read by targetBlocked (02k): Magic that names no target still affects it. */
 FX_ACTIONS.MAGIC_SHIELD = {
   chk: a => a.match == null || hasMatch(a.match),
   txt: () => "during this battle, one of your matching Spirits can't be targeted by opposing Magic effects",

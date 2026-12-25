@@ -85263,7 +85263,7 @@
      "do": "DESTROY",
      "bpLe": 10000,
      "noFxIf": {
-      "hasName": "Mugen"
+      "hasNameAny": "Mugen"
      }
     }
    ]

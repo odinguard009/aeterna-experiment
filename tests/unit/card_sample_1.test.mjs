@@ -80,7 +80,7 @@ test('SD19-007 destroys 3000 BP or less when it attacks or blocks and draws with
   await is(`const r = []; for (const [bp, ult] of [[3000, true], [3000, false], [4000, true]]) { P.spirits = []; O.spirits = []; P.hand = []; put(O, def({ bp })); if (ult) put(P, def({ type: 'Ultimate' })); await attack(at(P, 'SD19-007', 1)); r.push([on(O), P.hand.length]); } return r;`, [[0, 1], [0, 0], [1, 1]]);
 });
 test('BS01-107 draws when the own Life is reduced and cores the Reserve at LV2', async () => {
-  await is(`const r = []; for (const lv of [1, 2]) { P.nexus = []; P.hand = []; P.reserve.n = 0; at(P, 'BS01-107', lv); await fireFx(P, 'OWN_LIFE_HIT', null, { attacker: put(O, plain) }); r.push([P.hand.length, P.reserve.n]); } return r;`, [[1, 0], [1, 1]]);
+  await is(`const r = []; for (const lv of [1, 2]) { P.nexus = []; P.hand = []; P.reserve.n = 0; at(P, 'BS01-107', lv); await fireFx(P, 'OWN_LIFE_HIT', null, { attacker: put(O, plain), byOpp: true }); r.push([P.hand.length, P.reserve.n]); } return r;`, [[1, 0], [1, 1]]);
 });
 test('BS76-060 counts up and destroys a Nexus whose own effects stay silent', async () => {
   await is(`const nx = def({ type: 'Nexus', levels: [{ lv: 1, cores: 0 }], effects: [{ trigger: 'DESTROYED', actions: [{ do: 'DRAW', n: 1 }] }] }); put(O, nx, 0); P.count = 0; await fireFx(P, 'SUMMONED', put(P, 'BS76-060', 1), {}); await flushBursts(); return [P.count, O.nexus.length, O.hand.length];`, [1, 0, 0]);

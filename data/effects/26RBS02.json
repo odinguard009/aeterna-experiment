@@ -40,7 +40,8 @@
     ],
     "self": true,
     "if": {
-     "selfBpGe": 10000
+     "selfBpGe": 10000,
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -48,7 +49,8 @@
       "bpLe": 7000
      }
     ],
-    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, if this Spirit has 10000 BP or more, target an opposing 7000 BP or less Spirit. Destroy it."
+    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, if this Spirit has 10000 BP or more, target an opposing 7000 BP or less Spirit. Destroy it.",
+    "lifeFx": "by"
    }
   ]
  },
@@ -1125,7 +1127,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "lifeFx": "any"
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -1190,7 +1193,8 @@
       }
      }
     ],
-    "raw": "[LV2] (During Attack) When the opposing Life is reduced, you can discard your entire Hand. When one or more card is discarded, draw three cards."
+    "raw": "[LV2] (During Attack) When the opposing Life is reduced, you can discard your entire Hand. When one or more card is discarded, draw three cards.",
+    "lifeFx": "any"
    }
   ]
  },
@@ -2717,7 +2721,12 @@
      }
     ],
     "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your Green \"Primeval Floodragon\" family Spirit reduces the opposing Life, target an opposing Cost 5 or less exhausted Spirit. Heavy exhaust it.",
-    "sameName": true
+    "sameName": true,
+    "lifeFx": "by",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -3016,7 +3025,11 @@
       "costLe": 3
      }
     ],
-    "raw": "[LV2] (Opposing Attack Step) When your Life is reduced, target an opposing Cost 3 or less Spirit. Destroy it."
+    "raw": "[LV2] (Opposing Attack Step) When your Life is reduced, target an opposing Cost 3 or less Spirit. Destroy it.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true
@@ -3449,7 +3462,12 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When the opposing Life is reduced by your 10000 BP or more Spirit, you can reveal a card from your decktop. If that's a \"Red Cloud\" family Spirit card, add it to the Hand. Return any remaining card to the deckbottom."
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When the opposing Life is reduced by your 10000 BP or more Spirit, you can reveal a card from your decktop. If that's a \"Red Cloud\" family Spirit card, add it to the Hand. Return any remaining card to the deckbottom.",
+    "lifeFx": "by",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ],
   "trueRelease": true

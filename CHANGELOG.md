@@ -17,8 +17,14 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - Costs that were printed but never paid: BSC48-CX02 (five cores from the Nexus) and BS77-005 (two cost). BS72-058 now works while combined with a Nexus; BS71-057 answers only for itself.
 - Clash and its first English name Rage are one keyword.
 - New checks for every complete card: no field of its effect data is dropped on load, and its keyword heads (Mirage, Accel, Soul Magic, summon condition, Burst, Manifest, Contract Advent) agree with its data.
-- Known small differences, left as they are: 11 old cards that say "a Spirit" (BS01-024, BS01-036, BS01-090 ...) offer only opposing Spirits; 26RBS01-026, 26RSD02-009, 26RBS03-093 and SD01-005 differ in one rare case each.
-- Not checked: a real phone; the taste of the music was not judged by ear, only its length and loudness were measured. A new sample of 100 cards comes next.
+- **Second sample of 100 random cards: 13 were still wrong** (22 the first time), so new cards wait. Those 13 and 51 more with the same mistakes are corrected (`docs/reports/card-sample-2-2026-12.md`):
+  - Legacy works on the 12 cards that print it but could not use it;
+  - "when your / the opposing Life is reduced" also answers effects, not only attacks;
+  - old cards that say "a Spirit" let you pick your own as well; the CPU still picks yours;
+  - "can't be targeted by Magic" no longer stops Magic that targets nothing;
+  - BS64-002 keeps two cores (not three), BS73-024 protects the LV cost, 26RBS03-093 and BS17-002 follow their text.
+- Known small differences, left as they are: 26RBS01-026, 26RSD02-009 and SD01-005 differ in one rare case each.
+- Not checked: a real phone; the taste of the music was not judged by ear, only its length and loudness were measured.
 
 ## v0.276.0
 - **Card audit: about 180 complete cards corrected, no new cards.** 100 random complete cards were compared with their official text and run in the real engine: **22 of 100 did not follow it exactly**, mostly in side cases. The same mistakes were then looked for in every complete card and fixed. The cards outside the sample were checked for those patterns only, not read one by one yet; that comes next, and new cards wait for it.

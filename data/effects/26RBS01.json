@@ -3173,7 +3173,8 @@
      }
     ],
     "raw": "[LV2] (Your Attack Step) (CSOPT) When the opposing Life is reduced by your Spirit with Shamanism, you can draw a card.",
-    "sameName": true
+    "sameName": true,
+    "lifeFx": "by"
    }
   ]
  },
@@ -3387,7 +3388,12 @@
       }
      }
     ],
-    "raw": "[LV2] (Opposing Attack Step) (Can't Stack) When your Life is reduced by the opponent, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it."
+    "raw": "[LV2] (Opposing Attack Step) (Can't Stack) When your Life is reduced by the opponent, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it.",
+    "if": {
+     "byOpp": true,
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true

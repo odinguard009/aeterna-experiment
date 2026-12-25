@@ -92,7 +92,7 @@
    {
     "trigger": "MIRAGE_OPP_LIFE",
     "if": {
-     "hasName": "Siegwurm"
+     "hasNameAny": "Siegwurm"
     },
     "actions": [
      {
@@ -3918,7 +3918,12 @@
        ]
       }
      }
-    ]
+    ],
+    "lifeFx": "any",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    },
    {
     "trigger": "STATIC",

@@ -1728,7 +1728,7 @@
    },
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "own",
     "lv": [
      2

@@ -84,7 +84,7 @@ function parseCond(c) {
     const okByOwn = k === 'byOwnFx' && !!v && typeof v === 'object' && Array.isArray(v.family) && v.family.length > 0 && v.family.every(x => typeof x === 'string' && x);
     const okTrash = (k === 'trashGe' || k === 'removedMatchGe') && !!v && typeof v === 'object' && Number.isInteger(v.n) && v.n >= 1 && v.n <= 20 && hasMatch(v.match);
     const okMagic = k === 'magicUsed' && !!v && typeof v === 'object' && [].concat(v.name || [], v.family || []).every(x => typeof x === 'string')
-      && (v.type == null || ['Spirit', 'Nexus', 'Magic', 'Brave'].includes(v.type)) && Object.keys(v).every(y => ['name', 'family', 'type', 'color', 'costGe', 'costLe', 'team'].includes(y)) && (v.team == null || typeof v.team === 'string');   // v0.116 "if you used a <family> Magic card this turn"
+      && (v.type == null || ['Spirit', 'Nexus', 'Magic', 'Brave'].includes(v.type)) && Object.keys(v).every(y => ['name', 'family', 'type', 'color', 'costGe', 'costLe', 'team', 'main'].includes(y)) && (v.team == null || typeof v.team === 'string');   // v0.116 "if you used a <family> Magic card this turn"
     const okTrashM = k === 'trashAllMatch' && hasMatch(v);
     const okOppCtrl = (k === 'ownCtrlMatch' || k === 'oppCtrlMatch' || k === 'milledMatch' || k === 'discardedMatch') && hasMatch(v);      // v198 "If the opponent controls a Cost N or less Spirit"
     if (!cond2Ok(k, v) && !okInt && !okStr && !okBool && !okCol && !okStep && !okCtrl && !okNexus && !okS1 && !okTrash && !okByOwn && !okMagic && !okOppCtrl && !okTrashM && !okSym && !okOnlySym && !okMirCol) return { error: `unknown or invalid condition "${k}" (${[...FX_COND_KEYS].join(', ')})` };
@@ -156,7 +156,7 @@ function parseEffects(arr) {
       if (e.spiritFx === true && e.flag === 'NO_END_ATTACK') o.spiritFx = true;      // v623 "can't end the Attack Step via Spirit effects"
       if (e.flag === 'UNAFFECTED' && e.soulToo === true) o.soulToo = true;      // v460 also while in Soul State
       if (e.flag === 'CORE_SAFE') {                               // v190 "the cores can't be moved / can't be brought to less than one"
-        if (!['move', 'floor', 'floor3'].includes(e.mode)) return { error: 'CORE_SAFE "mode" must be "move", "floor" or "floor3"' };
+        if (!['move', 'floor', 'floor2', 'floor3'].includes(e.mode)) return { error: 'CORE_SAFE "mode" must be move, floor, floor2 or floor3' };
         o.mode = e.mode; o.to = ['self', 'own', 'oppBlockers', 'every'].includes(e.to) ? e.to : 'self';
         if (o.to !== 'self' && o.to !== 'every' && !o.match) return { error: 'CORE_SAFE "to" own/oppBlockers needs a "match"' };
       }
@@ -312,7 +312,7 @@ function parseEffects(arr) {
         if (typeof e.forTeam !== 'string' || !e.forTeam) return { error: 'COST_RELIEF needs "forTeam" (the team whose effects are paid for)' };
         o.n = e.n; o.forTeam = e.forTeam;
       }
-      if (e.flag === 'UNAFFECTED' && e.from != null) {               // v0.58 Armor / Heavy Armor / Ultra Armor / "unaffected by opposing <colour> <types> effects"
+      if ((e.flag === 'UNAFFECTED' || e.flag === 'NO_TARGET') && e.from != null) {               // v0.58 Armor / Heavy Armor / Ultra Armor / "unaffected by opposing <colour> <types> effects"
         const f = e.from, TY = ['Spirit', 'Brave', 'Nexus', 'Magic', 'Ultimate'];
         if (typeof f !== 'object' || (f.colors != null && (!Array.isArray(f.colors) || !f.colors.length || f.colors.some(x => !COLORS.includes(x))))
           || (f.types != null && (!Array.isArray(f.types) || !f.types.length || f.types.some(x => !TY.includes(x))))
@@ -348,6 +348,7 @@ function parseEffects(arr) {
       if (e.viaHoly === true && e.trigger === 'LIFE_UP') o.viaHoly = true;      // v578 LIFE_UP only via Holy Life
       if (e.noStack === true) o.noStack = true;      // v0.40: "your other X" / "(Can't Stack)"
       if (e.attackingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.attackingOnly = true;   // v0.72 (During Attack): only as the attacker
+      if (e.lifeFx != null) { if (e.trigger !== 'ALLY_LIFE_HIT' || !['any', 'by'].includes(e.lifeFx)) return { error: '"lifeFx" (ALLY_LIFE_HIT only) must be "any" or "by"' }; o.lifeFx = e.lifeFx; } if (e.byAttack === true && e.trigger === 'OWN_LIFE_HIT') o.byAttack = true;      // v670
       if (e.blockingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.blockingOnly = true;   // v0.74 (When Blocks) battle result: only as the blocker
       if (e.alsoBlocks && e.trigger === 'ATTACKS') o.alsoBlocks = true; if (e.alsoDepleted === true && (e.trigger === 'DESTROYED' || e.trigger === 'OPP_DESTROYED_FX')) o.alsoDepleted = true;      // v0.177 "(When Depleted/Destroyed by the Opponent)"
       if (e.trigger === 'EXHAUSTED_FX') { if (['own', 'opp', 'any'].includes(e.exSide)) o.exSide = e.exSide; if (['own', 'opp', 'any'].includes(e.cause)) o.cause = e.cause; }      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect

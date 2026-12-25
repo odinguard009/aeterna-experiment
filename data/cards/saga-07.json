@@ -527,7 +527,8 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "During Seal [LV2] (When Attacks) When the opposing Life is reduced, refresh this Spirit."
+    "raw": "During Seal [LV2] (When Attacks) When the opposing Life is reduced, refresh this Spirit.",
+    "lifeFx": "any"
    }
   ]
  },
@@ -22848,7 +22849,12 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true,
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    },
    {
     "trigger": "ALLY_BLOCKED",

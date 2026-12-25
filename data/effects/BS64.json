@@ -6,7 +6,7 @@
    {
     "trigger": "STATIC",
     "flag": "CORE_SAFE",
-    "mode": "floor3",
+    "mode": "floor2",
     "lv": [
      1,
      2
@@ -16,7 +16,7 @@
    {
     "trigger": "STATIC",
     "flag": "CORE_SAFE",
-    "mode": "floor3",
+    "mode": "floor2",
     "lv": [
      1,
      2

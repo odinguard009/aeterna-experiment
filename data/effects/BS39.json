@@ -1058,7 +1058,12 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true,
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    },
    {
     "trigger": "ALLY_BLOCKED",

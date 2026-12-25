@@ -357,7 +357,7 @@
     ],
     "optional": true,
     "if": {
-     "hasName": "Petit Stark"
+     "hasNameAny": "Petit Stark"
     },
     "actions": [
      {

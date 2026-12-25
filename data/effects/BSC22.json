@@ -368,9 +368,12 @@
     ],
     "actions": [
      {
-      "do": "DESTROY",
-      "match": {
-       "keyword": "High Speed"
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "match": {
+        "keyword": "High Speed"
+       }
       }
      }
     ],
@@ -524,9 +527,13 @@
     ],
     "actions": [
      {
-      "do": "EXHAUST_OPP",
+      "do": "EITHER_SIDE",
       "n": 2,
-      "upTo": true
+      "upTo": true,
+      "then": {
+       "do": "EXHAUST_OPP",
+       "n": 1
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Exhaust up to two Spirits."
@@ -1241,9 +1248,12 @@
     ],
     "actions": [
      {
-      "do": "BOUNCE_OPP",
-      "to": "hand",
-      "kind": "spirit"
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "BOUNCE_OPP",
+       "to": "hand",
+       "kind": "spirit"
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Return a Spirit to its owner's Hand."
@@ -1418,9 +1428,12 @@
    "value": 0,
    "actions": [
     {
-     "do": "OPP_CORES_TO_RESERVE",
-     "targets": 1,
-     "each": 1
+     "do": "EITHER_SIDE",
+     "then": {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
     }
    ]
   }

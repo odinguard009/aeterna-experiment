@@ -1067,7 +1067,12 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "byAttack": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -1080,7 +1085,12 @@
       "n": 2
      }
     ],
-    "braved": true
+    "braved": true,
+    "byAttack": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true

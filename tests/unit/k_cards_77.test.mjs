@@ -152,13 +152,13 @@ test('K-610 Twilight Fantasia Song: Life hit with Life 3 or less adds a Life whi
   assert.deepEqual(r, [1, 0], JSON.stringify(r));
 });
 
-test('K-611 Guard Effect: opposing Magic cannot affect the shielded Spirit this battle, opposing Spirit effects can, and the next battle clears it', async () => {
+test('K-611 Guard Effect: opposing Magic cannot target the shielded Spirit this battle, opposing Spirit effects can, and the next battle clears it', async () => {
   const { page } = await sharedBoard();
   const r = await ev(page, `
     const w = put(P, find(c => (c.colors || []).includes('white'))); G.battleNo = 6;
     await run(P, O, BS.mkInst('26RBS01-119'), BS.CARDS['26RBS01-119'].magic.actions);
     const magic = BS.mkInst('26RBS01-125'), spirit = BS.mkInst(find(c => !(c.colors || []).includes('white')));
-    const imm = src => BS.fxImmune(P, w, { p: O, src });
+    const imm = src => !BS.FX_ACTIONS.DESTROY.cands({ p: O, opp: P, src, ctx: {} }, { do: 'DESTROY', costLe: 30 }).includes(w);
     const res = [imm(magic), imm(spirit)];
     G.battleNo = 7; res.push(imm(magic));
     return res;`);

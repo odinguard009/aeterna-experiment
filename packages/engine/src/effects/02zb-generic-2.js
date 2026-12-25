@@ -315,3 +315,32 @@ FX_ACTIONS.CANT_ATTACK_PICK = {
     if (!t) { c.ctx.did = false; return; }
     t.noAtkTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${CARDS[t.id].name} can't attack during this turn.`); io.view({ type: 'board' });
   } };
+
+/* v670 EITHER_SIDE {then, n?, upTo?}: old texts that say "a Spirit" (not "an opposing Spirit"): the owner may also pick a Spirit of their own. `then` is DESTROY / EXHAUST_OPP / BOUNCE_OPP /
+   OPP_CORES_TO_RESERVE, run as it is on an opposing pick (ctx.only); the same thing is done here to an own one. shortcut: the CPU always picks the opposing side, upgrade when its own side pays off. */
+const EITHER_OPS = {
+  DESTROY: (c, t) => { removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p); },
+  EXHAUST_OPP: async (c, t) => { t.exhausted = true; log(`${CARDS[t.id].name} is exhausted.`); await exhaustedFx(c.p, c.src, [t]); },
+  BOUNCE_OPP: (c, t) => { bounceCard(c.p, t, 'hand'); checkDepletion(c.p); },
+  OPP_CORES_TO_RESERVE: (c, t) => { if (t.cores > 0) { coreEv(c.p, 'core', t.uid, 'reserve'); t.cores--; c.p.reserve.n++; } else { t.soul = false; c.p.reserve.soul = true; } log(`A core from ${CARDS[t.id].name} goes to the Reserve.`); checkDepletion(c.p); },
+};
+const eitherOwn = (c, x) => c.p.cpu ? [] : c.p.spirits.filter(t => (x.bpLe == null || bpOf(t) <= x.bpLe) && (x.costLe == null || ccost(CARDS[t.id], t) <= x.costLe) && (!x.bpEqSelf || (t !== c.src && bpOf(t) === bpOf(c.src)))
+  && (!x.match || fxMatch(CARDS[t.id], x.match, t)) && (x.do !== 'EXHAUST_OPP' || !t.exhausted) && (x.do !== 'OPP_CORES_TO_RESERVE' || t.cores > 0 || t.soul));
+FX_ACTIONS.EITHER_SIDE = {
+  chk: a => !!a.then && !!EITHER_OPS[a.then.do] && !!FX_ACTIONS[a.then.do].chk(a.then) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 3)) && (a.upTo == null || a.upTo === true) && Object.keys(a).every(k => ['do', 'then', 'n', 'upTo', 'if', 'may'].includes(k)),
+  txt: a => `${FX_ACTIONS[a.then.do].txt(a.then)}${a.n > 1 ? ` (${a.upTo ? 'up to ' : ''}${a.n} times)` : ''}, or do it to a Spirit of your own`,
+  cands: (c, a) => FX_ACTIONS[a.then.do].cands(c, a.then).filter(t => c.opp.spirits.includes(t)).concat(eitherOwn(c, a.then)),
+  can: (c, a) => FX_ACTIONS.EITHER_SIDE.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const done = []; c.ctx.did = false;
+    for (let i = 0; i < (a.n || 1); i++) {
+      const L = FX_ACTIONS.EITHER_SIDE.cands(c, a).filter(t => !done.includes(t)); if (!L.length) break;
+      if (i && a.upTo && !c.p.cpu && !await ask({ title: '✨ ' + esc(CARDS[c.src.id].name), html: 'Pick another Spirit?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }, c.p.key)) break;
+      const t = c.p.cpu ? null : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap a Spirit of either side (glowing).`); if (!t && !c.p.cpu) break;
+      if (t) done.push(t);
+      if (t && c.p.spirits.includes(t)) { await EITHER_OPS[a.then.do](c, t); c.ctx.did = true; continue; }
+      const keep = c.ctx.only; if (t) c.ctx.only = [t];
+      try { await FX_ACTIONS[a.then.do].run(c, a.then); } finally { c.ctx.only = keep; }
+    }
+    if (done.length) c.ctx.did = true; io.view({ type: 'board' });
+  } };

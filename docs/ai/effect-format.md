@@ -711,9 +711,16 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - Action `CAN_SUMMON_TURN`: opposing "can't summon" effects don't activate this turn (BS73-TX02B). `FLASH_COST_LOCK` also stops Accel.
   - Trigger `OPP_BP0` (an opposing Spirit was brought to 0 BP, `match` as usual); it does not wait for its destruction.
   - Ultimates are not Spirits, also on the other side of a battle: `BATTLE_WIN` / `ALLY_BATTLE_WIN` / `OPP_DESTROYED_FX`, Curse, Clash, "can't block" and "can't be blocked by" read the printed clause (02k `clauseNoUlt`); opposing-side triggers carry `match.noUlt`; `burst.types` lists the card types a Burst condition names (without it: anything but a Nexus). Test `ultimate_triggers.test.mjs`.
-  - "Do A. Then, you can do B": put `may: true` on B; `optional` on the whole effect is only right when the first action is the optional one and the rest hangs on it.- v669 (audit 2026-12, all complete cards read):
+  - "Do A. Then, you can do B": put `may: true` on B; `optional` on the whole effect is only right when the first action is the optional one and the rest hangs on it.
+- v669 (audit 2026-12, all complete cards read):
   - Card fields: `mirage.reduction`, `highSpeedLv` (cores of that level needed for High Speed), `costAlt.formChange` (only for Form Change).
   - Effect fields: `noBurst: <cond>` (an opposing Burst can't answer this effect), `nexusBrave` on triggered effects, `self` on `ALLY_DESTROYS`, `noStack` on `FREE_REDUCTION`; condition `byOppFx` (opposing effects only; `byOpp` includes a lost battle).
   - Amounts: `EventN` counts per card; `payN` = pay exactly N.
   - Actions: `REFRESH oncePerTurn` (only the refresh is limited), `BP_TARGET blocking`, `SYMBOL_PLUS_TURN targets:2`, `VOID_TO_MATCHING all`, `OPP_CORES_TO_TRASH match/nexus/one`, `OPP_CORES_TO_RESERVE soulToo/keepOne/pool/drawOne`, `BOUNCE_OPP noBraveBp/both` (`kind:"any"` = Spirit or Nexus), `EXHAUST_OPP notBattling`, `HEAVY_EXHAUST_OPP fighting`, `CANT_BE_BLOCKED_BY whileIf`, `BLOCK_TAX kind:"magic"`.
   - A cost belongs in a `BY` action (`cost` on the effect is read for ACTIVATE and ACCEL only); `tests/unit/card_fields_kept.test.mjs` fails when the parser drops a field.
+- v670 (second 100-card sample):
+  - Action `EITHER_SIDE {then, n, upTo}`: "a Spirit" without "opposing"; `then` is DESTROY / EXHAUST_OPP / BOUNCE_OPP / OPP_CORES_TO_RESERVE and a human owner may also pick their own Spirit (the CPU picks the opposing side).
+  - STATIC flags: `NO_TARGET {from:{types}}` ("can't be targeted by opposing Magic": effects that name no target still reach the card; `UNAFFECTED` blocks those too), `LV_COST_FIXED` ("their LV cost can't be changed"), `CORE_SAFE mode:"floor2"`.
+  - Condition `magicUsed.main:true` (only a use for the Main effect counts). `legacy` follows from the printed mechanic Legacy.
+  - "Do A. Then, do B": B does not depend on A, so no `prev`; only "If you've done so" does.
+  - Life reduced by an effect also fires `OWN_LIFE_HIT` (`if.byOpp` = "by the opponent", `byAttack:true` = only an attack) and `ALLY_LIFE_HIT` with `lifeFx`: `any` = "when the opposing Life is reduced", `by` = "when your X Spirit reduces it"; no `lifeFx` = the attack only. Print the step as `if.step` / `oppTurn`: effects can reduce Life in any step.

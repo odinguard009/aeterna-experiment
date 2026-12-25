@@ -76,7 +76,7 @@
    {
     "trigger": "STATIC",
     "flag": "CORE_SAFE",
-    "mode": "floor3",
+    "mode": "floor2",
     "lv": [
      1,
      2
@@ -86,7 +86,7 @@
    {
     "trigger": "STATIC",
     "flag": "CORE_SAFE",
-    "mode": "floor3",
+    "mode": "floor2",
     "lv": [
      1,
      2
@@ -11884,7 +11884,7 @@
      3
     ],
     "if": {
-     "hasName": "Petit Shack"
+     "hasNameAny": "Petit Shack"
     }
    }
   ],
@@ -16494,7 +16494,7 @@
     ],
     "optional": true,
     "if": {
-     "hasName": "Petit Stark"
+     "hasNameAny": "Petit Stark"
     },
     "actions": [
      {

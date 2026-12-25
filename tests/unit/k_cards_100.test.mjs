@@ -335,10 +335,10 @@ test('K-1205 SD68-005 Star Dragon Draw: draws one, then adds one Apollon Nexus o
   assert.deepEqual(r, { added: true, hand: 2, deck: 3, partial: false });
 });
 
-test('K-1206 BS70-037 Disel and BS64-002 Firemingbird: opposing effects leave at least three cores on the named Spirits only', async () => {
+test('K-1206 BS70-037 Disel and BS64-002 Firemingbird: opposing effects leave three / two cores on the named Spirits only', async () => {
   const r = await kBoard(`const d = put('BS70-037', 4), f = put('BS64-002', 4), o = put('BS01-001', 4); P.spirits = [d, f, o]; G.fxBy = O.key;
     const got = [d, f, o].map(x => BS.coreSafeMode(P, x)); G.fxBy = P.key; return { opp: got, own: BS.coreSafeMode(P, f), partial: [BS.CARDS['BS70-037'].partial, BS.CARDS['BS64-002'].partial] };`);
-  assert.deepEqual(r, { opp: ['floor3', 'floor3', null], own: null, partial: [false, false] });
+  assert.deepEqual(r, { opp: ['floor3', 'floor2', null], own: null, partial: [false, false] });
 });
 
 test('K-1207 BS70-060 Servakya: a heavily exhausted Roaring Azure Spirit counts as its highest level, a merely exhausted one does not', async () => {
@@ -361,7 +361,7 @@ test('K-1209 negatives of the v0.266 batch: own effects, opposing-effects wordin
     const f = put('BS64-002', 4); const sig = c => Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && BS.CARDS[i].name.includes('Siegfried') && (BS.CARDS[i].colors || [BS.CARDS[i].symbol]).includes('red') === c);
     const red = put(sig(true), 4), other = sig(false) ? put(sig(false), 4) : null; P.spirits = [f, red].concat(other ? [other] : []); G.fxBy = O.key;
     return { ownFx, yellow, count, apollon, red: BS.coreSafeMode(P, red), other: other ? BS.coreSafeMode(P, other) : null };`);
-  assert.deepEqual(r, { ownFx: 0, yellow: 0, count: 0, apollon: true, red: 'floor3', other: null });
+  assert.deepEqual(r, { ownFx: 0, yellow: 0, count: 0, apollon: true, red: 'floor2', other: null });
 });
 
 const heavyMine = `const hit = async t => { const src = BS.mkInst('BS01-002'); src.cores = 1; G.fxBy = O.key; await BS.runActions({ p: O, opp: P, src, ctx: {} }, { actions: [{ do: 'HEAVY_EXHAUST_OPP', n: 1 }] }); G.fxBy = null; await BS.flushBursts(); };`;

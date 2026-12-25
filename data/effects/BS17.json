@@ -39,21 +39,17 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true,
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "if": {
-       "burstSet": true
-      }
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) While you have a Burst set, this Spirit gets +2000 BP."
+    "if": {
+     "burstSet": true
+    }
    }
   ],
   "fxComplete": true
@@ -179,8 +175,11 @@
     },
     "actions": [
      {
-      "do": "DESTROY",
-      "costLe": 3
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "costLe": 3
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] When your Cost 3 Spirits are destroyed by the opponent, you can destroy a Cost 3 or less Spirit."

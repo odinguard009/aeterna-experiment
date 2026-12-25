@@ -176,7 +176,7 @@ test('K-163 EXHAUST_OWN (26RCB01-X07): exhausts a matching own Spirit, then REFR
     const c0 = { p: P, opp: O, src, ctx: {} }; await BS.runActions(c0, { actions: [ex] }); const none = c0.ctx.did;
     const m = BS.mkInst(ex.match.family ? BS.CARDS[Object.keys(BS.CARDS).find(k => (BS.CARDS[k].families || []).includes('EX-AID') && BS.CARDS[k].type === 'Spirit' && k !== '26RCB01-X07')].id : 'x'); m.cores = 1; P.spirits.push(m);
     const c = { p: P, opp: O, src, ctx: {} }; await BS.runActions(c, { actions: [ex] });
-    return [none, m.exhausted, fx.some(e => e.flag === 'UNAFFECTED' && e.if.allHave.family === 'EX-AID')]; })()`);
+    return [none, m.exhausted, fx.some(e => e.flag === 'NO_TARGET' && e.if.allHave.family === 'EX-AID')]; })()`);
   assert.deepEqual(r, [false, true, true], JSON.stringify(r));
 });
 

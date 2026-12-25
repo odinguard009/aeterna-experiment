@@ -1103,9 +1103,12 @@
     ],
     "actions": [
      {
-      "do": "DESTROY",
-      "match": {
-       "keyword": "High Speed"
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "match": {
+        "keyword": "High Speed"
+       }
       }
      }
     ],
@@ -1639,9 +1642,13 @@
     ],
     "actions": [
      {
-      "do": "EXHAUST_OPP",
+      "do": "EITHER_SIDE",
       "n": 2,
-      "upTo": true
+      "upTo": true,
+      "then": {
+       "do": "EXHAUST_OPP",
+       "n": 1
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Exhaust up to two Spirits."
@@ -4032,9 +4039,12 @@
     ],
     "actions": [
      {
-      "do": "BOUNCE_OPP",
-      "to": "hand",
-      "kind": "spirit"
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "BOUNCE_OPP",
+       "to": "hand",
+       "kind": "spirit"
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Return a Spirit to its owner's Hand."
@@ -4746,7 +4756,10 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true
+    }
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -4758,7 +4771,10 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "byOpp": true
+    }
    }
   ],
   "fxComplete": true,
@@ -4995,9 +5011,12 @@
     ],
     "actions": [
      {
-      "do": "BOUNCE_OPP",
-      "to": "hand",
-      "kind": "spirit"
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "BOUNCE_OPP",
+       "to": "hand",
+       "kind": "spirit"
+      }
      }
     ]
    }
@@ -5623,9 +5642,12 @@
    "value": 0,
    "actions": [
     {
-     "do": "OPP_CORES_TO_RESERVE",
-     "targets": 1,
-     "each": 1
+     "do": "EITHER_SIDE",
+     "then": {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
     }
    ]
   }
@@ -6844,8 +6866,11 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "bpEqSelf": true
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpEqSelf": true
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You may destroy target spirit with the same BP as this spirit's BP."
@@ -12286,10 +12311,13 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "match": {
-       "coresGe": 2,
-       "coresLe": 2
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "match": {
+        "coresGe": 2,
+        "coresLe": 2
+       }
       }
      }
     ],
@@ -40871,7 +40899,11 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by opposing Spirits, refresh a Yellow Spirit you control."
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by opposing Spirits, refresh a Yellow Spirit you control.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true,

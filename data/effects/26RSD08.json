@@ -222,7 +222,6 @@
       "do": "DRAW",
       "n": 1,
       "if": {
-       "prev": true,
        "ctrl": {
         "type": "Spirit",
         "team": "Yellow Rise",

@@ -30129,8 +30129,11 @@
     ],
     "actions": [
      {
-      "do": "DESTROY",
-      "bpLe": 5000
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpLe": 5000
+      }
      }
     ],
     "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone.",

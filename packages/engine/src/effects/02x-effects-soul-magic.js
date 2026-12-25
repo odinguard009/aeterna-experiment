@@ -194,7 +194,11 @@ Object.assign(FX_ACTIONS, {
    nexusCoresDown from coreEv / nexusVoided, fired on the field and from the Trash with zone:'trash'); "the LV cost of every opposing Spirit/Ultimate gets +1
    during this turn" (lvCostUp: each LV threshold needs one more core; never for Nexuses); core removal from any opposing Spirit/Ultimate/Nexus down to one core. */
 const nyxNexus = p => p.nexus.filter(n => /Contractor Nyx/i.test(CARDS[n.id].name));
-function lvCostUp(i) { const o = G && CARDS[i.id].type !== 'Nexus' ? ownerOf(i) : null; return o && o.lvCostUp === G.turnNo ? 1 : 0; }
+let LV_ASK = false;      // the card that protects the LV cost asks for its own level: without the raise
+function lvCostUp(i) {
+  const o = !LV_ASK && G && CARDS[i.id].type !== 'Nexus' ? ownerOf(i) : null; if (!o || o.lvCostUp !== G.turnNo) return 0;
+  LV_ASK = true; try { return flagActive(o, 'LV_COST_FIXED', i) ? 0 : 1; } finally { LV_ASK = false; }
+}
 function nexusCoresDown(p, uid) {
   if (!G || !G.evQ || G.over) return;
   const n = p.nexus.find(x => x.uid === uid); if (!n || !/Contractor Nyx/i.test(CARDS[n.id].name) || G.evQ.some(e => e.type === 'NEXUS_DOWN' && e.key === p.key)) return;

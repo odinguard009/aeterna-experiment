@@ -13220,6 +13220,10 @@
     "match": {
      "costGe": 7,
      "type": "Spirit"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
     }
    }
   ]
@@ -15827,7 +15831,8 @@
     ],
     "match": {
      "noUlt": true
-    }
+    },
+    "byAttack": true
    }
   ]
  },

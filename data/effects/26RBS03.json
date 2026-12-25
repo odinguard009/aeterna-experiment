@@ -2630,7 +2630,11 @@
       "soulToo": true
      }
     ],
-    "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)"
+    "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "trueRelease": true
@@ -2671,7 +2675,12 @@
       "each": 1,
       "costLe": 6
      }
-    ]
+    ],
+    "lifeFx": "any",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -2754,7 +2763,7 @@
      1,
      2
     ],
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "from": {
      "types": [
@@ -3112,7 +3121,9 @@
      "noText": true
     },
     "if": {
-     "handLe": 4
+     "handLe": 4,
+     "step": "ATTACK",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -3123,7 +3134,8 @@
      }
     ],
     "raw": "[LV2] (Your Attack Step) (CSOPT) When your Blue Spirits with no printed effects reduce the opposing Life, if your Hand is four or less, draw two cards, then return a card from your Hand to the deckbottom.",
-    "sameName": true
+    "sameName": true,
+    "lifeFx": "by"
    }
   ]
  },
@@ -3356,7 +3368,8 @@
          "magicUsed": {
           "name": [
            "Luminous Recovery"
-          ]
+          ],
+          "main": true
          }
         }
        }

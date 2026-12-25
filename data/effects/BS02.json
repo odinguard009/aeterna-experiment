@@ -84,8 +84,11 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "bpEqSelf": true
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpEqSelf": true
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You may destroy target spirit with the same BP as this spirit's BP."

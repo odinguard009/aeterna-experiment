@@ -403,6 +403,21 @@
      ],
      "color": "green"
     }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LV_COST_FIXED",
+    "lv": [
+     2
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Devotee",
+      "Fungal Tree"
+     ],
+     "color": "green"
+    }
    }
   ]
  },

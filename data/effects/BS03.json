@@ -219,10 +219,13 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "match": {
-       "coresGe": 2,
-       "coresLe": 2
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "match": {
+        "coresGe": 2,
+        "coresLe": 2
+       }
       }
      }
     ],

@@ -728,7 +728,8 @@
       "zeroDestroy": true
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Once Per Turn) When your Yellow \"Idol\" family Spirit reduces the opposing Life, target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+    "raw": "[LV2] (Your Attack Step) (Once Per Turn) When your Yellow \"Idol\" family Spirit reduces the opposing Life, target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it.",
+    "lifeFx": "by"
    }
   ],
   "legacy": true

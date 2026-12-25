@@ -6237,7 +6237,8 @@
      }
     ],
     "raw": "[LV2] (Your Attack Step) (CSOPT) When the opposing Life is reduced by your Spirit with Shamanism, you can draw a card.",
-    "sameName": true
+    "sameName": true,
+    "lifeFx": "by"
    }
   ]
  },
@@ -6562,7 +6563,12 @@
       }
      }
     ],
-    "raw": "[LV2] (Opposing Attack Step) (Can't Stack) When your Life is reduced by the opponent, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it."
+    "raw": "[LV2] (Opposing Attack Step) (Can't Stack) When your Life is reduced by the opponent, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it.",
+    "if": {
+     "byOpp": true,
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true,
@@ -9617,7 +9623,8 @@
     ],
     "self": true,
     "if": {
-     "selfBpGe": 10000
+     "selfBpGe": 10000,
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -9625,7 +9632,8 @@
       "bpLe": 7000
      }
     ],
-    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, if this Spirit has 10000 BP or more, target an opposing 7000 BP or less Spirit. Destroy it."
+    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, if this Spirit has 10000 BP or more, target an opposing 7000 BP or less Spirit. Destroy it.",
+    "lifeFx": "by"
    }
   ]
  },
@@ -11796,7 +11804,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "lifeFx": "any"
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -11892,7 +11901,8 @@
       }
      }
     ],
-    "raw": "[LV2] (During Attack) When the opposing Life is reduced, you can discard your entire Hand. When one or more card is discarded, draw three cards."
+    "raw": "[LV2] (During Attack) When the opposing Life is reduced, you can discard your entire Hand. When one or more card is discarded, draw three cards.",
+    "lifeFx": "any"
    }
   ]
  },
@@ -14764,7 +14774,12 @@
      }
     ],
     "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your Green \"Primeval Floodragon\" family Spirit reduces the opposing Life, target an opposing Cost 5 or less exhausted Spirit. Heavy exhaust it.",
-    "sameName": true
+    "sameName": true,
+    "lifeFx": "by",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -15236,7 +15251,11 @@
       "costLe": 3
      }
     ],
-    "raw": "[LV2] (Opposing Attack Step) When your Life is reduced, target an opposing Cost 3 or less Spirit. Destroy it."
+    "raw": "[LV2] (Opposing Attack Step) When your Life is reduced, target an opposing Cost 3 or less Spirit. Destroy it.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "fxComplete": true,
@@ -15920,7 +15939,12 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When the opposing Life is reduced by your 10000 BP or more Spirit, you can reveal a card from your decktop. If that's a \"Red Cloud\" family Spirit card, add it to the Hand. Return any remaining card to the deckbottom."
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When the opposing Life is reduced by your 10000 BP or more Spirit, you can reveal a card from your decktop. If that's a \"Red Cloud\" family Spirit card, add it to the Hand. Return any remaining card to the deckbottom.",
+    "lifeFx": "by",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ],
   "trueRelease": true
@@ -22428,7 +22452,11 @@
       "soulToo": true
      }
     ],
-    "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)"
+    "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ],
   "trueRelease": true
@@ -22498,7 +22526,12 @@
       "each": 1,
       "costLe": 6
      }
-    ]
+    ],
+    "lifeFx": "any",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -22634,7 +22667,7 @@
      1,
      2
     ],
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "from": {
      "types": [
@@ -23173,7 +23206,9 @@
      "noText": true
     },
     "if": {
-     "handLe": 4
+     "handLe": 4,
+     "step": "ATTACK",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -23184,7 +23219,8 @@
      }
     ],
     "raw": "[LV2] (Your Attack Step) (CSOPT) When your Blue Spirits with no printed effects reduce the opposing Life, if your Hand is four or less, draw two cards, then return a card from your Hand to the deckbottom.",
-    "sameName": true
+    "sameName": true,
+    "lifeFx": "by"
    }
   ]
  },
@@ -23590,7 +23626,8 @@
          "magicUsed": {
           "name": [
            "Luminous Recovery"
-          ]
+          ],
+          "main": true
          }
         }
        }
@@ -30929,7 +30966,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "lv": [
      1,
@@ -31901,7 +31938,11 @@
       }
      }
     ],
-    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Shirakaba Risa\" in your Trash. Return it to the Hand."
+    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Shirakaba Risa\" in your Trash. Return it to the Hand.",
+    "lifeFx": "by",
+    "if": {
+     "selfAttacking": true
+    }
    }
   ]
  },
@@ -32045,7 +32086,11 @@
       }
      }
     ],
-    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Daichi Nono\" in your Trash. Return it to the Hand."
+    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Daichi Nono\" in your Trash. Return it to the Hand.",
+    "lifeFx": "by",
+    "if": {
+     "selfAttacking": true
+    }
    }
   ]
  },
@@ -34918,7 +34963,7 @@
     "lv": [
      2
     ],
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "from": {
      "types": [
@@ -37334,7 +37379,11 @@
       "self": true
      }
     ],
-    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When this Spirit reduces the opposing Life, refresh this Spirit."
+    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When this Spirit reduces the opposing Life, refresh this Spirit.",
+    "lifeFx": "by",
+    "if": {
+     "selfAttacking": true
+    }
    }
   ],
   "trueRelease": true,
@@ -37506,7 +37555,11 @@
       "targets": 2
      }
     ],
-    "raw": "[LV2] (True Release) (During Attack) When this Spirit reduces the opposing Life, target two opposing Spirits. During this turn, give them -2000 BP. Then, if they have 0 BP, destroy them."
+    "raw": "[LV2] (True Release) (During Attack) When this Spirit reduces the opposing Life, target two opposing Spirits. During this turn, give them -2000 BP. Then, if they have 0 BP, destroy them.",
+    "lifeFx": "by",
+    "if": {
+     "selfAttacking": true
+    }
    }
   ],
   "trueRelease": true,
@@ -40984,7 +41037,7 @@
    },
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "own",
     "lv": [
      2
@@ -50303,7 +50356,6 @@
       "do": "DRAW",
       "n": 1,
       "if": {
-       "prev": true,
        "ctrl": {
         "type": "Spirit",
         "team": "Yellow Rise",
@@ -55063,7 +55115,8 @@
       "zeroDestroy": true
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Once Per Turn) When your Yellow \"Idol\" family Spirit reduces the opposing Life, target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+    "raw": "[LV2] (Your Attack Step) (Once Per Turn) When your Yellow \"Idol\" family Spirit reduces the opposing Life, target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it.",
+    "lifeFx": "by"
    }
   ],
   "legacy": true

@@ -586,7 +586,7 @@
      3
     ],
     "if": {
-     "hasName": "Petit Shack"
+     "hasNameAny": "Petit Shack"
     }
    }
   ],
