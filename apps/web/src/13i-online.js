@@ -464,7 +464,7 @@ function onlineMsg(m) {
     case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
     case 'decide': ON.due = m.ms != null ? Date.now() + m.ms : 0; onlineDecide(m.d); onlineClock(); break;
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
-    case 'over': ON.over = true; ON.won = !!(m.summary && m.summary.winner === onlineMe()); ON.myTurn = false; if (!ON.look) { onlineKeep(false); onlineDropAsk(); } onlineEnd(ON, Object.assign({ record: m.record }, m.summary)); break;
+    case 'over': ON.over = true; ON.won = m.summary && m.summary.winner ? m.summary.winner === onlineMe() : null; ON.myTurn = false; if (!ON.look) { onlineKeep(false); onlineDropAsk(); } onlineEnd(ON, Object.assign({ record: m.record }, m.summary)); break;
     case 'note': onlineDropAsk(); ON.said = 'Your time ran out, so the computer answered for you.'; renderOnline(); break;
     case 'ping': onlineSend({ t: 'pong' }); if (ON.token && !ON.over) onlineKeep(true); break;      // keeps REJOIN alive in a long match
     case 'error': if (m.fatal || !ON.frame || ON.lostAt) onlineFail(m.message || 'server error'); break;      // during a match an error only means that a late answer was not used

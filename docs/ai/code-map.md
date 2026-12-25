@@ -200,7 +200,7 @@ PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, randOn, startRando
 ## apps/web/src/13d-pages.js (73 lines, ~1.3k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
 MAT_KEY, MAT, matUse, LOBBYBG_KEY, LOBBYBG, lobbyBgUse, lobbyBgSet, lobbyBgClear, shrinkMat, matSet, matClear, setMsg, setSection, renderSetPage
 
-## apps/web/src/13e-host.js (81 lines, ~1.4k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
+## apps/web/src/13e-host.js (82 lines, ~1.4k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
 ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTML, webDecide, askHuman
 
 ## apps/web/src/13f-replay.js (62 lines, ~1.5k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
@@ -260,11 +260,11 @@ fxParagraph, fxPanelHTML, FXO, webOrder, confirmFxHTML
 ## apps/web/src/13v-marks.js (101 lines, ~2.2k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
 MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderHTML, actCls, canActGlow, zoneGlow, playerFx, playerFxHTML
 
-## apps/web/src/13v-synth.js (273 lines, ~8.2k tokens) — AETERNA SOUND LAB (v0.275.0, owner 2026-12-25): every track and every effect is composed for Aeterna and computed on the device, no audio files.
+## apps/web/src/13v-synth.js (277 lines, ~8.3k tokens) — AETERNA SOUND LAB (v0.275.0, owner 2026-12-25): every track and every effect is composed for Aeterna and computed on the device, no audio files.
 sndLab
 
-## apps/web/src/13va-audio.js (134 lines, ~3.8k tokens) — MUSIC AND SOUND (v0.275.0, owner 2026-12-25). The sounds come from 13v-synth.js: a Worker computes each one once, the result is kept in this browser
-SND_VER, SND_OWN, sndVol, sndOn, sndDb, sndStore, sndWorker, sndDone, sndNext, sndGet, sndStart, SND_FX, sndLevels, snd, SFX_OF, sfx, CUE_SND, cueSnd, sndTracks, musicStop, musicPlay, sndBoard, musicLayer, musicKey, musicKeyOf, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
+## apps/web/src/13va-audio.js (134 lines, ~3.9k tokens) — MUSIC AND SOUND (v0.275.0, owner 2026-12-25). The sounds come from 13v-synth.js: a Worker computes each one once, the result is kept in this browser
+SND_VER, SND_RATE, SND_OWN, sndVol, sndOn, sndDb, sndStore, sndWorker, sndDone, sndNext, sndGet, sndStart, SND_FX, sndLevels, snd, SFX_OF, sfx, CUE_SND, cueSnd, sndTracks, musicStop, musicPlay, sndBoard, musicLayer, musicKey, musicKeyOf, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
 
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold

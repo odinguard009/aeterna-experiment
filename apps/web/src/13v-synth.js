@@ -27,34 +27,36 @@ function sndLab(SR) {
     const i0 = Math.max(0, Math.round(o.t * SR)), A = o.A || .003, D = o.D || .1, S = o.S == null ? 1 : o.S, R = o.R || .05, N = Math.round((o.d + R) * SR), det = o.det || [0], k = det.length, ph = new Float64Array(k), inc = new Float64Array(k);
     for (let j = 0; j < k; j++) { inc[j] = hz(o.m + det[j] / 100) / SR; ph[j] = Math.abs(rnd()); }
     const tb = table(o.w || 'saw', hz(o.m) * 2 ** (Math.max(0, o.rise || 0) / 12)), pan = o.pan || 0, gl = Math.cos((pan + 1) * Math.PI / 4), gr = Math.sin((pan + 1) * Math.PI / 4), snd = o.send || 0, amp = o.a / Math.sqrt(k), bus = o.bus && M[o.bus], q = o.q || .9;
-    const c0 = o.cut || 9000, c1 = o.cut2 || c0, ct = o.ct || .2; let g = 0, l1 = 0, b1 = 0, l2 = 0, b2 = 0, bend = 1;
+    const c0 = o.cut || 9000, c1 = o.cut2 || c0, ct = o.ct || .2; let g = 0, l1 = 0, b1 = 0, l2 = 0, b2 = 0, bend = 1, dc = 1;
+    const kd = Math.exp(-1 / D / SR), nA = Math.ceil(A * SR), nD = Math.round(o.d * SR), pure = o.w === 'sin' && !o.cut, mv = o.vib || o.slide || o.rise;
     for (let i = 0; i < N; i++) {
       const p = i0 + i; if (p >= M.n) break; const t = i / SR;
       if (!(i & 15)) {
-        g = Math.min(.98, 2 * Math.sin(Math.PI * Math.min(SR * .22, c1 + (c0 - c1) * Math.exp(-t / ct)) / SR));
-        bend = (o.vib && t > .18 ? 1 + o.vib * Math.min(1, (t - .18) * 4) * Math.sin(TAU * 5.6 * t) : 1) * (o.slide ? 2 ** (o.slide * Math.exp(-t / (o.st || .05)) / 12) : 1) * (o.rise ? 2 ** (o.rise * t / o.d / 12) : 1);
+        if (S === 0 && dc < 1e-4) break;      // it has died away
+        if (!pure) g = Math.min(.98, 2 * Math.sin(Math.PI * Math.min(SR * .22, c1 + (c0 - c1) * Math.exp(-t / ct)) / SR));
+        if (mv) bend = (o.vib && t > .18 ? 1 + o.vib * Math.min(1, (t - .18) * 4) * Math.sin(TAU * 5.6 * t) : 1) * (o.slide ? 2 ** (o.slide * Math.exp(-t / (o.st || .05)) / 12) : 1) * (o.rise ? 2 ** (o.rise * t / o.d / 12) : 1);
       }
-      const e = t < A ? t / A : t < o.d ? S + (1 - S) * Math.exp(-(t - A) / D) : (S + (1 - S) * Math.exp(-(o.d - A) / D)) * Math.max(0, 1 - (t - o.d) / R);
+      let e; if (i < nA) e = t / A; else { if (i < nD) dc *= kd; e = S + (1 - S) * dc; if (i >= nD) e *= Math.max(0, 1 - (t - o.d) / R); }
       let x = 0, y = 0;
       for (let j = 0; j < k; j++) {
         let f = ph[j] + inc[j] * bend; if (f >= 1) f -= Math.floor(f); ph[j] = f; f *= TN; const n = f | 0, v = tb[n] + (tb[n + 1] - tb[n]) * (f - n);
         if (j & 1) y += v; else x += v;
       }
       if (!o.wide) { x += y; y = x; }
-      let h = x - l1 - q * b1; b1 += g * h; l1 += g * b1; x = l1;
-      if (o.wide) { h = y - l2 - q * b2; b2 += g * h; l2 += g * b2; y = l2; } else y = x;
+      let h; if (!pure) { h = x - l1 - q * b1; b1 += g * h; l1 += g * b1; x = l1; }
+      if (pure) { if (!o.wide) y = x; } else if (o.wide) { h = y - l2 - q * b2; b2 += g * h; l2 += g * b2; y = l2; } else y = x;
       const v = e * amp;
       if (bus) bus[p] += x * v; else { M.L[p] += x * v * gl * 1.4; M.R[p] += y * v * gr * 1.4; M.S[p] += (x + y) * .5 * v * snd; }
     }
   }
   /** filtered noise: kind lp / bp / hp, the cutoff glides from c0 to c1 */
   function hiss(M, o) {
-    const i0 = Math.max(0, Math.round(o.t * SR)), A = o.A || .001, N = Math.round(o.d * SR), pan = o.pan || 0, gl = Math.cos((pan + 1) * Math.PI / 4) * 1.4, gr = Math.sin((pan + 1) * Math.PI / 4) * 1.4, q = 1 / (o.q || 1); let l = 0, b = 0, g = 0;
+    const i0 = Math.max(0, Math.round(o.t * SR)), A = o.A || .001, N = Math.round(o.d * SR), pan = o.pan || 0, gl = Math.cos((pan + 1) * Math.PI / 4) * 1.4, gr = Math.sin((pan + 1) * Math.PI / 4) * 1.4, q = 1 / (o.q || 1); let l = 0, b = 0, g = 0, dc = 1; const kd = Math.exp(-1 / (o.D || o.d / 4) / SR);
     for (let i = 0; i < N; i++) {
       const p = i0 + i; if (p >= M.n) break; const t = i / SR, u = i / N;
       if (!(i & 15)) g = Math.min(.95, 2 * Math.sin(Math.PI * Math.min(SR * .2, o.c0 * ((o.c1 || o.c0) / o.c0) ** u) / SR));
       const h = rnd() - l - q * b; b += g * h; l += g * b;
-      const v = (o.k === 'lp' ? l : o.k === 'hp' ? h : b * q) * o.a * (t < A ? t / A : o.sus ? Math.max(0, 1 - (t - A) / (o.d - A)) : Math.exp(-(t - A) / (o.D || o.d / 4)));
+      const v = (o.k === 'lp' ? l : o.k === 'hp' ? h : b * q) * o.a * (t < A ? t / A : o.sus ? Math.max(0, 1 - (t - A) / (o.d - A)) : (dc *= kd));
       M.L[p] += v * gl; M.R[p] += v * gr; M.S[p] += v * (o.send || 0);
     }
   }
@@ -235,6 +237,8 @@ function sndLab(SR) {
   const ring = (M, t, list, a, D, gap = .05) => list.forEach((m, i) => bell(M, t + i * gap, m, a, D, (i % 3 - 1) * .4));
   const FX = {
     card: [.25, .4, M => { hiss(M, { t: 0, d: .16, a: .7, k: 'bp', c0: 1800, c1: 5200, q: 1.2, A: .03, D: .05 }); hiss(M, { t: .1, d: .05, a: .5, k: 'hp', c0: 3000, D: .008 }); }],
+    coin: [1.2, .6, M => { for (let i = 0; i < 9; i++) bell(M, i * .075, 96.4 + (i & 1) * .5, .16 - i * .008, .09, (i & 1) - .5); bell(M, .7, 91.3, .3, .3); bell(M, .7, 98.7, .2, .25); }],
+    emote: [.4, .4, M => { bell(M, 0, 84, .3, .12); bell(M, .08, 91, .3, .16); }],
     draw: [.35, .5, M => { hiss(M, { t: 0, d: .26, a: .8, k: 'bp', c0: 1200, c1: 6000, q: 1.6, A: .08, D: .07 }); bell(M, .1, 88, .1, .12); }],
     core: [.5, .42, M => { bell(M, 0, 91, .3, .16); bell(M, .05, 98, .2, .2, .3); }],
     soul: [.9, .55, M => { ring(M, 0, [79, 86, 91, 98], .25, .35, .06); hiss(M, { t: 0, d: .4, a: .2, k: 'hp', c0: 5000, A: .15, D: .1 }); }],

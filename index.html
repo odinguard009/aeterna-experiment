@@ -16058,7 +16058,7 @@ function navSync(id) {
 function navTools() {
   if (typeof document === 'undefined') return;
   dqa('[data-a="theme-mode"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === THEME.mode)));
-  const sb = $('sound-btn'); if (sb) { sb.setAttribute('aria-pressed', String(!!SETTINGS.sound)); const l = 'Sound: ' + (SETTINGS.sound ? 'on' : 'off'); sb.title = l; sb.setAttribute('aria-label', l); }
+  const sb = $('sound-btn'); if (sb) { sb.setAttribute('aria-pressed', String(sndOn())); const l = 'Sound: ' + (sndOn() ? 'on' : 'off'); sb.title = l; sb.setAttribute('aria-label', l); }
   const g = $('theme-grid');
   if (g) g.innerHTML = THEME_COLS.map(c => `<button class="pcol" data-a="theme-color" data-v="${c.id}" aria-pressed="${c.id === THEME.color}" style="--c:${THEME.mode === 'light' ? c.l : c.d}"><i></i>${esc(c.name.replace(/ \(.*\)$/, ''))}</button>`).join('');
 }
@@ -16359,6 +16359,7 @@ function webDecide(seat, d) {
 function askHuman(seat, d) {
   switch (d && d.kind) {
     case 'choice':
+      if (/Coin/.test(d.title || '')) snd('coin');
       if (Array.isArray(d.order) && d.order.length) return webOrder(d);                         // 2026-11-08: the order sheet of simultaneous effects
       if (d.confirmFx) return modal({ title: d.title, html: confirmFxHTML(d), buttons: d.buttons, peek: d.peek, wide: true });
       return modal({ title: d.title, html: choiceHTML(d), cards: d.cardsStyle === 'mull' ? undefined : d.cards, buttons: d.buttons, peek: d.peek, wide: d.wide, flash: /^⚡ Flash Timing/.test(d.title || '') ? String(d.html || '').split('<br>')[0] : undefined });
@@ -16643,7 +16644,7 @@ function animPlay(prev, now, full, net) {
   }
   const gone = [...prev.cards.keys()].some(u => !cards.has(u)), kept = AE_KEEP;
   if (!gone) aeSettle();         // a card arrives: the others make room first, then it appears
-  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); const ty = (CARDS[c.id] || {}).type; aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : '') + (ty === 'Nexus' ? ' snd-nexus' : ty === 'Brave' ? ' snd-brave' : ''), anc(uid, c.r), '', 500); if (full && !net) keyCut(uid, c.k); else if (full && now.key && now.key[c.k] === c.id) keyCutShow(uid, c.id, c.k, 'OPPONENT'); }
+  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); const ty = (CARDS[c.id] || {}).type; aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : '') + (ty === 'Nexus' ? ' snd-nexus' : ty === 'Brave' ? ' snd-brave' : ''), anc(uid, c.r), '', 500); if (full && !net) keyCut(uid, c.k); else if (full && now.key && now.key[c.k] === c.id && !(ON.cut = ON.cut || {})[c.k]) { ON.cut[c.k] = true; keyCutShow(uid, c.id, c.k, 'OPPONENT'); } }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;
@@ -17336,7 +17337,7 @@ function onlineMsg(m) {
     case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
     case 'decide': ON.due = m.ms != null ? Date.now() + m.ms : 0; onlineDecide(m.d); onlineClock(); break;
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
-    case 'over': ON.over = true; ON.won = !!(m.summary && m.summary.winner === onlineMe()); ON.myTurn = false; if (!ON.look) { onlineKeep(false); onlineDropAsk(); } onlineEnd(ON, Object.assign({ record: m.record }, m.summary)); break;
+    case 'over': ON.over = true; ON.won = m.summary && m.summary.winner ? m.summary.winner === onlineMe() : null; ON.myTurn = false; if (!ON.look) { onlineKeep(false); onlineDropAsk(); } onlineEnd(ON, Object.assign({ record: m.record }, m.summary)); break;
     case 'note': onlineDropAsk(); ON.said = 'Your time ran out, so the computer answered for you.'; renderOnline(); break;
     case 'ping': onlineSend({ t: 'pong' }); if (ON.token && !ON.over) onlineKeep(true); break;      // keeps REJOIN alive in a long match
     case 'error': if (m.fatal || !ON.frame || ON.lostAt) onlineFail(m.message || 'server error'); break;      // during a match an error only means that a late answer was not used
@@ -18831,34 +18832,36 @@ function sndLab(SR) {
     const i0 = Math.max(0, Math.round(o.t * SR)), A = o.A || .003, D = o.D || .1, S = o.S == null ? 1 : o.S, R = o.R || .05, N = Math.round((o.d + R) * SR), det = o.det || [0], k = det.length, ph = new Float64Array(k), inc = new Float64Array(k);
     for (let j = 0; j < k; j++) { inc[j] = hz(o.m + det[j] / 100) / SR; ph[j] = Math.abs(rnd()); }
     const tb = table(o.w || 'saw', hz(o.m) * 2 ** (Math.max(0, o.rise || 0) / 12)), pan = o.pan || 0, gl = Math.cos((pan + 1) * Math.PI / 4), gr = Math.sin((pan + 1) * Math.PI / 4), snd = o.send || 0, amp = o.a / Math.sqrt(k), bus = o.bus && M[o.bus], q = o.q || .9;
-    const c0 = o.cut || 9000, c1 = o.cut2 || c0, ct = o.ct || .2; let g = 0, l1 = 0, b1 = 0, l2 = 0, b2 = 0, bend = 1;
+    const c0 = o.cut || 9000, c1 = o.cut2 || c0, ct = o.ct || .2; let g = 0, l1 = 0, b1 = 0, l2 = 0, b2 = 0, bend = 1, dc = 1;
+    const kd = Math.exp(-1 / D / SR), nA = Math.ceil(A * SR), nD = Math.round(o.d * SR), pure = o.w === 'sin' && !o.cut, mv = o.vib || o.slide || o.rise;
     for (let i = 0; i < N; i++) {
       const p = i0 + i; if (p >= M.n) break; const t = i / SR;
       if (!(i & 15)) {
-        g = Math.min(.98, 2 * Math.sin(Math.PI * Math.min(SR * .22, c1 + (c0 - c1) * Math.exp(-t / ct)) / SR));
-        bend = (o.vib && t > .18 ? 1 + o.vib * Math.min(1, (t - .18) * 4) * Math.sin(TAU * 5.6 * t) : 1) * (o.slide ? 2 ** (o.slide * Math.exp(-t / (o.st || .05)) / 12) : 1) * (o.rise ? 2 ** (o.rise * t / o.d / 12) : 1);
+        if (S === 0 && dc < 1e-4) break;      // it has died away
+        if (!pure) g = Math.min(.98, 2 * Math.sin(Math.PI * Math.min(SR * .22, c1 + (c0 - c1) * Math.exp(-t / ct)) / SR));
+        if (mv) bend = (o.vib && t > .18 ? 1 + o.vib * Math.min(1, (t - .18) * 4) * Math.sin(TAU * 5.6 * t) : 1) * (o.slide ? 2 ** (o.slide * Math.exp(-t / (o.st || .05)) / 12) : 1) * (o.rise ? 2 ** (o.rise * t / o.d / 12) : 1);
       }
-      const e = t < A ? t / A : t < o.d ? S + (1 - S) * Math.exp(-(t - A) / D) : (S + (1 - S) * Math.exp(-(o.d - A) / D)) * Math.max(0, 1 - (t - o.d) / R);
+      let e; if (i < nA) e = t / A; else { if (i < nD) dc *= kd; e = S + (1 - S) * dc; if (i >= nD) e *= Math.max(0, 1 - (t - o.d) / R); }
       let x = 0, y = 0;
       for (let j = 0; j < k; j++) {
         let f = ph[j] + inc[j] * bend; if (f >= 1) f -= Math.floor(f); ph[j] = f; f *= TN; const n = f | 0, v = tb[n] + (tb[n + 1] - tb[n]) * (f - n);
         if (j & 1) y += v; else x += v;
       }
       if (!o.wide) { x += y; y = x; }
-      let h = x - l1 - q * b1; b1 += g * h; l1 += g * b1; x = l1;
-      if (o.wide) { h = y - l2 - q * b2; b2 += g * h; l2 += g * b2; y = l2; } else y = x;
+      let h; if (!pure) { h = x - l1 - q * b1; b1 += g * h; l1 += g * b1; x = l1; }
+      if (pure) { if (!o.wide) y = x; } else if (o.wide) { h = y - l2 - q * b2; b2 += g * h; l2 += g * b2; y = l2; } else y = x;
       const v = e * amp;
       if (bus) bus[p] += x * v; else { M.L[p] += x * v * gl * 1.4; M.R[p] += y * v * gr * 1.4; M.S[p] += (x + y) * .5 * v * snd; }
     }
   }
   /** filtered noise: kind lp / bp / hp, the cutoff glides from c0 to c1 */
   function hiss(M, o) {
-    const i0 = Math.max(0, Math.round(o.t * SR)), A = o.A || .001, N = Math.round(o.d * SR), pan = o.pan || 0, gl = Math.cos((pan + 1) * Math.PI / 4) * 1.4, gr = Math.sin((pan + 1) * Math.PI / 4) * 1.4, q = 1 / (o.q || 1); let l = 0, b = 0, g = 0;
+    const i0 = Math.max(0, Math.round(o.t * SR)), A = o.A || .001, N = Math.round(o.d * SR), pan = o.pan || 0, gl = Math.cos((pan + 1) * Math.PI / 4) * 1.4, gr = Math.sin((pan + 1) * Math.PI / 4) * 1.4, q = 1 / (o.q || 1); let l = 0, b = 0, g = 0, dc = 1; const kd = Math.exp(-1 / (o.D || o.d / 4) / SR);
     for (let i = 0; i < N; i++) {
       const p = i0 + i; if (p >= M.n) break; const t = i / SR, u = i / N;
       if (!(i & 15)) g = Math.min(.95, 2 * Math.sin(Math.PI * Math.min(SR * .2, o.c0 * ((o.c1 || o.c0) / o.c0) ** u) / SR));
       const h = rnd() - l - q * b; b += g * h; l += g * b;
-      const v = (o.k === 'lp' ? l : o.k === 'hp' ? h : b * q) * o.a * (t < A ? t / A : o.sus ? Math.max(0, 1 - (t - A) / (o.d - A)) : Math.exp(-(t - A) / (o.D || o.d / 4)));
+      const v = (o.k === 'lp' ? l : o.k === 'hp' ? h : b * q) * o.a * (t < A ? t / A : o.sus ? Math.max(0, 1 - (t - A) / (o.d - A)) : (dc *= kd));
       M.L[p] += v * gl; M.R[p] += v * gr; M.S[p] += v * (o.send || 0);
     }
   }
@@ -19039,6 +19042,8 @@ function sndLab(SR) {
   const ring = (M, t, list, a, D, gap = .05) => list.forEach((m, i) => bell(M, t + i * gap, m, a, D, (i % 3 - 1) * .4));
   const FX = {
     card: [.25, .4, M => { hiss(M, { t: 0, d: .16, a: .7, k: 'bp', c0: 1800, c1: 5200, q: 1.2, A: .03, D: .05 }); hiss(M, { t: .1, d: .05, a: .5, k: 'hp', c0: 3000, D: .008 }); }],
+    coin: [1.2, .6, M => { for (let i = 0; i < 9; i++) bell(M, i * .075, 96.4 + (i & 1) * .5, .16 - i * .008, .09, (i & 1) - .5); bell(M, .7, 91.3, .3, .3); bell(M, .7, 98.7, .2, .25); }],
+    emote: [.4, .4, M => { bell(M, 0, 84, .3, .12); bell(M, .08, 91, .3, .16); }],
     draw: [.35, .5, M => { hiss(M, { t: 0, d: .26, a: .8, k: 'bp', c0: 1200, c1: 6000, q: 1.6, A: .08, D: .07 }); bell(M, .1, 88, .1, .12); }],
     core: [.5, .42, M => { bell(M, 0, 91, .3, .16); bell(M, .05, 98, .2, .2, .3); }],
     soul: [.9, .55, M => { ring(M, 0, [79, 86, 91, 98], .25, .35, .06); hiss(M, { t: 0, d: .4, a: .2, k: 'hp', c0: 5000, A: .15, D: .1 }); }],
@@ -19084,6 +19089,7 @@ function sndLab(SR) {
    Browsers allow sound only after the first tap or key; a hidden page is silent. Settings: music / effects on or off, two volumes, own files.
    --------------------------------------------------------------------- */
 const SND_VER = 1;                                     // raise it when 13v-synth.js changes: stored sounds of another version are thrown away
+const SND_RATE = isPC() ? 32000 : 24000;              // a phone computes less
 const SND_OWN = ['lobby', 'battle', 'climax'];         // the tracks a player can replace with a file (climax also stands for rival)
 /** @type {any} */ const SND = { ac: null, mus: null, fx: null, buf: {}, wait: {}, q: [], busy: null, wk: null, db: undefined, cur: null, key: null, hold: 0, heart: false, last: {}, end: null, own: {}, log: null };
 if (!navigator.webdriver && SETTINGS.sndV !== 1) { SETTINGS.sndV = 1; SETTINGS.music = true; SETTINGS.sound = true; saveSettings(); }      // new in v0.275.0: on for everybody once, then your choice stays
@@ -19099,14 +19105,14 @@ async function sndStore(mode, fn) { const db = await sndDb(); return new Promise
 function sndWorker() {
   if (SND.wk !== null) return SND.wk;
   try {
-    const src = `${sndLab.toString()}\nconst lab=sndLab(32000);onmessage=e=>{const n=e.data,b=lab.tracks.includes(n)?lab.track(n):lab.fx(n),k=b.L.length,p=new Int16Array(k*2);for(let i=0;i<k;i++){p[i]=Math.max(-1,Math.min(1,b.L[i]))*32767;p[k+i]=Math.max(-1,Math.min(1,b.R[i]))*32767;}postMessage({n,p},[p.buffer]);};`;
+    const src = `${sndLab.toString()}\nconst lab=sndLab(${SND_RATE});onmessage=e=>{const n=e.data,b=lab.tracks.includes(n)?lab.track(n):lab.fx(n),k=b.L.length,p=new Int16Array(k*2);for(let i=0;i<k;i++){p[i]=Math.max(-1,Math.min(1,b.L[i]))*32767;p[k+i]=Math.max(-1,Math.min(1,b.R[i]))*32767;}postMessage({n,p},[p.buffer]);};`;
     const u = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })); SND.wk = new Worker(u); SND.wk.onmessage = e => sndDone(e.data.n, e.data.p, true); SND.wk.onerror = () => { SND.wk = false; SND.busy = null; };
   } catch (e) { SND.wk = false; }
   return SND.wk;
 }
 function sndDone(n, p, fresh) {
-  if (fresh) { SND.busy = null; sndStore('readwrite', s => s.put({ v: SND_VER, p }, n)); }
-  const k = p.length / 2, b = SND.ac.createBuffer(2, k, 32000); for (const c of [0, 1]) { const x = b.getChannelData(c); for (let i = 0; i < k; i++) x[i] = p[c * k + i] / 32767; }
+  if (fresh) { SND.busy = null; sndStore('readwrite', s => s.put({ v: SND_VER, r: SND_RATE, p }, n)); }
+  const k = p.length / 2, b = SND.ac.createBuffer(2, k, SND_RATE); for (const c of [0, 1]) { const x = b.getChannelData(c); for (let i = 0; i < k; i++) x[i] = p[c * k + i] / 32767; }
   SND.buf[n] = b; const w = SND.wait[n]; delete SND.wait[n]; if (w) w.res(b); sndNext();
 }
 function sndNext() { if (SND.busy || !SND.q.length || !sndWorker()) return; SND.busy = SND.q.shift(); SND.wk.postMessage(SND.busy); }
@@ -19115,7 +19121,7 @@ function sndGet(n, first) {
   if (SND.buf[n]) return Promise.resolve(SND.buf[n]);
   if (SND.wait[n]) { if (first && SND.q.includes(n)) { SND.q.splice(SND.q.indexOf(n), 1); SND.q.unshift(n); } return SND.wait[n].p; }
   const w = SND.wait[n] = /** @type {any} */ ({}); w.p = new Promise(r => { w.res = r; });
-  sndStore('readonly', s => s.get(n)).then(r => { if (r && r.v === SND_VER && r.p) return sndDone(n, r.p, false); SND.q[first ? 'unshift' : 'push'](n); sndNext(); });
+  sndStore('readonly', s => s.get(n)).then(r => { if (r && r.v === SND_VER && r.r === SND_RATE && r.p) return sndDone(n, r.p, false); SND.q[first ? 'unshift' : 'push'](n); sndNext(); });
   return w.p;
 }
 /** the first tap or key: open the audio output, then fetch what will be needed */
@@ -19128,24 +19134,23 @@ function sndStart() {
   sndStore('readonly', s => s.getAllKeys()).then(k => (k || []).filter(x => /^own:/.test(x)).forEach(x => sndStore('readonly', s => s.get(x)).then(f => f && sndOwn(x.slice(4), f.blob, f.name))));
   musicTick(); return true;
 }
-const SND_FX = ['card', 'draw', 'core', 'soul', 'summon', 'attack', 'block', 'hit', 'destroy', 'turn', 'turncard', 'gate', 'key', 'effect', 'magic', 'nexus', 'brave', 'burst', 'reveal', 'level', 'up', 'down', 'step', 'warn', 'heart'];
+const SND_FX = ['gate', 'coin', 'card', 'draw', 'core', 'soul', 'summon', 'attack', 'block', 'hit', 'destroy', 'turn', 'turncard', 'key', 'effect', 'magic', 'nexus', 'brave', 'burst', 'reveal', 'level', 'up', 'down', 'step', 'warn', 'heart', 'emote'];
 function sndLevels() { if (!SND.ac) return; const t = SND.ac.currentTime; SND.mus.gain.setTargetAtTime(SETTINGS.music ? sndVol('musicVol') ** 1.6 * .9 : 0, t, .05); SND.fx.gain.setTargetAtTime(SETTINGS.sound ? sndVol('sfxVol') ** 1.6 : 0, t, .02); }
 
 /* ---- effects ---- */
 /** play one effect now; the same one at most every 90 ms, six shards or gems of one moment are one sound */
 function snd(n, vol = 1) {
   if (SIM || !SETTINGS.sound) return; const t = performance.now(); if (t - (SND.last[n] || -999) < 90) return; SND.last[n] = t;
-  if (SND.log) SND.log.push(n);
-  if (!SND.ac || !SND.buf[n]) return;
+  if (!SND.ac || !SND.buf[n]) { if (SND.log) SND.log.push('(' + n + ')'); return; }      // the test log: in brackets = asked for, not ready
   if (SND.ac.state === 'suspended') SND.ac.resume();
-  const s = SND.ac.createBufferSource(), g = SND.ac.createGain(); s.buffer = SND.buf[n]; g.gain.value = vol; s.connect(g); g.connect(SND.fx); s.start();
+  const s = SND.ac.createBufferSource(), g = SND.ac.createGain(); s.buffer = SND.buf[n]; g.gain.value = vol; s.connect(g); g.connect(SND.fx); s.start(); if (SND.log) SND.log.push(n);
   const c = SND.cur; if (c && /^(hit|destroy|burst|summon|turn)$/.test(n)) { const a = SND.ac.currentTime, p = c.g.gain; p.cancelScheduledValues(a); p.setTargetAtTime(.5, a, .02); p.setTargetAtTime(1, a + .3, .25); }      // the music steps back for a big hit
 }
 const SFX_OF = { card: 'draw', win: 'win', lose: 'lose' };
 function sfx(kind) { snd(SFX_OF[kind] || kind); }      // log lines and warnings (13e-host.js, 14f-timer.js, 14k-comfort.js)
 /* class of the element a cue shows -> its sound */
 const CUE_SND = [['ae-a-keycut', 'key'], ['snd-nexus', 'nexus'], ['snd-brave', 'brave'], ['ae-a-sum', 'summon'], ['snd-block', 'block'], ['ae-a-beam', 'attack'], ['ae-a-die', 'destroy'], ['ae-a-shard', 'hit'], ['ae-a-hit', 'hit'], ['ae-a-flip', 'burst'], ['ae-a-lv', 'level'],
-  ['ae-a-bp', 'up'], ['ae-a-flyc', 'draw'], ['ae-a-fly', 'core'], ['ae-magic', 'magic'], ['ae-eff', 'effect'], ['ae-reveal', 'reveal'], ['ae-rib', 'step'], ['ae-toast-em', 'card']];
+  ['ae-a-bp', 'up'], ['ae-a-flyc', 'draw'], ['ae-a-fly', 'core'], ['ae-magic', 'magic'], ['ae-eff', 'effect'], ['ae-reveal', 'reveal'], ['ae-rib', 'step'], ['ae-emote', 'emote']];
 function cueSnd(e) {
   const c = e.classList; if (!c) return; const m = CUE_SND.find(x => c.contains(x[0])); if (!m) return; let n = m[1];
   if (n === 'up' && c.contains('down')) n = 'down'; else if (n === 'core' && c.contains('soul')) n = 'soul'; else if (n === 'step' && c.contains('banner')) n = 'turn'; else if (n === 'magic' && e.dataset.kind !== 'MAGIC') n = 'card';
@@ -19165,7 +19170,7 @@ function musicPlay(n, once) {
   if (own) return add(own.b, 0);
   const L = sndTracks[n] || [n]; sndGet(L[0], n !== 'lobby').then(b => { add(b, 0); if (L[1]) sndGet(L[1], true).then(d => add(d, 1)); });
 }
-const sndBoard = () => { const b = $('view-playmat'); if (!b || !b.classList.contains('active')) return null; const f = typeof ON !== 'undefined' && ON.frame && (ON.sock || ON.over) ? ON.frame : null; return f ? { p: f.p, over: ON.over, id: ON, you: ON.look ? null : ON.won } : G ? { p: G.p, over: G.over, id: G, you: G.watch ? null : G.winner === 'player' } : null; };
+const sndBoard = () => { const b = $('view-playmat'); if (!b || !b.classList.contains('active')) return null; const f = typeof ON !== 'undefined' && ON.frame && (ON.sock || ON.over) ? ON.frame : null; return f ? { p: f.p, over: ON.over, id: ON, you: ON.look ? null : ON.won } : G ? { p: G.p, over: G.over, id: G, you: G.watch || !G.winner ? null : G.winner === 'player' } : null; };
 /** the second layer of the battle track: silent with 4 or more Life on both sides, full with 1 */
 function musicLayer() { const c = SND.cur, b = sndBoard(); if (!c || !c.lay[1] || !b) return; const l = Math.min(b.p.player.life, b.p.opponent.life); c.lay[1].gain.setTargetAtTime(l >= 4 ? 0 : l === 3 ? .3 : l === 2 ? .5 : .7, SND.ac.currentTime, .8); }
 /** a Key Card has entered: silence, its own effect, then the climax track */

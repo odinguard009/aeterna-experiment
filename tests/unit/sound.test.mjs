@@ -26,12 +26,12 @@ test('SND3 browser: no sound before the first tap; the cues make their sounds; O
   const { cx, page, errors } = await open();
   const r = await page.evaluate(async () => {
     const w = ms => new Promise(x => setTimeout(x, ms)), S = BS.SND, out = { before: !!S.ac }; BS.SETTINGS.sound = true; BS.SETTINGS.anim = 'full';
-    const G = BS.testSetup(), id = t => Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === t && !BS.CARDS[i].token); BS.fxCueReset(); BS.render(); BS.aeQueueReset(); S.log = [];
+    const G = BS.testSetup(), id = t => Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === t && !BS.CARDS[i].token); BS.fxCueReset(); BS.render(); BS.aeQueueReset(); BS.sndStart(); BS.snd('hit'); out.early = S.log.slice(); for (const n of ['summon', 'nexus', 'hit']) await BS.sndGet(n, true); await w(120); S.log = [];
     const a = BS.mkInst(id('Spirit')); a.cores = 1; G.p.player.spirits.push(a); G.p.player.nexus.push(BS.mkInst(id('Nexus'))); BS.render(); await w(2500); out.enter = S.log.slice(); S.log = [];
     G.p.opponent.life--; BS.render(); await w(1200); out.life = S.log.slice(); S.log = [];
     BS.SETTINGS.sound = false; G.p.opponent.life--; BS.render(); await w(1200); out.off = S.log.slice(); return out;
   });
-  assert.equal(r.before, false); assert.ok(r.enter.includes('summon') && r.enter.includes('nexus'), r.enter.join()); assert.ok(r.life.includes('hit'), r.life.join()); assert.deepEqual(r.off, []); assert.deepEqual(errors, []); await cx.close();
+  assert.equal(r.before, false); assert.deepEqual(r.early, ['(hit)'], 'not ready yet = not played'); assert.ok(r.enter.includes('summon') && r.enter.includes('nexus'), r.enter.join()); assert.ok(r.life.includes('hit'), r.life.join()); assert.deepEqual(r.off, []); assert.deepEqual(errors, []); await cx.close();
 });
 test('SND4 browser: lobby, battle, climax after a Key Card, the end piece; music Off stops it; the volume follows the slider', async () => {
   const { cx, page, errors } = await open();

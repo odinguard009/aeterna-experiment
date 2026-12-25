@@ -7,6 +7,7 @@
    Browsers allow sound only after the first tap or key; a hidden page is silent. Settings: music / effects on or off, two volumes, own files.
    --------------------------------------------------------------------- */
 const SND_VER = 1;                                     // raise it when 13v-synth.js changes: stored sounds of another version are thrown away
+const SND_RATE = isPC() ? 32000 : 24000;              // a phone computes less
 const SND_OWN = ['lobby', 'battle', 'climax'];         // the tracks a player can replace with a file (climax also stands for rival)
 /** @type {any} */ const SND = { ac: null, mus: null, fx: null, buf: {}, wait: {}, q: [], busy: null, wk: null, db: undefined, cur: null, key: null, hold: 0, heart: false, last: {}, end: null, own: {}, log: null };
 if (!navigator.webdriver && SETTINGS.sndV !== 1) { SETTINGS.sndV = 1; SETTINGS.music = true; SETTINGS.sound = true; saveSettings(); }      // new in v0.275.0: on for everybody once, then your choice stays
@@ -22,14 +23,14 @@ async function sndStore(mode, fn) { const db = await sndDb(); return new Promise
 function sndWorker() {
   if (SND.wk !== null) return SND.wk;
   try {
-    const src = `${sndLab.toString()}\nconst lab=sndLab(32000);onmessage=e=>{const n=e.data,b=lab.tracks.includes(n)?lab.track(n):lab.fx(n),k=b.L.length,p=new Int16Array(k*2);for(let i=0;i<k;i++){p[i]=Math.max(-1,Math.min(1,b.L[i]))*32767;p[k+i]=Math.max(-1,Math.min(1,b.R[i]))*32767;}postMessage({n,p},[p.buffer]);};`;
+    const src = `${sndLab.toString()}\nconst lab=sndLab(${SND_RATE});onmessage=e=>{const n=e.data,b=lab.tracks.includes(n)?lab.track(n):lab.fx(n),k=b.L.length,p=new Int16Array(k*2);for(let i=0;i<k;i++){p[i]=Math.max(-1,Math.min(1,b.L[i]))*32767;p[k+i]=Math.max(-1,Math.min(1,b.R[i]))*32767;}postMessage({n,p},[p.buffer]);};`;
     const u = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })); SND.wk = new Worker(u); SND.wk.onmessage = e => sndDone(e.data.n, e.data.p, true); SND.wk.onerror = () => { SND.wk = false; SND.busy = null; };
   } catch (e) { SND.wk = false; }
   return SND.wk;
 }
 function sndDone(n, p, fresh) {
-  if (fresh) { SND.busy = null; sndStore('readwrite', s => s.put({ v: SND_VER, p }, n)); }
-  const k = p.length / 2, b = SND.ac.createBuffer(2, k, 32000); for (const c of [0, 1]) { const x = b.getChannelData(c); for (let i = 0; i < k; i++) x[i] = p[c * k + i] / 32767; }
+  if (fresh) { SND.busy = null; sndStore('readwrite', s => s.put({ v: SND_VER, r: SND_RATE, p }, n)); }
+  const k = p.length / 2, b = SND.ac.createBuffer(2, k, SND_RATE); for (const c of [0, 1]) { const x = b.getChannelData(c); for (let i = 0; i < k; i++) x[i] = p[c * k + i] / 32767; }
   SND.buf[n] = b; const w = SND.wait[n]; delete SND.wait[n]; if (w) w.res(b); sndNext();
 }
 function sndNext() { if (SND.busy || !SND.q.length || !sndWorker()) return; SND.busy = SND.q.shift(); SND.wk.postMessage(SND.busy); }
@@ -38,7 +39,7 @@ function sndGet(n, first) {
   if (SND.buf[n]) return Promise.resolve(SND.buf[n]);
   if (SND.wait[n]) { if (first && SND.q.includes(n)) { SND.q.splice(SND.q.indexOf(n), 1); SND.q.unshift(n); } return SND.wait[n].p; }
   const w = SND.wait[n] = /** @type {any} */ ({}); w.p = new Promise(r => { w.res = r; });
-  sndStore('readonly', s => s.get(n)).then(r => { if (r && r.v === SND_VER && r.p) return sndDone(n, r.p, false); SND.q[first ? 'unshift' : 'push'](n); sndNext(); });
+  sndStore('readonly', s => s.get(n)).then(r => { if (r && r.v === SND_VER && r.r === SND_RATE && r.p) return sndDone(n, r.p, false); SND.q[first ? 'unshift' : 'push'](n); sndNext(); });
   return w.p;
 }
 /** the first tap or key: open the audio output, then fetch what will be needed */
@@ -51,24 +52,23 @@ function sndStart() {
   sndStore('readonly', s => s.getAllKeys()).then(k => (k || []).filter(x => /^own:/.test(x)).forEach(x => sndStore('readonly', s => s.get(x)).then(f => f && sndOwn(x.slice(4), f.blob, f.name))));
   musicTick(); return true;
 }
-const SND_FX = ['card', 'draw', 'core', 'soul', 'summon', 'attack', 'block', 'hit', 'destroy', 'turn', 'turncard', 'gate', 'key', 'effect', 'magic', 'nexus', 'brave', 'burst', 'reveal', 'level', 'up', 'down', 'step', 'warn', 'heart'];
+const SND_FX = ['gate', 'coin', 'card', 'draw', 'core', 'soul', 'summon', 'attack', 'block', 'hit', 'destroy', 'turn', 'turncard', 'key', 'effect', 'magic', 'nexus', 'brave', 'burst', 'reveal', 'level', 'up', 'down', 'step', 'warn', 'heart', 'emote'];
 function sndLevels() { if (!SND.ac) return; const t = SND.ac.currentTime; SND.mus.gain.setTargetAtTime(SETTINGS.music ? sndVol('musicVol') ** 1.6 * .9 : 0, t, .05); SND.fx.gain.setTargetAtTime(SETTINGS.sound ? sndVol('sfxVol') ** 1.6 : 0, t, .02); }
 
 /* ---- effects ---- */
 /** play one effect now; the same one at most every 90 ms, six shards or gems of one moment are one sound */
 function snd(n, vol = 1) {
   if (SIM || !SETTINGS.sound) return; const t = performance.now(); if (t - (SND.last[n] || -999) < 90) return; SND.last[n] = t;
-  if (SND.log) SND.log.push(n);
-  if (!SND.ac || !SND.buf[n]) return;
+  if (!SND.ac || !SND.buf[n]) { if (SND.log) SND.log.push('(' + n + ')'); return; }      // the test log: in brackets = asked for, not ready
   if (SND.ac.state === 'suspended') SND.ac.resume();
-  const s = SND.ac.createBufferSource(), g = SND.ac.createGain(); s.buffer = SND.buf[n]; g.gain.value = vol; s.connect(g); g.connect(SND.fx); s.start();
+  const s = SND.ac.createBufferSource(), g = SND.ac.createGain(); s.buffer = SND.buf[n]; g.gain.value = vol; s.connect(g); g.connect(SND.fx); s.start(); if (SND.log) SND.log.push(n);
   const c = SND.cur; if (c && /^(hit|destroy|burst|summon|turn)$/.test(n)) { const a = SND.ac.currentTime, p = c.g.gain; p.cancelScheduledValues(a); p.setTargetAtTime(.5, a, .02); p.setTargetAtTime(1, a + .3, .25); }      // the music steps back for a big hit
 }
 const SFX_OF = { card: 'draw', win: 'win', lose: 'lose' };
 function sfx(kind) { snd(SFX_OF[kind] || kind); }      // log lines and warnings (13e-host.js, 14f-timer.js, 14k-comfort.js)
 /* class of the element a cue shows -> its sound */
 const CUE_SND = [['ae-a-keycut', 'key'], ['snd-nexus', 'nexus'], ['snd-brave', 'brave'], ['ae-a-sum', 'summon'], ['snd-block', 'block'], ['ae-a-beam', 'attack'], ['ae-a-die', 'destroy'], ['ae-a-shard', 'hit'], ['ae-a-hit', 'hit'], ['ae-a-flip', 'burst'], ['ae-a-lv', 'level'],
-  ['ae-a-bp', 'up'], ['ae-a-flyc', 'draw'], ['ae-a-fly', 'core'], ['ae-magic', 'magic'], ['ae-eff', 'effect'], ['ae-reveal', 'reveal'], ['ae-rib', 'step'], ['ae-toast-em', 'card']];
+  ['ae-a-bp', 'up'], ['ae-a-flyc', 'draw'], ['ae-a-fly', 'core'], ['ae-magic', 'magic'], ['ae-eff', 'effect'], ['ae-reveal', 'reveal'], ['ae-rib', 'step'], ['ae-emote', 'emote']];
 function cueSnd(e) {
   const c = e.classList; if (!c) return; const m = CUE_SND.find(x => c.contains(x[0])); if (!m) return; let n = m[1];
   if (n === 'up' && c.contains('down')) n = 'down'; else if (n === 'core' && c.contains('soul')) n = 'soul'; else if (n === 'step' && c.contains('banner')) n = 'turn'; else if (n === 'magic' && e.dataset.kind !== 'MAGIC') n = 'card';
@@ -88,7 +88,7 @@ function musicPlay(n, once) {
   if (own) return add(own.b, 0);
   const L = sndTracks[n] || [n]; sndGet(L[0], n !== 'lobby').then(b => { add(b, 0); if (L[1]) sndGet(L[1], true).then(d => add(d, 1)); });
 }
-const sndBoard = () => { const b = $('view-playmat'); if (!b || !b.classList.contains('active')) return null; const f = typeof ON !== 'undefined' && ON.frame && (ON.sock || ON.over) ? ON.frame : null; return f ? { p: f.p, over: ON.over, id: ON, you: ON.look ? null : ON.won } : G ? { p: G.p, over: G.over, id: G, you: G.watch ? null : G.winner === 'player' } : null; };
+const sndBoard = () => { const b = $('view-playmat'); if (!b || !b.classList.contains('active')) return null; const f = typeof ON !== 'undefined' && ON.frame && (ON.sock || ON.over) ? ON.frame : null; return f ? { p: f.p, over: ON.over, id: ON, you: ON.look ? null : ON.won } : G ? { p: G.p, over: G.over, id: G, you: G.watch || !G.winner ? null : G.winner === 'player' } : null; };
 /** the second layer of the battle track: silent with 4 or more Life on both sides, full with 1 */
 function musicLayer() { const c = SND.cur, b = sndBoard(); if (!c || !c.lay[1] || !b) return; const l = Math.min(b.p.player.life, b.p.opponent.life); c.lay[1].gain.setTargetAtTime(l >= 4 ? 0 : l === 3 ? .3 : l === 2 ? .5 : .7, SND.ac.currentTime, .8); }
 /** a Key Card has entered: silence, its own effect, then the climax track */
