@@ -115,10 +115,12 @@ with sync_playwright() as p:
     chk('Contract Field with no Hand/Trash/Soul State cards to use is not activatable', ev(pg, "(()=>{const p=BS.G.p.player;p.deck.push(...p.hand.splice(0),...p.trash.splice(0));const keep=p.soulState.filter(x=>BS.CARDS[x.id].contractAdvent);for(const x of keep)p.soulState.splice(p.soulState.indexOf(x),1);BS.G.turnNo++;const r=BS.activatable(p,mi,'MAIN').length===0;for(const x of keep)p.soulState.push(x);return r})()"))
     # skill
     ev(pg, "(()=>{const x=BS.mkInst('BS74-043');x.inSoulState=true;BS.G.p.player.soulState.push(x);BS.G.p.player.deckSize++})()")
+    chk('Contract Skill (Either Attack Step) is not available in the Main Step', ev(pg, "!BS.activatable(BS.G.p.player,mi,'FLASH').some(x=>x.idx===3)"))
+    ev(pg, "BS.G.step=5;BS.G.p.player.reserve.n+=12;BS.G.p.player.made+=12;0")
     chk('Contract Skill needs 3 cores on Mitra (has 3) and is Flash only', ev(pg, "BS.activatable(BS.G.p.player,mi,'FLASH').some(x=>x.idx===3)&&!BS.activatable(BS.G.p.player,mi,'MAIN').some(x=>x.idx===3)"))
     ev(pg, "window.rs=BS.G.p.player.reserve.n;window.pr=BS.activateFx(BS.G.p.player,mi,3);0"); settle(pg)
     chk('Contract Skill: 3 cores to the Void, Mitra drops to 0 cores (v0.87.0 state wait: the summoned card then charges it with 1, from the Void since PF1)', ev(pg, "BS.G.p.player.void===2&&mi.cores===1"), ev(pg, "[BS.G.p.player.void,mi.cores]"))
-    chk('Contract Skill: a Spirit from Soul State was summoned free', ev(pg, "BS.G.p.player.spirits.length===1&&BS.G.p.player.soulState.length===2"), ev(pg, "[BS.G.p.player.spirits.map(x=>x.id),BS.G.p.player.soulState.map(x=>x.id)]"))
+    chk('Contract Skill: a Spirit from Soul State was summoned, its cost is paid (the text has no "without paying the cost")', ev(pg, "BS.G.p.player.spirits.length===1&&BS.G.p.player.soulState.length===2&&BS.G.p.player.trashCores.n>0"), ev(pg, "[BS.G.p.player.spirits.map(x=>x.id),BS.G.p.player.soulState.map(x=>x.id)]"))
     chk('summoned-from-Soul-State card has the Lv1 core and no Soul State flag', ev(pg, "BS.G.p.player.spirits[0].cores>=1&&!BS.G.p.player.spirits[0].inSoulState"))
     chk('invariants after Contract Field/Skill', ev(pg, "inv()") == 'ok', ev(pg, "inv()"))
     ev(pg, "mi.cores=2;BS.G.turnNo++")
