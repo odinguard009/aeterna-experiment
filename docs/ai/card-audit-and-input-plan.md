@@ -2,13 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Measure how many cards marked complete are really correct, fix what is wrong, then add cards one whole deck at a time.
+**Goal:** Measure how many cards marked complete are really correct, fix what is wrong, then go on with the cards released on or after 2022-05-28.
 
 **Architecture:** A seeded random sample of 100 complete cards is read against the official text and run in the real engine. The number of wrong cards decides whether input starts, a second sample runs, or everything is reviewed. Input then uses the tools that exist (`card_worksheet.py`, `k_sweep.py apply`, `card_batch.sh`) with one added gate: a second read that has not seen the draft.
 
 **Tech Stack:** Node 20+ (`node:test`, `packages/engine/headless.mjs`), Python 3, the repo's own tools. Nothing new is installed or built.
 
-**Spec:** this file; there is no separate design document. Why: 12,170 cards are partial and 87% of the unknown sentence patterns appear on one card only, so no compiler reaches them; the order of work decides what the owner can play.
+**Spec:** this file; there is no separate design document. Why: 12,170 cards are partial and 87% of the unknown sentence patterns appear on one card only, so no compiler reaches them. The order of work is the owner's order S-0528 (`docs/ai/lane-k-rules.md`), confirmed again on 2026-12-25; an earlier draft of this plan went deck by deck through older products (SD57, SD29, SD33) and was wrong.
 
 ## Global Constraints
 
@@ -16,6 +16,7 @@
 - Text order: official Japanese text (`textJp`, `qa` in `data/sources/official-fields.json`) first, then the English text in the card data. 2,507 of the 3,060 complete cards with text have `textJp`.
 - Counts of 2026-12-25: 15,661 playable, 3,470 complete, 3,018 complete cards with effect data (the sample population).
 - A new mechanic gets one positive and one negative test; a fixed card gets a test that fails without the fix. At most 25 tests per file.
+- Input scope: only cards first printed on or after 2022-05-28 (BS60 and later): 1,308 of 4,765 complete, 3,456 open. Easiest first across all waves; release at +100 complete cards.
 - Card data changes only through `python3 tools/k_sweep.py apply PATCH.json`; generated files only through `bash tools/card_batch.sh ID...`.
 - At most one agent at a time, Opus or Haiku.
 - Out of scope: card pictures, the online server, Deck Builder look, CPU strength. All shelved or frozen by the owner.
@@ -106,41 +107,35 @@ Expected: `3018`.
 
 - [ ] **Step 5:** Pull request, green CI, release by `docs/ai/release.md`. The CHANGELOG names the sample result, also when it is bad.
 
-### Task 4: First whole deck, SD57
+### Task 4: Input in batches of 10-20 cards, scope S-0528
 
 **Files:**
-- Modify: card data of `SD57-RV002`, `SD57-RV003`, `SD57-X01`
-- Create: `tests/unit/deck_sd57.test.mjs`, `data/decks/ready-sd57.txt`
+- Modify: card data through `k_sweep.py apply`; `packages/engine/src/*` only for a missing field or action
+- Create: `tests/unit/k_cards_<next number>.test.mjs` (at most 25 tests)
 
 **Interfaces:**
 - Consumes: the "go" of Task 3.
-- Produces: the per-deck routine that Task 5 repeats.
+- Produces: batches of complete cards that Task 5 releases.
 
-SD57 is the nearest deck: 12 of its 15 cards are complete.
+- [ ] **Step 1: Pick.** `python3 tools/k_sweep.py twins`, then `python3 tools/k_sweep.py list --n 40` (default scope `s0528all`). Take 10-20 cards that share an effect or a missing field, the shortest texts first. `python3 tools/k_sweep.py demand` decides which mechanic to build once 5 or more scope cards ask for it.
+- [ ] **Step 2: Expected lines and failing tests** from the official text, as in Task 2 Steps 2-3, before any draft.
+- [ ] **Step 3: Draft and apply.** `python3 tools/card_worksheet.py --draft ID...`, finish the patch, `python3 tools/k_sweep.py apply PATCH.json`. Reuse an existing action first, then add a field, a new action last.
+- [ ] **Step 4: Second read.** One Opus agent gets the official text and the parsed effects, not the draft or its reasons, and says per clause: same or different. Any "different" goes back to Step 3.
+- [ ] **Step 5:** `bash tools/card_batch.sh ID... -- tests/unit/k_cards_<number>.test.mjs`. Expected: `card batch: ok`.
+- [ ] **Step 6:** Commit and push the batch; note the minutes it took. Repeat from Step 1.
 
-- [ ] **Step 1:** Compare the product's full card list on the official site (read-only) with the library: a deck also holds reprints numbered under other sets. Add every partial card found to this task. If more than 12 cards are open, take the next deck of Task 5 first.
-- [ ] **Step 2:** `SD57-RV002` and `SD57-RV003` hold the text of another printing. Take the official text of this printing from `data/sources/official-extra.json` and correct the card text before any effect.
-- [ ] **Step 3:** Write the expected lines and the failing tests from the official text, as in Task 2 Steps 2-3. For `SD57-X01`: summon in either Attack Step for two cores only while a six-coloured Spirit or Nexus is controlled; two cores leave the opposing Field when summoned and when attacking; the leave effect only at LV2 and LV3 and only when the opponent caused it.
-- [ ] **Step 4:** `python3 tools/card_worksheet.py --draft SD57-RV002 SD57-RV003 SD57-X01`, finish the patch, `python3 tools/k_sweep.py apply PATCH.json`. Reuse an existing action first, then add a field, a new action last.
-- [ ] **Step 5: Second read.** One Opus agent gets the official text and the parsed effects, not the draft or its reasons, and says per clause: same or different. Any "different" goes back to Step 4.
-- [ ] **Step 6:** `bash tools/card_batch.sh SD57-RV002 SD57-RV003 SD57-X01 -- tests/unit/deck_sd57.test.mjs`. Expected: `card batch: ok`.
-- [ ] **Step 7:** Add the deck to the ready-made decks the way the files in `data/decks/` are registered, with the official card counts. Play it 20 times CPU against CPU. Expected: 0 errors, no stuck match, and every one of the 15 cards used at least once; a card that never came up is played by hand in the board test.
-- [ ] **Step 8:** Pull request, green CI, release: "one new complete deck: SD57".
+### Task 5: Release at +100
 
-### Task 5: The next decks
-
-**Files:** as in Task 4, with the deck's own number.
+**Files:** `CHANGELOG.md`, `README.md`, version line, as `docs/ai/release.md` says.
 
 **Interfaces:**
-- Consumes: the routine of Task 4.
+- Consumes: 100 new complete cards of Task 4 since the last release.
 
-- [ ] **Step 1:** `SD29` (7 of 18 open: True-Clash, two Soul Cores on a card, effects on Ultimates). Repeat Task 4 Steps 1-8.
-- [ ] **Step 2:** `SD33` (8 of 15 open: the Seal family and two Bursts). Repeat Task 4 Steps 1-8.
-- [ ] **Step 3:** A deck the owner names goes in front of the list at any time.
-- [ ] **Step 4:** After every second deck, repeat Task 2 on 25 random cards completed since the last sample. One wrong card: read every card of those two decks again before the next deck starts.
-- [ ] **Step 5:** After SD33, compare the minutes per card with Task 2 Step 6 and write the next three decks into this file, fewest open cards first.
+- [ ] **Step 1:** Draw 25 of the 100 at random and repeat Task 2 Steps 2-5 on them. One wrong card: read all 100 again before the release.
+- [ ] **Step 2:** Pull request, green CI, release. The CHANGELOG names the products and the sample result.
+- [ ] **Step 3:** Go on with Task 4. A card or deck the owner names goes in front of the list.
 
 ## Stop rules
 
-- A card that fails twice is dropped and recorded as blocked with its reason; the deck then waits or ships without the claim "complete deck".
-- A mechanic needed by one card only and larger than one new field is written down, not built, unless it is the last open card of a deck.
+- A card that fails twice is dropped and recorded as blocked with its reason.
+- A mechanic needed by one card only and larger than one new field is written down (`skip` with the reason), not built.
