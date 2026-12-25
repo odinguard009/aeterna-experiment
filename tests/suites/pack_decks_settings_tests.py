@@ -118,7 +118,7 @@ with sync_playwright() as p:
         pg.reload(); ready(pg); pg.locator('[data-a=go-settings]:visible').first.click(); pg.click('#set-menu [data-v=game]')
         chk(f'{lab} Settings: persisted after reload', pg.input_value('#set-speed')=='fast' and ev(pg, 'BS.SETTINGS.sound')==True)
         pg.click('#set-menu [data-v=data]'); pg.click('[data-a=set-reset]'); pg.click('#set-menu [data-v=game]')
-        chk(f'{lab} Settings: reset', pg.input_value('#set-speed')=='normal' and ev(pg, 'BS.SETTINGS.sound')!=True)
+        chk(f'{lab} Settings: reset', pg.input_value('#set-speed')=='normal' and ev(pg, 'BS.SETTINGS.sound')==True)
         chk(f'{lab} no page errors', not errs, errs); ctx.close()
     # ---------- F. speed + sound behaviour ----------
     pg, errs, ctx = page(b)
