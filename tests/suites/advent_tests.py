@@ -51,7 +51,7 @@ with sync_playwright() as p:
 
     pg, errs = fresh("window.pc=put('player','hand','BS75-030');const P=BS.G.p.player;P.reserve.n+=6;P.made+=6;const x=BS.mkInst('BS74-040');x.inSoulState=true;P.soulState.push(x);P.deckSize++;")
     ev(pg, "window.pr=BS.doContractAdvent(BS.G.p.player,pc,pa,'main');0"); settle(pg)
-    chk('Pachhattar "When Summoned/Advents": +1 core to Mitra and a Soul State card is summoned (v0.87.0 state wait: it charges Mitra once more)', ev(pg, "mi.cores===4&&BS.G.p.player.spirits.some(x=>x.id==='BS74-040')&&inv()==='ok'"), ev(pg, "[mi.cores,BS.G.p.player.spirits.map(x=>x.id),inv()]"))
+    chk('Pachhattar "When Summoned/Advents": +1 core to Mitra and a Soul State card is summoned (Do has Cost 2, so it does not charge Mitra: Cost 3 or more)', ev(pg, "mi.cores===3&&BS.G.p.player.spirits.some(x=>x.id==='BS74-040')&&inv()==='ok'"), ev(pg, "[mi.cores,BS.G.p.player.spirits.map(x=>x.id),inv()]"))
 
     pg, errs = fresh()
     ev(pg, "BS.G.active='opponent';BS.G.p.player.cpu=true")
