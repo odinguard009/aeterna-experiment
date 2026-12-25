@@ -1363,7 +1363,8 @@
     "once": true,
     "optional": true,
     "match": {
-     "costLe": 3
+     "costLe": 3,
+     "noUlt": true
     },
     "if": {
      "allHave": {

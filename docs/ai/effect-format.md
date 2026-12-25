@@ -703,8 +703,12 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - `brave.symbol: "white"`: Brave condition "a Spirit with a white symbol". Trigger `ADVENT_SOURCE`: "when a card is stacked on this Spirit via Advent".
   - Two places: `p.removed` is the Removed Zone (JP 手元), `p.banished` is "banished from the game" (JP ゲームから除外; `toBanished`). REMOVE_OPP_TRASH, REMOVE_TRASH_BOTH, BANISH_*, Legacy and Magic used from the Trash banish; HAND_TO_REMOVED and DISCARD_OPP_REMOVED do with `banish: true`. Condition `oppBanishedGe`. REMOVE_TRASH_BOTH `oneSide: true`: from one Trash only.
   - HAND_TO_REMOVED `any: true` puts the card face-down (`inst.faceDown`); DISCARD_OPP_REMOVED `orFaceDown: true` also takes such a card. DESTROY_CORES_GE `pierceArmor: true`: only Armor-named effects can prevent it.
-- Schema 666 (2026-12-25, third text sweep; test `text_sweep_3.test.mjs`):
+- Schema 667-668 (2026-12-25, third text sweep; test `text_sweep_3.test.mjs`):
   - STATIC `LIFE_CAP_EACH {symbolsGe?, fx?}`: in the opposing Attack Step the Life is reduced by at most one per opposing Spirit/Ultimate per turn, by attacks, with `fx` also by its effects (BS73-025, BS73-070).
   - Card field `highSpeedFulfil {n, if}`: High Speed fills n more reduction symbols (BS54-021). `SUMMON_MIRAGE_SELF_PAID costN`: a fixed cost. STATIC `bp` works with `zone: "mirage"`.
   - `SOUL_NO_PREVENT` (also with an `if` instead of the Soul Core cost) and `ignoreImmune` get through every immunity filter and "can't be destroyed", but never through "remains on the Field" (official Q&A).
+  - `ATK_TAX`: every tax is paid on its own, `noStack` copies count once; `lvLimit` ("pay N costs") may use Field cores, `costLe` only the Reserve. `trashTrigger.noStack`: one copy per event.
+  - Action `CAN_SUMMON_TURN`: opposing "can't summon" effects don't activate this turn (BS73-TX02B). `FLASH_COST_LOCK` also stops Accel.
+  - Trigger `OPP_BP0` (an opposing Spirit was brought to 0 BP, `match` as usual); it does not wait for its destruction.
+  - Ultimates are not Spirits, also on the other side of a battle: `BATTLE_WIN` / `ALLY_BATTLE_WIN` / `OPP_DESTROYED_FX`, Curse, Clash, "can't block" and "can't be blocked by" read the printed clause (02k `clauseNoUlt`); opposing-side triggers carry `match.noUlt`; `burst.types` lists the card types a Burst condition names (without it: anything but a Nexus). Test `ultimate_triggers.test.mjs`.
   - "Do A. Then, you can do B": put `may: true` on B; `optional` on the whole effect is only right when the first action is the optional one and the rest hangs on it.

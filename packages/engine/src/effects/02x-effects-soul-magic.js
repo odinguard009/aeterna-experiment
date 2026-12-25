@@ -240,8 +240,9 @@ async function trashCoreGw(c) {
   if (t && voidCore(c.p, t)) { log(`${CARDS[t.id].name}: +1 core.`); io.view({ type: 'board' }); }
 }
 /* v447 Muddy Swing (BS73-075) Main: "During this turn, when opposing Spirits/Ultimates are depleted, if your Hand is six or less, you can draw a card" (Spirits only: the engine has no Nexus depletion) */
-function muddyDraw(ev) {
+async function muddyDraw(ev) {
   const q = ev.depl && G.p[other(ev.key)]; if (!q || q.muddyTurn !== G.turnNo || q.hand.length > (q.muddyLe || 6)) return;
+  if (!q.cpu && !(await ask({ title: '✨ Muddy Swing', peek: true, html: 'An opposing card was depleted. Draw a card?', buttons: [{ label: 'Draw', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, q.key))) return;
   const k = draw(q, 1); log(`${who(q)} ${q.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'} (Muddy Swing).`); handUp(q, k);
 }
 FX_ACTIONS.DRAW_ON_OPP_DEPLETE = { chk: a => Object.keys(a).every(k => ['do', 'if', 'handLe'].includes(k)) && Number.isInteger(a.handLe) && a.handLe >= 1 && a.handLe <= 10, txt: a => `during this turn, when opposing Spirits/Ultimates are depleted, if your Hand is ${a.handLe} or less, draw a card`, can: () => true,

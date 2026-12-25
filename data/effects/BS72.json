@@ -1210,7 +1210,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "noStack": true
    }
   ]
  },
@@ -1814,6 +1815,10 @@
       "prev": true
      }
     }
+   ],
+   "types": [
+    "Spirit",
+    "Nexus"
    ]
   },
   "effects": [

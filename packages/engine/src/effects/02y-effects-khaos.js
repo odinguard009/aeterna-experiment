@@ -396,12 +396,12 @@ const _sendBedToken = FX_ACTIONS.SEND_TOKEN.run;
 FX_ACTIONS.SEND_TOKEN.run = async (c, a) => {
   const p = c.p; p.onceUsed = p.onceUsed || {};
   if (a.token === 'BS73-T001' && canSendToken(p, a.token)) {
-    const fresh = id => p.onceUsed['bedrep:' + id] !== G.turnNo, nx = fresh('BS74-071') && p.hand.concat(p.trash).find(i => i.id === 'BS74-071'), mg = !nx && fresh('BS74-081') && p.trash.find(i => i.id === 'BS74-081'), pick = nx || mg;
-    if (pick) {
-      const yes = p.cpu ? 1 : await ask({ title: `✨ ${CARDS[pick.id].name}`, peek: true, html: `Instead of sending out a "Fungal Bed" Token, ${nx ? 'deploy' : 'return'} "${esc(CARDS[pick.id].name)}"${nx ? ' without paying the cost' : ' to your Hand'}?`, buttons: [{ label: 'Replace', cls: 'primary', value: 1 }, { label: 'Send the Token', cls: 'cancel', value: 0 }] }, p.key);
+    const fresh = id => p.onceUsed['bedrep:' + id] !== G.turnNo, nx = fresh('BS74-071') && p.hand.concat(p.trash).find(i => i.id === 'BS74-071'), mg = fresh('BS74-081') && p.trash.find(i => i.id === 'BS74-081');
+    for (const pick of [nx, mg].filter(Boolean)) {
+      const yes = p.cpu ? 1 : await ask({ title: `✨ ${CARDS[pick.id].name}`, peek: true, html: `Instead of sending out a "Fungal Bed" Token, ${pick === nx ? 'deploy' : 'return'} "${esc(CARDS[pick.id].name)}"${pick === nx ? ' without paying the cost' : ' to your Hand'}?`, buttons: [{ label: 'Replace', cls: 'primary', value: 1 }, { label: 'Send the Token', cls: 'cancel', value: 0 }] }, p.key);
       if (yes) {
         p.onceUsed['bedrep:' + pick.id] = G.turnNo;
-        if (nx) await summonFree(p, pick); else { removeFrom(p.trash, pick); p.hand.push(pick); handUp(p, 1); log(`${CARDS[pick.id].name} returns from the Trash to the Hand (${who(p)}).`); }
+        if (pick === nx) await summonFree(p, pick); else { removeFrom(p.trash, pick); p.hand.push(pick); handUp(p, 1); log(`${CARDS[pick.id].name} returns from the Trash to the Hand (${who(p)}).`); }
         c.ctx.did = true; if (a.n > 1) await _sendBedToken(c, { ...a, n: a.n - 1 }); return;
       }
     }

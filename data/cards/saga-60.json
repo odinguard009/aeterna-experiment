@@ -61387,6 +61387,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   },
   "effects": [
@@ -61614,7 +61617,10 @@
      "do": "REFRESH_PER_SYMCOLOR"
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "types": [
+    "Spirit"
+   ]
   }
  },
  {
@@ -63795,7 +63801,10 @@
     "raw": "[LV3][LV4] (When Summoned) Destroy an opposing 5000 BP or less Spirit. Or, put a core from the Void to this Ultimate.",
     "spiritOnly": true
    }
-  ]
+  ],
+  "summonIf": {
+   "lifeGe": 2
+  }
  },
  {
   "id": "SD36-002",
@@ -78853,7 +78862,10 @@
      "do": "REFRESH_PER_SYMCOLOR"
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "types": [
+    "Spirit"
+   ]
   }
  },
  {
@@ -84379,6 +84391,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   },
   "effects": [

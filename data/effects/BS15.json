@@ -790,8 +790,10 @@
      "to": "own"
     }
    ],
-   "noUlt": true,
-   "thenFlash": true
+   "thenFlash": true,
+   "types": [
+    "Spirit"
+   ]
   },
   "magic": {
    "timing": [

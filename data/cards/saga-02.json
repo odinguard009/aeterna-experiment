@@ -3954,7 +3954,10 @@
        "noText": true
       }
      }
-    ]
+    ],
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },
@@ -15819,7 +15822,10 @@
      {
       "do": "REFRESH_SPIRIT"
      }
-    ]
+    ],
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },

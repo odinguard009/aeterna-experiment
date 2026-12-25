@@ -51,7 +51,7 @@ async function doBattleInner(attKey, att) {
   let blk = null;
   /* v0.58 priority "cannot" > "must" > "do" = "can" (JP 17.0 item 9): Spirits that can't block were removed above; a Spirit unaffected by the
      attacker's effects is not bound by its "must block" (FAQ Q4: unaffected > the effect) */
-  const ultra = att.ultraB === G.battleNo, bound = ultra ? blockers : blockers.filter(b => !fxImmune(D, b, { p: A, src: att }));      // v414 Ultra Clash ignores "unaffected"
+  const ultra = att.ultraB === G.battleNo, bound = ultra ? blockers : blockers.filter(b => !fxImmune0(D, b, { p: A, src: att }) && (!isUlt(b) || flagActive(A, 'MUST_BLOCK', att, (e, h) => !!h && clashBindsUlt(h.id))));      // v414 Ultra Clash ignores "unaffected"
   const must = bound.length > 0 && (ultra || flagActive(A, 'MUST_BLOCK', att));
   const marked = bound.filter(b => b.mustB === G.battleNo);      // v0.185 MUST_BLOCK_OPP: only the marked Spirits are bound (and are the only choice)
   if (must) log(`${CARDS[att.id].name}: opposing Spirits must block if possible.`);
@@ -144,6 +144,8 @@ async function maybeBurst1(owner, trigger, ctx) {
   if (!def || (def.when !== when && !also && !(ctx && ctx.force))) return false;
   const c = { p: owner, opp, src: b, ctx: Object.assign({}, ctx), burst: true, summoned: false };
   if (!fxIf(owner, opp, def.if)) return false;
+  const cause = !also && ctx && (ctx.lost || ctx.summoned || (when === 'OPP_ATTACK' && ctx.attacker));      // the card the Burst condition names
+  if (cause && (def.types ? !def.types.includes(CARDS[cause.id].type.replace('Token ', '')) : CARDS[cause.id].type === 'Nexus')) return false;
   if (def.noUlt && ctx && ctx.attacker && CARDS[ctx.attacker.id].type === 'Ultimate') return false;   // v0.71 "After an opposing Spirit attacks" (not "Spirit/Ultimate")
   if (!def.actions.some(a => { c.spiritOnly = actionSpiritOnly(def, a); return !FX_ACTIONS[a.do].can || FX_ACTIONS[a.do].can(c, a); })) return false;
   const use = owner.cpu ? true : (await ask({
@@ -202,10 +204,10 @@ async function flushBursts() {                         // queued Bursts and even
   // so all queued events (When Destroyed, ally lost, opposing Hand increased, ...) run first; then the declared Bursts,
   // the non-turn player's first, each player's in declaration order. The Burst condition is checked when it resolves (house reading).
   let guard = 0;
-  while (G && !G.over && (G.burstQ.length || G.evQ.length) && guard++ < 60) {
+  while (G && !G.over && (bp0Scan(), G.burstQ.length || G.evQ.length) && guard++ < 60) {
     if (!G.evQ.length) {
       const k = G.burstQ.findIndex(q => q.key !== G.active), q = G.burstQ.splice(k < 0 ? 0 : k, 1)[0];
-      await maybeBurst(G.p[q.key], q.when || 'ALLY_DESTROYED', {}); continue;
+      await maybeBurst(G.p[q.key], q.when || 'ALLY_DESTROYED', { lost: q.inst }); continue;
     }
     const ev = G.evQ.shift();
     if (ev.type === 'DRAWS') {
@@ -220,13 +222,15 @@ async function flushBursts() {                         // queued Bursts and even
       await fireFx(G.p[other(ev.key)], 'OPP_REMOVED', null, {});
     } else if (ev.type === 'OPP_REFRESHED') {
       await fireFx(G.p[other(ev.key)], 'OPP_REFRESHED', null, { subject: ev.inst });      // 02zb
+    } else if (ev.type === 'OPP_BP0') {
+      await fireFx(G.p[other(ev.key)], 'OPP_BP0', null, { subject: ev.inst });      // 02zb
     } else if (ev.type === 'FXKILL') {
-      await fireFx(G.p[ev.key], 'OPP_DESTROYED_FX', null, { bp: ev.bp, fxSrc: ev.src, depl: !!ev.depl });
+      await fireFx(G.p[ev.key], 'OPP_DESTROYED_FX', null, { bp: ev.bp, fxSrc: ev.src, depl: !!ev.depl, victim: ev.inst });
     } else if (ev.type === 'DIED') {
       await fireFx(G.p[ev.key], 'ALLY_DIED', null, { subject: ev.inst, byBattle: !!ev.byBattle, byOpp: !!ev.byOpp });
       await fireFxBoth([G.p.player, G.p.opponent].map(q => ({ owner: q, trigger: 'SPIRIT_DIED', src: null, ctx: { subject: ev.inst, byBattle: !!ev.byBattle } })));      // v240 "when any Spirit is destroyed"      // v191 byBattle: "destroyed via BP comparison"
     } else if (ev.type === 'LOST') {
-      await fireFx(G.p[ev.key], 'ALLY_LOST', null, { subject: ev.inst, depl: !!ev.depl, byOpp: !!ev.byOpp }); muddyDraw(ev);      // v212
+      await fireFx(G.p[ev.key], 'ALLY_LOST', null, { subject: ev.inst, depl: !!ev.depl, byOpp: !!ev.byOpp }); await muddyDraw(ev);      // v212
     } else if (ev.type === 'NEXUS_SOUL') {
       await fireFx(G.p[ev.key], 'NEXUS_SOUL', ev.inst, { subject: ev.inst, byOppFx: !!ev.byOppFx });      // v521 "When your Grandwalker Nexuses enter Soul State due to opposing effects"
     } else if (ev.type === 'NEXUS_DIED') {
@@ -246,7 +250,7 @@ async function flushBursts() {                         // queued Bursts and even
     else if (ev.type === 'ALLY_LEAVES') await fireFx(G.p[ev.key], 'ALLY_LEAVES', ev.inst, { subject: ev.inst, byOpp: true, byOppFx: ev.byOppFx });
     else if (ev.type === 'REBORN') await rebirthAfter(G.p[ev.key], ev.inst);
     else if (ev.type === 'LEAVES') await fireFx(G.p[ev.key], 'LEAVES', ev.inst, { subject: ev.inst, byOpp: true, byOppFx: !!ev.byOppFx });
-    else if (ev.type === 'BATTLE_WIN') await fireFxMulti([{ owner: G.p[ev.key], trigger: 'BATTLE_WIN', src: ev.inst, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }, { owner: G.p[ev.key], trigger: 'ALLY_BATTLE_WIN', src: null, ctx: { subject: ev.inst, attacking: !!ev.att } }]), await winRiderRun(ev);   // v0.78 also "... with your X Spirit" on other cards
+    else if (ev.type === 'BATTLE_WIN') await fireFxMulti([{ owner: G.p[ev.key], trigger: 'BATTLE_WIN', src: ev.inst, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }, { owner: G.p[ev.key], trigger: 'ALLY_BATTLE_WIN', src: null, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }]), await winRiderRun(ev);   // v0.78 also "... with your X Spirit" on other cards
     else if (ev.type === 'DESTROYS') await fireFx(G.p[ev.key], 'ALLY_DESTROYS', null, { attacker: ev.inst, subject: ev.inst });
     releaseStandby(false);                               // v0.57.0: a card whose leave triggers have all resolved leaves Standby
   }

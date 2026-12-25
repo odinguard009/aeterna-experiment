@@ -241,7 +241,7 @@ function summonTaxOf(p, card) {                  // v180 STATIC SUMMON_TAX on th
   if (!G) return 0; const opp = G.p[other(p.key)]; let n = 0;
   if (['Spirit', 'Nexus', 'Ultimate'].includes(card.type)) for (const t of p.turnTax || []) if (t.turn === G.turnNo && fxMatch(card, t.match)) n += t.n;      // v400 TURN_SUMMON_TAX
   for (const src of fieldList(opp)) { const L = lvNo(src);      // v640 anyType: every card type; perCounter
-    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'SUMMON_TAX' && (card.type === 'Spirit' || e.anyType) && !(e.lv && !e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(opp, p, e.if, { selfInst: src })) n += e.perCounter ? Math.floor(opp.count / e.perCounter) : e.n; }
+    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'SUMMON_TAX' && !(p.canSummon === G.turnNo && cardSays(/can't summon/i, src.id)) && (card.type === 'Spirit' || e.anyType) && !(e.lv && !e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(opp, p, e.if, { selfInst: src })) n += e.perCounter ? Math.floor(opp.count / e.perCounter) : e.n; }
   return n;
 }
 function summonDiscountOf(p, card) {             // v391 STATIC SUMMON_DISCOUNT: "when summoning <match>, cost -N"
@@ -339,7 +339,7 @@ function removeSpirit(p, s, why, byOpponent) {
   if (why === 'depleted') fxLeft(p, 'depleted');
   if (why === 'destroyed' && G && G.evQ && !s.token && allyDiedHears(p)) G.evQ.push({ type: 'DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle', byOpp: byOpponent === 'battle' || (!!G.fxBy && G.fxBy !== p.key) });      // v155 ALLY_DIED; v191 byBattle ("destroyed via BP comparison")
   if (why === 'destroyed' && G && G.evQ && oppDiedHears(p)) G.evQ.push({ type: 'OPP_DIED', key: p.key, inst: s, bp: bpAt });      // v192 OPP_DIED ("When opposing Spirits are destroyed", any cause)
-  if (kill) G.evQ.push({ type: 'FXKILL', key: G.fxBy, bp: bp0, src: G.fxSrc || null, depl: why === 'depleted' });
+  if (kill) G.evQ.push({ type: 'FXKILL', key: G.fxBy, bp: bp0, src: G.fxSrc || null, depl: why === 'depleted', inst: s });
   s.lostLv = lv < 0 && why === 'depleted' && s.lvWas != null && G && G.fxBy && G.fxBy !== p.key ? s.lvWas : lv; s.soulLost = s.soul;      // v0.176: the Soul Core it held when it left ("If (Soul Core) is on this Spirit" in a Destroyed trigger)
   const oppFx = byOpponent === true || (byOpponent !== 'battle' && !!G && !!G.fxBy && G.fxBy !== p.key);   // v0.73: by an opposing effect (byOpponent 'battle' = BP comparison)
   const depl = why === 'depleted' && oppFx;      // v0.177: depleted by an opposing effect wakes only the "(When Depleted/Destroyed by the Opponent)" effects (alsoDepleted)
@@ -361,14 +361,14 @@ function removeSpirit(p, s, why, byOpponent) {
   if (why === 'destroyed' && byOpponent && CARDS[s.id].contract) {     // Contract card: Soul State instead of Trash
     s.inSoulState = true; p.soulState.push(s);
     log(`${poss(p)} ${CARDS[s.id].name} enters Soul State.`);
-    if (G && G.burstQ) G.burstQ.push({ key: p.key });
+    if (G && G.burstQ) G.burstQ.push({ key: p.key, inst: s });
     if (G && G.evQ) G.evQ.push({ type: 'LOST', key: p.key, inst: s });
     return;
   }
   log(`${poss(p)} ${CARDS[s.id].name} is ${why}.`);
   if (why === 'destroyed' && G && G.evQ && STEPS[G.step] === 'ATTACK' && p.trash.some(x => (CARDS[x.id].effects || []).some(e => e.flag === 'IMMORTALITY'))) G.evQ.push({ type: 'IMMORTAL', key: p.key, inst: s });      // v0.183 Immortality (02j)
-  if (why === 'destroyed' && byOpponent && G && G.burstQ) G.burstQ.push({ key: p.key });
-  else if (depl && G && G.burstQ) G.burstQ.push({ key: p.key, when: 'ALLY_LOST' });      // v388 Burst "After your Spirit is depleted/destroyed by the opponent"
+  if (why === 'destroyed' && byOpponent && G && G.burstQ) G.burstQ.push({ key: p.key, inst: s });
+  else if (depl && G && G.burstQ) G.burstQ.push({ key: p.key, when: 'ALLY_LOST', inst: s });      // v388 Burst "After your Spirit is depleted/destroyed by the opponent"
   if (G && G.evQ && ((why === 'destroyed' && byOpponent) || why === 'depleted')) G.evQ.push({ type: 'LOST', key: p.key, inst: s, depl: why === 'depleted', byOpp: !!(byOpponent || oppFx) });      // v212 depleted/byOpp
   const zbDeck = why === 'destroyed' && bpAt === 0 && G && G.fxBy && G.fxBy !== p.key && fieldList(G.p[G.fxBy]).some(f => { const L = lvNo(f), oppp = G.p[other(G.fxBy)];
     return fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'ZERO_BP_DECKBOTTOM' && (!e.lv || e.lv.includes(L)) && (!e.oc || ocActive(f)) && fxIf(G.p[G.fxBy], oppp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[s.id], e.match, s)); });      // v221

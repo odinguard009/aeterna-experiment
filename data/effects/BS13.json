@@ -541,7 +541,10 @@
      {
       "do": "REFRESH_SPIRIT"
      }
-    ]
+    ],
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },

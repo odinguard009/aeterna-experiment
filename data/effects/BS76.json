@@ -782,6 +782,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   },
   "effects": [
@@ -1387,7 +1390,8 @@
      },
      "if": {
       "controlName": "Contractor Indra"
-     }
+     },
+     "may": true
     }
    ]
   }

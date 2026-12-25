@@ -74,7 +74,14 @@
     },
     {
      "do": "DESTROY",
-     "symbolsLe": 1
+     "match": {
+      "symbolsGe": 1,
+      "symbolsLe": 1,
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     }
     },
     {
      "do": "RETURN_TRASH",
@@ -89,6 +96,9 @@
       "symColorsGe": 3
      }
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   }
  },
@@ -1281,8 +1291,7 @@
       "colors": [
        "purple"
       ]
-     },
-     "byOppFx": true
+     }
     },
     "actions": [
      {
@@ -1352,8 +1361,7 @@
       "colors": [
        "green"
       ]
-     },
-     "byOppFx": true
+     }
     },
     "actions": [
      {

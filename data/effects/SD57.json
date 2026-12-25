@@ -688,7 +688,10 @@
      "do": "REFRESH_PER_SYMCOLOR"
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "types": [
+    "Spirit"
+   ]
   }
  },
  {

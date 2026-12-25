@@ -529,6 +529,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   }
  },
@@ -963,7 +966,8 @@
       }
      }
     ],
-    "spiritOnly": true
+    "spiritOnly": true,
+    "raw": "During Brave (When Attacks) Draw a card. Then, discard a card from your Hand. When this effect discards a Blue card, ignoring the costs of Braves, destroy an opposing Cost 5 or less Spirit."
    }
   ]
  },

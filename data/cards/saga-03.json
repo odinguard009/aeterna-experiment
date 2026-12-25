@@ -3353,7 +3353,10 @@
       "n": 1
      }
     ],
-    "raw": "[LV1] (Your Attack Step) When opposing Spirits are destroyed, draw a card for each Spirit destroyed."
+    "raw": "[LV1] (Your Attack Step) When opposing Spirits are destroyed, draw a card for each Spirit destroyed.",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },
@@ -4009,7 +4012,11 @@
      "nexus": true
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "types": [
+    "Spirit",
+    "Brave"
+   ]
   }
  },
  {
@@ -4101,7 +4108,11 @@
      "each": 1
     }
    ],
-   "thenMain": true
+   "thenMain": true,
+   "types": [
+    "Spirit",
+    "Brave"
+   ]
   },
   "magic": {
    "timing": [
@@ -4184,7 +4195,11 @@
      "n": 1
     }
    ],
-   "thenMain": true
+   "thenMain": true,
+   "types": [
+    "Spirit",
+    "Brave"
+   ]
   },
   "magic": {
    "timing": [
@@ -8271,8 +8286,10 @@
      "to": "own"
     }
    ],
-   "noUlt": true,
-   "thenFlash": true
+   "thenFlash": true,
+   "types": [
+    "Spirit"
+   ]
   },
   "magic": {
    "timing": [
@@ -13491,6 +13508,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   },
   "effects": [
@@ -20455,6 +20475,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   }
  },

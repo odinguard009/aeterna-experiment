@@ -4,6 +4,22 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.276.0
+- **Card audit: about 180 complete cards corrected, no new cards.** 100 random complete cards were compared with their official text and run in the real engine: **22 of 100 did not follow it exactly**, mostly in side cases. The same mistakes were then looked for in every complete card and fixed. The cards outside the sample were checked for those patterns only, not read one by one yet; that comes next, and new cards wait for it.
+- Rules corrected for all cards:
+  - a Spirit with a Brave counts the Brave's cost, colours and symbols everywhere, except where the text says "original cost" or "ignoring the cost of Braves";
+  - an Ultimate is not a Spirit: effects, triggers, Curse, Clash and blocks that name only Spirits leave it alone;
+  - "banished from the game" and the Removed Zone are two places;
+  - "lowest / highest cost or BP" skips cards that cannot be affected; "one symbol" is exactly one;
+  - "by the opponent" includes a lost battle; effects that name your own step rest in the opposing one;
+  - True Release (the Soul Core alone gives LV2) was missing on 117 Standard cards;
+  - "Then, you can ..." asks for that step on its own.
+- **Active Effects shows what each effect does:** the printed text with its level, under the card's name and status. An effect whose step is not now reads "Not active now".
+- **Battle result with fewer buttons:** Rematch, Change Deck, Main Menu and View Board; after a loss also Review, after a random deck also Copy to My Decks. Tap a deck to see its cards. The log and the report are in the game log and under the bug icon, replays in Settings > Match History; an online match keeps Save Replay on the result, because it has no other place for it.
+- **Import and export moved from the Library to Settings > Cards And Saved Data** (card data, card images, deck list). No button is cut off on a phone any more.
+- Checked: 100 sample cards in the engine, the tests of every changed card, the three screens on phone and PC size. Not checked: a real phone; the complete cards outside the sample against their full text.
+- Revert the screens alone: revert the commit "ui: owner review of 2026-12-25". Everything: revert this release's merge commit.
+
 ## v0.275.0
 - **Music, composed for Aeterna:** a lobby track, a battle track with a second layer that grows when a side has 3 Life or less, two climax tracks and a piece for a win and for a loss. When a Key Card enters the Field the music stops, the Key Card has its own sound, and the climax takes over until the match ends (one track for your Key Card, a darker one for the other side's). Offline and online.
 - A deck without a marked Key Card: against the CPU its most expensive Spirit or Ultimate (cost 6 or more) starts the climax. Online only a marked Key Card does.

@@ -154,3 +154,27 @@ Written from the official text before the effect data was opened. A card counts 
 | BS14-005 | summoned: a Spirit card of cost 4 or less, or with a Burst effect, from the Trash to the Hand | cost 5 without Burst is not offered |
 | BS11-074 | Main: destroy every opposing Spirit with Clash, Immortality, Windstorm, Ice Wall, Holy Life or Assault; Flash +6000 | a Spirit without them stays |
 | BSC22-032 | LV2 destroyed: returns to the Hand | not at LV1 |
+
+## Batches 3 and 4: result (cards 51-100)
+
+Test: `tests/unit/card_sample_3.test.mjs`, run on the build before this audit (6e08840e) and on the branch after the pattern checks.
+
+| ID | What was wrong before the audit | Still wrong after the pattern checks |
+|---|---|---|
+| BS60-036 | did not come back when an opposing effect took its last cores (its level was read too late) | no |
+| 26RCB02-061 | an opposing Ultimate that refreshes also gave +4000 | no |
+| BS49-037 | the Brave's cost counted as original cost; face-down cards could not be banished; every protection stopped it, not only Heavy / Ultra Armor | yes (the protection part) |
+| BS74-077 | a Spirit with no symbol counted as "one symbol" | yes |
+| BS12-084 | could destroy an Ultimate | no |
+| BS53-067 | the second Nexus was destroyed without a choice | yes |
+| BS38-RV034 | exhausted Spirits could block an Ultimate; the attacker's Brave cost was ignored | yes |
+| BS69-049 | no Life when it left by a lost battle ("due to the opponent" is more than effects) | yes |
+| BS02-099 | the Brave's cost was not counted | no |
+| SD36-001 | could be summoned below 2 Life; could destroy an Ultimate | yes (the summon condition) |
+| 26RBS01-103 | the Soul Core alone did not give LV2 (True Release marker missing) | no |
+
+**11 of 50 wrong before, 6 of 50 still wrong after the pattern checks, 0 known now.** The first half gave 11 of 50 too, so about one complete card in five did not follow its text exactly before this audit, mostly in side cases. The pattern checks found about half of the mistakes in cards nobody had looked at; that is not enough. Decision: no new cards until every complete card with effect data was read against its text, set by set (`data/cards/rebirth-b.json` included). After that a new sample with seed 20261226 is drawn; card input starts only when it has 0-2 wrong cards.
+
+Same mistakes on other cards, fixed as well: BS40-037, BS55-RV002, BS55-RV003 ("by the opponent" includes a lost battle), BS55-008 (one symbol), BS11-043, BS53-037, 26RBS03-035 (attacker of cost N or less: Spirits only, Brave cost counted).
+
+A mistake made during this audit was found by the full card check before release: five cards that hear "when your or opposing Spirits are exhausted" (26RBS02-032, -037, -078, -X07, -X09) had stopped working.

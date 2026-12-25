@@ -1656,8 +1656,13 @@
      "lv": [
       1,
       2
-     ]
+     ],
+     "may": true
     }
+   ],
+   "types": [
+    "Spirit",
+    "Brave"
    ]
   },
   "effects": [
@@ -2739,7 +2744,11 @@
      "costLe": 8
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ]
   },
   "fxComplete": true
  },

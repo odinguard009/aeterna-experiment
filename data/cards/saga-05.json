@@ -2768,7 +2768,8 @@
      3
     ],
     "match": {
-     "costGe": 8
+     "costGe": 8,
+     "noUlt": true
     },
     "if": {
      "step": "ATTACK",

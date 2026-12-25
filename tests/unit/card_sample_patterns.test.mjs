@@ -16,6 +16,10 @@ test('the same cards still hit a Spirit', async () => {
   for (const [id, trg] of [['SD24-002', 'DESTROYED'], ['P14-01', 'ATTACKS'], ['BS24-009', 'SUMMONED'], ['BS33-035', 'SUMMONED'], ['BS60-021', 'ATTACKS']])
     await is(`const u = put(O, def({ cost: 1, bp: 1000 }), 4); u.exhausted = true; const me = at(P, '${id}', CARDS['${id}'].levels.length); G.attacker = me; ${fire(trg)} return ['${id}', on(O)];`, [id, 0]);
 });
+test('the seven that move a core or exhaust also still reach a Spirit', async () => {
+  for (const [id, trg] of [['BS15-013', 'DESTROYED'], ['BS33-015', 'ATTACKS'], ['BS38-009', 'DESTROYED'], ['BS38-013', 'SUMMONED'], ['SD36-001', 'SUMMONED'], ['BS28-011', 'DESTROYED'], ['BS64-061', 'SUMMONED']])
+    await is(`const u = put(O, def({ cost: 1, bp: 1000 }), 4); const me = at(P, '${id}', CARDS['${id}'].levels.length); G.step = STEPS.indexOf('ATTACK'); G.attacker = me; ${fire(trg)} return ['${id}', !O.spirits.includes(u) || u.cores < 4 || !!u.exhausted];`, [id, true]);
+});
 test('BS28-011 with a Burst set may exhaust an Ultimate', async () => {
   await is(`${ULT} P.burst = mkInst(plain); const me = at(P, 'BS28-011', 1); ${fire('DESTROYED')} return !!u.exhausted;`, true);
 });

@@ -157,6 +157,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   },
   "effects": [
@@ -313,7 +316,10 @@
      "do": "REFRESH_PER_SYMCOLOR"
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "types": [
+    "Spirit"
+   ]
   }
  },
  {

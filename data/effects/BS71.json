@@ -1324,7 +1324,10 @@
     "if": {
      "counterGe": 5
     }
-   }
+   },
+   "types": [
+    "Spirit"
+   ]
   },
   "fxComplete": true
  },

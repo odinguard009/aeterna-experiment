@@ -95,7 +95,7 @@ const burstLocked = owner => { if (!G) return false; const opp = G.p[other(owner
       if (subj(G.attacker) || (e.mode === 'battling' && subj(G.blocker))) return true; } }
   return false; };
 const cantAttack = (p, s) => (turnAllStamp(s), !!s.noAB) || (!!G && s.noAtkTurn === G.turnNo) || flagActive(p, 'CANT_ATTACK', s) || oppAttackLock(p, s) || lowAtkLocked(p, s) || isImagine(s);   // v214 LOW_ATK_ONCE; v0.170: the printed "This Spirit can't attack." (STATIC flag CANT_ATTACK) besides the effect lock noAB
-const canBlockState = (p, s) => (turnAllStamp(s), !s.noAB) && !isImagine(s) && !(s.noBlockB && s.noBlockB === G.battleNo) && !(s.noBlockT != null && s.noBlockT === G.turnNo) && !flagActive(p, 'CANT_BLOCK', s) && (!s.exhausted || flagActive(p, 'BLOCK_EXHAUSTED', s) || (s.blockExB != null && s.blockExB === G.battleNo) || (s.blockExT != null && s.blockExT === G.turnNo));      // v312 BLOCK_EXHAUSTED_TURN; v0.89 S1: BLOCK_EXHAUSTED_OPP (02p)
+const canBlockState = (p, s) => (turnAllStamp(s), !s.noAB) && !isImagine(s) && !(s.noBlockB && s.noBlockB === G.battleNo) && !(s.noBlockT != null && s.noBlockT === G.turnNo) && !flagActive(p, 'CANT_BLOCK', s, (e, h) => !(h && isUlt(G.attacker) && clauseNoUlt(h.id, /can.t block opposing Spirits/i))) && (!s.exhausted || flagActive(p, 'BLOCK_EXHAUSTED', s) || (s.blockExB != null && s.blockExB === G.battleNo) || (s.blockExT != null && s.blockExT === G.turnNo));      // v312 BLOCK_EXHAUSTED_TURN; v0.89 S1: BLOCK_EXHAUSTED_OPP (02p)
 /* v351 NO_DRAW_OUTSIDE: "Neither player can draw outside Draw Step" (read by draw(): any active copy on either Field blocks draws unless G.step is the Draw Step) */
 const drawLocked = () => { if (!G || G.over) return false; if (removedDrawLocked()) return true; if (G.step === 2) return false;
   for (const q of [G.p.player, G.p.opponent]) for (const src of fieldList(q)) { const L = lvNo(src);
@@ -219,7 +219,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.trashNoEx != null && owner.trash.some(t => hasExSym(t)) === c.trashNoEx) return false;      // v206 "if there are no EX Symbols in your Trash" (true = the Trash holds none)
   if (c.selfNameHas != null && !(ctx && ctx.selfInst && CARDS[ctx.selfInst.id].name.includes(c.selfNameHas))) return false;      // v553 "braved to a God-Sechs-named Spirit" (host name)
   if (c.attackerKeyword != null && !(G.attacker && owner.spirits.includes(G.attacker) && cardHasKeyword(CARDS[G.attacker.id], c.attackerKeyword))) return false;      // v147 "If your Spirit with Clash is attacking"
-  if (c.attackerCostLe != null && !(G.attacker && CARDS[G.attacker.id].cost <= c.attackerCostLe)) return false;      // v135 "blocks an opposing Cost N or less Spirit"
+  if (c.attackerCostLe != null && !(G.attacker && !isUlt(CARDS[G.attacker.id]) && ccost(CARDS[G.attacker.id], G.attacker) <= c.attackerCostLe)) return false;      // v135 "blocks an opposing Cost N or less Spirit"
   if (c.selfAttacking != null && !!(ctx && ctx.selfInst && G.attacker === ctx.selfInst) !== c.selfAttacking) return false;      // v0.185 "(During Attack)": this Spirit is the attacker
   if (c.viaEffect != null && !!(ctx && ctx.selfInst && ctx.selfInst.viaFx) !== c.viaEffect) return false;      // v0.181 "If this Spirit is summoned via an effect" (viaFx)
   if (c.allHave != null && !allHaveOK(owner, c.allHave)) return false;
@@ -425,6 +425,7 @@ function removeNexus(p, n, why) {
   if (why === 'destroyed') { n.lostLv = lvIndex(n); const o = !!G.fxBy && G.fxBy !== p.key; if (!n.noFx && G.evQ && (CARDS[n.id].effects || []).some(e => e.trigger === 'DESTROYED')) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: n, byOpp: o, byOppFx: o }); }      // v608 a Nexus's own (When Destroyed)
   delete n.noFx;
   if (why === 'destroyed' && nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });
+  if (why === 'destroyed' && G.fxBy && G.fxBy !== p.key && !n.token && p.burst && ((CARDS[p.burst.id].burst || {}).types || []).includes('Nexus')) G.burstQ.push({ key: p.key, inst: n });
   releaseCores(p, n);
   n.cores = 0; n.soul = false; shedBrave(p, n, p.trash);
   if (n.token) tokenHome(p, n); else p.trash.push(n); log(`${poss(p)} ${CARDS[n.id].name} is ${why}.`);
@@ -434,4 +435,4 @@ async function fxPickTarget(c, cands, text) {      // v574: fxPickRaw (02w) is t
   return t && c.src && c.ctx && !c.ctx.tenmaDone ? tenmaRedirect(c, t) : t;
 }
 const SOUL_SRC = ['self', 'hand', 'trash', 'handOrTrash', 'reveal', 'trashOrUnder'];
-const hasMatch = m => !!m && (m.anyOf || m.name || m.underName || m.notName || m.bpBoosted || m.family || m.costGe != null || m.costLe != null || m.costIn || m.type || m.typeAny || m.color || m.notColor || m.familyAll || m.keyword || m.keywordAny || m.notKeyword || m.noText || m.hasTrigger || m.team || m.coresGe != null || m.coresLe != null || m.originalNexus || m.symbolsGe != null || m.symbolsLe != null || m.bpGe != null || m.hasBrave || m.noBrave || m.hasBurst || m.noBurst || m.cantAB || m.grandwalker);      // v300 symbolsGe counts as a match key
+const hasMatch = m => !!m && (m.anyOf || m.noUlt || m.name || m.underName || m.notName || m.bpBoosted || m.family || m.costGe != null || m.costLe != null || m.costIn || m.type || m.typeAny || m.color || m.notColor || m.familyAll || m.keyword || m.keywordAny || m.notKeyword || m.noText || m.hasTrigger || m.team || m.coresGe != null || m.coresLe != null || m.originalNexus || m.symbolsGe != null || m.symbolsLe != null || m.bpGe != null || m.hasBrave || m.noBrave || m.hasBurst || m.noBurst || m.cantAB || m.grandwalker);      // v300 symbolsGe counts as a match key

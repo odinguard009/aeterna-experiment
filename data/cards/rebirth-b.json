@@ -102,7 +102,7 @@
     "trigger": "STATIC",
     "flag": "UNBLOCKABLE_LOW",
     "to": "own",
-    "bpLe": 30000,
+    "bpLe": 999999,
     "lv": [
      2,
      3
@@ -369,7 +369,7 @@
   "image": "BS73-028b.png",
   "rebirthSide": true,
   "fxComplete": true,
-  "note": "Back face of BS73-028 (v579). Count +1 is done by the flip. Two cores go to Fungal Beds without enforcing two different Beds.",
+  "note": "Back face of BS73-028 (v579). Count +1 is done by the flip.",
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -387,30 +387,12 @@
       "ask": true
      },
      {
-      "do": "VOID_TO_CARD",
-      "n": 1,
-      "to": "anyNexus",
-      "match": {
-       "name": [
-        "Fungal Bed"
-       ]
-      },
+      "do": "VOID_TO_BEDS",
+      "n": 2,
       "if": {
        "prev": true
-      }
-     },
-     {
-      "do": "VOID_TO_CARD",
-      "n": 1,
-      "to": "anyNexus",
-      "match": {
-       "name": [
-        "Fungal Bed"
-       ]
       },
-      "if": {
-       "prev": true
-      }
+      "may": true
      }
     ]
    },
@@ -582,7 +564,7 @@
   "image": "BS73-TX02b.png",
   "rebirthSide": true,
   "fxComplete": true,
-  "note": "Back face of BS73-TX02 (v580). Count +1 by the flip. Unleash = the two-core payment from a green Grandwalker Nexus. The opposing can't-summon clause has no engine effect to suppress (none exists). FLASH_COST_LOCK covers Magic cards only. Only Spirit cards are summoned from the reveal.",
+  "note": "Back face of BS73-TX02 (v580). Count +1 by the flip. Unleash = the two-core payment from a green Grandwalker Nexus. Only Spirit cards can be summoned from the reveal.",
   "effects": [
    {
     "trigger": "REBORN",
@@ -591,7 +573,6 @@
      2,
      3
     ],
-    "once": true,
     "optional": true,
     "actions": [
      {
@@ -607,6 +588,12 @@
       }
      },
      {
+      "do": "CAN_SUMMON_TURN",
+      "if": {
+       "prev": true
+      }
+     },
+     {
       "do": "REVEAL_BED_SUMMON",
       "n": 4,
       "match": {
@@ -616,7 +603,8 @@
       },
       "if": {
        "prev": true
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -768,13 +756,13 @@
     ]
    },
    {
-    "trigger": "OPP_DIED",
+    "trigger": "OPP_BP0",
     "lv": [
      2,
      3
     ],
     "match": {
-     "bpLe": 0
+     "noUlt": true
     },
     "optional": true,
     "actions": [
@@ -784,7 +772,10 @@
       "n": 4,
       "spread": true
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
    }
   ]
  },

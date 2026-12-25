@@ -601,6 +601,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit"
    ]
   },
   "effects": [
@@ -1083,7 +1086,8 @@
      "Contractor Yum-Kaax"
     ]
    },
-   "add": true
+   "add": true,
+   "noStack": true
   }
  },
  {
@@ -2890,8 +2894,11 @@
    "actions": [
     {
      "do": "DESTROY",
-     "symbolsLe": 1,
-     "banishOpt": true
+     "banishOpt": true,
+     "match": {
+      "symbolsGe": 1,
+      "symbolsLe": 1
+     }
     },
     {
      "do": "DESTROY",

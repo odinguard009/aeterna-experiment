@@ -417,6 +417,7 @@ function extraCase(card, a) {
 
 /** The generated case for one action of a card: { name, fix, onField, body } or { skip: shape }. */
 export function caseFor(card, ei, ai, a) {
+  if (a.may) a = Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'may'));      // only an owner prompt around the action
   let r;
   if (a.do === 'CHOOSE_ONE') r = a.options.every(o => o.length === 1 && o[0].do === 'DRAW_BOTTOM' || o.length === 1 && o[0].do === 'DRAW') && a.options.every(o => o[0].n === a.options[0][0].n) ? { fix: [], body: `for (let j = 0; j < 6; j++) dk(${J(FILL)}); const h = P.hand.length; await run(src, RA); return P.hand.length - h === A.options[0][0].n ? '' : 'the chosen draw did not give ' + A.options[0][0].n + ' cards';` } : null;
   else if (a.do === 'DESTROY') r = destroyCase(card, a);

@@ -351,7 +351,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "noStack": true
    }
   ]
  },

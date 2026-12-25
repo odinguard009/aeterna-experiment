@@ -26,7 +26,8 @@ test('K-401 26RSD06-011 LV2: an opposing LV1 attack is cancelled unless its owne
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player, O = G.p.opponent, att = window.SC.oppLv1;
     G.step = 5; G.active = O.key;
-    const broke = await BS.payAtkTax(O, P, att);         // no Reserve core: the attack cannot be paid
+    O.spirits = [att]; O.nexus = []; O.reserve.soul = false;                      // nothing else on the Field can pay
+    const broke = await BS.payAtkTax(O, P, att);         // no core at all: the attack cannot be paid
     O.reserve.n = 2;
     const paid = await BS.payAtkTax(O, P, att);
     return [broke, paid, O.reserve.n, O.trashCores.n];

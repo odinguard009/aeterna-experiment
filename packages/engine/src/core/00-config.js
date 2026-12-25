@@ -62,7 +62,7 @@ function rng() { let t = RNG_STATE = (RNG_STATE + 0x6D2B79F5) | 0; t = Math.imul
 /* owner 2026-11-15: match seeds come from the browser's cryptographic source; Math.random only where crypto is missing */
 const newSeed = () => { try { const a = new Uint32Array(1); globalThis.crypto.getRandomValues(a); return a[0] || 1; } catch (e) { return (Math.floor(Math.random() * 4294967295) >>> 0) || 1; } };
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function removeFrom(arr, x) { const i = arr.indexOf(x); if (i >= 0) { arr.splice(i, 1); if (x && x.faceDown) delete x.faceDown; } return i >= 0; }      // faceDown: only while in the Removed Zone
+function removeFrom(arr, x) { const i = arr.indexOf(x); if (i >= 0 && G && G.p && (arr === G.p.player.spirits || arr === G.p.opponent.spirits)) bp0Scan(); if (i >= 0) { arr.splice(i, 1); if (x && x.faceDown) delete x.faceDown; } return i >= 0; }      // faceDown: only while in the Removed Zone
 
 const KEYWORD_GLOSSARY = {
   'ADVENT': 'Place this card from your Hand on top of a Spirit that meets its Advent condition. No cost is paid, but you must move your Soul Core as the card says. Cores on the source stay. Advent is not a summon.',

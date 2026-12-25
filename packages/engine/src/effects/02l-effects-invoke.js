@@ -71,8 +71,8 @@ function exhaustedEvs(by, src, T, heavy) {
   const evs = [], k = by ? by.key : null; let told = false;
   for (const q of by ? [G.p[other(by.key)], by] : [G.p.player, G.p.opponent]) {
     const V = T.filter(t => q.spirits.includes(t)); if (!V.length) continue;
-    const add = (owner, ctx) => { evs.push({ owner, trigger: 'EXHAUSTED_FX', src: null, ctx: Object.assign({ fxSrc: src, by: k, heavy: !!heavy, again: owner === by && told }, ctx) }); if (owner === by) told = true; };
-    add(G.p[other(q.key)], { side: 'opp' });
+    const add = (owner, ctx) => { evs.push({ owner, trigger: 'EXHAUSTED_FX', src: null, ctx: Object.assign({ fxSrc: src, by: k, heavy: !!heavy, again: owner === by && told, all: T }, ctx) }); if (owner === by) told = true; };
+    add(G.p[other(q.key)], { side: 'opp', subjects: V });
     for (const t of V) add(q, { side: 'own', subject: t });
   }
   return evs;
@@ -300,6 +300,6 @@ FX_ACTIONS.UNBLOCKABLE_PICK = { chk: a => invokeMatchOK(a.match) && (a.bpLe == n
     if (a.all) { for (const t of L) t.noBlockTurn = G.turnNo; log(`${CARDS[c.src.id].name}: ${L.map(t => CARDS[t.id].name).join(', ')} can't be blocked during this turn.`); return; }      // v534 all:true
     const t = c.p.cpu ? L.reduce((m, s) => bpOf(s) > bpOf(m) ? s : m) : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits that can't be blocked this turn (glowing).`);
     if (!t) { c.ctx.did = false; return; }
-    if (a.costGe != null) t.noBlockTurnCost = { turn: G.turnNo, costGe: a.costGe }; else if (a.bpLe != null) t.noBlockTurnBp = { turn: G.turnNo, bpLe: a.bpLe }; else t.noBlockTurn = G.turnNo;      // v157 bpLe: "can't be blocked by opposing N BP or less Spirits" (turn-long)
+    if (a.costGe != null) t.noBlockTurnCost = { turn: G.turnNo, costGe: a.costGe, noUlt: blockedByNoUlt(c.src.id) }; else if (a.bpLe != null) t.noBlockTurnBp = { turn: G.turnNo, bpLe: a.bpLe, noUlt: blockedByNoUlt(c.src.id) }; else t.noBlockTurn = G.turnNo;      // v157 bpLe: "can't be blocked by opposing N BP or less Spirits" (turn-long)
     log(`${CARDS[t.id].name} can't be blocked during this turn.`);
   } };

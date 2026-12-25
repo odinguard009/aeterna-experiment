@@ -10,6 +10,8 @@ OFF = load('data/sources/official-fields.json'); OFF = OFF.get('cards', OFF)
 COL = {'赤': 'red', '紫': 'purple', '緑': 'green', '白': 'white', '黄': 'yellow', '青': 'blue'}
 TRIG = {'召喚時': 'SUMMONED', 'アタック時': 'ATTACKS', 'ブロック時': 'BLOCKS', '破壊時': 'DESTROYED', '配置時': 'SUMMONED', '煌臨時': 'ADVENT', '顕現時': 'MANIFEST'}
 
+TEXT_KEYS = {'id', 'name', 'name_jp', 'text', 'desc', 'image', 'levels', 'reduction', 'families', 'rarity', 'saga', 'block', 'rcode', 'symbols', 'bicon', 'note', 'type', 'color', 'colors', 'cost', 'fxComplete', 'residual', 'mechanics', 'keywords'}
+
 def walk(x, f):
     if isinstance(x, dict):
         f(x)
@@ -51,7 +53,23 @@ def checks(c, j):
     if re.search(r'1色の', body) and not re.search(r'mono|only|Only|"color"|gwColor|single', s): yield 'MONO'
     # "effects of the destroyed cards don't run"
     if re.search(r'効果で(?:破壊した|消滅/破壊した|消滅した)[^。]{0,40}効果[^。]{0,12}(?:発揮させない|発揮しない|発揮できない)', body) and 'noFx' not in s: yield 'NO_FX'
-    if '防げない' in body and not re.search(r'ignoreImmune|UNPREVENT|noPrevent|unprevent', s): yield 'UNPREVENTABLE'
+    if '防げない' in body and not re.search(r'ignoreImmune|UNPREVENT|noPrevent|NO_PREVENT|unprevent|ierce|PIERCE', s): yield 'UNPREVENTABLE'
+    # the card's own card-level fields count as data too (costs, reductions, summon conditions)
+    w = json.dumps({k: clean(v) for k, v in c.items() if k not in TEXT_KEYS}, ensure_ascii=False)
+    b = re.sub(r'《召喚条件[^》]*》|《神託》.*?(?=【|\[|［|/|$)|◆[^。]*。', '', body)
+    # every printed number is in the data (one more or less is a rewritten limit)
+    nums = set(re.findall(r'(?<![\w.-])-?(\d+)(?![\w.-])', w))
+    want = {str(int(x)) for r in (r'BP[-+±]?(\d{4,5})', r'コスト(\d+)', r'コア(\d+)個', r'(\d+)枚', r'カウント\+?(\d+)', r'ライフ(?:が)?(\d+)') for x in re.findall(r, b)} - {'0', '1'}
+    lost = sorted(x for x in want if not {x, str(int(x) - 1), str(int(x) + 1)} & nums)
+    if lost: yield 'NUM ' + ','.join(lost)
+    once = re.search(r'ターンに1回|ターン1回', b)
+    if once and not re.search(r'"once|PerTurn|oncePer|"perTurn', w): yield 'ONCE'
+    if not once and '"once": true' in w: yield 'ONCE_EXTRA'
+    if re.search(r'重複不可|同名のカードの効果', b) and not re.search('noStack|sameName', w): yield 'NOSTACK'
+    if '"optional": true' in w and not re.search(r'でき|ことで|よい|まで|かわりに|好きなだけ|支払', b): yield 'OPTIONAL_EXTRA'
+    if re.search(r'(?:枚|個|体|つ|を|に)(?:ドロー|破棄|破壊|置|疲労|回復|戻|召喚|加え)[^。]{0,8}(?:できる|でき)(?!な)', b) and not re.search(r'"optional": true|"may": true|"BY"|"upTo"|"max"|CHOOSE_ONE|"cost":|ACTIVATE|SUMMON', w): yield 'OPTIONAL_MISSING'
+    # the data hits everything, the text names a number
+    if any(str(x['do']).endswith('_ALL') or x.get('all') is True or x.get('opp') is True for x in acts) and not re.search('すべて|全て|両方|好きなだけ', body): yield 'ALL_EXTRA'
 
 def main():
     out = collections.defaultdict(list)

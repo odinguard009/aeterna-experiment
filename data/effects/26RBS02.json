@@ -1008,7 +1008,10 @@
       "do": "SELF_TO_HAND"
      }
     ],
-    "raw": "(Your Turn) (Can't Stack) When opposing Spirits are heavily exhausted by your effect, if you control any \"Primeval Floodragon\" family Spirit/Nexus, you can return this card from your Trash to the Hand."
+    "raw": "(Your Turn) (Can't Stack) When opposing Spirits are heavily exhausted by your effect, if you control any \"Primeval Floodragon\" family Spirit/Nexus, you can return this card from your Trash to the Hand.",
+    "match": {
+     "noUlt": true
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -1225,7 +1228,10 @@
      "step": "ATTACK",
      "oppTurn": false
     },
-    "exSide": "any"
+    "exSide": "any",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },
@@ -2716,6 +2722,9 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
   ]
@@ -3717,6 +3726,9 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
   ],
@@ -3824,6 +3836,9 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
   ]
@@ -4156,7 +4171,8 @@
      "family": [
       "Cyantree"
      ],
-     "originalNexus": true
+     "originalNexus": true,
+     "noUlt": true
     },
     "if": {
      "step": "ATTACK"

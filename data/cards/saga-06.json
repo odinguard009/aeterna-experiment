@@ -11233,6 +11233,10 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit",
+    "Ultimate"
    ]
   },
   "effects": [

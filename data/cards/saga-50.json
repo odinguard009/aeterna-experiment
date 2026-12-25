@@ -11589,7 +11589,10 @@
       "do": "SELF_TO_HAND"
      }
     ],
-    "raw": "(Your Turn) (Can't Stack) When opposing Spirits are heavily exhausted by your effect, if you control any \"Primeval Floodragon\" family Spirit/Nexus, you can return this card from your Trash to the Hand."
+    "raw": "(Your Turn) (Can't Stack) When opposing Spirits are heavily exhausted by your effect, if you control any \"Primeval Floodragon\" family Spirit/Nexus, you can return this card from your Trash to the Hand.",
+    "match": {
+     "noUlt": true
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -11963,7 +11966,10 @@
      "step": "ATTACK",
      "oppTurn": false
     },
-    "exSide": "any"
+    "exSide": "any",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },
@@ -14767,6 +14773,9 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
   ]
@@ -16380,6 +16389,9 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
   ],
@@ -16550,6 +16562,9 @@
     "exSide": "any",
     "if": {
      "oppTurn": false
+    },
+    "match": {
+     "noUlt": true
     }
    }
   ]
@@ -17107,7 +17122,8 @@
      "family": [
       "Cyantree"
      ],
-     "originalNexus": true
+     "originalNexus": true,
+     "noUlt": true
     },
     "if": {
      "step": "ATTACK"
@@ -35612,7 +35628,10 @@
       }
      }
     ],
-    "raw": "[LV2] (Opposing Attack Step) When opposing Spirit refreshes, target one of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\". During this turn, give it +4000 BP."
+    "raw": "[LV2] (Opposing Attack Step) When opposing Spirit refreshes, target one of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\". During this turn, give it +4000 BP.",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },
@@ -40280,7 +40299,8 @@
     "once": true,
     "optional": true,
     "match": {
-     "costLe": 3
+     "costLe": 3,
+     "noUlt": true
     },
     "if": {
      "allHave": {
@@ -48266,7 +48286,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "noStack": true
    }
   ]
  },

@@ -6086,6 +6086,10 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit",
+    "Nexus"
    ]
   }
  },
@@ -7760,6 +7764,10 @@
      "do": "HEAVY_EXHAUST_OPP",
      "n": 2
     }
+   ],
+   "types": [
+    "Spirit",
+    "Ultimate"
    ]
   },
   "effects": [
@@ -8677,7 +8685,6 @@
      3
     ],
     "if": {
-     "byOppFx": true,
      "nexusGe": {
       "n": 1,
       "family": "Primordial"
@@ -9212,7 +9219,8 @@
     "match": {
      "family": [
       "Roaring Azure"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -9281,7 +9289,8 @@
     "match": {
      "family": [
       "Roaring Azure"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -9364,7 +9373,8 @@
      "family": [
       "Devotee",
       "Concluser"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -21574,7 +21584,10 @@
     "if": {
      "counterGe": 5
     }
-   }
+   },
+   "types": [
+    "Spirit"
+   ]
   },
   "fxComplete": true,
   "note": "v0.41: Main and the cost destruction of the Burst are wired (Burst timing uses \"your Spirit is destroyed\"; depleted is not covered). Not yet: paying the cost to use the Main effect after the Burst, and activating this set card when a Scalostle Brave is summoned.",

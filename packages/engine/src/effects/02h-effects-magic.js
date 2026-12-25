@@ -140,9 +140,11 @@ async function trashMirageSet(c, x) {
 }
 async function sentToTrashFx(c, cards, from) {
   if (!c || !c.src || !CARDS[c.src.id]) return;
+  const seen = new Set();
   for (const x of cards) {
     const card = CARDS[x.id], tt = card.trashTrigger;
     if (!tt || !tt.from.includes(from) || !c.p.trash.includes(x) || !fxMatch(CARDS[c.src.id], (tt.byFrom && tt.byFrom[from]) || tt.by) || (tt.byFrom && !tt.byFrom[from]) || G.over) continue;
+    if (tt.noStack) { if (seen.has(card.name)) continue; seen.add(card.name); }      // (Can't Stack): one copy per event
     if (tt.mirageSet) { await trashMirageSet(c, x); continue; }      // v576 BS74-064
     if (tt.add) {
       const yes = c.p.cpu ? true : await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash from your ${from === 'deck' ? 'Deck' : 'Hand'}. Add it to your Hand${tt.gwCore ? ' (then +' + tt.gwCore + ' core to a Grandwalker Nexus)' : ''}?`, cards: cardIds([x]),

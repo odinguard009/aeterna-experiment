@@ -110,7 +110,8 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // 2026-12-25 (v0.273.0): raised B01 2240 -> 2255 KB on purpose (online lobby: open rooms, account decks, match list, ready-made messages; 5.5 KB over).
 // 2026-12-25 (v0.275.0): raised B01 2290 -> 2340 KB and B02 640 -> 660 KB on purpose (music and effects are code, about 50 KB instead of megabytes of audio files).
 // 2026-12-25 (v0.274.0): raised B01 2255 -> 2290 KB and B02 630 -> 640 KB on purpose (online board cues, anchored cards, online result, waiting page with facts, profile pictures).
-test('B01 index.html without the card pack stays under 2340 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2340e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
+// 2026-12-25 (card audit): raised B01 2340 -> 2360 KB on purpose (engine rules for Braves, Ultimates and Burst conditions).
+test('B01 index.html without the card pack stays under 2360 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2360e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.
 // v0.195.0 (Lane K): raised B02 294 -> 296 KB on purpose: viaLegacy and BOUNCE_OPP n/bpLe put the engine 0.01 KB over the limit.

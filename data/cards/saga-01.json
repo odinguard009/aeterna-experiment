@@ -41076,7 +41076,10 @@
       "count": 3
      }
     ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by an opposing Spirit, refresh three of your Yellow Spirits."
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by an opposing Spirit, refresh three of your Yellow Spirits.",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },

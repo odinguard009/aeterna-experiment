@@ -32964,7 +32964,12 @@
   "T_DURING_BRAVE",
   "A_BP_MINUS"
  ],
- "BS44-072": [],
+ "BS44-072": [
+  "T_ATTACKS",
+  "K_BRAVE",
+  "M_THEN",
+  "T_DURING_BRAVE"
+ ],
  "BS44-073": [
   "C_LEVEL",
   "K_GRANDWALKER"
@@ -99594,7 +99599,6 @@
   "T_SUMMONED",
   "T_ATTACKS",
   "C_LEVEL",
-  "M_OPTIONAL",
   "M_THEN",
   "A_BP_MINUS"
  ],

@@ -10,8 +10,8 @@ function turnNote(p, k, inst) {
 const turnNoted = (p, k, fam) => !!G && !!p.turnNotes && p.turnNotes.t === G.turnNo && p.turnNotes.L.some(x => x.k === k && (!fam || x.fam.includes(fam)));
 const fxLeft = (owner, k) => { if (G && G.fxBy && G.fxBy !== owner.key) turnNote(G.p[G.fxBy], k, G.fxSrc); };
 
-FX_TRIGGERS.push('ALLY_SUMMON_FX', 'OPP_REFRESHED'); STATIC_FLAGS.push('MILL_OPP_PLUS');
-Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its When Summoned effect', OPP_REFRESHED: 'When an opposing Spirit refreshes' });
+FX_TRIGGERS.push('ALLY_SUMMON_FX', 'OPP_REFRESHED', 'OPP_BP0'); STATIC_FLAGS.push('MILL_OPP_PLUS');
+Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its When Summoned effect', OPP_REFRESHED: 'When an opposing Spirit refreshes', OPP_BP0: 'When an opposing Spirit is brought to 0 BP' });
 /* conditions: milledOppTurn (bool), depletedByFam / returnedByFam / lostFam / legacyFam ("<family>"), pickedMatch {match}, pickedBpGe */
 const FX_COND2 = {
   milledOppTurn: { ok: v => typeof v === 'boolean', is: (o, v) => turnNoted(o, 'milled') === v },
@@ -153,6 +153,15 @@ const yesNo = async (c, t, e) => c.p.cpu !== false || !!(await ask({ title: `✨
 function summonFxDone(p, s) {
   if (!G || G.over || !fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_SUMMON_FX'))) return;
   G.derivedQ = (G.derivedQ || []).concat([{ owner: p, trigger: 'ALLY_SUMMON_FX', src: null, ctx: { subject: s } }]);
+}
+/* OPP_BP0 "when an opposing Spirit is brought to 0 BP" (BS73-043): once each time its BP falls to 0, whether or not it then leaves the Field; looked at after every effect and right before a Spirit leaves. */
+function bp0Scan() {
+  if (!G || !G.evQ) return;
+  for (const o of [G.p.player, G.p.opponent]) {
+    if (!fieldList(G.p[other(o.key)]).some(f => fxEntries(f).some(({ e }) => e.trigger === 'OPP_BP0'))) continue;
+    for (const s of o.spirits) { const k = lvIndex(s); if (k < 0) continue;
+      if (bpOf(s) > 0) s.bp0 = false; else if (!s.bp0 && (CARDS[s.id].levels[k] || {}).bp > 0) { s.bp0 = true; G.evQ.push({ type: 'OPP_BP0', key: o.key, inst: s }); } }
+  }
 }
 /* OPP_REFRESHED "when an opposing Spirit refreshes" (from exhausted to refreshed) */
 function refreshedEv(t) {

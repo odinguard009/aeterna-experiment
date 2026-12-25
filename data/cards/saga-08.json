@@ -1906,7 +1906,7 @@
      2
     ],
     "if": {
-     "byOppFx": true
+     "byOpp": true
     },
     "optional": true,
     "actions": [
@@ -8181,6 +8181,10 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit",
+    "Brave"
    ]
   },
   "effects": [

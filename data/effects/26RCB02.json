@@ -2527,7 +2527,10 @@
       }
      }
     ],
-    "raw": "[LV2] (Opposing Attack Step) When opposing Spirit refreshes, target one of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\". During this turn, give it +4000 BP."
+    "raw": "[LV2] (Opposing Attack Step) When opposing Spirit refreshes, target one of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\". During this turn, give it +4000 BP.",
+    "match": {
+     "noUlt": true
+    }
    }
   ]
  },

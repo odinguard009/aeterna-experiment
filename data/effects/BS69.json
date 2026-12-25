@@ -478,6 +478,10 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "types": [
+    "Spirit",
+    "Nexus"
    ]
   }
  },
@@ -1282,6 +1286,10 @@
      "do": "HEAVY_EXHAUST_OPP",
      "n": 2
     }
+   ],
+   "types": [
+    "Spirit",
+    "Ultimate"
    ]
   },
   "effects": [
@@ -1632,7 +1640,6 @@
      3
     ],
     "if": {
-     "byOppFx": true,
      "nexusGe": {
       "n": 1,
       "family": "Primordial"
@@ -1816,7 +1823,8 @@
     "match": {
      "family": [
       "Roaring Azure"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -1854,7 +1862,8 @@
     "match": {
      "family": [
       "Roaring Azure"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {
@@ -1905,7 +1914,8 @@
      "family": [
       "Devotee",
       "Concluser"
-     ]
+     ],
+     "noUlt": true
     },
     "actions": [
      {

@@ -82,7 +82,7 @@ test('OB-06 the block prompt names the symbols the attack takes (BS29-001 LV3: +
     G.active = O.key; G.turnNo = 4; G.step = 5; P.life = 5;
     const a = BS.mkInst('BS29-001'); a.cores = 7; a.summonedTurn = 1; O.spirits = [a];
     const b = BS.mkInst('BS07-010'); b.cores = 1; P.spirits = [b];
-    await BS.doBattle(O.key, a);
+    await BS.doBattle(O.key, a); G.attacker = a;      // the extra symbol is there while it attacks
     return [BS.attackSymbols(a), P.life, texts.find(t => t.includes('Block?')) || ''];
   })()`);
   assert.equal(r[0], 2);

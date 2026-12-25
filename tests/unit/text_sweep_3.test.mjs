@@ -52,3 +52,19 @@ test('a "you can" in the middle of an effect can be declined on its own', async 
 test('BS70-002 set: no return to the Hand in an Attack Step only', async () => {
   await is(`${STEP} const m = mkInst('BS70-002'); m.mirage = true; P.mirage = m; const s = put(P, def({ families: ['Scarlet Flame'] })), r = []; for (const x of ['MAIN', 'ATTACK']) { step(x, 'opponent'); r.push(flagActive(P, 'NO_RETURN', s)); } return r;`, [false, true]);
 });
+test('attack taxes are paid one by one; "pay a cost" may use Field cores, the Reserve tax may not', async () => {
+  const go = (id, lv, n, brave) => `for (let j = 0; j < ${n}; j++) { const x = at(P, '${id}', ${lv}); ${brave ? `const b = mkInst('BS72-066'); x.brave = b;` : ''} }`;
+  const code = (put1, res, field) => `${STEP} step('ATTACK', 'opponent'); ${put1} const a = put(O, plain, 1); if (${field}) put(O, plain, 3); O.reserve.n = ${res}; O.trashCores.n = 0; return [await payAtkTax(O, P, a), O.trashCores.n];`;
+  await is(code(go('BS69-078', 2, 2), 3, false), [true, 2]); await is(code(go('BS69-078', 2, 1), 0, true), [false, 0]);
+  await is(code(go('26RSD06-011', 2, 2), 3, false), [true, 1]); await is(code(go('26RSD06-011', 2, 1), 0, true), [true, 1]);
+});
+test('BS73-075: the draw can be declined', async () => {
+  const code = `await cast('BS73-075', 'main'); P.hand = []; G.fxBy = 'player'; removeSpirit(O, put(O, plain), 'depleted', false); G.fxBy = null; await flushBursts(); return P.hand.length;`;
+  await is(code, 1); await is(code, 0, d => /Muddy/.test(d.title || '') ? false : undefined);
+});
+test('BS74-040 enters Soul State once per event and only for Contractor Mitra', async () => {
+  await is(`const r = []; for (const id of ['BS74-CX03', 'BS72-CX02']) { P.soulState = []; P.trash = []; P.deck = ['BS74-040', 'BS74-040', plain].map(i => mkInst(i)); await FX_ACTIONS.DECK_TO_TRASH_CORES.run({ p: P, opp: O, src: put(P, id, 1), ctx: {} }, { do: 'DECK_TO_TRASH_CORES', n: 3, match: { type: 'Spirit' } }); r.push(P.soulState.length); } return r;`, [1, 0]);
+});
+test('BS74-081 is offered too when BS74-071 is declined', async () => {
+  await is(`P.tokens = { 'BS73-T001': 5 }; P.trash = ['BS74-071', 'BS74-081'].map(i => mkInst(i)); await FX_ACTIONS.SEND_TOKEN.run({ p: P, opp: O, src: put(P, plain), ctx: {} }, { do: 'SEND_TOKEN', token: 'BS73-T001', n: 1 }); return [P.hand.map(i => i.id), P.nexus.length];`, [['BS74-081'], 0], d => /deploy/.test(d.html || '') ? 0 : /to your Hand/.test(d.html || '') ? 1 : undefined);
+});
