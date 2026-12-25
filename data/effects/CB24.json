@@ -43,6 +43,52 @@
   ]
  },
  {
+  "id": "CB24-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "OWN_LIFE_TO_VOID",
+      "n": 1,
+      "noBurst": true
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By sending a core from your Life to the Void, draw two cards. You can't activate Burst effects/Rebirth via this effect."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
   "id": "CB24-028",
   "fxComplete": false,
   "residual": [

@@ -56,7 +56,7 @@ Object.assign(FX_ACTIONS, {
       checkDepletion(c.opp);
       io.view({ type: 'board' });
     } },
-  MILL: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && (a.family == null || typeof a.family === 'string') && (a.counter == null || (Number.isInteger(a.counter) && a.counter >= 1 && a.counter <= 3)) && (a.draw == null || (Number.isInteger(a.draw) && a.draw >= 1 && a.draw <= 3)) && (a.cores == null || (Number.isInteger(a.cores) && a.cores >= 1 && a.cores <= 5)) && (a.toRemoved == null || a.toRemoved === true),      // v605 toRemoved: Astromulet ("put N cards from your decktop to the Removed Zone")
+  MILL: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 6 && (a.family == null || typeof a.family === 'string') && (a.counter == null || (Number.isInteger(a.counter) && a.counter >= 1 && a.counter <= 3)) && (a.draw == null || (Number.isInteger(a.draw) && a.draw >= 1 && a.draw <= 3)) && (a.cores == null || (Number.isInteger(a.cores) && a.cores >= 1 && a.cores <= 5)) && (a.toRemoved == null || a.toRemoved === true),      // v605 toRemoved: Astromulet ("put N cards from your decktop to the Removed Zone")
     txt: a => `${a.toRemoved ? 'put ' + a.n + ' card' + (a.n === 1 ? '' : 's') + ' from your decktop to the Removed Zone' : 'send ' + a.n + ' cards from your Deck to the Trash'}${a.family ? ', and if a "' + a.family + '" family card is among them' + (a.counter ? ' counter +' + a.counter : '') + (a.draw ? ' and draw ' + a.draw : '') + (a.cores ? ' send ' + a.cores + ' cores from an opposing Spirit/Ultimate to the Reserve' : '') : ''}`,
     can: (c, a) => c.p.deck.length > 0 && (!!(a && a.toRemoved) || !deckDiscardLocked()),
     run: async (c, a) => {

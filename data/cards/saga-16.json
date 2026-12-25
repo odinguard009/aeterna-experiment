@@ -15220,16 +15220,59 @@
   "image": "BS74-044.png",
   "block": "74",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned/Blocks)",
-   "Discard an opposing Burst.",
-   "[LV1][LV2]",
-   "When this Spirit would leave the Field due to the opponent, the opponent shows a card from their Hand and returns it to the deckbottom.",
-   "[LV2] (Opposing Attack Step)",
-   "This Spirit can block while exhausted."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ]
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_HAND_TO_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ]
  },
  {
   "id": "BS74-045",
@@ -37650,15 +37693,22 @@
    "bp": 4000,
    "costGe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve.",
-   "During Brave (When Attacks/Blocks)",
-   "When only the opposing Spirit/Ultimate is destroyed by comparing BP, refresh this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "braved": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "During Brave (When Attacks/Blocks) When only the opposing Spirit/Ultimate is destroyed by comparing BP, refresh this Spirit."
+   }
+  ]
  },
  {
   "id": "BSC49-062",
@@ -37878,15 +37928,49 @@
    "bp": 3000,
    "costLe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can return an opposing Spirit to the Hand.",
-   "During Brave (Opposing Attack Step)",
-   "When an opposing Spirit/Ultimate attacks, this Spirit can refresh. When you've done so, you can put a core from the Void to this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can return an opposing Spirit to the Hand."
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "braved": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "During Brave (Opposing Attack Step) When an opposing Spirit/Ultimate attacks, this Spirit can refresh. When you've done so, you can put a core from the Void to this Spirit."
+   }
+  ]
  },
  {
   "id": "BSC49-067",
@@ -41249,15 +41333,57 @@
    "bp": 5000,
    "costGe": 5
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can put a core from the Void each to your Reserve and an \"Astral Deity\" family Spirit you control.",
-   "During Brave (When Attacks)",
-   "The opponent can't activate Burst effects. Also, when blocked, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Astral Deity"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can put a core from the Void each to your Reserve and an \"Astral Deity\" family Spirit you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "raw": "During Brave (When Attacks) The opponent can't activate Burst effects. Also, when blocked, this Spirit can refresh."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "braved": true,
+    "self": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC50-023",

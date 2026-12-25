@@ -52257,14 +52257,6 @@
   "M_THEN",
   "T_ATTACKS"
  ],
- "BS62-004": [
-  "A_BP_PLUS",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_ATTACKS"
- ],
  "BS62-005": [
   "A_SOUL_STATE",
   "C_CONTROL",
@@ -52914,12 +52906,6 @@
   "M_OPTIONAL",
   "M_THEN",
   "T_ALLY_SUMMONED"
- ],
- "BS62-075": [
-  "A_DESTROY_COST",
-  "A_SOUL_STATE",
-  "C_CONTROL",
-  "K_ULTIMATE"
  ],
  "BS62-CP01": [
   "A_COUNTER",
@@ -53785,14 +53771,6 @@
   "A_VOID_TO_LIFE",
   "C_LEVEL",
   "C_ONCE",
-  "T_ALLY_SUMMONED"
- ],
- "BS63-081": [
-  "A_COUNTER",
-  "A_VOID",
-  "C_LEVEL",
-  "C_ONCE",
-  "K_ADVENT",
   "T_ALLY_SUMMONED"
  ],
  "BS63-082": [
@@ -54901,12 +54879,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL"
  ],
- "CB23-042": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ALLY_SUMMONED"
- ],
  "CB23-043": [
   "A_DRAW",
   "A_RETURN_TRASH",
@@ -55258,17 +55230,6 @@
   "S_CANT_PREVENT",
   "S_MUST_BLOCK",
   "T_ATTACKS"
- ],
- "CB24-019": [
-  "A_DRAW",
-  "A_NO_BURST",
-  "A_VOID",
-  "C_LEVEL",
-  "K_BURST",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "S_UNAFFECTED",
-  "T_SUMMONED"
  ],
  "CB24-020": [
   "A_RETURN_TRASH",
@@ -56094,13 +56055,6 @@
   "C_OPP_TURN",
   "K_BRAVE"
  ],
- "CB25-022": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_HIGH_SPEED",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "CB25-023": [
   "A_VOID",
   "C_LEVEL",
@@ -56404,16 +56358,6 @@
   "S_UNAFFECTED",
   "T_ALLY_ATTACKS",
   "T_DURING_BRAVE"
- ],
- "CB25-055": [
-  "A_BP_MINUS",
-  "A_CANT_ATTACK_BLOCK",
-  "C_LEVEL",
-  "K_BRAVE",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_DURING_BRAVE",
-  "T_SUMMONED"
  ],
  "CB25-056": [
   "A_CANT_ATTACK_BLOCK",
@@ -56930,12 +56874,6 @@
   "C_LEVEL",
   "K_BURST",
   "T_ATTACKS",
-  "T_SUMMONED"
- ],
- "CB26-026": [
-  "A_DISCARD_HAND",
-  "A_VOID",
-  "C_LEVEL",
   "T_SUMMONED"
  ],
  "CB26-027": [
@@ -58434,19 +58372,6 @@
   "K_ULTIMATE",
   "T_SUMMONED"
  ],
- "BS64-063": [
-  "A_COUNTER",
-  "A_DESTROY_NEXUS",
-  "A_SOUL_STATE",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_BRAVE",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_DURING_BRAVE",
-  "T_SUMMONED"
- ],
  "BS64-064": [
   "A_COUNTER",
   "C_ONCE",
@@ -59477,16 +59402,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL",
   "T_SUMMONED"
- ],
- "BS65-062": [
-  "A_COUNTER",
-  "A_OPP_CORES_TO_RESERVE",
-  "K_BRAVE",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ATTACKS",
-  "T_DURING_BRAVE"
  ],
  "BS65-063": [
   "A_SOUL_STATE",
@@ -62060,14 +61975,6 @@
   "M_OPTIONAL",
   "T_DESTROYED"
  ],
- "BSC42-035": [
-  "A_EXHAUST",
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "C_LEVEL",
-  "K_BURST",
-  "T_DESTROYED"
- ],
  "BSC42-037": [
   "A_LIFE_TO_RESERVE",
   "A_REMOVED_ZONE",
@@ -64032,14 +63939,6 @@
   "M_BY_DOING",
   "M_REPLACEMENT",
   "T_ADVENT"
- ],
- "CB30-040": [
-  "A_COUNTER",
-  "A_VOID",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_THEN",
-  "T_ATTACKS"
  ],
  "CB30-041": [
   "C_LEVEL",
@@ -67332,14 +67231,6 @@
   "M_UP_TO",
   "T_OPP_HAND_UP"
  ],
- "BS71-037": [
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "K_BURST",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BS71-038": [
   "A_RETURN_TRASH",
   "A_TRASH_TO_RESERVE",
@@ -69236,13 +69127,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "T_ALLY_ATTACKS"
- ],
- "BSC45-020": [
-  "A_RETURN_TRASH",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_DESTROYED"
  ],
  "BSC45-021": [
   "A_DESTROY_COST",
@@ -75546,12 +75430,6 @@
   "M_TRASH_TRIGGER",
   "M_UNSTACKABLE"
  ],
- "BS74-044": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_BURST",
-  "T_SUMMONED"
- ],
  "BS74-046": [
   "A_REVEAL_DECK",
   "A_VOID",
@@ -78077,14 +77955,6 @@
   "T_DURING_BRAVE",
   "T_SUMMONED"
  ],
- "BSC49-061": [
-  "A_REFRESH",
-  "K_BRAVE",
-  "K_HIGH_SPEED",
-  "K_ULTIMATE",
-  "T_ATTACKS",
-  "T_DURING_BRAVE"
- ],
  "BSC49-062": [
   "A_DISCARD_ALL_HAND",
   "A_REFRESH",
@@ -78119,18 +77989,6 @@
   "K_NO_REFRESH_OPP",
   "K_ULTIMATE",
   "S_UNAFFECTED",
-  "T_DURING_BRAVE",
-  "T_SUMMONED"
- ],
- "BSC49-066": [
-  "A_BOUNCE",
-  "A_REFRESH",
-  "A_VOID",
-  "C_LEVEL",
-  "K_BRAVE",
-  "K_ULTIMATE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
   "T_DURING_BRAVE",
   "T_SUMMONED"
  ],
@@ -78761,19 +78619,6 @@
   "T_ALLY_LOST",
   "T_DESTROYED",
   "T_DURING_BRAVE"
- ],
- "BSC50-022": [
-  "A_NO_BURST",
-  "A_REFRESH",
-  "A_VOID",
-  "A_VOID_TO_MATCHING",
-  "C_LEVEL",
-  "K_BRAVE",
-  "K_BURST",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_DURING_BRAVE",
-  "T_SUMMONED"
  ],
  "BSC50-023": [
   "K_BRAVE",
@@ -94275,11 +94120,6 @@
   "M_THEN",
   "T_ADVENT",
   "T_ATTACKS"
- ],
- "SD67-006": [
-  "A_VOID",
-  "C_LEVEL",
-  "K_ULTIMATE"
  ],
  "SD67-007": [
   "A_COUNTER",

@@ -28,6 +28,54 @@
   }
  },
  {
+  "id": "SD67-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Put a core from the Void to any of your \"Incarnate\" family Spirits/Ultimates."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "ATK_TAX",
+    "to": "own",
+    "costLe": 30,
+    "pay": 1,
+    "if": {
+     "ownCtrlMatch": {
+      "family": [
+       "Incarnate"
+      ],
+      "type": "Ultimate"
+     }
+    }
+   }
+  ]
+ },
+ {
   "id": "SD67-008",
   "fxComplete": true,
   "magic": {

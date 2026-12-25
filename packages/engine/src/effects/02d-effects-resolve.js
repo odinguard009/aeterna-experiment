@@ -115,7 +115,7 @@ function fxValid(it) {
   if (e.viaHoly && !ctx.holyLife) return false;      // v578 "Holy Life"-named effects only
   if (trg === 'OPP_SUMMONED' && !(subj && fxMatch(CARDS[subj.id], e.match, subj) && (!e.costLeCounters || ccost(CARDS[subj.id], subj) <= owner.count) && !(e.notBurstMani && subj.viaKind))) return false;      // v515 costLeCounters: cost <= your counters
   if (trg === 'ALLY_SUMMONED' && subj === f && CARDS[f.id].type === 'Nexus' && (e.actions || []).some(x => x.do === 'CORE_TO_SELF')) return false;      // PF1: a Nexus' Core Charge does not answer its own deploy (the deploy charge is its own effect)
-  if (trg === 'ALLY_SUMMONED' && subj && CARDS[subj.id].type === 'Brave' && !(e.match && (e.match.type === 'Brave' || (e.match.anyOf || []).some(x => x.type === 'Brave')))) return false;     // a Brave summon is not a Spirit summon (manual p. 35)
+  if (trg === 'ALLY_SUMMONED' && subj && CARDS[subj.id].type === 'Brave' && !(e.match && [e.match, ...(e.match.anyOf || [])].some(x => x.type === 'Brave' || (x.typeAny || []).includes('Brave')))) return false;     // a Brave summon is not a Spirit summon (manual p. 35)
   if (ctx.lifeFx && (trg === 'ALLY_LIFE_HIT' ? e.lifeFx !== ctx.lifeFx : trg === 'OWN_LIFE_HIT' && e.byAttack)) return false;      // v670
   if (trg === 'OWN_LIFE_HIT' && e.match && !(ctx.attacker && fxMatch(CARDS[ctx.attacker.id], e.match))) return false;      // v0.177 "by opposing Spirits / Ultimates"
   if (trg === 'EXHAUSTED_FX' && e.match && !(e.exSide === 'any' ? ctx.all || [] : ctx.subjects || [subj]).some(s => s && fxMatch(CARDS[s.id], e.match, s))) return false;      // v220

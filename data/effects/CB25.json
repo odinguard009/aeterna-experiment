@@ -63,6 +63,43 @@
   ]
  },
  {
+  "id": "CB25-022",
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "fieldGe": {
+      "n": 2,
+      "match": {
+       "family": [
+        "Flash"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Brave",
+        "Nexus"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control two or more “Flash” family Spirits/Braves/Nexuses, you can exhaust an opposing Spirit."
+   }
+  ]
+ },
+ {
   "id": "CB25-026",
   "fxComplete": true,
   "effects": [
@@ -326,15 +363,54 @@
   "id": "CB25-055",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "family": [
+    "School"
+   ]
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave in Spirit condition can't attack/block.",
-   "[LV1] (When Summoned)",
-   "Draw a card from the deckbottom.",
-   "During Brave (When Attacks)",
-   "During this turn, you can give an opposing Spirit -4000 BP, and destroy it when its BP is brought to 0."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1
+    ],
+    "flag": "CANT_ATTACK",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1
+    ],
+    "flag": "CANT_BLOCK",
+    "to": "self"
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1] (When Summoned) Draw a card from the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "During Brave (When Attacks) During this turn, you can give an opposing Spirit -4000 BP, and destroy it when its BP is brought to 0."
+   }
   ]
  },
  {

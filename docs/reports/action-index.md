@@ -459,20 +459,20 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| CANT_ATTACK_BLOCK_ALL | 322 | costIn, costLe, opp |  |
-| CANT_ATTACK_PICK | 334 | match |  |
-| DESTROY_BOTH | 403 | bpLe, draw, n |  |
-| EITHER_SIDE | 356 | n, then, upTo |  |
-| EXHAUST_OWN_NEXUS | 196 | match |  |
-| FIELD_CORE_TO_VOID | 436 |  |  |
-| HAND_DOWN_TO_OPP | 146 |  |  |
-| REVEAL_DISCARD | 135 | match |  |
-| RUMBLE_BONUS | 58 | n |  |
-| SELF_CORES_EXHAUST | 468 | per |  |
-| SELF_SOUL_TO | 424 | to |  |
-| SUMMON_SELF_TRASH_PAID | 158 |  |  |
-| TARGET_OPP | 77 | attacking, bpLe, by, coresGe, coresLe, costLe, exhausted, fighting (+11) |  |
-| TARGET_OWN | 106 | bp, fx, match, n, names, noAttackLe, op, step |  |
+| CANT_ATTACK_BLOCK_ALL | 323 | costIn, costLe, opp |  |
+| CANT_ATTACK_PICK | 335 | match |  |
+| DESTROY_BOTH | 404 | bpLe, draw, n |  |
+| EITHER_SIDE | 357 | n, then, upTo |  |
+| EXHAUST_OWN_NEXUS | 197 | match |  |
+| FIELD_CORE_TO_VOID | 437 |  |  |
+| HAND_DOWN_TO_OPP | 147 |  |  |
+| REVEAL_DISCARD | 136 | match |  |
+| RUMBLE_BONUS | 59 | n |  |
+| SELF_CORES_EXHAUST | 469 | per |  |
+| SELF_SOUL_TO | 425 | to |  |
+| SUMMON_SELF_TRASH_PAID | 159 |  |  |
+| TARGET_OPP | 78 | attacking, bpLe, by, coresGe, coresLe, costLe, exhausted, fighting (+11) |  |
+| TARGET_OWN | 107 | bp, fx, match, n, names, noAttackLe, op, step |  |
 
 ## effects/02zc-generic-3.js (5)
 

@@ -270,6 +270,53 @@
   ]
  },
  {
+  "id": "BSC45-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 6,
+      "may": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Vanity Deity",
+        "Deified General"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can discard six cards from your decktop. Then, return a \"Vanity Deity\"/\"Deified General\" family card from the Trash to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "match": {
+     "family": [
+      "Vanity Deity",
+      "Deified General"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-030",
   "fxComplete": true,
   "effects": [

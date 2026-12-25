@@ -86218,13 +86218,53 @@
   "image": "SD67-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed) Put a core from the Void to any of your \"Incarnate\" family Spirits/Ultimates.",
-   "[LV2] While you control any \"Incarnate\" family Ultimates, the opponent can't attack unless they send a core from their Reserve to their Trash."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Put a core from the Void to any of your \"Incarnate\" family Spirits/Ultimates."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "ATK_TAX",
+    "to": "own",
+    "costLe": 30,
+    "pay": 1,
+    "if": {
+     "ownCtrlMatch": {
+      "family": [
+       "Incarnate"
+      ],
+      "type": "Ultimate"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "SD67-007",

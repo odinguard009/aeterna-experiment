@@ -893,9 +893,46 @@
    ],
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "During Brave (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's a \"Blood Crystal\" family card, send two cores from an opposing Spirit/Ultimate to the Reserve. Add the revealed card to the Hand."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate",
+        "Brave",
+        "Nexus",
+        "Magic"
+       ]
+      },
+      "rest": "top",
+      "may": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2,
+      "if": {
+       "pickedMatch": {
+        "family": [
+         "Blood Crystal"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "During Brave (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's a \"Blood Crystal\" family card, send two cores from an opposing Spirit/Ultimate to the Reserve. Add the revealed card to the Hand."
+   }
   ]
  },
  {

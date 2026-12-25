@@ -720,12 +720,19 @@
    "bp": 4000,
    "costGe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve.",
-   "During Brave (When Attacks/Blocks)",
-   "When only the opposing Spirit/Ultimate is destroyed by comparing BP, refresh this Spirit."
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "braved": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "During Brave (When Attacks/Blocks) When only the opposing Spirit/Ultimate is destroyed by comparing BP, refresh this Spirit."
+   }
   ]
  },
  {
@@ -802,12 +809,46 @@
    "bp": 3000,
    "costLe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can return an opposing Spirit to the Hand.",
-   "During Brave (Opposing Attack Step)",
-   "When an opposing Spirit/Ultimate attacks, this Spirit can refresh. When you've done so, you can put a core from the Void to this Spirit."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can return an opposing Spirit to the Hand."
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "braved": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "During Brave (Opposing Attack Step) When an opposing Spirit/Ultimate attacks, this Spirit can refresh. When you've done so, you can put a core from the Void to this Spirit."
+   }
   ]
  },
  {

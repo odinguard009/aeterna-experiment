@@ -457,6 +457,57 @@
   ]
  },
  {
+  "id": "BS71-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ],
+       "hasBurst": true
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Silver Zero\" family Burst card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "match": {
+     "name": [
+      "Stark",
+      "Lobsterk",
+      "Star Cradle",
+      "Hasturk",
+      "Blood Stalk"
+     ],
+     "notName": [
+      "StarKnight"
+     ],
+     "costGe": 9,
+     "noBraveCost": true
+    },
+    "raw": "[LV2] Your originally Cost 9 or more \"Stark\" can't be destroyed by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "BS71-038",
   "mechanics": [
    "Excite"

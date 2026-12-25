@@ -111,6 +111,7 @@
   "depletedByFam",
   "discardedMatch",
   "fewerSpirits",
+  "fieldGe",
   "firstAttack",
   "firstBattle",
   "firstBlock",

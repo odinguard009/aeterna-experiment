@@ -1295,7 +1295,6 @@
     "BS73-082",
     "BS73-TX03",
     "BS74-039",
-    "BS74-044",
     "BS74-060",
     "BS74-065",
     "BS74-073",
@@ -1331,7 +1330,6 @@
     "BS73-082",
     "BS73-TX03",
     "BS74-039",
-    "BS74-044",
     "BS74-060",
     "BS74-065",
     "BS74-073",
@@ -4095,7 +4093,6 @@
    "deck_incomplete": [
     "SD45-001",
     "SD45-007",
-    "BS62-004",
     "BS63-003",
     "BS65-001",
     "SD66-001",
@@ -4186,7 +4183,6 @@
    "order_cards": [
     "SD45-001",
     "SD45-007",
-    "BS62-004",
     "BS63-003",
     "BS65-001",
     "SD66-001",
@@ -20739,7 +20735,6 @@
     "BS61-007",
     "BS61-CP02",
     "BS62-001",
-    "BS62-004",
     "BS62-007",
     "BS62-008",
     "BS62-012",
@@ -23688,7 +23683,6 @@
     "SD67-003",
     "SD67-004",
     "SD67-005",
-    "SD67-006",
     "SD67-007",
     "SD67-CP01",
     "SD67-CX01",
@@ -23735,7 +23729,6 @@
     "BS67-RV001",
     "SD67-002",
     "SD67-005",
-    "SD67-006",
     "SD67-007",
     "SD67-CX01",
     "SD67-X01",
@@ -33584,7 +33577,7 @@
     "name": "The ForceDrivenArmoredCar Armadider",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-073",
@@ -38015,7 +38008,7 @@
     "name": "The AirborneLizard Coelurol",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-003",
@@ -49007,7 +49000,7 @@
     "name": "The AncientHammer Baltica Hammer",
     "type": "Brave",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-064",
@@ -49098,7 +49091,7 @@
     "name": "The MagicBayonet Hell-Costilla",
     "type": "Brave",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS65-063",
@@ -61462,7 +61455,7 @@
     "name": "The Debris Reef",
     "type": "Nexus",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD67-007",

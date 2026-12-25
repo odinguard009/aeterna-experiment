@@ -714,6 +714,41 @@
   ]
  },
  {
+  "id": "BSC42-035",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_LOST",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE_LOST"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) For each core on this Spirit, put a core from the Void to your Reserve."
+   }
+  ]
+ },
+ {
   "id": "BSC42-036",
   "fxComplete": true,
   "effects": [

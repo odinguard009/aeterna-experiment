@@ -240,12 +240,54 @@
    "bp": 5000,
    "costGe": 5
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can put a core from the Void each to your Reserve and an \"Astral Deity\" family Spirit you control.",
-   "During Brave (When Attacks)",
-   "The opponent can't activate Burst effects. Also, when blocked, this Spirit can refresh."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Astral Deity"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can put a core from the Void each to your Reserve and an \"Astral Deity\" family Spirit you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "raw": "During Brave (When Attacks) The opponent can't activate Burst effects. Also, when blocked, this Spirit can refresh."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "braved": true,
+    "self": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
   ]
  },
  {

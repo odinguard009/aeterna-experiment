@@ -19482,16 +19482,59 @@
   "image": "BS71-037.png",
   "block": "71",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Silver Zero\" family Burst card to the Hand. Return any remaining cards to the deckbottom.",
-   "[LV2] Your originally Cost 9 or more \"Stark\" can't be destroyed by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ],
+       "hasBurst": true
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Silver Zero\" family Burst card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "match": {
+     "name": [
+      "Stark",
+      "Lobsterk",
+      "Star Cradle",
+      "Hasturk",
+      "Blood Stalk"
+     ],
+     "notName": [
+      "StarKnight"
+     ],
+     "costGe": 9,
+     "noBraveCost": true
+    },
+    "raw": "[LV2] Your originally Cost 9 or more \"Stark\" can't be destroyed by opposing effects."
+   }
+  ]
  },
  {
   "id": "BS71-038",
@@ -31193,15 +31236,52 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Destroyed)",
-   "You can discard six cards from your decktop. Then, return a \"Vanity Deity\"/\"Deified General\" family card from the Trash to the Hand.",
-   "[LV2]",
-   "All your \"Vanity Deity\"/\"Deified General\" family Spirits are treated as being on their highest level."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 6,
+      "may": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Vanity Deity",
+        "Deified General"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can discard six cards from your decktop. Then, return a \"Vanity Deity\"/\"Deified General\" family card from the Trash to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "match": {
+     "family": [
+      "Vanity Deity",
+      "Deified General"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
  },
  {
   "id": "BSC45-021",

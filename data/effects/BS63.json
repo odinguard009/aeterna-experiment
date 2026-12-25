@@ -1001,20 +1001,16 @@
  },
  {
   "id": "BS63-081",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] This Nexus' symbol is also treated as Purple/Green/White/Yellow/Blue.",
-   "[LV2] (Once per Turn: Same Name) When your “Judgment” family Spirit is summoned/Advent, your counter +1, draw a card, and put a core from the Void to this Nexus."
-  ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
     "lv": [
      1,
      2
     ],
+    "flag": "ALSO_TREATED",
+    "to": "self",
     "symbol": true,
     "colors": [
      "purple",
@@ -1023,6 +1019,36 @@
      "yellow",
      "blue"
     ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "alsoAdvent": true,
+    "match": {
+     "family": [
+      "Judgment"
+     ],
+     "type": "Spirit"
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Once per Turn: Same Name) When your “Judgment” family Spirit is summoned/Advent, your counter +1, draw a card, and put a core from the Void to this Nexus."
    }
   ]
  },

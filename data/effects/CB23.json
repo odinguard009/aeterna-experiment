@@ -158,6 +158,66 @@
   ]
  },
  {
+  "id": "CB23-042",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Suzuhara Toji",
+        "Aida Kensuke",
+        "Ayanami-Rei (Tentative Name)"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can summon/deploy a \"Suzuhara Toji\"/\"Aida Kensuke\"/\"Ayanami-Rei (Tentative Name)\" from your Hand, without paying the cost."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "Ikari Shinji"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Your Main Step) When your \"Ikari Shinji\" is summoned/deployed, you can draw a card."
+   }
+  ]
+ },
+ {
   "id": "CB23-057",
   "fxComplete": true,
   "effects": [],
