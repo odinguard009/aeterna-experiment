@@ -11,7 +11,7 @@ Sample: `data/kb/card-sample-4.json` (seed 20261228, drawn from the complete car
 
 ## The copied cards
 
-The report of the full reading (`card-scan-2026-12.md`) said that every older complete card had been read. That was not true for one group. An old product import (`tools/import_products.py`) filled starter deck, promo, collaboration and Revival cards by copying a card **of the same name**. The copy had the wrong text and effects that agreed with it, so nothing looked wrong inside the repository.
+The report of the full reading (`card-scan-2026-12.md`) said that every older complete card had been read. That was not true for one group. An old product import (a tool that has since been removed) filled starter deck, promo, collaboration and Revival cards by copying a card **of the same name**. The copy had the wrong text and effects that agreed with it, so nothing looked wrong inside the repository.
 
 - About 420 complete cards had no official text in the repository. The official page of 392 was read; the other 28 have no page (reprints with a double number; they were compared with their original card).
 - **About 110 of them were wrong**, most of BSC22 among them. 23 of these are now marked partial ("!"), because one printed sentence does not run yet: a smaller number of complete cards, but an honest one. 87 more partial cards had a copied text and now show their own.

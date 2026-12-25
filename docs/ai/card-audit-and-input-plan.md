@@ -57,7 +57,7 @@ Since v0.275.0 the Settings reset turns sound on; the old check still expects it
 **Files:**
 - Create: `data/kb/card-sample.json` (`{"seed": 20261225, "ids": [100 ids]}`)
 - Create: `docs/reports/card-sample-2026-12.md`
-- Create: `tests/unit/card_sample_1.test.mjs` to `card_sample_4.test.mjs` (25 cards each)
+- Create: `tests/unit/card_sample_1.test.mjs` onward (25 cards each)
 
 **Interfaces:**
 - Consumes: the `run(code)` helper and the `vanilla` / `put` pattern at the top of `tests/unit/worksheet_b1.test.mjs`.

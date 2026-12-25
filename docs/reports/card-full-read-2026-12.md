@@ -32,4 +32,4 @@ Maximum values in brackets (BS60-066, BS69-NX01, BS72-068, 26RSD10-009), "once p
 - BS76-002 keeps a known small difference in a name list.
 - Partial cards ("!") were not read. About 5,100 of them have no official text in the repository yet; each is compared with its official page before it becomes complete.
 
-Tests: `tests/unit/card_sample_9.test.mjs`, `tests/unit/card_read_1.test.mjs`.
+Tests: `tests/unit/card_sample_9.test.mjs`, `tests/unit/card_read_2.test.mjs`.

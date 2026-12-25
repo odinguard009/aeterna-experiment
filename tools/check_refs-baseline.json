@@ -1,12 +1,7 @@
 {
  "note": "Tolerated broken doc references (tools/check_refs.mjs --check). This list may only SHRINK: fix a reference by fixing the doc, never by adding a line here.",
- "count": 17,
+ "count": 11,
  "refs": [
-  ".claude/skills/bs-card-image-reader/SKILL.md claude/red-cards-BS75-BS76.json",
-  ".claude/skills/bs-card-image-reader/SKILL.md claude/saga-map.md",
-  ".claude/skills/bs-card-image-reader/SKILL.md saga_card_index.json",
-  ".claude/skills/bs-effect-mechanic-adder/SKILL.md claude/CLAUDE.md",
-  ".claude/skills/bs-effect-mechanic-adder/SKILL.md claude/card-list.md",
   ".claude/skills/web-design-guidelines/SKILL.md command.md",
   "docs/aegis-study.md deckCardCoverage.test.ts",
   "docs/aegis-study.md packages/shared/src/cards/cardPool.ts",
@@ -16,7 +11,6 @@
   "docs/ai/owner-instructions.md docs/ai/repo-cleanup-plan.md",
   "docs/ai/owner-instructions.md tests/unit/lane803.test.mjs",
   "docs/ai/roadmap-open.md claude/card-image-plan.md",
-  "docs/ai/roadmap-open.md claude/layout-proposal.html",
   "docs/manual-notes.md page02/04/05/09.html",
   "docs/manual-notes.md page03.html"
  ]
