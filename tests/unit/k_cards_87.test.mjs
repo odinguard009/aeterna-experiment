@@ -138,7 +138,7 @@ test('K-882 BS21-061 / BS42-037 / BS30-026 effects are wired (data only, no play
   const { page } = await sharedBoard();
   const r = await page.evaluate(() => ({
     a: BS.CARDS['BS21-061'].effects.some(e => e.trigger === 'BLOCKS' && e.braved && e.actions[0].do === 'BP_PLUS'),
-    b: BS.CARDS['BS42-037'].effects.some(e => e.flag === 'EXTRA_SYMBOL' && e.color === 'blue' && e.if.selfSoul),
+    b: BS.CARDS['BS42-037'].effects.some(e => e.flag === 'UNAFFECTED' && e.from.colors[0] === 'blue' && e.if && e.if.selfSoul),
     c: BS.CARDS['BS30-026'].effects.some(e => e.braved && e.actions[0].do === 'BOUNCE_OPP' && e.actions[0].match.type === 'Ultimate'),
   }));
   assert.deepEqual(r, { a: true, b: true, c: true });

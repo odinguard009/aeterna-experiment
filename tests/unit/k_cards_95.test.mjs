@@ -123,14 +123,14 @@ test('K-1159 BS06-112 treats only your Fighting Spirit family Spirits as their h
   assert.equal(r.ok, true, JSON.stringify(r)); assert.deepEqual([r.a, r.b], [true, false], JSON.stringify(r));
 });
 
-test('K-1160 BS31-112 draws three and discards two, or one with a WisdomKing/Douji Spirit', async () => {
+test('K-1160 BS31-112 draws three and discards two, or one with the Soul Core on a WisdomKing/Douji Spirit', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 4;
     const wk = Object.values(BS.CARDS).find(c => c.type === 'Spirit' && /WisdomKing/.test(c.name)).id; const out = [];
-    for (const sp of [[], [wk]]) { P.spirits = sp.map(id => { const s = BS.mkInst(id); s.cores = 1; return s; }); const h0 = P.hand.length; const m = BS.mkInst('BS31-112');
+    for (const sp of [[], [wk], [wk, 1]]) { P.spirits = sp.slice(0, 1).map(id => { const s = BS.mkInst(id); s.cores = 1; s.soul = sp.length > 1; return s; }); const h0 = P.hand.length; const m = BS.mkInst('BS31-112');
       await BS.runActions({ p: P, opp: O, src: m, ctx: { selfInst: m } }, { actions: BS.CARDS['BS31-112'].magic.by.MAIN.actions }); out.push(P.hand.length - h0); }
     return { out, ok: BS.CARDS['BS31-112'].fxComplete !== false }; })()`);
-  assert.equal(r.ok, true, JSON.stringify(r)); assert.deepEqual(r.out, [1, 2], JSON.stringify(r));
+  assert.equal(r.ok, true, JSON.stringify(r)); assert.deepEqual(r.out, [1, 1, 2], JSON.stringify(r));
 });
 
 test('K-1161 BS17-017 sends a core from an opposing Spirit to the Trash when its owner sets a Burst', async () => {

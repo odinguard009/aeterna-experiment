@@ -113,7 +113,7 @@ test('K-608 Misty Lylebit: highSpeedIf needs Blue Beat only and a Soul Core in R
   const r = await ev(page, `
     const c = BS.CARDS['26RDB01-060'], m = BS.CARDS['26RDB01-042'];
     const hs = m.highSpeedIf;
-    P.reserve.soul = true;
+    P.reserve.soul = true; G.step = 5; G.active = P.key;
     const bb = team('Blue Beat');
     const other = find(x => !/Blue Beat/.test(x.desc || ''));
     put(P, bb); const ok = BS.fxIf(P, O, hs);

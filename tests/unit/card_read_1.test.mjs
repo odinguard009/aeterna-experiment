@@ -15,7 +15,7 @@ T('Accel cost: BS37-005 two red and two white symbols reduce it', `const e = CAR
 T('BS01-068 High Speed needs the LV2 cores', `const c = CARDS['BS01-068'], h = mkInst('BS01-068'); P.hand = [h]; st('ATTACK', 'opponent'); const r = []; for (const n of [c.cost + 1, c.cost + 3, c.cost + 4]) { P.reserve.n = n; P.reserve.soul = false; r.push(!!highSpeedOK(P, h)); } return r;`, [false, false, true]);
 T('SD28-007 is summoned only with a Spirit on the Field', `const a = !!summonOK(P, CARDS['SD28-007']); put(P, plain); return [a, !!summonOK(P, CARDS['SD28-007'])];`, [false, true]);
 T('26RBS02-090 Soul Magic (White)', `return [CARDS['26RBS02-090'].soulMagic, CARDS['26RBS03-094'].soulMagic];`, ['white', 'white']);
-T('26RCB01-X06 costs 5 only for Form Change', `P.life = 3; return [effCost(P, CARDS['26RCB01-X06']) === CARDS['26RCB01-X06'].cost, CARDS['26RCB01-X06'].costAlt.formChange];`, [true, true]);
+T('26RCB01-X06 costs 5 only for Form Change', `const c = CARDS['26RCB01-X06'], src = put(P, plain); P.hand = [mkInst('26RCB01-X06')]; P.reserve.n = 9; const r = []; for (const L of [3, 4]) { P.life = L; r.push(fcCands(P, src, { match: {}, costIn: [5] }, 0).length); } P.life = 3; return [effCost(P, c) === c.cost, r];`, [true, [1, 0]]);
 for (const id of ['BS02-097', 'BS04-089', 'BS08-069', 'BS22-083']) T(id + ' cannot be used in the Main Step', `P.reserve.n = 9; put(P, plain); put(P, plain); for (let i = 0; i < 4; i++) put(O, plain); const h = mkInst('${id}'); P.hand = [h]; st('MAIN'); return !!magicUsable(P, h, 'main');`, false);
 
 // ---- who does it

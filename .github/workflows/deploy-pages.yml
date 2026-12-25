@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Stage the deploy directory (the single file + Pages Functions)
-        run: mkdir -p dist && cp index.html apps/web/privacy.html dist/ && cp -r functions pwa dist/
+        run: mkdir -p dist && cp index.html apps/web/privacy.html dist/ && cp -r functions pwa apps/web/audio dist/
       - name: Ensure the Pages project exists (the first run creates it)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

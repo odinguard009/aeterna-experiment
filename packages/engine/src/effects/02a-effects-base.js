@@ -77,7 +77,7 @@ function oppAttackLock(p, s) {
   if (!G || totalCores(s) !== 1) return false;
   const opp = G.p[other(p.key)];
   for (const src of fieldList(opp)) { const L = lvNo(src);
-    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'NO_ATTACK_ONE_CORE' && !(e.lv && !e.lv.includes(L)) && fxIf(opp, p, e.if, { selfInst: src })) return true; }
+    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'NO_ATTACK_ONE_CORE' && !(e.lv && !e.lv.includes(L)) && fxIf(opp, p, e.if, { selfInst: src, srcInst: src })) return true; }
   return false;
 }
 /* v357 STATIC SYM_ZERO_LOCKED: "The symbols of all opposing Spirits/Ultimates under can't attack/block effects are fixed as zero." p = owner of the Spirit s; read by attackSymbols. */
@@ -85,13 +85,13 @@ function symZeroLocked(p, s) {
   if (!G || !(s.noAB || flagActive(p, 'CANT_ATTACK', s) || flagActive(p, 'CANT_BLOCK', s))) return false;
   const opp = G.p[other(p.key)];
   for (const src of fieldList(opp)) { const L = lvNo(src);
-    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'SYM_ZERO_LOCKED' && !(e.lv && !e.lv.includes(L)) && fxIf(opp, p, e.if, { selfInst: src })) return true; }
+    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'SYM_ZERO_LOCKED' && !(e.lv && !e.lv.includes(L)) && fxIf(opp, p, e.if, { selfInst: src, srcInst: src })) return true; }
   return false;
 }
 /* v340 NO_OPP_BURST {match, mode:'attacking'|'battling'}: "While your <match> Spirit is attacking/battling, the opponent can't activate Bursts" (read by maybeBurst for the Burst owner) */
 const burstLocked = owner => { if (!G) return false; const opp = G.p[other(owner.key)];
   for (const src of fieldList(opp)) { const L = lvNo(src);
-    for (const { e } of fxEntries(src)) { if (e.trigger !== 'STATIC' || e.flag !== 'NO_OPP_BURST' || (e.lv && !e.lv.includes(L)) || !fxIf(opp, owner, e.if, { selfInst: src })) continue;
+    for (const { e } of fxEntries(src)) { if (e.trigger !== 'STATIC' || e.flag !== 'NO_OPP_BURST' || (e.lv && !e.lv.includes(L)) || !fxIf(opp, owner, e.if, { selfInst: src, srcInst: src })) continue;
       const subj = f => f && fxMatch(CARDS[f.id], e.match, f) && fieldList(opp).includes(f);
       if (subj(G.attacker) || (e.mode === 'battling' && subj(G.blocker))) return true; } }
   return false; };
@@ -100,7 +100,7 @@ const canBlockState = (p, s) => (turnAllStamp(s), !s.noAB) && !isImagine(s) && !
 /* v351 NO_DRAW_OUTSIDE: "Neither player can draw outside Draw Step" (read by draw(): any active copy on either Field blocks draws unless G.step is the Draw Step) */
 const drawLocked = () => { if (!G || G.over) return false; if (removedDrawLocked()) return true; if (G.step === 2) return false;
   for (const q of [G.p.player, G.p.opponent]) for (const src of fieldList(q)) { const L = lvNo(src);
-    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'NO_DRAW_OUTSIDE' && (!e.lv || e.lv.includes(L)) && fxIf(q, G.p[other(q.key)], e.if, { selfInst: src })) return true; }
+    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'NO_DRAW_OUTSIDE' && (!e.lv || e.lv.includes(L)) && fxIf(q, G.p[other(q.key)], e.if, { selfInst: src, srcInst: src })) return true; }
   return false; };
 function fxIf(owner, opp, c, ctx) {
   if (!c) return true;
@@ -273,7 +273,7 @@ function drawPlusOf(p) {
   for (const src of fieldList(p)) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== 'DRAW_PLUS' || (e.lv && !e.lv.includes(L)) || (e.oc && !ocActive(src)) || !fxIf(p, opp, e.if, { selfInst: src })) continue;
+      if (e.trigger !== 'STATIC' || e.flag !== 'DRAW_PLUS' || (e.lv && !e.lv.includes(L)) || (e.oc && !ocActive(src)) || !fxIf(p, opp, e.if, { selfInst: src, srcInst: src })) continue;
       if (e.noStack) { if (seen.has(CARDS[src.id].name)) continue; seen.add(CARDS[src.id].name); }      // v594 (Can't Stack)
       n += e.n;
     }
@@ -299,7 +299,7 @@ function flagActiveField(owner, flag, subject, pred) {
       if (e.lv && !e.lv.includes(L)) continue;
       if (e.oc && !ocActive(src)) continue;
       if (e.to === 'own' || e.to === 'all' || e.to === 'opp' ? !fxMatch(CARDS[subject.id], e.match, subject) || notForUlt(src, subject, e.spiritOnly) : src !== subject) continue;
-      if (!fxIf(side, sideOpp, e.if, { selfInst: src })) continue;
+      if (!fxIf(side, sideOpp, e.if, { selfInst: src, srcInst: src })) continue;
       return true;
     }
   }
@@ -318,7 +318,7 @@ function coreSafeMode(owner, target) {
     const L = lvNo(src), sideOpp = side === owner ? opp : owner;
     for (const { e } of fxEntries(src)) {
       if (e.trigger !== 'STATIC' || e.flag !== 'CORE_SAFE' || (e.lv && !e.lv.includes(L)) || (e.oc && !ocActive(src))) continue;
-      if (!fxIf(side, sideOpp, e.if, { selfInst: src })) continue;
+      if (!fxIf(side, sideOpp, e.if, { selfInst: src, srcInst: src })) continue;
       if (side === owner) {
         if (!G.fxBy || G.fxBy === owner.key) continue;      // only opposing effects
         if (e.to === 'self' ? src === target : e.to === 'own' ? fxMatch(CARDS[target.id], e.match, target) : false) return e.mode;
@@ -361,7 +361,7 @@ function rumblePlusOf(p) {      // v210 STATIC RUMBLE_PLUS {n}: "the number of c
   if (!G) return 0;
   const opp = G.p[other(p.key)]; let n = 0;
   for (const src of fieldList(p)) { const L = lvNo(src);
-    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'RUMBLE_PLUS' && !(e.lv && !e.lv.includes(L)) && (!e.oc || ocActive(src)) && fxIf(p, opp, e.if, { selfInst: src })) n += e.n;
+    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'RUMBLE_PLUS' && !(e.lv && !e.lv.includes(L)) && (!e.oc || ocActive(src)) && fxIf(p, opp, e.if, { selfInst: src, srcInst: src })) n += e.n;
   }
   return n;
 }

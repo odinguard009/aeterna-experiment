@@ -27,7 +27,7 @@ test('K-345 26RBS03-039: when it refreshes, an opposing Cost 3 or less exhausted
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player, O = G.p.opponent, t = window.SC.graburn, small = window.SC.oppSmall;
     G.step = 5; G.active = P.key;
-    t.exhausted = true;
+    t.exhausted = true; G.attacker = t;      // (During Attack)
     const deck0 = O.deck.length;
     await BS.fireFx(P, 'REFRESHED', t);           // the trigger itself (the source being refreshed is folded in by the action)
     return [O.spirits.includes(small), O.deck.length > deck0 || O.deck[O.deck.length - 1].id === '26RBS01-002'];

@@ -730,7 +730,7 @@ test('K-996 static BP: BS43-RV005 reaches one-core Spirits in the own attack ste
     const ids = Object.keys(BS.CARDS).filter(i => BS.CARDS[i].type === 'Spirit' && i !== 'BS43-RV005'); const t = BS.mkInst(ids[0]); t.cores = 1; P.spirits.push(t);
     const s = BS.mkInst('BS43-RV005'); s.cores = BS.CARDS['BS43-RV005'].levels[1].cores; P.spirits.push(s);
     G.turn = 'player'; G.step = 'attack'; const b0 = BS.bpOf(t); const e = BS.CARDS['BS43-RV005'].effects.filter(x => x.bp === 12000).length;
-    const w = BS.CARDS['BS31-011'].effects.find(x => x.bp === 10000); return [e, w.bp, w.if.selfSoul, w.match.family[0], typeof b0]; })()`);
+    const w = BS.CARDS['BS31-011'].effects.find(x => x.bp === 10000); return [e, w.bp, w.if.srcSoul, w.match.family[0], typeof b0]; })()`);
   assert.deepEqual(r, [2, 10000, true, 'War Dragon', 'number'], JSON.stringify(r));
 });
 

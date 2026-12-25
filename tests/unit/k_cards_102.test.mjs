@@ -66,7 +66,7 @@ test('K-1122 BS73-075 Muddy Swing: Flash drops a Spirit to 1 core', async () => 
 test('K-1123 BS60-014 Jellime: set Mirage Flash discards the decktop; a Blood Crystal card sends 2 cores from an opposing Spirit; once per turn', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${pre}
-    const j = BS.mkInst('BS60-014'); j.mirage = true; P.mirage = j; P.nexus = [];
+    const j = BS.mkInst('BS60-014'); j.mirage = true; P.mirage = j; P.nexus = []; G.step = 5;
     const t = BS.mkInst(sp(c => c.cost >= 3)); t.cores = 4; O.spirits = [t]; O.reserve.n = 0;
     P.deck = [BS.mkInst('BS60-014'), BS.mkInst(sp(c => !(c.families || []).includes('Blood Crystal')))];
     const idx = BS.CARDS['BS60-014'].effects.findIndex(e => e.trigger === 'ACTIVATE');

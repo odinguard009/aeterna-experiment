@@ -28,7 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
-| v0.277.0 | 2026-12-25 | All complete cards read against their text; about 200 corrected; Mirage cards pay their full cost |
+| v0.277.0 | 2026-12-25 | All complete cards read against their text; about 200 corrected; new recorded music and effects |
 | v0.276.0 | 2026-12-25 | About 180 cards corrected after an audit; Active Effects with their text; tidier battle result; import in Settings |
 | v0.275.0 | 2026-12-25 | Original music with a climax for Key Cards, a sound for every battle animation, volumes and own files |
 | v0.274.0 | 2026-12-25 | Online board and result screen like the offline ones; cards wait for their turn; anime X-Rare profile pictures |
