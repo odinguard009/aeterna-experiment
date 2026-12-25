@@ -15973,8 +15973,7 @@
     "flag": "SET_UNAFFECTED",
     "if": {
      "hasName": "Contractor Morrigan"
-    },
-    "raw": ""
+    }
    },
    {
     "trigger": "STATIC",

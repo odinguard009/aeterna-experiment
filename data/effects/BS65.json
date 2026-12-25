@@ -786,7 +786,8 @@
       "each": 1
      }
     ],
-    "spiritOnly": true
+    "spiritOnly": true,
+    "raw": "During Brave (When Attacks) Send a core from any opposing Spirit to the Reserve."
    }
   ],
   "fxComplete": true

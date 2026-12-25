@@ -6187,8 +6187,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) All your \"Primordial\" family Spirits gain +5000 BP."
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -12381,8 +12380,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[LV3] (Your Attack Step) Give all your \"Glow\" Spirits an extra Red symbol."
+    }
    }
   ]
  },

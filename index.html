@@ -3484,7 +3484,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.275.0';
-const ENGINE_FP = 'c31f1e64c8ce';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = '929145e4c227';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -9060,30 +9060,7 @@ FX_ACTIONS.TREAT_HIGHEST_ALL = {
     if (L.length) { log(`${poss(c.p)} Spirits are treated as being on their highest levels this turn.`); io.view({ type: 'board' }); }
   } };
 
-/* v324 CANT_ATTACK_BLOCK_ALL {costLe | costIn | opp:true (every opposing Spirit, no cost filter)}: "During this turn, all Cost N or less (or Cost A/B) Spirits can't attack nor block." Both fields; protected Spirits are skipped (fxImmune); lasts to the End Step like CANT_ATTACK_BLOCK turn:true. */
-FX_ACTIONS.CANT_ATTACK_BLOCK_ALL = {
-  chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'costIn', 'opp'].includes(k)) && (a.opp === true ? a.costLe == null && a.costIn == null : ((Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30) !== (Array.isArray(a.costIn) && a.costIn.length > 0 && a.costIn.every(Number.isInteger)))),
-  txt: a => a.opp ? "during this turn, every opposing Spirit can't attack/block" : `during this turn, all Spirits with cost ${a.costLe != null ? a.costLe + ' or less' : a.costIn.join('/')} can't attack/block`,
-  cands: (c, a) => (a.opp ? [c.opp] : [c.p, c.opp]).flatMap(side => side.spirits.filter(s => !s.noAB && (a.opp || (a.costLe != null ? ccost(CARDS[s.id], s) <= a.costLe : a.costIn.includes(ccost(CARDS[s.id], s)))) && (side === c.p || !fxImmune(c.opp, s, c)))),
-  can: (c, a) => FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.cands(c, a).length > 0,
-  run: async (c, a) => {
-    const L = FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.cands(c, a); c.ctx.did = L.length > 0;
-    for (const t of L) { t.noAB = true; t.noABTurn = G.turnNo; }
-    for (const side of a.opp ? [c.opp] : [c.p, c.opp]) turnAll(c, side.key, { noAB: true }, { costLe: a.costLe, costIn: a.costIn }, side === c.opp);      // later arrivals too (FAQ Targeting Q4)
-    if (L.length) { log(`${CARDS[c.src.id].name}: ${L.length} Spirit${L.length === 1 ? '' : 's'} can't attack/block during this turn.`); io.view({ type: 'board' }); }
-  } };
-/* v419 CANT_ATTACK_PICK {match?}: "Target an opposing <match> Spirit/Ultimate. During this turn, it can't attack." One target (fxImmune respected); sets noAtkTurn (read by cantAttack). */
-FX_ACTIONS.CANT_ATTACK_PICK = {
-  chk: a => (a.match == null || hasMatch(a.match)) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
-  txt: a => `target an opposing ${a.match ? 'matching ' : ''}Spirit/Ultimate. During this turn, it can't attack`,
-  cands: (c, a) => c.opp.spirits.filter(t => t.noAtkTurn !== G.turnNo && !fxImmune(c.opp, t, c) && (!a.match || fxMatch(CARDS[t.id], a.match, t))),
-  can: (c, a) => FX_ACTIONS.CANT_ATTACK_PICK.cands(c, a).length > 0,
-  run: async (c, a) => {
-    const L = FX_ACTIONS.CANT_ATTACK_PICK.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-    const [t] = await pickOppSpirits(c, L, 1, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit that can't attack this turn (glowing).`);
-    if (!t) { c.ctx.did = false; return; }
-    t.noAtkTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${CARDS[t.id].name} can't attack during this turn.`); io.view({ type: 'board' });
-  } };
+
 /* 2026-12-25 orFaceDown: also a face-down card; banish: the cards leave the game instead.
    v360 DISCARD_OPP_REMOVED {n | all | perSpirit, match?, exact?}: "discard a card / N cards / every <match> card from the opposing Removed Zone" (the cards go to their Trash).
    perSpirit: one card per Spirit/Ultimate you control. exact: all n cards must be available, otherwise nothing happens ("by discarding two cards ..."). Sets ctx.did and ctx.removedN. */
@@ -11344,7 +11321,31 @@ const legacyExFor = (t, card) => { const x = CARDS[t.id] && CARDS[t.id].legacyEx
   B.chk = a => (a.noTR == null || (a.noTR === true && a.kind === 'nexus')) && chk(a);
   B.cands = (c, a) => cands(c, a).filter(t => !a.noTR || !(CARDS[t.id].trueRelease && lvNo(t) >= 2));
 })();
-/* ---------------------------------------------------------------------
+
+/* v324 CANT_ATTACK_BLOCK_ALL {costLe | costIn | opp:true (every opposing Spirit, no cost filter)}: "During this turn, all Cost N or less (or Cost A/B) Spirits can't attack nor block." Both fields; protected Spirits are skipped (fxImmune); lasts to the End Step like CANT_ATTACK_BLOCK turn:true. */
+FX_ACTIONS.CANT_ATTACK_BLOCK_ALL = {
+  chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'costIn', 'opp'].includes(k)) && (a.opp === true ? a.costLe == null && a.costIn == null : ((Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30) !== (Array.isArray(a.costIn) && a.costIn.length > 0 && a.costIn.every(Number.isInteger)))),
+  txt: a => a.opp ? "during this turn, every opposing Spirit can't attack/block" : `during this turn, all Spirits with cost ${a.costLe != null ? a.costLe + ' or less' : a.costIn.join('/')} can't attack/block`,
+  cands: (c, a) => (a.opp ? [c.opp] : [c.p, c.opp]).flatMap(side => side.spirits.filter(s => !s.noAB && (a.opp || (a.costLe != null ? ccost(CARDS[s.id], s) <= a.costLe : a.costIn.includes(ccost(CARDS[s.id], s)))) && (side === c.p || !fxImmune(c.opp, s, c)))),
+  can: (c, a) => FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const L = FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.cands(c, a); c.ctx.did = L.length > 0;
+    for (const t of L) { t.noAB = true; t.noABTurn = G.turnNo; }
+    for (const side of a.opp ? [c.opp] : [c.p, c.opp]) turnAll(c, side.key, { noAB: true }, { costLe: a.costLe, costIn: a.costIn }, side === c.opp);      // later arrivals too (FAQ Targeting Q4)
+    if (L.length) { log(`${CARDS[c.src.id].name}: ${L.length} Spirit${L.length === 1 ? '' : 's'} can't attack/block during this turn.`); io.view({ type: 'board' }); }
+  } };
+/* v419 CANT_ATTACK_PICK {match?}: "Target an opposing <match> Spirit/Ultimate. During this turn, it can't attack." One target (fxImmune respected); sets noAtkTurn (read by cantAttack). */
+FX_ACTIONS.CANT_ATTACK_PICK = {
+  chk: a => (a.match == null || hasMatch(a.match)) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
+  txt: a => `target an opposing ${a.match ? 'matching ' : ''}Spirit/Ultimate. During this turn, it can't attack`,
+  cands: (c, a) => c.opp.spirits.filter(t => t.noAtkTurn !== G.turnNo && !fxImmune(c.opp, t, c) && (!a.match || fxMatch(CARDS[t.id], a.match, t))),
+  can: (c, a) => FX_ACTIONS.CANT_ATTACK_PICK.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const L = FX_ACTIONS.CANT_ATTACK_PICK.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
+    const [t] = await pickOppSpirits(c, L, 1, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit that can't attack this turn (glowing).`);
+    if (!t) { c.ctx.did = false; return; }
+    t.noAtkTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${CARDS[t.id].name} can't attack during this turn.`); io.view({ type: 'board' });
+  } };/* ---------------------------------------------------------------------
    IMPORTED CARD DATA  (user supplied JSON; validated, stored in localStorage)
    --------------------------------------------------------------------- */
 const COLORS = ['red', 'purple', 'green', 'yellow', 'blue', 'white'];

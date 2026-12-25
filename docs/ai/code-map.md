@@ -92,7 +92,7 @@ dtBoost, lifeGuardFx
 ## packages/engine/src/effects/02u-effects-form-change.js (54 lines, ~1.6k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
 fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, magicTaxOn, magicTaxHit, magicTaxPay
 
-## packages/engine/src/effects/02v-effects-lane-k.js (622 lines, ~15.1k tokens)
+## packages/engine/src/effects/02v-effects-lane-k.js (599 lines, ~14.4k tokens)
 coresFromSpirits, canPursuit
 
 ## packages/engine/src/effects/02w-effects-indra.js (338 lines, ~7.9k tokens)
@@ -110,7 +110,7 @@ coreFloorMark, lifeBedSave, coreMoveLocked, lifeDealt, lifeEachLeft, nexusGuarde
 ## packages/engine/src/effects/02za-generic-1.js (99 lines, ~2.9k tokens)
 advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, heavyBusy, heavyLocked
 
-## packages/engine/src/effects/02zb-generic-2.js (243 lines, ~6.4k tokens)
+## packages/engine/src/effects/02zb-generic-2.js (267 lines, ~7.1k tokens)
 turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, payTaxCore, legacyExFor
 
 ## packages/engine/src/core/03-imported-cards.js (278 lines, ~9.2k tokens) — IMPORTED CARD DATA

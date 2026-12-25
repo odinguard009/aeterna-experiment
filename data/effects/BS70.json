@@ -278,8 +278,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[LV3] (Your Attack Step) Give all your \"Glow\" Spirits an extra Red symbol."
+    }
    }
   ]
  },

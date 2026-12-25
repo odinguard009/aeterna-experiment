@@ -250,60 +250,58 @@
 | FORM_CHANGE | 14 | costIn, match |  |
 | MAGIC_SOUL_TAX_TURN | 53 | match |  |
 
-## effects/02v-effects-lane-k.js (52)
+## effects/02v-effects-lane-k.js (50)
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| ATTACK_SPIRIT | 537 | bpLe, coresGe, coresLe, highest, kind, state |  |
+| ATTACK_SPIRIT | 514 | bpLe, coresGe, coresLe, highest, kind, state |  |
 | BLOCKER_UNAFFECTED | 231 |  |  |
 | BLOCK_EXHAUSTED_TURN | 237 | battle, match, to |  |
 | BOTH_DESTROY_NEXUS | 158 |  |  |
 | BOTH_RESET_HAND | 64 | n |  |
-| CANT_AB_UNPREVENTABLE | 576 |  |  |
-| CANT_ATTACK_BLOCK_ALL | 327 | costIn, costLe, opp |  |
-| CANT_ATTACK_PICK | 339 | match |  |
+| CANT_AB_UNPREVENTABLE | 553 |  |  |
 | CANT_BLOCK_PER | 146 | per |  |
 | CORE_TO_OTHER | 202 | n |  |
-| DESTROY_BRAVE | 527 |  |  |
-| DESTROY_FAMILY_THEN_ALL | 470 | family, n |  |
+| DESTROY_BRAVE | 504 |  |  |
+| DESTROY_FAMILY_THEN_ALL | 447 | family, n |  |
 | DESTROY_OPP_DOWN_TO_OWN | 300 |  |  |
 | DESTROY_OPP_OWN | 3 |  |  |
 | DESTROY_SAME_FAMILY | 266 |  |  |
-| DISCARD_ANY_CORES | 391 |  |  |
-| DISCARD_OPP_REMOVED | 353 | all, banish, exact, match, n, orFaceDown, perSpirit |  |
+| DISCARD_ANY_CORES | 368 |  |  |
+| DISCARD_OPP_REMOVED | 330 | all, banish, exact, match, n, orFaceDown, perSpirit |  |
 | DRAW_BOTH | 90 | n |  |
 | EXHAUST_OPP_MATCH | 187 |  |  |
 | HAND_TO_REMOVED | 28 | any, banish, from, match |  |
 | LIFE_CAP_ALL | 141 |  |  |
-| LIFE_HIT_DESTROY_TURN | 416 |  |  |
-| LIFE_SYMBOL_SHIELD | 570 | battle, printed, symbolsGe |  |
-| LV_UP_TURN | 377 | self |  |
+| LIFE_HIT_DESTROY_TURN | 393 |  |  |
+| LIFE_SYMBOL_SHIELD | 547 | battle, printed, symbolsGe |  |
+| LV_UP_TURN | 354 | self |  |
 | MUST_ATTACK_ALL_OPP | 289 | costLe |  |
 | NEXUS_ALL_TO_HAND | 278 |  |  |
 | NEXUS_CORES_ALL_TO_TRASH | 251 | oppOnly |  |
-| NEXUS_DESTROY_FOR_SPIRITS | 481 |  |  |
-| NEXUS_LOCK | 563 | costLe, lv1 |  |
-| OPP_CORES_DOWN_TO_SELF | 588 |  |  |
+| NEXUS_DESTROY_FOR_SPIRITS | 458 |  |  |
+| NEXUS_LOCK | 540 | costLe, lv1 |  |
+| OPP_CORES_DOWN_TO_SELF | 565 |  |  |
 | OPP_DISCARD_RANDOM | 80 | n | 02za-generic-1.js |
-| OPP_NO_MAGIC | 619 | color |  |
+| OPP_NO_MAGIC | 596 | color |  |
 | OPP_RESERVE_TO_TRASH | 214 |  |  |
 | OPP_SELF_CORES_TO_TRASH | 116 | total |  |
-| ORACLE_CORE | 604 | max, n |  |
+| ORACLE_CORE | 581 | max, n |  |
 | OWN_CORES_TO_TRASH | 112 | total |  |
 | OWN_CORE_TO_VOID | 122 |  |  |
 | OWN_LIFE_TO_VOID | 16 | n, noBurst |  |
-| OWN_NEXUS_CORE_TO_VOID | 548 | gwColor, n, name |  |
+| OWN_NEXUS_CORE_TO_VOID | 525 | gwColor, n, name |  |
 | OWN_SPIRIT_CORES_TO_VOID | 171 | bpGe |  |
-| REFRESH_PUT_CORE | 608 | match |  |
+| REFRESH_PUT_CORE | 585 | match |  |
 | REMOVE_ANY_DRAW | 44 | match |  |
-| RESERVE_TRASH_MIRROR | 455 |  |  |
-| SELF_CORE_REFRESH | 496 |  |  |
-| SPIRITS_ALL_TO_HAND | 366 | costLe |  |
-| SPIRIT_BUT_ONE_TO_RESERVE | 439 |  |  |
-| SPIRIT_TO_DECKTOP | 423 |  |  |
+| RESERVE_TRASH_MIRROR | 432 |  |  |
+| SELF_CORE_REFRESH | 473 |  |  |
+| SPIRITS_ALL_TO_HAND | 343 | costLe |  |
+| SPIRIT_BUT_ONE_TO_RESERVE | 416 |  |  |
+| SPIRIT_TO_DECKTOP | 400 |  |  |
 | TRASH_TO_RESERVE | 219 | n |  |
 | TREAT_HIGHEST_ALL | 316 |  |  |
-| TURN_SUMMON_TAX | 580 | match, n |  |
+| TURN_SUMMON_TAX | 557 | match, n |  |
 | VOID_TO_RESERVE_LOST | 135 |  |  |
 | VOID_TO_SELF | 224 | n | 02y-effects-khaos.js |
 
@@ -455,10 +453,12 @@
 | REVEAL_OPP_TOP_COUNTER | 17 | per |  |
 | SET_BURST_HAND | 92 |  |  |
 
-## effects/02zb-generic-2.js (7)
+## effects/02zb-generic-2.js (9)
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
+| CANT_ATTACK_BLOCK_ALL | 246 | costIn, costLe, opp |  |
+| CANT_ATTACK_PICK | 258 | match |  |
 | EXHAUST_OWN_NEXUS | 166 | match |  |
 | HAND_DOWN_TO_OPP | 125 |  |  |
 | REVEAL_DISCARD | 114 | match |  |
