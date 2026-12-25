@@ -1,5 +1,5 @@
-const canPlaceFree = (p, inst) => { const k = CARDS[inst.id]; return (k.type === 'Spirit' || k.type === 'Ultimate' || k.type === 'Nexus') && summonOK(p, k) && minCores(k) <= coresAvailable(p); };
-const canPlaceBraveFree = (p, inst) => CARDS[inst.id].type === 'Brave' && minCores(CARDS[inst.id]) <= coresAvailable(p);        // v0.37: an effect may summon a Brave card as a Spirit (Lv1), without paying its cost
+const canPlaceFree = (p, inst) => { const k = CARDS[inst.id]; return (k.type === 'Spirit' || k.type === 'Ultimate' || k.type === 'Nexus') && summonOK(p, k) && minCores(k, p) <= coresAvailable(p); };
+const canPlaceBraveFree = (p, inst) => CARDS[inst.id].type === 'Brave' && minCores(CARDS[inst.id], p) <= coresAvailable(p);        // v0.37: an effect may summon a Brave card as a Spirit (Lv1), without paying its cost
 function trashSummonLock(p, inst) {      // v422 OPP_TRASH_SUMMON_LOCK (Shimavajdra): the opponent summons from the Trash -> this turn the effects of their Spirits can't activate
   if (!G || !p.trash.includes(inst)) return;
   const foe = G.p[other(p.key)];
@@ -16,11 +16,11 @@ async function summonFree(p, inst, opts) {           // summon/deploy without pa
   inst.showBy = (opts && opts.showBy) || null; inst.viaKind = opts && opts.manifest ? 'mani' : inst.showBy ? 'show' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : null; inst.soulPaid = false; inst.soulLost = false; inst.mirage = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   if (card.type === 'Spirit' || card.type === 'Brave' || card.type === 'Ultimate') {
     if (opts && opts.soul) inst.soul = true;                                   // v0.46 Ultra Manifest: the Soul Core is already on this card
-    const got = takeCores(p, Math.max(0, card.levels[0].cores - (inst.soul ? 1 : 0)), inst.uid);
+    const got = takeCores(p, Math.max(0, minCores(card, p) - (inst.soul ? 1 : 0)), inst.uid);
     inst.cores += got.n; if (got.soul) inst.soul = true;
     p.spirits.push(inst);
     if ((card.type === 'Spirit' && flagActive(p, 'FX_SUMMON_EXHAUSTED', inst)) || ((card.type === 'Spirit' || card.type === 'Ultimate') && flagActive(p, 'SUMMON_EXHAUSTED', inst))) inst.exhausted = true;      // v368 BS35-026: opposing effect summons enter exhausted
-  } else p.nexus.push(inst);
+  } else deployNexus(p, inst);
   log(`${who(p)} ${card.type !== 'Nexus' ? (p.cpu ? 'summons' : 'summon') : (p.cpu ? 'deploys' : 'deploy')} ${card.name} without paying the cost.`);
   checkDepletion(p);
   io.view({ type: 'board' }); await wait(350);
@@ -35,7 +35,7 @@ const canPlacePaid = (p, inst, noTribute) => { const k = CARDS[inst.id]; return 
 const canPlaceBy = (p, inst, pay, noTribute) => pay ? canPlacePaid(p, inst, noTribute) : canPlaceFree(p, inst);
 async function summonPaid(p, inst, opts) {                  // official: "summon/deploy" without "without paying the cost" pays the cost (with cost reduction)
   if (opts && opts.costN != null ? !canPlaceN(p, inst, opts.costN) : !canPlacePaid(p, inst, opts && opts.noTribute)) return false;      // v0.183 noTribute: "summon without using Tribute" (the cost is still paid)
-  const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card); const L = minCores(card);
+  const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card); const L = minCores(card, p);
   if (opts && opts.viaShaman) { inst.viaShamanTurn = G.turnNo; if (card.shamanReduction) c = Math.max(0, c - (Object.values(card.reduction || {}).reduce((a, b) => a + b, 0))); }      // v201 Shamanism: fulfill all reduction symbols
   let plan = null;
   if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; }

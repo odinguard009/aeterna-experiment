@@ -9,7 +9,7 @@ const freeCores = f => isGW(f) ? 0 : f.cores;                   // normal cores 
 const freeTotal = f => freeCores(f) + (f.soul && !isGW(f) ? 1 : 0);      // GW Nexus cores, Soul Core included, never pay (manual p. 25)
 const totalCores = i => i.cores + (i.soul ? 1 : 0);
 const reserveTotal = p => p.reserve.n + (p.reserve.soul ? 1 : 0);
-const minCores = card => (isSpiritForm(card) ? card.levels[0].cores : 0);
+const minCores = (card, p) => (isSpiritForm(card) ? card.levels[0].cores : 0) + (p ? lvCostRaise(p, card) : 0);      // p = who puts it on the Field: an LV cost raised this turn counts while summoning/deploying (official Q&A Q28907/Q28908)
 /* a card that stands on the Field as a Spirit: Spirits, and Braves that are not combined (Spirit form, manual p. 34). A Brave without level data can only be combined directly. */
 const isSpiritForm = card => !!card && (card.type === 'Spirit' || card.type === 'Ultimate' || (card.type === 'Brave' && card.levels.length > 0));
 /* v0.46 Ultimates stand on the Field like Spirits (attack, block, BP, depletion) but are not Spirits: Braves and Contract Advent need a Spirit.
@@ -48,7 +48,7 @@ function ultSymbolExtra(p, card) {
     for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'ULT_SYMBOL_AS' && (!e.lv || e.lv.includes(L)) && (!e.match || fxMatch(card, e.match)) && fxIf(p, opp, e.if, { selfInst: src })) for (const c of e.colors) if (!out.includes(c)) out.push(c); }
   return out;
 }
-const spare = f => totalCores(f) - minCores(CARDS[f.id]);
+const spare = f => totalCores(f) - minCores(CARDS[f.id]) - lvCostUp(f);
 const coresAvailable = p => reserveTotal(p) + fieldList(p).reduce((s, i) => s + freeTotal(i), 0);
 /* Official rule (Eternal manual): the Lv of a Contract Grandwalker Nexus ("...Contractor ...") is decided by your Count, not by the cores on it. levels[].cores is then the Count needed. */
 function isCountLv(card) { return card.type === 'Nexus' && (card.families || []).includes('Grandwalker') && /Contractor/i.test(card.name); }
@@ -78,7 +78,7 @@ function lvPlusStatic(i) {      // STATIC LV_PLUS: "all your <match> Spirits are
 function lvIndex(i) {
   const card = CARDS[i.id], L = card.levels; let t, k = -1;
   if (card.countLv) { const o = ownerOf(i); t = o ? o.count : 0; } else t = totalCores(i);
-  for (let j = 0; j < L.length; j++) if (t >= L[j].cores + lvCostUp(i)) k = j;
+  const up = lvCostUp(i); for (let j = 0; j < L.length; j++) if (t >= L[j].cores + up) k = j;
   if (k >= 0 && k < 2 && L.length > 1) { const n = treatLv3(i); if (n && L.length >= n && k < n - 1) k = n - 1; }      // v0.181 STATIC TREAT_LV3 / v0.184 n:2 = LV2
   if (i.lv2Battle && G && G.attacker && i.lv2Battle === G.battleNo && L.length > 1 && k < 1) k = 1;      // v0.196 TREAT_LV2 battle:true (Level Up)
   if (i.lv1Battle && G && G.battleNo != null && i.lv1Battle === G.battleNo && k > 0) k = 0;      // v205 TREAT_LV1 battle
@@ -106,12 +106,12 @@ function tokenIdsOf(id) {
 }
 function prepareTokens(p, counts) { p.tokens = {}; for (const id of Object.keys(counts)) for (const t of tokenIdsOf(id)) p.tokens[t] = TOKEN_SUPPLY; }
 const tokenCoreRoom = p => reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0);
-const canSendToken = (p, id) => !!CARDS[id] && !!p.tokens && (p.tokens[id] || 0) > 0 && tokenCoreRoom(p) >= minCores(CARDS[id]);
+const canSendToken = (p, id) => !!CARDS[id] && !!p.tokens && (p.tokens[id] || 0) > 0 && tokenCoreRoom(p) >= minCores(CARDS[id], p);
 function sendToken(p, id) {
   if (!canSendToken(p, id)) return null;
   p.tokens[id]--;
   const t = mkInst(id); t.token = true; t.summonedTurn = G.turnNo;
-  const got = takeCores(p, minCores(CARDS[id]), t.uid); t.cores = got.n; t.soul = got.soul;
+  const got = takeCores(p, minCores(CARDS[id], p), t.uid); t.cores = got.n; t.soul = got.soul;
   (CARDS[id].type === 'Nexus' ? p.nexus : p.spirits).push(t);      // v514 a Token Nexus (Fungal Bed) joins the Nexuses
   log(`${who(p)} ${p.cpu ? 'sends' : 'send'} out a "${CARDS[id].name}" Token.`);
   checkDepletion(p);
@@ -239,7 +239,6 @@ function handCostSet(p, card) {
 }
 function summonTaxOf(p, card) {                  // v180 STATIC SUMMON_TAX on the opposing field: extra cost to summon a matching card
   if (!G) return 0; const opp = G.p[other(p.key)]; let n = 0;
-  if (['Spirit', 'Nexus', 'Ultimate'].includes(card.type)) for (const t of p.turnTax || []) if (t.turn === G.turnNo && fxMatch(card, t.match)) n += t.n;      // v400 TURN_SUMMON_TAX
   for (const src of fieldList(opp)) { const L = lvNo(src);      // v640 anyType: every card type; perCounter
     for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'SUMMON_TAX' && !(p.canSummon === G.turnNo && cardSays(/can't summon/i, src.id)) && (card.type === 'Spirit' || e.anyType) && !(e.lv && !e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(opp, p, e.if, { selfInst: src })) n += e.perCounter ? Math.floor(opp.count / e.perCounter) : e.n; }
   return n;
@@ -266,7 +265,7 @@ function effCost(p, card) {                       // cost reduction is mandatory
   return Math.max(0, (costAltActive(p, card) ? Math.min(base, card.costAlt.cost) : base) - Math.max(r, redIf, redAll, freeRed(p, card, r, redTotal + extra.length)) - per - summonDiscountOf(p, card)) + summonTaxOf(p, card);
 }
 const tributeList = (p, c) => !c.tribute ? [] : p.spirits.filter(s => { const k = CARDS[s.id]; return c.tribute.costGe != null ? k.cost >= c.tribute.costGe : (k.families || []).includes(c.tribute.family); });      // v0.182 Tribute: your Spirits that can be sacrificed
-function canPlayCard(p, inst, noTribute) { const c = CARDS[inst.id]; return summonOK(p, c) && effCost(p, c) + minCores(c) <= coresAvailable(p) && (noTribute || !c.tribute || tributeList(p, c).length > 0); }
+function canPlayCard(p, inst, noTribute) { const c = CARDS[inst.id]; return summonOK(p, c) && effCost(p, c) + minCores(c, p) <= coresAvailable(p) && (noTribute || !c.tribute || tributeList(p, c).length > 0); }
 
 /* take n cores: Reserve first, then spare field cores, then the Soul Core last */
 function takeCores(p, n, excludeUid) {
@@ -306,9 +305,10 @@ function checkDepletion(p) {                       // Depletion is not Destructi
   while (again) {
     again = false;
     for (const s of p.spirits.slice()) {
-      if (totalCores(s) < CARDS[s.id].levels[0].cores) { removeSpirit(p, s, 'depleted', false); again = true; }
+      if (totalCores(s) < CARDS[s.id].levels[0].cores + lvCostUp(s)) { removeSpirit(p, s, 'depleted', false); again = true; }
     }
   }
+  if (lvRaised(p)) for (const n of p.nexus.slice()) if (totalCores(n) < lvCostUp(n)) removeNexus(p, n, 'depleted');      // only a raised LV cost depletes a Nexus
 }
 /* v0.73 "When this Spirit would leave the Field due to the opponent / due to opposing effects" (LEAVES): queued when a Spirit with such an
    effect leaves by an opposing effect (destroyed, depleted, returned, removed) or by BP comparison; the card waits in Standby (Trash) or
@@ -424,7 +424,7 @@ function summon(p, inst, plan, opts) {
   if (opts && opts.viaShaman && card.shamanReduction) c = Math.max(0, card.cost - Object.values(card.reduction || {}).reduce((a, b) => a + b, 0)) + summonTaxOf(p, card);      // v201 "When summoning this card via Shamanism, fulfill all its reduction symbols"
   legacyPay(p, inst); io.view({ type: 'played', side: p.key, id: inst.id });
   inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.removed, inst); removeFrom(p.trash, inst); inst.inSoulState = false; inst.mirage = false; inst.fxUsed = {};   // Contract FAQ Q3: a new summon resets 'once per turn'; v0.50: Accel Spirits are summoned from the Removed Zone; v0.183 Immortality from the Trash
-  const q = plan && plan.place && isSpiritForm(card) && validPlace(p, plan, card.levels[0].cores) ? plan.place : null;      // Manual placement, checked against the state before the payment
+  const q = plan && plan.place && isSpiritForm(card) && validPlace(p, plan, minCores(card, p)) ? plan.place : null;      // Manual placement, checked against the state before the payment
   const soulPaid = payCost(p, c, plan);
   inst.viaFC = false; inst.viaHS = false; inst.viaFx = false; inst.viaKind = null; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   if (isSpiritForm(card)) {
@@ -433,11 +433,11 @@ function summon(p, inst, plan, opts) {
       got = { n: q.reserve | 0, soul: !!q.rsoul || !!q.fsoul }; p.reserve.n -= got.n; if (q.rsoul) p.reserve.soul = false;
       for (const [u, k] of Object.entries(q.by)) { fieldList(p).find(x => x.uid === Number(u)).cores -= k; got.n += k; }
       if (q.fsoul) fieldList(p).find(x => x.uid === q.fsoul).soul = false;
-    } else got = takeCores(p, card.levels[0].cores, inst.uid);
+    } else got = takeCores(p, minCores(card, p), inst.uid);
     inst.cores += got.n; if (got.soul) inst.soul = true;
     p.spirits.push(inst);
     if (flagActive(p, 'SUMMON_EXHAUSTED', inst)) inst.exhausted = true;      // v403 BS53-026: "they are summoned in exhausted state"
-  } else p.nexus.push(inst);
+  } else deployNexus(p, inst);
   log(`${who(p)} ${isSpiritForm(card) ? (p.cpu ? 'summons' : 'summon') : (p.cpu ? 'deploys' : 'deploy')} ${card.name} (paid ${c}).`);
   checkDepletion(p);
 }

@@ -70,8 +70,8 @@ async function intentSummon(p, inst) {
   if (!isSpiritForm(card) && card.type !== 'Nexus') return false;
   p.legacyOff = null;
   if (!canPlayCard(p, inst)) { log(`Not enough cores for ${card.name}.`); boardView(); return false; }
-  if (!(await askLegacy(p, card, minCores(card)))) { boardView(); return false; }
-  const c = effCost(p, card), L = minCores(card);
+  if (!(await askLegacy(p, card, minCores(card, p)))) { boardView(); return false; }
+  const c = effCost(p, card), L = minCores(card, p);
   let plan = null;
   let hs = !!card.highSpeed && reserveTotal(p) >= c + L;   // paid from the Reserve only = a High Speed summon (official Q&A)
   if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; if (plan.fsoul || Object.keys(plan.by).length) hs = false; }
@@ -236,7 +236,7 @@ function cpuPaymentPlan(p, cost, keep) {
 function cpuIntent(key) {
   const p = G.p[key];
   if (isMainStep()) {
-    const pays = h => { const c = CARDS[h.id], n = effCost(p, c), L = minCores(c); return reserveTotal(p) >= n + L || !!cpuPaymentPlan(p, n, L); };
+    const pays = h => { const c = CARDS[h.id], n = effCost(p, c), L = minCores(c, p); return reserveTotal(p) >= n + L || !!cpuPaymentPlan(p, n, L); };
     const opts = p.hand.filter(h => (isSpiritForm(CARDS[h.id]) || CARDS[h.id].type === 'Nexus') && CARDS[h.id].type !== 'Brave' && canPlayCard(p, h) && cpuCanPlay(p, h) && pays(h));
     const pick = opts.length ? cpuPlayChoice(p, opts) : null;
     if (pick) return { type: 'summon', uid: pick.uid };

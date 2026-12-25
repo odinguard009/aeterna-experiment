@@ -202,21 +202,32 @@ Object.assign(FX_ACTIONS, {
 
 /* v447 Grandwalker Nyx (BS72-CX02) and its family: "when the number of cores on your Contractor Nyx is reduced" (trigger NEXUS_DOWN, queued once per batch by
    nexusCoresDown from coreEv / nexusVoided, fired on the field and from the Trash with zone:'trash'); "the LV cost of every opposing Spirit/Ultimate gets +1
-   during this turn" (lvCostUp: each LV threshold needs one more core; never for Nexuses); core removal from any opposing Spirit/Ultimate/Nexus down to one core. */
+   during this turn" (lvCostUp: OPP_LV_COST_UP below); core removal from any opposing Spirit/Ultimate/Nexus down to one core. */
 const nyxNexus = p => p.nexus.filter(n => /Contractor Nyx/i.test(CARDS[n.id].name));
 let LV_ASK = false;      // the card that protects the LV cost asks for its own level: without the raise
-function lvCostUp(i) {
-  const o = !LV_ASK && G && CARDS[i.id].type !== 'Nexus' ? ownerOf(i) : null; if (!o || o.lvCostUp !== G.turnNo) return 0;
-  LV_ASK = true; try { return flagActive(o, 'LV_COST_FIXED', i) ? 0 : 1; } finally { LV_ASK = false; }
+/* opp.lvCostUp [{turn, n, match, nexus, src}]: an LV cost raised during this turn. A card on the Field below its LV1 cost is depleted at once (checkDepletion), Nexuses too; a card that is summoned
+   or deployed needs the raised number of cores, even one the effect can't reach on the Field (Comprehensive Rules, Depletion; official Q&A Q28907, Q28908). */
+const lvRaised = p => (p.lvCostUp || []).some(t => t.turn === G.turnNo);
+function lvCostRaise(p, card, i) {
+  if (LV_ASK || !G || !lvRaised(p)) return 0;
+  LV_ASK = true; try {
+    if (flagActive(p, 'LV_COST_FIXED', i || { id: card.id })) return 0;
+    return p.lvCostUp.reduce((n, t) => n + (t.turn === G.turnNo && card.type !== (t.nexus ? 'Ultimate' : 'Nexus') && (!t.match || fxMatch(card, t.match, i)) && !(i && fxImmune(p, i, { p: G.p[other(p.key)], opp: p, src: t.src, ctx: {} })) ? t.n : 0), 0);
+  } finally { LV_ASK = false; }
 }
+function lvCostUp(i) { const o = !LV_ASK && G ? ownerOf(i) : null; return o && o.lvCostUp ? lvCostRaise(o, CARDS[i.id], i) : 0; }
+function deployNexus(p, inst) { const k = minCores(CARDS[inst.id], p); if (k) { const got = takeCores(p, k, inst.uid); inst.cores += got.n; if (got.soul) inst.soul = true; } p.nexus.push(inst); }
 function nexusCoresDown(p, uid) {
   if (!G || !G.evQ || G.over) return;
   const n = p.nexus.find(x => x.uid === uid); if (!n || !/Contractor Nyx/i.test(CARDS[n.id].name) || G.evQ.some(e => e.type === 'NEXUS_DOWN' && e.key === p.key)) return;
   G.evQ.push({ type: 'NEXUS_DOWN', key: p.key, inst: n });
 }
 Object.assign(FX_ACTIONS, {
-  OPP_LV_COST_UP: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'during this turn, the LV cost of every opposing Spirit/Ultimate gets +1', cands: () => [1], can: () => true,
-    run: async c => { c.opp.lvCostUp = G.turnNo; log(`${_pn(c)}: during this turn, the LV cost of ${poss(c.opp)} Spirits/Ultimates gets +1.`); io.view({ type: 'board' }); } },
+  OPP_LV_COST_UP: { chk: a => Object.keys(a).every(k => ['do', 'if', 'n', 'match', 'nexus'].includes(k)) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 5)) && (a.match == null || hasMatch(a.match)) && (a.nexus == null || a.nexus === true),
+    txt: a => `during this turn, the LV cost of every opposing ${a.match ? 'matching ' : ''}Spirit/${a.nexus ? 'Nexus' : 'Ultimate'} gets +${a.n || 1}`, cands: () => [1], can: () => true,
+    run: async (c, a) => {
+      c.opp.lvCostUp = (c.opp.lvCostUp || []).filter(t => t.turn === G.turnNo).concat({ turn: G.turnNo, n: a.n || 1, match: a.match || null, nexus: !!a.nexus, src: { id: c.src.id, uid: c.src.uid } });
+      c.ctx.did = true; log(`${_pn(c)}: ${FX_ACTIONS.OPP_LV_COST_UP.txt(a)}.`); checkDepletion(c.opp); io.view({ type: 'board' }); } },
   OPP_CORES_UNTIL_ONE: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'send cores from an opposing Spirit/Ultimate/Nexus to the Reserve until one core remains on it',
     cands: c => c.opp.spirits.concat(c.opp.nexus.filter(x => !isGW(x))).filter(t => totalCores(t) > 1 && t.cores > 0 && !fxImmune(c.opp, t)),
     can: c => FX_ACTIONS.OPP_CORES_UNTIL_ONE.cands(c).length > 0,
@@ -292,7 +303,7 @@ async function coreWatchEnd(m, src) {
 
 /* v452 DEPLOY_SELF_TRASH {costN}: "deploy this card from the Trash by paying N cost" (Headspring); the card must be in the Trash. */
 FX_ACTIONS.DEPLOY_SELF_TRASH = { chk: a => Number.isInteger(a.costN) && a.costN >= 0 && a.costN <= 10 && Object.keys(a).every(k => ['do', 'costN', 'if'].includes(k)), txt: a => `deploy this card from the Trash by paying ${a.costN} cost`,
-  can: (c, a) => c.p.trash.includes(c.src) && canPlacePaid(c.p, c.src) && reserveTotal(c.p) >= a.costN + minCores(CARDS[c.src.id]),
+  can: (c, a) => c.p.trash.includes(c.src) && canPlacePaid(c.p, c.src) && reserveTotal(c.p) >= a.costN + minCores(CARDS[c.src.id], c.p),
   run: async (c, a) => {
     if (!FX_ACTIONS.DEPLOY_SELF_TRASH.can(c, a)) { c.ctx.did = false; return; }
     removeFrom(c.p.trash, c.src); c.p.hand.push(c.src);
@@ -323,7 +334,7 @@ FX_ACTIONS.MORRIGAN_BOUNCE_SUMMON = { chk: a => hasMatch(a.match) && Object.keys
    USE_SELF_FLASH: "activate the Flash effect written on this Spirit without paying the cost" (Fluora Lv2-3; Flash with no target only). */
 const magicLike = k => k.type === 'Magic' || (k.type === 'Spirit' && k.magic && k.magic.alsoMagic);
 FX_ACTIONS.TRASH_SUMMON_PAY = { chk: a => hasMatch(a.match) && Number.isInteger(a.costN) && a.costN >= 0 && a.costN <= 10 && Object.keys(a).every(k => ['do', 'match', 'costN', 'if'].includes(k)), txt: a => `summon/deploy a matching card from your Trash by paying ${a.costN} cost`,
-  cands: (c, a) => c.p.trash.filter(h => ['Spirit', 'Nexus'].includes(CARDS[h.id].type) && fxMatch(CARDS[h.id], a.match) && canPlacePaid(c.p, h) && reserveTotal(c.p) >= a.costN + minCores(CARDS[h.id])),
+  cands: (c, a) => c.p.trash.filter(h => ['Spirit', 'Nexus'].includes(CARDS[h.id].type) && fxMatch(CARDS[h.id], a.match) && canPlacePaid(c.p, h) && reserveTotal(c.p) >= a.costN + minCores(CARDS[h.id], c.p)),
   can: (c, a) => FX_ACTIONS.TRASH_SUMMON_PAY.cands(c, a).length > 0,
   run: async (c, a) => {
     c.ctx.did = false; const L = FX_ACTIONS.TRASH_SUMMON_PAY.cands(c, a); if (!L.length) return;

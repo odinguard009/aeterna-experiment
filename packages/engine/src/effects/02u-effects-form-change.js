@@ -8,7 +8,7 @@
    --------------------------------------------------------------------- */
 const fcCands = (p, src, a, extraCores) => p.hand.filter(h => {
   const k = CARDS[h.id];
-  return k.type === 'Spirit' && fxMatch(k, a.match) && (a.costIn.includes(k.cost) || (!!k.costAlt && k.costAlt.formChange && a.costIn.includes(k.costAlt.cost) && fxIf(p, G.p[other(p.key)], k.costAlt.if))) && k.name !== CARDS[src.id].name && summonOK(p, k) && minCores(k) <= coresAvailable(p) + extraCores;
+  return k.type === 'Spirit' && fxMatch(k, a.match) && (a.costIn.includes(k.cost) || (!!k.costAlt && k.costAlt.formChange && a.costIn.includes(k.costAlt.cost) && fxIf(p, G.p[other(p.key)], k.costAlt.if))) && k.name !== CARDS[src.id].name && summonOK(p, k) && minCores(k, p) <= coresAvailable(p) + extraCores;
 });
 Object.assign(FX_ACTIONS, {
   FORM_CHANGE: { chk: a => hasMatch(a.match) && Array.isArray(a.costIn) && a.costIn.length >= 1 && a.costIn.length <= 3 && a.costIn.every(n => Number.isInteger(n) && n >= 0 && n <= 30),

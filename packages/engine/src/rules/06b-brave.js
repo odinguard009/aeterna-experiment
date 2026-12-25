@@ -45,13 +45,13 @@ async function askBraveSide(p, b, s) {
   return ask({ title: `🗡 ${k.name}`, peek: true, html: `Combine ${esc(k.name)} on its Left or Right side? The other side stays free for a second Spirit.`, cards: cardIds([b]),
     buttons: [{ label: 'Left' + fx('L'), cls: 'primary', value: 'L' }, { label: 'Right' + fx('R'), cls: 'primary', value: 'R' }] }, p.key);
 }
-const canSeparate = (p, s) => !!s.brave && (imagineTwo(p, s) || CARDS[s.brave.id].levels.length > 0 && reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0) >= minCores(CARDS[s.brave.id]));
+const canSeparate = (p, s) => !!s.brave && (imagineTwo(p, s) || CARDS[s.brave.id].levels.length > 0 && reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0) >= minCores(CARDS[s.brave.id], p));
 const imagineTwo = (p, s) => isImagine(s.brave) && braveHosts(p, s.brave).length > 1;      // the Imagine Brave stays combined with the other side: separating this side needs no cores
 function separateBrave(p, s) {               // Main Step: the Brave becomes a Spirit again and needs cores for Lv1 (from the Reserve / Field as when summoning)
   const b = s.brave; if (!b) return false;
   if (imagineTwo(p, s)) { s.brave = null; log(`${CARDS[b.id].name} separates from ${poss(p)} ${CARDS[s.id].name} and stays combined with the other side.`); return true; }
   s.brave = null; p.spirits.push(b);
-  const got = takeCores(p, minCores(CARDS[b.id]), b.uid); b.cores = got.n; b.soul = got.soul;
+  const got = takeCores(p, minCores(CARDS[b.id], p), b.uid); b.cores = got.n; b.soul = got.soul;
   log(`${CARDS[b.id].name} separates from ${poss(p)} ${CARDS[s.id].name}.`);
   checkDepletion(p);
   return true;

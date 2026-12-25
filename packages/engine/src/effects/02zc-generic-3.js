@@ -151,6 +151,7 @@ const magicOnceKey = (card, ctx) => 'magic:' + card.name + (card.magic.once === 
 for (const [t, x] of Object.entries({ LIFE_GUARD: 'When your Life would go down', FLASH_RESOLVED: 'When a Flash effect resolved', NEXUS_SOUL: 'When the Soul Core is on this Nexus', NEXUS_DOWN: 'When a Nexus is deployed', STATIC: 'Always', END_MAIN: 'End of the Main Step', OWN_RETURNED: 'When your card returned' })) if (!FX_TRIGGER_TEXT[t]) FX_TRIGGER_TEXT[t] = x;      // the log and the prompts said [undefined]
 FX_TRIGGERS.push('SHOWED_UP'); FX_TRIGGER_TEXT.SHOWED_UP = 'When you use Show Up'; STATIC_FLAGS.push('SHOW_UP_ALSO', 'SHOW_UP_STAY', 'SHOW_UP_TWO');
 const STATIC_PARSE = {
+  LIFE_SAFE_CORES: (e, o) => { if (!Number.isInteger(e.coresGe) || e.coresGe < 1 || e.coresGe > 9) return '"coresGe" must be 1-9'; o.coresGe = e.coresGe; },
   SHOW_UP_ALSO: (e, o) => {
     if (!hasMatch(e.match)) return 'needs a "match"';
     if (e.by != null && !hasMatch(e.by)) return '"by" is a match'; if (e.from != null && !['hand', 'trash', 'burst'].includes(e.from)) return '"from" is hand, trash or burst';
@@ -166,7 +167,7 @@ function showUpCards(c, a) {
   const p = c.p, room = coresAvailable(p) - freeTotal(c.src) + totalCores(c.src), out = [];
   const ways = showUpStatics(c, 'SHOW_UP_ALSO').map(({ src, e }) => ({ match: e.match, from: e.from || 'hand', then: e.then, src })).concat([{ match: a.match, from: 'hand', then: null, src: c.src }]).sort((x, y) => (y.then ? 1 : 0) - (x.then ? 1 : 0));
   for (const w of ways) for (const t of w.from === 'trash' ? p.trash.filter(x => !trashLocked(x)) : w.from === 'burst' ? (p.burst ? [p.burst] : []) : p.hand)
-    if (!out.some(x => x.t === t) && isSpiritForm(CARDS[t.id]) && fxMatch(CARDS[t.id], w.match, t) && summonOK(p, CARDS[t.id]) && minCores(CARDS[t.id]) <= room) out.push({ t, from: w.from, then: w.then, src: w.src });
+    if (!out.some(x => x.t === t) && isSpiritForm(CARDS[t.id]) && fxMatch(CARDS[t.id], w.match, t) && summonOK(p, CARDS[t.id]) && minCores(CARDS[t.id], p) <= room) out.push({ t, from: w.from, then: w.then, src: w.src });
   return out;
 }
 FX_ACTIONS.SHOW_UP = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)), txt: () => 'Show Up: instead of attacking, return this Spirit to the Hand and summon a target card from the Hand without paying the cost',
@@ -183,7 +184,7 @@ FX_ACTIONS.SHOW_UP = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => 
     let stay = null;
     for (const s of showUpStatics(c, 'SHOW_UP_STAY')) {
       if ((s.e.once && usedThisTurn(p, s.src, s.idx, s.e)) || (s.e.soul && !s.src.soul)) continue;
-      if (minCores(CARDS[got[0].t.id]) > coresAvailable(p)) continue;
+      if (minCores(CARDS[got[0].t.id], p) > coresAvailable(p)) continue;
       if (p.cpu || (await ask({ title: `✨ ${CARDS[s.src.id].name}`, html: `${s.e.soul ? 'Send its Soul Core to the Trash and leave' : 'Leave'} ${esc(CARDS[f.id].name)} on the Field as if it returned to the Hand?`, buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key))) { stay = s; break; }
     }
     if (stay) { if (stay.e.once) markUsed(p, stay.src, stay.idx, stay.e); if (stay.e.soul) { stay.src.soul = false; p.trashCores.soul = true; checkDepletion(p); } log(`${CARDS[f.id].name} stays on the Field (${CARDS[stay.src.id].name}).`); }
@@ -228,3 +229,6 @@ Object.assign(FX_ACTIONS, {
   OPP_NO_END_ATTACK_TURN: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this turn, the opponent can't end the Attack Step via effects", can: () => true,
     run: async c => { c.p.noEndTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: the opponent can't end the Attack Step via effects this turn.`); } },
 });
+/* STATIC LIFE_SAFE_CORES {coresGe}: "your Life can't be reduced by the attacks of opposing Spirits/Ultimates with N or more cores on them" (as long as the card is on the Field at that level) */
+STATIC_FLAGS.push('LIFE_SAFE_CORES');
+const lifeSafeCores = (D, att) => fieldList(D).some(s => flagActive(D, 'LIFE_SAFE_CORES', s, e => totalCores(att) >= e.coresGe));

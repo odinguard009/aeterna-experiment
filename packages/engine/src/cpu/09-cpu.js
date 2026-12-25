@@ -6,7 +6,7 @@
 function cpuCanPlay(p, inst) {
   const c = CARDS[inst.id];
   const free = reserveTotal(p) + fieldList(p).reduce((s, f) => s + Math.max(0, Math.min(spare(f), freeTotal(f))), 0);
-  return summonOK(p, c) && effCost(p, c) + minCores(c) <= free;
+  return summonOK(p, c) && effCost(p, c) + minCores(c, p) <= free;
 }
 function cpuLevelUp(p) {
   const keep = cpuPolicy(p).flashKeep(p);

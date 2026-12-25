@@ -343,7 +343,8 @@
   "MILL_OPP_PLUS",
   "SHOW_UP_ALSO",
   "SHOW_UP_STAY",
-  "SHOW_UP_TWO"
+  "SHOW_UP_TWO",
+  "LIFE_SAFE_CORES"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -404,6 +405,7 @@
   "cause",
   "color",
   "colors",
+  "coresGe",
   "coresLe",
   "cost",
   "costIn",
@@ -1641,8 +1643,7 @@
    "fields": [
     "battle",
     "brave",
-    "cores",
-    "coresGe"
+    "cores"
    ]
   },
   "LIFE_COST_SHIELD": {
@@ -2029,7 +2030,11 @@
    ]
   },
   "OPP_LV_COST_UP": {
-   "fields": []
+   "fields": [
+    "match",
+    "n",
+    "nexus"
+   ]
   },
   "OPP_MAGIC_ACCEL_UNLESS_DESTROY": {
    "fields": []
@@ -2811,12 +2816,6 @@
     "highest",
     "match",
     "self"
-   ]
-  },
-  "TURN_SUMMON_TAX": {
-   "fields": [
-    "match",
-    "n"
    ]
   },
   "ULTRA_CLASH": {

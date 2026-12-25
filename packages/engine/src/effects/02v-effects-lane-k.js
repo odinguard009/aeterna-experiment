@@ -299,14 +299,15 @@ FX_ACTIONS.MUST_ATTACK_ALL_OPP = {
   } };
 
 /* v321 DESTROY_OPP_DOWN_TO_OWN: "If you control two or more Spirits, the opponent destroys their Spirits until they control the same number as you." Needs 2+ own Spirits; the opponent chooses (CPU: weakest first). */
+const onlySpirits = p => p.spirits.filter(x => !isUlt(x)).length;      // Ultimates are no Spirits
 FX_ACTIONS.DESTROY_OPP_DOWN_TO_OWN = {
   chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => 'if you control two or more Spirits, the opponent destroys Spirits they control until they control as many as you',
-  can: c => c.p.spirits.length >= 2 && c.opp.spirits.length > c.p.spirits.length,
+  can: c => onlySpirits(c.p) >= 2 && onlySpirits(c.opp) > onlySpirits(c.p),
   run: async c => {
-    c.ctx.did = false; if (c.p.spirits.length < 2) return;
-    const want = c.p.spirits.length;
-    while (c.opp.spirits.length > want) {
+    c.ctx.did = false; if (onlySpirits(c.p) < 2) return;
+    const want = onlySpirits(c.p);
+    while (onlySpirits(c.opp) > want) {
       const before = c.opp.spirits.length;
       await FX_ACTIONS.DESTROY_OPP_OWN.run(c, { do: 'DESTROY_OPP_OWN' });
       if (c.opp.spirits.length >= before) break;
@@ -555,13 +556,6 @@ FX_ACTIONS.LIFE_SYMBOL_SHIELD = { chk: a => ((Number.isInteger(a.symbolsGe) && a
 FX_ACTIONS.CANT_AB_UNPREVENTABLE = { chk: () => true, txt: () => "during this turn, your Can't Attack/Block effects can't be prevented by opposing effects", can: () => true,
   run: async c => { c.p.cantAbFree = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.p)} Can't Attack/Block effects can't be prevented this turn.`); } };
 
-/* v400 TURN_SUMMON_TAX {n 1-5, match?}: "During this turn, increase the LV cost of every opposing <match> Spirit/Ultimate/Nexus by +N." Stored as opp.turnTax [{turn, n, match}], read by summonTaxOf (effCost). */
-FX_ACTIONS.TURN_SUMMON_TAX = {
-  chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && (a.match == null || hasMatch(a.match)) && Object.keys(a).every(k => ['do', 'if', 'n', 'match'].includes(k)),
-  txt: a => `during this turn, increase the cost of every opposing ${a.match ? 'matching ' : ''}card by +${a.n}`,
-  can: () => true,
-  run: async (c, a) => { c.opp.turnTax = (c.opp.turnTax || []).filter(t => t.turn === G.turnNo); c.opp.turnTax.push({ turn: G.turnNo, n: a.n, match: a.match || null }); c.ctx.did = true;
-    log(`${CARDS[c.src.id].name}: the cost of opposing cards gets +${a.n} during this turn.`); } };
 const canPursuit = (p, s) => !s.heavy && flagActive(p, 'PURSUIT', s);      // v408 "This exhausted Spirit can heavy exhaust to attack"
 /* v410 OPP_CORES_DOWN_TO_SELF: "Send cores from an opposing Spirit to the Reserve until the number of cores on that Spirit is the same as this Spirit's" (BS53-020). */
 FX_ACTIONS.OPP_CORES_DOWN_TO_SELF = {

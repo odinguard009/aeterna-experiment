@@ -325,12 +325,13 @@
       },
       "then": [
        {
-        "do": "TURN_SUMMON_TAX",
+        "do": "OPP_LV_COST_UP",
         "n": 3,
         "match": {
          "colorsGe": 6,
          "costLe": 4
-        }
+        },
+        "nexus": true
        }
       ],
       "ask": true
@@ -460,23 +461,23 @@
     ],
     "actions": [
      {
-      "do": "TURN_SUMMON_TAX",
-      "n": 1
+      "do": "OPP_LV_COST_UP"
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) During this turn, increase the LV cost of every opposing Spirit/Ultimate by +1."
    },
    {
-    "trigger": "OPP_START_ATTACK",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "LIFE_CORE_SHIELD",
-      "coresGe": 3
-     }
-    ]
+    "flag": "LIFE_SAFE_CORES",
+    "to": "self",
+    "coresGe": 3,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ]
  },

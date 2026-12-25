@@ -21,18 +21,18 @@ test('K-1118 BS72-CX02 Nyx: NEXUS_DOWN gives 2 counters and raises Lv costs once
   const r = await page.evaluate(`(async () => { ${pre}
     nyx.cores = 4; P.count = 0; P.void = 6; G.turnNo = 5; P.onceUsed = {};
     await BS.fireFx(P, 'NEXUS_DOWN', nyx, {});
-    return { counter: P.count, up: O.lvCostUp, turn: G.turnNo }; })()`);
+    return { counter: P.count, up: O.lvCostUp[0].turn, turn: G.turnNo }; })()`);
   assert.equal(r.counter, 2, JSON.stringify(r)); assert.equal(r.up, r.turn, JSON.stringify(r));
 });
 
-test('K-1119 BS72-CX02 Nyx Lv2 Flash: pays 4 cores, opposing Spirit drops to 1 core, once per turn', async () => {
+test('K-1119 BS72-CX02 Nyx Lv2 Flash: pays 4 cores, opposing Spirit drops to 1 core and depletes by the raised LV cost, once per turn', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${pre}
     nyx.cores = 4; P.count = 4; const t = BS.mkInst(sp(c => c.cost >= 3)); t.cores = 5; O.spirits = [t]; O.reserve.n = 0;
     const idx = BS.CARDS['BS72-CX02'].effects.findIndex(e => e.trigger === 'ACTIVATE');
     const ok = await BS.activateFx(P, nyx, idx); const ok2 = await BS.activateFx(P, nyx, idx);
-    return { ok, ok2, nyx: nyx.cores, t: t.cores }; })()`);
-  assert.equal(r.ok, true, JSON.stringify(r)); assert.equal(r.nyx, 0, JSON.stringify(r)); assert.equal(r.t, 1, JSON.stringify(r)); assert.equal(r.ok2, false, JSON.stringify(r));
+    return { ok, ok2, nyx: nyx.cores, field: O.spirits.length, res: O.reserve.n }; })()`);      // paying the cores wakes NEXUS_DOWN: LV cost +1, so the Spirit left with one core is depleted
+  assert.equal(r.ok, true, JSON.stringify(r)); assert.equal(r.nyx, 0, JSON.stringify(r)); assert.equal(r.field, 0, JSON.stringify(r)); assert.equal(r.res, 5, JSON.stringify(r)); assert.equal(r.ok2, false, JSON.stringify(r));
 });
 
 test('K-1120 BS72-077 Acid Shot: cores to 1, Nyx loses 2 cores to the Void, a Spirit with 4+ cores is destroyed', async () => {
