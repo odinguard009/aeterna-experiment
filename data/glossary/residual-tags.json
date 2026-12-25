@@ -53965,10 +53965,6 @@
  "BSC22-114": [
   "A_DRAW"
  ],
- "BSC40-001": [
-  "A_SUMMON_FREE",
-  "C_LEVEL"
- ],
  "BSC40-002": [
   "A_EXHAUST",
   "A_LIFE_TO_RESERVE",
@@ -53981,14 +53977,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BSC40-003": [
-  "A_BOUNCE",
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_SUMMONED"
- ],
  "BSC40-004": [
   "A_REFRESH",
   "C_LEVEL",
@@ -53996,10 +53984,6 @@
   "S_UNAFFECTED",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "BSC40-005": [
-  "A_SUMMON_FREE",
-  "C_LEVEL"
  ],
  "BSC40-006": [
   "A_REFRESH",
@@ -54028,10 +54012,6 @@
   "C_LEVEL",
   "M_THEN",
   "T_SUMMONED"
- ],
- "BSC40-009": [
-  "A_SUMMON_FREE",
-  "C_LEVEL"
  ],
  "BSC40-010": [
   "A_SUMMON_FREE",
@@ -54133,16 +54113,6 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "BSC40-023": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "M_OPTIONAL"
- ],
- "BSC40-024": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "T_SUMMONED"
- ],
  "BSC40-025": [
   "A_DISCARD_OPP",
   "A_LIFE_TO_RESERVE",
@@ -54150,10 +54120,6 @@
   "C_LEVEL",
   "M_IF_YOU_DO",
   "T_ATTACKS"
- ],
- "BSC40-026": [
-  "A_SUMMON_FREE",
-  "C_LEVEL"
  ],
  "BSC40-027": [
   "A_SYMBOL",
@@ -54169,10 +54135,6 @@
   "T_ALLY_ATTACKS",
   "T_SUMMONED"
  ],
- "BSC40-029": [
-  "A_SUMMON_FREE",
-  "C_LEVEL"
- ],
  "BSC40-030": [
   "A_RETURN_TRASH",
   "A_TRASH_TO_RESERVE",
@@ -54182,22 +54144,12 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BSC40-031": [
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "C_LEVEL",
-  "M_OPTIONAL"
- ],
  "BSC40-032": [
   "A_END_ATTACK",
   "A_REFRESH",
   "C_LEVEL",
   "M_THEN",
   "T_ATTACKS"
- ],
- "BSC40-033": [
-  "A_SUMMON_FREE",
-  "C_LEVEL"
  ],
  "BSC40-034": [
   "A_BP_MINUS",
@@ -54207,13 +54159,6 @@
   "M_OPTIONAL",
   "M_THEN",
   "T_ATTACKS"
- ],
- "BSC40-035": [
-  "A_RETURN_TRASH",
-  "A_SUMMON_FREE",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "M_OPTIONAL"
  ],
  "BSC40-036": [
   "A_SYMBOL",
@@ -54247,13 +54192,6 @@
   "T_ALLY_SUMMONED",
   "T_MIRAGE_LIFE"
  ],
- "BSC40-040": [
-  "A_CORE_TO_SELF",
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "T_SUMMONED"
- ],
  "BSC40-041": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
@@ -54279,11 +54217,6 @@
   "M_OPTIONAL",
   "T_ATTACKS"
  ],
- "BSC40-044": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "T_SUMMONED"
- ],
  "BSC40-045": [
   "A_SUMMON_FREE",
   "C_LEVEL"
@@ -54293,20 +54226,10 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "BSC40-047": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BSC40-048": [
   "C_LEVEL",
   "S_CANT_PREVENT",
   "T_ATTACKS"
- ],
- "BSC40-049": [
-  "A_SUMMON_FREE",
-  "C_LEVEL"
  ],
  "BSC40-050": [
   "A_LIFE_TO_RESERVE",
@@ -54329,10 +54252,6 @@
   "C_LEVEL",
   "T_ALLY_SUMMONED",
   "T_ATTACKS"
- ],
- "BSC40-053": [
-  "A_SUMMON_FREE",
-  "C_LEVEL"
  ],
  "BSC40-054": [
   "A_REFRESH",
@@ -54410,18 +54329,6 @@
   "T_ATTACKS",
   "T_DESTROYED",
   "T_DESTROYED_OPP"
- ],
- "BSC40-X03": [
-  "A_DRAW",
-  "A_NO_BURST",
-  "A_REFRESH",
-  "A_VOID",
-  "C_LEVEL",
-  "K_BURST",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ATTACKS",
-  "T_SUMMONED"
  ],
  "BSC40-X04": [
   "A_SUMMON_FREE",
@@ -67579,11 +67486,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BSC43-008": [
-  "C_LEVEL",
-  "C_LIFE",
-  "S_UNAFFECTED"
- ],
  "BSC43-009": [
   "A_EXHAUST",
   "A_SUMMON_FREE",
@@ -67907,19 +67809,6 @@
   "T_ATTACKS",
   "T_DURING_BRAVE",
   "T_SUMMONED"
- ],
- "BSC43-057": [
-  "A_RETURN_TRASH",
-  "A_SUMMON_FREE",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_DESTROYED",
-  "T_DESTROYED_OPP"
- ],
- "BSC43-059": [
-  "A_SUMMON_FREE",
-  "C_LEVEL"
  ],
  "BSC43-061": [
   "A_REFRESH",
@@ -69349,13 +69238,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BSC46-003": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "K_BURST",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BSC46-004": [
   "A_EXHAUST",
   "A_SUMMON_FREE",
@@ -69834,11 +69716,6 @@
   "T_ACTIVATE",
   "T_ALLY_SUMMONED"
  ],
- "BSC46-RV001": [
-  "A_VOID",
-  "C_LEVEL",
-  "T_ALLY_SUMMONED"
- ],
  "BSC46-RV002": [
   "A_BOUNCE",
   "A_BP_MINUS",
@@ -69875,13 +69752,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BSC46-RV007": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ALLY_LOST",
-  "T_SUMMONED"
- ],
  "BSC46-RV008": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -69893,12 +69763,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "T_ATTACKS"
- ],
- "BSC46-RV010": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "M_BY_DOING",
-  "M_REPLACEMENT"
  ],
  "BSC46-RV011": [
   "A_BP_PLUS",
@@ -85149,11 +85013,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "T_ATTACKS",
-  "T_SUMMONED"
- ],
- "PB27-001": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
   "T_SUMMONED"
  ],
  "PB29-001": [

@@ -1,5 +1,211 @@
 [
  {
+  "id": "BSC40-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Laura Byakuran"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "familyAll": [
+      "Stage Style"
+     ],
+     "team": "Shiny Hearts"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC40-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "if": {
+       "fieldGe": {
+        "n": 2,
+        "match": {
+         "team": "Shiny Hearts",
+         "type": "Spirit"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, if you control another Shiny Hearts Spirit, you can return an opposing Spirit to the Hand."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Griffiar d'Arc"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC40-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Noa Fleur"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "familyAll": [
+      "Stage Style"
+     ],
+     "name": [
+      "Diana Fleur"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC40-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "familyAll": [
+      "Stage Style"
+     ],
+     "name": [
+      "Queenstel Merduk"
+     ]
+    },
+    "by": {
+     "team": "Absolutes",
+     "type": "Spirit"
+    },
+    "from": "trash"
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Queenstel Merduk"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC40-014",
   "fxComplete": false,
   "residual": [
@@ -34,6 +240,369 @@
   }
  },
  {
+  "id": "BSC40-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Illma Image"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_STAY",
+    "by": {
+     "name": [
+      "Witch Quartet"
+     ]
+    },
+    "once": true
+   }
+  ]
+ },
+ {
+  "id": "BSC40-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Magnolilia Meiser"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC40-026",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Luna Wandill"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "familyAll": [
+      "Stage Style"
+     ],
+     "name": [
+      "Witch Quartet"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC40-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "n": 1,
+    "match": {
+     "anyOf": [
+      {
+       "team": "Pretty Animals",
+       "type": "Spirit"
+      },
+      {
+       "team": "Twilight Gothic",
+       "type": "Spirit"
+      }
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Daiya Lune"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (Your Main Step) When you're summoning a Pretty Animals or Twilight Gothic Spirit card, fulfill one of its reduction symbols."
+   }
+  ]
+ },
+ {
+  "id": "BSC40-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "］An"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] {Stage Style & \"Muu\"/\"Choco\"} can also be the target of this Spirit's Show Up. When summoning \"Muu\"/\"Choco\" via that effect, you can put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "familyAll": [
+      "Stage Style"
+     ],
+     "name": [
+      "］Muu",
+      "］Choco"
+     ]
+    },
+    "then": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC40-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "］Choco"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] {Stage Style & \"Muu\"/\"An\"} can also be the target of this Spirit's Show Up. When summoning \"Muu\"/\"An\" via that effect, draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "familyAll": [
+      "Stage Style"
+     ],
+     "name": [
+      "］Muu",
+      "］An"
+     ]
+    },
+    "then": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC40-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "］Muu"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] {Stage Style & \"An\"/\"Choco} can also be the target of this Spirit's Show Up. When summoning \"An\"/\"Choco\" via that effect, you can return a \"Private Wear\" family Spirit card from your Trash to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "familyAll": [
+      "Stage Style"
+     ],
+     "name": [
+      "］An",
+      "］Choco"
+     ]
+    },
+    "then": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Private Wear"
+       ]
+      },
+      "may": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC40-037",
   "fxComplete": false,
   "residual": [
@@ -66,6 +635,265 @@
    "count": 5,
    "bp": 5000
   }
+ },
+ {
+  "id": "BSC40-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Producer"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) +1 core to any of your \"Producer\" Grandwalker Nexus."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "costGe": 3,
+       "name": [
+        "Copheena"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC40-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "not": {
+        "fieldGe": {
+         "n": 3,
+         "match": {
+          "team": "CoZ12",
+          "type": "Spirit"
+         }
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "fieldGe": {
+        "n": 3,
+        "match": {
+         "team": "CoZ12",
+         "type": "Spirit"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. If you control three or more CoZ12 Spirits, this effect draws +1 card."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "costGe": 5,
+       "name": [
+        "Dragomonica-Taurus"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC40-047",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "team": "CoZ12"
+      },
+      "all": true,
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal two cards from your decktop. Add every CoZ12 card among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Pollon Sageeta"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC40-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Senri Taiga"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "oncePer": "step",
+    "match": {
+     "team": "Hyakka Ryouran",
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC40-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Banri-Zell"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "familyAll": [
+      "Stage Style"
+     ],
+     "team": "Hyakka Ryouran"
+    }
+   }
+  ]
  },
  {
   "id": "BSC40-057",
@@ -205,6 +1033,64 @@
    "count": 6,
    "bp": 6000
   }
+ },
+ {
+  "id": "BSC40-X03",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2,
+      "may": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 3,
+      "to": "self",
+      "may": true,
+      "if": {
+       "viaShowUp": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw two cards. Then, when summoned via Show Up, you can put three cores from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "NO_OPP_BURST",
+    "mode": "attacking",
+    "match": {
+     "team": "Absolutes",
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "[LV3] (When Attacks) Once per turn, this Spirit can refresh."
+   }
+  ]
  },
  {
   "id": "BSC40-X05",

@@ -155,3 +155,41 @@ T('K-1969 PB44-RV006 can only shield against Cost 4 or more with Hoshimiya Ichig
 
 T('K-1970 every card-level condition (summonIf, highSpeedIf, reduceIf, ...) is one the engine knows: an unknown Nexus count kept BS68-028 in the Hand for ever', `
   const bad = []; for (const id of Object.keys(CARDS)) { const c = CARDS[id]; if (c.fxComplete === false) continue; for (const f of ['highSpeedIf', 'colorlessIf', 'reduceIf', 'trashSymbolsIf']) if (c[f]) { const q = Object.assign({}, c[f]); delete q.coresOnGe; delete q.attacksGe; if (!Object.keys(q).length) continue; const r = parseCond(q); if (r.error) bad.push(id + '.' + f + ': ' + r.error.slice(0, 60)); } } return bad;`, []);
+
+const SHOW = `const D = (o = {}) => def({ families: ['Diva', 'Stage Style'], ...o }), show = async (f, i) => { G.step = STEPS.indexOf('ATTACK'); const L = activatable(P, f, 'ATTACK'); if (!L.length) return false; return activateFx(P, f, i == null ? L[0].idx : i); };`;
+
+T('K-1971 Show Up (BSC40-024): the Spirit returns to the Hand and a Stage Style card of that name is summoned free; no attack; not exhausted, not on turn 1, not in the Main Step, not with another family', `${SHOW}
+  const t = D({ name: '［Sample］Magnolilia Meiser', cost: 9 }), no = def({ name: '［Sample］Magnolilia Meiser', families: ['Diva', 'Private Wear'] }), f = at(P, 'BSC40-024', 2), h = mkInst(no); P.hand = [h];
+  const out = [await show(f)]; const x = mkInst(t); P.hand = [h, x]; f.exhausted = true; out.push(await show(f)); f.exhausted = false; G.turnNo = 1; out.push(await show(f)); G.turnNo = 5; G.step = STEPS.indexOf('MAIN'); out.push(activatable(P, f, 'MAIN').length, activatable(P, f, 'FLASH').length);
+  const b = G.battleNo || 0; out.push(await show(f)); return out.concat(P.spirits.includes(x), P.hand.includes(f), P.spirits.includes(f), x.exhausted, (G.battleNo || 0) - b);`, [false, false, false, 0, 0, true, true, true, false, false, 0]);
+
+T('K-1972 Show Up targets added by an effect: own LV (BSC40-001, BSC43-059), from the Trash for the whole team (BSC40-009), a set Burst (BSC46-003)', `${SHOW}
+  const go = async (id, lv, card, zone = 'hand', extra) => { P.spirits = []; P.hand = []; P.trash = []; P.burst = null; P.reserve.n = 5; if (extra) at(P, extra, 1); const f = at(P, id, lv), x = mkInst(card); if (zone === 'burst') P.burst = x; else P[zone].push(x); await show(f); return P.spirits.includes(x); };
+  const sh = D({ text: '[Team: Shiny Hearts]' }), hr7 = D({ text: '[Team: Hyakka Ryouran]', cost: 7 }), q = D({ name: 'Queenstel Merduk' }), bd = D({ name: 'Basha Dulles' });
+  return [await go('BSC40-001', 1, sh), await go('BSC40-001', 2, sh), await go('BSC43-059', 2, hr7), await go('BSC43-059', 3, hr7), await go('BSC46-003', 2, q, 'trash'), await go('BSC46-003', 2, q, 'trash', 'BSC40-009'), await go('BSC40-001', 2, q, 'trash', 'BSC40-009'), await go('BSC46-003', 1, bd, 'burst'), await go('BSC46-003', 2, bd, 'burst')];`, [false, true, false, true, false, true, false, false, true]);
+
+T('K-1973 Show Up of An, Choco and Muu: the extra target gives a core, a card or a Private Wear Spirit back', `${SHOW}
+  const go = async (id, name) => { P.spirits = []; P.hand = [mkInst(D({ name, levels: [{ lv: 1, cores: 0, bp: 1000 }] }))]; P.reserve.n = 0; const w = mkInst(def({ families: ['Private Wear'] })); P.trash = [w]; const f = at(P, id, 2), k = f.cores, d = P.deck.length; await show(f); return [P.reserve.n - k, d - P.deck.length, P.hand.includes(w)]; };
+  return [await go('BSC40-031', '［X］Muu'), await go('BSC40-031', '［X］An'), await go('BSC40-033', '［X］An'), await go('BSC40-033', '［X］Choco'), await go('BSC40-035', '［X］Choco'), await go('BSC40-035', '［X］Muu')];`, [[1, 0, false], [0, 0, false], [0, 1, false], [0, 0, false], [0, 0, true], [0, 0, false]]);
+
+T('K-1974 Show Up without returning: BSC40-023 once per turn for a Witch Quartet, BSC43-008 for its Soul Core', `${SHOW}
+  const im = () => mkInst(D({ name: '［Sample］Illma Image', levels: [{ lv: 1, cores: 0, bp: 1000 }] })); P.hand = [im(), im()]; P.reserve.n = 5; const f = at(P, 'BSC40-023', 2), out = []; await show(f); out.push(P.spirits.includes(f), P.spirits.length); await show(f); out.push(P.spirits.includes(f), P.spirits.length);
+  P.spirits = []; P.hand = [mkInst(D({ name: '［Sample］Magnolilia Meiser' }))]; const r = at(P, 'BSC43-008', 1), g = at(P, 'BSC40-024', 2); r.cores = 3; r.soul = true; P.trashCores.soul = false; await show(g); return out.concat(P.spirits.includes(g), r.soul, P.trashCores.soul);`, [true, 2, false, 2, true, false, true]);
+
+T('K-1975 "if summoned via Show Up": BSC40-X03 gets three cores only then; BSC46-RV001 gives a core for a Shiny Hearts Spirit that came so', `${SHOW}
+  const go = async via => { P.spirits = []; P.reserve.n = 5; const x = mkInst('BSC40-X03'); P.hand = [x]; if (via) { const f = put(P, def({ effects: [{ trigger: 'ACTIVATE', timing: ['ATTACK'], once: false, actions: [{ do: 'SHOW_UP', match: { name: ['Rose Berry'] } }] }] })); await show(f); } else await summonFree(P, x); return x.cores - CARDS[x.id].levels[0].cores; };
+  const out = [await go(true), await go(false)]; P.spirits = []; const w = at(P, 'BSC46-RV001', 1), sh = D({ text: '[Team: Shiny Hearts]', name: '［S］Laura Byakuran' }), n = () => P.spirits.reduce((a, s) => a + s.cores, 0) + P.reserve.n; const s = mkInst(sh), f = at(P, 'BSC40-001', 1); P.hand = [s]; const a = n(); await show(f); out.push(n() - a); const s2 = mkInst(sh); P.hand = [s2]; const b = n(); await summonFree(P, s2); return out.concat(n() - b);`, [3, 0, 1, 0]);
+
+T('K-1976 the CPU uses Show Up for a dearer card and stops; the summoned Spirit can attack', `${SHOW}
+  const f = at(P, 'BSC40-024', 2), x = mkInst(D({ name: '［S］Magnolilia Meiser', cost: 9, bp: 9000 })); P.hand = [x]; P.reserve.n = 5; G.step = STEPS.indexOf('ATTACK'); const c = !!cpuShowUp(P); O.life = 5; await cpuAttack(P); const out = [c, P.hand.includes(f), O.life < 5]; P.spirits = []; const g = at(P, 'BSC40-024', 2); P.hand = [mkInst(D({ name: '［S］Magnolilia Meiser', cost: 1 }))]; return out.concat(!!cpuShowUp(P));`, [true, true, true, false]);
+
+T('K-1977 BSC40-003 bounces only beside another Shiny Hearts Spirit; BSC40-044 draws two with three CoZ12; BSC40-047 takes the CoZ12 cards; BSC40-049 draws once per step', `
+  const sh = def({ text: '[Team: Shiny Hearts]' }), cz = def({ text: '[Team: CoZ12]' }), hr = def({ text: '[Team: Hyakka Ryouran]' }), out = []; put(O, plain); let s = at(P, 'BSC40-003', 1); await fireFx(P, 'SUMMONED', s); out.push(O.spirits.length); put(P, sh); await fireFx(P, 'SUMMONED', s); out.push(O.spirits.length);
+  P.spirits = []; P.hand = []; s = at(P, 'BSC40-044', 1); await fireFx(P, 'SUMMONED', s); out.push(P.hand.length); put(P, cz); put(P, cz); P.hand = []; await fireFx(P, 'SUMMONED', s); out.push(P.hand.length); P.hand = []; P.deck = [mkInst(cz), mkInst(plain)].concat(cards(5)); s = at(P, 'BSC40-047', 1); await fireFx(P, 'SUMMONED', s); out.push(P.hand.length, P.trash.length);
+  P.spirits = []; P.hand = []; s = at(P, 'BSC40-049', 2); const go = async () => { const x = put(P, hr); await fireFx(P, 'SUMMONED', x); return P.hand.length; }; out.push(await go(), await go()); G.step = STEPS.indexOf('ATTACK'); return out.concat(await go());`, [1, 0, 1, 2, 1, 1, 1, 1, 2]);
+
+T('K-1978 BSC46-RV007 comes free from the Hand when the opponent removes a Twilight Gothic Spirit; PB27-001 is also Rei-Ohba; BSC43-008 protects cheap Absolutes at two Life', `
+  const go = async txt => { P.spirits = []; P.onceUsed = {}; P.reserve.n = 5; const h = mkInst('BSC46-RV007'); P.hand = [h]; const x = put(P, def({ text: txt })); G.fxBy = 'opponent'; await kill(P, x); G.fxBy = null; return P.spirits.includes(h); }; const out = [await go('[Team: Twilight Gothic]'), await go('[Team: CoZ12]')];
+  const j = put(P, 'PB27-001'); out.push(fxMatch(CARDS[j.id], { name: ['Rei-Ohba'] }, j)); P.spirits = []; at(P, 'BSC43-008', 2); const a = put(P, def({ text: '[Team: Absolutes]', cost: 3 })), b = put(P, def({ text: '[Team: Absolutes]', cost: 4 })), src = { p: O, opp: P, src: mkInst(plain) }, im = x => fxImmune(P, x, src); P.life = 3; out.push(im(a)); P.life = 2; return out.concat(im(a), im(b));`, [true, false, true, false, true, false]);
+
+T('K-1979 every trigger has a text for the log and the prompts', `return FX_TRIGGERS.filter(t => !FX_TRIGGER_TEXT[t]);`, []);

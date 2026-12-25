@@ -24163,16 +24163,47 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV1][LV2][LV3] (Your Attack Step)",
-   "When your Spirit would Show Up, by sending the (Soul Core) from this Spirit to your Trash, activate the effect treating your target as being returned to the Hand.",
-   "[LV2][LV3]",
-   "While your Life is two or less, all your Cost 3 or less Absolutes Spirits are unaffected by opposing Spirit/Nexus effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_STAY",
+    "by": {
+     "type": "Spirit"
+    },
+    "soul": true
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "team": "Absolutes",
+     "type": "Spirit",
+     "costLe": 3
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "lifeLe": 2
+    }
+   }
+  ]
  },
  {
   "id": "BSC43-009",
@@ -26747,16 +26778,59 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Hyakka Ryouran/Pretty Animals]",
-   "[LV1][LV2] (When Destroyed by the Opponent)",
-   "You can return a \"10th Diva\" from your Trash to the Hand.",
-   "[LV2] Show Up {Cost 3/4 & \"10th Diva\"}",
-   "By not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "10th Diva"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can return a \"10th Diva\" from your Trash to the Hand."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "costIn": [
+        3,
+        4
+       ],
+       "name": [
+        "10th Diva"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] Show Up {Cost 3/4 & \"10th Diva\"} By not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost."
+   }
+  ]
  },
  {
   "id": "BSC43-058",
@@ -26874,16 +26948,51 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Hyakka Ryouran/Shiny Hearts]",
-   "[LV1][LV2][LV3] Show Up {Cost 5/6 & Hyakka Ryouran}",
-   "By not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost.",
-   "[LV3]",
-   "{Cost 7/8 & Hyakka Ryouran} can also be the target of this Spirit's Show Up."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "costIn": [
+        5,
+        6
+       ],
+       "team": "Hyakka Ryouran"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Show Up {Cost 5/6 & Hyakka Ryouran} By not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "costIn": [
+      7,
+      8
+     ],
+     "team": "Hyakka Ryouran"
+    },
+    "raw": "[LV3] {Cost 7/8 & Hyakka Ryouran} can also be the target of this Spirit's Show Up."
+   }
+  ]
  },
  {
   "id": "BSC43-060",
@@ -36964,18 +37073,71 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Send cores from an opposing Spirit to the Reserve until one core remains on it.",
-   "[LV1][LV2][LV3] Show Up {Stage Style & \"Basha Dulles\"}",
-   "By not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost.",
-   "[LV2][LV3]",
-   "Instead of cards from the Hand, you can summon a set target Burst via this Spirit's Show Up, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "untilOne": true,
+      "soulToo": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send cores from an opposing Spirit to the Reserve until one core remains on it."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Basha Dulles"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "familyAll": [
+      "Stage Style"
+     ],
+     "name": [
+      "Basha Dulles"
+     ]
+    },
+    "from": "burst"
+   }
+  ]
  },
  {
   "id": "BSC46-004",
@@ -39468,21 +39630,74 @@
    "Diva",
    "Stage Style"
   ],
-  "text": "[Team: Shiny Hearts]\n\n[LV1][LV2] (Your Attack Step)\nWhen your Shiny Hearts Spirit is summoned via On Stage, put a core from the Void to that Spirit.",
+  "text": "[Team: Shiny Hearts]\n\n[LV1][LV2] (Your Attack Step)\nWhen your other Shiny Hearts Spirits are summoned via On Stage/Show Up, you can put a core from the Void to your Spirit.\n\n[LV2] (Your Attack Step)\nAll your \"Rabbey Darling\"/\"Ran Blasear\" can't be blocked.",
   "image": "BSC46-RV001.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Shiny Hearts]",
-   "[LV1][LV2] (Your Attack Step)",
-   "When your Shiny Hearts Spirit is summoned via On Stage, put a core from the Void to that Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "team": "Shiny Hearts",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "subjViaShowUp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Rabbey Darling",
+      "Ran Blasear"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true,
+      "toSubject": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC46-RV002",
@@ -39788,22 +40003,69 @@
    "Diva",
    "Private Wear"
   ],
-  "text": "[Team: Twilight Gothic]\n\nWhen your \"Diva\" family Spirits are destroyed by the opponent, you can summon this card from the Hand, without paying the cost.\n\n[LV1][LV2][LV3] (When Summoned)\nYou can return a Song Magic card from your Field/Trash to your Hand.",
+  "text": "[Teams: Twilight Gothic/Sacred Swords]\n\n(Once per turn: same name)\nWhen your Twilight Gothic or Sacred Swords Spirits leave the Field by the opponent, you can summon this card from the Hand, without paying the cost.\n\n[LV3] Show Up {Stage Style & \"Nei-Lanetail\"}\nBy not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost.",
   "image": "BSC46-RV007.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Twilight Gothic]",
-   "When your \"Diva\" family Spirits are destroyed by the opponent, you can summon this card from the Hand, without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can return a Song Magic card from your Field/Trash to your Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "team": "Twilight Gothic",
+       "type": "Spirit"
+      },
+      {
+       "team": "Sacred Swords",
+       "type": "Spirit"
+      }
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Nei-Lanetail"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC46-RV008",
@@ -39939,9 +40201,20 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -39952,7 +40225,6 @@
     ],
     "once": true,
     "onceKey": "sa",
-    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -39971,7 +40243,6 @@
     ],
     "once": true,
     "onceKey": "sa",
-    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -39980,21 +40251,29 @@
       "zeroDestroy": true
      }
     ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "costGe": 5,
+       "name": [
+        "Saclaire Metum"
+       ]
+      }
+     }
+    ]
    }
-  ],
-  "burst": {
-   "when": "ALLY_DESTROYED",
-   "actions": [
-    {
-     "do": "SUMMON_SELF"
-    }
-   ]
-  },
-  "mechanics": [
-   "Burst"
-  ],
-  "residual": [
-   "[LV2][LV3] Show Up (Cost 5 or more & \"Saclaire Metum\")\nBy returning this Spirit to the Hand instead of attacking, summon the target card from your Hand, without paying the cost."
   ]
  },
  {

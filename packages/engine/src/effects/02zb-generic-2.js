@@ -30,6 +30,8 @@ const FX_COND2 = {
   subjViaHS: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaHS) === v },
   subjManifest: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaKind === 'mani') === v },
   subjFromTrash: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.fromTrash) === v },      // v672 "when a Spirit is summoned from your Trash"
+  viaShowUp: { ok: v => v === true || hasMatch(v), is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'show') && (v === true || fxMatch(CARDS[x.selfInst.showBy], v)) },      // v673 "if summoned via (a <match> Spirit's) Show Up"
+  subjViaShowUp: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaKind === 'show') === v },
   viaBurst: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'burst') === v },      // v672 "if summoned via a Burst effect"
   ownAttacker: { ok: v => hasMatch(v), is: (o, v) => !!G && !!G.attacker && o.spirits.includes(G.attacker) && fxMatch(CARDS[G.attacker.id], v, G.attacker) },
   milledOppTurn: { ok: v => typeof v === 'boolean', is: (o, v) => turnNoted(o, 'milled') === v },

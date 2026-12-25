@@ -2,7 +2,7 @@
 /* Which triggers an effect with zone 'hand' / 'trash' may have: read by the parser (02c) and by collectFx (02d). A function, so that it works while the parts load. */
 function zoneHas(zone, trigger) {
   const both = ['ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
-  return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD'] : ['ADVENT', 'NEXUS_DOWN', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
+  return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
 const zoneHears = (p, trigger) => fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === trigger && !e.zone))
@@ -138,3 +138,65 @@ FX_ACTIONS.LIFE_LOCK_BATTLE = { chk: a => Object.keys(a).every(k => ['do', 'if']
   run: async c => { c.p.symShield = { turn: G.turnNo, b: G.battleNo || 0, ge: 0, all: true }; c.ctx.did = true; log(`${_nm(c)}: ${poss(c.p)} Life can't be reduced in this battle.`); } };
 /* magic.once: true = the card once per turn; 'MAIN' = only its main effect is limited; 'EACH' = main and flash are counted apart ("(Once per Turn: Same Name)" printed on both) */
 const magicOnceKey = (card, ctx) => 'magic:' + card.name + (card.magic.once === 'EACH' ? (ctx === 'flash' ? ':flash' : ':main') : '');
+
+/* ---- v673 Show Up (ショーアップ), wiki page "Show Up", official Q&A of BSC40 / BSC46 ----
+   ACTIVATE with timing ['ATTACK'], action SHOW_UP {match}: in your Attack Step, outside a battle, a Spirit that could attack now returns to the Hand instead of attacking; one card from the Hand that matches is
+   shown first, then summoned without paying the cost. No attack happens, so attack effects stay silent.
+   STATIC SHOW_UP_ALSO {match, by?, from?: 'hand'|'trash'|'burst', then?}: "<match> can also be the target of this Spirit's (by: of your <by> Spirits') Show Up"; `then` runs when that card is the target.
+   STATIC SHOW_UP_STAY {by, once?, soul?}: "it activates as if the Spirit returned to the Hand" (it stays); soul = this card's Soul Core goes to the Trash. STATIC SHOW_UP_TWO {by}: two targets instead of one.
+   Trigger SHOWED_UP (subject = the summoned card); conditions viaShowUp / subjViaShowUp. */
+for (const [t, x] of Object.entries({ LIFE_GUARD: 'When your Life would go down', FLASH_RESOLVED: 'When a Flash effect resolved', NEXUS_SOUL: 'When the Soul Core is on this Nexus', NEXUS_DOWN: 'When a Nexus is deployed', STATIC: 'Always', END_MAIN: 'End of the Main Step', OWN_RETURNED: 'When your card returned' })) if (!FX_TRIGGER_TEXT[t]) FX_TRIGGER_TEXT[t] = x;      // the log and the prompts said [undefined]
+FX_TRIGGERS.push('SHOWED_UP'); FX_TRIGGER_TEXT.SHOWED_UP = 'When you use Show Up'; STATIC_FLAGS.push('SHOW_UP_ALSO', 'SHOW_UP_STAY', 'SHOW_UP_TWO');
+const STATIC_PARSE = {
+  SHOW_UP_ALSO: (e, o) => {
+    if (!hasMatch(e.match)) return 'needs a "match"';
+    if (e.by != null && !hasMatch(e.by)) return '"by" is a match'; if (e.from != null && !['hand', 'trash', 'burst'].includes(e.from)) return '"from" is hand, trash or burst';
+    if (e.then != null) { const r = Array.isArray(e.then) ? parseActionList(e.then) : { error: '"then" is a list' }; if (r.error) return r.error; o.then = e.then; }
+    o.match = e.match; if (e.by) o.by = e.by; if (e.from) o.from = e.from; return null; },
+  SHOW_UP_STAY: (e, o) => { if (!hasMatch(e.by)) return 'needs "by"'; o.by = e.by; if (e.once === true) o.once = true; if (e.soul === true) o.soul = true; return null; },
+  SHOW_UP_TWO: (e, o) => { if (!hasMatch(e.by)) return 'needs "by"'; o.by = e.by; return null; },
+};
+const showUpStatics = (c, flag) => fieldList(c.p).flatMap(src => fxEntries(src).filter(({ e }) => e.trigger === 'STATIC' && e.flag === flag && (!e.lv || e.lv.includes(lvNo(src))) && (e.by ? fxMatch(CARDS[c.src.id], e.by, c.src) : src === c.src) && fxIf(c.p, c.opp, e.if, { selfInst: src })).map(({ e, idx }) => ({ src, e, idx })));
+const showUpReady = c => !!G && G.step === 5 && G.turnNo > 1 && G.active === c.p.key && !attackStepOver() && c.p.spirits.includes(c.src) && !c.src.exhausted && !cantAttack(c.p, c.src) && abTaxOK(c.p, c.src);
+/** the cards this Show Up can summon: [{t, from, then, src}] */
+function showUpCards(c, a) {
+  const p = c.p, room = coresAvailable(p) - freeTotal(c.src) + totalCores(c.src), out = [];
+  const ways = showUpStatics(c, 'SHOW_UP_ALSO').map(({ src, e }) => ({ match: e.match, from: e.from || 'hand', then: e.then, src })).concat([{ match: a.match, from: 'hand', then: null, src: c.src }]).sort((x, y) => (y.then ? 1 : 0) - (x.then ? 1 : 0));
+  for (const w of ways) for (const t of w.from === 'trash' ? p.trash.filter(x => !trashLocked(x)) : w.from === 'burst' ? (p.burst ? [p.burst] : []) : p.hand)
+    if (!out.some(x => x.t === t) && isSpiritForm(CARDS[t.id]) && fxMatch(CARDS[t.id], w.match, t) && summonOK(p, CARDS[t.id]) && minCores(CARDS[t.id]) <= room) out.push({ t, from: w.from, then: w.then, src: w.src });
+  return out;
+}
+FX_ACTIONS.SHOW_UP = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)), txt: () => 'Show Up: instead of attacking, return this Spirit to the Hand and summon a target card from the Hand without paying the cost',
+  can: (c, a) => showUpReady(c) && showUpCards(c, a).length > 0,
+  run: async (c, a) => {
+    c.ctx.did = false; if (!showUpReady(c)) return;
+    const p = c.p, f = c.src, L = showUpCards(c, a), got = [], max = showUpStatics(c, 'SHOW_UP_TWO').length ? 2 : 1;
+    while (got.length < max) {
+      const M = L.filter(x => !got.includes(x)); if (!M.length) break;
+      const t = p.cpu ? M.slice().sort((x, y) => CARDS[y.t.id].cost - CARDS[x.t.id].cost)[0].t : await chooseCard(c, M.map(x => x.t), `✨ Show Up`, 'Choose the card to summon without paying the cost.', true);
+      const w = M.find(x => x.t === t); if (!w) break; got.push(w);
+    }
+    if (!got.length) return;
+    let stay = null;
+    for (const s of showUpStatics(c, 'SHOW_UP_STAY')) {
+      if ((s.e.once && usedThisTurn(p, s.src, s.idx, s.e)) || (s.e.soul && !s.src.soul)) continue;
+      if (minCores(CARDS[got[0].t.id]) > coresAvailable(p)) continue;
+      if (p.cpu || (await ask({ title: `✨ ${CARDS[s.src.id].name}`, html: `${s.e.soul ? 'Send its Soul Core to the Trash and leave' : 'Leave'} ${esc(CARDS[f.id].name)} on the Field as if it returned to the Hand?`, buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key))) { stay = s; break; }
+    }
+    if (stay) { if (stay.e.once) markUsed(p, stay.src, stay.idx, stay.e); if (stay.e.soul) { stay.src.soul = false; p.trashCores.soul = true; checkDepletion(p); } log(`${CARDS[f.id].name} stays on the Field (${CARDS[stay.src.id].name}).`); }
+    for (const w of got) if (w.then) for (const x of w.then) if (!G.over && fxIf(p, c.opp, x.if, c.ctx)) await FX_ACTIONS[x.do].run({ p, opp: c.opp, src: w.src, ctx: {} }, x);
+    log(`${CARDS[f.id].name}: Show Up!`);
+    if (!stay) { bounceCard(p, f, 'hand'); checkDepletion(p); handUp(p, 1); }
+    for (const w of got) {
+      if (w.from === 'burst') { p.burst = null; p.hand.push(w.t); }
+      if (!canPlaceFree(p, w.t)) continue;
+      if (await summonFree(p, w.t, { showBy: f.id })) c.ctx.did = true;
+      if (G.over) return;
+    }
+    if (c.ctx.did) await fireFx(p, 'SHOWED_UP', null, { subject: got[0].t });
+  } };
+/** CPU: the Show Up that brings a card of a higher cost than the Spirit it takes back (the costs only rise, so it ends) */
+function cpuShowUp(p) {
+  for (const f of p.spirits) for (const { idx, e } of activatable(p, f, 'ATTACK')) { const a = e.actions.find(x => x.do === 'SHOW_UP'); if (a && showUpCards({ p, opp: G.p[other(p.key)], src: f, ctx: {} }, a).some(x => CARDS[x.t.id].cost > CARDS[f.id].cost)) return { f, idx }; }
+  return null;
+}

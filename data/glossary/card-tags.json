@@ -82801,9 +82801,9 @@
   "A_MILL"
  ],
  "BSC46-RV001": [
-  "T_ALLY_SUMMONED",
   "A_VOID",
-  "C_LEVEL"
+  "C_LEVEL",
+  "M_OPTIONAL"
  ],
  "BSC46-RV002": [
   "T_SUMMONED",
@@ -82848,8 +82848,6 @@
   "A_DESTROY_TOTAL"
  ],
  "BSC46-RV007": [
-  "T_SUMMONED",
-  "T_ALLY_LOST",
   "A_SUMMON_FREE",
   "C_LEVEL",
   "M_OPTIONAL"

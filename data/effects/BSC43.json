@@ -1,5 +1,47 @@
 [
  {
+  "id": "BSC43-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_STAY",
+    "by": {
+     "type": "Spirit"
+    },
+    "soul": true
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "team": "Absolutes",
+     "type": "Spirit",
+     "costLe": 3
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "lifeLe": 2
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC43-012",
   "fxComplete": true,
   "effects": [
@@ -433,6 +475,60 @@
   ]
  },
  {
+  "id": "BSC43-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "10th Diva"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can return a \"10th Diva\" from your Trash to the Hand."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "costIn": [
+        3,
+        4
+       ],
+       "name": [
+        "10th Diva"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] Show Up {Cost 3/4 & \"10th Diva\"} By not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost."
+   }
+  ]
+ },
+ {
   "id": "BSC43-058",
   "fxComplete": true,
   "effects": [
@@ -477,6 +573,52 @@
     "once": true,
     "onceKey": "BSC43-058",
     "optional": true
+   }
+  ]
+ },
+ {
+  "id": "BSC43-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "costIn": [
+        5,
+        6
+       ],
+       "team": "Hyakka Ryouran"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Show Up {Cost 5/6 & Hyakka Ryouran} By not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "costIn": [
+      7,
+      8
+     ],
+     "team": "Hyakka Ryouran"
+    },
+    "raw": "[LV3] {Cost 7/8 & Hyakka Ryouran} can also be the target of this Spirit's Show Up."
    }
   ]
  },

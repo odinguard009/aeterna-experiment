@@ -1,0 +1,50 @@
+[
+ {
+  "id": "PB27-001",
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "Rei-Ohba"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card from the deckbottom."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Rei-Ohba"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

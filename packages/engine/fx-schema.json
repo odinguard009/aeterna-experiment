@@ -77,7 +77,8 @@
   "ALLY_SUMMON_FX",
   "OPP_REFRESHED",
   "OPP_BP0",
-  "OPP_MILLED"
+  "OPP_MILLED",
+  "SHOWED_UP"
  ],
  "conditions": [
   "advented",
@@ -206,6 +207,7 @@
   "subjManifest",
   "subjViaEffect",
   "subjViaHS",
+  "subjViaShowUp",
   "symColorsGe",
   "symColorsPlain",
   "symbolAny",
@@ -227,6 +229,7 @@
   "viaHS",
   "viaLegacy",
   "viaMagirrate",
+  "viaShowUp",
   "voidGe"
  ],
  "staticFlags": [
@@ -333,7 +336,10 @@
   "COST_PLUS",
   "FLASH_COST_LOCK",
   "EXHAUST_UNPREVENTABLE",
-  "MILL_OPP_PLUS"
+  "MILL_OPP_PLUS",
+  "SHOW_UP_ALSO",
+  "SHOW_UP_STAY",
+  "SHOW_UP_TWO"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -2425,6 +2431,11 @@
     "match",
     "max",
     "min"
+   ]
+  },
+  "SHOW_UP": {
+   "fields": [
+    "match"
    ]
   },
   "SOUL_AWAKEN": {

@@ -13,7 +13,7 @@ async function summonFree(p, inst, opts) {           // summon/deploy without pa
   trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;      // v614 "if summoned from the deck" (revealed/discarded decktop summons mark p.deckSum)
   inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.trash, inst); removeFrom(p.standby, inst); inst.inSoulState = false; inst.fxUsed = {}; if (p.limbo === inst) p.limbo = null;       // a Burst card that is summoned leaves the resolving zone
   inst.viaFC = !!(opts && opts.formChange); inst.viaHS = false; inst.legacyN = 0; inst.viaFx = true; if (opts && opts.viaShaman) inst.viaShamanTurn = G.turnNo;      // v201 Shamanism summon mark
-  inst.viaKind = opts && opts.manifest ? 'mani' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : null; inst.soulPaid = false; inst.soulLost = false; inst.mirage = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
+  inst.showBy = (opts && opts.showBy) || null; inst.viaKind = opts && opts.manifest ? 'mani' : inst.showBy ? 'show' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : null; inst.soulPaid = false; inst.soulLost = false; inst.mirage = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   if (card.type === 'Spirit' || card.type === 'Brave' || card.type === 'Ultimate') {
     if (opts && opts.soul) inst.soul = true;                                   // v0.46 Ultra Manifest: the Soul Core is already on this card
     const got = takeCores(p, Math.max(0, card.levels[0].cores - (inst.soul ? 1 : 0)), inst.uid);
@@ -296,6 +296,7 @@ function parseEffects(arr) {
         if (!hasMatch(e.match) || !['attacking', 'battling'].includes(e.mode)) return { error: 'NO_OPP_BURST needs a "match" and "mode" attacking/battling' };
         o.match = e.match; o.mode = e.mode; if (e.burstType === 'Spirit') o.burstType = 'Spirit';
       }
+      if (STATIC_PARSE[e.flag]) { const r = STATIC_PARSE[e.flag](e, o); if (r) return { error: `${e.flag}: ${r}` }; }
       if (e.flag === 'MILL_OPP_PLUS') { if (Number.isInteger(e.n) && e.n >= 1 && e.n <= 5) o.n = e.n; if (e.magic === true) o.magic = true; if (e.crush === true) o.crush = true; if (e.noStack === true) o.noStack = true; }
       if (e.flag === 'ZERO_BP_DECKBOTTOM') {                      // v221 "opposing Spirits destroyed at 0 BP are returned to the deckbottom"
         if (!hasMatch(e.match)) return { error: 'ZERO_BP_DECKBOTTOM needs a "match"' };
@@ -344,7 +345,7 @@ function parseEffects(arr) {
       if (e.braved === true) o.braved = true; if (e.braveSide != null) { if (!e.braved || (e.braveSide !== 'L' && e.braveSide !== 'R')) return { error: '"braveSide" is L or R on a braved effect' }; o.braveSide = e.braveSide; }      // Imagine Brave side effects (06b-brave.js)
       if (typeof e.subjBraved === 'string' && e.subjBraved && e.trigger === 'ALLY_ATTACKS') o.subjBraved = e.subjBraved;   // v0.45: "when your <family> Brave Spirit attacks" (Agateram Unleash)                      // [During Brave]: only while a Brave is combined with this Spirit (v0.37)
       if (e.anyLeave === true && e.trigger === 'ALLY_NEXUS_DESTROYED') o.anyLeave = true; if (e.noBurst === true) o.noBurst = true; else if (e.noBurst != null) { const r = parseCond(e.noBurst); if (r.error) return r; o.noBurst = r.cond; }      // v669 "if <cond>, the opposing Burst can't activate via this effect"
-      if (e.optional) o.optional = true; if (e.once) o.once = true; if (e.sameName) { if (!e.once) return { error: '"sameName" needs "once": true (it only widens Once Per Turn to the card name)' }; o.sameName = true; } if (e.alsoAdvent && (e.trigger === 'SUMMONED' || e.trigger === 'ALLY_SUMMONED' || e.trigger === 'OPP_SUMMONED')) o.alsoAdvent = true; if (e.self && (e.trigger === 'EXHAUSTED_FX' || e.trigger === 'SOUL_PLACED' || e.trigger === 'ALLY_LIFE_HIT' || e.trigger === 'ALLY_BLOCKED' || e.trigger === 'ALLY_BATTLE_END' || e.trigger === 'ALLY_DESTROYS')) o.self = true; if (e.nexusBrave === true) o.nexusBrave = true;
+      if (e.optional) o.optional = true; if (e.once) o.once = true; if (e.once && e.oncePer === 'step') o.oncePer = 'step'; if (e.sameName) { if (!e.once) return { error: '"sameName" needs "once": true (it only widens Once Per Turn to the card name)' }; o.sameName = true; } if (e.alsoAdvent && (e.trigger === 'SUMMONED' || e.trigger === 'ALLY_SUMMONED' || e.trigger === 'OPP_SUMMONED')) o.alsoAdvent = true; if (e.self && (e.trigger === 'EXHAUSTED_FX' || e.trigger === 'SOUL_PLACED' || e.trigger === 'ALLY_LIFE_HIT' || e.trigger === 'ALLY_BLOCKED' || e.trigger === 'ALLY_BATTLE_END' || e.trigger === 'ALLY_DESTROYS')) o.self = true; if (e.nexusBrave === true) o.nexusBrave = true;
       if (e.other === true && /^(ALLY_|RUMBLE_DISCARD$)/.test(e.trigger)) o.other = true; if (e.exOnly === true && e.trigger === 'RUMBLE_DISCARD') o.exOnly = true;      // v0.185 Rumble discard: exOnly = at least one discarded card has an EX Symbol; other = besides the Rumble's own Spirit
       if (e.diffName === true && /^ALLY_/.test(e.trigger)) o.diffName = true;      // v0.197 "with a different name from this Spirit's"
       if (e.costLeCounters === true) o.costLeCounters = true; if (e.notBurstMani === true && e.trigger === 'OPP_SUMMONED') o.notBurstMani = true;
@@ -380,7 +381,7 @@ function parseEffects(arr) {
       if (e.trigger === 'ACTIVATE') {
         if (e.silverWheel === true) o.silverWheel = true;   // v0.50 "Flash - Silver Wheel": fires SILVER_WHEEL after it resolves
         o.once = e.once !== false; if (e.sameName) o.sameName = true; if (e.cpuSkip) o.cpuSkip = true; if (e.nexusBrave === true) o.nexusBrave = true;
-        o.timing = Array.isArray(e.timing) && e.timing.every(x => ['MAIN', 'FLASH'].includes(x)) && e.timing.length ? e.timing.slice() : ['MAIN'];
+        o.timing = Array.isArray(e.timing) && e.timing.every(x => ['MAIN', 'FLASH', 'ATTACK'].includes(x)) && e.timing.length ? e.timing.slice() : ['MAIN'];
         if (e.invoke === true) {      // v0.68 Invoke (02l-effects-invoke.js): when / oncePer / Invoke costs
           const r = invokeParse(e, o); if (r) return { error: r };
         } else if (e.cost != null) {

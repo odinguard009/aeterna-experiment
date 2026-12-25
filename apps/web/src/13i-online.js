@@ -359,6 +359,7 @@ function onlineFieldMenu(key, uid) {
   const buttons = [{ label: '🔎 Full Card Details', cls: 'blue', value: 'detail' }];
   if (mine && ON.myTurn) {
     if (att && isSpiritForm(card)) buttons.push({ label: '⚔ Attack', cls: 'primary', value: 'attack' });
+    if (att) for (const { e, idx } of (card.effects || []).map((e, i) => ({ e, idx: i })).filter(x => x.e.trigger === 'ACTIVATE' && !x.e.zone && x.e.timing && x.e.timing.includes('ATTACK'))) buttons.push({ label: `✨ ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
     if (main) {
       // v0.110.0 (M8 part 3): activated [Main] effects, Brave combine/separate on the field, and the core moves.
       for (const { e, idx } of (card.effects || []).map((e, i) => ({ e, idx: i })).filter(x => x.e.trigger === 'ACTIVATE' && !x.e.zone && x.e.timing && x.e.timing.includes('MAIN'))) {

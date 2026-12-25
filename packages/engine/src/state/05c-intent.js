@@ -182,6 +182,11 @@ async function applyIntent(key, it) {
     case 'attack': { const f = fieldOf(p, uid); return !!f && intentAttack(key, f); }
     case 'revive': { const t = reviveTargets(p).find(x => x.uid === uid); if (!t) return false; const ok = await doRevive(p, t); boardView(); return !!ok; }
   }
+  if (it.type === 'act' && G.step === 5) {             // v673 "instead of attacking" effects (Show Up)
+    const f = fieldOf(p, uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'ATTACK').some(x => x.idx === idx)) return false;
+    G.busy = true; boardView(); const ok = await activateFx(p, f, idx); if (G.over) return true; G.busy = false;
+    if (attackStepOver()) await intentNext(key); else boardView(); return !!ok;
+  }
   if (!main) return false;                            // everything below is a Main Step action
   switch (it.type) {
     case 'summon': case 'cast': case 'burst': case 'mirage': case 'brave': case 'manifest': {
@@ -238,6 +243,7 @@ function cpuIntent(key) {
     const b = !p.burstSetThisTurn && !p.burst && cpuBurstPick(p);
     if (b) return { type: 'burst', uid: b.uid };
   } else if (G.step === 5) {
+    const s = cpuShowUp(p); if (s) return { type: 'act', uid: s.f.uid, idx: s.idx };
     const a = cpuAttackChoice(p);
     if (a) return { type: 'attack', uid: a.uid };
   }

@@ -46,6 +46,7 @@ const _hasKw = (card, kw) => (card.keywords || []).some(k => String(k).toUpperCa
   || new RegExp('(?:^|[\\n\\])-]\\s?)\\{\\{' + String(kw).replace(/[^A-Za-z ]/g, '') + '(?:\\||\\}\\})', 'i').test(card.desc || card.text || '')      // v672 the head template {{Assault|1}}; not a keyword given to others (that one stands in quotes)
   || (String(kw).toUpperCase() === 'WHEN BLOCKS' && /\((?:When|After)[^)]*\bBlocks?\b[^)]*\)/i.test(card.desc || card.text || ''))      // v671 防時効果: every printed head that names the block (When Attacks/Blocks, When Blocks/Destroyed)
   || (String(kw).toUpperCase() === 'LEGACY' && (card.legacy === true || /^\(Legacy\)/.test(card.desc || card.text || '')))      // v0.167 "Spirit with Legacy": the (Legacy) head line / legacy flag
+  || (String(kw).toUpperCase() === 'SHOW UP' && /(?:^|\] ?|\n)Show Up \{/.test(card.desc || card.text || ''))      // v673 the head "Show Up {target}"
   || (String(kw).toUpperCase() === 'CURRENT' && /\{\{Current\|/.test(card.desc || card.text || ''))
   || (String(kw).toUpperCase() === 'SIX HEAVEN RUSH' && /\{\{Six Heaven Rush\|/.test(card.desc || card.text || ''))      // v550 the head template also counts when the card lists another mechanic first (BS46-10THX02)
   || (String(kw).toUpperCase() === 'SHAMANISM' && /\{\{Shaman\|/.test(card.desc || card.text || ''));      // v0.167 "Spirit with Shamanism": the {{Shaman|...}} holder template
