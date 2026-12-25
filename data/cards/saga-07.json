@@ -2872,10 +2872,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Draw two cards. Then, discard two cards from your Hand."
@@ -8345,10 +8342,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "braved": true,
@@ -12409,10 +12403,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "raw": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} Draw three cards. Then, discard two cards from your Hand. After this effect resolves, put this card face-up on the Removed Zone."
@@ -15586,10 +15577,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Draw a card. Then, discard a card from your Hand."
@@ -22791,10 +22779,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "braved": true,

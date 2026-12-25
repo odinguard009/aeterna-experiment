@@ -1113,7 +1113,8 @@
      }
     ],
     "once": true,
-    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to your Reserve."
+    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to your Reserve.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",
@@ -1675,7 +1676,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",

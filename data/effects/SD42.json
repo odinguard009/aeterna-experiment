@@ -18,6 +18,10 @@
       "Kamen"
      ],
      "type": "Spirit"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
     }
    },
    {

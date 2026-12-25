@@ -4101,7 +4101,7 @@
    ],
    "trashUse": {
     "if": {
-     "hasName": "Contractor Hades"
+     "controlName": "Contractor Hades"
     }
    }
   },
@@ -4146,7 +4146,7 @@
    ],
    "trashUse": {
     "if": {
-     "hasName": "Contractor Hades"
+     "controlName": "Contractor Hades"
     },
     "actions": [
      {
@@ -4686,7 +4686,11 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
    }
   ],
   "revive": true
@@ -6363,6 +6367,7 @@
       "match": {
        "name": [
         "DragonKnight",
+        "DinosaurKnight Rajiard",
         "Camelot"
        ]
       }
@@ -6854,7 +6859,7 @@
       "from": "handOrSoul",
       "match": {
        "name": [
-        "Contractor Hermes"
+        "Hermes"
        ]
       },
       "may": true
@@ -6949,7 +6954,7 @@
        "lv": 1
       },
       "if": {
-       "controlName": "Contractor Hermes"
+       "controlName": "Hermes"
       },
       "may": true
      }
@@ -6990,7 +6995,7 @@
        "lv": 1
       },
       "if": {
-       "controlName": "Contractor Hermes"
+       "controlName": "Hermes"
       },
       "may": true
      }
@@ -7365,12 +7370,12 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "OPP_CHOOSES_REMOVE_HAND",
@@ -8706,7 +8711,8 @@
     "if": {
      "nexusGe": {
       "n": 1,
-      "family": "Primordial"
+      "family": "Primordial",
+      "soul": true
      }
     },
     "optional": true,
@@ -9910,7 +9916,11 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "colors": [
+     "red",
+     "yellow"
+    ]
    }
   ]
  },
@@ -10157,7 +10167,12 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "colors": [
+     "red",
+     "green",
+     "yellow"
+    ]
    },
    {
     "trigger": "STATIC",
@@ -10399,7 +10414,12 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "colors": [
+     "red",
+     "yellow",
+     "blue"
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -11043,7 +11063,10 @@
      }
     ],
     "raw": "{{cs|4}} [LV2] Flash - (Either Attack Step) (Send four cores from this Nexus to the Void) Destroy a Nexus you or the opponent controls, and when destroys, if your counter is six or more, you can refresh a \"Primordial\" family Spirit you control.",
-    "once": false
+    "once": false,
+    "if": {
+     "attackStep": true
+    }
    }
   ],
   "revive": true,
@@ -11481,7 +11504,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -11492,7 +11514,8 @@
       },
       "types": [
        "Nexus"
-      ]
+      ],
+      "may": true
      },
      {
       "do": "BY",
@@ -11523,7 +11546,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -11534,7 +11556,8 @@
       },
       "types": [
        "Nexus"
-      ]
+      ],
+      "may": true
      },
      {
       "do": "BY",
@@ -12029,10 +12052,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Attacks) Your counter +1. Then, draw a card."
@@ -12224,10 +12244,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Attacks) Your counter +1. Then, draw a card."
@@ -12343,7 +12360,8 @@
     ],
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "anyLeave": true
    }
   ]
  },

@@ -6,7 +6,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 
 ## v0.277.0
 - **Every complete card read against its text: about 200 cards corrected, no new cards.** After the sample of v0.276.0 all 2,971 complete cards and the 10 Rebirth back faces were read, with the Japanese text where it exists. Every doubt and its verdict is in `docs/reports/card-read-2026-12.md`.
-- **New music and sound effects, recorded instead of computed:** a JRPG theme in the lobby, rock in the match, an anime-style track for your Key Card and symphonic metal for the other side's, a win and a lose piece, 27 effects (cards, blades, roars, explosions). All free to use (CC0), makers in `apps/web/audio/CREDITS.md`. They load from the game's site, or from GitHub for the downloaded file, when first needed (4.6 MB in all) and stay in the browser; without a connection the first time there is silence. Your own files still go in Settings > Choose File.
+- **New music and sound effects, recorded instead of computed:** an orchestral theme in the lobby (supplied by the owner), rock in the match, an anime-style track for your Key Card and symphonic metal for the other side's, a win and a lose piece, 27 effects (cards, blades, roars, explosions). The battle music starts on the loading page; the Key Card music starts when a Key Card enters while the other side has 2 Life or less. All but the lobby track are free to use (CC0), makers in `apps/web/audio/CREDITS.md`. They load from the game's site, or from GitHub for the downloaded file, when first needed (4.6 MB in all) and stay in the browser; without a connection the first time there is silence. Your own files still go in Settings > Choose File.
 - Corrected for groups of cards:
   - Mirage: the cost was missing or ignored its reduction symbols on 27 cards; the menu and the online board show the price you pay. A Mirage set from Soul State sends the replaced one to Soul State;
   - Accel: the reduction symbols were missing on 18 cards;
@@ -23,6 +23,15 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
   - old cards that say "a Spirit" let you pick your own as well; the CPU still picks yours;
   - "can't be targeted by Magic" no longer stops Magic that targets nothing;
   - BS64-002 keeps two cores (not three), BS73-024 protects the LV cost, 26RBS03-093 and BS17-002 follow their text.
+- **All Standard cards read once more in detail** against the full official Japanese text: 12 were wrong and are corrected, with 10 older cards that had the same mistakes (`docs/reports/card-scan-2026-12.md`). Legacy counts only the named cards, "you can only use [Song Run] once per turn" is one limit for all your cards, and "Then, ..." no longer waits for the first part.
+- **The other 2,308 complete cards were read the same way: 129 more were wrong, and 7 more Standard cards with the same mistakes; all are corrected.** The most common ones: "Then, ..." waited for the first part, "destroyed" also answered a depletion, a Flash effect worked outside the Attack Step, a Brave could be combined with the wrong Spirit, and a name part ("Makai", "Dark", "Crimson") was read in the English name instead of the official Japanese one.
+- **All nine Standard promo cards released up to December 2026 work and are legal in Standard decks** (RP26-01 to RP26-07, RPX26-01, RPX26-02). Three were missing, and the other six had no working effects. Two Eternal promos (P26-01, PX26-21) are in the library as partial cards. The set check now also asks the official card list for new promo numbers.
+- A Spirit that is given Clash by another card counts as a Spirit with Clash.
+- **Second reading of all complete cards, by kind of clause** (`docs/reports/card-clauses-2026-12.md`):
+  - five cards that answer a summon from the Hand, the Trash or a set Mirage now really work (BS55-036, BS69-026, BS71-054, BS74-027, BSC48-021);
+  - "when your Spirit is summoned" no longer answers an Advent, unless the card says "summoned/advented";
+  - "(Your Main Step)" cost help stops outside that step (9 cards); 26RDB01-X06 asks for the full two costs;
+  - BS72-066 and BS74-067 are partial again: a second Brave on one Nexus is not supported yet.
 - Known small differences, left as they are: 26RBS01-026, 26RSD02-009 and SD01-005 differ in one rare case each.
 - Not checked: a real phone; the taste of the music was not judged by ear, only its length and loudness were measured.
 

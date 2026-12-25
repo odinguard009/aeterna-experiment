@@ -193,7 +193,7 @@ async function oppAttackHandFx(D) {                    // D = the player whose o
 /* v411 magic.lifeHand {lifeLe?}: right after D's Life was reduced by the opponent (combat or effect), D may use that Magic card's Flash from the Hand without paying the cost. */
 async function lifeHandFx(D) {
   for (const h of D.hand.slice()) {
-    if (G.over || !D.hand.includes(h)) continue;
+    if (G.over || !D.hand.includes(h) || handFlashLocked(D, CARDS[h.id])) continue;
     const card = CARDS[h.id], lh = card.magic && card.magic.lifeHand; if (!lh || (lh.lifeLe != null && D.life > lh.lifeLe) || !magicUsable(D, h, 'flash', true)) continue;
     const tg = magicTargets(D, h, 'flash'); if (tg && !tg.length) continue;
     let ch;

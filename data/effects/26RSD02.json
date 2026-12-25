@@ -202,7 +202,9 @@
      ]
     },
     "if": {
-     "oppDepleted": true
+     "oppDepleted": true,
+     "step": "MAIN",
+     "oppTurn": false
     },
     "lv": [
      2
@@ -426,7 +428,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "OPP_CORES_TO_RESERVE",

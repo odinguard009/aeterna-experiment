@@ -755,7 +755,11 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ],
   "fxComplete": true,
@@ -20243,6 +20247,9 @@
     "match": {
      "name": [
       "Pentan"
+     ],
+     "notName": [
+      "Wonderland Trump Pentans"
      ]
     }
    }
@@ -28136,7 +28143,8 @@
      ]
     },
     "if": {
-     "byOpp": true
+     "byOpp": true,
+     "depleted": false
     },
     "actions": [
      {

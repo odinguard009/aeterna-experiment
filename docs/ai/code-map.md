@@ -23,11 +23,11 @@ VERSION, ENGINE_FP, CARDS, defCard, TRAIN, PRESET_DECK
 ## packages/engine/src/core/01a-card-pack.js (167 lines, ~2.4k tokens) — CARD PACK CODEC (v0.51.0; this part must load before 03-imported-cards.js: its consts are used at load): compact, synchronous format of the built-in card pack
 packBlockOf, packCards, unpackCards, INF_LBASE, INF_LEXT, INF_DBASE, INF_DEXT, INF_ORDER, inflateRaw, packBytes, loadFlavor, loadPack
 
-## packages/engine/src/effects/02a-effects-base.js (423 lines, ~14.8k tokens) — EFFECT ENGINE
+## packages/engine/src/effects/02a-effects-base.js (423 lines, ~14.9k tokens) — EFFECT ENGINE
 FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_IDX, fxEntries, nexusDeathHears, fxMatch, oppAttackLock, symZeroLocked, burstLocked, cantAttack, canBlockState, drawLocked, fxIf, fxNoText, ctrlCount, spiritCount, PER_TYPES, perOk, onlyCol, perCount, ownerOf, STATIC_FLAGS, fxImmune, fxImmune0, unaffectedBy, drawPlusOf, attackLifeLocked, deckDiscardLocked, bpCompareLocked, flagActiveField, coreSafeMode, coreTakeCap, costDestroyBonus, coresSent, rumblePlusOf, staticBp, blocksAsAtkOn, activeLowAtk, lowAtkLocked, takeFromVoid, fxPickTarget, SOUL_SRC, hasMatch
 
-## packages/engine/src/effects/02aa-effects-zones.js (91 lines, ~2.1k tokens)
-toSoulState, chooseCard, bounceCard, shedBrave, braveStayOffer, underHas, releaseCores, removeNexus
+## packages/engine/src/effects/02aa-effects-zones.js (93 lines, ~2.2k tokens)
+toSoulState, chooseCard, bounceCard, shedBrave, braveStayOffer, underHas, releaseCores, nexusLeft, removeNexus
 
 ## packages/engine/src/effects/02ab-effects-match-extra.js (21 lines, ~0.4k tokens)
 fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
@@ -35,16 +35,16 @@ fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 ## packages/engine/src/effects/02b-effects-actions.js (156 lines, ~7k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (392 lines, ~14.7k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (393 lines, ~14.8k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (557 lines, ~14k tokens)
+## packages/engine/src/effects/02d-effects-resolve.js (561 lines, ~14.3k tokens)
 fxCan, FX_NOW, actionSpiritOnly, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, exhaustHeard, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/effects/02e-effects-removed.js (219 lines, ~6.1k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
 setHeavy, refreshOne, toRemoved, toBanished, fromHandRemoved, _nm, handSafe, handLocked, fxMore, pickOppSpirits, turnAll, turnAllStamp, turnAllSide, rumbleNOf
 
-## packages/engine/src/effects/02f-effects-mill-discard.js (179 lines, ~5.1k tokens)
+## packages/engine/src/effects/02f-effects-mill-discard.js (179 lines, ~5.2k tokens)
 deckSummonOffer, _pn, dhN
 
 ## packages/engine/src/effects/02g-effects-attack-lock.js (96 lines, ~2.4k tokens) — v0.40 YELLOW (Contractor Indra / Thunderive): "can't attack/block" (permanent flag noAB), drawing from the bottom of the Deck, discarding the whole Hand,
@@ -74,8 +74,8 @@ oppLifeToVoid
 ## packages/engine/src/effects/02o-effects-battle-end.js (267 lines, ~6.8k tokens)
 endOfBattle, symAllColorsOn, soulTreated, heavyArmored, armorOnlyImmune
 
-## packages/engine/src/effects/02p-effects-shared-shapes.js (602 lines, ~15k tokens)
-cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtkTax, payBlockTax, blockedInferior, unblockableLow, shamanNoBlock, blockedByMark
+## packages/engine/src/effects/02p-effects-shared-shapes.js (587 lines, ~14.5k tokens)
+cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtkTax, blockedInferior, unblockableLow, shamanNoBlock, blockedByMark
 
 ## packages/engine/src/effects/02q-effects-actions-own.js (266 lines, ~8.8k tokens)
 voidCore
@@ -98,7 +98,7 @@ coresFromSpirits, canPursuit
 ## packages/engine/src/effects/02w-effects-indra.js (338 lines, ~7.9k tokens)
 symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonFits, leaveSummonOffer, mirageNexusOf, mirageShield, mirageCoreSafe, bounceLocked, soulDeployOffer, soulEnterHook, destroyUnpreventable, unprevPred, nexusShielded, nexusVoided, mirageSummonOffer, symReplaced, rebirthAfter, fxPickRaw, tenmaRedirect, BURST_TYPES, trashLocked
 
-## packages/engine/src/effects/02x-effects-soul-magic.js (496 lines, ~12.9k tokens)
+## packages/engine/src/effects/02x-effects-soul-magic.js (506 lines, ~13.2k tokens)
 magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, gpShield, gpBattleSafe, drawOneOnly, nyxNexus, LV_ASK, lvCostUp, nexusCoresDown, trashCoreGw, muddyDraw, coreWatchBegin, coreWatchEnd, ownReturned, bounceCost, magicLike, trashFlashOK, handUpLocked, soulUnaff, mirageEndLock, nsfOK, nsfPay
 
 ## packages/engine/src/effects/02y-effects-khaos.js (453 lines, ~14.9k tokens)
@@ -110,10 +110,10 @@ coreFloorMark, lifeBedSave, coreMoveLocked, lifeDealt, lifeEachLeft, nexusGuarde
 ## packages/engine/src/effects/02za-generic-1.js (99 lines, ~2.9k tokens)
 advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, heavyBusy, heavyLocked
 
-## packages/engine/src/effects/02zb-generic-2.js (346 lines, ~9.2k tokens)
-turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, bp0Scan, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, taxMagicCands, payTaxMagic, payTaxCore, legacyExFor, EITHER_OPS, eitherOwn
+## packages/engine/src/effects/02zb-generic-2.js (398 lines, ~10.9k tokens)
+turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, bp0Scan, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, taxMagicCands, payTaxMagic, payTaxCore, legacyExFor, EITHER_OPS, eitherOwn, payBlockTax, freeRedSyms, clashGiven, instKeyword
 
-## packages/engine/src/core/03-imported-cards.js (278 lines, ~9.3k tokens) — IMPORTED CARD DATA
+## packages/engine/src/core/03-imported-cards.js (278 lines, ~9.4k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
 
 ## packages/engine/src/effects/03a-effects-immunity-final.js (3 lines, ~0.1k tokens)
@@ -260,8 +260,8 @@ fxParagraph, fxPanelHTML, FXO, webOrder, confirmFxHTML
 ## apps/web/src/13v-marks.js (101 lines, ~2.2k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
 MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderHTML, actCls, canActGlow, zoneGlow, playerFx, playerFxHTML
 
-## apps/web/src/13va-audio.js (120 lines, ~3.6k tokens) — MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded CC0 music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
-SND_VER, SND_BASES, SND_OWN, sndVol, sndOn, sndDb, sndStore, sndFetch, sndGet, sndStart, SND_FX, sndLevels, snd, SFX_OF, sfx, CUE_SND, cueSnd, musicStop, musicPlay, sndBoard, musicKey, musicKeyOf, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
+## apps/web/src/13va-audio.js (123 lines, ~3.8k tokens) — MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
+SND_VER, SND_BASES, SND_OWN, SND_GAIN, sndVol, sndOn, sndDb, sndStore, sndFetch, sndGet, sndStart, SND_FX, sndLevels, snd, SFX_OF, sfx, CUE_SND, cueSnd, musicStop, musicPlay, sndBoard, KEY_LIFE, musicKey, musicKeyOf, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
 
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold

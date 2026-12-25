@@ -4248,10 +4248,7 @@
      "n": 1
     },
     {
-     "do": "REFRESH_SPIRIT",
-     "if": {
-      "prev": true
-     }
+     "do": "REFRESH_SPIRIT"
     }
    ]
   },
@@ -8112,10 +8109,7 @@
       "type": "Spirit",
       "color": "red"
      },
-     "rest": "top",
-     "if": {
-      "prev": true
-     }
+     "rest": "top"
     }
    ]
   },
@@ -12116,7 +12110,10 @@
       },
       {
        "do": "DRAW",
-       "n": 3
+       "n": 3,
+       "if": {
+        "prev": true
+       }
       }
      ]
     },

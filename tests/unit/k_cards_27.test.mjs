@@ -53,10 +53,10 @@ test('K-371 26RDB01-X02 LV1-2 (When Summoned): three or more Legacy-banished Red
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player, O = G.p.opponent, t = window.SC.noa;
     G.step = 5; G.active = P.key;
-    t.legacyN = 2;
+    t.legacyN = 3; t.legacyCards = ['26RDB01-X02', '26RDB01-X02', '26RDB01-X02'].slice(1);
     await BS.fireFx(P, 'SUMMONED', t);                     // only two Legacy cards: nothing happens
     const off = O.spirits.length;
-    t.legacyN = 3;
+    t.legacyCards = ['26RDB01-X02', '26RDB01-X02', '26RDB01-X02'];
     await BS.fireFx(P, 'SUMMONED', t);
     return [off, O.spirits.length];
   }, SPEC('ordolily-and-noa'));

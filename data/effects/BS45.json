@@ -1220,7 +1220,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",

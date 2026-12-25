@@ -1428,7 +1428,7 @@
    ],
    "trashUse": {
     "if": {
-     "hasName": "Contractor Hades"
+     "controlName": "Contractor Hades"
     }
    }
   },
@@ -1451,7 +1451,7 @@
    ],
    "trashUse": {
     "if": {
-     "hasName": "Contractor Hades"
+     "controlName": "Contractor Hades"
     },
     "actions": [
      {
@@ -1748,7 +1748,11 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
    }
   ],
   "revive": true

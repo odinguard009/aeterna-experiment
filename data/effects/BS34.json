@@ -350,7 +350,9 @@
     ],
     "per": {
      "type": "Spirit",
-     "name": "Genji"
+     "name": [
+      "GenjiEightKnights"
+     ]
     },
     "raw": "[LV1][LV2][LV3] For each \"Genji\"-named Spirit you control, this Spirit gains +3000 BP."
    }

@@ -944,7 +944,11 @@
       "n": 1000,
       "per": {
        "type": "Spirit",
-       "name": "Arcana"
+       "name": [
+        "Arcana",
+        "Aracna-Suit-Dragon"
+       ],
+       "side": "any"
       }
      }
     ],

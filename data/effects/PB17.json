@@ -34,8 +34,11 @@
     "if": {
      "ctrl": {
       "type": "Spirit",
-      "name": "Pentan",
-      "n": 6
+      "name": [
+       "Pentan"
+      ],
+      "n": 6,
+      "notName": "Wonderland Trump Pentans"
      }
     }
    },

@@ -537,7 +537,10 @@
       "to": "deckBottom",
       "exhaustedOnly": true,
       "if": {
-       "counterGe": 2
+       "counterIn": [
+        2,
+        3
+       ]
       }
      }
     ],

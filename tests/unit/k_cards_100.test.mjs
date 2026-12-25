@@ -131,15 +131,15 @@ test('K-1080 BS75-037 Iktalis: with 7+ counters the Contract Advent needs no Sou
   assert.equal(r.lo, 0, JSON.stringify(r)); assert.equal(r.hi, 1, JSON.stringify(r)); assert.equal(r.ok, true); assert.equal(r.onField, true); assert.equal(r.again, 0, JSON.stringify(r));
 });
 
-test('K-1081 BS75-X08 Hazaar: cores per differently-named Soul State card; 3+ cores via an effect also sends the Soul Core to the Trash', async () => {
+test('K-1081 BS75-X08 Hazaar: cores per differently-named Soul State card; 3+ cores via an effect can also put the Soul Core on it (official text)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5; G.fxBy = P.key;
     const run = async (via, n) => { const h = BS.mkInst('BS75-X08'); h.cores = 3; if (via) h.viaFx = true; P.spirits = [h]; P.soulState = []; for (let i = 0; i < n; i++) P.soulState.push(BS.mkInst(['BS74-048','BS74-042','BS74-040','BS74-030'][i]));
-      P.voidCores = 9; if (P.void != null) P.void = 9; P.reserve.soul = true; P.trashCores.soul = false; await BS.fireFx(P, 'SUMMONED', h, { subject: h, selfInst: h }); return { soulTrash: P.trashCores.soul, cores: h.cores }; };
+      P.voidCores = 9; if (P.void != null) P.void = 9; P.reserve.soul = true; P.trashCores.soul = false; await BS.fireFx(P, 'SUMMONED', h, { subject: h, selfInst: h }); return { soulOn: !!h.soul, cores: h.cores }; };
     const a = await run(true, 3), b = await run(false, 3), c = await run(true, 2);
     return { a, b, c };
   })()`);
-  assert.equal(r.a.soulTrash, true, JSON.stringify(r)); assert.equal(r.b.soulTrash, false, JSON.stringify(r)); assert.equal(r.c.soulTrash, false, JSON.stringify(r));
+  assert.equal(r.a.soulOn, true, JSON.stringify(r)); assert.equal(r.b.soulOn, false, JSON.stringify(r)); assert.equal(r.c.soulOn, false, JSON.stringify(r));
 });
 
 test('K-1082 BS75-067 Sage\'s Sanctuary: deploy lets up to three Mitra/Awakened Dragon cards of five enter Soul State; Flash returns five AD cards and summons one revealed AD by paying its cost', async () => {

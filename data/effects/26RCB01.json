@@ -268,7 +268,8 @@
       "do": "FORM_CHANGE",
       "match": {
        "name": [
-        "Gaim"
+        "Kamen Rider Gaim",
+        "ArmoredBushin Dynastes"
        ]
       },
       "costIn": [
@@ -384,7 +385,8 @@
       "do": "FORM_CHANGE",
       "match": {
        "name": [
-        "Gaim"
+        "Kamen Rider Gaim",
+        "ArmoredBushin Dynastes"
        ]
       },
       "costIn": [
@@ -705,7 +707,8 @@
       "do": "FORM_CHANGE",
       "match": {
        "name": [
-        "Nox"
+        "Nox",
+        "Bone-Titanoks"
        ]
       },
       "costIn": [
@@ -783,7 +786,8 @@
       "do": "FORM_CHANGE",
       "match": {
        "name": [
-        "Nox"
+        "Nox",
+        "Bone-Titanoks"
        ]
       },
       "costIn": [
@@ -1695,7 +1699,8 @@
       "do": "FORM_CHANGE",
       "match": {
        "name": [
-        "Para-DX"
+        "Para-DX",
+        "Paradrax"
        ]
       },
       "costIn": [
@@ -1747,7 +1752,8 @@
       "do": "FORM_CHANGE",
       "match": {
        "name": [
-        "Para-DX"
+        "Para-DX",
+        "Paradrax"
        ]
       },
       "costIn": [
@@ -1896,8 +1902,7 @@
        7
       ]
      }
-    ],
-    "raw": "[LV2] (True Release) (When Attacks) If you control any \"EX-AID\" family Spirit, besides this Spirit, target an opposing Cost 3 or less Spirit. Destroy it."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -2899,7 +2904,7 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "[LV1][LV2] (During Attack) When this Spirit's attack reduces the opposing Life, put a core from the Void to this Spirit."
+    "raw": "[LV2] (Opposing Attack Step) {{Invoke|Flash}} Discard a Cost 4/5 White Spirit card from your Hand ▶ Refresh this Spirit."
    }
   ],
   "fxComplete": true

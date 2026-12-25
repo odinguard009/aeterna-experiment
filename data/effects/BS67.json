@@ -428,10 +428,7 @@
       "do": "BP_TARGET",
       "n": 5000,
       "to": "self",
-      "battle": true,
-      "if": {
-       "prev": true
-      }
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2] (When Blocks) Your counter +2. Then, during this battle, this Spirit gains +5000 BP."

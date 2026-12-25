@@ -1270,7 +1270,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "lv": [
      1,

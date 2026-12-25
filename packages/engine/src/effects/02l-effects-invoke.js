@@ -18,7 +18,7 @@ const INVOKE_WHEN = {
   duringBlock: (p, f) => !!G.blocker && G.blocker === f,           // (During Block): while this Spirit is blocking
   duringAttackBlock: (p, f) => (!!G.attacker && G.attacker === f) || (!!G.blocker && G.blocker === f),
 };
-const INVOKE_COSTS = ['pay', 'exhaustSelf', 'destroySelf', 'exhaustOwn', 'discard', 'returnSelf', 'returnOwn', 'destroyOwn', 'soulToTrash', 'coreFromOwn', 'exhaustSelfOr'];      // v0.184: returnSelf / returnOwn = "Return <this / one of your X> to the deckbottom"
+const INVOKE_COSTS = ['pay', 'exhaustSelf', 'destroySelf', 'exhaustOwn', 'discard', 'returnSelf', 'returnOwn', 'destroyOwn', 'soulToTrash', 'coreFromOwn', 'exhaustSelfOr', 'handToBottom'];      // v0.184: returnSelf / returnOwn = "Return <this / one of your X> to the deckbottom"
 const invokeMatchOK = m => m == null || (typeof m === 'object' && (m.family == null || (Array.isArray(m.family) && m.family.length > 0 && m.family.every(x => typeof x === 'string' && x)))
   && (m.name == null || (Array.isArray(m.name) && m.name.length > 0 && m.name.every(x => typeof x === 'string' && x)))      // v0.169: a card-name list ("Kamen Rider Bravo")
   && (m.costGe == null || Number.isInteger(m.costGe)) && (m.costLe == null || Number.isInteger(m.costLe)) && (m.costIn == null || (Array.isArray(m.costIn) && m.costIn.length > 0 && m.costIn.every(Number.isInteger))) && (m.type == null || ['Spirit', 'Nexus', 'Magic', 'Ultimate'].includes(m.type)) && (m.color == null || COLORS.includes(m.color)) && (m.tr == null || m.tr === true));

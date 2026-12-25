@@ -72,7 +72,7 @@ test('K-937 BS01-087 each player moves 1 core from a Spirit to the Trash', async
   assert.deepEqual(r, [1, 2, [1, 2]]);
 });
 
-test('K-938 BS03-143 / BS06-102 / BS10-113 / BS04-097 grant turn-long effects to the matching Spirits', async () => {
+test('K-938 BS03-143 / BS06-102 / BS10-113 grant turn-long effects to the matching Spirits; BS04-097 gives +3000 BP to the attacking one', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.turnNo = 11;
     const find = f => Object.keys(BS.CARDS).find(k => /^BS0/.test(k) && BS.CARDS[k].type === 'Spirit' && f(BS.CARDS[k]));
@@ -86,9 +86,9 @@ test('K-938 BS03-143 / BS06-102 / BS10-113 / BS04-097 grant turn-long effects to
     P.spirits.forEach(s => { s.grantFx = []; });
     await run('BS10-113'); const c = P.spirits.map(s => (s.grantFx || []).length);
     P.spirits.forEach(s => { s.grantFx = []; });
-    await run('BS04-097'); const d = P.spirits.map(s => (s.grantFx || []).length);
+    wb.cores = 1; const d0 = P.spirits.map(s => BS.bpOf(s)); G.attacker = wb; G.step = 5; await BS.FX_ACTIONS.BP_PLUS.run({ p: P, opp: O, src: BS.mkInst('BS04-097'), ctx: {} }, BS.CARDS['BS04-097'].magic.actions[0]); const d = P.spirits.map((s, i) => BS.bpOf(s) - d0[i]);
     return [a, b, c, d]; })()`);
-  assert.deepEqual(r, [[1, 0, 0, 0], [1, 1, 1, 1], [0, 0, 1, 0], [0, 0, 0, 1]], JSON.stringify(r));
+  assert.deepEqual(r, [[1, 0, 0, 0], [1, 1, 1, 1], [0, 0, 1, 0], [0, 0, 0, 3000]], JSON.stringify(r));
 });
 
 test('K-939 BS12-077 Main grants a turn-long attack effect to Parasite / Shell Insect / Shellman Spirits', async () => {

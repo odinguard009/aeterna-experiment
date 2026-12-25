@@ -883,10 +883,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "raw": "[LV1] (When Summoned) Draw three cards. Then, discard two cards from your Hand."

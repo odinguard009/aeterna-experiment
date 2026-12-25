@@ -752,10 +752,7 @@
       "type": "Spirit",
       "color": "red"
      },
-     "rest": "top",
-     "if": {
-      "prev": true
-     }
+     "rest": "top"
     }
    ]
   },

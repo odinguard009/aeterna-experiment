@@ -15,10 +15,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, draw a card."
@@ -38,13 +35,7 @@
       "nexus": true,
       "noFx": true,
       "if": {
-       "ctrl": {
-        "type": "Spirit",
-        "colors": [
-         "red"
-        ],
-        "braved": true
-       }
+       "ownBraveColor": "red"
       }
      }
     ],
@@ -1196,7 +1187,11 @@
     "optional": true,
     "match": {
      "name": [
-      "Sieg"
+      "Sieg",
+      "G Clef Cat"
+     ],
+     "notName": [
+      "SiegeTrooper"
      ]
     },
     "if": {
@@ -1422,11 +1417,11 @@
     ],
     "once": true,
     "sameName": true,
-    "optional": true,
     "actions": [
      {
       "do": "MILL_OPP",
-      "n": 10
+      "n": 10,
+      "may": true
      },
      {
       "do": "DESTROY_TOTAL",

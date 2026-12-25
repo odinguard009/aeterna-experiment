@@ -529,7 +529,7 @@
     },
     "match": {
      "name": [
-      "Genji"
+      "GenjiEightKnights"
      ]
     }
    }
@@ -1307,7 +1307,8 @@
       "if": {
        "selfSoul": true
       },
-      "costLe": 6
+      "costLe": 6,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) Draw a card. If (Soul Core) is on this Spirit, also, you can summon a Cost 6 or less \"Vassal\" family Spirit card from your Hand, without paying the cost."

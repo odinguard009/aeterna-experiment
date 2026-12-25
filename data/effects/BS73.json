@@ -294,7 +294,8 @@
     "sameName": true,
     "optional": true,
     "if": {
-     "hasName": "Contractor Yum-Kaax"
+     "controlName": "Contractor Yum-Kaax",
+     "step": "MAIN"
     },
     "actions": [
      {
@@ -312,7 +313,8 @@
     "sameName": true,
     "optional": true,
     "if": {
-     "hasName": "Contractor Yum-Kaax"
+     "controlName": "Contractor Yum-Kaax",
+     "step": "MAIN"
     },
     "actions": [
      {
@@ -595,8 +597,7 @@
      {
       "do": "REBIRTH_FLIP"
      }
-    ],
-    "raw": "[LV2] Flash - (Either Attack Step) By sending your (Soul Core) to the Trash, flip this Spirit."
+    ]
    }
   ]
  },
@@ -702,7 +703,6 @@
      2
     ],
     "once": true,
-    "optional": true,
     "if": {
      "controlName": "Contractor Yum-Kaax"
     },
@@ -710,14 +710,16 @@
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1,
       "if": {
        "bedsGe": 3
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -1768,27 +1770,37 @@
     "sameName": true,
     "actions": [
      {
-      "do": "RETURN_TRASH",
-      "all": true,
-      "match": {
-       "anyOf": [
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
         {
-         "family": [
-          "Prismwing"
-         ],
-         "type": "Magic",
-         "color": "yellow"
-        },
+         "do": "RETURN_TRASH",
+         "all": true,
+         "match": {
+          "family": [
+           "Prismwing"
+          ],
+          "type": "Magic",
+          "color": "yellow"
+         },
+         "anyType": true
+        }
+       ],
+       [
         {
-         "family": [
-          "Grandstone"
-         ],
-         "type": "Nexus",
-         "color": "yellow"
+         "do": "RETURN_TRASH",
+         "all": true,
+         "match": {
+          "family": [
+           "Grandstone"
+          ],
+          "type": "Nexus",
+          "color": "yellow"
+         },
+         "anyType": true
         }
        ]
-      },
-      "anyType": true
+      ]
      }
     ]
    }
@@ -2481,7 +2493,10 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, this Spirit can refresh."
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, this Spirit can refresh.",
+    "if": {
+     "attackStep": true
+    }
    }
   ]
  },
@@ -2715,7 +2730,8 @@
     "if": {
      "oppTurn": true
     },
-    "notBurstMani": true
+    "notBurstMani": true,
+    "alsoAdvent": true
    }
   ],
   "revive": true
@@ -2832,7 +2848,10 @@
       }
      }
     ],
-    "raw": "{{cs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, by returning one of your non-battling Yellow-only Spirits to the Hand, summon/deploy from your Hand a \"Prismwing\" family card with a cost inferior to the returned target, without paying the cost."
+    "raw": "{{cs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, by returning one of your non-battling Yellow-only Spirits to the Hand, summon/deploy from your Hand a \"Prismwing\" family card with a cost inferior to the returned target, without paying the cost.",
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "OWN_RETURNED",
@@ -2846,7 +2865,11 @@
       "n": 3,
       "battle": true
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -3000,12 +3023,12 @@
      2
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 3,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "VOID_TO_BEDS",
@@ -3051,7 +3074,6 @@
      2
     ],
     "noStack": true,
-    "optional": true,
     "match": {
      "family": [
       "Concluser",
@@ -3067,7 +3089,8 @@
      },
      {
       "do": "HEAVY_EXHAUST_OPP",
-      "n": 1
+      "n": 1,
+      "may": true
      }
     ],
     "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"Concluser\"/\"Fungal Tree\" family Spirit attacks, you can send out one of your \"Fungal Bed\" Tokens. Then, you can heavy exhaust an opposing Spirit/Ultimate."

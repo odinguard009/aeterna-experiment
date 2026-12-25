@@ -1010,7 +1010,8 @@
      ]
     },
     "if": {
-     "byOppFx": true
+     "byOppFx": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -1147,7 +1148,8 @@
      ]
     },
     "if": {
-     "byOpp": true
+     "byOpp": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -1539,7 +1541,8 @@
       "max": 6
      }
     ],
-    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
+    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",

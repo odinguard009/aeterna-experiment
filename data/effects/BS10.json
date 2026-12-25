@@ -505,7 +505,10 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] When your \"Astral Soul\" family Spirits are destroyed, put a core from the Void to your Life."
+    "raw": "[LV2] When your \"Astral Soul\" family Spirits are destroyed, put a core from the Void to your Life.",
+    "if": {
+     "depleted": false
+    }
    }
   ],
   "fxComplete": true
@@ -878,7 +881,8 @@
  {
   "id": "BS10-061",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -948,7 +952,8 @@
  {
   "id": "BS10-064",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -1004,7 +1009,8 @@
  {
   "id": "BS10-067",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {

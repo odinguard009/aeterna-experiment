@@ -144,7 +144,9 @@
       "n": 3,
       "match": {
        "name": [
-        "HeavenlyDemon"
+        "HeavenlyDemon",
+        "Divine Demon-God",
+        "Tenma Nobunaga"
        ],
        "notName": [
         "Owari"
@@ -276,7 +278,11 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4,
+   "family": [
+    "Heavenly Demon King",
+    "Evil Shadow"
+   ]
   },
   "effects": [
    {
@@ -443,7 +449,8 @@
       "max": 15
      }
     ],
-    "raw": "Core Charge: (Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more) ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus."
+    "raw": "Core Charge: (Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more) ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.",
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",

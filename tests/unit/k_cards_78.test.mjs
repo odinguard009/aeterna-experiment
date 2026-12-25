@@ -79,10 +79,10 @@ test('K-789 BS58-036 LV2: own purple/white Proximate/Astroblazer Spirits resist 
   assert.deepEqual(r, [true, false, false], JSON.stringify(r));
 });
 
-test('K-790 BS54-034: unaffected by opposing Spirit/Nexus effects only while you control a Grandstone Nexus', async () => {
-  const r = await run(`const t = sp('BS54-034', P, 3); const o = sp('BS75-011', O, 1); const before = BS.fxImmune(P, t, by(o));
-    const n = BS.mkInst('BS54-061'); n.cores = 0; P.nexus.push(n); return [before, BS.fxImmune(P, t, by(o))];`);
-  assert.deepEqual(r, [false, true], JSON.stringify(r));
+test('K-790 BS54-034: unaffected by opposing Spirit/Nexus effects only in the opposing Attack Step while you control a Grandstone Nexus', async () => {
+  const r = await run(`const t = sp('BS54-034', P, 3); const o = sp('BS75-011', O, 1); BS.G.active = O.key; BS.G.step = 5; const before = BS.fxImmune(P, t, by(o));
+    const n = BS.mkInst('BS54-061'); n.cores = 0; P.nexus.push(n); const on = BS.fxImmune(P, t, by(o)); BS.G.active = P.key; return [before, on, BS.fxImmune(P, t, by(o))];`);
+  assert.deepEqual(r, [false, true, false], JSON.stringify(r));
 });
 
 test('K-791 BS53-037 LV2: an opposing Cost 5 or less attacker refreshes it and a Void core moves onto it; a Cost 6 attacker does not', async () => {

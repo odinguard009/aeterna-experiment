@@ -3857,7 +3857,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "lv": [
      1,
@@ -12016,8 +12016,11 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "bpLe": 2000
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpLe": 2000
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) You can destroy an opposing 2000 BP or less Spirit."
@@ -13766,8 +13769,7 @@
      2
     ],
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -14205,7 +14207,8 @@
     "to": "own",
     "match": {
      "name": [
-      "Arcana"
+      "Arcana",
+      "Aracna-Suit-Dragon"
      ]
     },
     "lv": [
@@ -18225,9 +18228,11 @@
     "actions": [
      {
       "do": "REFRESH_SPIRIT",
-      "other": true,
       "match": {
-       "keyword": "Awaken"
+       "keyword": "Awaken",
+       "notName": [
+        "DarkDinohound"
+       ]
       }
      }
     ]
@@ -20007,7 +20012,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
+    "flag": "NO_TARGET",
     "to": "self",
     "lv": [
      1,
@@ -20401,7 +20406,8 @@
       "name": [
        "Pentan",
        "Empereur"
-      ]
+      ],
+      "notName": "Wonderland Trump Pentans"
      },
      "step": "DRAW",
      "oppTurn": false
@@ -21968,7 +21974,8 @@
       {
        "do": "OPP_CORES_TO_RESERVE",
        "targets": 1,
-       "each": 1
+       "each": 1,
+       "toVoid": true
       }
      ]
     },
@@ -22033,22 +22040,14 @@
    "value": 0,
    "actions": [
     {
-     "do": "GRANT_FX",
-     "to": "all",
-     "until": "turn",
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own",
+     "battle": "attacking",
      "match": {
       "family": [
        "Winged Beast",
        "Plant Spirit"
-      ]
-     },
-     "fx": {
-      "trigger": "ATTACKS",
-      "actions": [
-       {
-        "do": "BP_PLUS",
-        "n": 3000
-       }
       ]
      }
     }
@@ -29192,7 +29191,11 @@
       "n": 1000,
       "per": {
        "type": "Spirit",
-       "name": "Arcana"
+       "name": [
+        "Arcana",
+        "Aracna-Suit-Dragon"
+       ],
+       "side": "any"
       }
      }
     ],
@@ -34627,7 +34630,19 @@
        "to": "own",
        "pick": 1,
        "match": {
-        "name": "Braver"
+        "name": [
+         "Braver",
+         "BlazeEmperor Arc",
+         "DarknessEmperor Zanba",
+         "JungleEmperor Volza",
+         "BlizzardEmperor Ullr",
+         "ShiningEmperor Ryute",
+         "StormEmperor Coyo"
+        ],
+        "notName": [
+         "HellBraver",
+         "Mibrock"
+        ]
        }
       }
      ]
@@ -35917,7 +35932,17 @@
       "match": {
        "type": "Spirit",
        "name": [
-        "Braver"
+        "Braver",
+        "BlazeEmperor Arc",
+        "DarknessEmperor Zanba",
+        "JungleEmperor Volza",
+        "BlizzardEmperor Ullr",
+        "ShiningEmperor Ryute",
+        "StormEmperor Coyo"
+       ],
+       "notName": [
+        "HellBraver",
+        "Mibrock"
        ]
       },
       "from": "trash",
@@ -37482,7 +37507,10 @@
     ],
     "per": {
      "type": "Spirit",
-     "name": "Arcana"
+     "name": [
+      "Arcana",
+      "Aracna-Suit-Dragon"
+     ]
     },
     "raw": "[LV2] For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
    },
@@ -37499,7 +37527,8 @@
       "match": {
        "type": "Spirit",
        "name": [
-        "Arcana"
+        "Arcana",
+        "Aracna-Suit-Dragon"
        ]
       }
      }
@@ -38744,8 +38773,63 @@
      "to": "own",
      "match": {
       "name": [
-       "Dark",
-       "Black"
+       "darkw",
+       "darkness-griffon",
+       "blackm",
+       "dark-squalo",
+       "dark-dober",
+       "darkskull",
+       "blackster",
+       "blackpa",
+       "darkdi",
+       "the ninththunderclap threesacredhorses byerley-dark-z",
+       "kamen rider kuuga ultimate form (dark eyes ver.)",
+       "the fifth's fourdragonhorsemen black rider",
+       "the dinosauralliance bladewings pterodark",
+       "the grimreaperswordmaster darkness-mare",
+       "the sorcererinfernalking dark-clymenus",
+       "black emperor general darkness griffon",
+       "ultraman orb dark noir black schwarz",
+       "the darkgreatemperor kaiser-darkness",
+       "the blacksuperstarapostle blackwurm",
+       "the superstarapostle spitzer dragon",
+       "kamen rider cronus chronicle gamer",
+       "the masterdragonrider dark-crimson",
+       "the darkdragon dark-tyrannosaura",
+       "the heelgiant titus-the-black",
+       "the darkemperor ninetail-dark",
+       "the armoredbeast blackhorn",
+       "the greatking blacktaurus",
+       "thunder-z-black leopard",
+       "arcanadarkknight sith",
+       "the grün∴baum spidark",
+       "black treenite lizard",
+       "darkness-cocadrille",
+       "black dwarf dragon",
+       "darkankillersaurus",
+       "dark matter dragon",
+       "darkknight-dragon",
+       "dark-dinonychusaw",
+       "blackcaracalossom",
+       "darkness wyvern",
+       "blackonyx-golem",
+       "darkness-count",
+       "dark-swordoll",
+       "blackugarurum",
+       "darkziga-wasp",
+       "dark-gadphant",
+       "blackamenborg",
+       "darkdemo-bone",
+       "darkchunpopo",
+       "dark caribou",
+       "dark-iberix",
+       "darkgoradon",
+       "dark-uranus",
+       "dark-machg",
+       "dark-bison",
+       "blackshar",
+       "darkpiyon",
+       "booblack"
       ]
      },
      "per": {

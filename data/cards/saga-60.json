@@ -5994,7 +5994,7 @@
   "rcode": "EX",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4
   },
   "effects": [
    {
@@ -25470,6 +25470,57 @@
   "rcode": "X"
  },
  {
+  "id": "P26-01",
+  "name": "The DemonicSwordHero Sieg-Susano-Fried",
+  "name_jp": "魔神剣の覇王ジーク・スサノ・フリード",
+  "type": "Spirit",
+  "color": "purple",
+  "cost": 9,
+  "reduction": {
+   "purple": 3
+  },
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 8000
+   },
+   {
+    "cores": 3,
+    "bp": 13000
+   },
+   {
+    "cores": 5,
+    "bp": 20000
+   },
+   {
+    "cores": 7,
+    "bp": 30000
+   }
+  ],
+  "families": [
+   "Concluser",
+   "Supreme Hero",
+   "Death Dragon"
+  ],
+  "text": "(Once per Turn: Same Name) When the Burst condition of this facedown card in the Removed Zone is fulfilled, you can immediately activate this card's Soul Burst.\n\n{{Burst|s|After your Life or the opposing Life is reduced}}\nDestroy three opposing Spirit/Ultimate with a number of cores equal or inferior to the number of cards in your Removed Zone. Then, you can send a core from your Grandwalker Nexus to the Reserve. After this effect resolves, summon this card without paying the cost.\n\n[LV2-3-4] (Your Attack Step)\nThis Spirit gains +10000 BP. Also, while there is a total of six or more cards in your Hand and Removed Zone, this Spirit gains an extra Purple symbol.",
+  "image": "P26-01.png",
+  "block": "P",
+  "saga": 60,
+  "rcode": "X",
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When the Burst condition of this facedown card in the Removed Zone is fulfilled, you can immediately activate this card's Soul Burst.",
+   "{{Burst|s|After your Life or the opposing Life is reduced}}",
+   "Destroy three opposing Spirit/Ultimate with a number of cores equal or inferior to the number of cards in your Removed Zone. Then, you can send a core from your Grandwalker Nexus to the Reserve. After this effect resolves, summon this card without paying the cost.",
+   "[LV2-3-4] (Your Attack Step)",
+   "This Spirit gains +10000 BP. Also, while there is a total of six or more cards in your Hand and Removed Zone, this Spirit gains an extra Purple symbol."
+  ],
+  "bicon": [
+   "13"
+  ]
+ },
+ {
   "id": "PB01-H01",
   "name": "Shinomiya Mai",
   "name_jp": "紫乃宮 まゐ",
@@ -29229,8 +29280,11 @@
     "if": {
      "ctrl": {
       "type": "Spirit",
-      "name": "Pentan",
-      "n": 6
+      "name": [
+       "Pentan"
+      ],
+      "n": 6,
+      "notName": "Wonderland Trump Pentans"
      }
     }
    },
@@ -44116,6 +44170,70 @@
   "rcode": "PX"
  },
  {
+  "id": "PX26-21",
+  "name": "The SixShieldSupremeHero Manaka",
+  "name_jp": "六楯覇王マナカ",
+  "type": "Spirit",
+  "color": "red",
+  "cost": 8,
+  "reduction": {
+   "red": 4
+  },
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 7000
+   },
+   {
+    "cores": 2,
+    "bp": 13000
+   },
+   {
+    "cores": 4,
+    "bp": 16000
+   },
+   {
+    "cores": 6,
+    "bp": 20000
+   }
+  ],
+  "families": [
+   "Bannerace",
+   "Concluser",
+   "Dragon Rider"
+  ],
+  "text": "When this card is revealed from the deck by your effect, you can set it.\n\n{{Burst|s|After your Spirit/Nexus has left the Field due to the Opponent}}\nSend a core from your Counter Area to the Reserve. When you've done so, your counters +2, and draw two cards. After this effect resolves, summon this card without paying the cost.\n\n[LV1-2-3-4] (When Summoned/Attacks)\nOnce per turn, you can destroy an opposing Spirit with three or more families.\n\n[LV2-3-4]\nWhile you or the opponent has a card set, all your Spirits gain +10000 BP.",
+  "image": "PX26-21.png",
+  "block": "P",
+  "saga": 60,
+  "rcode": "PX",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your effect, you can set it.",
+   "{{Burst|s|After your Spirit/Nexus has left the Field due to the Opponent}}",
+   "Send a core from your Counter Area to the Reserve. When you've done so, your counters +2, and draw two cards. After this effect resolves, summon this card without paying the cost.",
+   "[LV1-2-3-4] (When Summoned/Attacks)",
+   "Once per turn, you can destroy an opposing Spirit with three or more families.",
+   "[LV2-3-4]",
+   "While you or the opponent has a card set, all your Spirits gain +10000 BP."
+  ],
+  "bicon": [
+   "13"
+  ],
+  "symbolColors": [
+   "red"
+  ]
+ },
+ {
   "id": "RP26-01",
   "name": "The ThunderEmperorDragon Siegwurm",
   "name_jp": "雷皇龍ジークヴルム",
@@ -44143,17 +44261,45 @@
   ],
   "text": "[LV1-2] Clash (During Attack)\nOpposing Spirits must block if possible.\n\n[LV2] (Your Attack Step)\nGive all your \"Red Cloud\" family Spirits Clash.",
   "image": "RP26-01.png",
-  "block": "P",
+  "block": "A",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1-2] Clash (During Attack)",
-   "Opposing Spirits must block if possible.",
-   "[LV2] (Your Attack Step)",
-   "Give all your \"Red Cloud\" family Spirits Clash."
+  "fxComplete": true,
+  "rcode": "P",
+  "bicon": [
+   "A"
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page \"The ThunderEmperorDragon Siegwurm (RP26-01)\", found by card number; not compared with the official Japanese text.",
-  "rcode": "P"
+  "ex_symbols": 1,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Red Cloud"
+     ]
+    }
+   }
+  ],
+  "mechanics": [
+   "Clash"
+  ]
  },
  {
   "id": "RP26-02",
@@ -44182,16 +44328,34 @@
   ],
   "text": "(Legacy)\n\n[LV2] (During Attack) (Once Per Turn)\nWhen only the opposing Spirit is destroyed via BP comparison, this Spirit can refresh.",
   "image": "RP26-02.png",
-  "block": "P",
+  "block": "A",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "(Legacy)",
-   "[LV2] (During Attack) (Once Per Turn)",
-   "When only the opposing Spirit is destroyed via BP comparison, this Spirit can refresh."
+  "fxComplete": true,
+  "rcode": "P",
+  "bicon": [
+   "A"
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "P"
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "attackingOnly": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "[LV2] (During Attack) (Once Per Turn) When only the opposing Spirit is destroyed via BP comparison, this Spirit can refresh."
+   }
+  ],
+  "legacy": true,
+  "mechanics": [
+   "Legacy"
+  ]
  },
  {
   "id": "RP26-03",
@@ -44219,16 +44383,32 @@
   ],
   "text": "[LV2] (True Release) (During Attack)\nWhen blocked, you can target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it.",
   "image": "RP26-03.png",
-  "block": "P",
+  "block": "A",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV2] (True Release) (During Attack)",
-   "When blocked, you can target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
+  "fxComplete": true,
   "rcode": "P",
-  "trueRelease": true
+  "trueRelease": true,
+  "bicon": [
+   "A"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When blocked, you can target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+   }
+  ]
  },
  {
   "id": "RP26-04",
@@ -44257,18 +44437,48 @@
   ],
   "text": "[LV1-2] (When Blocks)\nTarget an opposing non-attacking 3000 BP or less Spirit. Return it to the Hand.\n\n[LV2] (True Release) (Either Attack Step)\nFor each exhausted Spirit you control, this Spirit gains +1000 BP.",
   "image": "RP26-04.png",
-  "block": "P",
+  "block": "A",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1-2] (When Blocks)",
-   "Target an opposing non-attacking 3000 BP or less Spirit. Return it to the Hand.",
-   "[LV2] (True Release) (Either Attack Step)",
-   "For each exhausted Spirit you control, this Spirit gains +1000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
+  "fxComplete": true,
   "rcode": "P",
-  "trueRelease": true
+  "trueRelease": true,
+  "bicon": [
+   "A"
+  ],
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 3000,
+      "notAttacking": true
+     }
+    ],
+    "raw": "[LV1-2] (When Blocks) Target an opposing non-attacking 3000 BP or less Spirit. Return it to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "per": {
+     "type": "Spirit",
+     "state": "exhausted"
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "RP26-05",
@@ -44294,20 +44504,208 @@
   "families": [
    "Purgatory Wings"
   ],
-  "text": "[LV1-2] (During Attack)\nIf there is in your Trash, this Spirit gains +3000 BP.\n\n[LV2] (True Release) (When Attacks)\nTarget an opposing 1000 BP or less Spirit. Destroy it. Besides this Spirit, for each \"Purgatory Wings\" family Spirit you control, the targeting BP gets +2000.",
+  "text": "[LV1-2] (During Attack)\nIf there is (Soul Core) in your Trash, this Spirit gains +3000 BP.\n\n[LV2] (True Release) (When Attacks)\nTarget an opposing 1000 BP or less Spirit. Destroy it. Besides this Spirit, for each \"Purgatory Wings\" family Spirit you control, the targeting BP gets +2000.",
   "image": "RP26-05.png",
-  "block": "P",
+  "block": "A",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1-2] (During Attack)",
-   "If there is in your Trash, this Spirit gains +3000 BP.",
-   "[LV2] (True Release) (When Attacks)",
-   "Target an opposing 1000 BP or less Spirit. Destroy it. Besides this Spirit, for each \"Purgatory Wings\" family Spirit you control, the targeting BP gets +2000."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
+  "fxComplete": true,
   "rcode": "P",
-  "trueRelease": true
+  "trueRelease": true,
+  "bicon": [
+   "A"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "soulInTrash": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 1000,
+      "bpPer": {
+       "n": 2000,
+       "family": "Purgatory Wings",
+       "other": true
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing 1000 BP or less Spirit. Destroy it. Besides this Spirit, for each \"Purgatory Wings\" family Spirit you control, the targeting BP gets +2000."
+   }
+  ]
+ },
+ {
+  "id": "RP26-06",
+  "name": "The RoaringFlame Ignigeyer",
+  "name_jp": "轟焔イグニガイヤー",
+  "type": "Spirit",
+  "color": "red",
+  "cost": 6,
+  "reduction": {
+   "red": 3
+  },
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 6000
+   },
+   {
+    "cores": 4,
+    "bp": 9000
+   }
+  ],
+  "families": [
+   "Red Cloud",
+   "Soaring Dragon"
+  ],
+  "text": "(Legacy)\n\n[LV1-2] Clash (During Attack)\nOpposing Spirits must block if possible.\n\n[LV2] (True Release) (During Attack)\nAt the end of a blocked battle, target an opposing 4000 BP or less Spirit, or an opposing 6000 BP or less exhausted Spirit. Destroy it.",
+  "image": "RP26-06.png",
+  "block": "A",
+  "saga": 60,
+  "rcode": "X",
+  "trueRelease": true,
+  "bicon": [
+   "A"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "battleBlocked": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit",
+         "bpLe": 4000
+        },
+        {
+         "type": "Spirit",
+         "bpLe": 6000,
+         "exhausted": true
+        }
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (During Attack) At the end of a blocked battle, target an opposing 4000 BP or less Spirit, or an opposing 6000 BP or less exhausted Spirit. Destroy it."
+   }
+  ],
+  "fxComplete": true,
+  "legacy": true,
+  "mechanics": [
+   "Legacy",
+   "Clash"
+  ]
+ },
+ {
+  "id": "RP26-07",
+  "name": "The PurgatoryPhoenix Zekuga-Early",
+  "name_jp": "煉凰ゼクーガ・アーリー",
+  "type": "Spirit",
+  "color": "red",
+  "cost": 6,
+  "reduction": {
+   "red": 3
+  },
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 6000
+   },
+   {
+    "cores": 5,
+    "bp": 10000
+   }
+  ],
+  "families": [
+   "Purgatory Wings"
+  ],
+  "text": "(Legacy)\n\n[LV1-2] (When Attacks) (Once Per Turn)\nFor each \"Zekuga\" you control, send a core, besides (Soul Core), from your Trash to this Spirit.\n\n[LV2] (During Attack) (Once Per Turn)\nAt the end of battle, this Spirit can refresh.",
+  "image": "RP26-07.png",
+  "block": "A",
+  "saga": 60,
+  "rcode": "X",
+  "bicon": [
+   "A"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "timesPer": {
+       "per": {
+        "type": "Spirit",
+        "name": "Zekuga"
+       },
+       "n": 1
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Attacks) (Once Per Turn) For each \"Zekuga\" you control, send a core, besides (Soul Core), from your Trash to this Spirit."
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "[LV2] (During Attack) (Once Per Turn) At the end of battle, this Spirit can refresh."
+   }
+  ],
+  "fxComplete": true,
+  "legacy": true,
+  "mechanics": [
+   "Legacy"
+  ]
  },
  {
   "id": "RPX26-01",
@@ -44336,19 +44734,142 @@
   ],
   "text": "(Legacy)\n\n[LV1-2] (When Summoned)\nTarget a total of five 4000 BP or less Spirits you or the opponent controls. Destroy them. For each Spirit destroyed, draw a card.\n\n[LV2] (True Release) (During Attack)\nThis Spirit gains +4000 BP.",
   "image": "RPX26-01.png",
-  "block": "P",
+  "block": "A",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "(Legacy)",
-   "[LV1-2] (When Summoned)",
-   "Target a total of five 4000 BP or less Spirits you or the opponent controls. Destroy them. For each Spirit destroyed, draw a card.",
-   "[LV2] (True Release) (During Attack)",
-   "This Spirit gains +4000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page \"The LeoDragon Lion-Howl (RPX26-01)\", found by card number; not compared with the official Japanese text.",
+  "fxComplete": true,
   "rcode": "PX",
-  "trueRelease": true
+  "trueRelease": true,
+  "bicon": [
+   "A"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BOTH",
+      "n": 5,
+      "bpLe": 4000,
+      "draw": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target a total of five 4000 BP or less Spirits you or the opponent controls. Destroy them. For each Spirit destroyed, draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "legacy": true,
+  "mechanics": [
+   "Legacy"
+  ]
+ },
+ {
+  "id": "RPX26-02",
+  "name": "The SilverWhalePrincess Arlusia-Fanfare",
+  "name_jp": "銀鯨姫アルルシア・ファンファール",
+  "type": "Spirit",
+  "color": "green",
+  "cost": 5,
+  "reduction": {
+   "green": 2
+  },
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 4000
+   },
+   {
+    "cores": 4,
+    "bp": 7000
+   }
+  ],
+  "families": [
+   "Abyssen",
+   "Vortexite"
+  ],
+  "text": "[LV1-2] (When Summoned)\nPut a core from the Void to your Trash. Then, if you control any \"Swordish\", you can target an opposing Cost 5 or less Spirit. Exhaust it.\n\n[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} (Once Per Turn)\nShow an \"Abyssen\" family Spirit card in your Hand to the opponent. Return it to the deckbottom ▶ You can send out one of your \"Swordish\" Tokens by putting cores from the Reserve onto it.",
+  "image": "RPX26-02.png",
+  "block": "A",
+  "saga": 60,
+  "rcode": "PX",
+  "trueRelease": true,
+  "bicon": [
+   "A"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "costLe": 5,
+      "may": true,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Swordish"
+       }
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Put a core from the Void to your Trash. Then, if you control any \"Swordish\", you can target an opposing Cost 5 or less Spirit. Exhaust it."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "handToBottom": {
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Abyssen"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "26RSD10-T001",
+      "n": 1,
+      "ask": true
+     }
+    ],
+    "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Show an \"Abyssen\" family Spirit card in your Hand to the opponent. Return it to the deckbottom ▶ You can send out one of your \"Swordish\" Tokens by putting cores from the Reserve onto it."
+   }
+  ],
+  "fxComplete": true
  },
  {
   "id": "SD01-001",
@@ -47370,7 +47891,7 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "costGe": 4
   },
   "effects": [
    {
@@ -47589,10 +48110,7 @@
         ],
         "type": "Brave"
        },
-       "rest": "either",
-       "if": {
-        "prev": true
-       }
+       "rest": "either"
       }
      ]
     },
@@ -48038,7 +48556,7 @@
   "note": "Reprint of EX011 (same name on the Fandom set page); added by tools/master/resolve_stubs.py.",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4
   },
   "effects": [
    {
@@ -49576,7 +50094,7 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "keyword": "Charge"
   },
   "effects": [
    {
@@ -50868,7 +51386,9 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Zombie"
+   ]
   },
   "effects": [
    {
@@ -51771,7 +52291,8 @@
      ]
     },
     "if": {
-     "byOpp": true
+     "byOpp": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -61483,7 +62004,7 @@
   "rcode": "U",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4
   },
   "effects": [
    {
@@ -61887,7 +62408,11 @@
      1,
      2,
      3
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -63105,7 +63630,7 @@
   "rcode": "X",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4
   },
   "effects": [
    {
@@ -66948,6 +67473,10 @@
       "Kamen"
      ],
      "type": "Spirit"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
     }
    },
    {
@@ -72020,7 +72549,8 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4,
+   "nexus": true
   },
   "effects": [
    {
@@ -78055,7 +78585,9 @@
       "n": 3,
       "match": {
        "name": [
-        "HeavenlyDemon"
+        "HeavenlyDemon",
+        "Divine Demon-God",
+        "Tenma Nobunaga"
        ],
        "notName": [
         "Owari"
@@ -78256,7 +78788,11 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4,
+   "family": [
+    "Heavenly Demon King",
+    "Evil Shadow"
+   ]
   },
   "effects": [
    {
@@ -78505,7 +79041,8 @@
       "max": 15
      }
     ],
-    "raw": "Core Charge: (Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more) ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus."
+    "raw": "Core Charge: (Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more) ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.",
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",
@@ -85929,6 +86466,9 @@
         ],
         "name": [
          "Apollon"
+        ],
+        "notName": [
+         "Apollonia"
         ]
        },
        {

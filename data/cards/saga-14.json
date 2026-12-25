@@ -96,7 +96,10 @@
      "name": [
       "Siegfried"
      ],
-     "color": "red"
+     "color": "red",
+     "notName": [
+      "Siegfrieden"
+     ]
     }
    }
   ]
@@ -462,10 +465,7 @@
      },
      {
       "do": "DESTROY",
-      "bpLe": 10000,
-      "if": {
-       "prev": true
-      }
+      "bpLe": 10000
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, destroy an opposing 10000 BP or less Spirit."
@@ -6825,10 +6825,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      },
      {
       "do": "DISCARD_HAND",
@@ -6842,11 +6839,11 @@
     "lv": [
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "MILL_OPP",
-      "n": 3
+      "n": 3,
+      "may": true
      },
      {
       "do": "DESTROY",
@@ -9878,10 +9875,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, draw a card."
@@ -9901,13 +9895,7 @@
       "nexus": true,
       "noFx": true,
       "if": {
-       "ctrl": {
-        "type": "Spirit",
-        "colors": [
-         "red"
-        ],
-        "braved": true
-       }
+       "ownBraveColor": "red"
       }
      }
     ],
@@ -14299,7 +14287,11 @@
     "optional": true,
     "match": {
      "name": [
-      "Sieg"
+      "Sieg",
+      "G Clef Cat"
+     ],
+     "notName": [
+      "SiegeTrooper"
      ]
     },
     "if": {
@@ -15213,11 +15205,11 @@
     ],
     "once": true,
     "sameName": true,
-    "optional": true,
     "actions": [
      {
       "do": "MILL_OPP",
-      "n": 10
+      "n": 10,
+      "may": true
      },
      {
       "do": "DESTROY_TOTAL",
@@ -16629,10 +16621,7 @@
       "do": "BP_TARGET",
       "n": 5000,
       "to": "self",
-      "battle": true,
-      "if": {
-       "prev": true
-      }
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2] (When Blocks) Your counter +2. Then, during this battle, this Spirit gains +5000 BP."
@@ -21105,8 +21094,11 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "bpEqSelf": true
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpEqSelf": true
+      }
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You can destroy a Spirit with the same BP as this Spirit."

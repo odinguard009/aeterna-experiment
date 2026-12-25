@@ -782,9 +782,10 @@
     },
     "actions": [
      {
-      "do": "SELF_TO_HAND"
+      "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "alsoAdvent": true
    }
   ]
  },
@@ -982,14 +983,10 @@
      2
     ],
     "if": {
-     "counterIn": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-     ]
+     "not": {
+      "counterGe": 6,
+      "handLe": 5
+     }
     },
     "actions": [
      {
@@ -1316,7 +1313,8 @@
       "max": 15
      }
     ],
-    "raw": "{{tk|Core Charge:|(Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more)}} ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus."
+    "raw": "{{tk|Core Charge:|(Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more)}} ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.",
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",
@@ -1530,7 +1528,7 @@
   "id": "BSC48-X08",
   "fxComplete": true,
   "manifest": {
-   "name": "Dairokuten Maou",
+   "name": "Contractor Dairokuten Maou",
    "counterGe": 3,
    "turn": "EITHER_ATTACK"
   },

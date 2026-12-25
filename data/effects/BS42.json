@@ -173,7 +173,12 @@
       "do": "RETURN_TRASH",
       "match": {
        "name": [
-        "Makai"
+        "Makai",
+        "SevenShogun",
+        "EvilTactician Hellmia",
+        "Marquis Cocytus",
+        "Count Wyhl",
+        "EvilAdmiral Negapluto"
        ]
       }
      }

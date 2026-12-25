@@ -104499,6 +104499,19 @@
   "M_BY_DOING",
   "T_MANIFESTS"
  ],
+ "P26-01": [
+  "A_BP_PLUS",
+  "A_SUMMON_FREE",
+  "A_SYMBOL",
+  "C_ONCE",
+  "K_BURST",
+  "K_GRANDWALKER",
+  "K_ULTIMATE",
+  "M_OPTIONAL",
+  "M_THEN",
+  "A_SYMBOL_PLUS",
+  "A_REMOVED_ZONE"
+ ],
  "PB01-H01": [
   "A_BP_PLUS",
   "A_VOID",
@@ -108452,6 +108465,16 @@
   "M_THEN",
   "A_REMOVED_ZONE"
  ],
+ "PX26-21": [
+  "T_SUMMONED",
+  "T_REVEALED",
+  "A_DRAW",
+  "A_BP_PLUS",
+  "A_SUMMON_FREE",
+  "K_BURST",
+  "M_OPTIONAL",
+  "M_IF_YOU_DO"
+ ],
  "RP26-01": [
   "C_LEVEL",
   "S_MUST_BLOCK"
@@ -108477,10 +108500,33 @@
   "A_BP_PLUS",
   "C_LEVEL"
  ],
+ "RP26-06": [
+  "A_EXHAUST",
+  "C_LEVEL",
+  "S_MUST_BLOCK"
+ ],
+ "RP26-07": [
+  "T_ATTACKS",
+  "A_REFRESH",
+  "A_TRASH_TO_RESERVE",
+  "C_LEVEL"
+ ],
  "RPX26-01": [
   "T_SUMMONED",
   "A_BP_PLUS",
   "C_LEVEL"
+ ],
+ "RPX26-02": [
+  "T_SUMMONED",
+  "A_VOID",
+  "A_EXHAUST",
+  "C_CONTROL",
+  "C_LEVEL",
+  "K_TOKEN",
+  "M_OPTIONAL",
+  "M_THEN",
+  "A_SEND_TOKEN",
+  "K_STANDARD_INVOKE"
  ],
  "SD01-001": [],
  "SD01-002": [],

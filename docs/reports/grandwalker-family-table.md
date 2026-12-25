@@ -46,7 +46,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS71-CX02 The SkyContractor Ra-Harakhti | Contract | 兵虫 | Weapon Insect |  | 31 | 31 | 1 | 3% | 31 | 1 |
 | BS71-CX02 The SkyContractor Ra-Harakhti | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
 | BS71-CX02 The SkyContractor Ra-Harakhti | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
-| BS71-CX03 The SilverArmContractor Nuadha | Contract | 鱗徒 | Scalostle |  | 26 | 26 | 26 | 100% | 26 | 26 |
+| BS71-CX03 The SilverArmContractor Nuadha | Contract | 鱗徒 | Scalostle |  | 26 | 26 | 24 | 92% | 26 | 24 |
 | BS71-CX03 The SilverArmContractor Nuadha | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
 | BS71-CX03 The SilverArmContractor Nuadha | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS70-CX01 The CurseConsortContractor Hera | Contract | 呪鬼 | Ogre Wizard |  | 79 | 79 | 7 | 9% | 152 | 36 |

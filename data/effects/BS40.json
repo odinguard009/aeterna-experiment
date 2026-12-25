@@ -442,7 +442,8 @@
     "match": {
      "color": "red",
      "advented": true
-    }
+    },
+    "alsoAdvent": true
    }
   ],
   "fxComplete": true
@@ -676,7 +677,8 @@
     "match": {
      "color": "purple",
      "advented": true
-    }
+    },
+    "alsoAdvent": true
    }
   ],
   "fxComplete": true
@@ -1424,7 +1426,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -1434,7 +1435,8 @@
         "Antman"
        ]
       },
-      "from": "hand"
+      "from": "hand",
+      "may": true
      },
      {
       "do": "DRAW",

@@ -29,10 +29,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Attacks) Your counter +1. Then, draw a card."
@@ -162,10 +159,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Attacks) Your counter +1. Then, draw a card."
@@ -246,7 +240,8 @@
     ],
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "anyLeave": true
    }
   ]
  },

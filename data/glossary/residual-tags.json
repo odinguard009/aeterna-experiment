@@ -74374,6 +74374,9 @@
   "S_UNAFFECTED",
   "T_ATTACKS"
  ],
+ "BS72-066": [
+  "K_BRAVE"
+ ],
  "BS72-067": [
   "A_CORE_TO_SELF",
   "A_EXHAUST",
@@ -75731,6 +75734,9 @@
   "K_ULTIMATE",
   "M_OPTIONAL",
   "T_ATTACKS"
+ ],
+ "BS74-067": [
+  "K_BRAVE"
  ],
  "BS74-069": [
   "A_COUNTER",
@@ -85102,6 +85108,19 @@
   "T_ATTACKS",
   "T_MANIFESTS"
  ],
+ "P26-01": [
+  "A_BP_PLUS",
+  "A_REMOVED_ZONE",
+  "A_SUMMON_FREE",
+  "A_SYMBOL",
+  "A_SYMBOL_PLUS",
+  "C_ONCE",
+  "K_BURST",
+  "K_GRANDWALKER",
+  "K_ULTIMATE",
+  "M_OPTIONAL",
+  "M_THEN"
+ ],
  "PB01-H01": [
   "A_BP_PLUS",
   "A_LIFE_TO_RESERVE",
@@ -89003,34 +89022,14 @@
   "T_ATTACKS",
   "T_REVEALED"
  ],
- "RP26-01": [
-  "C_LEVEL",
-  "S_MUST_BLOCK"
- ],
- "RP26-02": [
-  "A_REFRESH",
-  "C_LEVEL"
- ],
- "RP26-03": [
-  "A_BP_MINUS",
-  "C_LEVEL",
+ "PX26-21": [
+  "A_BP_PLUS",
+  "A_DRAW",
+  "A_SUMMON_FREE",
+  "K_BURST",
+  "M_IF_YOU_DO",
   "M_OPTIONAL",
-  "M_THEN"
- ],
- "RP26-04": [
-  "A_BP_PLUS",
-  "A_EXHAUST",
-  "C_LEVEL",
-  "T_BLOCKS"
- ],
- "RP26-05": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
- "RPX26-01": [
-  "A_BP_PLUS",
-  "C_LEVEL",
+  "T_REVEALED",
   "T_SUMMONED"
  ],
  "SD01-003": [

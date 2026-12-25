@@ -29,6 +29,7 @@ function bounceCard(owner, t, to) {                   // return a field card to 
   if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key && (flagActive(owner, 'REMAIN_RETURN', t) || leaveHook(owner, t, 'returned', false))) { t.exhausted = true; log(`${CARDS[t.id].name} remains on the Field, exhausted.`); return; }      // v404
   if (!removeFrom(owner.spirits, t)) removeFrom(owner.nexus, t);
   fxLeft(owner, 'returned');
+  if (!wasSpirit && CARDS[t.id].type === 'Nexus') nexusLeft(owner, t);
   if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key) { t.noFx = bounceLocked(owner); leaveEvent(owner, t, true, true); delete t.noFx; }   // v0.73 LEAVES: returned by an opposing effect
   releaseCores(owner, t);
   t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.viaFC = false; t.viaHS = false; t.legacyN = 0; t.viaFx = false;
@@ -77,12 +78,13 @@ function releaseCores(p, i) {                          // official: a Grandwalke
   if (isCountLv(CARDS[i.id])) { p.void += i.cores; if (i.cores) nexusVoided(p, i.uid); } else p.reserve.n += i.cores;
   if (i.soul) p.reserve.soul = true;
 }
+const nexusLeft = (p, n) => { if (nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: n, left: true, byOppFx: !!G.fxBy && G.fxBy !== p.key }); };      // v671 heard by ALLY_NEXUS_DESTROYED entries with anyLeave
 function removeNexus(p, n, why) {
   if (why === 'destroyed' && nexusShielded(p, n)) return;
   if (why === 'destroyed' && rebirthLeave(p, n)) return;
   if (!removeFrom(p.nexus, n)) return;
   if (why === 'destroyed') { n.lostLv = lvIndex(n); const o = !!G.fxBy && G.fxBy !== p.key; if (!n.noFx && G.evQ && (CARDS[n.id].effects || []).some(e => e.trigger === 'DESTROYED')) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: n, byOpp: o, byOppFx: o }); }      // v608 a Nexus's own (When Destroyed)
-  delete n.noFx;
+  delete n.noFx; if (why !== 'destroyed') nexusLeft(p, n);
   if (why === 'destroyed' && nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });
   if (why === 'destroyed' && G.fxBy && G.fxBy !== p.key && !n.token && p.burst && ((CARDS[p.burst.id].burst || {}).types || []).includes('Nexus')) G.burstQ.push({ key: p.key, inst: n });
   releaseCores(p, n);

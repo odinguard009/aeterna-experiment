@@ -3478,7 +3478,7 @@
   "mechanics": [
    "Contract Field"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 10000,
@@ -3515,6 +3515,9 @@
     },
     "noStack": true
    }
+  ],
+  "residual": [
+   "This card/Brave is not counted in the number of Braves your mono-blue \"Contractor Nuadha\" can be combined with."
   ]
  },
  {
@@ -6325,7 +6328,8 @@
     "sameName": true,
     "optional": true,
     "if": {
-     "hasName": "Contractor Yum-Kaax"
+     "controlName": "Contractor Yum-Kaax",
+     "step": "MAIN"
     },
     "actions": [
      {
@@ -6343,7 +6347,8 @@
     "sameName": true,
     "optional": true,
     "if": {
-     "hasName": "Contractor Yum-Kaax"
+     "controlName": "Contractor Yum-Kaax",
+     "step": "MAIN"
     },
     "actions": [
      {
@@ -6724,8 +6729,7 @@
      {
       "do": "REBIRTH_FLIP"
      }
-    ],
-    "raw": "[LV2] Flash - (Either Attack Step) By sending your (Soul Core) to the Trash, flip this Spirit."
+    ]
    }
   ]
  },
@@ -6899,7 +6903,6 @@
      2
     ],
     "once": true,
-    "optional": true,
     "if": {
      "controlName": "Contractor Yum-Kaax"
     },
@@ -6907,14 +6910,16 @@
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1,
       "if": {
        "bedsGe": 3
-      }
+      },
+      "may": true
      }
     ]
    },
@@ -8800,27 +8805,37 @@
     "sameName": true,
     "actions": [
      {
-      "do": "RETURN_TRASH",
-      "all": true,
-      "match": {
-       "anyOf": [
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
         {
-         "family": [
-          "Prismwing"
-         ],
-         "type": "Magic",
-         "color": "yellow"
-        },
+         "do": "RETURN_TRASH",
+         "all": true,
+         "match": {
+          "family": [
+           "Prismwing"
+          ],
+          "type": "Magic",
+          "color": "yellow"
+         },
+         "anyType": true
+        }
+       ],
+       [
         {
-         "family": [
-          "Grandstone"
-         ],
-         "type": "Nexus",
-         "color": "yellow"
+         "do": "RETURN_TRASH",
+         "all": true,
+         "match": {
+          "family": [
+           "Grandstone"
+          ],
+          "type": "Nexus",
+          "color": "yellow"
+         },
+         "anyType": true
         }
        ]
-      },
-      "anyType": true
+      ]
      }
     ]
    }
@@ -10458,7 +10473,10 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, this Spirit can refresh."
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, this Spirit can refresh.",
+    "if": {
+     "attackStep": true
+    }
    }
   ]
  },
@@ -10846,7 +10864,8 @@
     "if": {
      "oppTurn": true
     },
-    "notBurstMani": true
+    "notBurstMani": true,
+    "alsoAdvent": true
    }
   ],
   "revive": true
@@ -10989,7 +11008,10 @@
       }
      }
     ],
-    "raw": "{{cs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, by returning one of your non-battling Yellow-only Spirits to the Hand, summon/deploy from your Hand a \"Prismwing\" family card with a cost inferior to the returned target, without paying the cost."
+    "raw": "{{cs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, by returning one of your non-battling Yellow-only Spirits to the Hand, summon/deploy from your Hand a \"Prismwing\" family card with a cost inferior to the returned target, without paying the cost.",
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "OWN_RETURNED",
@@ -11003,7 +11025,11 @@
       "n": 3,
       "battle": true
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -11422,12 +11448,12 @@
      2
     ],
     "once": true,
-    "optional": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
       "n": 3,
-      "to": "self"
+      "to": "self",
+      "may": true
      },
      {
       "do": "VOID_TO_BEDS",
@@ -11473,7 +11499,6 @@
      2
     ],
     "noStack": true,
-    "optional": true,
     "match": {
      "family": [
       "Concluser",
@@ -11489,7 +11514,8 @@
      },
      {
       "do": "HEAVY_EXHAUST_OPP",
-      "n": 1
+      "n": 1,
+      "may": true
      }
     ],
     "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"Concluser\"/\"Fungal Tree\" family Spirit attacks, you can send out one of your \"Fungal Bed\" Tokens. Then, you can heavy exhaust an opposing Spirit/Ultimate."
@@ -11982,6 +12008,7 @@
   "highSpeed": true,
   "highSpeedOnce": true,
   "highSpeedIf": {
+   "step": "ATTACK",
    "oppTurn": true
   },
   "effects": [
@@ -12674,7 +12701,8 @@
      "FLASH"
     ],
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "attackStep": true
     },
     "actions": [
      {
@@ -13003,7 +13031,8 @@
        "family": [
         "Lava Fish"
        ]
-      }
+      },
+      "onlyCards": true
      }
     ],
     "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
@@ -15523,7 +15552,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -15534,7 +15562,8 @@
       "do": "REFRESH",
       "if": {
        "prev": true
-      }
+      },
+      "may": true
      }
     ],
     "alsoBlocks": true,
@@ -16756,7 +16785,7 @@
    "Contract Field",
    "Grandwalker Nexus"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); gaps the export lacks (Neo-Core Charge target, Brave BP+ and combine condition, Nexus levels) filled from cardrush-bs.jp; not yet checked against the card image.",
   "brave": {
    "bp": 2000,
@@ -16802,7 +16831,10 @@
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "residual": [
+   "This card/Brave is not counted in the number of Braves your mono-blue \"Contractor Nuadha\" can be combined with."
+  ]
  },
  {
   "id": "BS74-068",
@@ -17105,7 +17137,6 @@
       "rest": "bottom"
      }
     ],
-    "noStack": true,
     "raw": "(Can't Stack) When this card enters Soul State, you can deploy it. [LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, if you have five or less cards in Soul State, you can reveal a card from your decktop. If that's \"Contractor Mitra\", or an \"Awakened Dragon\" family card, you can let it enter Soul State. Return any remaining card to the deckbottom. [LV2] The effects of opposing Spirits/Ultimates returned to the Hand/Deck via your \"Awakened Dragon\" family \"Hand/Deck Returning\" effects can't activate."
    },
    {
@@ -17806,7 +17837,7 @@
      "zeroDestroy": true,
      "ignoreImmune": true,
      "if": {
-      "hasName": "Contractor Morrigan"
+      "controlName": "Contractor Morrigan"
      }
     },
     {
@@ -17815,7 +17846,7 @@
      "zeroDestroy": true,
      "if": {
       "not": {
-       "hasName": "Contractor Morrigan"
+       "controlName": "Contractor Morrigan"
       }
      }
     },
@@ -18098,7 +18129,10 @@
       "symbolsLe": 1
      }
     ],
-    "once": false
+    "once": false,
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -18123,7 +18157,10 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    }
   ],
   "bicon": [
@@ -18349,7 +18386,10 @@
       "orReturn": true
      }
     ],
-    "once": false
+    "once": false,
+    "if": {
+     "attackStep": true
+    }
    }
   ],
   "fxComplete": true,
@@ -19714,7 +19754,15 @@
     "to": "own",
     "match": {
      "name": [
-      "Crimson",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
+      "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm"
      ]
     }
@@ -19792,7 +19840,15 @@
     ],
     "match": {
      "name": [
-      "Crimson",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
+      "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm"
      ]
     },
@@ -19854,7 +19910,15 @@
     "optional": true,
     "match": {
      "name": [
-      "Crimson",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
+      "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm"
      ]
     },
@@ -20310,7 +20374,10 @@
      2,
      3
     ],
-    "flag": "CORES_DRAW"
+    "flag": "CORES_DRAW",
+    "if": {
+     "step": "ATTACK"
+    }
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -20329,12 +20396,25 @@
       "do": "RETURN_TRASH",
       "match": {
        "name": [
-        "Crimson"
+        "CrimsonDragonStar",
+        "CrimsonS",
+        "CrimsonT",
+        "Crimson Meteor Defense",
+        "Crimson Howling Effect",
+        "Crimson Lavafalls",
+        "Ruby Empty Sky",
+        "Crimson Crater",
+        "Crimson Flame"
        ]
       },
       "anyType": true
      }
-    ]
+    ],
+    "lifeFx": "by",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ],
   "note": "Wired: Awaken (Flash, human only; the CPU does not use it), draw once per turn when your effects send cores to it, LV2-3 return a Crimson from the Trash. Flash with no step restriction can also be used in the Main Step (official rule).",
@@ -20610,7 +20690,15 @@
      "n": 10000,
      "match": {
       "name": [
-       "Crimson",
+       "CrimsonDragonStar",
+       "CrimsonS",
+       "CrimsonT",
+       "Crimson Meteor Defense",
+       "Crimson Howling Effect",
+       "Crimson Lavafalls",
+       "Ruby Empty Sky",
+       "Crimson Crater",
+       "Crimson Flame",
        "Wurm"
       ]
      }
@@ -20638,7 +20726,15 @@
       "n": 5,
       "match": {
        "name": [
-        "Crimson",
+        "CrimsonDragonStar",
+        "CrimsonS",
+        "CrimsonT",
+        "Crimson Meteor Defense",
+        "Crimson Howling Effect",
+        "Crimson Lavafalls",
+        "Ruby Empty Sky",
+        "Crimson Crater",
+        "Crimson Flame",
         "Wurm"
        ]
       },
@@ -21996,8 +22092,7 @@
       "do": "DRAW",
       "n": 1,
       "if": {
-       "oppHandGe": 6,
-       "prev": true
+       "oppHandGe": 6
       },
       "may": true
      }
@@ -22021,8 +22116,7 @@
       "do": "DRAW",
       "n": 1,
       "if": {
-       "oppHandGe": 6,
-       "prev": true
+       "oppHandGe": 6
       },
       "may": true
      }
@@ -22133,7 +22227,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -23079,7 +23172,8 @@
        }
       ]
      }
-    ]
+    ],
+    "noBurst": true
    }
   ],
   "residual": [],
@@ -24052,7 +24146,10 @@
       }
      }
     ],
-    "raw": "[Mirage COST 2] During Set (Flash)(Either Attack Step): once per turn, by sending your Soul Core from your Nexus to the Trash, destroy an opposing 10000 BP or less Spirit. [LV1] When the opponent would activate any Deck-discarding effect, by sending your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus, during this turn, cards can't be discarded from either player's deck."
+    "raw": "[Mirage COST 2] During Set (Flash)(Either Attack Step): once per turn, by sending your Soul Core from your Nexus to the Trash, destroy an opposing 10000 BP or less Spirit. [LV1] When the opponent would activate any Deck-discarding effect, by sending your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus, during this turn, cards can't be discarded from either player's deck.",
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -25753,8 +25850,7 @@
        ]
       ]
      }
-    ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) By exhausting two \"Fungal Bed\" you control, either heavy exhaust an opposing Spirit/Ultimate, or refresh one of your Spirits/Ultimates."
+    ]
    }
   ]
  },
@@ -25894,8 +25990,7 @@
       },
       "may": true
      }
-    ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, during this turn, an opposing Spirit/Ultimate becomes 1000 BP. Then, you can immediately use one of the Flash effects of a \"Prismwing\" family Magic card from your Trash, without paying the cost."
+    ]
    }
   ]
  },
@@ -26910,7 +27005,7 @@
       "perDistinctSoul": true
      },
      {
-      "do": "SOUL_CORE_TO_TRASH",
+      "do": "SOUL_CORE_TO_SELF",
       "if": {
        "putGe": 3,
        "viaEffect": true
@@ -30951,9 +31046,10 @@
     },
     "actions": [
      {
-      "do": "SELF_TO_HAND"
+      "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "alsoAdvent": true
    }
   ]
  },
@@ -31823,14 +31919,10 @@
      2
     ],
     "if": {
-     "counterIn": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-     ]
+     "not": {
+      "counterGe": 6,
+      "handLe": 5
+     }
     },
     "actions": [
      {
@@ -32999,7 +33091,8 @@
       "max": 15
      }
     ],
-    "raw": "{{tk|Core Charge:|(Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more)}} ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus."
+    "raw": "{{tk|Core Charge:|(Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more)}} ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.",
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",
@@ -33719,7 +33812,7 @@
   "note": "Hand-authored (Lane K priority list). STATIC NO_REFRESH (to:opp) is read by refreshOne.",
   "rcode": "X",
   "manifest": {
-   "name": "Dairokuten Maou",
+   "name": "Contractor Dairokuten Maou",
    "counterGe": 3,
    "turn": "EITHER_ATTACK"
   },

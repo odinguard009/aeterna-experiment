@@ -3,12 +3,12 @@
  "cutoff": "2022-05-28",
  "scope": {
   "total": 4765,
-  "complete": 1308,
+  "complete": 1306,
   "blocked": 1,
-  "open": 3456,
+  "open": 3458,
   "waves": 88,
   "outOfScope": 10612,
-  "undatedCards": 284
+  "undatedCards": 289
  },
  "activeWave": "BS60",
  "waves": [
@@ -3150,7 +3150,7 @@
    "code": "BS72",
    "date": "2025-05-17",
    "total": 99,
-   "complete": 18,
+   "complete": 17,
    "blocked": [],
    "open": [
     "BS72-001",
@@ -3208,6 +3208,7 @@
     "BS72-063",
     "BS72-064",
     "BS72-065",
+    "BS72-066",
     "BS72-067",
     "BS72-069",
     "BS72-070",
@@ -3677,7 +3678,7 @@
    "code": "BS74",
    "date": "2025-11-22",
    "total": 113,
-   "complete": 53,
+   "complete": 52,
    "blocked": [],
    "open": [
     "BS74-003",
@@ -3714,6 +3715,7 @@
     "BS74-063",
     "BS74-065",
     "BS74-066",
+    "BS74-067",
     "BS74-069",
     "BS74-070",
     "BS74-073",
@@ -4476,6 +4478,14 @@
    ]
   },
   {
+   "code": "P26",
+   "cards": 1,
+   "note": "no row in product-dates.json",
+   "ids": [
+    "P26-01"
+   ]
+  },
+  {
    "code": "PX",
    "cards": 19,
    "note": "no release date found",
@@ -4554,7 +4564,7 @@
   },
   {
    "code": "PX26",
-   "cards": 20,
+   "cards": 21,
    "note": "year 2026 in the card number; no release date per card, so it waits",
    "ids": [
     "PX26-01",
@@ -4576,27 +4586,31 @@
     "PX26-17",
     "PX26-18",
     "PX26-19",
-    "PX26-20"
+    "PX26-20",
+    "PX26-21"
    ]
   },
   {
    "code": "RP26",
-   "cards": 5,
+   "cards": 7,
    "note": "year 2026 in the card number; no release date per card, so it waits",
    "ids": [
     "RP26-01",
     "RP26-02",
     "RP26-03",
     "RP26-04",
-    "RP26-05"
+    "RP26-05",
+    "RP26-06",
+    "RP26-07"
    ]
   },
   {
    "code": "RPX26",
-   "cards": 1,
+   "cards": 2,
    "note": "year 2026 in the card number; no release date per card, so it waits",
    "ids": [
-    "RPX26-01"
+    "RPX26-01",
+    "RPX26-02"
    ]
   },
   {

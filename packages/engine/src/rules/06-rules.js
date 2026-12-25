@@ -255,7 +255,7 @@ function effCost(p, card) {                       // cost reduction is mandatory
   let syms; SUM_CARD = card; try { syms = fieldSymbols(p, card.soulReduce, true); } finally { SUM_CARD = null; }
   if (trashSymsOn(p, card)) for (const t of p.trash) for (const x of symbolAttrs(CARDS[t.id])) syms.push(x);   // v0.47 Lightning Tempest: "you can also use symbols from your Trash to reduce the cost; v192 trashSymbolsIf {attacksGe} ("if you've made N or more attacks this turn")
   for (const x of summonSymbols(p, card)) syms.push(x);
-  symFixedOnSummon(p, card, syms);
+  symFixedOnSummon(p, card, syms); syms.push(...freeRedSyms(p, card));
   const extra = extraReduction(p, card), lp = legacyPlan(p, card, syms, extra);
   const r = lp ? lp.total : reductionOf(card, syms, extra);
   const hc = handCostSet(p, card), base = hc == null ? card.cost : hc;

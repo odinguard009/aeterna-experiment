@@ -536,7 +536,7 @@
       ]
      }
     ],
-    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
+    "raw": "[LV1][LV2] {{F Change|\"Zeztz\" & Cost 8/9}} {{Invoke|Main}} Return this exhausted Spirit to the Hand, and you must summon a Cost 8/9 \"Zeztz\" with a different name from your Hand, without paying the cost. You can only use this effect of the same card name once per turn."
    },
    {
     "trigger": "ATTACKS",

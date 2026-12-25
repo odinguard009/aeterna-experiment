@@ -693,7 +693,7 @@ test('K-1751 BS60-016: Purple/White discard draw; Oracle-gated self-destroy for 
   const r = await page.evaluate(`(async () => {
     const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
     const col = k => ids.find(id => sp(id) && BS.CARDS[id].symbol === k && (BS.CARDS[id].colors || [k]).length === 1);
-    const oracle = ids.find(id => BS.CARDS[id].type === 'Spirit' && BS.CARDS[id].name.includes('Oracle'));
+    const oracle = ids.find(id => BS.CARDS[id].type === 'Spirit' && BS.CARDS[id].name.includes('OracleTwentyOne'));
     const gw = cl => ids.find(id => BS.CARDS[id].type === 'Nexus' && (BS.CARDS[id].families || []).includes('Grandwalker') && cl(BS.CARDS[id].cost));
     const dr = async hid => { ${setup} const s = BS.mkInst('BS60-016'); s.cores = 1; P.spirits = [s]; P.hand = [BS.mkInst(hid)]; P.deck = [BS.mkInst(hid)];
       await BS.fireFx(P, 'ATTACKS', s); return [P.trash.length, P.hand.length]; };

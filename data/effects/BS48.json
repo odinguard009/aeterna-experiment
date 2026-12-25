@@ -333,7 +333,13 @@
     "to": "own",
     "match": {
      "name": [
-      "Steel"
+      "SteelMaiden",
+      "SteelK",
+      "SteelT",
+      "SteelAirKnight",
+      "SteelLord",
+      "SteelPaladin",
+      "SteelGoddess"
      ]
     },
     "lv": [
@@ -1024,10 +1030,7 @@
         ],
         "type": "Brave"
        },
-       "rest": "either",
-       "if": {
-        "prev": true
-       }
+       "rest": "either"
       }
      ]
     },
@@ -1285,7 +1288,8 @@
       "n": 1,
       "max": 15
      }
-    ]
+    ],
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",
@@ -1429,7 +1433,8 @@
       "n": 1,
       "max": 15
      }
-    ]
+    ],
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",

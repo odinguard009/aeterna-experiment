@@ -14,7 +14,8 @@
     },
     "if": {
      "byOpp": true,
-     "attackStep": true
+     "attackStep": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -247,7 +248,8 @@
     },
     "if": {
      "byOpp": true,
-     "attackStep": true
+     "attackStep": true,
+     "depleted": false
     },
     "actions": [
      {

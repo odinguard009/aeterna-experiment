@@ -16,10 +16,10 @@ const hasSymbolColor = (s, col) => { const o = ownerOf(s); return (o && symRepla
 function braveFits(b, s) {
   const bc = CARDS[b.id].brave, k = CARDS[s.id];
   if (!bc || b === s || s.brave) return false;
-  if (k.type === 'Nexus') return !!bc.nexus && !(G && [G.p.player, G.p.opponent].some(q => q.spirits.includes(s))) && (k.families || []).includes('Grandwalker') && fxMatch(k, { name: bc.nexus.name });      // About Braves Q1 (p. 69): not while treated as a Spirit
+  if (k.type === 'Nexus') return !!bc.nexus && !(G && [G.p.player, G.p.opponent].some(q => q.spirits.includes(s))) && (k.families || []).includes('Grandwalker') && (bc.nexus === true || fxMatch(k, { name: bc.nexus.name }));      // About Braves Q1 (p. 69): not while treated as a Spirit
   if (k.type === 'Spirit' && (k.effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'CANT_BRAVE' && (!e.lv || e.lv.includes(lvNo(s))))) return false;      // v554 "can't Brave"
   if (bc.symbol && !hasSymbolColor(s, bc.symbol)) return false;
-  return k.type === 'Spirit' && fxMatch(k, { name: bc.name, family: bc.family, costGe: bc.costGe, costLe: bc.costLe });
+  return k.type === 'Spirit' && fxMatch(k, { name: bc.name, family: bc.family, costGe: bc.costGe, costLe: bc.costLe, noText: bc.noText, keyword: bc.keyword });
 }
 const braveTargets = (p, b) => p.spirits.concat(p.nexus).filter(s => braveFits(b, s));
 function combineBrave(p, b, s, side) {             // from the Field (Spirit form) or straight from the Hand (cost already paid); the Brave's cores move onto the Spirit

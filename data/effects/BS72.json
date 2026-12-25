@@ -1177,7 +1177,7 @@
   "mechanics": [
    "Contract Field"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "brave": {
    "bp": 10000,
    "family": [
@@ -1213,6 +1213,9 @@
     },
     "noStack": true
    }
+  ],
+  "residual": [
+   "This card/Brave is not counted in the number of Braves your mono-blue \"Contractor Nuadha\" can be combined with."
   ]
  },
  {

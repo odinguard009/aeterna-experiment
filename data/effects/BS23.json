@@ -229,7 +229,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -240,7 +239,8 @@
        ]
       },
       "from": "trash",
-      "pay": true
+      "pay": true,
+      "may": true
      },
      {
       "do": "DRAW",
@@ -670,7 +670,11 @@
      1,
      2,
      3
-    ]
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ]
  },

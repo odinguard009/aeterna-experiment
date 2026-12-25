@@ -129,13 +129,13 @@ test('K-850 BS01-083 cannot be blocked by red Spirits when it attacks', async ()
   assert.deepEqual([r[0], r[1]], ['ATTACKS', '["red"]'], JSON.stringify(r));
 });
 
-test('K-851 BS01-086 is unaffected by opposing Spirit and Magic effects but not by Nexus effects', async () => {
+test('K-851 BS01-086 is no target of opposing Spirit and Magic effects; Nexus effects and effects without a target reach it', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = true; O.cpu = true;
     const s = BS.mkInst('BS01-086'); s.cores = 1; P.spirits = [s];
     const sp = (id) => ({ p: O, src: BS.mkInst(id), ctx: {} });
-    return [BS.fxImmune(P, s, sp('BS01-001')), BS.fxImmune(P, s, sp('BS01-098')), BS.fxImmune(P, s, sp('BS01-125'))]; })()`);
-  assert.deepEqual(r, [true, false, true], JSON.stringify(r));
+    const f = (id, a) => targetBlocked(P, s, sp(id), a || { do: 'DESTROY' }); return [f('BS01-001'), f('BS01-098'), f('BS01-125'), f('BS01-001', { do: 'DESTROY', all: true })]; })()`);
+  assert.deepEqual(r, [true, false, true, false], JSON.stringify(r));
 });
 
 test('K-852 BS03-149 destroys an opposing Spirit only with 3+ "Fighting Spirit" Spirits (BS03-149)', async () => {

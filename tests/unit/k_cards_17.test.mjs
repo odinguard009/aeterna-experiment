@@ -60,7 +60,7 @@ test('K-318 26RDB01-041 (During Attack): refreshes itself when an opposing Cost 
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player, t = window.SC.tiboar, small = window.SC.oppCost3;
     P.spirits = P.spirits.filter(s => ['26RDB01-041', '26RDB01-033', '26RDB01-036'].includes(s.id)); P.nexus = [];
-    t.exhausted = true; G.step = 5;
+    t.exhausted = true; G.step = 5; G.attacker = t;
     await BS.fireFx(P, 'OPP_DIED', null, { subject: small });
     const on = !t.exhausted;
     t.exhausted = true;

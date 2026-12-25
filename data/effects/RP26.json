@@ -1,33 +1,260 @@
 [
  {
-  "id": "RP26-03",
-  "fxComplete": false,
-  "residual": [
-   "[LV2] (True Release) (During Attack)",
-   "When blocked, you can target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+  "id": "RP26-01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Red Cloud"
+     ]
+    }
+   }
   ],
-  "trueRelease": true
+  "mechanics": [
+   "Clash"
+  ]
+ },
+ {
+  "id": "RP26-02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "attackingOnly": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "[LV2] (During Attack) (Once Per Turn) When only the opposing Spirit is destroyed via BP comparison, this Spirit can refresh."
+   }
+  ],
+  "legacy": true,
+  "mechanics": [
+   "Legacy"
+  ]
+ },
+ {
+  "id": "RP26-03",
+  "fxComplete": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When blocked, you can target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+   }
+  ]
  },
  {
   "id": "RP26-04",
-  "fxComplete": false,
-  "residual": [
-   "[LV1-2] (When Blocks)",
-   "Target an opposing non-attacking 3000 BP or less Spirit. Return it to the Hand.",
-   "[LV2] (True Release) (Either Attack Step)",
-   "For each exhausted Spirit you control, this Spirit gains +1000 BP."
-  ],
-  "trueRelease": true
+  "fxComplete": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 3000,
+      "notAttacking": true
+     }
+    ],
+    "raw": "[LV1-2] (When Blocks) Target an opposing non-attacking 3000 BP or less Spirit. Return it to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "per": {
+     "type": "Spirit",
+     "state": "exhausted"
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "RP26-05",
-  "fxComplete": false,
-  "residual": [
-   "[LV1-2] (During Attack)",
-   "If there is in your Trash, this Spirit gains +3000 BP.",
-   "[LV2] (True Release) (When Attacks)",
-   "Target an opposing 1000 BP or less Spirit. Destroy it. Besides this Spirit, for each \"Purgatory Wings\" family Spirit you control, the targeting BP gets +2000."
+  "fxComplete": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "soulInTrash": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 1000,
+      "bpPer": {
+       "n": 2000,
+       "family": "Purgatory Wings",
+       "other": true
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing 1000 BP or less Spirit. Destroy it. Besides this Spirit, for each \"Purgatory Wings\" family Spirit you control, the targeting BP gets +2000."
+   }
+  ]
+ },
+ {
+  "id": "RP26-06",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "battleBlocked": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit",
+         "bpLe": 4000
+        },
+        {
+         "type": "Spirit",
+         "bpLe": 6000,
+         "exhausted": true
+        }
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (During Attack) At the end of a blocked battle, target an opposing 4000 BP or less Spirit, or an opposing 6000 BP or less exhausted Spirit. Destroy it."
+   }
   ],
-  "trueRelease": true
+  "fxComplete": true,
+  "legacy": true,
+  "mechanics": [
+   "Legacy",
+   "Clash"
+  ]
+ },
+ {
+  "id": "RP26-07",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "timesPer": {
+       "per": {
+        "type": "Spirit",
+        "name": "Zekuga"
+       },
+       "n": 1
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Attacks) (Once Per Turn) For each \"Zekuga\" you control, send a core, besides (Soul Core), from your Trash to this Spirit."
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "[LV2] (During Attack) (Once Per Turn) At the end of battle, this Spirit can refresh."
+   }
+  ],
+  "fxComplete": true,
+  "legacy": true,
+  "mechanics": [
+   "Legacy"
+  ]
  }
 ]

@@ -345,7 +345,7 @@
       "n": 1,
       "if": {
        "not": {
-        "hasNameAny": "The PartnerBug Gataru"
+        "hasNameUnder": "The PartnerBug Gataru"
        }
       }
      },
@@ -353,7 +353,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1,
       "if": {
-       "hasNameAny": "The PartnerBug Gataru"
+       "hasNameUnder": "The PartnerBug Gataru"
       }
      }
     ],
@@ -399,7 +399,7 @@
       "do": "VOID_TO_TRASH",
       "n": 1,
       "if": {
-       "hasNameAny": "The PartnerBug Gataru"
+       "hasNameUnder": "The PartnerBug Gataru"
       },
       "may": true
      }
@@ -424,10 +424,7 @@
      },
      {
       "do": "EXHAUST_OPP",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, exhaust an opposing Spirit.",

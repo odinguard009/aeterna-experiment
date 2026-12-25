@@ -618,7 +618,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -632,7 +631,8 @@
         "white"
        ]
       },
-      "from": "hand"
+      "from": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
@@ -1144,6 +1144,9 @@
     "match": {
      "name": [
       "Pirate"
+     ],
+     "notName": [
+      "PirateDeity Piscegalleon"
      ]
     }
    },
@@ -1165,7 +1168,10 @@
        "name": [
         "Pirate"
        ],
-       "costLe": 6
+       "costLe": 6,
+       "notName": [
+        "PirateDeity Piscegalleon"
+       ]
       }
      }
     ],

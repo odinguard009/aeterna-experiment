@@ -921,7 +921,19 @@
        "to": "own",
        "pick": 1,
        "match": {
-        "name": "Braver"
+        "name": [
+         "Braver",
+         "BlazeEmperor Arc",
+         "DarknessEmperor Zanba",
+         "JungleEmperor Volza",
+         "BlizzardEmperor Ullr",
+         "ShiningEmperor Ryute",
+         "StormEmperor Coyo"
+        ],
+        "notName": [
+         "HellBraver",
+         "Mibrock"
+        ]
        }
       }
      ]

@@ -4432,7 +4432,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When blocked by an opposing 5000 BP or less Spirit, refresh this Spirit."
    }
   ],
   "fxComplete": true
@@ -4889,8 +4890,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When you use a Yellow Magic card, you can target an \"Echochant\" family Spirit you control. During this turn, it can't be blocked."
+    ]
    },
    {
     "trigger": "MAGIC_USED",

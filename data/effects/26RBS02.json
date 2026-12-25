@@ -2969,7 +2969,8 @@
     "if": {
      "byOpp": true,
      "idle": true,
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "depleted": false
     },
     "actions": [
      {
@@ -3812,7 +3813,8 @@
       "do": "SYMBOL_PLUS",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your Spirits with Current ▶ During this battle, this Spirit gains an extra Green symbol."
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -3832,7 +3834,8 @@
        "costLe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When your Spirit with two or more symbols is blocked, you can refresh all your Cost 5 or less Spirits."
    }
   ],
   "trueRelease": true

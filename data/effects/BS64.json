@@ -26,7 +26,10 @@
      "name": [
       "Siegfried"
      ],
-     "color": "red"
+     "color": "red",
+     "notName": [
+      "Siegfrieden"
+     ]
     }
    }
   ]
@@ -94,10 +97,7 @@
      },
      {
       "do": "DESTROY",
-      "bpLe": 10000,
-      "if": {
-       "prev": true
-      }
+      "bpLe": 10000
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, destroy an opposing 10000 BP or less Spirit."

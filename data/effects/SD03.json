@@ -101,7 +101,7 @@
   "fxComplete": true,
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "costGe": 4
   },
   "effects": [
    {
@@ -194,10 +194,7 @@
         ],
         "type": "Brave"
        },
-       "rest": "either",
-       "if": {
-        "prev": true
-       }
+       "rest": "either"
       }
      ]
     },

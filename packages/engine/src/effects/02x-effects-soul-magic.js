@@ -62,10 +62,20 @@ FX_ACTIONS.OPP_FX_LOCK_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if']
   txt: () => "the effects of every opposing Spirit/Nexus can't activate (this turn)", can: () => true,
   run: async c => { c.p.fxLockTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: the effects of every opposing Spirit/Nexus can't activate.`); } };
 
-/* v430 SOUL_CORE_TO_TRASH: "you can send your Soul Core to the Trash" as an effect step (BS75-X08; the Soul Core must be in a place it can leave without depleting a Spirit). */
+/* v430 SOUL_CORE_TO_TRASH: "you can send your Soul Core to the Trash" as an effect step (BS74-CX01; the Soul Core must be in a place it can leave without depleting a Spirit). */
 FX_ACTIONS.SOUL_CORE_TO_TRASH = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => 'send your Soul Core to the Trash', can: c => soulCoreHolder(c.p, null) !== null,
   run: async (c) => { const h = soulCoreHolder(c.p, null); if (h === null) { c.ctx.did = false; return; } if (!c.p.cpu && !(await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: 'Send your Soul Core to the Trash?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) { c.ctx.did = false; return; } soulToTrash(c.p, h); c.ctx.did = true; } };
+/* v671 SOUL_CORE_TO_SELF: "you can put your Soul Core on this Spirit" (BS75-X08), from the Trash, the Reserve or a card it can leave. */
+FX_ACTIONS.SOUL_CORE_TO_SELF = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'put your Soul Core on this Spirit',
+  can: c => !!soulSource(c.p) && !c.src.soul && c.p.spirits.includes(c.src),
+  run: async c => {
+    c.ctx.did = false; if (!FX_ACTIONS.SOUL_CORE_TO_SELF.can(c)) return; const nm = CARDS[c.src.id].name, h = soulSource(c.p);
+    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Put your Soul Core on this Spirit?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) return;
+    if (h === 'trash') c.p.trashCores.soul = false; else if (h === 'reserve') c.p.reserve.soul = false; else h.soul = false;
+    c.src.soul = true; c.ctx.did = true; log(`${nm}: ${poss(c.p)} Soul Core is put on this Spirit.`); io.view({ type: 'board' });
+    await fireFx(c.p, 'SOUL_PLACED', c.src, { subject: c.src });
+  } };
 
 /* v435 BS74-X06 Lord-Dragon-Glazar: card field soulBurst ("(Once per Turn: Same Name) When your cards enter Soul State, and there are five or more cards in Soul State, you can immediately
    activate the Soul Burst of this set card / this card in Soul State"): soulEnterHook queues SOUL_BURST, soulBurstCheck runs the Burst through maybeBurst1 (ctx.force skips the "when", ctx.fromSoul = the card in Soul State).
@@ -208,7 +218,7 @@ Object.assign(FX_ACTIONS, {
   OPP_LV_COST_UP: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'during this turn, the LV cost of every opposing Spirit/Ultimate gets +1', cands: () => [1], can: () => true,
     run: async c => { c.opp.lvCostUp = G.turnNo; log(`${_pn(c)}: during this turn, the LV cost of ${poss(c.opp)} Spirits/Ultimates gets +1.`); io.view({ type: 'board' }); } },
   OPP_CORES_UNTIL_ONE: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'send cores from an opposing Spirit/Ultimate/Nexus to the Reserve until one core remains on it',
-    cands: c => c.opp.spirits.concat(c.opp.nexus).filter(t => totalCores(t) > 1 && t.cores > 0 && !fxImmune(c.opp, t)),
+    cands: c => c.opp.spirits.concat(c.opp.nexus.filter(x => !isGW(x))).filter(t => totalCores(t) > 1 && t.cores > 0 && !fxImmune(c.opp, t)),
     can: c => FX_ACTIONS.OPP_CORES_UNTIL_ONE.cands(c).length > 0,
     run: async c => {
       const L = FX_ACTIONS.OPP_CORES_UNTIL_ONE.cands(c); if (!L.length) { c.ctx.did = false; return; }

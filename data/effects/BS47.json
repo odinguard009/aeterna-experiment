@@ -1542,7 +1542,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "BURST_SET",
@@ -1603,7 +1604,10 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    }
   ]
  },
@@ -1656,7 +1660,8 @@
      }
     ],
     "once": true,
-    "raw": "Grand Field [LV2] (Your Main Step) This Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue."
+    "raw": "Grand Field [LV2] (Your Main Step) This Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",

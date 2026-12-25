@@ -352,8 +352,7 @@
       "to": "deckBottom",
       "kind": "nexus"
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) You can return an opposing Nexus to the deckbottom."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -399,8 +398,7 @@
       "to": "hand",
       "bpLe": 7000
      }
-    ],
-    "raw": "[LV2] Flash - (Either Attack Step) Once per turn, by paying two costs, return an opposing 7000 BP or less Spirit to the Hand."
+    ]
    }
   ],
   "fxComplete": true

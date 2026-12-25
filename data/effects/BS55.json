@@ -89,7 +89,9 @@
      "match": {
       "name": [
        "HeavenlyDemon",
-       "Six Heaven"
+       "Six Heaven",
+       "Divine Demon-God",
+       "Tenma Nobunaga"
       ]
      },
      "if": {
@@ -1186,7 +1188,10 @@
      "do": "DESTROY",
      "exhaustedOnly": true,
      "if": {
-      "controlName": "DragonKnight"
+      "controlName": [
+       "DragonKnight",
+       "DinosaurKnight Rajiard"
+      ]
      }
     }
    ]

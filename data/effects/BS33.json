@@ -406,10 +406,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      },
      {
       "do": "DESTROY",

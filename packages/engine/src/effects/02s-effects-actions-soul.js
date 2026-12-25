@@ -190,7 +190,7 @@ Object.assign(FX_ACTIONS, {
         let t = null;
         if (a.onlyCards && !L.length) break;
         if (a.one && fixed !== undefined) t = fixed;
-        else if (c.p.cpu) t = L.filter(x => CARDS[x.id].type === 'Spirit').sort((x, y) => bpOf(y) - bpOf(x))[0] || null;
+        else if (c.p.cpu) t = L.filter(x => CARDS[x.id].type === 'Spirit').sort((x, y) => bpOf(y) - bpOf(x))[0] || (a.onlyCards ? L[0] : null);
         else if (a.onlyCards && L.length === 1) t = L[0];
         else {
           const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Core ${j + 1} of up to ${a.n} from your Trash: where does it go?`,

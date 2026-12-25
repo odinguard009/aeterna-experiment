@@ -5,6 +5,7 @@
   "highSpeed": true,
   "highSpeedOnce": true,
   "highSpeedIf": {
+   "step": "ATTACK",
    "oppTurn": true
   },
   "effects": [
@@ -471,7 +472,8 @@
      "FLASH"
     ],
     "if": {
-     "oppTurn": true
+     "oppTurn": true,
+     "attackStep": true
     },
     "actions": [
      {
@@ -702,7 +704,8 @@
        "family": [
         "Lava Fish"
        ]
-      }
+      },
+      "onlyCards": true
      }
     ],
     "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
@@ -1896,7 +1899,6 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -1907,7 +1909,8 @@
       "do": "REFRESH",
       "if": {
        "prev": true
-      }
+      },
+      "may": true
      }
     ],
     "alsoBlocks": true,
@@ -2534,7 +2537,7 @@
    "Contract Field",
    "Grandwalker Nexus"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "brave": {
    "bp": 2000,
    "family": [
@@ -2575,6 +2578,9 @@
     "n": 1,
     "nexusBrave": true
    }
+  ],
+  "residual": [
+   "This card/Brave is not counted in the number of Braves your mono-blue \"Contractor Nuadha\" can be combined with."
   ]
  },
  {
@@ -2729,7 +2735,6 @@
       "rest": "bottom"
      }
     ],
-    "noStack": true,
     "raw": "(Can't Stack) When this card enters Soul State, you can deploy it. [LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, if you have five or less cards in Soul State, you can reveal a card from your decktop. If that's \"Contractor Mitra\", or an \"Awakened Dragon\" family card, you can let it enter Soul State. Return any remaining card to the deckbottom. [LV2] The effects of opposing Spirits/Ultimates returned to the Hand/Deck via your \"Awakened Dragon\" family \"Hand/Deck Returning\" effects can't activate."
    },
    {
@@ -3143,7 +3148,7 @@
      "zeroDestroy": true,
      "ignoreImmune": true,
      "if": {
-      "hasName": "Contractor Morrigan"
+      "controlName": "Contractor Morrigan"
      }
     },
     {
@@ -3152,7 +3157,7 @@
      "zeroDestroy": true,
      "if": {
       "not": {
-       "hasName": "Contractor Morrigan"
+       "controlName": "Contractor Morrigan"
       }
      }
     },
@@ -3436,7 +3441,10 @@
       "symbolsLe": 1
      }
     ],
-    "once": false
+    "once": false,
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -3461,7 +3469,10 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    }
   ],
   "revive": true,
@@ -3640,7 +3651,10 @@
       "orReturn": true
      }
     ],
-    "once": false
+    "once": false,
+    "if": {
+     "attackStep": true
+    }
    }
   ],
   "fxComplete": true,

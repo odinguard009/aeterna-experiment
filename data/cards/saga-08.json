@@ -1525,7 +1525,8 @@
     "match": {
      "color": "red",
      "advented": true
-    }
+    },
+    "alsoAdvent": true
    }
   ],
   "fxComplete": true,
@@ -2063,7 +2064,8 @@
     "match": {
      "color": "purple",
      "advented": true
-    }
+    },
+    "alsoAdvent": true
    }
   ],
   "fxComplete": true,
@@ -5113,7 +5115,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -5123,7 +5124,8 @@
         "Antman"
        ]
       },
-      "from": "hand"
+      "from": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
@@ -7906,7 +7908,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "SUMMON_HAND",
@@ -7920,7 +7921,8 @@
         "white"
        ]
       },
-      "from": "hand"
+      "from": "hand",
+      "may": true
      },
      {
       "do": "DRAW",
@@ -9954,6 +9956,9 @@
     "match": {
      "name": [
       "Pirate"
+     ],
+     "notName": [
+      "PirateDeity Piscegalleon"
      ]
     }
    },
@@ -9975,7 +9980,10 @@
        "name": [
         "Pirate"
        ],
-       "costLe": 6
+       "costLe": 6,
+       "notName": [
+        "PirateDeity Piscegalleon"
+       ]
       }
      }
     ],
@@ -12452,7 +12460,12 @@
       "do": "RETURN_TRASH",
       "match": {
        "name": [
-        "Makai"
+        "Makai",
+        "SevenShogun",
+        "EvilTactician Hellmia",
+        "Marquis Cocytus",
+        "Count Wyhl",
+        "EvilAdmiral Negapluto"
        ]
       }
      }
@@ -20810,10 +20823,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, discard a card from your Hand."
@@ -20832,6 +20842,9 @@
       "match": {
        "name": [
         "Pirate"
+       ],
+       "notName": [
+        "PirateDeity Piscegalleon"
        ]
       }
      }

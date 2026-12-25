@@ -417,7 +417,6 @@
        "n": 1,
        "toReserve": true,
        "if": {
-        "prev": true,
         "ctrl": {
          "type": "Spirit",
          "colors": [

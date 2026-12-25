@@ -1948,7 +1948,7 @@
     },
     "match": {
      "name": [
-      "Genji"
+      "GenjiEightKnights"
      ]
     }
    }
@@ -5076,7 +5076,8 @@
       "if": {
        "selfSoul": true
       },
-      "costLe": 6
+      "costLe": 6,
+      "may": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) Draw a card. If (Soul Core) is on this Spirit, also, you can summon a Cost 6 or less \"Vassal\" family Spirit card from your Hand, without paying the cost."
@@ -11850,10 +11851,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      },
      {
       "do": "DESTROY",
@@ -14852,7 +14850,9 @@
     ],
     "per": {
      "type": "Spirit",
-     "name": "Genji"
+     "name": [
+      "GenjiEightKnights"
+     ]
     },
     "raw": "[LV1][LV2][LV3] For each \"Genji\"-named Spirit you control, this Spirit gains +3000 BP."
    }

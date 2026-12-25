@@ -1303,7 +1303,8 @@
       "n": 1,
       "max": 15
      }
-    ]
+    ],
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",

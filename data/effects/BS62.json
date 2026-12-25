@@ -225,10 +225,7 @@
      {
       "do": "DESTROY",
       "costLe": 4,
-      "exhaustedOnly": true,
-      "if": {
-       "prev": true
-      }
+      "exhaustedOnly": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Your counters +1. Then, destroy an opposing exhausted Cost 4 or less Spirit."
@@ -447,7 +444,7 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 2,
       "if": {
-       "hasNameAny": "The PartnerWolf Lampo"
+       "hasNameUnder": "The PartnerWolf Lampo"
       }
      }
     ],

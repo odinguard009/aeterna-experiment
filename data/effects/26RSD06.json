@@ -268,7 +268,8 @@
       "perN": 2
      }
     ],
-    "raw": "[LV2] (Your End Step) (Can't Stack) For every two Nexuses you control, you can target one \"Ferobeast\" family Spirit you control. Refresh them."
+    "raw": "[LV2] (Your End Step) (Can't Stack) For every two Nexuses you control, you can target one \"Ferobeast\" family Spirit you control. Refresh them.",
+    "optional": true
    }
   ]
  },

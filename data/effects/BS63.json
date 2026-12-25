@@ -26,7 +26,7 @@
      2
     ],
     "if": {
-     "hasNameAny": "Wanderer Dan's Bladra"
+     "hasNameUnder": "Wanderer Dan's Bladra"
     },
     "actions": [
      {

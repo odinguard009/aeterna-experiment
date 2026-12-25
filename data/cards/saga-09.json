@@ -4575,7 +4575,8 @@
      }
     ],
     "once": true,
-    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to your Reserve."
+    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to your Reserve.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",
@@ -5865,7 +5866,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",
@@ -11565,7 +11567,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "STATIC",
@@ -16365,7 +16368,8 @@
      ]
     },
     "if": {
-     "byOppFx": true
+     "byOppFx": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -16621,7 +16625,8 @@
      ]
     },
     "if": {
-     "byOpp": true
+     "byOpp": true,
+     "depleted": false
     },
     "actions": [
      {
@@ -17705,7 +17710,8 @@
       "max": 6
      }
     ],
-    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
+    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",
@@ -23872,7 +23878,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "alsoAdvent": true
    },
    {
     "trigger": "BURST_SET",
@@ -23933,7 +23940,10 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "attackStep": true
+    }
    }
   ]
  },
@@ -24020,7 +24030,8 @@
      }
     ],
     "once": true,
-    "raw": "Grand Field [LV2] (Your Main Step) This Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue."
+    "raw": "Grand Field [LV2] (Your Main Step) This Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.",
+    "alsoAdvent": true
    },
    {
     "trigger": "ACTIVATE",

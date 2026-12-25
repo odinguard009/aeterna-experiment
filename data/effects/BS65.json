@@ -517,10 +517,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      },
      {
       "do": "DISCARD_HAND",
@@ -534,11 +531,11 @@
     "lv": [
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "MILL_OPP",
-      "n": 3
+      "n": 3,
+      "may": true
      },
      {
       "do": "DESTROY",

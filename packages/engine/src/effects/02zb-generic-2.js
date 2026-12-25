@@ -18,8 +18,11 @@ const FX_COND2 = {
   depletedByFam: { ok: v => typeof v === 'string' && !!v, is: (o, v) => turnNoted(o, 'depleted', v) },
   returnedByFam: { ok: v => typeof v === 'string' && !!v, is: (o, v) => turnNoted(o, 'returned', v) },
   lostFam: { ok: v => typeof v === 'string' && !!v, is: (o, v) => turnNoted(o, 'lost', v) },
+  legacyMatchGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v, x) => !!x && !!x.selfInst && (x.selfInst.legacyN || 0) >= v.n && (x.selfInst.legacyCards || []).filter(id => fxMatch(CARDS[id], v.match)).length >= v.n },      // v671 "if you banished N or more <X> cards via this Legacy"
   legacyFam: { ok: v => typeof v === 'string' && !!v, is: (o, v, x) => !!x && !!x.selfInst && (x.selfInst.legacyN || 0) > 0 && (x.selfInst.legacyCards || []).some(id => (CARDS[id].families || []).includes(v)) },
   pickedMatch: { ok: v => hasMatch(v), is: (o, v, x) => !!x && !!x.picked && fxMatch(CARDS[x.picked.id], v, x.picked) },
+  ownBraveColor: { ok: v => COLORS.includes(v), is: (o, v) => fieldList(o).some(s => [s, s.brave].some(b => b && CARDS[b.id].type === 'Brave' && ccolors(CARDS[b.id], b).includes(v))) },      // v671 "if you have a <color> Brave": combined or in Spirit state
+  battleBlocked: { ok: v => typeof v === 'boolean', is: (o, v) => (!!G && G.blockedNo === G.battleNo) === v },      // v671 "at the end of a blocked battle"
   pickedBpGe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && !!x.picked && o.spirits.includes(x.picked) && bpOf(x.picked) >= v },
 };
 for (const k of Object.keys(FX_COND2)) FX_COND_KEYS.add(k);
@@ -169,8 +172,8 @@ function refreshedEv(t) {
   if (fieldList(G.p[other(o.key)]).some(f => fxEntries(f).some(({ e }) => e.trigger === 'OPP_REFRESHED'))) G.evQ.push({ type: 'OPP_REFRESHED', key: o.key, inst: t });
 }
 
-/* bpPer {n, keyword | per}: "for each <Spirit with X | exhausted White Spirit> you control, the targeting BP gets +n" */
-const bpPerN = (c, q) => q.n * (q.per ? perCount(c.p, q.per, c.opp) : c.p.spirits.filter(x => cardHasKeyword(CARDS[x.id], q.keyword)).length);
+/* bpPer {n, keyword | family (other: true = besides this Spirit) | per}: "for each <Spirit with X | X family Spirit | exhausted White Spirit> you control, the targeting BP gets +n" */
+const bpPerN = (c, q) => q.n * (q.per ? perCount(c.p, q.per, c.opp) : c.p.spirits.filter(x => q.family ? !(q.other && x === c.src) && !isUlt(x) && cfam(CARDS[x.id], x).includes(q.family) : instKeyword(CARDS[x.id], x, q.keyword)).length);
 /* EXHAUST_OWN_NEXUS {match}: "target one of your <X> Nexuses. Exhaust it" (then {if: {prev: true}}) */
 FX_ACTIONS.EXHAUST_OWN_NEXUS = { chk: a => Object.keys(a).every(k => ['do', 'if', 'may', 'match'].includes(k)) && (a.match == null || hasMatch(a.match)), txt: () => 'exhaust one of your matching Nexuses',
   cands: (c, a) => c.p.nexus.filter(n => !n.exhausted && fxMatch(CARDS[n.id], a.match, n)), can: (c, a) => FX_ACTIONS.EXHAUST_OWN_NEXUS.cands(c, a).length > 0,
@@ -242,6 +245,12 @@ const INVOKE_COSTS2 = {
     txt: v => `send a core from one of your ${v.exhausted ? 'exhausted ' : ''}${v.match && v.match.name ? '"' + v.match.name.join('"/"') + '"' : 'Spirits'} to the Trash`,
     pay: async (p, f, t) => { const soul = t.cores < 1; coreEvN(p, t.uid, 'trash', soul ? 0 : 1, soul); if (soul) { t.soul = false; p.trashCores.soul = true; } else { t.cores--; p.trashCores.n++; } log(`${CARDS[f.id].name}: a core from ${CARDS[t.id].name} goes to the Trash (cost).`); checkDepletion(p); },
     best: L => L.slice().sort((a, b) => (spare(b) - spare(a)) || (bpOf(a) - bpOf(b)))[0], ask: 'Tap the Spirit that sends a core to the Trash (the cost).' },
+  handToBottom: { ok: v => !!v && invokeMatchOK(v.match) && Object.keys(v).every(k => ['match'].includes(k)),      // v671 "Show an <X> card in your Hand to the opponent. Return it to the deckbottom" (RPX26-02)
+    cands: (p, f, v) => p.hand.filter(h => fxMatch(CARDS[h.id], v.match)),
+    txt: v => `show ${v.match && v.match.family ? 'a "' + v.match.family.join('"/"') + '" card' : 'a card'} in your Hand and return it to the deckbottom`,
+    pick: (p, f, L) => chooseCard({ p, opp: G.p[other(p.key)], src: f, ctx: {} }, L, `✨ ${CARDS[f.id].name}`, 'Show a card in your Hand and return it to the deckbottom (the cost).', true),
+    pay: async (p, f, t) => { removeFrom(p.hand, t); p.deck.push(t); log(`${CARDS[f.id].name}: ${who(p)} ${p.cpu ? 'shows' : 'show'} ${CARDS[t.id].name} and ${p.cpu ? 'returns' : 'return'} it to the deckbottom (cost).`); },
+    best: L => L.slice().sort((a, b) => CARDS[a.id].cost - CARDS[b.id].cost)[0] },
   exhaustSelfOr: { ok: v => !!v && ['nexus', 'spirit'].includes(v.kind) && invokeMatchOK(v.match) && Object.keys(v).every(k => ['kind', 'match'].includes(k)),
     cands: (p, f, v) => (f.exhausted ? [] : [f]).concat(exhaustOwnCands(p, f, v).filter(t => t !== f)),
     txt: () => 'exhaust this card or one of your matching cards',
@@ -251,7 +260,7 @@ const INVOKE_COSTS2 = {
 const invokeCost2 = c => c && Object.keys(INVOKE_COSTS2).find(k => c[k] != null);
 async function payInvokeCost2(p, f, c) {
   const k = invokeCost2(c), D = INVOKE_COSTS2[k], L = D.cands(p, f, c[k]); if (!L.length) return false;
-  const t = p.cpu ? D.best(L, f) : await fxPickTarget({ p, opp: G.p[other(p.key)], src: f, ctx: {} }, L, `✨ <b>${esc(CARDS[f.id].name)}</b><br>${D.ask}`);
+  const t = p.cpu ? D.best(L, f) : D.pick ? await D.pick(p, f, L) : await fxPickTarget({ p, opp: G.p[other(p.key)], src: f, ctx: {} }, L, `✨ <b>${esc(CARDS[f.id].name)}</b><br>${D.ask}`);
   if (!t) return false;
   await D.pay(p, f, t); return true;
 }
@@ -343,4 +352,47 @@ FX_ACTIONS.EITHER_SIDE = {
       try { await FX_ACTIONS[a.then.do].run(c, a.then); } finally { c.ctx.only = keep; }
     }
     if (done.length) c.ctx.did = true; io.view({ type: 'board' });
+  } };
+/* moved from 02p (part size limit) */
+async function payBlockTax(D, att, s) {                // true = the Spirit may block (tax paid or none)
+  if ((blockTaxStatic(att, 'spiritCore') && !(await payTaxCore(D, att, s))) || (blockTaxStatic(att, 'magic') && !(await payTaxMagic(D, att)))) return false;      // 02zb
+  let q = att.blockTax; if (!q || q.battleNo !== G.battleNo) q = null;
+  if (!q) {      // v219 STATIC BLOCK_TAX on the attacker's owner ("they can't block unless they pay N costs")
+    const A = ownerOf(att), opp = A && G.p[other(A.key)];
+    if (A) for (const f of fieldList(A)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'BLOCK_TAX' && !e.kind && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && fxIf(A, opp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[att.id], e.match, att)) { q = { kind: e.cost ? 'cost' : 'reserve', pay: e.pay }; break; }
+  }
+  if (!q) return true;
+  if (q.kind === 'cost' ? coresForFx(D, s) < q.pay : q.kind === 'reserve' && D.reserve.n < (q.pay || 1)) return false;      // v670 the whole price or no block; 'cost' may come from the Field too
+  const verb = q.kind === 'cost' ? `pay ${q.pay} cost${q.pay === 1 ? '' : 's'}` : q.kind === 'reserve' ? 'send a core from your Reserve to the Trash' : 'exhaust another Spirit';
+  const go = D.cpu ? true : await ask({ title: '🛡 Block cost', html: `${esc(CARDS[s.id].name)} can only block if you ${verb}. Pay?`, buttons: [{ label: 'Pay and block', cls: 'primary', value: true }, { label: 'Cancel', cls: 'cancel', value: false }] }, D.key);
+  if (!go) return false;
+  if (q.kind === 'cost') { if (!(await payInvokeCost(D, s, { pay: q.pay }))) return false; }
+  else if (q.kind === 'reserve') { const n = q.pay || 1; D.reserve.n -= n; D.trashCores.n += n; }
+  else D.spirits.filter(x => x !== s && !x.exhausted).sort((x, y) => bpOf(x) - bpOf(y))[0].exhausted = true;      // shortcut: the weakest other Spirit is exhausted automatically, offer a pick if a card needs it
+  log(`${who(D)} ${D.cpu ? 'pays' : 'pay'} to block: ${verb}.`); io.view({ type: 'board' }); return true;
+}
+
+/* v671 FREE_REDUCTION colors: "fulfill one of its red/yellow reduction symbols" = one more symbol that counts as any of these colours */
+function freeRedSyms(p, card) {
+  const out = []; if (!G) return out;
+  for (const src of fieldList(p)) for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && e.colors && (!e.lv || e.lv.includes(lvNo(src))) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) for (let i = 0; i < (e.n || 1); i++) out.push(e.colors);
+  return out;
+}
+/* v671 a Spirit that is given Clash ("Give all your <X> Spirits Clash": STATIC MUST_BLOCK to:'own' on a card that prints Clash, or GRANT_FLAG) is a Spirit with Clash */
+const clashGiven = i => { const o = ownerOf(i); return !!o && flagActive(o, 'MUST_BLOCK', i, (e, h) => e.granted === true || (e.to === 'own' && !!h && cardHasKeyword(CARDS[h.id], 'Clash'))); };
+const instKeyword = (card, i, kw) => cardHasKeyword(card, kw) || (!!i && !!G && /^(clash|rage)$/i.test(kw) && clashGiven(i));
+/* v671 DESTROY_BOTH {n, bpLe, draw}: "Target a total of n <bpLe> BP or less Spirits you or the opponent controls. Destroy them. For each Spirit destroyed, draw a card" (own Spirits count and must be named, Q31889) */
+FX_ACTIONS.DESTROY_BOTH = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000 && (a.draw == null || a.draw === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'bpLe', 'draw'].includes(k)),
+  txt: a => `destroy a total of ${a.n} ${a.bpLe} BP or less Spirits on both sides${a.draw ? ' and draw a card for each one destroyed' : ''}`, can: () => true,
+  run: async (c, a) => {
+    const all = [c.opp, c.p].flatMap(q => q.spirits.filter(s => !isUlt(s) && bpOf(s) <= a.bpLe && spiritReach(q, s, c) && !(q === c.opp && fxImmune(q, s, c)))), got = [];
+    while (got.length < a.n && got.length < all.length) {
+      const L = all.filter(s => !got.includes(s));
+      const t = all.length <= a.n ? L[0] : c.p.cpu ? L.slice().sort((x, y) => (c.p.spirits.includes(x) - c.p.spirits.includes(y)) || bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a Spirit to destroy (${got.length + 1}/${a.n}).`) || L[0];
+      got.push(t);
+    }
+    let k = 0;
+    for (const s of got) { const q = c.opp.spirits.includes(s) ? c.opp : c.p; if (!q.spirits.includes(s)) continue; removeSpirit(q, s, 'destroyed', q === c.opp); if (!q.spirits.includes(s)) k++; }
+    checkDepletion(c.opp); checkDepletion(c.p); c.ctx.did = k > 0; c.ctx.destroyedN = k; io.view({ type: 'board' });
+    if (a.draw && k) await FX_ACTIONS.DRAW.run(c, { do: 'DRAW', n: k });
   } };

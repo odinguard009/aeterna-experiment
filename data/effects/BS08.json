@@ -223,7 +223,17 @@
       "match": {
        "type": "Spirit",
        "name": [
-        "Braver"
+        "Braver",
+        "BlazeEmperor Arc",
+        "DarknessEmperor Zanba",
+        "JungleEmperor Volza",
+        "BlizzardEmperor Ullr",
+        "ShiningEmperor Ryute",
+        "StormEmperor Coyo"
+       ],
+       "notName": [
+        "HellBraver",
+        "Mibrock"
        ]
       },
       "from": "trash",
@@ -777,7 +787,10 @@
     ],
     "per": {
      "type": "Spirit",
-     "name": "Arcana"
+     "name": [
+      "Arcana",
+      "Aracna-Suit-Dragon"
+     ]
     },
     "raw": "[LV2] For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
    },
@@ -794,7 +807,8 @@
       "match": {
        "type": "Spirit",
        "name": [
-        "Arcana"
+        "Arcana",
+        "Aracna-Suit-Dragon"
        ]
       }
      }
@@ -1188,8 +1202,63 @@
      "to": "own",
      "match": {
       "name": [
-       "Dark",
-       "Black"
+       "darkw",
+       "darkness-griffon",
+       "blackm",
+       "dark-squalo",
+       "dark-dober",
+       "darkskull",
+       "blackster",
+       "blackpa",
+       "darkdi",
+       "the ninththunderclap threesacredhorses byerley-dark-z",
+       "kamen rider kuuga ultimate form (dark eyes ver.)",
+       "the fifth's fourdragonhorsemen black rider",
+       "the dinosauralliance bladewings pterodark",
+       "the grimreaperswordmaster darkness-mare",
+       "the sorcererinfernalking dark-clymenus",
+       "black emperor general darkness griffon",
+       "ultraman orb dark noir black schwarz",
+       "the darkgreatemperor kaiser-darkness",
+       "the blacksuperstarapostle blackwurm",
+       "the superstarapostle spitzer dragon",
+       "kamen rider cronus chronicle gamer",
+       "the masterdragonrider dark-crimson",
+       "the darkdragon dark-tyrannosaura",
+       "the heelgiant titus-the-black",
+       "the darkemperor ninetail-dark",
+       "the armoredbeast blackhorn",
+       "the greatking blacktaurus",
+       "thunder-z-black leopard",
+       "arcanadarkknight sith",
+       "the grün∴baum spidark",
+       "black treenite lizard",
+       "darkness-cocadrille",
+       "black dwarf dragon",
+       "darkankillersaurus",
+       "dark matter dragon",
+       "darkknight-dragon",
+       "dark-dinonychusaw",
+       "blackcaracalossom",
+       "darkness wyvern",
+       "blackonyx-golem",
+       "darkness-count",
+       "dark-swordoll",
+       "blackugarurum",
+       "darkziga-wasp",
+       "dark-gadphant",
+       "blackamenborg",
+       "darkdemo-bone",
+       "darkchunpopo",
+       "dark caribou",
+       "dark-iberix",
+       "darkgoradon",
+       "dark-uranus",
+       "dark-machg",
+       "dark-bison",
+       "blackshar",
+       "darkpiyon",
+       "booblack"
       ]
      },
      "per": {

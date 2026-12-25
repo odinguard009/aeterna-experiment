@@ -1620,7 +1620,10 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] When your \"Astral Soul\" family Spirits are destroyed, put a core from the Void to your Life."
+    "raw": "[LV2] When your \"Astral Soul\" family Spirits are destroyed, put a core from the Void to your Life.",
+    "if": {
+     "depleted": false
+    }
    }
   ],
   "fxComplete": true,
@@ -2842,7 +2845,8 @@
   "block": "10",
   "saga": 2,
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -2987,7 +2991,8 @@
   "block": "10",
   "saga": 2,
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -3118,7 +3123,8 @@
   "block": "10",
   "saga": 2,
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "noText": true
   },
   "effects": [
    {
@@ -7199,8 +7205,7 @@
     ],
     "braved": true,
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -11988,10 +11993,7 @@
      },
      {
       "do": "DISCARD_HAND",
-      "n": 2,
-      "if": {
-       "prev": true
-      }
+      "n": 2
      }
     ],
     "raw": "[LV1] (When Summoned) Draw three cards. Then, discard two cards from your Hand."
@@ -16288,7 +16290,11 @@
      "to": "hand",
      "kind": "spirit",
      "if": {
-      "controlName": "Strike"
+      "controlName": [
+       "Strike-Siegwurm",
+       "Strikewurm",
+       "Strike Gundam"
+      ]
      }
     }
    ]

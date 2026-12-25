@@ -1611,8 +1611,7 @@
       "to": "deckBottom",
       "kind": "nexus"
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) You can return an opposing Nexus to the deckbottom."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1658,8 +1657,7 @@
       "to": "hand",
       "bpLe": 7000
      }
-    ],
-    "raw": "[LV2] Flash - (Either Attack Step) Once per turn, by paying two costs, return an opposing 7000 BP or less Spirit to the Hand."
+    ]
    }
   ],
   "fxComplete": true,
@@ -7114,7 +7112,10 @@
       "to": "deckBottom",
       "exhaustedOnly": true,
       "if": {
-       "counterGe": 2
+       "counterIn": [
+        2,
+        3
+       ]
       }
      }
     ],
@@ -10428,7 +10429,17 @@
     "actions": [
      {
       "do": "ATTACK_SPIRIT"
-     },
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. Also, if you have one counter or more, this Spirit gains +3000 BP.",
+    "actions": [
      {
       "do": "BP_PLUS",
       "n": 3000,
@@ -10436,8 +10447,7 @@
        "counterGe": 1
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. Also, if you have one counter or more, this Spirit gains +3000 BP."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -10452,8 +10462,7 @@
        "selfSoul": true
       }
      }
-    ],
-    "raw": "[LV2] (When Attacks) If (Soul Core) is on this Spirit, draw cards until you have four cards in Hand."
+    ]
    }
   ]
  },
@@ -12233,7 +12242,9 @@
       "type": "Both",
       "nexus": true,
       "family": "Grandstone"
-     }
+     },
+     "step": "ATTACK",
+     "oppTurn": true
     },
     "from": {
      "types": [
@@ -16156,7 +16167,9 @@
      "match": {
       "name": [
        "HeavenlyDemon",
-       "Six Heaven"
+       "Six Heaven",
+       "Divine Demon-God",
+       "Tenma Nobunaga"
       ]
      },
      "if": {
@@ -19480,7 +19493,10 @@
      "do": "DESTROY",
      "exhaustedOnly": true,
      "if": {
-      "controlName": "DragonKnight"
+      "controlName": [
+       "DragonKnight",
+       "DinosaurKnight Rajiard"
+      ]
      }
     }
    ]

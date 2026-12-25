@@ -118,8 +118,11 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY",
-      "bpLe": 2000
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "DESTROY",
+       "bpLe": 2000
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) You can destroy an opposing 2000 BP or less Spirit."
@@ -616,8 +619,7 @@
      2
     ],
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {
@@ -766,7 +768,8 @@
     "to": "own",
     "match": {
      "name": [
-      "Arcana"
+      "Arcana",
+      "Aracna-Suit-Dragon"
      ]
     },
     "lv": [

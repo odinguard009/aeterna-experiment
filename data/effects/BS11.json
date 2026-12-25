@@ -667,8 +667,7 @@
     ],
     "braved": true,
     "if": {
-     "attackStep": true,
-     "oppTurn": false
+     "selfAttacking": true
     },
     "actions": [
      {

@@ -39,7 +39,15 @@
     "to": "own",
     "match": {
      "name": [
-      "Crimson",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
+      "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm"
      ]
     }
@@ -85,7 +93,15 @@
     ],
     "match": {
      "name": [
-      "Crimson",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
+      "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm"
      ]
     },
@@ -115,7 +131,15 @@
     "optional": true,
     "match": {
      "name": [
-      "Crimson",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
+      "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm"
      ]
     },
@@ -408,7 +432,10 @@
      2,
      3
     ],
-    "flag": "CORES_DRAW"
+    "flag": "CORES_DRAW",
+    "if": {
+     "step": "ATTACK"
+    }
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -427,12 +454,25 @@
       "do": "RETURN_TRASH",
       "match": {
        "name": [
-        "Crimson"
+        "CrimsonDragonStar",
+        "CrimsonS",
+        "CrimsonT",
+        "Crimson Meteor Defense",
+        "Crimson Howling Effect",
+        "Crimson Lavafalls",
+        "Ruby Empty Sky",
+        "Crimson Crater",
+        "Crimson Flame"
        ]
       },
       "anyType": true
      }
-    ]
+    ],
+    "lifeFx": "by",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ],
   "fxComplete": true,
@@ -609,7 +649,15 @@
      "n": 10000,
      "match": {
       "name": [
-       "Crimson",
+       "CrimsonDragonStar",
+       "CrimsonS",
+       "CrimsonT",
+       "Crimson Meteor Defense",
+       "Crimson Howling Effect",
+       "Crimson Lavafalls",
+       "Ruby Empty Sky",
+       "Crimson Crater",
+       "Crimson Flame",
        "Wurm"
       ]
      }
@@ -636,7 +684,15 @@
       "n": 5,
       "match": {
        "name": [
-        "Crimson",
+        "CrimsonDragonStar",
+        "CrimsonS",
+        "CrimsonT",
+        "Crimson Meteor Defense",
+        "Crimson Howling Effect",
+        "Crimson Lavafalls",
+        "Ruby Empty Sky",
+        "Crimson Crater",
+        "Crimson Flame",
         "Wurm"
        ]
       },
@@ -1162,8 +1218,7 @@
       "do": "DRAW",
       "n": 1,
       "if": {
-       "oppHandGe": 6,
-       "prev": true
+       "oppHandGe": 6
       },
       "may": true
      }
@@ -1187,8 +1242,7 @@
       "do": "DRAW",
       "n": 1,
       "if": {
-       "oppHandGe": 6,
-       "prev": true
+       "oppHandGe": 6
       },
       "may": true
      }
@@ -1228,7 +1282,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -1785,7 +1838,8 @@
        }
       ]
      }
-    ]
+    ],
+    "noBurst": true
    }
   ],
   "residual": []
@@ -2301,7 +2355,10 @@
       }
      }
     ],
-    "raw": "[Mirage COST 2] During Set (Flash)(Either Attack Step): once per turn, by sending your Soul Core from your Nexus to the Trash, destroy an opposing 10000 BP or less Spirit. [LV1] When the opponent would activate any Deck-discarding effect, by sending your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus, during this turn, cards can't be discarded from either player's deck."
+    "raw": "[Mirage COST 2] During Set (Flash)(Either Attack Step): once per turn, by sending your Soul Core from your Nexus to the Trash, destroy an opposing 10000 BP or less Spirit. [LV1] When the opponent would activate any Deck-discarding effect, by sending your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus, during this turn, cards can't be discarded from either player's deck.",
+    "if": {
+     "attackStep": true
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -3149,8 +3206,7 @@
        ]
       ]
      }
-    ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) By exhausting two \"Fungal Bed\" you control, either heavy exhaust an opposing Spirit/Ultimate, or refresh one of your Spirits/Ultimates."
+    ]
    }
   ]
  },
@@ -3204,8 +3260,7 @@
       },
       "may": true
      }
-    ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, during this turn, an opposing Spirit/Ultimate becomes 1000 BP. Then, you can immediately use one of the Flash effects of a \"Prismwing\" family Magic card from your Trash, without paying the cost."
+    ]
    }
   ]
  },
@@ -3591,7 +3646,7 @@
       "perDistinctSoul": true
      },
      {
-      "do": "SOUL_CORE_TO_TRASH",
+      "do": "SOUL_CORE_TO_SELF",
       "if": {
        "putGe": 3,
        "viaEffect": true

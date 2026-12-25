@@ -718,6 +718,18 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - Amounts: `EventN` counts per card; `payN` = pay exactly N.
   - Actions: `REFRESH oncePerTurn` (only the refresh is limited), `BP_TARGET blocking`, `SYMBOL_PLUS_TURN targets:2`, `VOID_TO_MATCHING all`, `OPP_CORES_TO_TRASH match/nexus/one`, `OPP_CORES_TO_RESERVE soulToo/keepOne/pool/drawOne`, `BOUNCE_OPP noBraveBp/both` (`kind:"any"` = Spirit or Nexus), `EXHAUST_OPP notBattling`, `HEAVY_EXHAUST_OPP fighting`, `CANT_BE_BLOCKED_BY whileIf`, `BLOCK_TAX kind:"magic"`.
   - A cost belongs in a `BY` action (`cost` on the effect is read for ACTIVATE and ACCEL only); `tests/unit/card_fields_kept.test.mjs` fails when the parser drops a field.
+- v671 (scan of the old cards, Standard promos):
+  - Actions: `SOUL_CORE_TO_SELF` ("put your Soul Core on this Spirit"), `DESTROY_BOTH {n, bpLe, draw}` ("a total of n Spirits you or the opponent controls"; own Spirits must be named), `OPP_CORES_TO_RESERVE {total, nexus: true}` (opposing Nexuses too, never a Grandwalker Nexus; the same rule for `OPP_CORES_TO_TRASH` and `OPP_CORES_UNTIL_ONE`), `DESTROY / BOUNCE_OPP bpPer {n, family, other: true}` ("besides this Spirit, for each X family Spirit").
+  - Invoke cost `handToBottom {match}`: "Show an X card in your Hand to the opponent. Return it to the deckbottom".
+  - Conditions `ownBraveColor: "<color>"` (a Brave of that colour, combined or in Spirit state), `battleBlocked: true` ("at the end of a blocked battle", with `ALLY_BATTLE_END`); `ctrl.notName`; `per.side: "any"`.
+  - `ALLY_NEXUS_DESTROYED anyLeave: true` = "leaves the Field"; `noBurst: true` = neither player can activate a Burst in that battle; `OPP_HAND_FLASH_ONLY match` = only Magic cards, only while a matching Spirit attacks; `FREE_REDUCTION colors` = one more symbol that counts as any of these colours.
+  - Brave condition `keyword`, `noText`, `nexus: true` (any Grandwalker Nexus).
+  - A Spirit that is given Clash by a card that prints Clash counts as "a Spirit with Clash".
+  - A name part ("Crimson", "Braver") means the part of the official Japanese name: list the English names it covers, with `notName` for false hits.
+- v671 (reading by kind of clause): `ALLY_SUMMONED` / `OPP_SUMMONED` hear a real summon only; `alsoAdvent: true` is for "summoned/advented" texts (an Advent alone: add match `advented: true`). The same trigger with `zone: 'hand' | 'trash' | 'mirage'` now hears every real summon. `BLOCK_TAX {pay, cost: true}` = "pay N costs" (Field cores too); without the whole price there is no block. Condition `nexusGe {soul: true}` also counts cards in Soul State.
+  - Condition `legacyMatchGe {n, match}`: N or more cards that match were banished via this Legacy (`legacyGe` counts any card).
+  - `onceKey: "kw-<keyword>"` with `sameName: true`: "you can only use [Keyword] once per turn", one limit for every card with that key.
+  - `team` is the printed "[Team: X]" head, never a family.
 - v670 (second 100-card sample):
   - Action `EITHER_SIDE {then, n, upTo}`: "a Spirit" without "opposing"; `then` is DESTROY / EXHAUST_OPP / BOUNCE_OPP / OPP_CORES_TO_RESERVE and a human owner may also pick their own Spirit (the CPU picks the opposing side).
   - STATIC flags: `NO_TARGET {from:{types}}` ("can't be targeted by opposing Magic": effects that name no target still reach the card; `UNAFFECTED` blocks those too), `LV_COST_FIXED` ("their LV cost can't be changed"), `CORE_SAFE mode:"floor2"`.

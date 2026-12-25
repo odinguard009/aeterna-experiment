@@ -85,7 +85,9 @@
   "fxComplete": true,
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "family": [
+    "Zombie"
+   ]
   },
   "effects": [
    {

@@ -2842,8 +2842,14 @@
     "P25-01"
    ],
    "revival_open": [],
-   "deck_incomplete": [],
-   "order_cards": []
+   "deck_incomplete": [
+    "BS72-066",
+    "BS74-067"
+   ],
+   "order_cards": [
+    "BS72-066",
+    "BS74-067"
+   ]
   },
   {
    "id": "BS70-CX01",
@@ -19167,7 +19173,8 @@
     "BS77-061",
     "BS77-073",
     "BS77-RV002",
-    "BS77-RV007"
+    "BS77-RV007",
+    "P26-01"
    ],
    "revival_open": [
     "BS48-RV001",
@@ -19405,7 +19412,8 @@
     "BS77-061",
     "BS77-073",
     "BS77-RV002",
-    "BS77-RV007"
+    "BS77-RV007",
+    "P26-01"
    ],
    "order_cards": [
     "BS48-016",
@@ -19430,7 +19438,8 @@
     "BS77-015",
     "BS77-061",
     "BS77-073",
-    "BS77-RV002"
+    "BS77-RV002",
+    "P26-01"
    ]
   },
   {
@@ -21920,6 +21929,7 @@
     "BS74-X06",
     "BS74-X08",
     "BS74-X10",
+    "P26-01",
     "P049",
     "P051",
     "P060",
@@ -21982,6 +21992,7 @@
     "BS74-X03",
     "BS74-X08",
     "BS74-X10",
+    "P26-01",
     "P049",
     "P051",
     "P060",
@@ -30909,6 +30920,13 @@
     "type": "Spirit",
     "cost": 6,
     "complete": false
+   },
+   {
+    "id": "P26-01",
+    "name": "The DemonicSwordHero Sieg-Susano-Fried",
+    "type": "Spirit",
+    "cost": 9,
+    "complete": false
    }
   ],
   "勇傑": [
@@ -36206,7 +36224,7 @@
     "name": "Nuadha's Sword",
     "type": "Brave",
     "cost": 5,
-    "complete": true
+    "complete": false
    },
    {
     "id": "BS72-068",
@@ -36248,7 +36266,7 @@
     "name": "Dana Standard Railgun",
     "type": "Brave",
     "cost": 3,
-    "complete": true
+    "complete": false
    },
    {
     "id": "P25-01",
@@ -49354,7 +49372,7 @@
     "name": "Nuadha's Sword",
     "type": "Brave",
     "cost": 5,
-    "complete": true
+    "complete": false
    },
    {
     "id": "BS72-X08",
@@ -55869,7 +55887,7 @@
     "name": "Nuadha's Sword",
     "type": "Brave",
     "cost": 5,
-    "complete": true
+    "complete": false
    },
    {
     "id": "BS72-068",
@@ -55918,7 +55936,7 @@
     "name": "Dana Standard Railgun",
     "type": "Brave",
     "cost": 3,
-    "complete": true
+    "complete": false
    },
    {
     "id": "BS76-060",
@@ -58472,6 +58490,13 @@
     "type": "Spirit",
     "cost": 4,
     "complete": false
+   },
+   {
+    "id": "P26-01",
+    "name": "The DemonicSwordHero Sieg-Susano-Fried",
+    "type": "Spirit",
+    "cost": 9,
+    "complete": false
    }
   ],
   "楽族": [
@@ -60527,6 +60552,13 @@
     "name": "The RoaringIronHero Saigord-Golem",
     "type": "Spirit",
     "cost": 8,
+    "complete": false
+   },
+   {
+    "id": "P26-01",
+    "name": "The DemonicSwordHero Sieg-Susano-Fried",
+    "type": "Spirit",
+    "cost": 9,
     "complete": false
    },
    {

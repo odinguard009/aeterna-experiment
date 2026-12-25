@@ -395,8 +395,7 @@
       }
      }
     ],
-    "raw": "[LV2] {{Astmu|1}} (When Attacks) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, destroy an opposing one-symbol Spirit.",
-    "optional": true
+    "raw": "[LV2] {{Astmu|1}} (When Attacks) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, destroy an opposing one-symbol Spirit."
    }
   ],
   "reductionAllColors": true
@@ -1232,8 +1231,7 @@
       "may": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Blood Contract\" family Spirit card from the Trash to your Hand.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Blood Contract\" family Spirit card from the Trash to your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1256,8 +1254,7 @@
       "may": true
      }
     ],
-    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, if you don't have a Mirage set, you can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost.",
-    "optional": true
+    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, if you don't have a Mirage set, you can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost."
    }
   ]
  },
@@ -1334,7 +1331,7 @@
     "if": {
      "ctrl": {
       "type": "Spirit",
-      "name": "Oracle"
+      "name": "OracleTwentyOne"
      }
     },
     "actions": [
@@ -1499,8 +1496,7 @@
       "coresLe": 2
      }
     ],
-    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, destroy an opposing Spirit with two cores or less on it.",
-    "optional": true
+    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, destroy an opposing Spirit with two cores or less on it."
    }
   ]
  },
@@ -1555,7 +1551,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "total": 2,
-      "may": true
+      "may": true,
+      "nexus": true
      },
      {
       "do": "DESTROY",
@@ -1627,8 +1624,7 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) You can discard two cards from your decktop. After this effect resolves, you can pay one cost to summon a Cost 4 or less \"Blood Crystal\" family Spirit card from your Trash.",
-    "optional": true
+    "raw": "[LV2][LV3] (When Attacks) You can discard two cards from your decktop. After this effect resolves, you can pay one cost to summon a Cost 4 or less \"Blood Crystal\" family Spirit card from your Trash."
    }
   ]
  },
@@ -1728,7 +1724,8 @@
     "actions": [
      {
       "do": "OPP_CORES_TO_TRASH",
-      "perSubjCost": true
+      "perSubjCost": true,
+      "nexus": true
      }
     ],
     "raw": "[LV1][LV2][LV3] When opposing Spirits are summoned by an effect, send a number of cores from the opposing Field to the Trash equal to the cost of one of those Spirits."
@@ -2593,8 +2590,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can discard your entire Hand. When this effect discards any \"Jade Thunder\" family cards, draw a card for each Spirit/Nexus the opponent controls. The opponent can't activate Nexus effects via this draw.",
-    "optional": true
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can discard your entire Hand. When this effect discards any \"Jade Thunder\" family cards, draw a card for each Spirit/Nexus the opponent controls. The opponent can't activate Nexus effects via this draw."
    },
    {
     "trigger": "ACTIVATE",
@@ -3891,8 +3887,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, discard an opposing Burst.",
-    "optional": true
+    "raw": "[LV1][LV2] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, discard an opposing Burst."
    },
    {
     "trigger": "STATIC",
@@ -4854,10 +4849,7 @@
      },
      {
       "do": "DRAW",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, draw a card."
@@ -5985,8 +5977,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to any of your Spirits/Nexuses. For each \"The PartnerShark Shack\" you control, including those being pre-advents, this effect puts +1 core.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to any of your Spirits/Nexuses. For each \"The PartnerShark Shack\" you control, including those being pre-advents, this effect puts +1 core."
    },
    {
     "trigger": "ATTACKS",
@@ -6526,8 +6517,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Deployed) (Once per turn: Same Name) You can discard a card from your decktop. If that's a \"Blood Crystal\" family card, you can draw two cards.",
-    "optional": true
+    "raw": "[LV1][LV2] (When Deployed) (Once per turn: Same Name) You can discard a card from your decktop. If that's a \"Blood Crystal\" family card, you can draw two cards."
    },
    {
     "trigger": "STATIC",
@@ -7396,7 +7386,8 @@
        "family": "Blood Crystal"
       },
       "n": 1
-     }
+     },
+     "nexus": true
     }
    ]
   }
@@ -8047,6 +8038,20 @@
   "rcode": "Contract X",
   "contract": true,
   "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_HAND_FLASH_ONLY",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "family": [
+      "Jade Thunder"
+     ]
+    }
+   },
    {
     "trigger": "STATIC",
     "flag": "NO_OPP_BURST",
@@ -10118,7 +10123,7 @@
       "n": 1,
       "if": {
        "not": {
-        "hasNameAny": "The PartnerBug Gataru"
+        "hasNameUnder": "The PartnerBug Gataru"
        }
       }
      },
@@ -10126,7 +10131,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1,
       "if": {
-       "hasNameAny": "The PartnerBug Gataru"
+       "hasNameUnder": "The PartnerBug Gataru"
       }
      }
     ],
@@ -10208,7 +10213,7 @@
       "do": "VOID_TO_TRASH",
       "n": 1,
       "if": {
-       "hasNameAny": "The PartnerBug Gataru"
+       "hasNameUnder": "The PartnerBug Gataru"
       },
       "may": true
      }
@@ -10264,10 +10269,7 @@
      },
      {
       "do": "EXHAUST_OPP",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, exhaust an opposing Spirit.",
@@ -14192,10 +14194,7 @@
      {
       "do": "DESTROY",
       "costLe": 4,
-      "exhaustedOnly": true,
-      "if": {
-       "prev": true
-      }
+      "exhaustedOnly": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Your counters +1. Then, destroy an opposing exhausted Cost 4 or less Spirit."
@@ -15041,7 +15040,7 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 2,
       "if": {
-       "hasNameAny": "The PartnerWolf Lampo"
+       "hasNameUnder": "The PartnerWolf Lampo"
       }
      }
     ],
@@ -17807,7 +17806,7 @@
      2
     ],
     "if": {
-     "hasNameAny": "Wanderer Dan's Bladra"
+     "hasNameUnder": "Wanderer Dan's Bladra"
     },
     "actions": [
      {
