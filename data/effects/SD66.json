@@ -155,6 +155,55 @@
   ]
  },
  {
+  "id": "SD66-RV004",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "OPP_DESTROYS_NEXUS"
+      },
+      {
+       "do": "DESTROY_OWN_NEXUS"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "CHOOSE_ONE",
+       "options": [
+        [
+         {
+          "do": "DESTROY",
+          "bpLe": 3000,
+          "match": {
+           "type": "Spirit"
+          }
+         }
+        ],
+        [
+         {
+          "do": "DESTROY",
+          "bpLe": 5000,
+          "ultimate": true
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
   "id": "SD66-X01",
   "fxComplete": false,
   "residual": [

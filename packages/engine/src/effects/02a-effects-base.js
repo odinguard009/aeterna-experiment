@@ -35,7 +35,7 @@ function fxMatch(card, m, inst) {
   if (m.notName && [].concat(m.notName).some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
-  if ((m.grandwalker || m.heavy || m.hasEx || m.viaDeckTurn) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
+  if ((m.grandwalker || m.heavy || m.hasEx || m.viaDeckTurn || m.exact) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
   if (m.notColor && [].concat(m.notColor).some(x => ccolors(card, inst).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
   if (m.mono === true && ccolors(card, inst).length !== 1) return false;
   if (m.color && ![].concat(m.color).some(x => ccolors(card, inst).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;

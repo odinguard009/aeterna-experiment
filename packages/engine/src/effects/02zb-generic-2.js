@@ -6,6 +6,7 @@ function turnNote(p, k, inst) {
   if (!p || !G) return;
   if (!p.turnNotes || p.turnNotes.t !== G.turnNo) p.turnNotes = { t: G.turnNo, L: [] };
   p.turnNotes.L.push({ k, fam: inst && CARDS[inst.id] ? (CARDS[inst.id].families || []).slice() : [] });
+  if (k === 'milled' && inst && G.evQ && zoneHears(p, 'OPP_MILLED')) G.evQ.push({ type: 'OPP_MILLED', key: p.key, src: inst });
 }
 const turnNoted = (p, k, fam) => !!G && !!p.turnNotes && p.turnNotes.t === G.turnNo && p.turnNotes.L.some(x => x.k === k && (!fam || x.fam.includes(fam)));
 const fxLeft = (owner, k) => { if (G && G.fxBy && G.fxBy !== owner.key) turnNote(G.p[G.fxBy], k, G.fxSrc); };
@@ -14,6 +15,11 @@ FX_TRIGGERS.push('ALLY_SUMMON_FX', 'OPP_REFRESHED', 'OPP_BP0'); STATIC_FLAGS.pus
 Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its When Summoned effect', OPP_REFRESHED: 'When an opposing Spirit refreshes', OPP_BP0: 'When an opposing Spirit is brought to 0 BP' });
 /* conditions: milledOppTurn (bool), depletedByFam / returnedByFam / lostFam / legacyFam ("<family>"), pickedMatch {match}, pickedBpGe */
 const FX_COND2 = {
+  /* viaAdvent 'any' | 'contract' (ALLY_SUMMONED with alsoAdvent: the event is an Advent, not a summon); subjViaHS / subjManifest: how the summoned ally came; ownAttacker: "while your <match> is attacking" */
+  viaAdvent: { ok: v => ['any', 'contract'].includes(v), is: (o, v, x) => !!x && !!x.adv && (v === 'any' || !!(x.subject && x.subject.caSrc)) },
+  subjViaHS: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaHS) === v },
+  subjManifest: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaKind === 'mani') === v },
+  ownAttacker: { ok: v => hasMatch(v), is: (o, v) => !!G && !!G.attacker && o.spirits.includes(G.attacker) && fxMatch(CARDS[G.attacker.id], v, G.attacker) },
   milledOppTurn: { ok: v => typeof v === 'boolean', is: (o, v) => turnNoted(o, 'milled') === v },
   depletedByFam: { ok: v => typeof v === 'string' && !!v, is: (o, v) => turnNoted(o, 'depleted', v) },
   returnedByFam: { ok: v => typeof v === 'string' && !!v, is: (o, v) => turnNoted(o, 'returned', v) },

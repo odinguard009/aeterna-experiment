@@ -839,5 +839,42 @@
   "residual": [
    "Main (Once per Turn: Same Name) Draw two cards. Then, reveal a card from your decktop. If that's a Red card, after adding it to the Hand, if your Hand is five or less, return this card to the Hand. Return any remaining card to the decktop or deckbottom."
   ]
+ },
+ {
+  "id": "BSC45-096",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "zone": "trash",
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your Spirits are destroyed by the opponent, you can return this card from the Trash to the Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_ANY",
+     "kind": "spirit",
+     "exhaustedOnly": true,
+     "costLe": 4
+    }
+   ]
+  }
  }
 ]

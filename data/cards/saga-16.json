@@ -32481,13 +32481,46 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "Destroy an opposing Nexus, and every opposing 5000 BP or less Spirit. If (Soul Core) was used to pay for the cost, increase the limit of this \"BP Destruction effect\" by +5000."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "nexus": true
+    },
+    {
+     "do": "DESTROY",
+     "all": true,
+     "bpLe": 5000,
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "not": {
+       "soulPaid": true
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "all": true,
+     "bpLe": 10000,
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BSC48-050",
@@ -38932,14 +38965,31 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card in Hand/Removed Zone is unaffected by opposing effects, and if it's the opposing Attack Step, it becomes Cost 2.",
-   "Flash",
-   "Refresh all your Spirits. During this turn, all non-braved Spirits refreshed via this effect can't attack."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "handUnaffected": true,
+  "handCost": {
+   "n": 2,
+   "if": {
+    "attackStep": true,
+    "oppTurn": true
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "all": true,
+     "noAttack": "unbraved"
+    }
+   ]
+  }
  },
  {
   "id": "BSC49-095",
@@ -41609,15 +41659,47 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "Destroy up to two Nexuses, and the effects of the destroyed targets can't activate. When this effect destroys, draw a card.",
-   "Flash",
-   "During this turn, give a Brave Spirit +5000 BP."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY_NEXUS_ANY",
+       "n": 2,
+       "noFx": true
+      },
+      {
+       "do": "DRAW",
+       "n": 1,
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 5000,
+       "to": "pick",
+       "match": {
+        "hasBrave": true
+       }
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "BSC50-035",

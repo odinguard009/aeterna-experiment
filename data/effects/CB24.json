@@ -179,6 +179,58 @@
   ]
  },
  {
+  "id": "CB24-074",
+  "fxComplete": true,
+  "handCost": {
+   "n": 4,
+   "if": {
+    "ownAttacker": {
+     "name": [
+      "Drive"
+     ],
+     "notName": [
+      "DriveCat",
+      "Driver",
+      "Driven"
+     ]
+    }
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 15000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "RETURN_TRASH",
+     "n": 1,
+     "match": {
+      "name": [
+       "Tridoron"
+      ],
+      "exact": true,
+      "typeAny": [
+       "Spirit",
+       "Brave",
+       "Nexus",
+       "Magic",
+       "Ultimate"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "CB24-CP06",
   "fxComplete": false,
   "residual": [

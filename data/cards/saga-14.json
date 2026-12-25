@@ -1431,15 +1431,38 @@
   "image": "BS64-030.png",
   "block": "64",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] When this Spirit would leave the Field due to the opponent, your counter +1. Also, including being in Soul State/pre-Advent condition, for each \"The Zero Partner, Wiz\" you control, your counter +1."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "timesPer": {
+       "per": {
+        "type": "NameAll",
+        "name": "The Zero Partner, Wiz"
+       },
+       "n": 1
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-031",
@@ -16518,15 +16541,53 @@
   "image": "67-019.png",
   "block": "67",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When your \"Jade Thunder\" family card is summoned/deployed, you can put this card from the Hand onto the Removed Zone. When you've done so, put a core from the Void to your Reserve."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Jade Thunder"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate",
+        "Nexus"
+       ]
+      },
+      {
+       "family": [
+        "Jade Thunder"
+       ],
+       "type": "Brave"
+      }
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SELF_TO_REMOVED"
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS67-020",
@@ -22721,13 +22782,36 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Attack Step)",
-   "(Once per Turn: Same Name) When cards are discarded from the opposing deck via your effect, you can refresh all your Spirits with Crush."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "keyword": "Crush",
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) (Once per Turn: Same Name) When cards are discarded from the opposing deck via your effect, you can refresh all your Spirits with Crush."
+   }
+  ]
  },
  {
   "id": "BSC42-032",
@@ -24752,15 +24836,38 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "when this Spirit would leave the Field due to the opponent, discard a random card from the opposing Hand.",
-   "[LV1][LV2] (When Attacks)",
-   "Both players draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Both players draw a card."
+   }
+  ]
  },
  {
   "id": "BSC42-068",
@@ -24896,15 +25003,45 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Destroyed)",
-   "For each core on this Spirit, discard a card from the opposing decktop.",
-   "[LV2][LV3] (When Attacks)",
-   "At the end of battle, you can destroy this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "perLostCores": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) For each core on this Spirit, discard a card from the opposing decktop."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "DESTROY_SELF",
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) At the end of battle, you can destroy this Spirit."
+   }
+  ]
  },
  {
   "id": "BSC42-070",
@@ -25348,14 +25485,39 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When the opposing Life is reduced, you can return this card from your Trash to the Hand.",
-   "Flash",
-   "Destroy a 5000 BP or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "lifeFx": "any",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When the opposing Life is reduced, you can return this card from your Trash to the Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_ANY",
+     "kind": "spirit",
+     "bpLe": 5000
+    }
+   ]
+  }
  },
  {
   "id": "BSC42-081",
@@ -25380,15 +25542,38 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "Destroy an opposing 12000 BP or more Spirit/Ultimate.",
-   "Flash",
-   "Destroy every 3000 BP or less Spirit, and draw a card for each Spirit destroyed."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY",
+       "match": {
+        "bpGe": 12000
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY_EVERY",
+       "bpLe": 3000,
+       "drawEach": true
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "BSC42-083",
@@ -25413,15 +25598,39 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "(Once per Turn: Same Name) Send a core, besides (Soul Core), from the opposing Field to the Void.",
-   "Flash",
-   "Send two cores from the opposing Field to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "OPP_CORES_TO_TRASH",
+       "total": 1,
+       "nexus": true,
+       "toVoid": true
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "total": 2,
+       "nexus": true
+      }
+     ]
+    }
+   },
+   "once": "MAIN"
+  }
  },
  {
   "id": "BSC42-084",
@@ -34805,17 +35014,57 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can destroy a Spirit you control, and when destroys, the opponent destroys a Spirit they control.",
-   "[LV2][LV3]",
-   "When your \"Enemy\" family Spirits are destroyed, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OWN",
+      "may": true,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DESTROY_OPP_OWN",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy a Spirit you control, and when destroys, the opponent destroys a Spirit they control."
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Enemy"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] When your \"Enemy\" family Spirits are destroyed, draw a card."
+   }
   ]
  },
  {
@@ -37434,17 +37683,44 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When using this card from the Hand, for each core on all your \"DGP\" combined, this card's cost gets -1. (Max. -6)",
-   "Flash",
-   "Return two opposing Spirits and two opposing Ultimates to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "costPer": {
+   "coresOnName": "DGP",
+   "n": 1,
+   "max": 6
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "n": 2,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "n": 2,
+     "match": {
+      "type": "Ultimate"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB30-074",

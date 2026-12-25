@@ -328,6 +328,36 @@
   }
  },
  {
+  "id": "BS64-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "timesPer": {
+       "per": {
+        "type": "NameAll",
+        "name": "The Zero Partner, Wiz"
+       },
+       "n": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS64-031",
   "mechanics": [
    "Contract Advent",

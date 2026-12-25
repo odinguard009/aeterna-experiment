@@ -415,6 +415,36 @@
   ]
  },
  {
+  "id": "BS63-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "subjViaHS": true,
+     "counterGe": 8
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS63-033",
   "effects": [
    {

@@ -217,5 +217,64 @@
     "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"FIRE EMBLEM\"/\"SKY HIGH\"/\"Fire Emblem Car\" among them to your Hand. Discard any remaining cards."
    }
   ]
+ },
+ {
+  "id": "CB26-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "core",
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "core",
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "color": "green",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  }
 ]

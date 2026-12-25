@@ -239,6 +239,10 @@ async function flushBursts() {                         // queued Bursts and even
       await fireFxBoth([G.p.player, G.p.opponent].map(q => ({ owner: q, trigger: 'SPIRIT_DIED', src: null, ctx: { subject: ev.inst, byBattle: !!ev.byBattle } })));      // v240 "when any Spirit is destroyed"      // v191 byBattle: "destroyed via BP comparison"
     } else if (ev.type === 'LOST') {
       await fireFx(G.p[ev.key], 'ALLY_LOST', null, { subject: ev.inst, depl: !!ev.depl, byOpp: !!ev.byOpp }); await muddyDraw(ev);      // v212
+    } else if (ev.type === 'OPP_MILLED') {
+      await fireFx(G.p[ev.key], 'OPP_MILLED', ev.src, { by: ev.src });      // 02zc
+    } else if (ev.type === 'BANISH_SUMMON') {
+      await banishSummonOffer(G.p[ev.key], ev.src);      // 02zc
     } else if (ev.type === 'NEXUS_SOUL') {
       await fireFx(G.p[ev.key], 'NEXUS_SOUL', ev.inst, { subject: ev.inst, byOppFx: !!ev.byOppFx });      // v521 "When your Grandwalker Nexuses enter Soul State due to opposing effects"
     } else if (ev.type === 'NEXUS_DIED') {

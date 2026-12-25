@@ -85822,15 +85822,54 @@
   "image": "SD66-RV004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Reprint of BS02-088 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "C",
-  "residual": [
-   "Main",
-   "The opponent destroys one of their Nexuses. Then, destroy a Nexus you control.",
-   "Flash",
-   "Destroy an opposing 3000 BP or less Spirit, or an opposing 5000 BP or less Ultimate."
-  ]
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "OPP_DESTROYS_NEXUS"
+      },
+      {
+       "do": "DESTROY_OWN_NEXUS"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "CHOOSE_ONE",
+       "options": [
+        [
+         {
+          "do": "DESTROY",
+          "bpLe": 3000,
+          "match": {
+           "type": "Spirit"
+          }
+         }
+        ],
+        [
+         {
+          "do": "DESTROY",
+          "bpLe": 5000,
+          "ultimate": true
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "SD66-RV005",

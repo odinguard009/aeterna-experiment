@@ -2493,6 +2493,51 @@
   }
  },
  {
+  "id": "BS69-083",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 2,
+       "name": "Hermes",
+       "gw": true
+      },
+      "then": [
+       {
+        "do": "TRASH_SELF_TO_HAND"
+       }
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your End Step, by sending two cores from any of your \"Hermes\" Grandwalker Nexuses to the Void, return this card from your Trash to the Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "exhaustedOnly": true
+    }
+   ]
+  }
+ },
+ {
   "id": "BS69-085",
   "mechanics": [
    "Mirage"

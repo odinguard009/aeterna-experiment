@@ -9,7 +9,7 @@ function refreshOne(t) { if (t.gpNoRefresh || (G && ownerOf(t) && flagActiveFiel
   if (t.heavy) t.heavy = false; else { const was = t.exhausted; t.exhausted = false; if (was) refreshedEv(t); } }          // one Refresh: Heavy Exhaust -> Exhaust, Exhaust -> Ready
 function toRemoved(owner, card) { owner.removed.push(card); if (G && G.evQ && !G.over) G.evQ.push({ type: 'REMOVED', key: owner.key }); }
 /* 2026-12-25: a card banished from the game (JP ゲームから除外) is not in the Removed Zone (JP 手元): it is in p.banished, which nothing brings back and no Removed Zone effect counts */
-function toBanished(owner, card) { owner.banished.push(card); }
+function toBanished(owner, card) { if (!banishInstead(owner, card)) owner.banished.push(card); }
 function fromHandRemoved(owner, card) { removeFrom(owner.hand, card); toRemoved(owner, card); }
 const _nm = c => CARDS[c.src.id].name;
 const handSafe = (h, o, c) => !!CARDS[h.id].handUnaffected || (!!o && handLocked(o, c, h));

@@ -324,7 +324,7 @@ function removeSpirit(p, s, why, byOpponent) {
   if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key && p.spirits.includes(s) && flagActive(p, 'REMAIN_DESTROY', s)) { s.exhausted = true; log(`${CARDS[s.id].name} remains on the Field, exhausted.`); return; }      // v404 "can remain on the Field, exhausted"
   if ((why === 'destroyed' || why === 'depleted') && leaveHook(p, s, why, byOpponent === 'battle')) return;      // v422
   const lv = p.spirits.includes(s) ? lvIndex(s) : -1;
-  const kill = (why === 'destroyed' || why === 'depleted') && byOpponent !== 'battle' && !!G && !!G.evQ && !!G.fxBy && G.fxBy !== p.key && fieldList(G.p[G.fxBy]).some(f => fxEntries(f).some(({ e }) => e.trigger === 'OPP_DESTROYED_FX')),      // v0.196 someone can react to "opposing Spirits destroyed by your effect"
+  const kill = (why === 'destroyed' || why === 'depleted') && byOpponent !== 'battle' && !!G && !!G.evQ && !!G.fxBy && G.fxBy !== p.key && zoneHears(G.p[G.fxBy], 'OPP_DESTROYED_FX'),      // v0.196 someone can react to "opposing Spirits destroyed by your effect"
     bp0 = kill ? bpOf(s) : 0, bpAt = why === 'destroyed' ? bpOf(s) : 0;      // v192 OPP_DIED carries the BP it had when it was destroyed
   if (!removeFrom(p.spirits, s)) return;
   if (why === 'destroyed' && CARDS[s.id].type === 'Nexus' && nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle' });      // v223      // v189 "your Spirits that are originally Nexuses are destroyed"
@@ -379,10 +379,9 @@ function removeSpirit(p, s, why, byOpponent) {
 /* v0.57.0 Standby state (JP 17.0 revision notice item 4): a card that left the Field waits in p.standby while the queued
    events naming it (When Destroyed, ally lost) resolve; its symbols still reduce costs (fieldSymbols withStandby); then it
    goes to its destination (standbyTo: 'trash' or 'removed'). force = release every waiting card (new turn, game over). */
-const trashHears = p => p.trash.some(t => (CARDS[t.id].effects || []).some(e => e.trigger === 'ALLY_DIED' && e.zone === 'trash'));
-const allyDiedHears = p => trashHears(p) || fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_DIED'));      // v191 "When your X Spirit is destroyed": Field watchers too, not only Trash cards
-const oppDiedHears = p => !!G && !!G.evQ && fieldList(G.p[other(p.key)]).some(f => fxEntries(f).some(({ e }) => e.trigger === 'OPP_DIED'));      // v192 "When opposing Spirits are destroyed"
-const lostHeard = p => fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_LOST'));   // someone can react to "an ally is lost"
+const allyDiedHears = p => zoneHears(p, 'ALLY_DIED') || zoneHears(p, 'SPIRIT_DIED') || zoneHears(G.p[other(p.key)], 'SPIRIT_DIED');      // v191 "When your X Spirit is destroyed": Field watchers too, not only Trash cards
+const oppDiedHears = p => !!G && !!G.evQ && zoneHears(G.p[other(p.key)], 'OPP_DIED');      // v192 "When opposing Spirits are destroyed"
+const lostHeard = p => zoneHears(p, 'ALLY_LOST');   // someone can react to "an ally is lost"
 function leaveStandby(p, s) {
   if (!removeFrom(p.standby, s)) return;
   const to = s.standbyTo || 'trash'; delete s.standbyTo;
@@ -515,7 +514,7 @@ function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" 
   const timing = card.magic ? card.magic.timing : ['MAIN'];
   if (ctx === 'flash' && !timing.includes('FLASH')) return false;
   if (ctx !== 'flash' && card.magic && card.magic.noMain) return false;   // v0.44 (Can't Use in Main)
-  if (card.magic && card.magic.once && p.onceUsed && p.onceUsed['magic:' + card.name] === G.turnNo) return false;      // v303 once per turn
+  if (card.magic && card.magic.once && !(card.magic.once === 'MAIN' && ctx === 'flash') && p.onceUsed && p.onceUsed['magic:' + card.name] === G.turnNo) return false;      // v303 once per turn
   if (!free && effCostM(p, card) > coresAvailable(p) && !soulMagicOK(p, card) && !nsfOK(p, card)) return false;   // v0.64: Soul Magic pays with the Soul Core only
   if (magicFromTrash(p, inst) && !magicTrashOK(p, inst)) return false;
   const fm = magicFxAt(p, inst, ctx); if (card.magic && card.magic.by && !fm) return false;
@@ -557,7 +556,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   const inst = ch.inst, fromTrash = magicFromTrash(p, inst), card = CARDS[inst.id], m = magicFxAt(p, inst, ch.ctx), free = !!ch.free, sm = !free && soulMagicPick(p, card, ch), alt = !sm && !free && costAltActive(p, card), c = free ? 0 : effCostM(p, card), opp = G.p[other(p.key)];
   if (!sm && !free) legacyPay(p, inst);
   if (alt) { p.onceUsed = p.onceUsed || {}; p.onceUsed['costalt:' + card.name] = G.turnNo; if (card.costAlt.bed) bedPay(p); if (card.costAlt.exhaust) { const x = costAltExhaustPick(p, card.costAlt); if (x) { x.exhausted = true; log(`${CARDS[x.id].name} is exhausted to pay for the Magic.`); } } }
-  if (card.magic && card.magic.once) { p.onceUsed = p.onceUsed || {}; p.onceUsed['magic:' + card.name] = G.turnNo; }      // v303
+  if (card.magic && card.magic.once && !(card.magic.once === 'MAIN' && ch.ctx === 'flash')) { p.onceUsed = p.onceUsed || {}; p.onceUsed['magic:' + card.name] = G.turnNo; }      // v303
   inst.soulPaid = false;
   const smHolder = sm ? soulMagicHolder(p) : null;              // chosen before the card leaves the Hand (symbols stay as they are)
   removeFrom(p.hand, inst); if (fromTrash) { removeFrom(p.trash, inst); payTrashUse(p, card); } if (magicFromSoul(p, inst)) { removeFrom(p.soulState, inst); inst.inSoulState = false; }

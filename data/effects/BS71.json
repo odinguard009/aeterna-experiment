@@ -12,6 +12,55 @@
   ]
  },
  {
+  "id": "BS71-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "-Z-"
+     ]
+    },
+    "if": {
+     "subjManifest": true
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "(Once per Turn: Sam Name) When your \"Z\" manis, you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Zeus"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can +1 core to one of your \"Zeus\" Grandwalker Nexuses."
+   }
+  ]
+ },
+ {
   "id": "BS71-005",
   "mechanics": [
    "Manifest"
@@ -124,6 +173,32 @@
    "count": 8,
    "bp": 8000
   }
+ },
+ {
+  "id": "BS71-021",
+  "fxComplete": true,
+  "banishTo": {
+   "to": "summon",
+   "cost": 5
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 3,
+      "each": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send two cores each from three opposing Spirits/Ultimates to the Reserve."
+   }
+  ]
  },
  {
   "id": "BS71-022",
@@ -1227,6 +1302,27 @@
     ]
    }
   ]
+ },
+ {
+  "id": "BS71-076",
+  "fxComplete": true,
+  "banishTo": {
+   "to": "hand"
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "coresLe": 3,
+     "n": 2
+    }
+   ]
+  }
  },
  {
   "id": "BS71-077",

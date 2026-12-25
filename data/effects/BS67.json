@@ -300,6 +300,51 @@
   ]
  },
  {
+  "id": "BS67-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Jade Thunder"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate",
+        "Nexus"
+       ]
+      },
+      {
+       "family": [
+        "Jade Thunder"
+       ],
+       "type": "Brave"
+      }
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SELF_TO_REMOVED"
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS67-020",
   "mechanics": [
    "High Speed"

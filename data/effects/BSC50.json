@@ -354,5 +354,47 @@
    "During Brave (When Attacks)",
    "Discard two cards from the opposing decktop. Also, if this Spirit is \"SunDragonDeity\", during this battle, cards from the Hand/Removed Zone/Trash that share the same color as the discarded card can't be used by the opponent."
   ]
+ },
+ {
+  "id": "BSC50-034",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY_NEXUS_ANY",
+       "n": 2,
+       "noFx": true
+      },
+      {
+       "do": "DRAW",
+       "n": 1,
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 5000,
+       "to": "pick",
+       "match": {
+        "hasBrave": true
+       }
+      }
+     ]
+    }
+   }
+  }
  }
 ]

@@ -977,5 +977,31 @@
     "raw": "[LV2] (Your Attack Step) When your Purple Spirit attacks, you can send a core from any opposing Spirits to the Reserve."
    }
   ]
+ },
+ {
+  "id": "BSC49-094",
+  "fxComplete": true,
+  "handUnaffected": true,
+  "handCost": {
+   "n": 2,
+   "if": {
+    "attackStep": true,
+    "oppTurn": true
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "all": true,
+     "noAttack": "unbraved"
+    }
+   ]
+  }
  }
 ]
