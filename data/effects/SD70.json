@@ -1,5 +1,18 @@
 [
  {
+  "id": "SD70-001",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Wild|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks) Draw a card.",
+   "[LV2] (When Attacks) Your counter +1. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
   "id": "SD70-002",
   "fxComplete": true,
   "effects": [
@@ -27,6 +40,32 @@
     "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to the Hand a \"S.E.E.S.\"/\"Persona\" family card with a card name different to this Spirit's. Discard any remaining cards."
    }
   ]
+ },
+ {
+  "id": "SD70-004",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Lovers Arcana|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Exhaust an opposing Spirit/Ultimate. Then, put a core from the Void to any of your Spirits.",
+   "[LV2] (When Blocks) Exhaust an opposing Spirit/Ultimate. Then, refresh a Spirit you control."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "SD70-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Lovers Arcana & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Refresh two other Spirits you control. Also, if this Spirit Contract Advents, you can immediately end the battle.",
+   "[LV2] (When Attacks/Blocks) Heavy exhaust an opposing Spirit/Ultimate. Then, put a core from the Void to any Spirit you control."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "SD70-006",
@@ -67,5 +106,59 @@
     }
    }
   ]
+ },
+ {
+  "id": "SD70-008",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Magician Arcana|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Once per turn, your counter +1. Then, destroy an opposing Nexus.",
+   "[LV2] (When Attacks) Discard a card from the opposing decktop, and for each symbol on the discarded cards combined, destroy an opposing Cost 5 or less Spirit/Ultimate."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "SD70-009",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Magician Arcana & C4 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Destroy an opposing Cost 9 or less Spirit/Ultimate.",
+   "[LV2] (Your Attack Step) This Spirit gains +10000 BP. Also, while you have five counters or more, this Spirit gains an extra Red symbol."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "SD70-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
+   "(Once per Turn: Same Name) When your other \"S.E.E.S.\"/\"Persona\" family card is summoned/deployed/Contract Advents, or when this Spirit attacks, your counters +2, and draw two cards, then discard two cards from your Hand.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Once per turn, when opposing Spirits/Ultimates would leave the Field, you can refresh this Spirit."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "SD70-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blue & Wild & C5 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks) You can send core from every opposing Spirit/Ultimate to the Reserve until one core remains on each of them. Including being in Soul State/pre-advent condition, if you control any \"Protagonist\", this effect is treated as colorless.",
+   "During Advent [LV2] (When Attacks) Destroy an opposing Spirit/Ultimate with one core or less on it, and when destroys, send an opposing Life to the Reserve."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  }
 ]

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "BSC51-CP01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Ultra Contract Advent|\"［Together Forever］Rei-Ohba\" & C6 or more|(Your Turn)}}",
+   "(Once per Turn: Same Name) By stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition, send your (Soul Core) to this Spirit.",
+   "[Teams: Shiny Hearts/Sacred Swords]",
+   "During OC & During Advent [LV1][LV2][LV3] (When Advents/Attacks)",
+   "You can destroy an opposing Spirit with a BP equal or inferior to this Spirit's. This effect can't be prevented by opposing effects.",
+   "During OC & During Advent [LV1][LV2][LV3] (When Attacks)",
+   "You can summon a Brave card from your Hand, without paying the cost. Then, for each Brave you control, send an opposing Life to the Reserve. (Max. 2)"
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "BSC51-CP02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Fongneena\" & C1 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Team: Absolutes]",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can put one core from the Void each to two \"Fongneena\" you control.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "(Once per Turn: Same Name) You can send the (Soul Core) from your Trash to any \"Fongneena\". Then, if you have five counters or more, this Spirit can refresh."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "BSC51-CP06",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Legendoll]",
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2]",
+   "Once per turn, when your \"Diva\" family Spirit attacks, you can return from your Trash to the Hand a Cost 7 or more Spirit card with the same team as that target.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, you can target and attack an opposing LV1 Spirit."
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 2000
+  }
+ }
+]

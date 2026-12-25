@@ -339,7 +339,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 5000
   }
  },
  {
@@ -428,7 +429,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 5
+   "count": 5,
+   "bp": 5000
   }
  },
  {
@@ -817,7 +819,11 @@
    "Flash - {{Contract Advent|Blood Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] When your “Blood Crystal” family Spirits would leave the Field due to opposing effects, you can discard a card from your decktop. Once per turn, if that's a “Blood Crystal” family card, one of those Spirits can remain on the Field, exhausted.",
    "During OC [LV1][LV2] (Either Attack Step) Increase the LV costs of every opposing Nexus by +1"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-018",
@@ -979,7 +985,11 @@
    "(Once per turn: Same Name) If you have four counters or more, you can Contract Advent this card from your Hand, treating your (Soul Core) as being sent to the Trash.",
    "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, treat this Spirit's color as colorless, and send three cores from an opposing Spirit/Nexus to the Reserve.",
    "During OC [LV1][LV2] (Either Attack Step) Increase the LV costs of every opposing Nexus by +1."
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-021",
@@ -1503,7 +1513,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 5
+   "count": 5,
+   "bp": 4000
   }
  },
  {
@@ -1691,7 +1702,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 5000
   }
  },
  {
@@ -2136,7 +2148,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 3
+   "count": 3,
+   "bp": 4000
   }
  },
  {
@@ -2540,7 +2553,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 7000
   }
  },
  {
@@ -2715,7 +2729,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 6000
   }
  },
  {
@@ -2910,7 +2925,11 @@
    "Flash - {{Contract Advent|Cloud Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) You can summon up to three of your \"The PartnerBird Feaniel\" that are in Soul State/pre-advent condition, without paying the cost. Then, your counter +1.",
    "During OC [LV1][LV2] (Your Turn) When your counter increases, during this turn, while your \"Golden Cloud\" family Spirit is attacking, the opponent can't end the Attack Step via effects."
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-055",
@@ -3073,7 +3092,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 5000
   }
  },
  {
@@ -3345,7 +3365,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 9000
   }
  },
  {
@@ -3358,7 +3379,11 @@
    "Flash - {{Contract Advent|Azure Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) Draw two cards, then discard two cards from your Hand. Then, including being pre-advent, for each Blue Contract Spirit you control, destroy an opposing Grandwalker Nexus with two symbols originally.",
    "During OC [LV1][LV2] (When Attacks) You can deploy an \"Azure Wave\" family Nexus card from your Trash, without paying the cost."
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-066",
@@ -3539,7 +3564,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 5000
   }
  },
  {
@@ -4827,6 +4853,32 @@
   ]
  },
  {
+  "id": "BS60-CX01",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) All your \"Scarlet Flame\" family Spirit/Nexus/Magic's \"BP destruction effects\" can't be prevented by opposing White effects.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and you draw a card. The opponent can't activate Nexus effects due to this draw."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "BS60-CX02",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When \"Blood Crystal\" family cards are discarded from your deck, your counter +1. Also, your deck is unaffected by opposing \"cards can't be discarded from deck\" effects.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Summoned/Attacks) You can discard a card from your decktop. Then, if you have four counters or more, you can send a core from any opposing Spirit to the Reserve."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
+ },
+ {
   "id": "BS60-CX03",
   "fxComplete": true,
   "contract": true,
@@ -4879,7 +4931,11 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your Counters +2, and put a core from the Void to this Spirit."
    }
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-CX04",
@@ -4945,7 +5001,11 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Once per game, by banishing a \"Silver Zero\" family card from your Hand/Trash, immediately activate one of your set \"Silver Zero\" family Bursts."
    }
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 7000
+  }
  },
  {
   "id": "BS60-CX05",
@@ -5009,7 +5069,11 @@
      }
     ]
    }
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-CX06",
@@ -5069,7 +5133,11 @@
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2, and you draw two cards, then discard two cards from your Hand. When this effect discards any \"Azure Wave\" family card, the opponent can't activate Burst effects of Spirit cards."
    }
   ],
-  "contract": true
+  "contract": true,
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "BS60-X01",
@@ -5081,7 +5149,11 @@
    "Flash - {{Contract Advent|Flame Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "During Advent [LV1][LV2] (When Attacks) Destroy an opposing 20000 BP or less Spirit/Ultimate. Then, by having your counters -3, this Spirit's Life reduction can't be prevented by opposing White effects.",
    "During OC [LV1][LV2] (When Attacks) You can discard a pre-advent card under this Spirit. When you've done so, this Spirit refreshes, and send up to two opposing Lives to the Trash."
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS60-X02",
@@ -5093,7 +5165,11 @@
    "Flash - {{Contract Advent|Blood Contract & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "During Advent [LV1][LV2] (When Advents/Attacks) Once per turn, summon from your Trash any number of \"Blood Crystal\" family Spirit cards up to a total cost of your number of counters, without paying the cost. For each Spirit summoned by this effect, you can send a core from the opposing Field to the Reserve.",
    "During OC [LV1][LV2] Flash - (When Attacks) Once per turn, send three cores from opposing Spirits/Reserve to the Trash."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS60-X03",
@@ -5116,7 +5192,11 @@
    "Flash - {{Contract Advent|Thunder Contract & C7 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "During Advent [LV1][LV2] (When Attacks) Heavy exhaust two opposing Spirits/Nexuses. Then, you can return two opposing heavily exhausted Spirits/Nexuses to the deckbottom. For each Spirit returned by this effect, send an opposing Life to the Reserve.",
    "During OC [LV1][LV2] Your \"Opposing Spirit/Nexus heavy-exhausting/deckbottom-returning\" effect can't be prevented by opposing effects."
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "BS60-X05",
@@ -5196,7 +5276,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 8
+   "count": 8,
+   "bp": 11000
   }
  },
  {
@@ -5277,7 +5358,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 8
+   "count": 8,
+   "bp": 8000
   }
  },
  {
@@ -5329,7 +5411,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 9
+   "count": 9,
+   "bp": 7000
   }
  },
  {

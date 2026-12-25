@@ -59,6 +59,70 @@
   ]
  },
  {
+  "id": "CB28-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Dorat\"/\"Ghidorah\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Destroy an opposing 7000 BP or less Spirit. By paying two costs, increase the limit of this \"BP Destruction effect\" by +5000. Then, once per turn, your counter +1.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Destroy an opposing Nexus, and the effects of the destroyed Nexus can't activate."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB28-008",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Godzilla\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1, and draw a card.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB28-010",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Godzilla\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing 7000 BP or less Spirit. When you've done so, if you have five counters or less, your counter +1.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Increase the limit of this Spirit's \"BP destruction effect\" by +10000. Also, once per turn, when opposing Spirits are destroyed, draw two cards."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB28-014",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Godzilla\" & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Destroy an opposing 10000 BP or less Spirit/Ultimate, and if there are any Red cards among this Spirit's pre-advent cards, draw two cards.",
+   "During OC [LV1][LV2]",
+   "Increase the limit of this Spirit's \"BP Destruction effect\" by +10000, and change its target to all."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
+ },
+ {
   "id": "CB28-015",
   "fxComplete": true,
   "effects": [
@@ -90,6 +154,99 @@
      "thenDraw": 2
     }
    ]
+  }
+ },
+ {
+  "id": "CB28-023",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"MechaGodzilla\"/\"Type-3 Kiryu\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, discard an opposing Burst, and when you couldn't discard, if you have eight counters or more, during this battle, this Spirit gains an extra White symbol.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "You can return an opposing Spirit/Nexus to the Hand."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB28-024",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Dorat\"/\"Ghidorah\" & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "During this battle, one of your \"Ghidorah\" is unaffected by opposing Spirit effects. Also, if it's the opposing Attack Step, when this battle ends, end the Attack Step.",
+   "During OC [LV1][LV2] (Either Attack Step)",
+   "Effects of the Spirits/Nexuses destroyed by your \"Ghidorah\" effects can't activate."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB28-025",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"MechaGodzilla\"/\"Type-3 Kiryu\" & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Return an opposing Spirit to the deckbottom, and when returns, once per turn, put two cores from the Void to this Spirit.",
+   "During OC & During Advent [LV1][LV2] (When Attacks/Blocks)",
+   "Once per turn, at the end of battle, this Spirit refreshes."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB28-CX01",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
+   "All the Red symbols on your Field are also treated as Green. Also, while you have ten counters or more, all your Spirits gain an extra Red symbol.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counters +2. Then, if you have eight counters or more, during this battle, this Spirit's \"BP Destruction effects\" can only be prevented by Heavy Armor/Ultra Heavy Armor. After this effect resolves, destroy an opposing 5000 BP or less Spirit/Ultimate."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB28-CX02",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
+   "(Can't Stack) When your \"Ghidorah\" refreshes via an effect, you can send up to three cores, besides (Soul Core), from your Trash to any of your \"Ghidorah\".",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counters +2. Then, if this Spirit isn't braved, and you have five counters or more, this Spirit can, once per turn, be refreshed; If you have ten counters or more, this Spirit can, once per turn, be refreshed."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB28-CX04",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
+   "Once per turn, when opposing Spirits/Ultimates are returned to the Hand/Deck, you can put a core from the Void to any of your Spirits.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counters +2. Then, if you have 6 counters or more, during this battle, opposing cards to be returned to the Hand via this Spirit's effect are returned to the deckbottom instead. After this effect resolves, you can return an opposing Spirit to the Hand."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
   }
  },
  {
@@ -357,7 +514,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 5
+   "count": 5,
+   "bp": 5000
   },
   "mechanics": [
    "Contract Advent"
@@ -618,5 +776,53 @@
   "residual": [
    "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
   ]
+ },
+ {
+  "id": "CB28-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Godzilla\" & C7 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing Spirit with two symbols or less. After this effect resolves, you can add a Red \"Godzilla\" with Contract Advent from your Hand/Trash to beneath this Spirit as a pre-advent card.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "(Can't Stack) All the During OC-named effects written on this Spirit's \"Godzilla\" pre-advent cards activate as this Spirit's effect."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
+ },
+ {
+  "id": "CB28-X04",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"MechaGodzilla\"/\"Type-3 Kiryu\" & C6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Return an opposing Spirit/Ultimate to the deckbottom. For each pre-advent card beneath this Spirit, this effect returns +1 Spirit/Ultimate to the deck.",
+   "During OC [LV1][LV2] {{uha|Purple/White/Blue}}",
+   "This Spirit is unaffected by opposing Purple/White/Blue effects."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
+ },
+ {
+  "id": "CB28-X06",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Dorat\"/\"Ghidorah\" & C7 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks/Blocks)",
+   "By paying one cost, discard an opposing Burst. Then, by paying up to two costs, for each cost paid, destroy an opposing 20000 BP or less Spirit/Ultimate.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
+   "When this Spirit's effect, or a \"Ghidorah\" effect discarded from your Hand destroys any opposing Spirit/Ultimate, send an opposing Life to the Reserve."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  }
 ]

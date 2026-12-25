@@ -22,6 +22,32 @@
   ]
  },
  {
+  "id": "SD66-004",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Assault Contract & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] When your other Spirits are depleted via an effect, your counter +1. Then, you can destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's.",
+   "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step) (Once per Turn: Same Name) You can summon a Cost 6 or less \"Scarlet Flame\" family Spirit card from your Hand, without paying the cost."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "SD66-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Assault Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) You can destroy an opposing 12000 BP or less Spirit/Ultimate. If you have six counters or more, increase the limit of this \"BP Destruction effect\" by +10000.",
+   "During OC [LV1][LV2] (Either Attack Step) (Once per Turn: Same Name) When you activate an \"Awaken\"-named effect, you can activate one of this Spirit's (When Summoned) effects. When you've done so, during this turn, this Spirit gains an extra Red symbol."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 4000
+  }
+ },
+ {
   "id": "SD66-006",
   "fxComplete": true,
   "burst": {
@@ -86,6 +112,21 @@
   }
  },
  {
+  "id": "SD66-CX01",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - Toppa Awaken",
+   "You can put any number of cores from your Reserve/Field to a \"Scarlet Flame\" family Spirit/Nexus you control. (Once per Turn: Same Name) When cores are put via this effect, your counter +1. Also, if it's your Attack Step, your counter +1.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
+   "Once per turn, when your Spirits become LV2/LV3 via your \"Awaken\"-named effects, you can draw a card."
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 3000
+  }
+ },
+ {
   "id": "SD66-RV001",
   "fxComplete": false,
   "residual": [
@@ -112,5 +153,18 @@
   "mechanics": [
    "Awaken"
   ]
+ },
+ {
+  "id": "SD66-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Assault Contract & C6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents/Attacks) You can destroy an opposing Spirit/Ultimate with the highest BP. Also, during this battle, when this Spirit becomes LV3, if it's your Attack Step, (Once per Turn: Same Name) send two opposing Lives to the Reserve.",
+   "During OC & During Advent [LV1][LV2][LV3] (Once per Turn: Same Name) When your Red \"Sieg\" would leave the Field due to opposing effects, put a core from the Void each to this Spirit and your Life, and all those Spirits remain on the Field, in the same condition."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  }
 ]

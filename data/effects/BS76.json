@@ -659,7 +659,11 @@
    "Flash - {{Contract Advent|\"Argent\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] Cards can't be discarded from either player's deck, and your Life can only be reduced by one per attack.",
    "[LV2] {{ua|Red/White/Yellow/Blue}} This Spirit is unaffected by opposing Red/White/Yellow/Blue Spirit/ Ultimate/ Nexus/ Magic effects."
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "BS76-041",
@@ -1704,7 +1708,11 @@
    "Flash - {{Contract Advent|Knight Contract & C8 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1-2] (When Advents/Attacks) You can return an opposing Spirit/Ultimate to the Hand for each of your \"Argent\", including those in pre-advent condition. Then, once per turn, you can refresh a Spirit you control.",
    "During Advent [LV2] (When Attacks) If you have fewer cards in Hand than the opponent, the opponent returns cards from their Hand to the deckbottom until they have the same number of cards in Hand as you, and for every two cards returned, send an opposing Life to the Reserve. (Max. 3)"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "BS76-X10",

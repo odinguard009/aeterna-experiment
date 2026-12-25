@@ -39,6 +39,8 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
   - "cards can't be discarded from a Deck" also stops Crush and Rumble;
   - BS72-078 can be used in any Flash of the opposing Attack Step, not only at its start;
   - 427 cards show and count their printed keywords.
+- **Over Count BP on 513 cards:** the BP a Spirit or Ultimate gains at its Over Count (Magnaliger: +5000 at 4 counters) stands in the level box, not in the text, and was missing. 20 of these cards were marked complete. On 149 partial cards it had been read as a third level. The card page now lists it.
+- 22 partial Braves got their official combine condition (Cost 4 or 5 or more, two with Cost 4 or less; they all had Cost 3 or more). The level boxes, costs, colours and families of all complete cards agree with the official pages, apart from misprints on the pages themselves.
 - **30 cards that had copied text are partial ("!") again**, and SD57-RV002 became complete, so there are 3,457 complete cards (3,484 before). They come back with the card input.
 - **Rebirth asks for the printed number of counters** (nine cards flipped without it), and only one Rebirth can be used at a time.
 - "This turn, when your Spirit attacks ..." Magics also reach a Spirit summoned later that turn (BS03-143, BS06-102, BS10-113, BS12-077).

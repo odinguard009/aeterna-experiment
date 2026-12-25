@@ -1,5 +1,37 @@
 [
  {
+  "id": "CB29-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Nu Gundam\" & C4 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, destroy an opposing Spirit with one symbol or less, and when destroys, return a \"LB\" family card from your Trash to the Hand.",
+   "During OC [LV1][LV2] (Either Attack Step)",
+   "(Once per Turn: Same Name) When your \"LB\" family effects destroy opposing Spirits, you can draw two cards."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB29-004",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Nu Gundam\" & C9 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can summon any number of Red-only \"MS\" family Spirit cards from your Hand, without paying the cost.",
+   "During OC & During Advent [LV2] (Your Attack Step)",
+   "All your Spirits can target and attack an opposing Spirit. Also, when your Spirits are blocked, by paying two costs, send an opposing Life to the Trash."
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 8000
+  }
+ },
+ {
   "id": "CB29-010",
   "fxComplete": true,
   "effects": [
@@ -44,6 +76,86 @@
     "raw": "During Brave [LV2] (When Attacks) Return an opposing Spirit to the Hand, and when returns, you can put a core from the Void to this Spirit."
    }
   ]
+ },
+ {
+  "id": "CB29-022",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|School|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "This Spirit can't be blocked by opposing LV1 Spirits.",
+   "During OC & During Advent [LV1][LV2]",
+   "Every \"School\" family card in your Hand can be used as a Cost 3 ( (Yellow Core) (Yellow Core)) Magic card with \"(Flash) Draw a card from the deckbottom.\""
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB29-028",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|School & C1 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can summon a \"Gundnode\" from your Hand/Trash, without paying the cost.",
+   "During OC [LV1][LV2] (Either Attack Step)",
+   "When this Spirit, or your \"Gundnode\" attacks/blocks, you can draw a card."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB29-029",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|School & Cost 4 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) During the Flash Timing of either Attack Step, by sending one of your Lives to the Trash, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
+   "During OC [LV1][LV2] (When Advents/Attacks)",
+   "Once per turn, you can send one of your Lives to this Spirit. When you've done so, return an opposing Spirit to the deckbottom."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB29-039",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Exia\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Ignoring the cost of Braves, destroy an opposing Cost 7 or less Spirit/Ultimate. Then, by returning two Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, your counters +2.",
+   "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step)",
+   "Once per turn, this Spirit can refresh."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB29-043",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Exia\"/\"00\" & C5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit can't be switched from the Field via your effects.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing Spirit with the highest cost. Then, you can return two Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom. When you've done so, destroy an opposing Spirit with the lowest cost.",
+   "During OC [LV1][LV2] (When Blocks)",
+   "You can immediately end the battle."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 5000
+  }
  },
  {
   "id": "CB29-044",
@@ -296,6 +408,101 @@
   ]
  },
  {
+  "id": "CB29-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
+   "When your \"School\" family Spirit is summoned/attacks, your counter +1. (Max. up to 10 counters) Then, once per turn, during this turn, an opposing Spirit can't attack/block.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per Turn: Same Name) You can summon a \"School\" family Spirit card with a cost equal or inferior to your number of counters from your Hand."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB29-CX02",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
+   "Once per turn, when any Cost 5 or more card is returned from your Hand/Trash to the deck via your Blue-only effect, you can draw two cards. When you've done so, discard a card from your Hand.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counters +2. Then, you can return a \"CB\"/\"Federation\" family card from your Hand/Trash to the deckbottom. When you've done so, you can destroy an opposing Spirit with a cost equal or inferior to that card's."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB29-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Xi Gundam\" & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash. When you've done so, you can return an opposing exhausted Spirit to the deckbottom.",
+   "During Advent [LV1][LV2] Flash -",
+   "By paying two costs, exhaust an opposing Spirit/Nexus. When this effect exhausts, this Spirit refreshes.",
+   "During OC & During Brave [LV2] (When Attacks)",
+   "When you or the opponent pay costs, the opponent discards a card from their Hand."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
+ },
+ {
+  "id": "CB29-X05",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|School & C6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can summon any number of Yellow \"Gundam\"/\"Gundnode\" from your Hand, without paying the cost. Then, you can return an opposing LV1/LV2 Spirit to the deckbottom for each Spirit you control.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
+   "The opponent can't use Spirit cards/Magic cards with a cost equal or inferior to the number of Yellow \"Gundam\"/\"Gundnode\" you control."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "CB29-X06",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|School & Cost 8 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "You can return two opposing Spirits/Ultimates to the deckbottom. Then, (Once per Game: Same Name) if your Life is at three or less, you can negate every active Spirit/Magic effect, besides any on field effects.",
+   "During OC & During Brave [LV1][LV2] (When Attacks)",
+   "You can send one of your Life to this Spirit. When you've done so, you can send an opposing Life to the Trash."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "CB29-X07",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Exia\"/\"00\" & C7 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "By returning six Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, this Spirit's cost increases by +6. Then, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost.",
+   "During OC & During Advent [LV1][LV2] Quantum Burst (When Attacks)",
+   "You can discard 25 cards from your decktop. When you've done so, return both players' Hand to the deckbottom."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
+ },
+ {
   "id": "CB29-X09",
   "brave": {
    "bp": 6000,
@@ -311,5 +518,21 @@
    "During Brave (When Attacks)",
    "Unless the opponent returns a LV1 Spirit they control to the Hand, they can't block."
   ]
+ },
+ {
+  "id": "CB29-XX01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Exia\"/\"Qan［T］\"/\"ELS\" & C9 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "You can put a core from the Void each to every Spirit you and the opponent controls. Then, (Once per Game: Same Name) you can immediately end this turn.",
+   "During OC & During Advent [LV2] (Start of Your Attack Step)",
+   "During this turn, this Spirit gains the symbols and all effects of a Blue-only \"MS\" family Spirit card in your Trash, ignoring LVs."
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 12000
+  }
  }
 ]

@@ -21678,7 +21678,11 @@
   "bicon": [
    "12"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "BS75-028",
@@ -22386,7 +22390,11 @@
   "bicon": [
    "12"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS75-039",
@@ -22432,7 +22440,11 @@
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS75-040",
@@ -22485,7 +22497,11 @@
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS75-041",
@@ -26193,7 +26209,11 @@
   "bicon": [
    "12"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS75-CX03",
@@ -27016,7 +27036,11 @@
   "bicon": [
    "12"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS75-X08",
@@ -27172,7 +27196,11 @@
   "bicon": [
    "12"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS75-X10",
@@ -32469,7 +32497,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 3
+   "red": 4
   },
   "symbols": 0,
   "levels": [],
@@ -37751,7 +37779,7 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costLe": 4
   },
   "fxComplete": false,
   "residual": [
@@ -38013,7 +38041,7 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costLe": 4
   },
   "fxComplete": false,
   "residual": [
@@ -42575,10 +42603,6 @@
    {
     "cores": 5,
     "bp": 15000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -42603,7 +42627,11 @@
    "You can summon a Brave card from your Hand, without paying the cost. Then, for each Brave you control, send an opposing Life to the Reserve. (Max. 2)"
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BSC51-CP02",
@@ -42648,7 +42676,11 @@
    "(Once per Turn: Same Name) You can send the (Soul Core) from your Trash to any \"Fongneena\". Then, if you have five counters or more, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "BSC51-CP03",
@@ -42839,6 +42871,10 @@
    "Your counter +1. Then, you can target and attack an opposing LV1 Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 1,
+   "bp": 2000
+  }
  }
 ]

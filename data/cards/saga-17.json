@@ -2076,7 +2076,11 @@
   "bicon": [
    "13"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "BS76-041",
@@ -5491,7 +5495,11 @@
   "bicon": [
    "13"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "BS76-X10",

@@ -43,6 +43,22 @@
   ]
  },
  {
+  "id": "CB24-028",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Demon Contract|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1, and destroy an opposing Spirit with one core or less on it. Also, if you control any \"Kamen Rider Revi\", draw a card.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 3000
+  }
+ },
+ {
   "id": "CB24-033",
   "fxComplete": true,
   "effects": [
@@ -84,6 +100,38 @@
     ]
    }
   ]
+ },
+ {
+  "id": "CB24-034",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Demon Contract & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Treat this Spirit's color as colorless. Also, your counter +1. Then, send two cores from an opposing Spirit to the Reserve.",
+   "During OC [LV1][LV2] (Your Attack Step)",
+   "While your \"Kamen\" & \"Beast Head\" family Spirit is attacking, the opponent can't use Magic cards/Accel."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB24-039",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Demon Contract & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "By discarding a Spirit card from your Hand, draw two cards. When this effect discards any \"Revi\"/\"Vice\", destroy an opposing exhausted Spirit.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "Treat this Spirit's color as colorless. Also, destroy an opposing Spirit with four cores or more on it."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "CB24-066",
@@ -156,5 +204,37 @@
     }
    }
   ]
+ },
+ {
+  "id": "CB24-CX01",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Start of Your Attack Step)",
+   "(Can't Stack) You counter +1. Also, if you control any \"Revi\" Spirit/Grandwalker Nexus, your counter +1.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
+   "You can attack simultaneously with \"Kamen\" family \"Revi\"/\"Vice\" Spirits, one of each. The opponent can block one of them, but the other can't be blocked (Both battles conclude at the same time)."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB24-X03",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Demon Contract & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "You can put any number of copies of this card in deck.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "(Once per Turn: Same Name) Discard up to five cards from your decktop. Then, summon any number of \"Ultimate Revi\"/\"Ultimate Vice\" from your Hand/Trash without paying the cost.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "For each Spirit you control, send two cores from any opposing Spirits to the Reserve."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  }
 ]

@@ -114609,7 +114609,19 @@
   "K_ULTIMATE"
  ],
  "SD64-RV004": [
-  "C_LEVEL"
+  "T_SUMMONED",
+  "A_COUNTER",
+  "A_DESTROY_BP",
+  "A_TRASH_TO_RESERVE",
+  "A_RETURN_TRASH",
+  "C_OPP_TURN",
+  "C_LEVEL",
+  "K_ADVENT",
+  "K_ULTIMATE",
+  "M_OPTIONAL",
+  "M_BY_DOING",
+  "M_THEN",
+  "A_DESTROY_COST"
  ],
  "SD64-RV005": [
   "C_LEVEL",

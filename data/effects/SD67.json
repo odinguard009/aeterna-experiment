@@ -1,5 +1,33 @@
 [
  {
+  "id": "SD67-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Extreme Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit/Ultimate.",
+   "{{Sumcon|You control one or more “Mugen”, including being in Soul State/pre-advent condition}}",
+   "Count Ultimate Trigger [LV3][LV4] (When Advents/Attacks) When Count Ultimate Trigger hits, put two cores from the Void to this Ultimate. cutb",
+   "During OC & During Advent [LV3][LV4] (Your Attack Step) When your \"Incarnate\" family Ultimate attacks, your counter +1. Also, while your Ultimate is attacking, if your counter is five or more, the opponent can't activate Burst effects."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "SD67-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Extreme Contract & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit/Ultimate.",
+   "{{Sumcon|You control one or more “Mugen”, including being in Soul State/pre-advent condition}}",
+   "[LV3][LV4] (When Advents/Attacks) Your counter +1. Then, you can destroy an opposing Spirit/Ultimate with the lowest cost.",
+   "During OC Count Ultimate Trigger [LV3][LV4] (When Attacks) When Count Ultimate Trigger hits, you can pay one cost to summon an \"Incarnate\" family Ultimate card from your Hand. cutb"
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
   "id": "SD67-008",
   "fxComplete": true,
   "magic": {
@@ -20,6 +48,34 @@
      }
     }
    ]
+  }
+ },
+ {
+  "id": "SD67-CP01",
+  "fxComplete": false,
+  "residual": [
+   "{{Sumcon|You control one or more Red Spirits}}",
+   "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, the opponent must block if possible. However, Ultimates don't have to block. If blocked by an opposing Spirit, send an opposing Life to their Reserve. utb",
+   "[LV4][LV5] Flash - True-Awaken (When Attacks) By sending a core from Spirits you control to this Ultimate, this Ultimate gains +3000 BP."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "SD67-CX01",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
+   "(Can't Stack) After your Ultimate Trigger resolves, you can draw a card. Also, if the hit card is Cost 7 or more, during this battle, that Ultimate gains an extra Red symbol.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counters +2. Then, if you have 4 counters or more, you can destroy an opposing Spirit/Ultimate with the lowest BP."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
   }
  },
  {
@@ -178,5 +234,19 @@
   "residual": [
    "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
+ },
+ {
+  "id": "SD67-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Extreme Contract & C6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit/Ultimate.",
+   "{{Sumcon|You control one or more \"Mugen\", including being in Soul State/pre-advent condition}}",
+   "Double Count Ultimate Trigger [LV3][LV4] (When Advents/Attacks) For each Count Ultimate Trigger hits, destroy an opposing Spirit/Ultimate with two symbols or less. Double Hit When it hits twice, this effect can't be prevented by opposing effects, and effects of the Spirits destroyed by this effect can't activate. dcutb",
+   "During OC & During Advent [LV3][LV4] (When Attacks) For every 6 costs of the combined cost of the cards hit by your Double Count Ultimate Trigger, send an opposing Life to the Reserve. (Max. 3)"
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  }
 ]

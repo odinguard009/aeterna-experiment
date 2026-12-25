@@ -1989,7 +1989,11 @@
    "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, you can refresh a Spirit you control. Then, if it's your Attack Step, you can send an opposing Life to the Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "BS63-CP02",
@@ -2028,7 +2032,11 @@
    "During OC [LV1][LV2] (Your Attacks Step) While your “Scarlet Flame” family Spirit is attacking, the opponent can't end the Attack Step via effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-CP03",
@@ -2067,7 +2075,11 @@
    "During OC & During Advent [LV1][LV2] (Your Attacks Step) Every \"Blade Contract\" family Spirit and Cost 3 or less “Scarlet Flame” family Spirit you control gains an extra Red symbol."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 6,
+   "bp": 10000
+  }
  },
  {
   "id": "BS63-CP04",
@@ -2110,7 +2122,11 @@
    "During OC & During Advent [LV1][LV2][LV3] (When Attacks) You can destroy an opposing 30000 BP or less Spirit/Ultimate. Then, you can add a Cost 8 or less \"Flame Contract\" family card from your Hand to beneath this Spirit as a pre-advent card. When you've done so, destroy every opposing Grandwalker Nexus."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 6,
+   "bp": 13000
+  }
  },
  {
   "id": "BS63-CP05",
@@ -2153,7 +2169,11 @@
    "During OC & During Advent [LV1][LV2][LV3] This Spirit gains every (When Attacks) effect of a \"Cheval-Bat\" pre-advent card beneath this Spirit, ignoring levels."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 6,
+   "bp": 12000
+  }
  },
  {
   "id": "BS63-CP06",
@@ -2196,7 +2216,11 @@
    "During OC & During Advent [LV1][LV2][LV3] (When Attacks) By heavy exhausting an opposing Spirit/Nexus, this Spirit refreshes. Then, you can return an opposing exhausted Spirit/Nexus to the deckbottom."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 7,
+   "bp": 12000
+  }
  },
  {
   "id": "BS63-CP07",
@@ -2240,7 +2264,11 @@
    "During OC & During Advent [LV1][LV2][LV3] {{Aua|Purple/White/Yellow/Blue}} This Spirit is unaffected by opposing Purple/White/Yellow/Blue effects. Also, this Spirit gains every effect of a \"Super-Stark\" pre-advent card beneath this Spirit, ignoring levels."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 6,
+   "bp": 12000
+  }
  },
  {
   "id": "BS63-CP08",
@@ -2283,7 +2311,11 @@
    "During OC & During Advent [LV1][LV2][LV3] (Your Attack Step) When your \"Golden Cloud” family Spirit is blocked, send an opposing Life to the Reserve. When it's not blocked, besides (Soul Core), send a core from your Counter Area to any of your Spirits."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 7,
+   "bp": 12000
+  }
  },
  {
   "id": "BS63-CP09",
@@ -2326,7 +2358,11 @@
    "During OC & During Advent [LV1][LV2][LV3] This Spirit gains every effect of a \"Gaburu-Shack\" pre-advent card beneath this Spirit, ignoring levels."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 7,
+   "bp": 12000
+  }
  },
  {
   "id": "BS67-CP01",
@@ -2369,7 +2405,11 @@
    "During OC & During Advent [LV1][LV2][LV3] (When Attacks) You can discard up to two Cost 6 or more \"Scarlet Flame\"/\"Astroblazer\" family cards from your Hand. For each card discarded via this effect, send an opposing Life to the Trash."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS67-CP02",
@@ -2413,7 +2453,11 @@
    "During OC & During Advent [LV1][LV2][LV3] (When Attacks) For each counter you have, send a core from one opposing Spirit/Ultimate to the Trash. This effect can't be prevented by opposing effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS67-CP03",
@@ -2456,7 +2500,11 @@
    "During OC [LV1][LV2][LV3] Flash - (Your Attack Step) By banishing three cards from the opposing Trash, heavy exhaust an opposing Spirit/Ultimate."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS67-CP04",
@@ -2499,7 +2547,11 @@
    "During OC & During Advent [LV1][LV2][LV3] (When Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. When you've done so, this Spirit can refresh. While braved to a Brave, this \"return to deck\" effect can't be prevented by opposing effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 7000
+  }
  },
  {
   "id": "BS67-CP05",
@@ -2542,7 +2594,11 @@
    "During OC & During Advent [LV1][LV2][LV3] (Your Attack Step) When Cost 5 or more Magic cards with Vision are discarded from your Field, during this battle, every Spirit you control gains an extra Yellow symbol."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS67-CP06",
@@ -2585,7 +2641,11 @@
    "If there are 25 or more cards in the opposing Trash, instead, discard 10 cards from the opposing decktop, and send two opposing Lives to the Trash."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS67-CP07",
@@ -3624,6 +3684,10 @@
     "Compass"
    ],
    "turn": "YOURS"
+  },
+  "overCount": {
+   "count": 2,
+   "bp": 4000
   }
  },
  {
@@ -3836,10 +3900,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -3868,7 +3928,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CBX01-009",
@@ -3939,10 +4003,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -3971,7 +4031,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CBX01-011",
@@ -4510,7 +4574,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "CBX01-X01",
@@ -4632,10 +4700,6 @@
    {
     "cores": 3,
     "bp": 16000
-   },
-   {
-    "cores": 12,
-    "bp": 10000
    }
   ],
   "families": [
@@ -4664,7 +4728,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 12,
+   "bp": 10000
+  }
  },
  {
   "id": "CP14-01",
@@ -6447,7 +6515,7 @@
   "rcode": "EX",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -8868,7 +8936,7 @@
   "rcode": "LM",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -29413,7 +29481,7 @@
   "rcode": "X",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -29450,7 +29518,7 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 5
   }
  },
  {
@@ -30657,7 +30725,11 @@
    "During OC [LV1][LV2] (When Attacks) During this turn, an opposing Spirit/Ultimate can't block."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "PB39-002",
@@ -30696,7 +30768,11 @@
    "During OC [LV1][LV2] Flash - (When Attacks) During this turn, this Spirit can't be blocked by opposing Spirits/Ultimates with the lowest LV."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "PB39-003",
@@ -30770,7 +30846,11 @@
    "Your counter +2. Then, you can reveal a card from your decktop. If that's a \"Song Bird\" family card with a cost equal or inferior to your number of counters, you can summon it without paying the cost. Add any remaining card to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "PB39-RV001",
@@ -31395,7 +31475,11 @@
    "During OC & During Advent [LV1][LV2] (Either Attack Step) When this Spirit would leave the Field due to the opponent, by summoning a \"Song Bird\" family card among this Spirit's pre-advent cards without paying the cost, it remains on the Field, exhausted."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "PB39-X03",
@@ -31614,7 +31698,11 @@
    "During OC [LV1][LV2] Either set, or add to the Hand a \"STORAGE\"/\"Zestium\" revealed from the deck by this Spirit's effect."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "PB41-003",
@@ -31651,7 +31739,11 @@
    "During OC [LV1][LV2] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, you can send an opposing Life to the Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "PB41-004",
@@ -31734,7 +31826,11 @@
    "During OC [LV1][LV2] When your \"Special Aircraft\" is summoned, send up to four cores from an opposing Grandwalker Nexus to the Void."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "PB41-006",
@@ -31837,7 +31933,11 @@
    "During OC [LV1][LV2] (Either Attack Step) This Spirit's effect is treated as colorless."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "PB41-008",
@@ -32052,7 +32152,11 @@
    "Your counter +2. Then, return an opposing Burst to the deckbottom. When this effect couldn't return, you can put a core from the Void to any of your Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "PB41-RV001",
@@ -32335,7 +32439,11 @@
    "During OC [LV1][LV2] Flash - (Your Attack Step) Once per turn, this Spirit can refresh. When you've done so, you can send a core, besides (Soul Core), from the opposing Trash to the Void."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "PB41-X03",
@@ -32480,7 +32588,11 @@
    "During OC & During Advent [LV1][LV2] (When Attacks) By -1 your counter, send up to two cores from an opposing Spirit to the Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "PB42-003",
@@ -32526,7 +32638,11 @@
    "During OC [LV1][LV2] (When Attacks) You can draw a card from the deckbottom."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "PB42-004",
@@ -32621,7 +32737,11 @@
    "During OC [LV1][LV2] Flash - (Either Attack Step) Once per turn, this Spirit can refresh."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "PB42-006",
@@ -33103,10 +33223,6 @@
    {
     "cores": 3,
     "bp": 5000
-   },
-   {
-    "cores": 4,
-    "bp": 5000
    }
   ],
   "families": [
@@ -33133,7 +33249,11 @@
    "Once per turn, by discarding a \"Gavv\", or a \"Confection\" family card from your Hand, your counter +4. Then, you can -1 your counter. When you've done so, you can destroy an opposing Spirit with two cores or less on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "PB42-X01",
@@ -33179,7 +33299,11 @@
    "During OC & During Advent [LV1][LV2] (When Attacks) During this turn, effects of every opposing Cost 4 or less Grandwalker Nexus can't activate. Then, for every ten counters you have, you can send an opposing Life to the Reserve. (Max. 2)"
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 10000
+  }
  },
  {
   "id": "PB42-X02",
@@ -33226,7 +33350,11 @@
    "During OC & During Advent [LV1][LV2] (When Attacks) This Spirit's symbol is fixed as three symbols that are treated as Purple/Yellow."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 12,
+   "bp": 15000
+  }
  },
  {
   "id": "PB42-X03",
@@ -33272,7 +33400,11 @@
    "During OC [LV1][LV2] (When Attacks) This Spirit can't be blocked, and when it isn't blocked, you can Contract Advent a \"Gavv\" from your Hand onto this Spirit, treating (Soul Core) as being sent to the Trash."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 12,
+   "bp": 12000
+  }
  },
  {
   "id": "PB44-001",
@@ -33349,7 +33481,11 @@
    "During OC [LV1][LV2] (When Attacks) Return an opposing 10000 BP or less Spirit to the deckbottom."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "PB44-003",
@@ -33388,7 +33524,11 @@
    "During OC & During Advent [LV1][LV2] Starlight Appeal When your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" would leave the Field due to the opponent, you can send a core from this Spirit to the Trash. When you've done so, all those targets remain on the Field, exhausted."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
  },
  {
   "id": "PB44-004",
@@ -33740,10 +33880,6 @@
    {
     "cores": 3,
     "bp": 5000
-   },
-   {
-    "cores": 4,
-    "bp": 5000
    }
   ],
   "families": [
@@ -33767,7 +33903,11 @@
    "You can summon a Cost 4 or less \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" from your Hand, without paying the cost. If you have six counters or more, change the \"Cost 4 or less\" written in this effect to \"Cost 7 or less\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "PB44-RV001",
@@ -34141,7 +34281,11 @@
    "During OC [LV1][LV2] Starlight Appeal (When Attacks) (Once per Turn: Same Name) You can send a core from this Spirit to the Trash. When you've done so, put a core from the Void to your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\", one of each."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 10000
+  }
  },
  {
   "id": "PB44-X02",
@@ -34180,7 +34324,11 @@
    "During OC & During Advent [LV1][LV2] (Your Turn) Every \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" you control gains an extra Yellow symbol, and is unaffected by opposing effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "PB46-001",
@@ -34217,7 +34365,11 @@
    "During OC [LV1][LV2] (When Attacks) Return an opposing Spirit to the deckbottom."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "PB46-002",
@@ -34254,7 +34406,11 @@
    "During OC [LV1][LV2] All your \"Den-O\", and all your \"Taros\" Braves can't be destroyed by opposing effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "PB46-003",
@@ -34291,7 +34447,11 @@
    "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit can refresh."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "PB46-004",
@@ -34328,7 +34488,11 @@
    "During OC [LV1][LV2] You can add a \"DenLiner\" revealed from deck by this Spirit's effect to the Hand."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "PB46-005",
@@ -34481,7 +34645,11 @@
    "[LV1][LV2] (When Advents/Attacks) Once per turn, you can reveal two cards from your decktop. For each Spirit card among them, send a core from any opposing Spirits to the Reserve. Add the revealed cards to the Hand."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "overCount": {
+   "count": 9,
+   "bp": 12000
+  }
  },
  {
   "id": "PB46-CX01",
@@ -34523,7 +34691,11 @@
    "Your counter +1. Then, you can reveal two cards from your decktop. Among them, put a \"Taros\" to your Removed Zone. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "PB46-RV001",
@@ -34966,7 +35138,11 @@
    "During OC [LV1][LV2] (When Attacks) By returning a \"Taros\" from your Removed Zone to the deckbottom, activate one of the During Brave (When Attacks) effects written on that card as this Spirit's effect, ignoring During Brave. After that effect resolves, this Spirit refreshes."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 9,
+   "bp": 12000
+  }
  },
  {
   "id": "PB48-CP01",
@@ -35459,7 +35635,11 @@
    "Your counters +2. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "PC01-RV001",
@@ -35530,10 +35710,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 4,
-    "bp": 7000
    }
   ],
   "families": [
@@ -35558,7 +35734,11 @@
    "{{OC Condition|Four or more counters}}",
    "During OC [LV1][LV2] (Your Attack Step)",
    "When your \"Incarnate\" family Spirit/Ultimate makes the first attack of the turn, during this turn, the opponent can't activate Burst effects of Spirit cards."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 7000
+  }
  },
  {
   "id": "PC01-RV003",
@@ -35597,7 +35777,11 @@
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PC",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "PC01-X01",
@@ -35637,7 +35821,11 @@
    "During OC [LV1][LV2] (When Attacks) Destroy an opposing Cost 10 or less Spirit/Ultimate. Then, by exhausting a Nexus you control, refresh up to two \"Incarnate\" family Spirits/Ultimates you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 11000
+  }
  },
  {
   "id": "PC02-001",
@@ -35675,7 +35863,11 @@
    "During OC [LV1][LV2] (Either Attack Step) When your \"Incarnate\" family Spirit/Ultimate makes the first attack/block of the turn, during this turn, you can give every opposing Spirit/Ultimate -5000 BP, and destroy any target that reaches BP 0."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "PC02-002",
@@ -35713,7 +35905,11 @@
    "During OC [LV1][LV2] (Either Attack Step) When your \"Incarnate\" family Spirit/Ultimate makes the first attack/block of the turn, during this turn, the effects of every opposing Nexus/Grandwalker Nexus can't activate."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "PC02-CP01",
@@ -35809,7 +36005,11 @@
    "Your counters +2. Then, during this turn, you can give an opposing Spirit/Ultimate -6000 BP, and destroy it when its brought to 0 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "PC02-RV001",
@@ -35950,7 +36150,11 @@
    "During OC & During Advent [LV1][LV2] Flash- (When Attacks) Once per turn, return every opposing Spirit under the effect of \"can't block\" effects to the deckbottom. If there is any \"Choco\" among this Spirit's pre-advent cards, for each Spirit returned by this effect, send an opposing Life to the Reserve. (Max. 3)"
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "PC03-001",
@@ -47859,7 +48063,7 @@
   "rcode": "U",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 5
   }
  },
  {
@@ -50210,7 +50414,7 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 5
   },
   "mechanics": [
    "Charge"
@@ -50684,7 +50888,7 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -58892,7 +59096,7 @@
   "rcode": "X",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -61492,7 +61696,7 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -64082,7 +64286,7 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -66285,7 +66489,7 @@
   "rcode": "R",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "costGe": 5
   }
  },
  {
@@ -66786,7 +66990,7 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4
   },
   "mechanics": [
    "Accel"
@@ -67284,7 +67488,7 @@
   "rcode": "M",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 5
   }
  },
  {
@@ -68004,7 +68208,7 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "costGe": 4
   },
   "collab": [
    "Kamen Rider"
@@ -69055,7 +69259,7 @@
   "rcode": "C",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -69380,7 +69584,7 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costGe": 4
   },
   "effects": [
    {
@@ -70119,7 +70323,7 @@
   "rcode": "M",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 5
   },
   "mechanics": [
    "Accel"
@@ -72810,7 +73014,7 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 5
   }
  },
  {
@@ -79267,10 +79471,6 @@
    },
    {
     "cores": 2,
-    "bp": 3000
-   },
-   {
-    "cores": 4,
     "bp": 5000
    }
   ],
@@ -81208,7 +81408,7 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4
   },
   "mechanics": [
    "Rush"
@@ -83202,7 +83402,7 @@
     "cores": 0
    },
    {
-    "cores": 1
+    "cores": 2
    }
   ],
   "families": [],
@@ -83520,7 +83720,11 @@
    "Your counters +2. Then, destroy an opposing 5000 BP or less Spirit/Ultimate, and the effects of the destroyed target can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "SD64-RV001",
@@ -83698,10 +83902,6 @@
     "bp": 4000
    },
    {
-    "cores": 2,
-    "bp": 5000
-   },
-   {
     "cores": 3,
     "bp": 7000
    }
@@ -83710,57 +83910,25 @@
    "Scarlet Flame",
    "Incarnate"
   ],
-  "text": "[LV1]\nThis Spirit's color and symbol are also treated as Purple.\n\n[LV2]\nThis Spirit's color and symbol are also treated as Red.\n\n[LV3]\nThis Spirit's color and symbol are also treated as White.",
+  "text": "Flash - {{Contract Advent|Flame Contract/Incarnate|(Your Turn)}}\nBy sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.\n\n[LV1][LV2] (When Summoned/Advents)\nYour counter +1. Then, you can return an \"Incarnate\" family Spirit card from your Trash to the Hand.\n\nDuring OC [LV1][LV2] (Your Attack Step)\nWhen your \"Incarnate\" family Spirit/Ultimate makes the first attack of the turn, you can destroy an opposing Spirit/Ultimate with a BP equal or inferior to that Spirit/Ultimate's.",
   "image": "SD64-RV004.png",
   "block": "P",
   "saga": 60,
   "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
-  "effects": [
-   {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     1
-    ],
-    "colors": [
-     "purple"
-    ],
-    "symbol": true,
-    "color": true
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     2
-    ],
-    "colors": [
-     "red"
-    ],
-    "symbol": true,
-    "color": true
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     3
-    ],
-    "colors": [
-     "white"
-    ],
-    "symbol": true,
-    "color": true
-   }
-  ],
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+   "Flash - {{Contract Advent|Flame Contract/Incarnate|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "Your counter +1. Then, you can return an \"Incarnate\" family Spirit card from your Trash to the Hand.",
+   "During OC [LV1][LV2] (Your Attack Step)",
+   "When your \"Incarnate\" family Spirit/Ultimate makes the first attack of the turn, you can destroy an opposing Spirit/Ultimate with a BP equal or inferior to that Spirit/Ultimate's."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "SD64-RV005",
@@ -83867,7 +84035,11 @@
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "R",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "SD64-RV007",
@@ -84072,7 +84244,11 @@
    "During OC & During Advent [LV1][LV2] (Your Attack Step) When your \"Incarnate\" family Spirit makes the first attack of the turn, during this turn, that Spirit can gain two extra Red symbols."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "SD65-001",
@@ -84194,7 +84370,11 @@
    "During OC [LV3][LV4] (When Attacks) Once per turn, at the end of battle, by sending the (Soul Core) from your Trash to this Ultimate, this Ultimate refreshes."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "SD65-004",
@@ -84362,7 +84542,11 @@
    "Once per turn, you can send a core from your Field/Reserve to the Trash. When you've done so, send two cores from an opposing Spirit/Ultimate to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "SD65-RV001",
@@ -84914,7 +85098,11 @@
    "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step) (Once per Turn: Same Name) You can summon a Cost 6 or less \"Scarlet Flame\" family Spirit card from your Hand, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "SD66-005",
@@ -84953,7 +85141,11 @@
    "During OC [LV1][LV2] (Either Attack Step) (Once per Turn: Same Name) When you activate an \"Awaken\"-named effect, you can activate one of this Spirit's (When Summoned) effects. When you've done so, during this turn, this Spirit gains an extra Red symbol."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 4000
+  }
  },
  {
   "id": "SD66-006",
@@ -85203,7 +85395,11 @@
    "Once per turn, when your Spirits become LV2/LV3 via your \"Awaken\"-named effects, you can draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 1,
+   "bp": 3000
+  }
  },
  {
   "id": "SD66-RV001",
@@ -85447,7 +85643,11 @@
    "During OC & During Advent [LV1][LV2][LV3] (Once per Turn: Same Name) When your Red \"Sieg\" would leave the Field due to opposing effects, put a core from the Void each to this Spirit and your Life, and all those Spirits remain on the Field, in the same condition."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "SD67-001",
@@ -85530,7 +85730,11 @@
    "During OC & During Advent [LV3][LV4] (Your Attack Step) When your \"Incarnate\" family Ultimate attacks, your counter +1. Also, while your Ultimate is attacking, if your counter is five or more, the opponent can't activate Burst effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "SD67-003",
@@ -85662,7 +85866,11 @@
    "During OC Count Ultimate Trigger [LV3][LV4] (When Attacks) When Count Ultimate Trigger hits, you can pay one cost to summon an \"Incarnate\" family Ultimate card from your Hand. cutb"
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "SD67-006",
@@ -85818,7 +86026,11 @@
    "[LV4][LV5] Flash - True-Awaken (When Attacks) By sending a core from Spirits you control to this Ultimate, this Ultimate gains +3000 BP."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "SD67-CX01",
@@ -85840,10 +86052,6 @@
    {
     "cores": 2,
     "bp": 6000
-   },
-   {
-    "cores": 3,
-    "bp": 4000
    }
   ],
   "families": [
@@ -85866,7 +86074,11 @@
    "Your counters +2. Then, if you have 4 counters or more, you can destroy an opposing Spirit/Ultimate with the lowest BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "SD67-RV001",
@@ -86255,7 +86467,11 @@
    "During OC & During Advent [LV3][LV4] (When Attacks) For every 6 costs of the combined cost of the cards hit by your Double Count Ultimate Trigger, send an opposing Life to the Reserve. (Max. 3)"
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "SD68-001",
@@ -87345,7 +87561,7 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -87392,7 +87608,11 @@
    "[LV2] (When Attacks) Your counter +1. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "SD70-002",
@@ -87537,7 +87757,11 @@
    "[LV2] (When Blocks) Exhaust an opposing Spirit/Ultimate. Then, refresh a Spirit you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "SD70-005",
@@ -87583,7 +87807,11 @@
    "[LV2] (When Attacks/Blocks) Heavy exhaust an opposing Spirit/Ultimate. Then, put a core from the Void to any Spirit you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "SD70-006",
@@ -87743,7 +87971,11 @@
    "[LV2] (When Attacks) Discard a card from the opposing decktop, and for each symbol on the discarded cards combined, destroy an opposing Cost 5 or less Spirit/Ultimate."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "SD70-009",
@@ -87789,7 +88021,11 @@
    "[LV2] (Your Attack Step) This Spirit gains +10000 BP. Also, while you have five counters or more, this Spirit gains an extra Red symbol."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "SD70-010",
@@ -87897,10 +88133,6 @@
    {
     "cores": 3,
     "bp": 5000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -87923,7 +88155,11 @@
    "Once per turn, when opposing Spirits/Ultimates would leave the Field, you can refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "SD70-X01",
@@ -87970,7 +88206,11 @@
    "During Advent [LV2] (When Attacks) Destroy an opposing Spirit/Ultimate with one core or less on it, and when destroys, send an opposing Life to the Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "SJ12-01",

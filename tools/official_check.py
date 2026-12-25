@@ -47,13 +47,13 @@ def fetch(cid, cache, delay):
     return s
 
 
-def parse(s):
+def parse(s, front=True):
     """Official page -> dict, or None when the page holds no card (unknown id)."""
-    if 'detailColInfoInner' not in s or not re.search(r'<dt class="detailColListTerm">カテゴリー</dt>\s*<dd[^>]*>\s*\S', s):
+    if front and 'detailColInfoInner' not in s or not re.search(r'<dt class="detailColListTerm">カテゴリー</dt>\s*<dd[^>]*>\s*\S', s):
         return None
     rows = {}
     for dt, dd in re.findall(r'<dt class="detailColListTerm">(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', s, re.S):
-        rows[dt.strip()] = dd
+        rows.setdefault(dt.strip(), dd)        # a two-sided (Rebirth) card has every row twice: the first is the front
     txt = lambda h: re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
     o = {'type': TYPES.get(txt(rows.get('カテゴリー', '')))}
     o['colors'] = sorted(COLORS[c] for c in re.findall(r'class="attributeItem[^"]*">([^<]+)<', rows.get('属性', '')) if c in COLORS)
@@ -77,6 +77,8 @@ def parse(s):
         lv.append((a, v, c))
     lead = lambda t: int(m.group(0)) if (m := re.match(r'\d+', t)) else None        # "3/<soul core icon>" -> 3; "C2" -> 2; "-" -> None
     o['levels'] = [(lead(v), lead(c.lstrip('C'))) for a, v, c in lv if a.startswith('LV')]
+    oc = next(((lead(v), lead(c)) for a, v, c in lv if a == 'OC'), None)
+    if oc and all(oc): o['overCount'] = {'bp': oc[0], 'count': oc[1]}
     o['braveBp'] = next((int(v.lstrip('+')) for a, v, c in lv if a == 'brave' and v.lstrip('+').isdigit()), None)
     body = txt(rows.get('能力・効果', ''))
     m = re.search(r'(?:合体条件[：:]\s*)コスト(\d+)以(上|下)', body)
@@ -88,6 +90,10 @@ def parse(s):
     o['collab'] = li(rows.get('作品アイコン', ''))
     o['reductionIcons'] = [x for x in re.findall(r'<img[^>]*alt="([^"]*)"', rows.get('軽減コスト', ''))]      # every reduction icon, god and others included
     o['products'] = [txt(t) for t in re.findall(r'<dt class="detailColProductTerm">(.*?)</dt>', s, re.S)]
+    if front:
+        h2 = [m.start() for m in re.finditer(r'<h2 class="cardName">', s)]
+        b = parse(s[h2[1]:], False) if len(h2) > 1 else None
+        if b: o['back'] = {k: v for k, v in b.items() if k in ('type', 'colors', 'cost', 'nameJp', 'familiesJp', 'textJp', 'levels', 'overCount', 'braveBp', 'combine')}
     qa = []
     for blk in re.findall(r'<li class="detailColQAList">(.*?)</li>', s, re.S):
         n = re.search(r'detailColQANum">\s*(Q\d+)\s*<span[^>]*>\s*(.*?)\s*</span>', blk, re.S)
@@ -122,6 +128,9 @@ def compare(c, o):
             mine = [(b, k) for b, k in mine]
         if mine != theirs and (len(mine) == len(theirs) or c.get('type') == 'Nexus'):
             d.append(('levels', mine, theirs))
+    oc = o.get('overCount')
+    if oc and c.get('type') != 'Magic' and c.get('overCount') != {'count': oc['count'], 'bp': oc['bp'] or 0}:
+        d.append(('overCount', c.get('overCount'), oc))
     br = c.get('brave')
     if c.get('type') == 'Brave' and br:
         if o['braveBp'] is not None and br.get('bp') != o['braveBp']:

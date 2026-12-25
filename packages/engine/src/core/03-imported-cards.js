@@ -167,7 +167,7 @@ function parseCard(o) {
   } else if (o.brave != null) err2.push('"brave" is only for Brave cards');
   if (o.overCount != null) {          // {"count":4,"bp":5000}: Over Count condition and BP+ (manual p. 60)
     const a = o.overCount;
-    if (type !== 'Spirit' || !a || typeof a !== 'object' || !int(a.count, 1, 30) || !int(Number(a.bp == null ? 0 : a.bp), 0, 99999)) err2.push('invalid "overCount" (use {"count":4,"bp":5000} on a Spirit)');
+    if ((type !== 'Spirit' && type !== 'Ultimate') || !a || typeof a !== 'object' || !int(a.count, 1, 30) || !int(Number(a.bp == null ? 0 : a.bp), 0, 99999)) err2.push('invalid "overCount" (use {"count":4,"bp":5000} on a Spirit or an Ultimate)');
     else overCount = { count: a.count, bp: Number(a.bp || 0) };
   }
   if (err2.length) return { errors: err2 };

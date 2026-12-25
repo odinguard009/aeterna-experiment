@@ -1036,7 +1036,11 @@
    "{{Burst|After your Life is reduced}} Either summon this card without paying the cost, or Contract Advent it, treating (Soul Core) as being sent to the Trash.",
    "[LV1][LV2] (When Summoned/Advents) You can heavy exhaust three opposing Spirits/Ultimates.",
    "[LV2] Flash - (Either Attack Step) Once per turn, by sending a core, besides , from your Field/Trash to the Void, refresh one of your \"Argent\"."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "BS75-028",
@@ -1357,7 +1361,11 @@
    "[LV1][LV2] (When Advents/Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. If you have six counters or more, this effect can't be prevented by opposing effects.",
    "[LV1][LV2] {{uha|∞}} This Spirit is unaffected by opposing effects with the same color as the symbols on their Field.",
    "[LV2] (When Attacks/Blocks) During this battle, this Spirit can gain the BP and all symbols of another exhausted Spirit you control."
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS75-039",
@@ -1369,7 +1377,11 @@
    "Flash - {{Contract Advent|\"Argent\" & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (Start of Opposing Attack Step) You can target an opposing Spirit/Ultimate. That target must attack at the start of this step if possible.",
    "During OC [LV2] (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the Hand. After this effect resolves, if the number of cards in your Hand is equal or inferior to the opponent's, you can draw a card."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS75-040",
@@ -1381,7 +1393,11 @@
    "Flash - {{Contract Advent|\"Argent\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents/Blocks) You can discard your entire Hand. When any \"Argent\" is discarded via this effect, banish all cards in the opposing Trash, and you draw three cards.",
    "During OC [LV2] You can pay one cost to summon a Cost 7 or less \"Argent\" discarded from the Hand via this Spirit's effect."
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS75-041",
@@ -3305,7 +3321,11 @@
    "While you control no Spirits, this card becomes Cost 3.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - You can exhaust one of your \"Argent\". When you've done so, return an opposing Spirit/Ultimate with a cost equal or inferior to the target exhausted by this effect to the deckbottom, and once per turn, your counters +2.",
    "Contract Pre-Advent/Spirit [LV1][LV2] {{Armor|Red/White/Yellow|Knight}} All your \"Argent\" Spirits are unaffected by opposing Red/White/Yellow effects, and can block while exhausted."
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS75-CX03",
@@ -3636,7 +3656,11 @@
    "Flash - {{Contract Advent|Knight Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Advents/Attacks) Either heavy exhaust up to three opposing Spirits/Ultimates, or once per turn, you can refresh up to three of your Spirits. Then, once per game, if there is any \"Yggdrasil\" among this Spirit's pre-advent cards, you can put six cores from the Void to this Spirit.",
    "During Advent [LV2] (Your Turn) The opponent can't activate Burst effects. Also, when your Spirits are refreshed via an effect, during this turn, all those targets gain an extra Green symbol."
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS75-X08",
@@ -3722,7 +3746,11 @@
    "Flash - {{Contract Advent|\"Argent\" & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "(Once per Turn: Same Name) When the opponent uses any Magic card during Flash Timing, before its effect resolves, you can Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash. When you've done so, immediately negate that effect.",
    "During Advent [LV2] When your other \"Argent\" Spirits are exhausted, you can refresh this Spirit. When you've done so, during this turn, the opponent can't end the Attack Step via effects."
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS75-X10",

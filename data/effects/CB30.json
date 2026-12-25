@@ -1,5 +1,69 @@
 [
  {
+  "id": "CB30-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Agito\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Once per turn, you can destroy an opposing Nexus.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, you can reveal three cards from your decktop. Add a \"Kamen\"/\"Bike\" family card among them to the Hand. Discard any remaining cards."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB30-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Agito\" & C1 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Once per turn, destroy an opposing Brave. The Brave destroyed by this effect can't remain on the Field. Then, you can draw a card.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "You can target and attack an opposing Spirit. This effect can only be prevented by Heavy Armor/Ultra Heavy Armor."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB30-006",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Agito\" & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing 20000 BP or less Spirit.",
+   "During OC [LV1][LV2] (Either Attack Step)",
+   "Once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from your Hand, it remains on the Field, exhausted."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB30-007",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Agito\" & C5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks)",
+   "You can add a Cost 7 or less \"Agito\" with Contract Advent from your Hand/Trash to underneath this Spirit as pre-advent card. When you've done so, you can activate the (When Advents) effect written on that card as this Spirit's effect.",
+   "During OC [LV1][LV2] (Either Attack Step)",
+   "Effects of the Spirits/Nexuses destroyed by your \"Agito\"/\"G3\"/\"Machine Tornador\" effects can't activate."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
   "id": "CB30-013",
   "fxComplete": true,
   "effects": [
@@ -62,6 +126,102 @@
     "raw": "[LV2] (When Attacks) Send two cores from an opposing Spirit to the Reserve."
    }
   ]
+ },
+ {
+  "id": "CB30-014",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Enemy|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "(Once per Turn: Same Name) Your counter +1. Then, you can discard three cards from your decktop. Then, return an \"Enemy\" family card from your Trash to the Hand.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "During this battle, treat this Spirit's color as colorless. Then, send two cores from an opposing Spirit to the Reserve."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB30-016",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Enemy & C1 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "Draw two cards.",
+   "During OC [LV1][LV2]",
+   "When this Spirit would leave the Field due to the opponent, by Contract Adventing an \"Evol\" from your Hand onto this Spirit, treating (Soul Core) as being sent to the Trash, it remains on the Field, exhausted."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "CB30-020",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Enemy & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Your counter +1. Then, you can send two cores from any opposing Spirits to the Reserve. By destroying one of your Spirits, this effect sends +2 cores to the Reserve.",
+   "During OC [LV1][LV2] (Either Attack Step)",
+   "Once per turn, when your \"Enemy\" family Spirit is destroyed, this Spirit can refresh."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB30-027",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Demon Contract & C7 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "(Once per Turn: Same Name) For each Spirit you control, during this turn, an opposing Spirit/Nexus' LV cost increases by +1.",
+   "During OC [LV1][LV2] Flash - (Either Attack Step)",
+   "Once per turn, you can summon a \"Revi\" from your Trash, without paying the cost."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
+ },
+ {
+  "id": "CB30-035",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geats\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "(Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add a \"Goddess of Genesis\", or a \"Kamen\" & \"Imp\" family Spirit card to the Hand. Discard any remaining cards.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Your counter +1, and put a core from the Void to this Spirit."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB30-038",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geats\" & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Blocks)",
+   "Once per turn, return an opposing Spirit to the Hand. If you have four counters or more, instead, return an opposing Spirit to the deckbottom.",
+   "During OC [LV1][LV2] (Opposing Attack Step)",
+   "This Spirit can block while exhausted."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB30-039",
@@ -141,6 +301,86 @@
     "raw": "[LV2] (Your End Step) Refresh all your Spirits."
    }
   ]
+ },
+ {
+  "id": "CB30-042",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geats\" & C4 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Discard an opposing Burst. When this effect couldn't discard, you can return an opposing Spirit to the Hand.",
+   "During OC [LV1][LV2]",
+   "While you control any \"DGP\", effects of the Spirit/Nexus returned by your \"Kamen\" & \"Imp\" family Spirits' \"Hand/Deck returning\" effect can't activate."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB30-047",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Gotchard\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "(Once per Turn: Same Name) Your counter +1. Then, you can reveal four cards from your decktop. Add a \"Kamen\" & \"Creator\" family card among them to the Hand. Return any remaining cards to the deckbottom.",
+   "During OC [LV1][LV2]",
+   "You can add differently-named \"Chemy\" revealed from deck by this Spirit's effect, one of each, to the Hand."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "CB30-050",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Gotchard\" & C1 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "(Once per Turn: Same Name) Draw a card, then discard a card from your Hand. When \"Chemy\" is discarded via this effect, you can pay one cost to summon/deploy that card.",
+   "During OC & During Brave [LV1][LV2] (When Attacks)",
+   "Destroy an opposing Cost 3 or less Spirit. For each card in your Hand, increase the limit of this \"Cost Destruction Effect\" by +1."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB30-051",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Gotchard\" & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Your counter +1. Then, you can summon/deploy a \"Chemy\" from your Hand by paying one cost.",
+   "During OC & During Brave [LV1][LV2] (When Attacks/Blocks)",
+   "You can deploy a Nexus card from your Trash by paying one cost."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB30-054",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Gotchard\" & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "Ignoring the cost of Braves, you can destroy three opposing Cost 7 or less Spirits.",
+   "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per Turn: Same Name) By discarding a card from your Hand, draw two cards. Then, discard a card from your Hand."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "CB30-057",
@@ -233,5 +473,133 @@
    "During Brave (When Attacks)",
    "You can destroy an opposing Spirit with the lowest cost. Also, while braved to \"Antrooper\", during this battle, this Spirit gains an extra Blue symbol."
   ]
+ },
+ {
+  "id": "CB30-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
+   "When you Contract Advent onto this Spirit, besides the Contract Card, you can return an \"Agito\" pre-advent card of this Spirit to the Hand. Then, (Once per Turn: Same Name) you can send the (Soul Core) from your Trash to any of your Spirits.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, draw a card."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB30-CX02",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
+   "(Once per Turn: Same Name) When your counter increases, you can summon an \"Enemy\" family Spirit card with a cost equal or inferior to your number of counters from your Trash, treating all reduction symbols as fulfilled.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, destroy a Spirit/Ultimate you or the opponent controls with a number of cores equal or inferior to your number of counters, and when destroys, draw a card."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB30-CX03",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
+   "When the opposing Life would be reduced by your \"Kamen\" & \"Imp\" family Spirit, instead of reducing the Life, you can put a core from the Void to one \"DGP\" you control.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, if you control any \"DGP\", you can return an opposing Spirit to the Hand. If you don't, you can reveal eight cards from your decktop. Deploy one \"DGP\" among them, without paying the cost. Return any remaining cards to the deckbottom."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB30-CX04",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
+   "The symbols of all your Spirit-condition \"Chemy\" Braves are fixed as one Blue symbol. Also, while you have five counters or more, the LV1 cost of all those Braves become 0.",
+   "Contract Pre-Advent/Spirit [LV1][LV2]",
+   "This Spirit can brave with up to two \"Chemy\" Braves.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CB30-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Agito\" & C7 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) When your \"Agito\" reduces the opposing Life, you can Contract Advent this card from the Hand.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can destroy an opposing Spirit/Ultimate with two symbols or less, and effects of the destroyed Spirit/Ultimate can't activate.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "At the end of battle, send two opposing Live to the Reserve."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 13000
+  }
+ },
+ {
+  "id": "CB30-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Enemy & C7 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) By treating this card in Hand as colorless, and sending three cores from an opposing Spirit to the Reserve, Contract Advent this card treating your (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can send three cores from any opposing Spirits/Ultimates to the Reserve.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
+   "When your \"Enemy\" family Spirit is destroyed, you can send an opposing Life to the Reserve."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
+ },
+ {
+  "id": "CB30-X04",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Geats\" & C7 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Attacks)",
+   "Return an opposing Spirit/Ultimate to the deckbottom. If you control any \"DGP\", this effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "Once per turn, at the end of the battle, send an opposing Life to the Reserve. Also, if you control any \"DGP\", by discarding nine cards from your decktop, this Spirit refreshes."
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 9000
+  }
+ },
+ {
+  "id": "CB30-X06",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Gotchard\" & C5 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "You can put a core from the Void to any of your Spirits for each differently-named \"Chemy\" you control.",
+   "During OC & During Brave [LV1][LV2] (When Attacks)",
+   "(Once per Turn: Same Name) During this turn, the opponent can't end the Attack Step via effects, and unless the opponent sends a core from their Reserve to the Trash for each two counters you have, they can't block."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  }
 ]

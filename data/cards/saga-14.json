@@ -192,7 +192,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "BS64-005",
@@ -281,7 +285,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "BS64-007",
@@ -417,7 +425,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
  },
  {
   "id": "BS64-010",
@@ -551,7 +563,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
  },
  {
   "id": "BS64-012",
@@ -855,7 +871,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS64-018",
@@ -1243,7 +1263,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS64-027",
@@ -1288,7 +1312,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 7,
+   "bp": 5000
+  }
  },
  {
   "id": "BS64-028",
@@ -1457,7 +1485,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 1,
+   "bp": 3000
+  }
  },
  {
   "id": "BS64-032",
@@ -1809,7 +1841,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
  },
  {
   "id": "BS64-039",
@@ -1856,7 +1892,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS64-040",
@@ -1902,7 +1942,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS64-041",
@@ -2368,7 +2412,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS64-051",
@@ -2588,7 +2636,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS64-056",
@@ -2807,7 +2859,11 @@
    "During OC [LV3][LV4] Flash - (Either Attack Step)",
    "(Once per Turn: Same Name) You can summon a Cost 6 or less \"Evil God\" family Ultimate card from your Hand, without paying the cost."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS64-060",
@@ -4134,7 +4190,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS64-CX02",
@@ -4176,7 +4236,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS64-CX03",
@@ -4218,7 +4282,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS64-X01",
@@ -4267,7 +4335,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 13000
+  }
  },
  {
   "id": "BS64-X02",
@@ -4311,7 +4383,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS64-X03",
@@ -4360,7 +4436,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 13000
+  }
  },
  {
   "id": "BS64-X04",
@@ -4405,7 +4485,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BS64-X05",
@@ -4507,7 +4591,11 @@
    "Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols.",
    "qutb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 10,
+   "bp": 12000
+  }
  },
  {
   "id": "BS64-X07",
@@ -4714,7 +4802,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS64-XV02",
@@ -4805,7 +4897,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "BS64-XV04",
@@ -4854,7 +4950,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 8,
+   "bp": 9000
+  }
  },
  {
   "id": "BS64-XV05",
@@ -5224,7 +5324,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS65-007",
@@ -5269,7 +5373,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-008",
@@ -5362,7 +5470,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-010",
@@ -5631,7 +5743,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-015",
@@ -5777,7 +5893,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS65-018",
@@ -5871,7 +5991,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS65-020",
@@ -6082,7 +6206,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-025",
@@ -6127,7 +6255,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-026",
@@ -6483,7 +6615,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 8000
+  }
  },
  {
   "id": "BS65-033",
@@ -6569,7 +6705,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "BS65-035",
@@ -6614,7 +6754,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS65-036",
@@ -6705,7 +6849,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 7,
+   "bp": 9000
+  }
  },
  {
   "id": "BS65-038",
@@ -6995,7 +7143,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS65-044",
@@ -7089,7 +7241,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-046",
@@ -7194,7 +7350,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "BS65-048",
@@ -7328,7 +7488,11 @@
    "During OC [LV3][LV4] (When Attacks/Blocks)",
    "You can return an opposing exhausted Spirit to the deckbottom."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-051",
@@ -7456,7 +7620,11 @@
    "When Ultimate Trigger hits, immediately end the Attack Step.",
    "utb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-054",
@@ -7502,7 +7670,11 @@
    "Double Hit When it hits twice, during this turn, all your Ultimates can't be blocked.",
    "wutb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS65-055",
@@ -7593,7 +7765,11 @@
    "When Ultimate Trigger hits, put a core from the Void to your Life.",
    "utb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-057",
@@ -7732,7 +7908,11 @@
    "During OC & During Advent [LV3][LV4] (Your Attack Step)",
    "When your Ultimate attacks, you can activate one of this Ultimate's Ultimate Trigger."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-060",
@@ -8979,7 +9159,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-CX02",
@@ -9021,7 +9205,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "BS65-CX03",
@@ -9063,7 +9251,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS65-CX04",
@@ -9104,7 +9296,11 @@
    "The opponent can't activate Burst effects.",
    "Also, your counters +2, and put a core from the Void to any of your Ultimates."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS65-X01",
@@ -9198,7 +9394,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 15000
+  }
  },
  {
   "id": "BS65-X03",
@@ -9291,7 +9491,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 13000
+  }
  },
  {
   "id": "BS65-X05",
@@ -9400,7 +9604,11 @@
    "Double Hit When it hits twice, during this battle, the opponent can't use cards from their Hand outside Flash Timing.",
    "wutb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS65-X07",
@@ -9652,7 +9860,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS65-XV03",
@@ -9745,7 +9957,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "BS65-XV05",
@@ -9790,7 +10006,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "overCount": {
+   "count": 12,
+   "bp": 12000
+  }
  },
  {
   "id": "BS66-001",
@@ -10024,7 +10244,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-005",
@@ -10069,7 +10293,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS66-006",
@@ -10247,7 +10475,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-010",
@@ -10292,7 +10524,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-011",
@@ -10637,7 +10873,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-018",
@@ -11090,7 +11330,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-027",
@@ -11135,7 +11379,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-028",
@@ -11587,7 +11835,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-037",
@@ -11815,7 +12067,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 8,
+   "bp": 6000
+  }
  },
  {
   "id": "BS66-042",
@@ -12062,7 +12318,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS66-047",
@@ -12107,7 +12367,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-048",
@@ -12750,7 +13014,11 @@
    "Double Hit When it hits twice, during this turn, effects of every opposing Grandwalker Nexus can't activate.",
    "wutb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 7,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-061",
@@ -12796,7 +13064,11 @@
    "Critical Hit If the hit card is a Magic card, Refresh Step doesn't occur for the opponent next turn.",
    "utb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS66-062",
@@ -13846,10 +14118,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -13877,7 +14145,11 @@
    "This Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-CP01D",
@@ -13903,10 +14175,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -13934,7 +14202,11 @@
    "This Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-CP01E",
@@ -13960,10 +14232,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -13991,7 +14259,11 @@
    "This Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-CP01S",
@@ -14017,10 +14289,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -14048,7 +14316,11 @@
    "This Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-CP01T",
@@ -14074,10 +14346,6 @@
    {
     "cores": 2,
     "bp": 11000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -14105,7 +14373,11 @@
    "This Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-CX01",
@@ -14146,7 +14418,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS66-CX02",
@@ -14187,7 +14463,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-CX03",
@@ -14231,7 +14511,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS66-RV001",
@@ -14356,7 +14640,11 @@
    "Critical Hit If the hit card is Cost 3 or more, discard an opposing Burst, and return three opposing Ultimates to the Hand.",
    "utb"
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-RV003",
@@ -14403,7 +14691,11 @@
    "During OC [LV3][LV4] (Your Attack Step)",
    "All your \"Holies\"/\"Incarnate\" family Spirits/Ultimates are unaffected by opposing Magic effects."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 8,
+   "bp": 7000
+  }
  },
  {
   "id": "BS66-X01",
@@ -14448,7 +14740,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-X02",
@@ -14492,7 +14788,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
  },
  {
   "id": "BS66-X03",
@@ -14581,7 +14881,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 11000
+  }
  },
  {
   "id": "BS66-X05",
@@ -14631,7 +14935,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 13000
+  }
  },
  {
   "id": "BS66-X06",
@@ -14720,7 +15028,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS66-X08",
@@ -15377,7 +15689,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS67-004",
@@ -15996,7 +16312,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS67-016",
@@ -16395,7 +16715,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS67-024",
@@ -16740,7 +17064,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS67-030",
@@ -16786,7 +17114,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS67-031",
@@ -16951,7 +17283,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS67-034",
@@ -17234,7 +17570,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS67-040",
@@ -18142,7 +18482,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 12,
+   "bp": 12000
+  }
  },
  {
   "id": "BS67-057",
@@ -18420,7 +18764,11 @@
    "During OC [LV3][LV4] (Your Attack Step)",
    "When your Ultimate Trigger hits, during this turn, increase the cost of every card in the opposing Hand by +1."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS67-063",
@@ -19492,7 +19840,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
  },
  {
   "id": "BS67-CX02",
@@ -19533,7 +19885,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS67-CX03",
@@ -19574,7 +19930,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
  },
  {
   "id": "BS67-RV001",
@@ -19626,7 +19986,11 @@
    "During OC & During Advent [LV3][LV4] Flash - (Either Attack Step)",
    "By discarding two Ultimate cards from your Hand, refresh this Ultimate."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS67-X01",
@@ -19715,7 +20079,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS67-X03",
@@ -19759,7 +20127,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS67-X04",
@@ -19869,7 +20241,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 10,
+   "bp": 10000
+  }
  },
  {
   "id": "BS67-X06",
@@ -19914,7 +20290,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "BS67-X07",
@@ -19963,7 +20343,11 @@
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 13000
+  }
  },
  {
   "id": "BS67-X08",
@@ -25893,7 +26277,11 @@
   "rcode": "R",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB28-006",
@@ -26036,7 +26424,11 @@
   "rcode": "C",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "CB28-009",
@@ -26103,10 +26495,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -26132,7 +26520,11 @@
   "rcode": "C",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB28-011",
@@ -26294,10 +26686,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -26323,7 +26711,11 @@
   "rcode": "M",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB28-015",
@@ -26765,10 +27157,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -26795,7 +27183,11 @@
   "rcode": "C",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB28-024",
@@ -26820,10 +27212,6 @@
    {
     "cores": 4,
     "bp": 12000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -26854,7 +27242,11 @@
   "rcode": "R",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB28-025",
@@ -26875,10 +27267,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -26904,7 +27292,11 @@
   "rcode": "R",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB28-026",
@@ -27109,7 +27501,11 @@
   "rcode": "Contract X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "CB28-CX02",
@@ -27154,7 +27550,11 @@
   "rcode": "Contract X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB28-CX03",
@@ -27257,7 +27657,11 @@
   "rcode": "Contract X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB28-RV001",
@@ -27719,7 +28123,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 5
+   "count": 5,
+   "bp": 5000
   },
   "mechanics": [
    "Contract Advent"
@@ -28749,10 +29154,6 @@
    {
     "cores": 5,
     "bp": 22000
-   },
-   {
-    "cores": 9,
-    "bp": 9000
    }
   ],
   "families": [
@@ -28782,7 +29183,11 @@
   "rcode": "X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "CB28-X03",
@@ -28853,10 +29258,6 @@
    {
     "cores": 3,
     "bp": 13000
-   },
-   {
-    "cores": 9,
-    "bp": 9000
    }
   ],
   "families": [
@@ -28882,7 +29283,11 @@
   "rcode": "X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "CB28-X05",
@@ -28958,10 +29363,6 @@
    {
     "cores": 4,
     "bp": 18000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -28992,7 +29393,11 @@
   "rcode": "X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB28-XX01",
@@ -29116,10 +29521,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -29147,7 +29548,11 @@
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB29-003",
@@ -29219,10 +29624,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 10,
-    "bp": 8000
    }
   ],
   "families": [
@@ -29250,7 +29651,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 8000
+  }
  },
  {
   "id": "CB29-005",
@@ -30133,7 +30538,11 @@
   "rcode": "C",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 4000
+  }
  },
  {
   "id": "CB29-023",
@@ -30408,7 +30817,11 @@
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "CB29-029",
@@ -30453,7 +30866,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "CB29-030",
@@ -30900,10 +31317,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 7,
-    "bp": 8000
    }
   ],
   "families": [
@@ -30930,7 +31343,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "CB29-040",
@@ -31098,10 +31515,6 @@
    {
     "cores": 3,
     "bp": 11000
-   },
-   {
-    "cores": 7,
-    "bp": 5000
    }
   ],
   "families": [
@@ -31129,7 +31542,11 @@
   "rcode": "C",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 5000
+  }
  },
  {
   "id": "CB29-044",
@@ -32753,7 +33170,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "CB29-CX02",
@@ -32774,10 +33195,6 @@
    {
     "cores": 3,
     "bp": 4000
-   },
-   {
-    "cores": 7,
-    "bp": 8000
    }
   ],
   "families": [
@@ -32803,7 +33220,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "CB29-X01",
@@ -32874,10 +33295,6 @@
    {
     "cores": 3,
     "bp": 15000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -32905,7 +33322,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB29-X03",
@@ -33029,10 +33450,6 @@
    {
     "cores": 2,
     "bp": 16000
-   },
-   {
-    "cores": 8,
-    "bp": 10000
    }
   ],
   "families": [
@@ -33058,7 +33475,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "CB29-X06",
@@ -33104,7 +33525,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 7000
+  }
  },
  {
   "id": "CB29-X07",
@@ -33125,10 +33550,6 @@
    {
     "cores": 3,
     "bp": 16000
-   },
-   {
-    "cores": 9,
-    "bp": 10000
    }
   ],
   "families": [
@@ -33155,7 +33576,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "CB29-X08",
@@ -33292,10 +33717,6 @@
    {
     "cores": 3,
     "bp": 18000
-   },
-   {
-    "cores": 10,
-    "bp": 12000
    }
   ],
   "families": [
@@ -33323,7 +33744,11 @@
   "rcode": "XX",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 12000
+  }
  },
  {
   "id": "CB29-XX02",
@@ -33465,7 +33890,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB30-003",
@@ -33485,10 +33914,6 @@
    },
    {
     "cores": 2,
-    "bp": 5000
-   },
-   {
-    "cores": 3,
     "bp": 5000
    }
   ],
@@ -33515,7 +33940,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "CB30-004",
@@ -33639,10 +34068,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -33668,7 +34093,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB30-007",
@@ -33689,10 +34118,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -33718,7 +34143,11 @@
   "rcode": "M",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB30-008",
@@ -34123,7 +34552,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB30-015",
@@ -34195,10 +34628,6 @@
    {
     "cores": 2,
     "bp": 6000
-   },
-   {
-    "cores": 6,
-    "bp": 7000
    }
   ],
   "families": [
@@ -34226,7 +34655,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "CB30-017",
@@ -34399,10 +34832,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -34430,7 +34859,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB30-021",
@@ -34748,10 +35181,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 9,
-    "bp": 9000
    }
   ],
   "families": [
@@ -34779,7 +35208,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "CB30-028",
@@ -35159,7 +35592,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB30-036",
@@ -35275,10 +35712,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -35305,7 +35738,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB30-039",
@@ -35539,10 +35976,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -35569,7 +36002,11 @@
   "rcode": "M",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "CB30-043",
@@ -35816,7 +36253,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "CB30-048",
@@ -35932,10 +36373,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 4,
-    "bp": 4000
    }
   ],
   "families": [
@@ -35962,7 +36399,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "CB30-051",
@@ -35983,10 +36424,6 @@
    {
     "cores": 3,
     "bp": 8000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -36013,7 +36450,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "CB30-052",
@@ -36138,10 +36579,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 6,
-    "bp": 5000
    }
   ],
   "families": [
@@ -36168,7 +36605,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "CB30-055",
@@ -37254,7 +37695,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "CB30-CX02",
@@ -37300,7 +37745,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB30-CX03",
@@ -37320,10 +37769,6 @@
    },
    {
     "cores": 2,
-    "bp": 4000
-   },
-   {
-    "cores": 3,
     "bp": 4000
    }
   ],
@@ -37350,7 +37795,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "CB30-CX04",
@@ -37398,7 +37847,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "CB30-X01",
@@ -37419,10 +37872,6 @@
    {
     "cores": 2,
     "bp": 12000
-   },
-   {
-    "cores": 9,
-    "bp": 13000
    }
   ],
   "families": [
@@ -37449,7 +37898,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 13000
+  }
  },
  {
   "id": "CB30-X02",
@@ -37470,10 +37923,6 @@
    {
     "cores": 2,
     "bp": 12000
-   },
-   {
-    "cores": 9,
-    "bp": 9000
    }
   ],
   "families": [
@@ -37502,7 +37951,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
  },
  {
   "id": "CB30-X03",
@@ -37573,10 +38026,6 @@
    {
     "cores": 6,
     "bp": 19000
-   },
-   {
-    "cores": 10,
-    "bp": 9000
    }
   ],
   "families": [
@@ -37603,7 +38052,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 10,
+   "bp": 9000
+  }
  },
  {
   "id": "CB30-X05",
@@ -37674,10 +38127,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 7,
-    "bp": 7000
    }
   ],
   "families": [
@@ -37704,7 +38153,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "CB30-XX01",

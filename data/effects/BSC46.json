@@ -1,5 +1,90 @@
 [
  {
+  "id": "BSC46-009",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Flamme Sandria\" & C1 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Team: Twilight Gothic]",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can return a \"Witch Quartet\" and a Magic card with Song from your Trash to the Hand.",
+   "During OC & During Advent [LV1][LV2] Flash - (Your Attack Step)",
+   "(Once per Turn: Same Name) You can put a Magic card with Song from your Hand onto the Field. When you've done so, send the (Soul Core) from your Trash to this Spirit."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "BSC46-010",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Flamme Sandria\" & C4 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Team: Twilight Gothic]",
+   "[LV1][LV2] (Your Attack Step)",
+   "While your \"Witch Quartet\" is attacking, the opponent can't end the Attack Step via effects.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "Once per turn, you can summon up to three \"Witch Quartet\" with different Stage Names from your Hand, without paying the cost."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "BSC46-016",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Rias Urovorun\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Pretty Animals/Twilight Gothic]",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can reveal two cards from your decktop. Among them, add a Pretty Animals Spirit card to the Hand. Discard any remaining card.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Send two cores from an opposing Spirit to the Reserve."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BSC46-018",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Muu\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Pretty Animals/Absolutes]",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Once per turn, your counter +1. Then, draw a card.",
+   "During OC [LV1][LV2] (Your Attack Step)",
+   "The cost of every \"Muu\" Spirit you control gets +1."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "BSC46-019",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Muu\" & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Pretty Animals/Absolutes]",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "Your counter +1. Then, you can return an opposing Spirit with 10000 BP or less to the deckbottom.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "You can summon a \"Stage Style\" family \"An\"/\"Choco\" from your Hand, without paying the cost."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
   "id": "BSC46-023",
   "fxComplete": true,
   "effects": [
@@ -108,6 +193,61 @@
   }
  },
  {
+  "id": "BSC46-027",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Zexia Tenma\"|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Hyakka Ryouran/Absolutes]",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "(Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add cards with different teams, one of each, to the Hand. Return any remaining cards to the deckbottom.",
+   "{{Diva Rush|3}}",
+   "While you control three or more Spirits with different team names, return an opposing Cost 3 or less Nexus to the deckbottom."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BSC46-028",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Zexia Tenma\" & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Hyakka Ryouran/Absolutes]",
+   "{{Burst|After your Life is reduced}}",
+   "Either summon this card without paying the cost, or Contract Advent it.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can destroy an opposing 10000 BP or less Spirit.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "Once per turn, draw two cards."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "BSC46-029",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Zexia Tenma\" & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Hyakka Ryouran/Absolutes]",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can send two cores from one single opposing Spirit to the Reserve.",
+   "{{Diva Rush|4}}",
+   "If you control four or more Spirits with different team names, this effect can't be prevented by opposing effects.",
+   "During OC [LV1][LV2] (Your Attack Step)",
+   "Opposing Spirits with three cores or less on them can't block."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
   "id": "BSC46-042",
   "brave": {
    "bp": 5000,
@@ -118,6 +258,54 @@
    "During Brave",
    "This Spirit's effect that targets opposing Spirits/Nexuses can't be prevented by opposing effects."
   ]
+ },
+ {
+  "id": "BSC46-CX01",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Twilight Gothic]",
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Main Step)",
+   "Once per turn, by discarding a \"Witch Quartet\", or a Magic card with Song from your Hand, draw a card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, you can destroy an opposing Spirit with a BP equal or inferior to this Spirit's, and when destroys, once per turn, you can return a Magic card with Song from your Field/Trash to the Hand."
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BSC46-CX02",
+  "fxComplete": false,
+  "residual": [
+   "[Teams: Pretty Animals/Absolutes]",
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
+   "When your counter increases via this Spirit's effect, you can send a card from the opposing decktop to the Trash. If that card has a cost equal or inferior to this Spirit's, draw a card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, you can return an opposing Spirit with a cost equal or inferior to this Spirit's to the deckbottom."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "BSC46-CX03",
+  "fxComplete": false,
+  "residual": [
+   "[Teams: Hyakka Ryouran/Absolutes]",
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Contract Pre-Advent (Your Turn)",
+   "Fulfill one of the Team conditions of your Diva Rush. Also, while you have ten counters or more, all your \"Diva\" family Spirits are unaffected by opposing Spirit effects.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, for each Spirit with a different team you control, send one core from one single opposing Spirit to the Reserve."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BSC46-RV004",
@@ -232,5 +420,75 @@
   "residual": [
    "[LV2][LV3] Show Up (Cost 5 or more & \"Saclaire Metum\")\nBy returning this Spirit to the Hand instead of attacking, summon the target card from your Hand, without paying the cost."
   ]
+ },
+ {
+  "id": "BSC46-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Rei-Ohba\" & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Shiny Hearts/Sacred Swords]",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can destroy two opposing 10000 BP or less Spirits, for each target destroyed, draw a card from the deckbottom.",
+   "During OC [LV1][LV2]",
+   "All your During Advent \"Rei-Ohba\" can brave with up to two Braves. Also, when those targets attack, send three cores from any opposing Grandwalker Nexuses to the Void."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "BSC46-X03",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Flamme Sandria\" & C3 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Team: Twilight Gothic]",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can destroy an opposing Spirit for every three counters you have. If you have six counters or more, this effect can't be prevented by opposing effects.",
+   "During OC [LV1][LV2] (Your Attack Step)",
+   "While you control any During Advent \"Flamme Sandria\", the opponent can't use any Cost 4 or less Magic cards."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 9000
+  }
+ },
+ {
+  "id": "BSC46-X04",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Muu\" & C6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Pretty Animals/Absolutes]",
+   "[LV1][LV2] (When Advents)",
+   "You can return two opposing Spirits with a BP equal or inferior to this Spirit's to the deckbottom.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "At the end of battle, ignoring the cost of Braves, for every 4 cost this Spirit has, send an opposing Life to the Reserve. (Max. 3)"
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "BSC46-X05",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Zexia Tenma\" & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Hyakka Ryouran/Absolutes]",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Discard an opposing Burst.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "This Spirit refreshes, once per turn.",
+   "{{Diva Rush|5}}",
+   "If you control five or more Spirits with different team names, send an opposing Life to the Trash."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  }
 ]

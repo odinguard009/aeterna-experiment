@@ -94140,7 +94140,21 @@
   "T_MIRAGE_LIFE"
  ],
  "SD64-RV003": [],
- "SD64-RV004": [],
+ "SD64-RV004": [
+  "A_COUNTER",
+  "A_DESTROY_BP",
+  "A_DESTROY_COST",
+  "A_RETURN_TRASH",
+  "A_TRASH_TO_RESERVE",
+  "C_LEVEL",
+  "C_OPP_TURN",
+  "K_ADVENT",
+  "K_ULTIMATE",
+  "M_BY_DOING",
+  "M_OPTIONAL",
+  "M_THEN",
+  "T_SUMMONED"
+ ],
  "SD64-RV005": [],
  "SD64-RV006": [
   "A_BP_PLUS",

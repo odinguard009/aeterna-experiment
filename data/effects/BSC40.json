@@ -1,5 +1,73 @@
 [
  {
+  "id": "BSC40-014",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Fongneena\"|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Team: Absolutes]",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can exhaust two opposing Spirits. Then, you can summon a \"Fongneena\" from your Hand or among this Spirit's pre-advent cards.",
+   "During OC [LV1][LV2] (When Attacks/Blocks)",
+   "Return an opposing exhausted Spirit to the deckbottom. If you have five counters or more, this effect returns +1 body to the deck."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "BSC40-015",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Fongneena\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Team: Absolutes]",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "Return two opposing Spirits to the Hand. If you have four counters or more, instead, return two opposing Spirits to the decktop and deckbottom, one to each.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
+   "While your \"Fongneena\" is attacking, when the opponent would use a Magic card, they can't pay the cost from the Reserve."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "BSC40-037",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Rias Urovorun\"|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Pretty Animals/Twilight Gothic]",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "For each counter you have, send a core from any opposing Spirits to the Reserve. (Max. 3)",
+   "During OC & During Advent [LV1][LV2] (Opposing Start/Core/Draw Step)",
+   "You can send a core from any opposing Spirits to the Reserve at each step. For every three counters you have, this effect sends +1 core to the Reserve."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
+ },
+ {
+  "id": "BSC40-038",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Rias Urovorun\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Pretty Animals/Twilight Gothic]",
+   "[LV1][LV2] (When Attacks)",
+   "Once per turn, you can reveal a card from your decktop. If that's a \"Diva\" family \"Riolu\"/\"Rias\", this Spirit refreshes. Discard the revealed card.",
+   "During OC [LV1][LV2]",
+   "(Once per Turn: Same Name) When this Spirit would leave the Field due to the opponent, send the (Soul Core) from your Trash to the Reserve."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
   "id": "BSC40-057",
   "fxComplete": true,
   "effects": [
@@ -59,5 +127,54 @@
     "raw": "[LV2] (Your Attack Step) When your \"Monochrome Fantasia\" Spirit attacks, put a core from the Void to any of your “Diva” family Spirits."
    }
   ]
+ },
+ {
+  "id": "BSC40-CX01",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Absolutes]",
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
+   "Once per turn, when you On Stage/Show Up, your counter +1, and draw a card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +1. Then, you can reveal a card from your decktop. If that's \"Fongneena\", add it to the Hand. Return any remaining card to the deckbottom."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BSC40-CX02",
+  "fxComplete": false,
+  "residual": [
+   "[Teams: Pretty Animals/Twilight Gothic]",
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
+   "When your Yellow-only \"Deck-revealing effect\" activates, your counter +1. Also, once per turn, if your \"［Together Forever］Rias Urovorun\" isn't sent to the Trash this turn, you can put a core from the Void to this Spirit.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "For every two counters you have, send a core from any opposing Spirits to the Reserve."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "BSC40-X05",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Diva & C3 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Teams: Pretty Animals/Shiny Hearts]",
+   "[LV1][LV2] (When Attacks)",
+   "You can return a \"Diva\" family card from your Trash to the decktop. When you've done so, return an opposing Nexus to the Hand.",
+   "During OC [LV1][LV2] (When Attacks)",
+   "You can reveal two cards from your decktop. For each \"Stage Style\" family \"Riolu\"/\"Rias\" among them, send an opposing Life to the Reserve. Add the revealed cards to the Hand."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  }
 ]

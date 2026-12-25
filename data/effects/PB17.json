@@ -76,7 +76,7 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4
   }
  },
  {
@@ -88,7 +88,7 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "costGe": 5
   }
  }
 ]

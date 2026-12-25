@@ -1,5 +1,21 @@
 [
  {
+  "id": "CB27-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Xi Gundam\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Attacks)",
+   "By heavy exhausting an opposing Spirit, this Spirit refreshes. While braved to a \"Flash\" family Brave, this \"heavy exhausting\" effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
+   "While the opponent controls any Spirit/Nexus in exhausted state, the opponent can't end the Attack Step via effects."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
+ },
+ {
   "id": "CB27-014",
   "brave": {
    "bp": 6000,
@@ -56,5 +72,37 @@
    "During Brave (When Attacks)",
    "This Spirit's \"BP- effect\"/\"0 BP destruction effect\" can only be prevented by Heavy Armor/Ultra Heavy Armor. Also, While braved to \"Gundam\", during this turn, give an opposing Spirit -10000 BP, and destroy it when it reaches 0 BP."
   ]
+ },
+ {
+  "id": "CB27-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Nu Gundam\" & C6 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "You can reveal three cards from your decktop. Summon an \"Amuro\" among them, without paying the cost. Return any remaining cards to the deckbottom. Then, you can destroy an opposing Spirit with a number of symbols equal or inferior to this Spirit's.",
+   "During OC [LV1][LV2] Flash - (When Attacks)",
+   "By paying two costs, besides a During Brave/During OC effect, activate one of this Spirit's (When Attacks) effects."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 9000
+  }
+ },
+ {
+  "id": "CB27-X04",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|School & Cost 5 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "During this turn, you can give every opposing Spirit -10000 BP. Then, you can destroy all opposing Spirits with 0 BP, and you can draw a card from the deckbottom for each Sprit destroyed.",
+   "During OC & During Advent [LV2] (Your Attack Step)",
+   "While you control any \"Suletta\", all your \"Aerial\"'s symbols are fixed as three Yellow symbols."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 8000
+  }
  }
 ]

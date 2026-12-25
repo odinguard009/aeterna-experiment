@@ -328,7 +328,11 @@
    "Flash - {{Contract Advent|Flame Contract/Heat Contract & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's.",
    "During OC [LV1][LV2] Once per turn, when this Spirit destroys any opposing Spirit/Ultimate/Nexus, return a Brave card from your Trash to the Hand."
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS70-010",
@@ -352,7 +356,11 @@
    "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can add a \"Glow-Kaiser\" from your Hand to underneath this Spirit as pre-advent card.",
    "During Advent [LV1][LV2] This Spirit is also treated as \"The PartnerDragon Glow\".",
    "During OC [LV1][LV2] Once per turn, when your counter increases, you can return a \"Glow\" from your Trash to the Hand."
-  ]
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS70-012",
@@ -1285,7 +1293,11 @@
    "Flash - {{Contract Advent|Artificial Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "During Advent [LV1][LV2] (When Advents/Attacks) Once per turn, you can draw two cards, then either return two cards from your Hand to the decktop, or discard a \"Dalnia\"/\"SteamNobleThief\" from your Hand.",
    "During OC [LV1][LV2] (When Attacks) You can return a \"Dalnia\"/\"SteamNobleThief\" from your Trash to the Hand. When you've done so, discard two cards from the opposing decktop."
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS70-065",
@@ -1578,7 +1590,11 @@
    "Flash - {{Contract Advent|Flame Contract/Heat Contract & C5 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "(Once per Turn: Same Name) When the attack of your Spirit ends, if you have seven counters or more, you can Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash.",
    "[LV1][LV2] (When Advents/Attacks) Once per turn, you can pay one cost to summon a Red Brave card from your Hand to directly brave it to a Spirit you control. Then, including being pre-advent, if you control any \"Glow\", you can negate an opposing active White Magic effect, other than on-field effects."
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS70-X02",

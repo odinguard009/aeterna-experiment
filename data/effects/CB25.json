@@ -1,5 +1,20 @@
 [
  {
+  "id": "CB25-010",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Nu Gundam\" & C1 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per turn: Same Name) If you have six counters or more, you can Contract Advent this card from your Hand, treating your (Soul Core) as being sent to the Trash.",
+   "During OC & During Advent [LV2]",
+   "This Spirit can't attack, can’t be destroyed by opposing effects, and can't have the number of cores on it be brought to less than two by opposing effects. Also, either player's Life can only be reduced by up to one per Spirit/Nexus each turn."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
+ },
+ {
   "id": "CB25-014",
   "fxComplete": true,
   "effects": [
@@ -82,6 +97,54 @@
   "mechanics": [
    "High Speed"
   ]
+ },
+ {
+  "id": "CB25-028",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Xi Gundam\" & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can exhaust two opposing Spirits. Then, you can return an opposing exhausted Spirit to the deckbottom.",
+   "During OC [LV1][LV2] (Your Attack Step)",
+   "The effects of every opposing exhausted Spirit can't activate. Also, when your \"Flash\" family Spirit attacks, you can exhaust an opposing Spirit."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
+ },
+ {
+  "id": "CB25-038",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|School & Cost 3 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "(Once per Turn: Same Name) You can reveal three cards from your decktop. Add a \"School\" family card among them to your Hand. Discard any remaining cards.",
+   "During OC [LV1][LV2] (Start of Your Attack Step)",
+   "You can summon/deploy a \"School\" family Brave card/Nexus card from your Hand, without paying the cost."
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB25-042",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|School & Cost 5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "During this turn, you can give up to two opposing Spirits -10000 BP, and destroy them when their BP are brought to 0. While braved to \"Suletta\", you can activate this effect once more.",
+   "During OC [LV2] (When Attacks)",
+   "Put a core from the Void to your Life."
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 5000
+  }
  },
  {
   "id": "CB25-043",
@@ -318,5 +381,114 @@
    "During Brave Flash - (Either Attack Step)",
    "You can destroy every opposing 0 BP Spirit."
   ]
+ },
+ {
+  "id": "CB25-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
+   "Besides this Spirit, when your \"LB\" family card is summoned/deployed/used, your counters +2 (Max. up to 10 counters). Then, (Once per Turn: Same Name), you can draw a card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Destroy an opposing Spirit with BP equal or inferior to this Spirit's. While braved to \"Amuro\", this effect can't be prevented by opposing effects."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB25-CX02",
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counters +2, and put a core from the Void each to two \"Flash\" family Spirits/Nexuses you control.",
+   "Contract Pre-Advent/Spirit [LV2] (When Attacks)",
+   "(Once per Turn: Same Name) While braved to a \"Flash\" family Brave, when the opposing Life is reduced, send an opposing Life to the Reserve."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB25-CX03",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
+   "For each \"School\" family Spirit/Brave/Nexus/Mirage you have, this card/Spirit's cost increases by +1.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
+   "Your counter +1, and draw a card from the deckbottom."
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CB25-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Nu Gundam\" & C8 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (Start of Your Attack Step)",
+   "Ignoring the “BP+” of Braves, you can destroy an opposing 12000 BP or less Spirit. While braved to \"Amuro\", you can destroy an opposing Spirit instead.",
+   "During OC & During Brave [LV1][LV2] Flash - (Either Attack Step)",
+   "By paying two costs, refresh this Spirit, and during this battle, this Spirit is fixed as having three Red symbols."
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "CB25-X04",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Xi Gundam\" & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Attacks)",
+   "Heavy exhaust two opposing Spirits/Nexuses, and exhaust two opposing Spirits/Nexuses. Then, if you control any \"Hathaway\", for each opposing refreshed Spirit/Nexus, the opponent discards a card from their Hand.",
+   "During OC & During Advent [LV1][LV2] (When Attacks)",
+   "If the opponent controls any heavily exhausted Spirit/Nexus, this Spirit can't be blocked."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
+ },
+ {
+  "id": "CB25-X06",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|School & Cost 6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "You can return opposing LV1/LV2 Spirits, up to one of each, to the deckbottom. Then, if braved to \"Suletta\", during this battle, this Spirit can gain an extra Yellow symbol.",
+   "During OC & During Brave [LV2]",
+   "Every \"School\" family card in your Hand can be used as a Cost 4 ( (Yellow Core) (Yellow Core) (Yellow Core)) Magic card with \"(Flash) Refresh an 'Aerial' you control.\""
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "CB25-XX01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Nu Gundam\" & C6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "You can destroy any number of opposing Spirits/Nexuses up to a total of two symbols, and the effects of the destroyed Spirits/Nexuses can't activate.",
+   "During OC [LV1][LV2] Flash - (Either Attack Step)",
+   "By paying four costs, activate the (When Summoned/Advents) effect of this Spirit."
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  }
 ]

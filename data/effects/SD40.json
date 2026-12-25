@@ -102,7 +102,7 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 4
   },
   "mechanics": [
    "Accel"

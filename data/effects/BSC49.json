@@ -800,7 +800,7 @@
   "id": "BSC49-066",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costLe": 4
   },
   "fxComplete": false,
   "residual": [
@@ -883,7 +883,7 @@
   "id": "BSC49-072",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "costLe": 4
   },
   "fxComplete": false,
   "residual": [

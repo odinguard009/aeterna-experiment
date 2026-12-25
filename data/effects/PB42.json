@@ -23,6 +23,45 @@
   ]
  },
  {
+  "id": "PB42-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Gavv\"|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) (Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add a \"Gavv\" Nexus card, and a \"Confection\" family card to the Hand. Discard any remaining cards.",
+   "During OC & During Advent [LV1][LV2] (When Attacks) By -1 your counter, send up to two cores from an opposing Spirit to the Reserve."
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
+ },
+ {
+  "id": "PB42-003",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Gavv\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks) You can send two cores from an opposing Spirit to the Reserve. Also, you can -1 your counter. When you've done so, send three cores from any opposing Grandwalker Nexuses to the Void.",
+   "During OC [LV1][LV2] (When Attacks) You can draw a card from the deckbottom."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "PB42-005",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Gavv\" & C7 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks) You can return an opposing LV2/LV3 Spirit to the deckbottom. By -2 your counter, this effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
+   "During OC [LV1][LV2] Flash - (Either Attack Step) Once per turn, this Spirit can refresh."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
+ },
+ {
   "id": "PB42-006",
   "fxComplete": false,
   "residual": [
@@ -68,5 +107,59 @@
     ]
    }
   ]
+ },
+ {
+  "id": "PB42-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
+   "(Can't Stack) When your counter is reduced, if your Hand is six or less, you can draw a card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] Flash -",
+   "Once per turn, by discarding a \"Gavv\", or a \"Confection\" family card from your Hand, your counter +4. Then, you can -1 your counter. When you've done so, you can destroy an opposing Spirit with two cores or less on it."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
+ },
+ {
+  "id": "PB42-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Gavv\" & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks) You can send two cores from the opposing Field to the Reserve. Then, by -1 counter you have, draw a card.",
+   "During OC & During Advent [LV1][LV2] (When Attacks) During this turn, effects of every opposing Cost 4 or less Grandwalker Nexus can't activate. Then, for every ten counters you have, you can send an opposing Life to the Reserve. (Max. 2)"
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 10000
+  }
+ },
+ {
+  "id": "PB42-X02",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Gavv\" & C10 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) For every two counters you have, you can send a core from the opposing Field to the Reserve. If you have ten counters or more, this effect is treated as colorless.",
+   "During OC & During Advent [LV1][LV2] (When Attacks) This Spirit's symbol is fixed as three symbols that are treated as Purple/Yellow."
+  ],
+  "overCount": {
+   "count": 12,
+   "bp": 15000
+  }
+ },
+ {
+  "id": "PB42-X03",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Kamen Rider Gavv\" & C10 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) By -1 counter you have, during this turn, while this Spirit is attacking, neither player can use non-Purple/Yellow Change/ Accel/ Magic cards.",
+   "During OC [LV1][LV2] (When Attacks) This Spirit can't be blocked, and when it isn't blocked, you can Contract Advent a \"Gavv\" from your Hand onto this Spirit, treating (Soul Core) as being sent to the Trash."
+  ],
+  "overCount": {
+   "count": 12,
+   "bp": 12000
+  }
  }
 ]

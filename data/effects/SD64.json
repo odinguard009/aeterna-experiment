@@ -1,5 +1,20 @@
 [
  {
+  "id": "SD64-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
+   "(Once per turn: Same Name) When your counter increases via your \"Incarnate\" family effects, you can send the (Soul Core) from the Trash to any of your Spirits/Ultimates.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counters +2. Then, destroy an opposing 5000 BP or less Spirit/Ultimate, and the effects of the destroyed target can't activate."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
+ },
+ {
   "id": "SD64-RV002",
   "fxComplete": false,
   "effects": [
@@ -64,50 +79,18 @@
  {
   "id": "SD64-RV004",
   "fxComplete": false,
-  "effects": [
-   {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     1
-    ],
-    "colors": [
-     "purple"
-    ],
-    "symbol": true,
-    "color": true
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     2
-    ],
-    "colors": [
-     "red"
-    ],
-    "symbol": true,
-    "color": true
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "ALSO_TREATED",
-    "to": "self",
-    "lv": [
-     3
-    ],
-    "colors": [
-     "white"
-    ],
-    "symbol": true,
-    "color": true
-   }
-  ],
   "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+   "Flash - {{Contract Advent|Flame Contract/Incarnate|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "Your counter +1. Then, you can return an \"Incarnate\" family Spirit card from your Trash to the Hand.",
+   "During OC [LV1][LV2] (Your Attack Step)",
+   "When your \"Incarnate\" family Spirit/Ultimate makes the first attack of the turn, you can destroy an opposing Spirit/Ultimate with a BP equal or inferior to that Spirit/Ultimate's."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "SD64-RV005",
@@ -143,6 +126,19 @@
   "residual": [
    "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
+ },
+ {
+  "id": "SD64-RV006",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] This Spirit's symbol is also treated as Purple/Green/White/Yellow/Blue.",
+   "[LV1][LV2][LV3] {{SSoul|∞}} When you are summoning an Ultimate card, this Spirit gains two extra symbols of the same color as the Ultimate card to be summoned.",
+   "[LV2][LV3] (When Battles) Draw a card from your deck. While you control any Ultimate, also, this Spirit gains +4000 BP."
+  ],
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "SD64-RV009",
@@ -213,5 +209,18 @@
   "residual": [
    "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
+ },
+ {
+  "id": "SD64-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Flame Contract/Incarnate & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks) Unless the opponent sends a core from their Life to the Trash, they can't use Magic cards/Accel. If there is any \"Mugen\" among this Spirit's pre-advents, this effect sends +1 core to the Trash.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step) When your \"Incarnate\" family Spirit makes the first attack of the turn, during this turn, that Spirit can gain two extra Red symbols."
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  }
 ]

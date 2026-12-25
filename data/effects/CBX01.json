@@ -125,6 +125,46 @@
     "Compass"
    ],
    "turn": "YOURS"
+  },
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CBX01-008",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Compass & C2 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Either return an opposing Brave/Nexus to the deckbottom, or discard an opposing Burst.",
+   "[LV2] {{VPSa|Cost 5 or less}}",
+   "This Spirit is unaffected by opposing originally Cost 5 or less effects.",
+   "During OC & During Advent [LV1][LV2] (When Attacks/Blocks)",
+   "Once per turn, you can send the (Soul Core) from your Trash to the Reserve."
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CBX01-010",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Compass & C4 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks)",
+   "During this turn, the effects of an opposing Spirit can't activate. Then, return an opposing Spirit to the deckbottom.",
+   "[LV1][LV2] {{VPSa|Cost 7 or less}}",
+   "This Spirit is unaffected by opposing originally Cost 7 or less effects.",
+   "During OC [LV1][LV2] (Opposing Attack Step)",
+   "When this Spirit would leave the Field due to the opponent, immediately end the Attack Step."
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 6000
   }
  },
  {
@@ -229,5 +269,40 @@
    "During Brave (When Attacks)",
    "Once per turn, by exhausting a White-only Spirit you control, refresh this Spirit."
   ]
+ },
+ {
+  "id": "CBX01-CX01",
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counters +2. Then, you can return an opposing Spirit with a BP equal or inferior to this Spirit's to the deckbottom.",
+   "[LV2] {{VPSa|Cost 5 or less}}",
+   "This Spirit is unaffected by opposing originally Cost 5 or less effects.",
+   "Contract Pre-Advent/Spirit [LV2]",
+   "Once per turn, when your other \"Compass\" family Spirit is exhausted, this Spirit can refresh."
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
+ },
+ {
+  "id": "CBX01-X03",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Compass & C7 or more|(Your Turn)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] {{VPSa|Cost 7 or less}}",
+   "This Spirit is unaffected by opposing originally Cost 7 or less effects.",
+   "[LV1][LV2] (When Attacks)",
+   "This Spirit can't be blocked. Also, return up to two opposing Spirits/Ultimates/Nexuses to the deckbottom.",
+   "During OC & During Advent & During Brave [LV2] (When Attacks)",
+   "While braved to \"Kira Yamato\" and \"Lacus Clyne\", the opponent can't use cards from the Hand/Removed Zone."
+  ],
+  "overCount": {
+   "count": 12,
+   "bp": 10000
+  }
  }
 ]

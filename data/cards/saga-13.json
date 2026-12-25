@@ -508,7 +508,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 5000
   }
  },
  {
@@ -674,7 +675,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 5
+   "count": 5,
+   "bp": 5000
   }
  },
  {
@@ -1409,7 +1411,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-018",
@@ -1672,7 +1678,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-021",
@@ -2521,7 +2531,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 5
+   "count": 5,
+   "bp": 4000
   }
  },
  {
@@ -2778,7 +2789,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 5000
   }
  },
  {
@@ -3502,7 +3514,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 3
+   "count": 3,
+   "bp": 4000
   }
  },
  {
@@ -4115,7 +4128,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 7000
   }
  },
  {
@@ -4359,7 +4373,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 6000
   }
  },
  {
@@ -4801,7 +4816,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-055",
@@ -5071,7 +5090,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 5000
   }
  },
  {
@@ -5578,7 +5598,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 9000
   }
  },
  {
@@ -5624,7 +5645,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-066",
@@ -5910,7 +5935,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 6
+   "count": 6,
+   "bp": 5000
   }
  },
  {
@@ -7960,7 +7986,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-CX02",
@@ -8001,7 +8031,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-CX03",
@@ -8088,7 +8122,11 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your Counters +2, and put a core from the Void to this Spirit."
    }
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS60-CX04",
@@ -8186,7 +8224,11 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Once per game, by banishing a \"Silver Zero\" family card from your Hand/Trash, immediately activate one of your set \"Silver Zero\" family Bursts."
    }
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 7000
+  }
  },
  {
   "id": "BS60-CX05",
@@ -8282,7 +8324,11 @@
      }
     ]
    }
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS60-CX06",
@@ -8374,7 +8420,11 @@
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2, and you draw two cards, then discard two cards from your Hand. When this effect discards any \"Azure Wave\" family card, the opponent can't activate Burst effects of Spirit cards."
    }
   ],
-  "contract": true
+  "contract": true,
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "BS60-X01",
@@ -8419,7 +8469,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS60-X02",
@@ -8464,7 +8518,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS60-X03",
@@ -8553,7 +8611,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "BS60-X05",
@@ -8703,7 +8765,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 8
+   "count": 8,
+   "bp": 11000
   }
  },
  {
@@ -8854,7 +8917,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 8
+   "count": 8,
+   "bp": 8000
   }
  },
  {
@@ -8939,7 +9003,8 @@
    "turn": "YOURS"
   },
   "overCount": {
-   "count": 9
+   "count": 9,
+   "bp": 7000
   }
  },
  {
@@ -9302,7 +9367,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS61-006",
@@ -9407,7 +9476,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS61-008",
@@ -9682,7 +9755,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
  },
  {
   "id": "BS61-013",
@@ -9896,7 +9973,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS61-017",
@@ -9941,7 +10022,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS61-018",
@@ -10026,7 +10111,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS61-020",
@@ -10361,7 +10450,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS61-025",
@@ -10664,7 +10757,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BS61-031",
@@ -10822,7 +10919,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS61-034",
@@ -11112,7 +11213,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS61-041",
@@ -11724,7 +11829,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 4000
+  }
  },
  {
   "id": "BS61-053",
@@ -11818,7 +11927,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS61-055",
@@ -12071,7 +12184,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 7,
+   "bp": 7000
+  }
  },
  {
   "id": "BS61-061",
@@ -12815,7 +12932,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS61-CX02",
@@ -12856,7 +12977,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS61-X01",
@@ -12946,7 +13071,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 7,
+   "bp": 10000
+  }
  },
  {
   "id": "BS61-X03",
@@ -13039,7 +13168,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 9,
+   "bp": 11000
+  }
  },
  {
   "id": "BS61-X05",
@@ -13255,7 +13388,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 10,
+   "bp": 15000
+  }
  },
  {
   "id": "BS61-X09",
@@ -13343,7 +13480,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 11000
+  }
  },
  {
   "id": "BS61-XX02",
@@ -13388,7 +13529,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 9000
+  }
  },
  {
   "id": "BS62-001",
@@ -13733,7 +13878,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS62-008",
@@ -13823,7 +13972,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-010",
@@ -13868,7 +14021,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS62-011",
@@ -14010,7 +14167,8 @@
    "turn": "EITHER"
   },
   "overCount": {
-   "count": 4
+   "count": 4,
+   "bp": 3000
   }
  },
  {
@@ -14395,7 +14553,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS62-020",
@@ -14527,7 +14689,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-023",
@@ -14615,7 +14781,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-025",
@@ -15107,7 +15277,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS62-034",
@@ -15153,7 +15327,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 9,
+   "bp": 6000
+  }
  },
  {
   "id": "BS62-035",
@@ -15198,7 +15376,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS62-036",
@@ -15414,7 +15596,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-041",
@@ -15501,7 +15687,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS62-043",
@@ -15758,7 +15948,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-048",
@@ -15846,7 +16040,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-050",
@@ -15891,7 +16089,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS62-051",
@@ -16109,7 +16311,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 4000
+  }
  },
  {
   "id": "BS62-056",
@@ -16287,7 +16493,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-060",
@@ -16423,7 +16633,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-063",
@@ -16468,7 +16682,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 9,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-064",
@@ -16904,10 +17122,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 3,
-    "bp": 5000
    }
   ],
   "families": [
@@ -16931,7 +17145,11 @@
    "This Spirit is unaffected by opposing Red/Purple/Green Spirit/Brave/Nexus/Magic effects. While a \"Strikewurm\" is contract-advented onto this card, add White/Blue to this effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-CP02",
@@ -16952,10 +17170,6 @@
    {
     "cores": 3,
     "bp": 14000
-   },
-   {
-    "cores": 5,
-    "bp": 6000
    }
   ],
   "families": [
@@ -16981,7 +17195,11 @@
    "During this turn, this Spirit can't be blocked. Also, once per turn, you can refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BS62-CP04",
@@ -17128,7 +17346,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS62-CX02",
@@ -17169,7 +17391,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS62-X01",
@@ -17262,7 +17488,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 12000
+  }
  },
  {
   "id": "BS62-X03",
@@ -17537,7 +17767,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS62-X09",
@@ -17625,7 +17859,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS62-XX02",
@@ -17670,7 +17908,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS63-001",
@@ -17786,7 +18028,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 2,
+   "bp": 3000
+  }
  },
  {
   "id": "BS63-003",
@@ -18125,7 +18371,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS63-011",
@@ -18217,7 +18467,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-013",
@@ -18262,7 +18516,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-014",
@@ -18351,7 +18609,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "BS63-016",
@@ -18983,7 +19245,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 4000
+  }
  },
  {
   "id": "BS63-028",
@@ -19028,7 +19294,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-029",
@@ -19608,7 +19878,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-039",
@@ -19928,7 +20202,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS63-046",
@@ -20020,7 +20298,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BS63-048",
@@ -20065,7 +20347,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-049",
@@ -20258,7 +20544,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 4,
+   "bp": 6000
+  }
  },
  {
   "id": "BS63-053",
@@ -20392,7 +20682,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS63-056",
@@ -20654,7 +20948,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "BS63-062",
@@ -20832,7 +21130,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "BS63-066",
@@ -20922,7 +21224,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BS63-068",
@@ -21246,7 +21552,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  }
  },
  {
   "id": "BS63-075",
@@ -21889,10 +22199,6 @@
    {
     "cores": 2,
     "bp": 2000
-   },
-   {
-    "cores": 4,
-    "bp": 3000
    }
   ],
   "families": [
@@ -21915,7 +22221,11 @@
    "Your Counters +2. Then, you can summon a Cost 3 or less \"Scarlet Flame\" family Spirit card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "overCount": {
+   "count": 4,
+   "bp": 3000
+  }
  },
  {
   "id": "BS63-CP10",
@@ -21990,7 +22300,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "BS63-CX02",
@@ -22031,7 +22345,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 2,
+   "bp": 6000
+  }
  },
  {
   "id": "BS63-X01",
@@ -22075,7 +22393,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BS63-X02",
@@ -22303,7 +22625,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 11000
+  }
  },
  {
   "id": "BS63-X07",
@@ -22348,7 +22674,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS63-X08",
@@ -22504,7 +22834,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 10000
+  }
  },
  {
   "id": "BS63-XX02",
@@ -22549,7 +22883,11 @@
   "bicon": [
    "9"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "overCount": {
+   "count": 8,
+   "bp": 11000
+  }
  },
  {
   "id": "BSC22-114",
@@ -23218,7 +23556,11 @@
    "Return an opposing exhausted Spirit to the deckbottom. If you have five counters or more, this effect returns +1 body to the deck."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 3,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC40-015",
@@ -23239,10 +23581,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 5,
-    "bp": 6000
    }
   ],
   "families": [
@@ -23267,7 +23605,11 @@
    "While your \"Fongneena\" is attacking, when the opponent would use a Magic card, they can't pay the cost from the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 6000
+  }
  },
  {
   "id": "BSC40-016",
@@ -24298,7 +24640,11 @@
    "You can send a core from any opposing Spirits to the Reserve at each step. For every three counters you have, this effect sends +1 core to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "overCount": {
+   "count": 2,
+   "bp": 2000
+  }
  },
  {
   "id": "BSC40-038",
@@ -24319,10 +24665,6 @@
    {
     "cores": 2,
     "bp": 7000
-   },
-   {
-    "cores": 5,
-    "bp": 5000
    }
   ],
   "families": [
@@ -24347,7 +24689,11 @@
    "(Once per Turn: Same Name) When this Spirit would leave the Field due to the opponent, send the (Soul Core) from your Trash to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "overCount": {
+   "count": 5,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC40-039",
@@ -25363,10 +25709,6 @@
    {
     "cores": 3,
     "bp": 4000
-   },
-   {
-    "cores": 4,
-    "bp": 3000
    }
   ],
   "families": [
@@ -25390,7 +25732,11 @@
    "Your counter +1. Then, you can reveal a card from your decktop. If that's \"Fongneena\", add it to the Hand. Return any remaining card to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 4,
+   "bp": 3000
+  }
  },
  {
   "id": "BSC40-CX02",
@@ -25411,10 +25757,6 @@
    {
     "cores": 2,
     "bp": 3000
-   },
-   {
-    "cores": 6,
-    "bp": 6000
    }
   ],
   "families": [
@@ -25438,7 +25780,11 @@
    "For every two counters you have, send a core from any opposing Spirits to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "overCount": {
+   "count": 6,
+   "bp": 6000
+  }
  },
  {
   "id": "BSC40-RV001",
@@ -25680,10 +26026,6 @@
    {
     "cores": 2,
     "bp": 12000
-   },
-   {
-    "cores": 6,
-    "bp": 5000
    }
   ],
   "families": [
@@ -25708,7 +26050,11 @@
    "You can reveal two cards from your decktop. For each \"Stage Style\" family \"Riolu\"/\"Rias\" among them, send an opposing Life to the Reserve. Add the revealed cards to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "BSC40-X06",
@@ -30331,10 +30677,6 @@
    {
     "cores": 3,
     "bp": 5000
-   },
-   {
-    "cores": 4,
-    "bp": 3000
    }
   ],
   "families": [
@@ -30362,7 +30704,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 3000
+  }
  },
  {
   "id": "CB24-029",
@@ -30655,10 +31001,6 @@
    {
     "cores": 3,
     "bp": 7000
-   },
-   {
-    "cores": 8,
-    "bp": 4000
    }
   ],
   "families": [
@@ -30690,7 +31032,11 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 4000
+  }
  },
  {
   "id": "CB24-035",
@@ -30917,10 +31263,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 6,
-    "bp": 5000
    }
   ],
   "families": [
@@ -30948,7 +31290,11 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  }
  },
  {
   "id": "CB24-040",
@@ -33194,7 +33540,11 @@
   "rcode": "Contract X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 3000
+  }
  },
  {
   "id": "CB24-X01",
@@ -33315,10 +33665,6 @@
    {
     "cores": 2,
     "bp": 10000
-   },
-   {
-    "cores": 8,
-    "bp": 8000
    }
   ],
   "families": [
@@ -33347,7 +33693,11 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "overCount": {
+   "count": 8,
+   "bp": 8000
+  }
  },
  {
   "id": "CB24-X04",
@@ -34012,10 +34362,6 @@
    {
     "cores": 2,
     "bp": 8000
-   },
-   {
-    "cores": 3,
-    "bp": 6000
    }
   ],
   "families": [
@@ -34042,7 +34388,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "CB25-011",
@@ -34962,7 +35312,11 @@
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "CB25-029",
@@ -35450,7 +35804,11 @@
   "rcode": "C",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 4000
+  }
  },
  {
   "id": "CB25-039",
@@ -35645,7 +36003,11 @@
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 5000
+  }
  },
  {
   "id": "CB25-043",
@@ -37233,7 +37595,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 4000
+  }
  },
  {
   "id": "CB25-CX02",
@@ -37279,7 +37645,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "CB25-CX03",
@@ -37324,7 +37694,11 @@
   "rcode": "Contract X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 1,
+   "bp": 4000
+  }
  },
  {
   "id": "CB25-X01",
@@ -37394,10 +37768,6 @@
    {
     "cores": 3,
     "bp": 10000
-   },
-   {
-    "cores": 9,
-    "bp": 10000
    }
   ],
   "families": [
@@ -37425,7 +37795,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  }
  },
  {
   "id": "CB25-X03",
@@ -37496,10 +37870,6 @@
    {
     "cores": 4,
     "bp": 14000
-   },
-   {
-    "cores": 6,
-    "bp": 7000
    }
   ],
   "families": [
@@ -37526,7 +37896,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 6,
+   "bp": 7000
+  }
  },
  {
   "id": "CB25-X05",
@@ -37624,7 +37998,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 5000
+  }
  },
  {
   "id": "CB25-XX01",
@@ -37645,10 +38023,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 7,
-    "bp": 8000
    }
   ],
   "families": [
@@ -37676,7 +38050,11 @@
   "rcode": "XX",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 8000
+  }
  },
  {
   "id": "CB26-001",
@@ -42550,7 +42928,11 @@
   "rcode": "M",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 3,
+   "bp": 6000
+  }
  },
  {
   "id": "CB27-004",
@@ -43493,10 +43875,6 @@
    {
     "cores": 3,
     "bp": 12000
-   },
-   {
-    "cores": 7,
-    "bp": 9000
    }
   ],
   "families": [
@@ -43524,7 +43902,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 7,
+   "bp": 9000
+  }
  },
  {
   "id": "CB27-X02",
@@ -43672,7 +44054,11 @@
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "overCount": {
+   "count": 2,
+   "bp": 8000
+  }
  },
  {
   "id": "CB27-X05",
