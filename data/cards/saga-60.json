@@ -4461,6 +4461,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -13390,6 +13393,9 @@
   ],
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -13461,6 +13467,9 @@
   },
   "symbols": 0,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -13772,6 +13781,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -13844,6 +13856,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -14181,6 +14196,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -14533,6 +14551,9 @@
   ],
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -14567,6 +14588,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -15139,6 +15163,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -17137,6 +17164,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -17271,6 +17301,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -17665,6 +17698,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -18107,6 +18143,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -18273,6 +18312,9 @@
    "yellow"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -29772,6 +29814,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -30469,6 +30514,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -30499,6 +30547,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -30528,6 +30579,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -35526,6 +35580,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -36987,6 +37044,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -37064,6 +37124,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -37134,6 +37197,9 @@
    "ultimate"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -37645,6 +37711,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -37995,6 +38064,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 3
    }
   ],
@@ -38025,6 +38097,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -38691,6 +38766,9 @@
    "red"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -46211,6 +46289,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -46239,6 +46320,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -46269,6 +46353,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -46297,6 +46384,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -46327,6 +46417,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -46355,6 +46448,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -47122,6 +47218,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -47151,6 +47250,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -47179,6 +47281,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -48079,6 +48184,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -48107,6 +48215,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -49052,6 +49163,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -49080,6 +49194,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -50166,6 +50283,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -50194,6 +50314,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -50904,6 +51027,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -50932,6 +51058,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -53283,6 +53412,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -53320,6 +53452,9 @@
    "red"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -54099,6 +54234,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -54135,6 +54273,9 @@
    "red"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -54870,6 +55011,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -54898,6 +55042,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -55638,6 +55785,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -55666,6 +55816,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -56377,6 +56530,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -56405,6 +56561,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -57033,6 +57192,9 @@
   },
   "symbols": 0,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -57768,6 +57930,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -57796,6 +57961,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -58865,6 +59033,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -58893,6 +59064,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 3
    }
@@ -60026,6 +60200,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -60697,6 +60874,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -60725,6 +60905,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -62956,6 +63139,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -62997,6 +63183,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -63678,6 +63867,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -64302,6 +64494,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -64685,6 +64880,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -65292,6 +65490,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -65320,6 +65521,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -65867,6 +66071,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -66504,6 +66711,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 2
    }
@@ -68226,6 +68436,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -70005,6 +70218,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -70033,6 +70249,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -70931,6 +71150,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -70963,6 +71185,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -74744,6 +74969,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -77702,6 +77930,9 @@
   ],
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -78348,6 +78579,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -78379,6 +78613,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -80358,6 +80595,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -80689,6 +80929,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": null
    }
@@ -81671,6 +81914,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -82021,6 +82267,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": null
    }
@@ -84081,6 +84330,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -84481,6 +84733,9 @@
    "ultimate"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -85244,6 +85499,9 @@
   "symbols": 1,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 1
    }
   ],
@@ -85887,6 +86145,9 @@
    "ultimate"
   ],
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -86742,6 +87003,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
@@ -88039,6 +88303,9 @@
   },
   "symbols": 1,
   "levels": [
+   {
+    "cores": 0
+   },
    {
     "cores": 1
    }
