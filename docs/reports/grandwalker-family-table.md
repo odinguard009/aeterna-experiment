@@ -10,7 +10,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS75-CX03 The HeavenlyThunderContractor Indra | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
 | BS75-CX03 The HeavenlyThunderContractor Indra | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS75-CX04 The ChaosContractor Khaos | Contract | 勇傑 | Soldier |  | 61 | 61 | 29 | 48% | 111 | 43 |
-| BS75-CX04 The ChaosContractor Khaos | Contract | 原初 | Primordial |  | 106 | 106 | 31 | 29% | 106 | 31 |
+| BS75-CX04 The ChaosContractor Khaos | Contract | 原初 | Primordial |  | 106 | 106 | 32 | 30% | 106 | 32 |
 | BS75-CX04 The ChaosContractor Khaos | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS74-CX01 The Light-DarkContractor Ometeotl | Contract | 溶魚 | Lava Fish |  | 32 | 32 | 32 | 100% | 40 | 38 |
 | BS74-CX01 The Light-DarkContractor Ometeotl | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
@@ -34,8 +34,8 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS72-CX01 The MartialArtsContractor Lugh | Contract | 武迅 | Martial |  | 26 | 26 | 1 | 4% | 26 | 1 |
 | BS72-CX01 The MartialArtsContractor Lugh | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
 | BS72-CX01 The MartialArtsContractor Lugh | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
-| BS72-CX02 The NightlyDarknessContractor Nyx | Contract | 幽魔 | Darkling |  | 30 | 30 | 12 | 40% | 46 | 26 |
-| BS72-CX02 The NightlyDarknessContractor Nyx | Contract | 原初 | Primordial |  | 106 | 106 | 31 | 29% | 106 | 31 |
+| BS72-CX02 The NightlyDarknessContractor Nyx | Contract | 幽魔 | Darkling |  | 30 | 30 | 13 | 43% | 46 | 27 |
+| BS72-CX02 The NightlyDarknessContractor Nyx | Contract | 原初 | Primordial |  | 106 | 106 | 32 | 30% | 106 | 32 |
 | BS72-CX02 The NightlyDarknessContractor Nyx | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS72-CX03 The MoonlightContractor Artemis | Contract | 機獣 | Machine Beast |  | 110 | 110 | 11 | 10% | 297 | 87 |
 | BS72-CX03 The MoonlightContractor Artemis | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
@@ -56,18 +56,18 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS70-CX02 The SilverWheelContractor Brigit | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
 | BS70-CX02 The SilverWheelContractor Brigit | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS70-CX03 The AstralNightContractor Uranus | Contract | 空創 | Cloudbuilt |  | 24 | 24 | 1 | 4% | 24 | 1 |
-| BS70-CX03 The AstralNightContractor Uranus | Contract | 原初 | Primordial |  | 106 | 106 | 31 | 29% | 106 | 31 |
+| BS70-CX03 The AstralNightContractor Uranus | Contract | 原初 | Primordial |  | 106 | 106 | 32 | 30% | 106 | 32 |
 | BS70-CX03 The AstralNightContractor Uranus | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | SD69-CX01 The GenesisContractor Brahma | Contract | 古竜 | Ancient Dragon |  | 56 | 56 | 3 | 5% | 124 | 20 |
 | SD69-CX01 The GenesisContractor Brahma | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
 | SD69-CX01 The GenesisContractor Brahma | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS69-CX01 The AstralMaterContractor Gaia | Contract | 爬獣 | Reptile Beast |  | 35 | 35 | 23 | 66% | 62 | 44 |
-| BS69-CX01 The AstralMaterContractor Gaia | Contract | 原初 | Primordial |  | 106 | 106 | 31 | 29% | 106 | 31 |
+| BS69-CX01 The AstralMaterContractor Gaia | Contract | 原初 | Primordial |  | 106 | 106 | 32 | 30% | 106 | 32 |
 | BS69-CX01 The AstralMaterContractor Gaia | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS69-CX02 The SwiftContractor Hermes | Contract | 剣獣 | Blade Beast |  | 123 | 123 | 45 | 37% | 255 | 84 |
 | BS69-CX02 The SwiftContractor Hermes | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
 | BS69-CX02 The SwiftContractor Hermes | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
-| BS69-CX03 The RagingGaleContractor Huracan | Contract | 爆蒼 | Roaring Azure |  | 38 | 38 | 7 | 18% | 60 | 13 |
+| BS69-CX03 The RagingGaleContractor Huracan | Contract | 爆蒼 | Roaring Azure |  | 38 | 38 | 8 | 21% | 60 | 14 |
 | BS69-CX03 The RagingGaleContractor Huracan | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
 | BS69-CX03 The RagingGaleContractor Huracan | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS68-CX01 The SorcererContractor Hades | Contract | 冥主 | Infernal Lord |  | 45 | 45 | 4 | 9% | 101 | 21 |
@@ -81,7 +81,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS68-CX03 The ToolcraftContractor Kinich-Ahau | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS62-X09 Grandwalker Kukulkan | Grandwalker | 妖蛇 | Dark Snake |  | 65 | 65 | 8 | 12% | 165 | 46 |
 | BS62-X09 Grandwalker Kukulkan | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS61-X09 Grandwalker Tezcatlipoca | Grandwalker | 甲獣 | Armored Beast |  | 33 | 33 | 3 | 9% | 54 | 15 |
+| BS61-X09 Grandwalker Tezcatlipoca | Grandwalker | 甲獣 | Armored Beast |  | 33 | 33 | 4 | 12% | 54 | 16 |
 | BS61-X09 Grandwalker Tezcatlipoca | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS59-X09 Grandwalker Chronos | Grandwalker | 時冠 | Chrownos |  | 20 | 20 | 1 | 5% | 20 | 1 |
 | BS58-X09 Grandwalker Parvati | Grandwalker | 戯狩 | Hunter Beast |  | 42 | 42 | 4 | 10% | 85 | 23 |

@@ -350,7 +350,6 @@
     "BS72-071",
     "BS72-AX02",
     "BS72-X03",
-    "BS73-016",
     "BS73-017",
     "BS73-019",
     "BS73-020",
@@ -445,7 +444,6 @@
     "BS72-071",
     "BS72-AX02",
     "BS72-X03",
-    "BS73-016",
     "BS73-017",
     "BS73-019",
     "BS73-020",
@@ -1721,7 +1719,6 @@
     "BS72-071",
     "BS72-AX02",
     "BS72-X03",
-    "BS73-016",
     "BS73-017",
     "BS73-019",
     "BS73-020",
@@ -3514,7 +3511,6 @@
     "BS72-071",
     "BS72-AX02",
     "BS72-X03",
-    "BS73-016",
     "BS73-017",
     "BS73-019",
     "BS73-020",
@@ -4151,7 +4147,6 @@
     "BS72-AX02",
     "BS72-X03",
     "BS73-002",
-    "BS73-016",
     "BS73-017",
     "BS73-019",
     "BS73-020",
@@ -4460,7 +4455,6 @@
     "BS66-XV03",
     "BS67-023",
     "BS67-059",
-    "SD67-RV002",
     "BS68-028",
     "BS69-071",
     "BS69-084",
@@ -4552,7 +4546,6 @@
     "BS66-XV03",
     "BS67-023",
     "BS67-059",
-    "SD67-RV002",
     "BS68-028",
     "BS69-071",
     "BS69-084",
@@ -4679,7 +4672,6 @@
     "BS64-X05",
     "BS66-045",
     "BS67-050",
-    "BS69-056",
     "BS69-062",
     "BS69-064",
     "BS69-065",
@@ -4715,7 +4707,6 @@
     "BS64-X05",
     "BS66-045",
     "BS67-050",
-    "BS69-056",
     "BS69-062",
     "BS69-064",
     "BS69-065",
@@ -5731,7 +5722,6 @@
     "BS61-044",
     "BS61-046",
     "BS61-047",
-    "BS61-064",
     "BS61-072",
     "BS61-X05",
     "BS61-X09",
@@ -5763,7 +5753,6 @@
     "BS61-044",
     "BS61-046",
     "BS61-047",
-    "BS61-064",
     "BS61-072",
     "BS61-X05",
     "BS62-039",
@@ -24020,7 +24009,6 @@
     "BS66-XV03",
     "BS67-023",
     "BS67-059",
-    "SD67-RV002",
     "BS68-028",
     "BS69-071",
     "BS69-084",
@@ -27437,7 +27425,7 @@
    "name": "Wald-Jaeger",
    "type": "Spirit",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD67-RV003",
@@ -31931,7 +31919,7 @@
     "name": "Ear Papillon",
     "type": "Spirit",
     "cost": 2,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-017",
@@ -34065,7 +34053,7 @@
     "name": "Ear Papillon",
     "type": "Spirit",
     "cost": 2,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-017",
@@ -38947,7 +38935,7 @@
     "name": "Wald-Jaeger",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-028",
@@ -39306,7 +39294,7 @@
     "name": "Bakuon Chihuahua",
     "type": "Spirit",
     "cost": 0,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-057",
@@ -41894,7 +41882,7 @@
     "name": "Tezcatlipoca's Obsidian Temple",
     "type": "Nexus",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-072",

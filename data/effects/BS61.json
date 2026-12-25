@@ -989,6 +989,50 @@
   ]
  },
  {
+  "id": "BS61-064",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Armored Beast"
+     ],
+     "type": "Spirit"
+    },
+    "raw": "[LV1][LV2] Give every \"Armored Beast\" family Spirit you control +5000 BP."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "color": "white",
+    "n": 1,
+    "noStack": true,
+    "match": {
+     "family": [
+      "Armored Beast"
+     ],
+     "type": "Spirit",
+     "costGe": 6,
+     "noBraveCost": true
+    },
+    "if": {
+     "controlName": "Grandwalker Tezcatlipoca"
+    }
+   }
+  ]
+ },
+ {
   "id": "BS61-066",
   "mechanics": [
    "Mirage"
@@ -1018,6 +1062,12 @@
  },
  {
   "id": "BS61-071",
+  "fxComplete": true,
+  "handUnaffected": {
+   "if": {
+    "hasNameAny": "The PartnerMachine Stark"
+   }
+  },
   "magic": {
    "timing": [
     "FLASH"
@@ -1030,13 +1080,9 @@
      "to": "hand",
      "kind": "spirit"
     }
-   ]
-  },
-  "fxComplete": false,
-  "residual": [
-   "When your Life is reduced by the opponent, you can use this card from the Hand, without paying the cost.",
-   "Including being in Soul State/pre-advent, while you control any \"The PartnerMachine Stark\", this card in your Hand is unaffected by opposing effects."
-  ]
+   ],
+   "lifeHand": {}
+  }
  },
  {
   "id": "BS61-073",

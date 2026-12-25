@@ -816,12 +816,42 @@
    "bp": 4000,
    "costGe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "During this turn, all your Brave Spirits can't be blocked.",
-   "During Brave {{ha|Purple/Yellow}}",
-   "This Spirit is unaffected by opposing Purple/Yellow Spirit/Brave/Nexus/Magic effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "all": true,
+      "match": {
+       "hasBrave": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) During this turn, all your Brave Spirits can't be blocked."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "purple",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
   ]
  },
  {

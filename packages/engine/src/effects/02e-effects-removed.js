@@ -12,7 +12,7 @@ function toRemoved(owner, card) { owner.removed.push(card); if (G && G.evQ && !G
 function toBanished(owner, card) { if (!banishInstead(owner, card)) owner.banished.push(card); }
 function fromHandRemoved(owner, card) { removeFrom(owner.hand, card); toRemoved(owner, card); }
 const _nm = c => CARDS[c.src.id].name;
-const handSafe = (h, o, c) => !!CARDS[h.id].handUnaffected || (!!o && handLocked(o, c, h));
+const handSafe = (h, o, c) => (hu => !!hu && (hu === true || (!!o && fxIf(o, G.p[other(o.key)], hu.if, {}))))(CARDS[h.id].handUnaffected) || (!!o && handLocked(o, c, h));
 /* v0.58 STATIC HAND_UNAFFECTED: "your Hand is unaffected by opposing effects" while that Field card (level, condition) is active */
 const handLocked = (o, c, h) => !!c && c.p !== o && fieldList(o).some(f => flagActive(o, 'HAND_UNAFFECTED', f, e => !e.match || (!!h && fxMatch(CARDS[h.id], e.match))));      // v620 match: only matching Hand cards      // v0.47 Lightning Tempest: "this card in Hand/Removed Zone is unaffected by opposing effects"
 /* v0.258 "up to N": after the first target a human may stop (the CPU keeps taking targets) */

@@ -51996,15 +51996,6 @@
   "T_ALLY_SUMMONED",
   "T_MIRAGE_LIFE"
  ],
- "BS61-064": [
-  "A_BP_PLUS",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "K_GRANDWALKER",
-  "M_UNSTACKABLE"
- ],
  "BS61-065": [
   "A_BANISH",
   "A_EXHAUST",
@@ -52055,12 +52046,6 @@
   "K_ULTIMATE",
   "M_THEN",
   "M_UP_TO"
- ],
- "BS61-071": [
-  "A_SOUL_STATE",
-  "A_SUMMON_FREE",
-  "M_OPTIONAL",
-  "S_UNAFFECTED"
  ],
  "BS61-072": [
   "A_CORE_TO_SELF",
@@ -54626,11 +54611,6 @@
   "M_OPTIONAL",
   "T_ALLY_BLOCKED",
   "T_ATTACKS"
- ],
- "CB23-010": [
-  "C_LEVEL",
-  "M_THEN",
-  "T_SUMMONED"
  ],
  "CB23-011": [
   "A_REVEAL_ADD",
@@ -65700,16 +65680,6 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "BS69-056": [
-  "A_CORE_TO_SELF",
-  "A_RETURN_TRASH",
-  "C_LEVEL",
-  "C_ONCE",
-  "K_GRANDWALKER",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "T_DESTROYED"
- ],
  "BS69-062": [
   "A_DESTROY_COST",
   "A_EXHAUST",
@@ -69807,11 +69777,6 @@
   "K_ULTIMATE",
   "M_UNSTACKABLE",
   "T_ATTACKS"
- ],
- "BSC45-095": [
-  "A_DESTROY_COST",
-  "K_ULTIMATE",
-  "S_UNAFFECTED"
  ],
  "BSC45-098": [
   "A_REFRESH",
@@ -74841,14 +74806,6 @@
   "T_ATTACKS",
   "T_DURING_BRAVE"
  ],
- "BS73-016": [
-  "A_CORE_TO_SELF",
-  "A_VOID",
-  "C_LEVEL",
-  "C_ONCE",
-  "K_GRANDWALKER",
-  "T_ATTACKS"
- ],
  "BS73-017": [
   "A_TRASH_TO_RESERVE",
   "C_LEVEL",
@@ -78236,14 +78193,6 @@
   "K_ULTIMATE",
   "M_IF_YOU_DO",
   "M_OPTIONAL",
-  "T_DURING_BRAVE",
-  "T_SUMMONED"
- ],
- "BSC49-067": [
-  "C_LEVEL",
-  "K_ARMOR",
-  "K_BRAVE",
-  "S_UNAFFECTED",
   "T_DURING_BRAVE",
   "T_SUMMONED"
  ],
@@ -94449,7 +94398,6 @@
   "K_ULTIMATE",
   "M_OPTIONAL"
  ],
- "SD67-RV002": [],
  "SD67-RV003": [],
  "SD67-RV004": [
   "A_COUNTER",

@@ -94,7 +94,11 @@
  },
  {
   "id": "SD67-RV002",
-  "fxComplete": false,
+  "fxComplete": true,
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ],
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -102,24 +106,39 @@
      1,
      2
     ],
-    "if": {
-     "attackStep": true
-    },
+    "once": true,
+    "onceKey": "sa",
     "actions": [
      {
-      "do": "VOID_TO_RESERVE",
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
       "n": 1
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) When summoned during (Either Attack Step), put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "sa",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     }
+    ]
    }
-  ],
-  "highSpeed": true,
-  "mechanics": [
-   "High Speed"
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {

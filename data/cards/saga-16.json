@@ -5526,10 +5526,33 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"Rekka\" family Spirit destroys any opposing Spirits, you can draw a card.",
     "if": {
      "step": "ATTACK",
      "oppTurn": false
+    }
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "noStack": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "bySrc": {
+     "type": "Spirit",
+     "family": [
+      "Rekka"
+     ]
     }
    }
   ]
@@ -6004,16 +6027,57 @@
   "image": "BS73-016.png",
   "block": "73",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) During your Main Step, by sending a core from your \"Contractor Nyx\" Grandwalker Nexus to the Void, summon this card from the Trash.",
-   "[LV2] (When Attacks) +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "name": "Contractor Nyx"
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS"
+       }
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your Main Step, by sending a core from your \"Contractor Nyx\" Grandwalker Nexus to the Void, summon this card from the Trash."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nyx"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
+   }
+  ]
  },
  {
   "id": "BS73-017",
@@ -37858,15 +37922,45 @@
    "bp": 4000,
    "costGe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "During this turn, all your Brave Spirits can't be blocked.",
-   "During Brave {{ha|Purple/Yellow}}",
-   "This Spirit is unaffected by opposing Purple/Yellow Spirit/Brave/Nexus/Magic effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "all": true,
+      "match": {
+       "hasBrave": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) During this turn, all your Brave Spirits can't be blocked."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "purple",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BSC49-068",

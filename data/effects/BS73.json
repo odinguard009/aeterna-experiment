@@ -121,10 +121,33 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"Rekka\" family Spirit destroys any opposing Spirits, you can draw a card.",
     "if": {
      "step": "ATTACK",
      "oppTurn": false
+    }
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "noStack": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "bySrc": {
+     "type": "Spirit",
+     "family": [
+      "Rekka"
+     ]
     }
    }
   ]
@@ -257,6 +280,55 @@
    "When opposing 10000 BP or more Spirits/Ultimates are destroyed by your effects, you can immediately activate this set card.",
    "{{Burst|After your Spirit is Destroyed by the Opponent}} Summon from your Hand up to one \"Martial\" family Spirit card with a cost equal or inferior to your number of counters, without paying the cost. After this effect resolves, summon this card without paying the cost.",
    "During Brave [LV1][LV2][LV3] (When Attacks) Destroy any number of opposing Spirits up to a total of 12000 BP."
+  ]
+ },
+ {
+  "id": "BS73-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "name": "Contractor Nyx"
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS"
+       }
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your Main Step, by sending a core from your \"Contractor Nyx\" Grandwalker Nexus to the Void, summon this card from the Trash."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nyx"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
+   }
   ]
  },
  {
