@@ -16045,7 +16045,8 @@
     },
     "if": {
      "sealed": true
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -16069,7 +16070,8 @@
     },
     "if": {
      "sealed": true
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",

@@ -109,3 +109,6 @@ T('K-2005 what a card only "can" do may be declined: BS72-076 and BS67-081 stay 
   const a = Object.keys(CARDS).find(k => CARDS[k].name === 'The DemonArmyFlagbearer Amon'); P.trash = [mkInst(a), mkInst(a)]; O.spirits = []; const f = put(O, plain, 9); await cast('BS76-082', 'flash'); out.push(f.cores); return out;`, [0, 0, 8], no);
 T('K-2006 the same effects when accepted', `
   const e = put(O, plain, 9); await cast('BS67-081', 'flash'); const out = [P.hand.length]; P.hand = []; O.spirits = []; put(O, plain); await cast('BS72-076', 'flash'); return out.concat(P.hand.length);`, [1, 1]);
+T('K-2007 Weapons Draw: "add as many as you like" lets the player stop after one card', `
+  put(P, Object.keys(CARDS).find(k => CARDS[k].name === 'The Eagle Partner, Gut' && CARDS[k].type === 'Spirit')); const b = Object.keys(CARDS).find(k => CARDS[k].type === 'Brave' && (CARDS[k].families || []).includes('Scarlet Flame'));
+  P.deck = [mkInst(plain), mkInst(plain), mkInst(b), mkInst(b), mkInst(b), ...P.deck]; const d0 = P.deck.length; await cast('BS64-084', 'main'); return [P.hand.filter(x => x.id === b).length, d0 - P.deck.length];`, [1, 3], d => /\(2\/3\)/.test(JSON.stringify(d)) ? null : undefined);

@@ -1345,7 +1345,6 @@
       {
        "do": "REVEAL_PICK",
        "n": 3,
-       "all": true,
        "match": {
         "type": "Brave",
         "family": [
@@ -1355,7 +1354,8 @@
        "rest": "either",
        "if": {
         "hasNameAny": "The Eagle Partner, Gut"
-       }
+       },
+       "max": 3
       }
      ]
     },
