@@ -126,7 +126,8 @@
       "to": "self",
       "per": {
        "type": "NexusBrave"
-      }
+      },
+      "live": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, during this turn, for each Brave on all your Grandwalker Nexuses, this Spirit gets +5000 BP."
@@ -147,7 +148,8 @@
       "to": "self",
       "per": {
        "type": "NexusBrave"
-      }
+      },
+      "live": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
@@ -325,12 +327,13 @@
       },
       "then": [
        {
-        "do": "TURN_SUMMON_TAX",
+        "do": "OPP_LV_COST_UP",
         "n": 3,
         "match": {
          "colorsGe": 6,
          "costLe": 4
-        }
+        },
+        "nexus": true
        }
       ],
       "ask": true
@@ -460,23 +463,23 @@
     ],
     "actions": [
      {
-      "do": "TURN_SUMMON_TAX",
-      "n": 1
+      "do": "OPP_LV_COST_UP"
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) During this turn, increase the LV cost of every opposing Spirit/Ultimate by +1."
    },
    {
-    "trigger": "OPP_START_ATTACK",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "LIFE_CORE_SHIELD",
-      "coresGe": 3
-     }
-    ]
+    "flag": "LIFE_SAFE_CORES",
+    "to": "self",
+    "coresGe": 3,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ]
  },
@@ -892,7 +895,10 @@
       }
      }
     ],
-    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -915,7 +921,10 @@
       }
      }
     ],
-    "raw": "During Brave [LV2][LV3] (When Attacks) Unless the opponent discards a Magic card from their Hand, once per turn, this Spirit refreshes."
+    "raw": "During Brave [LV2][LV3] (When Attacks) Unless the opponent discards a Magic card from their Hand, once per turn, this Spirit refreshes.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1367,6 +1376,62 @@
    "Among them, add a \"Concluser\" & \"Martial\" family Spirit card to the Hand.",
    "Return any remaining cards to the deckbottom."
   ]
+ },
+ {
+  "id": "BS72-076",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "viaFxOf": {
+      "anyOf": [
+       {
+        "name": [
+         "MartialArtsContractor Lugh"
+        ]
+       },
+       {
+        "type": "Spirit",
+        "family": [
+         "Martial"
+        ]
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "MAGIC_TO_HAND",
+     "if": {
+      "destroyedBpLe": 5000
+     },
+     "may": true
+    }
+   ]
+  }
  },
  {
   "id": "BS72-077",

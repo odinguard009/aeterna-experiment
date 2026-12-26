@@ -1824,7 +1824,8 @@
     "if": {
      "oppTurn": false,
      "underFamily": "Heavenly Demon King"
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

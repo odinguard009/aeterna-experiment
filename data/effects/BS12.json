@@ -57,18 +57,14 @@
   "id": "BS12-006",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 10000
-     }
-    ],
     "braved": true,
-    "raw": "When Braved [LV3] (When Brave Attacks) This Spirit gains +10000 BP."
+    "bp": 10000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -92,22 +88,18 @@
   "id": "BS12-008",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000,
-      "per": {
-       "type": "Spirit",
-       "family": "Ancient Dragon"
-      }
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) For each \"Ancient Dragon\" family Spirit you control, this Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Ancient Dragon"
+    },
+    "attackingOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -123,7 +115,6 @@
       "highest": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) You can target and attack a Spirit with the highest BP on the opposing Field.",
     "spiritOnly": true
    }
   ],

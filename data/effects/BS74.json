@@ -478,18 +478,20 @@
     },
     "actions": [
      {
-      "do": "SOUL_TO_NEXUS",
-      "match": {
-       "name": [
-        "Contractor Ometeotl"
-       ]
-      }
-     },
-     {
-      "do": "SUMMON_MIRAGE_SELF",
-      "if": {
-       "prev": true
-      }
+      "do": "BY",
+      "cost": {
+       "do": "SOUL_TO_NEXUS",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_MIRAGE_SELF"
+       }
+      ]
      }
     ],
     "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) When your \"Lava Fish\" family Spirit/Ultimate attacks, you can send two cores, besides (Soul Core), from your Trash to that target."
@@ -1228,7 +1230,10 @@
       "n": 3
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can send out one of your \"Fungal Bed\" Tokens. Then, (Once per Turn: Same Name) you can put one core from the Void each to three of your \"Fungal Bed\"."
+    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can send out one of your \"Fungal Bed\" Tokens. Then, (Once per Turn: Same Name) you can put one core from the Void each to three of your \"Fungal Bed\".",
+    "if": {
+     "hasName": "Contractor Yum-Kaax"
+    }
    }
   ],
   "burst": {
@@ -2246,7 +2251,8 @@
      "family": [
       "Prismwing"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },

@@ -124,6 +124,7 @@ function csymbols(card, inst) {
 }
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
   const bc = !noBrave && inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
+  if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
   if (!inst || !G || G.step !== 5 || inst.exhausted || card.type !== 'Spirit') return card.cost + bc;
   const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
   let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (card.families || []).some(x => (e.match.family || []).includes(x))) n += e.n;
@@ -305,7 +306,7 @@ FX_ACTIONS.DESTROY_OPP_SPIRIT_AND_GW = { chk: a => Object.keys(a).every(k => ['d
 /* v567 trigger ALLY_LEAVES (BSC48-P25-05): "when your <family> Spirits would leave the Field due to an opposing effect" (match on the leaving Spirit). Fires after the leave like LEAVES (the effect is a reaction here, not a replacement). */
 FX_TRIGGER_TEXT.ALLY_LEAVES = 'When your X Spirits would leave the Field due to an opposing effect';
 function allyLeaves(p, s, byOpp, byOppFx) {      // v0.266: an entry with if.byOpp ('due to the opponent') also hears a battle loss
-  if (byOpp && G && G.evQ && fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_LEAVES' && (byOppFx || (e.if && e.if.byOpp))))) G.evQ.push({ type: 'ALLY_LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
+  if (byOpp && G && G.evQ && zoneHears(p, 'ALLY_LEAVES')) evPush({ type: 'ALLY_LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
 }
 /* v579 condition bedsGe N: "if you control N or more Fungal Bed" */
 function bedsGeOk(p, n) { return p.nexus.filter(x => !x.noFx && isFungalBed(x)).length >= n; }
@@ -356,8 +357,8 @@ function exhUnprev(c) {
 }
 
 /* v582 SELF_UNAFFECTED_TURN: "during this turn, this Spirit is unaffected by opposing effects" (mark read by fxImmune). BS73-TX04B */
-FX_ACTIONS.SELF_UNAFFECTED_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'this Spirit is unaffected by opposing effects during this turn', can: () => true,
-  run: async c => { c.src.unaffTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name} is unaffected by opposing effects during this turn.`); } };
+FX_ACTIONS.SELF_UNAFFECTED_TURN = { chk: a => (a.battle == null || a.battle === true) && Object.keys(a).every(k => ['do', 'if', 'battle'].includes(k)), txt: a => `this Spirit is unaffected by opposing effects during this ${a.battle ? 'battle' : 'turn'}`, can: () => true,      // battle: cleared by doBattle
+  run: async (c, a) => { if (a.battle && c.src.unaffTurn !== G.turnNo) c.src.unaffB = true; if (!a.battle) c.src.unaffB = false; c.src.unaffTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name} is unaffected by opposing effects during this ${a.battle ? 'battle' : 'turn'}.`); } };
 /* v582 NO_LOSE_NEXT_TURN: "(Once per Game: Same Name) until the End Step of your next turn, even if your deck is zero or your Life becomes zero, you won't lose the game" (win() in 07-turn reads noLoseThru). BS73-TX04B */
 FX_ACTIONS.NO_LOSE_NEXT_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "until the End Step of your next turn you won't lose even if your deck or Life is zero (once per game, same name)", can: c => !(c.p.onceGame && c.p.onceGame['noLose:' + CARDS[c.src.id].name]),
   run: async c => { const k = 'noLose:' + CARDS[c.src.id].name; c.p.onceGame = c.p.onceGame || {}; if (c.p.onceGame[k]) { c.ctx.did = false; return; } c.p.onceGame[k] = true; c.p.noLoseThru = G.turnNo + 2; c.ctx.did = true; log(`${poss(c.p)} won't lose until the End Step of the next turn.`); } };

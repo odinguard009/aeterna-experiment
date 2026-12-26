@@ -112,9 +112,9 @@ Object.assign(FX_ACTIONS, {
       coresSent(c.p, c.src, moved); checkDepletion(c.p);
     } },
   AWAKEN: { chk: () => true, txt: () => 'send any number of cores from your other Spirits to this Spirit',
-    can: c => fieldList(c.p).includes(c.src) && c.p.spirits.some(x => x !== c.src && spare(x) > 0),
+    can: c => fieldList(c.p).includes(c.src) && c.p.spirits.some(x => x !== c.src && !isUlt(x) && spare(x) > 0),      // Awaken moves cores of your Spirits, never of an Ultimate
     run: async (c, a) => {
-      const src = c.p.spirits.filter(x => x !== c.src && spare(x) > 0), max = src.reduce((t, x) => t + spare(x), 0);
+      const src = c.p.spirits.filter(x => x !== c.src && !isUlt(x) && spare(x) > 0), max = src.reduce((t, x) => t + spare(x), 0);
       if (!max) { c.ctx.did = false; return; }
       let n = max;
       if (!c.p.cpu) {

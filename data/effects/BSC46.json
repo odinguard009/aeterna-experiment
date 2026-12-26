@@ -1,5 +1,71 @@
 [
  {
+  "id": "BSC46-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "untilOne": true,
+      "soulToo": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send cores from an opposing Spirit to the Reserve until one core remains on it."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Basha Dulles"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "familyAll": [
+      "Stage Style"
+     ],
+     "name": [
+      "Basha Dulles"
+     ]
+    },
+    "from": "burst"
+   }
+  ]
+ },
+ {
   "id": "BSC46-009",
   "fxComplete": false,
   "residual": [
@@ -248,6 +314,71 @@
   }
  },
  {
+  "id": "BSC46-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "eachSpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Asia",
+        "Marika",
+        "Coco",
+        "Mirefa"
+       ],
+       "familyAll": [
+        "Diva"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can put one core from the Void each to every \"Diva\" family \"Asia\"/\"Marika\"/\"Coco\"/\"Mirefa\" you control."
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Asia",
+      "Marika",
+      "Coco",
+      "Mirefa"
+     ],
+     "familyAll": [
+      "Diva"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUBJECT_COST_BATTLE",
+      "n": 3
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Diva\" family \"Asia\"/\"Marika\"/\"Coco\"/\"Mirefa\" is not blocked, during this battle, that target becomes Cost 3."
+   }
+  ]
+ },
+ {
   "id": "BSC46-042",
   "brave": {
    "bp": 5000,
@@ -308,8 +439,8 @@
   }
  },
  {
-  "id": "BSC46-RV004",
-  "fxComplete": false,
+  "id": "BSC46-RV001",
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ALLY_SUMMONED",
@@ -317,27 +448,113 @@
      1,
      2
     ],
-    "once": true,
-    "sameName": true,
     "optional": true,
+    "match": {
+     "team": "Shiny Hearts",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "subjViaShowUp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Rabbey Darling",
+      "Ran Blasear"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true,
+      "toSubject": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC46-RV004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
     "alsoAdvent": true,
     "match": {
+     "type": "Spirit",
      "family": [
       "Stage Style"
      ],
+     "costGe": 7,
      "name": [
       "Rose Berry"
-     ],
-     "costGe": 7
+     ]
     },
+    "once": true,
+    "sameName": true,
     "if": {
      "oppTurn": false
     },
     "actions": [
      {
       "do": "VOID_TO_CARD",
-      "n": 3,
-      "to": "anySpirit"
+      "n": 1,
+      "to": "anySpirit",
+      "may": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "SUBJECT_BOOST",
+      "unblockable": true,
+      "if": {
+       "subjViaShowUp": true
+      }
      }
     ],
     "raw": "[LV2] Solo Part While (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects."
@@ -358,14 +575,131 @@
      "srcSoul": true
     }
    }
-  ],
-  "residual": [
-   "Also, if it was summoned via On Stage/Show Up, during this turn, it can't be blocked by opposing Spirits."
+  ]
+ },
+ {
+  "id": "BSC46-RV005",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_EACH_LV"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust one opposing Spirit of each different LV."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Ragnareia Rockwell"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC46-RV007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "team": "Twilight Gothic",
+       "type": "Spirit"
+      },
+      {
+       "team": "Sacred Swords",
+       "type": "Spirit"
+      }
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Nei-Lanetail"
+       ]
+      }
+     }
+    ]
+   }
   ]
  },
  {
   "id": "BSC46-RV010",
-  "fxComplete": false,
+  "fxComplete": true,
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -376,7 +710,6 @@
     ],
     "once": true,
     "onceKey": "sa",
-    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -395,7 +728,6 @@
     ],
     "once": true,
     "onceKey": "sa",
-    "spiritOnly": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -404,21 +736,29 @@
       "zeroDestroy": true
      }
     ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "costGe": 5,
+       "name": [
+        "Saclaire Metum"
+       ]
+      }
+     }
+    ]
    }
-  ],
-  "burst": {
-   "when": "ALLY_DESTROYED",
-   "actions": [
-    {
-     "do": "SUMMON_SELF"
-    }
-   ]
-  },
-  "mechanics": [
-   "Burst"
-  ],
-  "residual": [
-   "[LV2][LV3] Show Up (Cost 5 or more & \"Saclaire Metum\")\nBy returning this Spirit to the Hand instead of attacking, summon the target card from your Hand, without paying the cost."
   ]
  },
  {

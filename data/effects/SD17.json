@@ -143,16 +143,22 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
      2
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     },
      {
       "do": "VOID_TO_CARD",
       "n": 1,

@@ -21,7 +21,10 @@
   "id": "CB09-066",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35,7 +38,10 @@
   "id": "CB09-067",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -49,7 +55,10 @@
   "id": "CB09-068",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -65,7 +74,10 @@
   "id": "CB09-069",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -79,7 +91,10 @@
   "id": "CB09-070",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [

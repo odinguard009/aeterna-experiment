@@ -226,6 +226,44 @@
   }
  },
  {
+  "id": "CB33-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "nPer": {
+       "per": {
+        "type": "Spirit",
+        "family": [
+         "S.E.E.S.",
+         "Persona"
+        ]
+       },
+       "max": 5
+      },
+      "match": {
+       "keyword": "Contract Advent"
+      },
+      "all": true,
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) For each \"S.E.E.S.\"/\"Persona\" family Spirit you control, you can reveal one card from your decktop. (Max. 5) Among them, add every card with Contract Advent to the Hand. Return any remaining cards to the deckbottom."
+   }
+  ]
+ },
+ {
   "id": "CB33-026",
   "fxComplete": false,
   "residual": [

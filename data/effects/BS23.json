@@ -454,6 +454,17 @@
   "id": "BS23-028",
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 3000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
@@ -461,10 +472,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     },
      {
       "do": "DRAW",
       "n": 1,
@@ -583,18 +590,14 @@
   "id": "BS23-035",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": false,
@@ -720,6 +723,14 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "flag": "LV_PLUS",
+    "to": "self",
+    "if": {
+     "selfAttacking": true
+    }
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -727,10 +738,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "LV_UP_TURN",
-      "self": true
-     },
      {
       "do": "VOID_TO_SELF",
       "n": 1,
@@ -887,15 +894,11 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "When Braved (When Brave Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,

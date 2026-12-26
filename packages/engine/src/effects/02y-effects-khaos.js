@@ -122,7 +122,7 @@ const removedDrawLocked = () => { const src = G && G.fxSrc, k = src && CARDS[src
   if (G.noDraw && G.noDraw.turn === G.turnNo && (ownerOf(src) || {}).key === G.noDraw.key && (k.colors || [k.symbol]).includes(G.noDraw.color)) return true;      // v522 DEPLOY_SELF_FROM lockOppDraw
   return [G.p.player, G.p.opponent].some(q => q.removed.some(r => (CARDS[r.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'NO_DRAW_REMOVED'))); };
 
-/* v484 REFRESH_ATTACKER_ONCE {}: "your Spirits with Crush-named effects, when they aren't blocked, can refresh once per turn per Spirit" (BS66-XV05; ALLY_LIFE_HIT = an unblocked attack reached the Life). Refreshes ctx.attacker (or the subject) when exhausted and not yet refreshed this turn by this effect. */
+/* v484 REFRESH_ATTACKER_ONCE {}: "your Spirits with Crush-named effects, when they aren't blocked, can refresh once per turn per Spirit" (BS66-XV05, ALLY_UNBLOCKED). Refreshes ctx.attacker (or the subject) when exhausted and not yet refreshed this turn by this effect. */
 FX_ACTIONS.REFRESH_ATTACKER_ONCE = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => 'refresh the attacking Spirit (once per turn per Spirit)',
   can: c => { const t = c.ctx.attacker || c.ctx.subject; return !!t && t.exhausted && t.crushRefT !== G.turnNo; },
@@ -134,10 +134,10 @@ const noMagicHit = (p, card) => magicTaxHit(p, card) || !!p.noMagicB && p.noMagi
 FX_ACTIONS.OPP_NO_HAND_MAGIC = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this battle, the opponent can't use Magic cards from the Hand during Flash Timing",
   run: async c => { c.opp.noMagicB = { no: G.battleNo, all: true }; c.ctx.did = true; log(`${_nm(c)}: ${poss(c.opp)} can't use Magic from the Hand this battle.`); } };
 /* v486 ATTACK_SPIRIT_ALLY: "your <X> Spirits can target and attack an opposing Spirit" (BS69-002): same targeting as ATTACK_SPIRIT but for the attacker of an ALLY_ATTACKS effect (G.attacker), not the effect's own card */
-FX_ACTIONS.ATTACK_SPIRIT_ALLY = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'the attacking Spirit can target an opposing Spirit and attack it',
-  can: c => !!G.attacker && c.opp.spirits.some(t => CARDS[t.id].type !== 'Ultimate' && !fxImmune(c.opp, t)),
-  run: async c => {
-    const att = G.attacker, L = att ? c.opp.spirits.filter(t => CARDS[t.id].type !== 'Ultimate' && !fxImmune(c.opp, t)) : [], t = L.length && await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit that ${esc(CARDS[att.id].name)} attacks instead of the Life (glowing).`);
+FX_ACTIONS.ATTACK_SPIRIT_ALLY = { chk: a => Object.keys(a).every(k => ['do', 'if', 'kind'].includes(k)) && (a.kind == null || a.kind === 'spirit'), txt: () => 'the attacking Spirit can target an opposing Spirit and attack it',
+  can: (c, a) => !!G.attacker && c.opp.spirits.some(t => (a.kind !== 'spirit' || CARDS[t.id].type !== 'Ultimate') && !fxImmune(c.opp, t)),
+  run: async (c, a) => {
+    const att = G.attacker, L = att ? c.opp.spirits.filter(t => (a.kind !== 'spirit' || CARDS[t.id].type !== 'Ultimate') && !fxImmune(c.opp, t)) : [], t = L.length && await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit that ${esc(CARDS[att.id].name)} attacks instead of the Life (glowing).`);
     if (!t) { c.ctx.did = false; return; }
     att.atkT = { s: t, b: G.battleNo }; c.ctx.did = true; log(`${CARDS[att.id].name} targets ${poss(c.opp)} ${CARDS[t.id].name} and attacks it.`);
   } };

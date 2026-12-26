@@ -186,6 +186,56 @@
   }
  },
  {
+  "id": "CB32-020",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 3,
+     "each": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "coresLe": 3,
+      "kind": "spirit"
+     },
+     {
+      "do": "ONCE",
+      "key": "refresh",
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit with three cores or less on it. When you've done so, once per turn, this Spirit refreshes."
+   }
+  ]
+ },
+ {
   "id": "CB32-022",
   "fxComplete": false,
   "residual": [
@@ -274,6 +324,76 @@
   }
  },
  {
+  "id": "CB32-042",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 0,
+      "costPerCounter": 1,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 0,
+      "costPerCounter": 1,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Ultraman"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "toSubject": true,
+      "costCount": true
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) All your \"Ultraman\" can't be blocked by opposing Spirits/Ultimate with costs equal or inferior to the number of your counters."
+   }
+  ]
+ },
+ {
   "id": "CB32-043",
   "fxComplete": false,
   "residual": [
@@ -337,6 +457,92 @@
    "During Advent & During Brave (Your Attack Step)",
    "This Spirit is unaffected by opposing Spirit/Ultimate/Nexus effects with a cost equal or inferior to your number of counters."
   ]
+ },
+ {
+  "id": "CB32-053",
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Belial"
+    ],
+    "grandwalker": true
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit",
+      "symbolsGe": 1,
+      "symbolsLe": 1
+     }
+    },
+    {
+     "do": "DESTROY",
+     "coresLe": 3,
+     "n": 3,
+     "if": {
+      "counterGe": 8
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "CB32-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "prevent",
+      "pay": "discard"
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, by discarding this card from Hand, your Life isn't reduced."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 5000,
+     "to": "pick",
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "BLOCK_EXHAUSTED_TURN",
+     "to": "all",
+     "match": {
+      "name": [
+       "Ultraman Arc"
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB32-CX01",

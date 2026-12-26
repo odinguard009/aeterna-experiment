@@ -4,21 +4,17 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
+    "bp": 15000,
+    "to": "self",
     "if": {
      "sealed": true
     },
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 15000
-     }
-    ],
-    "raw": "During Seal [LV1][LV2] (When Attacks) This Spirit gains +15000 BP."
+    "attackingOnly": true
    }
   ]
  },
@@ -431,18 +427,14 @@
   "id": "BS35-035",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "blockingOnly": true
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -467,18 +459,14 @@
   ],
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -589,7 +577,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -1590,6 +1579,9 @@
       "sealed": true
      }
     }
+   ],
+   "spiritOnly": [
+    1
    ]
   }
  },

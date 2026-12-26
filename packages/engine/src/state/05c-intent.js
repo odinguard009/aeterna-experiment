@@ -70,8 +70,8 @@ async function intentSummon(p, inst) {
   if (!isSpiritForm(card) && card.type !== 'Nexus') return false;
   p.legacyOff = null;
   if (!canPlayCard(p, inst)) { log(`Not enough cores for ${card.name}.`); boardView(); return false; }
-  if (!(await askLegacy(p, card, minCores(card)))) { boardView(); return false; }
-  const c = effCost(p, card), L = minCores(card);
+  if (!(await askLegacy(p, card, minCores(card, p)))) { boardView(); return false; }
+  const c = effCost(p, card), L = minCores(card, p);
   let plan = null;
   let hs = !!card.highSpeed && reserveTotal(p) >= c + L;   // paid from the Reserve only = a High Speed summon (official Q&A)
   if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; if (plan.fsoul || Object.keys(plan.by).length) hs = false; }
@@ -129,7 +129,7 @@ async function intentBraveField(p, f, sep) {
 }
 /* core and Soul Core moves on the own field (Main Step), as the buttons of the field card dialog */
 async function intentCore(p, f, op) {
-  const gw = isGW(f), others = fieldList(p).filter(x => x !== f && !isGW(x));      // nothing can be moved onto a Grandwalker Nexus (p. 22)
+  const cw = coreWatchBegin(), gw = isGW(f), others = fieldList(p).filter(x => x !== f && !isGW(x));      // nothing can be moved onto a Grandwalker Nexus (p. 22)
   let ok = false;
   if (op === 'add') ok = !gw && addCore(p, f);
   else if (op === 'remove') ok = !gw && removeCore(p, f);
@@ -156,6 +156,7 @@ async function intentCore(p, f, op) {
     const target = L.find(x => x.uid === t);
     if (target && seatCan(p.key) && isMainStep() && fieldList(p).includes(f)) { if (op === 'move') moveCore(p, f, target); else swapSoul(p, f, target); ok = true; }
   }
+  if (ok) await coreWatchEnd(cw);
   boardView(); return ok;
 }
 async function intentAttack(key, f) {
@@ -181,6 +182,11 @@ async function applyIntent(key, it) {
     }
     case 'attack': { const f = fieldOf(p, uid); return !!f && intentAttack(key, f); }
     case 'revive': { const t = reviveTargets(p).find(x => x.uid === uid); if (!t) return false; const ok = await doRevive(p, t); boardView(); return !!ok; }
+  }
+  if (it.type === 'act' && G.step === 5) {             // v673 "instead of attacking" effects (Show Up)
+    const f = fieldOf(p, uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'ATTACK').some(x => x.idx === idx)) return false;
+    G.busy = true; boardView(); const ok = await activateFx(p, f, idx); if (G.over) return true; G.busy = false;
+    if (attackStepOver()) await intentNext(key); else boardView(); return !!ok;
   }
   if (!main) return false;                            // everything below is a Main Step action
   switch (it.type) {
@@ -231,13 +237,14 @@ function cpuPaymentPlan(p, cost, keep) {
 function cpuIntent(key) {
   const p = G.p[key];
   if (isMainStep()) {
-    const pays = h => { const c = CARDS[h.id], n = effCost(p, c), L = minCores(c); return reserveTotal(p) >= n + L || !!cpuPaymentPlan(p, n, L); };
+    const pays = h => { const c = CARDS[h.id], n = effCost(p, c), L = minCores(c, p); return reserveTotal(p) >= n + L || !!cpuPaymentPlan(p, n, L); };
     const opts = p.hand.filter(h => (isSpiritForm(CARDS[h.id]) || CARDS[h.id].type === 'Nexus') && CARDS[h.id].type !== 'Brave' && canPlayCard(p, h) && cpuCanPlay(p, h) && pays(h));
     const pick = opts.length ? cpuPlayChoice(p, opts) : null;
     if (pick) return { type: 'summon', uid: pick.uid };
     const b = !p.burstSetThisTurn && !p.burst && cpuBurstPick(p);
     if (b) return { type: 'burst', uid: b.uid };
   } else if (G.step === 5) {
+    const s = cpuShowUp(p); if (s) return { type: 'act', uid: s.f.uid, idx: s.idx };
     const a = cpuAttackChoice(p);
     if (a) return { type: 'attack', uid: a.uid };
   }

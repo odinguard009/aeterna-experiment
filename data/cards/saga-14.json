@@ -2599,16 +2599,75 @@
   "image": "BS64-053 (Fixed).png",
   "block": "64",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 4 (}} During Set (Your Attack Step) All your \"WBS\" are treated as being one level higher.",
-   "[LV1][LV2] (When Summoned/Attacks) If your Hand is five or less, draw a card, then discard a card from your Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 4,
+   "reduction": {
+    "blue": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "LV_PLUS",
+    "to": "own",
+    "zone": "mirage",
+    "match": {
+     "name": [
+      "WBS"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "handLe": 5
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "handLe": 5
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-054",
@@ -4092,16 +4151,53 @@
   "image": "BS64-084.png",
   "block": "64",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "Draw two cards.",
-   "Then, including being in Soul State/pre-advent condition, if you control any \"The Eagle Partner, Gut\", reveal three cards from your decktop, and add any number of \"Scarlet Flame\" family Brave cards among them to the Hand.",
-   "Return any remaining cards to only the decktop or deckbottom.",
-   "Flash",
-   "During this turn, give one of your Spirits +3000 BP."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "REVEAL_PICK",
+       "n": 3,
+       "match": {
+        "type": "Brave",
+        "family": [
+         "Scarlet Flame"
+        ]
+       },
+       "rest": "either",
+       "if": {
+        "hasNameAny": "The Eagle Partner, Gut"
+       },
+       "max": 3
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick",
+       "match": {
+        "type": "Spirit"
+       }
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "BS64-085",
@@ -5180,16 +5276,67 @@
   "image": "BS65-001.png",
   "block": "65",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) You can summon one of your \"The PartnerWingedDragon Terad\" that is in Soul State/pre-advent condition.",
-   "[LV1][LV2][LV3] (When Attacks) Besides , you can send a core from your Trash to any of your \"Scarlet Flame\" Spirits. When you've done so, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "The PartnerWingedDragon Terad"
+       ]
+      },
+      "pay": true,
+      "may": true,
+      "from": "soulOrUnder"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon one of your \"The PartnerWingedDragon Terad\" that is in Soul State/pre-advent condition."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "onlyCards": true,
+      "one": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Besides (Soul Core), you can send a core from your Trash to any of your \"Scarlet Flame\" Spirits. When you've done so, draw a card."
+   }
+  ]
  },
  {
   "id": "BS65-002",
@@ -10376,8 +10523,16 @@
       "do": "DRAW",
       "n": 1
      }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
     ],
-    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, draw a card."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -10386,10 +10541,6 @@
     ],
     "actions": [
      {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
-     {
       "do": "DESTROY",
       "nexus": true,
       "noFx": true,
@@ -10397,8 +10548,7 @@
        "ownBraveColor": "red"
       }
      }
-    ],
-    "raw": "[LV2] (When Attacks) This Spirit gains +5000 BP. Also, if you control any Red Brave, destroy an opposing Nexus, and effects of the destroyed Nexus can't activate."
+    ]
    }
   ],
   "fxComplete": true,
@@ -14302,7 +14452,7 @@
        "do": "SUMMON_HAND",
        "match": {
         "type": "Spirit",
-        "keyword": "Crush"
+        "keyword": "~Crush"
        },
        "costLe": 6,
        "from": "hand",
@@ -14367,14 +14517,32 @@
   "image": "66-087.png",
   "block": "66",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "When using this card from the Hand, if you have six counters or more, treat all reduction symbols as fulfilled.",
-   "Flash",
-   "Refresh a Spirit you control.",
-   "Also, including being in Soul State/pre-advent condition, if you control any \"Petit Shack\", during this turn, the symbols of all opposing Spirits/Ultimates are fixed as zero."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "reduceIf": {
+   "counterGe": 6
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT"
+    },
+    {
+     "do": "SYMBOLS_ZERO_OPP",
+     "if": {
+      "hasNameAny": "Petit Shack"
+     }
+    }
+   ],
+   "spiritOnly": [
+    0
+   ]
+  }
  },
  {
   "id": "BS66-CP01A",
@@ -15822,13 +15990,13 @@
     "raw": "[LV1][LV2][LV3] XV Crush (When Summoned) (Once per Turn: Same Name) You can discard ten cards from the opposing decktop. Then, if there is any opposing cards being banished, destroy any number of opposing Spirits/Ultimates up to a total cost of 15."
    },
    {
-    "trigger": "ALLY_LIFE_HIT",
+    "trigger": "ALLY_UNBLOCKED",
     "lv": [
      2,
      3
     ],
     "match": {
-     "keyword": "Crush"
+     "keyword": "~Crush"
     },
     "optional": true,
     "actions": [
@@ -16931,15 +17099,30 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your Green Spirit effect, if your Hand is at five or less, you can add it to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "handLe": 5,
+     "viaFxOf": {
+      "type": "Spirit",
+      "color": "green"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS67-021",
@@ -19919,14 +20102,54 @@
   "image": "67-081.png",
   "block": "67",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "Including being in Soul State, while you control any Spirit with \"Curse\"-named effects, this card in Hand becomes Cost 5.",
-   "Flash",
-   "Treat this card as colorless, and send two cores from the opposing Field to the Reserve.",
-   "After this effect resolves, (Once per Turn: Same Name) if the opponent controls any Spirit/Ultimate, you can return this card to the Hand."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "handCost": {
+   "n": 5,
+   "if": {
+    "haveSoul": {
+     "keyword": "~Curse"
+    }
+   }
+  },
+  "colorlessIf": {
+   "not": {
+    "counterGe": 999
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 2,
+     "nexus": true
+    },
+    {
+     "do": "ONCE",
+     "key": "back",
+     "sameName": true,
+     "then": [
+      {
+       "do": "MAGIC_TO_HAND",
+       "may": true
+      }
+     ],
+     "if": {
+      "oppCtrlMatch": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS67-082",
@@ -21576,15 +21799,96 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (Your Attack Step)",
-   "All your Red/Purple Spirits gain +2000 BP. Also, when your Spirits are destroyed, if you control any Purple Spirit, you can draw a card.",
-   "[LV3] (When Attacks)",
-   "Destroy an exhausted Spirit, and draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "to": "own",
+    "bp": 2000,
+    "match": {
+     "color": [
+      "red",
+      "purple"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "ownCtrlMatch": {
+      "type": "Spirit",
+      "color": "purple"
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "ownCtrlMatch": {
+      "type": "Spirit",
+      "color": "purple"
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_ANY",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV3] (When Attacks) Destroy an exhausted Spirit, and draw a card."
+   }
+  ]
  },
  {
   "id": "BSC42-006",
@@ -23783,15 +24087,94 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Either Attack Step)",
-   "All your Green/White Spirits gain +2000 BP.",
-   "[LV2] (Your Turn)",
-   "When your Spirits with the \"Silver Zero\" family or \"High Speed\"/\"Swift\"-named effects are destroyed by the opponent, return them to the Hand by paying one cost."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "own",
+    "bp": 2000,
+    "match": {
+     "color": [
+      "green",
+      "white"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "family": [
+        "Silver Zero"
+       ]
+      },
+      {
+       "type": "Spirit",
+       "keyword": "~High Speed"
+      }
+     ]
+    },
+    "if": {
+     "byOpp": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "RETURN_SUBJECT"
+       }
+      ],
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOpp": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "SELF_TO_HAND"
+       }
+      ],
+      "ask": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC42-043",
@@ -23946,6 +24329,9 @@
     {
      "do": "SUMMON_SELF"
     }
+   ],
+   "spiritOnly": [
+    0
    ]
   },
   "mechanics": [
@@ -25884,7 +26270,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "each": true
    },
    {
     "trigger": "ALLY_DIED",
@@ -25904,7 +26291,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "each": true
    }
   ]
  },
@@ -25938,15 +26326,41 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Either Attack Step)",
-   "(Can't Stack) Your Crush discards +3 cards.",
-   "[LV2] (Your Attack Step)",
-   "All your Spirits with Crush are treated as being on their highest levels."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "MILL_OPP_PLUS",
+    "crush": true,
+    "n": 3,
+    "noStack": true,
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "match": {
+     "keyword": "Crush",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC42-080",
@@ -26197,14 +26611,37 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card in Hand is unaffected by opposing effects.",
-   "Flash",
-   "When this battle ends, end the Attack Step. Or, during this battle, your Life can't be reduced. Then, banish this card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "handUnaffected": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "END_ATTACK_AFTER_BATTLE"
+       }
+      ],
+      [
+       {
+        "do": "LIFE_LOCK_BATTLE"
+       }
+      ]
+     ]
+    },
+    {
+     "do": "MAGIC_BANISH"
+    }
+   ]
+  }
  },
  {
   "id": "BSC42-086",
@@ -26260,13 +26697,34 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "Draw a card. Or, when this battle resolves, compare levels instead of BP, and destroy the Spirit(s) with the lower or equal level."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ],
+      [
+       {
+        "do": "LV_COMPARE"
+       }
+      ]
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "BSC42-088",
@@ -30847,17 +31305,72 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash- (Opposing Attack Step)",
-   "If you control any \"Orb\" family Nexus, you can summon this card from the Hand.",
-   "[LV1][LV2] (When Blocks/Destroyed)",
-   "You can put a core from the Void to any \"Orb\" family Spirit/Nexus you control."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "highSpeed": true,
+  "highSpeedIf": {
+   "attackStep": true,
+   "oppTurn": true,
+   "ownCtrlMatch": {
+    "type": "Nexus",
+    "family": [
+     "Orb"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "family": [
+        "Orb"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "family": [
+        "Orb"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -31275,17 +31788,43 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "You can put any number of copies of this card in deck.",
-   "When your Life would be reduced by an opposing effect, by discarding this card from your Hand, reduce one less Life.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "If this Spirit has 5000 BP or more, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "minus1",
+      "pay": "discard"
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, by discarding this card from your Hand, reduce one less Life."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "selfBpGe": 5000
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) If this Spirit has 5000 BP or more, draw a card."
+   }
   ]
  },
  {
@@ -34726,17 +35265,58 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal five cards from your decktop. Add a \"Henshin!! Kamen Rider Drive\" among them to the Hand. Return any remaining cards to the deckbottom.",
-   "[LV2]",
-   "Add one \"Tridoron\" revealed from the deck by this Spirit's effect to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "name": [
+        "Henshin!! Kamen Rider Drive"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Add a \"Henshin!! Kamen Rider Drive\" among them to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "name": [
+        "Henshin!! Kamen Rider Drive"
+       ]
+      },
+      "also": {
+       "name": [
+        "Tridoron"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Add a \"Henshin!! Kamen Rider Drive\" among them to the Hand. Return any remaining cards to the deckbottom."
+   }
   ]
  },
  {
@@ -36961,17 +37541,59 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3]",
-   "While you control any \"DGP\", give all your Spirits: \"{{ha|Purple/White/Blue}} This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects.\"",
-   "[LV2][LV3] (When Attacks)",
-   "While you control any \"DGP\", this Spirit can't be blocked."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true,
+      "whileIf": {
+       "controlName": "DGP"
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) While you control any \"DGP\", this Spirit can't be blocked."
+   }
   ]
  },
  {
@@ -37757,7 +38379,10 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37801,7 +38426,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37847,7 +38475,10 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37893,7 +38524,10 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37937,7 +38571,10 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37983,7 +38620,10 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Creator"
+   ]
   },
   "fxComplete": false,
   "residual": [

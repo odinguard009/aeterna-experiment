@@ -6,31 +6,32 @@ let FX_NOW = '';
    burstHold (maybeBurst1 skips it) and the mark ends here when the outermost run of that effect has resolved. */
 /** the Spirit-only flag of one action of a block: `spiritOnly` is true or the indices it covers */
 const actionSpiritOnly = (e, a) => (Array.isArray(e.spiritOnly) ? e.spiritOnly.includes(e.actions.indexOf(a)) : e.spiritOnly);
-async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR; FX_CUR = c; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
+/* v587 may: "Then, you can <action>"; nothing to do = nothing to ask. True = skipped. Also for the inner actions of ONCE, BY, CHOOSE_ONE and Show Up. */
+const maySkip = async (c, a) => !!a.may && !c.p.cpu && ((!!FX_ACTIONS[a.do].can && !FX_ACTIONS[a.do].can(c, a)) || !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key)));
+async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR, wave = G.wave; FX_CUR = c; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; G.wave = wave; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
 async function runActions0(c, e, trg) {
   let last = false;
   if (c.src && CARDS[c.src.id]) FX_NOW = CARDS[c.src.id].name;      // the effect source named by reveal views (not game state)
   if (c.src && c.src.id) { let text = ''; try { text = fxDescribe(e); } catch (x) { /* an unknown action name: the strict / release handling below reports it */ } io.view({ type: 'effect', side: c.p.key, id: c.src.id, uid: c.src.uid, text, trg: trg || '' }); if (text && CARDS[c.src.id]) log(`Effect · ${who(c.p)}: ${CARDS[c.src.id].name}${trg ? ' (' + String(trg).toLowerCase().replace(/_/g, ' ') + ')' : ''} — ${text}`); }   // v0.125.0 U14d2: the Effect Active panel (display only, never changes the match)
   for (const a of e.actions) {
     if (G.over) return;
-    c.spiritOnly = actionSpiritOnly(e, a); c.trg = trg;      // v578 which trigger this effect answers (VOID_TO_LIFE marks Holy Life)
+    c.spiritOnly = actionSpiritOnly(e, a); c.trg = trg; c.act = a.do;      // v578 which trigger this effect answers (VOID_TO_LIFE marks Holy Life)
     c.ctx.prev = last; last = false; if (c.ctx.viaFC == null && c.src) c.ctx.viaFC = !!c.src.viaFC; if (c.ctx.viaHS == null && c.src) c.ctx.viaHS = !!c.src.viaHS; if (c.ctx.viaLegacy == null && c.src) c.ctx.viaLegacy = (c.src.legacyN || 0) > 0; if (c.ctx.viaMagirrate == null && c.src) c.ctx.viaMagirrate = !!c.src.viaMagirrate;
     if (!fieldList(c.p).includes(c.src) && trg !== 'SUMMONED' && a.do === 'REFRESH') continue;
     if (a.if && !fxIf(c.p, c.opp, a.if, c.src ? Object.assign({}, c.ctx, { selfUid: c.src.uid, selfInst: c.src }) : c.ctx)) { if (c.src && CARDS[c.src.id]) log(`Effect · ${CARDS[c.src.id].name} effect skipped: ${ifWhy(c.p, c.opp, a.if)}`); continue; }      // task B: the skipped effect says why (display only)
     if (!FX_ACTIONS[a.do]) { fxUnknown('action', a.do); continue; }             // v0.59.4 strict effects (release: skip it)
     const tp = a.timesPer ? Math.min(10, Math.floor(perCount(c.p, a.timesPer.per, c.opp, c.ctx) / a.timesPer.n)) : 1;      // v592 timesPer: "for every N <per>, <action>" (count read before the first activation)
     if (!tp) { last = false; continue; }
-    if (a.may && !c.p.cpu && FX_ACTIONS[a.do].can && !FX_ACTIONS[a.do].can(c, a)) { last = false; continue; }      // v587 may: nothing to do, nothing to ask
-    if (a.may && !c.p.cpu && !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key))) { last = false; continue; }      // v587 "Then, you can <action>"
-    c.ctx.did = true;
+    if (a.may && (await maySkip(c, a))) { last = false; continue; }
+    c.ctx.did = true; newWave();
     const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; if (!by) G.rbFx = null; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true || c.ctx.noPrevent === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
     for (const s of G.p[other(c.p.key)].spirits) s.lvWas = lvIndex(s);      // the level before this effect: a card depleted by it leaves from that level (official Q&A of BS57-048)
     const cw = coreWatchBegin(), hs = c.p.hand.slice();
     try { await FX_ACTIONS[a.do].run(c, chargeAction(c, a));
-      for (let k = 1; k < tp && !G.over; k++) { const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }
-      if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
+      for (let k = 1; k < tp && !G.over; k++) { newWave(); const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }
+      if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { newWave(); const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
     } finally { G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
-    await coreWatchEnd(cw, c.src); await ownDiscardCheck(c, hs);
+    await coreWatchEnd(cw); await ownDiscardCheck(c, hs);
     last = c.ctx.did !== false;
     if (a.cost && !last) return;                        // v0.43: a cost that could not be paid stops the rest of the effect
   }
@@ -54,16 +55,17 @@ function collectFx(ev) {
   const opp = G.p[other(owner.key)], out = [];
   const add = (trg, f, e, idx) => { if (trigger === 'ADVENT' && trg === 'ALLY_SUMMONED' && !e.alsoAdvent) return;      // v671 an Advent is not a summon: only "summoned/advents" texts hear it
     if (ctx.noColor && CARDS[f.id].color === ctx.noColor) return; out.push({ owner, opp, f, idx, e, trg, trigger, ctx }); };      // v464 ctx.noColor: the opponent can't activate that colour's effects of this event
-  const collect = (trg, f, zoned) => { for (const { e, idx } of fxEntries(f)) if (e.trigger === trg && (!zoned || (owner.hand.includes(f) ? e.zone === 'hand' : owner.trash.includes(f) ? e.zone === 'trash' : owner.mirage === f && f.mirage ? e.zone === 'mirage' : !e.zone)) && (e.zone !== 'mirage' || (owner.mirage === f && f.mirage))) add(trg, f, e, idx); };      // v468 zone:'mirage' triggered effects ("During Set") count only while the card is the set Mirage
+  const collect = (trg, f, zoned) => { for (const { e, idx } of fxEntries(f)) if (e.trigger === trg && (!zoned || (owner.hand.includes(f) ? e.zone === 'hand' : owner.trash.includes(f) ? e.zone === 'trash' : owner.soulState.includes(f) ? e.zone === 'soul' : owner.mirage === f && f.mirage ? e.zone === 'mirage' : !e.zone)) && (e.zone !== 'mirage' || (owner.mirage === f && f.mirage))) add(trg, f, e, idx); };      // v468 zone:'mirage' triggered effects ("During Set") count only while the card is the set Mirage
   if (trigger === 'ADVENT') { const card = CARDS[src.id]; if (card.effects) card.effects.forEach((e, idx) => { if ((e.trigger === 'ADVENT' && e.zone !== 'trash') || (e.trigger === 'SUMMONED' && e.alsoAdvent)) add(e.trigger, src, e, idx); }); ctx.subject = src; }
   else if (trigger === 'SUMMONED' && ctx.noSelfFx) { /* v0.180: the summoned card's own (When Summoned) effects do not activate */ }
   else if (trigger === 'ATTACKS' && src && blocksAsAtkOn(owner, src)) { collect('ATTACKS', src); for (let k = blocksAsAtkOn(owner, src); k > 0; k--) collect('BLOCKS', src); }      // v218
-  else if (trigger === 'SUMMONED' || trigger === 'REBORN' || trigger === 'REFRESHED' || trigger === 'ATTACKS' || trigger === 'MANIFEST' || trigger === 'DESTROYED' || trigger === 'LEAVES' || trigger === 'BATTLE_WIN' || trigger === 'TRIBUTED' || trigger === 'NEXUS_EXHAUST' || trigger === 'ADVENT_SOURCE') collect(trigger, src);
+  else if (trigger === 'SUMMONED' || trigger === 'REBORN' || trigger === 'REFRESHED' || trigger === 'ATTACKS' || trigger === 'MANIFEST' || trigger === 'DESTROYED' || trigger === 'LEAVES' || trigger === 'BATTLE_WIN' || trigger === 'TRIBUTED' || trigger === 'NEXUS_EXHAUST' || trigger === 'ADVENT_SOURCE') { collect(trigger, src); if (src.deadBrave && (trigger === 'DESTROYED' || trigger === 'LEAVES')) src.deadBrave.forEach((e, j) => { if (e.trigger === trigger) add(trigger, src, e, BR_IDX + j); }); }
   else if (trigger === 'BLOCKS') { for (const { e, idx } of fxEntries(src)) { if (e.trigger === 'BLOCKS' || (e.trigger === 'ATTACKS' && e.alsoBlocks)) add('BLOCKS', src, e, idx); } }
   else if (trigger === 'MIRAGE_OWN_LIFE' || trigger === 'MIRAGE_OPP_LIFE' || trigger === 'MIRAGE_SET') { if (owner.mirage) collect(trigger, owner.mirage); }
   else for (const f of fieldList(owner)) collect(trigger, f);
   if ((trigger === 'ALLY_ATTACKS' || trigger === 'OPP_REMOVED' || trigger === 'OWN_DISCARD' || trigger === 'ALLY_SUMMONED' || trigger === 'END_STEP' || trigger === 'OPP_END_STEP' || trigger === 'COUNTER_UP') && owner.mirage && owner.mirage.mirage) for (const { e, idx } of fxEntries(owner.mirage)) if (e.trigger === trigger && e.zone === 'mirage') add(trigger, owner.mirage, e, idx);      // v468 Ichziyon BS74-008
   if (zoneHas('trash', trigger)) for (const t of owner.trash) collect(trigger, t, true);      // v155 zone:'trash'
+  if (zoneHas('soul', trigger)) for (const s of owner.soulState) collect(trigger, s, true);
   if (zoneHas('hand', trigger)) for (const h of owner.hand) collect(trigger, h, true);      // zone:'hand' effects (e.g. deploy this from the Hand)
   if (trigger === 'SUMMONED' || trigger === 'ADVENT') for (const f of [...fieldList(owner), ...owner.hand, ...owner.trash, ...(owner.mirage && owner.mirage.mirage ? [owner.mirage] : [])]) collect('ALLY_SUMMONED', f, true);      // v671 the Hand, the Trash and the set Mirage hear a real summon too
   if (trigger === 'SUMMONED' || trigger === 'ADVENT') for (const f of fieldList(opp)) for (const { e, idx } of fxEntries(f)) if (e.trigger === 'OPP_SUMMONED' && (trigger !== 'ADVENT' || e.alsoAdvent)) out.push({ owner: opp, opp: owner, f, idx, e, trg: 'OPP_SUMMONED', trigger, ctx });      // v515 Contract Field: the opponent's summon/deploy
@@ -86,18 +88,20 @@ function exhaustHeard(owner, e, ctx) {
 }
 function fxValid(it) {
   const { owner, opp, f, idx, e, trg, ctx } = it, subj = ctx.subject || ctx.attacker;
+  if (ctx.wv && f.wvUsed && f.wvUsed[idx] === ctx.wv && !e.each && WAVE_TRG.has(trg)) return false;
   const isMir = trg === 'MIRAGE_OWN_LIFE' || trg === 'MIRAGE_OPP_LIFE' || trg === 'MIRAGE_SET' || e.zone === 'mirage';
-  const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', dead = trg === 'DESTROYED' || trg === 'LEAVES';
-  if (isMir ? !(owner.mirage === f && f.mirage) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f)) return false;
+  const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', fromSoul = e.zone === 'soul', dead = trg === 'DESTROYED' || trg === 'LEAVES';
+  if (isMir ? !(owner.mirage === f && f.mirage) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f)) return false;
   if (fromHand && handFlashLocked(owner, CARDS[f.id])) return false;
-  if (!isMir && !fromHand && !fromTrash && e.lv && !e.lv.includes(dead ? f.lostLv + lvBase(CARDS[f.id]) : lvNo(f))) return false;
+  if (!isMir && !fromHand && !fromTrash && !fromSoul && e.lv && !e.lv.includes(dead ? f.lostLv + lvBase(CARDS[f.id]) : lvNo(f))) return false;
   if (e.oc && (dead || !ocActive(f))) return false;
   if (ctx.noNexus && CARDS[f.id].type === 'Nexus' && !fromHand && !fromTrash) return false;      // v613 DRAW oppNoNexus
-  if (e.braved && !f.brave) return false;
-  if ((trg === 'ALLY_ATTACKS' || trg === 'OPP_ATTACKS' || trg === 'ALLY_DESTROYS' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_BLOCKS' || trg === 'ALLY_SUMMONED' || trg === 'ALLY_SUMMON_FX' || trg === 'OPP_REFRESHED' || trg === 'OPP_BP0' || trg === 'SPIRIT_DIED' || (trg === 'ALLY_LIFE_HIT' && (ctx.lifeFx !== 'any' || e.match)) || trg === 'ALLY_LOST' || trg === 'ALLY_DIED' || trg === 'SOUL_PLACED' || trg === 'ALLY_BATTLE_WIN' || trg === 'ALLY_BATTLE_END' || trg === 'BP_REACHED' || trg === 'MAGIC_USED' || trg === 'FLASH_RESOLVED' || trg === 'OPP_MAGIC_USED' || trg === 'AMPLIFY' || trg === 'ALLY_LEAVES' || (trg === 'ADVENT' && fromTrash)) && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;
+  if (e.braved && !f.brave && !(dead && f.deadBrave)) return false;
+  if ((trg === 'ALLY_ATTACKS' || trg === 'OPP_ATTACKS' || trg === 'ALLY_DESTROYS' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BLOCKS' || trg === 'ALLY_SUMMONED' || trg === 'ALLY_SUMMON_FX' || trg === 'OPP_REFRESHED' || trg === 'OPP_BP0' || trg === 'SPIRIT_DIED' || (trg === 'ALLY_LIFE_HIT' && (ctx.lifeFx !== 'any' || e.match)) || trg === 'ALLY_LOST' || trg === 'ALLY_DIED' || trg === 'SOUL_PLACED' || trg === 'ALLY_BATTLE_WIN' || trg === 'ALLY_BATTLE_END' || trg === 'BP_REACHED' || trg === 'MAGIC_USED' || trg === 'FLASH_RESOLVED' || trg === 'OPP_MAGIC_USED' || trg === 'AMPLIFY' || trg === 'ALLY_LEAVES' || (trg === 'ADVENT' && fromTrash)) && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;
   if ((trg === 'BATTLE_WIN' || trg === 'ALLY_BATTLE_WIN') && isUlt(ctx.victimId && { id: ctx.victimId }) && !/Ultimate[^.\n]*destroyed/i.test(CARDS[f.id].desc || '')) return false;      // "only the opposing Spirit is destroyed"
   if (trg === 'OPP_DESTROYED_FX' && isUlt(ctx.victim) && !/destroy[^.\n]*Ultimate|Ultimate[^.\n]*destroy/i.test(CARDS[f.id].desc || '')) return false;
   if (/^ALLY_/.test(trg) && subj && notForUlt(f, subj, e.spiritOnly)) return false;      // v0.264.2 "when your ... Spirit attacks" is not set off by your Ultimate
+  if (trg === 'OWN_DISCARD' && ctx.oppFx && !e.anyCause) return false;
   if ((trg === 'COUNTER_UP' || trg === 'OWN_DISCARD' || trg === 'OPP_MILLED') && e.match && !(ctx.by && fxMatch(CARDS[ctx.by.id], e.match))) return false;      // v485 "via your <X>'s effect"
   if (trg === 'BP_REACHED' && e.match && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;      // v217
   if (trg === 'OPP_DIED' && e.match) {      // v192 the destroyed Spirit's BP when it was destroyed (ctx.bp), not its coreless instance
@@ -106,7 +110,7 @@ function fxValid(it) {
     if (e.match.bpLe != null && !(ctx.bp != null ? ctx.bp <= e.match.bpLe : (subj && bpOf(subj) <= e.match.bpLe))) return false;
   }
   if (e.subjBraved && !(subj && subj.brave && [subj, subj.brave].some(x => (CARDS[x.id].families || []).includes(e.subjBraved)))) return false;
-  if (e.self && subj !== f && (trg === 'BP_REACHED' || trg === 'EXHAUSTED_FX' || trg === 'SOUL_PLACED' || trg === 'ALLY_LIFE_HIT' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_BATTLE_END' || trg === 'ALLY_DESTROYS')) return false;
+  if (e.self && subj !== f && (trg === 'BP_REACHED' || trg === 'EXHAUSTED_FX' || trg === 'SOUL_PLACED' || trg === 'ALLY_LIFE_HIT' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BATTLE_END' || trg === 'ALLY_DESTROYS')) return false;
   if (e.other && subj === f) return false;
   if (e.diffName && subj && CARDS[subj.id].name === CARDS[f.id].name) return false;      // v0.197
   if (e.exOnly && !(ctx.exCount > 0)) return false;      // v0.185 RUMBLE_DISCARD "cards with EX Symbols"
@@ -138,6 +142,7 @@ function fxValid(it) {
 }
 async function fireFxMulti(events) {
   if (!G || G.over) return;
+  for (const ev of events) if (G.wave && (ev.trigger === 'SUMMONED' || ev.trigger === 'ADVENT')) { ev.ctx = ev.ctx || {}; if (ev.ctx.wv == null) ev.ctx.wv = G.wave; }
   if (G.resolving > 0) { G.derivedQ = (G.derivedQ || []).concat(events); return; }     // derived: waits until the resolving effect has finished
   await resolvePool([].concat(...events.map(collectFx)));
   await braveSummonedEvs(events);                       // v0.47 Dana Draw: a set Burst that activates when a Brave is summoned
@@ -201,6 +206,7 @@ async function resolvePool(pending) {
         buttons: [{ label: 'Resolve', cls: 'primary', value: true }] }, owner.key);
     }
     if (e.once) markUsed(owner, f, idx, e);
+    if (ctx.wv && WAVE_TRG.has(trg)) f.wvUsed = Object.assign(f.wvUsed || {}, { [idx]: ctx.wv });
     log(`${card.name}: [${trigger === 'ADVENT' && trg === 'SUMMONED' ? 'When Advents' : FX_TRIGGER_TEXT[trg]}] ${fxDescribe(e)}.`);
     const nb0 = G.noBurst; if (e.noBurst === true) G.noBurst = 'both'; else if (e.noBurst && fxIf(owner, opp, e.noBurst, c.ctx)) G.noBurst = opp.key;
     G.resolving = (G.resolving || 0) + 1;
@@ -271,7 +277,7 @@ async function soulToNexus(p, t) {
 }
 /* v430 contractAdvent.freeGe: "(Once per Turn: Same Name) with N or more counters, treat the Soul Core as sent to the Trash" = no Soul Core needed */
 const cadvFree = (p, inst) => { const sp = CARDS[inst.id].contractAdvent; return !!sp.freeGe && p.count >= sp.freeGe && !(p.onceUsed && p.onceUsed['cadvfree:' + CARDS[inst.id].name] === G.turnNo); };
-const advTiming = (p, spec, where) => where === 'fx' ? !handFlashLocked(p) : (where === 'flash' ? (spec.turn === 'EITHER' || G.active === p.key) : (G.active === p.key));      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing
+const advTiming = (p, spec, where) => where === 'fx' ? !handFlashLocked(p) : spec.turn === 'EITHER' ? where === 'flash' && G.step === 5 : G.active === p.key;      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing; EITHER = printed (Either Attack Step): not in the Main Step
 const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn === G.turnNo && (CARDS[inst.id].families || []).includes('Awakened Dragon');   // Contract Field: this turn only
 const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);
 /* rules audit 2026-11-12, manual 17.0 FAQ "About Advent", question 2: no Advent onto a Brave or a Nexus that is treated as a Spirit (only a card spec with nexus:true targets p.nexus). */
@@ -280,7 +286,7 @@ function contractAdventTargets(p, inst, where) {
   if (p.count < (spec.counterGe || 0)) return [];
   if (!summonOK(p, CARDS[inst.id])) return [];
   if (spec.soulTo && !p.reserve.soul && !p.trashCores.soul) return [];      // v425 UTadvent: the Soul Core comes from the Reserve/Trash and goes to the target
-  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp)) && (spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && (!spec.name || fxMatch(CARDS[sp.id], { name: spec.name }, sp)) && ccost(CARDS[sp.id], sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp, true))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
+  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp)) && (spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && (!spec.name || fxMatch(CARDS[sp.id], { name: spec.name, notName: spec.notName }, sp)) && (!spec.color || fxMatch(CARDS[sp.id], { color: spec.color }, sp)) && ccost(CARDS[sp.id], sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp, true))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus ? p.nexus.find(n => n.cores > 0 && isGW(n) && (CARDS[n.id].families || []).includes(spec.orNexus)) || null : null;
@@ -406,8 +412,8 @@ async function cpuAdvents(p) {
 const onceKey = (f, idx) => /^kw-/.test(idx) ? idx : `${CARDS[f.id].name}#${idx}`;      // v671 a "kw-" key is one limit for the keyword, whatever the card ("you can only use [Song Run] once per turn")
       // v0.135: "the same card name once per turn" is the printed name, so two printings of one card share the limit
 /* e.onceKey (v0.33): effects of one card that share a name share one "once per turn" (e.g. "(When Summoned/Attacks) (Once per Turn)") */
-function usedThisTurn(p, f, idx, e) { if (e.caInst) { f = e.caInst; idx = e.caJ; } const k = e.onceKey || idx; if (e.onceGame) return !!p.onceGame && !!p.onceGame[onceKey(f, k)]; return e.sameName ? !!p.onceUsed && p.onceUsed[onceKey(f, k)] === G.turnNo : !!f.fxUsed && f.fxUsed[k] === G.turnNo; }
-function markUsed(p, f, idx, e) { if (e.caInst) { f = e.caInst; idx = e.caJ; } const k = e.onceKey || idx; if (e.onceGame) { (p.onceGame = p.onceGame || {})[onceKey(f, k)] = true; return; } if (e.sameName) { p.onceUsed = p.onceUsed || {}; p.onceUsed[onceKey(f, k)] = G.turnNo; } else { f.fxUsed = f.fxUsed || {}; f.fxUsed[k] = G.turnNo; } }
+function usedThisTurn(p, f, idx, e) { if (e.caInst) { f = e.caInst; idx = e.caJ; } const k = (e.onceKey || idx) + (e.oncePer === 'step' ? '@' + G.step : ''); if (e.onceGame) return !!p.onceGame && !!p.onceGame[onceKey(f, k)]; return e.sameName ? !!p.onceUsed && p.onceUsed[onceKey(f, k)] === G.turnNo : !!f.fxUsed && f.fxUsed[k] === G.turnNo; }
+function markUsed(p, f, idx, e) { if (e.caInst) { f = e.caInst; idx = e.caJ; } const k = (e.onceKey || idx) + (e.oncePer === 'step' ? '@' + G.step : ''); if (e.onceGame) { (p.onceGame = p.onceGame || {})[onceKey(f, k)] = true; return; } if (e.sameName) { p.onceUsed = p.onceUsed || {}; p.onceUsed[onceKey(f, k)] = G.turnNo; } else { f.fxUsed = f.fxUsed || {}; f.fxUsed[k] = G.turnNo; } }
 /* v0.33 "When this card is revealed from the deck": resolved at once, while the revealing effect resolves, because the card would
    otherwise leave with the rest (the Eternal manual VER.17.0 gives no timing; chosen ruling, see docs/manual-notes.md). Optional for the human, the CPU always uses it. */
 async function revealedFx(p) {
@@ -415,11 +421,12 @@ async function revealedFx(p) {
   /* 2026-11-08 (b): the revealed cards are shown first (web: a row in the middle of the battle area with a banner and a toast;
      the host decides how long through io.hold, web: revealHold in 13w-reveal.js), then their REVEALED effects and the action's own handling follow */
   if (p.revealed && p.revealed.length) { io.view({ type: 'reveal', side: p.key, ids: p.revealed.map(x => x.id), src: FX_NOW }); const h = io.hold('reveal'); if (h) await h; }
+  const seen = new Set();      // (Can't Stack): one copy of the revealed cards
   for (const x of p.revealed.slice()) {
     const card = CARDS[x.id]; if (!card.effects) continue;
     for (let idx = 0; idx < card.effects.length; idx++) {
       const e = card.effects[idx];
-      if (e.trigger !== 'REVEALED' || G.over || !p.revealed.includes(x)) continue;
+      if (e.trigger !== 'REVEALED' || G.over || !p.revealed.includes(x) || (e.noStack && seen.has(card.name))) continue;
       const c = { p, opp: G.p[other(p.key)], src: x, ctx: {} };
       if (!fxIf(p, c.opp, e.if, c.ctx) || !fxCan(c, e)) continue;
       if (e.optional && !p.cpu) {
@@ -428,7 +435,7 @@ async function revealedFx(p) {
         if (!yes) continue;
       }
       log(`${card.name}: [${FX_TRIGGER_TEXT.REVEALED}] ${fxDescribe(e)}.`);
-      await runActions(c, e, 'REVEALED');
+      seen.add(card.name); await runActions(c, e, 'REVEALED');
       io.view({ type: 'board' }); await wait(300);
     }
   }
@@ -437,9 +444,9 @@ async function revealedFx(p) {
 FX_TRIGGER_TEXT.HAND_DISCARDED = 'When this card in Hand is discarded by an opposing effect';
 async function handDiscardedFx(o, d) {
   if (!G || G.over) return;
-  const card = CARDS[d.id]; if (!card.effects) return;
-  for (let idx = 0; idx < card.effects.length; idx++) {
-    const e = card.effects[idx];
+  const card = CARDS[d.id], fx = card.effects || [];
+  for (let idx = 0; idx < fx.length; idx++) {
+    const e = fx[idx];
     if (e.trigger !== 'HAND_DISCARDED' || G.over) continue;
     const c = { p: o, opp: G.p[other(o.key)], src: d, ctx: {} };
     if (!fxIf(o, c.opp, e.if, c.ctx) || !fxCan(c, e)) continue;
@@ -452,6 +459,7 @@ async function handDiscardedFx(o, d) {
     await runActions(c, e, 'HAND_DISCARDED');
     io.view({ type: 'board' }); await wait(300);
   }
+  await fireFx(o, 'OWN_DISCARD', null, { discarded: [d], oppFx: true });      // v673 heard by "when your <X> in Hand is discarded" (anyCause)
 }
 /* v0.35 Saga Brave on a Grandwalker Nexus (manual p. 38): the Nexus gains the Brave's [While Combined with a Nexus] effects (nexusBrave:true), indexed from 100 */
 const NB_IDX = 100;
@@ -468,7 +476,7 @@ function activatable(p, f, timing) {
   const inFM = !!G && (p.fieldMag || []).includes(f);      // v530 Field Flash: a Magic put onto your Field (zone:'field' ACTIVATE)
   if (!G || (!inTrash && !inMir && !inFM && !fieldList(p).includes(f))) return out;
   const opp = G.p[other(p.key)], L = inTrash || inMir || inFM ? 0 : lvNo(f);
-  if (!inTrash && opp.nexusLockLe != null && card.type === 'Nexus' && card.cost <= opp.nexusLockLe) return out;      // NEXUS_LOCK
+  if (!inTrash && card.type === 'Nexus' && nexusLocked(opp, f)) return out;      // NEXUS_LOCK
   actList(f).forEach(({ e, idx }) => {
     if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
     if (timing && !e.timing.includes(timing)) return;

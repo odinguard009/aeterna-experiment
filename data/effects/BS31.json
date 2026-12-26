@@ -164,7 +164,8 @@
      "family": [
       "War Dragon"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -536,7 +537,8 @@
       "GenjiEightKnights",
       "GenjiCommander Muryou"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -734,16 +736,11 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "alsoBlocks": true,
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "[When Braved] (When Battles) This Spirit gets +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "fightingOnly": true
    }
   ],
   "fxComplete": true

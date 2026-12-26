@@ -226,19 +226,14 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "alsoBlocks": true,
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks/Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "fightingOnly": true
    }
   ],
   "fxComplete": false,
@@ -586,28 +581,20 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
     "braveSide": "R",
-    "raw": "When Braved on Right (When Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
-    "trigger": "BLOCKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
     "braveSide": "L",
-    "raw": "When Braved on Left (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true

@@ -15,11 +15,31 @@ FX_TRIGGERS.push('ALLY_SUMMON_FX', 'OPP_REFRESHED', 'OPP_BP0'); STATIC_FLAGS.pus
 Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its When Summoned effect', OPP_REFRESHED: 'When an opposing Spirit refreshes', OPP_BP0: 'When an opposing Spirit is brought to 0 BP' });
 /* conditions: milledOppTurn (bool), depletedByFam / returnedByFam / lostFam / legacyFam ("<family>"), pickedMatch {match}, pickedBpGe */
 const FX_COND2 = {
+  /* twoOf [match, match]: "a red and a purple Spirit": two different Spirits of yours (Q&A BS09-072: one Spirit of both colours is not enough) */
+  twoOf: { ok: v => Array.isArray(v) && v.length === 2 && v.every(hasMatch), is: (o, v) => o.spirits.some(a => fxMatch(CARDS[a.id], v[0], a) && o.spirits.some(b => b !== a && fxMatch(CARDS[b.id], v[1], b))) },
+  viaManifest: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'mani') === v },
+  /* v673 every: [conditions]: all of them (for two conditions with the same key); subjLvIn: the level of the Spirit the trigger names; onlyOwn {match, type}: "if your only <type>s are <match>" (Soul State and pre-advent cards included for Spirits);
+     haveAny <match>: a card on your Field, a Brave combined there or your set Mirage; peekedOdd: the Cost seen by PEEK_OPP_BURST; ownSummonNo: this is your Nth summon this turn */
+  every: { ok: v => Array.isArray(v) && v.length > 1 && v.every(x => !!x && typeof x === 'object' && Object.keys(x).every(k => FX_COND_KEYS.has(k))), is: (o, v, x) => v.every(q => fxIf(o, G.p[other(o.key)], q, x)) },
+  subjLvIn: { ok: v => Array.isArray(v) && v.length > 0 && v.every(Number.isInteger), is: (o, v, x) => !!(x && x.subject) && v.includes(lvNo(x.subject)) },
+  onlyOwn: { ok: v => !!v && ['Spirit', 'Nexus'].includes(v.type) && hasMatch(v.match), is: (o, v) => {
+    const L = v.type === 'Nexus' ? o.nexus : o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit'), o.spirits.flatMap(s => s.under || []));
+    return L.length > 0 && L.every(s => fxMatch(CARDS[s.id], v.match, s)); } },
+  haveAny: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).flatMap(s => s.brave ? [s, s.brave] : [s]).concat(o.mirage ? [o.mirage] : []).some(s => fxMatch(CARDS[s.id], v, s)) },
+  /* v673 haveSoul: like haveAny, Spirits only, with the Soul State; nameTotal {n, match}: matching cards on the Field, in the Trash and under Spirits together; selfIs / selfBraved: the card with the effect */
+  haveSoul: { ok: v => hasMatch(v), is: (o, v) => o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit')).some(s => fxMatch(CARDS[s.id], v, s)) },
+  nameTotal: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v) => fieldList(o).flatMap(s => [s].concat(s.under || [])).concat(o.trash).filter(s => fxMatch(CARDS[s.id], v.match)).length >= v.n },
+  selfIs: { ok: v => hasMatch(v), is: (o, v, x) => !!(x && x.selfInst && CARDS[x.selfInst.id]) && fxMatch(CARDS[x.selfInst.id], v, x.selfInst) },
+  selfBraved: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.brave) === v },
+  viaFxOf: { ok: v => hasMatch(v), is: (o, v, x) => { const s = x && 'fxSrc' in x ? x.fxSrc : FX_CUR && FX_CUR.p === o ? FX_CUR.src : null; return !!s && !!CARDS[s.id] && fxMatch(CARDS[s.id], v, s); } },      // "when an effect of your <match> sets a Burst"
+  peekedOdd: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!x && x.peekCost != null && (x.peekCost % 2 === 1) === v },
   /* viaAdvent 'any' | 'contract' (ALLY_SUMMONED with alsoAdvent: the event is an Advent, not a summon); subjViaHS / subjManifest: how the summoned ally came; ownAttacker: "while your <match> is attacking" */
   viaAdvent: { ok: v => ['any', 'contract'].includes(v), is: (o, v, x) => !!x && !!x.adv && (v === 'any' || !!(x.subject && x.subject.caSrc)) },
   subjViaHS: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaHS) === v },
   subjManifest: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaKind === 'mani') === v },
   subjFromTrash: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.fromTrash) === v },      // v672 "when a Spirit is summoned from your Trash"
+  viaShowUp: { ok: v => v === true || hasMatch(v), is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'show') && (v === true || fxMatch(CARDS[x.selfInst.showBy], v)) },      // v673 "if summoned via (a <match> Spirit's) Show Up"
+  subjViaShowUp: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && x.subject.viaKind === 'show') === v },
   viaBurst: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'burst') === v },      // v672 "if summoned via a Burst effect"
   ownAttacker: { ok: v => hasMatch(v), is: (o, v) => !!G && !!G.attacker && o.spirits.includes(G.attacker) && fxMatch(CARDS[G.attacker.id], v, G.attacker) },
   milledOppTurn: { ok: v => typeof v === 'boolean', is: (o, v) => turnNoted(o, 'milled') === v },
@@ -34,6 +54,7 @@ const FX_COND2 = {
   setGe: { ok: v => Number.isInteger(v) && v >= 1 && v <= 3, is: (o, v) => (o.burst ? 1 : 0) + (o.mirage && o.mirage !== o.burst ? 1 : 0) >= v },      // v671 "if you have N or more cards set": the Burst and the Mirage
   fieldGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 2 && hasMatch(v.match), is: (o, v) => [...new Set(fieldList(o).flatMap(s => [s, s.brave]))].filter(b => b && fxMatch(CARDS[b.id], v.match, b)).length >= v.n },      // v672 "if you have N or more <X> cards in total": combined Braves count
   symbolAny: { ok: v => Array.isArray(v) && v.length >= 1 && v.every(k => COLORS.includes(k)), is: (o, v) => v.some(k => (symbolsOn(o)[k] || 0) >= 1) },      // v671 "if you have a Red/Purple/Yellow symbol"
+  destroyedBpLe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && x.destroyedBp != null && x.destroyedBp <= v },      // v673 "if this effect destroyed a target with BP N or less"
   pickedBpGe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && !!x.picked && o.spirits.includes(x.picked) && bpOf(x.picked) >= v },
 };
 for (const k of Object.keys(FX_COND2)) FX_COND_KEYS.add(k);
@@ -54,7 +75,7 @@ function turnGrantsOn(p, att) {
 function millOppPlus(p, src) {
   const st = G && src && CARDS[src.id].type; if (st !== 'Spirit' && st !== 'Magic') return 0;
   const opp = G.p[other(p.key)]; let n = 0;
-  for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && (st === 'Spirit' || e.magic) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, opp, e.if, { selfInst: f })) n += e.n || 1;
+  for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && !e.crush && e.flag === 'MILL_OPP_PLUS' && (st === 'Spirit' || e.magic) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, opp, e.if, { selfInst: f })) n += e.n || 1;
   return n;
 }
 /* RUMBLE_BONUS {n}: "target your attacking Spirit; during this battle, the number of its Rumble gets +n" (added before the blocker's cost is subtracted) */
@@ -444,10 +465,12 @@ FX_ACTIONS.FIELD_CORE_TO_VOID = { chk: a => Object.keys(a).every(k => ['do', 'if
     else { const t = L.length === 1 ? L[0] : p.cpu ? L.slice().sort((x, y) => y.cores - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the card that loses a core (glowing).`) || L[0]; coreEvN(p, t.uid, 'void', 1, false); t.cores--; }
     p.void += 1; c.ctx.did = true; log(`${_nm(c)}: a core from ${poss(p)} ${trash ? 'Trash' : 'Field'} goes to the Void.`); checkDepletion(p); io.view({ type: 'board' });
   } };
-/* v671 card field alsoNamed {name, trashGe} (CB34-RV011): "while there are N or more <name> Spirit cards in your Trash, this card/Nexus is also treated as <name>"; also in the Hand and the Trash */
+/* v671 card field alsoNamed {name, trashGe} (CB34-RV011): "while there are N or more <name> Spirit cards in your Trash, this card/Nexus is also treated as <name>"; also in the Hand and the Trash.
+   v673 without trashGe: always; counterGe: with N or more counters; field: only on the Field */
 function alsoNamed(card, inst) {
   const q = card.alsoNamed; if (!q || !G || !inst) return '';
   const o = ownerOf(inst) || ['player', 'opponent'].map(k => G.p[k]).find(p => p.hand.includes(inst) || p.trash.includes(inst)), nm = q.name.toLowerCase();
+  if (q.trashGe == null) return !!o && (q.counterGe == null || o.count >= q.counterGe) && (!q.field || fieldList(o).includes(inst)) ? ' ' + q.name : '';
   return o && o.trash.filter(x => CARDS[x.id].type === 'Spirit' && CARDS[x.id].name.toLowerCase().includes(nm)).length >= q.trashGe ? ' ' + q.name : '';
 }
 /* v671 every opposing-Deck discard (MILL_OPP, Crush, Rumble, SACRIFICE_RUMBLE) asks here first: true = nothing may be discarded.

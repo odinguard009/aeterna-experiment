@@ -9,7 +9,7 @@ test('K-839 OWN_CORES_TO_TRASH then OPP_SELF_CORES_TO_TRASH move cores from Spir
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = true; O.cpu = true;
     const a = BS.mkInst('BS01-001'); a.cores = 2; P.spirits = [a]; const b = BS.mkInst('BS01-001'); b.cores = 2; O.spirits = [b];
-    const acts = BS.CARDS['BS09-070'].magic.by.FLASH.actions; const c = { p: P, opp: O, src: BS.mkInst('BS09-070'), ctx: {} };
+    const by = BS.CARDS['BS09-070'].magic.by.FLASH.actions[0], acts = [by.cost, ...by.then]; const c = { p: P, opp: O, src: BS.mkInst('BS09-070'), ctx: {} };
     const t0 = P.trashCores.n, o0 = O.trashCores.n;
     await BS.FX_ACTIONS.OWN_CORES_TO_TRASH.run(c, acts[0]); c.ctx.prev = c.ctx.did !== false;
     await BS.FX_ACTIONS.OPP_SELF_CORES_TO_TRASH.run(c, acts[1]);
@@ -73,7 +73,7 @@ test('K-845 BS02-091: a 7000+ BP Spirit pays all its cores to the Void, then up 
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = true; O.cpu = true;
     const big = BS.mkInst('BS01-001'); big.cores = 3; big.bpMod = 20000; const small = BS.mkInst('BS01-001'); small.cores = 1; P.spirits = [small, big];
     const o1 = BS.mkInst('BS01-001'); o1.cores = 4; const o2 = BS.mkInst('BS01-001'); o2.cores = 4; O.spirits = [o1, o2]; const r0 = O.reserve.n, v0 = P.void;
-    const acts = BS.CARDS['BS02-091'].magic.by.MAIN.actions; const c = { p: P, opp: O, src: BS.mkInst('BS02-091'), ctx: {} };
+    const by = BS.CARDS['BS02-091'].magic.by.MAIN.actions[0], acts = [by.cost, ...by.then]; const c = { p: P, opp: O, src: BS.mkInst('BS02-091'), ctx: {} };
     const ok = BS.FX_ACTIONS.OWN_SPIRIT_CORES_TO_VOID.chk(acts[0]);
     await BS.FX_ACTIONS.OWN_SPIRIT_CORES_TO_VOID.run(c, acts[0]); const paid = [P.void - v0, P.spirits.includes(big), c.ctx.did];
     await BS.FX_ACTIONS.OPP_CORES_TO_RESERVE.run(c, acts[1]);
@@ -186,9 +186,9 @@ test('K-856 BS07-082 gives an own Assault Spirit +2000 BP per exhausted Nexus', 
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = true; O.cpu = true;
     const nx = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Nexus');
     const s = BS.mkInst('BS07-054'); s.cores = 3; P.spirits = [s]; const a = BS.mkInst(nx), b = BS.mkInst(nx), c = BS.mkInst(nx); a.exhausted = true; b.exhausted = true; c.exhausted = false; P.nexus = [a, b, c];
-    const before = s.bpMod || 0; const acts = BS.CARDS['BS07-082'].magic.by.FLASH.actions;
+    const before = 0, b0 = BS.bpOf(s); const acts = BS.CARDS['BS07-082'].magic.by.FLASH.actions;
     await BS.runActions({ p: P, opp: O, src: BS.mkInst('BS07-082'), ctx: {} }, { actions: acts }, 'FLASH');
-    return [before, s.bpMod || 0]; })()`);
+    return [before, BS.bpOf(s) - b0]; })()`);
   assert.deepEqual(r, [0, 4000], JSON.stringify(r));
 });
 

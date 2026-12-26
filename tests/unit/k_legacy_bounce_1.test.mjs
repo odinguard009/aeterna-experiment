@@ -286,7 +286,7 @@ test('K-19 NO_BLOCK_INFERIOR (Lizardman) and perReserve BP (Gowsilvia static, Bl
     const weak = opp(1, 1000), strong = opp(1, 1000); liz.bpMod = 5000; strong.bpMod = 20000;
     const lo = BS.blockedInferior(O, weak, liz), hi = BS.blockedInferior(O, strong, liz);
     const g = BS.mkInst('BS01-072'); g.cores = 5; P.spirits.push(g); P.reserve.n = 0; const b0 = BS.bpOf(g); P.reserve.n = 3; const b1 = BS.bpOf(g);
-    const bp = BS.mkInst('BS03-031'); bp.cores = 3; P.spirits.push(bp); const c0 = BS.bpOf(bp); await BS.fireFx(P, 'ATTACKS', bp, { attacker: bp });
+    const bp = BS.mkInst('BS03-031'); bp.cores = 3; P.spirits.push(bp); const c0 = BS.bpOf(bp); G.attacker = bp; await BS.fireFx(P, 'ATTACKS', bp, { attacker: bp });
     return [lo, hi, b1 - b0, BS.bpOf(bp) - c0]; })()`);
   assert.deepEqual(r, [true, false, 3000, 3000]);
 });

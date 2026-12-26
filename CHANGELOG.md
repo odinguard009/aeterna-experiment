@@ -4,6 +4,32 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.279.0
+- **124 more complete cards from BS60 on: 3,681 in all.** Each was read twice against its official Japanese text. Every complete card was also run in the engine, and the answers of the official card Q&A (all sets) were read and turned into about 60 tests.
+- **Rules corrected for many cards at once, after the official Q&A:**
+  - "When Attacks: BP+N" without "during this turn" now lasts only for that battle; it lasted the whole turn and added up over two attacks (about 130 cards). The same for a symbol or a level gained that way, and "for each X" follows the Field while the battle goes on;
+  - several cards destroyed, summoned, deployed or removed at the same time are one event: "when your Spirit is destroyed, draw a card" draws once, not once per card. "For each of them" still counts every card;
+  - "by doing A, do B": A is no longer paid when B cannot be done (9 cards);
+  - a leading condition ("while you have X, do A. Then do B") also decides about B (4 cards);
+  - a Brave with a Left and a Right side gives its attack BP only from the Right and its block BP only from the Left (BS36-060); "Spirits with a When Blocks effect" also finds those that only gain BP or print "When Attacks/Blocks";
+  - "during this turn, BP+N for each X" follows the number of X all turn long;
+  - two "one level higher" effects give two levels; Build Up works on a Spirit that is treated as LV1;
+  - "a red and a purple Spirit" needs two Spirits; an empty Trash is not "only red cards";
+  - a Chain is not held back by "once per turn" on the sentence before it (SD44-004).
+- Corrected on cards that were already complete:
+  - 52 effects on 46 cards also reached Ultimates though the text names only Spirits; an automatic check now watches this;
+  - 21 Advent cards for "Either Attack Step" could be used in the Main Step;
+  - effects of a Brave for "when this Spirit is destroyed / leaves the Field" never ran (BS21-057, BSC49-058);
+  - 7 cards about "Braver" did not know one of its names; "effects whose name contains X" and differently named keywords are recognised;
+  - optional parts inside an effect ask before they are done, and "once per turn" is not used up by a "no";
+  - the opponent chooses where the text says so (BS44-017); you choose how many cards for Weapons Draw (BS64-084);
+  - BS68-028 and CB29-011 could never be summoned; BS69-024 summoned Spirits instead of Nexuses only; BS72-021, BS72-024 raised the summon cost instead of the cores a level needs;
+  - "the symbols of an opposing Spirit become zero" did nothing on BS33-044 and BS43-050; symbols that are zero or lost no longer reduce costs either, on every card of this kind; 26RSD05-010 lets you choose the colour;
+  - English texts: "(Soul Core)" printed twice on 138 cards, and the text of another card on six cards.
+- 28 partial Braves that combine with one of two families ask for them.
+- Samples of 100 cards during this work found 0 to 2 mistakes each, all corrected; older complete cards will be checked further with each release.
+- Not checked: a real phone. Known limits: a card that says "this card in your Hand can be summoned" at Flash timing is paid from the Reserve only; "On Stage" does not exist yet, so texts that name "On Stage/Show Up" hear only Show Up.
+
 ## v0.278.0
 - **100 more complete cards from BS60 on: 3,557 in all.** They are the easiest ones first across all sets of that time (BS61 to BS76, the BSC and CB boosters, the starter decks). Each was read against its official Japanese text when it was entered and once more before this release; the second reading found three mistakes, all corrected.
 - **The combine condition of 102 Braves was wrong:** the families were missing ("Diva", "MS/MA", "Devotee/Concluser/...") and mostly only "Cost 3 or more" was asked. One of them (BSC49-067) was a new complete card, the others are partial cards. 28 more partial Braves that ask for two families at once still ask only for a cost.

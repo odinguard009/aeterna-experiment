@@ -3,23 +3,19 @@
   "id": "BS14-001",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Spirit",
-       "colors": [
-        "red"
-       ]
-      }
-     }
-    ],
-    "raw": "[LV2](When Attacks) This Spirit gets +1000 BP for each Red Spirit you control."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "colors": [
+      "red"
+     ]
+    },
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -587,25 +583,21 @@
   "id": "BS14-041",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "per": {
-       "type": "Spirit",
-       "colors": [
-        "white"
-       ]
-      }
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Blocks) For each White Spirit you control, this Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "colors": [
+      "white"
+     ]
+    },
+    "blockingOnly": true
    }
   ],
   "fxComplete": false,
@@ -936,15 +928,11 @@
   },
   "effects": [
    {
-    "trigger": "BLOCKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "[When Braved] (When Blocks) This Spirit gets +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": false,

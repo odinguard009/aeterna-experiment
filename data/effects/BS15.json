@@ -4,24 +4,19 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
+    "bp": 2000,
+    "to": "self",
     "if": {
      "allHave": {
       "color": "red"
      }
     },
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "to": "self"
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) While you control only Red Spirits/Nexuses, this Spirit gets +2000 BP."
+    "attackingOnly": true
    }
   ]
  },

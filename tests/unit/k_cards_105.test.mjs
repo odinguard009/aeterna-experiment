@@ -193,7 +193,7 @@ test('K-1168 BS44-RV002 Botis: Flash Advent onto any Cost 5+ Spirit by the Soul 
     for (const [lab, pred] of [['plain', true], ['snake', false]]) {
       const tid = sp(x => x.cost >= 5 && x.families.includes('Dark Snake') !== pred && x.levels[0].bp > 0); if (!tid) { out[lab] = 'no card'; continue; }
       const t = BS.mkInst(tid); t.cores = 4; t.soul = false; P.spirits = [t]; const b = BS.mkInst('BS44-RV002'); P.hand = [b]; P.deck = [1, 2, 3, 4, 5].map(() => BS.mkInst(sp(x => x.cost <= 2)));
-      P.reserve.soul = true; P.trashCores.soul = false; P.count = 0; G.step = 4; G.active = O.key;
+      P.reserve.soul = true; P.trashCores.soul = false; P.count = 0; G.step = 5; G.active = O.key;      // printed (Either Attack Step)
       const n = BS.contractAdventTargets(P, b, 'flash').length; const h0 = P.hand.length;
       const ok = await BS.doContractAdvent(P, b, t, 'flash'); out[lab] = { n, ok, drew: P.hand.length - (h0 - 1) };
     }

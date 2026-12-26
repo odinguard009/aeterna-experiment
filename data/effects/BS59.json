@@ -8,6 +8,22 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "if": {
+     "hasSymbol": [
+      "red",
+      "red"
+     ]
+    },
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      2,
@@ -16,16 +32,6 @@
     "actions": [
      {
       "do": "ULTRA_CLASH"
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "if": {
-       "hasSymbol": [
-        "red",
-        "red"
-       ]
-      }
      },
      {
       "do": "REFRESH",

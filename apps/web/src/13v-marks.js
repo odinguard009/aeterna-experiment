@@ -59,8 +59,8 @@ function braveUnderHTML(f) {
 const actCls = () => ' can-act' + (animMode() === 'full' ? '' : ' still');      // Reduced / Off: a steady outline, no pulse
 /** does the human player have an effect of this Field card to use now? (Main Step [Main] effects; the Flash window has its own dialog) */
 function canActGlow(key, f) {
-  if (key !== 'player' || !G || G.over || typeof humanCan !== 'function' || !humanCan() || !isMainStep() || PICK || PEEK) return false;
-  try { return activatable(G.p.player, f, 'MAIN').length > 0; } catch (e) { return false; }
+  if (key !== 'player' || !G || G.over || typeof humanCan !== 'function' || !humanCan() || !(isMainStep() || G.step === 5) || PICK || PEEK) return false;
+  try { return activatable(G.p.player, f, G.step === 5 ? 'ATTACK' : 'MAIN').length > 0; } catch (e) { return false; }
 }
 /** a Trash or Soul State box holding a card the human player can use now (the same lists the zone dialog offers) */
 function zoneGlow(key, zone) {

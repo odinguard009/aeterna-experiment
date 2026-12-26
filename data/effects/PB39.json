@@ -41,6 +41,109 @@
   }
  },
  {
+  "id": "PB39-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] When this Spirit leaves the Field by the opponent, your counter +1, and draw a card from your deckbottom."
+   },
+   {
+    "trigger": "OPP_START_STEP",
+    "lv": [
+     2
+    ],
+    "if": {
+     "onlyOwn": {
+      "type": "Spirit",
+      "match": {
+       "name": [
+        "Pentan"
+       ],
+       "notName": [
+        "Trump Pentans"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "TRASH_TO_RESERVE",
+      "n": 2
+     }
+    ],
+    "raw": "[LV2] (Opposing Start Step) If your only Spirits, including Soul State and being pre-advent, are \"Pentan\", put up to two cores from your Trash to the Reserve."
+   }
+  ]
+ },
+ {
+  "id": "PB39-RV003",
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "The Kaiser Empereur",
+   "field": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "SUMMON_HAND_REMOVED",
+         "free": true,
+         "match": {
+          "name": [
+           "Pentan"
+          ],
+          "notName": [
+           "Trump Pentans"
+          ],
+          "type": "Spirit"
+         }
+        }
+       ],
+       [
+        {
+         "do": "SUMMON_HAND",
+         "match": {
+          "name": [
+           "The Partner Pentan"
+          ]
+         },
+         "from": "soulOrUnder"
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon a \"Pentan\" Spirit card from your Hand or beside your Hand, or your \"The Partner Pentan\" in Soul State or being pre-advent, without paying the cost."
+   }
+  ]
+ },
+ {
   "id": "PB39-RVX02",
   "fxComplete": true,
   "effects": [

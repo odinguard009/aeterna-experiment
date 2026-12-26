@@ -17,8 +17,16 @@
       "do": "DRAW",
       "n": 1
      }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
     ],
-    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, draw a card."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -27,10 +35,6 @@
     ],
     "actions": [
      {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
-     {
       "do": "DESTROY",
       "nexus": true,
       "noFx": true,
@@ -38,8 +42,7 @@
        "ownBraveColor": "red"
       }
      }
-    ],
-    "raw": "[LV2] (When Attacks) This Spirit gains +5000 BP. Also, if you control any Red Brave, destroy an opposing Nexus, and effects of the destroyed Nexus can't activate."
+    ]
    }
   ],
   "fxComplete": true
@@ -1206,7 +1209,7 @@
        "do": "SUMMON_HAND",
        "match": {
         "type": "Spirit",
-        "keyword": "Crush"
+        "keyword": "~Crush"
        },
        "costLe": 6,
        "from": "hand",
@@ -1217,6 +1220,34 @@
    }
   },
   "fxComplete": true
+ },
+ {
+  "id": "BS66-087",
+  "fxComplete": true,
+  "reduceIf": {
+   "counterGe": 6
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT"
+    },
+    {
+     "do": "SYMBOLS_ZERO_OPP",
+     "if": {
+      "hasNameAny": "Petit Shack"
+     }
+    }
+   ],
+   "spiritOnly": [
+    0
+   ]
+  }
  },
  {
   "id": "BS66-CP01A",
@@ -1633,13 +1664,13 @@
     "raw": "[LV1][LV2][LV3] XV Crush (When Summoned) (Once per Turn: Same Name) You can discard ten cards from the opposing decktop. Then, if there is any opposing cards being banished, destroy any number of opposing Spirits/Ultimates up to a total cost of 15."
    },
    {
-    "trigger": "ALLY_LIFE_HIT",
+    "trigger": "ALLY_UNBLOCKED",
     "lv": [
      2,
      3
     ],
     "match": {
-     "keyword": "Crush"
+     "keyword": "~Crush"
     },
     "optional": true,
     "actions": [

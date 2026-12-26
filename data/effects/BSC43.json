@@ -1,5 +1,47 @@
 [
  {
+  "id": "BSC43-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "SHOW_UP_STAY",
+    "by": {
+     "type": "Spirit"
+    },
+    "soul": true
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "team": "Absolutes",
+     "type": "Spirit",
+     "costLe": 3
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "lifeLe": 2
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC43-012",
   "fxComplete": true,
   "effects": [
@@ -48,6 +90,92 @@
     "if": {
      "step": "ATTACK"
     }
+   }
+  ]
+ },
+ {
+  "id": "BSC43-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Diva"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Siegfreeda"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Delis"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Tauris"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Augeria"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any \"Diva\" family Spirit you control. Then, put a core from the Void each to \"Siegfreeda\"/\"Delis\"/\"Tauris\"/\"Augeria\" Spirits, one of each, you control."
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV3] (When Attacks) When not blocked, send an opposing Life to the Trash."
    }
   ]
  },
@@ -134,6 +262,56 @@
      3,
      4
     ]
+   }
+  ]
+ },
+ {
+  "id": "BSC43-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1
+    ],
+    "flag": "FREE_REDUCTION",
+    "n": 1,
+    "match": {
+     "name": [
+      "10th Diva"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "n": 2,
+    "match": {
+     "name": [
+      "10th Diva"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -249,6 +427,63 @@
   ]
  },
  {
+  "id": "BSC43-042",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "name": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "viaEffect": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return a \"Producer\" from your Trash to the Hand. Then, when summoned via an effect, return an opposing Spirit to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Producer Artemis"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) +1 core to one of your \"Producer Artemis\" Grandwalker Nexuses."
+   }
+  ]
+ },
+ {
   "id": "BSC43-043",
   "fxComplete": true,
   "effects": [
@@ -314,6 +549,129 @@
   ]
  },
  {
+  "id": "BSC43-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "CANT_BLOCK",
+    "to": "opp",
+    "match": {
+     "costIn": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ],
+     "noBraveCost": true,
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) Opposing originally Cost 2/3/5/7/11 Spirits can't block."
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "10th Diva"
+     ]
+    },
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_SUBJECT"
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC43-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "10th Diva"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can return a \"10th Diva\" from your Trash to the Hand."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "costIn": [
+        3,
+        4
+       ],
+       "name": [
+        "10th Diva"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] Show Up {Cost 3/4 & \"10th Diva\"} By not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost."
+   }
+  ]
+ },
+ {
   "id": "BSC43-058",
   "fxComplete": true,
   "effects": [
@@ -362,6 +720,52 @@
   ]
  },
  {
+  "id": "BSC43-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "match": {
+       "costIn": [
+        5,
+        6
+       ],
+       "team": "Hyakka Ryouran"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Show Up {Cost 5/6 & Hyakka Ryouran} By not attacking with this Spirit and returning it to the Hand, summon a target card from your Hand, without paying the cost."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     3
+    ],
+    "flag": "SHOW_UP_ALSO",
+    "match": {
+     "costIn": [
+      7,
+      8
+     ],
+     "team": "Hyakka Ryouran"
+    },
+    "raw": "[LV3] {Cost 7/8 & Hyakka Ryouran} can also be the target of this Spirit's Show Up."
+   }
+  ]
+ },
+ {
   "id": "BSC43-060",
   "fxComplete": true,
   "effects": [
@@ -406,6 +810,59 @@
      }
     ],
     "raw": "[LV2] (Opposing Attack Step) When your \"10th Diva\" would leave the Field due to opposing effects, you can put a core from the Void to your Reserve."
+   }
+  ]
+ },
+ {
+  "id": "BSC43-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "Pentan"
+     ],
+     "notName": [
+      "Trump Pentans"
+     ],
+     "type": "Spirit"
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Pentan\" Spirit is summoned, you can summon this card from the Hand, without paying the cost."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "name": [
+        "Pentan"
+       ],
+       "notName": [
+        "Trump Pentans"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any \"Pentan\" you control."
    }
   ]
  },
@@ -508,19 +965,95 @@
  },
  {
   "id": "BSC43-CX01",
-  "fxComplete": false,
-  "residual": [
-   "[Team: Shiny Hearts]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
-   "Once per turn, when you On Stage/Show Up, you can put a core from the Void to any \"Rei-Ohba\" you control.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
-   "Your counter +2. Then, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. While braved, change the \"-5000 BP\" written on this effect to \"-12000 BP\"."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "SHOWED_UP",
+    "optional": true,
+    "once": true,
+    "onceKey": "su",
+    "zone": "soul",
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "name": [
+        "Rei-Ohba"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SHOWED_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "su",
+    "caSrc": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "name": [
+        "Rei-Ohba"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "targets": 1,
+      "zeroDestroy": true,
+      "if": {
+       "selfBraved": false
+      }
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 12000,
+      "targets": 1,
+      "zeroDestroy": true,
+      "if": {
+       "selfBraved": true
+      }
+     }
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2. Then, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. While braved, change the \"-5000 BP\" written on this effect to \"-12000 BP\"."
+   }
+  ]
  },
  {
   "id": "BSC43-CX02",
@@ -613,6 +1146,73 @@
    "count": 6,
    "bp": 6000
   }
+ },
+ {
+  "id": "BSC43-X08",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 3,
+      "toSelf": true,
+      "if": {
+       "viaShowUp": {
+        "team": "Hyakka Ryouran"
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3][LV4] (When Summoned) During this turn, the opponent can't end the Attack Step via effects. Also, if summoned via the Show Up of a Hyakka Ryouran Spirit, put up to three cores from your Trash to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeAttacker": true,
+      "n": 2,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1
+       }
+      ],
+      "ask": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3][LV4] (When Attacks) Destroy up to two opposing Spirits with BP equal or inferior to this Spirit's, and when destroys, by sending the (Soul Core) from this Spirit to the Trash, send an opposing Life to the Trash."
+   }
+  ]
  },
  {
   "id": "BSC43-X09",

@@ -299,7 +299,8 @@
     "match": {
      "family": [
       "Blade Beast"
-     ]
+     ],
+     "noUlt": true
     },
     "if": {
      "step": "ATTACK",

@@ -661,7 +661,8 @@
       "to": "self",
       "per": {
        "type": "NexusBrave"
-      }
+      },
+      "live": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, during this turn, for each Brave on all your Grandwalker Nexuses, this Spirit gets +5000 BP."
@@ -682,7 +683,8 @@
       "to": "self",
       "per": {
        "type": "NexusBrave"
-      }
+      },
+      "live": true
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
@@ -1126,12 +1128,13 @@
       },
       "then": [
        {
-        "do": "TURN_SUMMON_TAX",
+        "do": "OPP_LV_COST_UP",
         "n": 3,
         "match": {
          "colorsGe": 6,
          "costLe": 4
-        }
+        },
+        "nexus": true
        }
       ],
       "ask": true
@@ -1355,23 +1358,23 @@
     ],
     "actions": [
      {
-      "do": "TURN_SUMMON_TAX",
-      "n": 1
+      "do": "OPP_LV_COST_UP"
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) During this turn, increase the LV cost of every opposing Spirit/Ultimate by +1."
    },
    {
-    "trigger": "OPP_START_ATTACK",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "LIFE_CORE_SHIELD",
-      "coresGe": 3
-     }
-    ]
+    "flag": "LIFE_SAFE_CORES",
+    "to": "self",
+    "coresGe": 3,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
    }
   ]
  },
@@ -2884,7 +2887,10 @@
       }
      }
     ],
-    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -2907,7 +2913,10 @@
       }
      }
     ],
-    "raw": "During Brave [LV2][LV3] (When Attacks) Unless the opponent discards a Magic card from their Hand, once per turn, this Spirit refreshes."
+    "raw": "During Brave [LV2][LV3] (When Attacks) Unless the opponent discards a Magic card from their Hand, once per turn, this Spirit refreshes.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -3979,14 +3988,60 @@
   "image": "BS72-076.png",
   "block": "72",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "(Can't Stack) When this card is revealed from the deck by the effect of your \"Contractor Lugh\" Grandwalker Nexus, or your \"Martial\" family Spirit effect, you can add it to the Hand.",
-   "Flash",
-   "Destroy an opposing 10000 BP or less Spirit.",
-   "When any 5000 BP or less target is destroyed via this effect, you can return this card to the Hand."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "viaFxOf": {
+      "anyOf": [
+       {
+        "name": [
+         "MartialArtsContractor Lugh"
+        ]
+       },
+       {
+        "type": "Spirit",
+        "family": [
+         "Martial"
+        ]
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "MAGIC_TO_HAND",
+     "if": {
+      "destroyedBpLe": 5000
+     },
+     "may": true
+    }
+   ]
+  }
  },
  {
   "id": "BS72-077",
@@ -8690,7 +8745,7 @@
     ]
    },
    {
-    "trigger": "ALLY_LIFE_HIT",
+    "trigger": "ALLY_UNBLOCKED",
     "other": true,
     "lv": [
      2,
@@ -9784,7 +9839,8 @@
      "family": [
       "Prismwing"
      ]
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -9802,7 +9858,8 @@
     },
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -12823,18 +12880,20 @@
     },
     "actions": [
      {
-      "do": "SOUL_TO_NEXUS",
-      "match": {
-       "name": [
-        "Contractor Ometeotl"
-       ]
-      }
-     },
-     {
-      "do": "SUMMON_MIRAGE_SELF",
-      "if": {
-       "prev": true
-      }
+      "do": "BY",
+      "cost": {
+       "do": "SOUL_TO_NEXUS",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_MIRAGE_SELF"
+       }
+      ]
      }
     ],
     "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) When your \"Lava Fish\" family Spirit/Ultimate attacks, you can send two cores, besides (Soul Core), from your Trash to that target."
@@ -14473,7 +14532,10 @@
       "n": 3
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can send out one of your \"Fungal Bed\" Tokens. Then, (Once per Turn: Same Name) you can put one core from the Void each to three of your \"Fungal Bed\"."
+    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can send out one of your \"Fungal Bed\" Tokens. Then, (Once per Turn: Same Name) you can put one core from the Void each to three of your \"Fungal Bed\".",
+    "if": {
+     "hasName": "Contractor Yum-Kaax"
+    }
    }
   ],
   "burst": {
@@ -16217,7 +16279,8 @@
      "family": [
       "Prismwing"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },
@@ -22431,7 +22494,10 @@
      }
     ],
     "alsoAdvent": true,
-    "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh."
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -23466,7 +23532,10 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Indra\", you can return an opposing LV1/LV2 Spirit to the deckbottom. Then, (Once per Turn: Same Name) you can discard your entire Hand (at least one card). When you've done so, draw four cards from the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Indra\", you can return an opposing LV1/LV2 Spirit to the deckbottom. Then, (Once per Turn: Same Name) you can discard your entire Hand (at least one card). When you've done so, draw four cards from the deckbottom.",
+    "if": {
+     "controlName": "Contractor Indra"
+    }
    }
   ],
   "bicon": [
@@ -23675,7 +23744,8 @@
      "family": [
       "Thunderive"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },
@@ -24336,14 +24406,16 @@
     "once": true,
     "actions": [
      {
-      "do": "NEXUS_SOUL_TO_TRASH"
-     },
-     {
-      "do": "DESTROY",
-      "bpLe": 10000,
-      "if": {
-       "prev": true
-      }
+      "do": "BY",
+      "cost": {
+       "do": "NEXUS_SOUL_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 10000
+       }
+      ]
      }
     ],
     "raw": "[Mirage COST 2] During Set (Flash)(Either Attack Step): once per turn, by sending your Soul Core from your Nexus to the Trash, destroy an opposing 10000 BP or less Spirit. [LV1] When the opponent would activate any Deck-discarding effect, by sending your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus, during this turn, cards can't be discarded from either player's deck.",
@@ -34429,7 +34501,8 @@
     "if": {
      "oppTurn": false,
      "underFamily": "Heavenly Demon King"
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -34987,15 +35060,65 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Accel|Cost 4 ( (Purple Core) (White Core) (Six-Color Core))}}",
-   "Destroy an opposing Spirit with one core or less, or return it to the deckbottom. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2]",
-   "This Spirit's color and symbol are also treated as White."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "purple": 1,
+     "white": 1,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "coresLe": 1,
+         "match": {
+          "type": "Spirit"
+         }
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "to": "deckBottom",
+         "kind": "spirit",
+         "match": {
+          "type": "Spirit",
+          "coresLe": 1
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "{{Accel|Cost 4 ( (Purple Core) (White Core) (Six-Color Core))}} Destroy an opposing Spirit with one core or less, or return it to the deckbottom. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "BSC49-010",
@@ -35668,15 +35791,31 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV1][LV2] (When Summoned)",
-   "You can return a Brave on an opposing Brave Spirit to the Hand. After this effect resolves, you can exhaust an opposing Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_BRAVE",
+      "may": true
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can return a Brave on an opposing Brave Spirit to the Hand. After this effect resolves, you can exhaust an opposing Spirit."
+   }
+  ]
  },
  {
   "id": "BSC49-023",
@@ -35836,13 +35975,197 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Destroyed)",
-   "Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1
+    ],
+    "if": {
+     "not": {
+      "byOpp": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "not": {
+      "byOpp": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     3
+    ],
+    "if": {
+     "not": {
+      "byOpp": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   }
+  ]
  },
  {
   "id": "BSC49-026",
@@ -36702,15 +37025,59 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
-   "[LV2][LV3] (Your Attack Step)",
-   "While your Spirit with \"Holy Life\"-named effects is attacking, unless the opponent sends a core from their Reserve to the Trash, they can't block."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Holy Life"
+    },
+    "pay": 1,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC49-040",
@@ -37012,14 +37379,45 @@
    "12"
   ],
   "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them.",
-   "[LV2]",
-   "All the cards in either player's Trash are unaffected by effects except this one, and their effects can't be used."
-  ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     },
+     {
+      "do": "OPP_HAND_DISCARD_LOOK",
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Magic"
+        },
+        {
+         "keyword": "Accel"
+        }
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them."
+   }
+  ],
+  "residual": [
+   "[LV2] All the cards in either player's Trash are unaffected by effects except this one, and their effects can't be used."
+  ]
  },
  {
   "id": "BSC49-046",
@@ -38810,15 +39208,54 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Opposing Turn)",
-   "While all your Nexuses are Yellow-only, your Nexuses can't be destroyed by opposing effects.",
-   "[LV2] (Either Attack Step)",
-   "When your Spirits with \"Holy Life\"-named effects would leave the Field due to the opponent, you can put a core from the Void to your Life."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "match": {
+     "type": "Nexus"
+    },
+    "if": {
+     "oppTurn": true,
+     "onlyOwn": {
+      "type": "Nexus",
+      "match": {
+       "color": "yellow",
+       "mono": true
+      }
+     }
+    }
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Holy Life"
+    },
+    "if": {
+     "byOpp": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC49-082",
@@ -39211,15 +39648,60 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "(Once per Turn: Same Name) By destroying a Cost 10 or more Spirit you control, put five cores from the Void to your Trash.",
-   "Flash",
-   "(Once per Turn: Same Name) By destroying a Cost 3 or more Spirit you control, put three cores from the Void to your Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BY",
+       "cost": {
+        "do": "DESTROY_OWN",
+        "match": {
+         "costGe": 10,
+         "type": "Spirit"
+        }
+       },
+       "then": [
+        {
+         "do": "VOID_TO_TRASH",
+         "n": 5
+        }
+       ]
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BY",
+       "cost": {
+        "do": "DESTROY_OWN",
+        "match": {
+         "costGe": 3,
+         "type": "Spirit"
+        }
+       },
+       "then": [
+        {
+         "do": "VOID_TO_RESERVE",
+         "n": 3
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "once": "EACH"
+  }
  },
  {
   "id": "BSC49-093",
@@ -39530,15 +40012,57 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "Discard four cards from your decktop. Then, deploy every \"Ancient Battleship\" from your Trash, without paying the cost.",
-   "Flash",
-   "You can summon a \"The AncientBattleship Argo-Golem\" from your Hand. Then, during this turn, give one Spirit/Ultimate +5000 BP."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "MILL",
+       "n": 4
+      },
+      {
+       "do": "DEPLOY_TRASH",
+       "all": true,
+       "match": {
+        "name": [
+         "Ancient Battleship"
+        ],
+        "type": "Nexus"
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "SUMMON_HAND",
+       "match": {
+        "name": [
+         "The AncientBattleship Argo-Golem"
+        ]
+       },
+       "pay": true,
+       "may": true,
+       "from": "hand"
+      },
+      {
+       "do": "BP_TARGET",
+       "n": 5000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "BSC49-102",
@@ -41820,13 +42344,53 @@
    "bp": 5000,
    "costGe": 5
   },
-  "fxComplete": false,
-  "residual": [
-   "During Brave (When Attacks)",
-   "You can discard five cards from your decktop. When you've done so, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's. Then, once per turn, if this Spirit is \"SunDragon\", this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 5,
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "costLeSelf": true,
+      "may": true,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "refresh",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "self": true,
+        "may": true
+       }
+      ],
+      "if": {
+       "selfIs": {
+        "name": [
+         "The SunDragonGod ShineTres",
+         "The SunDragon Sieg-Apollodragon"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "During Brave (When Attacks) You can discard five cards from your decktop. When you've done so, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's. Then, once per turn, if this Spirit is \"SunDragon\", this Spirit can refresh."
+   }
+  ]
  },
  {
   "id": "BSC50-030",

@@ -27,28 +27,30 @@
   "id": "BS24-002",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Ultimate"
-       }
-      }
-     }
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP. While you control any Ultimate, also, this Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Ultimate"
+     }
+    },
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -414,7 +416,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Send two cores from any opposing Spirits to their Reserve. If you control any Ultimate, also, draw two cards."
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Send two cores from any opposing Spirits to their Reserve. If you control any Ultimate, also, draw two cards.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -1065,7 +1068,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, exhaust three opposing Spirits."
+    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, exhaust three opposing Spirits.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

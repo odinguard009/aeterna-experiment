@@ -8,7 +8,7 @@
   const V = FX_ACTIONS.VOID_TO_CARD, vChk = V.chk, vCan = V.can, vRun = V.run, vTxt = V.txt;
   const att = c => (c.ctx && c.ctx.attacker && c.p.spirits.includes(c.ctx.attacker)) ? c.ctx.attacker : null;
   const base = a => { const o = Object.assign({}, a); delete o.orReserve; if (o.to === 'attacker') o.to = 'self'; return o; };
-  V.chk = a => (a.orReserve == null || (a.orReserve === true && ['self', 'anySpirit'].includes(a.to))) && (a.to === 'attacker' ? !a.orReserve && a.match == null && vChk(base(a)) : vChk(base(a)));
+  V.chk = a => (a.orReserve == null || (a.orReserve === true && ['self', 'anySpirit', 'anyCard'].includes(a.to))) && (a.to === 'attacker' ? !a.orReserve && a.match == null && vChk(base(a)) : vChk(base(a)));
   V.txt = a => a.to === 'attacker' ? `put ${a.n} core${a.n === 1 ? '' : 's'} from the Void to the attacking Spirit`
     : vTxt(base(a)) + (a.orReserve ? ', or to your Reserve' : '');
   V.can = (c, a) => a.orReserve ? true : a.to === 'attacker' ? !!att(c) : vCan(c, a);
@@ -20,8 +20,8 @@
     if (!a.orReserve) return vRun(c, a);
     const b = base(a), spiritOk = vCan(c, b);
     let toSpirit = spiritOk;
-    if (spiritOk && !c.p.cpu) toSpirit = (await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, html: `Put ${a.n} core${a.n === 1 ? '' : 's'} from the Void on ${a.to === 'self' ? 'this Spirit' : 'one of your Spirits'} or in your Reserve?`,
-      buttons: [{ label: a.to === 'self' ? 'This Spirit' : 'A Spirit', cls: 'primary', value: true }, { label: 'Reserve', cls: 'blue', value: false }] }, c.p.key)) === true;
+    if (spiritOk && !c.p.cpu) toSpirit = (await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, html: `Put ${a.n} core${a.n === 1 ? '' : 's'} from the Void on ${a.to === 'self' ? 'this Spirit' : a.to === 'anyCard' ? 'one of your Spirits/Nexuses' : 'one of your Spirits'} or in your Reserve?`,
+      buttons: [{ label: a.to === 'self' ? 'This Spirit' : a.to === 'anyCard' ? 'The Field' : 'A Spirit', cls: 'primary', value: true }, { label: 'Reserve', cls: 'blue', value: false }] }, c.p.key)) === true;
     if (toSpirit) return vRun(c, b);
     const m = takeFromVoid(c.p, a.n); c.p.reserve.n += m; c.ctx.put = m; if (!m) { c.ctx.did = false; return; }
     log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} move from the Void to the Reserve.`);

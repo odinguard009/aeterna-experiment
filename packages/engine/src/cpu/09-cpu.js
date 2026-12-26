@@ -6,7 +6,7 @@
 function cpuCanPlay(p, inst) {
   const c = CARDS[inst.id];
   const free = reserveTotal(p) + fieldList(p).reduce((s, f) => s + Math.max(0, Math.min(spare(f), freeTotal(f))), 0);
-  return summonOK(p, c) && effCost(p, c) + minCores(c) <= free;
+  return summonOK(p, c) && effCost(p, c) + minCores(c, p) <= free;
 }
 function cpuLevelUp(p) {
   const keep = cpuPolicy(p).flashKeep(p);
@@ -14,7 +14,7 @@ function cpuLevelUp(p) {
     let best = null;
     for (const f of p.spirits) {
       const k = lvIndex(f), L = CARDS[f.id].levels;
-      if (!L[k] || k + 1 >= L.length) continue;
+      if (!L[k] || k + 1 >= L.length || (!f.exhausted && flagActive(p, 'EXHAUST_ON_CORE_PUT', f))) continue;      // a core put on it would exhaust it (Headspring)
       const need = L[k + 1].cores - totalCores(f);
       if (need <= 0 || need > p.reserve.n - keep) continue;
       const ratio = (L[k + 1].bp - L[k].bp) / need + cpuPolicy(p).levelFlip(p, f, L[k + 1].bp - L[k].bp);
@@ -155,6 +155,8 @@ async function cpuBrave(p) {
 }
 async function cpuAttack(p) {
   for (let g = 0; g < 14 && !G.over; g++) {
+    for (let s; !G.over && !attackStepOver() && (s = cpuShowUp(p));) if (!(await activateFx(p, s.f, s.idx))) break;
+    if (G.over || attackStepOver()) break;
     const plan = cpuPolicy(p).planAttack;
     if (plan) CPU_ATTACK_PLAN = await plan(p);                          // CPU plan P4 (09d)
     const v = await portCpu(p.key, 'attack', []);                       // v0.105.0 (M6 step 4): the host's cpuAnswer re-derives the attacker uid

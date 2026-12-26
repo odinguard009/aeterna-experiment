@@ -165,6 +165,66 @@
   ]
  },
  {
+  "id": "BSC49-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "purple": 1,
+     "white": 1,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "coresLe": 1,
+         "match": {
+          "type": "Spirit"
+         }
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "to": "deckBottom",
+         "kind": "spirit",
+         "match": {
+          "type": "Spirit",
+          "coresLe": 1
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "{{Accel|Cost 4 ( (Purple Core) (White Core) (Six-Color Core))}} Destroy an opposing Spirit with one core or less, or return it to the deckbottom. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC49-010",
   "fxComplete": true,
   "effects": [
@@ -272,6 +332,32 @@
   ]
  },
  {
+  "id": "BSC49-022",
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_BRAVE",
+      "may": true
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can return a Brave on an opposing Brave Spirit to the Hand. After this effect resolves, you can exhaust an opposing Spirit."
+   }
+  ]
+ },
+ {
   "id": "BSC49-024",
   "fxComplete": true,
   "effects": [
@@ -311,6 +397,198 @@
   "highSpeed": true,
   "mechanics": [
    "High Speed"
+  ]
+ },
+ {
+  "id": "BSC49-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1
+    ],
+    "if": {
+     "not": {
+      "byOpp": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "not": {
+      "byOpp": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     3
+    ],
+    "if": {
+     "not": {
+      "byOpp": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "orReserve": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores from the Void equal to this Spirit's LV to your Field/Reserve. When it is destroyed by the opponent, for each LV this Spirit has, this effect puts +1 core."
+   }
   ]
  },
  {
@@ -556,6 +834,60 @@
   ]
  },
  {
+  "id": "BSC49-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Holy Life"
+    },
+    "pay": 1,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC49-044",
   "fxComplete": true,
   "effects": [
@@ -598,6 +930,47 @@
   ],
   "mechanics": [
    "Accel"
+  ]
+ },
+ {
+  "id": "BSC49-045",
+  "fxComplete": false,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     },
+     {
+      "do": "OPP_HAND_DISCARD_LOOK",
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Magic"
+        },
+        {
+         "keyword": "Accel"
+        }
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them."
+   }
+  ],
+  "residual": [
+   "[LV2] All the cards in either player's Trash are unaffected by effects except this one, and their effects can't be used."
   ]
  },
  {
@@ -1199,6 +1572,110 @@
   ]
  },
  {
+  "id": "BSC49-081",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "match": {
+     "type": "Nexus"
+    },
+    "if": {
+     "oppTurn": true,
+     "onlyOwn": {
+      "type": "Nexus",
+      "match": {
+       "color": "yellow",
+       "mono": true
+      }
+     }
+    }
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Holy Life"
+    },
+    "if": {
+     "byOpp": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC49-092",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BY",
+       "cost": {
+        "do": "DESTROY_OWN",
+        "match": {
+         "costGe": 10,
+         "type": "Spirit"
+        }
+       },
+       "then": [
+        {
+         "do": "VOID_TO_TRASH",
+         "n": 5
+        }
+       ]
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BY",
+       "cost": {
+        "do": "DESTROY_OWN",
+        "match": {
+         "costGe": 3,
+         "type": "Spirit"
+        }
+       },
+       "then": [
+        {
+         "do": "VOID_TO_RESERVE",
+         "n": 3
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "once": "EACH"
+  }
+ },
+ {
   "id": "BSC49-094",
   "fxComplete": true,
   "handUnaffected": true,
@@ -1222,6 +1699,58 @@
      "noAttack": "unbraved"
     }
    ]
+  }
+ },
+ {
+  "id": "BSC49-101",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "MILL",
+       "n": 4
+      },
+      {
+       "do": "DEPLOY_TRASH",
+       "all": true,
+       "match": {
+        "name": [
+         "Ancient Battleship"
+        ],
+        "type": "Nexus"
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "SUMMON_HAND",
+       "match": {
+        "name": [
+         "The AncientBattleship Argo-Golem"
+        ]
+       },
+       "pay": true,
+       "may": true,
+       "from": "hand"
+      },
+      {
+       "do": "BP_TARGET",
+       "n": 5000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
   }
  }
 ]

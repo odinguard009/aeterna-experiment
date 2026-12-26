@@ -136,6 +136,50 @@
   ]
  },
  {
+  "id": "BS71-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "onlyOwn": {
+      "type": "Nexus",
+      "match": {
+       "name": [
+        "Zeus"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS71-009",
   "mechanics": [
    "Manifest"
@@ -382,7 +426,8 @@
       },
       "per": {
        "type": "Counter"
-      }
+      },
+      "live": true
      }
     ],
     "raw": "{{Mirage|Cost 2 (}} During Set (When Set) (Once per Turn: Same Name) During this turn, every \"Weapon Insect\" family Spirit you control gains +1000 BP for each counter you have.",
@@ -515,14 +560,40 @@
    "Silver Wheel",
    "Ultra Armor"
   ],
+  "fxComplete": true,
   "effects": [
    {
+    "trigger": "ACTIVATE",
+    "silverWheel": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "once": false,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORE_TO_COUNT",
+      "if": {
+       "controlName": "Contractor Brigit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", send a core, besides (Soul Core), from your Trash to the Counter Area."
+   },
+   {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "to": "self",
     "lv": [
      2
     ],
+    "flag": "UNAFFECTED",
+    "to": "self",
     "from": {
      "colors": [
       "red",
@@ -536,10 +607,6 @@
      ]
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", send a core, besides , from your Trash to the Counter Area."
   ]
  },
  {
@@ -768,10 +835,58 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) If your Life is three or more, during this turn, you can give an opposing Spirit/Ultimate -5000 BP. When it is brought to 0 BP via this effect, return it to the deckbottom, and draw a card from the deckbottom.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "lifeGe": 3
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true,
+      "drawN": 1,
+      "drawBottom": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If your Life is three or more, during this turn, you can give an opposing Spirit/Ultimate -5000 BP. When it is brought to 0 BP via this effect, return it to the deckbottom, and draw a card from the deckbottom."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {

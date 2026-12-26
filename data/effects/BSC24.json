@@ -4,18 +4,14 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ]
  },
@@ -90,7 +86,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core)(Soul Core) was used to pay the summon cost, also, put a core from the Void to another Spirit you control."
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core) was used to pay the summon cost, also, put a core from the Void to another Spirit you control."
    }
   ]
  },

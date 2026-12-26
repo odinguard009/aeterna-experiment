@@ -57,3 +57,9 @@ mk = lambda *lv: {'text': t, 'effects': [{'trigger': 'SUMMONED', 'lv': x, 'actio
 print(json.dumps([A.level_unheaded(mk([1])), A.level_unheaded(mk([1, 2])), A.level_unheaded(mk([1], [2]))]))`);
   assert.deepEqual(r, [[['LEVEL', 'SUMMONED']], [], []]);
 });
+test('CL09 ULTIMATE flags a Spirit-only clause that reaches Ultimates on a card naming an Ultimate elsewhere', () => {
+  const r = py(`t = '[LV1] (When Attacks) Exhaust an opposing Spirit. If you control any Ultimate, draw a card.'
+mk = lambda t, **e: {'text': t, 'effects': [dict({'trigger': 'ATTACKS', 'actions': [{'do': 'EXHAUST_OPP', 'n': 1}]}, **e)]}
+print(json.dumps([A.ultimate_reach(mk(t)), A.ultimate_reach(mk(t, spiritOnly=True)), A.ultimate_reach(mk('Exhaust an opposing Spirit/Ultimate.')), A.ultimate_reach(mk('Exhaust an opposing Spirit.'))]))`);
+  assert.deepEqual(r, [[['ULTIMATE', 'EXHAUST_OPP']], [], [], []]);
+});

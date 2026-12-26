@@ -1980,17 +1980,13 @@
   ],
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV2] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": false,
@@ -5635,15 +5631,17 @@
     "once": true,
     "actions": [
      {
-      "do": "HAND_TO_REMOVED",
-      "any": true
-     },
-     {
-      "do": "DESTROY",
-      "coresLe": 3,
-      "if": {
-       "prev": true
-      }
+      "do": "BY",
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "any": true
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "coresLe": 3
+       }
+      ]
      }
     ]
    }
@@ -13463,19 +13461,15 @@
     }
    },
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -31349,7 +31343,10 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31393,7 +31390,10 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31437,7 +31437,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31483,7 +31486,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31527,7 +31533,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35611,7 +35620,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Evil Shadow"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35656,7 +35668,10 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35700,7 +35715,10 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35744,7 +35762,10 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Armed Machine"
+   ]
   },
   "fxComplete": false,
   "residual": [

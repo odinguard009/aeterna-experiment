@@ -842,7 +842,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit."
+    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",

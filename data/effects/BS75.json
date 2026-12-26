@@ -1326,7 +1326,10 @@
      }
     ],
     "alsoAdvent": true,
-    "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh."
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1937,7 +1940,10 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Indra\", you can return an opposing LV1/LV2 Spirit to the deckbottom. Then, (Once per Turn: Same Name) you can discard your entire Hand (at least one card). When you've done so, draw four cards from the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Indra\", you can return an opposing LV1/LV2 Spirit to the deckbottom. Then, (Once per Turn: Same Name) you can discard your entire Hand (at least one card). When you've done so, draw four cards from the deckbottom.",
+    "if": {
+     "controlName": "Contractor Indra"
+    }
    }
   ],
   "leaveSummon": {
@@ -2071,7 +2077,8 @@
      "family": [
       "Thunderive"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },
@@ -2385,14 +2392,16 @@
     "once": true,
     "actions": [
      {
-      "do": "NEXUS_SOUL_TO_TRASH"
-     },
-     {
-      "do": "DESTROY",
-      "bpLe": 10000,
-      "if": {
-       "prev": true
-      }
+      "do": "BY",
+      "cost": {
+       "do": "NEXUS_SOUL_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 10000
+       }
+      ]
      }
     ],
     "raw": "[Mirage COST 2] During Set (Flash)(Either Attack Step): once per turn, by sending your Soul Core from your Nexus to the Trash, destroy an opposing 10000 BP or less Spirit. [LV1] When the opponent would activate any Deck-discarding effect, by sending your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus, during this turn, cards can't be discarded from either player's deck.",

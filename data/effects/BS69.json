@@ -93,7 +93,8 @@
      "family": [
       "Primordial",
       "Reptile Beast"
-     ]
+     ],
+     "noUlt": true
     },
     "if": {
      "nexusGe": {
@@ -532,22 +533,24 @@
     ],
     "actions": [
      {
-      "do": "DESTROY_OWN_NEXUS_FAMILY",
-      "family": "Primordial"
-     },
-     {
-      "do": "SUMMON_MIRAGE_SELF_PAID",
-      "if": {
-       "prev": true
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY_OWN_NEXUS_FAMILY",
+       "family": "Primordial"
       },
-      "costN": 1
-     },
-     {
-      "do": "DESTROY",
-      "bpLe": 10000,
-      "if": {
-       "prev": true
-      }
+      "then": [
+       {
+        "do": "SUMMON_MIRAGE_SELF_PAID",
+        "costN": 1
+       },
+       {
+        "do": "DESTROY",
+        "bpLe": 10000,
+        "if": {
+         "prev": true
+        }
+       }
+      ]
      }
     ],
     "raw": "During Set Flash - (Either Attack Step) By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate.",
@@ -701,7 +704,10 @@
         "Hermes"
        ]
       },
-      "may": true
+      "may": true,
+      "types": [
+       "Nexus"
+      ]
      },
      {
       "do": "DISCARD_FIELD_MAGIC",
@@ -985,9 +991,6 @@
       "do": "VOID_TO_CARD",
       "n": 2,
       "to": "anySpirit",
-      "if": {
-       "controlName": "Contractor Hermes"
-      },
       "may": true
      },
      {
@@ -1005,7 +1008,10 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) If you control any \"Contractor Hermes\", you can put two cores from the Void to any of your Spirits. Then, you can banish every card in the opposing Trash. When this effect banishes four or more cards, the opponent puts a card from their Hand to their Removed Zone.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "if": {
+     "controlName": "Contractor Hermes"
+    }
    },
    {
     "trigger": "OPP_REMOVED",
@@ -1415,12 +1421,46 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{ua|Purple/Green}}",
-   "This Spirit is unaffected by opposing Purple/Green Spirit/Ultimate/Nexus/Magic effects.",
-   "[LV2]",
-   "When you're summoning a White-only \"Devotee\"/\"Concluser\" family Spirit card, fulfill two of its reduction symbols."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "FREE_REDUCTION",
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "color": "white",
+     "mono": true,
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    }
+   }
   ]
  },
  {
@@ -1605,11 +1645,79 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Kinich-Ahau\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom. When it manis, this effect draws +1 card.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Kinich-Ahau",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "viaManifest": false
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom. When it manis, this effect draws +1 card."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "viaManifest": true
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom. When it manis, this effect draws +1 card."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -1617,9 +1725,31 @@
   "mechanics": [
    "Holy Life"
   ],
+  "fxComplete": true,
   "effects": [
    {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV1",
+      "turn": true
+     }
+    ]
+   },
+   {
     "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
     "self": true,
     "actions": [
      {
@@ -1627,16 +1757,8 @@
       "n": 1
      }
     ],
-    "lv": [
-     2,
-     3
-    ],
     "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] When this Spirit would leave the Field due to the opponent, during this turn, an opposing Spirit/Ultimate is treated as being on its lowest level."
   ]
  },
  {
@@ -1696,13 +1818,68 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Your counter +1.",
-   "Then, (Once per Turn: Same Name) if the opposing Life is at two/three, and you control any \"Contractor Kinich-Ahau\", during this battle, this Spirit is unaffected by opposing effects.",
-   "[LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "safe",
+      "sameName": true,
+      "then": [
+       {
+        "do": "SELF_UNAFFECTED_TURN",
+        "battle": true
+       }
+      ],
+      "if": {
+       "oppLifeGe": 2,
+       "not": {
+        "oppLifeGe": 4
+       },
+       "controlName": "Contractor Kinich-Ahau"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -1726,16 +1903,16 @@
   "mechanics": [
    "Holy Life"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ALLY_LIFE_HIT",
-    "self": true,
     "lv": [
      1,
      2,
      3
     ],
+    "self": true,
     "actions": [
      {
       "do": "VOID_TO_LIFE",
@@ -1743,10 +1920,35 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
    }
-  ],
-  "residual": [
-   "LV2-3 Ultra Holy Life (When Attacks): when blocked draw from the deckbottom; when not blocked put a Void core on your Life"
   ]
  },
  {
@@ -2557,6 +2759,55 @@
   }
  },
  {
+  "id": "BS69-080",
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Gaia"
+    ]
+   },
+   "gwCore": 1,
+   "gwColor": "red"
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpRank": "lowest"
+    },
+    {
+     "do": "ONCE",
+     "key": "back",
+     "sameName": true,
+     "then": [
+      {
+       "do": "BY",
+       "cost": {
+        "do": "DESTROY_OWN_NEXUS_FAMILY",
+        "family": "Primordial"
+       },
+       "then": [
+        {
+         "do": "MAGIC_TO_HAND"
+        }
+       ],
+       "ask": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
   "id": "BS69-083",
   "fxComplete": true,
   "effects": [
@@ -2648,6 +2899,10 @@
      },
      "count": 3
     }
+   ],
+   "spiritOnly": [
+    0,
+    1
    ]
   },
   "handCost": {
@@ -3189,7 +3444,8 @@
        ]
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ],
   "manifest": {

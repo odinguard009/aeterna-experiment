@@ -402,6 +402,116 @@
   ]
  },
  {
+  "id": "BS70-014",
+  "fxComplete": true,
+  "banishTo": {
+   "to": "summon"
+  },
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Hera"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can +1 core to one of your \"Hera\" Grandwalker Nexuses."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 4,
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can discard a Cost 4 or less Magic card on the opposing Field."
+   }
+  ]
+ },
+ {
+  "id": "BS70-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "c",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "MILL",
+      "n": 2,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "c",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "MILL",
+      "n": 2,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_PER_TRASH",
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "color": "purple"
+      },
+      "per": 3
+     }
+    ],
+    "raw": "[LV2] (When Attacks) For every three Purple \"Devotee\"/\"Concluser\" family cards in your Trash, send a core from a single opposing Spirit/Ultimate to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "BS70-021",
   "mechanics": [
    "Manifest"
@@ -867,7 +977,8 @@
      "family": [
       "Frostling"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },

@@ -83,18 +83,14 @@
     "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus."
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true
    }
   ]
  },

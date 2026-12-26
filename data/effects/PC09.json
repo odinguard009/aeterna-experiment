@@ -1,0 +1,68 @@
+[
+ {
+  "id": "PC09-X03",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 0,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SWAP_HAND_WITH_FIELD",
+      "match": {
+       "name": [
+        "Shinjou Hinaki"
+       ],
+       "type": "Spirit",
+       "costIn": [
+        4,
+        7
+       ]
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "team": "Luminas"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "team": "Luminas"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUBJECT_COST_BATTLE",
+      "n": 3
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -10,7 +10,7 @@ import { join, dirname } from 'node:path';
 import { listJs } from './src_parts.mjs';
 import { fileURLToPath } from 'node:url';
 
-export const SCHEMA_VERSION = 672;
+export const SCHEMA_VERSION = 674;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'packages/engine/src');
 export const SCHEMA_PATH = join(ROOT, 'packages/engine/fx-schema.json');
@@ -181,7 +181,7 @@ export function buildSchema(opts = {}) {
     }
   }
   // 4. effect, Burst and card fields read by the parsers
-  const effectFields = uniq(fieldsIn(fnBody(all, 'parseEffects'), 'e').concat(fieldsIn(fnBody(all, 'invokeParse'), 'e')));
+  const effectFields = uniq(fieldsIn(fnBody(all, 'parseEffects'), 'e').concat(fieldsIn(fnBody(all, 'invokeParse'), 'e'), fieldsIn((/const STATIC_PARSE = \{[\s\S]*?\n\};/.exec(all) || [''])[0], 'e')));
   const burstFields = uniq(fieldsIn(fnBody(all, 'parseBurst'), 'b').concat(['when', 'actions']));
   // parseCard delegates its levels and Magic sections to parseLevels / parseMagicOf (v0.106.0 split),
   // so the card and Magic fields are the union of the three bodies.

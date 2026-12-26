@@ -57,21 +57,17 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "raw": "[LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. Also, if you have one counter or more, this Spirit gains +3000 BP.",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000,
-      "if": {
-       "counterGe": 1
-      }
-     }
-    ]
+    "bp": 3000,
+    "to": "self",
+    "if": {
+     "counterGe": 1
+    },
+    "attackingOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -893,6 +889,9 @@
        }
       ]
      }
+    ],
+    "spiritOnly": [
+     0
     ]
    },
    {
@@ -923,6 +922,9 @@
        }
       ]
      }
+    ],
+    "spiritOnly": [
+     0
     ]
    }
   ],
@@ -1592,19 +1594,14 @@
     }
    },
    {
-    "trigger": "ATTACKS",
-    "alsoBlocks": true,
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 8000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) This Spirit gains +8000 BP."
+    "bp": 8000,
+    "to": "self",
+    "fightingOnly": true
    },
    {
     "trigger": "ATTACKS",

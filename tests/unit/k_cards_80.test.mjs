@@ -102,8 +102,7 @@ test('K-817 VOID_TO_NEXUS_LV: Void cores fill a Nexus up to its LV2 threshold an
 test('K-818 per.type Hand: BS16-049 gets +1000 BP per card in the opposing Hand when it attacks', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = true; O.hand = [1, 2, 3, 4].map(() => BS.mkInst('BS01-001'));
-    const s = BS.mkInst('BS16-049'); s.cores = 1; P.spirits = [s]; const act = BS.CARDS['BS16-049'].effects[0].actions[0]; const b0 = s.bpMod || 0;
-    await BS.FX_ACTIONS.BP_PLUS.run({ p: P, opp: O, src: s, ctx: {} }, act); return [(s.bpMod || 0) - b0, BS.FX_ACTIONS.BP_PLUS.chk(act)]; })()`);
+    const s = BS.mkInst('BS16-049'); s.cores = 1; P.spirits = [s]; const b0 = BS.bpOf(s); G.attacker = s; const up = BS.bpOf(s) - b0; G.attacker = null; return [up, BS.bpOf(s) === b0]; })()`);
   assert.deepEqual(r, [4000, true], JSON.stringify(r));
 });
 

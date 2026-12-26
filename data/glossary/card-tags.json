@@ -82801,9 +82801,9 @@
   "A_MILL"
  ],
  "BSC46-RV001": [
-  "T_ALLY_SUMMONED",
   "A_VOID",
-  "C_LEVEL"
+  "C_LEVEL",
+  "M_OPTIONAL"
  ],
  "BSC46-RV002": [
   "T_SUMMONED",
@@ -82832,12 +82832,10 @@
  ],
  "BSC46-RV005": [
   "T_SUMMONED",
-  "T_ALLY_ATTACKS",
-  "T_MIRAGE_LIFE",
   "A_SUMMON_FREE",
   "A_EXHAUST",
   "C_LEVEL",
-  "K_MIRAGE"
+  "K_BURST"
  ],
  "BSC46-RV006": [
   "T_SUMMONED",
@@ -82848,8 +82846,6 @@
   "A_DESTROY_TOTAL"
  ],
  "BSC46-RV007": [
-  "T_SUMMONED",
-  "T_ALLY_LOST",
   "A_SUMMON_FREE",
   "C_LEVEL",
   "M_OPTIONAL"
@@ -83354,13 +83350,15 @@
  ],
  "CB31-RV001": [
   "T_SUMMONED",
+  "T_ATTACKS",
   "A_REVEAL_DECK",
-  "C_OPP_TURN",
   "C_LEVEL",
-  "M_OPTIONAL"
+  "M_OPTIONAL",
+  "M_BY_DOING"
  ],
  "CB31-RV002": [
   "T_ATTACKS",
+  "C_ONCE",
   "C_LEVEL",
   "M_OPTIONAL",
   "M_BY_DOING"

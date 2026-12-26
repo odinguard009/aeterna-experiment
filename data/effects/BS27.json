@@ -71,18 +71,14 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
     "braved": true,
-    "raw": "When Braved [LV2] (When Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
     "trigger": "SUMMONED",
@@ -312,16 +308,22 @@
     "raw": "[LV1][LV2][LV3] (When Summoned) Put three cores from the Void to this Spirit."
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "bp": 10000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      2,
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 10000
-     },
      {
       "do": "DRAW",
       "n": 2,
@@ -376,6 +378,17 @@
     }
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true,
+    "bp": 5000,
+    "to": "self",
+    "fightingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "alsoBlocks": true,
     "lv": [
@@ -387,10 +400,6 @@
       "do": "BOUNCE_OPP",
       "to": "hand",
       "kind": "nexus"
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 5000
      }
     ],
     "braved": true,
@@ -580,17 +589,13 @@
     "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Braved Spirit with cost 8 or below."
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV2] (When Attacks) The Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ]
  },

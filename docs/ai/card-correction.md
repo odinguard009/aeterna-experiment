@@ -21,3 +21,6 @@ Why: the owner often sees an effect in the engine that is not what the card says
 - Tests per card for every complete card do not exist (S2); the round-trip wording check is blocked until the wording prints conditions and filters.
 - The `raw` tie has no recorded source (hand, scored, positional), so a wrong tie cannot be told from a wrong effect without reading. Recording the source when `effect_raw.py` writes it is the next step; a count per source would also show whether the v0.246.0 positional fallback ties wrongly.
 - Gate not built: refusing to mark a card complete unless its effects carry `raw` and pass these checks (it touches the Lane K tools, which are paused).
+
+## Receipts: read what happened, not the data (2026-12-26)
+`node tools/card_receipts.mjs --file ids.txt` runs every effect of the cards on a full and on a bare board and writes what changed next to the text (`build/receipts.md`; `--text file.json` for the official Japanese text, `--random N --seed S` for a sample). Every card that becomes complete is read once through its receipts before the release; a static effect shows "nothing" when it changes no number, so it needs a unit test.

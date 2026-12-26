@@ -694,7 +694,8 @@
       "ask": true
      }
     ],
-    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, by destroying an opposing Cost 5 or less Spirit, put a core from Void to your Reserve."
+    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, by destroying an opposing Cost 5 or less Spirit, put a core from Void to your Reserve.",
+    "spiritOnly": true
    }
   ]
  },
@@ -706,15 +707,11 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "[When Braved] (When Brave Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,

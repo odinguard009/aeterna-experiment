@@ -41,8 +41,8 @@ test('U08 a Brave cannot combine with an Ultimate', async () => {
 });
 test('U09 Ven-Danta Contract Advent onto an Awakened Dragon Spirit needs Mitra and 3 counters, then returns an opposing Spirit to the deck bottom', async () => {
   const r = await ev(`const ek = sp('${EK}', P, 2); P.reserve.soul = true; P.count = 3; const v = hd('${VEN}'); const t = sp('${HOUND}', O, 1);
-    const a = BS.contractAdventTargets(P, v, 'main').length; nx('${MITRA}'); const b = BS.contractAdventTargets(P, v, 'main').length;
-    await BS.doContractAdvent(P, v, ek, 'main'); return [a, b, P.spirits.includes(v), O.spirits.includes(t), O.deck[O.deck.length - 1] === t];`);
+    G.step = 5; const a = BS.contractAdventTargets(P, v, 'flash').length; nx('${MITRA}'); const b = BS.contractAdventTargets(P, v, 'flash').length;
+    await BS.doContractAdvent(P, v, ek, 'flash'); return [a, b, P.spirits.includes(v), O.spirits.includes(t), O.deck[O.deck.length - 1] === t];`);
   assert.deepEqual(r, [0, 1, true, false, true]);
 });
 test('U10 Contract Advent cannot stack onto an Ultimate', async () => {

@@ -10435,21 +10435,17 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "raw": "[LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. Also, if you have one counter or more, this Spirit gains +3000 BP.",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000,
-      "if": {
-       "counterGe": 1
-      }
-     }
-    ]
+    "bp": 3000,
+    "to": "self",
+    "if": {
+     "counterGe": 1
+    },
+    "attackingOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -12620,6 +12616,9 @@
        }
       ]
      }
+    ],
+    "spiritOnly": [
+     0
     ]
    },
    {
@@ -12650,6 +12649,9 @@
        }
       ]
      }
+    ],
+    "spiritOnly": [
+     0
     ]
    }
   ],
@@ -14751,19 +14753,14 @@
     }
    },
    {
-    "trigger": "ATTACKS",
-    "alsoBlocks": true,
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 8000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) This Spirit gains +8000 BP."
+    "bp": 8000,
+    "to": "self",
+    "fightingOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -18048,7 +18045,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -22162,7 +22160,7 @@
    "Diva",
    "Private Wear"
   ],
-  "text": "[Team: Twilight Gothic]\n\n[LV1][LV2][LV3] (When Summoned)\nFor each Song Magic card on your Field, destroy an opposing 5000 BP or less Spirit.\n\n[LV3] (Your Attack Step)\nAfter the step ends, if (Soul Core)(Soul Core) is on this Spirit, (Your Refresh Step) occurs once. This effect can only be used once per turn.",
+  "text": "[Team: Twilight Gothic]\n\n[LV1][LV2][LV3] (When Summoned)\nFor each Song Magic card on your Field, destroy an opposing 5000 BP or less Spirit.\n\n[LV3] (Your Attack Step)\nAfter the step ends, if (Soul Core) is on this Spirit, (Your Refresh Step) occurs once. This effect can only be used once per turn.",
   "image": "BSC37-RV006.png",
   "block": "7",
   "saga": 11,
@@ -33501,7 +33499,11 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "costGe": 4,
+   "familyAll": [
+    "Kamen",
+    "Mounted Warrior"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33545,7 +33547,11 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "costGe": 5,
+   "familyAll": [
+    "Kamen",
+    "Mounted Warrior"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37178,7 +37184,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Tekkadan"
+   ],
+   "family": [
+    "MS",
+    "Support Fighter"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37271,7 +37283,13 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "familyAll": [
+    "Tekkadan"
+   ],
+   "family": [
+    "MS",
+    "Support Fighter"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41431,7 +41449,11 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "costGe": 4,
+   "familyAll": [
+    "Kamen",
+    "Fencer"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41478,7 +41500,11 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "costGe": 3,
+   "familyAll": [
+    "Kamen",
+    "Ogre Wizard"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41520,7 +41546,11 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "costGe": 4,
+   "familyAll": [
+    "Kamen",
+    "Fencer"
+   ]
   },
   "fxComplete": false,
   "residual": [

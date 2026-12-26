@@ -14,7 +14,7 @@ test('K-442 data: both Eternal cards carry their printed clauses', async () => {
     const c = BS.CARDS[id];
     return [id, c.implemented === true, (c.effects || []).map(e => e.trigger).join(',')];
   }));
-  assert.deepEqual(r, [['BS19-027', true, 'ATTACKS,ATTACKS'], ['BS35-037', true, 'BLOCKS,STATIC,OPP_ATTACKS']], JSON.stringify(r));
+  assert.deepEqual(r, [['BS19-027', true, 'ATTACKS,ATTACKS'], ['BS35-037', true, 'STATIC,STATIC,OPP_ATTACKS']], JSON.stringify(r));
 });
 
 test('K-443 BS19-027 LV2 (When Attacks): the first attack of the turn refreshes it', async () => {

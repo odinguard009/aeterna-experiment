@@ -40,17 +40,13 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV2] (When Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -505,16 +501,22 @@
   "id": "BS20-031",
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 3000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
      2
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     },
      {
       "do": "BP_MINUS",
       "n": 3000,
@@ -598,19 +600,25 @@
     }
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "bp": 2000,
+    "to": "self",
+    "per": {
+     "type": "Spirit"
+    },
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      2,
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "per": {
-       "type": "Spirit"
-      }
-     },
      {
       "do": "DRAW",
       "n": 1,
@@ -837,19 +845,12 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "actions": [
-     {
-      "do": "LV_UP_TURN",
-      "self": true
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Treat this Spirit as being one level higher."
+    "trigger": "STATIC",
+    "flag": "LV_PLUS",
+    "to": "self",
+    "if": {
+     "selfAttacking": true
+    }
    }
   ]
  },
@@ -1000,15 +1001,11 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "[When Braved] (When Brave Attacks) This Spirit gains +4000 BP."
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true

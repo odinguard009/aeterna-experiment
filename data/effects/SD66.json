@@ -22,6 +22,49 @@
   ]
  },
  {
+  "id": "SD66-003",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 12000
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "from": "hand"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon/deploy a \"Scarlet Flame\" family Brave card/Nexus card from your Hand, without paying the cost."
+   }
+  ]
+ },
+ {
   "id": "SD66-004",
   "fxComplete": false,
   "residual": [
@@ -97,6 +140,56 @@
     "raw": "[LV2][LV3] (When Attacks) Your counter +1. Then, destroy an opposing Nexus."
    }
   ]
+ },
+ {
+  "id": "SD66-009",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "SUMMON_HAND",
+       "match": {
+        "name": [
+         "Top Buddy, Aibou"
+        ]
+       },
+       "pay": true,
+       "may": true,
+       "from": "soulOrUnder"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 10000,
+       "to": "pick",
+       "match": {
+        "name": [
+         "Sieg"
+        ],
+        "notName": [
+         "SiegeTrooper"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "SD66-CP01",

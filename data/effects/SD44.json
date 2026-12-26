@@ -52,7 +52,18 @@
      {
       "do": "REFRESH_SPIRIT",
       "self": true
-     },
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) (Red Core): Draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
      {
       "do": "DRAW",
       "n": 1,

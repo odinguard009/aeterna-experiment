@@ -667,7 +667,7 @@ test('K-989 sameLvBattle condition is true only when both battlers have the same
     const att = BS.mkInst('BS03-008'); att.cores = 1; const blk = BS.mkInst('BS03-008'); blk.cores = 1; P.spirits.push(att); O.spirits.push(blk); const out = [];
     const q = () => BS.fxIf(P, O, { sameLvBattle: true }, { selfInst: att });
     G.attacker = att; G.blocker = blk; out.push(q()); blk.cores = 9; out.push(q()); G.blocker = null; out.push(q()); G.attacker = null;
-    const e = BS.CARDS['BS03-008'].effects.find(x => x.trigger === 'ALLY_BLOCKED'); out.push(e.self, e.actions[0].n, BS.CARDS['BS04-041'].effects.some(x => x.trigger === 'BLOCKS' && x.if && x.if.sameLvBattle));
+    const e = BS.CARDS['BS03-008'].effects.find(x => x.trigger === 'ALLY_BLOCKED'); out.push(e.self, e.actions[0].n, BS.CARDS['BS04-041'].effects.some(x => x.blockingOnly && x.if && x.if.sameLvBattle));
     return out; })()`);
   assert.deepEqual(r, [true, false, false, true, 3000, true], JSON.stringify(r));
 });
@@ -746,12 +746,12 @@ test('K-998 OPP_HAND_UP cards fire once per event (BS43-084, BS31-042 discard, B
   assert.deepEqual(r, ['OPP_DISCARD1', 'OPP_DISCARD1', 'VOID_TO_RESERVE1'], JSON.stringify(r));
 });
 
-test('K-999 LV_UP_TURN self: BS20-048 attacking is treated as one LV higher this turn (BS20-048)', async () => {
+test('K-999 LV_UP_TURN self: BS20-048 attacking is treated as one LV higher only while it attacks (BS20-048)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player; P.spirits.length = 0;
     const s = BS.mkInst('BS20-048'); s.cores = BS.CARDS['BS20-048'].levels[0].cores; P.spirits.push(s); G.turn = 'player';
-    const before = BS.lvIndex(s); await BS.fireFx(P, 'ATTACKS', s, {}); return [before, BS.lvIndex(s), s.lvPlusTurn === true]; })()`);
-  assert.deepEqual(r, [0, 1, true], JSON.stringify(r));
+    const before = BS.lvIndex(s); G.attacker = s; const on = BS.lvIndex(s); G.attacker = null; return [before, on, BS.lvIndex(s)]; })()`);
+  assert.deepEqual(r, [0, 1, 0], JSON.stringify(r));
 });
 
 test('K-1000 match.redColorsGe: BS09-003 gives +2000 BP only to own Spirits with reduction symbols of two or more colors, in the own attack step', async () => {
@@ -1044,7 +1044,7 @@ test('K-1028 BS34-007/BS29-001 extra symbol at Lv3 while attacking; BS40-RV003 d
     const a = BS.mkInst('BS29-001'); a.cores = 7; P.spirits.push(a); G.attacker = a; const x = BS.attackSymbols(a); a.cores = 2; const y = BS.attackSymbols(a);
     const b = BS.mkInst('BS34-007'); b.cores = 5; P.spirits.push(b); G.attacker = b; const b0 = BS.attackSymbols(b); b.soul = true; const b1 = BS.attackSymbols(b);
     G.attacker = null; const c = BS.mkInst('BS40-RV003'); c.cores = 3; P.spirits.push(c); const c0 = BS.attackSymbols(c); const id = Object.keys(BS.CARDS)[5]; P.hand.length = 0; P.hand.push(BS.mkInst(id));
-    await BS.fireFx(P, 'ATTACKS', c, {}); return [x - y, b1 - b0, P.hand.length, BS.attackSymbols(c) - c0]; })()`);
+    G.attacker = c; G.battleNo = 1; await BS.fireFx(P, 'ATTACKS', c, {}); return [x - y, b1 - b0, P.hand.length, BS.attackSymbols(c) - c0]; })()`);
   assert.deepEqual(r, [1, 1, 0, 1], JSON.stringify(r));
 });
 

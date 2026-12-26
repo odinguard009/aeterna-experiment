@@ -400,9 +400,24 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your Green Spirit effect, if your Hand is at five or less, you can add it to the Hand."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "handLe": 5,
+     "viaFxOf": {
+      "type": "Spirit",
+      "color": "green"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   }
   ]
  },
  {
@@ -1341,6 +1356,56 @@
   "residual": [
    "Main During this turn, give a \"Blood Crystal\" family Spirit you control: \"True-Curse (Your Attack Step) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.\""
   ]
+ },
+ {
+  "id": "BS67-081",
+  "fxComplete": true,
+  "handCost": {
+   "n": 5,
+   "if": {
+    "haveSoul": {
+     "keyword": "~Curse"
+    }
+   }
+  },
+  "colorlessIf": {
+   "not": {
+    "counterGe": 999
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 2,
+     "nexus": true
+    },
+    {
+     "do": "ONCE",
+     "key": "back",
+     "sameName": true,
+     "then": [
+      {
+       "do": "MAGIC_TO_HAND",
+       "may": true
+      }
+     ],
+     "if": {
+      "oppCtrlMatch": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS67-085",

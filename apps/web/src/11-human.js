@@ -344,6 +344,7 @@ async function openFieldModal(key, kind, uid) {
       buttons.push({ label: `🔄 Swap Soul Core of ${nm} with a core here`, cls: 'purple', value: 'swaphere', dis: f.cores < 1 });
     } else buttons.push({ label: '✨ Soul Core is not on your field or Reserve', cls: 'purple', value: 'x', dis: true });
   } else if (mine && G.step === 5 && isSpiritForm(card)) {
+    for (const { idx, e } of activatable(p, f, 'ATTACK')) buttons.push({ label: `✨ ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
     if (G.turnNo === 1) buttons.push({ label: 'No attacks on the first turn', value: 'x', dis: true });
     else if (f.noAB) buttons.push({ label: 'Cannot attack or block', value: 'x', dis: true });
     else if (cantAttack(G.p.player, f)) buttons.push({ label: 'Cannot attack', value: 'x', dis: true });

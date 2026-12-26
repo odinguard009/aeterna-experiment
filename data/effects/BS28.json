@@ -668,7 +668,8 @@
      "notName": [
       "Wonderland Trump Pentans"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },
@@ -1011,7 +1012,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit."
+    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit.",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

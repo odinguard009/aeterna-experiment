@@ -72,7 +72,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -260,6 +261,9 @@
       ]
      }
     }
+   ],
+   "spiritOnly": [
+    2
    ]
   }
  },
@@ -835,7 +839,8 @@
     },
     "if": {
      "sealed": true
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -859,7 +864,8 @@
     },
     "if": {
      "sealed": true
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -970,7 +976,8 @@
      {
       "do": "BP_PLUS",
       "n": 3000,
-      "to": "attacker"
+      "to": "attacker",
+      "battle": true
      },
      {
       "do": "DRAW",

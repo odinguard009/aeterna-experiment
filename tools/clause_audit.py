@@ -11,6 +11,8 @@ Checks (both use the effect's own `raw`; a `raw` tied to the wrong effect would 
   ONCE       the text says "once per turn" but no limit is in the card data (the baseline cards were checked: their engine handler limits them)
   SAMENAME   the printed limit is by card name but the data limits each copy separately
   LEVEL      an effect's `lv` matches no level heading of the card text
+  ULTIMATE   the card names an Ultimate, a clause names only Spirits, and an effect that picks Spirits has no Spirit-only mark (`spiritOnly`,
+             `noUlt`, type Spirit): the engine then lets it reach Ultimates (v0.279: 52 such effects). Baseline cards were read and are right.
   TREATED    the card says it is also treated as a colour but neither `colors` nor an ALSO_TREATED effect gives it (checked on every card
              not marked partial, because such a card can lack all effect data).
 Tried and NOT shipped: a text-verb check (a printed verb no action can perform, an action family no printed word mentions). On a sample of 12 of
@@ -68,7 +70,7 @@ def audit_card(c):
                 and not any(x.get('may') for x in e.get('actions') or [] if isinstance(x, dict))
                 and re.match(r'(?:If [^.]*?, )?[Yy]ou can\b', body)):
             out.append(('OPTIONAL', e.get('trigger')))
-    out += once_missing(c) + level_unheaded(c)
+    out += once_missing(c) + level_unheaded(c) + ultimate_reach(c)
     return out
 
 ONCE_TEXT = re.compile(r'once per turn|same card name once per turn', re.I)
@@ -82,7 +84,7 @@ def once_missing(c):
     blob = json.dumps([data, {k: v for k, v in c.items() if k not in ('text', 'effects', 'note')}])      # card keys such as highSpeedOnce count
     by_name = len(re.findall(r'once per turn\s*:\s*same name|same card name once per turn', text, re.I))
     if by_name == n and any(e.get('once') and not e.get('sameName') for e in data): return [('SAMENAME', 'once')]
-    return [] if re.search(r'once"|"once|Once"', blob) or any(e.get('trigger') == 'ACTIVATE' for e in data) else [('ONCE', 'card')]
+    return [] if re.search(r'once"|"once|Once"', blob) or '"ONCE"' in blob or any(e.get('trigger') == 'ACTIVATE' for e in data) else [('ONCE', 'card')]
 
 def level_set(s):
     out = set()
@@ -98,6 +100,33 @@ def level_unheaded(c):
     allowed, effects = heads | {a | b for a in heads for b in heads}, c.get('effects') or []
     split = lambda e, s: len(s) == 1 and any(s <= h for h in heads) and sum(f.get('trigger') == e.get('trigger') for f in effects) > 1      # "cores equal to this Spirit's LV": one effect per level
     return [('LEVEL', e.get('trigger')) for e in effects if e.get('lv') and e.get('trigger') != 'BRAVE' and frozenset(e['lv']) not in allowed and not split(e, frozenset(e['lv']))]
+
+U_OPP = re.compile(r"\b(?:opposing|opponent's) (?:[\w<>=≤≥/'\"-]+ ){0,7}?Spirits?\b(?!/| or| Magic| card| effect|'s effect)", re.I)
+U_OWN = re.compile(r"\b(?:of your|your|you control|all) (?:[\w<>=≤≥/'\"-]+ ){0,6}?Spirits?\b(?!/| or| Magic| card| effect| Step)|\bSpirits? you control\b", re.I)
+A_OPP = re.compile(r'^(DESTROY|DESTROY_ANY|BOUNCE_OPP|EXHAUST_OPP|HEAVY_EXHAUST_OPP|BP_MINUS|OPP_CORES_TO_(RESERVE|TRASH|VOID)|CANT_BLOCK_OPP|MUST_BLOCK_OPP|TREAT_LV1|TARGET_OPP|DESTROY_TOTAL|OPP_\w*CORES\w*|CANT_ATTACK_BLOCK)$')
+A_OWN = re.compile(r'^(BP_PLUS|BP_TARGET|REFRESH_SPIRIT|VOID_TO_CARD|SYMBOL_TARGET|CORE_GIVE_ANY|VOID_TO_MATCHING|SYMBOL_PLUS|AWAKEN)$')
+U_SAFE = re.compile(r'"Spirit"|"noUlt"|"ultimate"|"nexus": true|"spiritOnly"|"to": "self"|"to": "subject"|Nexus"')
+
+def flat(x):
+    if isinstance(x, dict):
+        if 'do' in x: yield x
+        for v in x.values(): yield from flat(v)
+    elif isinstance(x, list):
+        for v in x: yield from flat(v)
+
+def ultimate_reach(c):
+    """ULTIMATE: the engine makes a card Spirit-only by itself only when its text names no Ultimate at all."""
+    text = re.sub(r'\s+', ' ', TEMPL.sub(' ', c.get('text') or '').replace("'" * 3, ''))
+    if not re.search(r'\bUltimates?\b', text): return []
+    lone = [x for x in re.split(r'\. |, |\[LV|\]|: ', re.sub(r'Ultimate Trigger', 'UT', text)) if 'Ultimate' not in x]
+    opp, own, out = any(U_OPP.search(x) for x in lone), any(U_OWN.search(x) for x in lone), []
+    mg = c.get('magic') or {}
+    for e in (c.get('effects') or []) + [c.get('burst') or {}] + (list(mg['by'].values()) if mg.get('by') else [mg]):
+        if not isinstance(e, dict) or e.get('spiritOnly') or (e.get('match') or {}).get('noUlt'): continue
+        if own and (e.get('trigger') == 'STATIC' and e.get('to') in ('own', 'all') or str(e.get('trigger')).startswith('ALLY_') and not e.get('self') and e.get('trigger') != 'ALLY_LIFE_HIT') and not U_SAFE.search(json.dumps(e.get('match') or {})): out.append(('ULTIMATE', e['trigger']))
+        for a in flat({k: v for k, v in e.items() if k != 'raw'}):
+            if not U_SAFE.search(json.dumps(a)) and (opp and A_OPP.match(a['do']) or own and A_OWN.match(a['do'])): out.append(('ULTIMATE', a['do']))
+    return out
 
 def run():
     found = {}

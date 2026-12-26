@@ -1,5 +1,68 @@
 [
  {
+  "id": "CBX01-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "alsoAdvent": true,
+    "match": {
+     "family": [
+      "Compass"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "viaAdvent": "contract"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "haveAny": {
+      "anyOf": [
+       {
+        "family": [
+         "Compass"
+        ],
+        "typeAny": [
+         "Brave",
+         "Nexus"
+        ]
+       },
+       {
+        "family": [
+         "Compass"
+        ],
+        "keyword": "Mirage"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CBX01-002",
   "fxComplete": true,
   "effects": [

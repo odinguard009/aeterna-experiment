@@ -55,17 +55,13 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     }
-    ],
-    "raw": "[LV2] (When Attacks) This Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -128,18 +124,14 @@
   "id": "BS02-008",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": true
@@ -159,17 +151,13 @@
   "id": "BS02-012",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 4000
-     }
-    ],
-    "raw": "[LV2] (When Attacks) This spirit gets +4000BP until end of turn."
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -363,22 +351,18 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Spirit",
-       "side": "opp",
-       "state": "refreshed"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Attacks) This spirit gets +1000 BP for each unexhausted spirit your opponent controls until end of turn."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "side": "opp",
+     "state": "refreshed"
+    },
+    "attackingOnly": true
    }
   ]
  },
@@ -555,17 +539,13 @@
   "id": "BS02-037",
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     }
-    ],
-    "raw": "[LV2] (When Blocks) This spirit gains +2000BP until end of turn."
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -668,17 +648,13 @@
     }
    },
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     }
-    ],
-    "raw": "[LV2] (When Blocks) This Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true
@@ -1170,15 +1146,18 @@
      "effect": "ACTIONS",
      "actions": [
       {
-       "do": "OWN_SPIRIT_CORES_TO_VOID",
-       "bpGe": 7000
-      },
-      {
-       "do": "OPP_CORES_TO_RESERVE",
-       "total": 7,
-       "if": {
-        "prev": true
-       }
+       "do": "BY",
+       "cost": {
+        "do": "OWN_SPIRIT_CORES_TO_VOID",
+        "bpGe": 7000
+       },
+       "then": [
+        {
+         "do": "OPP_CORES_TO_RESERVE",
+         "total": 7,
+         "exact": true
+        }
+       ]
       }
      ]
     }

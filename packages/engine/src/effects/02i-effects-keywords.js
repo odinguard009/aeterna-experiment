@@ -60,7 +60,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       if (await deckGuard(c.opp)) { c.ctx.did = false; log(`${_nmK(c)}: cards can't be discarded from a Deck.`); return; }
       const n = a.n === 'lv' ? (fieldList(c.p).includes(c.src) ? lvNo(c.src) : 0) : a.perKeyword ? a.n * c.p.spirits.filter(x => cardHasKeyword(CARDS[x.id], a.perKeyword)).length : a.n;
-      const top = c.opp.deck.splice(0, Math.min(n > 0 ? n + millOppPlus(c.p, c.src) : n, c.opp.deck.length)); if (!top.length) { c.ctx.did = false; return; }
+      const top = c.opp.deck.splice(0, Math.min(n > 0 ? n + crushPlus(c.p) + millOppPlus(c.p, c.src) : n, c.opp.deck.length)); if (!top.length) { c.ctx.did = false; return; }
       for (const x of top) c.opp.trash.push(x);
       c.ctx.crushed = top; turnNote(c.p, 'milled', c.src);
       log(`${_nmK(c)}: Crush discards ${top.length} card${top.length === 1 ? '' : 's'} from ${poss(c.opp)} Deck (${top.map(x => CARDS[x.id].name).join(', ')}).`);

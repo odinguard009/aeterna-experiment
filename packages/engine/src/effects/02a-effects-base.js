@@ -25,7 +25,7 @@ function fxEntries(f) {
   if (f.brave && card.type === 'Nexus' && CARDS[f.brave.id]) (CARDS[f.brave.id].effects || []).forEach((e, j) => { if (e.nexusBrave && e.trigger !== 'STATIC' && e.trigger !== 'ACTIVATE') out.push({ e, idx: BR_IDX + j, fromBrave: true }); });      // v669 triggered effects of a Nexus Brave (BS72-058)
   if (f.caSrc && (f.under || []).includes(f.caSrc)) caEntries(f.caSrc).forEach((e, j) => { if (e) out.push({ e, idx: CA_IDX + j }); });
   if (f.grantFx) f.grantFx.forEach((g, j) => { if (G && (g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo)) out.push({ e: g.e, idx: GRANT_IDX + j }); });      // v0.205 GRANT_FX: a temporarily granted effect (this turn / this battle)
-  return G && (trashLocked(f) || heavyLocked(f)) ? [] : G && !fxLockBusy && (card.type === 'Spirit' || card.type === 'Ultimate') && fxLocked(f) ? out.filter(({ e }) => e.trigger === 'STATIC') : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && (G.p[other(p.key)].fxLockTurn === G.turnNo || (G.p[other(p.key)].nexusLockLe != null && card.cost <= G.p[other(p.key)].nexusLockLe))) ? [] : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && G.p[other(p.key)].nexusLockLv1) ? out.filter(({ e }) => !(e.lv && e.lv.includes(1))) : out;      // v617 NEXUS_LOCK lv1
+  return G && (trashLocked(f) || heavyLocked(f)) ? [] : G && !fxLockBusy && (card.type === 'Spirit' || card.type === 'Ultimate') && fxLocked(f) ? out.filter(({ e }) => e.trigger === 'STATIC') : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && nexusLocked(G.p[other(p.key)], f)) ? [] : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && G.p[other(p.key)].nexusLockLv1) ? out.filter(({ e }) => !(e.lv && e.lv.includes(1))) : out;      // v617 NEXUS_LOCK lv1
 }
 /* v189 "When your Nexuses, or your Spirits that are originally Nexuses are destroyed": only queue the event while a card on the Field hears it */
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED'));
@@ -43,7 +43,7 @@ function fxMatch(card, m, inst) {
   if (m.costLe != null && ccost(card, inst, m.noBraveCost) > m.costLe) return false;
   if (m.costIn && !m.costIn.includes(ccost(card, inst, m.noBraveCost))) return false;
   if (m.type && card.type !== m.type) return false;
-  if (m.hasTrigger && !(card.effects || []).some(e => e.trigger === m.hasTrigger)) return false;
+  if (m.hasTrigger && !hasHead(card, m.hasTrigger)) return false;
   if (m.typeAny && !m.typeAny.includes(card.type)) return false;
   if (m.team && !cardTeams(card).includes(m.team)) return false;
   if (m.originalNexus && card.type !== 'Nexus') return false;      // v214 originally a Nexus; v0.184 [Team: X] head line
@@ -215,8 +215,8 @@ function fxIf(owner, opp, c, ctx) {
   if (c.selfExhausted != null && !!(ctx && ctx.selfInst && ctx.selfInst.exhausted) !== c.selfExhausted) return false;      // v143 "if this Spirit is in exhausted state"
   if (c.soulInTrash != null && !!owner.trashCores.soul !== c.soulInTrash) return false;      // v142 "if the Soul Core is in your Trash"
   if (c.soulInReserve != null && !!owner.reserve.soul !== c.soulInReserve) return false;      // v165 "if the Soul Core is in your Reserve"
-  if (c.trashAllMatch != null && !owner.trash.every(t => fxMatch(CARDS[t.id], c.trashAllMatch))) return false;      // v550 "every card in your Trash is <match>" (BSC48-CX02)
-  if (c.trashAllColor != null && !owner.trash.every(t => { const k = CARDS[t.id]; return (k.colors || [k.color, k.symbol]).includes(c.trashAllColor); })) return false;      // v138 "all cards in your Trash are <colour>"
+  if (c.trashAllMatch != null && !(owner.trash.length && owner.trash.every(t => fxMatch(CARDS[t.id], c.trashAllMatch)))) return false;
+  if (c.trashAllColor != null && (!owner.trash.length || !owner.trash.every(t => { const k = CARDS[t.id]; return (k.colors || [k.color, k.symbol]).includes(c.trashAllColor); }))) return false;      // Q&A: not with an empty Trash
   if (c.trashNoEx != null && owner.trash.some(t => hasExSym(t)) === c.trashNoEx) return false;      // v206 "if there are no EX Symbols in your Trash" (true = the Trash holds none)
   if (c.selfNameHas != null && !(ctx && ctx.selfInst && CARDS[ctx.selfInst.id].name.includes(c.selfNameHas))) return false;      // v553 "braved to a God-Sechs-named Spirit" (host name)
   if (c.attackerKeyword != null && !(G.attacker && owner.spirits.includes(G.attacker) && cardHasKeyword(CARDS[G.attacker.id], c.attackerKeyword))) return false;      // v147 "If your Spirit with Clash is attacking"
@@ -227,7 +227,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.outsideDraw != null && (G.step !== STEPS.indexOf('DRAW')) !== c.outsideDraw) return false;      // v236 "outside of the Draw Step"
   if (c.firstBattle != null && (G.battleNo === 1) !== c.firstBattle) return false;      // v230 "the first battle during this turn"
   if (c.oppLifeGe != null && opp.life < c.oppLifeGe) return false;      // v230 "the opposing Life is N or more"
-  if (c.blocksGe != null && owner.spirits.filter(f => (CARDS[f.id].effects || []).some(x => x.trigger === 'BLOCKS')).length < c.blocksGe) return false;      // v218 "three or more Spirits with When Blocks effects"
+  if (c.blocksGe != null && owner.spirits.filter(f => hasHead(CARDS[f.id], 'BLOCKS')).length < c.blocksGe) return false;      // v218 "three or more Spirits with When Blocks effects"
   if (c.idle != null && !!(G && ctx && (ctx.subject === G.attacker || ctx.subject === G.blocker)) === c.idle) return false;     
   if (c.ctrlFamily != null && (c.ctrlFamily.withNexus ? fieldList(owner) : owner.spirits).concat(c.ctrlFamily.withMirage && owner.mirage ? [owner.mirage] : []).some(f => (!c.ctrlFamily.soul || f.soul) && c.ctrlFamily.any.some(x => cfam(CARDS[f.id], f).includes(x))) !== c.ctrlFamily.is) return false;   // v0.89 S1 "if you control any X/Y family Spirit"
   if (c.magicUsed != null && !(owner.magicTurn && owner.magicTurn.turn === G.turnNo && owner.magicTurn.cards.some((id, k) => fxMatch(CARDS[id], c.magicUsed) && (!c.magicUsed.main || (owner.magicTurn.main || []).includes(k))))) return false;   // v0.116
@@ -264,7 +264,7 @@ function unaffectedBy(owner, t, src) {
   const k = CARDS[src.id]; if (!k) return false;
   const cols = k.colorlessIf && G && fxIf(G.p[other(owner.key)], owner, k.colorlessIf, {}) ? [] : ccolors(k, src).concat(alsoTreated(src, 'color'));      // v384 ALSO_TREATED; v618 colorlessIf
   const lim = e => e.costLe == null ? Infinity : e.costLe === 'self' ? (CARDS[t.id] ? ccost(CARDS[t.id], t) : undefined) : e.costLe === 'counters' ? owner.count : e.costLe;     
-  return flagActive(owner, 'UNAFFECTED', t, (e, h) => !(FX_DESTROY && destroyUnpreventable(other(owner.key), h)) && (!e.from || (fromCols(e.from, cols, owner) && (!e.from.types || e.from.types.includes(k.type)) && ccost(k, src) <= lim(e.from))));
+  return flagActive(owner, 'UNAFFECTED', t, (e, h) => !(FX_DESTROY && destroyUnpreventable(other(owner.key), h)) && (!e.from || (fromKind(e.from) && fromCols(e.from, cols, owner) && (!e.from.types || e.from.types.includes(k.type)) && ccost(k, src) <= lim(e.from))));
 }
 /* v0.181 STATIC DRAW_PLUS {n} ("(Your Draw Step) You draw +N card(s)" / "increase the number of cards you draw by +N", optionally "If <cond>,"): extra cards in the owner's Draw Step */
 function drawPlusOf(p) {
@@ -381,11 +381,11 @@ function staticBp(i) {
       if (e.other && src === i) continue;
       if (e.targetRefreshed && i.exhausted) continue;      // v132 "Spirits in refreshed state gain +N BP"
       if (e.attackingOnly && G.attacker !== i) continue;
-      if (e.blockingOnly && G.blocker !== i) continue;           // v0.159 (During Block)
+      const bt = !e.blockingOnly || G.blocker === i ? 1 : G.attacker === i ? blocksAsAtkOn(o, i) : 0; if (!bt) continue;      // (During Block); a "When Blocks also at When Attacks" grant counts too
       if (e.fightingOnly && G.attacker !== i && G.blocker !== i) continue;      // v0.168 "attacking/blocking Spirits"
       if (!fxIf(o, opp, e.if, { selfInst: i, srcInst: src, attacker: G.attacker, blocker: G.blocker })) continue;      // v229 ctx for "While ... on this Spirit" style conditions in static BP
       if (e.noStack) { const k = CARDS[src.id].name + ':' + e.bp + ':' + JSON.stringify(e.match || null); if (seenNS.has(k)) continue; seenNS.add(k); }      // v0.168 (Can't Stack): one copy counts
-      sum += e.perCounter ? e.bp * (o.count || 0) : e.perHand ? e.bp * o.hand.length : e.perReserve ? e.bp * o.reserve.n : e.perCores ? e.bp * (i.cores || 0) : e.perSymbolColors ? e.bp * Object.values(symbolsOn(o)).filter(Boolean).length : e.per ? e.bp * (perCount(o, e.per, opp) - (e.besides && perCount({ spirits: [src], nexus: [src] }, e.per) ? 1 : 0)) : e.bp;      // v0.72 "For each X you control, this Spirit gains +N BP" (per)
+      sum += bt * (e.perCounter ? e.bp * (o.count || 0) : e.perHand ? e.bp * o.hand.length : e.perReserve ? e.bp * o.reserve.n : e.perCores ? e.bp * (i.cores || 0) : e.perSymbolColors ? e.bp * Object.values(symbolsOn(o)).filter(Boolean).length : e.per ? e.bp * (perCount(o, e.per, opp) - (e.besides && perCount({ spirits: [src], nexus: [src] }, e.per) ? 1 : 0)) : e.bp);      // v0.72 "For each X you control, this Spirit gains +N BP" (per)
     }
   }
   return sum;

@@ -858,10 +858,14 @@
     ],
     "actions": [
      {
-      "do": "OPP_CORES_TO_RESERVE",
-      "targets": 1,
-      "each": 1,
-      "soulToo": true
+      "do": "TARGET_OPP",
+      "by": "opp",
+      "then": {
+       "do": "OPP_CORES_TO_RESERVE",
+       "targets": 1,
+       "each": 1,
+       "soulToo": true
+      }
      },
      {
       "do": "DRAW",
@@ -7449,7 +7453,8 @@
     "match": {
      "family": [
       "Blade Beast"
-     ]
+     ],
+     "noUlt": true
     },
     "if": {
      "step": "ATTACK",
@@ -12241,7 +12246,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -13332,6 +13338,9 @@
       ]
      }
     }
+   ],
+   "spiritOnly": [
+    2
    ]
   }
  },
@@ -16040,7 +16049,8 @@
     },
     "if": {
      "sealed": true
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -16064,7 +16074,8 @@
     },
     "if": {
      "sealed": true
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -16304,7 +16315,8 @@
      {
       "do": "BP_PLUS",
       "n": 3000,
-      "to": "attacker"
+      "to": "attacker",
+      "battle": true
      },
      {
       "do": "DRAW",
@@ -23970,7 +23982,8 @@
     ],
     "if": {
      "attackStep": true
-    }
+    },
+    "sameName": true
    }
   ]
  },
@@ -43473,7 +43486,10 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "familyAll": [
+    "Kamen",
+    "Magician"
+   ]
   },
   "fxComplete": false,
   "residual": [

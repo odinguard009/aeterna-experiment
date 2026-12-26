@@ -50,7 +50,7 @@ FX_ACTIONS.ADVENT_HAND = { chk: a => hasMatch(a.match) && Object.keys(a).every(k
     t.noFx = true; log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is destroyed.`); removeNexus(c.p, t, 'destroyed'); delete t.noFx; c.ctx.did = true; io.view({ type: 'board' }); } }
 /* v611 canPlaceN: can p summon inst by paying exactly n cost (not its own cost); was a full-cost check before v611 */
 const reducedCost = k => Math.max(0, k.cost - Object.values(k.reduction || {}).reduce((x, y) => x + y, 0));      // "treating all reduction symbols as fulfilled"
-const canPlaceN = (p, inst, n) => { const k = CARDS[inst.id]; return summonOK(p, k) && n + minCores(k) <= coresAvailable(p) && (!k.tribute || tributeList(p, k).length > 0); };
+const canPlaceN = (p, inst, n) => { const k = CARDS[inst.id]; return summonOK(p, k) && n + minCores(k, p) <= coresAvailable(p) && (!k.tribute || tributeList(p, k).length > 0); };
 /* v250 Charge: STATIC CHARGE { kind, n, noUlt? } raises the numbers of the owner's matching effects (cores = core removal, mill = opposing-deck discard, bp = BP destruction limit, exhaust = opponent-targeting exhaustion). Sums over the owner's Field. */
 const CHARGE_KINDS = { OPP_CORES_TO_RESERVE: 'cores', MILL_OPP: 'mill', DESTROY: 'bp', EXHAUST_OPP: 'exhaust', BP_MINUS: 'bpMinus', REFRESH_SPIRIT: 'refresh' };
 function chargeSum(owner, kind, srcCard) {

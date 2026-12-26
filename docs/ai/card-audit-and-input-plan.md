@@ -2,7 +2,7 @@
 
 The audit half of the first plan is done: five samples (22, 13, 3, 2, 2 wrong of 100) and a reading of every complete card (`docs/reports/card-full-read-2026-12.md`). This is the plan for new cards, with what the audit taught. The first plan is in git history (v0.276.0).
 
-**Goal:** complete the cards first printed on or after 2022-05-28 (order S-0528, `lane-k-rules.md`), a release at every +100 complete cards, v0.278.0 first.
+**Goal:** complete the cards first printed on or after 2022-05-28 (order S-0528, `lane-k-rules.md`), a release at every +100 complete cards, v0.278.0 first (v0.279.0: 124 more, 3,681 in all).
 
 ## Where it starts (measured 2026-12-25)
 

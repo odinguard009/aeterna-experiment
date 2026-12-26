@@ -174,7 +174,13 @@
   "id": "CB16-054",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "familyAll": [
+    "Tekkadan"
+   ],
+   "family": [
+    "MS",
+    "Support Fighter"
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -205,7 +211,13 @@
   "id": "CB16-056",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "familyAll": [
+    "Tekkadan"
+   ],
+   "family": [
+    "MS",
+    "Support Fighter"
+   ]
   },
   "fxComplete": false,
   "residual": [

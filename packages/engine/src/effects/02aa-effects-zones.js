@@ -47,10 +47,13 @@ function bounceCard(owner, t, to) {                   // return a field card to 
    PF8 S5 (BRAVE-LEAVE, rules revision G.cpuRev 3): a human player is asked afterwards at the next event flush (BRAVE_STAY, braveStayOffer) whether to
    keep it or let it go to the zone the Spirit went to; the CPU keeps it. shortcut: the choice comes after the leave, not inside it (every leave path is
    synchronous), so an effect that resolves in between sees the Brave on the Field; move it into the leave path if a card ever depends on that. */
+/* "During Brave (When Destroyed / leaves the Field)": the Brave is taken off before the event is answered, so its effects are remembered on the Spirit (BS21-057, BSC49-058) */
+const deadFx = s => { const k = s.brave && CARDS[s.brave.id], L = k ? (k.effects || []).filter(e => e.braved && (e.trigger === 'DESTROYED' || e.trigger === 'LEAVES') && (!e.braveSide || e.braveSide === s.braveSide)) : [];
+  s.deadBrave = L.length ? L : null; return L; };
 function shedBrave(p, s, zone) {
   const b = s.brave; if (!b) return; s.brave = null;
   if (isImagine(b) && braveHosts(p, b).length) { log(`${CARDS[b.id].name} stays combined with the other side.`); return; }      // Imagine Brave Q14: it can't follow this side or take Spirit form
-  const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k) : -1;
+  const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k, p) : -1;
   if (need >= 0 && CARDS[s.id].type === 'Spirit' && p.reserve.n >= need && G && !G.over) {
     p.reserve.n -= need; b.cores = need; b.soul = false; b.exhausted = false; p.spirits.push(b);
     if (!((G.attacker === s && (k.families || []).includes('Imagine')) || (G.blocker === s && isImagine(b)))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
@@ -78,16 +81,46 @@ function releaseCores(p, i) {                          // official: a Grandwalke
   if (isCountLv(CARDS[i.id])) { p.void += i.cores; if (i.cores) nexusVoided(p, i.uid); } else p.reserve.n += i.cores;
   if (i.soul) p.reserve.soul = true;
 }
-const nexusLeft = (p, n) => { if (nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: n, left: true, byOppFx: !!G.fxBy && G.fxBy !== p.key }); };      // v671 heard by ALLY_NEXUS_DESTROYED entries with anyLeave
+const nexusLeft = (p, n) => { if (nexusDeathHears(p)) evPush({ type: 'NEXUS_DIED', key: p.key, inst: n, left: true, byOppFx: !!G.fxBy && G.fxBy !== p.key }); };      // v671 heard by ALLY_NEXUS_DESTROYED entries with anyLeave
 function removeNexus(p, n, why) {
   if (why === 'destroyed' && nexusShielded(p, n)) return;
   if (why === 'destroyed' && rebirthLeave(p, n)) return;
   if (!removeFrom(p.nexus, n)) return;
   if (why === 'destroyed') { n.lostLv = lvIndex(n); const o = !!G.fxBy && G.fxBy !== p.key; if (!n.noFx && G.evQ && (CARDS[n.id].effects || []).some(e => e.trigger === 'DESTROYED')) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: n, byOpp: o, byOppFx: o }); }      // v608 a Nexus's own (When Destroyed)
   delete n.noFx; if (why !== 'destroyed') nexusLeft(p, n);
-  if (why === 'destroyed' && nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });
+  if (why === 'destroyed' && nexusDeathHears(p)) evPush({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });
   if (why === 'destroyed' && G.fxBy && G.fxBy !== p.key && !n.token && p.burst && ((CARDS[p.burst.id].burst || {}).types || []).includes('Nexus')) G.burstQ.push({ key: p.key, inst: n });
   releaseCores(p, n);
   n.cores = 0; n.soul = false; shedBrave(p, n, p.trash);
   if (n.token) tokenHome(p, n); else p.trash.push(n); log(`${poss(p)} ${CARDS[n.id].name} is ${why}.`);
+}
+/* Official Q&A (BS05-037, BS06-076, BS09-002, BS09-050, BS17-013, BSC16-013, ...): several cards destroyed, deployed, summoned or removed at the
+   same time are ONE event, so a "when ... is destroyed" effect activates once. One action of an effect (and the BP comparison) is one wave: its
+   events carry ctx.wv and each listening effect runs once per wave. e.each: "for each of them" (BS01-109, BSC42-078) still hears every card.
+   shortcut: a mandatory effect takes the first card of the wave, upgrade to a choice when it matters which one. */
+const WAVE_TRG = new Set(['ALLY_DIED', 'ALLY_LOST', 'OPP_DIED', 'SPIRIT_DIED', 'OPP_DESTROYED_FX', 'ALLY_NEXUS_DESTROYED', 'ALLY_LEAVES', 'ALLY_SUMMONED', 'OPP_SUMMONED', 'ALLY_SUMMON_FX', 'OPP_REMOVED']);
+function newWave() { G.waveN = (G.waveN || 0) + 1; G.wave = G.waveN; }
+function evPush(ev) { if (G.wave) ev.wv = G.wave; G.evQ.push(ev); }
+/* "During this turn, +N BP for each X" follows the number of X all turn long (Q&A BS07-082, BS08-075): action field live:true.
+   t null = every matching Spirit of the player, also one that arrives later. */
+function liveBpAdd(c, a, t) {
+  (G.liveBp = (G.liveBp || []).filter(x => x.t === G.turnNo)).push({ t: G.turnNo, by: c.p.key, uid: t && t.uid, match: a.match, src: c.src, so: c.spiritOnly, n: a.n, per: a.per });
+  log(`Effect · ${CARDS[c.src.id].name}: ${t ? CARDS[t.id].name : 'the matching Spirits'} +${a.n * perCount(c.p, a.per, c.opp)} BP this turn.`);
+}
+function liveBp(i) {
+  let n = 0; if (G && G.liveBp) for (const x of G.liveBp) if (x.t === G.turnNo && (x.uid ? x.uid === i.uid : G.p[x.by].spirits.includes(i) && (!x.match || fxMatch(CARDS[i.id], x.match, i)) && !notForUlt(x.src, i, x.so))) n += x.n * perCount(G.p[x.by], x.per, G.p[other(x.by)]);
+  return n;
+}
+/* Symbols fixed as zero or lost by an effect: read by attackSymbols (Life) and fieldSymbols (cost reduction, symbol counts). symZeroBusy: the lock check may count symbols itself. */
+let symZeroBusy = false;
+function symZeroOn(i) {
+  if (!G || symZeroBusy) return false;
+  if (i.symZeroTurn === G.turnNo) return true;
+  const o = G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent.spirits.includes(i) ? G.p.opponent : null; if (!o) return false;
+  symZeroBusy = true; try { return symZeroAllOn(o, i) || symZeroLocked(o, i); } finally { symZeroBusy = false; }
+}
+function symStrip(i, L) {
+  if (!G || !L.length) return L; if (symZeroOn(i)) return [];
+  const z = i.symZeroColor && i.symZeroColor.turn === G.turnNo ? L.findIndex(a => a.includes(i.symZeroColor.color)) : -1; if (z >= 0) L = L.filter((_, k) => k !== z);
+  return i.symLoseTurn === G.turnNo ? L.slice(0, -1) : L;
 }

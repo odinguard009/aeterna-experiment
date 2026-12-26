@@ -38,9 +38,9 @@ Object.assign(FX_ACTIONS, {
     } } });
 Object.assign(FX_ACTIONS, {
   /* v0.183 (schema 38) "Destroy a Nexus" / "Destroy an exhausted Spirit you or the opponent controls": either side is a legal target for a person; the CPU only picks an opposing one (it never destroys its own card) */
-  DESTROY_ANY: { chk: a => (a.kind === 'nexus' || (a.kind === 'spirit' && (a.exhaustedOnly === true || a.costLeSymbol != null || (Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000)))) && (a.costLeSymbol == null || (a.kind === 'spirit' && a.costLe == null && a.oppOnly === true && ['red', 'purple', 'green', 'white', 'yellow', 'blue'].includes(a.costLeSymbol))) && (a.oppOnly == null || (a.oppOnly === true && a.kind === 'spirit')) && (a.costLe == null || (a.kind === 'spirit' && Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.noTR == null || (a.noTR === true && a.kind === 'nexus')) && (a.braveOnly == null || (a.braveOnly === true && a.kind === 'spirit' && a.oppOnly === true)) && (a.drawIfDone == null || (a.drawIfDone === true && a.kind === 'nexus')) && Object.keys(a).every(k => ['do', 'kind', 'exhaustedOnly', 'bpLe', 'costLe', 'costLeSymbol', 'oppOnly', 'drawIfOpp', 'noTR', 'drawIfDone', 'braveOnly', 'if'].includes(k)),
-    txt: a => a.kind === 'nexus' ? 'destroy 1 ' + (a.noTR ? 'Nexus not in True Release' : 'Nexus') + ' (yours or the opponent\'s)' + (a.drawIfDone ? '; if one is destroyed, draw a card' : '') + (a.drawIfOpp ? '; if it was an opposing Nexus, draw a card' : '') : `destroy 1 ${a.bpLe ? a.bpLe + ' BP or less' : 'exhausted'} Spirit (yours or the opponent\'s)`,
-    cands: (c, a) => (c.p.cpu || a.oppOnly ? [c.opp] : [c.opp, c.p]).flatMap(q => (a.kind === 'nexus' ? q.nexus.filter(x => !a.noTR || !(CARDS[x.id].trueRelease && lvNo(x) >= 2)) : q.spirits.filter(s => (!a.exhaustedOnly || s.exhausted) && (!a.braveOnly || s.brave) && (!a.bpLe || bpOf(s) <= a.bpLe) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe) && (a.costLeSymbol == null || ccost(CARDS[s.id], s) <= (symbolsOn(c.p)[a.costLeSymbol] || 0))))),      // v299 costLe; v301 costLeSymbol: cost <= your Field symbols of that colour, oppOnly
+  DESTROY_ANY: { chk: a => (a.kind === 'nexus' || (a.kind === 'spirit' && (a.exhaustedOnly === true || Number.isInteger(a.coresLe) || a.costLeSymbol != null || (Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000)))) && (a.costLeSymbol == null || (a.kind === 'spirit' && a.costLe == null && a.oppOnly === true && ['red', 'purple', 'green', 'white', 'yellow', 'blue'].includes(a.costLeSymbol))) && (a.oppOnly == null || (a.oppOnly === true && a.kind === 'spirit')) && (a.costLe == null || (a.kind === 'spirit' && Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.noTR == null || (a.noTR === true && a.kind === 'nexus')) && (a.braveOnly == null || (a.braveOnly === true && a.kind === 'spirit' && a.oppOnly === true)) && (a.drawIfDone == null || (a.drawIfDone === true && a.kind === 'nexus')) && Object.keys(a).every(k => ['do', 'kind', 'exhaustedOnly', 'coresLe', 'bpLe', 'costLe', 'costLeSymbol', 'oppOnly', 'drawIfOpp', 'noTR', 'drawIfDone', 'braveOnly', 'if'].includes(k)),
+    txt: a => a.kind === 'nexus' ? 'destroy 1 ' + (a.noTR ? 'Nexus not in True Release' : 'Nexus') + ' (yours or the opponent\'s)' + (a.drawIfDone ? '; if one is destroyed, draw a card' : '') + (a.drawIfOpp ? '; if it was an opposing Nexus, draw a card' : '') : `destroy 1 ${a.bpLe ? a.bpLe + ' BP or less' : a.coresLe != null ? a.coresLe + ' cores or less' : 'exhausted'} Spirit (yours or the opponent\'s)`,
+    cands: (c, a) => (c.p.cpu || a.oppOnly ? [c.opp] : [c.opp, c.p]).flatMap(q => (a.kind === 'nexus' ? q.nexus.filter(x => !a.noTR || !(CARDS[x.id].trueRelease && lvNo(x) >= 2)) : q.spirits.filter(s => (!a.exhaustedOnly || s.exhausted) && (a.coresLe == null || totalCores(s) <= a.coresLe) && (!a.braveOnly || s.brave) && (!a.bpLe || bpOf(s) <= a.bpLe) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe) && (a.costLeSymbol == null || ccost(CARDS[s.id], s) <= (symbolsOn(c.p)[a.costLeSymbol] || 0))))),      // v299 costLe; v301 costLeSymbol: cost <= your Field symbols of that colour, oppOnly
     can: (c, a) => FX_ACTIONS.DESTROY_ANY.cands(c, a).length > 0,
     run: async (c, a) => {
       const t = await fxPickTarget(c, FX_ACTIONS.DESTROY_ANY.cands(c, a), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the ${a.kind === 'nexus' ? 'Nexus' : 'Spirit'} to destroy (glowing).`);
@@ -98,10 +98,10 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => FX_ACTIONS.TREAT_LV1.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.TREAT_LV1.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-      if (a.all) { turnAll(c, c.opp.key, { sets: { lv1Turn: true } }, { match: a.match }, true); for (const s of L) if (!fxImmune(c.opp, s)) s.lv1Turn = true; io.view({ type: 'board' }); log('Opposing Spirits are treated as LV1 during this turn.'); return; }
+      if (a.all) { turnAll(c, c.opp.key, { sets: { lv1Turn: true } }, { match: a.match }, true); for (const s of L) if (!fxImmune(c.opp, s)) { s.lv1Turn = true; s.lvPlusTurn = 0; } io.view({ type: 'board' }); log('Opposing Spirits are treated as LV1 during this turn.'); return; }
       const t = c.p.cpu ? (L.find(s => s === G.attacker) || L[0]) : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing attacking Spirit to treat as LV1 (glowing).`);
       if (!t) { c.ctx.did = false; return; }
-      if (a.turn) t.lv1Turn = true; else t.lv1Battle = G.battleNo; io.view({ type: 'board' }); log(`${CARDS[t.id].name} is treated as LV1 during this ${a.turn ? 'turn' : 'battle'}.`);
+      if (a.turn) { t.lv1Turn = true; t.lvPlusTurn = 0; } else t.lv1Battle = G.battleNo; io.view({ type: 'board' }); log(`${CARDS[t.id].name} is treated as LV1 during this ${a.turn ? 'turn' : 'battle'}.`);
     } },
   /* v196 LIFE_CAP_ONE "Target an opposing <match> Spirit. During this turn, your Life can only be reduced by one by that" (inst.lifeCapTurn, read by 08-battle) */
   LIFE_CAP_ONE: { chk: a => hasMatch(a.match) && (a.symbols == null || (Number.isInteger(a.symbols) && a.symbols >= 1 && a.symbols <= 3)),
@@ -289,7 +289,7 @@ Object.assign(FX_ACTIONS, {
       let i = ok.indexOf(true);
       if (ok.filter(Boolean).length > 1 && !c.p.cpu) { const v = await ask({ title: `✨ ${esc(_nm(c))}`, peek: true, html: 'Choose one effect.', buttons: a.options.map((o, k) => ok[k] ? { label: cap(FX_ACTIONS.CHOOSE_ONE.txt({ options: [o] })), cls: k ? 'blue' : 'primary', value: k } : null).filter(Boolean) }, c.p.key); i = Number.isInteger(v) ? v : i; }
       c.ctx.did = true; if (i === a.onceOpt) c.src.chOnce = G.turnNo;
-      for (const x of a.options[i]) { if (G.over) return; await FX_ACTIONS[x.do].run(c, x); }
+      for (const x of a.options[i]) { if (G.over) return; if (!(await maySkip(c, x))) await FX_ACTIONS[x.do].run(c, x); }
     } },
   BY: { chk: a => !!a.cost && typeof a.cost === 'object' && a.cost.do !== 'BY' && !parseActionList([a.cost]).error && Array.isArray(a.then) && a.then.length >= 1 && a.then.length <= 4 && a.then.every(x => x && x.do !== 'BY') && !parseActionList(a.then).error && (a.ask == null || typeof a.ask === 'boolean'),
     txt: a => `${a.ask ? 'you can, ' : ''}by ${FX_ACTIONS[a.cost.do].txt(a.cost)}, ${a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then ')}`,
@@ -305,6 +305,7 @@ Object.assign(FX_ACTIONS, {
         if (G.over) return;
         c.ctx.prev = last;
         if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; }
+        if (await maySkip(c, x)) { last = false; continue; }
         c.ctx.did = true; await FX_ACTIONS[x.do].run(c, x); last = c.ctx.did !== false;
       }
       c.ctx.did = true;
@@ -318,6 +319,7 @@ wrapImmunity(Object.values(FX_ACTIONS));
 /* v413 LIFE_GUARD (zone hand/trash): "When your Life would be reduced by an opposing effect, by <paying the cost to summon this card | banishing this card from the Trash>, <your Life won't be reduced | the effect reduces 1 less Life>" */
 async function lifeGuardFx(D, m) {
   const sh = D.symShield, k = G.fxSrc && CARDS[G.fxSrc.id];      // v592 LIFE_SYMBOL_SHIELD printed: the effects of opposing Spirits/Ultimates with printed effects don't reduce the Life either
+  if (sh && sh.all && sh.b === (G.battleNo || 0)) { log(`${poss(D)} Life is not reduced in this battle.`); return 0; }      // v673 LIFE_LOCK_BATTLE
   if (sh && sh.printed && sh.turn === G.turnNo && (sh.b == null || sh.b === G.battleNo) && k && (k.type === 'Spirit' || k.type === 'Ultimate') && !fxNoText(k)) { log(`${poss(D)} Life is not reduced (${k.name} has printed effects).`); return 0; }
   for (const z of ['hand', 'trash']) for (const h of D[z].slice()) {
     if (m <= 0 || G.over || !D[z].includes(h)) continue;
@@ -325,13 +327,14 @@ async function lifeGuardFx(D, m) {
     if (z === 'hand' && handFlashLocked(D, CARDS[h.id])) continue;      // v633 OPP_HAND_FLASH_ONLY
     const a = g.actions[0], nm = CARDS[h.id].name;
     if (a.pay === 'summon' && !canPlacePaid(D, h)) continue;
-    if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : 'Banish'} ${esc(nm)}${a.pay === 'summon' ? '' : ' from the Trash'} to ${a.mode === 'prevent' ? 'stop the reduction' : 'reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, D.key))) continue;
+    if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : a.pay === 'discard' ? 'Discard' : 'Banish'} ${esc(nm)}${a.pay === 'banish' ? ' from the Trash' : ''} to ${a.mode === 'prevent' ? 'stop the reduction' : 'reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, D.key))) continue;
     if (a.pay === 'summon') { if (!(await summonPaid(D, h))) continue; }
+    else if (a.pay === 'discard') { removeFrom(D.hand, h); D.trash.push(h); }      // v673
     else { D[z].splice(D[z].indexOf(h), 1); toBanished(D, h); }
     m = a.mode === 'prevent' ? 0 : m - 1; log(`${who(D)} ${D.cpu ? 'uses' : 'use'} ${nm}: ${a.mode === 'prevent' ? 'the Life reduction is prevented' : 'the effect reduces 1 less Life'}.`); io.view({ type: 'board' });
   }
   return Math.max(0, m);
 }
 Object.assign(FX_ACTIONS, {
-  LIFE_GUARD: { chk: a => ['prevent', 'minus1'].includes(a.mode) && ['summon', 'banish'].includes(a.pay) && Object.keys(a).every(k => ['do', 'mode', 'pay', 'if'].includes(k)), txt: a => `${a.mode === 'prevent' ? "prevent the Life reduction" : 'reduce 1 less Life'} (guard from the ${a.pay === 'summon' ? 'Hand' : 'Trash'})`, run: async c => { c.ctx.did = false; } },
+  LIFE_GUARD: { chk: a => ['prevent', 'minus1'].includes(a.mode) && ['summon', 'banish', 'discard'].includes(a.pay) && Object.keys(a).every(k => ['do', 'mode', 'pay', 'if'].includes(k)), txt: a => `${a.mode === 'prevent' ? "prevent the Life reduction" : 'reduce 1 less Life'} (guard from the ${a.pay === 'banish' ? 'Trash' : 'Hand'})`, run: async c => { c.ctx.did = false; } },
 });

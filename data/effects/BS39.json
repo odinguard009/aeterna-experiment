@@ -1128,7 +1128,10 @@
      "do": "REFRESH_SPIRIT"
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "spiritOnly": [
+    1
+   ]
   },
   "magic": {
    "timing": [
@@ -1226,6 +1229,17 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -1234,17 +1248,12 @@
     ],
     "actions": [
      {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
-     {
       "do": "DESTROY_BRAVE",
       "if": {
        "sealed": true
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP. During Seal Also, destroy an opposing braved Brave."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1257,8 +1266,7 @@
      {
       "do": "ATTACK_SPIRIT"
      }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate."
+    ]
    }
   ]
  },
@@ -1458,7 +1466,8 @@
      "types": [
       "Brave"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

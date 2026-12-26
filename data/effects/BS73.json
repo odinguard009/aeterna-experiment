@@ -1723,7 +1723,7 @@
     ]
    },
    {
-    "trigger": "ALLY_LIFE_HIT",
+    "trigger": "ALLY_UNBLOCKED",
     "other": true,
     "lv": [
      2,
@@ -2158,7 +2158,8 @@
      "family": [
       "Prismwing"
      ]
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -2176,7 +2177,8 @@
     },
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

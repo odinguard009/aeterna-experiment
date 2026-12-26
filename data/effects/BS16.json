@@ -102,15 +102,17 @@
     "optional": true,
     "actions": [
      {
-      "do": "OWN_LIFE_TO_VOID",
-      "n": 1
-     },
-     {
-      "do": "DESTROY",
-      "bpLe": 6000,
-      "if": {
-       "prev": true
-      }
+      "do": "BY",
+      "cost": {
+       "do": "OWN_LIFE_TO_VOID",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 6000
+       }
+      ]
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) By sending a core from your Life to the Void, destroy an opposing 6000 BP or less Spirit."
@@ -394,19 +396,15 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 10000
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +10000 BP."
+    "bp": 10000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -611,22 +609,18 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Hand",
-       "side": "opp"
-      }
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) For each card in the opposing Hand, this Spirit gets +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Hand",
+     "side": "opp"
+    },
+    "attackingOnly": true
    }
   ]
  },

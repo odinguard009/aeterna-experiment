@@ -8,14 +8,15 @@
    STATIC NO_END_ATTACK flag for the attacker (Sunya Lv3, Crimson Crater Lv2); checked when the Magic is used and again when the battle ends.
    --------------------------------------------------------------------- */
 function endAttackLocked(by, src) {                  // true = "by" can't end the current Attack Step via effects (of card src)
+  if (G && by && G.p[other(by.key)].noEndTurn === G.turnNo) return true;      // v673 OPP_NO_END_ATTACK_TURN
   const att = G && G.attacker, owner = att && ownerOf(att), spirit = !!src && CARDS[src.id].type === 'Spirit';
   return !!owner && owner !== by && (flagActive(owner, 'NO_END_ATTACK', att, e => !e.spiritFx || spirit) || mirageEndLock(owner, att));      // v623 spiritFx: only Spirit effects are locked      // v461 Mirage "During Set" noEnd
 }
 const _matchTxt = m => m && m.family ? `"${m.family.join('"/"')}" family ` : m && m.name ? `"${m.name.join('"/"')}" ` : '';
 Object.assign(FX_ACTIONS, {
   /* v0.44 "during this turn, give one of your X Spirits/Ultimates an extra <colour> symbol" (Magma Call Flash). Counts for attacks and for reductions. */
-  SYMBOL_PLUS_TURN: { chk: a => COLORS.includes(a.color) && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.all == null || (a.all === true && a.match != null && a.self == null)) && (a.perMilled == null || (a.self === true && hasMatch(a.perMilled))) && (a.targets == null || (a.targets === 2 && !a.self && !a.all)),      // v669 targets: 2 different Spirits; v606 perMilled: "for each <match> card discarded, this Spirit gains an extra <color> symbol" (after MILL)
-    txt: a => a.self ? `during this turn, this card gains an extra ${cap(a.color)} symbol${a.perMilled ? ' for each matching card discarded' : ''}` : a.all ? `during this turn, all your ${_matchTxt(a.match)}Spirits gain an extra ${cap(a.color)} symbol` : `during this turn, give ${a.targets ? 'two' : 'one'} of your ${_matchTxt(a.match)}Spirits/Ultimates an extra ${cap(a.color)} symbol`,
+  SYMBOL_PLUS_TURN: { chk: a => (a.battle == null || (a.battle === true && a.self === true)) && COLORS.includes(a.color) && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.all == null || (a.all === true && a.match != null && a.self == null)) && (a.perMilled == null || (a.self === true && hasMatch(a.perMilled))) && (a.targets == null || (a.targets === 2 && !a.self && !a.all)),      // v669 targets: 2 different Spirits; v606 perMilled: "for each <match> card discarded, this Spirit gains an extra <color> symbol" (after MILL)
+    txt: a => a.self ? `during this ${a.battle ? 'battle' : 'turn'}, this card gains an extra ${cap(a.color)} symbol${a.perMilled ? ' for each matching card discarded' : ''}` : a.all ? `during this turn, all your ${_matchTxt(a.match)}Spirits gain an extra ${cap(a.color)} symbol` : `during this turn, give ${a.targets ? 'two' : 'one'} of your ${_matchTxt(a.match)}Spirits/Ultimates an extra ${cap(a.color)} symbol`,
     cands: (c, a) => a.self ? [c.src].filter(s => c.p.nexus.includes(s) || c.p.spirits.includes(s)) : c.p.spirits.filter(s => !a.match || fxMatch(CARDS[s.id], a.match)),
     can: (c, a) => FX_ACTIONS.SYMBOL_PLUS_TURN.cands(c, a).length > 0,      // v201 also usable outside a battle (When Summoned targets a Spirit)
     run: async (c, a) => {
@@ -26,7 +27,7 @@ Object.assign(FX_ACTIONS, {
       for (let m = a.targets || 1; m > 0 && L.length; m--) {
       const t = a.self ? L[0] : c.p.cpu ? (L.find(s => s === G.attacker) || L.slice().sort((x, y) => (x.exhausted - y.exhausted) || bpOf(y) - bpOf(x))[0]) : await chooseCard(c, L, `✨ ${_pn(c)}`, `Choose your Spirit that gets an extra ${cap(a.color)} symbol this turn.`, false);
       if (!t.symTurn || t.symTurn.turn !== G.turnNo) t.symTurn = { turn: G.turnNo, cols: [] };
-      for (let j = 0; j < k; j++) t.symTurn.cols.push(a.color); log(`${_pn(c)}: ${CARDS[t.id].name} gets ${k === 1 ? 'an extra' : k + ' extra'} ${cap(a.color)} symbol${k === 1 ? '' : 's'} this turn.`); io.view({ type: 'board' }); L.splice(L.indexOf(t), 1);
+      for (let j = 0; j < k; j++) t.symTurn.cols.push(a.battle ? { c: a.color, b: G.battleNo } : a.color); log(`${_pn(c)}: ${CARDS[t.id].name} gets ${k === 1 ? 'an extra' : k + ' extra'} ${cap(a.color)} symbol${k === 1 ? '' : 's'} this ${a.battle ? 'battle' : 'turn'}.`); io.view({ type: 'board' }); L.splice(L.indexOf(t), 1);
       }
     } },
   /* v160 "it has N symbols (during this turn / this battle); the number of symbols can't be increased except via this effect": sets the attack symbol count (attackSymbols), later +symbols do not add */
@@ -93,13 +94,19 @@ Object.assign(FX_ACTIONS, {
       checkDepletion(c.opp); c.ctx.did = c.ctx.destroyed.length > 0; io.view({ type: 'board' });
     } },
   SYMBOLS_ZERO_OPP: { chk: a => (a.color == null || COLORS.includes(a.color)) && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 0 && a.bpLe <= 30000)) && (a.pick == null || (a.pick === true && a.color == null)) && Object.keys(a).every(k => ['do', 'if', 'color', 'bpLe', 'pick', 'force'].includes(k)),
-    txt: a => a.color ? `during this turn, every opposing ${a.bpLe || 0} BP or less Spirit loses a ${cap(a.color)} symbol` : 'during this turn, the symbol of every opposing Spirit/Ultimate is fixed as zero',
+    txt: a => a.color ? `during this turn, every opposing ${a.bpLe || 0} BP or less Spirit loses a ${cap(a.color)} symbol` : a.pick ? (a.bpLe == null ? 'during this turn, the symbols of an opposing Spirit become zero' : `target a colour; every opposing ${a.bpLe} BP or less Spirit loses a symbol of that colour during this step`) : 'during this turn, the symbol of every opposing Spirit/Ultimate is fixed as zero',
     can: c => c.opp.spirits.length > 0,
     run: async (c, a) => {
       if (!c.opp.spirits.length) { c.ctx.did = false; return; }
+      if (a.pick && a.bpLe == null) {      // "an opposing Spirit's symbols become zero"
+        const L = c.opp.spirits.filter(t => !isUlt(t) && !fxImmune(c.opp, t, c)), t = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => +(y === G.attacker) - +(x === G.attacker) || attackSymbols(y) - attackSymbols(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit; its symbols become zero (glowing).`);
+        if (!t) { c.ctx.did = false; return; }
+        t.symZeroTurn = G.turnNo; log(`${_pn(c)}: the symbols of ${poss(c.opp)} ${CARDS[t.id].name} are zero until the end of the turn.`); io.view({ type: 'board' }); return;
+      }
       if (a.color || a.pick) {      // v220 "You can target a colour. During this step, every opposing N BP or less Spirit loses a symbol of that colour."
         let color = a.color;
-        if (!color) { const cnt = {}; for (const t of c.opp.spirits) for (const k of symbolAttrs(CARDS[t.id])) cnt[k] = (cnt[k] || 0) + 1; color = Object.entries(cnt).sort((x, y) => y[1] - x[1])[0]?.[0] || COLORS[0]; }
+        if (!color) { const cnt = {}; for (const t of c.opp.spirits) for (const k of symbolAttrs(CARDS[t.id])) cnt[k] = (cnt[k] || 0) + 1; color = Object.entries(cnt).sort((x, y) => y[1] - x[1])[0]?.[0] || COLORS[0];
+          if (!c.p.cpu) color = await ask({ title: `✨ ${esc(_pn(c))}`, html: `Every opposing ${a.bpLe || 0} BP or less Spirit loses a symbol of the colour you choose.`, buttons: COLORS.map(k => ({ label: cap(k), cls: k === color ? 'primary' : '', value: k })) }, c.p.key) || color; }
         for (const t of c.opp.spirits) if (bpOf(t) <= (a.bpLe || 0) && !fxImmune(c.opp, t, c)) t.symZeroColor = { color, turn: G.turnNo };
         log(`${_pn(c)}: every opposing ${a.bpLe || 0} BP or less Spirit loses a ${cap(color)} symbol this step.`); io.view({ type: 'board' });
         return;
@@ -123,8 +130,8 @@ Object.assign(FX_ACTIONS, {
      and pay the cost to use the card from the Hand (its Flash effect).
    - burst.also BRAVE_SUMMONED + burst.thenMain (Dana Draw): braveSummonedFx / maybeBurst / burstFlash(..., 'main').
    --------------------------------------------------------------------- */
-async function gwCorePlus(c, n, nm) {
-  const L = c.p.nexus.filter(isGW); if (!L.length || n <= 0) return 0;
+async function gwCorePlus(c, n, nm, color) {
+  const L = c.p.nexus.filter(x => isGW(x) && (!color || ccolors(CARDS[x.id], x).includes(color))); if (!L.length || n <= 0) return 0;
   const t = L.length === 1 || c.p.cpu ? L[0] : await chooseCard(c, L, `✨ ${nm}`, `Choose the Grandwalker Nexus that gets +${n} core.`, false);
   const m = takeFromVoid(c.p, n); t.cores += m;
   log(`${nm}: +${m} core to ${CARDS[t.id].name}.`); io.view({ type: 'board' }); return m;
@@ -154,7 +161,7 @@ async function sentToTrashFx(c, cards, from) {
       if (!yes) continue;
       removeFrom(c.p.trash, x); c.p.hand.push(x); log(`${card.name} is added to the Hand (${who(c.p)}).`); handUp(c.p, 1);
     }
-    if (tt.gwCore) await gwCorePlus(c, tt.gwCore, card.name);
+    if (tt.gwCore) await gwCorePlus(c, tt.gwCore, card.name, tt.gwColor);
     if (tt.token && FX_ACTIONS.SEND_TOKEN) await FX_ACTIONS.SEND_TOKEN.run(c, { do: 'SEND_TOKEN', token: tt.token, n: 1, ask: true });      // v518 BS73-077: "when you've done so, you can send out one of your Fungal Bed Tokens"
   }
 }

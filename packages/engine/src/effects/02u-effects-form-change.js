@@ -8,7 +8,7 @@
    --------------------------------------------------------------------- */
 const fcCands = (p, src, a, extraCores) => p.hand.filter(h => {
   const k = CARDS[h.id];
-  return k.type === 'Spirit' && fxMatch(k, a.match) && (a.costIn.includes(k.cost) || (!!k.costAlt && k.costAlt.formChange && a.costIn.includes(k.costAlt.cost) && fxIf(p, G.p[other(p.key)], k.costAlt.if))) && k.name !== CARDS[src.id].name && summonOK(p, k) && minCores(k) <= coresAvailable(p) + extraCores;
+  return k.type === 'Spirit' && fxMatch(k, a.match) && (a.costIn.includes(k.cost) || (!!k.costAlt && k.costAlt.formChange && a.costIn.includes(k.costAlt.cost) && fxIf(p, G.p[other(p.key)], k.costAlt.if))) && k.name !== CARDS[src.id].name && summonOK(p, k) && minCores(k, p) <= coresAvailable(p) + extraCores;
 });
 Object.assign(FX_ACTIONS, {
   FORM_CHANGE: { chk: a => hasMatch(a.match) && Array.isArray(a.costIn) && a.costIn.length >= 1 && a.costIn.length <= 3 && a.costIn.every(n => Number.isInteger(n) && n >= 0 && n <= 30),
@@ -41,11 +41,12 @@ function costAltActive(p, card) {                 // e.g. Wurm Draw: "(Once per 
 /* v549 STATIC SIX_HEAVEN_COLOR (Grand Field): "fulfill one symbol color for the conditions of your Six Heaven Rush/Rebirth": +1 colour for every symColorsGe check unless the condition says symColorsPlain */
 function grandFieldColors(p) { return p.nexus.filter(n => fxEntries(n).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'SIX_HEAVEN_COLOR' && (!e.lv || e.lv.includes(lvNo(n))))).length; }
 /* v550: moved here from 02a (part size budget B08) */
-const cardHasKeyword = (card, kw) => /^(clash|rage)$/i.test(kw) ? _hasKw(card, 'Clash') || _hasKw(card, 'Rage') : _hasKw(card, kw) || (kw === 'Mani' && _hasKw(card, 'Manifest')) || (kw === 'Rebirth' && !!card.rebirthTo);      // v669 one keyword (激突), two English names
-const _hasKw = (card, kw) => (card.keywords || []).some(k => String(k).toUpperCase() === String(kw).toUpperCase()) || (card.mechanics || []).some(k => String(k).toUpperCase() === String(kw).toUpperCase()) || new RegExp('(^|[\\]\\)\\s])(?<!\\b(?:Ultra|True|Great|Evil|Re|Absolute)\\s)' + String(kw).replace(/[^A-Za-z ]/g, '') + ' \\(').test(card.desc || card.text || '') || new RegExp('\\(' + String(kw).replace(/[^A-Za-z ]/g, '') + '\\)', 'i').test(card.desc || card.text || '')
+const cardHasKeyword = (card, kw) => kw[0] === '~' ? fxNamed(card, kw.slice(1)) : /^(clash|rage)$/i.test(kw) ? _hasKw(card, 'Clash') || _hasKw(card, 'Rage') : _hasKw(card, kw) || (kw === 'Mani' && _hasKw(card, 'Manifest')) || (kw === 'Rebirth' && !!card.rebirthTo);      // v669 one keyword (激突), two English names
+const _hasKw = (card, kw) => (card.keywords || []).some(k => String(k).toUpperCase() === String(kw).toUpperCase()) || (card.mechanics || []).some(k => String(k).toUpperCase() === String(kw).toUpperCase()) || new RegExp('(^|[\\]\\)\\s])(?<!\\b(?:Ultra|True|Great|Evil|Re|Absolute|Divine|Heaven|Chaos|Hyper|Roaring|Wave|XV|Crimson|Dragon|Silver|Toppa|Twinkle|Grudging|Supreme|Furious|Violent|Grand' + (kw === 'Awaken' ? '|Soul' : '') + ')\\s)' + String(kw).replace(/[^A-Za-z ]/g, '') + ' \\(').test(card.desc || card.text || '') || new RegExp('\\(' + String(kw).replace(/[^A-Za-z ]/g, '') + '\\)', 'i').test(card.desc || card.text || '')
   || new RegExp('(?:^|[\\n\\])-]\\s?)\\{\\{' + String(kw).replace(/[^A-Za-z ]/g, '') + '(?:\\||\\}\\})', 'i').test(card.desc || card.text || '')      // v672 the head template {{Assault|1}}; not a keyword given to others (that one stands in quotes)
   || (String(kw).toUpperCase() === 'WHEN BLOCKS' && /\((?:When|After)[^)]*\bBlocks?\b[^)]*\)/i.test(card.desc || card.text || ''))      // v671 防時効果: every printed head that names the block (When Attacks/Blocks, When Blocks/Destroyed)
   || (String(kw).toUpperCase() === 'LEGACY' && (card.legacy === true || /^\(Legacy\)/.test(card.desc || card.text || '')))      // v0.167 "Spirit with Legacy": the (Legacy) head line / legacy flag
+  || (String(kw).toUpperCase() === 'SHOW UP' && /(?:^|\] ?|\n)Show Up \{/.test(card.desc || card.text || ''))      // v673 the head "Show Up {target}"
   || (String(kw).toUpperCase() === 'CURRENT' && /\{\{Current\|/.test(card.desc || card.text || ''))
   || (String(kw).toUpperCase() === 'SIX HEAVEN RUSH' && /\{\{Six Heaven Rush\|/.test(card.desc || card.text || ''))      // v550 the head template also counts when the card lists another mechanic first (BS46-10THX02)
   || (String(kw).toUpperCase() === 'SHAMANISM' && /\{\{Shaman\|/.test(card.desc || card.text || ''));      // v0.167 "Spirit with Shamanism": the {{Shaman|...}} holder template

@@ -83,28 +83,30 @@
   "saga": 5,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Ultimate"
-       }
-      }
-     }
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
     ],
-    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP. While you control any Ultimate, also, this Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Ultimate"
+     }
+    },
+    "attackingOnly": true
    }
   ],
   "fxComplete": true,
@@ -960,7 +962,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Send two cores from any opposing Spirits to their Reserve. If you control any Ultimate, also, draw two cards."
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Send two cores from any opposing Spirits to their Reserve. If you control any Ultimate, also, draw two cards.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -3249,7 +3252,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, exhaust three opposing Spirits."
+    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, exhaust three opposing Spirits.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -6413,7 +6417,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. If you control any Ultimate, also, destroy an opposing exhausted Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. If you control any Ultimate, also, destroy an opposing exhausted Spirit.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -6921,6 +6926,17 @@
   "highSpeed": true,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -6928,10 +6944,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     },
      {
       "do": "DESTROY",
       "nexus": true,
@@ -7071,6 +7083,17 @@
   ],
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
     "trigger": "BLOCKS",
     "lv": [
      1,
@@ -7078,10 +7101,6 @@
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     },
      {
       "do": "DRAW",
       "n": 2,
@@ -8334,7 +8353,8 @@
       "n": 10000,
       "if": {
        "utHit": true
-      }
+      },
+      "battle": true
      }
     ]
    }
@@ -8708,7 +8728,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Blocks) When Ultimate Trigger hits, return an opposing Spirit to the Hand. utb"
+    "raw": "Ultimate Trigger [LV4] (When Blocks) When Ultimate Trigger hits, return an opposing Spirit to the Hand. utb",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -9560,7 +9581,10 @@
      }
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "spiritOnly": [
+    0
+   ]
   }
  },
  {
@@ -12578,7 +12602,8 @@
       "ask": true
      }
     ],
-    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, by destroying an opposing Cost 5 or less Spirit, put a core from Void to your Reserve."
+    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, by destroying an opposing Cost 5 or less Spirit, put a core from Void to your Reserve.",
+    "spiritOnly": true
    }
   ]
  },
@@ -12613,15 +12638,11 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
+    "trigger": "STATIC",
     "braved": true,
-    "raw": "[When Braved] (When Brave Attacks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -14321,18 +14342,14 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
     "braved": true,
-    "raw": "When Braved [LV2] (When Attacks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
     "trigger": "SUMMONED",
@@ -15235,16 +15252,22 @@
     "raw": "[LV1][LV2][LV3] (When Summoned) Put three cores from the Void to this Spirit."
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "bp": 10000,
+    "to": "self",
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      2,
      3
     ],
     "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 10000
-     },
      {
       "do": "DRAW",
       "n": 2,
@@ -15472,6 +15495,17 @@
     }
    },
    {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true,
+    "bp": 5000,
+    "to": "self",
+    "fightingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "alsoBlocks": true,
     "lv": [
@@ -15483,10 +15517,6 @@
       "do": "BOUNCE_OPP",
       "to": "hand",
       "kind": "nexus"
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 5000
      }
     ],
     "braved": true,
@@ -16205,17 +16235,13 @@
     "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Braved Spirit with cost 8 or below."
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV2] (When Attacks) The Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
    }
   ]
  },
@@ -20320,7 +20346,8 @@
      "notName": [
       "Wonderland Trump Pentans"
      ]
-    }
+    },
+    "spiritOnly": true
    }
   ]
  },
@@ -21470,7 +21497,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit."
+    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit.",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -25206,7 +25234,8 @@
       }
      }
     ],
-    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit."
+    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -26886,7 +26915,8 @@
      {
       "do": "BP_PLUS",
       "n": 3000,
-      "to": "attacker"
+      "to": "attacker",
+      "battle": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (Your Attack Step) When your \"Investigator\" family Spirit attacks, that Spirit gains +3000 BP. Then, if you Hand is four or less, draw a card."
@@ -26950,6 +26980,24 @@
   "saga": 5,
   "effects": [
    {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 5000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "War Dragon"
+     }
+    },
+    "attackingOnly": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      1,
@@ -26960,17 +27008,6 @@
      {
       "do": "DRAW",
       "n": 1
-     },
-     {
-      "do": "BP_PLUS",
-      "n": 5000,
-      "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Spirit",
-        "family": "War Dragon"
-       }
-      }
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. While you control any \"War Dragon\" family Spirit, also, this Spirit gains +5000 BP."
@@ -27297,7 +27334,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) For each of your \"Infernal Lord\" family Spirit/Ultimate, send a core from an opposing Spirit to their Reserve."
+    "raw": "[LV1][LV2] (When Summoned) For each of your \"Infernal Lord\" family Spirit/Ultimate, send a core from an opposing Spirit to their Reserve.",
+    "spiritOnly": true
    }
   ]
  },
@@ -27791,7 +27829,10 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) By exhausting an opposing Spirit, put 1 core from the Void to any Spirit/Ultimate you control."
+    "raw": "[LV1][LV2][LV3] (When Attacks) By exhausting an opposing Spirit, put 1 core from the Void to any Spirit/Ultimate you control.",
+    "spiritOnly": [
+     0
+    ]
    }
   ]
  },
@@ -28106,19 +28147,14 @@
   "saga": 5,
   "effects": [
    {
-    "trigger": "ATTACKS",
-    "alsoBlocks": true,
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "fightingOnly": true
    },
    {
     "trigger": "ATTACKS",

@@ -1438,18 +1438,14 @@
   ],
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000
-     }
-    ],
-    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "blockingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -1726,17 +1722,13 @@
     }
    },
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 5000
-     }
-    ],
-    "raw": "[LV2] (When Blocks) This Spirit gains +5000 BP."
+    "bp": 5000,
+    "to": "self",
+    "blockingOnly": true
    }
   ],
   "fxComplete": true,
@@ -5409,19 +5401,15 @@
   ],
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      1,
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000
-     }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -9485,18 +9473,14 @@
   "saga": 2,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 10000
-     }
-    ],
     "braved": true,
-    "raw": "When Braved [LV3] (When Brave Attacks) This Spirit gains +10000 BP."
+    "bp": 10000,
+    "to": "self",
+    "attackingOnly": true
    }
   ],
   "fxComplete": false,
@@ -9585,22 +9569,18 @@
   "saga": 2,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2,
      3
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 3000,
-      "per": {
-       "type": "Spirit",
-       "family": "Ancient Dragon"
-      }
-     }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) For each \"Ancient Dragon\" family Spirit you control, this Spirit gains +3000 BP."
+    "bp": 3000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Ancient Dragon"
+    },
+    "attackingOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -9616,7 +9596,6 @@
       "highest": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) You can target and attack a Spirit with the highest BP on the opposing Field.",
     "spiritOnly": true
    }
   ],
@@ -13870,21 +13849,17 @@
   "saga": 2,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 1000,
-      "per": {
-       "type": "Spirit",
-       "family": "Imp"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Attacks) For each \"Imp\" family Spirit you control, this Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Imp"
+    },
+    "attackingOnly": true
    }
   ],
   "fxComplete": true,
@@ -13997,19 +13972,14 @@
   "rcode": "C",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_TARGET",
-      "n": 1000,
-      "to": "self",
-      "perCores": true
-     }
-    ],
-    "raw": "[LV2] (When Attacks) For each core on this Spirit, this Spirit gains +1000 BP."
+    "bp": 1000,
+    "to": "self",
+    "perCores": true,
+    "attackingOnly": true
    }
   ]
  },
@@ -14487,21 +14457,17 @@
   "saga": 2,
   "effects": [
    {
-    "trigger": "BLOCKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "BP_PLUS",
-      "n": 2000,
-      "per": {
-       "type": "Spirit",
-       "family": "Armored Dragon"
-      }
-     }
-    ],
-    "raw": "[LV2] (When Blocks) For each \"Armored Dragon\" family Spirit you control, this Spirit gains +2000 BP."
+    "bp": 2000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Armored Dragon"
+    },
+    "blockingOnly": true
    },
    {
     "trigger": "STATIC",
@@ -15301,16 +15267,18 @@
     "optional": true,
     "actions": [
      {
-      "do": "DESTROY_OWN",
-      "match": {
-       "type": "Spirit"
-      }
-     },
-     {
-      "do": "DESTROY_OPP_OWN",
-      "if": {
-       "prev": true
-      }
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY_OWN",
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "DESTROY_OPP_OWN"
+       }
+      ]
      }
     ],
     "raw": "[LV1] (When Summoned) By destroying a Spirit you control, the opponent destroys a Spirit they control."

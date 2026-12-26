@@ -230,10 +230,14 @@
     ],
     "actions": [
      {
-      "do": "OPP_CORES_TO_RESERVE",
-      "targets": 1,
-      "each": 1,
-      "soulToo": true
+      "do": "TARGET_OPP",
+      "by": "opp",
+      "then": {
+       "do": "OPP_CORES_TO_RESERVE",
+       "targets": 1,
+       "each": 1,
+       "soulToo": true
+      }
      },
      {
       "do": "DRAW",
