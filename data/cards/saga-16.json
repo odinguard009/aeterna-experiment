@@ -45268,7 +45268,6 @@
     "once": true,
     "sameName": true,
     "optional": true,
-    "anyType": true,
     "match": {
      "type": "Brave"
     },

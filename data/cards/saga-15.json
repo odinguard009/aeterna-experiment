@@ -59993,7 +59993,6 @@
    },
    {
     "trigger": "ALLY_LIFE_HIT",
-    "byAttack": true,
     "noStack": true,
     "lv": [
      2,
