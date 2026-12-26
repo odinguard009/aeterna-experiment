@@ -229,6 +229,66 @@
   }
  },
  {
+  "id": "CB28-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Your counters +2, and destroy an opposing 10000 BP or less Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_TO_BOTTOM"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "hand",
+        "match": {
+         "name": [
+          "Godzilla Ultima"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw two cards. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Ultima\" from your Hand, without paying the cost."
+   }
+  ]
+ },
+ {
   "id": "CB28-014",
   "fxComplete": false,
   "residual": [

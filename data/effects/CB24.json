@@ -170,6 +170,44 @@
   ]
  },
  {
+  "id": "CB24-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 1,
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB24-006",
   "fxComplete": true,
   "effects": [
@@ -1586,6 +1624,78 @@
    "Once per turn, you can use the Accel of a \"Machine\" & \"Machine Beast\" family card from your Hand, without paying the cost.",
    "During Brave",
    "While braved to \"Armed Hibiki\", this Spirit gains two Purple symbols."
+  ]
+ },
+ {
+  "id": "CB24-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Tridoron"
+         ],
+         "exact": true
+        },
+        {
+         "name": [
+          "Kamen Rider Drive"
+         ]
+        }
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal three cards from your decktop. Among them, add either an exactly-named \"Tridoron\", or a \"Kamen Rider Drive\" to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "spiritOnly": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) Give all your Spirits +4000 BP. Also, when your Spirit is blocked, draw a card."
+   }
   ]
  },
  {

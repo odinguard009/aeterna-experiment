@@ -138,16 +138,101 @@
   "image": "BS64-003.png",
   "block": "64",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Your counter +1. Then, once per turn, you can summon one of your \"The Eagle Partner, Gut\" in Hand/Soul State, without paying the cost.",
-   "[LV2][LV3] (Your Attack Step) (Can't Stack) When your 6000 BP or more Red Spirit attacks, you can draw a card."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "g",
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "handOrSoul",
+        "match": {
+         "name": [
+          "The Eagle Partner, Gut"
+         ]
+        },
+        "may": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "g",
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "handOrSoul",
+        "match": {
+         "name": [
+          "The Eagle Partner, Gut"
+         ]
+        },
+        "may": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "red"
+     ],
+     "bpGe": 6000
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your 6000 BP or more Red Spirit attacks, you can draw a card."
+   }
+  ]
  },
  {
   "id": "BS64-004",
@@ -2494,15 +2579,45 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set (Either Attack Step) Neither player's Life can be reduced by the attacks of LV1 Spirits and LV3 Ultimates."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_ATTACK_LIFE",
+    "to": "self",
+    "zone": "mirage",
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "lvIn": [
+        1
+       ]
+      },
+      {
+       "type": "Ultimate",
+       "lvIn": [
+        3
+       ]
+      }
+     ]
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS64-047",
@@ -2645,16 +2760,66 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Ultimate attacks}} Your counter +1. Then, you can summon a “The PartnerCat Fermat” in your Hand/Soul State, without paying the cost. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, an opposing Spirit can't attack/block."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "COUNTER",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_HAND",
+     "from": "handOrSoul",
+     "match": {
+      "name": [
+       "The PartnerCat Fermat"
+      ]
+     },
+     "may": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-050",
@@ -12886,16 +13051,61 @@
   "image": "66-029.png",
   "block": "66",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Put two cores from the Void to any of your Spirits. Then, if you have three counters or more, banish three cards from the opposing Trash.",
-   "[LV2][LV3] Including being in Soul State/pre-advent condition, while you control any \"Petit Lampo\", the number of cores on your \"Jade Thunder\" family Spirits can't become less than two due to opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "n": 3,
+      "if": {
+       "counterGe": 3
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put two cores from the Void to any of your Spirits. Then, if you have three counters or more, banish three cards from the opposing Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "mode": "floor2",
+    "match": {
+     "family": [
+      "Jade Thunder"
+     ]
+    },
+    "spiritOnly": true,
+    "if": {
+     "hasNameAny": "Petit Lampo"
+    }
+   }
+  ]
  },
  {
   "id": "BS66-030",
@@ -15518,14 +15728,53 @@
   "image": "66-081.png",
   "block": "66",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "(Once per turn: Same Name) During your End Step, including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", you can return this card from your Trash to the Hand.",
-   "Flash",
-   "Return an opposing exhausted Spirit/Ultimate to the deckbottom.",
-   "Then, including being in Soul State/pre-advent condition, if you control any Green Contract Spirits, send six cores from any opposing Grandwalker Nexuses to the Void."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "if": {
+     "hasNameAny": "Petit Lampo"
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND",
+      "may": true
+     }
+    ],
+    "raw": "(Once per turn: Same Name) During your End Step, including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", you can return this card from your Trash to the Hand."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom",
+     "exhaustedOnly": true
+    },
+    {
+     "do": "NEXUS_CORES_TO_VOID",
+     "family": "Grandwalker",
+     "n": 6,
+     "if": {
+      "hasContract": {
+       "color": [
+        "green"
+       ]
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS66-082",
@@ -29516,17 +29765,67 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Your counters +2, and destroy an opposing 10000 BP or less Spirit.",
-   "[LV2][LV3] (When Attacks)",
-   "Draw two cards. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Ultima\" from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Godzilla"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Your counters +2, and destroy an opposing 10000 BP or less Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_TO_BOTTOM"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "hand",
+        "match": {
+         "name": [
+          "Godzilla Ultima"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw two cards. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Ultima\" from your Hand, without paying the cost."
+   }
   ]
  },
  {
@@ -34757,15 +35056,7 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Exia\" & C2 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Ignoring the cost of Braves, destroy an opposing Cost 7 or less Spirit/Ultimate. Then, by returning two Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, your counters +2.",
-   "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step)",
-   "Once per turn, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
@@ -34774,7 +35065,83 @@
   "overCount": {
    "count": 7,
    "bp": 8000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Exia"
+   ],
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 7,
+      "noBraveCost": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_TRASH",
+       "n": 2,
+       "toBottom": true,
+       "anyType": true,
+       "match": {
+        "family": [
+         "CB",
+         "Federation"
+        ],
+        "costGe": 5
+       }
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Ignoring the cost of Braves, destroy an opposing Cost 7 or less Spirit/Ultimate. Then, by returning two Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, your counters +2."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "advented": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step) Once per turn, this Spirit can refresh."
+   }
+  ]
  },
  {
   "id": "CB29-040",

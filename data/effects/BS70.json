@@ -951,6 +951,77 @@
   ]
  },
  {
+  "id": "BS70-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "other": true,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Gaudy Trooper"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void each to this Spirit and another \"Gaudy Trooper\" family Spirit you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_OWN",
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Gaudy Trooper"
+        ]
+       },
+       "to": "hand",
+       "other": true
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "Gaudy Trooper"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2] (When Attacks) (Once per Turn: Same Name) By returning another \"Gaudy Trooper\" family Spirit you control to the Hand, refresh a \"Gaudy Trooper\" family Spirit you control."
+   }
+  ]
+ },
+ {
   "id": "BS70-031",
   "fxComplete": false,
   "effects": [
@@ -1303,14 +1374,89 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "You can return an opposing Spirit/Ultimate to the deckbottom.",
-   "[LV2][LV3] {{ua|Purple/Yellow}}",
-   "This Spirit is unaffected by opposing Purple/Yellow Spirit/Ultimate/Nexus/Magic effects.",
-   "During Brave [LV3]",
-   "While braved to \"The SilverRingSword Silverwheel\", this Spirit gains {{ua|Red/Green/White}}."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "selfBraved": {
+      "name": [
+       "The SilverRingSword Silverwheel"
+      ]
+     }
+    }
+   }
   ]
  },
  {

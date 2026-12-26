@@ -431,14 +431,62 @@
   "image": "BS68-005.png",
   "block": "68",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) During your End Step, by sending a core from any of your \"Apollon\" Grandwalker Nexuses to the Void, return this card from your Trash to the Hand.",
-   "[LV1][LV2] (When Attacks)",
-   "You can draw a card.",
-   "Then, including being in Soul State, if you control any \"Apollon\" Grandwalker Nexus, discard a Cost 4 or less Magic card from the opposing Field."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "name": "Apollon",
+       "gw": true
+      },
+      "then": [
+       {
+        "do": "TRASH_SELF_TO_HAND"
+       }
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your End Step, by sending a core from any of your \"Apollon\" Grandwalker Nexuses to the Void, return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 4,
+      "if": {
+       "soulNexus": {
+        "name": [
+         "Apollon"
+        ],
+        "grandwalker": true
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can draw a card. Then, including being in Soul State, if you control any \"Apollon\" Grandwalker Nexus, discard a Cost 4 or less Magic card from the opposing Field."
+   }
+  ]
  },
  {
   "id": "BS68-006",
@@ -470,16 +518,91 @@
   "image": "BS68-006.png",
   "block": "68",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can discard a \"Judgment\" family card from your Hand. When you've done so, your counter +1, and destroy an opposing Nexus.",
-   "[LV2] (Your Attack Step) When this Spirit, or your Cost 7 or more \"Judgment\" family Spirit attacks, destroy an opposing 10000 BP or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "family": [
+         "Judgment"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       },
+       {
+        "do": "DESTROY",
+        "nexus": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can discard a \"Judgment\" family card from your Hand. When you've done so, your counter +1, and destroy an opposing Nexus."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can discard a \"Judgment\" family card from your Hand. When you've done so, your counter +1, and destroy an opposing Nexus."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "other": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Judgment"
+     ],
+     "costGe": 7
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When this Spirit, or your Cost 7 or more \"Judgment\" family Spirit attacks, destroy an opposing 10000 BP or less Spirit."
+   }
+  ]
  },
  {
   "id": "BS68-007",
@@ -15175,16 +15298,79 @@
   "image": "BS70-030.png",
   "block": "70",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can put a core from the Void each to this Spirit and another \"Gaudy Trooper\" family Spirit you control.",
-   "[LV2] (When Attacks) (Once per Turn: Same Name) By returning another \"Gaudy Trooper\" family Spirit you control to the Hand, refresh a \"Gaudy Trooper\" family Spirit you control."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "other": true,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Gaudy Trooper"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void each to this Spirit and another \"Gaudy Trooper\" family Spirit you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_OWN",
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Gaudy Trooper"
+        ]
+       },
+       "to": "hand",
+       "other": true
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "Gaudy Trooper"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2] (When Attacks) (Once per Turn: Same Name) By returning another \"Gaudy Trooper\" family Spirit you control to the Hand, refresh a \"Gaudy Trooper\" family Spirit you control."
+   }
+  ]
  },
  {
   "id": "BS70-031",
@@ -15954,16 +16140,91 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "You can return an opposing Spirit/Ultimate to the deckbottom.",
-   "[LV2][LV3] {{ua|Purple/Yellow}}",
-   "This Spirit is unaffected by opposing Purple/Yellow Spirit/Ultimate/Nexus/Magic effects.",
-   "During Brave [LV3]",
-   "While braved to \"The SilverRingSword Silverwheel\", this Spirit gains {{ua|Red/Green/White}}."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "selfBraved": {
+      "name": [
+       "The SilverRingSword Silverwheel"
+      ]
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS70-043",
@@ -22094,15 +22355,59 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your Life would be reduced by an opposing effect, you can pay one cost to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (Opposing Attack Step)",
-   "Your Life can only be reduced by one per turn by opposing effects.",
-   "[LV2][LV3] {{ua|Red/White/Yellow}}",
-   "This Spirit is unaffected by opposing Red/White/Yellow Spirit/Ultimate/Nexus/Magic effects."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "none",
+      "pay": "summon",
+      "payN": 1
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LIFE_CAP_FX",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS71-042",
@@ -22180,16 +22485,56 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After the opposing Hand increases via an opposing effect}} Return up to two opposing Nexuses to the Hand, and put a core from the Void to your Reserve. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] (Your Attack Step) All your originally Cost 8 or more \"Silver Contract\"/\"Machine Contract\" family Spirits gain an extra White symbol."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "nexus",
+     "to": "hand",
+     "n": 2,
+     "upTo": true
+    },
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "color": "white",
+    "n": 1,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Silver Contract",
+      "Machine Contract"
+     ],
+     "costGe": 8,
+     "noBraveCost": true
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS71-044",
@@ -27036,16 +27381,51 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV1][LV2][LV3]",
-   "All your \"Queenstel Merduk\" can't be returned to the Hand/Deck by opposing effects.",
-   "[LV2][LV3] (When Attacks)",
-   "Send two cores from an opposing Spirit to the Reserve. When this effect doesn't deplete, during this turn, this Spirit gains an extra Yellow symbol."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Queenstel Merduk"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "yellow",
+      "self": true,
+      "if": {
+       "not": {
+        "oppDepleted": true
+       }
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Send two cores from an opposing Spirit to the Reserve. When this effect doesn't deplete, during this turn, this Spirit gains an extra Yellow symbol."
+   }
+  ]
  },
  {
   "id": "BSC43-018",
@@ -38736,15 +39116,62 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (Your Main Step)",
-   "By exhausting this Spirit, reveal one card from your decktop. Among them, add a Nexus card, or a \"Vanity Deity\"/\"Deified General\" family card to the Hand. Discard any remaining card.",
-   "[LV3]",
-   "All your \"Vanity Deity\"/\"Deified General\" family Spirits are treated as being on their highest LVs."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Nexus"
+        },
+        {
+         "family": [
+          "Vanity Deity",
+          "Deified General"
+         ]
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Main Step) By exhausting this Spirit, reveal one card from your decktop. Among them, add a Nexus card, or a \"Vanity Deity\"/\"Deified General\" family card to the Hand. Discard any remaining card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "match": {
+     "family": [
+      "Vanity Deity",
+      "Deified General"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
  },
  {
   "id": "BSC45-076",
@@ -38901,15 +39328,52 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks)",
-   "For every two symbols on your Field, you can reveal one card from your decktop. Among them, add a \"Vanity Deity\"/\"Deified General\"/\"Artificial Soldier\" family card to the Hand. Discard any remaining cards.",
-   "[LV2] {{Assault|1}} (When Attacks)",
-   "This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 10,
+      "match": {
+       "family": [
+        "Vanity Deity",
+        "Deified General",
+        "Artificial Soldier"
+       ]
+      },
+      "rest": "trash",
+      "may": true,
+      "nPer": {
+       "per": {
+        "type": "Symbol",
+        "div": 2
+       },
+       "max": 10
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC45-079",
@@ -48247,18 +48711,67 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit is also treated as \"Kaiju\"-named.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Destroy an opposing Nexus. Then, including being in Soul State, if you control any \"Belial\" Grandwalker Nexus, your counter +1.",
-   "[LV2][LV3] (When Attacks)",
-   "Destroy an opposing 7000 BP or less Spirit, and when destroys, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Ultraman"
+  ],
+  "alsoNamed": {
+   "name": "Kaiju"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "soulNexus": {
+        "name": [
+         "Belial"
+        ],
+        "grandwalker": true
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus. Then, including being in Soul State, if you control any \"Belial\" Grandwalker Nexus, your counter +1."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit, and when destroys, draw a card."
+   }
   ]
  },
  {
@@ -58304,16 +58817,54 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your Life would be reduced by opposing effects, if you control any \"Faiz\", including being in pre-advent condition, by banishing this card from the Trash, your Life won't be reduced.",
-   "[LV1][LV2] (When Summoned)",
-   "Draw a card. Also, if you control any \"Snake Orphnoch\"/\"Horse Orphnoch\", draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "trash",
+    "if": {
+     "hasNameUnder": "Faiz"
+    },
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "prevent",
+      "pay": "banish"
+     }
+    ],
+    "raw": "When your Life would be reduced by opposing effects, if you control any \"Faiz\", including being in pre-advent condition, by banishing this card from the Trash, your Life won't be reduced."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "haveAny": {
+        "name": [
+         "Snake Orphnoch",
+         "Horse Orphnoch"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. Also, if you control any \"Snake Orphnoch\"/\"Horse Orphnoch\", draw a card."
+   }
   ]
  },
  {

@@ -3782,16 +3782,65 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "During your Main Step, including being in Soul State/pre-advent condition, if you control any \"Freedom\"/\"Kira Yamato\", you can pay one cost to summon this card from the Hand.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "By returning another \"Compass\" family Spirit/Brave you control to the deckbottom, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "MAIN"
+    ],
+    "if": {
+     "hasNameAny": [
+      "Freedom Gundam",
+      "Kira Yamato"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "During your Main Step, including being in Soul State/pre-advent condition, if you control any \"Freedom\"/\"Kira Yamato\", you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_OWN",
+       "match": {
+        "family": [
+         "Compass"
+        ]
+       },
+       "to": "deckBottom",
+       "other": true,
+       "brave": true
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) By returning another \"Compass\" family Spirit/Brave you control to the deckbottom, draw a card."
+   }
   ]
  },
  {
@@ -31915,13 +31964,65 @@
   "image": "PB41-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ((White Core)}} During Set (Your Main Step) You can summon one of your White \"Zett\" Contract Cards from Soul State/pre-advent condition by paying one cost.",
-   "[LV1][LV2] (When Summoned) Your counter +1. Then, if you have four counters or more, you can put a core from the Void to your Trash."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "soulOrUnder",
+      "pay": true,
+      "payN": 1,
+      "match": {
+       "name": [
+        "Zett"
+       ],
+       "color": [
+        "white"
+       ],
+       "contract": true
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 2 ((White Core)}} During Set (Your Main Step) You can summon one of your White \"Zett\" Contract Cards from Soul State/pre-advent condition by paying one cost."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1,
+      "may": true,
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, if you have four counters or more, you can put a core from the Void to your Trash."
+   }
+  ]
  },
  {
   "id": "PB41-002",
@@ -38179,14 +38280,71 @@
   "image": "PC08-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Powapowa-Puririn/STAR ANIS]",
-   "[LV1][LV2][LV3] (When Summoned) Put two cores from the Void to any of your \"Idol\" family Spirits.",
-   "[LV2][LV3] When your \"Idol\" family Spirits would leave the Field due to opposing effects, you can summon an \"Idol\" family Spirit card from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put two cores from the Void to any of your \"Idol\" family Spirits."
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Idol"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Idol"
+       ],
+       "type": "Spirit"
+      },
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PC08-003",
@@ -38350,14 +38508,58 @@
   "image": "PC08-005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Type: Song",
-   "{{mirage|Cost 3 ((Yellow Core)(Yellow Core))}} During Set (Your Main Step) When you're summoning \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\", fulfill one of its reduction symbols.",
-   "Flash Refresh an \"Idol\" family Spirit you control. Then, you can immediately end the battle."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "yellow": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "to": "own",
+    "zone": "mirage",
+    "n": 1,
+    "match": {
+     "name": [
+      "Hoshimiya Ichigo",
+      "Kiriya Aoi",
+      "Shibuki Ran"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "n": 1,
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Idol"
+      ]
+     }
+    },
+    {
+     "do": "END_BATTLE_NOW",
+     "may": true
+    }
+   ]
+  }
  },
  {
   "id": "PC08-X01",

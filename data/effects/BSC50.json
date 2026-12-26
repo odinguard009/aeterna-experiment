@@ -156,6 +156,129 @@
   ]
  },
  {
+  "id": "BSC50-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Brave"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astral Deity"
+     ],
+     "color": [
+      "white"
+     ]
+    },
+    "from": {
+     "types": [
+      "Brave"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "controlName": "Barone"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BP_COMPARE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "controlName": "Barone"
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astral Deity"
+     ],
+     "color": [
+      "white"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astral Deity"
+     ],
+     "color": [
+      "white"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "may": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC50-016",
   "fxComplete": false,
   "effects": [

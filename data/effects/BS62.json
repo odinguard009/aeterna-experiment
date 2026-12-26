@@ -1527,6 +1527,64 @@
   }
  },
  {
+  "id": "BS62-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_OPP_TOP",
+      "may": true
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "all": true,
+      "zeroDestroy": true,
+      "if": {
+       "pickedCostIn": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ]
+      }
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true,
+      "zeroRefresh": true,
+      "if": {
+       "pickedCostIn": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can reveal a card from the opposing decktop. If that card's cost is an odd number, during this turn, give every opposing Spirit -7000 BP, and destroy them when they are brought to 0 BP. If it's an even number, during this turn, give an opposing Spirit -10000 BP. Destroy it if it is brought to 0 BP by this effect, and this Spirit refreshes. Return the revealed card to the deckbottom."
+   }
+  ]
+ },
+ {
   "id": "BS62-049",
   "mechanics": [
    "Contract Advent"

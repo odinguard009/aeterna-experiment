@@ -2043,6 +2043,63 @@
   ]
  },
  {
+  "id": "BSC45-075",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Nexus"
+        },
+        {
+         "family": [
+          "Vanity Deity",
+          "Deified General"
+         ]
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Main Step) By exhausting this Spirit, reveal one card from your decktop. Among them, add a Nexus card, or a \"Vanity Deity\"/\"Deified General\" family card to the Hand. Discard any remaining card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "match": {
+     "family": [
+      "Vanity Deity",
+      "Deified General"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-076",
   "fxComplete": true,
   "effects": [
@@ -2085,6 +2142,53 @@
      }
     ],
     "raw": "[LV2] (Your Attack Step) When your Spirit with \"Assault\"-named effects attacks, you can destroy an opposing Cost 2 or less Spirit."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-078",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 10,
+      "match": {
+       "family": [
+        "Vanity Deity",
+        "Deified General",
+        "Artificial Soldier"
+       ]
+      },
+      "rest": "trash",
+      "may": true,
+      "nPer": {
+       "per": {
+        "type": "Symbol",
+        "div": 2
+       },
+       "max": 10
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ]
    }
   ]
  },

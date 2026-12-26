@@ -799,15 +799,67 @@
    "Silver Wheel",
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1-2-3] Flash - Silver Wheel",
-   "You can exhaust this Spirit.",
-   "When you've done so, (Once per Turn: Same Name) you can reveal three cards from your decktop.",
-   "Among them, add every \"Contractor Brigit\" to the Hand.",
-   "Return any remaining cards to the deckbottom.",
-   "[LV2-3] {{ua|White/Yellow}}",
-   "This Spirit is unaffected by opposing White/Yellow Spirit/Ultimate/Nexus/Magic effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "silverWheel": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "r",
+      "then": [
+       {
+        "do": "REVEAL_PICK",
+        "n": 3,
+        "match": {
+         "name": [
+          "Contractor Brigit"
+         ]
+        },
+        "rest": "bottom",
+        "all": true,
+        "may": true
+       }
+      ],
+      "sameName": true
+     }
+    ],
+    "raw": "[LV1-2-3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, (Once per Turn: Same Name) you can reveal three cards from your decktop. Among them, add every \"Contractor Brigit\" to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "white",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
   ]
  },
  {
@@ -1350,6 +1402,72 @@
    "When this set card is discarded by the opponent, you can immediately activate it.",
    "{{Burst|After an opposing Spirit/Ultimate's (When Summoned) effect resolves}} Draw three cards, then discard two cards from your Hand. After this effect resolves, summon this card without paying the cost.",
    "[LV2-3] (Your Attack Step) When your \"Soldier\" family Spirit attacks, you can destroy an opposing Spirit/Ultimate with a cost equal or inferior to that target's."
+  ]
+ },
+ {
+  "id": "BS76-058",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "name": [
+      "Talos-Golem",
+      "Azeztulite-Golem"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     },
+     {
+      "do": "DESTROY",
+      "costRank": "lowest",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Talos-Golem",
+      "Azeztulite-Golem"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3,
+      "may": true
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Talos-Golem\"/ \"Azeztulite-Golem\" attacks, you can draw three cards. When you've done so, discard two cards from your Hand."
+   }
   ]
  },
  {

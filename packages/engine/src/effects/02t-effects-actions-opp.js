@@ -327,15 +327,15 @@ async function lifeGuardFx(D, m) {
     const g = (CARDS[h.id].effects || []).find(e => e.trigger === 'LIFE_GUARD' && e.zone === z); if (!g) continue;
     if (z === 'hand' && handFlashLocked(D, CARDS[h.id])) continue;      // v633 OPP_HAND_FLASH_ONLY
     const a = g.actions[0], nm = CARDS[h.id].name;
-    if (a.pay === 'summon' && !canPlacePaid(D, h)) continue;
-    if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : a.pay === 'discard' ? 'Discard' : 'Banish'} ${esc(nm)}${a.pay === 'banish' ? ' from the Trash' : ''} to ${a.mode === 'prevent' ? 'stop the reduction' : 'reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, D.key))) continue;
-    if (a.pay === 'summon') { if (!(await summonPaid(D, h))) continue; }
+    if (!fxIf(D, G.p[other(D.key)], g.if || {}, { selfInst: h }) || (a.pay === 'summon' && !(a.payN != null ? canPlaceN(D, h, a.payN) : canPlacePaid(D, h)))) continue;
+    if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : a.pay === 'discard' ? 'Discard' : 'Banish'} ${esc(nm)}${a.pay === 'banish' ? ' from the Trash' : ''} ${a.mode === 'none' ? 'now' : a.mode === 'prevent' ? 'to stop the reduction' : 'to reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, D.key))) continue;
+    if (a.pay === 'summon') { if (!(await summonPaid(D, h, a.payN != null ? { costN: a.payN } : undefined))) continue; if (a.mode === 'none') continue; }
     else if (a.pay === 'discard') { removeFrom(D.hand, h); D.trash.push(h); }      // v673
     else { D[z].splice(D[z].indexOf(h), 1); toBanished(D, h); }
     m = a.mode === 'prevent' ? 0 : m - 1; log(`${who(D)} ${D.cpu ? 'uses' : 'use'} ${nm}: ${a.mode === 'prevent' ? 'the Life reduction is prevented' : 'the effect reduces 1 less Life'}.`); io.view({ type: 'board' });
   }
-  return Math.max(0, m);
+  return lifeFxCap(D, m);
 }
 Object.assign(FX_ACTIONS, {
-  LIFE_GUARD: { chk: a => ['prevent', 'minus1'].includes(a.mode) && ['summon', 'banish', 'discard'].includes(a.pay) && Object.keys(a).every(k => ['do', 'mode', 'pay', 'if'].includes(k)), txt: a => `${a.mode === 'prevent' ? "prevent the Life reduction" : 'reduce 1 less Life'} (guard from the ${a.pay === 'banish' ? 'Trash' : 'Hand'})`, run: async c => { c.ctx.did = false; } },
+  LIFE_GUARD: { chk: a => (['prevent', 'minus1'].includes(a.mode) || (a.mode === 'none' && a.pay === 'summon')) && (a.payN == null || (a.pay === 'summon' && Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 5)) && ['summon', 'banish', 'discard'].includes(a.pay) && Object.keys(a).every(k => ['do', 'mode', 'pay', 'payN', 'if'].includes(k)), txt: a => a.mode === 'none' ? 'summon this card before your Life is reduced' : `${a.mode === 'prevent' ? "prevent the Life reduction" : 'reduce 1 less Life'} (guard from the ${a.pay === 'banish' ? 'Trash' : 'Hand'})`, run: async c => { c.ctx.did = false; } },
 });

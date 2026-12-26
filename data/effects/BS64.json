@@ -36,6 +36,99 @@
   ]
  },
  {
+  "id": "BS64-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "g",
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "handOrSoul",
+        "match": {
+         "name": [
+          "The Eagle Partner, Gut"
+         ]
+        },
+        "may": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "g",
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "handOrSoul",
+        "match": {
+         "name": [
+          "The Eagle Partner, Gut"
+         ]
+        },
+        "may": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "red"
+     ],
+     "bpGe": 6000
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your 6000 BP or more Red Spirit attacks, you can draw a card."
+   }
+  ]
+ },
+ {
   "id": "BS64-004",
   "mechanics": [
    "Contract Advent"
@@ -877,9 +970,39 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set (Either Attack Step) Neither player's Life can be reduced by the attacks of LV1 Spirits and LV3 Ultimates."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_ATTACK_LIFE",
+    "to": "self",
+    "zone": "mirage",
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "lvIn": [
+        1
+       ]
+      },
+      {
+       "type": "Ultimate",
+       "lvIn": [
+        3
+       ]
+      }
+     ]
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
   ]
  },
  {
@@ -910,10 +1033,60 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Ultimate attacks}} Your counter +1. Then, you can summon a “The PartnerCat Fermat” in your Hand/Soul State, without paying the cost. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, an opposing Spirit can't attack/block."
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "COUNTER",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_HAND",
+     "from": "handOrSoul",
+     "match": {
+      "name": [
+       "The PartnerCat Fermat"
+      ]
+     },
+     "may": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ]
+   }
   ]
  },
  {

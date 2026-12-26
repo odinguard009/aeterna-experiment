@@ -278,16 +278,65 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set (Your Turn) Once per turn, when your \"Devotee\"/\"Martial\" family Saga Brave is summoned, you can draw a card.",
-   "[LV1][LV2] (When Summoned) Your counter +1. Then, destroy an opposing Cost 4 or less Nexus."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "match": {
+     "type": "Brave",
+     "family": [
+      "Devotee",
+      "Martial"
+     ],
+     "familyAll": [
+      "Saga"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "{{Mirage|Cost 2 ( (Red Core))}} During Set (Your Turn) Once per turn, when your \"Devotee\"/\"Martial\" family Saga Brave is summoned, you can draw a card."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "costLe": 4
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, destroy an opposing Cost 4 or less Nexus."
+   }
+  ]
  },
  {
   "id": "BS72-007",
@@ -831,17 +880,71 @@
   "image": "BS72-015.png",
   "block": "72",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card from the Hand, for each Spirit with Mani you control, this card's cost gets -3. (Max. -9)",
-   "(Can't Stack) When your \"Z\" manis, you can summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) You can destroy an opposing Spirit/Ultimate/Nexus with one symbol or less."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "costPer": {
+   "match": {
+    "type": "Spirit",
+    "manifest": true
+   },
+   "n": 3,
+   "max": 9
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "name": [
+      "-Z-"
+     ]
+    },
+    "if": {
+     "subjManifest": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsLe": 1,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsLe": 1,
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS72-016",
@@ -2471,15 +2574,112 @@
   "mechanics": [
    "Heavy Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "For each three counters you have, return an opposing Spirit/Ultimate to the deckbottom.",
-   "If you have nine counters or more, this effect can also target opposing Nexuses.",
-   "[LV2][LV3] {{ha|Red/Green/Blue}}",
-   "This Spirit is unaffected by opposing Red/Green/Blue Spirit/Brave/Nexus/Magic effects."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      },
+      "if": {
+       "not": {
+        "counterGe": 9
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      },
+      "if": {
+       "counterGe": 9
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      },
+      "if": {
+       "not": {
+        "counterGe": 9
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      },
+      "if": {
+       "counterGe": 9
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS72-041",
@@ -5798,15 +5998,58 @@
   "image": "BS73-003.png",
   "block": "73",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "Every \"Rekka\" family Spirit you control can't be returned to the Hand/Removed Zone/Deck due to opposing effects.",
-   "Also, while you have four counters or more, and your Hand is five or less, your Hand is unaffected by opposing effects.",
-   "[LV2] (Start of Your Attack Step)",
-   "If you have a Burst set, your counter +1, and draw a card."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Rekka"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "handLe": 5,
+     "counterGe": 4
+    }
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2
+    ],
+    "if": {
+     "burstSet": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Start of Your Attack Step) If you have a Burst set, your counter +1, and draw a card."
+   }
+  ]
  },
  {
   "id": "BS73-004",
@@ -34386,14 +34629,63 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash from deck by the effect of your \"Gunjou Souun\" Grandwalker Nexus, you can add it to the Hand. When you've done so, +1 core to one of your Grandwalker Nexuses.",
-   "Flash",
-   "Destroy one opposing originally Cost 8 or less Spirit/Ultimate. If (Soul Core) was used to pay the cost, change the \"one\" written in this effect to \"up to three\"."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Gunjou Souun"
+    ],
+    "grandwalker": true
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 8,
+     "noBraveCost": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "if": {
+      "not": {
+       "soulPaid": true
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 8,
+     "noBraveCost": true,
+     "n": 3,
+     "upTo": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BSC48-CP01",
@@ -35987,17 +36279,61 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Draw a card. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "You can destroy an opposing Spirit with the same BP as this Spirit.",
-   "[LV1][LV2][LV3] (When Attacks/Blocks)",
-   "During this battle, you can give this Spirit +1000 BP."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpEqSelf": true,
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can destroy an opposing Spirit with the same BP as this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 1000,
+      "to": "self",
+      "battle": true,
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) During this battle, you can give this Spirit +1000 BP."
+   }
+  ]
  },
  {
   "id": "BSC49-005",
@@ -38144,15 +38480,95 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Destroyed)",
-   "You can reveal three cards from your decktop. Among them, add a White/Yellow \"Devotee\"/ \"Concluser\"/ \"Galaxian\" family card, besides any \"Pomeran\", to the Hand. Return any remaining cards to the deckbottom.",
-   "[LV1][LV2][LV3] (When Attacks/Blocks)",
-   "For each Brave you control, this Spirit gains +3000 BP."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser",
+        "Galaxian"
+       ],
+       "color": [
+        "white",
+        "yellow"
+       ],
+       "notName": [
+        "The StarDog Pomeran"
+       ]
+      },
+      "rest": "bottom",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser",
+        "Galaxian"
+       ],
+       "color": [
+        "white",
+        "yellow"
+       ],
+       "notName": [
+        "The StarDog Pomeran"
+       ]
+      },
+      "rest": "bottom",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "self",
+      "battle": true,
+      "timesPer": {
+       "per": {
+        "type": "Brave"
+       },
+       "n": 1
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) For each Brave you control, this Spirit gains +3000 BP."
+   }
+  ]
  },
  {
   "id": "BSC49-037",
@@ -39384,14 +39800,64 @@
    "bp": 4000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same name) When your \"Dark Snake\" family Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, return this card from your Trash to the Hand.",
-   "[LV1] (When Summoned)",
-   "You can destroy a Spirit you control, and when destroys, the opponent destroys a Spirit they control. This effect can't be prevented by \"Armor\"-named effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Dark Snake"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "TRASH_SELF_TO_HAND"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OWN",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     },
+     {
+      "do": "DESTROY_OPP_OWN",
+      "pierce": "armor",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can destroy a Spirit you control, and when destroys, the opponent destroys a Spirit they control. This effect can't be prevented by \"Armor\"-named effects."
+   }
+  ]
  },
  {
   "id": "BSC49-060",
@@ -42905,15 +43371,128 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "This Spirit and all your White \"Astral Deity\" family Spirits are unaffected by opposing Brave effects.",
-   "[LV1][LV2] (Either Attack Step)",
-   "While you control any \"Barone\", this Spirit can't be destroyed by the opponent. Also, when your White \"Astral Deity\" family Spirit attacks/blocks, you can send three cores from any opposing Grandwalker Nexuses to the Void."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Brave"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astral Deity"
+     ],
+     "color": [
+      "white"
+     ]
+    },
+    "from": {
+     "types": [
+      "Brave"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "controlName": "Barone"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BP_COMPARE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "controlName": "Barone"
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astral Deity"
+     ],
+     "color": [
+      "white"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astral Deity"
+     ],
+     "color": [
+      "white"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC50-015",

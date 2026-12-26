@@ -126,6 +126,62 @@
   ]
  },
  {
+  "id": "BSC49-004",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpEqSelf": true,
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can destroy an opposing Spirit with the same BP as this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 1000,
+      "to": "self",
+      "battle": true,
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) During this battle, you can give this Spirit +1000 BP."
+   }
+  ]
+ },
+ {
   "id": "BSC49-005",
   "fxComplete": true,
   "effects": [
@@ -933,6 +989,96 @@
   ]
  },
  {
+  "id": "BSC49-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser",
+        "Galaxian"
+       ],
+       "color": [
+        "white",
+        "yellow"
+       ],
+       "notName": [
+        "The StarDog Pomeran"
+       ]
+      },
+      "rest": "bottom",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser",
+        "Galaxian"
+       ],
+       "color": [
+        "white",
+        "yellow"
+       ],
+       "notName": [
+        "The StarDog Pomeran"
+       ]
+      },
+      "rest": "bottom",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "self",
+      "battle": true,
+      "timesPer": {
+       "per": {
+        "type": "Brave"
+       },
+       "n": 1
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) For each Brave you control, this Spirit gains +3000 BP."
+   }
+  ]
+ },
+ {
   "id": "BSC49-039",
   "fxComplete": true,
   "effects": [
@@ -1294,11 +1440,61 @@
    "bp": 4000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same name) When your \"Dark Snake\" family Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, return this card from your Trash to the Hand.",
-   "[LV1] (When Summoned)",
-   "You can destroy a Spirit you control, and when destroys, the opponent destroys a Spirit they control. This effect can't be prevented by \"Armor\"-named effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Dark Snake"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "TRASH_SELF_TO_HAND"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OWN",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     },
+     {
+      "do": "DESTROY_OPP_OWN",
+      "pierce": "armor",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can destroy a Spirit you control, and when destroys, the opponent destroys a Spirit they control. This effect can't be prevented by \"Armor\"-named effects."
+   }
   ]
  },
  {

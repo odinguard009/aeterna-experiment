@@ -175,6 +175,66 @@
   ]
  },
  {
+  "id": "CB32-004",
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "Kaiju"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "soulNexus": {
+        "name": [
+         "Belial"
+        ],
+        "grandwalker": true
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus. Then, including being in Soul State, if you control any \"Belial\" Grandwalker Nexus, your counter +1."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit, and when destroys, draw a card."
+   }
+  ]
+ },
+ {
   "id": "CB32-005",
   "fxComplete": true,
   "overCount": {

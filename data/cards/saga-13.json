@@ -11158,16 +11158,80 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "Including being in Soul State/pre-advent condition, if you control any \"The PartnerBug Gataru\", for each counter you have, reduce this card's cost in Hand by -1.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Either heavy exhaust an opposing Spirit/Ultimate, or return an opposing exhausted Spirit/Ultimate to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "costPer": {
+   "counter": true,
+   "n": 1,
+   "max": 30,
+   "if": {
+    "hasNameAny": "The PartnerBug Gataru"
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "HEAVY_EXHAUST_OPP",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "deckBottom",
+         "exhaustedOnly": true
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "HEAVY_EXHAUST_OPP",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "deckBottom",
+         "exhaustedOnly": true
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS61-033",
@@ -11900,6 +11964,41 @@
    "Burst",
    "Heavy Armor"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "bicon": [
+   "9"
+  ],
+  "rcode": "C",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom"
+    },
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "SUMMON_SELF"
+       }
+      ],
+      [
+       {
+        "do": "PAY_COST",
+        "n": 2
+       },
+       {
+        "do": "SET_BURST_SELF"
+       }
+      ]
+     ]
+    }
+   ]
+  },
   "effects": [
    {
     "trigger": "STATIC",
@@ -11936,16 +12035,7 @@
      "oppTurn": true
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}} Return an opposing Spirit/Ultimate to the deckbottom. After this effect resolves, summon this card without paying the cost. Or, by paying two costs, set this card."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "bicon": [
-   "9"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS61-046",
@@ -12380,17 +12470,82 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}} Summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, give an opposing Spirit -10000 BP, and destroy it when its BP reaches 0.",
-   "[LV2][LV3] When you or the opponent uses any Magic card, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_MAGIC_USED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS61-054",
@@ -12680,16 +12835,97 @@
   "image": "BS61 059.png",
   "block": "61",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can deploy up to two \"Incarnate\" family Nexus cards from your Hand/Trash, without paying the cost. Also, if your have five or more counters, put two cores from the Void to any of your \"Incarnate\" family Spirits.",
-   "[LV2] (When Attacks) You can pay one cost to summon an \"Ian\" from your Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "if": {
+       "counterGe": 5
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "if": {
+       "counterGe": 5
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can deploy up to two \"Incarnate\" family Nexus cards from your Hand/Trash, without paying the cost. Also, if your have five or more counters, put two cores from the Void to any of your \"Incarnate\" family Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "pay": true,
+      "payN": 1,
+      "match": {
+       "name": [
+        "Ian"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can pay one cost to summon an \"Ian\" from your Hand."
+   }
+  ]
  },
  {
   "id": "BS61-060",
@@ -17542,15 +17778,66 @@
   "image": "BS62 048.png",
   "block": "62",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks) You can reveal a card from the opposing decktop. If that card's cost is an odd number, during this turn, give every opposing Spirit -7000 BP, and destroy them when they are brought to 0 BP. If it's an even number, during this turn, give an opposing Spirit -10000 BP. Destroy it if it is brought to 0 BP by this effect, and this Spirit refreshes. Return the revealed c …"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_OPP_TOP",
+      "may": true
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "all": true,
+      "zeroDestroy": true,
+      "if": {
+       "pickedCostIn": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ]
+      }
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true,
+      "zeroRefresh": true,
+      "if": {
+       "pickedCostIn": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can reveal a card from the opposing decktop. If that card's cost is an odd number, during this turn, give every opposing Spirit -7000 BP, and destroy them when they are brought to 0 BP. If it's an even number, during this turn, give an opposing Spirit -10000 BP. Destroy it if it is brought to 0 BP by this effect, and this Spirit refreshes. Return the revealed card to the deckbottom."
+   }
+  ]
  },
  {
   "id": "BS62-049",
@@ -33578,17 +33865,45 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (Your Turn)",
-   "When you are summoning a “Kamen” & “Roaring Azure” family card, or using its Change, fulfill one of its reduction symbols.",
-   "[LV2][LV3] Ultra Clash (When Attacks)",
-   "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 1,
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   }
   ]
  },
  {
@@ -37895,17 +38210,79 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed)",
-   "You can reveal three cards from your decktop. Among them, add either an exactly-named \"Tridoron\", or a \"Kamen Rider Drive\" to your Hand. Discard any remaining cards.",
-   "[LV2] (Your Attack Step)",
-   "(Can't Stack) Give all your Spirits +4000 BP. Also, when your Spirit is blocked, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Tridoron"
+         ],
+         "exact": true
+        },
+        {
+         "name": [
+          "Kamen Rider Drive"
+         ]
+        }
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal three cards from your decktop. Among them, add either an exactly-named \"Tridoron\", or a \"Kamen Rider Drive\" to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "spiritOnly": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) Give all your Spirits +4000 BP. Also, when your Spirit is blocked, draw a card."
+   }
   ]
  },
  {

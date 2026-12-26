@@ -340,6 +340,53 @@
   ]
  },
  {
+  "id": "CB34-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "trash",
+    "if": {
+     "hasNameUnder": "Faiz"
+    },
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "prevent",
+      "pay": "banish"
+     }
+    ],
+    "raw": "When your Life would be reduced by opposing effects, if you control any \"Faiz\", including being in pre-advent condition, by banishing this card from the Trash, your Life won't be reduced."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "haveAny": {
+        "name": [
+         "Snake Orphnoch",
+         "Horse Orphnoch"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. Also, if you control any \"Snake Orphnoch\"/\"Horse Orphnoch\", draw a card."
+   }
+  ]
+ },
+ {
   "id": "CB34-022",
   "fxComplete": true,
   "effects": [

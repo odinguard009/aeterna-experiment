@@ -776,6 +776,16 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - `hasNameAny` list entries that start with "!" are names that do not count (`["Siegwurm", "!Siegwurm-Nova"]`).
   - A name that ends in "［N］" (one or two digits) is the name without it during the game (official Q&A); deck limits keep the full name.
 
+### Schema 691-693 (v0.283.0)
+
+- PER types `Brave` (your Braves, combined ones too) and `Symbol` (`div`, `max`: "for every two symbols on your Field"), usable in `timesPer`, `nPer`, `per`.
+- Conditions: `selfBraved: <match>` = combined with a matching Brave; `soulNexus: <match>` = a Nexus of yours on the Field or in the Soul State.
+- Match keys: `lvIn: [1]` (its Level now), `manifest: true` (the card has Manifest).
+- Costs of a `BY`: `SELF_TO_BOTTOM`, `RETURN_OWN {match, to: 'hand'|'deckBottom', other, brave}`; `RETURN_TRASH {n, toBottom}` needs all n cards.
+- `SET_BURST_SELF` (Burst only): the used Burst card is set again. `BP_MINUS {zeroDestroy, zeroRefresh}`: this Spirit refreshes when a target reached 0 BP, destroyed or not (official Q&A of BS62-048).
+- `LIFE_GUARD {mode: 'none', pay: 'summon', payN}`: only the summon, the Life is still reduced; the effect's `if` is read now. STATIC `LIFE_CAP_FX`: opposing effects take one Life per turn.
+- `FREE_REDUCTION` and `NO_ATTACK_LIFE {match}` work with `zone: 'mirage'`. `costPer {counter: true, if}`: one step for each counter.
+
 ### Schema 689-690 (v0.283.0)
 
 - Conditions: `hasContract` also takes a match (`{color:['green']}`, `{name:['Zero'], notName:[..]}`); `noSoul:true` = pre-advent cards count, the Soul State does not. `viaTrash` (When Summoned) = it was summoned from the Trash.

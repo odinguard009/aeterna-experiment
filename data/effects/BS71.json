@@ -1268,13 +1268,57 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your Life would be reduced by an opposing effect, you can pay one cost to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (Opposing Attack Step)",
-   "Your Life can only be reduced by one per turn by opposing effects.",
-   "[LV2][LV3] {{ua|Red/White/Yellow}}",
-   "This Spirit is unaffected by opposing Red/White/Yellow Spirit/Ultimate/Nexus/Magic effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "none",
+      "pay": "summon",
+      "payN": 1
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LIFE_CAP_FX",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
   ]
  },
  {
@@ -1294,10 +1338,50 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After the opposing Hand increases via an opposing effect}} Return up to two opposing Nexuses to the Hand, and put a core from the Void to your Reserve. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] (Your Attack Step) All your originally Cost 8 or more \"Silver Contract\"/\"Machine Contract\" family Spirits gain an extra White symbol."
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "nexus",
+     "to": "hand",
+     "n": 2,
+     "upTo": true
+    },
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "color": "white",
+    "n": 1,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Silver Contract",
+      "Machine Contract"
+     ],
+     "costGe": 8,
+     "noBraveCost": true
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {

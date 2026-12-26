@@ -60,6 +60,60 @@
   ]
  },
  {
+  "id": "BS73-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Rekka"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "handLe": 5,
+     "counterGe": 4
+    }
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2
+    ],
+    "if": {
+     "burstSet": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Start of Your Attack Step) If you have a Burst set, your counter +1, and draw a card."
+   }
+  ]
+ },
+ {
   "id": "BS73-004",
   "mechanics": [
    "Manifest"

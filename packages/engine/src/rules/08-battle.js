@@ -88,7 +88,7 @@ async function doBattleInner(attKey, att) {
   await fireFx(A, 'ALLY_UNBLOCKED', null, { attacker: att, subject: att }); if (G.over) return;
   if (G.battleCut === G.battleNo) { log('The battle ends immediately.'); io.view({ type: 'board' }); return; }
   if (!A.spirits.includes(att)) { log('The battle ends: the attacker left the field.'); io.view({ type: 'board' }); return; }
-  const shield = (D.symShield && D.symShield.turn === G.turnNo && (D.symShield.b == null || D.symShield.b === G.battleNo) && (D.symShield.printed ? !fxNoText(CARDS[att.id]) : attackSymbols(att) >= D.symShield.ge)) || (att.lifeShield && att.lifeShield.turn === G.turnNo && att.lifeShield.key === D.key && (att.lifeShield.b == null || att.lifeShield.b === G.battleNo)) || attackLifeLocked(att) || lifeSafeCores(D, att) || (D.costShield && D.costShield.turn === G.turnNo && ccost(CARDS[att.id], att) >= D.costShield.ge) || (D.coreShield && D.coreShield.turn === G.turnNo && (D.coreShield.b == null || D.coreShield.b === G.battleNo) && (D.coreShield.brave ? !!att.brave : totalCores(att) === D.coreShield.cores));      // v0.199 LIFE_CORE_SHIELD      // v0.186 NO_ATTACK_LIFE      // v0.89 S1 LIFE_SHIELD: "your Life can't be reduced by its attack"
+  const shield = (D.symShield && D.symShield.turn === G.turnNo && (D.symShield.b == null || D.symShield.b === G.battleNo) && (D.symShield.printed ? !fxNoText(CARDS[att.id]) : attackSymbols(att) >= D.symShield.ge)) || (att.lifeShield && att.lifeShield.turn === G.turnNo && att.lifeShield.key === D.key && (att.lifeShield.b == null || att.lifeShield.b === G.battleNo)) || attackLifeLocked(att) || attackLifeOff(att) || lifeSafeCores(D, att) || (D.costShield && D.costShield.turn === G.turnNo && ccost(CARDS[att.id], att) >= D.costShield.ge) || (D.coreShield && D.coreShield.turn === G.turnNo && (D.coreShield.b == null || D.coreShield.b === G.battleNo) && (D.coreShield.brave ? !!att.brave : totalCores(att) === D.coreShield.cores));      // v0.199 LIFE_CORE_SHIELD      // v0.186 NO_ATTACK_LIFE      // v0.89 S1 LIFE_SHIELD: "your Life can't be reduced by its attack"
   const bedSave = !shield && await lifeBedSave(D, A, att);      // v525 STATIC LIFE_BED_SAVE
   const lifePlus = (() => { if (!A) return 0; let n = 0; const oppp = D;      // v222 STATIC LIFE_HIT_PLUS
     for (const f of fieldList(A)) { const L = lvNo(f); for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'LIFE_HIT_PLUS'
@@ -136,7 +136,7 @@ async function lifeFlashDiscard(owner) {
   log(`${who(owner)} ${owner.cpu ? 'discards' : 'discard'} the set card ${card.name}: its Flash effect activates without paying the cost.`);
   io.view({ type: 'board' });
   try { await castMagic(owner, { inst: b, target: null, plan: null, ctx: 'flash', free: true }); }
-  finally { owner.limbo = null; if (!fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b)) owner.trash.push(b); }
+  finally { owner.limbo = null; if (!fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b) && owner.burst !== b) owner.trash.push(b); }
   io.view({ type: 'board' });
   return true;
 }
@@ -186,7 +186,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   } finally {
     G.resolving--; FX_CUR = outerFx; G.wave = wave;
     owner.limbo = null;
-    if (!fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b)) owner.trash.push(b);   // a used Magic / Spirit that was not summoned goes to the Trash
+    if (!fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b) && owner.burst !== b) owner.trash.push(b);   // a used Magic / Spirit that was not summoned goes to the Trash
   }
   checkDepletion(owner); checkDepletion(opp);
   io.view({ type: 'board' });

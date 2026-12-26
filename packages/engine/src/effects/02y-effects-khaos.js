@@ -180,7 +180,7 @@ FX_ACTIONS.SUMMON_MIRAGE_SELF_PAID = { chk: a => a.costN == null || (Number.isIn
     if (await summonPaid(c.p, m, a.costN != null ? { costN: a.costN } : undefined)) { log(`${CARDS[m.id].name}: the set Mirage is summoned (cost paid).`); c.ctx.did = true; return; }
     removeFrom(c.p.hand, m); m.mirage = true; c.p.mirage = m; c.ctx.did = false;
   } };
-/* v489 DISCARD_FIELD_MAGIC {costLe}: "discard a Cost N or less Magic card from the opposing Field". The engine has no response window while an opposing Magic sits on the Field (it resolves in castMagic at once), so this finds nothing and does nothing; it is kept so the printed clause is data, not residual (BS69-024) */
+/* v489 DISCARD_FIELD_MAGIC {costLe}: "discard a Cost N or less Magic card from the opposing Field" (cands / can / run in 02zb) */
 FX_ACTIONS.DISCARD_FIELD_MAGIC = { chk: a => Number.isInteger(a.costLe) && Object.keys(a).every(k => ['do', 'costLe', 'if'].includes(k)), txt: a => `discard a Cost ${a.costLe} or less Magic card from the opposing Field`,
   can: () => false, run: async c => { c.ctx.did = false; } };
 /* v490 DEPLOY_LAST_DISCARDED {match}: "When this effect discards a <match> card, you can deploy that card without paying the cost" (the card LOOT discarded last, ctx.lastDiscarded; asks a human) */
@@ -212,7 +212,7 @@ FX_ACTIONS.CORE_SELF_OR_NEXUS = { chk: a => hasMatch(a.match) && Object.keys(a).
 /* v494 STATIC flag FREE_REDUCTION {n, match, lv}: "when you're summoning/deploying a <match> card, fulfill n of its reduction symbols" (v582 oppAtk: n in the opposing Attack Step) */
 function freeRed(p, card, r, tot) {
   let n = 0; if (!G || tot < 1) return 0; const seen = new Set();      // v669 noStack: one copy of a (Can't Stack) card counts
-  for (const src of fieldList(p)) { const L = lvNo(src); for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && !e.colors && !(e.noStack && seen.has(nameOf(src))) && (!e.lv || e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) { n += e.oppAtk && G.step === 5 && G.active !== p.key ? e.oppAtk : e.n || 1; seen.add(nameOf(src)); } }
+  for (const src of fieldList(p).concat(p.mirage || [])) { const L = lvNo(src); for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && (e.zone === 'mirage') === (src === p.mirage) && !e.colors && !(e.noStack && seen.has(nameOf(src))) && (!e.lv || e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) { n += e.oppAtk && G.step === 5 && G.active !== p.key ? e.oppAtk : e.n || 1; seen.add(nameOf(src)); } }
   return n ? Math.min(tot, r + n) : 0;
 }
 /* v498 costPer {nexusTrash:true}: "for each Nexus you control, and each Nexus card in your Trash and the opposing Trash combined, this card's cost in Hand gets -n (Max -max)" (BS69-NX01); one counting helper for all costPer shapes (06-rules reads it) */
@@ -220,6 +220,8 @@ function costPerCount(p, t) {
   if (t.coresOnName) return p.spirits.concat(p.nexus).filter(x => fxMatch(CARDS[x.id], { name: [t.coresOnName] }, x)).reduce((n, x) => n + totalCores(x), 0);
   const o = G.p[other(p.key)];
   if (t.oppCantAB) return o.spirits.filter(s => s.noAB).length;
+  if (t.if && !fxIf(p, o, t.if, {})) return 0;      // v691 "while ..., for each counter you have"
+  if (t.counter) return p.count;
   if (t.soulState) return p.soulState.length;
   if (t.match) return p[t.nexus ? 'nexus' : 'spirits'].filter(x => fxMatch(CARDS[x.id], t.match, x)).length;
   if (t.nexusTrash) return p.nexus.length + p.trash.concat(o.trash).filter(x => CARDS[x.id].type === 'Nexus').length;
