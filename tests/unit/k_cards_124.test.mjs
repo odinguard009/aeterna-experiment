@@ -148,3 +148,11 @@ test('K-1853 BS71-003 is summoned for one cost when a Thunder-Z Spirit manifests
   const r = await run(`const h = mkInst('BS71-003'), s = put(P, 'BS71-005'); P.hand = [h]; P.reserve.n = 2; const out = []; await fireFx(P, 'ALLY_SUMMONED', s, { subject: s }); out.push(P.spirits.includes(h)); s.viaKind = 'mani'; await fireFx(P, 'ALLY_SUMMONED', s, { subject: s }); out.push(P.spirits.includes(h), P.reserve.n, h.cores); return out;`);
   assert.deepEqual(r, [false, true, 0, 1]);
 });
+
+test('K-1833b a core sent to the Void by an effect stays counted: BSC42-083 Main and the counter paid by BS60-013 (found by the auto deck bench, 2026-12-26)', async () => {
+  const r = await run(`const out = [], sum = p => p.life + p.reserve.n + p.trashCores.n + p.count + p.void + fieldList(p).reduce((a, i) => a + i.cores, 0); const s = put(O, def({ levels: [{ lv: 1, cores: 1, bp: 1000 }] }), 5), a = sum(O);
+    await cast('BSC42-083', 'main'); out.push(s.cores, sum(O) - a);
+    const v = put(P, 'BS60-013', 3); P.count = 2; const b = sum(P); G.fxBy = 'opponent'; removeSpirit(P, v, 'destroyed', true); out.push(P.spirits.includes(v), v.exhausted, P.count, sum(P) - b);
+    P.count = 0; removeSpirit(P, v, 'destroyed', true); out.push(P.spirits.includes(v)); G.fxBy = null; return out;`);
+  assert.deepEqual(r, [4, 0, true, true, 1, 0, false]);
+});

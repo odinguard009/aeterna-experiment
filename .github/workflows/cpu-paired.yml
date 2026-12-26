@@ -9,7 +9,7 @@ on:
         description: Deck pairs per shard (8 shards per format)
         default: '125'
       vs:
-        description: 'legacy (smart vs legacy profile) or candidate (candidate policy vs smart; engine 09c)'
+        description: 'legacy (smart vs legacy profile), candidate (candidate policy vs smart; engine 09c) or autodeck (tools/auto_deck_bench.mjs; pairs = Key Cards per shard, weights = JSON over AD_W)'
         default: 'legacy'
       offset:
         description: First deck pair (a held-out block starts past the tuning block)
@@ -39,6 +39,7 @@ jobs:
           OFFSET: ${{ inputs.offset || '0' }}
           CPU_WEIGHTS: ${{ inputs.weights || '{}' }}
         run: |
+          if [ "${{ inputs.vs }}" = autodeck ]; then node tools/auto_deck_bench.mjs run --format ${{ matrix.format }} --from $(( OFFSET + ${{ matrix.shard }} * PAIRS )) --keys $PAIRS --out games-${{ matrix.format }}-${{ matrix.shard }}.jsonl; exit; fi
           node tools/cpu_paired_bench.mjs run --format ${{ matrix.format }} --from $(( OFFSET + ${{ matrix.shard }} * PAIRS )) --pairs $PAIRS --vs ${{ inputs.vs || 'legacy' }} --check 3 --out games-${{ matrix.format }}-${{ matrix.shard }}.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -58,7 +59,9 @@ jobs:
           pattern: games-*
           merge-multiple: true
       - name: Summarize
-        run: node tools/cpu_paired_bench.mjs summary games-*.jsonl --out cpu-paired-summary.json && cat cpu-paired-summary.json
+        run: |
+          if [ "${{ inputs.vs }}" = autodeck ]; then node tools/auto_deck_bench.mjs summary games-*.jsonl | tee cpu-paired-summary.json; exit; fi
+          node tools/cpu_paired_bench.mjs summary games-*.jsonl --out cpu-paired-summary.json && cat cpu-paired-summary.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: cpu-paired-summary

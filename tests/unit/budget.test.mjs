@@ -113,7 +113,8 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // 2026-12-25 (card audit): raised B01 2340 -> 2360 KB on purpose (engine rules for Braves, Ultimates and Burst conditions).
 // 2026-12-25 (v0.278.0): raised B01 2360 -> 2380 KB on purpose (generic effect parts for the BS60+ cards, 02zc; 1.2 KB over).
 // 2026-12-26 (card input 0.279): raised B01 2380 -> 2440 KB on purpose (Show Up and the card mechanics that follow).
-test('B01 index.html without the card pack stays under 2440 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2440e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
+// 2026-12-26 (v0.281.0): raised B01 2440 -> 2500 KB on purpose (Auto Build: engine 26 KB, page 22 KB; 37 KB over; the parked card batch follows).
+test('B01 index.html without the card pack stays under 2500 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2500e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.
 // v0.195.0 (Lane K): raised B02 294 -> 296 KB on purpose: viaLegacy and BOUNCE_OPP n/bpLe put the engine 0.01 KB over the limit.
@@ -147,7 +148,8 @@ test('B01 index.html without the card pack stays under 2440 KB', () => assert.ok
 // 2026-12-24 (v0.269.0): raised B02 617 -> 625 KB on purpose (timing and "once" rules for Spirit exhaust events, cost relief, result on one page).
 // 2026-12-25 (card audit): raised B02 660 -> 670 KB on purpose: Brave values, two kinds of removed cards, Life cap per Spirit (the page was 0.5 KB over).
 // 2026-12-26 (card input 0.279): raised B02 670 -> 690 KB on purpose: Show Up, level comparison, card-level conditions (the page was 2.3 KB over; more card mechanics follow).
-test('B02 index.html without the card pack, gzipped, stays under 690 KB (625 -> 630 on 2026-12-25: find an opponent, open rooms, watching, clock)', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 690e3, n); });
+// 2026-12-26 (v0.281.0): raised B02 690 -> 710 KB on purpose (Auto Build; 11 KB over).
+test('B02 index.html without the card pack, gzipped, stays under 710 KB (625 -> 630 on 2026-12-25: find an opponent, open rooms, watching, clock)', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 710e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.
