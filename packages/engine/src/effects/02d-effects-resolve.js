@@ -196,7 +196,7 @@ async function resolvePool(pending) {
       } else if (Number.isInteger(v) && cands[v]) ord = [cands[v]].concat(cands.filter(x => x !== cands[v]));      // the one-at-a-time answer of the old prompt
       planned = ord; chosen = ord[0];
     }
-    pending = cands.filter(x => x !== chosen);
+    pending = pending.filter(x => x !== chosen && (x.e.oc || cands.includes(x)));      // an OC effect whose Count is reached by an effect resolved before it still activates (official Q&A BS60-054, CB34-037)
     const { owner, opp, f, idx, e, trg, trigger, ctx } = chosen, card = CARDS[f.id], c = { p: owner, opp, src: f, ctx };
     if (!owner.cpu && answered.has(chosen)) { if (!answered.get(chosen)) continue; }
     else if (e.optional && !owner.cpu) {

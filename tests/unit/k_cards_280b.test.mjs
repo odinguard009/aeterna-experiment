@@ -66,10 +66,10 @@ T('CB28-025: returns a Spirit under the deck, two cores the first time a turn; O
   `clr(); put(O, plain); put(O, plain); const s = await advs('CB28-025'), n = s.cores; r.push(O.spirits.length, n - CARDS[s.id].levels[0].cores); await atk(s); r.push(O.spirits.length, s.cores - n); clr(); const e = await atk('CB28-025'); r.push(e.cores - CARDS[e.id].levels[0].cores);
    for (const [c, a] of [[6, 1], [5, 1], [6, 0]]) { clr(); P.count = c; const x = at(P, 'CB28-025', 1); if (a) adv(x); step('ATTACK'); await doBattle('player', x); const one = !x.exhausted; await doBattle('player', x); r.push(one, !x.exhausted); }`,
   [1, 2, 0, 0, 0, true, false, false, false, false, false]);
-T('CB28-005 / CB34-006: the BP limit grows only when the cost is paid (two cores / a Hand card); CB28-005 a counter once a turn, OC destroys a Nexus without its effects',
+T('CB28-005 / CB34-006: the BP limit grows only when the cost is paid (two cores / a Hand card); CB28-005 a counter once a turn, OC (its own counter counts) destroys a Nexus without its effects',
   `for (const [id, bp, pay] of [['CB28-005', 7000, 0], ['CB28-005', 12000, 1], ['CB28-005', 12000, 0], ['CB28-005', 13000, 1], ['CB34-006', 7000, 0], ['CB34-006', 12000, 1], ['CB34-006', 12000, 0], ['CB34-006', 13000, 1]]) { clr(); put(O, def({ bp })); if (id === 'CB28-005') P.reserve.n = pay * 2; else P.hand = cards(pay); await atk(id); r.push(O.spirits.length); }
-   clr(); const s = await atk('CB28-005'); await atk(s); r.push(P.count); for (const c of [3, 2]) { clr(); P.count = c; put(O, nx({ effects: [{ trigger: 'DESTROYED', actions: [{ do: 'DRAW', n: 1 }] }] })); await atk('CB28-005'); r.push(O.nexus.length, O.hand.length); }`,
-  [0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0]);
+   clr(); const s = await atk('CB28-005'); await atk(s); r.push(P.count); for (const c of [3, 2, 1]) { clr(); P.count = c; put(O, nx({ effects: [{ trigger: 'DESTROYED', actions: [{ do: 'DRAW', n: 1 }] }] })); await atk('CB28-005'); r.push(O.nexus.length, O.hand.length); }`,
+  [0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0]);
 T('CB34-006 OC during Advent: two cards on attack', `for (const [c, a] of [[3, 1], [2, 1], [3, 0]]) { clr(); P.count = c; const s = at(P, 'CB34-006', 1); if (a) adv(s); await atk(s); r.push(P.hand.length); }`, [2, 0, 0]);
 T('CB30-002: Advent or attack destroys a Nexus once a turn; OC counter and a Kamen/Bike card out of three',
   `clr(); put(O, nx()); put(O, nx()); const s = await advs('CB30-002'); r.push(O.nexus.length); await atk(s); r.push(O.nexus.length); for (const [c, f] of [[2, 'Kamen'], [2, 'Bike'], [2, 'Sample'], [1, 'Kamen']]) { clr(); P.count = c; P.deck.unshift(...cards(3, fam(f))); await atk('CB30-002'); r.push([P.count, P.hand.length, P.trash.length]); }`,

@@ -3515,7 +3515,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.281.0';
-const ENGINE_FP = 'fca4826c54f6';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = '87fc1b074940';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -5028,7 +5028,7 @@ async function resolvePool(pending) {
       } else if (Number.isInteger(v) && cands[v]) ord = [cands[v]].concat(cands.filter(x => x !== cands[v]));      // the one-at-a-time answer of the old prompt
       planned = ord; chosen = ord[0];
     }
-    pending = cands.filter(x => x !== chosen);
+    pending = pending.filter(x => x !== chosen && (x.e.oc || cands.includes(x)));      // an OC effect whose Count is reached by an effect resolved before it still activates (official Q&A BS60-054, CB34-037)
     const { owner, opp, f, idx, e, trg, trigger, ctx } = chosen, card = CARDS[f.id], c = { p: owner, opp, src: f, ctx };
     if (!owner.cpu && answered.has(chosen)) { if (!answered.get(chosen)) continue; }
     else if (e.optional && !owner.cpu) {
@@ -12428,9 +12428,12 @@ function rebirthSweep() {
    only one type of Contract card)
    --------------------------------------------------------------------- */
 const deckTotal = d => Object.values(d).reduce((s, n) => s + n, 0);
+/** the most copies a stored deck keeps: 3, or what the card itself allows ("any number" = 99); a lower printed limit is a validateDeck error, never a silent cut */
+const copyRoom = id => Math.max(3, Math.min(99, COPY_LIMIT[normCardNo(id)] || 3));
 function cleanDeck(o) {
   const out = {};
-  for (const [id, n] of Object.entries(o || {})) { const k = Math.min(3, Math.floor(Number(n))); if (CARDS[id] && !CARDS[id].token && k >= 1) out[id] = k; }
+  for (const [id, n] of Object.entries(o || {})) { const k = Math.min(copyRoom(id), Math.floor(Number(n)));      // "any number" cards keep their copies
+    if (CARDS[id] && !CARDS[id].token && k >= 1) out[id] = k; }
   return out;
 }
 function validateDeck(d, format, key) {
@@ -12445,15 +12448,16 @@ function validateDeck(d, format, key) {
     else if (kc.token) errors.push(`${kc.name} (${key}) cannot be the Key Card: a Token never goes in a Deck.`);
     else if (!(d[key] > 0)) errors.push(`${kc.name} (${key}) must be in the Deck to mark it as the Key Card.`);
   }
-  const byName = {};
+  const byName = {}, room = {};
   for (const [id, n] of Object.entries(d)) {
     if (!CARDS[id] || !n) continue;
     const c = CARDS[id], bad = legalityOf(id, format);
-    byName[c.name] = (byName[c.name] || 0) + n;
+    byName[c.name] = (byName[c.name] || 0) + n; room[c.name] = Math.max(room[c.name] || 3, copyRoom(id));
     if (bad) errors.push(`${c.name} (${id}): ${bad}.`);
     else if (banStatus(id, format) === 'limit1' && n > 1) errors.push(`${c.name} (${id}): limited to 1 copy.`);
+    else if (n > maxCopies(id, format) && maxCopies(id, format) !== 3) errors.push(`${c.name} (${id}): max ${maxCopies(id, format)} ${maxCopies(id, format) === 1 ? 'copy' : 'copies'}.`);
   }
-  for (const [nm, n] of Object.entries(byName)) if (n > 3) errors.push(`${nm}: max 3 copies with the same name (has ${n}).`);
+  for (const [nm, n] of Object.entries(byName)) if (n > room[nm]) errors.push(`${nm}: max ${room[nm]} copies with the same name (has ${n}).`);
   return { total, errors, ok: errors.length === 0, format };
 }
 /* Key Card (Aeterna house rule, v0.103.0; was Key Card until 2026-11-08): a marked key resolves while it is any non-Token card with at least one copy in the deck;
@@ -20836,7 +20840,7 @@ function textToDeck(text) {
     if (cs.length > 1) { bad.push(`line ${i + 1}: "${nm.trim()}" ${ambiguousMsg('', cs).trim()}`); return; }
     const id = cs[0];
     if (!id) { bad.push(`line ${i + 1}: "${nm.trim()}" not found`); return; }
-    deck[id] = Math.min(3, (deck[id] || 0) + n);
+    deck[id] = Math.min(copyRoom(id), (deck[id] || 0) + n);
   });
   return { deck, bad, key };
 }
@@ -21091,11 +21095,11 @@ let TAG_SEL = [];            // the two Play-page deck slots chosen for a Tag Ba
 let TAG = null;              // { slots:[a,b], cpu:[{deck,key,name} x2], wins:{you,cpu}, won:{you:[],cpu:[]}, game, last, cur, counted, over }
 /** why two decks cannot be used together (a list; empty = fine) */
 function tagCheck(d1, d2, format = FORMAT) {
-  const out = [], n = {};
+  const out = [], n = {}, room = {};
   for (const d of [d1, d2]) for (const id of Object.keys(d || {})) n[id] = (n[id] || 0) + d[id];
   const byName = {};
-  for (const id of Object.keys(n)) { const c = CARDS[id]; if (!c) continue; byName[c.name] = (byName[c.name] || 0) + n[id]; }
-  for (const nm of Object.keys(byName)) if (byName[nm] > 3) out.push(`Together the two decks have ${byName[nm]} copies of ${nm} (at most 3).`);
+  for (const id of Object.keys(n)) { const c = CARDS[id]; if (!c) continue; byName[c.name] = (byName[c.name] || 0) + n[id]; room[c.name] = Math.max(room[c.name] || 3, copyRoom(id)); }
+  for (const nm of Object.keys(byName)) if (byName[nm] > room[nm]) out.push(`Together the two decks have ${byName[nm]} copies of ${nm} (at most ${room[nm]}).`);
   const ct = d => Object.keys(d || {}).filter(id => CARDS[id] && CARDS[id].contract);
   const c1 = ct(d1), c2 = ct(d2); if (c1.some(id => c2.includes(id))) out.push('The two decks use the same Contract card.');
   for (const [i, d] of [d1, d2].entries()) { const v = validateDeck(d, format); if (!v.ok) out.push(`Deck ${i + 1} is not legal: ${errSummary(v)}`); }

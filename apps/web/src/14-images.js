@@ -253,7 +253,7 @@ function textToDeck(text) {
     if (cs.length > 1) { bad.push(`line ${i + 1}: "${nm.trim()}" ${ambiguousMsg('', cs).trim()}`); return; }
     const id = cs[0];
     if (!id) { bad.push(`line ${i + 1}: "${nm.trim()}" not found`); return; }
-    deck[id] = Math.min(3, (deck[id] || 0) + n);
+    deck[id] = Math.min(copyRoom(id), (deck[id] || 0) + n);
   });
   return { deck, bad, key };
 }

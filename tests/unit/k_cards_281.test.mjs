@@ -1,4 +1,4 @@
-// v0.281.0, first card batch (35 cards; Change, returning a Mirage to its zone, "remains by discarding"): every printed sentence acts when its condition holds and stays silent when it does not.
+// v0.282.0, first card batch (35 cards; Change, returning a Mirage to its zone, "remains by discarding"): every printed sentence acts when its condition holds and stays silent when it does not.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { run } from './lib/card_sample.mjs';
@@ -62,7 +62,7 @@ T('BS71-010: Burst after an opposing attack, or at once when a Creation Spirit l
   [true, 1, 3, true, 0, 5, true, false, false, 2, 0]);
 T('BS75-021: Cost 1 once a turn with Contractor Ra-Harakhti; any number in a deck; when set: a core on that Nexus, then 1 cost exhausts an opposing Spirit',
   `for (const g of ['Contractor Ra-Harakhti', 'Contractor Hades']) { clr(); put(P, gw(g), 0); P.reserve.n = 20; for (let i = 0; i < 2; i++) { const h = mkInst('BS75-021'); P.hand = [h]; r.push(effCost(P, CARDS['BS75-021'])); summon(P, h); } }
-   r.push(maxCopies('BS75-021') > 90, mok('BS75-021'));
+   r.push(maxCopies('BS75-021') > 90 && cleanDeck({ 'BS75-021': 40, 'BS75-022': 9 })['BS75-021'] === 40 && cleanDeck({ 'BS75-022': 9 })['BS75-022'] === 3 && validateDeck({ 'BS75-021': 40 }, 'eternal').ok, mok('BS75-021'));
    for (const [g, n] of [['Contractor Ra-Harakhti', 1], ['Contractor Ra-Harakhti', 0], ['Contractor Hades', 1]]) { clr(); const x = put(P, gw(g), 0), t = put(O, plain); P.reserve.n = n; await mir('BS75-021', 1); r.push([x.cores, !!t.exhausted, P.reserve.n]); }`,
   [1, 2, 3, 2, true, true, [1, true, 0], [1, false, 0], [0, true, 0]]);
 const IMM = `{ effects: [{ trigger: 'STATIC', flag: 'UNAFFECTED', to: 'self' }], levels: [{ cores: 1, bp: 1000 }, { cores: 2, bp: 2000 }] }`;
@@ -79,9 +79,9 @@ T('PC01-CX01: from the Soul State, stacked under or on the Field: a counter by a
 T('CB31-010 / CB31-017 / CB26-039: Contract Advent onto the named Spirit only (Wizard and Blades are other riders)',
   `for (const [id, name] of [['CB31-010', 'Kamen Rider W CycloneJoker'], ['CB31-010', 'Kamen Rider Wizard Flame Style'], ['CB31-012', 'Kamen Rider Woz'], ['CB31-017', 'Kamen Rider Blade'], ['CB31-017', 'Kamen Rider Blades Lion Senki'], ['CB26-039', 'Antonio Lopez'], ['CB26-039', 'ROCK BISON']]) { clr(); P.count = 9; r.push(can(id, name)); }`,
   [[1, 0], [0, 0], [0, 0], [1, 0], [0, 0], [1, 1], [1, 1]]);
-T('CB31-010: a counter, a Void core, an exhausted Spirit while the opposing Hand has 4 cards; from Count 1 no opposing Burst in this battle',
+T('CB31-010: a counter, a Void core, an exhausted Spirit while the opposing Hand has 4 cards; from Count 1 no opposing Burst in this battle, also when its own counter reaches it (Q&A BS60-054, CB34-037)',
   `for (const [h, c] of [[4, 0], [3, 1]]) { clr(); P.count = c; O.hand = cards(h); const t = put(O, plain), n = 1; const s = await atk('CB31-010'); r.push([P.count, cores(P), !!t.exhausted, G.noBurst === 'opponent']); G.noBurst = null; }`,
-  [[1, 2, true, false], [2, 2, false, true]]);
+  [[1, 2, true, true], [2, 2, false, true]]);
 T('CB31-017: a Kamen card from the Hand to the Removed Zone draws a card; from Count 2 an attack gives -5000 BP and a Spirit at 0 goes to the deckbottom',
   `for (const f of ['Kamen', 'Sample']) { clr(); const h = mkInst(fam(f)); P.hand = [h]; await sum('CB31-017'); r.push([P.removed.includes(h), P.hand.length]); } clr(); P.hand = [mkInst(fam('Kamen'))]; await advs('CB31-017'); r.push(P.removed.length);
    for (const [c, bp] of [[2, 5000], [2, 6000], [1, 5000]]) { clr(); P.count = c; const t = put(O, def({ bp })); await atk('CB31-017'); r.push([O.spirits.length, O.deck.includes(t)]); }`,
