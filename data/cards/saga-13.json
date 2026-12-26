@@ -19311,7 +19311,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/ Attacks) Destroy an opposing 2000 BP or less Spirit. For each Spirit you control, increase the limit of this \"BP Destruction effect\" by +1000."
    }
   ]
  },
@@ -31926,7 +31927,8 @@
       "do": "OPP_NO_END_ATTACK_TURN",
       "battle": true
      }
-    ]
+    ],
+    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) While your “Kamen” & “Roaring Azure” family Spirit is attacking, that Spirit gains +5000 BP, and the opponent can't end the Attack Step via effects."
    },
    {
     "trigger": "ATTACKS",
@@ -31950,7 +31952,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send three cores from an opposing Grandwalker Nexus to the Void. Also, at the end of battle, you can set this Spirit without paying the cost. When you do, return your originally set Mirage to the Hand."
    }
   ]
  },
@@ -32358,7 +32361,8 @@
      {
       "do": "ULTRA_CLASH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -32490,7 +32494,8 @@
      {
       "do": "ULTRA_CLASH"
      }
-    ]
+    ],
+    "raw": "[LV2] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -32973,7 +32978,8 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "Flash - {{Change|Cost 7 ( (Red Core) (Red Core) (Red Core) (Red Core))}} Destroy three opposing Spirits with 12000 BP or less, and the effects of the destroyed Spirits can't activate. After this effect resolves, either discard this card, or replace one of your Cost 6 or less \"Kamen\" & \"Roaring Azure\" family Spirit with this card in refreshed state."
    }
   ]
  },
@@ -43821,7 +43827,8 @@
       },
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing exhausted Spirit. Also, when only the opposing Spirit is destroyed by comparing BP, send an opposing Life to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -43836,7 +43843,8 @@
       "state": "exhausted",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing exhausted Spirit. Also, when only the opposing Spirit is destroyed by comparing BP, send an opposing Life to the Reserve."
    },
    {
     "trigger": "BATTLE_WIN",
@@ -45323,7 +45331,7 @@
   ],
   "effects": [
    {
-    "trigger": "ADVENT",
+    "trigger": "ALLY_SUMMONED",
     "lv": [
      1,
      2
@@ -45347,7 +45355,12 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "alsoAdvent": true,
+    "if": {
+     "viaAdvent": "any"
+    },
+    "raw": "[LV1][LV2] When your \"BLUE ROSE\"/\"GOLDEN RYAN\" advents, you can draw a card. When you've done so, discard a card from your Hand."
    },
    {
     "trigger": "ACTIVATE",
@@ -45371,7 +45384,8 @@
       "n": 1,
       "turn": true
      }
-    ]
+    ],
+    "raw": "[LV2] Flash - (Either Attack Step) Once per turn, including being in Soul State/pre-advent condition, if you control any \"Karina\"/\"Ryan\", during this turn, an opposing Spirit can't attack/block."
    }
   ]
  },

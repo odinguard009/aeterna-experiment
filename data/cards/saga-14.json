@@ -11995,7 +11995,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "Flash - (Either Attack Step) (Once per Turn: Same Name) If you have four counters or more, and including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", you can pay two costs to summon this card from the Hand. When you've done so, exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "SUMMONED",
@@ -12016,7 +12017,8 @@
       "exhaustedOnly": true,
       "may": true
      }
-    ]
+    ],
+    "raw": "Flash - (Either Attack Step) (Once per Turn: Same Name) If you have four counters or more, and including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", you can pay two costs to summon this card from the Hand. When you've done so, exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "ATTACKS",
@@ -16531,7 +16533,8 @@
       "rest": "trash",
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Among them, you can set a \"Scarlet Flame\" family Mirage card without paying the cost. When you do, return your originally set Mirage to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -16554,7 +16557,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) By discarding a card from your Hand, your counter +1."
    }
   ]
  },
@@ -25915,7 +25919,8 @@
       "n": 3000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Yellow Core) (Six-Color Core))}} During this turn, give an opposing Spirit -3000 BP, and destroy it when its BP is brought to 0. After this effect resolves, put this card face-up onto the Removed Zone."
    },
    {
     "trigger": "SUMMONED",
@@ -25942,7 +25947,8 @@
       },
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards from the deckbottom. Then, you can summon a Cost 6 or less \"Golden Cloud\"/\"Divine Spirit\" family Spirit card from your Hand/Removed Zone, without paying the cost."
    }
   ]
  },
@@ -31264,7 +31270,8 @@
       "rest": "bottom",
       "peek": true
      }
-    ]
+    ],
+    "raw": "{{Mirage|Cost 3 ( (Red Core) (Red Core))}} During Set (Opposing Attack Step) (Once per turn: Same Name) When an opposing Spirit attacks, you can reveal two cards from your decktop. Return the revealed cards to the deckbottom."
    }
   ]
  },
@@ -36587,7 +36594,8 @@
      {
       "do": "ULTRA_CLASH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
   ]
  },

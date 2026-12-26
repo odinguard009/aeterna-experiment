@@ -587,7 +587,8 @@
         "nexus": true,
         "may": true
        }
-      ]
+      ],
+      "costOnly": true
      },
      {
       "do": "RETURN_TRASH",

@@ -347,7 +347,6 @@
     "BS72-X03",
     "BS73-017",
     "BS73-019",
-    "BS73-020",
     "BS73-021",
     "BS73-X03",
     "BS74-020",
@@ -434,7 +433,6 @@
     "BS72-X03",
     "BS73-017",
     "BS73-019",
-    "BS73-020",
     "BS73-021",
     "BS73-X03",
     "BS74-020",
@@ -1692,7 +1690,6 @@
     "BS72-X03",
     "BS73-017",
     "BS73-019",
-    "BS73-020",
     "BS73-021",
     "BS73-X03",
     "BS74-020",
@@ -2018,13 +2015,10 @@
     "BS67-033",
     "BS67-060",
     "BS68-040",
-    "BS72-033",
-    "BS72-034",
     "BS72-035",
     "BS72-036",
     "BS72-037",
     "BS72-038",
-    "BS72-039",
     "BS72-040",
     "BS72-041",
     "BS72-042",
@@ -2038,7 +2032,6 @@
     "BS73-034",
     "BS73-037",
     "BS73-038",
-    "BS73-041",
     "BS73-069",
     "BS73-078",
     "BS73-X04",
@@ -2143,13 +2136,10 @@
     "BS67-033",
     "BS67-060",
     "BS68-040",
-    "BS72-033",
-    "BS72-034",
     "BS72-035",
     "BS72-036",
     "BS72-037",
     "BS72-038",
-    "BS72-039",
     "BS72-040",
     "BS72-041",
     "BS72-042",
@@ -2163,7 +2153,6 @@
     "BS73-034",
     "BS73-037",
     "BS73-038",
-    "BS73-041",
     "BS73-069",
     "BS73-078",
     "BS73-X04",
@@ -2654,7 +2643,6 @@
     "BS72-079",
     "BS72-X04",
     "BS75-020",
-    "BS75-021",
     "BS75-023",
     "BS75-024",
     "BS75-026",
@@ -2683,7 +2671,6 @@
     "BS72-079",
     "BS72-X04",
     "BS75-020",
-    "BS75-021",
     "BS75-023",
     "BS75-024",
     "BS75-026",
@@ -3434,7 +3421,6 @@
     "BS72-X03",
     "BS73-017",
     "BS73-019",
-    "BS73-020",
     "BS73-021",
     "BS73-X03",
     "BS74-020",
@@ -3699,13 +3685,11 @@
     "SD66-005",
     "SD66-X01",
     "SD67-CP01",
-    "SD69-002",
     "SD69-003",
     "SD69-004",
     "SD69-RV002",
     "SD69-RVX01",
     "SD69-X01",
-    "BS71-010",
     "BS71-CP07",
     "BS71-CP08",
     "BS73-TCP01",
@@ -3787,13 +3771,11 @@
     "SD66-005",
     "SD66-X01",
     "SD67-CP01",
-    "SD69-002",
     "SD69-003",
     "SD69-004",
     "SD69-RV002",
     "SD69-RVX01",
     "SD69-X01",
-    "BS71-010",
     "BS71-CP07",
     "BS71-CP08",
     "BS73-TCP01",
@@ -4052,7 +4034,6 @@
     "BS73-002",
     "BS73-017",
     "BS73-019",
-    "BS73-020",
     "BS73-021",
     "BS73-X03",
     "BS74-020",
@@ -11053,7 +11034,6 @@
     "BS65-X03",
     "BS66-015",
     "BS66-019",
-    "BS66-025",
     "BS66-026",
     "BS66-028",
     "BS66-035",
@@ -11093,7 +11073,6 @@
     "BS65-022",
     "BS65-048",
     "BS65-X03",
-    "BS66-025",
     "BS66-026",
     "BS66-028",
     "BS67-024",
@@ -11710,7 +11689,6 @@
     "BS60-010",
     "BS60-044",
     "BS61-007",
-    "BS63-008",
     "SD63-001",
     "SD63-002",
     "SD63-003",
@@ -11760,7 +11738,6 @@
     "BS51-004",
     "BS59-TCP01",
     "BS61-007",
-    "BS63-008",
     "BS64-003",
     "BS64-004",
     "BS66-004",
@@ -13731,7 +13708,6 @@
     "BS67-CP06",
     "BS68-061",
     "SD69-RVX02",
-    "BS70-063",
     "BS72-055",
     "BS72-067",
     "BS74-X10",
@@ -13815,7 +13791,6 @@
     "BS67-051",
     "BS67-CP06",
     "BS68-061",
-    "BS70-063",
     "BS72-055",
     "BS72-067",
     "BS74-X10",
@@ -16272,7 +16247,6 @@
     "BS61-007",
     "BS61-059",
     "BS62-059",
-    "BS63-008",
     "BS63-071",
     "BS63-075",
     "SD63-001",
@@ -16936,14 +16910,12 @@
     "SD66-005",
     "SD66-X01",
     "SD67-CP01",
-    "SD69-002",
     "SD69-003",
     "SD69-004",
     "SD69-RV002",
     "SD69-RVX01",
     "SD69-RVX02",
     "SD69-X01",
-    "BS71-010",
     "BS71-CP07",
     "BS71-CP08",
     "BS73-TCP01",
@@ -18649,14 +18621,12 @@
     "SD66-005",
     "SD66-X01",
     "SD67-CP01",
-    "SD69-002",
     "SD69-003",
     "SD69-004",
     "SD69-RV002",
     "SD69-RVX01",
     "SD69-RVX02",
     "SD69-X01",
-    "BS71-010",
     "BS71-CP07",
     "BS71-CP08",
     "BS73-TCP01",
@@ -20551,7 +20521,6 @@
     "BS62-008",
     "BS62-012",
     "BS63-006",
-    "BS63-008",
     "BS63-010",
     "BS63-015",
     "BS63-018",
@@ -20607,7 +20576,6 @@
     "BS69-010",
     "BS69-CP01",
     "BS69-CP02",
-    "SD69-002",
     "SD69-003",
     "SD69-004",
     "SD69-RV002",
@@ -20618,7 +20586,6 @@
     "BS70-X09",
     "BS70-XV01",
     "BS71-008",
-    "BS71-010",
     "BS71-066",
     "BS71-CP01",
     "BS71-CP07",
@@ -21747,7 +21714,6 @@
     "BS65-008",
     "BS65-X01",
     "BS66-011",
-    "BS67-002",
     "BS74-X01",
     "BS74-X02",
     "BS74-X03",
@@ -21777,7 +21743,6 @@
     "BS65-008",
     "BS65-X01",
     "BS66-011",
-    "BS67-002",
     "BS74-X03",
     "P049",
     "P060"
@@ -23186,13 +23151,11 @@
     "SD66-005",
     "SD66-X01",
     "SD67-CP01",
-    "SD69-002",
     "SD69-003",
     "SD69-004",
     "SD69-RV002",
     "SD69-RVX01",
     "SD69-X01",
-    "BS71-010",
     "BS71-CP07",
     "BS71-CP08",
     "BS73-TCP01",
@@ -23424,7 +23387,6 @@
     "SD64-RV002",
     "SD64-RV004",
     "SD64-RV006",
-    "SD64-RV007",
     "SD64-RV008",
     "SD64-RV009",
     "SD64-RV010",
@@ -23476,7 +23438,6 @@
     "SD64-RV002",
     "SD64-RV004",
     "SD64-RV006",
-    "SD64-RV007",
     "SD64-RV008",
     "SD64-RV009",
     "SD64-RV010",
@@ -25260,13 +25221,10 @@
     "BS67-033",
     "BS67-060",
     "BS68-040",
-    "BS72-033",
-    "BS72-034",
     "BS72-035",
     "BS72-036",
     "BS72-037",
     "BS72-038",
-    "BS72-039",
     "BS72-040",
     "BS72-041",
     "BS72-042",
@@ -25280,7 +25238,6 @@
     "BS73-034",
     "BS73-037",
     "BS73-038",
-    "BS73-041",
     "BS73-069",
     "BS73-078",
     "BS73-X04",
@@ -27024,7 +26981,7 @@
    "name": "The Red Dawn Sky",
    "type": "Nexus",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD64-RV008",
@@ -28160,7 +28117,7 @@
     "name": "The ClaspAncientDragon Tattva",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD69-003",
@@ -28377,7 +28334,7 @@
     "name": "Agate-Golem",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-065",
@@ -28468,7 +28425,7 @@
     "name": "The RishiDragon Ma-Basishtha -Humanoid Form-",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-011",
@@ -28874,7 +28831,7 @@
     "name": "Moonlite Callisto-Bear",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-040",
@@ -29028,7 +28985,7 @@
     "name": "The Moirai Lachesis",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-021",
@@ -29140,7 +29097,7 @@
     "name": "Moonlite Mammoth",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-043",
@@ -29644,7 +29601,7 @@
     "name": "Mosquito-Gun",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-024",
@@ -31673,7 +31630,7 @@
     "name": "The Moirai Lachesis",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-021",
@@ -33807,7 +33764,7 @@
     "name": "The Moirai Lachesis",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-021",
@@ -34593,14 +34550,14 @@
     "name": "Moonlite Goat",
     "type": "Spirit",
     "cost": 2,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-034",
     "name": "Moonlite Cat",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-035",
@@ -34635,7 +34592,7 @@
     "name": "Moonlite Callisto-Bear",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-040",
@@ -34740,7 +34697,7 @@
     "name": "Moonlite Mammoth",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-069",
@@ -35731,7 +35688,7 @@
     "name": "Mosquito-Gun",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-023",
@@ -37551,7 +37508,7 @@
     "name": "The ClaspAncientDragon Tattva",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD69-003",
@@ -37607,7 +37564,7 @@
     "name": "The RishiDragon Ma-Basishtha -Humanoid Form-",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-CP07",
@@ -49487,7 +49444,7 @@
     "name": "Eclair-AshBear",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-026",
@@ -49916,7 +49873,7 @@
     "name": "Bladesaurus",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-003",
@@ -52115,7 +52072,7 @@
     "name": "Agate-Golem",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-055",
@@ -60117,7 +60074,7 @@
     "name": "Drago Gunner",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "P049",
@@ -61070,7 +61027,7 @@
     "name": "The Red Dawn Sky",
     "type": "Nexus",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD64-RV008",

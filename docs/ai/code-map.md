@@ -35,7 +35,7 @@ HEAD_RE, hasHead, fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 ## packages/engine/src/effects/02b-effects-actions.js (158 lines, ~7.3k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (396 lines, ~15k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (397 lines, ~15k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
 ## packages/engine/src/effects/02d-effects-resolve.js (577 lines, ~14.7k tokens)

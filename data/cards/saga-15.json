@@ -16888,7 +16888,8 @@
       "Artificial Soldier"
      ],
      "type": "Spirit"
-    }
+    },
+    "raw": "[LV2] All your \"Devotee\" & \"Artificial Soldier\" family Spirits gain +3000 BP."
    }
   ]
  },
@@ -19767,7 +19768,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw two cards."
    }
   ]
  },
@@ -44496,7 +44498,8 @@
        "oppHandGe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to any of your Spirit. Then, if the opposing Hand is four or more, exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -44509,7 +44512,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to any of your Spirit. Then, if the opposing Hand is four or more, exhaust an opposing Spirit."
    }
   ]
  },
@@ -46821,7 +46825,8 @@
        "controlName": "Belial"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, if you control any \"Belial\", your counter +1."
    }
   ]
  },
@@ -52443,7 +52448,8 @@
       "color": "blue",
       "may": true
      }
-    ]
+    ],
+    "raw": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}} During Set (Your Turn) When you use a \"Persona\" family Magic card, during this turn, you can have one of your Spirits fixed as having two Blue symbols."
    },
    {
     "trigger": "SUMMONED",
@@ -52465,7 +52471,8 @@
       "rest": "trash",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to Hand a \"Persona\"/\"Justice Arcana\" family card with a different name to this Spirit. Discard any remaining cards."
    }
   ]
  },
@@ -58794,7 +58801,11 @@
        }
       ]
      }
-    ]
+    ],
+    "if": {
+     "selfExhausted": false
+    },
+    "raw": "[LV2] (Your Attack Step) Instead of attacking with this Spirit, by returning it to the Hand, summon a Cost 5 or less \"Kamen\" family card from your Hand, without paying the cost."
    }
   ]
  },
@@ -60253,7 +60264,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) The opposing Burst can't activate."
    }
   ]
  },

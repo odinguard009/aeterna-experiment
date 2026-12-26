@@ -36186,7 +36186,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
    }
   ]
  },
@@ -85244,7 +85245,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "{{mirage|Cost 1}} During Set (Your Attack Step) When your \"Incarnate\" family Spirit/Ultimate attacks, your counter +1."
    },
    {
     "trigger": "START_ATTACK",
@@ -85278,7 +85280,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (Start of Your Attack Step) (Can't Stack) If you have five counters or less, your counter +1. Or, if you have six counters or more, during this turn, all your \"Incarnate\" family Spirits/Ultimates get +1 cost."
    }
   ]
  },
@@ -88908,7 +88911,8 @@
       "do": "ATTACK_SPIRIT_ALLY",
       "ignoreImmune": true
      }
-    ]
+    ],
+    "raw": "{{Mirage|Cost 2 ((Red Core))}} During Set (Your Attack Step) All your \"Ancient Dragon\" family Spirits gain +3000 BP. Also, while you have four counters or more, all your \"Concluser\"/\"Creation\" family Spirits can target and attack an opposing Spirit/Ultimate. This effect can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -88925,7 +88929,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and draw a card."
    }
   ]
  },

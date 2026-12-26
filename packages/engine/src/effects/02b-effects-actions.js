@@ -125,7 +125,7 @@ const FX_ACTIONS = {
         const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: (a.pay ? 'Choose a card to summon/deploy (you pay its cost).' : 'Choose a card to summon/deploy without paying the cost.'), cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, c.p.key);
         t = L.find(x => x.id === id) || L[0];
       }
-      if (UNDER_FROM[a.from]) for (const f of c.p.spirits) removeFrom(f.under || [], t); if (a.from === 'under') removeFrom(c.src.under, t);      // v596 the pre-advent card leaves the stack
+      if (UNDER_FROM[a.from]) for (const f of c.p.spirits) removeFrom(f.under || [], t); if (a.from === 'under') removeFrom(c.src.under, t); if (a.from === 'handOrRemoved') removeFrom(c.p.removed, t);      // v596 the pre-advent card leaves the stack
       const shaman = a.from === 'trash' && (cardHasKeyword(CARDS[c.src.id], 'Shamanism') || /\{\{Shaman\|/.test(CARDS[c.src.id].text || ''));      // v201 "summoned via Shamanism"
       await summonBy(c.p, t, a.pay, Object.assign({ noFx: a.noFx, noTribute: a.noTribute }, shaman ? { viaShaman: true } : {}, a.payN != null ? { costN: a.payN } : {}, a.reduceAll ? { costN: reducedCost(CARDS[t.id]) } : {}));      // v540 reduceAll: "treating all reduction symbols as fulfilled"
       c.ctx.picked = t;      // v0.254 pickedFamily: "when this effect summons any <family> card"

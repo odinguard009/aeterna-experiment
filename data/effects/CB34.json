@@ -791,7 +791,9 @@
     {
      "do": "DESTROY",
      "costLe": 6,
-     "costPerOwn": 1
+     "costPerOwn": {
+      "type": "Spirit"
+     }
     },
     {
      "do": "SUMMON_SELF"
@@ -835,6 +837,9 @@
       ]
      }
     ],
+    "if": {
+     "selfExhausted": false
+    },
     "raw": "[LV2] (Your Attack Step) Instead of attacking with this Spirit, by returning it to the Hand, summon a Cost 5 or less \"Kamen\" family card from your Hand, without paying the cost."
    }
   ]

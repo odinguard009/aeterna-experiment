@@ -1858,7 +1858,8 @@
        "grandwalker": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Your counter +1. Then, +1 core to one of your \"Artemis\" Grandwalker Nexuses."
    }
   ]
  },
@@ -2286,7 +2287,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Artemis\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -2323,7 +2325,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -2337,7 +2340,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    }
   ]
  },
@@ -6827,7 +6831,8 @@
         "nexus": true,
         "may": true
        }
-      ]
+      ],
+      "costOnly": true
      },
      {
       "do": "RETURN_TRASH",
@@ -6890,7 +6895,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can discard a card from your Hand. When you've done so, you can send two cores from the opposing Reserve to the Trash."
    }
   ]
  },
@@ -8501,7 +8507,8 @@
        "n": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) For every two counters you have, return an opposing Spirit/Ultimate to the deckbottom. For each target returned by this effect, put a core from the Void to any of your Spirits."
    },
    {
     "trigger": "BATTLE_WIN",
@@ -8514,7 +8521,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) When only the opposing Spirit/Ultimate is destroyed by BP comparison, send two opposing Lives to the Reserve."
    }
   ]
  },
@@ -22304,7 +22312,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "{{Mirage|Cost 2 ( (Green Core))}} During Set (When Set) +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses. Then, by paying one cost, exhaust an opposing Spirit."
    }
   ]
  },

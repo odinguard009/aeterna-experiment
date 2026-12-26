@@ -638,8 +638,7 @@
       },
       "pay": true,
       "payN": 1,
-      "rest": "trash",
-      "allowBrave": true
+      "rest": "trash"
      }
     ]
    },

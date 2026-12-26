@@ -91,9 +91,7 @@
       "do": "COUNTER",
       "n": 1,
       "if": {
-       "controlName": [
-        "Belial"
-       ]
+       "controlName": "Belial"
       }
      }
     ],

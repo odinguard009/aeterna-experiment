@@ -756,3 +756,7 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - `MIRAGE_SET*` replaces a set Mirage (the old one returns to the Hand); a card that says "if no Mirage is set" has `if: {mirageSet: false}`. Zone `mirage` also carries `NO_OPP_BURST` and `UNBLOCKABLE_LOW`.
   - `NO_OPP_BURST mode: 'step'`, STATIC `attackingOnly`, `contractAdvent.turn: 'OPP'`, `BLOCK_EXHAUSTED_TURN to: 'self'`, `OPP_CORES_TO_RESERVE targets` up to 4, `SYMBOLS_ZERO_OPP pick ult force`, `timesPer: {per: {type: 'Destroyed'}}`.
   - STATIC `SET_NO_DISCARD {if}` = "this set card can't be discarded by the opponent" (it can still be looked at or returned); `SET_UNAFFECTED` stays for "is unaffected by opposing effects".
+- v679 and v680 (first batch of v0.281.0):
+  - STATIC `REMAIN_DISCARD {to: 'self', lv, oc, if}` = "once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from your Hand it remains, exhausted".
+  - `zone: 'mirage'` is read for every trigger (before: a fixed list, so a set Mirage did not hear `OPP_ATTACKS` or `MAGIC_USED`). An effect whose `zone` the engine does not read is an error now, not a silent drop.
+  - `BY costOnly: true` = the first part may be done by itself ("you can return A and B"). `ALLY_SUMMONED` with `alsoAdvent: true` and `if: {viaAdvent: 'any'}` = "when your X advents".

@@ -291,9 +291,9 @@ Object.assign(FX_ACTIONS, {
       c.ctx.did = true; if (i === a.onceOpt) c.src.chOnce = G.turnNo;
       for (const x of a.options[i]) { if (G.over) return; if (!(await maySkip(c, x))) await actRun(c, x); }
     } },
-  BY: { chk: a => !!a.cost && typeof a.cost === 'object' && a.cost.do !== 'BY' && !parseActionList([a.cost]).error && Array.isArray(a.then) && a.then.length >= 1 && a.then.length <= 4 && a.then.every(x => x && x.do !== 'BY') && !parseActionList(a.then).error && (a.ask == null || typeof a.ask === 'boolean'),
+  BY: { chk: a => !!a.cost && typeof a.cost === 'object' && a.cost.do !== 'BY' && !parseActionList([a.cost]).error && Array.isArray(a.then) && a.then.length >= 1 && a.then.length <= 4 && a.then.every(x => x && x.do !== 'BY') && !parseActionList(a.then).error && (a.ask == null || typeof a.ask === 'boolean') && (a.costOnly == null || a.costOnly === true),      // v680 costOnly: the first part is worth doing by itself ("you can return A and B")
     txt: a => `${a.ask ? 'you can, ' : ''}by ${FX_ACTIONS[a.cost.do].txt(a.cost)}, ${a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then ')}`,
-    can: (c, a) => { const ok = x => actCan(c, x); return ok(a.cost) && ok(a.then[0]) && !(a.cost.do === 'MILL' && c.p.deck.length < a.cost.n); },
+    can: (c, a) => { const ok = x => actCan(c, x); return ok(a.cost) && (a.costOnly || ok(a.then[0])) && !(a.cost.do === 'MILL' && c.p.deck.length < a.cost.n); },
     run: async (c, a) => {
       const nm = CARDS[c.src.id].name;
       if (!FX_ACTIONS.BY.can(c, a)) { c.ctx.did = false; return; }

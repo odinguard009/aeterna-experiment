@@ -299,10 +299,13 @@
   "contractAdvent": {
    "family": "*",
    "name": [
-    "Kamen Rider W ",
-    "Kamen Rider W［"
+    "Kamen Rider W"
    ],
-   "turn": "YOURS"
+   "turn": "YOURS",
+   "notName": [
+    "Kamen Rider Wi",
+    "Kamen Rider Wo"
+   ]
   },
   "effects": [
    {
@@ -360,7 +363,11 @@
     "Kamen Rider W"
    ],
    "counterGe": 1,
-   "turn": "YOURS"
+   "turn": "YOURS",
+   "notName": [
+    "Kamen Rider Wi",
+    "Kamen Rider Wo"
+   ]
   },
   "effects": [
    {
@@ -438,7 +445,10 @@
    "name": [
     "Kamen Rider Blade"
    ],
-   "turn": "YOURS"
+   "turn": "YOURS",
+   "notName": [
+    "Kamen Rider Blades"
+   ]
   },
   "effects": [
    {

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { run } from './lib/card_sample.mjs';
 const PRE = `const step = (s, who = 'player') => { G.step = STEPS.indexOf(s); G.active = who; }, fam = (f, o = {}) => def({ families: [].concat(f), ...o }), nm = (name, o = {}) => def({ name, ...o });
   const gw = (name, o = {}) => def({ name, type: 'Nexus', families: ['Grandwalker'], levels: [{ lv: 1, cores: 0 }], ...o }), nx = (o = {}) => def({ type: 'Nexus', levels: [{ lv: 1, cores: 0 }], ...o }), ult = (o = {}) => def({ type: 'Ultimate', ...o });
-  const clr = () => { G.turnNo++; G.battleNo = (G.battleNo || 0) + 1; for (const x of [P, O]) { x.spirits = []; x.nexus = []; x.hand = []; x.trash = []; x.soulState = []; x.removed = []; x.deck = cards(12); x.reserve.n = 0; x.reserve.soul = false; x.trashCores = { n: 0, soul: false }; x.count = 0; x.life = 5; x.burst = null; x.mirage = null; x.mirageSetThisTurn = false; } G.attacker = null; G.blocker = null; step('MAIN'); };
+  const clr = () => { G.turnNo++; G.battleNo = (G.battleNo || 0) + 1; for (const x of [P, O]) { x.spirits = []; x.nexus = []; x.hand = []; x.trash = []; x.soulState = []; x.removed = []; x.deck = cards(12); x.reserve.n = 0; x.reserve.soul = false; x.trashCores = { n: 0, soul: false }; x.count = 0; x.life = 5; x.burst = null; x.mirage = null; x.mirageSetThisTurn = false; } P.tokens = { 'SD69-TOKEN-RAD': 1 }; G.eob = []; G.attacker = null; G.blocker = null; step('MAIN'); };
   const soul = name => P.soulState.push(mkInst(nm(name))), adv = s => { s.under = [mkInst(plain)]; return s; };
   const fire = async (t, s, x = {}) => { await fireFx(P, t, s, x); await flushBursts(); };
   const sum = async (id, x = {}) => { const s = at(P, id, 1); Object.assign(s, x); await fire('SUMMONED', s); return s; }, advs = async (id, lv = 1) => { const s = adv(at(P, id, lv)); await fire('ADVENT', s, { adventer: s, advented: s, target: s, inst: s }); return s; };
@@ -64,14 +64,14 @@ T('BS75-021: Cost 1 once a turn with Contractor Ra-Harakhti; any number in a dec
   `for (const g of ['Contractor Ra-Harakhti', 'Contractor Hades']) { clr(); put(P, gw(g), 0); P.reserve.n = 20; for (let i = 0; i < 2; i++) { const h = mkInst('BS75-021'); P.hand = [h]; r.push(effCost(P, CARDS['BS75-021'])); summon(P, h); } }
    r.push(maxCopies('BS75-021') > 90, mok('BS75-021'));
    for (const [g, n] of [['Contractor Ra-Harakhti', 1], ['Contractor Ra-Harakhti', 0], ['Contractor Hades', 1]]) { clr(); const x = put(P, gw(g), 0), t = put(O, plain); P.reserve.n = n; await mir('BS75-021', 1); r.push([x.cores, !!t.exhausted, P.reserve.n]); }`,
-  [1, 3, 3, 3, true, true, [1, true, 0], [0, true, 0], [0, true, 0]]);
+  [1, 2, 3, 2, true, true, [1, true, 0], [1, false, 0], [0, true, 0]]);
 const IMM = `{ effects: [{ trigger: 'STATIC', flag: 'UNAFFECTED', to: 'self' }], levels: [{ cores: 1, bp: 1000 }, { cores: 2, bp: 2000 }] }`;
 T('PB42-005: after its Advent it returns a LV2/3 Spirit to the deckbottom; for 2 counters a protected one too, Heavy Armor still stops it; from Count 8 it refreshes once a turn in either Attack Step',
   `const L2 = { levels: [{ cores: 1, bp: 1000 }, { cores: 2, bp: 2000 }] }; for (const [o, k, c] of [[def(L2), 2, 0], [def(L2), 1, 5], [def(${IMM}), 2, 5], [def(${IMM}), 2, 1], [ult(L2), 2, 5]]) { clr(); P.count = c; put(O, o, k); await advs('PB42-005'); r.push([O.spirits.length, P.count]); }
    clr(); put(O, def(L2), 2); await atk('PB42-005'); r.push(O.spirits.length); await atk(adv(at(P, 'PB42-005', 1))); r.push(O.spirits.length);
    for (const [c, w] of [[8, 'opponent'], [7, 'player']]) { clr(); P.count = c; step('ATTACK', w); const s = at(P, 'PB42-005', 1); s.exhausted = true; r.push(await use(s), s.exhausted); s.exhausted = true; r.push(await use(s)); }
-   r.push(...can('PB42-005', 'Kamen Rider Gavv')); clr(); P.count = 7; r.push(...can('PB42-005', 'Kamen Rider Gavv'));`,
-  [[0, 0], [1, 3], [0, 3], [1, 1], [1, 3], 1, 0, true, false, false, false, true, false, 0, 0, 1, 1]);
+   P.count = 6; r.push(...can('PB42-005', 'Kamen Rider Gavv')); clr(); P.count = 7; r.push(...can('PB42-005', 'Kamen Rider Gavv'));`,
+  [[0, 0], [1, 5], [0, 3], [1, 1], [1, 5], 1, 0, true, false, false, false, true, false, 0, 0, 1, 1]);
 T('PC01-CX01: from the Soul State, stacked under or on the Field: a counter by an Incarnate effect puts a core on an Incarnate Spirit once a turn; attacking (also under the Advent): 2 counters, then a Cost 4 or less Spirit/Ultimate is destroyed without its Brave cost',
   `for (const [w, f] of [['soul', 'Incarnate'], ['under', 'Incarnate'], ['field', 'Incarnate'], ['soul', 'Sample']]) { clr(); const t = put(P, fam('Incarnate')), src = put(P, fam(f)); if (w === 'soul') P.soulState.push(mkInst('PC01-CX01')); if (w === 'under') { const s = put(P, plain); s.under = [mkInst('PC01-CX01')]; s.caSrc = s.under[0]; } if (w === 'field') at(P, 'PC01-CX01', 1); const n = cores(P); for (let i = 0; i < 2; i++) { await runActions({ p: P, opp: O, src, ctx: {} }, { actions: [{ do: 'COUNTER', n: 1 }] }); await flushBursts(); } r.push(cores(P) - n); }
    for (const [c, u] of [[4, 0], [4, 1], [5, 0]]) { clr(); const o = put(O, u ? ult({ cost: c }) : def({ cost: c })); if (!u) o.brave = mkInst(def({ type: 'Brave', cost: 3, brave: { bp: 0, costGe: 0 } })); await atk('PC01-CX01'); r.push([P.count, O.spirits.includes(o)]); }`,
@@ -81,14 +81,14 @@ T('CB31-010 / CB31-017 / CB26-039: Contract Advent onto the named Spirit only (W
   [[1, 0], [0, 0], [0, 0], [1, 0], [0, 0], [1, 1], [1, 1]]);
 T('CB31-010: a counter, a Void core, an exhausted Spirit while the opposing Hand has 4 cards; from Count 1 no opposing Burst in this battle',
   `for (const [h, c] of [[4, 0], [3, 1]]) { clr(); P.count = c; O.hand = cards(h); const t = put(O, plain), n = 1; const s = await atk('CB31-010'); r.push([P.count, cores(P), !!t.exhausted, G.noBurst === 'opponent']); G.noBurst = null; }`,
-  [[1, 2, true, true], [2, 2, false, true]]);
+  [[1, 2, true, false], [2, 2, false, true]]);
 T('CB31-017: a Kamen card from the Hand to the Removed Zone draws a card; from Count 2 an attack gives -5000 BP and a Spirit at 0 goes to the deckbottom',
   `for (const f of ['Kamen', 'Sample']) { clr(); const h = mkInst(fam(f)); P.hand = [h]; await sum('CB31-017'); r.push([P.removed.includes(h), P.hand.length]); } clr(); P.hand = [mkInst(fam('Kamen'))]; await advs('CB31-017'); r.push(P.removed.length);
    for (const [c, bp] of [[2, 5000], [2, 6000], [1, 5000]]) { clr(); P.count = c; const t = put(O, def({ bp })); await atk('CB31-017'); r.push([O.spirits.length, O.deck.includes(t)]); }`,
   [[true, 1], [false, 1], 1, [0, true], [1, false], [1, false]]);
 T('CB26-039: heavy exhausts a Spirit and brings ORIGAMI CYCLONE from the Hand once a turn; LV2 attacks an exhausted Spirit and takes a Life after winning',
   `clr(); P.reserve.n = 5; const t = put(O, plain), t2 = put(O, plain), h = mkInst(nm('ORIGAMI CYCLONE', { cost: 9 })), h2 = mkInst(nm('ORIGAMI CYCLONE')); P.hand = [h, h2]; const s = await advs('CB26-039'); await atk(s); r.push(+!!t.heavy + +!!t2.heavy, P.hand.length);
-   for (const [lv, ex] of [[2, 1], [1, 1], [2, 0]]) { clr(); const o = put(O, plain); const s = at(P, 'CB26-039', lv); s.fxUsed = {}; o.exhausted = !!ex; step('ATTACK'); G.attacker = s; const e = CARDS['CB26-039'].effects.filter(x => x.actions[0].do === 'ATTACK_SPIRIT')[0]; r.push(!!e.lv.includes(lv) && FX_ACTIONS.ATTACK_SPIRIT.can({ p: P, opp: O, src: s, ctx: { attacker: s } }, e.actions[0])); const l = O.life; await fire('BATTLE_WIN', s, { attacker: s }); r.push(l - O.life); }
+   for (const [lv, ex] of [[2, 1], [1, 1], [2, 0]]) { clr(); const o = put(O, plain); const s = at(P, 'CB26-039', lv); s.fxUsed = {}; o.exhausted = !!ex; step('ATTACK'); G.attacker = s; const e = CARDS['CB26-039'].effects.filter(x => x.actions[0].do === 'ATTACK_SPIRIT')[0]; r.push(!!e.lv.includes(lv) && FX_ACTIONS.ATTACK_SPIRIT.can({ p: P, opp: O, src: s, ctx: { attacker: s } }, e.actions[0])); const l = O.life; await fire('BATTLE_WIN', s, { attacker: s, attacking: true }); r.push(l - O.life); }
    clr(); const b = at(P, 'CB26-039', 2); step('ATTACK', 'opponent'); G.attacker = put(O, plain); G.blocker = b; await fire('BATTLE_WIN', b, { attacker: G.attacker }); r.push(O.life);`,
   [1, 1, true, 1, false, 0, false, 1, 5]);
 T('BS70-063: Manifest from Contractor Hephaestus at Count 3; adds a Devotee & Artificial Soldier card; LV2 those Spirits get 3000 BP',
@@ -112,7 +112,7 @@ T('BSC47-006: Burst after a Spirit is lost to the opponent, or at once when an I
   [true, true, false, false, true, 1, 2, true, 1, 2, false, 2, 1, false, 2, 1]);
 T('CB28-RV021: revealed by a red Spirit it is set and the old Mirage returns; During Set an attacking opposing Spirit reveals 2 cards to the deckbottom, once a turn; Flash destroys up to 15000 BP of Spirits/Ultimates',
   `for (const c of ['red', 'blue']) { clr(); const old = await mir('BS71-027'), m = mkInst('CB28-RV021'); P.deck.unshift(m); await runActions({ p: P, opp: O, src: put(P, def({ color: c })), ctx: {} }, { actions: [{ do: 'REVEAL_PICK', n: 2, match: { name: ['zzz'] }, rest: 'trash' }] }); await flushBursts(); r.push(P.mirage === m, P.hand.includes(old)); }
-   for (const id of [plain, ult()]) { clr(); await mir('CB28-RV021'); const [a, b, c] = P.deck; step('ATTACK', 'opponent'); const s = put(O, id); G.attacker = s; for (let i = 0; i < 2; i++) await fireFx(O, 'ATTACKS', s, { attacker: s }), await fireFx(P, 'OPP_ATTACKS', null, { attacker: s }); r.push(P.deck[0] === c, P.deck[0] === a, P.trash.length); }
+   for (const id of [plain, ult()]) { clr(); await mir('CB28-RV021'); const [a, b, c] = P.deck; step('ATTACK', 'opponent'); const s = put(O, id); G.attacker = s; for (let i = 0; i < 2; i++) await fireFx(O, 'ATTACKS', s, { attacker: s }), await fireFx(P, 'OPP_ATTACKS', s, { attacker: s }); r.push(P.deck[0] === c, P.deck[0] === a, P.trash.length); }
    clr(); for (const x of [def({ bp: 9000 }), ult({ bp: 6000 }), def({ bp: 1000 })]) put(O, x); await cast('CB28-RV021', 'flash'); r.push(O.spirits.length); r.push(mok('CB28-RV021'));`,
   [true, true, false, false, true, false, 0, false, true, 0, 1, true]);
 T('CB33-031: During Set a used Persona Magic fixes the symbols of one of your Spirits as two blue ones in your turn; adds another Persona/Justice Arcana card',
@@ -138,7 +138,7 @@ T('Change effects: CB24-007 returns a Kamen & Roaring Azure Spirit card once a t
    for (const [name, f, c] of [['Kamen Rider Vulcan', 'Kamen', 7], ['Kamen Rider Vulcan', 'Kamen', 8], ['Vulcan X', 'Sample', 3], ['Kamen Rider Gaim Jinber', 'Kamen', 3]]) { clr(); P.reserve.n = 5; const m = mkInst(nm(name, { families: [f], cost: c })); P.deck.unshift(m); await cast('CB34-RV008', 'flash'); r.push(P.spirits.includes(m)); }`,
   [1, 1, false, 2, 1, 0, 1, 2, 0, 0, 1, 1, 0, true, false, false, false]);
 T('the Spirit side of the Change cards: Ultra Clash at the printed level, CB24-010 LV2 one card per turn while attacking, CB24-016 back from the Trash when a Kamen & Roaring Azure Spirit is blocked, CB34-RV008 LV2 no opposing Burst',
-  `for (const [id, lv] of [['CB24-007', 2], ['CB24-007', 1], ['CB24-009', 2], ['CB24-009', 1], ['CB30-005', 1]]) { clr(); const s = await atk(id, lv); r.push(JSON.stringify(s).includes('lash')); }
+  `for (const [id, lv] of [['CB24-007', 2], ['CB24-007', 1], ['CB24-009', 2], ['CB24-009', 1], ['CB30-005', 1]]) { clr(); const s = await atk(id, lv); r.push(s.ultraB === G.battleNo); }
    for (const [lv, a] of [[2, 1], [1, 1], [2, 0]]) { clr(); const s = at(P, 'CB24-010', lv); step('ATTACK'); G.attacker = a ? s : put(P, plain); r.push(await use(s), await use(s), P.hand.length); }
    for (const f of [['Kamen', 'Roaring Azure'], ['Kamen']]) { clr(); const m = mkInst('CB24-016'), m2 = mkInst('CB24-016'); P.trash = [m, m2]; const s = put(P, fam(f)); step('ATTACK'); G.attacker = s; G.blocker = put(O, plain); await fire('ALLY_BLOCKED', null, { attacker: s, blocker: G.blocker, subject: s }); r.push(P.hand.length); }
    for (const lv of [2, 1]) { clr(); G.noBurst = null; await atk('CB34-RV008', lv); r.push(G.noBurst === 'opponent'); G.noBurst = null; }`,
@@ -161,7 +161,7 @@ T('CB34-053: set it is unaffected; Burst: destroys Cost 6 or less, 1 more for ea
    for (const [lv, c, ex] of [[2, 5, 0], [2, 6, 0], [1, 5, 0], [2, 5, 1]]) { clr(); const h = mkInst(fam('Kamen', { cost: c })); P.hand = [h]; const s = at(P, 'CB34-053', lv); s.exhausted = !!ex; step('ATTACK'); await use(s, 'ATTACK'); r.push([P.spirits.includes(h), P.hand.includes(s)]); }`,
   [true, true, true, 0, true, 1, true, 0, [true, true], [false, false], [false, false], [false, false]]);
 T('CB26-068: BLUE ROSE / GOLDEN RYAN adventing: draw a card, then discard one; LV2 with Karina or Ryan one opposing Spirit can\'t attack/block this turn, once a turn',
-  `for (const name of ['BLUE ROSE', 'GOLDEN RYAN X', 'Sample Y']) { clr(); put(P, 'CB26-068', 0); const s = adv(put(P, nm(name))); await fire('ADVENT', s, { adventer: s, advented: s, target: s, inst: s, subject: s }); r.push([P.hand.length, P.trash.length]); }
+  `for (const name of ['BLUE ROSE', 'GOLDEN RYAN X', 'Sample Y']) { clr(); put(P, 'CB26-068', 0); const s = adv(put(P, nm(name))); await fire('ADVENT', s, { adv: true, subject: s }); r.push([P.hand.length, P.trash.length]); }
    for (const [lv, n, st] of [[2, 'Karina Lyle', 'ATTACK'], [1, 'Karina Lyle', 'ATTACK'], [2, 'Sample Z', 'ATTACK'], [2, 'Ryan Goldsmith', 'MAIN']]) { clr(); soul(n); const t = put(O, plain), x = at(P, 'CB26-068', lv); step(st, 'opponent'); r.push(await use(x), !!t.noAB || t.noABTurn === G.turnNo, await use(x)); }`,
   [[0, 1], [0, 1], [0, 0], true, true, false, false, false, false, false, false, false, false, false, false]);
 T('BSC42-061: Accel -3000 BP destroys at 0; when summoned 2 cards from the deckbottom, then a Cost 6 or less Golden Cloud/Divine Spirit Spirit from the Hand or the Removed Zone',

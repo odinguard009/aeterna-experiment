@@ -548,7 +548,7 @@
   "fxComplete": true,
   "effects": [
    {
-    "trigger": "ADVENT",
+    "trigger": "ALLY_SUMMONED",
     "lv": [
      1,
      2
@@ -573,6 +573,10 @@
       }
      }
     ],
+    "alsoAdvent": true,
+    "if": {
+     "viaAdvent": "any"
+    },
     "raw": "[LV1][LV2] When your \"BLUE ROSE\"/\"GOLDEN RYAN\" advents, you can draw a card. When you've done so, discard a card from your Hand."
    },
    {
