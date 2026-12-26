@@ -1159,34 +1159,30 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
 /* v0.139.0 U16: loading screen + header logo */
 #loader{--bg:#0d1015;--teal:var(--lg1);--mint:var(--lg2);--ink:#eef1f5;z-index:9999;position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:28px;background:radial-gradient(ellipse at 50% 42%,#14221f 0,var(--bg) 62%);transition:opacity .6s ease,visibility .6s}
 #loader.now{transition:none}
-#loader:not(.play) svg *{animation:none!important}
 #loader.done{opacity:0;visibility:hidden;pointer-events:none}
-:is(#loader,.ld-art) svg{width:min(70vw,52vh,420px);height:auto;overflow:visible}
-:is(#loader,.ld-art) svg .ticks,svg .sun,svg .pillar,svg .nuki,svg .stub,svg .kasa,svg .tip,svg .pop{transform-box:fill-box}
-:is(#loader,.ld-art) .ring{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s cubic-bezier(.65,0,.35,1) .1s forwards}
-:is(#loader,.ld-art) .ring2{opacity:0;animation:fade .8s ease .9s forwards}
-:is(#loader,.ld-art) .ticks{opacity:0;transform-origin:center;animation:fade .9s ease 1s forwards}
-:is(#loader,.ld-art) .core{opacity:0;animation:fade 1s ease .6s forwards}
-:is(#loader,.ld-art) .sun{opacity:0;transform-origin:center;animation:fade 1s ease 1.8s forwards,breathe 3.6s ease-in-out 2.8s infinite}
-:is(#loader,.ld-art) .pillar{transform-origin:50% 100%;transform:scaleY(0);animation:rise .7s cubic-bezier(.2,.8,.2,1) 1.1s forwards}
-:is(#loader,.ld-art) .pillar.b{animation-delay:1.25s}
-:is(#loader,.ld-art) .nuki{transform-origin:center;transform:scaleX(0);animation:grow .5s ease-out 1.75s forwards}
-:is(#loader,.ld-art) .stub{transform-origin:50% 100%;transform:scaleY(0);animation:rise .3s ease-out 2s forwards}
-:is(#loader,.ld-art) .kasa{opacity:0;transform:translateY(-34px);animation:drop .7s cubic-bezier(.2,.9,.25,1.1) 2s forwards}
-:is(#loader,.ld-art) .tip{opacity:0;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1) 2.5s forwards}
-:is(#loader,.ld-art) .pop{opacity:0;transform-origin:center;transform:scale(0);animation:pop .6s cubic-bezier(.2,1.5,.4,1) calc(2.3s + var(--i)*.14s) forwards}
-:is(#loader,.ld-art) .scan{opacity:0;animation:fade .8s ease 2.4s forwards}
+:is(#loader,.ld-art) .lg-art{position:relative;width:min(70vw,52vh,420px);aspect-ratio:520/440}
+.lg-art svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
+.lg-art .l-back{animation:fade .7s ease both}
+.lg-art .l-ring{animation:lg-ring .8s cubic-bezier(.2,.8,.2,1) .1s both}
+.lg-art .l-sun{transform-origin:50% 53%;animation:fade .8s ease 1s backwards,breathe 3.6s ease-in-out 1.8s infinite}
+.lg-art .l-pil{transform-origin:50% 71%;animation:rise .6s cubic-bezier(.2,.8,.2,1) .5s both}
+.lg-art .l-nuki{animation:grow .45s ease-out .95s both}
+.lg-art .l-kasa{animation:drop .6s cubic-bezier(.2,.9,.25,1.1) 1.15s both}
+.lg-art .l-tip{animation:fade .4s ease 1.6s both}
+.lg-art .l-pop{inset:auto;width:9.62%;height:11.36%;animation:pop .5s cubic-bezier(.2,1.5,.4,1) calc(1.35s + var(--i)*.1s) both}
 :is(#loader,.ld-art) .bar{width:min(60vw,240px);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;opacity:0;animation:fade .6s ease .5s forwards}
 :is(#loader,.ld-art) .bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--mint));transition:transform .35s ease}
 :is(#loader,.ld-art) .bar.indet i{width:38%;transform:none;animation:slide 1.4s ease-in-out infinite}
 #loader .lbl{font-size:calc(11px*var(--t));letter-spacing:.42em;text-indent:.42em;font-weight:600;color:#9fb3ad;text-transform:uppercase;opacity:0;animation:fade .6s ease .5s forwards}
+#loader .bar i{will-change:transform}
+#loader.tap{cursor:pointer}#loader.tap .bar{visibility:hidden}#loader.tap .lbl{font-size:calc(15px*var(--t));color:#fff;animation:tap 1.6s ease-in-out infinite}@keyframes tap{50%{opacity:.45}from,to{opacity:1}}
 #loader.quick .bar,#loader.quick .lbl{animation-delay:.15s}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fade{to{opacity:1}}
-@keyframes rise{to{transform:scaleY(1)}}
-@keyframes grow{to{transform:scaleX(1)}}
-@keyframes drop{to{opacity:1;transform:none}}
-@keyframes pop{60%{opacity:1}to{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes lg-ring{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:scaleY(0)}to{transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-8%)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(0)}60%{opacity:1}to{opacity:1;transform:none}}
 @keyframes breathe{50%{opacity:.55;transform:scale(1.12)}}
 @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(265%)}}
 @media (prefers-reduced-motion:reduce){:is(#loader,.ld-art) *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.bar.indet i{animation:none;width:100%}}

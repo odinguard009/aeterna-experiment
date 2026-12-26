@@ -27,8 +27,8 @@ function resultHTML(d = resultData()) {
   const tile = (n, l) => `<div class="rs-tile"><b>${n}</b><small>${esc(l)}</small></div>`;
   return `<div class="rs ${d.W ? 'watch' : d.draw ? 'draw' : d.won ? 'win' : 'lose'}">
     <div class="rs-sub">Match complete</div><div class="rs-big">${d.W ? 'MATCH OVER' : d.draw ? 'DRAW' : d.won ? 'VICTORY' : 'DEFEAT'}</div><div class="rs-why">${esc(d.why)}</div>
-    <div class="rs-decks">${deckTileHTML(d.W ? 'Player deck' : 'Your deck', d.you, d.youKey, d.decks && 'dk-you')}<span class="rs-vs">VS</span>${deckTileHTML('Opp. deck', d.foe, d.foeKey, d.decks && 'dk-foe')}</div>
-    <div class="rs-tiles">${tile(d.turn, 'Turns')}${tile(d.tiles[0], d.W ? 'Player Life' : 'Your Life')}${tile(d.tiles[1], 'Opp. Life')}${tile(d.tiles[2], 'Deck Left')}${tile(d.tiles[3], 'In Trash')}</div>
+    <div class="rs-decks">${deckTileHTML(d.W ? 'CPU 1 deck' : 'Your deck', d.you, d.youKey, d.decks && 'dk-you')}<span class="rs-vs">VS</span>${deckTileHTML(d.W ? 'CPU 2 deck' : 'Opp. deck', d.foe, d.foeKey, d.decks && 'dk-foe')}</div>
+    <div class="rs-tiles">${tile(d.turn, 'Turns')}${tile(d.tiles[0], d.W ? 'CPU 1 Life' : 'Your Life')}${tile(d.tiles[1], d.W ? 'CPU 2 Life' : 'Opp. Life')}${tile(d.tiles[2], 'Deck Left')}${tile(d.tiles[3], 'In Trash')}</div>
   </div>`;
 }
 const randOf = () => G.meta && G.meta.rand != null ? G.meta.rand : G.rand;      // undefined: not a Random Legal Deck match
@@ -71,7 +71,7 @@ function showGameOver() {
     }
     else if (v === 'dk-copy') { if (dkFree() < 0) await dkFullMsg(); else dkNewSlot(rd.name, rd.cards, true, rd.key); showGameOver(); }
     else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
-    else if (v === 'dk-you' || v === 'dk-foe') { await uiInfo(v === 'dk-you' ? (W ? "Player's deck" : 'Your deck') : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
+    else if (v === 'dk-you' || v === 'dk-foe') { await uiInfo(v === 'dk-you' ? (W ? "CPU 1's deck" : 'Your deck') : W ? "CPU 2's deck" : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
     else if (v === 'review') await reviewShow();
     else resultBtn(true);                              // View Board or the close button: the final board stays, a button reopens this screen
   });

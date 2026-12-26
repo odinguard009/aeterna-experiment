@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { getBrowser, closeBrowser, GAME_URL } from './lib/game.mjs';
 
 after(closeBrowser);
-test('FA-01 an effect of a CPU-side field card scrolls it into view; the same on the human side does not', async () => {
+test('FA-01 an effect of a field card that is out of view scrolls it into view, on both sides (owner 2026-12-26: every Field)', async () => {
   const ctx = await (await getBrowser()).newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await ctx.newPage(); await page.goto(GAME_URL); await page.waitForFunction(() => !!window.BS);
   const r = await page.evaluate(() => {
@@ -21,7 +21,7 @@ test('FA-01 an effect of a CPU-side field card scrolls it into view; the same on
     Element.prototype.scrollIntoView = orig; return out;
   });
   assert.deepEqual(r.shown, [], 'a card that is fully visible moves nothing (v0.274.0)'); assert.equal(r.cpu.length, 1); assert.match(r.cpu[0], /^opponent:/);
-  assert.deepEqual(r.human, [], 'a human-side card never pulls the view');
+  assert.equal(r.human.length, 1); assert.match(r.human[0], /^player:/);
   assert.equal(r.watch.length, 1); assert.match(r.watch[0], /^player:/);
   await ctx.close();
 });

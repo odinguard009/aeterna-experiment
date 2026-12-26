@@ -160,32 +160,34 @@ function burstFlip(ev, r = burstRect(ev.side)) {
 }
 /* v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was played; SIM and Off mode never reach this */
 const cpuSide = k => !!(G && G.p[k] && G.p[k].cpu);      // owner 2026-11-13 (PF7.3): a CPU side's acting card; both sides in Watch CPU vs CPU
-function focusNew(uid) { aeKeep(); aeShow([uid]); aeSettle(); }      // 13za-anchor.js: the row slides there when its turn comes
+/** 13za-anchor.js: the row slides there when its turn comes; true: it had to move */
+function focusNew(uid) { aeKeep(); const moved = aeShow([uid]); aeSettle(); return moved; }
 /** v0.228.0 (CrossOver gap plan, D7): the first time a side's Key Card enters the Field a banner crosses the screen (card art, name, "KEY CARD"), once per match
     and side, ~1.5 s at Normal (it follows the speed setting; Reduced / Off / Instant show none). Original CSS only; display only, input is never blocked. */
 function keyCut(uid, k) {
   const f = fieldList(G.p[k]).find(x => x.uid === uid), key = G.p[k].keySpirit; if (!f || !key || f.id !== key) return;
   G.keyCutDone = G.keyCutDone || {}; if (G.keyCutDone[k]) return; G.keyCutDone[k] = true;
-  keyCutShow(uid, f.id, k, 'CPU');
+  keyCutShow(uid, f.id, k, sideWord(k, '', 'CPU'));
 }
 function turnSlot(ms) { const q = aeSlot(ms); setTimeout(() => snd('turncard'), q); return q; }
 function keyCutShow(uid, id, k, who) {
   const c = CARDS[id], vw = innerWidth, vh = innerHeight, h = Math.round(Math.min(vh * .26, 150));
   aeGroup('key' + uid);
   aeFx('ae-a-keycut' + (k === 'opponent' ? ' cpu' : ''), { x: 0, y: Math.round(vh * .34), w: vw, h },
-    `<i class="kc-art${imgCls(c.id)}" style="${colorSty(c)}${imgSty(c.id)}"></i><span class="kc-tx"><small>${k === 'opponent' ? who + ' KEY CARD' : 'KEY CARD'}</small><b>${esc(c.name)}</b></span>`, 1200);
+    `<i class="kc-art${imgCls(c.id)}" style="${colorSty(c)}${imgSty(c.id)}"></i><span class="kc-tx"><small>${k === 'opponent' || (G && G.watch && who !== 'OPPONENT') ? who + ' KEY CARD' : 'KEY CARD'}</small><b>${esc(c.name)}</b></span>`, 1200);
 }
 function animCues() {
   if (SIM || !G) { ANIM = null; return; }
   const mode = animMode(), cards = new Map();
   if (mode === 'off') { ANIM = null; return; }
-  const old = ANIM && ANIM.g === G ? ANIM : null, seen = [];
-  if (old) for (const k of ['player', 'opponent']) if (cpuSide(k)) for (const f of fieldList(G.p[k])) if (!old.cards.has(f.uid) || (G.attacker && G.attacker.uid === f.uid && old.att !== f.uid)) seen.push(f.uid);
-  aeCarry(); aeShow(seen);      // before the places are measured
+  const old = ANIM && ANIM.g === G ? ANIM : null;
   for (const k of ['player', 'opponent']) for (const f of fieldList(G.p[k])) {
     const c = CARDS[f.id]; if (!c) continue;
-    cards.set(f.uid, { k, id: f.id, co: (f.cores || 0) + (f.soul ? 1 : 0), ex: f.heavy ? 180 : f.exhausted ? 90 : 0, bp: isSpiritForm(c) ? bpOf(f) : null, lv: isSpiritForm(c) ? lvNo(f) : null, r: rectOf(document.querySelector(`[data-a$="field"][data-v$=":${f.uid}"]`)) });
+    cards.set(f.uid, { k, id: f.id, co: (f.cores || 0) + (f.soul ? 1 : 0), ex: f.heavy ? 180 : f.exhausted ? 90 : 0, bp: isSpiritForm(c) ? bpOf(f) : null, lv: isSpiritForm(c) ? lvNo(f) : null, r: null });
   }
+  const act = [G.attacker, G.blocker].map(f => (f ? f.uid : null));
+  aeCarry(); if (old) aeFocus(old, { cards, att: act[0], blk: act[1] }, cpuSide);      // before the places are measured
+  for (const [uid, c] of cards) c.r = rectOf(fieldEl(uid));
   const zn = {}; for (const k of ['player', 'opponent']) { const p = G.p[k]; zn[k] = { reserve: p.reserve.n + (p.reserve.soul ? 1 : 0), trash: p.trashCores.n + (p.trashCores.soul ? 1 : 0), void: p.void, count: p.count, life: p.life }; }
   const now = { g: G, cards, zn, hand: new Set(G.p.player.hand.map(h => h.uid)), life: { player: G.p.player.life, opponent: G.p.opponent.life },
     att: G.attacker ? G.attacker.uid : null, blk: G.blocker ? G.blocker.uid : null };
@@ -195,7 +197,8 @@ function animCues() {
 }
 /** Plays the difference of two boards. net: the online board; nothing on that way may read G (an offline match can still be open behind it). */
 function animPlay(prev, now, full, net) {
-  const cards = now.cards;
+  const cards = now.cards, gone = [...prev.cards.keys()].some(u => !cards.has(u)), kept = AE_KEEP, jumped = !!kept && [...kept.values()].some(k => k.r);
+  if (jumped || !gone || now.att !== prev.att || now.blk !== prev.blk) aeSettle();      // owner 2026-12-26: the row slides first (to a card that was out of view, or to make room), then the attack, block, summon or destruction plays
   /* 2026-11-09 owner: one board update plays in the order things happen: attack, new cards, destructions, the remaining cards
      sliding to their new places, the Life break, then the cores travelling (engine cues first, then the other net moves), and last
      the changes on each card (exhaust, level, BP). Each step is its own group in the queue (aeGroup), so they never overlap. */
@@ -207,13 +210,12 @@ function animPlay(prev, now, full, net) {
       aeBeam(anc(now.att, a.r), t ? anc(now.blk, t.r) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)) || lr, a.k === 'opponent', !full, !!t);
     }
   }
-  const gone = [...prev.cards.keys()].some(u => !cards.has(u)), kept = AE_KEEP;
-  if (!gone) aeSettle();         // a card arrives: the others make room first, then it appears
   for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); const ty = (CARDS[c.id] || {}).type; aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : '') + (ty === 'Nexus' ? ' snd-nexus' : ty === 'Brave' ? ' snd-brave' : ''), anc(uid, c.r), '', 500); if (full && !net) keyCut(uid, c.k); else if (full && now.key && now.key[c.k] === c.id && !(ON.cut = ON.cut || {})[c.k]) { ON.cut[c.k] = true; keyCutShow(uid, c.id, c.k, 'OPPONENT'); } }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
+    const kg = kept && kept.get(uid); if (kg && kg.r) o.r = kg.r;
     aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;
-    aeGhost(o, kept && kept.get(uid));              // v0.124.0 U14d: flash, shards and dust where the card stood
+    aeGhost(o, kg);              // v0.124.0 U14d: flash, shards and dust where the card stood
     aeFx('ae-a-flash', o.r, '', 350);
     for (let i = 0; i < 6; i++) {
       const d = aeFx('ae-a-card-shard', { x: o.r.x + o.r.w / 2 - 6, y: o.r.y + o.r.h / 2 - 6, w: 12, h: 12 }, '', 700), a = i * Math.PI / 3 + 0.3;

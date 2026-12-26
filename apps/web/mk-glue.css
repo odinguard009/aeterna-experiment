@@ -937,19 +937,19 @@ html.layout-mobile .rs .rs-decks{grid-template-columns:1fr 1fr;gap:6px;margin-to
 .mh li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}.mh li:last-child{border-bottom:0}
 .mh .tag{min-width:48px;text-align:center}.mh-d{display:flex;flex-direction:column;gap:1px;min-width:0}.mh-d>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mh-d>span{color:var(--text3);font-size:.86em}
 .online-status .os-wait{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
-.ld-art{display:grid;justify-items:center;gap:12px}.ld-art svg{width:min(52vw,30vh,230px)}.ld-art .bar{width:160px}
+.ld-art{display:grid;justify-items:center;gap:12px}.ld-art .lg-art{width:min(52vw,30vh,230px)}.ld-art .bar{width:160px}
 .online-status .os-wait .set-acts{margin-top:0;flex-wrap:wrap}
 .os-fact{width:100%;box-sizing:border-box;padding:14px 16px;text-align:center}.os-fact>b{color:var(--you-text);font-size:calc(12px*var(--t));letter-spacing:.12em;text-transform:uppercase}.os-fact p{margin:6px 0 12px;min-height:4.5em;display:grid;place-items:center;font-size:calc(15px*var(--t));line-height:1.5;text-wrap:balance}
 html.anim-off .ld-art *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 #gate{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,26px);padding:20px 18px;background:radial-gradient(ellipse at 50% 38%,#14221f 0,#0d1015 62%);color:#eef1f5;transition:opacity .4s;overflow:hidden}
-#gate.done{opacity:0;pointer-events:none}#gate .ld-art svg{width:min(66vw,42vh,340px)}
+#gate.done{opacity:0;pointer-events:none}#gate .ld-art .lg-art{width:min(66vw,42vh,340px)}
 .gate-call{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .35em;font:900 italic clamp(26px,8vw,54px)/1.1 var(--f-display,inherit);letter-spacing:.03em;text-transform:uppercase;text-align:center;color:#fff;text-shadow:0 0 26px var(--lg1),0 0 6px var(--lg2)}
 .gate-call span{animation:gate-call .5s cubic-bezier(.2,1.4,.4,1) 2.5s both}.gate-call span+span{animation-delay:3.1s}
 @keyframes gate-call{from{opacity:0;transform:scale(1.7)}to{opacity:1;transform:none}}
 #gate .os-fact{max-width:520px}#gate .os-fact p{min-height:3em;margin-bottom:0}
 #gate.still *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 @media (prefers-reduced-motion:reduce){.gate-call span{animation:none}}
-@media (max-height:420px){#gate{flex-flow:row wrap;gap:8px 24px}#gate .ld-art svg{width:min(30vw,52vh)}#gate .os-fact{padding:8px 14px}}
+@media (max-height:420px){#gate{flex-flow:row wrap;gap:8px 24px}#gate .ld-art .lg-art{width:min(30vw,52vh)}#gate .os-fact{padding:8px 14px}}
 /* v0.275.0 sound settings */
 .vol{width:min(44vw,220px);height:32px;accent-color:var(--lg1);cursor:pointer}
 .own-r{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(128,140,150,.2)}.own-r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.own-r small{opacity:.75}#set-own{margin-top:6px}
@@ -960,3 +960,29 @@ html:not(.layout-pc) .set-imp .row>.btn{flex:1 1 44%;justify-content:center;whit
 button.rs-deck{color:inherit;font:inherit;cursor:pointer}button.rs-deck:hover,button.rs-deck:focus-visible{border-color:var(--you,#7ad0ff)}
 #action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.rs-sec:nth-child(4):last-child{grid-column:1/-1!important}
 .fx-list .fxtx .fx-line+.fx-line{margin-top:3px}
+
+/* ONE SLANT (owner 2026-12-26): every slanted control leans 15 degrees, whatever its height (before: 10 to 35). A clip-path cannot read the height of its element, so each
+   control names it once in --h (px); buttons of a dialog, which can hold several lines, get the real height from modal() (10-modals.js). Revert: delete this block. */
+:root{--slant:.268}
+html .mk .btn,html .mk .tag,html .mk .chip,html .mk .cbtn,html .mk .vc,html .mk .pm,html .mk .ibtn.sq,html .mk .kbd,html .mk .ov button,html .mk .seg,html .mk .in,html .mk select.in,html .mk .sw2,html .mk .opt,html .mk .sbox,html .mk .pchip,html .mk .drow,html .mk .dtabs button,html .mk .tabbar button,html .mk .nv[aria-current="page"],html .mk .bar,html .mk .split,html .mk .bugfab,html .mk .ddi,html .mk .pbar,
+html body .ae-ghost,html body .modal-btn,html body #modal-actions .modal-btn.cardbtn,html body .btn-nav-small,html body .pay-btn,html body .db-chip,html body .db-row-btn,html body .opp-hand-pill,html body .db-topcount,html body .sel-badge,html body .stat-pill,html body #err-notice button,html body .sel,html body .db-search,html body #view-playmat .side-tog,html body #view-playmat .nx-tag,html body .ae-step{--ct:calc(var(--h,34)*var(--slant)*1px);clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}
+html .mk .btn,html body .ae-ghost,html body .modal-btn,html body .sel{--h:40}html .mk .btn.sm{--h:34}html .mk .btn.lg{--h:52}html:not(.layout-pc) .mk .lob-ctl .ae-upl{--h:40}
+html .mk .tag,html .mk .vc,html body #view-playmat .nx-tag{--h:21}html .mk .chip,html .mk .cbtn,html .mk .pm,html body #fe-btn{--h:32}html .mk .bar,html .mk .split,html .mk .pbar{--h:6}
+html .mk .in,html .mk select.in{--h:38}html .mk .sw2{--h:28}html .mk .opt{--h:56}html .mk .sbox{--h:48}html .mk .pchip{--h:36}html.layout-pc .mk .pchip{--h:44}html .mk .drow{--h:50}html:not(.layout-pc) .mk .drow{--h:56}
+html .mk .tabbar button{--h:57}html .mk .nv[aria-current="page"]{--h:62}html .mk .bugfab{--h:30}html body .stat-pill{--h:22}html body #view-playmat .side-tog{--h:24}html.layout-mobile body #view-playmat .side-tog{--h:32}html.layout-mobile .mk #db-size-btn{--h:44}
+/* the battle header: one shape per button (they were skewed and cut, so they leaned twice), text and icons stand in the middle */
+#view-playmat .ae-btn,#view-playmat .ae-btn>span{transform:none}#view-playmat .ae-tools .ae-btn{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;--h:34}html.layout-mobile #view-playmat .ae-tools .ae-btn{--h:28}
+html #view-playmat .ae-tools .ae-btn.dng{padding-inline:14px;letter-spacing:.02em}#view-playmat .ae-tools .ae-btn>.s{line-height:0}
+html.layout-mobile #view-playmat .ae-tools .btn-nav-small.dng{padding-inline:13px}
+/* the halves of a segmented control and the Settings tabs lean like the other buttons */
+html .mk .seg button{--ct:calc(34*var(--slant)*1px);clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}html .mk .seg button+button{margin-left:calc(-1*var(--ct))}
+html:not(.layout-pc) .mk .setgrid>div:first-child .opt{--h:46;border-radius:0;padding:0 22px;clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}
+html:not(.layout-pc) .mk .setrow:not(.tgrow) .ctl .sws{justify-content:flex-start;gap:8px 12px}
+#view-playmat .step-chip{transform:skewX(-15deg)}#view-playmat .step-chip.active{transform:skewX(-15deg) scale(1.12)}
+#view-playmat .zone-box .zone-label,html.layout-pc #view-playmat .pc-hand-flank .zone-label{transform:skewX(-15deg)}#view-playmat .zone-label>span{transform:skewX(15deg)}
+.pfx-chip,#tmr-chip,#mclk-chip{transform:skewX(-15deg)}
+/* phone: the opponent line of the match summary has the full width, so it is not cut */
+html:not(.layout-pc) #pl-sum .sbox:nth-child(2),html:not(.layout-pc) #pl-sum .sbox:nth-child(5){grid-column:1/-1}
+html.layout-pc #view-playmat .zone-box .zone-label{padding-inline:8px;letter-spacing:.07em}
+/* Key Card scene: the card stands straight (owner 2026-12-26) */
+.ae-a-keycut .kc-art{transform:none}

@@ -37,7 +37,7 @@ async function startNewGame(opts) {
   G.p.player.keySpirit = keyA || null; G.p.opponent.keySpirit = keyB || null;
   if (opts.humanB) { G.p.opponent.cpu = false; G.p.opponent.name = String(opts.nameB || 'Opponent').slice(0, 40); }      // 2026-11-29 (Aegis parity P1): the opponent seat is a second human; the port record's `human` then lists both seats, so a replay asks the same questions
   const W = !SIM && !!opts.watch;   // U3 "Watch CPU vs CPU": the CPU plays your deck too, at the chosen speed, no history entry
-  if (W) { G.watch = true; G.p.player.cpu = true; G.p.player.name = 'Your deck'; }
+  if (W) { G.watch = true; G.p.player.cpu = true; G.p.player.name = 'CPU 1'; G.p.opponent.name = 'CPU 2'; }
   G.rec = { v: 1, build: VERSION, seed, format: FORMAT, sim: SIM, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), inputs: [], lvl, smart: G.smart, cpuRev: G.cpuRev, payPick: G.payPick, payMode: G.payMode, first: firstOpt, prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT };
   if (boss) G.rec.boss = boss;
   G.prec = newPortRecord(seed, deckA, deckB, W, keyA || null, keyB || null);         // v0.85.0 (F4 = M4): the host-independent input record, 15b-replay.js

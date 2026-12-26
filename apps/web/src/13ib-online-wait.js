@@ -32,8 +32,8 @@ function onlineFact(step = 1) {
   if (step && animMode() === 'full' && e.animate) e.animate([{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 320, easing: 'ease-out' });
   ONL_FACT_T = setTimeout(() => onlineFact(), ONL_FACT_MS);
 }
-const gateArt = () => { const s = LOADER_TPL && LOADER_TPL.querySelector('svg'); return s ? s.outerHTML : ''; };
-const GATE_MS = 4600;      // the gate is complete after 3.6 s (styles.css #loader)
+const gateArt = () => { const s = LOADER_TPL && LOADER_TPL.querySelector('.lg-art'); return s ? s.outerHTML : ''; };
+const GATE_MS = 4600;      // the logo stands after 2.4 s, the call after 3.6 s
 function gateOpen() {
   const m = animMode(); if (SIM || m === 'off' || navigator.webdriver) return null;
   const old = $('gate'); if (old) old.remove();

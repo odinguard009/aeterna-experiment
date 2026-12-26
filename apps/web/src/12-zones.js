@@ -1,8 +1,10 @@
 /* ---------------------------------------------------------------------
    ZONES, LOG, RULES COVERAGE
    --------------------------------------------------------------------- */
+/** the word for a side on the battle screen; in CPU vs CPU both sides are named alike (owner 2026-12-26) */
+const sideWord = (k, you, cpu) => (G && G.watch ? (k === 'player' ? 'CPU 1' : 'CPU 2') : k === 'player' ? you : cpu);
 function openZoneModal(key, zone) {
-  const p = G.p[key], mine = key === 'player' && !p.cpu, label = mine ? 'YOUR' : 'CPU';
+  const p = G.p[key], mine = key === 'player' && !p.cpu, label = mine ? 'YOUR' : sideWord(key, 'CPU', 'CPU');
   let desc = '', list = [];
   switch (zone) {
     case 'life': desc = `Life: ${p.life}${p.lifeSoul ? ' (one is your Soul Core: Sealed)' : ''}`; break;
@@ -125,8 +127,8 @@ function openFieldFx() {
   if (!G) return;
   const rows = fieldFxRows();
   const lab = { continuous: 'Always on', on: 'Active now', off: 'Not active now', granted: 'Given by another card', BP: 'This turn' };
-  const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map((r, i) => `<div class="fxrow ${r.tag === 'off' ? 'off' : ''}"><div class="fxhd">${i && r.uid && rs[i - 1].uid === r.uid && rs[i - 1].name === r.name ? '' : `<b>${esc(r.name)}</b>`}<span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${r.say && r.say.length ? r.say.map(l => `<div class="fx-line">${slashBreak(fxMark(l))}</div>`).join('') : esc(r.t)}</div></div>`).join('')}</div>` : ''; };
-  const pg = k => { const c = playerFx(k); return c.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU (player effects)' : 'You (player effects)'}</h4>${c.map(x => `<div class="fxrow"><span class="fxn">${esc(x.t)}</span> ${esc(x.tip)}</div>`).join('')}</div>` : ''; };
+  const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${sideWord(k, 'Your', 'CPU')} Field</h4>${rs.map((r, i) => `<div class="fxrow ${r.tag === 'off' ? 'off' : ''}"><div class="fxhd">${i && r.uid && rs[i - 1].uid === r.uid && rs[i - 1].name === r.name ? '' : `<b>${esc(r.name)}</b>`}<span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${r.say && r.say.length ? r.say.map(l => `<div class="fx-line">${slashBreak(fxMark(l))}</div>`).join('') : esc(r.t)}</div></div>`).join('')}</div>` : ''; };
+  const pg = k => { const c = playerFx(k); return c.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${sideWord(k, 'You', 'CPU')} (player effects)</h4>${c.map(x => `<div class="fxrow"><span class="fxn">${esc(x.t)}</span> ${esc(x.tip)}</div>`).join('')}</div>` : ''; };
   const pfx = pg('player') + pg('opponent');
   const html = rows.length || pfx ? `<div class="fx-list">${pfx}${grp('player')}${grp('opponent')}</div>` : 'No continuous effect is in force on the Field right now.';
   uiInfo('Active Effects', html);

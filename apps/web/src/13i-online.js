@@ -14,7 +14,7 @@
      add/remove on the field. Accel, Contract Advent, Manifest and effect activations are the M8 follow-ups (the
      server would accept them too; they are only absent from this menu).
    --------------------------------------------------------------------- */
-const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null, look: false, find: false, take: false, open: false, clock: null, due: 0, back: false, notes: null, report: null };
+const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null, look: false, find: false, take: false, open: false, clock: null, deck: null, due: 0, back: false, notes: null, report: null };
 /** 2026-11-29 (Aegis parity P1): the board always draws "me" at the bottom as the `player` side. A seat-2 frame arrives from the engine's own point of view
  *  (me = `opponent`), so it is mirrored here once: the sides swap, `a` (active seat) and `w` (winner) follow. The seat-1 view is returned unchanged. */
 function onlineViewFrame(fr, seat, look) {
@@ -54,8 +54,9 @@ function onlineShow(m) {
   if (!on) aeSettle();
   if (!old) return;
   const f = ON.frame, far = k => ON.look || k === 'opponent';
-  if (on) aeShow(['player', 'opponent'].filter(far).flatMap(k => f.p[k].spirits.concat(f.p[k].nexus)).map(x => x.uid).filter(u => !prev.cards.has(u)).concat((m.cues || []).filter(c => c.type === 'attack').map(c => c.uid)));
+  const hit = (m.cues || []).filter(c => c.type === 'attack').pop() || {}, first = on && aeFocus(prev, Object.assign(onlineBoard(f), { att: hit.uid || null, blk: hit.blk || null }), far);
   const now = on ? onlineBoard(f) : null, late = () => AE_END - performance.now() > ONL_LAG, at = u => { const c = now.cards.get(u) || prev.cards.get(u); return () => rectOf(fieldEl(u)) || (c && c.r); };
+  if (first) aeSettle();      // the row slides to the card first (owner 2026-12-26)
   for (const c of m.cues || []) {
     const side = ON.seat === 'opponent' && !ON.look ? (c.side === 'player' ? 'opponent' : 'player') : c.side, ev = Object.assign({}, c, { side, who: ON.look ? onlineWho(side) : side === 'player' ? 'You' : 'Opponent' });
     if (c.type === 'effect') { effectPanel(ev); if (c.magic && !late()) playedReveal(ev, 'MAGIC'); }
@@ -152,7 +153,8 @@ function renderOnline(showing) {
   const stepChips = (f.steps || []).map((s, i) => `<button class="step-chip${s === f.sn ? ' active' : i < f.st ? ' done' : ''}" data-a="ostep" data-v="${i}"${s === f.sn ? ' aria-current="step"' : ''}>${s}</button>`).join('');
   const handMain = ON.myTurn && (f.st === 4 || f.st === 6);
   const handCards = Array.isArray(P.hand) ? P.hand.map((id, i) => onlineHandCard(id, P.hu ? P.hu[i] : null, !handMain)).join('') : '';
-  aeKeep();
+  aeKeep(); aeShowGone(['player', 'opponent'].flatMap(k => f.p[k].spirits.concat(f.p[k].nexus)).map(x => x.uid));
+  const keep = scrollKeep();
   app.innerHTML = `
     <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${f.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${f.t}</span>`}</div><span class="ae-step"><span>${f.over ? 'GAME OVER' : esc(f.sn)}</span></span><span class="ae-fill"></span>${ON.look ? `<span class="onl-look">WATCHING<span class="who">: ${esc(onlineWho('opponent'))} (top) vs ${esc(onlineWho('player'))} (bottom)</span></span>` : ''}<span class="onl-clock" role="timer" hidden></span>
       <span class="ae-tools">${ON.pvp && !ON.look && !f.over ? '<button class="btn-nav-small ae-btn onl-say" data-a="osay" title="Say something" aria-label="Say something" aria-haspopup="dialog"><span aria-hidden="true">💬</span></button>' : ''}<button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
@@ -198,7 +200,7 @@ function renderOnline(showing) {
         <div class="pc-hand-flank side-you" data-a="ozone" data-v="player:hand"><div class="zone-label"><span>Hand Cnt</span></div><span class="sub-text">${pv(Array.isArray(P.hand) ? P.hand.length : P.hand)}</span></div>
       </div>
     </div>`;
-  aeCarry(); if (!showing) aeSettle();
+  scrollBack(keep); aeCarry(); if (!showing) aeSettle();
 }
 
 /* ---------- decisions ---------- */
@@ -477,7 +479,7 @@ function onlineOpen() {
   ON.sock = sock; ON.heard = Date.now();
   sock.onopen = () => {
     hideLoading();
-    sock.send(JSON.stringify(ON.look ? { t: 'join', room: ON.room, watch: true } : { t: 'join', room: ON.room, seat: ON.want, find: (ON.find && !ON.token) || undefined, take: (ON.take && !ON.token) || undefined, open: ON.open || undefined, clock: ON.clock || undefined, mode: ON.pvp ? 'pvp' : undefined, token: ON.token || undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
+    sock.send(JSON.stringify(ON.look ? { t: 'join', room: ON.room, watch: true } : { t: 'join', room: ON.room, seat: ON.want, find: (ON.find && !ON.token) || undefined, take: (ON.take && !ON.token) || undefined, open: ON.open || undefined, clock: ON.clock || undefined, mode: ON.pvp ? 'pvp' : undefined, token: ON.token || undefined, deck: ON.deck.cards, key: ON.deck.key || null }));
   };
   sock.onmessage = ev => { if (ON.sock !== sock) return; let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
   sock.onerror = () => { /* the onclose follows */ };
@@ -533,6 +535,8 @@ function connectOnline(base, roomId, o) {
   onlineDisconnect();
   ON = Object.assign({}, ONL_DEF, { base, room: roomId, connecting: true, pvp: !!(o && o.pvp), want: (o && o.seat) || 'player', token: (o && o.token) || null });
   ON.find = !!(o && o.find); ON.take = !!(o && o.take); ON.look = !!(o && o.look); ON.open = !!(o && (o.open || o.find)); ON.clock = (o && o.clock) || null;
+  const pool = SETTINGS.randomDeck ? randomDeckPool('standard') : [];
+  ON.deck = pool.length ? pool[newSeed() % pool.length] : { cards: PLAYER_DECK, key: SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key };      // chosen once: a new try to connect sends the same deck
   ON.watch = setInterval(() => { onlineCheck(); onlineClock(); }, 1000);
   showLoading('Connecting');                                   // onlineDisconnect above hid it; hideLoading on open or fail
   switchView('view-playmat');
@@ -567,7 +571,7 @@ async function onlineStart(code, o) {
     await uiInfo('Online', 'Online play needs the page served over http. Run the server (node apps/server/src/serve.mjs) and open http://localhost:8080 — or set an online server URL in Settings.');
     return;
   }
-  if (!(o && o.look) && !validateDeck(PLAYER_DECK, 'standard').ok) {
+  if (!(o && o.look) && !SETTINGS.randomDeck && !validateDeck(PLAYER_DECK, 'standard').ok) {
     await uiInfo('Online', 'Your deck is not legal in Standard. Online rooms play Standard — make a legal deck first.');
     return;
   }
