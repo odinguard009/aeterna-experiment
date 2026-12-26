@@ -753,10 +753,17 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - A Burst runs its actions through the same `runAct` as every other effect: `timesPer`, `againPer` and `may` work in it, and what it does counts as an effect of its owner (`NO_DESTROY_OPP`, `NEXUS_SAFE_OPP`, `byOppFx`).
   - `BY` that is declined or can't be paid no longer stops the sentences after it; the next action reads `if: {prev: false}`. Only `cost: true` stops the rest.
   - `DESTROY` of a card that can't be destroyed gives `prev: false` ("if you couldn't destroy"). `SUMMON_SELF` also summons a Brave from its Burst.
-  - `MIRAGE_SET*` replaces a set Mirage (the old one returns to the Hand); a card that says "if no Mirage is set" has `if: {mirageSet: false}`. Zone `mirage` also carries `NO_OPP_BURST` and `UNBLOCKABLE_LOW`.
+  - `MIRAGE_SET*` replaces a set Mirage (the old one changes places with it, see v681); a card that says "if no Mirage is set" has `if: {mirageSet: false}`. Zone `mirage` also carries `NO_OPP_BURST` and `UNBLOCKABLE_LOW`.
   - `NO_OPP_BURST mode: 'step'`, STATIC `attackingOnly`, `contractAdvent.turn: 'OPP'`, `BLOCK_EXHAUSTED_TURN to: 'self'`, `OPP_CORES_TO_RESERVE targets` up to 4, `SYMBOLS_ZERO_OPP pick ult force`, `timesPer: {per: {type: 'Destroyed'}}`.
   - STATIC `SET_NO_DISCARD {if}` = "this set card can't be discarded by the opponent" (it can still be looked at or returned); `SET_UNAFFECTED` stays for "is unaffected by opposing effects".
-- v679 and v680 (first batch of v0.281.0):
+- v679 and v680 (first batch of v0.282.0):
   - STATIC `REMAIN_DISCARD {to: 'self', lv, oc, if}` = "once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from your Hand it remains, exhausted".
   - `zone: 'mirage'` is read for every trigger (before: a fixed list, so a set Mirage did not hear `OPP_ATTACKS` or `MAGIC_USED`). An effect whose `zone` the engine does not read is an error now, not a silent drop.
   - `BY costOnly: true` = the first part may be done by itself ("you can return A and B"). `ALLY_SUMMONED` with `alsoAdvent: true` and `if: {viaAdvent: 'any'}` = "when your X advents".
+- v681 (Contract Advent batch of v0.282.0):
+  - A Mirage set by an effect changes places with the old one: set from the Trash, the old one goes to the Trash; from the Hand or a reveal, to the Hand (official Q&A of BS73-046, BS65-013).
+  - `contractAdvent.turn: 'MAIN'` = your Main Step only; `contractAdvent.freeOpp: true` = once per turn (same name) without the Soul Core in the opposing Attack Step.
+  - `MILL after: true` = "you can discard N. After this effect resolves, ...": it can be chosen with an empty Deck; the next action reads `if: {prev: true}`.
+  - `BANISH_OWN_TRASH {n, match}` = exactly n cards of your Trash leave the game (a `BY` cost). `ADVENT_HAND pay: true` sends the Soul Core as printed. `LIFE_TO_RESERVE keepOne: true` never takes the last Life. `DISCARD_OPP_BURST toBottom: true`. `EXHAUST_OPP` / `HEAVY_EXHAUST_OPP pierceArmor: true` = "can't be prevented".
+  - STATIC `REMAIN_RESERVE` = leaving by an opposing effect, a core of your Reserve goes to the Trash and it remains, exhausted. `COST_PLUS` takes `match.name`, `oc` and `if`.
+  - `timesPer` works inside `BY`, `ONCE` and `CHOOSE_ONE` (`subAct`). `SUMMON_HAND types: ['Brave', ...]` summons Brave cards too, free or with `payN`.

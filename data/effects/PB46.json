@@ -65,16 +65,63 @@
  },
  {
   "id": "PB46-003",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Den-O\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, you can return an opposing Burst to the deckbottom.",
-   "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Den-O"
+   ],
+   "counterGe": 2,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_OPP_BURST",
+      "toBottom": true,
+      "may": true
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|\"Kamen Rider Den-O\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true,
+        "oncePerTurn": true
+       }
+      ]
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit can refresh."
+   }
+  ]
  },
  {
   "id": "PB46-004",

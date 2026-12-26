@@ -32078,19 +32078,62 @@
   "image": "PB41-005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Ultraman Zett\"& C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents) You can return an opposing Spirit to the deckbottom.",
-   "During OC [LV1][LV2] When your \"Special Aircraft\" is summoned, send up to four cores from an opposing Grandwalker Nexus to the Void."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "overCount": {
    "count": 5,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Ultraman Zett"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER",
+   "freeGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "match": {
+     "name": [
+      "Special Aircraft"
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 4
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PB41-006",
@@ -34911,18 +34954,65 @@
   "image": "PB46-003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Den-O\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, you can return an opposing Burst to the deckbottom.",
-   "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "overCount": {
    "count": 6,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Den-O"
+   ],
+   "counterGe": 2,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_OPP_BURST",
+      "toBottom": true,
+      "may": true
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|\"Kamen Rider Den-O\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true,
+        "oncePerTurn": true
+       }
+      ]
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit can refresh."
+   }
+  ]
  },
  {
   "id": "PB46-004",
@@ -38661,15 +38751,93 @@
   "image": "PC10-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kotetsu\"/\"WILD TIGER\"|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If it's the opposing Attack Step, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2][LV3] (When Summoned/Advents) You can heavy exhaust an opposing Spirit. For each Red symbol you control, this \"Exhaustion effect\" exhausts +1 bodies. (Max. +2)",
-   "During Advent [LV2][LV3] (Your Attack Step) When your \"NEXT\" family Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kotetsu",
+    "WILD TIGER"
+   ],
+   "turn": "EITHER",
+   "notName": [
+    "Kotetsu-Tiger"
+   ],
+   "freeOpp": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 3,
+      "may": true,
+      "if": {
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
+      }
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "may": true,
+      "if": {
+       "hasSymbol": "red",
+       "not": {
+        "hasSymbol": [
+         "red",
+         "red"
+        ]
+       }
+      }
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "may": true,
+      "if": {
+       "not": {
+        "hasSymbol": "red"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "advented": true,
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PC10-002",
@@ -89474,18 +89642,54 @@
   "image": "SD70-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blue & Wild|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) Draw a card.",
-   "[LV2] (When Attacks) Your counter +1. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "Wild",
+   "turn": "YOURS",
+   "color": [
+    "blue"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|Blue & Wild|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "SD70-002",
@@ -89623,18 +89827,64 @@
   "image": "SD70-004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blue & Lovers Arcana|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Exhaust an opposing Spirit/Ultimate. Then, put a core from the Void to any of your Spirits.",
-   "[LV2] (When Blocks) Exhaust an opposing Spirit/Ultimate. Then, refresh a Spirit you control."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contractAdvent": {
+   "family": "Lovers Arcana",
+   "turn": "EITHER",
+   "color": [
+    "blue"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|Blue & Lovers Arcana|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (When Blocks) Exhaust an opposing Spirit/Ultimate. Then, refresh a Spirit you control."
+   }
+  ]
  },
  {
   "id": "SD70-005",
@@ -89887,18 +90137,64 @@
   "image": "SD70-009.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blue & Magician Arcana & C4 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Destroy an opposing Cost 9 or less Spirit/Ultimate.",
-   "[LV2] (Your Attack Step) This Spirit gains +10000 BP. Also, while you have five counters or more, this Spirit gains an extra Red symbol."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "M",
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Magician Arcana",
+   "counterGe": 4,
+   "turn": "YOURS",
+   "color": [
+    "blue"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 9
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 10000,
+    "to": "self",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "color": "red",
+    "n": 1,
+    "if": {
+     "counterGe": 5,
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "SD70-010",

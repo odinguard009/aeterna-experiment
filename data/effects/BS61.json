@@ -783,16 +783,68 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Mystery Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) You can return an opposing exhausted Spirit/Ultimate to the deckbottom. Then, if you have five counters or more, you can reveal two cards from your decktop. You can summon a “Jade Thunder” family card among them, without paying the cost. Discard any remaining cards.",
-   "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "Mystery Contract",
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true
+     },
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Jade Thunder"
+       ]
+      },
+      "pay": false,
+      "rest": "trash",
+      "allowBrave": true,
+      "may": true,
+      "if": {
+       "counterGe": 5
+      }
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|Mystery Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+   }
+  ]
  },
  {
   "id": "BS61-031",
@@ -1205,16 +1257,63 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Cloud Contract/Imaginary Beast & C1 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents) You can reveal a card from your decktop. If that's a \"Golden Cloud\" family card, your counter +1. Add the revealed card to the Hand.",
-   "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Cloud Contract",
+    "Imaginary Beast"
+   ],
+   "counterGe": 1,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom",
+      "seen": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "pickedFamily": "Golden Cloud"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+   }
+  ]
  },
  {
   "id": "BS61-053",
@@ -1640,15 +1739,95 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Jade Thunder & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During OC [LV1][LV2] (When Advents/Attacks) Heavy exhaust two opposing Spirits/Ultimates. Or, once per turn, put three cores from the Void to this Spirit.",
-   "During OC [LV1][LV2] (Your Attack Step) When opposing Spirits/Ultimates become exhausted, the opponent discards a card from their Hand."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 8,
    "bp": 9000
-  }
+  },
+  "contractAdvent": {
+   "family": "Jade Thunder",
+   "counterGe": 4,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "onceOpt": 1,
+      "options": [
+       [
+        {
+         "do": "HEAVY_EXHAUST_OPP",
+         "n": 2
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 3,
+         "to": "self"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "onceOpt": 1,
+      "options": [
+       [
+        {
+         "do": "HEAVY_EXHAUST_OPP",
+         "n": 2
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 3,
+         "to": "self"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "exSide": "opp",
+    "cause": "any",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "OPP_DISCARD",
+      "n": 1
+     }
+    ]
+   }
+  ]
  }
 ]

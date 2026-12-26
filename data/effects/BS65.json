@@ -183,17 +183,53 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Sky Contract & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If you have five counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents) Your counter +1. Then, you can destroy three opposing 12000 BP or less Spirits/Ultimates.",
-   "During OC [LV1][LV2] (When Attacks) Draw two cards."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Sky Contract",
+   "counterGe": 4,
+   "turn": "EITHER",
+   "freeGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 12000,
+      "n": 3,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Draw two cards."
+   }
+  ]
  },
  {
   "id": "BS65-010",
@@ -431,32 +467,153 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Mystery Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Including being in Soul State/pre-advent condition, if you control any \"The PartnerBug Gataru\", by discarding your entire Hand (at least one card), draw three cards.",
-   "During OC [LV1][LV2] (When Attacks) Exhaust two opposing Spirits/Ultimates."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Mystery Contract",
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "if": {
+     "hasNameAny": "The PartnerBug Gataru"
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_ALL_HAND"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS65-025",
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Flower Contract & C1 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, for every three counters you have, you can return an opposing exhausted Spirit/Ultimate to the deckbottom.",
-   "During OC [LV1][LV2] (Your Attack Step) (Can't Stack) When your \"Flower Contract\" family Spirit's attack reduces the opposing Life, send an opposing Life to the Trash."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Flower Contract",
+   "counterGe": 1,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true,
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true,
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "noStack": true,
+    "match": {
+     "family": [
+      "Flower Contract"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS65-026",
@@ -776,16 +933,60 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Artificial Contract & C5 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) Discard three cards from the opposing decktop. At the end of battle, if there are 20 or more cards in the opposing Trash, send two opposing Lives to the Reserve.",
-   "During OC [LV1][LV2] (When Attacks) You can destroy an opposing Spirit with the highest cost."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 9,
    "bp": 9000
-  }
+  },
+  "contractAdvent": {
+   "family": "Artificial Contract",
+   "counterGe": 5,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 3
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 2,
+        "if": {
+         "oppTrashGe": 20
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Discard three cards from the opposing decktop. At the end of battle, if there are 20 or more cards in the opposing Trash, send two opposing Lives to the Reserve."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "highest",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Discard three cards from the opposing decktop. At the end of battle, if there are 20 or more cards in the opposing Trash, send two opposing Lives to the Reserve."
+   }
+  ]
  },
  {
   "id": "BS65-049",

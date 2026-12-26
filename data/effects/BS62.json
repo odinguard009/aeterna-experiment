@@ -299,16 +299,103 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Sky Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks) Besides , you can send a core from your Trash to this Spirit. Then, once per turn, you can draw a card for every four counters you have.",
-   "During OC [LV1][LV2] (When Attacks) This Spirit gains +5000 BP. Also, you can target and attack an opposing Spirit."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "Sky Contract",
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "draw4",
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1,
+        "may": true,
+        "timesPer": {
+         "per": {
+          "type": "Counter"
+         },
+         "n": 4
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "draw4",
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1,
+        "may": true,
+        "timesPer": {
+         "per": {
+          "type": "Counter"
+         },
+         "n": 4
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "self",
+      "battle": true
+     },
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit",
+      "may": true
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) This Spirit gains +5000 BP. Also, you can target and attack an opposing Spirit."
+   }
+  ]
  },
  {
   "id": "BS62-009",
@@ -603,32 +690,143 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blood Contract/Nightling & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents) You can discard a card from your decktop. After this effect resolves, you can set a \"Blood Crystal\" family Mirage card from your Trash without paying the cost.",
-   "During OC [LV1][LV2] (When Attacks) Send two cores from the opposing Field to the Reserve."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Blood Contract",
+    "Nightling"
+   ],
+   "counterGe": 1,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "may": true,
+      "after": true
+     },
+     {
+      "do": "MIRAGE_SET_TRASH",
+      "match": {
+       "family": [
+        "Blood Crystal"
+       ]
+      },
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2,
+      "nexus": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS62-024",
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main - {{Contract Advent|Blood Contract/Spiritual Beast & C4 or more|(Your Main Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) You can discard three cards from your decktop. After this effect resolves, you can return a \"Blood Crystal\" family Spirit card from your Trash to the Hand.",
-   "During OC [LV1][LV2] (When Attacks) Once per turn, by banishing five \"Blood Crystal\" family cards from your Trash, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Blood Contract",
+    "Spiritual Beast"
+   ],
+   "counterGe": 4,
+   "turn": "MAIN"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 3,
+      "may": true,
+      "after": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Blood Crystal"
+       ]
+      },
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "BANISH_OWN_TRASH",
+       "n": 5,
+       "match": {
+        "family": [
+         "Blood Crystal"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, by banishing five \"Blood Crystal\" family cards from your Trash, this Spirit refreshes."
+   }
+  ]
  },
  {
   "id": "BS62-025",
@@ -808,16 +1006,62 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Thunder Contract/Blade Insect & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) Your counter +1, and you can put a core from the Void to any of your Spirits.",
-   "During OC [LV1][LV2] (When Attacks) Heavy exhaust an opposing Spirit/Nexus. Then, once per turn, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Thunder Contract",
+    "Blade Insect"
+   ],
+   "counterGe": 1,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and you can put a core from the Void to any of your Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "nexus": true
+     },
+     {
+      "do": "REFRESH",
+      "may": true,
+      "oncePerTurn": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and you can put a core from the Void to any of your Spirits."
+   }
+  ]
  },
  {
   "id": "BS62-034",
@@ -1269,16 +1513,51 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Azure Contract & C4 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) The opponent can't end the Attack Step via effects. Also, once per turn, this Spirit can refresh.",
-   "During OC [LV1][LV2] (Your Attack Step) When this Spirit would leave the Field due to opposing effects, by sending a core from your Reserve to the Trash, it remains on the Field, exhausted."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Azure Contract",
+   "counterGe": 4,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true
+     },
+     {
+      "do": "REFRESH",
+      "may": true,
+      "oncePerTurn": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) The opponent can't end the Attack Step via effects. Also, once per turn, this Spirit can refresh."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_RESERVE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS62-063",
@@ -1575,15 +1854,93 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Azure Wave & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During OC [LV1][LV2] (When Advents/Attacks) Destroy an opposing Cost 12 or less Spirit/Ultimate. Or, once per turn, put three cores from the Void to any of your Nexuses.",
-   "During OC [LV1][LV2] (Your Attack Step) Unless the opponent discard a Magic card from their Hand, they can't block."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 8,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "Azure Wave",
+   "counterGe": 4,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "onceOpt": 1,
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "costLe": 12
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 3,
+         "to": "anyNexus"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "onceOpt": 1,
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "costLe": 12
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 3,
+         "to": "anyNexus"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "kind": "magic",
+    "match": {
+     "costGe": 0
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  }
 ]

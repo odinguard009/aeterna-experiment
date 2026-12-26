@@ -2012,7 +2012,6 @@
     "BS66-032",
     "BS66-039",
     "BS66-X08",
-    "BS67-033",
     "BS67-060",
     "BS68-040",
     "BS72-035",
@@ -2133,7 +2132,6 @@
     "BS66-032",
     "BS66-039",
     "BS66-X08",
-    "BS67-033",
     "BS67-060",
     "BS68-040",
     "BS72-035",
@@ -2392,7 +2390,6 @@
     "BS63-004",
     "BS63-005",
     "BS63-014",
-    "BS64-009",
     "BS64-012",
     "BS64-058",
     "SD64-RV003",
@@ -2486,7 +2483,6 @@
     "BS63-004",
     "BS63-005",
     "BS63-014",
-    "BS64-009",
     "BS64-012",
     "BS64-058",
     "SD64-RV003",
@@ -3679,7 +3675,6 @@
     "SD65-RV001",
     "SD65-X01",
     "BS66-009",
-    "BS66-010",
     "BS66-012",
     "BS66-X01",
     "SD66-005",
@@ -3765,7 +3760,6 @@
     "SD65-RV001",
     "SD65-X01",
     "BS66-009",
-    "BS66-010",
     "BS66-012",
     "BS66-X01",
     "SD66-005",
@@ -4319,14 +4313,12 @@
     "BS59-TX02",
     "BS59-X04",
     "BS60-X04",
-    "BS61-030",
     "BS63-036",
     "BS63-CP06",
     "BS64-021",
     "BS64-028",
     "BS64-058",
     "BS65-020",
-    "BS65-024",
     "BS66-023",
     "BS66-024",
     "BS66-X04",
@@ -4408,13 +4400,11 @@
     "BS59-TX02",
     "BS59-X04",
     "BS60-X04",
-    "BS61-030",
     "BS63-036",
     "BS63-CP06",
     "BS64-021",
     "BS64-028",
     "BS65-020",
-    "BS65-024",
     "BS66-023",
     "BS66-024",
     "BS66-X04",
@@ -4540,7 +4530,6 @@
     "BS60-063",
     "BS61-061",
     "BS62-061",
-    "BS62-062",
     "BS63-076",
     "BS64-X05",
     "BS66-045",
@@ -4575,7 +4564,6 @@
     "BS60-063",
     "BS61-061",
     "BS62-061",
-    "BS62-062",
     "BS63-076",
     "BS64-X05",
     "BS66-045",
@@ -4989,7 +4977,6 @@
     "BS63-X06",
     "BS63-XX01",
     "BS64-037",
-    "BS64-039",
     "BS64-043",
     "BS65-054",
     "BS66-034",
@@ -5064,7 +5051,6 @@
     "BS63-X06",
     "BS63-XX01",
     "BS64-037",
-    "BS64-039",
     "BS64-043",
     "BS65-054",
     "BS66-034",
@@ -6141,7 +6127,6 @@
     "BS61-012",
     "BS61-027",
     "BS61-033",
-    "BS62-024",
     "BS62-032",
     "BS63-023",
     "BS63-037",
@@ -6212,7 +6197,6 @@
     "BS61-012",
     "BS61-027",
     "BS61-033",
-    "BS62-024",
     "BS62-032",
     "BS63-023",
     "BS63-037",
@@ -7120,13 +7104,11 @@
     "SD59-X01",
     "BS62-052",
     "BS62-060",
-    "BS62-XX02",
     "BS63-070",
     "BS64-056",
     "BS64-X04",
     "BS65-046",
     "BS65-060",
-    "BS66-046",
     "BS66-RV003",
     "BS67-056",
     "BS68-067",
@@ -7441,13 +7423,11 @@
     "SD59-X01",
     "BS62-052",
     "BS62-060",
-    "BS62-XX02",
     "BS63-070",
     "BS64-056",
     "BS64-X04",
     "BS65-046",
     "BS65-060",
-    "BS66-046",
     "BS66-RV003",
     "BS67-056",
     "BS68-067",
@@ -11034,7 +11014,6 @@
     "BS65-X03",
     "BS66-015",
     "BS66-019",
-    "BS66-026",
     "BS66-028",
     "BS66-035",
     "BS66-038",
@@ -11073,7 +11052,6 @@
     "BS65-022",
     "BS65-048",
     "BS65-X03",
-    "BS66-026",
     "BS66-028",
     "BS67-024",
     "BS76-025",
@@ -11698,7 +11676,6 @@
     "BS64-004",
     "BS64-045",
     "BS66-004",
-    "BS66-005",
     "BS66-012",
     "BS66-015",
     "BS66-019",
@@ -11741,7 +11718,6 @@
     "BS64-003",
     "BS64-004",
     "BS66-004",
-    "BS66-005",
     "BS66-XV01",
     "SD66-004",
     "SD66-RV003",
@@ -15014,7 +14990,6 @@
     "BS60-044",
     "BS61-031",
     "BS61-X04",
-    "BS61-XX02",
     "SD61-TX01",
     "BS62-036",
     "BS63-035",
@@ -15037,7 +15012,6 @@
     "SD65-X03",
     "BS66-015",
     "BS66-019",
-    "BS66-027",
     "BS66-035",
     "BS66-038",
     "BS67-022",
@@ -15098,7 +15072,6 @@
     "BS59-CP03",
     "BS61-031",
     "BS61-X04",
-    "BS61-XX02",
     "SD61-TX01",
     "BS62-036",
     "BS63-035",
@@ -15112,7 +15085,6 @@
     "BS65-X04",
     "SD65-004",
     "SD65-X03",
-    "BS66-027",
     "BS67-022",
     "BS68-024",
     "BS68-030",
@@ -16258,10 +16230,8 @@
     "BS64-004",
     "BS64-045",
     "BS64-054",
-    "BS65-047",
     "BS65-059",
     "BS66-004",
-    "BS66-005",
     "BS66-012",
     "BS66-015",
     "BS66-019",
@@ -16301,7 +16271,6 @@
     "BS63-071",
     "BS63-075",
     "BS64-054",
-    "BS65-047",
     "BS65-059",
     "BS67-049",
     "BS68-066",
@@ -16900,7 +16869,6 @@
     "SD65-RV001",
     "SD65-X01",
     "BS66-009",
-    "BS66-010",
     "BS66-012",
     "BS66-015",
     "BS66-019",
@@ -18611,7 +18579,6 @@
     "SD65-RV001",
     "SD65-X01",
     "BS66-009",
-    "BS66-010",
     "BS66-012",
     "BS66-015",
     "BS66-019",
@@ -20517,11 +20484,9 @@
     "BS61-007",
     "BS61-CP02",
     "BS62-001",
-    "BS62-007",
     "BS62-008",
     "BS62-012",
     "BS63-006",
-    "BS63-010",
     "BS63-015",
     "BS63-018",
     "BS63-CP02",
@@ -20541,10 +20506,8 @@
     "SD65-X01",
     "BS66-001",
     "BS66-004",
-    "BS66-005",
     "BS66-006",
     "BS66-009",
-    "BS66-010",
     "BS66-012",
     "BS66-X01",
     "BS66-XV01",
@@ -20557,7 +20520,6 @@
     "BS67-001",
     "BS67-006",
     "SD67-CP01",
-    "BS68-003",
     "BS68-005",
     "BS68-007",
     "BS68-008",
@@ -20629,10 +20591,8 @@
     "BS60-X01",
     "BS61-005",
     "BS62-001",
-    "BS62-007",
     "BS62-008",
     "BS63-006",
-    "BS63-010",
     "BS63-015",
     "BS63-CP02",
     "BS64-001",
@@ -20642,7 +20602,6 @@
     "BS66-001",
     "BS66-006",
     "BS67-001",
-    "BS68-003",
     "BS68-X02",
     "BS77-001"
    ]
@@ -21412,7 +21371,6 @@
     "BS62-063",
     "BS63-069",
     "BS63-CP09",
-    "BS64-055",
     "BS64-062",
     "BS65-039",
     "BS65-043",
@@ -21460,7 +21418,6 @@
     "BS62-063",
     "BS63-069",
     "BS63-CP09",
-    "BS64-055",
     "BS64-062",
     "BS65-039",
     "BS65-043",
@@ -22153,7 +22110,6 @@
     "BS63-004",
     "BS63-005",
     "BS63-014",
-    "BS64-009",
     "BS64-012",
     "BS64-058",
     "SD64-RV003",
@@ -22575,7 +22531,6 @@
     "BS63-X06",
     "BS63-XX01",
     "BS64-037",
-    "BS64-039",
     "BS64-043",
     "BS65-054",
     "BS66-034",
@@ -22801,7 +22756,6 @@
     "BS59-CP05",
     "BS59-RV006",
     "BS61-049",
-    "BS61-052",
     "BS63-057",
     "BS63-061",
     "BS63-062",
@@ -22845,7 +22799,6 @@
     "BS53-CP05",
     "BS59-CP05",
     "BS61-049",
-    "BS61-052",
     "BS63-057",
     "BS63-061",
     "BS63-062",
@@ -23145,7 +23098,6 @@
     "SD65-RV001",
     "SD65-X01",
     "BS66-009",
-    "BS66-010",
     "BS66-012",
     "BS66-X01",
     "SD66-005",
@@ -23377,8 +23329,6 @@
     "BS61-CP03",
     "BS61-X08",
     "BS62-XX01",
-    "BS63-002",
-    "BS63-013",
     "SD64-001",
     "SD64-002",
     "SD64-003",
@@ -23428,8 +23378,6 @@
     "BS61-066",
     "BS61-X08",
     "BS62-XX01",
-    "BS63-002",
-    "BS63-013",
     "SD64-001",
     "SD64-002",
     "SD64-003",
@@ -23701,14 +23649,12 @@
     "BS59-TX02",
     "BS59-X04",
     "BS60-X04",
-    "BS61-030",
     "BS63-036",
     "BS63-CP06",
     "BS64-021",
     "BS64-028",
     "BS64-058",
     "BS65-020",
-    "BS65-024",
     "BS66-023",
     "BS66-024",
     "BS66-X04",
@@ -24305,7 +24251,6 @@
     "BS62-058",
     "BS62-X08",
     "BS63-073",
-    "BS63-074",
     "BS64-057",
     "BS65-042",
     "BS65-044",
@@ -24381,7 +24326,6 @@
     "BS62-058",
     "BS62-X08",
     "BS63-073",
-    "BS63-074",
     "BS64-057",
     "BS65-042",
     "BS65-044",
@@ -25218,7 +25162,6 @@
     "BS66-032",
     "BS66-039",
     "BS66-X08",
-    "BS67-033",
     "BS67-060",
     "BS68-040",
     "BS72-035",
@@ -34529,7 +34472,7 @@
     "name": "Jet Nodon",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS67-060",
@@ -35189,7 +35132,7 @@
     "name": "Rotor Blader, Gut",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-010",
@@ -37452,7 +37395,7 @@
     "name": "The PinnacleDragon Ba-Gaw-Zenith",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-012",
@@ -38506,7 +38449,7 @@
     "name": "The Grün∴Baum ShadowBlade Sirius",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-030",
@@ -38576,7 +38519,7 @@
     "name": "The Grün∴Baum IceKing Lepaneige",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-023",
@@ -38949,7 +38892,7 @@
     "name": "The IronPlateRagingBeast Vanburg",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-076",
@@ -39912,7 +39855,7 @@
     "name": "Zero's Warrior, Saryute",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-043",
@@ -42397,7 +42340,7 @@
     "name": "The TwinkleSpiritHorse Shrazire",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-023",
@@ -43073,7 +43016,7 @@
     "name": "The SixAbsoluteDeities Greytia-of-Benevolence",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-070",
@@ -43122,7 +43065,7 @@
     "name": "The GrandseaGiant Lodewyck",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-RV003",
@@ -49451,7 +49394,7 @@
     "name": "Eclair-Gazelle",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-028",
@@ -49901,7 +49844,7 @@
     "name": "The SawBladeDragon Carcharodonto",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-012",
@@ -54581,7 +54524,7 @@
     "name": "The SixAbsoluteDeities Garnable-of-Universe",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD61-TX01",
@@ -54700,7 +54643,7 @@
     "name": "The Yamakimikiri Count",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS67-022",
@@ -55066,7 +55009,7 @@
     "name": "Brasstorm-Hydra",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS65-059",
@@ -58640,7 +58583,7 @@
     "name": "The AirborneDragon Striger-Dragon",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-008",
@@ -58668,7 +58611,7 @@
     "name": "The FlyingTwinkleDragon Dignitis",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-015",
@@ -58752,7 +58695,7 @@
     "name": "Sham-Bladra",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-X02",
@@ -59771,7 +59714,7 @@
     "name": "The StrangeBeast Chimai-Raon",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-062",
@@ -60715,7 +60658,7 @@
     "name": "Phoenix-Feaniel",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-057",
@@ -61491,7 +61434,7 @@
     "name": "Garmindra",
     "type": "Spirit",
     "cost": 2,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-007",
@@ -61505,7 +61448,7 @@
     "name": "Blade-Works-Dragon",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD64-001",
@@ -62820,7 +62763,7 @@
     "name": "The DragonRider Raon",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-057",

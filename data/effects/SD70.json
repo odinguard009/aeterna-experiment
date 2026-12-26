@@ -1,16 +1,52 @@
 [
  {
   "id": "SD70-001",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blue & Wild|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) Draw a card.",
-   "[LV2] (When Attacks) Your counter +1. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "Wild",
+   "turn": "YOURS",
+   "color": [
+    "blue"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|Blue & Wild|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "SD70-002",
@@ -43,16 +79,62 @@
  },
  {
   "id": "SD70-004",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blue & Lovers Arcana|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Exhaust an opposing Spirit/Ultimate. Then, put a core from the Void to any of your Spirits.",
-   "[LV2] (When Blocks) Exhaust an opposing Spirit/Ultimate. Then, refresh a Spirit you control."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contractAdvent": {
+   "family": "Lovers Arcana",
+   "turn": "EITHER",
+   "color": [
+    "blue"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|Blue & Lovers Arcana|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (When Blocks) Exhaust an opposing Spirit/Ultimate. Then, refresh a Spirit you control."
+   }
+  ]
  },
  {
   "id": "SD70-005",
@@ -122,16 +204,62 @@
  },
  {
   "id": "SD70-009",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blue & Magician Arcana & C4 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Destroy an opposing Cost 9 or less Spirit/Ultimate.",
-   "[LV2] (Your Attack Step) This Spirit gains +10000 BP. Also, while you have five counters or more, this Spirit gains an extra Red symbol."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Magician Arcana",
+   "counterGe": 4,
+   "turn": "YOURS",
+   "color": [
+    "blue"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 9
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 10000,
+    "to": "self",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "color": "red",
+    "n": 1,
+    "if": {
+     "counterGe": 5,
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "SD70-010",

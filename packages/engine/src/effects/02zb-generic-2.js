@@ -313,7 +313,7 @@ const cpuCostOK2 = (p, f, c) => { const k = invokeCost2(c); return !k || (k === 
 const taxCoreCands = (D, s) => D.spirits.filter(x => (x === s ? totalCores(x) > 1 : totalCores(x) > 0));
 function blockTaxStatic(att, kind) {
   const A = ownerOf(att), opp = A && G.p[other(A.key)];
-  return !!A && fieldList(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCK_TAX' && e.kind === kind && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(A, opp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[att.id], e.match, att)));
+  return !!A && fieldList(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCK_TAX' && e.kind === kind && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && fxIf(A, opp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[att.id], e.match, att)));
 }
 /* v669 kind 'magic' (BS71-X09): "the opponent can't block unless they discard a Magic card from their Hand" */
 const taxMagicCands = D => D.hand.filter(x => CARDS[x.id].type === 'Magic');

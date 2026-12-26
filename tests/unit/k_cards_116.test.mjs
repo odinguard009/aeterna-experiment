@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sharedBoard } from './lib/node_board.mjs';
 
-test('K-1501 BS74-064 Dana Sniper: set from the Trash as Mirage (once per turn), old Mirage returns, Nexus shield without summon offer', async () => {
+test('K-1501 BS74-064 Dana Sniper: set from the Trash as Mirage (once per turn), old Mirage goes to the Trash, Nexus shield without summon offer', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
     const sc = Object.values(BS.CARDS).find(c => (c.families || []).includes('Scalostle') && c.type === 'Spirit' && c.id !== 'BS74-064');
@@ -10,7 +10,7 @@ test('K-1501 BS74-064 Dana Sniper: set from the Trash as Mirage (once per turn),
     const old = BS.mkInst(Object.values(BS.CARDS).find(c => c.mirage && c.id !== 'BS74-064' && c.type === 'Spirit').id); old.mirage = true; P.mirage = old;
     const d1 = BS.mkInst('BS74-064'); P.trash = [d1];
     await BS.sentToTrashFx({ p: P, opp: O, src, ctx: {} }, [d1], 'hand');
-    const set1 = P.mirage === d1, oldBack = P.hand.includes(old);
+    const set1 = P.mirage === d1, oldBack = P.trash.includes(old);
     const d2 = BS.mkInst('BS74-064'); P.trash.push(d2);
     await BS.sentToTrashFx({ p: P, opp: O, src, ctx: {} }, [d2], 'hand');
     const wrongFrom = BS.mkInst('BS74-064'); P.mirage = null; P.trash.push(wrongFrom); G.turnNo += 1;

@@ -28,7 +28,7 @@ test('K-1127 BS65-013 Silkie: no Camus in Soul State means no core is sent', asy
   assert.equal(r.opp, 3, JSON.stringify(r)); assert.equal(r.n, 1, JSON.stringify(r));
 });
 
-test('K-1128 BS65-013 Silkie: LV2 When Attacks sets a Blood Crystal Mirage from the Trash; a Mirage already set returns to the Hand (official Q&A)', async () => {
+test('K-1128 BS65-013 Silkie: LV2 When Attacks sets a Blood Crystal Mirage from the Trash; a Mirage already set changes places with it and goes to the Trash (official Q&A)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${pre}
     const s = BS.mkInst('BS65-013'); s.cores = 3; P.spirits = [s];
@@ -36,7 +36,7 @@ test('K-1128 BS65-013 Silkie: LV2 When Attacks sets a Blood Crystal Mirage from 
     await BS.fireFx(P, 'ATTACKS', s, {});
     const first = P.mirage === j, trashAfter = P.trash.length;
     const j2 = BS.mkInst('BS60-014'); P.trash = [j2]; await BS.fireFx(P, 'ATTACKS', s, {});
-    return { first, trashAfter, second: P.mirage === j2 && P.hand.includes(j) }; })()`);
+    return { first, trashAfter, second: P.mirage === j2 && P.trash.includes(j) }; })()`);
   assert.equal(r.first, true, JSON.stringify(r)); assert.equal(r.trashAfter, 0, JSON.stringify(r)); assert.equal(r.second, true, JSON.stringify(r));
 });
 

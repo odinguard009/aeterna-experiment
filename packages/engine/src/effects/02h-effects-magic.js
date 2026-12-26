@@ -136,18 +136,19 @@ async function gwCorePlus(c, n, nm, color) {
   const m = takeFromVoid(c.p, n); t.cores += m;
   log(`${nm}: +${m} core to ${CARDS[t.id].name}.`); io.view({ type: 'board' }); return m;
 }
-/* v576 BS74-064 The Dana Sniper: trashTrigger {mirageSet, byFrom {hand, deck}}: once per turn (same name) the card sent to the Trash may be set from there as the Mirage without paying; the Mirage set before returns to the Hand */
+/* v576 BS74-064 The Dana Sniper: trashTrigger {mirageSet, byFrom {hand, deck}}: once per turn (same name) the card sent to the Trash may be set from there as the Mirage without paying; the Mirage set before goes to the Trash */
 async function trashMirageSet(c, x) {
   const card = CARDS[x.id], p = c.p; p.mgTurn = p.mgTurn || {};
   if (!card.mirage || p.mgTurn[card.name] === G.turnNo || !p.trash.includes(x)) return;
-  if (!p.cpu && !await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash. Set it as your Mirage without paying the cost${p.mirage ? ' (your set Mirage returns to the Hand)' : ''}?`, cards: cardIds([x]), buttons: [{ label: 'Set Mirage', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) return;
+  if (!p.cpu && !await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash. Set it as your Mirage without paying the cost${p.mirage ? ' (your set Mirage goes to the Trash)' : ''}?`, cards: cardIds([x]), buttons: [{ label: 'Set Mirage', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) return;
   p.mgTurn[card.name] = G.turnNo;
   await setMirageFree(p, x);
 }
-/** set x (Hand, Trash or a revealed card) as the Mirage without paying; the Mirage set before returns to the Hand */
+/** set x (Hand, Trash or a revealed card) as the Mirage without paying; the Mirage set before changes places with it: to the Trash when x comes from there, else to the Hand (official Q&A of BS73-046) */
 async function setMirageFree(p, x) {
-  for (const z of [p.hand, p.trash, p.revealed]) removeFrom(z, x);
-  if (p.mirage) { const o = p.mirage; o.mirage = false; p.hand.push(o); log(`${CARDS[o.id].name} returns to the Hand (${who(p)}).`); handUp(p, 1); }
+  const trash = p.trash.includes(x); for (const z of [p.hand, p.trash, p.revealed]) removeFrom(z, x);
+  if (p.mirage && trash) { const o = p.mirage; o.mirage = false; p.trash.push(o); log(`${CARDS[o.id].name} goes to the Trash (${who(p)}).`); }
+  else if (p.mirage) { const o = p.mirage; o.mirage = false; p.hand.push(o); log(`${CARDS[o.id].name} returns to the Hand (${who(p)}).`); handUp(p, 1); }
   x.mirage = true; p.mirage = x;
   log(`${who(p)} ${p.cpu ? 'sets' : 'set'} a Mirage face up without paying the cost: ${CARDS[x.id].name}.`);
   await fireFx(p, 'MIRAGE_SET', x, {}); io.view({ type: 'board' });

@@ -153,20 +153,82 @@
  },
  {
   "id": "BSC46-018",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Muu\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[Teams: Pretty Animals/Absolutes]",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "Once per turn, your counter +1. Then, draw a card.",
-   "During OC [LV1][LV2] (Your Attack Step)",
-   "The cost of every \"Muu\" Spirit you control gets +1."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Muu"
+   ],
+   "turn": "YOURS",
+   "notName": [
+    "Muusha"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "c",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "c",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|\"Muu\"|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "COST_PLUS",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 1,
+    "oc": true,
+    "match": {
+     "name": [
+      "Muu"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC46-019",

@@ -128,7 +128,7 @@ FX_ACTIONS.ONCE = { chk: a => typeof a.key === 'string' && !!a.key && (a.sameNam
   run: async (c, a) => {
     if (!FX_ACTIONS.ONCE.can(c, a)) { c.ctx.did = false; return; }
     FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)] = G.turnNo; let last = true, any = false;
-    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } if (await maySkip(c, x)) { last = false; continue; } c.ctx.did = true; await actRun(c, x); last = c.ctx.did !== false; if (last) any = true; }
+    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } last = await subAct(c, x); if (last) any = true; }
     if (!any) delete FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)];      // declined or impossible: not used
     c.ctx.did = any;
   } };
@@ -243,7 +243,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => { c.ctx.did = c.p.count >= a.n; if (!c.ctx.did) return; c.p.count -= a.n; c.p.void += a.n; log(`${_pn(c)}: ${poss(c.p)} counter -${a.n}.`); io.view({ type: 'board' }); } },
 });
 /* STATIC LIFE_SAFE_CORES {coresGe}: "your Life can't be reduced by the attacks of opposing Spirits/Ultimates with N or more cores on them" (as long as the card is on the Field at that level) */
-STATIC_FLAGS.push('LIFE_SAFE_CORES', 'REMAIN_DISCARD');
+STATIC_FLAGS.push('LIFE_SAFE_CORES', 'REMAIN_DISCARD', 'REMAIN_RESERVE');
 /* {costLe, both?}: the same for attacks of Cost N or less Spirits/Ultimates; both: neither player's Life (BSC45-055) */
 const lifeSafeCores = (D, att) => [D, G.p[other(D.key)]].some(q => fieldList(q).some(s => flagActive(q, 'LIFE_SAFE_CORES', s, e => (q === D || !!e.both) && (e.costLe != null ? ccost(CARDS[att.id], att) <= e.costLe : totalCores(att) >= e.coresGe))));
 /* keyword '~X' in a match: "with "X"-named effects" (効果名に「X」を含む): Ultra Holy Life and Great Crush are not Holy Life / Crush, but their names contain them. "High Speed" is also printed as "... Swift". */
@@ -301,6 +301,14 @@ Object.assign(FX_ACTIONS, {
   COST_PLUS_TURN: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'n', 'match'].includes(k)),
     txt: a => `during this turn, all your ${_matchTxt(a.match)}cards on the Field get cost +${a.n}`, can: () => true,
     run: async (c, a) => { c.p.costUpT = (c.p.costUpT || []).filter(q => q.turn === G.turnNo).concat({ turn: G.turnNo, n: a.n, match: a.match }); log(`${_pn(c)}: ${FX_ACTIONS.COST_PLUS_TURN.txt(a)}.`); } },
+  /* "banish n <match> cards from your Trash": all n or nothing (the cost of a BY) */
+  BANISH_OWN_TRASH: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 20 && hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'n', 'match'].includes(k)),
+    txt: a => `banish ${a.n} ${_matchTxt(a.match)}cards from your Trash`, cands: (c, a) => c.p.trash.filter(t => t !== c.src && fxMatch(CARDS[t.id], a.match, t)), can: (c, a) => FX_ACTIONS.BANISH_OWN_TRASH.cands(c, a).length >= a.n,
+    run: async (c, a) => {
+      const L = FX_ACTIONS.BANISH_OWN_TRASH.cands(c, a), got = []; if (L.length < a.n) { c.ctx.did = false; return; }
+      while (got.length < a.n) { const R = L.filter(t => !got.includes(t)); got.push((R.length > a.n - got.length && await chooseCard(c, R, `✨ ${_pn(c)}`, `Choose a card in your Trash to banish (${got.length + 1}/${a.n}).`)) || R[0]); }
+      for (const t of got) if (removeFrom(c.p.trash, t)) toBanished(c.p, t);
+      log(`${_pn(c)}: ${got.length} cards from ${poss(c.p)} Trash are banished.`); io.view({ type: 'board' }); } },
   /* "reveal n cards from your decktop. You can set a <match> Mirage among them without paying the cost" (the set Mirage returns to the Hand); the rest to the Trash / deckbottom */
   REVEAL_SET_MIRAGE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && hasMatch(a.match) && ['trash', 'bottom'].includes(a.rest) && Object.keys(a).every(k => ['do', 'if', 'n', 'match', 'rest'].includes(k)),
     txt: a => `reveal ${a.n} cards from the top of your Deck, you can set a matching Mirage among them without paying the cost, ${a.rest === 'trash' ? 'discard' : 'return to the bottom of the Deck'} the rest`, can: c => c.p.deck.length > 0,

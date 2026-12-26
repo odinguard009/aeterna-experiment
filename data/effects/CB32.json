@@ -217,19 +217,77 @@
  },
  {
   "id": "CB32-007",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Ultraman Arc\" & C2 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1. Then, you can return an opposing Spirit to the Hand. If this Spirit has 20000 BP or more, return it to the deckbottom instead of the Hand.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "You can destroy an opposing Nexus."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Ultraman Arc"
+   ],
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "if": {
+       "not": {
+        "selfBpGe": 20000
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "if": {
+       "selfBpGe": 20000
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, you can return an opposing Spirit to the Hand. If this Spirit has 20000 BP or more, return it to the deckbottom instead of the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, you can return an opposing Spirit to the Hand. If this Spirit has 20000 BP or more, return it to the deckbottom instead of the Hand."
+   }
+  ]
  },
  {
   "id": "CB32-008",
@@ -395,19 +453,78 @@
  },
  {
   "id": "CB32-017",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Geed\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "By discarding a Purple \"Geed\"/\"Zero\"/\"Zett\"/\"Pega\" from your Hand, your counter +1, and draw two cards.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "Send two cores from an opposing Spirit to the Reserve."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Geed"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "color": "purple",
+        "name": [
+         "Geed",
+         "Zero",
+         "Zett",
+         "Pega",
+         "Energy Drain",
+         "Hexette"
+        ],
+        "notName": [
+         "God-Sechs",
+         "Dread Type Zero"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       },
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB32-018",

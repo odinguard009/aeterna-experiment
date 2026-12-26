@@ -1,0 +1,90 @@
+[
+ {
+  "id": "PC10-001",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kotetsu",
+    "WILD TIGER"
+   ],
+   "turn": "EITHER",
+   "notName": [
+    "Kotetsu-Tiger"
+   ],
+   "freeOpp": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 3,
+      "may": true,
+      "if": {
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
+      }
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "may": true,
+      "if": {
+       "hasSymbol": "red",
+       "not": {
+        "hasSymbol": [
+         "red",
+         "red"
+        ]
+       }
+      }
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "may": true,
+      "if": {
+       "not": {
+        "hasSymbol": "red"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "advented": true,
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ }
+]

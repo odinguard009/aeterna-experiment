@@ -129,7 +129,7 @@ function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Bra
   const turnUp = costPlusTurn(card, inst);
   if (card.type !== 'Spirit') return card.cost + turnUp + bc;
   const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
-  let n = turnUp; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (e.to === 'self' ? f === inst : !inst.exhausted && (card.families || []).some(x => (e.match.family || []).includes(x)))) n += e.n;      // to self: exhausted too (BSC49-019)
+  let n = turnUp; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && (!e.if || fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) && (e.to === 'self' ? f === inst : e.match.name ? fxMatch(card, { name: e.match.name }, inst) : !inst.exhausted && (card.families || []).some(x => (e.match.family || []).includes(x)))) n += e.n;      // to self: exhausted too (BSC49-019)
   return card.cost + n + bc;
 }
 
@@ -353,7 +353,8 @@ FX_ACTIONS.REVEAL_BED_SUMMON = { chk: a => Number.isInteger(a.n) && a.n >= 1 && 
   } };
 /* v581 STATIC EXHAUST_UNPREVENTABLE (BS75-CP03): "the exhaustion effects of your Fungal Tree Spirits/Nexuses and your Contractor Yum-Kaax can't be prevented by opposing effects". The only exhaustion prevention the engine models is the Soul State "unaffected" (fxImmune without a source); EXHAUST_OPP / HEAVY_EXHAUST_OPP candidate lists read exhUnprev(c) to ignore it. */
 STATIC_FLAGS.push('EXHAUST_UNPREVENTABLE');
-function exhUnprev(c) {
+function exhUnprev(c, a) {
+  if (a && a.pierceArmor) return true;
   if (!c || !c.p || !c.src || !G) return false;
   const k = CARDS[c.src.id]; if (!k || !((k.families || []).includes('Fungal Tree') || k.name === 'Contractor Yum-Kaax')) return false;
   return fieldList(c.p).some(s => !s.noFx && fxEntries(s).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'EXHAUST_UNPREVENTABLE' && (!e.lv || e.lv.includes(lvNo(s)))));

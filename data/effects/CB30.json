@@ -428,19 +428,120 @@
  },
  {
   "id": "CB30-020",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Enemy & C3 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "Your counter +1. Then, you can send two cores from any opposing Spirits to the Reserve. By destroying one of your Spirits, this effect sends +2 cores to the Reserve.",
-   "During OC [LV1][LV2] (Either Attack Step)",
-   "Once per turn, when your \"Enemy\" family Spirit is destroyed, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Enemy",
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DESTROY_OWN",
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_CORES_TO_RESERVE",
+        "targets": 1,
+        "each": 4
+       }
+      ]
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2,
+      "may": true,
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DESTROY_OWN",
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_CORES_TO_RESERVE",
+        "targets": 1,
+        "each": 4
+       }
+      ]
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2,
+      "may": true,
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Enemy"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB30-027",
@@ -673,19 +774,105 @@
  },
  {
   "id": "CB30-038",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Geats\" & C2 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Blocks)",
-   "Once per turn, return an opposing Spirit to the Hand. If you have four counters or more, instead, return an opposing Spirit to the deckbottom.",
-   "During OC [LV1][LV2] (Opposing Attack Step)",
-   "This Spirit can block while exhausted."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Geats"
+   ],
+   "counterGe": 2,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "b",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "not": {
+        "counterGe": 4
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "b",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "not": {
+        "counterGe": 4
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    }
+   }
+  ]
  },
  {
   "id": "CB30-039",
@@ -1027,19 +1214,108 @@
  },
  {
   "id": "CB30-051",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Gotchard\" & C3 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "Your counter +1. Then, you can summon/deploy a \"Chemy\" from your Hand by paying one cost.",
-   "During OC & During Brave [LV1][LV2] (When Attacks/Blocks)",
-   "You can deploy a Nexus card from your Trash by paying one cost."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Gotchard"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Chemy"
+       ]
+      },
+      "pay": true,
+      "payN": 1,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Chemy"
+       ]
+      },
+      "pay": true,
+      "payN": 1,
+      "may": true
+     }
+    ],
+    "raw": "During OC & During Brave [LV1][LV2] (When Attacks/Blocks) You can deploy a Nexus card from your Trash by paying one cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "braved": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "type": "Nexus"
+      },
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "raw": "During OC & During Brave [LV1][LV2] (When Attacks/Blocks) You can deploy a Nexus card from your Trash by paying one cost."
+   }
+  ]
  },
  {
   "id": "CB30-054",

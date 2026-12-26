@@ -418,20 +418,76 @@
  },
  {
   "id": "CB31-014",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider W\" & C3 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If you have six counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents)",
-   "Return up to two opposing exhausted Spirits/Ultimates to the Hand or deckbottom.",
-   "During OC [LV1][LV2] (When Attacks/Blocks)",
-   "Heavy exhaust an opposing Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider W"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER",
+   "notName": [
+    "Kamen Rider Wi",
+    "Kamen Rider Wo"
+   ],
+   "freeGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "hand",
+         "exhaustedOnly": true,
+         "n": 2,
+         "upTo": true
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "deckBottom",
+         "exhaustedOnly": true,
+         "n": 2,
+         "upTo": true
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) Heavy exhaust an opposing Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "CB31-017",
@@ -855,18 +911,84 @@
  },
  {
   "id": "CB31-X05",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Gaim\" & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Advents/Attacks)",
-   "You can return an opposing Spirit/Ultimate to the deckbottom. This effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
-   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
-   "When the opposing Life is reduced by the attack of your \"Kamen\" family Spirit, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 9,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Gaim"
+   ],
+   "counterGe": 7,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true,
+      "pierceArmor": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true,
+      "pierceArmor": true
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|\"Kamen Rider Gaim\" & C7 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "match": {
+     "family": [
+      "Kamen"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "advented": true,
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  }
 ]

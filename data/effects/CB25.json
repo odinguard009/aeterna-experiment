@@ -410,19 +410,66 @@
  },
  {
   "id": "CB25-038",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|School & Cost 3 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "(Once per Turn: Same Name) You can reveal three cards from your decktop. Add a \"School\" family card among them to your Hand. Discard any remaining cards.",
-   "During OC [LV1][LV2] (Start of Your Attack Step)",
-   "You can summon/deploy a \"School\" family Brave card/Nexus card from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 1,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "School",
+   "turn": "YOURS",
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "School"
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "School"
+       ]
+      }
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (Start of Your Attack Step) You can summon/deploy a \"School\" family Brave card/Nexus card from your Hand, without paying the cost."
+   }
+  ]
  },
  {
   "id": "CB25-042",

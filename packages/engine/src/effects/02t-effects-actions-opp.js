@@ -123,8 +123,8 @@ Object.assign(FX_ACTIONS, {
       const h = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, 'Choose a card with Burst effect from your Hand to set.', false);
       h.burstHold = true; c.heldBurst = h; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
     } },
-  DISCARD_OPP_BURST: { chk: a => a.toHand == null || a.toHand === true, txt: a => a.toHand ? "return the opposing Burst to the opponent's Hand" : 'discard the opposing Burst',      // v597 toHand
-    run: async (c, a) => { const b = c.opp.burst; if (!b || burstSetSafe(c.opp, !(a && a.toHand))) { c.ctx.did = false; return; } if (a && a.toHand) { c.opp.burst = null; b.mirage = false; c.opp.hand.push(b); log(`${CARDS[c.src.id].name}: the opposing Burst returns to the Hand.`); return; }
+  DISCARD_OPP_BURST: { chk: a => (a.toHand == null || a.toHand === true) && (a.toBottom == null || (a.toBottom === true && !a.toHand)), txt: a => a.toBottom ? 'return the opposing Burst to the deckbottom' : a.toHand ? "return the opposing Burst to the opponent's Hand" : 'discard the opposing Burst',      // v597 toHand
+    run: async (c, a) => { const b = c.opp.burst; if (!b || burstSetSafe(c.opp, !(a && (a.toHand || a.toBottom)))) { c.ctx.did = false; return; } if (a && a.toBottom) { c.opp.burst = null; b.mirage = false; c.opp.deck.push(b); log(`${CARDS[c.src.id].name}: the opposing Burst returns to the deckbottom.`); return; } if (a && a.toHand) { c.opp.burst = null; b.mirage = false; c.opp.hand.push(b); log(`${CARDS[c.src.id].name}: the opposing Burst returns to the Hand.`); return; }
       if (await burstOnDiscard(c.opp, b)) return; c.opp.burst = null; b.mirage = false; c.opp.trash.push(b); log(`${CARDS[c.src.id].name}: the opposing Burst is discarded.`); } },
   /* v0.42 "Unless the opponent discards a Magic card from their Hand, <next actions>": the opponent chooses (modal for the human, CPU rule).
      ctx.did = true when the effect goes ahead (no Magic card to discard, or the opponent declines), false when they discarded, so the
@@ -186,10 +186,10 @@ Object.assign(FX_ACTIONS, {
   OPP_NO_BLOCK: { chk: a => a.minLv == null || (Number.isInteger(a.minLv) && a.minLv >= 1 && a.minLv <= 5), txt: () => 'the opponent can\'t block during this Attack Step',
     run: async (c, a) => { c.opp.noBlock = { turn: G.turnNo, uid: c.src.uid, owner: c.p.key, minLv: a.minLv || 1 }; log(`${CARDS[c.src.id].name}: ${who(c.opp)} can't block during this Attack Step.`); io.view({ type: 'board' }); } },
   /* v0.48 Seal (manual p.49): send your Soul Core to your Life (from wherever it is: Trash, Reserve or a card that keeps enough cores) */
-  LIFE_TO_RESERVE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5, txt: a => `send ${a.n} opposing Life to the opposing Reserve`,
-    can: c => c.opp.life > 0,
+  LIFE_TO_RESERVE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && (a.keepOne == null || a.keepOne === true), txt: a => `send ${a.n} opposing Life to the opposing Reserve${a.keepOne ? ' (never to zero)' : ''}`,      // keepOne: "this effect can't bring the opposing Life to zero"
+    can: (c, a) => c.opp.life > (a && a.keepOne ? 1 : 0),
     run: async (c, a) => {
-      let m = Math.min(a.n, c.opp.life); if (!m) { c.ctx.did = false; return; }
+      let m = Math.min(a.n, c.opp.life - (a.keepOne ? 1 : 0)); if (m < 1) { c.ctx.did = false; return; }
       m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
       await lifeTakeAsk(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
@@ -289,7 +289,7 @@ Object.assign(FX_ACTIONS, {
       let i = ok.indexOf(true);
       if (ok.filter(Boolean).length > 1 && !c.p.cpu) { const v = await ask({ title: `✨ ${esc(_nm(c))}`, peek: true, html: 'Choose one effect.', buttons: a.options.map((o, k) => ok[k] ? { label: cap(FX_ACTIONS.CHOOSE_ONE.txt({ options: [o] })), cls: k ? 'blue' : 'primary', value: k } : null).filter(Boolean) }, c.p.key); i = Number.isInteger(v) ? v : i; }
       c.ctx.did = true; if (i === a.onceOpt) c.src.chOnce = G.turnNo;
-      for (const x of a.options[i]) { if (G.over) return; if (!(await maySkip(c, x))) await actRun(c, x); }
+      for (const x of a.options[i]) { if (G.over) return; await subAct(c, x); }
     } },
   BY: { chk: a => !!a.cost && typeof a.cost === 'object' && a.cost.do !== 'BY' && !parseActionList([a.cost]).error && Array.isArray(a.then) && a.then.length >= 1 && a.then.length <= 4 && a.then.every(x => x && x.do !== 'BY') && !parseActionList(a.then).error && (a.ask == null || typeof a.ask === 'boolean') && (a.costOnly == null || a.costOnly === true),      // v680 costOnly: the first part is worth doing by itself ("you can return A and B")
     txt: a => `${a.ask ? 'you can, ' : ''}by ${FX_ACTIONS[a.cost.do].txt(a.cost)}, ${a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then ')}`,
@@ -305,8 +305,7 @@ Object.assign(FX_ACTIONS, {
         if (G.over) return;
         c.ctx.prev = last;
         if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; }
-        if (await maySkip(c, x)) { last = false; continue; }
-        c.ctx.did = true; await actRun(c, x); last = c.ctx.did !== false;
+        last = await subAct(c, x);
       }
       c.ctx.did = true;
     } }
