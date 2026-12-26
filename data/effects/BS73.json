@@ -2352,6 +2352,114 @@
   ]
  },
  {
+  "id": "BS73-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Chronos",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Ignoring the cost of Braves, you can destroy an opposing Cost 4 or less Spirit/Ultimate. By sending two cores from any of your \"Chronos\" Grandwalker Nexuses to the Void, this effect can't be prevented by opposing effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Chronos",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Once per turn, you can +1 opposing counter. Then, if the opponent has eight counters or more, this Spirit gains two extra Blue symbols."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "opp": true,
+      "may": true
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "blue",
+      "self": true,
+      "battle": true,
+      "if": {
+       "not": {
+        "oppCounterLe": 7
+       }
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "blue",
+      "self": true,
+      "battle": true,
+      "if": {
+       "not": {
+        "oppCounterLe": 7
+       }
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Once per turn, you can +1 opposing counter. Then, if the opponent has eight counters or more, this Spirit gains two extra Blue symbols."
+   }
+  ]
+ },
+ {
   "id": "BS73-061",
   "mechanics": [
    "Rebirth"

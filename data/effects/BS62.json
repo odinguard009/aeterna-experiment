@@ -398,6 +398,122 @@
   ]
  },
  {
+  "id": "BS62-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "toSelf": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "sa"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "toSelf": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "sa",
+    "raw": "[LV2][LV3] (When Attacks) By paying two costs, this Spirit refreshes."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "target"
+    ],
+    "by": "all",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) By paying two costs, this Spirit refreshes."
+   }
+  ]
+ },
+ {
   "id": "BS62-009",
   "mechanics": [
    "Contract Advent"

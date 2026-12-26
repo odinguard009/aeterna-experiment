@@ -100,11 +100,100 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Zeus\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Manifests/Attacks) Your counter +1. Then, you can destroy an opposing Spirit/Ultimate with two symbols or more. If you control only \"Zeus\" as Nexuses, this \"Destruction Effect\" can only be prevented by \"Armor\"-named effects.",
-   "[LV2][LV3] Once per turn, when your counter increases, you can draw two cards."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Zeus",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "symbolsGe": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "armor",
+      "pierceIf": {
+       "onlyOwn": {
+        "type": "Nexus",
+        "match": {
+         "name": [
+          "Zeus"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "symbolsGe": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "armor",
+      "pierceIf": {
+       "onlyOwn": {
+        "type": "Nexus",
+        "match": {
+         "name": [
+          "Zeus"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "COUNTER_UP",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
   ]
  },
  {

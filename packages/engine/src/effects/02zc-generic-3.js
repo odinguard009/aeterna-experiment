@@ -85,7 +85,7 @@ const fromKind = f => KIND_ONLY ? f.kind === KIND_ONLY : !f.kind || (!!FX_CUR &&
 /* the same guard where a Spirit is destroyed by an effect that is no Destruction action (0 BP after BP-N): asked by removeSpirit */
 function kindSafe(p, s, kind) {
   if (!FX_CUR || !FX_CUR.src || !FX_CUR.p || FX_CUR.p === p) return false;
-  KIND_ONLY = kind; try { return unaffectedBy(p, s, FX_CUR.src); } finally { KIND_ONLY = null; }
+  KIND_ONLY = kind; try { return unaffectedBy(p, s, FX_CUR.src, (e, h) => !!e.from && !!e.from.kind && !pierced(p, h)); } finally { KIND_ONLY = null; }
 }
 /* SUMMON_HAND from: a pre-advent card may lie under any of your Spirits */
 const UNDER_FROM = { handSoulUnder: 'Hand/Soul State/pre-advent cards', anyUnder: 'pre-advent cards', soulOrUnder: 'Soul State/pre-advent cards' };
@@ -154,6 +154,8 @@ const magicOnceKey = (card, ctx) => 'magic:' + card.name + (card.magic.once === 
 for (const [t, x] of Object.entries({ LIFE_GUARD: 'When your Life would go down', FLASH_RESOLVED: 'When a Flash effect resolved', NEXUS_SOUL: 'When the Soul Core is on this Nexus', NEXUS_DOWN: 'When a Nexus is deployed', STATIC: 'Always', END_MAIN: 'End of the Main Step', OWN_RETURNED: 'When your card returned' })) if (!FX_TRIGGER_TEXT[t]) FX_TRIGGER_TEXT[t] = x;      // the log and the prompts said [undefined]
 FX_TRIGGERS.push('SHOWED_UP'); FX_TRIGGER_TEXT.SHOWED_UP = 'When you use Show Up'; STATIC_FLAGS.push('SHOW_UP_ALSO', 'SHOW_UP_STAY', 'SHOW_UP_TWO');
 const STATIC_PARSE = {
+  FX_PIERCE: (e, o) => { if (!Array.isArray(e.kind) || !e.kind.length || !e.kind.every(x => x in PIERCE_KIND)) return '"kind" is a list of ' + Object.keys(PIERCE_KIND).join(', '); if (!pierceBy(e.by)) return '"by" is heavy, ultra, armor, all or a match'; if (e.to === 'own' && !hasMatch(e.match)) return '"to":"own" needs a "match"';
+    o.kind = e.kind; o.by = e.by; o.to = e.to === 'own' ? 'own' : 'self'; if (e.match) o.match = e.match; },
   NO_BLOCK_BY: (e, o) => { const r = noBlockSpec(e); if (r) return r; if (!hasMatch(e.match)) return 'needs a "match"'; o.match = e.match; if (e.lvIn) o.lvIn = e.lvIn; if (e.onlyLv) o.onlyLv = e.onlyLv; },
   LIFE_SAFE_CORES: (e, o) => { if (e.costLe != null) { if (!Number.isInteger(e.costLe) || e.costLe < 0 || e.costLe > 20) return '"costLe" must be 0-20'; o.costLe = e.costLe; if (e.both === true) o.both = true; return; } if (!Number.isInteger(e.coresGe) || e.coresGe < 1 || e.coresGe > 9) return '"coresGe" must be 1-9'; o.coresGe = e.coresGe; },
   SHOW_UP_ALSO: (e, o) => {
@@ -345,4 +347,23 @@ FX_ACTIONS.TREAT_COLORLESS = { chk: a => Object.keys(a).every(k => ['do', 'if'].
 /* burst.also ALLY_CADVENT {match}: "when your <match> Contract Advents, you can immediately activate this set card": before the (When Advents) effects (official Q&A CB30-023) */
 async function cadvBurst(p, adv) {
   if (p.burst && !p.burst.mirage && ((CARDS[p.burst.id].burst || {}).also || {}).when === 'ALLY_CADVENT') { await maybeBurst(p, 'ALLY_CADVENT', { subject: adv }); await flushBursts(); }
+}
+/* v686 STATIC FX_PIERCE {kind: [..], by, to: 'self' | 'own', match}: "this Spirit's / your <match>'s "BP Destruction effects" can only be prevented by ... / can't be prevented by opposing effects".
+   kind = the printed effect names; `by` as in the action key `pierce`; match = the card whose effect it is (Magic and cards in the Hand too). Asked by pierceOf (02k) for every action that resolves. */
+const PIERCE_KIND = {
+  destroy: a => /^DESTROY/.test(a.do) && !/OWN|SELF/.test(a.do),
+  bpDestroy: a => PIERCE_KIND.destroy(a) && (/^(DESTROY_TOTAL)$/.test(a.do) ? !a.byCost : ['bpLe', 'bpLeSelf', 'bpEqSelf', 'bpLeAttacker', 'bpLeReturned', 'bpRank', 'bpCounter', 'bpPer'].some(k => a[k] != null) || (!!a.match && (a.match.bpLe != null || a.match.bpGe != null))),
+  costDestroy: a => PIERCE_KIND.destroy(a) && (/^(DESTROY_TOTAL)$/.test(a.do) ? !!a.byCost : Object.keys(a).some(k => /^cost(Le|Is|In|Rank)/.test(k)) || (!!a.match && ['costLe', 'costGe', 'costIn'].some(k => a.match[k] != null))),
+  target: a => a.do === 'ATTACK_SPIRIT', bpMinus: a => a.do === 'BP_MINUS',
+  exhaust: a => /EXHAUST(_ALL)?_OPP|EXHAUST_EITHER/.test(a.do), return: a => /^BOUNCE/.test(a.do), banish: a => /^SEND_REMOVED|^REMOVE_OPP/.test(a.do),
+  cores: a => /^OPP_(\w+_)?CORES?_|SPIRIT_BUT_ONE/.test(a.do), any: () => true };
+STATIC_FLAGS.push('FX_PIERCE');
+function pierceFlag(c, a) {
+  if (!G || !c || !c.p || !c.src || !CARDS[c.src.id]) return null;
+  for (const s of fieldList(c.p).concat(c.p.mirage || [])) {
+    if (s.noFx) continue;
+    for (const { e } of fxEntries(s)) if (e.trigger === 'STATIC' && e.flag === 'FX_PIERCE' && (e.zone === 'mirage') === (s === c.p.mirage) && e.kind.some(k => PIERCE_KIND[k](a)) && (!e.lv || e.lv.includes(lvNo(s))) && (!e.oc || ocActive(s))
+      && (e.to === 'own' ? fxMatch(CARDS[c.src.id], e.match, c.src) : s === c.src) && fxIf(c.p, c.opp, e.if, { selfInst: s })) return { by: e.by, src: c.src, key: c.p.key, c };
+  }
+  return null;
 }

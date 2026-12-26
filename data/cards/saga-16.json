@@ -599,17 +599,106 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Zeus\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Manifests/Attacks) Your counter +1. Then, you can destroy an opposing Spirit/Ultimate with two symbols or more. If you control only \"Zeus\" as Nexuses, this \"Destruction Effect\" can only be prevented by \"Armor\"-named effects.",
-   "[LV2][LV3] Once per turn, when your counter increases, you can draw two cards."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "manifest": {
+   "name": "Contractor Zeus",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "symbolsGe": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "armor",
+      "pierceIf": {
+       "onlyOwn": {
+        "type": "Nexus",
+        "match": {
+         "name": [
+          "Zeus"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "symbolsGe": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "armor",
+      "pierceIf": {
+       "onlyOwn": {
+        "type": "Nexus",
+        "match": {
+         "name": [
+          "Zeus"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "COUNTER_UP",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS72-014",
@@ -9944,16 +10033,109 @@
   "image": "BS73-059.png",
   "block": "73",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned/Attacks)",
-   "Ignoring the cost of Braves, you can destroy an opposing Cost 4 or less Spirit/Ultimate.",
-   "By sending two cores from any of your \"Chronos\" Grandwalker Nexuses to the Void, this effect can't be prevented by opposing effects.",
-   "[LV2] (When Attacks)",
-   "Once per turn, you can +1 opposing counter.",
-   "Then, if the opponent has eight counters or more, this Spirit gains two extra Blue symbols."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Chronos",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Chronos",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "opp": true,
+      "may": true
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "blue",
+      "self": true,
+      "battle": true,
+      "if": {
+       "not": {
+        "oppCounterLe": 7
+       }
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "blue",
+      "self": true,
+      "battle": true,
+      "if": {
+       "not": {
+        "oppCounterLe": 7
+       }
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-060",
@@ -18430,15 +18612,77 @@
   "image": "BS74-078.png",
   "block": "74",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash from deck by your \"Dionysus\"/\"Nether\" effects, you can add it to the Hand.",
-   "Flash",
-   "By sending two cores from any of your \"Dionysus\" Grandwalker Nexuses to the Void, all the \"Core Removal effects\" of this Flash effect can't be prevented by opposing effects.",
-   "Then, send cores from every opposing Spirit/Ultimate to the Reserve until one core remains.",
-   "Then, you can send one core each from every opposing Cost 4 or less Spirit/Ultimate to the Reserve."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Dionysus",
+     "Nether"
+    ]
+   },
+   "add": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BY",
+     "ask": true,
+     "cost": {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Dionysus"
+     },
+     "then": [
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "allTargets": true,
+       "each": 1,
+       "untilOne": true,
+       "pierce": "all"
+      },
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "allTargets": true,
+       "each": 1,
+       "costLe": 4,
+       "may": true,
+       "pierce": "all"
+      }
+     ]
+    },
+    {
+     "do": "ONCE",
+     "key": "n",
+     "then": [
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "allTargets": true,
+       "each": 1,
+       "untilOne": true
+      },
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "allTargets": true,
+       "each": 1,
+       "costLe": 4,
+       "may": true
+      }
+     ],
+     "if": {
+      "prev": false
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS74-079",
@@ -24813,16 +25057,105 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 4 ()}}",
-   "During Set (When Set)",
-   "You can destroy opposing Red/Purple/White/Yellow Spirits or Ultimates, one of each.",
-   "This effect can't be prevented by opposing originally Cost 3 or less effects.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "Once per turn, by exhausting one of your Nexuses/Grandwalker Nexuses, refresh this Spirit."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mirage": {
+   "cost": 4,
+   "reduction": {
+    "blue": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "color": [
+        "red"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "pierce": {
+       "costLe": 3
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "color": [
+        "purple"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "pierce": {
+       "costLe": 3
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "color": [
+        "white"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "pierce": {
+       "costLe": 3
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "color": [
+        "yellow"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "pierce": {
+       "costLe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "EXHAUST_OWN_NEXUS"
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS75-058",
@@ -44296,16 +44629,76 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When your Brave is summoned, you can return this card from your Trash to the Hand.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "You can target and attack an opposing Spirit/Ultimate. Then, once per turn, you can draw two cards.",
-   "[LV2][LV3] (Your Attack Step)",
-   "The \"Target Attack\"/\"Destruction Effect\" of your \"Apollo\" Spirits that targets opposing Spirits/Ultimates can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XV"
+  "rcode": "XV",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "anyType": true,
+    "match": {
+     "type": "Brave"
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "d",
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2,
+        "may": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "target",
+     "destroy"
+    ],
+    "by": "all",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Apollo"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC50-XV02",

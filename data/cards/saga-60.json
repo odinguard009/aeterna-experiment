@@ -36983,13 +36983,39 @@
   "image": "PC03-005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "While you control any \"Shin Ultraman\", this card in Hand is Cost 4.",
-   "Flash Ignoring the cost of Braves, destroy an opposing Cost 9 or less Spirit/Ultimate. If you control any \"Shin Ultraman\", this effect can only be prevented by Heavy Armor/Ultra Armor."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "handCost": {
+   "n": 4,
+   "if": {
+    "controlName": "Shin Ultraman"
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 9,
+     "noBraveCost": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "pierce": "ultra",
+     "pierceIf": {
+      "controlName": "Shin Ultraman"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "PC03-X01",
@@ -37490,14 +37516,103 @@
   "image": "PC04-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "When your \"New Generation\" Spirit would leave the Field due to the opponent, you can summon this card from the Hand, without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy any number of opposing Spirits up to a total of 12000 BP. For each Spirit destroyed by this effect, send a core, other than (Soul Core), from your Trash to this Spirit.",
-   "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. When you've done so, during this battle, this Spirit gains +10000 BP. This \"target attack\" can only be prevented by Heavy Armor/Ultra Heavy Armor."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "New Generation"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "if": {
+     "byOpp": true
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 12000
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "perDestroyed": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "spiritOnly": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 12000
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "perDestroyed": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "spiritOnly": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit",
+      "may": true,
+      "pierce": "heavy"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 10000,
+      "battle": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PC04-X02",

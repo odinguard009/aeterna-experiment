@@ -242,16 +242,64 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Heat Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents) You can send up to three cores from your Trash to this Spirit. Then, you can destroy two opposing 15000 BP or less Spirits/Ultimates.",
-   "During OC [LV1][LV2] Your \"Heat Contract\" family \"Destruction effects\" can only be prevented by \"Armor\"-named effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Heat Contract",
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 3,
+      "toSelf": true,
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "n": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "destroy"
+    ],
+    "by": "armor",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "to": "own",
+    "match": {
+     "family": [
+      "Heat Contract"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS66-010",

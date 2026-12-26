@@ -2265,14 +2265,105 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 4 ()}}",
-   "During Set (When Set)",
-   "You can destroy opposing Red/Purple/White/Yellow Spirits or Ultimates, one of each.",
-   "This effect can't be prevented by opposing originally Cost 3 or less effects.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "Once per turn, by exhausting one of your Nexuses/Grandwalker Nexuses, refresh this Spirit."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 4,
+   "reduction": {
+    "blue": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "color": [
+        "red"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "pierce": {
+       "costLe": 3
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "color": [
+        "purple"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "pierce": {
+       "costLe": 3
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "color": [
+        "white"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "pierce": {
+       "costLe": 3
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "color": [
+        "yellow"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "pierce": {
+       "costLe": 3
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 4 ( (Blue Core) (Blue Core))}} During Set (When Set) You can destroy opposing Red/Purple/White/Yellow Spirits or Ultimates, one of each. This effect can't be prevented by opposing originally Cost 3 or less effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "EXHAUST_OWN_NEXUS"
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, by exhausting one of your Nexuses/Grandwalker Nexuses, refresh this Spirit."
+   }
   ]
  },
  {

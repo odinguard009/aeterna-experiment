@@ -1,5 +1,39 @@
 [
  {
+  "id": "PC03-005",
+  "fxComplete": true,
+  "handCost": {
+   "n": 4,
+   "if": {
+    "controlName": "Shin Ultraman"
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 9,
+     "noBraveCost": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "pierce": "ultra",
+     "pierceIf": {
+      "controlName": "Shin Ultraman"
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "PC03-X02",
   "fxComplete": true,
   "effects": [

@@ -251,6 +251,67 @@
   }
  },
  {
+  "id": "BSC46-021",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Adept Producer",
+   "counterGe": 3,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "zeroDestroy": true,
+      "drawN": 1
+     }
+    ],
+    "spiritOnly": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "zeroDestroy": true,
+      "drawN": 1
+     }
+    ],
+    "spiritOnly": true,
+    "raw": "Flash - {{Mani|\"Adept Producer\" & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "bpMinus"
+    ],
+    "by": "all",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "counterGe": 6
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC46-023",
   "fxComplete": true,
   "effects": [
@@ -482,12 +543,29 @@
   "id": "BSC46-042",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "family": [
+    "Stage Style"
+   ],
+   "name": [
+    "Diana Fleur",
+    "Rei-Ohba",
+    "Noa Fleur",
+    "Rias Urovorun",
+    "Blackster",
+    "Fongneena"
+   ]
   },
-  "fxComplete": false,
-  "residual": [
-   "During Brave",
-   "This Spirit's effect that targets opposing Spirits/Nexuses can't be prevented by opposing effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "any"
+    ],
+    "by": "all",
+    "braved": true
+   }
   ]
  },
  {

@@ -31399,6 +31399,7 @@
       "do": "TRASH_CORES_TO",
       "n": 3,
       "toSelf": true,
+      "withSoul": true,
       "if": {
        "viaShowUp": {
         "team": "Hyakka Ryouran"
@@ -41032,18 +41033,65 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Adept Producer\" & C3 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[Team: Grand Siesta]",
-   "[LV1][LV2][LV3] (When Manifests/Attacks)",
-   "During this turn, give an opposing Spirit -7000 BP. If it is brought to 0 BP via this effect, destroy it, and draw a card.",
-   "[LV2][LV3]",
-   "While you have six counters or more, this Spirit's \"BP- effect\"/\"0 BP Destruction effect\" can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "manifest": {
+   "name": "Adept Producer",
+   "counterGe": 3,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "zeroDestroy": true,
+      "drawN": 1
+     }
+    ],
+    "spiritOnly": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "zeroDestroy": true,
+      "drawN": 1
+     }
+    ],
+    "spiritOnly": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "bpMinus"
+    ],
+    "by": "all",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "counterGe": 6
+    }
+   }
+  ]
  },
  {
   "id": "BSC46-022",
@@ -42146,15 +42194,32 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Stage Style"
+   ],
+   "name": [
+    "Diana Fleur",
+    "Rei-Ohba",
+    "Noa Fleur",
+    "Rias Urovorun",
+    "Blackster",
+    "Fongneena"
+   ]
   },
-  "fxComplete": false,
-  "residual": [
-   "During Brave",
-   "This Spirit's effect that targets opposing Spirits/Nexuses can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "any"
+    ],
+    "by": "all",
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BSC46-043",
@@ -57809,18 +57874,77 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) During your Main Step, if you have eight counters or more, and you control any \"Faiz\"/\"Orphnoch\", including being in Soul State, you can summon this card from the Trash.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can send cores from an opposing Spirit to the Reserve so that one core remains on it. By discarding a card from your Hand, this effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
-   "[LV2][LV3] (When Attacks)",
-   "Destroy an opposing Spirit with two cores or less on it."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ],
+    "if": {
+     "counterGe": 8,
+     "hasNameAny": [
+      "Faiz",
+      "Orphnoch"
+     ]
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "untilOne": true,
+      "may": true,
+      "pierce": "heavy",
+      "pierceIf": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -58619,17 +58743,88 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "Once per turn, you can return an opposing exhausted Spirit/Ultimate to the deckbottom. If your Life is at three or less, this effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
-   "[LV2][LV3] (Your Attack Step)",
-   "(Can't Stack) When your Purple/Green \"Kamen\" family Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "pierce": "heavy",
+      "pierceIf": {
+       "lifeLe": 3
+      }
+     }
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "sa"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "pierce": "heavy",
+      "pierceIf": {
+       "lifeLe": 3
+      }
+     }
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "sa"
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "byAttack": true,
+    "noStack": true,
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Kamen"
+     ],
+     "color": [
+      "purple",
+      "green"
+     ]
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {

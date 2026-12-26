@@ -775,3 +775,8 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - v684 `NEXUS_SOUL_TO_TRASH` takes a `match`: only the Soul Core on a matching Nexus pays (BS75-062).
   - `hasNameAny` list entries that start with "!" are names that do not count (`["Siegwurm", "!Siegwurm-Nova"]`).
   - A name that ends in "［N］" (one or two digits) is the name without it during the game (official Q&A); deck limits keep the full name.
+
+## Schema 686-688 (v0.283.0)
+- STATIC `FX_PIERCE` `{kind: [destroy|bpDestroy|costDestroy|target|bpMinus|exhaust|return|banish|cores|any], by, to: 'self'|'own', match, lv, oc, if, zone: 'mirage', braved}`: "this Spirit's / your <match>'s <kind> effects can't be prevented (or only by ...)". `by` = the values of the action field `pierce`.
+- Action field `pierce` may be a match object (`{costLe: 5}`, `{color: ['white']}`): "can't be prevented by the effects of opposing <match>".
+- `COUNTER opp: true` raises the opposing counter. `DESTROY_BRAVE loose: true` also takes a Brave that is not combined. `TRASH_CORES_TO withSoul: true` (with toSelf / toReserve): the text does not exclude the Soul Core. `DESTROY_TOTAL` sets the number read by `perDestroyed`.

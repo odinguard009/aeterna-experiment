@@ -70,6 +70,7 @@ function soulEnterHook(p, inst) {
 /* v576 BS74-064 The Dana Sniper: Mirage STATIC DESTROY_UNPREVENTABLE {costLe}: "your Destruction Effects can't be prevented by opposing Cost N or less Spirit/Ultimate effects". Read by removeSpirit: the can't-be-destroyed static (NO_DESTROY_OPP) held by such a Spirit/Ultimate doesn't stop the Spirit the effect destroys. The same holds for UNAFFECTED held by such a card (official Q&A of BS74-064: 'unaffected' effects can't prevent it either; read by unaffectedBy in 02a). */
 function destroyUnpreventable(byKey, holder) {
   if (G && G.fxUnprev) return true;      // v640 an ignoreImmune action also beats can't-be-destroyed statics; remain-on-Field effects still work (official Q&A of BS60-X09, BS74-064)
+  if (PIERCE && PIERCE.key === byKey && typeof PIERCE.by === 'object' && weakHolder(PIERCE.by, holder)) return true;
   const m = G && G.p[byKey] && G.p[byKey].mirage; if (!m || !holder || !CARDS[holder.id] || !['Spirit', 'Ultimate'].includes(CARDS[holder.id].type)) return false;
   return fxEntries(m).some(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === 'DESTROY_UNPREVENTABLE' && CARDS[holder.id].cost <= e.costLe);
 }

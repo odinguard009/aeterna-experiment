@@ -1476,6 +1476,69 @@
   }
  },
  {
+  "id": "CB24-078",
+  "fxComplete": true,
+  "handCost": {
+   "n": 5,
+   "if": {
+    "ownAttacker": {
+     "name": [
+      "Kamen Rider Cross-Z Evol"
+     ]
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "purple",
+     "blue"
+    ],
+    "symbol": true
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 8,
+     "noBraveCost": true,
+     "n": 2,
+     "match": {
+      "type": "Spirit"
+     },
+     "pierce": "all"
+    }
+   ]
+  }
+ },
+ {
   "id": "CB24-CP06",
   "fxComplete": false,
   "residual": [

@@ -59,8 +59,8 @@ hsFulfil, hsCost, hsCores, highSpeedOK, fsNexus, highSpeedSources, highSpeedSumm
 ## packages/engine/src/effects/02j-effects-accel.js (121 lines, ~2.2k tokens) — v0.50 KEYWORD EFFECTS part 2 (session D): Accel and Silver Wheel.
 accelList, accelCost, accelMainStep, accelOK, accelSources, accelLabel, useAccel, removedSummonable, summonFromRemoved, immortalCands, immortalOffer, humanAccel, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel
 
-## packages/engine/src/effects/02k-effects-immunity.js (104 lines, ~2.8k tokens)
-trashSafe, targetBlocked, camouBlocks, ultFree, bareSpirit, ANY_SPIRIT, oppSpiritText, ownSpiritText, textMemo, cardSays, clauseNoUlt, blockedByNoUlt, clashBindsUlt, spiritOnly, notForUlt, spiritReach, pierces, PIERCE_BY, ARMOR_TYPES, ARMOR_OTHER, ARMOR_CODE, PIERCE, armorName, armorStops, pierceOf, bareAction, pierceOk, FX_DESTROY, FX_CUR, ultOutOfReach, wrapImmunity, ifWhy, fxImmuneWhy
+## packages/engine/src/effects/02k-effects-immunity.js (109 lines, ~3k tokens)
+trashSafe, targetBlocked, camouBlocks, ultFree, bareSpirit, ANY_SPIRIT, oppSpiritText, ownSpiritText, textMemo, cardSays, clauseNoUlt, blockedByNoUlt, clashBindsUlt, spiritOnly, notForUlt, spiritReach, pierces, PIERCE_BY, ARMOR_TYPES, ARMOR_OTHER, ARMOR_CODE, PIERCE, armorName, armorStops, pierceOf, weakHolder, pierced, bareAction, pierceBy, pierceOk, FX_DESTROY, FX_CUR, ultOutOfReach, wrapImmunity, ifWhy, fxImmuneWhy
 
 ## packages/engine/src/effects/02l-effects-invoke.js (305 lines, ~8.2k tokens) — v0.68 INVOKE (Standard activations): "{{Invoke|Flash}}" / "{{Invoke|Main}}" + "<cost> ▶ <effect>".
 INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnCands, returnOwnCands, discardCands, costReliefNexus, coresForFx, costRelief, exhaustedEvs, exhaustedFx, exhaustedLater, invokeCostOK, payInvokeCost, usedThisBattle, markUsedBattle, bpBattle, addBattleBp, invokeCostText, ownTargetCands, cpuInvokeOK
@@ -83,8 +83,8 @@ voidCore
 ## packages/engine/src/effects/02r-effects-actions-deck.js (149 lines, ~5.7k tokens)
 
 
-## packages/engine/src/effects/02s-effects-actions-soul.js (267 lines, ~7.8k tokens)
-leaveHook, sealHolder
+## packages/engine/src/effects/02s-effects-actions-soul.js (273 lines, ~8.1k tokens)
+trashSoulToo, leaveHook, sealHolder
 
 ## packages/engine/src/effects/02t-effects-actions-opp.js (339 lines, ~9.8k tokens)
 dtBoost, lifeGuardFx
@@ -92,10 +92,10 @@ dtBoost, lifeGuardFx
 ## packages/engine/src/effects/02u-effects-form-change.js (58 lines, ~2k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
 fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, _hasKw, magicTaxOn, magicTaxHit, magicTaxPay
 
-## packages/engine/src/effects/02v-effects-lane-k.js (595 lines, ~14.7k tokens)
+## packages/engine/src/effects/02v-effects-lane-k.js (596 lines, ~14.8k tokens)
 coresFromSpirits, onlySpirits, canPursuit
 
-## packages/engine/src/effects/02w-effects-indra.js (345 lines, ~8.1k tokens)
+## packages/engine/src/effects/02w-effects-indra.js (346 lines, ~8.2k tokens)
 symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonFits, leaveSummonOffer, mirageNexusOf, mirageShield, mirageCoreSafe, bounceLocked, soulDeployOffer, soulEnterHook, destroyUnpreventable, unprevPred, nexusShielded, nexusVoided, mirageSummonOffer, symReplaced, RB_ATK, rbKey, rebirthUsed, rebirthAfter, fxPickRaw, tenmaRedirect, BURST_TYPES, trashLocked
 
 ## packages/engine/src/effects/02x-effects-soul-magic.js (520 lines, ~13.6k tokens)
@@ -107,14 +107,14 @@ burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard,
 ## packages/engine/src/effects/02z-effects-khaos2.js (375 lines, ~11.1k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeDealt, lifeEachLeft, nexusGuarded, magicDiscount, cfam, ccolors, _csym, csymbols, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
-## packages/engine/src/effects/02za-generic-1.js (102 lines, ~3k tokens)
+## packages/engine/src/effects/02za-generic-1.js (102 lines, ~3.1k tokens)
 advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, actCan, actRun, heavyBusy, heavyLocked
 
 ## packages/engine/src/effects/02zb-generic-2.js (510 lines, ~14.5k tokens)
 turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, turnGrantAdd, turnGrantsOn, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, bp0Scan, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, taxMagicCands, payTaxMagic, payTaxCore, legacyExFor, EITHER_OPS, eitherOwn, payBlockTax, freeRedSyms, clashGiven, instKeyword, NO_NEXUS, notNexus, alsoNamed, deckGuard
 
-## packages/engine/src/effects/02zc-generic-3.js (348 lines, ~11.2k tokens)
-zoneHas, zoneHears, banishInstead, banishSummonOffer, FROM_KINDS, KIND_ONLY, fromKind, kindSafe, UNDER_FROM, underZone, lvCompare, crushPlus, magicOnceKey, STATIC_PARSE, showUpStatics, showUpReady, showUpCards, cpuShowUp, lifeSafeCores, FX_NAMED_RE, fxNamed, noBlockSpec, noBlockHit, noBlockLv, nxLockBusy, nexusLocked, withMirage, burstLocked, allyAtkT, costPlusTurn, sumAlso, cardSyms, noColNow, cadvBurst
+## packages/engine/src/effects/02zc-generic-3.js (369 lines, ~11.9k tokens)
+zoneHas, zoneHears, banishInstead, banishSummonOffer, FROM_KINDS, KIND_ONLY, fromKind, kindSafe, UNDER_FROM, underZone, lvCompare, crushPlus, magicOnceKey, STATIC_PARSE, showUpStatics, showUpReady, showUpCards, cpuShowUp, lifeSafeCores, FX_NAMED_RE, fxNamed, noBlockSpec, noBlockHit, noBlockLv, nxLockBusy, nexusLocked, withMirage, burstLocked, allyAtkT, costPlusTurn, sumAlso, cardSyms, noColNow, cadvBurst, PIERCE_KIND, pierceFlag
 
 ## packages/engine/src/core/03-imported-cards.js (280 lines, ~9.9k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens

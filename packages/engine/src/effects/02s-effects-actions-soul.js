@@ -165,8 +165,8 @@ Object.assign(FX_ACTIONS, {
     } },
   /* "send your Soul Core to any <name> Nexus": from the Trash, the Reserve or a card where it can leave without depleting a Spirit.
      ask:true = "you can" inside the effect (the human is asked, the CPU does it). Fires SOUL_PLACED for the Nexus. */
-  TRASH_CORES_TO: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (hasMatch(a.match) || a.toAttacker === true || a.toReserve === true || a.toLife === true || a.toSelf === true || a.toPick === true) && (a.notAttacker == null || a.notAttacker === true) && (a.perDestroyed == null || (a.perDestroyed === true && a.toSelf === true)) && (a.all == null || (a.all === true && (a.toPick === true || a.onlyCards === true))), txt: a => a.toLife ? `send ${a.n} core (not the Soul Core) from your Trash to your Life` : a.toSelf ? `send ${a.perDestroyed ? 'a core for each Spirit destroyed' : a.n + ' core(s)'} (not the Soul Core) from your Trash to this Spirit` : a.toReserve ? `send ${a.n} core (not the Soul Core) from your Trash to your Reserve` : a.toAttacker ? `send up to ${a.n} cores (not the Soul Core) from your Trash to the attacking Spirit` : `send up to ${a.n} cores (not the Soul Core) from your Trash to ${a.onlyCards ? '' : 'your Reserve and '}your matching Spirits/Nexuses${a.thenDestroyNexus ? '; when you do, destroy an opposing Nexus' : ''}`,
-    can: (c, a) => c.p.trashCores.n > 0 || !!(a && a.all && c.p.trashCores.soul),
+  TRASH_CORES_TO: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (hasMatch(a.match) || a.toAttacker === true || a.toReserve === true || a.toLife === true || a.toSelf === true || a.toPick === true) && (a.notAttacker == null || a.notAttacker === true) && (a.perDestroyed == null || (a.perDestroyed === true && a.toSelf === true)) && (a.withSoul == null || (a.withSoul === true && (a.toSelf === true || a.toReserve === true))) && (a.all == null || (a.all === true && (a.toPick === true || a.onlyCards === true))), txt: a => a.toLife ? `send ${a.n} core (not the Soul Core) from your Trash to your Life` : a.toSelf ? `send ${a.perDestroyed ? 'a core for each Spirit destroyed' : a.n + ' core(s)'} (${a.withSoul ? 'the Soul Core too' : 'not the Soul Core'}) from your Trash to this Spirit` : a.toReserve ? `send ${a.n} core (${a.withSoul ? 'the Soul Core too' : 'not the Soul Core'}) from your Trash to your Reserve` : a.toAttacker ? `send up to ${a.n} cores (not the Soul Core) from your Trash to the attacking Spirit` : `send up to ${a.n} cores (not the Soul Core) from your Trash to ${a.onlyCards ? '' : 'your Reserve and '}your matching Spirits/Nexuses${a.thenDestroyNexus ? '; when you do, destroy an opposing Nexus' : ''}`,
+    can: (c, a) => c.p.trashCores.n > 0 || !!(a && (a.all || a.withSoul) && c.p.trashCores.soul),
     run: async (c, a) => {
       let moved = 0, fixed; const got = new Map();      // fixed: a.one picks the one target for every core
       if (a.toAttacker) {
@@ -180,12 +180,12 @@ Object.assign(FX_ACTIONS, {
         if (a.all && c.p.trashCores.soul) { c.p.trashCores.soul = false; t.soul = true; moved++; }      // v671 "every core": the Soul Core too
       } else if (a.toSelf) {      // v0.197 "send a core from your Trash to this Spirit" (perDestroyed: for each Spirit the effect destroyed)
         const t = c.src; if (!c.p.spirits.includes(t)) { c.ctx.did = false; return; }
-        const m = Math.min(a.perDestroyed ? a.n * (c.ctx.destroyedN || 0) : a.n, c.p.trashCores.n); c.p.trashCores.n -= m; t.cores += m; moved = m; got.set(t, m);
+        const so = await trashSoulToo(c, a) ? 1 : 0, m = Math.min(a.perDestroyed ? a.n * (c.ctx.destroyedN || 0) : a.n - so, c.p.trashCores.n); if (so) { c.p.trashCores.soul = false; t.soul = true; } c.p.trashCores.n -= m; t.cores += m; moved = m + so; got.set(t, moved);
       } else if (a.toLife) {      // v177 "send a core, besides Soul Core, from your Trash to your Life"
         moved = Math.min(a.n, c.p.trashCores.n); c.p.trashCores.n -= moved; c.p.life += moved;
         if (moved) await fireFx(c.p, 'LIFE_UP', null, {});      // v191 "When your Life increases"
       } else if (a.toReserve) {      // v0.196 "send a core from your Trash to the Reserve"
-        moved = Math.min(a.n, c.p.trashCores.n); c.p.trashCores.n -= moved; c.p.reserve.n += moved;
+        const so = await trashSoulToo(c, a) ? 1 : 0; moved = Math.min(a.n - so, c.p.trashCores.n); c.p.trashCores.n -= moved; c.p.reserve.n += moved; if (so) { c.p.trashCores.soul = false; c.p.reserve.soul = true; moved++; }
       } else
       for (let j = 0; (a.all || j < a.n) && c.p.trashCores.n > 0; j++) {
         const L = fieldList(c.p).filter(x => fxMatch(CARDS[x.id], a.match, x) && !(a.notAttacker && x === G.attacker));      // v0.199 notAttacker: "one of your non-attacking Spirits"; v194 instance filters (match.exhausted)
@@ -222,13 +222,19 @@ FX_ACTIONS.SOUL_TRASH_TO = { chk: a => (a.self === true ? a.match == null : hasM
     if (!G.over && c.p.nexus.includes(t)) await fireFx(c.p, 'SOUL_PLACED', t, { subject: t });
   } };
 
+/* v687 TRASH_CORES_TO withSoul: the text has no "besides the Soul Core", so the Soul Core in the Trash may be one of the cores (the player is asked when other cores could fill the number) */
+async function trashSoulToo(c, a) {
+  if (!a.withSoul || !c.p.trashCores.soul) return false;
+  if (c.p.cpu || c.p.trashCores.n < a.n) return true;
+  return !!await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: 'Is the Soul Core one of the cores you take from your Trash?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key);
+}
 /* v422 leaveHook(p, s, why, battle): "when your Spirits would leave the Field due to the opponent" for the Spirit s of p. Called before it leaves; true = it stays.
    STATIC REMAIN_LIFE (to own, match): send 1 Life core to it and it remains unchanged (opposing effects only; Life >= 2). LEAVE_VOID_LIFE (once per turn, match): a Void core to your Life.
    OPP_LEAVE_DRAW {n} (to the source's owner, if): when an opposing Spirit under can't attack/block leaves due to your effect, draw n from the deckbottom (once per turn). */
 function leaveHook(p, s, why, battle) {
   if (!G || !p.spirits.includes(s)) return false;
   const q = G.p[other(p.key)], oppFx = !battle && !!G.fxBy && G.fxBy !== p.key;
-  if (!oppFx && !battle) return false;
+  if ((!oppFx && !battle) || s.noRemain) return false;
   if (oppFx && rebirthLeave(p, s)) return true;      // v573 Return to Prime
   if ((why === 'destroyed' || why === 'returned') && q.deck.length && fxEntries(s).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'REMAIN_MILL_OPP' && (!e.lv || e.lv.includes(lvNo(s))) && (oppFx || e.battle) && (e.every || s.remainOppT !== G.turnNo) && fxIf(p, q, e.if, { selfInst: s }))) {      // v0.266: every / battle / if (BS66-042)
          // v600 BS60-067: once per turn, by discarding the opposing decktop it remains, exhausted

@@ -306,7 +306,7 @@ function flagActiveField(owner, flag, subject, pred) {
    to 'oppBlockers' (+match on your attacker) protects the opposing Spirit that blocks your matching Spirit for this battle. */
 function coreSafeMode(owner, target) {
   if (!G || !target || !owner) return null;
-  if (mirageCoreSafe(owner, target) || coreSafeEvery(target)) return 'move';
+  if ((!pierced(owner, owner.mirage) && mirageCoreSafe(owner, target)) || coreSafeEvery(target)) return 'move';
   const opp = G.p[other(owner.key)];
   for (const side of [owner, opp]) for (const src of fieldList(side)) {
     const L = lvNo(src), sideOpp = side === owner ? opp : owner;
@@ -314,7 +314,7 @@ function coreSafeMode(owner, target) {
       if (e.trigger !== 'STATIC' || e.flag !== 'CORE_SAFE' || (e.lv && !e.lv.includes(L)) || (e.oc && !ocActive(src))) continue;
       if (!fxIf(side, sideOpp, e.if, { selfInst: src, srcInst: src })) continue;
       if (side === owner) {
-        if (!G.fxBy || G.fxBy === owner.key) continue;      // only opposing effects
+        if (!G.fxBy || G.fxBy === owner.key || pierced(owner, src)) continue;      // only opposing effects
         if (e.to === 'self' ? src === target : e.to === 'own' ? fxMatch(CARDS[target.id], e.match, target) && !notNexus(e, target) && !notForUlt(src, target, e.spiritOnly) : false) return e.mode;
       } else if (e.to === 'oppBlockers') {
         if (G.blocker !== target || !G.attacker || !fieldList(side).includes(G.attacker) || !fxMatch(CARDS[G.attacker.id], e.match, G.attacker)) continue;
@@ -322,7 +322,7 @@ function coreSafeMode(owner, target) {
       }
     }
   }
-  return coreFloorMark(owner, target) ? 'floor3' : null;
+  return !pierced(owner) && coreFloorMark(owner, target) ? 'floor3' : null;
 }
 const coreTakeCap = (owner, target, n) => { const mode = coreSafeMode(owner, target); return !mode ? n : mode === 'move' ? 0 : Math.max(0, Math.min(n, (target.cores || 0) - (+mode.slice(5) || 1))); };
 /* v0.37 "Cost Destruction effects" (destroy a Spirit/Ultimate with cost N or less): the limit grows with STATIC COST_DESTROY_PLUS effects of the owner's Field cards and of a Brave combined with a Nexus

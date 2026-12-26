@@ -1480,10 +1480,68 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 1}} During Set (Your Turn) Once per turn, when your “Incarnate” family Spirit/Ultimate is summoned/Advent, your counter can +1. Then, if you have five counters or more, you can draw a card.",
-   "[LV1] (Your Attack Step) While you have six counters or more, your “Ultimate Dragon” family Spirit's “BP Destruction effect”/“Cost Destruction effect” can only be prevented by Heavy Armor/Ultra Heavy Armor."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 1
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "alsoAdvent": true,
+    "once": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "family": [
+      "Incarnate"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "counterGe": 5
+      }
+     }
+    ],
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "bpDestroy",
+     "costDestroy"
+    ],
+    "by": "heavy",
+    "lv": [
+     1
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ultimate Dragon"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "counterGe": 6
+    }
+   }
   ]
  },
  {

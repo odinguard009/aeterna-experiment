@@ -259,9 +259,9 @@ Object.assign(FX_ACTIONS, {
         picked.push(t); budget -= val(t);
       }
       c.ctx.destroyed = [];
-      for (const t of picked) if (c.opp.spirits.includes(t)) { removeSpirit(c.opp, t, 'destroyed', true); c.ctx.destroyed.push(t); }
+      for (const t of picked) if (c.opp.spirits.includes(t)) { removeSpirit(c.opp, t, 'destroyed', true); if (!c.opp.spirits.includes(t)) c.ctx.destroyed.push(t); }
       checkDepletion(c.opp);
-      c.ctx.did = c.ctx.destroyed.length > 0;
+      c.ctx.destroyedN = c.ctx.destroyed.length; c.ctx.did = c.ctx.destroyedN > 0;
     } },
   /* banish one of the cards destroyed by the previous action of this effect (it moves from the Trash to the Banished zone) */
   BANISH_DESTROYED: { chk: () => true, txt: () => 'banish one of the Spirits destroyed by this effect',
