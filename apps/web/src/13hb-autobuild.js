@@ -127,7 +127,7 @@ function abAct(a, v) {
   if (a === 'ab-open') return openAutoBuild(v === 'builder' ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : '', v === 'builder' ? 'view-deckbuilder' : 'view-decks');
   if (a === 'ab-back') { AB.run++; return switchView(AB.from); }
   if (a === 'ab-key') { abFresh(); AB.key = v; AB.q = ''; AB.n = 24; }
-  else if (a === 'ab-luck') { const L = abIdeas(AB.fmt).filter(id => id !== AB.key); abFresh(); AB.key = L[Math.floor(Math.random() * L.length)] || ''; }
+  else if (a === 'ab-luck') { const L = abIdeas(AB.fmt).filter(id => id !== AB.key); abFresh(); AB.key = L[newSeed() % L.length] || ''; }
   else if (a === 'ab-moreids') AB.n += 24;
   else if (a === 'ab-set') abSet(v);
   else if (a === 'ab-more') AB.more = !AB.more;
