@@ -606,6 +606,7 @@
   "handCost",
   "handUnaffected",
   "highSpeed",
+  "highSpeedAny",
   "highSpeedAsCost",
   "highSpeedBeds",
   "highSpeedCost",
@@ -899,6 +900,7 @@
   "BY": {
    "fields": [
     "ask",
+    "bpLe",
     "cost",
     "then"
    ]
@@ -985,6 +987,7 @@
   },
   "CHOOSE_ONE": {
    "fields": [
+    "bpLe",
     "onceOpt",
     "options"
    ]
@@ -2581,6 +2584,7 @@
   },
   "SOUL_TO_NEXUS_THEN": {
    "fields": [
+    "bpLe",
     "match",
     "then"
    ]

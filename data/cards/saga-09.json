@@ -4613,7 +4613,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to your Reserve."
    },
    {
     "trigger": "STATIC",
@@ -24094,7 +24095,7 @@
       "thenSet": true
      }
     ],
-    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Immediately activate one of your set Bursts. After that Burst activates, you can set a Burst card from your Hand.",
+    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
     "once": false
    },
    {

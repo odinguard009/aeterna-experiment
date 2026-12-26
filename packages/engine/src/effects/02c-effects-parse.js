@@ -40,7 +40,7 @@ async function summonPaid(p, inst, opts) {                  // official: "summon
   let plan = null;
   if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; }
   if (p.limbo === inst) p.limbo = null; trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;
-  summon(p, inst, plan, opts); p.simul = null; if (!(opts && opts.noTribute)) await tributePay(p, inst); io.view({ type: 'board' }); await wait(350);
+  summon(p, inst, plan, opts); if (opts && opts.hs) inst.viaHS = true; p.simul = null; if (!(opts && opts.noTribute)) await tributePay(p, inst); io.view({ type: 'board' }); await wait(350);
   if (!G.over && fieldList(p).includes(inst)) await fireFx(p, 'SUMMONED', inst, opts && opts.noFx ? { noSelfFx: true } : undefined);
   return true;
 }
@@ -78,7 +78,7 @@ function parseCond(c) {
       || (k === 'ownDestroyedTurn' && (typeof v === 'boolean' || (!!v && typeof v === 'object' && Object.keys(v).every(y => ['color', 'hasTrigger'].includes(y)) && (v.color == null || COLORS.includes(v.color)) && (v.hasTrigger == null || FX_TRIGGERS.includes(v.hasTrigger)))))      // v206: the object form filters {color, hasTrigger}
       || (k === 'allHave' && allHaveShapeOK(v) && Object.keys(v).every(y => ['family', 'familyAny', 'team', 'costIn', 'color', 'spiritsOnly', 'nexusOnly'].includes(y)))
       || (k === 'ctrlFamily' && !!v && typeof v === 'object' && Array.isArray(v.any) && v.any.length > 0 && v.any.every(x => typeof x === 'string' && x) && typeof v.is === 'boolean' && Object.keys(v).every(y => ['any', 'is', 'withNexus', 'withMirage', 'soul'].includes(y)) && (v.withNexus == null || v.withNexus === true) && (v.soul == null || v.soul === true));   // v0.88 S1 (02p)
-    const okSym = ((k === 'pickedCostIn' || k === 'counterIn') && Array.isArray(v) && v.length > 0 && v.length <= 8 && v.every(Number.isInteger)) || k === 'symbolsOnGe' && !!v && typeof v === 'object' && COLORS.includes(v.color) && Number.isInteger(v.n) && v.n >= 1 && v.n <= 10 && Object.keys(v).every(y => ['color', 'n'].includes(y));      // v0.168
+    const okSym = ((k === 'pickedCostIn' || k === 'counterIn') && Array.isArray(v) && v.length > 0 && v.length <= 16 && v.every(Number.isInteger)) || k === 'symbolsOnGe' && !!v && typeof v === 'object' && COLORS.includes(v.color) && Number.isInteger(v.n) && v.n >= 1 && v.n <= 10 && Object.keys(v).every(y => ['color', 'n'].includes(y));      // v0.168
     const okMirCol = k === 'mirageColor' && Array.isArray(v) && v.length > 0 && v.every(y => COLORS.includes(y));      // v364
     const okOnlySym = k === 'onlySymbols' && COLORS.includes(v);      // v0.179
     const okByOwn = k === 'byOwnFx' && !!v && typeof v === 'object' && Array.isArray(v.family) && v.family.length > 0 && v.family.every(x => typeof x === 'string' && x);

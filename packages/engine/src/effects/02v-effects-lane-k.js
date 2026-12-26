@@ -26,9 +26,9 @@ FX_ACTIONS.OWN_LIFE_TO_VOID = {
   } };
 /* v275 HAND_TO_REMOVED {match}: cost "By putting a <X> card from your Hand face-up onto the Removed Zone, ..." (ctx.did = false when the Hand has no such card). */
 FX_ACTIONS.HAND_TO_REMOVED = {
-  chk: a => (hasMatch(a.match) || a.any === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'any', 'from', 'banish'].includes(k)) && (a.banish == null || a.banish === true) && (a.from == null || a.from === 'handOrTrash'),      // v445 any: a card of any kind (face-down); v636 from 'handOrTrash' ("by banishing a <X> card from your Hand/Trash")
-  txt: a => a.banish ? `banish a matching card from your ${a.from ? 'Hand/Trash' : 'Hand'}` : `put a ${a.any ? '' : 'matching '}card from your ${a.from ? 'Hand/Trash' : 'Hand'} face-${a.any ? 'down' : 'up'} onto the Removed Zone`,
-  cands: (c, a) => c.p.hand.concat(a.from ? c.p.trash : []).filter(h => h !== c.src && fxMatch(CARDS[h.id], a.match)),
+  chk: a => (hasMatch(a.match) || a.any === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'any', 'from', 'banish'].includes(k)) && (a.banish == null || a.banish === true) && (a.from == null || a.from === 'handOrTrash' || a.from === 'trash'),      // v445 any: a card of any kind (face-down); v636 from 'handOrTrash' ("by banishing a <X> card from your Hand/Trash")
+  txt: a => a.banish ? `banish a matching card from your ${a.from === 'trash' ? 'Trash' : a.from ? 'Hand/Trash' : 'Hand'}` : `put a ${a.any ? '' : 'matching '}card from your ${a.from ? 'Hand/Trash' : 'Hand'} face-${a.any ? 'down' : 'up'} onto the Removed Zone`,
+  cands: (c, a) => (a.from === 'trash' ? [] : c.p.hand).concat(a.from ? c.p.trash : []).filter(h => h !== c.src && fxMatch(CARDS[h.id], a.match)),
   can: (c, a) => FX_ACTIONS.HAND_TO_REMOVED.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.HAND_TO_REMOVED.cands(c, a); if (!L.length) { c.ctx.did = false; return; }

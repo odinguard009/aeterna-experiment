@@ -1,5 +1,46 @@
 [
  {
+  "id": "CB31-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "reserve"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "notKeyword": "~Clock Up"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB31-005",
   "fxComplete": true,
   "overCount": {

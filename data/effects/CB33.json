@@ -409,6 +409,65 @@
   }
  },
  {
+  "id": "CB33-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Emperor Arcana",
+        "Strength Arcana",
+        "Justice Arcana",
+        "Hierophant Arcana"
+       ]
+      },
+      "rest": "trash",
+      "diffName": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to Hand an \"Emperor Arcana\"/\"Strength Arcana\"/\"Justice Arcana\"/\"Hierophant Arcana\" family card with a different name to this Spirit. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "counterGe": 4
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Emperor Arcana",
+        "Strength Arcana",
+        "Justice Arcana",
+        "Hierophant Arcana"
+       ]
+      },
+      "rest": "trash",
+      "diffName": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) If you have four or more counters, you can activate this Spirit's (When Summoned) effect."
+   }
+  ]
+ },
+ {
   "id": "CB33-039",
   "fxComplete": false,
   "residual": [

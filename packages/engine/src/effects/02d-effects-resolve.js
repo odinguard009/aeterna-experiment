@@ -1,5 +1,5 @@
 /* an effect can resolve when at least one action that does not depend on a previous action ({"prev":true}) is possible */
-function fxCan(c, e) { return e.actions.some(a => { const d = FX_ACTIONS[a.do]; if (!d) return fxUnknown('action', a.do); return !(a.if && a.if.prev === true) && (!d.can || d.can(c, a)); }); }
+function fxCan(c, e) { return e.actions.some(a => { const d = FX_ACTIONS[a.do]; if (!d) return fxUnknown('action', a.do); return !(a.if && a.if.prev === true) && actCan(c, a); }); }
 /* run the actions of one effect. Each action sets ctx.did = false when it could not do anything; the next action can test {"prev":true/false} */
 let FX_NOW = '';
 /* Manual FAQ "About Burst" Q4 (p. 70): a Burst set by an effect cannot answer a condition that same effect meets; the set actions mark it
@@ -7,7 +7,7 @@ let FX_NOW = '';
 /** the Spirit-only flag of one action of a block: `spiritOnly` is true or the indices it covers */
 const actionSpiritOnly = (e, a) => (Array.isArray(e.spiritOnly) ? e.spiritOnly.includes(e.actions.indexOf(a)) : e.spiritOnly);
 /* v587 may: "Then, you can <action>"; nothing to do = nothing to ask. True = skipped. Also for the inner actions of ONCE, BY, CHOOSE_ONE and Show Up. */
-const maySkip = async (c, a) => !!a.may && !c.p.cpu && ((!!FX_ACTIONS[a.do].can && !FX_ACTIONS[a.do].can(c, a)) || !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key)));
+const maySkip = async (c, a) => !!a.may && !c.p.cpu && (!actCan(c, a) || !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key)));
 async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR, wave = G.wave; FX_CUR = c; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; G.wave = wave; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
 async function runActions0(c, e, trg) {
   let last = false;
@@ -27,9 +27,9 @@ async function runActions0(c, e, trg) {
     const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; if (!by) G.rbFx = null; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true || c.ctx.noPrevent === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
     for (const s of G.p[other(c.p.key)].spirits) s.lvWas = lvIndex(s);      // the level before this effect: a card depleted by it leaves from that level (official Q&A of BS57-048)
     const cw = coreWatchBegin(), hs = c.p.hand.slice();
-    try { await FX_ACTIONS[a.do].run(c, chargeAction(c, a));
-      for (let k = 1; k < tp && !G.over; k++) { newWave(); const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }
-      if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { newWave(); const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
+    try { await actRun(c, a);
+      for (let k = 1; k < tp && !G.over; k++) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }
+      if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
     } finally { G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
     await coreWatchEnd(cw); await ownDiscardCheck(c, hs);
     last = c.ctx.did !== false;

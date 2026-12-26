@@ -592,6 +592,60 @@
   }
  },
  {
+  "id": "CB30-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "zone": "hand",
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "costLe": 4
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (Opposing Attack Step) Unless the opponent sends a core from their Reserve to their Trash, they can't attack."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Cost 5 or less Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ATK_TAX",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "costLe": 30,
+    "pay": 1,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
   "id": "CB30-050",
   "fxComplete": false,
   "residual": [
@@ -747,6 +801,71 @@
    "When this Spirit-condition Brave attacks, you can destroy an opposing Spirit with the lowest cost.",
    "During Brave (When Attacks)",
    "You can destroy an opposing Spirit with the lowest cost. Also, while braved to \"Antrooper\", during this battle, this Spirit gains an extra Blue symbol."
+  ]
+ },
+ {
+  "id": "CB30-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Chemy"
+         ]
+        },
+        {
+         "familyAll": [
+          "Kamen",
+          "Creator"
+         ]
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal three cards from your decktop. Add a \"Chemy\", or a \"Kamen\" & \"Creator\" family card among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "familyAll": [
+      "Kamen",
+      "Creator"
+     ]
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "Chemy"
+       ]
+      },
+      "anyType": true
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) Once per turn, when your \"Kamen\" & \"Creator\" family Spirit attacks, you can return a \"Chemy\" from your Trash to the Hand."
+   }
   ]
  },
  {

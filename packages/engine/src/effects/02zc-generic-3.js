@@ -127,7 +127,7 @@ FX_ACTIONS.ONCE = { chk: a => typeof a.key === 'string' && !!a.key && (a.sameNam
   run: async (c, a) => {
     if (!FX_ACTIONS.ONCE.can(c, a)) { c.ctx.did = false; return; }
     FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)] = G.turnNo; let last = true, any = false;
-    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } if (await maySkip(c, x)) { last = false; continue; } c.ctx.did = true; await FX_ACTIONS[x.do].run(c, x); last = c.ctx.did !== false; if (last) any = true; }
+    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } if (await maySkip(c, x)) { last = false; continue; } c.ctx.did = true; await actRun(c, x); last = c.ctx.did !== false; if (last) any = true; }
     if (!any) delete FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)];      // declined or impossible: not used
     c.ctx.did = any;
   } };

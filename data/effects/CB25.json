@@ -1,5 +1,55 @@
 [
  {
+  "id": "CB25-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "LB"
+       ]
+      },
+      "rest": "either",
+      "peek": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal a cards from your decktop. If that's a \"LB\" family card, your counter +1. Return the revealed card to either the decktop or deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (When Attacks) (Once per turn: Same Name) Draw a card."
+   }
+  ]
+ },
+ {
   "id": "CB25-004",
   "fxComplete": true,
   "effects": [

@@ -71,7 +71,7 @@
  },
  {
   "id": "PC02-RV002",
-  "fxComplete": false,
+  "fxComplete": true,
   "magic": {
    "timing": [
     "FLASH"
@@ -81,14 +81,34 @@
    "actions": [
     {
      "do": "BP_MINUS",
-     "n": 5000,
+     "n": 7000,
      "zeroDestroy": true
+    },
+    {
+     "do": "BP_MINUS",
+     "n": 7000,
+     "zeroDestroy": true,
+     "may": true,
+     "if": {
+      "hasNameAny": [
+       "Choco",
+       "Shokou"
+      ]
+     }
+    },
+    {
+     "do": "ONCE",
+     "key": "ct",
+     "then": [
+      {
+       "do": "COUNTER",
+       "n": 1
+      }
+     ],
+     "sameName": true
     }
    ]
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  }
  },
  {
   "id": "PC02-X01",

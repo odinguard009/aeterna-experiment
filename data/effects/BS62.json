@@ -51,6 +51,74 @@
   ]
  },
  {
+  "id": "BS62-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "onlyCards": true
+     },
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "r",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "PAY_COST",
+         "n": 3
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS62-004",
   "fxComplete": true,
   "effects": [
@@ -91,6 +159,69 @@
     "to": "self",
     "perCounter": true,
     "raw": "[LV2] This Spirit gains +1000 BP for every counter you have."
+   }
+  ]
+ },
+ {
+  "id": "BS62-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "noStack": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "EXHAUST_SELF"
+      },
+      "then": [
+       {
+        "do": "TRASH_CORES_TO",
+        "n": 2,
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "Scarlet Flame"
+         ]
+        },
+        "onlyCards": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       },
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -725,6 +856,80 @@
      }
     ],
     "raw": "[LV2] When this Spirit is destroyed by an opposing effect, refresh another \"Golden Cloud\" family Spirit you control."
+   }
+  ]
+ },
+ {
+  "id": "BS62-046",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_OPP_TOP"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "pickedCostIn": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1,
+      "if": {
+       "pickedCostIn": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can reveal a card from the opposing decktop. If that card's cost is an odd number, return an opposing Spirit to the Hand. If it's an even number, put a core from the Void to your Life. Return the revealed card to the deckbottom."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ]
    }
   ]
  },

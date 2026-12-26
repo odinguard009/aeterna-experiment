@@ -78,7 +78,7 @@ async function humanAccel(inst, idx, timing) {
 /* CPU: score an Accel effect for the current board (0 = not worth it) */
 function cpuAccelScore(p, x, att, blk) {
   const opp = G.p[other(p.key)], c = { p, opp, src: x.inst, ctx: { attacker: att } }, isAtt = G.active === p.key;
-  const can = a => !FX_ACTIONS[a.do].can || FX_ACTIONS[a.do].can(c, a);
+  const can = a => actCan(c, a);
   let sc = 0;
   for (const a of x.e.actions) {
     if (a.if && a.if.prev != null) continue;

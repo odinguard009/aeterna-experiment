@@ -332,6 +332,98 @@
   ]
  },
  {
+  "id": "BS73-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "m",
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "m",
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "color": "red",
+    "n": 1,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Heavenly Demon King"
+     ],
+     "costGe": 8
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BS73-019",
   "mechanics": [
    "Mirage"
@@ -2794,7 +2886,8 @@
       "n": 1,
       "ask": true
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] (Your Main Step) (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, you can send out one of your \"Fungal Bed\" Tokens."
    },
    {
     "trigger": "OPP_SUMMONED",

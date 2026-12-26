@@ -82890,7 +82890,6 @@
   "T_ATTACKS",
   "A_SUMMON_FREE",
   "C_LEVEL",
-  "K_ULTIMATE",
   "M_OPTIONAL",
   "A_BP_MINUS"
  ],
@@ -86051,6 +86050,7 @@
   "T_SUMMONED",
   "A_SYMBOL",
   "C_LEVEL",
+  "M_THEN",
   "A_SYMBOL_PLUS"
  ],
  "CB34-RV003": [
@@ -106890,7 +106890,12 @@
   "A_SYMBOL_PLUS"
  ],
  "PC02-RV002": [
+  "A_COUNTER",
+  "A_SOUL_STATE",
+  "C_CONTROL",
+  "C_ONCE",
   "K_ULTIMATE",
+  "M_THEN",
   "A_BP_MINUS"
  ],
  "PC02-X01": [

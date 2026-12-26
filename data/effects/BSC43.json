@@ -549,6 +549,40 @@
   ]
  },
  {
+  "id": "BSC43-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "team": "CoZ12"
+    },
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "10th Diva"
+       ]
+      },
+      "anyType": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC43-053",
   "fxComplete": true,
   "effects": [

@@ -750,6 +750,74 @@
   ]
  },
  {
+  "id": "BSC40-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Producer"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Producer"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ]
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "pay": true,
+      "match": {
+       "name": [
+        "Copheena"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC40-044",
   "fxComplete": true,
   "effects": [

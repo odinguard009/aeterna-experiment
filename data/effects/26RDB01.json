@@ -1185,6 +1185,7 @@
   ],
   "fxComplete": true,
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedOnce": true,
   "highSpeedIf": {
    "trashGe": {
@@ -1415,6 +1416,7 @@
   "id": "26RDB01-042",
   "fxComplete": true,
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedOnce": true,
   "highSpeedIf": {
    "oppTurn": false,

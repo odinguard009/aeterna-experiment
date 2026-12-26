@@ -55,13 +55,33 @@
  },
  {
   "id": "CB26-005",
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}}",
-   "You can discard your entire Hand. When any \"NEXT\" family card is discarded via this effect, draw a card for each card in the opposing Hand. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3]",
-   "This Spirit's symbol is also treated as Red/Purple/White/Yellow/Blue."
-  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "DISCARD_ALL_HAND",
+     "may": true
+    },
+    {
+     "do": "DRAW",
+     "perOppHand": true,
+     "if": {
+      "discardedMatch": {
+       "family": [
+        "NEXT"
+       ]
+      }
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "types": [
+    "Spirit"
+   ]
+  },
   "effects": [
    {
     "trigger": "STATIC",
@@ -267,6 +287,55 @@
     "colors": [
      "red"
     ]
+   }
+  ]
+ },
+ {
+  "id": "CB26-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "ORIGAMI CYCLONE",
+        "ROCK BISON",
+        "Photobombing Professional"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add an \"ORIGAMI CYCLONE\"/\"ROCK BISON\"/\"Photobombing Professional\" among them to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "ORIGAMI CYCLONE",
+      "ROCK BISON"
+     ]
+    },
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"ORIGAMI CYCLONE\"/\"ROCK BISON\" attacks, exhaust an opposing Spirit."
    }
   ]
  },

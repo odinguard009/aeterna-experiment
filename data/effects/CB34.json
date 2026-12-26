@@ -776,6 +776,89 @@
   }
  },
  {
+  "id": "CB34-RV002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. Then, if you have six counters or more, send a core from an opposing Spirit to the Reserve."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "red",
+    "n": 1,
+    "match": {
+     "name": [
+      "Faiz",
+      "Kaixa",
+      "Delta",
+      "Orphnoch",
+      "Kaiseleon",
+      "Kaiseratlas",
+      "Kaiserin",
+      "Keizer",
+      "Botanikaiser",
+      "Glow-Kaiser",
+      "Kaiser-",
+      "Kaiser Belial"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "purple",
+    "n": 1,
+    "match": {
+     "name": [
+      "Faiz",
+      "Kaixa",
+      "Delta",
+      "Orphnoch",
+      "Kaiseleon",
+      "Kaiseratlas",
+      "Kaiserin",
+      "Keizer",
+      "Botanikaiser",
+      "Glow-Kaiser",
+      "Kaiser-",
+      "Kaiser Belial"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "CB34-RV011",
   "fxComplete": true,
   "effects": [

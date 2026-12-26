@@ -21,7 +21,7 @@
 | T_FROM_HAND_BLOCKED | trigger | Deploy/summon this from the Hand when your X is blocked | ALLY_BLOCKED zone:'hand' + DEPLOY_SELF | wired | 1 |
 | T_ACTIVATE | trigger | [Main] / (Flash) activated abilities | ACTIVATE | wired | 154 |
 | A_DRAW | action | Draw N cards | DRAW | wired | 495 |
-| A_COUNTER | action | Your counter +N | COUNTER | wired | 529 |
+| A_COUNTER | action | Your counter +N | COUNTER | wired | 530 |
 | A_DESTROY_BP | action | Destroy an opposing Spirit with BP N or less | DESTROY | wired | 487 |
 | A_DESTROY_NEXUS | action | Destroy an opposing Nexus | DESTROY nexus:true | wired | 123 |
 | A_BOUNCE | action | Return an opposing Spirit/Nexus to the Hand | BOUNCE_OPP | wired | 228 |
@@ -31,7 +31,7 @@
 | A_CORE_TO_SELF | action | +1 core to this card | CORE_TO_SELF | wired | 371 |
 | A_TRASH_TO_RESERVE | action | Cores from the Trash to cards/Reserve | TRASH_CORES_TO | wired | 951 |
 | A_VOID | action | Cores to/from the Void | VOID_TO_RESERVE / VOID_TO_CARD / VOID_TO_TRASH / NEXUS_CORES_TO_VOID | wired | 3001 |
-| A_SOUL_STATE | action | Enter / leave Soul State | SOUL_ENTER / SOUL_SUMMON / SOUL_RETURN | wired | 611 |
+| A_SOUL_STATE | action | Enter / leave Soul State | SOUL_ENTER / SOUL_SUMMON / SOUL_RETURN | wired | 612 |
 | A_SUMMON_FREE | action | Summon/deploy without paying the cost | SUMMON_HAND / SUMMON_SELF / SUMMON_FREE | wired | 2717 |
 | A_SUMMON_PAID | action | Summon/deploy by paying the cost (cost reduction applies) | SUMMON_HAND / SOUL_SUMMON with pay:true; Revive | wired | 0 |
 | A_RETURN_TRASH | action | Return a card from the Trash to the Hand | RETURN_TRASH | wired | 582 |
@@ -45,8 +45,8 @@
 | A_SEAL | action | Seal | SEAL action; manifest/contractAdvent "seal":true; fxIf sealed; p.lifeSoul | wired | 201 |
 | C_LIFE | condition | If your Life is N or less | lifeLe / lifeGe | wired | 228 |
 | C_COUNTER | condition | Counter N or more / C-cost | counterGe | wired | 581 |
-| C_CONTROL | condition | If you control (incl. Soul State) a named card | controlName / hasName | wired | 575 |
-| C_ONCE | condition | (Once per Turn: Same Name) | once / sameName | wired | 848 |
+| C_CONTROL | condition | If you control (incl. Soul State) a named card | controlName / hasName | wired | 576 |
+| C_ONCE | condition | (Once per Turn: Same Name) | once / sameName | wired | 849 |
 | C_OPP_TURN | condition | Opposing turn / Your turn | oppTurn | partial | 805 |
 | C_LEVEL | condition | [LV1][LV2] level gating | lv | wired | 12444 |
 | S_MUST_BLOCK | static | Must block if possible | STATIC flag MUST_BLOCK | wired | 189 |
@@ -64,7 +64,7 @@
 | K_GRANDWALKER | keyword | Grandwalker Nexus core effects | (partly via VOID_/NEXUS_ actions) | partial | 1466 |
 | K_OVER_COUNT | keyword | Over Count | card "overCount": {count, bp}; effect modifier oc:true | wired | 4 |
 | K_BRAVE | keyword | Brave (braving) | type Brave + "brave": {bp, family, name, costGe, nexus:{name}}; combineBrave / separateBrave / braveSummon | partial | 2403 |
-| K_ULTIMATE | keyword | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target | type Ultimate, summonIf (v0.56: lifeGe, ctrl = you control N or more colour/cost/family Spirits/Ultimates), lvBase 3, lvNo; v0.56 Ultimate Trigger action ULT_TRIGGER + condition utHit (compiler: inline [LVn] (When Attacks) form only); open: Ultimate Trigger level/timing missing in the Fandom export, Double/Triple Ultimate Trigger, Guard / Trigger Counter, effects printed for Spirits only still reach Ultimates | partial | 3903 |
+| K_ULTIMATE | keyword | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target | type Ultimate, summonIf (v0.56: lifeGe, ctrl = you control N or more colour/cost/family Spirits/Ultimates), lvBase 3, lvNo; v0.56 Ultimate Trigger action ULT_TRIGGER + condition utHit (compiler: inline [LVn] (When Attacks) form only); open: Ultimate Trigger level/timing missing in the Fandom export, Double/Triple Ultimate Trigger, Guard / Trigger Counter, effects printed for Spirits only still reach Ultimates | partial | 3902 |
 | K_TOKEN | keyword | Tokens | data/cards/tokens.json (type "Token Spirit" -> Spirit + token:true); action SEND_TOKEN {token,n,ask}; sendToken / tokenHome; per-player Token supply | wired | 35 |
 | K_HEAVY_EXHAUST | keyword | Heavy Exhaust | HEAVY_EXHAUST_OPP (setHeavy / refreshOne; flag heavy next to exhausted) | wired | 0 |
 | K_STANDARD_SUCCESSION | keyword | Standard: Succession / Soul Magic / Shinkai-ho | (not wired) | missing | 39 |
@@ -82,7 +82,7 @@
 | M_OPTIONAL | modifier | 'You can' = optional; 'You do' = mandatory | optional:true | wired | 6683 |
 | M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2011 |
 | M_IF_YOU_DO | modifier | 'You can X. If you do / When you've done so, Y' | if:{prev:true} | wired | 1299 |
-| M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2055 |
+| M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2057 |
 | M_UP_TO | modifier | 'Up to X' can be 0 | human may stop / choose 0 | wired | 909 |
 | M_UNSTACKABLE | modifier | (Can't Stack): same effect cannot activate more than once at the same timing | noStack (effect field) | wired | 338 |
 | M_REPLACEMENT | modifier | 'Instead' = replacement effect | (Soul State 'instead' only) | partial | 536 |
@@ -223,7 +223,7 @@
 
 ## Missing / partial tags by number of cards that need them
 
-- **K_ULTIMATE** (partial, 3903 cards): Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target. 
+- **K_ULTIMATE** (partial, 3902 cards): Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon condition summonIf, LV3+ levels, Ultimate symbol), attack and block; not a Brave or Contract Advent target. 
 - **K_BRAVE** (partial, 2403 cards): Brave (braving). {"type":"Brave","brave":{"bp":5000,"family":["Ancient Dragon"]}}
 - **K_GRANDWALKER** (partial, 1466 cards): Grandwalker Nexus core effects. Core Charge, Grand Skill/Field are per card
 - **S_UNAFFECTED** (partial, 1328 cards): Unaffected by opposing effects. Banve, Unnis, Z Thunder

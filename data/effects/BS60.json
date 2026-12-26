@@ -1906,6 +1906,7 @@
    }
   ],
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedIf": {
    "attackStep": true,
    "counterGe": 4,
@@ -5047,7 +5048,8 @@
       "costLe": 0,
       "costPerCounter": 1
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn) Once per turn, when your counter increases, you can summon from your Hand a Yellow-only Spirit card with a cost equal or inferior to your number of counters, without paying the cost."
    },
    {
     "trigger": "ACTIVATE",
@@ -5079,7 +5081,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Your Main Step) (Once per turn: Same Name) You can reveal a card from your decktop. If that is a \"Golden Cloud\" family card, your counter +2, and add that card to your Hand. Discard any remaining card."
    }
   ],
   "overCount": {

@@ -235,6 +235,31 @@
   ]
  },
  {
+  "id": "SD66-RV002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "may": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Your counter +1. Then, you can destroy an opposing 3000 BP or less Spirit/Ultimate."
+   }
+  ]
+ },
+ {
   "id": "SD66-RV003",
   "fxComplete": false,
   "residual": [

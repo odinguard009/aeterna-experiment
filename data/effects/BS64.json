@@ -472,6 +472,82 @@
   ]
  },
  {
+  "id": "BS64-034",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "once": false,
+    "if": {
+     "hasNameAny": "The Zero Partner, Wiz"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (Your Main Step) Including being in Soul State/pre-Advent condition, if you control any \"The Zero Partner, Wiz\", by exhausting this Spirit, your counter +1."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BS64-035",
   "mechanics": [
    "Excite"
@@ -1088,9 +1164,36 @@
    "bp": 5000,
    "costGe": 4
   },
+  "fxComplete": true,
   "effects": [
    {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_ALL_HAND"
+     },
+     {
+      "do": "DRAW",
+      "perOppHand": true,
+      "plusOppRemoved": true,
+      "if": {
+       "discardedMatch": {
+        "family": [
+         "Jade Thunder"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can discard your entire Hand. When this effect discards any \"Jade Thunder\" family card, draw a card for each card in the opposing Hand/Removed Zone."
+   },
+   {
     "trigger": "ATTACKS",
+    "braved": true,
     "actions": [
      {
       "do": "COUNTER",
@@ -1098,19 +1201,11 @@
      },
      {
       "do": "HEAVY_EXHAUST_OPP",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
-    "braved": true,
     "raw": "During Brave (When Attacks) Your counter +1. Then, heavy exhaust an opposing Spirit/Ultimate."
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned) You can discard your entire Hand. When this effect discards any \"Jade Thunder\" family card, draw a card for each card in the opposing Hand/Removed Zone."
   ]
  },
  {

@@ -401,8 +401,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV2] (Your Attack Step) When only the opposing Spirit is destroyed by comparing BP with your \"Dragon Emperor\" family Spirit, send a core from the opposing Life to their Reserve."
+    ]
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -425,8 +424,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[LV1][LV2] (Your Main Step) Once per turn, you can summon a Spirit card with Tribute from your Hand without using Tribute. However, any (When Summoned) effects of the Spirit can't activate."
+    }
    }
   ],
   "fxComplete": true

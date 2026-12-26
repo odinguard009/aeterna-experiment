@@ -522,7 +522,7 @@ function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" 
   if (fm && fm.if && !fxIf(p, G.p[other(p.key)], fm.if)) return false;
   if (fm && fm.effect === 'ACTIONS') {                  // v0.41: usable when at least one action has its condition met and something to act on
     const c = { p, opp: G.p[other(p.key)], src: inst, ctx: {} };
-    const can = a => { c.spiritOnly = actionSpiritOnly(fm, a); return !FX_ACTIONS[a.do].can || FX_ACTIONS[a.do].can(c, a); };
+    const can = a => { c.spiritOnly = actionSpiritOnly(fm, a); return actCan(c, a); };
     if (fm.actions.some(a => a.cost && !can(a))) return false;   // v0.43: an action marked "cost" (e.g. "by discarding a Crimson from your Hand") must be payable
     if (p.cpu && !fm.actions.some(a => !a.cost && (!a.if || (!a.if.prev && fxIf(c.p, c.opp, a.if, c.ctx))) && can(a)) && !fm.actions.every(a => a.cost)) return false;
   }

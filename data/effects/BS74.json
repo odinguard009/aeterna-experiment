@@ -3,6 +3,7 @@
   "id": "BS74-001",
   "fxComplete": true,
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedOnce": true,
   "highSpeedIf": {
    "step": "ATTACK",

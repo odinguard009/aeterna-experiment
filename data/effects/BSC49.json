@@ -332,6 +332,38 @@
   ]
  },
  {
+  "id": "BSC49-019",
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "COST_PLUS",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "n": 3
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "braved": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "During Brave [LV3] (When Attacks) Once per turn, this Spirit can refresh."
+   }
+  ]
+ },
+ {
   "id": "BSC49-022",
   "fxComplete": true,
   "highSpeed": true,
@@ -1244,12 +1276,52 @@
    "bp": 2000,
    "costGe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can discard your entire Hand (at least one card). When you've done so, draw a card for each card in the opposing Hand.",
-   "During Brave",
-   "Once per turn, when the opposing Hand increases, or cards are put onto the opposing Removed Zone, this Spirit can refresh."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_ALL_HAND"
+     },
+     {
+      "do": "DRAW",
+      "perOppHand": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can discard your entire Hand (at least one card). When you've done so, draw a card for each card in the opposing Hand."
+   },
+   {
+    "trigger": "OPP_HAND_UP",
+    "braved": true,
+    "once": true,
+    "onceKey": "hu",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_REMOVED",
+    "braved": true,
+    "once": true,
+    "onceKey": "hu",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
   ]
  },
  {

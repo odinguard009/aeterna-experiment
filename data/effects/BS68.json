@@ -34,6 +34,7 @@
    }
   ],
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedCost": 1,
   "highSpeedOnce": true,
   "highSpeedIf": {
@@ -665,6 +666,7 @@
   "id": "BS68-028",
   "fxComplete": true,
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedIf": {
    "attackStep": true,
    "oppTurn": true,

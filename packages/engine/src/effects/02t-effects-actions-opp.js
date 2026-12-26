@@ -40,7 +40,7 @@ Object.assign(FX_ACTIONS, {
   /* v0.183 (schema 38) "Destroy a Nexus" / "Destroy an exhausted Spirit you or the opponent controls": either side is a legal target for a person; the CPU only picks an opposing one (it never destroys its own card) */
   DESTROY_ANY: { chk: a => (a.kind === 'nexus' || (a.kind === 'spirit' && (a.exhaustedOnly === true || Number.isInteger(a.coresLe) || a.costLeSymbol != null || (Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000)))) && (a.costLeSymbol == null || (a.kind === 'spirit' && a.costLe == null && a.oppOnly === true && ['red', 'purple', 'green', 'white', 'yellow', 'blue'].includes(a.costLeSymbol))) && (a.oppOnly == null || (a.oppOnly === true && a.kind === 'spirit')) && (a.costLe == null || (a.kind === 'spirit' && Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.noTR == null || (a.noTR === true && a.kind === 'nexus')) && (a.braveOnly == null || (a.braveOnly === true && a.kind === 'spirit' && a.oppOnly === true)) && (a.drawIfDone == null || (a.drawIfDone === true && a.kind === 'nexus')) && Object.keys(a).every(k => ['do', 'kind', 'exhaustedOnly', 'coresLe', 'bpLe', 'costLe', 'costLeSymbol', 'oppOnly', 'drawIfOpp', 'noTR', 'drawIfDone', 'braveOnly', 'if'].includes(k)),
     txt: a => a.kind === 'nexus' ? 'destroy 1 ' + (a.noTR ? 'Nexus not in True Release' : 'Nexus') + ' (yours or the opponent\'s)' + (a.drawIfDone ? '; if one is destroyed, draw a card' : '') + (a.drawIfOpp ? '; if it was an opposing Nexus, draw a card' : '') : `destroy 1 ${a.bpLe ? a.bpLe + ' BP or less' : a.coresLe != null ? a.coresLe + ' cores or less' : 'exhausted'} Spirit (yours or the opponent\'s)`,
-    cands: (c, a) => (c.p.cpu || a.oppOnly ? [c.opp] : [c.opp, c.p]).flatMap(q => (a.kind === 'nexus' ? q.nexus.filter(x => !a.noTR || !(CARDS[x.id].trueRelease && lvNo(x) >= 2)) : q.spirits.filter(s => (!a.exhaustedOnly || s.exhausted) && (a.coresLe == null || totalCores(s) <= a.coresLe) && (!a.braveOnly || s.brave) && (!a.bpLe || bpOf(s) <= a.bpLe) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe) && (a.costLeSymbol == null || ccost(CARDS[s.id], s) <= (symbolsOn(c.p)[a.costLeSymbol] || 0))))),      // v299 costLe; v301 costLeSymbol: cost <= your Field symbols of that colour, oppOnly
+    cands: (c, a) => (c.p.cpu || a.oppOnly ? [c.opp] : [c.opp, c.p]).flatMap(q => (a.kind === 'nexus' ? q.nexus.filter(x => !a.noTR || !(CARDS[x.id].trueRelease && lvNo(x) >= 2)) : q.spirits.filter(s => !notForUlt(c.src, s, c.spiritOnly) && (!a.exhaustedOnly || s.exhausted) && (a.coresLe == null || totalCores(s) <= a.coresLe) && (!a.braveOnly || s.brave) && (!a.bpLe || bpOf(s) <= a.bpLe) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe) && (a.costLeSymbol == null || ccost(CARDS[s.id], s) <= (symbolsOn(c.p)[a.costLeSymbol] || 0))))),      // v299 costLe; v301 costLeSymbol: cost <= your Field symbols of that colour, oppOnly
     can: (c, a) => FX_ACTIONS.DESTROY_ANY.cands(c, a).length > 0,
     run: async (c, a) => {
       const t = await fxPickTarget(c, FX_ACTIONS.DESTROY_ANY.cands(c, a), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the ${a.kind === 'nexus' ? 'Nexus' : 'Spirit'} to destroy (glowing).`);
@@ -282,23 +282,23 @@ Object.assign(FX_ACTIONS, {
   /* v257 CHOOSE_ONE {options:[[actions],[actions]]}: "Do A. Or, do B." The player picks one list (the CPU takes the first one that can run); each list is 1-2 plain actions. */
   CHOOSE_ONE: { chk: a => Array.isArray(a.options) && a.options.length >= 2 && a.options.length <= 3 && a.options.every(o => Array.isArray(o) && o.length >= 1 && o.length <= 2 && o.every(x => x && x.do !== 'BY' && x.do !== 'CHOOSE_ONE' && x.if == null) && !parseActionList(o).error) && (a.onceOpt == null || (Number.isInteger(a.onceOpt) && a.onceOpt >= 0 && a.onceOpt < a.options.length)) && Object.keys(a).every(k => ['do', 'if', 'options', 'onceOpt'].includes(k)),      // v627 onceOpt: that option only once per turn per card ("Or, once per turn, ...")
     txt: a => a.options.map(o => o.map(x => FX_ACTIONS[x.do].txt(x)).join(', then ')).join(' / or, '),
-    can: (c, a) => a.options.some((o, k) => !(a.onceOpt === k && c.src.chOnce === G.turnNo) && (!FX_ACTIONS[o[0].do].can || FX_ACTIONS[o[0].do].can(c, o[0]))),
+    can: (c, a) => a.options.some((o, k) => !(a.onceOpt === k && c.src.chOnce === G.turnNo) && actCan(c, o[0])),
     run: async (c, a) => {
-      const ok = a.options.map((o, k) => !(a.onceOpt === k && c.src.chOnce === G.turnNo) && (!FX_ACTIONS[o[0].do].can || FX_ACTIONS[o[0].do].can(c, o[0]))), cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+      const ok = a.options.map((o, k) => !(a.onceOpt === k && c.src.chOnce === G.turnNo) && actCan(c, o[0])), cap = t => t.charAt(0).toUpperCase() + t.slice(1);
       if (!ok.some(Boolean)) { c.ctx.did = false; return; }
       let i = ok.indexOf(true);
       if (ok.filter(Boolean).length > 1 && !c.p.cpu) { const v = await ask({ title: `✨ ${esc(_nm(c))}`, peek: true, html: 'Choose one effect.', buttons: a.options.map((o, k) => ok[k] ? { label: cap(FX_ACTIONS.CHOOSE_ONE.txt({ options: [o] })), cls: k ? 'blue' : 'primary', value: k } : null).filter(Boolean) }, c.p.key); i = Number.isInteger(v) ? v : i; }
       c.ctx.did = true; if (i === a.onceOpt) c.src.chOnce = G.turnNo;
-      for (const x of a.options[i]) { if (G.over) return; if (!(await maySkip(c, x))) await FX_ACTIONS[x.do].run(c, x); }
+      for (const x of a.options[i]) { if (G.over) return; if (!(await maySkip(c, x))) await actRun(c, x); }
     } },
   BY: { chk: a => !!a.cost && typeof a.cost === 'object' && a.cost.do !== 'BY' && !parseActionList([a.cost]).error && Array.isArray(a.then) && a.then.length >= 1 && a.then.length <= 4 && a.then.every(x => x && x.do !== 'BY') && !parseActionList(a.then).error && (a.ask == null || typeof a.ask === 'boolean'),
     txt: a => `${a.ask ? 'you can, ' : ''}by ${FX_ACTIONS[a.cost.do].txt(a.cost)}, ${a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then ')}`,
-    can: (c, a) => { const ok = x => !FX_ACTIONS[x.do].can || FX_ACTIONS[x.do].can(c, x); return ok(a.cost) && ok(a.then[0]); },
+    can: (c, a) => { const ok = x => actCan(c, x); return ok(a.cost) && ok(a.then[0]); },
     run: async (c, a) => {
       const nm = CARDS[c.src.id].name;
       if (!FX_ACTIONS.BY.can(c, a)) { c.ctx.did = false; return; }
       if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: `You can ${esc(FX_ACTIONS.BY.txt(Object.assign({}, a, { ask: false })))}.`, buttons: [{ label: 'Do it', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) { c.ctx.did = false; return; }
-      c.ctx.did = true; await FX_ACTIONS[a.cost.do].run(c, a.cost);
+      c.ctx.did = true; await actRun(c, a.cost);
       if (c.ctx.did === false || G.over) { c.ctx.did = false; return; }
       let last = true;                                    // v0.45: {"prev":true} inside "then" tests the previous "then" action
       for (const x of a.then) {
@@ -306,7 +306,7 @@ Object.assign(FX_ACTIONS, {
         c.ctx.prev = last;
         if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; }
         if (await maySkip(c, x)) { last = false; continue; }
-        c.ctx.did = true; await FX_ACTIONS[x.do].run(c, x); last = c.ctx.did !== false;
+        c.ctx.did = true; await actRun(c, x); last = c.ctx.did !== false;
       }
       c.ctx.did = true;
     } }

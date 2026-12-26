@@ -376,6 +376,7 @@
  },
  {
   "id": "BS70-013",
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "DESTROYED",
@@ -394,11 +395,28 @@
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send a core from any opposing Spirit/Ultimate to the Reserve."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false,
+     "controlName": "Contractor Dan"
+    }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2] (Your Main Step) While you control any \"Contractor Dan\", this Spirit's symbol is also treated as Red/Green/White/Yellow/Blue."
   ]
  },
  {
@@ -508,6 +526,52 @@
      }
     ],
     "raw": "[LV2] (When Attacks) For every three Purple \"Devotee\"/\"Concluser\" family cards in your Trash, send a core from a single opposing Spirit/Ultimate to the Reserve."
+   }
+  ]
+ },
+ {
+  "id": "BS70-017",
+  "fxComplete": true,
+  "banishTo": {
+   "to": "summon"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "controlName": "Contractor Hera"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Hera\", you can draw a card."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "counterGe": 8
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 30
+     }
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) If you have eight counters or more, you can destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -1652,16 +1716,41 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash from deck via the effect of your \"Contractor Brigit\", you can add it to the Hand.",
-   "When you've done so, +1 core to one of your Grandwalker Nexuses.",
-   "{{Burst|After an opposing Spirit/Ultimate attacks}}",
-   "Refresh a Spirit you control.",
-   "Then, by paying the cost, activate this card's Flash effect.",
-   "Flash",
-   "During this battle, your Life can't be reduced."
-  ]
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Brigit"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "n": 1
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_LOCK_BATTLE"
+    }
+   ]
+  }
  },
  {
   "id": "BS70-086",

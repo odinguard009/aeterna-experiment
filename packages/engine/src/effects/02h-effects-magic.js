@@ -8,7 +8,7 @@
    STATIC NO_END_ATTACK flag for the attacker (Sunya Lv3, Crimson Crater Lv2); checked when the Magic is used and again when the battle ends.
    --------------------------------------------------------------------- */
 function endAttackLocked(by, src) {                  // true = "by" can't end the current Attack Step via effects (of card src)
-  if (G && by && (G.p[other(by.key)].noEndTurn === G.turnNo || (G.attacker && G.p[other(by.key)].noEndBattle === G.battleNo))) return true;      // v673 OPP_NO_END_ATTACK_TURN
+  if (G && by && (G.p[other(by.key)].noEndTurn === G.turnNo || (G.attacker && G.battleNo != null && G.p[other(by.key)].noEndBattle === G.battleNo))) return true;      // v673 OPP_NO_END_ATTACK_TURN
   const att = G && G.attacker, owner = att && ownerOf(att), spirit = !!src && CARDS[src.id].type === 'Spirit';
   return !!owner && owner !== by && (flagActive(owner, 'NO_END_ATTACK', att, e => !e.spiritFx || spirit) || mirageEndLock(owner, att));      // v623 spiritFx: only Spirit effects are locked      // v461 Mirage "During Set" noEnd
 }
@@ -56,12 +56,12 @@ Object.assign(FX_ACTIONS, {
     targets: (c, a) => c.p.nexus.filter(n => isGW(n) && !n.soul && fxMatch(CARDS[n.id], a.match)),
     can: (c, a) => !!soulSource(c.p) && FX_ACTIONS.SOUL_TO_NEXUS_THEN.targets(c, a).length > 0,
     run: async (c, a) => {
-      const T = FX_ACTIONS.SOUL_TO_NEXUS_THEN.targets(c, a), again = a.then.some(x => !FX_ACTIONS[x.do].can || FX_ACTIONS[x.do].can(c, x));
+      const T = FX_ACTIONS.SOUL_TO_NEXUS_THEN.targets(c, a), again = a.then.some(x => actCan(c, x));
       if (!soulSource(c.p) || !T.length) { c.ctx.did = false; return; }
       const go = c.p.cpu ? again : await ask({ title: `✨ ${esc(_pn(c))}`, html: `Send your Soul Core to ${esc(CARDS[T[0].id].name)} and activate the effect once more?`,
         buttons: [{ label: 'Send the Soul Core', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key);
       if (!go || !(await soulToNexus(c.p, T[0]))) { c.ctx.did = false; return; }
-      for (const x of a.then) { if (G.over) return; if (!FX_ACTIONS[x.do].can || FX_ACTIONS[x.do].can(c, x)) await FX_ACTIONS[x.do].run(c, x); }
+      for (const x of a.then) { if (G.over) return; if (actCan(c, x)) await actRun(c, x); }
     } },
   /* v540 END_ATTACK_NOW: "immediately end the Attack Step" (BSC32-038 Flash). Same lock as END_ATTACK_AFTER_BATTLE; the battle in progress still resolves, then the loops stop. */
   END_ATTACK_NOW: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'immediately end the Attack Step',

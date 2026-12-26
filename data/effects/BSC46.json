@@ -762,6 +762,52 @@
   ]
  },
  {
+  "id": "BSC46-RV013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "pay": false,
+      "costLe": 4,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Drifting Spirit",
+        "Diva",
+        "Investigator"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can summon a Cost 4 or less \"Drifting Spirit\"/\"Diva\"/\"Investigator\" family Spirit card from your Trash, without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) During this turn, give an opposing Spirit -7000 BP. Destroy it when it's brought to 0 BP."
+   }
+  ]
+ },
+ {
   "id": "BSC46-X01",
   "fxComplete": false,
   "residual": [

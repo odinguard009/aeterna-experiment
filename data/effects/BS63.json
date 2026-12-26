@@ -55,6 +55,68 @@
   }
  },
  {
+  "id": "BS63-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "costLe": 3,
+      "pay": true,
+      "may": true,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "if": {
+       "hasNameAny": "Wanderer Dan's Bladra"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, including being in Soul State/pre-advent condition, if you control any \"Wanderer Dan's Bladra\", you can summon a Cost 3 or less \"Scarlet Flame\" family Spirit card from your Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card. Then, for every two counters you have, this Spirit gains +2000 BP."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 2000,
+    "to": "self",
+    "per": {
+     "type": "Counter",
+     "div": 2
+    },
+    "attackingOnly": true
+   }
+  ]
+ },
+ {
   "id": "BS63-006",
   "mechanics": [
    "Mirage"
@@ -63,6 +125,62 @@
   "residual": [
    "{{mirage|Cost 3 ()}} During Set Flash - (Either Attack Step) Once per turn, by banishing a “Scarlet Flame” family card from your Trash, summon a Cost 3 or less “Scarlet Flame” family Spirit card from your Hand.",
    "[LV1][LV2] (When Summoned) Return a \"Blade Contract\" family Spirit card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS63-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "from": "trash",
+       "banish": true,
+       "match": {
+        "family": [
+         "Scarlet Flame"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS",
+        "free": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Opposing Attack Step) By banishing a \"Scarlet Flame\" family card from your Trash, summon this card from the Hand, without paying the cost."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Scarlet Flame"
+     ]
+    }
+   }
   ]
  },
  {
@@ -195,11 +313,83 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While you have six counters or more, this card in Hand is Cost 3.",
-   "{{Burst|After your Spirit is destroyed by the Opponent}} Summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) You can destroy an opposing 10000 BP or less Spirit. Then, once per turn, if you have six counters or more, this Spirit can refresh."
+  "fxComplete": true,
+  "handCost": {
+   "n": 3,
+   "if": {
+    "counterGe": 6
+   }
+  },
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "types": [
+    "Spirit"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "r",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true
+       }
+      ],
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "r",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true
+       }
+      ],
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -446,27 +636,75 @@
  },
  {
   "id": "BS63-033",
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 1,
+         "to": "anySpirit"
+        }
+       ],
+       [
+        {
+         "do": "REVEAL_PICK",
+         "n": 4,
+         "match": {
+          "name": [
+           "Lampo"
+          ]
+         },
+         "rest": "bottom"
+        }
+       ]
+      ],
+      "if": {
+       "handLe": 3
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "not": {
+        "handLe": 3
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can put a core from the Void to any of your Spirit. Or, if you have three cards or less in Hand, you can reveal four cards from your decktop. Add a \"Lampo\" among them to your Hand. Return any remaining cards to the deckbottom."
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
      2
     ],
+    "spiritOnly": true,
+    "if": {
+     "counterGe": 5
+    },
     "actions": [
      {
       "do": "HEAVY_EXHAUST_OPP",
-      "n": 1,
-      "if": {
-       "counterGe": 5
-      }
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Attacks) If you have five counters or more, heavy exhaust an opposing Spirit."
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can put a core from the Void to any of your Spirit. Or, if you have three cards or less in Hand, you can reveal four cards from your decktop. Add a \"Lampo\" among them to your Hand. Return any remaining cards to the deckbottom."
   ]
  },
  {

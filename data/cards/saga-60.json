@@ -32769,14 +32769,42 @@
   "image": "PB42-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can draw a card. Then, including being in Soul State, if you control any \"Gavv\", by -2 your counters, draw a card from the deckbottom.",
-   "[LV1][LV2] This Spirit's symbol is also treated as Yellow."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "COUNTER_PAY",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "DRAW_BOTTOM",
+        "n": 1
+       }
+      ],
+      "if": {
+       "hasName": "Gavv"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card. Then, including being in Soul State, if you control any \"Gavv\", by -2 your counters, draw a card from the deckbottom."
+   },
    {
     "trigger": "STATIC",
     "flag": "ALSO_TREATED",
@@ -36360,11 +36388,11 @@
   "families": [
    "Incarnate"
   ],
-  "text": "Flash\nDuring this turn, give an opposing Spirit/Ultimate -5000 BP. Destroy the Spirit/Ultimate that has its BP brought to 0 by this effect.",
+  "text": "Flash\nDuring this turn, give an opposing Spirit/Ultimate -7000 BP. Destroy it when it's brought to 0 BP. This effect can be activated one more time if you control any \"Choco\", including being in Soul State/pre-advent condition. Then, (Once per Turn: Same Name) your counter +1.",
   "image": "PC02-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PC",
   "magic": {
@@ -36376,14 +36404,34 @@
    "actions": [
     {
      "do": "BP_MINUS",
-     "n": 5000,
+     "n": 7000,
      "zeroDestroy": true
+    },
+    {
+     "do": "BP_MINUS",
+     "n": 7000,
+     "zeroDestroy": true,
+     "may": true,
+     "if": {
+      "hasNameAny": [
+       "Choco",
+       "Shokou"
+      ]
+     }
+    },
+    {
+     "do": "ONCE",
+     "key": "ct",
+     "then": [
+      {
+       "do": "COUNTER",
+       "n": 1
+      }
+     ],
+     "sameName": true
     }
    ]
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  }
  },
  {
   "id": "PC02-X01",
@@ -86215,13 +86263,30 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2][LV3] (When Attacks)",
-   "Your counter +1. Then, you can destroy an opposing 3000 BP or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "may": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Your counter +1. Then, you can destroy an opposing 3000 BP or less Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "SD66-RV003",
@@ -87337,13 +87402,57 @@
   "image": "SD68-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - (Opposing Attack Step) (Once per Turn: Same Name) Including being in Soul State, if you control any \"Contractor Apollon\", you can summon this card from the Hand. When you've done so, you can deploy one of your \"Contractor Apollon\" from Soul State, without paying the cost.",
-   "[LV2][LV3] (When Destroyed by the Opponent) Destroy an opposing Spirit/Ultimate with one symbol or less."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true,
+     "hasName": "Contractor Apollon"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "DEPLOY_NAMED_TRASH_SOUL",
+      "name": "Contractor Apollon",
+      "soulOnly": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Opposing Attack Step) (Once per Turn: Same Name) Including being in Soul State, if you control any \"Contractor Apollon\", you can summon this card from the Hand. When you've done so, you can deploy one of your \"Contractor Apollon\" from Soul State, without paying the cost."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "symbolsLe": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Destroy an opposing Spirit/Ultimate with one symbol or less."
+   }
+  ]
  },
  {
   "id": "SD68-002",
@@ -87598,13 +87707,81 @@
   "image": "SD68-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "When this card was sent to the Trash from deck by your \"Apollon\" Grandwalker Nexus' effect, you can add it to the Hand. When you've done so, you can +1 core to any Red Grandwalker Nexus you control.",
-   "Flash Destroy either an opposing 10000 BP or less Spirit, or an opposing 15000 BP or less Ultimate. If you control any \"Contractor Apollon\", increase the limit of this \"BP Destruction effect\" by +10000."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Apollon"
+    ]
+   },
+   "add": true,
+   "gwCore": 1,
+   "gwColor": "red"
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 10000,
+        "match": {
+         "type": "Spirit"
+        }
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 15000,
+        "ultimate": true
+       }
+      ]
+     ],
+     "if": {
+      "not": {
+       "controlName": "Contractor Apollon"
+      }
+     }
+    },
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 20000,
+        "match": {
+         "type": "Spirit"
+        }
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 25000,
+        "ultimate": true
+       }
+      ]
+     ],
+     "if": {
+      "controlName": "Contractor Apollon"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "SD68-007",
@@ -87722,14 +87899,58 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "C",
-  "residual": [
-   "Flash - (Opposing Attack Step)",
-   "(Once per Turn: Same Name) You can summon this card from your Hand if you control \"The FlameWheelContractor Apollon\", including Soul State. When you've done so, you can deploy your \"The FlameWheelContractor Apollon\" in Soul State, without paying the cost.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Your counter +1, and draw a card."
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true,
+     "hasName": "Contractor Apollon"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "DEPLOY_NAMED_TRASH_SOUL",
+      "name": "Contractor Apollon",
+      "soulOnly": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Opposing Attack Step) (Once per Turn: Same Name) You can summon this card from your Hand if you control \"The FlameWheelContractor Apollon\", including Soul State. When you've done so, you can deploy your \"The FlameWheelContractor Apollon\" in Soul State, without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Your counter +1, and draw a card."
+   }
   ]
  },
  {
@@ -87990,13 +88211,49 @@
   "image": "SD69-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) Your counter +1. Then, destroy an opposing Nexus, and when destroys, draw a card.",
-   "[LV1][LV2] When this Spirit would leave the Field due to opposing effects, if you control any \"Contractor Brahma\", including those being in Soul State, you can send out one of your \"Rig Avatar Dragon\" Tokens."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "thenDraw": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, destroy an opposing Nexus, and when destroys, draw a card."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true,
+     "hasName": "Contractor Brahma"
+    },
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "SD69-TOKEN-RAD",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "SD69-002",
@@ -88177,13 +88434,58 @@
   "image": "SD69-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}} Draw two cards. Then, by paying the cost, activate this card's Flash effect.",
-   "Flash Destroy an opposing 10000 BP or less Spirit/Ultimate. Or, including being in Soul State, if you control any \"Contractor Brahma\", send out one of your \"Rig Avatar Dragon\" Tokens."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 10000
+       }
+      ],
+      [
+       {
+        "do": "SEND_TOKEN",
+        "token": "SD69-TOKEN-RAD",
+        "n": 1
+       }
+      ]
+     ],
+     "if": {
+      "hasName": "Contractor Brahma"
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "if": {
+      "not": {
+       "hasName": "Contractor Brahma"
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "SD69-RV001",
@@ -88219,14 +88521,60 @@
   "image": "SD69-RV001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Destroy an opposing 7000 BP or less Spirit, and draw a card. Then, by sending a core from your \"Brahma\" Grandwalker Nexus to the Void, your counter +2.",
-   "[LV2][LV3]",
-   "All your \"Ancient Dragon\" family Spirits can't return from the Field to the Hand/Deck by opposing effects."
-  ],
-  "note": "Reprint of BS48-005 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name)."
+  "fxComplete": true,
+  "note": "Reprint of BS48-005 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "name": "Brahma"
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit, and draw a card. Then, by sending a core from your \"Brahma\" Grandwalker Nexus to the Void, your counter +2."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ancient Dragon"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "SD69-RV002",
