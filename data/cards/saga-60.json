@@ -4493,7 +4493,11 @@
    "white": 2
   },
   "symbols": 0,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Compass"
   ],
@@ -27370,7 +27374,11 @@
    "yellow": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Primal",
    "Avatar",
@@ -28069,7 +28077,11 @@
   "cost": 6,
   "reduction": {},
   "symbols": 0,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "This Nexus card can't be deployed unless six costs is paid.\n\n[LV1] (Your End Step)\nIf you control Red/Purple/Green/White/Yellow/Blue Spirits, one of each, both players return all their cards to their decks and shuffle, and send all cores other than those in Life to the Void. Then, both players put six cores from the Void to their Reserve, draw two cards, play rock-paper-scissor to determine the playing order, and the game restarts from Turn 1. This effect can only be used by either you or the opponent once per game.",
   "image": "PB13-05.png",
@@ -38564,7 +38576,11 @@
    "green",
    "red"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{Mirage|Cost 2}}\nDuring Set\nOnce per turn, when opposing Spirits/Nexuses would leave the Field, or become heavily exhausted due to your effects or your Spirits, you can send the (Soul Core) from your Trash any of your \"NEXT\" family Spirits.\n\n[LV1]\nWhen your \"WILD TIGER\"/\"BARNABY BROOKS Jr.\" would leave the Field due to the opponent, besides (Soul Core), by sending three cores from your Trash to the Void, up to two of those Spirits remain on the Field in the same condition.",
   "image": "PC10-004.png",
@@ -81895,7 +81911,11 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Knight\"/\"Camelot\"-named Purple Spirit attacks, send a core from any opposing Spirit to the Reserve, and if it is depleted, draw a card.\n\n[LV1] (Either Attack Step)\nWhen you summon a Spirit card via Immortality, you can fulfill two of its reduction symbols. This effect can only be used once per turn.",
   "image": "SD59-RV005.png",
@@ -82325,7 +82345,11 @@
    "white": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{Mirage|Cost 3 ((Purple Core)(White Core))}}\nDuring Set (Opposing Attack Step)\nYour Life can't be reduced by attacks of opposing Spirits/Ultimates with one core on them.\n\n[LV1] (When Deployed)\nBy discarding a card from your Hand, draw a card.",
   "image": "SD60-008.png",
@@ -83838,7 +83862,11 @@
   "symbolColors": [
    "purple"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "NERV"
   ],
@@ -84340,7 +84368,11 @@
   "symbolColors": [
    "white"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Proximate",
    "Astroblazer"
@@ -84977,18 +85009,22 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Incarnate"
   ],
-  "text": "[LV1][LV2] (Your Attack Step)\nIf the first attack of the turn is made by your Ultimate, draw a card.\n\n[LV2] (Your Attack Step)\nWhen an opposing Spirit is destroyed by comparing BP, destroy an opposing Nexus.",
+  "text": "{{mirage|Cost 1}}\nDuring Set (Your Attack Step)\nWhen your \"Incarnate\" family Spirit/Ultimate attacks, your counter +1.\n\n[LV1] (Start of Your Attack Step)\n(Can't Stack) If you have five counters or less, your counter +1. Or, if you have six counters or more, during this turn, all your \"Incarnate\" family Spirits/Ultimates get +1 cost.",
   "image": "SD64-RV007.png",
   "block": "P",
   "saga": 60,
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2] (Your Attack Step) If the first attack of the turn is made by your Ultimate, draw a card.",
-   "[LV2] (Your Attack Step) When an opposing Spirit is destroyed by comparing BP, destroy an opposing Nexus."
+   "{{mirage|Cost 1}} During Set (Your Attack Step) When your \"Incarnate\" family Spirit/Ultimate attacks, your counter +1.",
+   "[LV1] (Start of Your Attack Step) (Can't Stack) If you have five counters or less, your counter +1. Or, if you have six counters or more, during this turn, all your \"Incarnate\" family Spirits/Ultimates get +1 cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C"
@@ -86242,7 +86278,11 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Scarlet Flame"
   ],
@@ -87086,7 +87126,11 @@
   "symbolColors": [
    "ultimate"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Incarnate"
   ],
@@ -89637,7 +89681,11 @@
    "blue": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "S.E.E.S.",
    "Priestess Arcana"

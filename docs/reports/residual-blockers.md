@@ -7,7 +7,7 @@ Patterns are hints, not a parser: always read the clause before wiring.
 
 | Tag | Status | Cards | Clauses | Meaning |
 |---|---|---|---|---|
-| K_ULTIMATE | partial | 3347 | 4537 | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon conditi |
+| K_ULTIMATE | partial | 3347 | 4538 | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon conditi |
 | K_BRAVE | partial | 2124 | 3177 | Brave (braving) |
 | K_GRANDWALKER | partial | 1293 | 1504 | Grandwalker Nexus core effects |
 | S_UNAFFECTED | partial | 1024 | 1061 | Unaffected by opposing effects |
@@ -15,7 +15,7 @@ Patterns are hints, not a parser: always read the clause before wiring.
 | C_OPP_TURN | partial | 696 | 716 | Opposing turn / Your turn |
 | K_MIRAGE | partial | 558 | 687 | Mirage |
 | A_REVEAL_DECK | partial | 518 | 519 | Reveal N cards from the decktop and pick |
-| T_MIRAGE_LIFE | partial | 479 | 522 | [During Set] when a Life is reduced |
+| T_MIRAGE_LIFE | partial | 480 | 523 | [During Set] when a Life is reduced |
 | A_SYMBOL | partial | 433 | 440 | Extra symbol / symbol change |
 | K_ACCEL | partial | 418 | 461 | Accel: use this card's Accel effect from the Hand by paying the Accel cost; the  |
 | M_REPLACEMENT | partial | 413 | 415 | 'Instead' = replacement effect |
@@ -73,11 +73,11 @@ keeps, not the blocker itself; the actionable list is the "Blockers" section abo
 
 | Tag | Status | Cards | Clauses | Meaning |
 |---|---|---|---|---|
-| C_LEVEL | wired | 9621 | 17186 | [LV1][LV2] level gating |
+| C_LEVEL | wired | 9621 | 17185 | [LV1][LV2] level gating |
 | M_OPTIONAL | wired | 5659 | 7481 | 'You can' = optional; 'You do' = mandatory |
 | T_ATTACKS | wired | 4336 | 5107 | (When Attacks) |
 | T_SUMMONED | wired | 3455 | 3556 | (When Summoned) |
-| K_ULTIMATE | partial | 3347 | 4537 | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon conditi |
+| K_ULTIMATE | partial | 3347 | 4538 | Ultimate (card type). Since v0.46 Ultimate cards can be summoned (summon conditi |
 | A_SUMMON_FREE | wired | 2451 | 2562 | Summon/deploy without paying the cost |
 | A_VOID | wired | 2356 | 2801 | Cores to/from the Void |
 | K_BRAVE | partial | 2124 | 3177 | Brave (braving) |
@@ -102,7 +102,7 @@ keeps, not the blocker itself; the actionable list is the "Blockers" section abo
 | A_SOUL_STATE | wired | 494 | 554 | Enter / leave Soul State |
 | A_RETURN_TRASH | wired | 494 | 506 | Return a card from the Trash to the Hand |
 | C_COUNTER | wired | 488 | 488 | Counter N or more / C-cost |
-| T_MIRAGE_LIFE | partial | 479 | 522 | [During Set] when a Life is reduced |
+| T_MIRAGE_LIFE | partial | 480 | 523 | [During Set] when a Life is reduced |
 | A_LIFE_TO_RESERVE | wired | 465 | 470 | Send Life to the Reserve |
 | C_CONTROL | wired | 452 | 468 | If you control (incl. Soul State) a named card |
 | T_DURING_BRAVE | wired | 443 | 570 | [During Brave]: the effect works only while a Brave is combined with this Spirit |
@@ -113,25 +113,25 @@ keeps, not the blocker itself; the actionable list is the "Blockers" section abo
 | A_DESTROY_BP | wired | 404 | 417 | Destroy an opposing Spirit with BP N or less |
 | T_DESTROYED | partial | 401 | 410 | (When Destroyed) |
 | T_ALLY_SUMMONED | wired | 388 | 430 | When your target Spirit is summoned (Neo-Core Charge) |
-| A_COUNTER | wired | 381 | 394 | Your counter +N |
+| A_COUNTER | wired | 382 | 396 | Your counter +N |
 | A_BP_MINUS | partial | 375 | 390 | Give opposing Spirits -N BP (this turn) |
-| F_OTHER_NOSTACK | wired | 356 | 365 | "Your other X" and "(Can't Stack)" |
+| F_OTHER_NOSTACK | wired | 357 | 366 | "Your other X" and "(Can't Stack)" |
 | A_DISCARD_OPP | partial | 346 | 363 | Opponent discards |
-| T_ALLY_ATTACKS | wired | 342 | 347 | When your X attacks |
+| T_ALLY_ATTACKS | wired | 343 | 348 | When your X attacks |
 | A_REVEAL_ADD | partial | 328 | 329 | Reveal cards from the Deck top, add matching cards, discard the rest |
 | A_SYMBOL_PLUS | wired | 291 | 294 | this Spirit gains extra symbols during this battle |
 | A_MILL | wired | 288 | 288 | Send cards from the top of your Deck to the Trash (discard from the decktop) |
 | A_CORE_TO_SELF | wired | 281 | 380 | +1 core to this card |
 | T_ALLY_LOST | partial | 281 | 285 | When your Spirit is depleted/destroyed by the opponent |
 | K_ARMOR | partial | 266 | 277 | Armor / Heavy Armor / Ultra Armor: unaffected by opposing effects of the listed  |
-| M_UNSTACKABLE | wired | 253 | 258 | (Can't Stack): same effect cannot activate more than once at the same timing |
+| M_UNSTACKABLE | wired | 254 | 259 | (Can't Stack): same effect cannot activate more than once at the same timing |
 | A_DESTROY_COST | wired | 228 | 229 | destroy an opposing Spirit/Ultimate by cost: Cost N or less, cost equal or infer |
 | A_BANISH | partial | 215 | 228 | Banish |
 | A_CANT_ATTACK_BLOCK | partial | 201 | 201 | An opposing Spirit/Ultimate can't attack/block during this game |
 | T_DESTROYED_OPP | partial | 199 | 202 | (When Destroyed by the Opponent) |
 | A_END_ATTACK | wired | 197 | 198 | End the Attack Step |
+| T_START_ATTACK | wired | 196 | 199 | (Start of Your Attack Step) |
 | S_CANT_PREVENT | partial | 196 | 196 | Can't be prevented/negated |
-| T_START_ATTACK | wired | 195 | 198 | (Start of Your Attack Step) |
 | A_BOUNCE | wired | 187 | 190 | Return an opposing Spirit/Nexus to the Hand |
 | A_SEAL | wired | 179 | 246 | Seal |
 | T_BATTLE_WIN | partial | 174 | 178 | (When Battles) when only the opposing Spirit is destroyed by BP comparison |
@@ -153,8 +153,8 @@ keeps, not the blocker itself; the actionable list is the "Blockers" section abo
 | T_OPP_HAND_UP | wired | 103 | 103 | When the opposing Hand increases |
 | T_ACTIVATE | wired | 96 | 96 | [Main] / (Flash) activated abilities |
 | A_VOID_TO_MATCHING | wired | 94 | 94 | Put a core from the Void each to several matching Spirits/Nexuses |
-| A_DESTROY_NEXUS | wired | 93 | 93 | Destroy an opposing Nexus |
 | A_BRAVE_AS_SPIRIT | partial | 92 | 93 | an effect summons a Brave card (from the Hand or revealed cards) as a Spirit wit |
+| A_DESTROY_NEXUS | wired | 92 | 92 | Destroy an opposing Nexus |
 | A_DISCARD_HAND | wired | 88 | 89 | Discard cards from your Hand (the cost of "by discarding a card from your Hand,  |
 | A_DRAW_BOTTOM | wired | 81 | 82 | Draw from the bottom of the Deck |
 | K_MANIFEST | wired | 76 | 77 | Manifest / Ultra Manifest |

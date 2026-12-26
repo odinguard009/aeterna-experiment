@@ -13314,7 +13314,11 @@
    "blue": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Azure Wave"
   ],
@@ -18099,7 +18103,11 @@
    "green": 3
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Jade Thunder"
   ],
@@ -18132,7 +18140,11 @@
    "yellow": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Golden Cloud"
   ],
@@ -30459,7 +30471,11 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Your Main Step)\n(Once per Turn: Same Name) You can discard a Purple-only \"NERV\" family card from your Hand. When you've done so, draw two cards.\n\n[LV1] (Your Main Step)\n(Once per Turn: Same Name) You can return an \"Ikari Gendo\"/\"Unit-13\"/\"The Spear of Longinus\"/\"Additional Impact\" from your Trash to the Hand.",
   "image": "CB23-043.png",
@@ -31632,7 +31648,11 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{mirage|Cost 3 ( (Purple Core) (Purple Core))}}\nDuring Set (Either Attack Step)\nWhen your “Unit-01” would leave the Field due to opposing effects, by sending a core from your Life to that “Unit-01”, the “Unit-01” that has core put on it remains on the Field, exhausted.\n\n[LV1]\n(Can't Stack) The effect of your “Ikari Shinji” can draw +1 card.",
   "image": "CB23-XX01.png",
@@ -44987,7 +45007,11 @@
   "cost": 1,
   "reduction": {},
   "symbols": 0,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{Mirage|Cost 1}}\nDuring Set\nOnce per turn, when opposing Spirits would leave the Field due to your “NEXT” family effects, or your \"NEXT\" family Spirits, you can send the (Soul Core) from your Trash to any of your Spirits.\n\n[LV1] (Your Turn)\nWhen your \"NEXT\" family Spirit made the first summon/Advent of the turn, draw a card.",
   "image": "CB26-073.png",
@@ -45027,7 +45051,11 @@
   "cost": 2,
   "reduction": {},
   "symbols": 0,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{Mirage|Cost 1}}\nDuring Set (Your End Step)\nIf your “NEXT” family Spirit has advented during this turn, you can send the (Soul Core) from your Trash to the Reserve.\n\n[LV1]\n(Once per turn: Same Name) When the opponent summons/advents any Spirit, you can reveal three cards from your decktop. Among them, add a “NEXT” family Spirit card to your Hand. Discard any remaining cards.",
   "image": "CB26-074.png",

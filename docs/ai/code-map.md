@@ -95,7 +95,7 @@ fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, _h
 ## packages/engine/src/effects/02v-effects-lane-k.js (595 lines, ~14.7k tokens)
 coresFromSpirits, onlySpirits, canPursuit
 
-## packages/engine/src/effects/02w-effects-indra.js (343 lines, ~8.1k tokens)
+## packages/engine/src/effects/02w-effects-indra.js (345 lines, ~8.1k tokens)
 symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonFits, leaveSummonOffer, mirageNexusOf, mirageShield, mirageCoreSafe, bounceLocked, soulDeployOffer, soulEnterHook, destroyUnpreventable, unprevPred, nexusShielded, nexusVoided, mirageSummonOffer, symReplaced, RB_ATK, rbKey, rebirthUsed, rebirthAfter, fxPickRaw, tenmaRedirect, BURST_TYPES, trashLocked
 
 ## packages/engine/src/effects/02x-effects-soul-magic.js (520 lines, ~13.6k tokens)

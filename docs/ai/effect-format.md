@@ -749,9 +749,10 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - `OPP_CORES_TO_RESERVE allTargets untilOne both: true` = every Spirit/Ultimate of both players keeps one core (a Soul Core counts as that core). Conditions `viaBurst`, `subjFromTrash`. `per` / `eachPer` take a `match`. Card field `costPer {match, nexus?, n, max}`. `BOUNCE_OPP all` follows its `to`.
   - `REVEAL_PICK all + eachName: true` = one each of the differently named cards (`diffName` = not this card's own name). `DESTROY_NEXUS_ALL noFx: true`. `REFRESH_SPIRIT` sets the picked Spirit for `pickedMatch`. A keyword printed as a head template (`{{Assault|1}}`) counts for `keyword` matches; `Mani` = Manifest.
   - Actions: `SUMMON_THIS {payN?}` (from the Hand or Trash), `SELF_TO_REMOVED`, `OPP_DESTROYS_NEXUS`, `DESTROY_NEXUS_ANY {n, noFx}`, `DESTROY_EVERY drawEach`, `REFRESH_SPIRIT noAttack: 'unbraved'`, `OWN_NEXUS_CORE_TO_VOID gw`; match `exact: true` = the whole card name.
-- v676 / v677 (second batch of v0.280.0):
+- v676 to v678 (second batch of v0.280.0):
   - A Burst runs its actions through the same `runAct` as every other effect: `timesPer`, `againPer` and `may` work in it, and what it does counts as an effect of its owner (`NO_DESTROY_OPP`, `NEXUS_SAFE_OPP`, `byOppFx`).
   - `BY` that is declined or can't be paid no longer stops the sentences after it; the next action reads `if: {prev: false}`. Only `cost: true` stops the rest.
   - `DESTROY` of a card that can't be destroyed gives `prev: false` ("if you couldn't destroy"). `SUMMON_SELF` also summons a Brave from its Burst.
   - `MIRAGE_SET*` replaces a set Mirage (the old one returns to the Hand); a card that says "if no Mirage is set" has `if: {mirageSet: false}`. Zone `mirage` also carries `NO_OPP_BURST` and `UNBLOCKABLE_LOW`.
   - `NO_OPP_BURST mode: 'step'`, STATIC `attackingOnly`, `contractAdvent.turn: 'OPP'`, `BLOCK_EXHAUSTED_TURN to: 'self'`, `OPP_CORES_TO_RESERVE targets` up to 4, `SYMBOLS_ZERO_OPP pick ult force`, `timesPer: {per: {type: 'Destroyed'}}`.
+  - STATIC `SET_NO_DISCARD {if}` = "this set card can't be discarded by the opponent" (it can still be looked at or returned); `SET_UNAFFECTED` stays for "is unaffected by opposing effects".

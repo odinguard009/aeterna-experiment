@@ -8720,7 +8720,11 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Flag",
    "Vermillion Contract",
@@ -8749,7 +8753,11 @@
    "yellow": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Flag",
    "Supreme Contract",
@@ -8778,7 +8786,11 @@
    "blue": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Flag",
    "Sea Contract",

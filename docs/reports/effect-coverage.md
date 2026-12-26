@@ -6,24 +6,24 @@
 |---|---|---|---|---|---|
 | T_SUMMONED | trigger | (When Summoned) | SUMMONED | wired | 4523 |
 | T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5365 |
-| T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 429 |
+| T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 430 |
 | T_ALLY_BLOCKED | trigger | When your X is blocked | ALLY_BLOCKED | wired | 160 |
 | T_ALLY_SUMMONED | trigger | When your target Spirit is summoned (Neo-Core Charge) | ALLY_SUMMONED | wired | 441 |
 | T_ADVENT | trigger | (When Advents) | ADVENT | wired | 564 |
-| T_START_ATTACK | trigger | (Start of Your Attack Step) | START_ATTACK | wired | 224 |
+| T_START_ATTACK | trigger | (Start of Your Attack Step) | START_ATTACK | wired | 225 |
 | T_ALLY_LIFE_HIT | trigger | When your X reduces the opposing Life | ALLY_LIFE_HIT | wired | 224 |
 | T_ALLY_LOST | trigger | When your Spirit is depleted/destroyed by the opponent | ALLY_LOST | partial | 307 |
 | T_OPP_HAND_UP | trigger | When the opposing Hand increases | OPP_HAND_UP | wired | 116 |
-| T_MIRAGE_LIFE | trigger | [During Set] when a Life is reduced | MIRAGE_OWN_LIFE / MIRAGE_OPP_LIFE | partial | 528 |
+| T_MIRAGE_LIFE | trigger | [During Set] when a Life is reduced | MIRAGE_OWN_LIFE / MIRAGE_OPP_LIFE | partial | 529 |
 | C_MIRAGE_SET | condition | While a Mirage is set (any / of a given colour) | if.mirageSet (boolean) / if.mirageColor (array of colours; the set Mirage must carry one of them) | wired | 124 |
 | T_REVEALED | trigger | When revealed from the deck | REVEALED (+ actions MIRAGE_SET, DEPLOY_SELF) | partial | 166 |
 | T_ALLY_DESTROYS | trigger | When your X destroys an opposing Spirit | ALLY_DESTROYS (battle only) | partial | 18 |
 | T_FROM_HAND_BLOCKED | trigger | Deploy/summon this from the Hand when your X is blocked | ALLY_BLOCKED zone:'hand' + DEPLOY_SELF | wired | 1 |
 | T_ACTIVATE | trigger | [Main] / (Flash) activated abilities | ACTIVATE | wired | 154 |
 | A_DRAW | action | Draw N cards | DRAW | wired | 495 |
-| A_COUNTER | action | Your counter +N | COUNTER | wired | 530 |
+| A_COUNTER | action | Your counter +N | COUNTER | wired | 531 |
 | A_DESTROY_BP | action | Destroy an opposing Spirit with BP N or less | DESTROY | wired | 487 |
-| A_DESTROY_NEXUS | action | Destroy an opposing Nexus | DESTROY nexus:true | wired | 123 |
+| A_DESTROY_NEXUS | action | Destroy an opposing Nexus | DESTROY nexus:true | wired | 122 |
 | A_BOUNCE | action | Return an opposing Spirit/Nexus to the Hand | BOUNCE_OPP | wired | 228 |
 | A_BANISH | action | Banish | MAGIC_FX BANISH_BP_LE / BANISH_DESTROYED | partial | 257 |
 | A_BP_PLUS | action | +N BP this turn | BP_PLUS / STATIC bp | wired | 1828 |
@@ -84,7 +84,7 @@
 | M_IF_YOU_DO | modifier | 'You can X. If you do / When you've done so, Y' | if:{prev:true} | wired | 1299 |
 | M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2057 |
 | M_UP_TO | modifier | 'Up to X' can be 0 | human may stop / choose 0 | wired | 909 |
-| M_UNSTACKABLE | modifier | (Can't Stack): same effect cannot activate more than once at the same timing | noStack (effect field) | wired | 338 |
+| M_UNSTACKABLE | modifier | (Can't Stack): same effect cannot activate more than once at the same timing | noStack (effect field) | wired | 339 |
 | M_REPLACEMENT | modifier | 'Instead' = replacement effect | (Soul State 'instead' only) | partial | 536 |
 | P_PRIORITY | rule | Priority: cannot > must > do = can; cannot be prevented > unaffected > cannot activate | v0.58: can't-block removes blockers before MUST_BLOCK; unaffected Spirits are not bound by MUST_BLOCK; ignoreImmune beats unaffected | partial | 0 |
 | P_SIMULTANEOUS | rule | Simultaneous triggers: continuous effects first, then triggered; the turn player orders within a category | fireFx ordering (owner only) | partial | 0 |
@@ -122,7 +122,7 @@
 | A_NEXUS_CORES_TO_SELF | action | Send cores from your Nexus to this Spirit | NEXUS_CORES_TO_SELF | wired | 4 |
 | A_SELF_TO_HAND | action | Return this Spirit to your Hand | SELF_TO_HAND | wired | 57 |
 | S_EXTRA_REDUCTION | static | All your matching cards gain an extra reduction symbol | STATIC flag EXTRA_REDUCTION ({color, n, match, lv}) | partial | 15 |
-| F_OTHER_NOSTACK | flag | "Your other X" and "(Can't Stack)" | effect flags other / noStack | wired | 457 |
+| F_OTHER_NOSTACK | flag | "Your other X" and "(Can't Stack)" | effect flags other / noStack | wired | 458 |
 | K_UNLEASH | keyword | SA Unleash N: when the trigger happens, you can send N cores from the named Grandwalker Nexus to this Spirit; the rest applies only when you did | BY {cost: NEXUS_CORES_TO_SELF {n,name}, then: [...]} (Vajrawurm, Agateram) | wired | 117 |
 | A_LIFE_TO_TRASH | action | Send opposing Life to the Trash (optionally one per differently named <family> Brave you control) | OPP_LIFE_TO_TRASH {n | perBraveNames} | wired | 79 |
 | S_OPP_NO_BLOCK | static | (Your Attack Step) the opponent can't block | OPP_NO_BLOCK {minLv} at START_ATTACK; noBlockActive() empties the blocker list while the source stays at minLv | partial | 52 |
@@ -234,7 +234,7 @@
 - **K_MIRAGE** (partial, 607 cards): Mirage. 
 - **A_SYMBOL** (partial, 548 cards): Extra symbol / symbol change. Magma Call Flash
 - **M_REPLACEMENT** (partial, 536 cards): 'Instead' = replacement effect. 
-- **T_MIRAGE_LIFE** (partial, 528 cards): [During Set] when a Life is reduced. Other Mirage triggers (Flash, Soul State) are not wired
+- **T_MIRAGE_LIFE** (partial, 529 cards): [During Set] when a Life is reduced. Other Mirage triggers (Flash, Soul State) are not wired
 - **A_BP_MINUS** (partial, 478 cards): Give opposing Spirits -N BP (this turn). {"do":"BP_MINUS","n":3000}
 - **K_ACCEL** (partial, 473 cards): Accel: use this card's Accel effect from the Hand by paying the Accel cost; the card then goes where the text says (usually the Removed Zone). BS68-045
 - **K_ARMOR** (partial, 441 cards): Armor / Heavy Armor / Ultra Armor: unaffected by opposing effects of the listed colours. BS02-040, BS14-035, BS17-035, BS20-035

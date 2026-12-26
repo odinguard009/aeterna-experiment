@@ -34759,7 +34759,11 @@
    "yellow": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Pilot",
    "School"
@@ -34882,7 +34886,11 @@
    "blue": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Crew",
    "CB"
@@ -39820,7 +39828,11 @@
    "white": 2
   },
   "symbols": 0,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "Including when this Nexus is deployed, cores can't be put onto, or moved from this Nexus, besides via your \"Geats\" Contract Spirit's effect, including those that are in Soul State/pre-advent condition. Also, this Nexus is unaffected by opposing effects.\n\n[LV1] (Your Attack Step)\nWhen the number of cores on this Nexus increases:\nWhen it becomes 1/2/3/4, you can draw a card;\nWhen it becomes 3/4/5, you can destroy an opposing Spirit/Ultimate;\nWhen it becomes 4/6, you can put two cores from the Void to any of your Spirits;\nWhen it becomes 7, you win the game.",
   "image": "CB30-065.png",

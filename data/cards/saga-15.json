@@ -10402,7 +10402,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SET_UNAFFECTED",
+    "flag": "SET_NO_DISCARD",
     "if": {
      "nexusGe": {
       "n": 1,
@@ -49291,7 +49291,11 @@
    "purple",
    "red"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{mirage|Cost 3 ( (Red Core) (Purple Core))}}\nDuring Set Flash - (Your Attack Step)\nOnce per turn, you can summon a Red/Purple \"Kaiju\"/\"Zetton\" from your Hand/Trash. This effect doesn't trigger Core Charge.\n\n[LV1]\nYour \"Kaiju\"/\"Belial\"/\"Zetton\" Spirits can't be returned to the Hand/Deck by opposing effects.",
   "image": "CB32-049.png",
@@ -49369,7 +49373,11 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Your Main Step)\nYou can pay two costs to summon one of your \"Geed\" Contract Cards from Soul State/pre-advent condition. When you've done so, draw a card.\n\n[LV1] (Your Attack Step)\nWhen your \"Geed\"/\"Zero\"/\"Zett\" attacks, by discarding a card from your Hand, during this battle, that target's color is treated as colorless. When you've done so, if your counter is four or more, you can send cores from an opposing Spirit to the Reserve until one core remains.",
   "image": "CB32-051.png",
@@ -53937,7 +53945,11 @@
   "symbolColors": [
    "blue"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Persona",
    "Priestess Arcana"
@@ -54116,7 +54128,11 @@
   "symbolColors": [
    "purple"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Shadow",
    "Dark Hour"

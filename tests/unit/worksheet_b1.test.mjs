@@ -179,6 +179,7 @@ test('no complete Spirit or Nexus names a level it does not have', () => {
   // v0.269.0: BS25-044 and BS38-013 had [LV3] from the wiki; the official text says LV2.
   const dir = new URL('../../data/cards/', import.meta.url), bad = [];
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) for (const c of JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))) {
+    if (c.type === 'Nexus' && !(c.levels || []).length && /\[LV1\]/.test(c.text || '')) bad.push(c.id);      // v0.280.0: 40 Nexuses had no Level 1
     if (!['Spirit', 'Nexus'].includes(c.type) || !c.fxComplete) continue;
     const m = [...(c.text || '').matchAll(/\[LV(\d)\]/g)].map(x => +x[1]);
     if (m.length && Math.max(...m) > (c.levels || []).length) bad.push(c.id);

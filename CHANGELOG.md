@@ -4,6 +4,24 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.280.0
+- **111 more complete cards from BS60 on: 3,792 in all, each sentence tested.** New standard: a card counts as complete only when every printed sentence is shown to act when its condition holds and to do nothing when it does not (about 100 new tests). Each new card was also read twice against its official Japanese text.
+- **Bursts follow the same rules as every other effect.** Until now they had their own path:
+  - a Burst destroyed Spirits that "can't be destroyed by opposing effects"; three old Magic cards did too (BS09-069, BS14-094, BS20-074);
+  - "you can" inside a Burst was done without asking (12 cards, for example BS72-X07 and BS74-034);
+  - "for every N" in a Burst was ignored (CB30-043); a Brave could not summon itself from its Burst.
+- **Other rules corrected for many cards at once:**
+  - an unpaid "by paying X" stopped the sentences after it, which stand on their own (BS34-077, BSC22-022, BS35-058, BS74-083);
+  - "+N to your BP destruction limit" did not count when the game looked for a target;
+  - "you can summon this card from the Hand" takes cores from the whole Field unless the card has High Speed (10 cards);
+  - "couldn't destroy" is true for a protected target; "During Advent" works on effects you activate;
+  - a Brave that gives its Spirit the highest level did nothing; so did a Nexus that puts a core on itself (BS66-070);
+  - the end of the Attack Step could be locked before the first battle;
+  - a new Mirage set by an effect replaces the one that is set, which returns to the Hand (official Q&A), unless the card says "if no Mirage is set" (BS60-015, BS76-002, BS75-007).
+- Corrected on single cards: BS73-070 raises the cost of your own cards only; BS70-037, BS74-029 and BS74-056 protect the cores of Spirits, not of Ultimates; BS69-063, BS74-034 and BSC48-054 can't be discarded while set but can be returned to the Hand; two copies of BS36-031 or BS40-037 each name an attacker; 41 Nexus cards had no Level 1 (one of them complete, the others partial).
+- Samples: two times 100 cards (about 30 of each had been read before), two kinds of mistakes, both corrected on every card that had them.
+- Not checked: a real phone. Known limits: "On Stage" does not exist yet; older complete cards are brought to the new standard step by step, the most used ones first.
+
 ## v0.279.0
 - **124 more complete cards from BS60 on: 3,681 in all.** Each was read twice against its official Japanese text. Every complete card was also run in the engine, and the answers of the official card Q&A (all sets) were read and turned into about 60 tests.
 - **Rules corrected for many cards at once, after the official Q&A:**

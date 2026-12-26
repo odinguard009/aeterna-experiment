@@ -1895,7 +1895,6 @@
      1,
      2
     ],
-    "noStack": true,
     "optional": true,
     "actions": [
      {
@@ -31703,7 +31702,11 @@
    "blue": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "[LV1] (Either Attack Step)\nWhen your \"Ultraman Orb\"-named Spirit would activate its (When Advents) effect, before that effect activates, you can use the following effect:\nReveal three cards from your decktop. Among them, add one of each card targeted by the (When Advents) effect to your Hand. Discard any remaining cards.",
   "image": "CB01-055.png",

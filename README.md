@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not in this repository or the file. The web version shows official art, loaded from the official card site; you can also import your own images (Library).
 
 ## Status
-Current build: **v0.279.0** (15,666 of 15,668 cards playable, 3,792 complete). Download `aeterna-v0.279.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.280.0** (15,666 of 15,668 cards playable, 3,792 complete). Download `aeterna-v0.280.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.280.0 | 2026-12-26 | 111 more complete cards from BS60 on, each sentence tested; Bursts follow the same rules as other effects |
 | v0.279.0 | 2026-12-26 | 124 more complete cards from BS60 on; card effects tested against the official card Q&A |
 | v0.278.0 | 2026-12-26 | 100 more complete cards from BS60 on; combine conditions of 102 Braves corrected |
 | v0.277.0 | 2026-12-25 | All complete cards read against their text; about 200 corrected; new recorded music and effects |
@@ -89,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.236.0 | 2026-11-15 | PF8 owner requests (S1-S4): Lane K stays paused. No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.235.7 | 2026-11-13 | Lane: PF fix plan (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.235.6 | 2026-11-13 | Lane: PF fix plan (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
-| v0.235.5 | 2026-11-13 | Lane: PF7, owner requests of 2026-11-13 (phone and Play page). No card change: complete 3,213, playable 15,548 / 15,550. |
 
 ## Architecture
 ```mermaid

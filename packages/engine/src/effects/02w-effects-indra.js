@@ -227,8 +227,10 @@ Object.assign(FX_ACTIONS, {
       c.ctx.did = false; const b = c.opp.burst; if (!b || burstSetSafe(c.opp)) return;
       log(`${_pn(c)}: the opposing Burst is looked at (${CARDS[b.id].name}).`);
       if (CARDS[b.id].type !== 'Spirit') return;
-      if (await burstOnDiscard(c.opp, b)) return;
-      c.opp.burst = null; b.mirage = false; c.opp.trash.push(b); log(`${_pn(c)}: the opposing Burst is discarded.`); c.ctx.did = true;
+      if (!burstSetSafe(c.opp, true)) {      // a set card that can't be discarded stays; the Life part still happens
+        if (await burstOnDiscard(c.opp, b)) return;
+        c.opp.burst = null; b.mirage = false; c.opp.trash.push(b); log(`${_pn(c)}: the opposing Burst is discarded.`); c.ctx.did = true;
+      }
       await FX_ACTIONS.LIFE_TO_RESERVE.run(c, { do: 'LIFE_TO_RESERVE', n: 1 });
     } } });
 

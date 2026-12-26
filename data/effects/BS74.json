@@ -1231,7 +1231,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SET_UNAFFECTED",
+    "flag": "SET_NO_DISCARD",
     "to": "self"
    },
    {
