@@ -10,7 +10,7 @@ export function oracleCases(cards) {
     if (!complete(c) || c.type !== 'Spirit') continue;
     for (const e of c.effects || []) {
       const acts = e.actions || [], a = acts[0], raw = e.raw || '';
-      if (!['SUMMONED', 'ATTACKS'].includes(e.trigger) || acts.length !== 1 || e.if || e.optional || e.once || e.match || e.braved || e.alsoBlocks || a.if || a.may || !raw) continue;
+      if (!['SUMMONED', 'ATTACKS'].includes(e.trigger) || acts.length !== 1 || e.if || e.oc || e.optional || e.once || e.match || e.braved || e.alsoBlocks || a.if || a.may || !raw) continue;
       let m, kind = null, n = 0;
       if (a.do === 'DRAW' && !a.per && !a.nPer && (m = raw.match(/\bDraw (a|one|two|three|four|five|\d+) cards?\b(?! (?:per|for each))/)) && !/(?:If|if|When|Then|then|Also|also)[^.]*\bDraw/.test(raw.replace(/^[^)]*\)\s*/, ''))) { kind = 'draw'; n = num(m[1]); }
       if (a.do === 'CRUSH' && typeof a.n === 'number' && (m = raw.match(/[Dd]iscard (a|one|two|three|four|five|\d+) cards? from the opposing decktop/))) { kind = 'crush'; n = num(m[1]); }
