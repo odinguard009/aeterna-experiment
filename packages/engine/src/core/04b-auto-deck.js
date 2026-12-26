@@ -95,7 +95,7 @@ function adRecipes(format, skip) {
 function adRand(seed) { let a = (seed >>> 0) || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 /* what the parts of the score weigh against each other (measured with tools/auto_deck_bench.mjs, docs/reports/auto-deck-bench.md) */
-const AD_W = { own: 1, key: 1, tie: 1.2, recipe: 1.5, ref: 1, shape: 1, curve: 3, copies: 1, cheap: 6, cheapN: 11, mid: 4.2, midE: 3.7, oldE: 1, lvc: .15, stop: .2, rush: -.15 };
+const AD_W = { own: 1, key: 1, tie: 1.2, recipe: 1.5, ref: 1, shape: 1, curve: 3, copies: 1, cheap: 10, cheapN: 13, mid: 3.9, midE: 3.4, oldE: 1, lvc: .15, stop: .2, rush: -.15 };
 /** key: the Key Card. o: {format, prefs, seed, avoid: earlier decks to differ from, pool (adPoolSteps), skip: recipe ids not to learn from (bench)}
  *  -> {cards, key, name, why: {id: [text]}, notes: [text], bars: {attack, defence, removal, draw, cores, speed}, ok} or {error} */
 function autoDeck(key, o = {}) { const it = autoDeckSteps(key, o); let s = it.next(); while (!s.done) s = it.next(); return s.value; }
