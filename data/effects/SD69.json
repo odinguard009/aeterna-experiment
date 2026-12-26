@@ -44,6 +44,74 @@
   ]
  },
  {
+  "id": "SD69-002",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Ancient Dragon"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "optional": true,
+    "match": {
+     "family": [
+      "Concluser",
+      "Creation"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "counterGe": 4
+    },
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT_ALLY",
+      "ignoreImmune": true
+     }
+    ],
+    "raw": "{{Mirage|Cost 2 ((Red Core))}} During Set (Your Attack Step) All your \"Ancient Dragon\" family Spirits gain +3000 BP. Also, while you have four counters or more, all your \"Concluser\"/\"Creation\" family Spirits can target and attack an opposing Spirit/Ultimate. This effect can't be prevented by opposing effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and draw a card."
+   }
+  ]
+ },
+ {
   "id": "SD69-005",
   "fxComplete": false,
   "residual": [

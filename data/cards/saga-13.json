@@ -19234,16 +19234,86 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set (Either Attack Step) Once per turn, when your “Scarlet Flame” family Spirit is summoned, you can Contract Advent a \"Blade Contract\" family Spirit card from your Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2][LV3] (When Summoned/ Attacks) Destroy an opposing 2000 BP or less Spirit. For each Spirit you control, increase the limit of this \"BP Destruction effect\" by +1000."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "ADVENT_HAND",
+      "match": {
+       "family": [
+        "Blade Contract"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 2000,
+      "bpPer": {
+       "n": 1000,
+       "per": {
+        "type": "Spirit"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 2000,
+      "bpPer": {
+       "n": 1000,
+       "per": {
+        "type": "Spirit"
+       }
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS63-009",
@@ -23979,16 +24049,119 @@
   "image": null,
   "block": "63",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When your Life is reduced by the opponent, including being in Soul State/pre-advent condition, if you control any \"Terad\"/\"Oboro\"/\"Gataru\"/\"Vrick\"/\"Fermat\"/\"Raon\", you can summon this card from the Hand, treating all its reduction symbols fulfilled. When you've done so, put a core from the Void to your Life.",
-   "[LV1][LV2][LV3][LV4] (When Summoned/Attacks) Once per turn, destroy an opposing one-symbol Spirit/Ultimate. Also, if you have six counters or more, destroy an opposing Spirit/Ultimate with two symbols or more."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "byOpp": true,
+     "hasNameAny": [
+      "Terad",
+      "Oboro",
+      "Gataru",
+      "Vric",
+      "Fermat",
+      "Raon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "reduceAll": true
+     },
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "once": true,
+    "onceKey": "d",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 2
+      },
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "once": true,
+    "onceKey": "d",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 2
+      },
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS63-XX01",
@@ -31711,18 +31884,74 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ( (Red Core))}}",
-   "During Set (Your Attack Step)",
-   "While your “Kamen” & “Roaring Azure” family Spirit is attacking, that Spirit gains +5000 BP, and the opponent can't end the Attack Step via effects.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Send three cores from an opposing Grandwalker Nexus to the Void. Also, at the end of battle, you can set this Spirit without paying the cost. When you do, return your originally set Mirage to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ],
+     "type": "Spirit"
+    },
+    "attackingOnly": true
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "SELF_TO_MIRAGE",
+        "may": true
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -32068,17 +32297,69 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main - {{Change|Cost 4 ( (Red Core) (Red Core))}}",
-   "(Once per Turn: Same Name) Return a \"Kamen\" & \"Roaring Azure\" family Spirit card from the Trash to your Hand. After this effect resolves, either discard this card, or replace one of your Cost 6 or less \"Kamen\" & \"Roaring Azure\" family Spirit with this card in refreshed state.",
-   "[LV2][LV3] Ultra Clash (When Attacks)",
-   "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 4,
+    "reduction": {
+     "red": 2
+    }
+   },
+   "actions": [
+    {
+     "do": "ONCE",
+     "key": "t",
+     "then": [
+      {
+       "do": "RETURN_TRASH",
+       "match": {
+        "familyAll": [
+         "Kamen",
+         "Roaring Azure"
+        ],
+        "type": "Spirit"
+       }
+      }
+     ],
+     "sameName": true
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   }
   ]
  },
  {
@@ -32163,17 +32444,54 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Change|Cost 3 ( (Red Core))}}",
-   "Destroy an opposing Brave. After this effect resolves, either discard this card, or replace one of your Cost 6 or less \"Kamen\" & \"Roaring Azure\" family Spirit with this card in refreshed state.",
-   "[LV2] Ultra Clash (When Attacks)",
-   "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 3,
+    "reduction": {
+     "red": 1
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY_BRAVE"
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   }
   ]
  },
  {
@@ -32208,17 +32526,67 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Change|Cost 5 ( (Red Core) (Red Core) (Red Core))}}",
-   "Destroy an opposing one-symbol Spirit. After this effect resolves, either discard this card, or replace one of your Cost 6 or less \"Kamen\" & \"Roaring Azure\" family Spirit with this card in refreshed state.",
-   "[LV2] Flash - (When Attacks)",
-   "Once per turn, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 5,
+    "reduction": {
+     "red": 3
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit",
+      "symbolsGe": 1,
+      "symbolsLe": 1
+     }
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -32549,16 +32917,64 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Can't Stack) When your \"Kamen\" & \"Roaring Azure\" family Spirit is blocked, you can return this card from the Trash to your Hand.",
-   "Flash - {{Change|Cost 7 ( (Red Core) (Red Core) (Red Core) (Red Core))}}",
-   "Destroy three opposing Spirits with 12000 BP or less, and the effects of the destroyed Spirits can't activate. After this effect resolves, either discard this card, or replace one of your Cost 6 or less \"Kamen\" & \"Roaring Azure\" family Spirit with this card in refreshed state."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 7,
+    "reduction": {
+     "red": 4
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 12000,
+     "n": 3,
+     "noFx": true
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   }
   ]
  },
  {
@@ -43340,19 +43756,102 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Antonio\"/\"ROCK BISON\"|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] (When Advents/Attacks)",
-   "Once per turn, heavy exhaust an opposing Spirit. Then, you can summon an \"ORIGAMI CYCLONE\" from your Hand, without paying the cost.",
-   "[LV2][LV3] (When Attacks)",
-   "You can target and attack an opposing exhausted Spirit. Also, when only the opposing Spirit is destroyed by comparing BP, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Antonio",
+    "ROCK BISON"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "h",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "name": [
+        "ORIGAMI CYCLONE"
+       ]
+      },
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "h",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "name": [
+        "ORIGAMI CYCLONE"
+       ]
+      },
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "state": "exhausted",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2,
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -44816,17 +45315,64 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "When your \"BLUE ROSE\"/\"GOLDEN RYAN\" advents, you can draw a card. When you've done so, discard a card from your Hand.",
-   "[LV2] Flash - (Either Attack Step)",
-   "Once per turn, including being in Soul State/pre-advent condition, if you control any \"Karina\"/\"Ryan\", during this turn, an opposing Spirit can't attack/block."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "BLUE ROSE",
+      "GOLDEN RYAN"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "hasNameAny": [
+      "Karina",
+      "Ryan"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ]
+   }
   ]
  },
  {

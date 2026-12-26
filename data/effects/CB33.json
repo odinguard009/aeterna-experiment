@@ -344,6 +344,62 @@
   }
  },
  {
+  "id": "CB33-031",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "blue": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MAGIC_USED",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Persona"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SYMBOLS_SET",
+      "n": 2,
+      "color": "blue",
+      "may": true
+     }
+    ],
+    "raw": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}} During Set (Your Turn) When you use a \"Persona\" family Magic card, during this turn, you can have one of your Spirits fixed as having two Blue symbols."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Persona",
+        "Justice Arcana"
+       ]
+      },
+      "rest": "trash",
+      "diffName": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to Hand a \"Persona\"/\"Justice Arcana\" family card with a different name to this Spirit. Discard any remaining cards."
+   }
+  ]
+ },
+ {
   "id": "CB33-033",
   "fxComplete": false,
   "residual": [

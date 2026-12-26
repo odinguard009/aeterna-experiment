@@ -477,6 +477,98 @@
   ]
  },
  {
+  "id": "BS66-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "if": {
+     "handLe": 5,
+     "viaFxOf": {
+      "type": "Spirit",
+      "color": "green"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "counterGe": 4,
+     "hasNameAny": "Lampo"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 2
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) (Once per Turn: Same Name) If you have four counters or more, and including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", you can pay two costs to summon this card from the Hand. When you've done so, exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) (Once per Turn: Same Name) If you have four counters or more, and including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", you can pay two costs to summon this card from the Hand. When you've done so, exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS66-026",
   "mechanics": [
    "Contract Advent"

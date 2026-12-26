@@ -1,5 +1,74 @@
 [
  {
+  "id": "CB24-001",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ],
+     "type": "Spirit"
+    },
+    "attackingOnly": true
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true
+     }
+    ],
+    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) While your “Kamen” & “Roaring Azure” family Spirit is attacking, that Spirit gains +5000 BP, and the opponent can't end the Attack Step via effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "SELF_TO_MIRAGE",
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send three cores from an opposing Grandwalker Nexus to the Void. Also, at the end of battle, you can set this Spirit without paying the cost. When you do, return your originally set Mirage to the Hand."
+   }
+  ]
+ },
+ {
   "id": "CB24-002",
   "fxComplete": true,
   "effects": [
@@ -96,6 +165,177 @@
   ]
  },
  {
+  "id": "CB24-007",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 4,
+    "reduction": {
+     "red": 2
+    }
+   },
+   "actions": [
+    {
+     "do": "ONCE",
+     "key": "t",
+     "then": [
+      {
+       "do": "RETURN_TRASH",
+       "match": {
+        "familyAll": [
+         "Kamen",
+         "Roaring Azure"
+        ],
+        "type": "Spirit"
+       }
+      }
+     ],
+     "sameName": true
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
+  ]
+ },
+ {
+  "id": "CB24-009",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 3,
+    "reduction": {
+     "red": 1
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY_BRAVE"
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "[LV2] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
+  ]
+ },
+ {
+  "id": "CB24-010",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 5,
+    "reduction": {
+     "red": 3
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit",
+      "symbolsGe": 1,
+      "symbolsLe": 1
+     }
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB24-014",
   "fxComplete": true,
   "effects": [
@@ -145,6 +385,64 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus, and the effects of the destroyed Nexus can't activate. When this effect destroys, this Spirit refreshes."
+   }
+  ]
+ },
+ {
+  "id": "CB24-016",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 7,
+    "reduction": {
+     "red": 4
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 12000,
+     "n": 3,
+     "noFx": true
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "Flash - {{Change|Cost 7 ( (Red Core) (Red Core) (Red Core) (Red Core))}} Destroy three opposing Spirits with 12000 BP or less, and the effects of the destroyed Spirits can't activate. After this effect resolves, either discard this card, or replace one of your Cost 6 or less \"Kamen\" & \"Roaring Azure\" family Spirit with this card in refreshed state."
    }
   ]
  },

@@ -188,10 +188,81 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set (Either Attack Step) Once per turn, when your “Scarlet Flame” family Spirit is summoned, you can Contract Advent a \"Blade Contract\" family Spirit card from your Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2][LV3] (When Summoned/ Attacks) Destroy an opposing 2000 BP or less Spirit. For each Spirit you control, increase the limit of this \"BP Destruction effect\" by +1000."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "ADVENT_HAND",
+      "match": {
+       "family": [
+        "Blade Contract"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 2000,
+      "bpPer": {
+       "n": 1000,
+       "per": {
+        "type": "Spirit"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 2000,
+      "bpPer": {
+       "n": 1000,
+       "per": {
+        "type": "Spirit"
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/ Attacks) Destroy an opposing 2000 BP or less Spirit. For each Spirit you control, increase the limit of this \"BP Destruction effect\" by +1000."
+   }
   ]
  },
  {
@@ -1807,6 +1878,117 @@
   "residual": [
    "[LV1][LV2][LV3] Enchain (When Attacks) The opponent chooses one among the following: Core Step/Draw Step/Main Step/Attack Step. On the next turn, the chosen step doesn't occur for the opponent. Each step of your Enchain can only be chosen once per game.",
    "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Blue-only \"Astroblazer\"/\"Azure Contract\"/\"King Contract\" family Spirit attacks, activate this Spirit's Enchain."
+  ]
+ },
+ {
+  "id": "BS63-X09",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "byOpp": true,
+     "hasNameAny": [
+      "Terad",
+      "Oboro",
+      "Gataru",
+      "Vric",
+      "Fermat",
+      "Raon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "reduceAll": true
+     },
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "once": true,
+    "onceKey": "d",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 2
+      },
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "once": true,
+    "onceKey": "d",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 2
+      },
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   }
   ]
  },
  {

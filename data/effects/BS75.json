@@ -950,11 +950,51 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "You can put any number of this card in deck.",
-   "(Once per Turn: Same Name) When summoning this card, if you control any \"Contractor Ra-Harakhti\", this card can become Cost 1.",
-   "{{Mirage|Cost 2 ()}} During Set (When Set) +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses. Then, by paying one cost, exhaust an opposing Spirit."
+  "fxComplete": true,
+  "costAlt": {
+   "cost": 1,
+   "once": true,
+   "if": {
+    "controlName": "Contractor Ra-Harakhti"
+   }
+  },
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Ra-Harakhti"
+       ],
+       "grandwalker": true
+      }
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "{{Mirage|Cost 2 ( (Green Core))}} During Set (When Set) +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses. Then, by paying one cost, exhaust an opposing Spirit."
+   }
   ]
  },
  {

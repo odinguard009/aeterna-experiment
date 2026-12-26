@@ -125,9 +125,11 @@ function csymbols(card, inst) {
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
   const bc = !noBrave && inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
-  if (!inst || !G || G.step !== 5 || card.type !== 'Spirit') return card.cost + bc;
+  if (!inst || !G || G.step !== 5) return card.cost + bc;
+  const turnUp = costPlusTurn(card, inst);
+  if (card.type !== 'Spirit') return card.cost + turnUp + bc;
   const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
-  let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (e.to === 'self' ? f === inst : !inst.exhausted && (card.families || []).some(x => (e.match.family || []).includes(x)))) n += e.n;      // to self: exhausted too (BSC49-019)
+  let n = turnUp; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (e.to === 'self' ? f === inst : !inst.exhausted && (card.families || []).some(x => (e.match.family || []).includes(x)))) n += e.n;      // to self: exhausted too (BSC49-019)
   return card.cost + n + bc;
 }
 
@@ -172,7 +174,7 @@ function changeView(card) {
   return v;
 }
 const effCostM = (p, card) => effCost(p, changeView(card));
-const _chgCands = (p, a) => p.spirits.filter(s => !isUlt(s) && (CARDS[s.id].families || []).includes(a.family) && ccost(CARDS[s.id], s) <= a.costLe);
+const _chgCands = (p, a) => p.spirits.filter(s => !isUlt(s) && (a.match ? fxMatch(CARDS[s.id], a.match) : cfam(CARDS[s.id], s).includes(a.family)) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe));      // match: read on the printed card ("original cost")
 function changeRep(p, inst) {
   const t = inst.chg; inst.chg = null;
   if (!t || !p.spirits.includes(t)) return magicToTrash(p, inst);
@@ -193,8 +195,8 @@ FX_ACTIONS.CHANGE_SELF = { chk: a => Number.isInteger(a.pay) && a.pay >= 0 && a.
     if (a.pay && !(await payInvokeCost(c.p, c.src, { pay: a.pay }))) return;
     log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'uses' : 'use'} its Change.`);
     c.ctx.did = true; await castMagic(c.p, { inst: c.src, target: null, plan: null, ctx: 'flash', free: true }); io.view({ type: 'board' }); } };
-FX_ACTIONS.CHANGE_REPLACE = { chk: a => typeof a.family === 'string' && Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'family', 'costLe'].includes(k)),
-  txt: a => `after this effect resolves, either discard this card, or replace one of your Cost ${a.costLe} or less "${a.family}" Spirits with this card in refreshed state`,
+FX_ACTIONS.CHANGE_REPLACE = { chk: a => (a.match != null ? a.family == null && hasMatch(a.match) : typeof a.family === 'string') && (a.costLe == null ? a.match != null : Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30) && Object.keys(a).every(k => ['do', 'if', 'family', 'match', 'costLe'].includes(k)),
+  txt: a => `after this effect resolves, either discard this card, or replace one of your ${a.costLe != null ? `Cost ${a.costLe} or less ` : ''}${a.match ? _matchTxt(a.match) : `"${a.family}" `}Spirits with this card in refreshed state`,
   can: (c, a) => CARDS[c.src.id].type !== 'Magic' && c.p.limbo === c.src && _chgCands(c.p, a).length > 0,
   run: async (c, a) => {
     c.ctx.did = false; if (!FX_ACTIONS.CHANGE_REPLACE.can(c, a)) return;
@@ -306,6 +308,7 @@ FX_ACTIONS.DESTROY_OPP_SPIRIT_AND_GW = { chk: a => Object.keys(a).every(k => ['d
 /* v567 trigger ALLY_LEAVES (BSC48-P25-05): "when your <family> Spirits would leave the Field due to an opposing effect" (match on the leaving Spirit). Fires after the leave like LEAVES (the effect is a reaction here, not a replacement). */
 FX_TRIGGER_TEXT.ALLY_LEAVES = 'When your X Spirits would leave the Field due to an opposing effect';
 function allyLeaves(p, s, byOpp, byOppFx) {      // v0.266: an entry with if.byOpp ('due to the opponent') also hears a battle loss
+  if (byOppFx && G && G.burstQ && p.burst && (((CARDS[p.burst.id].burst || {}).also || {}).when === 'ALLY_LEAVES')) G.burstQ.push({ key: p.key, when: 'ALLY_LEAVES', inst: s });
   if (byOpp && G && G.evQ && zoneHears(p, 'ALLY_LEAVES')) evPush({ type: 'ALLY_LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
 }
 /* v579 condition bedsGe N: "if you control N or more Fungal Bed" */

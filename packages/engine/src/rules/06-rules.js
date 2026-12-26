@@ -426,6 +426,7 @@ function summon(p, inst, plan, opts) {
   legacyPay(p, inst); io.view({ type: 'played', side: p.key, id: inst.id });
   inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.removed, inst); removeFrom(p.trash, inst); inst.inSoulState = false; inst.mirage = false; inst.fxUsed = {};   // Contract FAQ Q3: a new summon resets 'once per turn'; v0.50: Accel Spirits are summoned from the Removed Zone; v0.183 Immortality from the Trash
   const q = plan && plan.place && isSpiritForm(card) && validPlace(p, plan, minCores(card, p)) ? plan.place : null;      // Manual placement, checked against the state before the payment
+  if (card.costAlt && card.costAlt.once && !(opts && opts.costN != null) && costAltActive(p, card)) (p.onceUsed = p.onceUsed || {})['costalt:' + card.name] = G.turnNo;      // (Once per Turn: Same Name)
   const soulPaid = payCost(p, c, plan);
   inst.viaFC = false; inst.viaHS = false; inst.viaFx = false; inst.viaKind = null; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   if (isSpiritForm(card)) {

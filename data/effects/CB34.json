@@ -779,6 +779,67 @@
   }
  },
  {
+  "id": "CB34-053",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ],
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 6,
+     "costPerOwn": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED",
+    "to": "self"
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "hand",
+        "match": {
+         "family": [
+          "Kamen"
+         ],
+         "costLe": 5
+        },
+        "allowBrave": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) Instead of attacking with this Spirit, by returning it to the Hand, summon a Cost 5 or less \"Kamen\" family card from your Hand, without paying the cost."
+   }
+  ]
+ },
+ {
   "id": "CB34-055",
   "brave": {
    "bp": 3000,
@@ -981,6 +1042,78 @@
       "Kaiser Belial"
      ]
     }
+   }
+  ]
+ },
+ {
+  "id": "CB34-RV008",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 4,
+    "reduction": {
+     "green": 2
+    }
+   },
+   "actions": [
+    {
+     "do": "REVEAL_DEPLOY",
+     "n": 2,
+     "match": {
+      "name": [
+       "Zero-One",
+       "Vulcan",
+       "Valkyrie",
+       "Horobi",
+       "Naki",
+       "Jin",
+       "Ikazuchi",
+       "Metsubou"
+      ],
+      "notName": [
+       "Jinber",
+       "Bujin"
+      ],
+      "familyAll": [
+       "Kamen"
+      ],
+      "costLe": 7
+     },
+     "pay": false,
+     "rest": "trash",
+     "allowBrave": true
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "family": [
+       "Kamen"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) The opposing Burst can't activate."
    }
   ]
  },

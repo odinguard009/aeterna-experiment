@@ -1,5 +1,86 @@
 [
  {
+  "id": "BSC47-006",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_LOST",
+   "types": [
+    "Spirit"
+   ],
+   "also": {
+    "when": "ALLY_ATTACK",
+    "match": {
+     "family": [
+      "Ice Princess"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "counterGe": 2
+    }
+   },
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "r",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Ice Princess"
+       ]
+      },
+      "diffName": true,
+      "pay": false,
+      "rest": "trash",
+      "allowBrave": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "r",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Ice Princess"
+       ]
+      },
+      "diffName": true,
+      "pay": false,
+      "rest": "trash",
+      "allowBrave": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC47-011",
   "brave": {
    "bp": 5000,

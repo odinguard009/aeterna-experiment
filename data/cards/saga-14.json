@@ -11948,17 +11948,98 @@
   "image": "66-025.png",
   "block": "66",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your Green Spirit effect, if your Hand is at five or less, you can add it to the Hand.",
-   "Flash - (Either Attack Step) (Once per Turn: Same Name) If you have four counters or more, and including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", you can pay two costs to summon this card from the Hand. When you've done so, exhaust an opposing Spirit/Ultimate.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Your counter +1. Then, you can return an opposing exhausted Spirit/Ultimate to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "if": {
+     "handLe": 5,
+     "viaFxOf": {
+      "type": "Spirit",
+      "color": "green"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "counterGe": 4,
+     "hasNameAny": "Lampo"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 2
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS66-026",
@@ -16420,16 +16501,62 @@
   "image": "67-002.png",
   "block": "67",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Among them, you can set a \"Scarlet Flame\" family Mirage card without paying the cost. When you do, return your originally set Mirage to the Hand. Discard any remaining cards.",
-   "[LV2][LV3] (When Attacks) By discarding a card from your Hand, your counter +1."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_SET_MIRAGE",
+      "n": 3,
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS67-003",
@@ -25768,15 +25895,56 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (Yellow Core) (Six-Color Core))}}",
-   "During this turn, give an opposing Spirit -3000 BP, and destroy it when its BP is brought to 0. After this effect resolves, put this card face-up onto the Removed Zone.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Draw two cards from the deckbottom. Then, you can summon a Cost 6 or less \"Golden Cloud\"/\"Divine Spirit\" family Spirit card from your Hand/Removed Zone, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "yellow": 1,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrRemoved",
+      "match": {
+       "family": [
+        "Golden Cloud",
+        "Divine Spirit"
+       ],
+       "type": "Spirit",
+       "costLe": 6
+      },
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC42-062",
@@ -31033,12 +31201,21 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
   "rcode": "C",
   "collab": [
    "Godzilla"
   ],
+  "mechanics": [
+   "Mirage"
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
   "magic": {
    "timing": [
     "FLASH"
@@ -31052,12 +31229,43 @@
     }
    ]
   },
-  "mechanics": [
-   "Mirage"
-  ],
-  "residual": [
-   "This card, revealed from your deck by your Red Spirit's effect, can be set without paying the cost. In this case, return your Mirage already set to the Hand.",
-   "{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Opposing Attack Step)\n(Once per turn: Same Name) When an opposing Spirit attacks, you can reveal two cards from your decktop. Return the revealed cards to the deckbottom."
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "type": "Spirit",
+      "color": "red"
+     }
+    },
+    "actions": [
+     {
+      "do": "MIRAGE_SET"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "zone": "mirage",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom",
+      "peek": true
+     }
+    ]
+   }
   ]
  },
  {
@@ -36326,17 +36534,61 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Change|Cost 5 ( (Red Core) (Red Core) (Red Core))}}",
-   "Destroy an opposing 20000 BP or more Spirit, and when destroys, draw a card. After this effect resolves, either discard this card, or replace one of your Cost 6 or less \"Kamen\" & \"Roaring Azure\" family Spirit with this card in refreshed state.",
-   "[LV1][LV2][LV3] Ultra Clash (When Attacks)",
-   "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 5,
+    "reduction": {
+     "red": 3
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit",
+      "bpGe": 20000
+     },
+     "thenDraw": 1
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   }
   ]
  },
  {
@@ -36370,15 +36622,7 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Agito\" & C4 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Advents/Attacks)",
-   "You can destroy an opposing 20000 BP or less Spirit.",
-   "During OC [LV1][LV2] (Either Attack Step)",
-   "Once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from your Hand, it remains on the Field, exhausted."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
@@ -36387,7 +36631,67 @@
   "overCount": {
    "count": 6,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Agito"
+   ],
+   "counterGe": 4,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "CB30-007",
@@ -40889,15 +41193,7 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Geats\" & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Attacks)",
-   "Return an opposing Spirit/Ultimate to the deckbottom. If you control any \"DGP\", this effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "Once per turn, at the end of the battle, send an opposing Life to the Reserve. Also, if you control any \"DGP\", by discarding nine cards from your decktop, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "X",
   "collab": [
@@ -40906,7 +41202,87 @@
   "overCount": {
    "count": 10,
    "bp": 9000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Geats"
+   ],
+   "counterGe": 7,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "if": {
+       "not": {
+        "controlName": "DGP"
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "pierceArmor": true,
+      "if": {
+       "controlName": "DGP"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       },
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "MILL",
+         "n": 9
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ],
+        "if": {
+         "controlName": "DGP"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB30-X05",

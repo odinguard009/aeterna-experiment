@@ -399,6 +399,103 @@
   ]
  },
  {
+  "id": "CB26-039",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Antonio",
+    "ROCK BISON"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "h",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "name": [
+        "ORIGAMI CYCLONE"
+       ]
+      },
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "h",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "name": [
+        "ORIGAMI CYCLONE"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing exhausted Spirit. Also, when only the opposing Spirit is destroyed by comparing BP, send an opposing Life to the Reserve."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "state": "exhausted",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing exhausted Spirit. Also, when only the opposing Spirit is destroyed by comparing BP, send an opposing Life to the Reserve."
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2,
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB26-046",
   "fxComplete": true,
   "effects": [
@@ -443,6 +540,65 @@
       "Kid's Amulet"
      ]
     }
+   }
+  ]
+ },
+ {
+  "id": "CB26-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "BLUE ROSE",
+      "GOLDEN RYAN"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] When your \"BLUE ROSE\"/\"GOLDEN RYAN\" advents, you can draw a card. When you've done so, discard a card from your Hand."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "hasNameAny": [
+      "Karina",
+      "Ryan"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ],
+    "raw": "[LV2] Flash - (Either Attack Step) Once per turn, including being in Soul State/pre-advent condition, if you control any \"Karina\"/\"Ryan\", during this turn, an opposing Spirit can't attack/block."
    }
   ]
  },

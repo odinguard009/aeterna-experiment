@@ -142,20 +142,127 @@
   }
  },
  {
+  "id": "CB30-005",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 5,
+    "reduction": {
+     "red": 3
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit",
+      "bpGe": 20000
+     },
+     "thenDraw": 1
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "CB30-006",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Agito\" & C4 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Advents/Attacks)",
-   "You can destroy an opposing 20000 BP or less Spirit.",
-   "During OC [LV1][LV2] (Either Attack Step)",
-   "Once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from your Hand, it remains on the Field, exhausted."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Agito"
+   ],
+   "counterGe": 4,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "CB30-007",
@@ -1314,19 +1421,91 @@
  },
  {
   "id": "CB30-X04",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Geats\" & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Attacks)",
-   "Return an opposing Spirit/Ultimate to the deckbottom. If you control any \"DGP\", this effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "Once per turn, at the end of the battle, send an opposing Life to the Reserve. Also, if you control any \"DGP\", by discarding nine cards from your decktop, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 10,
    "bp": 9000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Geats"
+   ],
+   "counterGe": 7,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "if": {
+       "not": {
+        "controlName": "DGP"
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "pierceArmor": true,
+      "if": {
+       "controlName": "DGP"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       },
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "MILL",
+         "n": 9
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ],
+        "if": {
+         "controlName": "DGP"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB30-X06",

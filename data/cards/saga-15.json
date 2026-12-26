@@ -16821,17 +16821,76 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Hephaestus\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2] (When Manifests/Attacks) You can reveal three cards from your decktop. Among them, add a \"Devotee\" & \"Artificial Soldier\" family card to the Hand. Discard any remaining cards.",
-   "[LV2] All your \"Devotee\" & \"Artificial Soldier\" family Spirits gain +3000 BP."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "manifest": {
+   "name": "Contractor Hephaestus",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "familyAll": [
+        "Devotee",
+        "Artificial Soldier"
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "familyAll": [
+        "Devotee",
+        "Artificial Soldier"
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "familyAll": [
+      "Devotee",
+      "Artificial Soldier"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
  },
  {
   "id": "BS70-064",
@@ -19651,17 +19710,66 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your \"Creation\" family Spirits would leave the Field due to opposing effects, you can immediately activate this set card.",
-   "{{Burst|After an opposing Spirit/Ultimate Attacks}}",
-   "Including being in Soul State, if you control any \"Contractor Brahma\", you can send out one of your \"Rig Avatar Dragon\" Tokens.",
-   "Then, for each Spirit you control, destroy an opposing 12000 BP or less Spirit/Ultimate.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] (When Attacks)",
-   "Draw two cards."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ],
+   "also": {
+    "when": "ALLY_LEAVES",
+    "match": {
+     "family": [
+      "Creation"
+     ],
+     "type": "Spirit"
+    }
+   },
+   "actions": [
+    {
+     "do": "SEND_TOKEN",
+     "token": "SD69-TOKEN-RAD",
+     "n": 1,
+     "ask": true,
+     "if": {
+      "hasName": "Contractor Brahma"
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 12000,
+     "timesPer": {
+      "per": {
+       "type": "Spirit"
+      },
+      "n": 1
+     },
+     "if": {
+      "hasName": "Contractor Brahma"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS71-011",
@@ -44343,15 +44451,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider W\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1, and put a core from the Void to any of your Spirit. Then, if the opposing Hand is four or more, exhaust an opposing Spirit.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "During this battle, the opponent can't activate Burst effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
@@ -44360,7 +44460,58 @@
   "overCount": {
    "count": 1,
    "bp": 2000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider W"
+   ],
+   "turn": "YOURS",
+   "notName": [
+    "Kamen Rider Wi",
+    "Kamen Rider Wo"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "oppHandGe": 4
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB31-011",
@@ -44457,7 +44608,11 @@
     "Kamen Rider W"
    ],
    "counterGe": 1,
-   "turn": "YOURS"
+   "turn": "YOURS",
+   "notName": [
+    "Kamen Rider Wi",
+    "Kamen Rider Wo"
+   ]
   },
   "effects": [
    {
@@ -44741,15 +44896,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Blade\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "You can put a \"Kamen\" family card from your Hand onto your Removed Zone. When you've done so, draw a card.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "During this turn, give an opposing Spirit -5000 BP, and return it to the deckbottom when it is brought to 0 BP."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
@@ -44758,7 +44905,62 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Blade"
+   ],
+   "turn": "YOURS",
+   "notName": [
+    "Kamen Rider Blades"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "match": {
+        "family": [
+         "Kamen"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB31-018",
@@ -46585,17 +46787,42 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "Once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from your Hand, it remains on the Field, exhausted.",
-   "[LV1][LV2] (When Attacks)",
-   "Draw a card. Then, if you control any \"Belial\", your counter +1."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Ultraman"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "controlName": "Belial"
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -52185,18 +52412,61 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}",
-   "During Set (Your Turn)",
-   "When you use a \"Persona\" family Magic card, during this turn, you can have one of your Spirits fixed as having two Blue symbols.",
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Among them, add to Hand a \"Persona\"/\"Justice Arcana\" family card with a different name to this Spirit. Discard any remaining cards."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Persona"
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "blue": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MAGIC_USED",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Persona"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SYMBOLS_SET",
+      "n": 2,
+      "color": "blue",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Persona",
+        "Justice Arcana"
+       ]
+      },
+      "rest": "trash",
+      "diffName": true
+     }
+    ]
+   }
   ]
  },
  {
@@ -58463,18 +58733,69 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This set card is unaffected by opposing effects.",
-   "{{Burst|After an opposing Spirit/Ultimate attacks}}",
-   "Destroying an opposing Cost 6 or less Spirit. For each Spirit you control, increase the limit of this \"Cost Destruction effect\" by +1. After this effect resolves, summon this card, without paying the cost.",
-   "[LV2] (Your Attack Step)",
-   "Instead of attacking with this Spirit, by returning it to the Hand, summon a Cost 5 or less \"Kamen\" family card from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ],
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 6,
+     "costPerOwn": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED",
+    "to": "self"
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "hand",
+        "match": {
+         "family": [
+          "Kamen"
+         ],
+         "costLe": 5
+        },
+        "allowBrave": true
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -59862,17 +60183,78 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Change|Cost 3}}",
-   "Reveal two cards from your decktop. Summon a Cost 5 or less \"Kamen\" family Spirit card among them, without paying the cost. Remaining cards are discarded. After that effect resolves, either discard this card or replace one of your Cost 6 or less \"Kamen\" family Spirits with this card in refreshed condition.",
-   "[LV2][LV3] (When Attacks)",
-   "The opposing Burst can't activate."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
    "Kamen Rider"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 4,
+    "reduction": {
+     "green": 2
+    }
+   },
+   "actions": [
+    {
+     "do": "REVEAL_DEPLOY",
+     "n": 2,
+     "match": {
+      "name": [
+       "Zero-One",
+       "Vulcan",
+       "Valkyrie",
+       "Horobi",
+       "Naki",
+       "Jin",
+       "Ikazuchi",
+       "Metsubou"
+      ],
+      "notName": [
+       "Jinber",
+       "Bujin"
+      ],
+      "familyAll": [
+       "Kamen"
+      ],
+      "costLe": 7
+     },
+     "pay": false,
+     "rest": "trash",
+     "allowBrave": true
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "family": [
+       "Kamen"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ]
+   }
   ]
  },
  {

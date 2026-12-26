@@ -1518,6 +1518,59 @@
   }
  },
  {
+  "id": "BSC42-061",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "yellow": 1,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Yellow Core) (Six-Color Core))}} During this turn, give an opposing Spirit -3000 BP, and destroy it when its BP is brought to 0. After this effect resolves, put this card face-up onto the Removed Zone."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrRemoved",
+      "match": {
+       "family": [
+        "Golden Cloud",
+        "Divine Spirit"
+       ],
+       "type": "Spirit",
+       "costLe": 6
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards from the deckbottom. Then, you can summon a Cost 6 or less \"Golden Cloud\"/\"Divine Spirit\" family Spirit card from your Hand/Removed Zone, without paying the cost."
+   }
+  ]
+ },
+ {
   "id": "BSC42-062",
   "fxComplete": true,
   "effects": [

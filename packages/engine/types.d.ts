@@ -27,7 +27,7 @@ interface BraveSpec { bp: number; family?: string[]; familyAll?: string[]; name?
 /** `contractAdvent` / `manifest` of a Contract-era Spirit or Ultimate. */
 interface LeaveSummonSpec { family: string }
 interface ContractAdventSpec { family: string | string[]; counterGe: number; turn: string; seal?: boolean; costGe?: number; soulTo?: boolean; freeGe?: number; nexus?: boolean; costIn?: number[]; orNexus?: string; name?: string[]; notName?: string[]; color?: string[] }
-interface ManifestSpec { name: string; counterGe: number; turn: string; ultra?: boolean; seal?: boolean; nexusFamily?: string[]; altReturn?: string }
+interface ManifestSpec { name: string; counterGe: number; turn: string; ultra?: boolean; seal?: boolean; nexusFamily?: string[]; altReturn?: string; freeGe?: number }
 /** A modal button (`ask({ buttons })`). */
 interface AskButton { label: string; value: any; cls?: string }
 /** A deck slot in the browser (My decks). */

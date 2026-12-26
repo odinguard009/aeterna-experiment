@@ -248,15 +248,65 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your \"Creation\" family Spirits would leave the Field due to opposing effects, you can immediately activate this set card.",
-   "{{Burst|After an opposing Spirit/Ultimate Attacks}}",
-   "Including being in Soul State, if you control any \"Contractor Brahma\", you can send out one of your \"Rig Avatar Dragon\" Tokens.",
-   "Then, for each Spirit you control, destroy an opposing 12000 BP or less Spirit/Ultimate.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] (When Attacks)",
-   "Draw two cards."
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ],
+   "also": {
+    "when": "ALLY_LEAVES",
+    "match": {
+     "family": [
+      "Creation"
+     ],
+     "type": "Spirit"
+    }
+   },
+   "actions": [
+    {
+     "do": "SEND_TOKEN",
+     "token": "SD69-TOKEN-RAD",
+     "n": 1,
+     "ask": true,
+     "if": {
+      "hasName": "Contractor Brahma"
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 12000,
+     "timesPer": {
+      "per": {
+       "type": "Spirit"
+      },
+      "n": 1
+     },
+     "if": {
+      "hasName": "Contractor Brahma"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw two cards."
+   }
   ]
  },
  {

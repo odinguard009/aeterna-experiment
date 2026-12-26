@@ -64,6 +64,44 @@
   ]
  },
  {
+  "id": "CB32-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "controlName": [
+        "Belial"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, if you control any \"Belial\", your counter +1."
+   }
+  ]
+ },
+ {
   "id": "CB32-003",
   "fxComplete": false,
   "residual": [

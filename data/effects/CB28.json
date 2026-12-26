@@ -1025,7 +1025,16 @@
  },
  {
   "id": "CB28-RV021",
-  "fxComplete": false,
+  "fxComplete": true,
+  "mechanics": [
+   "Mirage"
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
   "magic": {
    "timing": [
     "FLASH"
@@ -1039,12 +1048,44 @@
     }
    ]
   },
-  "mechanics": [
-   "Mirage"
-  ],
-  "residual": [
-   "This card, revealed from your deck by your Red Spirit's effect, can be set without paying the cost. In this case, return your Mirage already set to the Hand.",
-   "{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Opposing Attack Step)\n(Once per turn: Same Name) When an opposing Spirit attacks, you can reveal two cards from your decktop. Return the revealed cards to the deckbottom."
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "type": "Spirit",
+      "color": "red"
+     }
+    },
+    "actions": [
+     {
+      "do": "MIRAGE_SET"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "zone": "mirage",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom",
+      "peek": true
+     }
+    ],
+    "raw": "{{Mirage|Cost 3 ( (Red Core) (Red Core))}} During Set (Opposing Attack Step) (Once per turn: Same Name) When an opposing Spirit attacks, you can reveal two cards from your decktop. Return the revealed cards to the deckbottom."
+   }
   ]
  },
  {

@@ -291,19 +291,61 @@
  },
  {
   "id": "CB31-010",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider W\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1, and put a core from the Void to any of your Spirit. Then, if the opposing Hand is four or more, exhaust an opposing Spirit.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "During this battle, the opponent can't activate Burst effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 1,
    "bp": 2000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider W ",
+    "Kamen Rider W［"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "oppHandGe": 4
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to any of your Spirit. Then, if the opposing Hand is four or more, exhaust an opposing Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to any of your Spirit. Then, if the opposing Hand is four or more, exhaust an opposing Spirit."
+   }
+  ]
  },
  {
   "id": "CB31-012",
@@ -386,19 +428,63 @@
  },
  {
   "id": "CB31-017",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Blade\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "You can put a \"Kamen\" family card from your Hand onto your Removed Zone. When you've done so, draw a card.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "During this turn, give an opposing Spirit -5000 BP, and return it to the deckbottom when it is brought to 0 BP."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Blade"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "match": {
+        "family": [
+         "Kamen"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB31-019",

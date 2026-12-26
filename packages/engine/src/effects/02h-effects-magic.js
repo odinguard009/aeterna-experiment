@@ -31,14 +31,14 @@ Object.assign(FX_ACTIONS, {
       }
     } },
   /* v160 "it has N symbols (during this turn / this battle); the number of symbols can't be increased except via this effect": sets the attack symbol count (attackSymbols), later +symbols do not add */
-  SYMBOLS_SET: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.battle == null || a.battle === true),
-    txt: a => `${a.self ? 'this Spirit' : 'one of your ' + _matchTxt(a.match) + 'Spirits'} has ${a.n} symbol${a.n === 1 ? '' : 's'} during this ${a.battle ? 'battle' : 'turn'} and cannot gain more`,
+  SYMBOLS_SET: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.battle == null || a.battle === true) && (a.color == null || COLORS.includes(a.color)),
+    txt: a => `${a.self ? 'this Spirit' : 'one of your ' + _matchTxt(a.match) + 'Spirits'} has ${a.n}${a.color ? ' ' + cap(a.color) : ''} symbol${a.n === 1 ? '' : 's'} during this ${a.battle ? 'battle' : 'turn'} and cannot gain more`,
     cands: (c, a) => a.self ? [c.src].filter(s => c.p.spirits.includes(s)) : c.p.spirits.filter(s => !a.match || fxMatch(CARDS[s.id], a.match)),
     can: (c, a) => FX_ACTIONS.SYMBOLS_SET.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.SYMBOLS_SET.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const t = a.self ? L[0] : c.p.cpu ? (L.find(s => s === G.attacker) || L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0]) : await chooseCard(c, L, `✨ ${_pn(c)}`, `Choose your Spirit that has ${a.n} symbol${a.n === 1 ? '' : 's'} ${a.battle ? 'this battle' : 'this turn'}.`, false);
-      t.symSet = { turn: G.turnNo, battle: a.battle ? G.battleNo : 0, n: a.n }; log(`${_pn(c)}: ${CARDS[t.id].name} has ${a.n} symbol${a.n === 1 ? '' : 's'} ${a.battle ? 'during this battle' : 'this turn'}.`); io.view({ type: 'board' });
+      t.symSet = { turn: G.turnNo, battle: a.battle ? G.battleNo : 0, n: a.n, color: a.color }; log(`${_pn(c)}: ${CARDS[t.id].name} has ${a.n} symbol${a.n === 1 ? '' : 's'} ${a.battle ? 'during this battle' : 'this turn'}.`); io.view({ type: 'board' });
     } },
   /* v162 "target one of your <match> Spirits. During this turn, it can't be destroyed by BP comparison": mark noBpTurn = turn number (read by the BP comparison in 08-battle) */
   NO_BP_DESTROY_TURN: { chk: a => a.match != null && hasMatch(a.match),

@@ -161,6 +161,70 @@
   }
  },
  {
+  "id": "SD64-RV007",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 1
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Incarnate"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "{{mirage|Cost 1}} During Set (Your Attack Step) When your \"Incarnate\" family Spirit/Ultimate attacks, your counter +1."
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1
+    ],
+    "noStack": true,
+    "actions": [
+     {
+      "do": "COST_PLUS_TURN",
+      "n": 1,
+      "match": {
+       "family": [
+        "Incarnate"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "if": {
+       "counterGe": 6
+      }
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     }
+    ],
+    "raw": "[LV1] (Start of Your Attack Step) (Can't Stack) If you have five counters or less, your counter +1. Or, if you have six counters or more, during this turn, all your \"Incarnate\" family Spirits/Ultimates get +1 cost."
+   }
+  ]
+ },
+ {
   "id": "SD64-RV009",
   "fxComplete": false,
   "magic": {
