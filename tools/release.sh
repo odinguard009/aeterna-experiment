@@ -22,7 +22,8 @@ head=$(git rev-parse HEAD)
 echo "[release] v$ver at ${head:0:7}"
 
 # 1. CI on the newest commit CI actually runs on (docs-only commits are ignored by ci.yml paths-ignore).
-sha=$(git log -1 --format=%H -- . ':(exclude,glob)docs/**' ':(exclude,glob)**/*.md' ':(exclude,glob).claude/**' 2>/dev/null); sha=${sha:-$head}
+# A merge commit counts too (git log with a pathspec skips merges, so a merge of a card branch was passed over for the commit before it).
+sha=""; for c in $(git rev-list --first-parent -n 30 HEAD); do if git diff-tree --no-commit-id --name-only -r -m --first-parent "$c" | grep -qvE '^(docs/|\.claude/)|\.md$'; then sha=$c; break; fi; done; sha=${sha:-$head}
 # v0.137.1: pushes DO start CI now, and ci.yml cancels any older run on main, so dispatching a second run on top of
 # a running or green one made them cancel each other. Dispatch only when no usable (not cancelled) run exists for the sha.
 have=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$sha&per_page=10" --jq '[.workflow_runs[] | select(.conclusion != "cancelled" and .conclusion != "failure")] | length' 2>/dev/null || echo 0)
