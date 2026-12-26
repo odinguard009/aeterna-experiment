@@ -1682,11 +1682,64 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This set card can't be discarded by the opponent.",
-   "{{Burst|After the opposing Hand increases via opposing effects}} For each card the opponent increases when this Burst was activated, put a core from the Void to your Reserve. Also, if the opponent has five or more cards in Hand, destroy three opposing Cost 7 or less Spirits/Ultimates. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] (Your Attack Step) When your \"Astroblazer\" & \"Galaxian\" family Spirit attacks, destroy an opposing Spirit with the lowest cost."
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 1,
+     "timesPer": {
+      "per": {
+       "type": "EventN"
+      },
+      "n": 1
+     }
+    },
+    {
+     "do": "DESTROY",
+     "n": 3,
+     "costLe": 7,
+     "if": {
+      "oppHandGe": 5
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_NO_DISCARD",
+    "to": "self"
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "familyAll": [
+      "Astroblazer",
+      "Galaxian"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Astroblazer\" & \"Galaxian\" family Spirit attacks, destroy an opposing Spirit with the lowest cost.",
+    "spiritOnly": true
+   }
   ]
  },
  {

@@ -12427,7 +12427,7 @@
     "if": {
      "attackStep": true,
      "counterGe": 4,
-     "hasNameAny": "Lampo"
+     "hasNameAny": "Petit Lampo"
     },
     "actions": [
      {
@@ -38147,19 +38147,17 @@
       "then": [
        {
         "do": "OPP_CORES_TO_RESERVE",
-        "targets": 1,
-        "each": 4
+        "total": 4
        }
       ]
      },
      {
       "do": "OPP_CORES_TO_RESERVE",
-      "targets": 1,
-      "each": 2,
       "may": true,
       "if": {
        "prev": false
-      }
+      },
+      "total": 2
      }
     ]
    },
@@ -38186,19 +38184,17 @@
       "then": [
        {
         "do": "OPP_CORES_TO_RESERVE",
-        "targets": 1,
-        "each": 4
+        "total": 4
        }
       ]
      },
      {
       "do": "OPP_CORES_TO_RESERVE",
-      "targets": 1,
-      "each": 2,
       "may": true,
       "if": {
        "prev": false
-      }
+      },
+      "total": 2
      }
     ]
    },
@@ -38359,19 +38355,62 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit's reduction symbol and symbol are also treated as Red.",
-   "When your \"Agito\" Contract Advents, you can immediately activate this set card.",
-   "{{Burst|After your Spirit is destroyed by the Opponent}}",
-   "Treat this card as colorless, and send three cores from any opposing Spirits to the Reserve. After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] (When Attacks)",
-   "Destroy an opposing Spirit with three cores or less on it."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "reductionAlso": [
+   "red"
+  ],
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "also": {
+    "when": "ALLY_CADVENT",
+    "match": {
+     "name": [
+      "Agito"
+     ]
+    }
+   },
+   "actions": [
+    {
+     "do": "TREAT_COLORLESS"
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 3
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 3
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with three cores or less on it."
+   }
   ]
  },
  {
@@ -38653,18 +38692,66 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit's reduction symbol and symbol are also treated as Red.",
-   "[LV1][LV2] (When Summoned)",
-   "If you control any \"Agito\" Contract Spirit, including being in Soul State/pre-advent condition, your counter +1, and put two cores from the Void to this Spirit.",
-   "[LV2] (Your Attack Step)",
-   "While your \"Agito\"/\"G3\"/\"Gills\" is attacking, the opponent can't activate Burst effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "reductionAlso": [
+   "red"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "hasContract": "Agito"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control any \"Agito\" Contract Spirit, including being in Soul State/pre-advent condition, your counter +1, and put two cores from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "mode": "attacking",
+    "match": {
+     "name": [
+      "Agito",
+      "G3",
+      "Gills"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -39855,18 +39942,108 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit's symbol and reduction symbols are also treated as Purple.",
-   "[Lv1][LV2][LV3] (When Summoned/Attacks)",
-   "Treat this Spirit's color as colorless. Also, send cores from four opposing Spirits/Ultimates to the Reserve until one core remains on each of them. Then, if you have six counters or more, return an opposing LV1 Spirit, or an opposing LV3 Ultimate to the deckbottom.",
-   "[LV3] (When Attacks)",
-   "Put a core from the Void to your Life."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
    "Kamen Rider"
+  ],
+  "reductionAlso": [
+   "purple"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "purple"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TREAT_COLORLESS"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 4,
+      "each": 1,
+      "untilOne": true,
+      "soulToo": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       1
+      ],
+      "ultLv": [
+       3
+      ],
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "raw": "[Lv1][LV2][LV3] (When Summoned/Attacks) Treat this Spirit's color as colorless. Also, send cores from four opposing Spirits/Ultimates to the Reserve until one core remains on each of them. Then, if you have six counters or more, return an opposing LV1 Spirit, or an opposing LV3 Ultimate to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TREAT_COLORLESS"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 4,
+      "each": 1,
+      "untilOne": true,
+      "soulToo": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       1
+      ],
+      "ultLv": [
+       3
+      ],
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "raw": "[LV3] (When Attacks) Put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "raw": "[LV3] (When Attacks) Put a core from the Void to your Life."
+   }
   ]
  },
  {
@@ -39900,18 +40077,68 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit's reduction symbol and symbol are also treated as Red.",
-   "[LV1][LV2] (When Summoned)",
-   "Your counter +1. Then, you can reveal three cards from your decktop. Among them, add a \"Agito\"/\"G3-X\"/\"Gills\" to your Hand. Discard any remaining cards.",
-   "[LV2] (When Attacks)",
-   "You can send up to three cores from any opposing Grandwalker Nexuses to the Void."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "reductionAlso": [
+   "red"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Agito",
+        "G3-X",
+        "Gills"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Among them, add a \"Agito\"/\"G3-X\"/\"Gills\" to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "spread": true,
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can send up to three cores from any opposing Grandwalker Nexuses to the Void."
+   }
   ]
  },
  {
@@ -40042,18 +40269,91 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit's reduction symbol and symbol are also treated as Red.",
-   "[LV1][LV2] (When Summoned/Attacks)",
-   "Your counter +1. Then, once per turn, you can destroy an opposing Cost 5 or less Spirit.",
-   "[LV2] (When Attacks)",
-   "You can deploy a Nexus card from your Trash."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "reductionAlso": [
+   "red"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "de",
+      "then": [
+       {
+        "do": "DESTROY",
+        "costLe": 5,
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Your counter +1. Then, once per turn, you can destroy an opposing Cost 5 or less Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "de",
+      "then": [
+       {
+        "do": "DESTROY",
+        "costLe": 5,
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can deploy a Nexus card from your Trash."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DEPLOY_TRASH",
+      "match": {
+       "type": "Nexus"
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can deploy a Nexus card from your Trash."
+   }
   ]
  },
  {

@@ -94,7 +94,7 @@ Object.assign(FX_ACTIONS, {
   /* v205 TREAT_LV1 "Target an opposing attacking Spirit. During this battle, treat it as LV1" (inst.lv1Battle, read by lvIndex) */
   TREAT_LV1: { chk: a => invokeMatchOK(a.match) && (a.attacking == null || a.attacking === true) && (a.turn == null || (a.turn === true && a.attacking == null)) && (a.all == null || (a.all === true && a.turn === true)),      // v333 all: every opposing Spirit
     txt: () => 'target an opposing attacking Spirit; during this battle, treat it as LV1',
-    cands: (c, a) => c.opp.spirits.filter(s => (!a.attacking || s === G.attacker) && !(a.turn && s.lv1Turn) && (!a.match || fxMatch(CARDS[s.id], a.match, s))),
+    cands: (c, a) => c.opp.spirits.concat(a.turn && a.match && (a.match.typeAny || []).includes('Nexus') ? c.opp.nexus : []).filter(s => (!a.attacking || s === G.attacker) && !(a.turn && s.lv1Turn) && (!a.match || fxMatch(CARDS[s.id], a.match, s))),
     can: (c, a) => FX_ACTIONS.TREAT_LV1.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.TREAT_LV1.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -171,7 +171,7 @@ Object.assign(FX_ACTIONS, {
     count: (c, a) => {
       if (!a.perBraveNames) return a.n;
       const nm = new Set();
-      for (const i of fieldList(c.p)) for (const b of [i.brave, CARDS[i.id].type === 'Brave' ? i : null]) if (b && (CARDS[b.id].families || []).includes(a.perBraveNames)) nm.add(CARDS[b.id].name);
+      for (const i of fieldList(c.p)) for (const b of [i.brave, CARDS[i.id].type === 'Brave' ? i : null]) if (b && (CARDS[b.id].families || []).includes(a.perBraveNames)) nm.add(nameOf(b));
       return nm.size;
     },
     can: c => c.opp.life > 0,
@@ -241,13 +241,13 @@ Object.assign(FX_ACTIONS, {
     } },
   /* v0.45 "for each differently named <family> family Brave you control, send an opposing Life to the Trash" (Agateram Unleash).
      Braves counted: combined on your Spirits/Nexuses and Brave cards on the Field as Spirits; distinct names. Not damage: one Burst check. */
-  DESTROY_TOTAL: { chk: a => (a.boost == null || (typeof a.boost === 'object' && (a.boost.perCounter != null || a.boost.counterGe != null))) && (a.max == null || (Number.isInteger(a.max) && a.max >= 1 && a.max <= 10)) && Number.isInteger(a.total) && (a.byCost === true ? a.total >= 1 && a.total <= 30 : a.total >= 1000 && a.total <= 100000), txt: a => a.byCost ? `destroy any number of opposing Spirits/Ultimates up to a total cost of ${a.total}` : `destroy any number of opposing Spirits up to a total of ${a.total} BP`,
-    cands: (c, budget, a) => c.opp.spirits.filter(s => (a && a.byCost ? ccost(CARDS[s.id], s) : bpOf(s)) <= budget),
+  DESTROY_TOTAL: { chk: a => (a.noBraveCost == null || (a.noBraveCost === true && a.byCost === true)) && (a.boost == null || (typeof a.boost === 'object' && (a.boost.perCounter != null || a.boost.counterGe != null))) && (a.max == null || (Number.isInteger(a.max) && a.max >= 1 && a.max <= 10)) && Number.isInteger(a.total) && (a.byCost === true ? a.total >= 1 && a.total <= 30 : a.total >= 1000 && a.total <= 100000), txt: a => a.byCost ? `destroy any number of opposing Spirits/Ultimates up to a total cost of ${a.total}` : `destroy any number of opposing Spirits up to a total of ${a.total} BP`,
+    cands: (c, budget, a) => c.opp.spirits.filter(s => (a && a.byCost ? ccost(CARDS[s.id], s, a.noBraveCost) : bpOf(s)) <= budget),
     can: (c, a) => FX_ACTIONS.DESTROY_TOTAL.cands(c, a.total + dtBoost(c, a), a).length > 0,
     run: async (c, a) => {
       let budget = a.total + dtBoost(c, a); const picked = [];       // v0.41: boost = { counterGe, n } (Dana Draw)
       for (let g = 0; g < (a.max || 10); g++) {      // v0.197 max: "up to three"
-        const val = x => (a.byCost ? ccost(CARDS[x.id], x) : bpOf(x)), L = FX_ACTIONS.DESTROY_TOTAL.cands(c, budget, a).filter(s => !picked.includes(s)); if (!L.length) break;
+        const val = x => (a.byCost ? ccost(CARDS[x.id], x, a.noBraveCost) : bpOf(x)), L = FX_ACTIONS.DESTROY_TOTAL.cands(c, budget, a).filter(s => !picked.includes(s)); if (!L.length) break;
         let t;
         if (c.p.cpu) t = L.slice().sort((x, y) => (val(y) - val(x)) || (y.cores - x.cores))[0];
         else {

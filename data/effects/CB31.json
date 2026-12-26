@@ -156,6 +156,132 @@
   ]
  },
  {
+  "id": "CB31-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "ownColorsGe": {
+        "n": 2,
+        "match": {
+         "name": [
+          "Arms",
+          "Baron"
+         ],
+         "notName": [
+          "Arms Shock",
+          "All Arms Attack",
+          "Armstronger",
+          "LongArmSwordsman",
+          "La-Illusion",
+          "Bal-Masque",
+          "Baron Jacobino",
+          "HellflameBaron",
+          "HellseaBaron",
+          "HellsoilBaron",
+          "HellwindBaron",
+          "Barone",
+          "MudKnightBaron",
+          "Vendimia",
+          "VampireBaron"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ownColorsGe": {
+        "n": 2,
+        "match": {
+         "name": [
+          "Arms",
+          "Baron"
+         ],
+         "notName": [
+          "Arms Shock",
+          "All Arms Attack",
+          "Armstronger",
+          "LongArmSwordsman",
+          "La-Illusion",
+          "Bal-Masque",
+          "Baron Jacobino",
+          "HellflameBaron",
+          "HellseaBaron",
+          "HellsoilBaron",
+          "HellwindBaron",
+          "Barone",
+          "MudKnightBaron",
+          "Vendimia",
+          "VampireBaron"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus. Also, if there are two colors or more of your \"Arms\"/\"Baron\", your counter + 1, and you draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Arms",
+      "Baron"
+     ],
+     "notName": [
+      "Arms Shock",
+      "All Arms Attack",
+      "Armstronger",
+      "LongArmSwordsman",
+      "La-Illusion",
+      "Bal-Masque",
+      "Baron Jacobino",
+      "HellflameBaron",
+      "HellseaBaron",
+      "HellsoilBaron",
+      "HellwindBaron",
+      "Barone",
+      "MudKnightBaron",
+      "Vendimia",
+      "VampireBaron"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "CB31-005",
   "fxComplete": true,
   "overCount": {
@@ -286,6 +412,112 @@
      }
     ],
     "raw": "During OC [LV1][LV2] (When Attacks) Destroy an opposing Nexus, and when you couldn't destroy, send five cores from an opposing Grandwalker Nexus to the Void."
+   }
+  ]
+ },
+ {
+  "id": "CB31-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "name": [
+          "Gaim",
+          "The ArmoredBushin Dynastes"
+         ],
+         "notName": [
+          "Gaimimus",
+          "The HellMousquetaire Gaim"
+         ],
+         "type": "Spirit"
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "not": {
+        "fieldGe": {
+         "n": 1,
+         "match": {
+          "name": [
+           "Gaim",
+           "The ArmoredBushin Dynastes"
+          ],
+          "notName": [
+           "Gaimimus",
+           "The HellMousquetaire Gaim"
+          ],
+          "type": "Spirit"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, draw a card. If you control any \"Gaim\" Spirit, this effect draws +1 card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Arms",
+      "Baron"
+     ],
+     "notName": [
+      "Arms Shock",
+      "All Arms Attack",
+      "Armstronger",
+      "LongArmSwordsman",
+      "La-Illusion",
+      "Bal-Masque",
+      "Baron Jacobino",
+      "HellflameBaron",
+      "HellseaBaron",
+      "HellsoilBaron",
+      "HellwindBaron",
+      "Barone",
+      "MudKnightBaron",
+      "Vendimia",
+      "VampireBaron"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -813,6 +1045,116 @@
       "do": "DESTROY_OPP_OWN"
      }
     ]
+   }
+  ]
+ },
+ {
+  "id": "CB31-RV004",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "two",
+      "then": [
+       {
+        "do": "CHOOSE_ONE",
+        "options": [
+         [
+          {
+           "do": "EXHAUST_OPP",
+           "n": 2
+          }
+         ],
+         [
+          {
+           "do": "BOUNCE_OPP",
+           "kind": "spirit",
+           "to": "deckBottom",
+           "exhaustedOnly": true
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "{{Burst|After an opposing Spirit's (When Summoned) effect resolves}} Summon this card without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "two",
+      "then": [
+       {
+        "do": "CHOOSE_ONE",
+        "options": [
+         [
+          {
+           "do": "EXHAUST_OPP",
+           "n": 2
+          }
+         ],
+         [
+          {
+           "do": "BOUNCE_OPP",
+           "kind": "spirit",
+           "to": "deckBottom",
+           "exhaustedOnly": true
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When the opposing Life is reduced by this Spirit's attack, send an opposing Life to their Reserve."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, exhaust two opposing Spirits, or return an opposing exhausted Spirit to the deckbottom."
    }
   ]
  },

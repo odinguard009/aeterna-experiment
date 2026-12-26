@@ -155,6 +155,73 @@
   ]
  },
  {
+  "id": "CB26-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "red",
+     "green"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ret",
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "match": {
+         "family": [
+          "NEXT"
+         ],
+         "type": "Spirit"
+        },
+        "may": true
+       }
+      ],
+      "sameName": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
+ },
+ {
   "id": "CB26-011",
   "fxComplete": true,
   "effects": [
@@ -340,6 +407,68 @@
   ]
  },
  {
+  "id": "CB26-035",
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "green"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ex",
+      "then": [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Once per turn, exhaust an opposing Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ex",
+      "then": [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Green."
+   }
+  ]
+ },
+ {
   "id": "CB26-036",
   "fxComplete": true,
   "effects": [
@@ -496,6 +625,94 @@
   ]
  },
  {
+  "id": "CB26-045",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2,
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "family": [
+          "NEXT"
+         ],
+         "type": "Spirit",
+         "advented": true
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "if": {
+       "not": {
+        "fieldGe": {
+         "n": 1,
+         "match": {
+          "family": [
+           "NEXT"
+          ],
+          "type": "Spirit",
+          "advented": true
+         }
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card from the deckbottom. If you control any “NEXT” family During Advent Spirit, instead, draw two cards from the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BLOCK_BY",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "lvIn": [
+     1
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "CB26-046",
   "fxComplete": true,
   "effects": [
@@ -596,6 +813,78 @@
   ]
  },
  {
+  "id": "CB26-055",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "white"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green",
+      "white",
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Nexus"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "CB26-068",
   "fxComplete": true,
   "effects": [
@@ -644,7 +933,12 @@
      "attackStep": true,
      "hasNameAny": [
       "Karina",
-      "Ryan"
+      "Ryan",
+      "Drian",
+      "Triangle",
+      "!GOLDEN RYAN",
+      "!Adrian",
+      "!Hadrianus"
      ]
     },
     "actions": [

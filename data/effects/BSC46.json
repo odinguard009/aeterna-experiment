@@ -221,6 +221,9 @@
     "match": {
      "name": [
       "Muu"
+     ],
+     "notName": [
+      "Muusha"
      ]
     },
     "if": {

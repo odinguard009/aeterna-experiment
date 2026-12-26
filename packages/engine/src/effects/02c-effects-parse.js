@@ -56,7 +56,7 @@ async function tributePay(p, inst) {      // v0.182 Tribute: after the cost is p
   checkDepletion(p);
 }
 const summonBy = (p, inst, pay, opts) => pay ? summonPaid(p, inst, opts) : summonFree(p, inst, opts);
-const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses', NameAll: 'named cards (incl. Soul State/pre-advent)', SpiritNexus: 'Spirits/Nexuses', Milled: 'cards discarded from the deck', EventN: 'cards drawn', Destroyed: 'destroyed' };
+const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses', NameAll: 'named cards (incl. Soul State/pre-advent)', SpiritNexus: 'Spirits/Nexuses', Milled: 'cards discarded from the deck', EventN: 'cards drawn', Destroyed: 'destroyed', VoidSent: 'cores sent' };
 function fxDescribe(e) { return (e.invoke && e.cost ? invokeCostText(e.cost) + ' ▶ ' : '') + e.actions.map(a => (a.timesPer ? `for every ${a.timesPer.n} ${PER_TXT[a.timesPer.per.type]}${a.timesPer.per.side === 'opp' ? ' the opponent has' : ''}, ` : '') + (a.may ? 'you can ' : '') + FX_ACTIONS[a.do].txt(a) + (a.againPer ? ` (once more for every ${a.againPer.n} ${PER_TXT[a.againPer.per.type]}${a.againPer.per.side === 'opp' ? ' the opponent has' : ''})` : '')).join(', then '); }
 const BURST_WHEN = { LIFE_DECREASE: 'After your Life is reduced', LIFE_ANY: 'After your Life or the opposing Life is reduced', ALLY_DESTROYED: 'After your Spirit is destroyed by the opponent', ALLY_LOST: 'After your Spirit is depleted/destroyed by the opponent', OPP_SUMMON_FX: "After an opposing Spirit's (When Summoned) effect activates", OPP_HAND_UP: 'After the opposing Hand increases with an opposing effect', OPP_ATTACK: 'After an opposing Spirit attacks', OPP_SUMMON_ADV_FX: "After an opposing Spirit's (When Summoned/Advents) effect resolves" };   // v0.71 OPP_ATTACK, OPP_SUMMON_ADV_FX
 function parseCond(c) {
@@ -124,7 +124,7 @@ function parseBurst(b) {
   if (b.thenMain === true) o.thenMain = true;             // v0.47 Dana Draw: "Then, by paying the cost, activate the Main effect of this card"
   if (b.also != null) {                                   // v0.47 Dana Draw: "When your Scalostle Brave is summoned, if ..., you can immediately activate this set card"
     const x = b.also;
-    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also" must look like {"when":"BRAVE_SUMMONED","match":{...},"if":{...}}' };
+    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
     o.also = { when: x.when, match: x.match || null };
     if (x.if != null) { const c = parseCond(x.if); if (c.error) return { error: 'burst.also: ' + c.error }; o.also.if = c.cond; }
   }
@@ -213,12 +213,12 @@ function parseEffects(arr) {
       if (e.flag === 'ALSO_TREATED') {                            // v384 "this Spirit's color and symbol are also treated as Red" (self, level-gated)
         if (!Array.isArray(e.colors) || !e.colors.length || e.colors.length > 7 || !e.colors.every(c => COLORS.includes(c) || (c === 'ultimate' && e.symbol === true && e.color !== true))) return { error: 'ALSO_TREATED needs "colors" (the six colours; "ultimate" with symbol only)' };
         if (e.symbol !== true && e.color !== true) return { error: 'ALSO_TREATED needs "symbol":true and/or "color":true' };
-        if (e.match != null || (e.to != null && e.to !== 'self')) return { error: 'ALSO_TREATED is applies to this card only (an `if` is allowed)' };
+        if (e.to === 'own' ? !hasMatch(e.match) || e.symbol !== true : e.match != null) return { error: 'ALSO_TREATED "match" needs "to":"own"' };
         if (e.summoning != null) { if (!hasMatch(e.summoning) || e.symbol !== true) return { error: 'ALSO_TREATED "summoning" must be a match (with "symbol")' }; o.summoning = e.summoning; }      // v661 only while such a card is being paid for
-        o.colors = e.colors.slice(); o.to = 'self'; if (e.symbol === true) o.symbol = true; if (e.color === true) o.color = true;
+        o.colors = e.colors.slice(); o.to = e.to || 'self'; if (e.symbol === true) o.symbol = true; if (e.color === true) o.color = true;
       }
       if (e.flag === 'EXTRA_SYMBOL') {                            // v193 "this Nexus gains an extra Blue symbol" (a conditional extra Field symbol)
-        if (!COLORS.includes(e.color)) return { error: 'EXTRA_SYMBOL needs a "color"' };
+        if (!COLORS.includes(e.color)) return { error: 'EXTRA_SYMBOL needs a "color"' }; if (e.also) o.also = e.also.filter(c => COLORS.includes(c));
         o.color = e.color; o.n = Number.isInteger(e.n) && e.n >= 1 && e.n <= (e.replace === true ? 6 : 3) ? e.n : 1; if (e.noStack === true && e.to === 'own') o.noStack = true; if (e.replace === true && e.to !== 'own') o.replace = true;      // v555 replace: "change this Spirit's symbols to N <colour> symbols"
       }
       if (e.flag === 'SUMMON_DISCOUNT') {                         // v391 "when you're summoning <match>, its cost gets -N" (own field; summonDiscountOf in effCost)
@@ -269,7 +269,8 @@ function parseEffects(arr) {
         if (e.blockerType != null) { if (e.blockerType !== 'Ultimate' || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "blockerType" must be "Ultimate" and replaces "bpLe"' }; o.blockerType = 'Ultimate'; }      // v349 "can't be blocked by opposing Ultimates"
         else if (e.noAdvent != null) { if (e.noAdvent !== true || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "noAdvent" must be true and replaces "bpLe"' }; o.noAdvent = true; }      // v474 "can't be blocked by opposing Spirits without Advent"
         else if (e.noSoul != null) { if (e.noSoul !== true || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "noSoul" must be true and replaces "bpLe"' }; o.noSoul = true; }      // v546 "can't be blocked by opposing Spirits/Ultimates without (Soul Core)"
-        else if (e.notHighest != null) { if (e.notHighest !== true || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "notHighest" must be true and replaces "bpLe"' }; o.notHighest = true; }      // v0.219 "the opponent can only block with their Spirit with the highest BP"
+        else if (e.notHighest != null) { if (e.notHighest !== true || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "notHighest" must be true and replaces "bpLe"' }; o.notHighest = true; }
+        else if (e.bpLeSelf === true) o.bpLeSelf = true;      // v682 BP <= the attacker's
         else if (e.coresLe != null) { if (e.bpLe != null || !Number.isInteger(e.coresLe) || e.coresLe < 0 || e.coresLe > 10) return { error: 'UNBLOCKABLE_LOW "coresLe" (0-10) replaces "bpLe"' }; o.coresLe = e.coresLe; }      // v408 "can't be blocked by opposing Spirits with N cores or less"
         else { if (!Number.isInteger(e.bpLe) || e.bpLe < 0 || e.bpLe > 999999) return { error: 'UNBLOCKABLE_LOW needs a whole-number "bpLe"' };
         o.bpLe = e.bpLe; }

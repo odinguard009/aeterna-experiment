@@ -83372,13 +83372,13 @@
   "M_OPTIONAL"
  ],
  "CB31-RV004": [
+  "T_SUMMONED",
   "T_ATTACKS",
   "A_SUMMON_FREE",
   "A_LIFE_TO_RESERVE",
   "A_EXHAUST",
   "C_LEVEL",
-  "K_BURST",
-  "K_ULTIMATE"
+  "K_BURST"
  ],
  "CB31-RV005": [
   "T_SUMMONED",
@@ -111221,10 +111221,9 @@
   "K_ULTIMATE"
  ],
  "SD36-006": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "S_UNAFFECTED",
-  "K_BURST"
+  "A_DESTROY_BP",
+  "A_BP_PLUS",
+  "K_ULTIMATE"
  ],
  "SD36-X01": [
   "T_SUMMONED",
@@ -114608,8 +114607,11 @@
  "SD64-RV003": [
   "T_ATTACKS",
   "A_BP_PLUS",
+  "A_SYMBOL",
   "C_LEVEL",
-  "K_ULTIMATE"
+  "K_ULTIMATE",
+  "M_OPTIONAL",
+  "A_SYMBOL_PLUS"
  ],
  "SD64-RV004": [
   "T_SUMMONED",

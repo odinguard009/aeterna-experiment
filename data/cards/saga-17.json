@@ -95,7 +95,10 @@
    {
     "trigger": "MIRAGE_OPP_LIFE",
     "if": {
-     "hasNameAny": "Siegwurm"
+     "hasNameAny": [
+      "Siegwurm",
+      "!Siegwurm-Nova"
+     ]
     },
     "actions": [
      {

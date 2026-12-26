@@ -89,21 +89,79 @@
  },
  {
   "id": "CB24-003",
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Blue.",
-   "[LV1][LV2] (When Summoned)",
-   "Put a core from the Void each to this Spirit and a \"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control."
-  ],
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "name": [
+        "Cross-Z",
+        "Grease",
+        "Rogue",
+        "Closed Gemini",
+        "The AncientSwordsman Tigris"
+       ],
+       "notName": [
+        "Rebuild",
+        "PanzerBuild",
+        "Greaseticola",
+        "The Rogue Sha-Zoo"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to this Spirit and a \"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control."
+   },
    {
     "trigger": "STATIC",
     "flag": "EXTRA_SYMBOL",
     "to": "self",
-    "color": "red",
     "lv": [
      2
     ],
+    "color": "red",
     "if": {
      "step": "MAIN",
      "oppTurn": false
@@ -389,6 +447,77 @@
   ]
  },
  {
+  "id": "CB24-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "thenDraw": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) You can summon this card from your Hand. When you've done so, destroy an opposing 10000 BP or less Spirit, and when destroys, draw two cards."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNBLOCKABLE_LOW",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "bpLeSelf": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "CB24-016",
   "fxComplete": true,
   "magic": {
@@ -489,6 +618,82 @@
      "step": "ATTACK",
      "oppTurn": true
     }
+   }
+  ]
+ },
+ {
+  "id": "CB24-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "purple"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "name": [
+        "Build",
+        "Cross-Z",
+        "Grease",
+        "Rogue",
+        "Evil Draw",
+        "Closed Gemini",
+        "The AncientSwordsman Tigris"
+       ],
+       "notName": [
+        "Rebuild",
+        "PanzerBuild",
+        "Greaseticola",
+        "The Rogue Sha-Zoo"
+       ],
+       "notExact": [
+        "Kamen Rider Rogue"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return a \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\", besides an exactly-named \"Kamen Rider Rogue\", from your Trash to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
    }
   ]
  },
@@ -695,6 +900,114 @@
   ]
  },
  {
+  "id": "CB24-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 1,
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "name": [
+          "Build",
+          "Grease",
+          "Rogue",
+          "Evil Draw",
+          "The AncientSwordsman Tigris"
+         ],
+         "notName": [
+          "Rebuild",
+          "PanzerBuild",
+          "Greaseticola",
+          "The Rogue Sha-Zoo"
+         ],
+         "type": "Spirit"
+        }
+       }
+      }
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2,
+      "if": {
+       "not": {
+        "fieldGe": {
+         "n": 1,
+         "match": {
+          "name": [
+           "Build",
+           "Grease",
+           "Rogue",
+           "Evil Draw",
+           "The AncientSwordsman Tigris"
+          ],
+          "notName": [
+           "Rebuild",
+           "PanzerBuild",
+           "Greaseticola",
+           "The Rogue Sha-Zoo"
+          ],
+          "type": "Spirit"
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "color": "blue",
+    "if": {
+     "selfAttacking": true
+    }
+   }
+  ]
+ },
+ {
   "id": "CB24-050",
   "fxComplete": true,
   "effects": [
@@ -754,6 +1067,307 @@
      }
     ],
     "raw": "During Brave [LV2] (When Attacks) Destroy two opposing Cost 6 or less Spirits, and for each Spirit destroyed, put a core from the Void to this Spirit."
+   }
+  ]
+ },
+ {
+  "id": "CB24-052",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "white",
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "costLe": 6
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "name": [
+          "Cross-Z",
+          "Grease",
+          "Rogue",
+          "Closed Gemini",
+          "The AncientSwordsman Tigris"
+         ],
+         "notName": [
+          "Rebuild",
+          "PanzerBuild",
+          "Greaseticola",
+          "The Rogue Sha-Zoo"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) During this battle, this Spirit can't be blocked by opposing Cost 6 or less Spirits. Also, while you control any \"Cross-Z\"/\"Grease\"/\"Rogue\", put a core from the Void to this Spirit."
+   }
+  ]
+ },
+ {
+  "id": "CB24-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "red",
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "ATTACK_SPIRIT",
+       "kind": "spirit"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       },
+       {
+        "do": "END_BATTLE",
+        "then": [
+         {
+          "do": "REFRESH",
+          "oncePerTurn": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. When you've done so, draw a card, and once per turn, at the end of battle, this Spirit refreshes."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "CB24-058",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 6,
+      "spread": true
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "noBraveCost": true,
+      "timesPer": {
+       "per": {
+        "type": "VoidSent"
+       },
+       "n": 2
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send six cores from any opposing Grandwalker Nexuses to the Void, and for each two cores sent, ignoring the cost of Braves, destroy an opposing Cost 6 or less Spirit."
+   }
+  ]
+ },
+ {
+  "id": "CB24-063",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 7,
+      "all": true,
+      "onlyCards": true,
+      "match": {
+       "name": [
+        "Build",
+        "Cross-Z",
+        "Grease",
+        "Rogue",
+        "Evil Draw",
+        "Closed Gemini",
+        "The AncientSwordsman Tigris"
+       ],
+       "notName": [
+        "Rebuild",
+        "PanzerBuild",
+        "Greaseticola",
+        "The Rogue Sha-Zoo"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send every core from your Trash to your \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
    }
   ]
  },

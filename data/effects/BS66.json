@@ -610,7 +610,7 @@
     "if": {
      "attackStep": true,
      "counterGe": 4,
-     "hasNameAny": "Lampo"
+     "hasNameAny": "Petit Lampo"
     },
     "actions": [
      {

@@ -40886,6 +40886,9 @@
     "match": {
      "name": [
       "Muu"
+     ],
+     "notName": [
+      "Muusha"
      ]
     },
     "if": {
@@ -44341,18 +44344,136 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card's/Spirit's symbol and reduction symbols are also treated as Yellow.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Destroy an opposing Nexus. Also, if there are two colors or more of your \"Arms\"/\"Baron\", your counter + 1, and you draw a card.",
-   "[LV2][LV3]",
-   "Your \"Arms\"/\"Baron\" can't be returned to the Hand/Deck by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "reductionAlso": [
+   "yellow"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "ownColorsGe": {
+        "n": 2,
+        "match": {
+         "name": [
+          "Arms",
+          "Baron"
+         ],
+         "notName": [
+          "Arms Shock",
+          "All Arms Attack",
+          "Armstronger",
+          "LongArmSwordsman",
+          "La-Illusion",
+          "Bal-Masque",
+          "Baron Jacobino",
+          "HellflameBaron",
+          "HellseaBaron",
+          "HellsoilBaron",
+          "HellwindBaron",
+          "Barone",
+          "MudKnightBaron",
+          "Vendimia",
+          "VampireBaron"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ownColorsGe": {
+        "n": 2,
+        "match": {
+         "name": [
+          "Arms",
+          "Baron"
+         ],
+         "notName": [
+          "Arms Shock",
+          "All Arms Attack",
+          "Armstronger",
+          "LongArmSwordsman",
+          "La-Illusion",
+          "Bal-Masque",
+          "Baron Jacobino",
+          "HellflameBaron",
+          "HellseaBaron",
+          "HellsoilBaron",
+          "HellwindBaron",
+          "Barone",
+          "MudKnightBaron",
+          "Vendimia",
+          "VampireBaron"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus. Also, if there are two colors or more of your \"Arms\"/\"Baron\", your counter + 1, and you draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Arms",
+      "Baron"
+     ],
+     "notName": [
+      "Arms Shock",
+      "All Arms Attack",
+      "Armstronger",
+      "LongArmSwordsman",
+      "La-Illusion",
+      "Bal-Masque",
+      "Baron Jacobino",
+      "HellflameBaron",
+      "HellseaBaron",
+      "HellsoilBaron",
+      "HellwindBaron",
+      "Barone",
+      "MudKnightBaron",
+      "Vendimia",
+      "VampireBaron"
+     ]
+    }
+   }
   ]
  },
  {
@@ -44637,18 +44758,116 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card's/Spirit's symbol and reduction symbols are also treated as Yellow.",
-   "[LV1][LV2] (When Summoned)",
-   "Your counter +1. Then, draw a card. If you control any \"Gaim\" Spirit, this effect draws +1 card.",
-   "[LV2] (Your Attack Step)",
-   "While your \"Arms\"/\"Baron\" is attacking, the opponent can't end the Attack Step via effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "reductionAlso": [
+   "yellow"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "name": [
+          "Gaim",
+          "The ArmoredBushin Dynastes"
+         ],
+         "notName": [
+          "Gaimimus",
+          "The HellMousquetaire Gaim"
+         ],
+         "type": "Spirit"
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "not": {
+        "fieldGe": {
+         "n": 1,
+         "match": {
+          "name": [
+           "Gaim",
+           "The ArmoredBushin Dynastes"
+          ],
+          "notName": [
+           "Gaimimus",
+           "The HellMousquetaire Gaim"
+          ],
+          "type": "Spirit"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, draw a card. If you control any \"Gaim\" Spirit, this effect draws +1 card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Arms",
+      "Baron"
+     ],
+     "notName": [
+      "Arms Shock",
+      "All Arms Attack",
+      "Armstronger",
+      "LongArmSwordsman",
+      "La-Illusion",
+      "Bal-Masque",
+      "Baron Jacobino",
+      "HellflameBaron",
+      "HellseaBaron",
+      "HellsoilBaron",
+      "HellwindBaron",
+      "Barone",
+      "MudKnightBaron",
+      "Vendimia",
+      "VampireBaron"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -46358,25 +46577,127 @@
   "families": [
    "Kamen"
   ],
-  "text": "This card's/Spirit's symbol and reduction symbols are also treated as Yellow.\n\n{{Burst|After your Spirit is Depleted/Destroyed by the Opponent}}\nReturn an opposing exhausted Spirit/Ultimate to the deckbottom. After this effect resolves, summon this card without paying the cost.\n\n[LV2][LV3] (When Attacks)\nWhen the opposing Life is reduced by this Spirit's attack, send an opposing Life to their Reserve.",
+  "text": "This card/Spirit's symbol and reduction symbols are also treated as Yellow.\n\n{{Burst|After an opposing Spirit's (When Summoned) effect resolves}}\nSummon this card without paying the cost.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nOnce per turn, exhaust two opposing Spirits, or return an opposing exhausted Spirit to the deckbottom.\n\n[LV2][LV3] (When Attacks)\nWhen the opposing Life is reduced by this Spirit's attack, send an opposing Life to their Reserve.",
   "image": "CB31-RV004.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card's/Spirit's symbol and reduction symbols are also treated as Yellow.",
-   "{{Burst|After your Spirit is Depleted/Destroyed by the Opponent}}",
-   "Return an opposing exhausted Spirit/Ultimate to the deckbottom. After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] (When Attacks)",
-   "When the opposing Life is reduced by this Spirit's attack, send an opposing Life to their Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "reductionAlso": [
+   "yellow"
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "two",
+      "then": [
+       {
+        "do": "CHOOSE_ONE",
+        "options": [
+         [
+          {
+           "do": "EXHAUST_OPP",
+           "n": 2
+          }
+         ],
+         [
+          {
+           "do": "BOUNCE_OPP",
+           "kind": "spirit",
+           "to": "deckBottom",
+           "exhaustedOnly": true
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "{{Burst|After an opposing Spirit's (When Summoned) effect resolves}} Summon this card without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "two",
+      "then": [
+       {
+        "do": "CHOOSE_ONE",
+        "options": [
+         [
+          {
+           "do": "EXHAUST_OPP",
+           "n": 2
+          }
+         ],
+         [
+          {
+           "do": "BOUNCE_OPP",
+           "kind": "spirit",
+           "to": "deckBottom",
+           "exhaustedOnly": true
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When the opposing Life is reduced by this Spirit's attack, send an opposing Life to their Reserve."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, exhaust two opposing Spirits, or return an opposing exhausted Spirit to the deckbottom."
+   }
   ]
  },
  {
@@ -47233,7 +47554,11 @@
       "do": "COUNTER",
       "n": 1,
       "if": {
-       "controlName": "Belial"
+       "controlName": [
+        "Belial",
+        "MaloMyotismon",
+        "Beliard"
+       ]
       }
      }
     ],
@@ -48138,12 +48463,24 @@
      ],
      "notName": [
       "Zero Gravity Island",
-      "God-Sechs -Type Zero-",
+      "God-Sechs",
       "Zeroy-Shooter",
       "Teazerola",
       "ZeroRide",
       "ZeroFlower",
-      "Lord-Dragon-Zero"
+      "Lord-Dragon-Zero",
+      "Zero's Barrier",
+      "Zero's Warrior",
+      "Zeroth",
+      "Type Zero",
+      "NumberZero",
+      "AstralZeroSword",
+      "Tiger-Zero",
+      "SilverZero",
+      "The Zero Partner",
+      "Absolute Zero",
+      "Zetter",
+      "Schwarzette"
      ]
     },
     "if": {
@@ -48278,12 +48615,22 @@
      ],
      "notName": [
       "Zero Gravity Island",
-      "God-Sechs -Type Zero-",
+      "God-Sechs",
       "Zeroy-Shooter",
       "Teazerola",
       "ZeroRide",
       "ZeroFlower",
       "Lord-Dragon-Zero",
+      "Zero's Barrier",
+      "Zero's Warrior",
+      "Zeroth",
+      "Type Zero",
+      "NumberZero",
+      "AstralZeroSword",
+      "Tiger-Zero",
+      "SilverZero",
+      "The Zero Partner",
+      "Absolute Zero",
       "Zetter",
       "Schwarzette"
      ]
@@ -48369,8 +48716,25 @@
          "Hexette"
         ],
         "notName": [
+         "Zero Gravity Island",
          "God-Sechs",
-         "Dread Type Zero"
+         "Zeroy-Shooter",
+         "Teazerola",
+         "ZeroRide",
+         "ZeroFlower",
+         "Lord-Dragon-Zero",
+         "Zero's Barrier",
+         "Zero's Warrior",
+         "Zeroth",
+         "Type Zero",
+         "NumberZero",
+         "AstralZeroSword",
+         "Tiger-Zero",
+         "SilverZero",
+         "The Zero Partner",
+         "Absolute Zero",
+         "Zetter",
+         "Schwarzette"
         ]
        }
       },
@@ -54536,7 +54900,7 @@
  },
  {
   "id": "CB33-059",
-  "name": "Hanged Man",
+  "name": "Hangedman",
   "name_jp": "ハングドマン",
   "type": "Spirit",
   "color": "purple",
@@ -58943,16 +59307,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Agito\" & C2 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "This card/Spirit's symbol and reduction symbols are also treated as Red.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "During this turn, you can give an opposing Spirit -10000 BP, and return it to the deckbottom when it is brought to 0 BP.",
-   "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step)",
-   "Once per turn, during this turn, treat an opposing Spirit/Nexus as being LV1."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
@@ -58961,7 +59316,87 @@
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "reductionAlso": [
+   "red"
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Agito"
+   ],
+   "counterGe": 2,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroBottom": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroBottom": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "oc": true,
+    "once": true,
+    "if": {
+     "advented": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV1",
+      "turn": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB34-048",
@@ -58994,16 +59429,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Agito\" & C2 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "This card/Spirit's symbol and reduction symbols are also treated as Red.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "You can destroy an opposing Spirit with a cost equal or inferior to this Spirit's.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "Your counter +1. Then, draw two cards, and then discard two cards from your Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
@@ -59012,7 +59438,79 @@
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "reductionAlso": [
+   "red"
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Agito"
+   ],
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB34-049",
@@ -59160,18 +59658,82 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit is also treated as \"G3-X\", and its reduction symbols and symbol are also treated as Red.",
-   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves)}}",
-   "Discard four cards from your decktop. Then, ignoring the Cost of Braves, destroy any number of opposing Spirits up to a total of Cost 6. After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] (When Attacks)",
-   "You can destroy an opposing Spirit/Ultimate. When you've done so, at the end of the battle, destroy this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "reductionAlso": [
+   "red"
+  ],
+  "alsoNamed": {
+   "name": "G3-X"
+  },
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "MILL",
+     "n": 4
+    },
+    {
+     "do": "DESTROY_TOTAL",
+     "byCost": true,
+     "total": 6,
+     "noBraveCost": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "spiritOnly": [
+    1
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DESTROY",
+       "match": {
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "END_BATTLE",
+        "then": [
+         {
+          "do": "DESTROY_SELF"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can destroy an opposing Spirit/Ultimate. When you've done so, at the end of the battle, destroy this Spirit."
+   }
   ]
  },
  {
@@ -60955,7 +61517,15 @@
          "Orphnoch",
          "Faiz",
          "Kaixa",
-         "Delta"
+         "Delta",
+         "Keizer",
+         "Kaiseleon",
+         "Kaiseratlas",
+         "Kaiserin",
+         "Botanikaiser",
+         "Glow-Kaiser",
+         "Kaiser-",
+         "Kaiser Belial"
         ]
        }
       },

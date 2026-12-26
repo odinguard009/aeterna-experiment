@@ -24,6 +24,46 @@
   ]
  },
  {
+  "id": "SD62-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1
+    ],
+    "colors": [
+     "red",
+     "green"
+    ],
+    "symbol": true,
+    "summoning": {
+     "family": [
+      "NERV"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "SD62-010",
   "fxComplete": false,
   "residual": [

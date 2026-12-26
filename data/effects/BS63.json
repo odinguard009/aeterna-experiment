@@ -385,10 +385,104 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2}} During Set All your “Judgment” family Spirits gain an extra Red symbol that is also treated as Purple/Green/White/Yellow/Blue.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, return a Spirit card with Contract Advent, or a “Judgment” family card, besides “The JudgmentDragon Exodusk”, from your Trash to the Hand."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {}
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "zone": "mirage",
+    "color": "red",
+    "also": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "match": {
+     "family": [
+      "Judgment"
+     ],
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ret",
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "anyOf": [
+          {
+           "type": "Spirit",
+           "keyword": "Contract Advent"
+          },
+          {
+           "family": [
+            "Judgment"
+           ],
+           "notExact": [
+            "The JudgmentDragon Exodusk"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ret",
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "anyOf": [
+          {
+           "type": "Spirit",
+           "keyword": "Contract Advent"
+          },
+          {
+           "family": [
+            "Judgment"
+           ],
+           "notExact": [
+            "The JudgmentDragon Exodusk"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -2087,7 +2181,13 @@
       "Gataru",
       "Vric",
       "Fermat",
-      "Raon"
+      "Raon",
+      "Terror Dragon",
+      "Megidolaon",
+      "!Pteradia",
+      "!Oborogissha",
+      "!Roborov",
+      "!Horoboros"
      ]
     },
     "actions": [

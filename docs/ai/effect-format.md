@@ -766,4 +766,10 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - `MILL after: true` = "you can discard N. After this effect resolves, ...": it can be chosen with an empty Deck; the next action reads `if: {prev: true}`.
   - `BANISH_OWN_TRASH {n, match}` = exactly n cards of your Trash leave the game (a `BY` cost). `ADVENT_HAND pay: true` sends the Soul Core as printed. `LIFE_TO_RESERVE keepOne: true` never takes the last Life. `DISCARD_OPP_BURST toBottom: true`. `EXHAUST_OPP` / `HEAVY_EXHAUST_OPP pierceArmor: true` = "can't be prevented".
   - STATIC `REMAIN_RESERVE` = leaving by an opposing effect, a core of your Reserve goes to the Trash and it remains, exhausted. `COST_PLUS` takes `match.name`, `oc` and `if`.
-  - `timesPer` works inside `BY`, `ONCE` and `CHOOSE_ONE` (`subAct`). `SUMMON_HAND types: ['Brave', ...]` summons Brave cards too, free or with `payN`.
+  - `timesPer` works inside `BY`, `ONCE` and `CHOOSE_ONE` (`subAct`). `SUMMON_HAND types: ['Brave', ...]` summons Brave cards too, free or with `payN`.- v682, v683 (colour batch of v0.282.0):
+  - STATIC `ALSO_TREATED to: 'own'` + `match` + `symbol` = "when summoning this card, the symbols of all your X Spirits are also treated as C" (only for the card being summoned). `EXTRA_SYMBOL also: [colours]` = the added symbol counts as these colours too, one at a time.
+  - `TREAT_COLORLESS` = this card is colourless while the effect resolves, or while it attacks; its symbols keep their colour. `burst.also` with `ALLY_CADVENT` = the set card can be activated when your named card Contract Advents, before its (When Advents) effects.
+  - Conditions `hasContract: "<name>"` (Field, Soul State or under a card) and `ownColorsGe: {n, match}`. Match keys `contract: true`, `notExact: [names]`. Per type `VoidSent`.
+  - `UNBLOCKABLE_LOW bpLeSelf: true`, `DESTROY_TOTAL noBraveCost: true`, `TRASH_CORES_TO all: true`, `OPP_CORES_TO_RESERVE untilOne: true` with `targets` 1 to 4.
+  - `hasNameAny` list entries that start with "!" are names that do not count (`["Siegwurm", "!Siegwurm-Nova"]`).
+  - A name that ends in "［N］" (one or two digits) is the name without it during the game (official Q&A); deck limits keep the full name.

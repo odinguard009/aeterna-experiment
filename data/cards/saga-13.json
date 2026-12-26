@@ -11622,7 +11622,7 @@
  {
   "id": "BS61-042",
   "name": "The ArmoredBird Obsidian Eagle",
-  "name_jp": "鎧装鳥コンゴウバード",
+  "name_jp": "鎧装鳥オブシディアンイーグル",
   "type": "Spirit",
   "color": "white",
   "cost": 5,
@@ -13881,18 +13881,71 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This set card can't be discarded by the opponent.",
-   "{{Burst|After the opposing Hand increases via opposing effects}} For each card the opponent increases when this Burst was activated, put a core from the Void to your Reserve. Also, if the opponent has five or more cards in Hand, destroy three opposing Cost 7 or less Spirits/Ultimates. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] (Your Attack Step) When your \"Astroblazer\" & \"Galaxian\" family Spirit attacks, destroy an opposing Spirit with the lowest cost."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
   "rcode": "X",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 1,
+     "timesPer": {
+      "per": {
+       "type": "EventN"
+      },
+      "n": 1
+     }
+    },
+    {
+     "do": "DESTROY",
+     "n": 3,
+     "costLe": 7,
+     "if": {
+      "oppHandGe": 5
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_NO_DISCARD",
+    "to": "self"
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "familyAll": [
+      "Astroblazer",
+      "Galaxian"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Astroblazer\" & \"Galaxian\" family Spirit attacks, destroy an opposing Spirit with the lowest cost.",
+    "spiritOnly": true
+   }
+  ]
  },
  {
   "id": "BS61-X08",
@@ -20093,17 +20146,111 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2}} During Set All your “Judgment” family Spirits gain an extra Red symbol that is also treated as Purple/Green/White/Yellow/Blue.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, return a Spirit card with Contract Advent, or a “Judgment” family card, besides “The JudgmentDragon Exodusk”, from your Trash to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
   "rcode": "M",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {}
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "zone": "mirage",
+    "color": "red",
+    "also": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "match": {
+     "family": [
+      "Judgment"
+     ],
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ret",
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "anyOf": [
+          {
+           "type": "Spirit",
+           "keyword": "Contract Advent"
+          },
+          {
+           "family": [
+            "Judgment"
+           ],
+           "notExact": [
+            "The JudgmentDragon Exodusk"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ret",
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "anyOf": [
+          {
+           "type": "Spirit",
+           "keyword": "Contract Advent"
+          },
+          {
+           "family": [
+            "Judgment"
+           ],
+           "notExact": [
+            "The JudgmentDragon Exodusk"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS63-012",
@@ -24810,7 +24957,13 @@
       "Gataru",
       "Vric",
       "Fermat",
-      "Raon"
+      "Raon",
+      "Terror Dragon",
+      "Megidolaon",
+      "!Pteradia",
+      "!Oborogissha",
+      "!Roborov",
+      "!Horoboros"
      ]
     },
     "actions": [
@@ -32790,31 +32943,89 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Blue.",
-   "[LV1][LV2] (When Summoned)",
-   "Put a core from the Void each to this Spirit and a \"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ],
   "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "name": [
+        "Cross-Z",
+        "Grease",
+        "Rogue",
+        "Closed Gemini",
+        "The AncientSwordsman Tigris"
+       ],
+       "notName": [
+        "Rebuild",
+        "PanzerBuild",
+        "Greaseticola",
+        "The Rogue Sha-Zoo"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to this Spirit and a \"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control."
+   },
    {
     "trigger": "STATIC",
     "flag": "EXTRA_SYMBOL",
     "to": "self",
-    "color": "red",
     "lv": [
      2
     ],
+    "color": "red",
     "if": {
      "step": "MAIN",
      "oppTurn": false
     }
    }
-  ],
-  "collab": [
-   "Kamen Rider"
   ]
  },
  {
@@ -33611,18 +33822,78 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Red.",
-   "Flash - (Either Attack Step)",
-   "You can summon this card from your Hand. When you've done so, destroy an opposing 10000 BP or less Spirit, and when destroys, draw two cards.",
-   "[LV2][LV3] (When Attacks)",
-   "This Spirit can't be blocked by opposing Spirits with BP equal or inferior to this Spirit's."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "thenDraw": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) You can summon this card from your Hand. When you've done so, destroy an opposing 10000 BP or less Spirit, and when destroys, draw two cards."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNBLOCKABLE_LOW",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "bpLeSelf": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -33936,18 +34207,83 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Purple.",
-   "[LV1][LV2] (When Summoned)",
-   "Return a \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\", besides an exactly-named \"Kamen Rider Rogue\", from your Trash to the Hand.",
-   "[LV1][LV2]",
-   "This Spirit can't be destroyed by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "purple"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "name": [
+        "Build",
+        "Cross-Z",
+        "Grease",
+        "Rogue",
+        "Evil Draw",
+        "Closed Gemini",
+        "The AncientSwordsman Tigris"
+       ],
+       "notName": [
+        "Rebuild",
+        "PanzerBuild",
+        "Greaseticola",
+        "The Rogue Sha-Zoo"
+       ],
+       "notExact": [
+        "Kamen Rider Rogue"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return a \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\", besides an exactly-named \"Kamen Rider Rogue\", from your Trash to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   }
   ]
  },
  {
@@ -35492,18 +35828,115 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Blue.",
-   "[LV1][LV2] (When Attacks)",
-   "Draw two cards, then discard two cards from your Hand. If you control any \"Build\"/\"Grease\"/\"Rogue\" Spirit, this effect discards -1 card.",
-   "[LV2] (When Attacks)",
-   "This Spirit gains an extra Blue symbol."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 1,
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "name": [
+          "Build",
+          "Grease",
+          "Rogue",
+          "Evil Draw",
+          "The AncientSwordsman Tigris"
+         ],
+         "notName": [
+          "Rebuild",
+          "PanzerBuild",
+          "Greaseticola",
+          "The Rogue Sha-Zoo"
+         ],
+         "type": "Spirit"
+        }
+       }
+      }
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2,
+      "if": {
+       "not": {
+        "fieldGe": {
+         "n": 1,
+         "match": {
+          "name": [
+           "Build",
+           "Grease",
+           "Rogue",
+           "Evil Draw",
+           "The AncientSwordsman Tigris"
+          ],
+          "notName": [
+           "Rebuild",
+           "PanzerBuild",
+           "Greaseticola",
+           "The Rogue Sha-Zoo"
+          ],
+          "type": "Spirit"
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "color": "blue",
+    "if": {
+     "selfAttacking": true
+    }
+   }
   ]
  },
  {
@@ -35692,16 +36125,79 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as White/Blue.",
-   "[LV1][LV2] (When Attacks)",
-   "During this battle, this Spirit can't be blocked by opposing Cost 6 or less Spirits. Also, while you control any \"Cross-Z\"/\"Grease\"/\"Rogue\", put a core from the Void to this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "white",
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "costLe": 6
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "name": [
+          "Cross-Z",
+          "Grease",
+          "Rogue",
+          "Closed Gemini",
+          "The AncientSwordsman Tigris"
+         ],
+         "notName": [
+          "Rebuild",
+          "PanzerBuild",
+          "Greaseticola",
+          "The Rogue Sha-Zoo"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) During this battle, this Spirit can't be blocked by opposing Cost 6 or less Spirits. Also, while you control any \"Cross-Z\"/\"Grease\"/\"Rogue\", put a core from the Void to this Spirit."
+   }
   ]
  },
  {
@@ -35743,18 +36239,86 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Red/Blue.",
-   "[LV1][LV2] (When Attacks)",
-   "You can target and attack an opposing Spirit. When you've done so, draw a card, and once per turn, at the end of battle, this Spirit refreshes.",
-   "[LV2] (Your Attack Step)",
-   "The opponent can't end the Attack Step via effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "red",
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "ATTACK_SPIRIT",
+       "kind": "spirit"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       },
+       {
+        "do": "END_BATTLE",
+        "then": [
+         {
+          "do": "REFRESH",
+          "oncePerTurn": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. When you've done so, draw a card, and once per turn, at the end of battle, this Spirit refreshes."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -35997,18 +36561,75 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Blue.",
-   "{{Burst|After the opposing Hand increases via an opposing effect}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2] (When Summoned)",
-   "Send six cores from any opposing Grandwalker Nexuses to the Void, and for each two cores sent, ignoring the cost of Braves, destroy an opposing Cost 6 or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 6,
+      "spread": true
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "noBraveCost": true,
+      "timesPer": {
+       "per": {
+        "type": "VoidSent"
+       },
+       "n": 2
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send six cores from any opposing Grandwalker Nexuses to the Void, and for each two cores sent, ignoring the cost of Braves, destroy an opposing Cost 6 or less Spirit."
+   }
   ]
  },
  {
@@ -36277,18 +36898,89 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Red.",
-   "[LV1][LV2][LV3] (Start of Your Attack Step)",
-   "Besides (Soul Core), send every core from your Trash to your \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirits.",
-   "[LV2][LV3] (When Attacks)",
-   "Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 7,
+      "all": true,
+      "onlyCards": true,
+      "match": {
+       "name": [
+        "Build",
+        "Cross-Z",
+        "Grease",
+        "Rogue",
+        "Evil Draw",
+        "Closed Gemini",
+        "The AncientSwordsman Tigris"
+       ],
+       "notName": [
+        "Rebuild",
+        "PanzerBuild",
+        "Greaseticola",
+        "The Rogue Sha-Zoo"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send every core from your Trash to your \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
+   }
   ]
  },
  {
@@ -42897,18 +43589,74 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Red/Green.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "(Once per Turn: Same Name) You can return a “NEXT” family Spirit card from the Trash to your Hand.",
-   "[LV2][LV3] (Either Attack Step)",
-   "All your \"NEXT\" family Spirits can't be returned to the Hand/Deck by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "red",
+     "green"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ret",
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "match": {
+         "family": [
+          "NEXT"
+         ],
+         "type": "Spirit"
+        },
+        "may": true
+       }
+      ],
+      "sameName": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
   ]
  },
  {
@@ -44310,18 +45058,69 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Green.",
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV1][LV2] (When Summoned/Attacks)",
-   "Once per turn, exhaust an opposing Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "green"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ex",
+      "then": [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Once per turn, exhaust an opposing Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ex",
+      "then": [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Green."
+   }
   ]
  },
  {
@@ -44944,18 +45743,95 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card from the Hand, the symbols of every \"NEXT\" family Spirit you control are also treated as Yellow.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Draw a card from the deckbottom. If you control any “NEXT” family During Advent Spirit, instead, draw two cards from the deckbottom.",
-   "[LV2][LV3] (Your Attack Step)",
-   "All your \"NEXT\" family Spirits can't be blocked by opposing LV1 Spirits."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2,
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "family": [
+          "NEXT"
+         ],
+         "type": "Spirit",
+         "advented": true
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "if": {
+       "not": {
+        "fieldGe": {
+         "n": 1,
+         "match": {
+          "family": [
+           "NEXT"
+          ],
+          "type": "Spirit",
+          "advented": true
+         }
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card from the deckbottom. If you control any “NEXT” family During Advent Spirit, instead, draw two cards from the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BLOCK_BY",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "lvIn": [
+     1
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -45505,18 +46381,79 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as White.",
-   "[LV1][LV2] (When Summoned/Blocks)",
-   "Discard an opposing Burst.",
-   "[LV2]",
-   "All your \"NEXT\" family Spirits are unaffected by opposing Nexus effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "white"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green",
+      "white",
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Nexus"
+     ]
+    }
+   }
   ]
  },
  {
@@ -46201,7 +47138,12 @@
      "attackStep": true,
      "hasNameAny": [
       "Karina",
-      "Ryan"
+      "Ryan",
+      "Drian",
+      "Triangle",
+      "!GOLDEN RYAN",
+      "!Adrian",
+      "!Hadrianus"
      ]
     },
     "actions": [

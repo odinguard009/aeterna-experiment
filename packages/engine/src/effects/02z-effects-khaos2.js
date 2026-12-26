@@ -113,6 +113,7 @@ STATIC_FLAGS.push('COST_PLUS');
 const cfam = (card, inst) => (card.families || []).concat(inst && inst.brave && card.type === 'Nexus' && CARDS[inst.brave.id] ? CARDS[inst.brave.id].families || [] : []);
 /* a combined Spirit / Nexus also has its Brave's colours and symbols (official Q&A BS12-X04, BS51-084; manual p. 33-34) */
 function ccolors(card, inst) {
+  if (inst && noColNow(inst)) return [];
   const own = card.colors || [card.symbol], b = inst && inst.brave && CARDS[inst.brave.id];
   return b ? [...new Set(own.concat(b.colors || [b.symbol]).filter(x => COLORS.includes(x)))] : own;
 }
@@ -129,7 +130,7 @@ function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Bra
   const turnUp = costPlusTurn(card, inst);
   if (card.type !== 'Spirit') return card.cost + turnUp + bc;
   const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
-  let n = turnUp; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && (!e.if || fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) && (e.to === 'self' ? f === inst : e.match.name ? fxMatch(card, { name: e.match.name }, inst) : !inst.exhausted && (card.families || []).some(x => (e.match.family || []).includes(x)))) n += e.n;      // to self: exhausted too (BSC49-019)
+  let n = turnUp; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && (!e.if || fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) && (e.to === 'self' ? f === inst : e.match.name ? fxMatch(card, { name: e.match.name, notName: e.match.notName }, inst) : !inst.exhausted && (card.families || []).some(x => (e.match.family || []).includes(x)))) n += e.n;      // to self: exhausted too (BSC49-019)
   return card.cost + n + bc;
 }
 
@@ -364,7 +365,7 @@ function exhUnprev(c, a) {
 FX_ACTIONS.SELF_UNAFFECTED_TURN = { chk: a => (a.battle == null || a.battle === true) && Object.keys(a).every(k => ['do', 'if', 'battle'].includes(k)), txt: a => `this Spirit is unaffected by opposing effects during this ${a.battle ? 'battle' : 'turn'}`, can: () => true,      // battle: cleared by doBattle
   run: async (c, a) => { if (a.battle && c.src.unaffTurn !== G.turnNo) c.src.unaffB = true; if (!a.battle) c.src.unaffB = false; c.src.unaffTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name} is unaffected by opposing effects during this ${a.battle ? 'battle' : 'turn'}.`); } };
 /* v582 NO_LOSE_NEXT_TURN: "(Once per Game: Same Name) until the End Step of your next turn, even if your deck is zero or your Life becomes zero, you won't lose the game" (win() in 07-turn reads noLoseThru). BS73-TX04B */
-FX_ACTIONS.NO_LOSE_NEXT_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "until the End Step of your next turn you won't lose even if your deck or Life is zero (once per game, same name)", can: c => !(c.p.onceGame && c.p.onceGame['noLose:' + CARDS[c.src.id].name]),
+FX_ACTIONS.NO_LOSE_NEXT_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "until the End Step of your next turn you won't lose even if your deck or Life is zero (once per game, same name)", can: c => !(c.p.onceGame && c.p.onceGame['noLose:' + nameOf(c.src)]),
   run: async c => { const k = 'noLose:' + CARDS[c.src.id].name; c.p.onceGame = c.p.onceGame || {}; if (c.p.onceGame[k]) { c.ctx.did = false; return; } c.p.onceGame[k] = true; c.p.noLoseThru = G.turnNo + 2; c.ctx.did = true; log(`${poss(c.p)} won't lose until the End Step of the next turn.`); } };
 /* v0.267 MILL_OPP perOppMatch {match, each}: "for each <match> Spirit/Ultimate the opponent controls, discard <each> cards from the opposing decktop" (cost = printed cost, Braves ignored). */
 (() => {

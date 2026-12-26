@@ -2392,7 +2392,6 @@
     "BS63-014",
     "BS64-012",
     "BS64-058",
-    "SD64-RV003",
     "BS67-004",
     "BS67-CP01",
     "BS68-006",
@@ -2485,7 +2484,6 @@
     "BS63-014",
     "BS64-012",
     "BS64-058",
-    "SD64-RV003",
     "BS67-004",
     "BS67-CP01",
     "BS68-006",
@@ -13656,7 +13654,6 @@
     "SD62-004",
     "SD62-005",
     "SD62-006",
-    "SD62-007",
     "SD62-008",
     "SD62-009",
     "SD62-TX01",
@@ -13750,7 +13747,6 @@
     "SD62-004",
     "SD62-005",
     "SD62-006",
-    "SD62-007",
     "SD62-008",
     "SD62-009",
     "SD62-TX01",
@@ -17287,7 +17283,6 @@
     "BS61-CP02",
     "BS61-CP03",
     "BS61-X03",
-    "BS61-X07",
     "BS62-CP01",
     "BS62-CP02",
     "BS62-CP03",
@@ -17420,7 +17415,6 @@
     "BS61-CP02",
     "BS61-CP03",
     "BS61-X03",
-    "BS61-X07",
     "BS62-CP01",
     "BS62-CP02",
     "BS62-CP03",
@@ -17877,7 +17871,6 @@
     "SD60-X01",
     "BS61-CP03",
     "BS61-X03",
-    "BS61-X07",
     "SD61-001",
     "SD61-002",
     "SD61-003",
@@ -19906,7 +19899,6 @@
     "BS60-X03",
     "BS61-CP03",
     "BS61-X03",
-    "BS61-X07",
     "BS62-CP01",
     "BS62-CP02",
     "BS62-CP03",
@@ -22112,7 +22104,6 @@
     "BS63-014",
     "BS64-012",
     "BS64-058",
-    "SD64-RV003",
     "BS67-004",
     "BS67-CP01",
     "BS68-006",
@@ -26896,7 +26887,7 @@
    "name": "Edge-Wolf",
    "type": "Spirit",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD64-RV004",
@@ -35160,7 +35151,7 @@
     "name": "Edge-Wolf",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-007",
@@ -51889,7 +51880,7 @@
     "name": "Evangelion Prototype Unit-00 -Frozen-",
     "type": "Spirit",
     "cost": 0,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD62-008",
@@ -57007,7 +56998,7 @@
     "name": "The ScorpioKaiser Scor-Emperor",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-X07",

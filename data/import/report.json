@@ -1,6 +1,6 @@
 {
  "stats": {
-  "cards": 5742,
+  "cards": 5740,
   "per_saga": {
    "1": 451,
    "2": 246,
@@ -14,7 +14,7 @@
    "10": 469,
    "11": 272,
    "12": 303,
-   "13": 256,
+   "13": 254,
    "14": 368,
    "15": 255,
    "16": 238,
@@ -22,17 +22,17 @@
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 3077,
+  "skipped_curated": 3079,
   "nexus_levels_added": 619,
   "nexus_levels_missing": 37,
   "merged": 99,
-  "image_problems": 377,
+  "image_problems": 376,
   "brave_unparsed": 150,
   "ut_lines_added": 106,
   "odd_reduction": 714,
   "brave_no_data": 2,
   "ut_lines_missing": 1,
-  "without_image": 376
+  "without_image": 375
  },
  "tokens": [
   "BS73-T001",
@@ -1866,6 +1866,7 @@
   "BS61-064",
   "BS61-071",
   "BS61-074",
+  "BS61-X07",
   "BS61-XX02",
   "BS62-002",
   "BS62-003",
@@ -1894,6 +1895,7 @@
   "BS63-007",
   "BS63-008",
   "BS63-010",
+  "BS63-011",
   "BS63-013",
   "BS63-016",
   "BS63-017",
@@ -5634,11 +5636,6 @@
    "id": "BS62-XX01",
    "name": "The SixAbsoluteDeities Verndict-of-Valiance",
    "problem": "no image (near: BS62 XX01.png)"
-  },
-  {
-   "id": "BS63-011",
-   "name": "The JudgmentDragon Exodusk",
-   "problem": "no image (near: BS63 011.png)"
   },
   {
    "id": "BS63-090",

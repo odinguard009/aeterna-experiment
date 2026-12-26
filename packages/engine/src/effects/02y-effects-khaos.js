@@ -147,9 +147,9 @@ FX_ACTIONS.RETURN_TRASH_DISTINCT = { chk: a => hasMatch(a.match) && Number.isInt
   run: async (c, a) => {
     let got = 0; const names = new Set();
     while (got < a.n) {
-      const L = c.p.trash.filter(t => fxMatch(CARDS[t.id], a.match) && !names.has(CARDS[t.id].name)); if (!L.length) break;
+      const L = c.p.trash.filter(t => fxMatch(CARDS[t.id], a.match) && !names.has(nameOf(t))); if (!L.length) break;
       const t = c.p.cpu ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a card to return to the Hand (${got + 1}/${a.n}), or pass.`); if (!t) break;
-      names.add(CARDS[t.id].name); removeFrom(c.p.trash, t); c.p.hand.push(t); got++;
+      names.add(nameOf(t)); removeFrom(c.p.trash, t); c.p.hand.push(t); got++;
     }
     if (!got) { c.ctx.did = false; return; } c.ctx.did = true; log(`${_nm(c)}: ${got} card${got === 1 ? '' : 's'} return from the Trash to the Hand.`); io.view({ type: 'board' });
   } };
@@ -212,7 +212,7 @@ FX_ACTIONS.CORE_SELF_OR_NEXUS = { chk: a => hasMatch(a.match) && Object.keys(a).
 /* v494 STATIC flag FREE_REDUCTION {n, match, lv}: "when you're summoning/deploying a <match> card, fulfill n of its reduction symbols" (v582 oppAtk: n in the opposing Attack Step) */
 function freeRed(p, card, r, tot) {
   let n = 0; if (!G || tot < 1) return 0; const seen = new Set();      // v669 noStack: one copy of a (Can't Stack) card counts
-  for (const src of fieldList(p)) { const L = lvNo(src); for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && !e.colors && !(e.noStack && seen.has(CARDS[src.id].name)) && (!e.lv || e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) { n += e.oppAtk && G.step === 5 && G.active !== p.key ? e.oppAtk : e.n || 1; seen.add(CARDS[src.id].name); } }
+  for (const src of fieldList(p)) { const L = lvNo(src); for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && !e.colors && !(e.noStack && seen.has(nameOf(src))) && (!e.lv || e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) { n += e.oppAtk && G.step === 5 && G.active !== p.key ? e.oppAtk : e.n || 1; seen.add(nameOf(src)); } }
   return n ? Math.min(tot, r + n) : 0;
 }
 /* v498 costPer {nexusTrash:true}: "for each Nexus you control, and each Nexus card in your Trash and the opposing Trash combined, this card's cost in Hand gets -n (Max -max)" (BS69-NX01); one counting helper for all costPer shapes (06-rules reads it) */

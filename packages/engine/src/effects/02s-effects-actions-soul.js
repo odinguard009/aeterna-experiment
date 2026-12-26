@@ -47,14 +47,14 @@ Object.assign(FX_ACTIONS, {
     costN: (a, x) => a.payN != null ? a.payN : a.reduceAll ? reducedCost(CARDS[x.id]) : null,
     fits: (c, a, x) => { const n = FX_ACTIONS.SOUL_SUMMON.costN(a, x); return n != null ? canPlaceN(c.p, x, n) : canPlaceBy(c.p, x, a.pay); },
     cands: (c, a) => c.p.soulState.filter(x => fxMatch(CARDS[x.id], a.match) && (a.orReturn || FX_ACTIONS.SOUL_SUMMON.fits(c, a, x))),
-    can: (c, a) => FX_ACTIONS.SOUL_SUMMON.cands(c, a).length > 0 && !(a.once && c.p.onceUsed && c.p.onceUsed['ssum:' + CARDS[c.src.id].name] === G.turnNo),      // v429 once: "(Once per Turn: Same Name)"
+    can: (c, a) => FX_ACTIONS.SOUL_SUMMON.cands(c, a).length > 0 && !(a.once && c.p.onceUsed && c.p.onceUsed['ssum:' + nameOf(c.src)] === G.turnNo),      // v429 once: "(Once per Turn: Same Name)"
     run: async (c, a) => {
       if (a.once && !FX_ACTIONS.SOUL_SUMMON.can(c, a)) { c.ctx.did = false; return; }
       const t = await chooseCard(c, FX_ACTIONS.SOUL_SUMMON.cands(c, a), `✨ ${CARDS[c.src.id].name}`, 'Choose a card in Soul State.', true);
       if (!t) { c.ctx.did = false; return; }
       let summon = FX_ACTIONS.SOUL_SUMMON.fits(c, a, t); const costN = FX_ACTIONS.SOUL_SUMMON.costN(a, t);
       if (summon && a.orReturn && !c.p.cpu) summon = (await ask({ title: `✨ ${CARDS[t.id].name}`, peek: true, wide: true, html: 'Summon/deploy it, or return it to your Hand?', cards: cardIds([t]), buttons: [{ label: 'Summon / deploy', cls: 'primary', value: true }, { label: 'Return to Hand', cls: 'blue', value: false }] }, c.p.key)) !== false;
-      if (summon) { if (!(await summonBy(c.p, t, a.pay, costN != null ? { costN } : undefined))) { c.ctx.did = false; return; } if (a.once) { c.p.onceUsed = c.p.onceUsed || {}; c.p.onceUsed['ssum:' + CARDS[c.src.id].name] = G.turnNo; } }
+      if (summon) { if (!(await summonBy(c.p, t, a.pay, costN != null ? { costN } : undefined))) { c.ctx.did = false; return; } if (a.once) { c.p.onceUsed = c.p.onceUsed || {}; c.p.onceUsed['ssum:' + nameOf(c.src)] = G.turnNo; } }
       else { removeFrom(c.p.soulState, t); t.inSoulState = false; c.p.hand.push(t); handUp(c.p, 1); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} returns from Soul State to the Hand.`); }
     } },
   /* v217 Soul Awaken: "send the Soul Core from your Field/Trash to this Spirit; if you did, refresh this Spirit, once per turn." */
@@ -134,7 +134,7 @@ Object.assign(FX_ACTIONS, {
   DECK_TO_TRASH_CORES: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && hasMatch(a.match), txt: a => `send ${a.n} cards from your Deck to the Trash, +1 core to this card for each matching card among them`,
     can: c => c.p.deck.length > 0,
     run: async (c, a) => {
-      if (a.fresh && c.p.nexus.concat(c.p.spirits.filter(x => x.gpBp)).some(x => x !== c.src && CARDS[x.id].name === CARDS[c.src.id].name)) { c.ctx.did = false; return; }      // v420 Oracle Core Charge: only when no same-named Grandwalker Nexus is controlled
+      if (a.fresh && c.p.nexus.concat(c.p.spirits.filter(x => x.gpBp)).some(x => x !== c.src && nameOf(x) === nameOf(c.src))) { c.ctx.did = false; return; }      // v420 Oracle Core Charge: only when no same-named Grandwalker Nexus is controlled
       const top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); let k = 0;
       for (const x of top) { c.p.trash.push(x); if (fxMatch(CARDS[x.id], a.match)) k++; }
       log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the Deck go to the Trash.`);
@@ -165,7 +165,7 @@ Object.assign(FX_ACTIONS, {
     } },
   /* "send your Soul Core to any <name> Nexus": from the Trash, the Reserve or a card where it can leave without depleting a Spirit.
      ask:true = "you can" inside the effect (the human is asked, the CPU does it). Fires SOUL_PLACED for the Nexus. */
-  TRASH_CORES_TO: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (hasMatch(a.match) || a.toAttacker === true || a.toReserve === true || a.toLife === true || a.toSelf === true || a.toPick === true) && (a.notAttacker == null || a.notAttacker === true) && (a.perDestroyed == null || (a.perDestroyed === true && a.toSelf === true)) && (a.all == null || (a.all === true && a.toPick === true)), txt: a => a.toLife ? `send ${a.n} core (not the Soul Core) from your Trash to your Life` : a.toSelf ? `send ${a.perDestroyed ? 'a core for each Spirit destroyed' : a.n + ' core(s)'} (not the Soul Core) from your Trash to this Spirit` : a.toReserve ? `send ${a.n} core (not the Soul Core) from your Trash to your Reserve` : a.toAttacker ? `send up to ${a.n} cores (not the Soul Core) from your Trash to the attacking Spirit` : `send up to ${a.n} cores (not the Soul Core) from your Trash to ${a.onlyCards ? '' : 'your Reserve and '}your matching Spirits/Nexuses${a.thenDestroyNexus ? '; when you do, destroy an opposing Nexus' : ''}`,
+  TRASH_CORES_TO: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (hasMatch(a.match) || a.toAttacker === true || a.toReserve === true || a.toLife === true || a.toSelf === true || a.toPick === true) && (a.notAttacker == null || a.notAttacker === true) && (a.perDestroyed == null || (a.perDestroyed === true && a.toSelf === true)) && (a.all == null || (a.all === true && (a.toPick === true || a.onlyCards === true))), txt: a => a.toLife ? `send ${a.n} core (not the Soul Core) from your Trash to your Life` : a.toSelf ? `send ${a.perDestroyed ? 'a core for each Spirit destroyed' : a.n + ' core(s)'} (not the Soul Core) from your Trash to this Spirit` : a.toReserve ? `send ${a.n} core (not the Soul Core) from your Trash to your Reserve` : a.toAttacker ? `send up to ${a.n} cores (not the Soul Core) from your Trash to the attacking Spirit` : `send up to ${a.n} cores (not the Soul Core) from your Trash to ${a.onlyCards ? '' : 'your Reserve and '}your matching Spirits/Nexuses${a.thenDestroyNexus ? '; when you do, destroy an opposing Nexus' : ''}`,
     can: (c, a) => c.p.trashCores.n > 0 || !!(a && a.all && c.p.trashCores.soul),
     run: async (c, a) => {
       let moved = 0, fixed; const got = new Map();      // fixed: a.one picks the one target for every core
@@ -187,7 +187,7 @@ Object.assign(FX_ACTIONS, {
       } else if (a.toReserve) {      // v0.196 "send a core from your Trash to the Reserve"
         moved = Math.min(a.n, c.p.trashCores.n); c.p.trashCores.n -= moved; c.p.reserve.n += moved;
       } else
-      for (let j = 0; j < a.n && c.p.trashCores.n > 0; j++) {
+      for (let j = 0; (a.all || j < a.n) && c.p.trashCores.n > 0; j++) {
         const L = fieldList(c.p).filter(x => fxMatch(CARDS[x.id], a.match, x) && !(a.notAttacker && x === G.attacker));      // v0.199 notAttacker: "one of your non-attacking Spirits"; v194 instance filters (match.exhausted)
         let t = null;
         if (a.onlyCards && !L.length) break;
@@ -195,10 +195,11 @@ Object.assign(FX_ACTIONS, {
         else if (c.p.cpu) t = L.filter(x => CARDS[x.id].type === 'Spirit').sort((x, y) => bpOf(y) - bpOf(x))[0] || (a.onlyCards ? L[0] : null);
         else if (a.onlyCards && L.length === 1) t = L[0];
         else {
-          const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Core ${j + 1} of up to ${a.n} from your Trash: where does it go?`,
-            buttons: L.map(x => ({ label: `${CARDS[x.id].name} (${x.cores} cores)`, cls: 'primary', value: x.uid })).concat(a.onlyCards ? [] : [{ label: 'Reserve', cls: 'blue', value: 'res' }]).concat([{ label: 'Stop', cls: 'cancel', value: null }]) }, c.p.key);
+          const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: a.all ? `${c.p.trashCores.n} cores left in your Trash: which Spirit gets them?` : `Core ${j + 1} of up to ${a.n} from your Trash: where does it go?`,
+            buttons: L.map(x => ({ label: `${CARDS[x.id].name} (${x.cores} cores)`, cls: 'primary', value: x.uid })).concat(a.all ? L.map(x => ({ label: `All to ${CARDS[x.id].name}`, cls: 'blue', value: 'all' + x.uid })) : (a.onlyCards ? [] : [{ label: 'Reserve', cls: 'blue', value: 'res' }]).concat([{ label: 'Stop', cls: 'cancel', value: null }])) }, c.p.key);
           if (v == null) break;
-          t = L.find(x => x.uid === v) || null;
+          t = L.find(x => x.uid === v || 'all' + x.uid === v) || null;
+          if (t && v === 'all' + t.uid) fixed = t;      // the rest goes to the same Spirit
         }
         if (a.one) fixed = t;
         c.p.trashCores.n--; if (t) { t.cores++; got.set(t, (got.get(t) || 0) + 1); } else c.p.reserve.n++; moved++;

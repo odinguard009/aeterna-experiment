@@ -91,7 +91,11 @@
       "do": "COUNTER",
       "n": 1,
       "if": {
-       "controlName": "Belial"
+       "controlName": [
+        "Belial",
+        "MaloMyotismon",
+        "Beliard"
+       ]
       }
      }
     ],
@@ -328,12 +332,24 @@
      ],
      "notName": [
       "Zero Gravity Island",
-      "God-Sechs -Type Zero-",
+      "God-Sechs",
       "Zeroy-Shooter",
       "Teazerola",
       "ZeroRide",
       "ZeroFlower",
-      "Lord-Dragon-Zero"
+      "Lord-Dragon-Zero",
+      "Zero's Barrier",
+      "Zero's Warrior",
+      "Zeroth",
+      "Type Zero",
+      "NumberZero",
+      "AstralZeroSword",
+      "Tiger-Zero",
+      "SilverZero",
+      "The Zero Partner",
+      "Absolute Zero",
+      "Zetter",
+      "Schwarzette"
      ]
     },
     "if": {
@@ -434,12 +450,22 @@
      ],
      "notName": [
       "Zero Gravity Island",
-      "God-Sechs -Type Zero-",
+      "God-Sechs",
       "Zeroy-Shooter",
       "Teazerola",
       "ZeroRide",
       "ZeroFlower",
       "Lord-Dragon-Zero",
+      "Zero's Barrier",
+      "Zero's Warrior",
+      "Zeroth",
+      "Type Zero",
+      "NumberZero",
+      "AstralZeroSword",
+      "Tiger-Zero",
+      "SilverZero",
+      "The Zero Partner",
+      "Absolute Zero",
       "Zetter",
       "Schwarzette"
      ]
@@ -491,8 +517,25 @@
          "Hexette"
         ],
         "notName": [
+         "Zero Gravity Island",
          "God-Sechs",
-         "Dread Type Zero"
+         "Zeroy-Shooter",
+         "Teazerola",
+         "ZeroRide",
+         "ZeroFlower",
+         "Lord-Dragon-Zero",
+         "Zero's Barrier",
+         "Zero's Warrior",
+         "Zeroth",
+         "Type Zero",
+         "NumberZero",
+         "AstralZeroSword",
+         "Tiger-Zero",
+         "SilverZero",
+         "The Zero Partner",
+         "Absolute Zero",
+         "Zetter",
+         "Schwarzette"
         ]
        }
       },

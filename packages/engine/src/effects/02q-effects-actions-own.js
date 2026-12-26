@@ -83,7 +83,7 @@ Object.assign(FX_ACTIONS, {
   /* v0.33 effects of a card that is not on the field: revealed from the deck, or in the Hand */
   RETURN_TRASH: { chk: a => !!a.match && hasMatch(a.match) && (a.all == null || a.all === true) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && a.all == null)) && (a.diffName == null || a.diffName === true) && (a.milled == null || a.milled === true) && (a.toTop == null || a.toTop === true) && (a.toBottom == null || (a.toBottom === true && a.n != null && a.toTop == null && a.handIfAtk == null)) && (a.handIfAtk == null || (a.handIfAtk >= 2 && a.handIfAtk <= 5 && a.toTop === true)) && (a.from == null || (a.from === 'removed' && a.toTop == null && a.toBottom == null && a.milled == null)),      // PF5.5 from 'removed': "return a <match> card from your Removed Zone to the Hand" (BS51-040, BSC44-RV001, BS39-039)      // v0.168: any match shape (colour, cost, keyword), not only a name or family
     txt: a => `return a matching ${a.anyType ? 'card' : 'Spirit'} from your ${a.from === 'removed' ? 'Removed Zone' : 'Trash'} to your Hand`,
-    cands: (c, a) => (a.from === 'removed' ? c.p.removed : c.p.trash).filter(t => (a.anyType || (a.match && (a.match.type || a.match.typeAny)) || CARDS[t.id].type === 'Spirit') && fxMatch(CARDS[t.id], a.match) && !(a.diffName && CARDS[t.id].name === CARDS[c.src.id].name) && (!a.milled || (c.ctx.milled || []).includes(t))),      // v0.196 milled: only cards the earlier MILL sent to the Trash; v0.195 diffName: "besides <this card's name>" / "a different name to this Spirit's"
+    cands: (c, a) => (a.from === 'removed' ? c.p.removed : c.p.trash).filter(t => (a.anyType || (a.match && (a.match.type || a.match.typeAny)) || CARDS[t.id].type === 'Spirit') && fxMatch(CARDS[t.id], a.match) && !(a.diffName && nameOf(t) === nameOf(c.src)) && (!a.milled || (c.ctx.milled || []).includes(t))),      // v0.196 milled: only cards the earlier MILL sent to the Trash; v0.195 diffName: "besides <this card's name>" / "a different name to this Spirit's"
     can: (c, a) => FX_ACTIONS.RETURN_TRASH.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.RETURN_TRASH.cands(c, a); if (!L.length) return;
@@ -151,7 +151,7 @@ Object.assign(FX_ACTIONS, {
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
       await revealedFx(c.p);
       for (let j = 0; j < a.count; j++) {
-        const L = c.p.revealed.filter(x => CARDS[x.id].type === 'Spirit' && fxMatch(CARDS[x.id], a.match) && !(a.diffName && CARDS[x.id].name === CARDS[c.src.id].name) && canPlaceFree(c.p, x)); if (!L.length) break;
+        const L = c.p.revealed.filter(x => CARDS[x.id].type === 'Spirit' && fxMatch(CARDS[x.id], a.match) && !(a.diffName && nameOf(x) === nameOf(c.src)) && canPlaceFree(c.p, x)); if (!L.length) break;
         const t = await chooseCard(c, L, `✨ ${nm}`, 'Choose a revealed Spirit to summon.', true); if (!t) break;
         removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t;
         const put = await summonFree(c.p, t); c.p.revealed = top; if (put) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }

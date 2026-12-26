@@ -123,7 +123,7 @@ FX_ACTIONS.LV_COMPARE = { chk: a => (a.turn == null || a.turn === true) && Objec
   can: (c, a) => !!a.turn || !!G.attacker, run: async (c, a) => { G.lvBattle = a.turn ? { turn: G.turnNo } : { b: G.battleNo || 0 }; c.ctx.did = true; log(`${_nm(c)}: LVs are compared instead of BP.`); } };
 /* ONCE {key, then: [actions]}: "... and, once per turn, <then>" inside one effect (counted per card on the Field) */
 FX_ACTIONS.ONCE = { chk: a => typeof a.key === 'string' && !!a.key && (a.sameName == null || a.sameName === true) && Array.isArray(a.then) && !parseActionList(a.then).error && Object.keys(a).every(k => ['do', 'if', 'key', 'then', 'sameName'].includes(k)), txt: a => 'once per turn, ' + a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then '),
-  bag: (c, a) => a.sameName ? (c.p.onceNames = c.p.onceNames || {}) : (c.src.fxUsed = c.src.fxUsed || {}), key: (c, a) => 'once-' + a.key + (a.sameName ? '-' + CARDS[c.src.id].name : ''),      // sameName: "Once per Turn: Same Name"
+  bag: (c, a) => a.sameName ? (c.p.onceNames = c.p.onceNames || {}) : (c.src.fxUsed = c.src.fxUsed || {}), key: (c, a) => 'once-' + a.key + (a.sameName ? '-' + nameOf(c.src) : ''),      // sameName: "Once per Turn: Same Name"
   can: (c, a) => FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)] !== G.turnNo,
   run: async (c, a) => {
     if (!FX_ACTIONS.ONCE.can(c, a)) { c.ctx.did = false; return; }
@@ -133,7 +133,7 @@ FX_ACTIONS.ONCE = { chk: a => typeof a.key === 'string' && !!a.key && (a.sameNam
     c.ctx.did = any;
   } };
 /* STATIC MILL_OPP_PLUS {n, crush: true}: "the number of cards discarded by your Crush gets +n" */
-const crushPlus = p => { const seen = new Set(); let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && e.crush && !(e.noStack && seen.has(CARDS[f.id].name)) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) { seen.add(CARDS[f.id].name); n += e.n || 1; } return n; };
+const crushPlus = p => { const seen = new Set(); let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && e.crush && !(e.noStack && seen.has(nameOf(f))) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) { seen.add(nameOf(f)); n += e.n || 1; } return n; };
 /* REVEALED_TO_HAND: "when this card is revealed from the deck, you can add it to the Hand" (trigger REVEALED) */
 FX_ACTIONS.REVEALED_TO_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'add this card to the Hand', can: c => c.p.revealed.includes(c.src),
   run: async c => { c.ctx.did = removeFrom(c.p.revealed, c.src); if (!c.ctx.did) return; c.p.hand.push(c.src); handUp(c.p, 1); log(`${_nm(c)} is added to the Hand.`); } };
@@ -326,3 +326,23 @@ Object.assign(FX_ACTIONS, {
   SELF_TO_MIRAGE: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'set this Spirit as your Mirage without paying the cost', can: c => c.p.spirits.includes(c.src) && !!CARDS[c.src.id].mirage && !c.src.token,
     run: async c => { bounceCard(c.p, c.src, 'mirage'); if (c.p.spirits.includes(c.src)) { c.ctx.did = false; return; } checkDepletion(c.p); await setMirageFree(c.p, c.src); } },
 });
+
+/* ===== v0.282.0: symbols and colours that count as others (schema v682) ===== */
+/* STATIC ALSO_TREATED to:'own' + match, on the card being summoned: "when summoning this card, the symbols of every <match> Spirit you control are also treated as <colours>" (official Q&A CB24-003: each symbol still pays for one reduction symbol) */
+function sumAlso(p, i, out) {
+  if (SUM_CARD && p.spirits.includes(i)) for (const e of SUM_CARD.effects || []) if (e.flag === 'ALSO_TREATED' && e.to === 'own' && fxMatch(CARDS[i.id], e.match, i)) for (const c of e.colors) if (!out.includes(c)) out.push(c);
+  return out;
+}
+/* the symbols of a card outside the Field: "this card/Spirit's symbol is also treated as <colour>" holds there too (an ALSO_TREATED without a level) */
+function cardSyms(card) {
+  const x = (card.effects || []).filter(e => e.flag === 'ALSO_TREATED' && e.symbol && e.to !== 'own' && !e.lv && !e.if && !e.summoning).flatMap(e => e.colors);
+  return symbolAttrs(card).map(a => a.concat(x.filter(c => !a.includes(c))));
+}
+/* TREAT_COLORLESS: "treat this card as colorless" while the effect resolves; an attacking Spirit stays colorless for the battle (official Q&A CB30-023, CB30-044). Its symbols keep their colour. */
+const noColNow = i => !!i.noCol && ((!!FX_CUR && FX_CUR.src === i && FX_CUR.ctx === i.noCol.ctx) || (!!G && G.attacker === i && i.noCol.battle === G.battleNo));
+FX_ACTIONS.TREAT_COLORLESS = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'treat this card as colorless', can: () => true,
+  run: async c => { c.src.noCol = { ctx: c.ctx, battle: G.attacker === c.src ? G.battleNo : -1 }; } };
+/* burst.also ALLY_CADVENT {match}: "when your <match> Contract Advents, you can immediately activate this set card": before the (When Advents) effects (official Q&A CB30-023) */
+async function cadvBurst(p, adv) {
+  if (p.burst && !p.burst.mirage && ((CARDS[p.burst.id].burst || {}).also || {}).when === 'ALLY_CADVENT') { await maybeBurst(p, 'ALLY_CADVENT', { subject: adv }); await flushBursts(); }
+}

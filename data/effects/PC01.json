@@ -28,7 +28,8 @@
       "match": {
        "family": [
         "Incarnate"
-       ]
+       ],
+       "type": "Spirit"
       }
      }
     ]
@@ -57,7 +58,8 @@
       "match": {
        "family": [
         "Incarnate"
-       ]
+       ],
+       "type": "Spirit"
       }
      }
     ]

@@ -30,18 +30,18 @@ Object.assign(FX_ACTIONS, {
       await revealedFx(c.p);
       let t = null; if (a.seen) c.ctx.picked = c.p.revealed[0] || null;      // seen: "if it is ..." conditions of the next actions read the revealed card, added or not
       if (a.peek) { c.ctx.picked = c.p.revealed[0] || null; t = c.p.revealed.find(x => fxMatch(CARDS[x.id], a.match)) || null; }
-      else if (a.all) { const L = c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || CARDS[x.id].name !== nm)).filter((x, i, M) => !a.eachName || M.findIndex(y => CARDS[y.id].name === CARDS[x.id].name) === i);      // v672 eachName: "one each of the differently named ..."
+      else if (a.all) { const L = c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || nameOf(x) !== nameOf(c.src))).filter((x, i, M) => !a.eachName || M.findIndex(y => nameOf(y) === nameOf(x)) === i);      // v672 eachName: "one each of the differently named ..."
         for (const x of L) { removeFrom(c.p.revealed, x); c.p.hand.push(x); log(`${nm}: ${CARDS[x.id].name} is added to the Hand.`); } if (L.length) { handUp(c.p, L.length); t = L[0]; } }
-      else if (a.max) { for (let j = 0; j < a.max; j++) { const u = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || CARDS[x.id].name !== nm)), `✨ ${nm}`, `Choose a revealed card to add to your Hand (${j + 1}/${a.max}).`, true); if (!u) break; removeFrom(c.p.revealed, u); c.p.hand.push(u); handUp(c.p, 1); log(`${nm}: ${CARDS[u.id].name} is added to the Hand.`); t = u; } }
-      else t = await chooseCard(c, c.p.revealed.filter(x => (fxMatch(CARDS[x.id], a.match) || (a.orMatch && fxMatch(CARDS[x.id], a.orMatch))) && (!a.diffName || CARDS[x.id].name !== nm)), `✨ ${nm}`, 'Choose a revealed card to add to your Hand.', true);
+      else if (a.max) { for (let j = 0; j < a.max; j++) { const u = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || nameOf(x) !== nameOf(c.src))), `✨ ${nm}`, `Choose a revealed card to add to your Hand (${j + 1}/${a.max}).`, true); if (!u) break; removeFrom(c.p.revealed, u); c.p.hand.push(u); handUp(c.p, 1); log(`${nm}: ${CARDS[u.id].name} is added to the Hand.`); t = u; } }
+      else t = await chooseCard(c, c.p.revealed.filter(x => (fxMatch(CARDS[x.id], a.match) || (a.orMatch && fxMatch(CARDS[x.id], a.orMatch))) && (!a.diffName || nameOf(x) !== nameOf(c.src))), `✨ ${nm}`, 'Choose a revealed card to add to your Hand.', true);
       if (t && a.discard) { c.ctx.picked = t; removeFrom(c.p.revealed, t); c.p.trash.push(t); log(`${nm}: ${CARDS[t.id].name} is discarded.`); }      // v100 "discard a <match> card among them"
       else if (t && !a.all && !a.max && !a.peek) { removeFrom(c.p.revealed, t); c.p.hand.push(t); c.ctx.picked = t; handUp(c.p, 1);      // v363 the added card is ctx.picked (pickedFamily "if a X is added")
     log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`); }
       if (a.soulBonus && c.ctx && c.ctx.selfInst && c.ctx.selfInst.soulPaid) {      // v198 "If (Soul Core) was used to pay for the summon cost, add two cards instead"
-        const u = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || CARDS[x.id].name !== nm)), `✨ ${nm}`, 'Choose a second revealed card to add to your Hand.', true);
+        const u = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || nameOf(x) !== nameOf(c.src))), `✨ ${nm}`, 'Choose a second revealed card to add to your Hand.', true);
         if (u) { removeFrom(c.p.revealed, u); c.p.hand.push(u); handUp(c.p, 1); t = t || u; log(`${nm}: ${CARDS[u.id].name} is added to the Hand (Soul Core bonus).`); }
       }
-      if (a.also) { const u = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.also) && (!a.diffName || CARDS[x.id].name !== nm)), `✨ ${nm}`, 'You can add one more matching revealed card to your Hand.', true); if (u) { removeFrom(c.p.revealed, u); c.p.hand.push(u); handUp(c.p, 1); log(`${nm}: ${CARDS[u.id].name} is added to the Hand.`); } }      // v145 "add a X card, and a Y card"
+      if (a.also) { const u = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.also) && (!a.diffName || nameOf(x) !== nameOf(c.src))), `✨ ${nm}`, 'You can add one more matching revealed card to your Hand.', true); if (u) { removeFrom(c.p.revealed, u); c.p.hand.push(u); handUp(c.p, 1); log(`${nm}: ${CARDS[u.id].name} is added to the Hand.`); } }      // v145 "add a X card, and a Y card"
       const rest = c.p.revealed.splice(0);
       if (a.rest === 'trash') { for (const x of rest) c.p.trash.push(x); if (rest.length) log(`${nm}: ${rest.length} card${rest.length === 1 ? '' : 's'} discarded.`); }
       else {
@@ -63,7 +63,7 @@ Object.assign(FX_ACTIONS, {
       let k = 0; const paid = [];      // cards summoned by one effect are paid for at the same time: no symbol of the first reduces the second (official Q31837); summonPaid ends p.simul before the summoned card's own effects run
       try { for (let j = 0; j < (a.maxSummon || 1); j++) {
         c.p.simul = paid;
-        const dep = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || CARDS[x.id].name !== nm) && (a.allowBrave && CARDS[x.id].type === 'Brave' ? canPlaceBraveFree(c.p, x) : a.payN != null ? canPlaceN(c.p, x, a.payN) : canPlaceBy(c.p, x, a.pay))), `✨ ${nm}`, 'Choose a revealed card to summon/deploy' + (a.payN != null ? ` (you pay ${a.payN} cost).` : a.pay ? ' (you pay its cost).' : '.'), true);
+        const dep = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || nameOf(x) !== nameOf(c.src)) && (a.allowBrave && CARDS[x.id].type === 'Brave' ? canPlaceBraveFree(c.p, x) : a.payN != null ? canPlaceN(c.p, x, a.payN) : canPlaceBy(c.p, x, a.pay))), `✨ ${nm}`, 'Choose a revealed card to summon/deploy' + (a.payN != null ? ` (you pay ${a.payN} cost).` : a.pay ? ' (you pay its cost).' : '.'), true);
         if (!dep) break;
         removeFrom(c.p.revealed, dep); c.p.hand.push(dep); c.p.deckSum = dep; const put = await summonBy(c.p, dep, a.pay, a.payN != null ? { costN: a.payN } : undefined); c.p.revealed = top;      /* a reveal of the summoned card used the same zone */ if (put) { k++; paid.push(dep); } else { removeFrom(c.p.hand, dep); c.p.revealed.push(dep); break; }
       } } finally { c.p.simul = null; }
