@@ -4,6 +4,16 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.281.0
+A deck builder that builds the deck for you (owner's idea); no card data changed.
+- **Auto Build.** Choose one Key Card and Aeterna builds a complete, legal deck around it. Two ways in: My Decks > New Deck > Auto Build, and the Auto Build button in the Deck Builder.
+- **It follows your wishes:** six play styles (balanced, fast, control, defence, big Spirits, deck out), one colour or the colours you pick, favourite families, less / normal / more Magic, Nexuses, Braves and expensive cards, proven or fresh card choices, 40 to 60 cards, cards that must be in the deck, and unfinished cards ("!") only if you allow them. The wishes are remembered for the next deck.
+- **You stay in charge of the result:** every card says why it is in the deck; Keep holds a card, Replace changes one card, Build Another makes a different deck, Previous brings the last one back. Nothing is saved until Use This Deck; then it is in My Decks and can be edited like any other. A wish that could not be fulfilled is said in words.
+- **Tuned with real games:** @@BENCH@@ Details: `docs/reports/auto-deck-bench.md`.
+- **Two bugs found by those games:** a core that BSC42-083 (Venom Shot LT) sent to the Void, and the counter BS60-013 pays to stay on the Field, were no longer counted, so a game check stopped the simulation. Both have a test now.
+- To take the feature out again: remove `13hb-autobuild.js`, `04b-auto-deck.js`, their two buttons and the block "AUTO BUILD" in `mk-glue.css`.
+- Not checked: a real phone.
+
 ## v0.280.1
 Owner review of 2026-12-26, nine points; no card changed.
 - **The first loading is smooth and shorter.** The logo starts at once and its parts move beside the page script (before: an empty screen until all cards were unpacked, then a logo drawn by that same busy script). The start no longer opens all 15,666 cards just to write one count into Settings. Measured with the processor slowed 4 times: longest freeze 3.2 s before, 0.27 s now; Home open after 12.8 s before, 8.0 s now.
