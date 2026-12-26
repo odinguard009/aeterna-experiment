@@ -59,8 +59,8 @@ hsFulfil, hsCost, hsCores, highSpeedOK, fsNexus, highSpeedSources, highSpeedSumm
 ## packages/engine/src/effects/02j-effects-accel.js (121 lines, ~2.2k tokens) — v0.50 KEYWORD EFFECTS part 2 (session D): Accel and Silver Wheel.
 accelList, accelCost, accelMainStep, accelOK, accelSources, accelLabel, useAccel, removedSummonable, summonFromRemoved, immortalCands, immortalOffer, humanAccel, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel
 
-## packages/engine/src/effects/02k-effects-immunity.js (85 lines, ~2.2k tokens)
-trashSafe, targetBlocked, camouBlocks, ultFree, bareSpirit, ANY_SPIRIT, oppSpiritText, ownSpiritText, textMemo, cardSays, clauseNoUlt, blockedByNoUlt, clashBindsUlt, spiritOnly, notForUlt, spiritReach, pierces, FX_DESTROY, FX_CUR, ultOutOfReach, wrapImmunity, ifWhy, fxImmuneWhy
+## packages/engine/src/effects/02k-effects-immunity.js (104 lines, ~2.8k tokens)
+trashSafe, targetBlocked, camouBlocks, ultFree, bareSpirit, ANY_SPIRIT, oppSpiritText, ownSpiritText, textMemo, cardSays, clauseNoUlt, blockedByNoUlt, clashBindsUlt, spiritOnly, notForUlt, spiritReach, pierces, PIERCE_BY, ARMOR_TYPES, ARMOR_OTHER, ARMOR_CODE, PIERCE, armorName, armorStops, pierceOf, bareAction, pierceOk, FX_DESTROY, FX_CUR, ultOutOfReach, wrapImmunity, ifWhy, fxImmuneWhy
 
 ## packages/engine/src/effects/02l-effects-invoke.js (305 lines, ~8.2k tokens) — v0.68 INVOKE (Standard activations): "{{Invoke|Flash}}" / "{{Invoke|Main}}" + "<cost> ▶ <effect>".
 INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnCands, returnOwnCands, discardCands, costReliefNexus, coresForFx, costRelief, exhaustedEvs, exhaustedFx, exhaustedLater, invokeCostOK, payInvokeCost, usedThisBattle, markUsedBattle, bpBattle, addBattleBp, invokeCostText, ownTargetCands, cpuInvokeOK
@@ -71,8 +71,8 @@ INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnC
 ## packages/engine/src/effects/02n-effects-void-destinations.js (98 lines, ~2.7k tokens)
 oppLifeToVoid
 
-## packages/engine/src/effects/02o-effects-battle-end.js (268 lines, ~6.8k tokens)
-endOfBattle, symAllColorsOn, soulTreated, heavyArmored, armorOnlyImmune
+## packages/engine/src/effects/02o-effects-battle-end.js (266 lines, ~6.7k tokens)
+endOfBattle, symAllColorsOn, soulTreated, armorOnlyImmune
 
 ## packages/engine/src/effects/02p-effects-shared-shapes.js (588 lines, ~14.6k tokens)
 cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtkTax, blockedInferior, unblockableLow, shamanNoBlock, blockedByMark
@@ -101,10 +101,10 @@ symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonFits, leaveSummonOffer, mirag
 ## packages/engine/src/effects/02x-effects-soul-magic.js (520 lines, ~13.6k tokens)
 magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, gpShield, gpBattleSafe, drawOneOnly, nyxNexus, LV_ASK, lvRaised, lvCostRaise, lvCostUp, deployNexus, nexusCoresDown, trashCoreGw, muddyDraw, MIR_FROM, coreWatchBegin, coreWatchEnd, ownReturned, bounceCost, magicLike, trashFlashOK, handUpLocked, soulUnaff, mirageEndLock, nsfOK, nsfPay
 
-## packages/engine/src/effects/02y-effects-khaos.js (455 lines, ~14.9k tokens)
+## packages/engine/src/effects/02y-effects-khaos.js (455 lines, ~15k tokens)
 burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard, removedDrawLocked, noMagicHit, freeRed, costPerCount, nexusSwapSave, flagActive, ownDiscardCheck, isFungalBed, fungalBeds, useFungalBeds, magicToTrash, bedPay, _sendBedToken, _deployPool
 
-## packages/engine/src/effects/02z-effects-khaos2.js (376 lines, ~11.1k tokens)
+## packages/engine/src/effects/02z-effects-khaos2.js (375 lines, ~11.1k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeDealt, lifeEachLeft, nexusGuarded, magicDiscount, cfam, ccolors, _csym, csymbols, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
 ## packages/engine/src/effects/02za-generic-1.js (102 lines, ~3k tokens)

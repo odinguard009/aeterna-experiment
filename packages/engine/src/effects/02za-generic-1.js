@@ -71,8 +71,8 @@ function chargeAction(c, a) {
   return b;
 }
 /* has this action a target: checked with the same raised numbers as it runs with */
-function actCan(c, a) { const d = FX_ACTIONS[a.do]; return !d.can || d.can(c, chargeAction(c, a)); }
-const actRun = (c, a) => FX_ACTIONS[a.do].run(c, chargeAction(c, a));
+function actCan(c, a) { const d = FX_ACTIONS[a.do], was = PIERCE; PIERCE = pierceOf(c, a); try { return !d.can || d.can(c, chargeAction(c, a)); } finally { PIERCE = was; } }
+async function actRun(c, a) { const was = PIERCE, un = G.fxUnprev; PIERCE = pierceOf(c, a); if (PIERCE) G.fxUnprev = true; try { return await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { PIERCE = was; if (!was) G.fxUnprev = un; } }
 /* v621 EXTRA_DRAW_STEP: "after the step ends, an extra Draw Step can occur (once)" — read by endAttackFx (07-turn) when your Attack Step ends this turn */
 FX_TRIGGER_TEXT.END_ATTACK = 'End of Your Attack Step';
 FX_ACTIONS.EXTRA_DRAW_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'after the Attack Step ends, an extra Draw Step occurs once', can: () => true,

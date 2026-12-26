@@ -96,13 +96,13 @@ function parseActionList(list) {                    // validates every action; a
   for (const a of list) {
     const def = a && Object.prototype.hasOwnProperty.call(FX_ACTIONS, a.do) ? FX_ACTIONS[a.do] : null;
     if (!def) return { error: `unknown action "${a && a.do}" (${Object.keys(FX_ACTIONS).join(', ')})` };
-    const bare = Object.assign({}, a); delete bare.may; delete bare.againPer; delete bare.timesPer;      // v589 generic keys are checked below, not by each action's own chk
-    if (!def.chk(bare)) return { error: `invalid parameters for action ${a.do}` };
+    if (!pierceOk(a) || !def.chk(bareAction(a))) return { error: `invalid parameters for action ${a.do}` };
     if (a.may != null && a.may !== true) return { error: `"may" must be true (action ${a.do})` };      // v587 "Then, you can <action>": the owner is asked (CPU: yes)
     if (a.againPer != null && !(a.againPer && perOk(a.againPer.per) && Number.isInteger(a.againPer.n) && a.againPer.n >= 1 && a.againPer.n <= 5)) return { error: `invalid againPer for action ${a.do} ({per:{type}, n:1-5})` };      // v586 "for every N <per>, this effect activates once more"
     if (a.timesPer != null && !(a.againPer == null && a.timesPer && perOk(a.timesPer.per) && Number.isInteger(a.timesPer.n) && a.timesPer.n >= 1 && a.timesPer.n <= 10)) return { error: `invalid timesPer for action ${a.do} ({per:{type}, n:1-10}, not with againPer)` };      // v592
     const o = JSON.parse(JSON.stringify(a));
     if (a.if != null) { const r = parseCond(a.if); if (r.error) return r; o.if = r.cond; }
+    if (a.pierceIf) o.pierceIf = parseCond(a.pierceIf).cond;
     out.push(o);
   }
   return { actions: out };

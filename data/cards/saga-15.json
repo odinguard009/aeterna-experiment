@@ -47276,7 +47276,7 @@
       "kind": "spirit",
       "to": "deckBottom",
       "may": true,
-      "pierceArmor": true
+      "pierce": "heavy"
      }
     ]
    },
@@ -47295,7 +47295,7 @@
       "kind": "spirit",
       "to": "deckBottom",
       "may": true,
-      "pierceArmor": true
+      "pierce": "heavy"
      }
     ],
     "raw": "Flash - {{Contract Advent|\"Kamen Rider Gaim\" & C7 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."

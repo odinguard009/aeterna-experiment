@@ -12640,13 +12640,13 @@
      {
       "do": "EXHAUST_OPP",
       "n": 1,
-      "pierceArmor": true,
       "timesPer": {
        "per": {
         "type": "Counter"
        },
        "n": 2
-      }
+      },
+      "pierce": "all"
      }
     ]
    },
@@ -42430,18 +42430,8 @@
       "do": "BOUNCE_OPP",
       "kind": "spirit",
       "to": "deckBottom",
-      "if": {
-       "not": {
-        "controlName": "DGP"
-       }
-      }
-     },
-     {
-      "do": "BOUNCE_OPP",
-      "kind": "spirit",
-      "to": "deckBottom",
-      "pierceArmor": true,
-      "if": {
+      "pierce": "heavy",
+      "pierceIf": {
        "controlName": "DGP"
       }
      }

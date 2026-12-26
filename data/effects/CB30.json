@@ -2066,18 +2066,8 @@
       "do": "BOUNCE_OPP",
       "kind": "spirit",
       "to": "deckBottom",
-      "if": {
-       "not": {
-        "controlName": "DGP"
-       }
-      }
-     },
-     {
-      "do": "BOUNCE_OPP",
-      "kind": "spirit",
-      "to": "deckBottom",
-      "pierceArmor": true,
-      "if": {
+      "pierce": "heavy",
+      "pierceIf": {
        "controlName": "DGP"
       }
      }

@@ -771,5 +771,7 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - `TREAT_COLORLESS` = this card is colourless while the effect resolves, or while it attacks; its symbols keep their colour. `burst.also` with `ALLY_CADVENT` = the set card can be activated when your named card Contract Advents, before its (When Advents) effects.
   - Conditions `hasContract: "<name>"` (Field, Soul State or under a card) and `ownColorsGe: {n, match}`. Match keys `contract: true`, `notExact: [names]`. Per type `VoidSent`.
   - `UNBLOCKABLE_LOW bpLeSelf: true`, `DESTROY_TOTAL noBraveCost: true`, `TRASH_CORES_TO all: true`, `OPP_CORES_TO_RESERVE untilOne: true` with `targets` 1 to 4.
+  - v685 every action takes `pierce`: `heavy` (only Heavy / Ultra Heavy Armor prevents it), `ultra` (Heavy / Ultra Armor), `armor` (every Armor-named effect), `all` (nothing prevents it), with `pierceIf: <condition>` for "while you have X, this effect can only be prevented by ...". It replaces `pierceArmor` on BOUNCE_OPP and EXHAUST_OPP, which nothing stopped, not even Heavy Armor. The kind of Armor comes from the keyword of the giving card and the kinds of cards its text names (`armorName`, 02k).
+  - v684 `NEXUS_SOUL_TO_TRASH` takes a `match`: only the Soul Core on a matching Nexus pays (BS75-062).
   - `hasNameAny` list entries that start with "!" are names that do not count (`["Siegwurm", "!Siegwurm-Nova"]`).
   - A name that ends in "［N］" (one or two digits) is the name without it during the game (official Q&A); deck limits keep the full name.

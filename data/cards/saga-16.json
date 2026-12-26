@@ -25139,7 +25139,13 @@
      {
       "do": "BY",
       "cost": {
-       "do": "NEXUS_SOUL_TO_TRASH"
+       "do": "NEXUS_SOUL_TO_TRASH",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ],
+        "type": "Nexus"
+       }
       },
       "then": [
        {

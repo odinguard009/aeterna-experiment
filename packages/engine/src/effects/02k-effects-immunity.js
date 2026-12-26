@@ -48,7 +48,26 @@ function notForUlt(src, t, flag) {
 /** field walkers: may the resolving effect touch this Spirit-form card of `q` (either side)? */
 const spiritReach = (q, t, c) => !ultOutOfReach(q, t, c) && !(c && q === c.p && notForUlt(c.src, t, c.spiritOnly));
 /* actions that look at immunity themselves ("only Armor-named effects can prevent it"): the shared filter must not undo that */
-const pierces = (a, c) => (c && c.ctx && c.ctx.noPrevent === true) || !!a && (a.ignoreImmune === true || a.pierceArmor === true || a.armor === true || /_PIERCE(_|$)/.test(a.do));
+const pierces = (a, c) => !!PIERCE || (c && c.ctx && c.ctx.noPrevent === true) || !!a && (a.ignoreImmune === true || a.pierceArmor === true || a.armor === true || /_PIERCE(_|$)/.test(a.do));
+/* v685 `pierce` on any action: "this effect can only be prevented by ...": 'heavy' = Heavy / Ultra Heavy Armor, 'ultra' = Heavy / Ultra Armor, 'armor' = every effect with Armor in its name, 'all' = by nothing.
+   `pierceIf` = the condition of that sentence. An Armor is known by the keyword of the card that gives it and by the kinds of cards its text names. PIERCE belongs to the action that is resolving. */
+const PIERCE_BY = { heavy: ['Heavy Armor', 'Ultra Heavy Armor'], ultra: ['Heavy Armor', 'Ultra Armor'], armor: null, all: [] };
+const ARMOR_TYPES = { 'Magic,Nexus,Spirit': 'Armor', 'Brave,Magic,Nexus,Spirit': 'Heavy Armor', 'Magic,Nexus,Spirit,Ultimate': 'Ultra Armor', '': 'Ultra Heavy Armor' };
+const ARMOR_OTHER = ['Contract', 'Count', 'Aurora', 'Illusive', 'Illusive Ultra Heavy', 'Knight', 'PS', 'VPS', 'TP'].map(x => x + ' Armor');
+const ARMOR_CODE = { 'Heavy Armor': 'ha', 'Ultra Armor': 'ua', 'Ultra Heavy Armor': 'uha', 'PS Armor': 'psa', 'VPS Armor': 'vpsa', 'TP Armor': 'tpa', 'Illusive Armor': 'ia', 'Count Armor': 'coa', 'Aurora Armor': 'aua' };      // the templates of the card texts
+let PIERCE = null;
+function armorName(e, h) {
+  if (!e.from || !h) return null;
+  const has = n => [h].concat(h.brave || [], h.under || []).some(i => CARDS[i.id] && (cardHasKeyword(CARDS[i.id], n) || (CARDS[i.id].desc || '').includes(n) || (ARMOR_CODE[n] && (CARDS[i.id].desc || '').toLowerCase().includes('{{' + ARMOR_CODE[n] + '|')))), n = ARMOR_TYPES[(e.from.types || []).slice().sort().join()];
+  return ARMOR_OTHER.find(has) || (n && ((e.from.types && e.from.colors) || has(n)) ? n : null);
+}
+const armorStops = (owner, t, P) => { const by = PIERCE_BY[P.by]; return unaffectedBy(owner, t, P.src, (e, h) => { const n = armorName(e, h); return !!n && (!by || by.includes(n)); }); };
+function pierceOf(c, a) {
+  if (a.pierce && fxIf(c.p, c.opp, a.pierceIf, Object.assign({}, c.ctx, { selfInst: c.src }))) return { by: a.pierce, src: c.src, key: c.p.key, c };
+  return PIERCE && PIERCE.c === c ? PIERCE : null;
+}
+const bareAction = a => { const b = Object.assign({}, a); for (const k of ['may', 'againPer', 'timesPer', 'pierce', 'pierceIf']) delete b[k]; return b; };      // v589 generic keys are checked by parseActionList, not by each action's own chk
+const pierceOk = a => (a.pierce == null ? a.pierceIf == null : a.pierce in PIERCE_BY) && (a.pierceIf == null || !parseCond(a.pierceIf).error);
 let FX_DESTROY = false;      // a destroy action is choosing its targets (DESTROY_UNPREVENTABLE, 02w)
 let FX_CUR = null;      // the context of the resolving effect, for actions that test immunity without passing it
 const ultOutOfReach = (owner, t, c) => !!c && !!c.p && !!c.src && c.p !== owner && !!CARDS[t.id] && CARDS[t.id].type === 'Ultimate' && spiritOnly(c.src.id, c.spiritOnly);

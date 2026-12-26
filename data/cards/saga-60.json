@@ -33116,7 +33116,7 @@
         "match": {
          "type": "Spirit"
         },
-        "pierceArmor": true
+        "pierce": "heavy"
        }
       ],
       "if": {
@@ -33167,7 +33167,7 @@
         "match": {
          "type": "Spirit"
         },
-        "pierceArmor": true
+        "pierce": "heavy"
        }
       ],
       "if": {

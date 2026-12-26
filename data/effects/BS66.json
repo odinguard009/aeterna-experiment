@@ -757,13 +757,13 @@
      {
       "do": "EXHAUST_OPP",
       "n": 1,
-      "pierceArmor": true,
       "timesPer": {
        "per": {
         "type": "Counter"
        },
        "n": 2
-      }
+      },
+      "pierce": "all"
      }
     ]
    },

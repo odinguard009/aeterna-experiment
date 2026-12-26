@@ -255,14 +255,12 @@ Object.assign(FX_ACTIONS, {
   BOUNCE_DECKBOTTOM_PIERCE: { chk: a => typeof a.pierceName === 'string' && !!a.pierceName && Object.keys(a).every(k => ['do', 'if', 'pierceName'].includes(k)),
     txt: a => `return an opposing Spirit/Nexus to the deckbottom; with an LV2 "${a.pierceName}" it can only be prevented by Heavy Armor/Ultra Heavy Armor`,
     cands: (c, a) => { const pierce = fieldList(c.p).some(s => lvNo(s) === 2 && CARDS[s.id].name.includes(a.pierceName));      // the named card can be a Grandwalker Nexus; official Q30108: also through "can't return to the Deck"
-      return c.opp.spirits.concat(c.opp.nexus).filter(t => !(!pierce && flagActive(c.opp, 'NO_RETURN', t)) && !isGwNexus(t) && !(fxImmune(c.opp, t, { p: c.p, src: c.src }) && (!pierce || heavyArmored(t)))); },
+      return c.opp.spirits.concat(c.opp.nexus).filter(t => !(!pierce && flagActive(c.opp, 'NO_RETURN', t)) && !isGwNexus(t) && !(fxImmune(c.opp, t, { p: c.p, src: c.src }) && (!pierce || armorStops(c.opp, t, { by: 'heavy', src: c.src })))); },
     can: (c, a) => FX_ACTIONS.BOUNCE_DECKBOTTOM_PIERCE.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.BOUNCE_DECKBOTTOM_PIERCE.cands(c, a); c.ctx.did = false; if (!L.length) return;
       const t = c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing card to return to the deckbottom (glowing).`);
       if (!t) return;
       bounceCard(c.opp, t, 'deckBottom'); checkDepletion(c.opp); c.ctx.did = true; log(`${_nm(c)}: ${CARDS[t.id].name} returns to the deckbottom.`); io.view({ type: 'board' }); } } });
-/* "only be prevented by Heavy Armor / Ultra Armor" */
-function heavyArmored(t) { return ['Heavy Armor', 'Ultra Armor', 'Ultra Heavy Armor', 'Ultimate Heavy Armor'].some(k => cardHasKeyword(CARDS[t.id], k)); }
 /* "only Armor-named effects can prevent it": is this opposing target protected by one of those? */
-const armorOnlyImmune = (c, t) => fxImmune(c.opp, t, { p: c.p, src: c.src }) && (cardHasKeyword(CARDS[t.id], 'Armor') || heavyArmored(t));
+const armorOnlyImmune = (c, t) => armorStops(c.opp, t, { by: 'armor', src: c.src });
