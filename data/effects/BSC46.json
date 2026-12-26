@@ -101,20 +101,55 @@
  },
  {
   "id": "BSC46-016",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Rias Urovorun\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[Teams: Pretty Animals/Twilight Gothic]",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "You can reveal two cards from your decktop. Among them, add a Pretty Animals Spirit card to the Hand. Discard any remaining card.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "Send two cores from an opposing Spirit to the Reserve."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Rias Urovorun"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "team": "Pretty Animals",
+       "type": "Spirit"
+      },
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC46-018",

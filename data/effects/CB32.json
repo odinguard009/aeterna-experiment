@@ -90,19 +90,94 @@
  },
  {
   "id": "CB32-005",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Ultraman Arc\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "Your counter +1. Then, once per turn, you can draw a card.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "You can destroy an opposing 7000 BP or less Spirit, and when destroys, during this battle, this Spirit gains +5000 BP."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Ultraman Arc"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "d",
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1,
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, once per turn, you can draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "d",
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1,
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|\"Ultraman Arc\"|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "battle": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) You can destroy an opposing 7000 BP or less Spirit, and when destroys, during this battle, this Spirit gains +5000 BP."
+   }
+  ]
  },
  {
   "id": "CB32-007",
@@ -135,6 +210,152 @@
    "count": 6,
    "bp": 6000
   }
+ },
+ {
+  "id": "CB32-015",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "purple": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNBLOCKABLE_LOW",
+    "to": "own",
+    "zone": "mirage",
+    "coresLe": 2,
+    "match": {
+     "name": [
+      "Geed",
+      "Zero"
+     ],
+     "notName": [
+      "Zero Gravity Island",
+      "God-Sechs -Type Zero-",
+      "Zeroy-Shooter",
+      "Teazerola",
+      "ZeroRide",
+      "ZeroFlower",
+      "Lord-Dragon-Zero"
+     ]
+    },
+    "if": {
+     "counterGe": 6,
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "hasName": "Geed"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. Then, including being in Soul State, if you control any \"Geed\", your counter +1."
+   }
+  ]
+ },
+ {
+  "id": "CB32-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "c",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "drawPerDepleted": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "hasName": "Geed"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "c",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "drawPerDepleted": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "hasName": "Geed"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Geed",
+      "Zero",
+      "Zett",
+      "Rosette",
+      "Hexette"
+     ],
+     "notName": [
+      "Zero Gravity Island",
+      "God-Sechs -Type Zero-",
+      "Zeroy-Shooter",
+      "Teazerola",
+      "ZeroRide",
+      "ZeroFlower",
+      "Lord-Dragon-Zero",
+      "Zetter",
+      "Schwarzette"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "CB32-017",

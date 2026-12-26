@@ -41,6 +41,121 @@
   ]
  },
  {
+  "id": "CB31-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Kabuto",
+        "Killikabut",
+        "ArmoredBushin Dynastes",
+        "Dynastes Duke",
+        "Gatack"
+       ],
+       "notName": [
+        "Kabuto Demon-God"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "reserve"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "notKeyword": "~Clock Up"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB31-003",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 15000
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "types": [
+    "Spirit"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED",
+    "if": {
+     "trashGe": {
+      "n": 3,
+      "match": {
+       "family": [
+        "Kamen"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLeAttacker": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Your counter +1. Then, destroy an opposing Spirit with a BP equal or inferior to this Spirit's."
+   }
+  ]
+ },
+ {
   "id": "CB31-005",
   "fxComplete": true,
   "overCount": {
@@ -103,19 +218,76 @@
  },
  {
   "id": "CB31-006",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Kabuto\" & C3 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "You can destroy an opposing 10000 BP or less Spirit. For each counter you have, increase the limit of this \"BP Destruction effect\" by +1000.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "Destroy an opposing Nexus, and when you couldn't destroy, send five cores from an opposing Grandwalker Nexus to the Void."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Kabuto"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "bpCounter": 1000
+     }
+    ],
+    "raw": "[LV1][LV2] (When Advents/Attacks) You can destroy an opposing 10000 BP or less Spirit. For each counter you have, increase the limit of this \"BP Destruction effect\" by +1000."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "bpCounter": 1000
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|\"Kamen Rider Kabuto\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 5,
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Destroy an opposing Nexus, and when you couldn't destroy, send five cores from an opposing Grandwalker Nexus to the Void."
+   }
+  ]
  },
  {
   "id": "CB31-010",
@@ -135,19 +307,65 @@
  },
  {
   "id": "CB31-012",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider W\" & C1 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "You can discard your entire Hand. When this effect discards any \"Kamen\" family card, draw a card for each card in the opposing Hand + Removed Zone.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "Your counter +1. Also, during this battle, the opponent can't activate Burst effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider W"
+   ],
+   "counterGe": 1,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "DISCARD_ALL_HAND",
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "perOppHand": true,
+      "plusOppRemoved": true,
+      "if": {
+       "prev": true,
+       "discardedMatch": {
+        "family": [
+         "Kamen"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB31-014",
@@ -184,19 +402,72 @@
  },
  {
   "id": "CB31-019",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Gaim\" & C1 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "Your counter +1. Then, draw a card from the deckbottom. If you have seven counters or more, this effect draws +1 card.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "When this Spirit's attack reduces the opposing Life, your counters +2, and you can send the Soul Core from your Trash to this Spirit."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Gaim"
+   ],
+   "counterGe": 1,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2,
+      "if": {
+       "counterGe": 7
+      }
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 7
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "oc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "SOUL_TRASH_TO",
+      "self": true,
+      "may": true
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, your counters +2, and you can send the Soul Core from your Trash to this Spirit."
+   }
+  ]
  },
  {
   "id": "CB31-021",

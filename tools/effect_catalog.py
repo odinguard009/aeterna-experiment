@@ -11,7 +11,7 @@
 A paragraph is a head (levels, timing) and its sentences. Numbers, names, families and colours are slots: the catalogue stores the pattern, a draft
 puts the values of the new card in. A draft is a proposal: it is read against the text twice and run in the engine before a card is marked complete.
 Japanese text: --text FILE (default build/pilot/pages.json, git-ignored). It is only read; the report uses the English texts of data/cards."""
-import collections, glob, json, os, re, sys
+import pathlib, collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); os.chdir(ROOT)
 ARG = sys.argv[1:]
@@ -153,7 +153,7 @@ def write():
     out += ['## Keywords', '', 'Rule text: the Battle Spirits wiki (linked, CC BY-SA; not copied here).', '', '| Keyword | Cards | Complete | Example cards |', '|---|---|---|---|']
     for w, (n, L) in sorted(key.items(), key=lambda x: (-x[1][0], x[0])):
         if n >= 3: out.append(f'| {"[" + w + "](https://battle-spirits.fandom.com/wiki/" + w.replace(" ", "_") + ")" if w in wiki else w} | {n} | {len(set(L))} | {short(L)} |')
-    open('docs/reports/effect-catalog.md', 'w', encoding='utf8', newline='').write('\n'.join(out) + '\n'); print('docs/reports/effect-catalog.md', len(out), 'lines')
+    pathlib.Path('docs/reports/effect-catalog.md').write_text('\n'.join(out) + '\n', encoding='utf8', newline=''); print('docs/reports/effect-catalog.md', len(out), 'lines')
 
 if __name__ == '__main__':
     cmd = ARG[0] if ARG else ''

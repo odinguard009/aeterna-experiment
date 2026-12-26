@@ -142,6 +142,59 @@
   ]
  },
  {
+  "id": "SD66-008",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Awaken"
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "if": {
+       "counterGe": 4
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "not": {
+        "counterGe": 4
+       }
+      }
+     }
+    ],
+    "raw": "{{mirage|Cost 3 ((Red Core)(Red Core))}} During Set (Your Attack Step) When your Spirit with \"Awaken\"-named effects attacks, you can destroy an opposing 5000 BP or less Spirit/Ultimate. If you have four counters or more, increase the limit of this \"BP destruction effect\" by +5000."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1] (When Deployed) Your counter +1."
+   }
+  ]
+ },
+ {
   "id": "SD66-009",
   "fxComplete": true,
   "magic": {

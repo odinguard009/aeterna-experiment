@@ -242,6 +242,59 @@
   ]
  },
  {
+  "id": "BSC45-011",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "types": [
+    "Spirit"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Clash"
+    },
+    "if": {
+     "handLe": 5
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) When your Spirits with \"Clash\"-named effects attack, if your Hand is five or less, you can draw two cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "BSC45-015",
   "fxComplete": true,
   "effects": [

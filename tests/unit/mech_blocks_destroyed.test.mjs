@@ -162,5 +162,5 @@ test('M29 Teen (When Attacks/Blocks): blocking reveals a card and lets an Awaken
 });
 test('M30 the card texts show the new triggers in the effect description', async () => {
   const r = await ev(`return [BS.parseEffects([{ trigger: 'REVEALED', actions: [{ do: 'MIRAGE_SET' }] }]).effects[0].trigger, BS.FX_ACTIONS.DEPLOY_SELF.txt({}), BS.FX_ACTIONS.MIRAGE_SET.txt({})];`);
-  assert.deepEqual(r, ['REVEALED', 'summon/deploy this card without paying the cost', 'set this card as a Mirage without paying the cost (only if you have no Mirage set)']);
+  assert.deepEqual(r, ['REVEALED', 'summon/deploy this card without paying the cost', 'set this card as a Mirage without paying the cost']);
 });

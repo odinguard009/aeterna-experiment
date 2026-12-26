@@ -288,11 +288,62 @@
   "mechanics": [
    "Ultra Clash"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects.",
-   "[LV1][LV2][LV3 (When Attacks) This Spirit is unaffected by opposing Spirit/Nexus effects.",
-   "[LV2][LV3 (Your Attack Step) (Can't Stack) When your \"Gekiha\" family Spirit attacks, you can draw a card."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "selfAttacking": true
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Gekiha"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3 (Your Attack Step) (Can't Stack) When your \"Gekiha\" family Spirit attacks, you can draw a card."
+   }
   ]
  },
  {
@@ -300,11 +351,114 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck, you can add it to the Hand.",
-   "{{mirage|Cost 3 ()}} During Set (Your Turn) Once per turn, when your \"Heat Contract\" family Spirit is summoned/Contract Advents, you can summon a \"Scarlet Flame\" family Brave card from your Hand, without paying the cost.",
-   "[LV1][LV2] (When Summoned/Attacks) Once per turn, destroy an opposing 10000 BP or less Spirit/Ultimate."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "onceKey": "sum",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Heat Contract"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "type": "Brave",
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "allowBrave": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "onceKey": "sum",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Heat Contract"
+     ]
+    },
+    "alsoAdvent": true,
+    "if": {
+     "oppTurn": false,
+     "viaAdvent": "contract"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "type": "Brave",
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "allowBrave": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "d",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "d",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     }
+    ],
+    "raw": "{{mirage|Cost 3 ( (Red Core) (Red Core))}} During Set (Your Turn) Once per turn, when your \"Heat Contract\" family Spirit is summoned/Contract Advents, you can summon a \"Scarlet Flame\" family Brave card from your Hand, without paying the cost."
+   }
   ]
  },
  {
@@ -1568,17 +1722,101 @@
  },
  {
   "id": "BS70-071",
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "d",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "family": [
+         "Primordial"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "d",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "family": [
+         "Primordial"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red",
+     "purple",
+     "yellow"
+    ],
+    "match": {
+     "family": [
+      "Primordial"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    }
+   },
    {
     "trigger": "ALLY_ATTACKS",
     "lv": [
      2
     ],
     "match": {
+     "type": "Spirit",
      "family": [
       "Primordial"
-     ],
-     "noUlt": true
+     ]
     },
     "actions": [
      {
@@ -1589,11 +1827,6 @@
     ],
     "raw": "[LV2] (Your Attack Step) When your \"Primordial\" family Spirit attacks, send a core from any opposing Spirit/Ultimate to the Reserve."
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed/Destroyed) Once per turn, by discarding a \"Primordial\" family card from your Hand, draw two cards.",
-   "[LV1][LV2] When you're summoning/deploying a \"Primordial\" family Spirit card/Nexus card, fulfill one of its // reduction symbols."
   ]
  },
  {

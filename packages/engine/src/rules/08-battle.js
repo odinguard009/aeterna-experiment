@@ -169,22 +169,22 @@ async function maybeBurst1(owner, trigger, ctx) {
   log(`${who(owner)} ${owner.cpu ? 'activates' : 'activate'} Burst: ${CARDS[b.id].name}!`);
   io.view({ type: 'board' });
   G.resolving = (G.resolving || 0) + 1;
-  const outerFx = FX_CUR; FX_CUR = c;      // actions that walk the field read the resolving block's Spirit-only flag from here
+  let last = c.ctx.did !== false; const outerFx = FX_CUR, wave = G.wave; FX_CUR = c;      // actions that walk the field read the resolving block's Spirit-only flag from here
   const oppBefore = opp.spirits.filter(x => CARDS[x.id].type !== 'Nexus');      // v440 OPP_LEFT_BY_BURST
   try {
     for (const a of def.actions) {
       if (G.over) break;
-      c.ctx.prev = c.ctx.did !== false; c.ctx.did = true;      // v435 {prev:true} between Burst actions
+      c.ctx.prev = last; last = false;      // v435 {prev:true} between Burst actions
       c.spiritOnly = actionSpiritOnly(def, a);
       if (a.if && !fxIf(owner, opp, a.if, c.ctx)) continue;
-      await actRun(c, a);
+      last = await runAct(c, a);
       io.view({ type: 'board' });
     }
     const leftN = oppBefore.filter(x => !opp.spirits.includes(x)).length; if (leftN && !G.over) await fireFx(owner, 'OPP_LEFT_BY_BURST', null, { n: leftN });
     if (def.thenFlash && !G.over) await burstFlash(owner, b);
     if (def.thenMain && !G.over) await burstFlash(owner, b, 'main');
   } finally {
-    G.resolving--; FX_CUR = outerFx;
+    G.resolving--; FX_CUR = outerFx; G.wave = wave;
     owner.limbo = null;
     if (!fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b)) owner.trash.push(b);   // a used Magic / Spirit that was not summoned goes to the Trash
   }

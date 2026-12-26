@@ -85,7 +85,10 @@
     "optional": true,
     "actions": [
      {
-      "do": "MIRAGE_SET"
+      "do": "MIRAGE_SET",
+      "if": {
+       "mirageSet": false
+      }
      }
     ]
    },
@@ -611,7 +614,33 @@
   ],
   "image": "BS76-009.png",
   "block": "76",
+  "fxComplete": true,
+  "saga": 17,
+  "bicon": [
+   "13"
+  ],
+  "rcode": "C",
   "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Creation"
+     ]
+    },
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 2
+     }
+    ]
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -619,6 +648,8 @@
      2,
      3
     ],
+    "once": true,
+    "onceKey": "d",
     "optional": true,
     "actions": [
      {
@@ -634,6 +665,8 @@
      2,
      3
     ],
+    "once": true,
+    "onceKey": "d",
     "optional": true,
     "actions": [
      {
@@ -641,18 +674,22 @@
       "symbolsLe": 2
      }
     ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker"
+     }
+    ]
    }
-  ],
-  "fxComplete": false,
-  "saga": 17,
-  "residual": [
-   "When your \"Creation\" family Spirits would leave the Field due to the opponent, you can summon this card from the Hand, treating all reduction symbols as fulfilled (Once per turn).",
-   "[LV2-3](When Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void."
-  ],
-  "bicon": [
-   "13"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS76-010",
@@ -2148,12 +2185,7 @@
    "Ultra Armor"
   ],
   "handUnaffected": true,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Argent\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] Cards can't be discarded from either player's deck, and your Life can only be reduced by one per attack.",
-   "[LV2] {{ua|Red/White/Yellow/Blue}} This Spirit is unaffected by opposing Red/White/Yellow/Blue Spirit/ Ultimate/ Nexus/ Magic effects."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "13"
@@ -2162,7 +2194,64 @@
   "overCount": {
    "count": 3,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Argent",
+    "The Guardian Hlin",
+    "Shirogane Lily",
+    "Granz-Koenig"
+   ],
+   "counterGe": 2,
+   "turn": "EITHER",
+   "notName": [
+    "Argentoll",
+    "Argent-Vixen",
+    "Vif-Argent"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LIFE_CAP_EACH",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS76-041",
@@ -2446,17 +2535,76 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Parvati\"|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1-2-3] (When Manifests/Attacks) Once per turn, you can draw a card from the deckbottom.",
-   "[LV2-3] (Your Attack Step) When your \"Hunter Beast\" family Spirit attacks, you can send three cores from an opposing Grandwalker Nexus to the Void."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "13"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "manifest": {
+   "name": "Contractor Parvati",
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "d",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2-3] (When Manifests/Attacks) Once per turn, you can draw a card from the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "d",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Parvati\"|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Hunter Beast"
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3
+     }
+    ],
+    "raw": "[LV2-3] (Your Attack Step) When your \"Hunter Beast\" family Spirit attacks, you can send three cores from an opposing Grandwalker Nexus to the Void."
+   }
+  ]
  },
  {
   "id": "BS76-047",

@@ -728,7 +728,10 @@
         "Blood Crystal"
        ]
       },
-      "may": true
+      "may": true,
+      "if": {
+       "mirageSet": false
+      }
      }
     ],
     "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, if you don't have a Mirage set, you can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost."

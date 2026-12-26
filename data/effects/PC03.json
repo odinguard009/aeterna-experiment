@@ -1,0 +1,107 @@
+[
+ {
+  "id": "PC03-X02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 7,
+      "noBraveCost": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "Spacium Ray"
+       ]
+      },
+      "anyType": true,
+      "may": true,
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 7,
+      "noBraveCost": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "Spacium Ray"
+       ]
+      },
+      "anyType": true,
+      "may": true,
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) At the end of battle, you can put a core from the Void to this Spirit. Then, you can return this Spirit to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 1,
+        "to": "self",
+        "may": true
+       },
+       {
+        "do": "SELF_TO_HAND",
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) At the end of battle, you can put a core from the Void to this Spirit. Then, you can return this Spirit to the Hand."
+   }
+  ]
+ }
+]

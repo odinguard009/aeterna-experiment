@@ -658,10 +658,46 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can put a core from the Void to your Reserve. Then, if it's the Attack Step, you can heavy exhaust two opposing Spirits.",
-   "[LV2] (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "may": true,
+      "if": {
+       "attackStep": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to your Reserve. Then, if it's the Attack Step, you can heavy exhaust two opposing Spirits."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "mode": "attacking",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Jade Thunder"
+     ]
+    }
+   }
   ]
  },
  {
@@ -980,7 +1016,59 @@
    "Burst",
    "Heavy Armor"
   ],
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "COUNTER",
+     "n": 1
+    },
+    {
+     "do": "COUNTER",
+     "n": 2,
+     "if": {
+      "hasNameAny": "The PartnerMachine Stark"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand"
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand"
+     }
+    ]
+   },
    {
     "trigger": "STATIC",
     "flag": "UNAFFECTED",
@@ -1003,11 +1091,6 @@
      ]
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Ultimate attacks}} Your counter +1. Also, including being in Soul State/pre-advent condition, if you control any “The PartnerMachine Stark”, your counter +2. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Blocks) Return an opposing Spirit to the Hand."
   ]
  },
  {

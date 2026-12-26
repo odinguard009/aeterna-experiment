@@ -640,10 +640,46 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 (}} During Set (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects.",
-   "[LV1][LV2] (When Summoned) When summoned via an effect, including being in Soul State/pre-advent condition, if you control any \"Lampo\", you can heavy exhaust an opposing Spirit/Ultimate."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "own",
+    "zone": "mirage",
+    "mode": "attacking",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Jade Thunder"
+     ]
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "viaEffect": true,
+     "hasNameAny": "Lampo"
+    },
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) When summoned via an effect, including being in Soul State/pre-advent condition, if you control any \"Lampo\", you can heavy exhaust an opposing Spirit/Ultimate."
+   }
   ]
  },
  {
@@ -723,11 +759,58 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from deck by your \"Jade Thunder\" family Spirit effect, you can set it without paying the cost. When you do, return your originally set Mirage to the Hand.",
-   "{{Mirage|Cost 2 (}} During Set (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects.",
-   "[LV1][LV2] (Your Attack Step) The opponent can't activate Burst effects."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "type": "Spirit",
+      "family": [
+       "Jade Thunder"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "MIRAGE_SET"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "own",
+    "zone": "mirage",
+    "mode": "attacking",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Jade Thunder"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "mode": "step",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -1838,6 +1921,47 @@
     ]
    },
    "gwCore": 1
+  }
+ },
+ {
+  "id": "BS68-081",
+  "fxComplete": true,
+  "handUnaffected": {
+   "if": {
+    "hasName": "Contractor Kinich-Ahau"
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SYMBOLS_ZERO_OPP",
+     "pick": true,
+     "ult": true,
+     "force": true
+    },
+    {
+     "do": "BY",
+     "ask": true,
+     "cost": {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 1,
+      "name": "Kinich-Ahau"
+     },
+     "then": [
+      {
+       "do": "SYMBOLS_ZERO_OPP",
+       "pick": true,
+       "ult": true,
+       "force": true
+      }
+     ]
+    }
+   ]
   }
  },
  {

@@ -578,6 +578,66 @@
   }
  },
  {
+  "id": "CB33-052",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Mochizuki Ryouji",
+   "counterGe": 1,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "milledFamily": "Dark Hour"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "milledFamily": "Dark Hour"
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 4,
+      "each": 1,
+      "if": {
+       "viaManifest": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Discard a card from your decktop. If that's a \"Dark Hour\" family card, your counter +1, and you draw a card. Then, when it manis, send one core each from four opposing Spirits to the Reserve."
+   },
+   {
+    "trigger": "OPP_END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB33-062",
   "fxComplete": false,
   "residual": [
@@ -593,6 +653,58 @@
    "count": 5,
    "bp": 4000
   }
+ },
+ {
+  "id": "CB33-069",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own"
+    },
+    {
+     "do": "BLOCK_EXHAUSTED_TURN",
+     "to": "all",
+     "match": {
+      "family": [
+       "S.E.E.S.",
+       "Persona"
+      ]
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "ctrlFamily": {
+      "any": [
+       "Lovers Arcana",
+       "Justice Arcana"
+      ],
+      "is": true
+     }
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your End Step, if you control any \"Lovers Arcana\"/\"Justice Arcana\" family Spirit, you can return this card from your Trash to the Hand."
+   }
+  ]
  },
  {
   "id": "CB33-CX01",

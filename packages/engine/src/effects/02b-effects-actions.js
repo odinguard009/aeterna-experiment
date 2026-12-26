@@ -92,7 +92,7 @@ const FX_ACTIONS = {
       if (a.noFx || (!!a.noFxIf && fxIf(c.p, c.opp, a.noFxIf, {}))) t.noFx = true;
       if (!a.nexus) c.ctx.destroyedCost = ccost(CARDS[t.id], t);
       const dBp = a.nexus ? null : bpOf(t); c.ctx.destroyedBp = null;
-      if (a.nexus) removeNexus(c.opp, t, 'destroyed'); else { removeSpirit(c.opp, t, 'destroyed', true); if (!c.opp.spirits.includes(t)) c.ctx.destroyedBp = dBp; checkDepletion(c.opp); }
+      if (a.nexus) { removeNexus(c.opp, t, 'destroyed'); if (c.opp.nexus.includes(t)) c.ctx.did = false; } else { if (removeSpirit(c.opp, t, 'destroyed', true) === 'safe') c.ctx.did = false; if (!c.opp.spirits.includes(t)) c.ctx.destroyedBp = dBp; checkDepletion(c.opp); }
       if (a.thenDraw) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
     } },
   REFRESH: { chk: a => !a || a.oncePerTurn == null || a.oncePerTurn === true, txt: a => 'refresh this card' + (a && a.oncePerTurn ? ' (once per turn)' : ''), can: (c, a) => c.src.exhausted && !(a && a.oncePerTurn && c.src.refOnce === G.turnNo),      // v669 oncePerTurn: the refresh alone is limited, the rest of the effect is not
@@ -133,7 +133,7 @@ const FX_ACTIONS = {
          // v0.196 perLegacy: "for each EX Symbol banished via this Legacy, you can target one of your Nexuses" (up to that many different Nexuses, n core(s) each); v0.74: match = "any of your <colour|family> Spirits"; v0.75: Nexus targets, "each to every <X> you control"
     cands: (c, a) => a.to === 'subject' ? (c.ctx.subject && c.p.spirits.includes(c.ctx.subject) ? [c.ctx.subject] : []) : (a.to === 'anyCard' ? c.p.spirits.concat(c.p.nexus) : /Nexus$/.test(a.to) ? c.p.nexus : c.p.spirits).filter(x => fxMatch(CARDS[x.id], a.match, x)),      // v0.212 anyCard: "a Spirit/Nexus you control"
     txt: a => a.perLv ? 'put cores from the Void to this Spirit equal to its level' : a.perNexus ? 'put a core from the Void to this Spirit for each Nexus you control' : a.perOtherSpirit ? 'put a core from the Void to this Spirit for each other Spirit you control' : a.perOppHandPairs ? 'put a core from the Void to one of your Spirits for every two cards in the opposing Hand' : a.perDistinctSoul ? 'put a core from the Void to one of your Spirits for each differently-named card in Soul State' : `put ${a.n} core${a.n === 1 ? '' : 's'} from the Void ${/^each/.test(a.to) ? 'to each of your ' : 'to '}${a.to === 'self' ? 'this Spirit' : (/^any/.test(a.to) ? 'one of your ' : '') + (a.match ? 'matching ' : '') + (/Nexus$/.test(a.to) ? 'Nexuses' : 'Spirits')}`,
-    can: (c, a) => (!a.perLegacy || (c.src.legacyN || 0) > 0) && (!a.perOppHandPairs || c.opp.hand.length >= 2) && (!a.perDistinctSoul || c.p.soulState.length > 0) && (a.to === 'self' ? c.p.spirits.includes(c.src) : FX_ACTIONS.VOID_TO_CARD.cands(c, a).length > 0),
+    can: (c, a) => (!a.perLegacy || (c.src.legacyN || 0) > 0) && (!a.perOppHandPairs || c.opp.hand.length >= 2) && (!a.perDistinctSoul || c.p.soulState.length > 0) && (a.to === 'self' ? fieldList(c.p).includes(c.src) : FX_ACTIONS.VOID_TO_CARD.cands(c, a).length > 0),
     run: async (c, a) => {
       if (/^each/.test(a.to)) {      // v0.75: every matching card gets n cores (each one its own)
         const L = FX_ACTIONS.VOID_TO_CARD.cands(c, a); let m = 0;
@@ -149,7 +149,7 @@ const FX_ACTIONS = {
         }
         c.ctx.put = m; if (!m) c.ctx.did = false; return;
       }
-      const t = a.to === 'self' ? (c.p.spirits.includes(c.src) ? c.src : null) : await fxPickTarget(c, FX_ACTIONS.VOID_TO_CARD.cands(c, a), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the ${/Nexus$/.test(a.to) ? 'Nexus' : 'Spirit'} that receives the core${a.n === 1 ? '' : 's'} from the Void (glowing).`);
+      const t = a.to === 'self' ? (fieldList(c.p).includes(c.src) ? c.src : null) : await fxPickTarget(c, FX_ACTIONS.VOID_TO_CARD.cands(c, a), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the ${/Nexus$/.test(a.to) ? 'Nexus' : 'Spirit'} that receives the core${a.n === 1 ? '' : 's'} from the Void (glowing).`);
       const want = a.perCrushed ? (c.ctx.crushed || []).length : a.perLv ? lvNo(c.src) * a.n : a.perNexus ? c.p.nexus.length * a.n : a.perOtherSpirit ? c.p.spirits.filter(x => x !== c.src).length * a.n : a.perMatchSpirit ? c.p.spirits.filter(x => fxMatch(CARDS[x.id], a.perMatchSpirit, x)).length * a.n : a.perOppHandPairs ? Math.floor(c.opp.hand.length / 2) : a.perDistinctSoul ? new Set(c.p.soulState.map(x => x.id)).size : a.n;
       const m = t ? takeFromVoid(c.p, want) : 0; c.ctx.put = m; if (!m) { c.ctx.did = false; return; }
       t.cores += m; log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} move from the Void to ${CARDS[t.id].name}.`);

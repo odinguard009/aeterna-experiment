@@ -1183,10 +1183,71 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 3 ()}} During Set Flash - (Opposing Attack Step) Once per turn, including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", by paying one cost, exhaust an opposing Spirit/Ultimate.",
-   "[LV1] (When Deployed) You can summon one of your \"Petit Lampo\" from Soul State. When you've done so, put a core from the Void to this Nexus."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "green": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true,
+     "hasNameAny": "Petit Lampo"
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1] (When Deployed) You can summon one of your \"Petit Lampo\" from Soul State. When you've done so, put a core from the Void to this Nexus."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_SUMMON",
+      "match": {
+       "name": [
+        "Petit Lampo"
+       ]
+      },
+      "pay": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Deployed) You can summon one of your \"Petit Lampo\" from Soul State. When you've done so, put a core from the Void to this Nexus."
+   }
   ]
  },
  {

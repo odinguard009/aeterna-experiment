@@ -59,6 +59,73 @@
   ]
  },
  {
+  "id": "BSC49-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Astral Soul",
+        "Astral Deity",
+        "Galaxian"
+       ],
+       "notName": [
+        "Chamaeleopus"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can three cards from your decktop. Among them, besides any \"Chamaeleopus\", add an \"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": "red",
+    "n": 2,
+    "match": {
+     "costGe": 6,
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "colors": [
+     "blue"
+    ],
+    "color": true,
+    "symbol": true
+   }
+  ]
+ },
+ {
   "id": "BSC49-005",
   "fxComplete": true,
   "effects": [

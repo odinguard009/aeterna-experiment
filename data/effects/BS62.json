@@ -163,6 +163,75 @@
   ]
  },
  {
+  "id": "BS62-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "hasNameAny": "PartnerWingedDragon Terad"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ],
+    "raw": "(Can't Stack) When your counter increases, if you control any \"The PartnerWingedDragon Terad\", including being in Soul State/pre-advent condition, you can summon this card from the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "nexus": true,
+        "noFx": true
+       }
+      ]
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus. By paying one cost, the effects of the Nexus destroyed by this effect can't activate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[Lv1][LV2][LV3] (When Attacks) Draw a card."
+   }
+  ]
+ },
+ {
   "id": "BS62-006",
   "fxComplete": true,
   "effects": [
@@ -453,10 +522,64 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a \"Blood Crystal\" family card, send a core from any opposing Spirit/Ultimate to the Reserve.",
-   "[LV1][LV2] (When Summoned) You can discard a card from your decktop. Then, if you have four counters or more, you can send three cores from any opposing Grandwalker Nexuses to the Void."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "purple": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "if": {
+       "milledFamily": "Blood Crystal"
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 2 ( (Purple Core))}} During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a \"Blood Crystal\" family card, send a core from any opposing Spirit/Ultimate to the Reserve."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "may": true,
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can discard a card from your decktop. Then, if you have four counters or more, you can send three cores from any opposing Grandwalker Nexuses to the Void."
+   }
   ]
  },
  {
@@ -775,17 +898,56 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Silver Contract & C3 or more|(Opposing Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents) Your counter +1. Also, if it's the opposing Attack Step, when this battle ends, end the Attack Step.",
-   "During OC [LV1][LV2] (When Attacks) Once per turn, refresh a Spirit you control."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Silver Contract"
+   ],
+   "counterGe": 3,
+   "turn": "OPP",
+   "freeGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "END_ATTACK_AFTER_BATTLE",
+      "if": {
+       "attackStep": true,
+       "oppTurn": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT"
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, refresh a Spirit you control."
+   }
+  ]
  },
  {
   "id": "BS62-043",

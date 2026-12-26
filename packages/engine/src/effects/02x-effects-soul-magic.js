@@ -280,14 +280,15 @@ FX_ACTIONS.ACTIVATE_MIRAGE_FX = { chk: a => Object.keys(a).every(k => k === 'do'
     log(`${CARDS[c.src.id].name}: the Mirage effect is activated.`); await runActions({ p: c.p, opp: c.opp, src: c.src, ctx: {} }, e, 'ACTIVATE'); c.ctx.did = true;
   } };
 
-/* v451 MIRAGE_SET_TRASH {match}: "set a matching Mirage card from your Trash without paying the cost" (Silkie LV2 When Attacks); only while you have no Mirage set. */
-FX_ACTIONS.MIRAGE_SET_TRASH = { chk: a => hasMatch(a.match) && (a.from == null || a.from === 'hand') && Object.keys(a).every(k => ['do', 'match', 'if', 'from'].includes(k)), txt: a => `set a matching Mirage card from your ${a.from === 'hand' ? 'Hand' : 'Trash'} without paying the cost`, can: c => !c.p.mirage,      // v612 from: 'hand' (BS60-032)
+const MIR_FROM = a => a.from === 'hand' ? 'Hand' : a.from ? 'Hand/Trash' : 'Trash';
+/* MIRAGE_SET_TRASH {match, from: 'hand' | 'handOrTrash'}: "set a matching Mirage card from your Trash (Hand, Hand/Trash) without paying the cost"; the Mirage set before returns to the Hand.
+   "If you don't have a Mirage set" is printed on some cards: if {mirageSet: false}. */
+FX_ACTIONS.MIRAGE_SET_TRASH = { chk: a => hasMatch(a.match) && (a.from == null || a.from === 'hand' || a.from === 'handOrTrash') && Object.keys(a).every(k => ['do', 'match', 'if', 'from'].includes(k)), txt: a => `set a matching Mirage card from your ${MIR_FROM(a)} without paying the cost`,
+  cands: (c, a) => (a.from === 'hand' ? [] : c.p.trash).concat(a.from ? c.p.hand : []).filter(x => CARDS[x.id].mirage && fxMatch(CARDS[x.id], a.match)), can: (c, a) => FX_ACTIONS.MIRAGE_SET_TRASH.cands(c, a).length > 0,
   run: async (c, a) => {
-    const Z = a.from === 'hand' ? c.p.hand : c.p.trash, L = c.p.mirage ? [] : Z.filter(x => CARDS[x.id].mirage && fxMatch(CARDS[x.id], a.match)); c.ctx.did = false; if (!L.length) return;
-    const t = await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Choose a Mirage card in your ${a.from === 'hand' ? 'Hand' : 'Trash'}.`, true); if (!t) return;
-    removeFrom(Z, t); t.mirage = true; c.p.mirage = t; c.ctx.did = true;
-    log(`${who(c.p)} ${c.p.cpu ? 'sets' : 'set'} a Mirage from the ${a.from === 'hand' ? 'Hand' : 'Trash'} without paying the cost: ${CARDS[t.id].name}.`);
-    await fireFx(c.p, 'MIRAGE_SET', t, {});
+    const L = FX_ACTIONS.MIRAGE_SET_TRASH.cands(c, a); c.ctx.did = false; if (!L.length) return;
+    const t = await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Choose a Mirage card in your ${MIR_FROM(a)}.${c.p.mirage ? ' Your set Mirage returns to the Hand.' : ''}`, true); if (!t) return;
+    await setMirageFree(c.p, t); c.ctx.did = true;
   } };
 
 /* v452 Headspring (BS73-066): STATIC EXHAUST_ON_CORE_PUT (to:'all') = "Besides via summon, exhaust every Spirit that has cores being put onto it" (Main Steps). runActions (effects) and intentCore (the player

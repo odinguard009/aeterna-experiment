@@ -102,6 +102,56 @@
   ]
  },
  {
+  "id": "CB25-007",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "nexus": true,
+     "noFx": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "types": [
+    "Spirit",
+    "Nexus"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "ctrl": {
+        "n": 2,
+        "type": "Spirit",
+        "family": "NZ"
+       }
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can draw a card. If you control another “NZ” family Spirit, this effect can draw +1 card."
+   }
+  ]
+ },
+ {
   "id": "CB25-010",
   "fxComplete": false,
   "residual": [

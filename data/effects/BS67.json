@@ -622,7 +622,78 @@
   "mechanics": [
    "Ultra Armor"
   ],
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Silver Zero"
+     ]
+    },
+    "if": {
+     "byOpp": true,
+     "hasNameAny": "Petit Stark"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "deckBottom"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "if": {
+       "attackStep": true,
+       "oppTurn": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Return an opposing Nexus to the deckbottom. Also, if it's the opposing Attack Step, return an opposing Spirit/Ultimate to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "deckBottom"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "if": {
+       "attackStep": true,
+       "oppTurn": true
+      }
+     }
+    ]
+   },
    {
     "trigger": "STATIC",
     "flag": "UNAFFECTED",
@@ -645,11 +716,6 @@
      ]
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "When your \"Silver Zero\" family Spirits would leave the Field due to the opponent, including being in Soul State/pre-advent condition, if you control any \"Petit Stark\", you can pay one cost to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Return an opposing Nexus to the deckbottom. Also, if it's the opposing Attack Step, return an opposing Spirit/Ultimate to the deckbottom."
   ]
  },
  {
@@ -1279,10 +1345,41 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After the opposing Hand increases via an opposing effect}} Destroy an opposing Spirit/Ultimate with the lowest cost. Then, put a core from the Void to your Reserve. After this effect resolves, summon this card without paying the cost.",
-   "During Brave (Your Attack Step) All your attacking \"Judgment\" family Spirits are treated as at their highest levels."
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costRank": "lowest"
+    },
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "braved": true,
+    "attackingOnly": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Judgment"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {

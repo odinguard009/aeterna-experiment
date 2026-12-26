@@ -277,3 +277,13 @@ function nexusLocked(q, f) {
   const L = q.nexusLockB; if (!L || nxLockBusy || L.b !== G.battleNo || !G.attacker || L.not.includes(f.uid)) return false;
   nxLockBusy = true; try { return lvNo(f) === 1; } finally { nxLockBusy = false; }
 }
+
+/** the Field and the set Mirage; mirZoneOK: a "During Set" static counts only there, the others only on the Field */
+const withMirage = p => p.mirage && p.mirage.mirage ? fieldList(p).concat([p.mirage]) : fieldList(p), mirZoneOK = (p, src, e) => (e.zone === 'mirage') === (src === p.mirage);
+const burstLocked = owner => { if (!G) return false; const opp = G.p[other(owner.key)];
+  for (const src of withMirage(opp)) { const L = lvNo(src);
+    for (const { e } of fxEntries(src)) { if (e.trigger !== 'STATIC' || e.flag !== 'NO_OPP_BURST' || !mirZoneOK(opp, src, e) || (e.burstType && !(owner.burst && CARDS[owner.burst.id].type === e.burstType)) || (e.lv && !e.lv.includes(L)) || !fxIf(opp, owner, e.if, { selfInst: src, srcInst: src })) continue;
+      if (e.mode === 'step') return true;
+      const subj = f => f && fxMatch(CARDS[f.id], e.match, f) && fieldList(opp).includes(f);
+      if (subj(G.attacker) || (e.mode === 'battling' && subj(G.blocker))) return true; } }
+  return false; };
