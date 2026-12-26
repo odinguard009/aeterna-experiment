@@ -254,7 +254,7 @@ RANKS, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, matchRowsHTML, hist
 ## apps/web/src/13qa-avatar.js (69 lines, ~2k tokens) — PROFILE PICTURE (owner review 2026-12-25): an icon cut out of the X-Rare card an anime character played, or a picture of your own, with a frame and a
 AVATARS, AV_FRAMES, AV_FILTERS, AVATAR_KEY, AVPIC, avStored, avStore, avId, AVATAR, avOpen, avatarInner, avatarCls, avatarHTML, avatarSync, avatarChanged, setAvatar, setAvatarLook, avatarUse, avatarUpload, avatarSay, avatarDialogHTML, avatarDialog
 
-## apps/web/src/13r-learn.js (64 lines, ~2.7k tokens) — LEARN (v0.137.0, mockup parity): short chapters (25 since 2026-11-13) with saved progress, a Continue button and a searchable glossary.
+## apps/web/src/13r-learn.js (65 lines, ~2.8k tokens) — LEARN (v0.137.0, mockup parity): short chapters (25 since 2026-11-13) with saved progress, a Continue button and a searchable glossary.
 LEARN_KEY, LEARN_CHAPS, learnDone, learnSave, learnNext, renderLearn, learnOpen
 
 ## apps/web/src/13s-access.js (18 lines, ~0.5k tokens) — v0.138.0 ACCESSIBILITY (mockup "New features"): Text size (Normal / Large / Larger, menu screens) and the keyboard shortcuts list

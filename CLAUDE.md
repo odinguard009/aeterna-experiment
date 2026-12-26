@@ -26,7 +26,7 @@ Single-file web simulator for a trading card game vs CPU (Windows + Android), mo
 ## Read when relevant
 - Rules, effects, card data: `docs/ai/cards-and-rules.md`; rule sources: skill `bs-wiki-rules`. Card data order: official fields (`data/sources/official-fields.json`, numbers and heads) first, then the Fandom export in the repo (`data/sources`, `data/import`), then the official list, live Fandom, others; images last (skill `bs-card-data-check`).
 - Tests and releases: `docs/ai/release.md`. Session steps: skill `bs-session-runner`. Engine/CPU/UX ideas: `docs/aegis-study.md`. UI: `docs/DESIGN.md`. Architecture: `docs/ARCHITECTURE.md` (doc index `docs/README.md`).
-- **Before planning a version:** `docs/ai/roadmap-open.md`. Auto deck builder: planned, starts only on the owner's word (`docs/superpowers/plans/2026-12-26-auto-deck-builder.md`). Monorepo / online: `docs/ai/monorepo-plan.md`.
+- **Before planning a version:** `docs/ai/roadmap-open.md`. Auto deck builder (v0.281.0): `docs/ai/auto-deck.md`; a weight changes only with a bench run. Monorepo / online: `docs/ai/monorepo-plan.md`.
 
 ## Roadmap (history: `CHANGELOG.md`; downloads: GitHub Releases)
 - **Done:** release history in `CHANGELOG.md`, the mind map `docs/roadmap.html` and finished items in `docs/ai/roadmap-archive.md`; only the Next line changes per session.
