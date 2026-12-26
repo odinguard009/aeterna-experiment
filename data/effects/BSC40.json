@@ -992,6 +992,69 @@
   ]
  },
  {
+  "id": "BSC40-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "ctrl": {
+        "n": 3,
+        "type": "Spirit",
+        "team": "CoZ12"
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 3,
+         "type": "Spirit",
+         "team": "CoZ12"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 10000 BP or less Spirit. If you control three or more CoZ12 Spirits, increase the limit of this “BP Destruction effect” by +10000."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "bpDestroy"
+    ],
+    "by": "all",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC40-049",
   "fxComplete": true,
   "effects": [

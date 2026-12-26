@@ -72,7 +72,7 @@ function collectFx(ev) {
   else if (trigger === 'SUMMONED' || trigger === 'REBORN' || trigger === 'REFRESHED' || trigger === 'ATTACKS' || trigger === 'MANIFEST' || trigger === 'DESTROYED' || trigger === 'LEAVES' || trigger === 'BATTLE_WIN' || trigger === 'TRIBUTED' || trigger === 'NEXUS_EXHAUST' || trigger === 'ADVENT_SOURCE') { collect(trigger, src); if (src.deadBrave && (trigger === 'DESTROYED' || trigger === 'LEAVES')) src.deadBrave.forEach((e, j) => { if (e.trigger === trigger) add(trigger, src, e, BR_IDX + j); }); }
   else if (trigger === 'BLOCKS') { for (const { e, idx } of fxEntries(src)) { if (e.trigger === 'BLOCKS' || (e.trigger === 'ATTACKS' && e.alsoBlocks)) add('BLOCKS', src, e, idx); } }
   else if (trigger === 'MIRAGE_OWN_LIFE' || trigger === 'MIRAGE_OPP_LIFE' || trigger === 'MIRAGE_SET') { if (owner.mirage) collect(trigger, owner.mirage); }
-  else for (const f of fieldList(owner)) collect(trigger, f);
+  else for (const f of fieldList(owner).concat(justLeft(owner, opp, trigger, ctx))) collect(trigger, f);
   if (!/^MIRAGE_|^SUMMONED$|^ADVENT$/.test(trigger) && owner.mirage && owner.mirage.mirage) for (const { e, idx } of fxEntries(owner.mirage)) if (e.trigger === trigger && e.zone === 'mirage') add(trigger, owner.mirage, e, idx);      // v680 every event, not a fixed list
   if (zoneHas('trash', trigger)) for (const t of owner.trash) collect(trigger, t, true);      // v155 zone:'trash'
   if (zoneHas('soul', trigger)) for (const s of owner.soulState) collect(trigger, s, true);
@@ -100,11 +100,11 @@ function fxValid(it) {
   const { owner, opp, f, idx, e, trg, ctx } = it, subj = ctx.subject || ctx.attacker;
   if (ctx.wv && f.wvUsed && f.wvUsed[idx] === ctx.wv && !e.each && WAVE_TRG.has(trg)) return false;
   const isMir = trg === 'MIRAGE_OWN_LIFE' || trg === 'MIRAGE_OPP_LIFE' || trg === 'MIRAGE_SET' || e.zone === 'mirage';
-  const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', fromSoul = e.zone === 'soul', dead = trg === 'DESTROYED' || trg === 'LEAVES';
-  if (isMir ? !(owner.mirage === f && f.mirage) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f)) return false;
+  const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', fromSoul = e.zone === 'soul', dead = trg === 'DESTROYED' || trg === 'LEAVES'; let gone = false;
+  if (isMir ? !(owner.mirage === f && f.mirage) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f) && !(gone = !e.zone && justLeft(owner, opp, trg, ctx).includes(f))) return false;
   if (fromHand && handFlashLocked(owner, CARDS[f.id])) return false;
-  if (!isMir && !fromHand && !fromTrash && !fromSoul && e.lv && !e.lv.includes(dead ? f.lostLv + lvBase(CARDS[f.id]) : lvNo(f))) return false;
-  if (e.oc && (dead || !ocActive(f))) return false;
+  if (!isMir && !fromHand && !fromTrash && !fromSoul && e.lv && !e.lv.includes(dead || gone ? f.lostLv + lvBase(CARDS[f.id]) : lvNo(f))) return false;
+  if (e.oc && (dead || gone || !ocActive(f))) return false;
   if (ctx.noNexus && CARDS[f.id].type === 'Nexus' && !fromHand && !fromTrash) return false;      // v613 DRAW oppNoNexus
   if (e.braved && !f.brave && !(dead && f.deadBrave)) return false;
   if ((trg === 'ALLY_ATTACKS' || trg === 'OPP_ATTACKS' || trg === 'ALLY_DESTROYS' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BLOCKS' || trg === 'ALLY_SUMMONED' || trg === 'ALLY_SUMMON_FX' || trg === 'OPP_REFRESHED' || trg === 'OPP_BP0' || trg === 'SPIRIT_DIED' || (trg === 'ALLY_LIFE_HIT' && (ctx.lifeFx !== 'any' || e.match)) || trg === 'ALLY_LOST' || trg === 'ALLY_DIED' || trg === 'SOUL_PLACED' || trg === 'ALLY_BATTLE_WIN' || trg === 'ALLY_BATTLE_END' || trg === 'BP_REACHED' || trg === 'MAGIC_USED' || trg === 'FLASH_RESOLVED' || trg === 'OPP_MAGIC_USED' || trg === 'AMPLIFY' || trg === 'ALLY_LEAVES' || (trg === 'ADVENT' && fromTrash)) && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;
@@ -144,7 +144,7 @@ function fxValid(it) {
   }
   if (trg === 'BP_REACHED' && !(e.rise ? ctx.plus : subj && bpOf(subj) >= e.bpGe && !(ctx.bpFrom >= e.bpGe))) return false;
   if (e.once && usedThisTurn(owner, f, idx, e)) return false;
-  if (trg === 'DESTROYED' && ctx.byOppFx && flagActive(owner, 'OPP_DESTROY_NO_FX', f)) return false;      // v471 "effects of opposing Spirits destroyed by your effects can't activate"
+  if (trg === 'DESTROYED' && ctx.byOppFx && destroyedSilent(owner, opp, f)) return false;      // v471 "effects of opposing Spirits destroyed by your effects can't activate"
   if (trg === 'ALLY_NEXUS_DESTROYED' && ctx.left && !e.anyLeave) return false;      // v671 anyLeave: "leaves the Field", not only destroyed
   if (trg === 'DESTROYED' && ctx.depl && !e.alsoDepleted) return false;      // v0.177 a depletion is not a plain (When Destroyed)
   if (!fxIf(owner, opp, e.if, Object.assign({}, ctx, { viaFC: ctx.viaFC == null ? !!f.viaFC : ctx.viaFC, viaHS: !!f.viaHS, subjViaFx: (trg === 'ALLY_SUMMONED' || trg === 'OPP_SUMMONED') && subj ? !!subj.viaFx : false, viaLegacy: (f.legacyN || 0) > 0 || (trg === 'ALLY_SUMMONED' && subj ? (subj.legacyN || 0) > 0 : false), selfUid: f.uid, selfInst: f }))) return false;      // v212 ALLY_SUMMONED reads the summoned card's Legacy
@@ -253,7 +253,7 @@ function lifeTake(p, m, dest, soulFirst) {               // m Life cores leave t
   m = Math.min(m, p.life); if (m <= 0) return 0;
   const soul = p.lifeSoul && (soulFirst || m >= p.life), n = m - (soul ? 1 : 0);
   coreEvN(p, 'life', dest === 'reserve' || dest === 'trash' ? dest : dest.uid, n, soul);          // v0.149.0: Life cores fly to where they go
-  p.life -= m; if (soul) p.lifeSoul = false; p.lifeRedTurn = G.turnNo;      // v0.88 S1: condition lifeReduced
+  p.life -= m; if (soul) p.lifeSoul = false; p.lifeRedTurn = G.turnNo; p.lifeLostN = m;      // v0.88 S1: condition lifeReduced
   if (dest === 'reserve') { p.reserve.n += n; if (soul) p.reserve.soul = true; }
   else if (dest === 'trash') { p.trashCores.n += n; if (soul) p.trashCores.soul = true; }
   else { dest.cores += n; if (soul) dest.soul = true; }

@@ -315,14 +315,14 @@ function checkDepletion(p) {                       // Depletion is not Destructi
    effect leaves by an opposing effect (destroyed, depleted, returned, removed) or by BP comparison; the card waits in Standby (Trash) or
    resolves from its new zone (Hand / Deck), as (When Destroyed) does (house reading: the effect resolves just after it left). */
 function leaveEvent(p, s, byOpp, byOppFx) {
-  allyLeaves(p, s, byOpp, byOppFx);
+  s.hushed = !!s.noFx; s.leftByFx = !!byOppFx; s.leftWv = (G && G.wave) || null; allyLeaves(p, s, byOpp, byOppFx);
   if (!byOpp || s.noFx || !G || !G.evQ || !(CARDS[s.id].effects || []).concat(deadFx(s)).some(e => e.trigger === 'LEAVES')) return;
   G.evQ.push({ type: 'LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
 }
 function removeSpirit(p, s, why, byOpponent) {
   if (why === 'destroyed' && p.spirits.includes(s) && !(G && G.fxUnprev && G.fxBy !== p.key) && (flagActive(p, 'NO_DESTROY', s) || gpShield(p, s, byOpponent))) { log(`${CARDS[s.id].name} cannot be destroyed.`); return 'safe'; }      // v353 STATIC NO_DESTROY (any cause, battle included)
   if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key && p.spirits.includes(s) && (flagActive(p, 'NO_DESTROY_OPP', s, unprevPred) || kindSafe(p, s, 'destroy'))) { log(`${CARDS[s.id].name} cannot be destroyed by opposing effects.`); return 'safe'; }      // v252 STATIC NO_DESTROY_OPP
-  if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key && p.spirits.includes(s) && flagActive(p, 'REMAIN_DESTROY', s)) { s.exhausted = true; log(`${CARDS[s.id].name} remains on the Field, exhausted.`); return; }      // v404 "can remain on the Field, exhausted"
+  if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key && !s.noRemain && p.spirits.includes(s) && flagActive(p, 'REMAIN_DESTROY', s)) { s.exhausted = true; log(`${CARDS[s.id].name} remains on the Field, exhausted.`); return; }      // v404 "can remain on the Field, exhausted"
   if ((why === 'destroyed' || why === 'depleted') && leaveHook(p, s, why, byOpponent === 'battle')) return;      // v422
   const lv = p.spirits.includes(s) ? lvIndex(s) : -1;
   const kill = (why === 'destroyed' || why === 'depleted') && byOpponent !== 'battle' && !!G && !!G.evQ && !!G.fxBy && G.fxBy !== p.key && zoneHears(G.p[G.fxBy], 'OPP_DESTROYED_FX'),      // v0.196 someone can react to "opposing Spirits destroyed by your effect"
@@ -335,10 +335,10 @@ function removeSpirit(p, s, why, byOpponent) {
     const k = CARDS[s.id];
     p.ownFxDestroyCards.push({ color: (k.colors && k.colors.length ? k.colors : [k.symbol])[0] || 'none', triggers: (k.effects || []).map(e => e.trigger) });
   }
-  s.lostFxSrc = G && G.fxBy === p.key && G.fxSrc ? G.fxSrc : null;      // v0.197 condition byOwnFx (the card of the own effect that removed it)
+  s.killedBy = G && G.fxSrc ? G.fxSrc.id : null; s.lostFxSrc = G && G.fxBy === p.key && G.fxSrc ? G.fxSrc : null;      // v0.197 condition byOwnFx (the card of the own effect that removed it)
   if (why === 'destroyed' && G) { p.lostSpiritTurn = G.turnNo; turnNote(p, 'lost', s); }
   if (why === 'depleted') fxLeft(p, 'depleted');
-  if (why === 'destroyed' && G && G.evQ && !s.token && allyDiedHears(p)) evPush({ type: 'DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle', byOpp: byOpponent === 'battle' || (!!G.fxBy && G.fxBy !== p.key) });      // v155 ALLY_DIED; v191 byBattle ("destroyed via BP comparison")
+  if (why === 'destroyed' && G && G.evQ && !s.token && allyDiedHears(p, s)) evPush({ type: 'DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle', byOpp: byOpponent === 'battle' || (!!G.fxBy && G.fxBy !== p.key) });      // v155 ALLY_DIED; v191 byBattle ("destroyed via BP comparison")
   if (why === 'destroyed' && G && G.evQ && oppDiedHears(p)) evPush({ type: 'OPP_DIED', key: p.key, inst: s, bp: bpAt });      // v192 OPP_DIED ("When opposing Spirits are destroyed", any cause)
   if (kill) evPush({ type: 'FXKILL', key: G.fxBy, bp: bp0, src: G.fxSrc || null, depl: why === 'depleted', inst: s });
   s.lostLv = lv < 0 && why === 'depleted' && s.lvWas != null && G && G.fxBy && G.fxBy !== p.key ? s.lvWas : lv; s.soulLost = s.soul;      // v0.176: the Soul Core it held when it left ("If (Soul Core) is on this Spirit" in a Destroyed trigger)
@@ -374,15 +374,15 @@ function removeSpirit(p, s, why, byOpponent) {
   const zbDeck = why === 'destroyed' && bpAt === 0 && G && G.fxBy && G.fxBy !== p.key && fieldList(G.p[G.fxBy]).some(f => { const L = lvNo(f), oppp = G.p[other(G.fxBy)];
     return fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'ZERO_BP_DECKBOTTOM' && (!e.lv || e.lv.includes(L)) && (!e.oc || ocActive(f)) && fxIf(G.p[G.fxBy], oppp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[s.id], e.match, s)); });      // v221
   if (zbDeck) { p.deck.push(s); log(`${poss(p)} ${CARDS[s.id].name} is destroyed at 0 BP and returns to the deckbottom.`); return; }
-  if (G && G.evQ && G.evQ.some(e => e.inst === s && (e.type === 'DESTROYED' || e.type === 'LEAVES' || (e.type === 'LOST' && lostHeard(p))))) { s.standbyTo = 'trash'; p.standby.push(s); }   // v0.57.0 Standby (JP 17.0 item 4): waits while its leave triggers resolve
+  if (G && G.evQ && G.evQ.some(e => e.inst === s && (e.type === 'DESTROYED' || e.type === 'LEAVES' || (e.type === 'LOST' && lostHeard(p, s))))) { s.standbyTo = 'trash'; p.standby.push(s); }   // v0.57.0 Standby (JP 17.0 item 4): waits while its leave triggers resolve
   else p.trash.push(s);
 }
 /* v0.57.0 Standby state (JP 17.0 revision notice item 4): a card that left the Field waits in p.standby while the queued
    events naming it (When Destroyed, ally lost) resolve; its symbols still reduce costs (fieldSymbols withStandby); then it
    goes to its destination (standbyTo: 'trash' or 'removed'). force = release every waiting card (new turn, game over). */
-const allyDiedHears = p => zoneHears(p, 'ALLY_DIED') || zoneHears(p, 'SPIRIT_DIED') || zoneHears(G.p[other(p.key)], 'SPIRIT_DIED');      // v191 "When your X Spirit is destroyed": Field watchers too, not only Trash cards
+const allyDiedHears = (p, s) => zoneHears(p, 'ALLY_DIED', s) || zoneHears(p, 'SPIRIT_DIED', s) || zoneHears(G.p[other(p.key)], 'SPIRIT_DIED');      // v191 "When your X Spirit is destroyed": Field watchers too, not only Trash cards
 const oppDiedHears = p => !!G && !!G.evQ && zoneHears(G.p[other(p.key)], 'OPP_DIED');      // v192 "When opposing Spirits are destroyed"
-const lostHeard = p => zoneHears(p, 'ALLY_LOST');   // someone can react to "an ally is lost"
+const lostHeard = (p, s) => zoneHears(p, 'ALLY_LOST', s);   // someone can react to "an ally is lost"
 function leaveStandby(p, s) {
   if (!removeFrom(p.standby, s)) return;
   const to = s.standbyTo || 'trash'; delete s.standbyTo;

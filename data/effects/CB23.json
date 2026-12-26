@@ -50,6 +50,73 @@
   ]
  },
  {
+  "id": "CB23-017",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "BOUNCE_OPP",
+       "kind": "spirit",
+       "to": "deckBottom",
+       "match": {
+        "name": [
+         "Unit-02",
+         "Unicorn Gundam 02"
+        ]
+       }
+      },
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can return a body of \"Unit-02\" you or the opponent controls to the deckbottom. When you've done so, draw two cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] Flash - (Your Attack Step) By exhausting this Spirit, destroy an opposing 7000 BP or less Spirit."
+   }
+  ]
+ },
+ {
   "id": "CB23-031",
   "brave": {
    "bp": 5000,

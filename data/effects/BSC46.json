@@ -251,6 +251,67 @@
   }
  },
  {
+  "id": "BSC46-021",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Adept Producer",
+   "counterGe": 3,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "zeroDestroy": true,
+      "drawN": 1
+     }
+    ],
+    "spiritOnly": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "zeroDestroy": true,
+      "drawN": 1
+     }
+    ],
+    "spiritOnly": true,
+    "raw": "Flash - {{Mani|\"Adept Producer\" & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "bpMinus"
+    ],
+    "by": "all",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "counterGe": 6
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC46-023",
   "fxComplete": true,
   "effects": [
@@ -482,13 +543,100 @@
   "id": "BSC46-042",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "familyAll": [
+    "Stage Style"
+   ],
+   "name": [
+    "Diana Fleur",
+    "Rei-Ohba",
+    "Noa Fleur",
+    "Rias Urovorun",
+    "Blackster",
+    "Fongneena"
+   ]
   },
-  "fxComplete": false,
-  "residual": [
-   "During Brave",
-   "This Spirit's effect that targets opposing Spirits/Nexuses can't be prevented by opposing effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "any"
+    ],
+    "by": "all",
+    "braved": true
+   }
   ]
+ },
+ {
+  "id": "BSC46-046",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "alsoAdvent": true,
+    "once": true,
+    "oncePer": "step",
+    "match": {
+     "name": [
+      "Fleur",
+      "Spitz Dracony"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "{{mirage|Cost 2 ( (Yellow Core))}} During Set (Your Turn) Once per step, when your \"Fleur\"/\"Spitz Dracony\" is summoned/advents, you can draw a card."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "any",
+     "to": "deckBottom",
+     "if": {
+      "fieldGe": {
+       "n": 1,
+       "match": {
+        "name": [
+         "Noa Fleur"
+        ]
+       }
+      },
+      "controlName": "Diana Fleur"
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "may": true
+    }
+   ]
+  }
  },
  {
   "id": "BSC46-CX01",
@@ -657,7 +805,7 @@
       }
      }
     ],
-    "raw": "[LV2] Solo Part While (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects."
+    "raw": "[LV1][LV2] (Your Turn) (Once per turn: Same Name) When your Cost 7 or more \"Stage Style\" family \"Rose Berry\" is summoned/advents, you can put three cores from the Void to your Spirit. Also, if it was summoned via On Stage/Show Up, during this turn, it can't be blocked by opposing Spirits."
    },
    {
     "trigger": "STATIC",

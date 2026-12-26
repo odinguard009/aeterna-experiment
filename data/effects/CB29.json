@@ -228,19 +228,87 @@
  },
  {
   "id": "CB29-039",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Exia\" & C2 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Ignoring the cost of Braves, destroy an opposing Cost 7 or less Spirit/Ultimate. Then, by returning two Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, your counters +2.",
-   "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step)",
-   "Once per turn, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 7,
    "bp": 8000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Exia"
+   ],
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 7,
+      "noBraveCost": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_TRASH",
+       "n": 2,
+       "toBottom": true,
+       "anyType": true,
+       "match": {
+        "family": [
+         "CB",
+         "Federation"
+        ],
+        "costGe": 5
+       }
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Ignoring the cost of Braves, destroy an opposing Cost 7 or less Spirit/Ultimate. Then, by returning two Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, your counters +2."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "advented": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step) Once per turn, this Spirit can refresh."
+   }
+  ]
  },
  {
   "id": "CB29-043",
@@ -539,6 +607,73 @@
    "During Brave (Either Attack Step)",
    "Increase the limit of this Spirit's \"Cost Destruction effect\" by +3. Also, once per turn, when opposing Spirits have remained on the Field via \"remain on Field\" effects, you can destroy every opposing Spirit with a cost equal or inferior to one of such Spirit's."
   ]
+ },
+ {
+  "id": "CB29-075",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "trash",
+    "noStack": true,
+    "match": {
+     "name": [
+      "Destiny Gundam",
+      "Destiny Coord"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "zone": "trash",
+    "noStack": true,
+    "match": {
+     "name": [
+      "Destiny Gundam",
+      "Destiny Coord"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND",
+      "may": true
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand",
+     "if": {
+      "not": {
+       "controlName": "Shinn Asuka"
+      }
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom",
+     "if": {
+      "controlName": "Shinn Asuka"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB29-CX01",

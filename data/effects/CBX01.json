@@ -195,6 +195,64 @@
   }
  },
  {
+  "id": "CBX01-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "MAIN"
+    ],
+    "if": {
+     "hasNameAny": [
+      "Freedom Gundam",
+      "Kira Yamato"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "During your Main Step, including being in Soul State/pre-advent condition, if you control any \"Freedom\"/\"Kira Yamato\", you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_OWN",
+       "match": {
+        "family": [
+         "Compass"
+        ]
+       },
+       "to": "deckBottom",
+       "other": true,
+       "brave": true
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) By returning another \"Compass\" family Spirit/Brave you control to the deckbottom, draw a card."
+   }
+  ]
+ },
+ {
   "id": "CBX01-008",
   "fxComplete": false,
   "residual": [

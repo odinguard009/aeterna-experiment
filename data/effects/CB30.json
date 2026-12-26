@@ -127,19 +127,80 @@
  },
  {
   "id": "CB30-003",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Agito\" & C1 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "Once per turn, destroy an opposing Brave. The Brave destroyed by this effect can't remain on the Field. Then, you can draw a card.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "You can target and attack an opposing Spirit. This effect can only be prevented by Heavy Armor/Ultra Heavy Armor."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Agito"
+   ],
+   "counterGe": 1,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE",
+      "loose": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "once": true,
+    "onceKey": "aa"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE",
+      "loose": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "once": true,
+    "onceKey": "aa",
+    "raw": "During OC [LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. This effect can only be prevented by Heavy Armor/Ultra Heavy Armor."
+   },
+   {
+    "trigger": "ATTACKS",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit",
+      "may": true,
+      "pierce": "heavy"
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. This effect can only be prevented by Heavy Armor/Ultra Heavy Armor."
+   }
+  ]
  },
  {
   "id": "CB30-005",
@@ -746,6 +807,47 @@
       "may": true
      }
     ]
+   }
+  ]
+ },
+ {
+  "id": "CB30-034",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "every": true,
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "controlName": "DGP"
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "costLe": 0,
+      "match": {
+       "type": "Spirit"
+      },
+      "costPerCounter": 1
+     }
+    ],
+    "raw": "[LV2] (When Attacks) If you control any \"DGP\", return an opposing Spirit with a cost equal or inferior to your number of counters to the deckbottom."
    }
   ]
  },

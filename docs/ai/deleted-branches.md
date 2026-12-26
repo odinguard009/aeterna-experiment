@@ -14,4 +14,4 @@
 
 Before a new branch goes over the limit, delete one whose commits are in `main` (`git merge-base --is-ancestor <branch> origin/main`). On 2026-12-25 about 165 branches were deleted on GitHub: all were in `main`, in a merged pull request or replaced by later work. Restore one with `git push origin <sha>:refs/heads/<name>`; commits that are not in `main` are in the owner's local archive `build/archive/`.
 
-Deleted after their merge (all commits in `main`): 2026-12-26 `wip/cards-280`, `wip/ui-280-1`, `wip/auto-deck`.
+Deleted after their merge (all commits in `main`): 2026-12-26 `wip/cards-280`, `wip/ui-280-1`, `wip/auto-deck`, `wip/cards-281`.

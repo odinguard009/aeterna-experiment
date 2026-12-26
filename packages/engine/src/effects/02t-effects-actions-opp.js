@@ -259,9 +259,9 @@ Object.assign(FX_ACTIONS, {
         picked.push(t); budget -= val(t);
       }
       c.ctx.destroyed = [];
-      for (const t of picked) if (c.opp.spirits.includes(t)) { removeSpirit(c.opp, t, 'destroyed', true); c.ctx.destroyed.push(t); }
+      for (const t of picked) if (c.opp.spirits.includes(t)) { removeSpirit(c.opp, t, 'destroyed', true); if (!c.opp.spirits.includes(t)) c.ctx.destroyed.push(t); }
       checkDepletion(c.opp);
-      c.ctx.did = c.ctx.destroyed.length > 0;
+      c.ctx.destroyedN = c.ctx.destroyed.length; c.ctx.did = c.ctx.destroyedN > 0;
     } },
   /* banish one of the cards destroyed by the previous action of this effect (it moves from the Trash to the Banished zone) */
   BANISH_DESTROYED: { chk: () => true, txt: () => 'banish one of the Spirits destroyed by this effect',
@@ -275,10 +275,12 @@ Object.assign(FX_ACTIONS, {
   /* "By doing X, do Y" (Eternal Rule Manual FAQ, About Effects in General Q5): X must be performable, X is not done when Y cannot be done,
      and the player chooses whether to do it (ask:true asks the human; the CPU does it). {do:'BY', cost:{action X}, then:[actions Y], ask} */
   /* v0.196 PAY_COST {n}: the "pay N cost" step of "you can pay one cost. If you've done so, ..." (BY.cost); the cores go to the Trash like an Invoke cost */
-  PAY_COST: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7,
+  PAY_COST: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (a.withSelf == null || a.withSelf === true),
     txt: a => `pay ${a.n} cost${a.n === 1 ? '' : 's'}`,
-    can: (c, a) => coresForFx(c.p, c.src) >= a.n,
-    run: async (c, a) => { if (!(await payInvokeCost(c.p, c.src, { pay: a.n }))) c.ctx.did = false; } },
+    can: (c, a) => coresForFx(c.p, c.src) >= a.n || (a.withSelf === true && c.src.cores >= a.n),
+    run: async (c, a) => {
+      if (a.withSelf && coresForFx(c.p, c.src) < a.n) { coreEvN(c.p, c.src.uid, 'trash', a.n, false); c.src.cores -= a.n; c.p.trashCores.n += a.n; log(`${_nm(c)}: ${who(c.p)} ${c.p.cpu ? 'pays' : 'pay'} ${a.n} cost from its own cores.`); checkDepletion(c.p); return; }      // v689 withSelf: this card's own cores may pay, also the last one (official Q&A of BS67-001)
+      if (!(await payInvokeCost(c.p, c.src, { pay: a.n }))) c.ctx.did = false; } },
   /* v257 CHOOSE_ONE {options:[[actions],[actions]]}: "Do A. Or, do B." The player picks one list (the CPU takes the first one that can run); each list is 1-2 plain actions. */
   CHOOSE_ONE: { chk: a => Array.isArray(a.options) && a.options.length >= 2 && a.options.length <= 3 && a.options.every(o => Array.isArray(o) && o.length >= 1 && o.length <= 2 && o.every(x => x && x.do !== 'BY' && x.do !== 'CHOOSE_ONE' && x.if == null) && !parseActionList(o).error) && (a.onceOpt == null || (Number.isInteger(a.onceOpt) && a.onceOpt >= 0 && a.onceOpt < a.options.length)) && Object.keys(a).every(k => ['do', 'if', 'options', 'onceOpt'].includes(k)),      // v627 onceOpt: that option only once per turn per card ("Or, once per turn, ...")
     txt: a => a.options.map(o => o.map(x => FX_ACTIONS[x.do].txt(x)).join(', then ')).join(' / or, '),
@@ -325,15 +327,15 @@ async function lifeGuardFx(D, m) {
     const g = (CARDS[h.id].effects || []).find(e => e.trigger === 'LIFE_GUARD' && e.zone === z); if (!g) continue;
     if (z === 'hand' && handFlashLocked(D, CARDS[h.id])) continue;      // v633 OPP_HAND_FLASH_ONLY
     const a = g.actions[0], nm = CARDS[h.id].name;
-    if (a.pay === 'summon' && !canPlacePaid(D, h)) continue;
-    if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : a.pay === 'discard' ? 'Discard' : 'Banish'} ${esc(nm)}${a.pay === 'banish' ? ' from the Trash' : ''} to ${a.mode === 'prevent' ? 'stop the reduction' : 'reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, D.key))) continue;
-    if (a.pay === 'summon') { if (!(await summonPaid(D, h))) continue; }
+    if (!fxIf(D, G.p[other(D.key)], g.if || {}, { selfInst: h }) || (a.pay === 'summon' && !(a.payN != null ? canPlaceN(D, h, a.payN) : canPlacePaid(D, h)))) continue;
+    if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : a.pay === 'discard' ? 'Discard' : 'Banish'} ${esc(nm)}${a.pay === 'banish' ? ' from the Trash' : ''} ${a.mode === 'none' ? 'now' : a.mode === 'prevent' ? 'to stop the reduction' : 'to reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, D.key))) continue;
+    if (a.pay === 'summon') { if (!(await summonPaid(D, h, a.payN != null ? { costN: a.payN } : undefined))) continue; if (a.mode === 'none') continue; }
     else if (a.pay === 'discard') { removeFrom(D.hand, h); D.trash.push(h); }      // v673
     else { D[z].splice(D[z].indexOf(h), 1); toBanished(D, h); }
     m = a.mode === 'prevent' ? 0 : m - 1; log(`${who(D)} ${D.cpu ? 'uses' : 'use'} ${nm}: ${a.mode === 'prevent' ? 'the Life reduction is prevented' : 'the effect reduces 1 less Life'}.`); io.view({ type: 'board' });
   }
-  return Math.max(0, m);
+  return lifeFxCap(D, m);
 }
 Object.assign(FX_ACTIONS, {
-  LIFE_GUARD: { chk: a => ['prevent', 'minus1'].includes(a.mode) && ['summon', 'banish', 'discard'].includes(a.pay) && Object.keys(a).every(k => ['do', 'mode', 'pay', 'if'].includes(k)), txt: a => `${a.mode === 'prevent' ? "prevent the Life reduction" : 'reduce 1 less Life'} (guard from the ${a.pay === 'banish' ? 'Trash' : 'Hand'})`, run: async c => { c.ctx.did = false; } },
+  LIFE_GUARD: { chk: a => (['prevent', 'minus1'].includes(a.mode) || (a.mode === 'none' && a.pay === 'summon')) && (a.payN == null || (a.pay === 'summon' && Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 5)) && ['summon', 'banish', 'discard'].includes(a.pay) && Object.keys(a).every(k => ['do', 'mode', 'pay', 'payN', 'if'].includes(k)), txt: a => a.mode === 'none' ? 'summon this card before your Life is reduced' : `${a.mode === 'prevent' ? "prevent the Life reduction" : 'reduce 1 less Life'} (guard from the ${a.pay === 'banish' ? 'Trash' : 'Hand'})`, run: async c => { c.ctx.did = false; } },
 });

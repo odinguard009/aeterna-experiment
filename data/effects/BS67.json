@@ -4,10 +4,59 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set Effects of opposing Nexuses destroyed by your \"Scarlet Flame\" family effect can't activate.",
-   "[LV1][LV2] (When Summoned) Destroy an opposing Nexus. When this effect destroys, by paying one cost, return this Spirit to the Hand."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_DESTROY_NO_FX",
+    "to": "opp",
+    "zone": "mirage",
+    "match": {
+     "type": "Nexus"
+    },
+    "bySrc": {
+     "family": [
+      "Scarlet Flame"
+     ]
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1,
+       "withSelf": true
+      },
+      "then": [
+       {
+        "do": "SELF_TO_HAND"
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Nexus. When this effect destroys, by paying one cost, return this Spirit to the Hand."
+   }
   ]
  },
  {
@@ -662,16 +711,76 @@
    "Contract Advent",
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Machine Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Blocks) Your counter +1, and put a core from the Void to any Spirit you control.",
-   "During OC [LV1][LV2] {{ua|Purple/Green/Yellow}} This Spirit is unaffected by opposing Purple/Green/Yellow Spirit/Ultimate/Nexus/Magic effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "Machine Contract",
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "oc": true
+   }
+  ]
  },
  {
   "id": "BS67-031",

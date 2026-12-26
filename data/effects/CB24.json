@@ -170,6 +170,44 @@
   ]
  },
  {
+  "id": "CB24-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 1,
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB24-006",
   "fxComplete": true,
   "effects": [
@@ -900,6 +938,94 @@
   ]
  },
  {
+  "id": "CB24-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and put a core from the Void to your Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Rider Vice",
+          "Revice",
+          "Ultimate Vice",
+          "Demon Vice"
+         ]
+        },
+        {
+         "name": [
+          "Vice"
+         ],
+         "exact": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_RETURN",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Rider Vice",
+          "Revice",
+          "Ultimate Vice",
+          "Demon Vice"
+         ]
+        },
+        {
+         "name": [
+          "Vice"
+         ],
+         "exact": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
   "id": "CB24-049",
   "fxComplete": true,
   "effects": [
@@ -1222,6 +1348,83 @@
   ]
  },
  {
+  "id": "CB24-055",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      },
+      "noFxIf": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "anyOf": [
+          {
+           "name": [
+            "Rider Vice",
+            "Revice",
+            "Ultimate Vice",
+            "Demon Vice"
+           ]
+          },
+          {
+           "name": [
+            "Vice"
+           ],
+           "exact": true
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Your counter +1. Then, destroy an opposing 7000 BP or less Spirit, and draw a card. If you control any \"Vice\", the effects of the Spirit destroyed by this effect can't activate."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "mode": "attacking",
+    "burstType": "Spirit",
+    "match": {
+     "type": "Spirit",
+     "familyAll": [
+      "Kamen",
+      "Beast Head"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "CB24-058",
   "fxComplete": true,
   "burst": {
@@ -1424,6 +1627,78 @@
   ]
  },
  {
+  "id": "CB24-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Tridoron"
+         ],
+         "exact": true
+        },
+        {
+         "name": [
+          "Kamen Rider Drive"
+         ]
+        }
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal three cards from your decktop. Among them, add either an exactly-named \"Tridoron\", or a \"Kamen Rider Drive\" to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "spiritOnly": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) Give all your Spirits +4000 BP. Also, when your Spirit is blocked, draw a card."
+   }
+  ]
+ },
+ {
   "id": "CB24-074",
   "fxComplete": true,
   "handCost": {
@@ -1471,6 +1746,69 @@
        "Ultimate"
       ]
      }
+    }
+   ]
+  }
+ },
+ {
+  "id": "CB24-078",
+  "fxComplete": true,
+  "handCost": {
+   "n": 5,
+   "if": {
+    "ownAttacker": {
+     "name": [
+      "Kamen Rider Cross-Z Evol"
+     ]
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "purple",
+     "blue"
+    ],
+    "symbol": true
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 8,
+     "noBraveCost": true,
+     "n": 2,
+     "match": {
+      "type": "Spirit"
+     },
+     "pierce": "all"
     }
    ]
   }

@@ -4205,7 +4205,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Turn) Once per turn, when your \"Golden Cloud\" family Spirit is summoned, either your counter +1, or you draw a card."
    },
    {
     "trigger": "STATIC",
@@ -4434,6 +4435,50 @@
     "attackStep": true,
     "lifeLe": 2
    }
+  }
+ },
+ {
+  "id": "BS60-087",
+  "fxComplete": true,
+  "handCost": {
+   "n": 4,
+   "if": {
+    "counterGe": 5
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 25000,
+     "match": {
+      "type": "Spirit"
+     },
+     "pierce": {
+      "color": [
+       "white"
+      ]
+     }
+    },
+    {
+     "do": "RETURN_TRASH",
+     "n": 1,
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Scarlet Flame"
+      ]
+     },
+     "if": {
+      "hasNameAny": "The PartnerDragon Glow"
+     }
+    }
+   ]
   }
  },
  {

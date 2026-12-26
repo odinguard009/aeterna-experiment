@@ -3059,6 +3059,79 @@
   "effects": []
  },
  {
+  "id": "BS74-078",
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Dionysus",
+     "Nether"
+    ]
+   },
+   "add": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BY",
+     "ask": true,
+     "cost": {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Dionysus"
+     },
+     "then": [
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "allTargets": true,
+       "each": 1,
+       "untilOne": true,
+       "pierce": "all"
+      },
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "allTargets": true,
+       "each": 1,
+       "costLe": 4,
+       "may": true,
+       "pierce": "all"
+      }
+     ]
+    },
+    {
+     "do": "ONCE",
+     "key": "n",
+     "then": [
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "allTargets": true,
+       "each": 1,
+       "untilOne": true
+      },
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "allTargets": true,
+       "each": 1,
+       "costLe": 4,
+       "may": true
+      }
+     ],
+     "if": {
+      "prev": false
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "BS74-080",
   "mechanics": [
    "Soul Burst"

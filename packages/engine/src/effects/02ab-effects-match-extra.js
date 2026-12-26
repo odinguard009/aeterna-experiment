@@ -12,6 +12,8 @@ function fxMatchExtra(card, m, inst) {
   if (m.notExact && [].concat(m.notExact).includes(plainName(card))) return false;      // JP: a card other than カード名：「X」
   if (m.contract && !card.contract) return false;      // a Contract Spirit
   if (m.viaDeckTurn && !(inst && inst.viaDeck && inst.summonedTurn === G.turnNo)) return false;      // "summoned from the deck this turn"
+  if (m.lvIn && !(inst && m.lvIn.includes(lvNo(inst)))) return false;
+  if (m.manifest && !card.manifest) return false;      // "with Manifest"
   return true;
 }
 

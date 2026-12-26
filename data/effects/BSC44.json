@@ -1,5 +1,172 @@
 [
  {
+  "id": "BSC44-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "name": [
+        "Ares"
+       ],
+       "grandwalker": true
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) If you control any \"Ares\" Grandwalker Nexus, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "name": [
+        "Ares"
+       ],
+       "grandwalker": true
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "[LV2] (When Attacks) If you control any \"Ares\" Grandwalker Nexus, your counter +1. Then, once per turn, if you have six counters or more, refresh this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "name": [
+        "Ares"
+       ],
+       "grandwalker": true
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "r",
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ],
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) If you control any \"Ares\" Grandwalker Nexus, your counter +1. Then, once per turn, if you have six counters or more, refresh this Spirit."
+   }
+  ]
+ },
+ {
+  "id": "BSC44-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "c",
+    "if": {
+     "controlName": "ForgeDeityContractor Hephaestus"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "c",
+    "if": {
+     "controlName": "ForgeDeityContractor Hephaestus"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "lifeFx": "by",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Artificial Soldier"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC44-RV005",
   "brave": {
    "bp": 3000,

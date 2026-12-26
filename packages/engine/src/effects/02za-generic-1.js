@@ -57,7 +57,7 @@ function chargeSum(owner, kind, srcCard) {
   if (!G || !owner) return 0; let n = 0;
   for (const src of fieldList(owner).concat(owner.mirage ? [owner.mirage] : [])) { const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== 'CHARGE' || e.kind !== kind || (e.zone === 'mirage') !== (src === owner.mirage) || (e.lv && !e.lv.includes(L)) || (e.noUlt && srcCard && CARDS[srcCard.id].type === 'Ultimate') || (e.if && !fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: src }))) continue;      // v616 if
+      if (e.trigger !== 'STATIC' || e.flag !== 'CHARGE' || e.kind !== kind || (e.zone === 'mirage') !== (src === owner.mirage) || (FX_CUR && FX_CUR.burst && FX_CUR.src === src) || (e.lv && !e.lv.includes(L)) || (e.noUlt && srcCard && CARDS[srcCard.id].type === 'Ultimate') || (e.if && !fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: src }))) continue;      // v616 if
       n += e.perCounter ? e.n * (owner.count || 0) : e.n;      // v615 perCounter: "+N for each of your counters"
     } }
   return n;
@@ -72,7 +72,7 @@ function chargeAction(c, a) {
 }
 /* has this action a target: checked with the same raised numbers as it runs with */
 function actCan(c, a) { const d = FX_ACTIONS[a.do], was = PIERCE; PIERCE = pierceOf(c, a); try { return !d.can || d.can(c, chargeAction(c, a)); } finally { PIERCE = was; } }
-async function actRun(c, a) { const was = PIERCE, un = G.fxUnprev; PIERCE = pierceOf(c, a); if (PIERCE) G.fxUnprev = true; try { return await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { PIERCE = was; if (!was) G.fxUnprev = un; } }
+async function actRun(c, a) { const was = PIERCE, un = G.fxUnprev; PIERCE = pierceOf(c, a); if (PIERCE && typeof PIERCE.by === 'string') G.fxUnprev = true; try { return await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { PIERCE = was; if (!was) G.fxUnprev = un; } }
 /* v621 EXTRA_DRAW_STEP: "after the step ends, an extra Draw Step can occur (once)" — read by endAttackFx (07-turn) when your Attack Step ends this turn */
 FX_TRIGGER_TEXT.END_ATTACK = 'End of Your Attack Step';
 FX_ACTIONS.EXTRA_DRAW_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'after the Attack Step ends, an extra Draw Step occurs once', can: () => true,

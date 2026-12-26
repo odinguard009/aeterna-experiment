@@ -242,16 +242,65 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Heat Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents) You can send up to three cores from your Trash to this Spirit. Then, you can destroy two opposing 15000 BP or less Spirits/Ultimates.",
-   "During OC [LV1][LV2] Your \"Heat Contract\" family \"Destruction effects\" can only be prevented by \"Armor\"-named effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Heat Contract",
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 3,
+      "toSelf": true,
+      "withSoul": true,
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "n": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "destroy"
+    ],
+    "by": "armor",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "to": "own",
+    "match": {
+     "family": [
+      "Heat Contract"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS66-010",
@@ -786,6 +835,59 @@
   ]
  },
  {
+  "id": "BS66-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "n": 3,
+      "if": {
+       "counterGe": 3
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put two cores from the Void to any of your Spirits. Then, if you have three counters or more, banish three cards from the opposing Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "mode": "floor2",
+    "match": {
+     "family": [
+      "Jade Thunder"
+     ]
+    },
+    "spiritOnly": true,
+    "if": {
+     "hasNameAny": "Petit Lampo"
+    }
+   }
+  ]
+ },
+ {
   "id": "BS66-030",
   "mechanics": [
    "Burst"
@@ -1042,6 +1144,43 @@
    "[LV1][LV2][LV3] Crush (When Attacks/Blocks) Discard a number of cards equal to this Spirit's level from opposing decktop.",
    "[LV1][LV2][LV3] The number of cores on your Spirits with \"Opposing Deck Discarding/Banishing effects\" can't be brought to less than two due to opposing effects.",
    "[LV2][LV3] Flash - (When Attacks/Blocks) You can immediately end the battle."
+  ]
+ },
+ {
+  "id": "BS66-045",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "match": {
+       "type": "Spirit"
+      },
+      "costPerOppTrash": {
+       "n": 5,
+       "add": 2
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing Cost 3 or less Spirit. For every five cards in the opposing Trash, increase the limit of this \"Cost Destruction Effect\" by +2."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_MILL_OPP",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 3,
+    "every": true
+   }
   ]
  },
  {
@@ -1571,6 +1710,65 @@
   ]
  },
  {
+  "id": "BS66-071",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "h",
+      "then": [
+       {
+        "do": "HEAVY_EXHAUST_OPP",
+        "n": 1,
+        "may": true
+       }
+      ],
+      "if": {
+       "oppHandGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true,
+      "timesPer": {
+       "per": {
+        "type": "EventN"
+       },
+       "n": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS66-072",
   "mechanics": [
    "Load"
@@ -1677,6 +1875,55 @@
    "By discarding your entire Hand (at least one card), draw a card for each card in the opposing Hand.",
    "Then, including being in Soul State/pre-advent condition, if you control any Green Contract Spirit, heavy exhaust an opposing Spirit/Ultimate."
   ]
+ },
+ {
+  "id": "BS66-081",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "if": {
+     "hasNameAny": "Petit Lampo"
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND",
+      "may": true
+     }
+    ],
+    "raw": "(Once per turn: Same Name) During your End Step, including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", you can return this card from your Trash to the Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom",
+     "exhaustedOnly": true
+    },
+    {
+     "do": "NEXUS_CORES_TO_VOID",
+     "family": "Grandwalker",
+     "n": 6,
+     "if": {
+      "hasContract": {
+       "color": [
+        "green"
+       ]
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS66-082",

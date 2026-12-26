@@ -61,13 +61,18 @@ function armorName(e, h) {
   const has = n => [h].concat(h.brave || [], h.under || []).some(i => CARDS[i.id] && (cardHasKeyword(CARDS[i.id], n) || (CARDS[i.id].desc || '').includes(n) || (ARMOR_CODE[n] && (CARDS[i.id].desc || '').toLowerCase().includes('{{' + ARMOR_CODE[n] + '|')))), n = ARMOR_TYPES[(e.from.types || []).slice().sort().join()];
   return ARMOR_OTHER.find(has) || (n && ((e.from.types && e.from.colors) || has(n)) ? n : null);
 }
-const armorStops = (owner, t, P) => { const by = PIERCE_BY[P.by]; return unaffectedBy(owner, t, P.src, (e, h) => { const n = armorName(e, h); return !!n && (!by || by.includes(n)); }); };
+const armorStops = (owner, t, P) => { const by = PIERCE_BY[P.by]; return unaffectedBy(owner, t, P.src, (e, h) => { if (typeof P.by === 'object') return !weakHolder(P.by, h); const n = armorName(e, h); return !!n && (!by || by.includes(n)); }); };
 function pierceOf(c, a) {
   if (a.pierce && fxIf(c.p, c.opp, a.pierceIf, Object.assign({}, c.ctx, { selfInst: c.src }))) return { by: a.pierce, src: c.src, key: c.p.key, c };
-  return PIERCE && PIERCE.c === c ? PIERCE : null;
+  return PIERCE && PIERCE.c === c ? PIERCE : pierceFlag(c, a);
 }
+/* v686 `pierce` as a match: "can't be prevented by the effects of opposing <match>" ({costLe: 5}, {color: ['white']}); every other card still prevents it */
+const weakHolder = (m, h) => !!h && !!CARDS[h.id] && fxMatch(CARDS[h.id], m);
+/* does the resolving effect go through a protection other than "unaffected" (can't be returned, cores can't be moved) that card h of `owner` gives? */
+const pierced = (owner, h) => !!PIERCE && PIERCE.key !== owner.key && (typeof PIERCE.by === 'string' || weakHolder(PIERCE.by, h));
 const bareAction = a => { const b = Object.assign({}, a); for (const k of ['may', 'againPer', 'timesPer', 'pierce', 'pierceIf']) delete b[k]; return b; };      // v589 generic keys are checked by parseActionList, not by each action's own chk
-const pierceOk = a => (a.pierce == null ? a.pierceIf == null : a.pierce in PIERCE_BY) && (a.pierceIf == null || !parseCond(a.pierceIf).error);
+const pierceBy = x => typeof x === 'string' ? x in PIERCE_BY : hasMatch(x);
+const pierceOk = a => (a.pierce == null ? a.pierceIf == null : pierceBy(a.pierce)) && (a.pierceIf == null || !parseCond(a.pierceIf).error);
 let FX_DESTROY = false;      // a destroy action is choosing its targets (DESTROY_UNPREVENTABLE, 02w)
 let FX_CUR = null;      // the context of the resolving effect, for actions that test immunity without passing it
 const ultOutOfReach = (owner, t, c) => !!c && !!c.p && !!c.src && c.p !== owner && !!CARDS[t.id] && CARDS[t.id].type === 'Ultimate' && spiritOnly(c.src.id, c.spiritOnly);
@@ -83,7 +88,7 @@ for (const A of actions) {
     const only = c.ctx && c.ctx.only;      // TARGET_OPP (02zb): the targets are already chosen
     return L.filter(x => !(only && !only.includes(x)) && !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
       && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id, c.spiritOnly))
-      && !(x && !pierces(a, c) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c) || targetBlocked(opp, x, c, a)))
+      && !(x && (PIERCE || !pierces(a, c)) && oppField.includes(x) && (fxImmune(opp, x, c) || (!pierced(opp, x) && (camouBlocks(opp, x, c) || targetBlocked(opp, x, c, a)))))
       && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x, c.spiritOnly))
       && !(x && !pierces(a, c) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
   };

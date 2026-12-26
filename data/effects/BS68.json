@@ -185,6 +185,147 @@
   "fxComplete": true
  },
  {
+  "id": "BS68-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "name": "Apollon",
+       "gw": true
+      },
+      "then": [
+       {
+        "do": "TRASH_SELF_TO_HAND"
+       }
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your End Step, by sending a core from any of your \"Apollon\" Grandwalker Nexuses to the Void, return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 4,
+      "if": {
+       "soulNexus": {
+        "name": [
+         "Apollon"
+        ],
+        "grandwalker": true
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can draw a card. Then, including being in Soul State, if you control any \"Apollon\" Grandwalker Nexus, discard a Cost 4 or less Magic card from the opposing Field."
+   }
+  ]
+ },
+ {
+  "id": "BS68-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "family": [
+         "Judgment"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       },
+       {
+        "do": "DESTROY",
+        "nexus": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can discard a \"Judgment\" family card from your Hand. When you've done so, your counter +1, and destroy an opposing Nexus."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can discard a \"Judgment\" family card from your Hand. When you've done so, your counter +1, and destroy an opposing Nexus."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "other": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Judgment"
+     ],
+     "costGe": 7
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When this Spirit, or your Cost 7 or more \"Judgment\" family Spirit attacks, destroy an opposing 10000 BP or less Spirit."
+   }
+  ]
+ },
+ {
   "id": "BS68-008",
   "mechanics": [
    "Mirage"
@@ -696,11 +837,22 @@
   "mechanics": [
    "High Speed"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "highSpeed": true,
-  "residual": [
-   "You can put any number of copies of this card in deck (deck limit still 3)",
-   "LV3 (When Attacks): this Spirit becomes Cost 7"
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "SUBJECT_COST_BATTLE",
+      "n": 7
+     }
+    ],
+    "raw": "[LV3] (When Attacks) This Spirit becomes Cost 7."
+   }
   ]
  },
  {

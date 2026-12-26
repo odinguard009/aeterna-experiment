@@ -3782,16 +3782,65 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "During your Main Step, including being in Soul State/pre-advent condition, if you control any \"Freedom\"/\"Kira Yamato\", you can pay one cost to summon this card from the Hand.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "By returning another \"Compass\" family Spirit/Brave you control to the deckbottom, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "MAIN"
+    ],
+    "if": {
+     "hasNameAny": [
+      "Freedom Gundam",
+      "Kira Yamato"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "During your Main Step, including being in Soul State/pre-advent condition, if you control any \"Freedom\"/\"Kira Yamato\", you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_OWN",
+       "match": {
+        "family": [
+         "Compass"
+        ]
+       },
+       "to": "deckBottom",
+       "other": true,
+       "brave": true
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) By returning another \"Compass\" family Spirit/Brave you control to the deckbottom, draw a card."
+   }
   ]
  },
  {
@@ -31915,13 +31964,65 @@
   "image": "PB41-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ((White Core)}} During Set (Your Main Step) You can summon one of your White \"Zett\" Contract Cards from Soul State/pre-advent condition by paying one cost.",
-   "[LV1][LV2] (When Summoned) Your counter +1. Then, if you have four counters or more, you can put a core from the Void to your Trash."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "soulOrUnder",
+      "pay": true,
+      "payN": 1,
+      "match": {
+       "name": [
+        "Zett"
+       ],
+       "color": [
+        "white"
+       ],
+       "contract": true
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 2 ((White Core)}} During Set (Your Main Step) You can summon one of your White \"Zett\" Contract Cards from Soul State/pre-advent condition by paying one cost."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1,
+      "may": true,
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, if you have four counters or more, you can put a core from the Void to your Trash."
+   }
+  ]
  },
  {
   "id": "PB41-002",
@@ -33235,11 +33336,7 @@
   "image": "PB42-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Gavv\" Nexus card, and a \"Confection\" family card, besides any \"Chocodon Form\", to the Hand. Discard any remaining cards.",
-   "[LV1][LV2] This Spirit's symbol is also treated as Purple."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "effects": [
@@ -33255,6 +33352,36 @@
     "colors": [
      "purple"
     ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "type": "Nexus",
+       "name": [
+        "Gavv"
+       ]
+      },
+      "rest": "trash",
+      "also": {
+       "family": [
+        "Confection"
+       ],
+       "notName": [
+        "Chocodon Form"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Gavv\" Nexus card, and a \"Confection\" family card, besides any \"Chocodon Form\", to the Hand. Discard any remaining cards."
    }
   ]
  },
@@ -36983,13 +37110,39 @@
   "image": "PC03-005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "While you control any \"Shin Ultraman\", this card in Hand is Cost 4.",
-   "Flash Ignoring the cost of Braves, destroy an opposing Cost 9 or less Spirit/Ultimate. If you control any \"Shin Ultraman\", this effect can only be prevented by Heavy Armor/Ultra Armor."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "handCost": {
+   "n": 4,
+   "if": {
+    "controlName": "Shin Ultraman"
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 9,
+     "noBraveCost": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "pierce": "ultra",
+     "pierceIf": {
+      "controlName": "Shin Ultraman"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "PC03-X01",
@@ -37490,14 +37643,105 @@
   "image": "PC04-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "When your \"New Generation\" Spirit would leave the Field due to the opponent, you can summon this card from the Hand, without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy any number of opposing Spirits up to a total of 12000 BP. For each Spirit destroyed by this effect, send a core, other than (Soul Core), from your Trash to this Spirit.",
-   "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. When you've done so, during this battle, this Spirit gains +10000 BP. This \"target attack\" can only be prevented by Heavy Armor/Ultra Heavy Armor."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "New Generation"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "if": {
+     "byOpp": true
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 12000
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "perDestroyed": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "spiritOnly": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 12000
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "perDestroyed": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "spiritOnly": true,
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. When you've done so, during this battle, this Spirit gains +10000 BP. This \"target attack\" can only be prevented by Heavy Armor/Ultra Heavy Armor."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit",
+      "may": true,
+      "pierce": "heavy"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 10000,
+      "battle": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. When you've done so, during this battle, this Spirit gains +10000 BP. This \"target attack\" can only be prevented by Heavy Armor/Ultra Heavy Armor."
+   }
+  ]
  },
  {
   "id": "PC04-X02",
@@ -38036,14 +38280,71 @@
   "image": "PC08-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Powapowa-Puririn/STAR ANIS]",
-   "[LV1][LV2][LV3] (When Summoned) Put two cores from the Void to any of your \"Idol\" family Spirits.",
-   "[LV2][LV3] When your \"Idol\" family Spirits would leave the Field due to opposing effects, you can summon an \"Idol\" family Spirit card from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put two cores from the Void to any of your \"Idol\" family Spirits."
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Idol"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Idol"
+       ],
+       "type": "Spirit"
+      },
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PC08-003",
@@ -38207,14 +38508,58 @@
   "image": "PC08-005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Type: Song",
-   "{{mirage|Cost 3 ((Yellow Core)(Yellow Core))}} During Set (Your Main Step) When you're summoning \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\", fulfill one of its reduction symbols.",
-   "Flash Refresh an \"Idol\" family Spirit you control. Then, you can immediately end the battle."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "yellow": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "to": "own",
+    "zone": "mirage",
+    "n": 1,
+    "match": {
+     "name": [
+      "Hoshimiya Ichigo",
+      "Kiriya Aoi",
+      "Shibuki Ran"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "n": 1,
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Idol"
+      ]
+     }
+    },
+    {
+     "do": "END_BATTLE_NOW",
+     "may": true
+    }
+   ]
+  }
  },
  {
   "id": "PC08-X01",
@@ -84992,12 +85337,42 @@
   "image": "SD64-003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash Immediately end the battle. Then, destroy an opposing 7000 BP or less Spirit. Also, if you control any \"Incarnate\" family Spirit, during this turn, every opposing Cost 4 or more Spirit/Ultimate can't attack. After this effect resolves, banish this card."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "END_BATTLE_NOW"
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 7000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "CANT_ATTACK_ALL",
+     "costGe": 4,
+     "if": {
+      "ctrl": {
+       "n": 1,
+       "type": "Spirit",
+       "family": "Incarnate"
+      }
+     }
+    },
+    {
+     "do": "MAGIC_BANISH"
+    }
+   ]
+  }
  },
  {
   "id": "SD64-CP01",
@@ -88925,15 +89300,54 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this card without paying the cost. Then, destroy two opposing 10000 BP or less Spirits/Ultimates, and for each target destroyed, draw a card.",
-   "[LV1][LV2][LV3]",
-   "For each of your counters, increase the limit of your \"BP Destruction effects\" by +1000."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "n": 2,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     }
+    },
+    {
+     "do": "DRAW",
+     "n": 1,
+     "timesPer": {
+      "per": {
+       "type": "Destroyed"
+      },
+      "n": 1
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "kind": "bp",
+    "n": 1000,
+    "perCounter": true,
+    "raw": "[LV1][LV2][LV3] For each of your counters, increase the limit of your \"BP Destruction effects\" by +1000."
+   }
+  ]
  },
  {
   "id": "SD68-RVX01",

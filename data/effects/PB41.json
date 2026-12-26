@@ -1,5 +1,65 @@
 [
  {
+  "id": "PB41-001",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "soulOrUnder",
+      "pay": true,
+      "payN": 1,
+      "match": {
+       "name": [
+        "Zett"
+       ],
+       "color": [
+        "white"
+       ],
+       "contract": true
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 2 ((White Core)}} During Set (Your Main Step) You can summon one of your White \"Zett\" Contract Cards from Soul State/pre-advent condition by paying one cost."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1,
+      "may": true,
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, if you have four counters or more, you can put a core from the Void to your Trash."
+   }
+  ]
+ },
+ {
   "id": "PB41-002",
   "fxComplete": false,
   "residual": [

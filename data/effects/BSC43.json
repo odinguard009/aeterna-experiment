@@ -180,6 +180,52 @@
   ]
  },
  {
+  "id": "BSC43-017",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Queenstel Merduk"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "yellow",
+      "self": true,
+      "if": {
+       "not": {
+        "oppDepleted": true
+       }
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Send two cores from an opposing Spirit to the Reserve. When this effect doesn't deplete, during this turn, this Spirit gains an extra Yellow symbol."
+   }
+  ]
+ },
+ {
   "id": "BSC43-023",
   "fxComplete": false,
   "residual": [
@@ -631,23 +677,9 @@
      {
       "do": "RETURN_SUBJECT"
      }
-    ]
-   },
-   {
-    "trigger": "DESTROYED",
-    "lv": [
-     2,
-     3
     ],
-    "optional": true,
-    "if": {
-     "byOpp": true
-    },
-    "actions": [
-     {
-      "do": "SELF_TO_HAND"
-     }
-    ]
+    "each": true,
+    "raw": "[LV2][LV3] When your \"10th Diva\" are destroyed by the opponent, you can return them to the Hand."
    }
   ]
  },
@@ -1201,6 +1233,7 @@
       "do": "TRASH_CORES_TO",
       "n": 3,
       "toSelf": true,
+      "withSoul": true,
       "if": {
        "viaShowUp": {
         "team": "Hyakka Ryouran"

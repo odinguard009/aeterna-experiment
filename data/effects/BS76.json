@@ -61,49 +61,57 @@
    "Protection",
    "Core move"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
     "lv": [
      1,
      2
     ],
-    "flag": "NO_RETURN",
-    "to": "own",
     "match": {
      "name": [
-      "Crimson",
+      "Crimson Flame",
+      "Ruby Empty Sky",
       "Wurm",
       "Kushina"
      ]
-    }
+    },
+    "returnBy": [
+     "Spirit",
+     "Nexus",
+     "Magic"
+    ]
    },
    {
     "trigger": "ALLY_ATTACKS",
     "lv": [
      2
     ],
+    "noStack": true,
     "match": {
      "name": [
-      "Crimson",
+      "Crimson Flame",
+      "Ruby Empty Sky",
       "Wurm",
       "Kushina"
      ]
     },
-    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
     "actions": [
      {
       "do": "TRASH_CORES_TO",
       "n": 2,
-      "toAttacker": true
+      "toAttacker": true,
+      "may": true
      }
     ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1-2] All your \"Crimson\"/\"Wurm\"/\"Kushina\" can't be returned from Field to Hand/Deck by opposing Spirit/Nexus/Magic effects.",
-   "[LV2](Your Attack Step) (Can't Stack) When your \"Crimson\"/\"Wurm\"/\"Kushina\" attacks, you can send two cores, besides Soul Core, from your Trash to that target."
   ]
  },
  {
@@ -412,6 +420,109 @@
   ]
  },
  {
+  "id": "BS76-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "s",
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "The DemonArmyFlagbearer Amon"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS",
+        "free": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) (Once per Turn: Same Name) By discarding a \"The DemonArmyFlagbearer Amon\" from your Hand, summon this card from the Hand/Trash, without paying the cost."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "s",
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "The DemonArmyFlagbearer Amon"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS",
+        "free": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) (Once per Turn: Same Name) By discarding a \"The DemonArmyFlagbearer Amon\" from your Hand, summon this card from the Hand/Trash, without paying the cost."
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "purple"
+     ],
+     "family": [
+      "Bannerace"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS76-015",
   "mechanics": [
    "Flag Contract Advent"
@@ -688,15 +799,67 @@
    "Silver Wheel",
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1-2-3] Flash - Silver Wheel",
-   "You can exhaust this Spirit.",
-   "When you've done so, (Once per Turn: Same Name) you can reveal three cards from your decktop.",
-   "Among them, add every \"Contractor Brigit\" to the Hand.",
-   "Return any remaining cards to the deckbottom.",
-   "[LV2-3] {{ua|White/Yellow}}",
-   "This Spirit is unaffected by opposing White/Yellow Spirit/Ultimate/Nexus/Magic effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "silverWheel": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "r",
+      "then": [
+       {
+        "do": "REVEAL_PICK",
+        "n": 3,
+        "match": {
+         "name": [
+          "Contractor Brigit"
+         ]
+        },
+        "rest": "bottom",
+        "all": true,
+        "may": true
+       }
+      ],
+      "sameName": true
+     }
+    ],
+    "raw": "[LV1-2-3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, (Once per Turn: Same Name) you can reveal three cards from your decktop. Among them, add every \"Contractor Brigit\" to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "white",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
   ]
  },
  {
@@ -1239,6 +1402,72 @@
    "When this set card is discarded by the opponent, you can immediately activate it.",
    "{{Burst|After an opposing Spirit/Ultimate's (When Summoned) effect resolves}} Draw three cards, then discard two cards from your Hand. After this effect resolves, summon this card without paying the cost.",
    "[LV2-3] (Your Attack Step) When your \"Soldier\" family Spirit attacks, you can destroy an opposing Spirit/Ultimate with a cost equal or inferior to that target's."
+  ]
+ },
+ {
+  "id": "BS76-058",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "name": [
+      "Talos-Golem",
+      "Azeztulite-Golem"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     },
+     {
+      "do": "DESTROY",
+      "costRank": "lowest",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Talos-Golem",
+      "Azeztulite-Golem"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3,
+      "may": true
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Talos-Golem\"/ \"Azeztulite-Golem\" attacks, you can draw three cards. When you've done so, discard two cards from your Hand."
+   }
   ]
  },
  {

@@ -27,7 +27,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Turn) (Can't Stack) When your \"Scarlet Flame\" family Spirit Contract Advent, your counter can +1."
    },
    {
     "trigger": "ATTACKS",
@@ -883,10 +884,74 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "Including being in Soul State/pre-advent condition, if you control any \"The PartnerBug Gataru\", for each counter you have, reduce this card's cost in Hand by -1.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Either heavy exhaust an opposing Spirit/Ultimate, or return an opposing exhausted Spirit/Ultimate to the deckbottom."
+  "fxComplete": true,
+  "costPer": {
+   "counter": true,
+   "n": 1,
+   "max": 30,
+   "if": {
+    "hasNameAny": "The PartnerBug Gataru"
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "HEAVY_EXHAUST_OPP",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "deckBottom",
+         "exhaustedOnly": true
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "HEAVY_EXHAUST_OPP",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "deckBottom",
+         "exhaustedOnly": true
+        }
+       ]
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -1151,6 +1216,36 @@
    "Burst",
    "Heavy Armor"
   ],
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom"
+    },
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "SUMMON_SELF"
+       }
+      ],
+      [
+       {
+        "do": "PAY_COST",
+        "n": 2
+       },
+       {
+        "do": "SET_BURST_SELF"
+       }
+      ]
+     ]
+    }
+   ]
+  },
   "effects": [
    {
     "trigger": "STATIC",
@@ -1187,10 +1282,6 @@
      "oppTurn": true
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}} Return an opposing Spirit/Ultimate to the deckbottom. After this effect resolves, summon this card without paying the cost. Or, by paying two costs, set this card."
   ]
  },
  {
@@ -1320,11 +1411,76 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}} Summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, give an opposing Spirit -10000 BP, and destroy it when its BP reaches 0.",
-   "[LV2][LV3] When you or the opponent uses any Magic card, this Spirit can refresh."
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_MAGIC_USED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true
+     }
+    ]
+   }
   ]
  },
  {
@@ -1405,6 +1561,95 @@
   ]
  },
  {
+  "id": "BS61-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "if": {
+       "counterGe": 5
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "if": {
+       "counterGe": 5
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can deploy up to two \"Incarnate\" family Nexus cards from your Hand/Trash, without paying the cost. Also, if your have five or more counters, put two cores from the Void to any of your \"Incarnate\" family Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "pay": true,
+      "payN": 1,
+      "match": {
+       "name": [
+        "Ian"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can pay one cost to summon an \"Ian\" from your Hand."
+   }
+  ]
+ },
+ {
   "id": "BS61-060",
   "mechanics": [
    "Contract Advent"
@@ -1480,10 +1725,69 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 1}} During Set (Your Turn) Once per turn, when your “Incarnate” family Spirit/Ultimate is summoned/Advent, your counter can +1. Then, if you have five counters or more, you can draw a card.",
-   "[LV1] (Your Attack Step) While you have six counters or more, your “Ultimate Dragon” family Spirit's “BP Destruction effect”/“Cost Destruction effect” can only be prevented by Heavy Armor/Ultra Heavy Armor."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 1
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "alsoAdvent": true,
+    "once": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "family": [
+      "Incarnate"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "counterGe": 5
+      }
+     }
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "raw": "{{mirage|Cost 1}} During Set (Your Turn) Once per turn, when your “Incarnate” family Spirit/Ultimate is summoned/Advent, your counter can +1. Then, if you have five counters or more, you can draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "bpDestroy",
+     "costDestroy"
+    ],
+    "by": "heavy",
+    "lv": [
+     1
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ultimate Dragon"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "counterGe": 6
+    }
+   }
   ]
  },
  {

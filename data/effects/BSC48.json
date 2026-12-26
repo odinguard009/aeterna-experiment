@@ -105,6 +105,61 @@
   ]
  },
  {
+  "id": "BSC48-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true,
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "noFx": true,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "gwColor": "red"
+      },
+      "then": [
+       {
+        "do": "NEXUS_CORES_TO_VOID",
+        "family": "Grandwalker",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC48-009",
   "fxComplete": true,
   "burst": {
@@ -1294,6 +1349,64 @@
     }
    ],
    "thenFlash": true
+  }
+ },
+ {
+  "id": "BSC48-060",
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Gunjou Souun"
+    ],
+    "grandwalker": true
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 8,
+     "noBraveCost": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "if": {
+      "not": {
+       "soulPaid": true
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 8,
+     "noBraveCost": true,
+     "n": 3,
+     "upTo": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
   }
  },
  {

@@ -129,30 +129,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
-   },
-   {
-    "trigger": "DESTROYED",
-    "lv": [
-     1,
-     2,
-     3
     ],
-    "optional": true,
-    "if": {
-     "attackStep": true,
-     "oppTurn": false,
-     "ownCtrlMatch": {
-      "type": "Spirit",
-      "color": "purple"
-     }
-    },
-    "actions": [
-     {
-      "do": "DRAW",
-      "n": 1
-     }
-    ]
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) All your Red/Purple Spirits gain +2000 BP. Also, when your Spirits are destroyed, if you control any Purple Spirit, you can draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -550,6 +528,31 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can draw a card."
+   }
+  ]
+ },
+ {
+  "id": "BSC42-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EITHER_SIDE",
+      "n": 2,
+      "upTo": true,
+      "then": {
+       "do": "EXHAUST_OPP",
+       "n": 1
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Exhaust up to two Spirits/Ultimates."
    }
   ]
  },
@@ -1118,32 +1121,8 @@
       ],
       "ask": true
      }
-    ]
-   },
-   {
-    "trigger": "DESTROYED",
-    "lv": [
-     2
     ],
-    "if": {
-     "byOpp": true,
-     "oppTurn": false
-    },
-    "actions": [
-     {
-      "do": "BY",
-      "cost": {
-       "do": "PAY_COST",
-       "n": 1
-      },
-      "then": [
-       {
-        "do": "SELF_TO_HAND"
-       }
-      ],
-      "ask": true
-     }
-    ]
+    "each": true
    }
   ]
  },
@@ -1475,7 +1454,8 @@
      {
       "do": "TRASH_CORES_TO",
       "n": 2,
-      "toSelf": true
+      "toSelf": true,
+      "withSoul": true
      }
     ],
     "raw": "[LV2][LV3] (Start of Opposing Attack Step) Send two cores from your Trash to this Spirit."

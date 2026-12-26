@@ -23584,6 +23584,7 @@
       "do": "TRASH_CORES_TO",
       "n": 3,
       "toReserve": true,
+      "withSoul": true,
       "if": {
        "selfSoul": true
       }

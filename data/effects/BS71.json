@@ -888,6 +888,51 @@
   }
  },
  {
+  "id": "BS71-028",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_SET_MIRAGE",
+      "n": 3,
+      "match": {
+       "family": [
+        "Weapon Insect"
+       ]
+      },
+      "rest": "bottom",
+      "orHand": true,
+      "swap": true,
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Among them, set a \"Weapon Insect\" family Mirage card without paying the cost, or add it to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "raw": "[LV2] (When Attacks) The opponent can't activate Burst effects."
+   }
+  ]
+ },
+ {
   "id": "BS71-029",
   "mechanics": [
    "Mirage"
@@ -1223,13 +1268,57 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your Life would be reduced by an opposing effect, you can pay one cost to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (Opposing Attack Step)",
-   "Your Life can only be reduced by one per turn by opposing effects.",
-   "[LV2][LV3] {{ua|Red/White/Yellow}}",
-   "This Spirit is unaffected by opposing Red/White/Yellow Spirit/Ultimate/Nexus/Magic effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "none",
+      "pay": "summon",
+      "payN": 1
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LIFE_CAP_FX",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
   ]
  },
  {
@@ -1249,10 +1338,50 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After the opposing Hand increases via an opposing effect}} Return up to two opposing Nexuses to the Hand, and put a core from the Void to your Reserve. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] (Your Attack Step) All your originally Cost 8 or more \"Silver Contract\"/\"Machine Contract\" family Spirits gain an extra White symbol."
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "nexus",
+     "to": "hand",
+     "n": 2,
+     "upTo": true
+    },
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "color": "white",
+    "n": 1,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Silver Contract",
+      "Machine Contract"
+     ],
+     "costGe": 8,
+     "noBraveCost": true
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -2896,19 +3025,75 @@
  },
  {
   "id": "BS71-RV005",
-  "fxComplete": false,
-  "residual": [
-   "When your \"Z\" manis, you can pay one cost to summon this card from the Hand.",
-   "[LV1] (When Summoned)",
-   "+1 core to one \"Olym\" family Grandwalker Nexus you control.",
-   "During Brave (When Attacks)",
-   "You can draw a card.",
-   "Then, once per turn, your counter +1."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 4000,
    "costGe": 4
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "-Z-"
+     ]
+    },
+    "if": {
+     "subjManifest": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "When your \"Z\" manis, you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker",
+        "Olym"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) +1 core to one \"Olym\" family Grandwalker Nexus you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "c",
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "During Brave (When Attacks) You can draw a card. Then, once per turn, your counter +1."
+   }
+  ]
  },
  {
   "id": "BS71-RV006",

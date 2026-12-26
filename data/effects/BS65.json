@@ -446,9 +446,36 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) Put a core from the Void to your Spirit/Reserve. Then, during this turn, you can give a “Gataru”/“Grün∴Baum\" you control +5000 BP."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "orReserve": true
+     },
+     {
+      "do": "BP_TARGET",
+      "n": 5000,
+      "to": "pick",
+      "match": {
+       "name": [
+        "Gataru",
+        "Grün∴Baum"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Spirit/Reserve. Then, during this turn, you can give a “Gataru”/“Grün∴Baum\" you control +5000 BP."
+   }
   ]
  },
  {
@@ -1640,6 +1667,23 @@
      "do": "LOOT",
      "draw": 2,
      "discard": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS65-090",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "MILL_OR_DESTROY",
+     "costLe": 9
     }
    ]
   }

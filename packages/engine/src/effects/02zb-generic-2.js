@@ -18,7 +18,8 @@ const FX_COND2 = {
   /* twoOf [match, match]: "a red and a purple Spirit": two different Spirits of yours (Q&A BS09-072: one Spirit of both colours is not enough) */
   twoOf: { ok: v => Array.isArray(v) && v.length === 2 && v.every(hasMatch), is: (o, v) => o.spirits.some(a => fxMatch(CARDS[a.id], v[0], a) && o.spirits.some(b => b !== a && fxMatch(CARDS[b.id], v[1], b))) },
   /* v682 hasContract "<name>": a Contract Spirit with that name on your Field, in your Soul State or under a Spirit; ownColorsGe {n, match}: your <match> cards have N or more colours together (one card of six colours is enough, official Q&A CB31-004) */
-  hasContract: { ok: v => typeof v === 'string' && !!v, is: (o, v) => { const F = fieldList(o); return F.concat(o.soulState, ...F.map(f => f.under || [])).some(f => fxMatch(CARDS[f.id], { type: 'Spirit', contract: true, name: [v] })); } },
+  hasContract: { ok: v => (typeof v === 'string' && !!v) || (hasMatch(v) && (v.noSoul == null || v.noSoul === true)), is: (o, v) => { const F = fieldList(o), { noSoul, ...m } = typeof v === 'string' ? { name: [v] } : v; return F.concat(noSoul ? [] : o.soulState, ...F.map(f => f.under || [])).some(f => fxMatch(CARDS[f.id], { ...m, type: 'Spirit', contract: true })); } },      // v689 a match; noSoul: pre-advent cards count, the Soul State does not
+  viaTrash: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.fromTrash) === v },      // v689 (When Summoned) "if it was summoned from the Trash"
   ownColorsGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 2 && hasMatch(v.match), is: (o, v) => new Set(fieldList(o).filter(f => fxMatch(CARDS[f.id], v.match, f)).flatMap(f => ccolors(CARDS[f.id], f).filter(c => COLORS.includes(c)))).size >= v.n },
   viaManifest: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'mani') === v },
   /* v673 every: [conditions]: all of them (for two conditions with the same key); subjLvIn: the level of the Spirit the trigger names; onlyOwn {match, type}: "if your only <type>s are <match>" (Soul State and pre-advent cards included for Spirits);
@@ -33,7 +34,9 @@ const FX_COND2 = {
   haveSoul: { ok: v => hasMatch(v), is: (o, v) => o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit')).some(s => fxMatch(CARDS[s.id], v, s)) },
   nameTotal: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v) => fieldList(o).flatMap(s => [s].concat(s.under || [])).concat(o.trash).filter(s => fxMatch(CARDS[s.id], v.match)).length >= v.n },
   selfIs: { ok: v => hasMatch(v), is: (o, v, x) => !!(x && x.selfInst && CARDS[x.selfInst.id]) && fxMatch(CARDS[x.selfInst.id], v, x.selfInst) },
-  selfBraved: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.brave) === v },
+  selfBraved: { ok: v => typeof v === 'boolean' || hasMatch(v), is: (o, v, x) => { const f = x && x.selfInst; return typeof v === 'boolean' ? !!(f && f.brave) === v : !!f && [f.brave, f.braveL, f.braveR].some(b => b && fxMatch(CARDS[b.id], v, b)); } },      // v691 a match: "while combined with <name>"
+  /* v691 soulNexus <match>: a Nexus of yours on the Field or in the Soul State */
+  soulNexus: { ok: v => hasMatch(v), is: (o, v) => o.nexus.concat(o.soulState.filter(s => CARDS[s.id].type === 'Nexus')).some(s => fxMatch(CARDS[s.id], v, s)) },
   viaFxOf: { ok: v => hasMatch(v), is: (o, v, x) => { const s = x && 'fxSrc' in x ? x.fxSrc : FX_CUR && FX_CUR.p === o ? FX_CUR.src : null; return !!s && !!CARDS[s.id] && fxMatch(CARDS[s.id], v, s); } },      // "when an effect of your <match> sets a Burst"
   peekedOdd: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!x && x.peekCost != null && (x.peekCost % 2 === 1) === v },
   /* viaAdvent 'any' | 'contract' (ALLY_SUMMONED with alsoAdvent: the event is an Advent, not a summon); subjViaHS / subjManifest: how the summoned ally came; ownAttacker: "while your <match> is attacking" */
@@ -375,7 +378,7 @@ FX_ACTIONS.CANT_ATTACK_PICK = {
 const EITHER_OPS = {
   DESTROY: (c, t) => { removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p); },
   EXHAUST_OPP: async (c, t) => { t.exhausted = true; log(`${CARDS[t.id].name} is exhausted.`); await exhaustedFx(c.p, c.src, [t]); },
-  BOUNCE_OPP: (c, t) => { bounceCard(c.p, t, 'hand'); checkDepletion(c.p); },
+  BOUNCE_OPP: (c, t, x) => { bounceCard(c.p, t, x.to); checkDepletion(c.p); },
   OPP_CORES_TO_RESERVE: (c, t) => { if (t.cores > 0) { coreEv(c.p, 'core', t.uid, 'reserve'); t.cores--; c.p.reserve.n++; } else { t.soul = false; c.p.reserve.soul = true; } log(`A core from ${CARDS[t.id].name} goes to the Reserve.`); checkDepletion(c.p); },
 };
 const eitherOwn = (c, x) => c.p.cpu ? [] : c.p.spirits.filter(t => (x.bpLe == null || bpOf(t) <= x.bpLe) && (x.costLe == null || ccost(CARDS[t.id], t) <= x.costLe) && (!x.bpEqSelf || (t !== c.src && bpOf(t) === bpOf(c.src)))
@@ -392,8 +395,8 @@ FX_ACTIONS.EITHER_SIDE = {
       if (i && a.upTo && !c.p.cpu && !await ask({ title: '✨ ' + esc(CARDS[c.src.id].name), html: 'Pick another Spirit?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }, c.p.key)) break;
       const t = c.p.cpu ? null : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap a Spirit of either side (glowing).`); if (!t && !c.p.cpu) break;
       if (t) done.push(t);
-      if (t && c.p.spirits.includes(t)) { await EITHER_OPS[a.then.do](c, t); c.ctx.did = true; continue; }
-      const keep = c.ctx.only; if (t) c.ctx.only = [t];
+      if (t && c.p.spirits.includes(t)) { await EITHER_OPS[a.then.do](c, t, a.then); c.ctx.did = true; continue; }
+      const keep = c.ctx.only; if (t) c.ctx.only = [t]; c.ctx.did = true;
       try { await actRun(c, a.then); } finally { c.ctx.only = keep; }
     }
     if (done.length) c.ctx.did = true; io.view({ type: 'board' });

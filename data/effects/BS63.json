@@ -490,16 +490,88 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Sky Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) Besides , you can send a core from your Trash to this Spirit. When you've done so, you can target and attack an opposing Spirit.",
-   "During OC [LV1][LV2] (Your Attack Step) Your \"target attacks\" can't be prevented by opposing effects. Also, when this Spirit is blocked, draw two cards."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Sky Contract",
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true
+     },
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Besides (Soul Core), you can send a core from your Trash to this Spirit. When you've done so, you can target and attack an opposing Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "target"
+    ],
+    "by": "all",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "to": "own",
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "self": true,
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS63-013",

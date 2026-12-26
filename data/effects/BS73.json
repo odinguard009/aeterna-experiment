@@ -60,6 +60,60 @@
   ]
  },
  {
+  "id": "BS73-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Rekka"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "handLe": 5,
+     "counterGe": 4
+    }
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2
+    ],
+    "if": {
+     "burstSet": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Start of Your Attack Step) If you have a Burst set, your counter +1, and draw a card."
+   }
+  ]
+ },
+ {
   "id": "BS73-004",
   "mechanics": [
    "Manifest"
@@ -2349,6 +2403,114 @@
    "[LV1][LV2][LV3] (When Manifestes/Attacks)",
    "Ignoring the cost of Braves, you can destroy an opposing Cost 8 or less Spirit/Ultimate.",
    "If you control a total of five or more \"LotusMonarch\"/ \"WisdomKing\"/ \"Douji\", or Nexuses, this effect can only be prevented by \"Armor\"-named effects."
+  ]
+ },
+ {
+  "id": "BS73-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Chronos",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Ignoring the cost of Braves, you can destroy an opposing Cost 4 or less Spirit/Ultimate. By sending two cores from any of your \"Chronos\" Grandwalker Nexuses to the Void, this effect can't be prevented by opposing effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Chronos",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Once per turn, you can +1 opposing counter. Then, if the opponent has eight counters or more, this Spirit gains two extra Blue symbols."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "opp": true,
+      "may": true
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "blue",
+      "self": true,
+      "battle": true,
+      "if": {
+       "not": {
+        "oppCounterLe": 7
+       }
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "blue",
+      "self": true,
+      "battle": true,
+      "if": {
+       "not": {
+        "oppCounterLe": 7
+       }
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Once per turn, you can +1 opposing counter. Then, if the opponent has eight counters or more, this Spirit gains two extra Blue symbols."
+   }
   ]
  },
  {

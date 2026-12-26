@@ -1,0 +1,102 @@
+[
+ {
+  "id": "PC04-X01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "New Generation"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "if": {
+     "byOpp": true
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 12000
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "perDestroyed": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "spiritOnly": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 12000
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "perDestroyed": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "spiritOnly": true,
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. When you've done so, during this battle, this Spirit gains +10000 BP. This \"target attack\" can only be prevented by Heavy Armor/Ultra Heavy Armor."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit",
+      "may": true,
+      "pierce": "heavy"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 10000,
+      "battle": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. When you've done so, during this battle, this Spirit gains +10000 BP. This \"target attack\" can only be prevented by Heavy Armor/Ultra Heavy Armor."
+   }
+  ]
+ }
+]

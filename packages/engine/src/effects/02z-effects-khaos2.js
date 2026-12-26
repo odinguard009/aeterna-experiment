@@ -310,7 +310,7 @@ FX_ACTIONS.DESTROY_OPP_SPIRIT_AND_GW = { chk: a => Object.keys(a).every(k => ['d
 FX_TRIGGER_TEXT.ALLY_LEAVES = 'When your X Spirits would leave the Field due to an opposing effect';
 function allyLeaves(p, s, byOpp, byOppFx) {      // v0.266: an entry with if.byOpp ('due to the opponent') also hears a battle loss
   if (byOppFx && G && G.burstQ && p.burst && (((CARDS[p.burst.id].burst || {}).also || {}).when === 'ALLY_LEAVES')) G.burstQ.push({ key: p.key, when: 'ALLY_LEAVES', inst: s });
-  if (byOpp && G && G.evQ && zoneHears(p, 'ALLY_LEAVES')) evPush({ type: 'ALLY_LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
+  if (byOpp && G && G.evQ && zoneHears(p, 'ALLY_LEAVES', s)) evPush({ type: 'ALLY_LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
 }
 /* v579 condition bedsGe N: "if you control N or more Fungal Bed" */
 function bedsGeOk(p, n) { return p.nexus.filter(x => !x.noFx && isFungalBed(x)).length >= n; }

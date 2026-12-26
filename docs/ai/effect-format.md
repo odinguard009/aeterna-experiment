@@ -775,3 +775,27 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - v684 `NEXUS_SOUL_TO_TRASH` takes a `match`: only the Soul Core on a matching Nexus pays (BS75-062).
   - `hasNameAny` list entries that start with "!" are names that do not count (`["Siegwurm", "!Siegwurm-Nova"]`).
   - A name that ends in "［N］" (one or two digits) is the name without it during the game (official Q&A); deck limits keep the full name.
+
+### Schema 691-693 (v0.283.0)
+
+- PER types `Brave` (your Braves, combined ones too) and `Symbol` (`div`, `max`: "for every two symbols on your Field"), usable in `timesPer`, `nPer`, `per`.
+- Conditions: `selfBraved: <match>` = combined with a matching Brave; `soulNexus: <match>` = a Nexus of yours on the Field or in the Soul State.
+- Match keys: `lvIn: [1]` (its Level now), `manifest: true` (the card has Manifest).
+- Costs of a `BY`: `SELF_TO_BOTTOM`, `RETURN_OWN {match, to: 'hand'|'deckBottom', other, brave}`; `RETURN_TRASH {n, toBottom}` needs all n cards.
+- `SET_BURST_SELF` (Burst only): the used Burst card is set again. `BP_MINUS {zeroDestroy, zeroRefresh}`: this Spirit refreshes when a target reached 0 BP, destroyed or not (official Q&A of BS62-048).
+- `LIFE_GUARD {mode: 'none', pay: 'summon', payN}`: only the summon, the Life is still reduced; the effect's `if` is read now. STATIC `LIFE_CAP_FX`: opposing effects take one Life per turn.
+- `FREE_REDUCTION` and `NO_ATTACK_LIFE {match}` work with `zone: 'mirage'`. `costPer {counter: true, if}`: one step for each counter.
+
+### Schema 689-690 (v0.283.0)
+
+- Conditions: `hasContract` also takes a match (`{color:['green']}`, `{name:['Zero'], notName:[..]}`); `noSoul:true` = pre-advent cards count, the Soul State does not. `viaTrash` (When Summoned) = it was summoned from the Trash.
+- `REMAIN_MILL_OPP {n, every}` and `REMAIN_DISCARD {every}`: n cards, no once-per-turn limit. `NO_RETURN {returnBy:['Spirit','Nexus','Magic']}`: only effects of those card types are stopped.
+- `OPP_DESTROY_NO_FX {bySrc: match, zone:'mirage'}`: only cards destroyed by the effects of matching cards; also from the set Mirage.
+- Actions: `CANT_ATTACK_ALL {costGe}`, `NEXUS_OFF`, `MILL_OR_DESTROY {costLe}`, `REVEAL_PICK {all, eachType}` with `match.typeAny`, `REVEAL_SET_MIRAGE {orHand, swap}` (swap = the old Mirage goes where the rest goes), `PAY_COST {withSelf}`, `DESTROY {costPerOppTrash:{n, add}}`, `BOUNCE_OPP {costLe, costPerCounter:1}`; `REFRESH_SELF_OR` works for a Spirit source.
+- `timesPer {per:{type:'EventN'}}` counts the Life lost for `OWN_LIFE_HIT`. The trigger `LEAVES` works on a Nexus.
+- `ALLY_DIED`, `ALLY_LOST`, `ALLY_LEAVES`, `SPIRIT_DIED`: a Spirit with the effect counts itself, and so does one that left at the same moment (official Q&A of BS29-011). Write no second `DESTROYED` entry for it; `other:true` when the text says "other than this Spirit".
+
+## Schema 686-688 (v0.283.0)
+- STATIC `FX_PIERCE` `{kind: [destroy|bpDestroy|costDestroy|target|bpMinus|exhaust|return|banish|cores|any], by, to: 'self'|'own', match, lv, oc, if, zone: 'mirage', braved}`: "this Spirit's / your <match>'s <kind> effects can't be prevented (or only by ...)". `by` = the values of the action field `pierce`.
+- Action field `pierce` may be a match object (`{costLe: 5}`, `{color: ['white']}`): "can't be prevented by the effects of opposing <match>".
+- `COUNTER opp: true` raises the opposing counter. `DESTROY_BRAVE loose: true` also takes a Brave that is not combined. `TRASH_CORES_TO withSoul: true` (with toSelf / toReserve): the text does not exclude the Soul Core. `DESTROY_TOTAL` sets the number read by `perDestroyed`.

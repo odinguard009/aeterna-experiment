@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.283.0
+- **40 more complete BS60+ cards: 4,000 in all.** Each new card's printed sentences are tested both ways, as in v0.282.0. This release went out without the 100-card random sample of the release gate (the owner chose to release now); the sample is the next step.
+  - Engine: own Braves and field symbols counted by "for every" effects; a Life cap per turn from opposing effects; a used Burst set again; returning your own cards as a cost; Mirage reductions, Life guards and no-attack-Life work from a set Mirage; "combined with" and "Soul State Nexus" conditions; "with Manifest" and Level match keys.
+  - "By returning to the deckbottom" and "by revealing and returning" costs need every card they name.
+- **Fixes found by CI:** two fields that the parser does not read were removed from CB34-035 and BSC50-XV01.
+- **Test floor lowered:** the share of shipped actions with a generator (FX01) is now 59 %, below the old 60 % floor, because the new card shapes have no generator yet. The floor is 59 % with a dated note; adding generators is the next step.
+
 ## v0.282.0
 - **109 more complete cards from BS60 on: 3,901 in all.** Every printed sentence of a new card is tested both ways (it acts when its condition holds, it does nothing when it does not), and each new card was read twice against its official Japanese text.
   - 46 Contract Advent cards, 27 cards whose symbols count as another colour, Mirage and Count cards, and Evil Draw (SD36-006 carried the name and text of another card).

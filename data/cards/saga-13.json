@@ -6960,7 +6960,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Turn) Once per turn, when your \"Golden Cloud\" family Spirit is summoned, either your counter +1, or you draw a card."
    },
    {
     "trigger": "STATIC",
@@ -7339,15 +7340,48 @@
   "image": "BS60 087.png",
   "block": "60",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "While you have five or more counters, this card in Hand is Cost 4.",
-   "Flash",
-   "Destroy an opposing 25000 BP or less Spirit.",
-   "This effect can't be prevented by opposing White effects.",
-   "Then, if you control any \"The PartnerDragon Glow\", including being in Soul State/pre-advent, return a \"Scarlet Flame\" family Spirit card from the Trash to your Hand."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "handCost": {
+   "n": 4,
+   "if": {
+    "counterGe": 5
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 25000,
+     "match": {
+      "type": "Spirit"
+     },
+     "pierce": {
+      "color": [
+       "white"
+      ]
+     }
+    },
+    {
+     "do": "RETURN_TRASH",
+     "n": 1,
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Scarlet Flame"
+      ]
+     },
+     "if": {
+      "hasNameAny": "The PartnerDragon Glow"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS60-088",
@@ -9199,7 +9233,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Turn) (Can't Stack) When your \"Scarlet Flame\" family Spirit Contract Advent, your counter can +1."
    },
    {
     "trigger": "ATTACKS",
@@ -11123,16 +11158,80 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "Including being in Soul State/pre-advent condition, if you control any \"The PartnerBug Gataru\", for each counter you have, reduce this card's cost in Hand by -1.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Either heavy exhaust an opposing Spirit/Ultimate, or return an opposing exhausted Spirit/Ultimate to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "costPer": {
+   "counter": true,
+   "n": 1,
+   "max": 30,
+   "if": {
+    "hasNameAny": "The PartnerBug Gataru"
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "HEAVY_EXHAUST_OPP",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "deckBottom",
+         "exhaustedOnly": true
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "HEAVY_EXHAUST_OPP",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "deckBottom",
+         "exhaustedOnly": true
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS61-033",
@@ -11865,6 +11964,41 @@
    "Burst",
    "Heavy Armor"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "bicon": [
+   "9"
+  ],
+  "rcode": "C",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom"
+    },
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "SUMMON_SELF"
+       }
+      ],
+      [
+       {
+        "do": "PAY_COST",
+        "n": 2
+       },
+       {
+        "do": "SET_BURST_SELF"
+       }
+      ]
+     ]
+    }
+   ]
+  },
   "effects": [
    {
     "trigger": "STATIC",
@@ -11901,16 +12035,7 @@
      "oppTurn": true
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}} Return an opposing Spirit/Ultimate to the deckbottom. After this effect resolves, summon this card without paying the cost. Or, by paying two costs, set this card."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "bicon": [
-   "9"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS61-046",
@@ -12345,17 +12470,82 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}} Summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, give an opposing Spirit -10000 BP, and destroy it when its BP reaches 0.",
-   "[LV2][LV3] When you or the opponent uses any Magic card, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_MAGIC_USED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS61-054",
@@ -12645,16 +12835,97 @@
   "image": "BS61 059.png",
   "block": "61",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can deploy up to two \"Incarnate\" family Nexus cards from your Hand/Trash, without paying the cost. Also, if your have five or more counters, put two cores from the Void to any of your \"Incarnate\" family Spirits.",
-   "[LV2] (When Attacks) You can pay one cost to summon an \"Ian\" from your Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "if": {
+       "counterGe": 5
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ]
+      },
+      "if": {
+       "counterGe": 5
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can deploy up to two \"Incarnate\" family Nexus cards from your Hand/Trash, without paying the cost. Also, if your have five or more counters, put two cores from the Void to any of your \"Incarnate\" family Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "pay": true,
+      "payN": 1,
+      "match": {
+       "name": [
+        "Ian"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can pay one cost to summon an \"Ian\" from your Hand."
+   }
+  ]
  },
  {
   "id": "BS61-060",
@@ -12971,16 +13242,75 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 1}} During Set (Your Turn) Once per turn, when your “Incarnate” family Spirit/Ultimate is summoned/Advent, your counter can +1. Then, if you have five counters or more, you can draw a card.",
-   "[LV1] (Your Attack Step) While you have six counters or more, your “Ultimate Dragon” family Spirit's “BP Destruction effect”/“Cost Destruction effect” can only be prevented by Heavy Armor/Ultra Heavy Armor."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 1
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "alsoAdvent": true,
+    "once": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "family": [
+      "Incarnate"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "counterGe": 5
+      }
+     }
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "raw": "{{mirage|Cost 1}} During Set (Your Turn) Once per turn, when your “Incarnate” family Spirit/Ultimate is summoned/Advent, your counter can +1. Then, if you have five counters or more, you can draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "bpDestroy",
+     "costDestroy"
+    ],
+    "by": "heavy",
+    "lv": [
+     1
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ultimate Dragon"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "counterGe": 6
+    }
+   }
+  ]
  },
  {
   "id": "BS61-067",
@@ -14257,16 +14587,63 @@
   "image": "BS62 001.png",
   "block": "62",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Main Step) When you are summoning a \"Scarlet Flame\" family Spirit card, fulfill one of its reduction symbols.",
-   "[LV1][LV2] (Your Main Step) (Once per Turn: Same Name) Including being pre-advent, if you control any Red Contract Spirit, by exhausting this Spirit, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 1,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "hasContract": {
+      "color": [
+       "red"
+      ],
+      "noSoul": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS62-002",
@@ -14908,17 +15285,124 @@
   "image": "BS62 008.png",
   "block": "62",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, besides , you can send up to two cores from your Trash to this Spirit. When this effect sends any cores, return a “Scarlet Flame” family Spirit card from your Trash to the Hand.",
-   "[LV1][LV2][LV3] (Your Attack Step) The “target attack” of your “Scarlet Flame” family Spirits can't be prevented by opposing effects.",
-   "[LV2][LV3] (When Attacks) By paying two costs, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "toSelf": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "sa"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "toSelf": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "sa",
+    "raw": "[LV2][LV3] (When Attacks) By paying two costs, this Spirit refreshes."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "target"
+    ],
+    "by": "all",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) By paying two costs, this Spirit refreshes."
+   }
+  ]
  },
  {
   "id": "BS62-009",
@@ -17294,15 +17778,66 @@
   "image": "BS62 048.png",
   "block": "62",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks) You can reveal a card from the opposing decktop. If that card's cost is an odd number, during this turn, give every opposing Spirit -7000 BP, and destroy them when they are brought to 0 BP. If it's an even number, during this turn, give an opposing Spirit -10000 BP. Destroy it if it is brought to 0 BP by this effect, and this Spirit refreshes. Return the revealed c …"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_OPP_TOP",
+      "may": true
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "all": true,
+      "zeroDestroy": true,
+      "if": {
+       "pickedCostIn": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ]
+      }
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true,
+      "zeroRefresh": true,
+      "if": {
+       "pickedCostIn": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can reveal a card from the opposing decktop. If that card's cost is an odd number, during this turn, give every opposing Spirit -7000 BP, and destroy them when they are brought to 0 BP. If it's an even number, during this turn, give an opposing Spirit -10000 BP. Destroy it if it is brought to 0 BP by this effect, and this Spirit refreshes. Return the revealed card to the deckbottom."
+   }
+  ]
  },
  {
   "id": "BS62-049",
@@ -18130,16 +18665,56 @@
   "image": "BS62 066.png",
   "block": "62",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed) Put a core from the Void to this Nexus. Including being in Soul State/pre-advent condition, if you control any Green Contract Spirit, this effect puts +1 core.",
-   "[LV2] When this Nexus would leave the Field due to opposing effects, you can return it to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasContract": {
+        "color": [
+         "green"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Put a core from the Void to this Nexus. Including being in Soul State/pre-advent condition, if you control any Green Contract Spirit, this effect puts +1 core."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND",
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS62-067",
@@ -20285,12 +20860,7 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Sky Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) Besides , you can send a core from your Trash to this Spirit. When you've done so, you can target and attack an opposing Spirit.",
-   "During OC [LV1][LV2] (Your Attack Step) Your \"target attacks\" can't be prevented by opposing effects. Also, when this Spirit is blocked, draw two cards."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
@@ -20299,7 +20869,84 @@
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Sky Contract",
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true
+     },
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Besides (Soul Core), you can send a core from your Trash to this Spirit. When you've done so, you can target and attack an opposing Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "target"
+    ],
+    "by": "all",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "to": "own",
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "self": true,
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS63-013",
@@ -28154,16 +28801,68 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: CoZ12/Shiny Hearts]",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Destroy an opposing 10000 BP or less Spirit. If you control three or more CoZ12 Spirits, increase the limit of this “BP Destruction effect” by +10000.",
-   "[LV2][LV3] (Your Attack Step)",
-   "This Spirit's “BP Destruction effects” can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "ctrl": {
+        "n": 3,
+        "type": "Spirit",
+        "team": "CoZ12"
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 3,
+         "type": "Spirit",
+         "team": "CoZ12"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 10000 BP or less Spirit. If you control three or more CoZ12 Spirits, increase the limit of this “BP Destruction effect” by +10000."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "kind": [
+     "bpDestroy"
+    ],
+    "by": "all",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC40-049",
@@ -30259,17 +30958,74 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can return a body of \"Unit-02\" you or the opponent controls to the deckbottom. When you've done so, draw two cards.",
-   "[LV2][LV3] Flash - (Your Attack Step)",
-   "By exhausting this Spirit, destroy an opposing 7000 BP or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Evangelion"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EITHER_SIDE",
+      "then": {
+       "do": "BOUNCE_OPP",
+       "kind": "spirit",
+       "to": "deckBottom",
+       "match": {
+        "name": [
+         "Unit-02",
+         "Unicorn Gundam 02"
+        ]
+       }
+      },
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can return a body of \"Unit-02\" you or the opponent controls to the deckbottom. When you've done so, draw two cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] Flash - (Your Attack Step) By exhausting this Spirit, destroy an opposing 7000 BP or less Spirit."
+   }
   ]
  },
  {
@@ -33109,17 +33865,45 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (Your Turn)",
-   "When you are summoning a “Kamen” & “Roaring Azure” family card, or using its Change, fulfill one of its reduction symbols.",
-   "[LV2][LV3] Ultra Clash (When Attacks)",
-   "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 1,
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   }
   ]
  },
  {
@@ -35784,17 +36568,95 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Your counter +1, and put a core from the Void to your Trash.",
-   "[LV1][LV2]",
-   "When this Spirit would leave the Field due to opposing effects, if you control any \"Vice\", it can remain on the Field, exhausted."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and put a core from the Void to your Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Rider Vice",
+          "Revice",
+          "Ultimate Vice",
+          "Demon Vice"
+         ]
+        },
+        {
+         "name": [
+          "Vice"
+         ],
+         "exact": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_RETURN",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Rider Vice",
+          "Revice",
+          "Ultimate Vice",
+          "Demon Vice"
+         ]
+        },
+        {
+         "name": [
+          "Vice"
+         ],
+         "exact": true
+        }
+       ]
+      }
+     }
+    }
+   }
   ]
  },
  {
@@ -36412,17 +37274,84 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Your counter +1. Then, destroy an opposing 7000 BP or less Spirit, and draw a card. If you control any \"Vice\", the effects of the Spirit destroyed by this effect can't activate.",
-   "[LV2][LV3] (Your Attack Step)",
-   "While your \"Kamen\" & \"Beast Head\" family Spirit is attacking, the opponent can't activate Burst effects of Spirit cards."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      },
+      "noFxIf": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "anyOf": [
+          {
+           "name": [
+            "Rider Vice",
+            "Revice",
+            "Ultimate Vice",
+            "Demon Vice"
+           ]
+          },
+          {
+           "name": [
+            "Vice"
+           ],
+           "exact": true
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Your counter +1. Then, destroy an opposing 7000 BP or less Spirit, and draw a card. If you control any \"Vice\", the effects of the Spirit destroyed by this effect can't activate."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "mode": "attacking",
+    "burstType": "Spirit",
+    "match": {
+     "type": "Spirit",
+     "familyAll": [
+      "Kamen",
+      "Beast Head"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -37281,17 +38210,79 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed)",
-   "You can reveal three cards from your decktop. Among them, add either an exactly-named \"Tridoron\", or a \"Kamen Rider Drive\" to your Hand. Discard any remaining cards.",
-   "[LV2] (Your Attack Step)",
-   "(Can't Stack) Give all your Spirits +4000 BP. Also, when your Spirit is blocked, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Tridoron"
+         ],
+         "exact": true
+        },
+        {
+         "name": [
+          "Kamen Rider Drive"
+         ]
+        }
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal three cards from your decktop. Among them, add either an exactly-named \"Tridoron\", or a \"Kamen Rider Drive\" to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "spiritOnly": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) Give all your Spirits +4000 BP. Also, when your Spirit is blocked, draw a card."
+   }
   ]
  },
  {
@@ -37670,18 +38661,71 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When using this card, the symbols of all your \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirits are also treated as Purple/Blue.",
-   "While your “Kamen Rider Cross-Z Evol” is attacking, this card in Hand becomes Cost 5.",
-   "Flash",
-   "Ignoring the cost of Braves, destroy two opposing Cost 8 or less Spirits. This effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "handCost": {
+   "n": 5,
+   "if": {
+    "ownAttacker": {
+     "name": [
+      "Kamen Rider Cross-Z Evol"
+     ]
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "purple",
+     "blue"
+    ],
+    "symbol": true
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 8,
+     "noBraveCost": true,
+     "n": 2,
+     "match": {
+      "type": "Spirit"
+     },
+     "pierce": "all"
+    }
+   ]
+  }
  },
  {
   "id": "CB24-CP01",
@@ -39705,15 +40749,52 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can put a core from the Void to this Spirit. Also, (Once per Turn: Same Name), you can put a core from the Void to another “Flash” family Spirit/Nexus you control."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "v",
+      "then": [
+       {
+        "do": "VOID_TO_MATCHING",
+        "targets": 1,
+        "other": true,
+        "incNexus": true,
+        "match": {
+         "family": [
+          "Flash"
+         ],
+         "typeAny": [
+          "Spirit",
+          "Nexus"
+         ]
+        },
+        "may": true
+       }
+      ],
+      "sameName": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to this Spirit. Also, (Once per Turn: Same Name), you can put a core from the Void to another “Flash” family Spirit/Nexus you control."
+   }
   ]
  },
  {
@@ -42127,17 +43208,51 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash from deck by your \"Char\" Grandwalker Nexus effect, you can add it to the Hand. When you've done so, +1 core to any of your Grandwalker Nexus.",
-   "Main",
-   "Reveal three cards from your decktop. Among them, add \"NZ\" family Spirit cards/Brave cards/Nexus cards, one of each to your Hand. Discard any remaining cards."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Char"
+    ],
+    "grandwalker": true
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REVEAL_PICK",
+     "n": 3,
+     "match": {
+      "family": [
+       "NZ"
+      ],
+      "typeAny": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ]
+     },
+     "rest": "trash",
+     "all": true,
+     "eachType": true
+    }
+   ]
+  }
  },
  {
   "id": "CB25-071",
@@ -49592,19 +50707,77 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Return an opposing Spirit/Nexus to the deckbottom. If you control any White \"Orb\"/\"Mothership\" family Spirit/Nexus, this effect can't be prevented by opposing effects. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] {{VPSa|Cost 7 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 7 or less effects.",
-   "[LV3] (When Attacks/Blocks)",
-   "Once per turn, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "X",
   "collab": [
    "Gundam"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "any",
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Nexus"
+      ]
+     },
+     "pierce": "all",
+     "pierceIf": {
+      "ownCtrlMatch": {
+       "color": [
+        "white"
+       ],
+       "family": [
+        "Orb",
+        "Mothership"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 7
+    },
+    "raw": "[LV1][LV2][LV3] {{VPSa|Cost 7 or less}} This Spirit is unaffected by opposing originally Cost 7 or less effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "[LV3] (When Attacks/Blocks) Once per turn, this Spirit can refresh."
+   }
   ]
  },
  {

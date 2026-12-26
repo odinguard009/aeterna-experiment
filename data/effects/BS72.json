@@ -40,10 +40,59 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set (Your Turn) Once per turn, when your \"Devotee\"/\"Martial\" family Saga Brave is summoned, you can draw a card.",
-   "[LV1][LV2] (When Summoned) Your counter +1. Then, destroy an opposing Cost 4 or less Nexus."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "match": {
+     "type": "Brave",
+     "family": [
+      "Devotee",
+      "Martial"
+     ],
+     "familyAll": [
+      "Saga"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "{{Mirage|Cost 2 ( (Red Core))}} During Set (Your Turn) Once per turn, when your \"Devotee\"/\"Martial\" family Saga Brave is summoned, you can draw a card."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "costLe": 4
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, destroy an opposing Cost 4 or less Nexus."
+   }
   ]
  },
  {
@@ -100,11 +149,100 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Zeus\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Manifests/Attacks) Your counter +1. Then, you can destroy an opposing Spirit/Ultimate with two symbols or more. If you control only \"Zeus\" as Nexuses, this \"Destruction Effect\" can only be prevented by \"Armor\"-named effects.",
-   "[LV2][LV3] Once per turn, when your counter increases, you can draw two cards."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Zeus",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "symbolsGe": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "armor",
+      "pierceIf": {
+       "onlyOwn": {
+        "type": "Nexus",
+        "match": {
+         "name": [
+          "Zeus"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "symbolsGe": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "armor",
+      "pierceIf": {
+       "onlyOwn": {
+        "type": "Nexus",
+        "match": {
+         "name": [
+          "Zeus"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "COUNTER_UP",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
   ]
  },
  {
@@ -170,6 +308,69 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS72-015",
+  "fxComplete": true,
+  "costPer": {
+   "match": {
+    "type": "Spirit",
+    "manifest": true
+   },
+   "n": 3,
+   "max": 9
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "name": [
+      "-Z-"
+     ]
+    },
+    "if": {
+     "subjManifest": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsLe": 1,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsLe": 1,
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS72-016",
@@ -947,13 +1148,110 @@
   "mechanics": [
    "Heavy Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "For each three counters you have, return an opposing Spirit/Ultimate to the deckbottom.",
-   "If you have nine counters or more, this effect can also target opposing Nexuses.",
-   "[LV2][LV3] {{ha|Red/Green/Blue}}",
-   "This Spirit is unaffected by opposing Red/Green/Blue Spirit/Brave/Nexus/Magic effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      },
+      "if": {
+       "not": {
+        "counterGe": 9
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      },
+      "if": {
+       "counterGe": 9
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      },
+      "if": {
+       "not": {
+        "counterGe": 9
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      },
+      "if": {
+       "counterGe": 9
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
   ]
  },
  {

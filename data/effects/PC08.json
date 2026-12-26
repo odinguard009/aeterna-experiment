@@ -1,5 +1,71 @@
 [
  {
+  "id": "PC08-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put two cores from the Void to any of your \"Idol\" family Spirits."
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Idol"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Idol"
+       ],
+       "type": "Spirit"
+      },
+      "may": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "PC08-004",
   "fxComplete": true,
   "magic": {
@@ -76,6 +142,59 @@
        }
       ]
      }
+    }
+   ]
+  }
+ },
+ {
+  "id": "PC08-005",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "yellow": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "to": "own",
+    "zone": "mirage",
+    "n": 1,
+    "match": {
+     "name": [
+      "Hoshimiya Ichigo",
+      "Kiriya Aoi",
+      "Shibuki Ran"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "n": 1,
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Idol"
+      ]
+     }
+    },
+    {
+     "do": "END_BATTLE_NOW",
+     "may": true
     }
    ]
   }
