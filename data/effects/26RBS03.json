@@ -1655,6 +1655,7 @@
   ],
   "fxComplete": true,
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedIf": {
    "lifeReduced": true,
    "trashAllColor": "yellow"

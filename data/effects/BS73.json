@@ -72,6 +72,103 @@
   ]
  },
  {
+  "id": "BS73-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "r",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "family": [
+        "Rekka"
+       ]
+      },
+      "rest": "trash"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal two cards from your decktop. Among them, add a \"Rekka\" family card to the Hand. Discard any remaining cards. When cards are added to the Hand via this effect, your counter +1."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "r",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "family": [
+        "Rekka"
+       ]
+      },
+      "rest": "trash"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. Also, by sending your (Soul Core) to the Trash, during this battle, this Spirit gains +10000 BP."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit",
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_CORE_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "BP_PLUS",
+        "n": 10000,
+        "battle": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. Also, by sending your (Soul Core) to the Trash, during this battle, this Spirit gains +10000 BP."
+   }
+  ]
+ },
+ {
   "id": "BS73-006",
   "fxComplete": true,
   "effects": [
@@ -328,6 +425,98 @@
      }
     ],
     "raw": "[LV2] (When Attacks) +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
+   }
+  ]
+ },
+ {
+  "id": "BS73-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "m",
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "m",
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "color": "red",
+    "n": 1,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Heavenly Demon King"
+     ],
+     "costGe": 8
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -1478,15 +1667,53 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Parvati\"|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Manifests)",
-   "Your counter +1.",
-   "Then, during this turn, an opposing Spirit/Ultimate can't attack/block.",
-   "[LV1][LV2][LV3] (Start of Your Attack Step)",
-   "(Can't Stack) You can set a \"Hunter Beast\" family Mirage card from your Hand/Trash, without paying the cost"
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Parvati",
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "actions": [
+     {
+      "do": "MIRAGE_SET_TRASH",
+      "from": "handOrTrash",
+      "match": {
+       "family": [
+        "Hunter Beast"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Start of Your Attack Step) (Can't Stack) You can set a \"Hunter Beast\" family Mirage card from your Hand/Trash, without paying the cost"
+   }
   ]
  },
  {
@@ -2159,7 +2386,8 @@
       "Prismwing"
      ]
     },
-    "spiritOnly": true
+    "spiritOnly": true,
+    "to": "own"
    },
    {
     "trigger": "STATIC",
@@ -2794,7 +3022,8 @@
       "n": 1,
       "ask": true
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] (Your Main Step) (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, you can send out one of your \"Fungal Bed\" Tokens."
    },
    {
     "trigger": "OPP_SUMMONED",

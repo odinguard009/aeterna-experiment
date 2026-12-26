@@ -1172,6 +1172,62 @@
   ]
  },
  {
+  "id": "BS65-074",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "soulOrUnder",
+      "pay": true,
+      "payN": 1,
+      "may": true,
+      "match": {
+       "name": [
+        "The Phantom Partner, Palm"
+       ]
+      }
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, you can pay one cost to summon one of your \"The Phantom Partner, Palm\" in Soul State/pre-advent condition. When you've done so, draw a card from the deckbottom."
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When you use any Magic card, during this battle, the opponent can't end the Attack Step via effects."
+   }
+  ]
+ },
+ {
   "id": "BS65-075",
   "fxComplete": true,
   "effects": [

@@ -3,6 +3,7 @@
   "id": "BS74-001",
   "fxComplete": true,
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedOnce": true,
   "highSpeedIf": {
    "step": "ATTACK",
@@ -1121,14 +1122,27 @@
   "mechanics": [
    "Soul Burst"
   ],
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
   "effects": [
    {
     "trigger": "ATTACKS",
-    "alsoBlocks": true,
     "lv": [
      1,
      2
     ],
+    "alsoBlocks": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
@@ -1137,12 +1151,36 @@
      }
     ],
     "raw": "[LV1][LV2] (When Attacks/Blocks) Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "mode": "floor3",
+    "match": {
+     "family": [
+      "Ninja Gale"
+     ]
+    },
+    "spiritOnly": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LV_COST_FIXED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Ninja Gale"
+     ]
+    },
+    "spiritOnly": true
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After the opposing Hand increases via an opposing effect}} Heavy exhaust an opposing Spirit/Ultimate. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] Including when being summoned, your \"Ninja Gale\" family Spirits' level costs can't be changed, and can't have their number of cores brought to less than three due to opposing effects."
   ]
  },
  {
@@ -1193,7 +1231,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SET_UNAFFECTED",
+    "flag": "SET_NO_DISCARD",
     "to": "self"
    },
    {

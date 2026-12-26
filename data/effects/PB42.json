@@ -1,12 +1,40 @@
 [
  {
   "id": "PB42-001",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can draw a card. Then, including being in Soul State, if you control any \"Gavv\", by -2 your counters, draw a card from the deckbottom.",
-   "[LV1][LV2] This Spirit's symbol is also treated as Yellow."
-  ],
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "COUNTER_PAY",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "DRAW_BOTTOM",
+        "n": 1
+       }
+      ],
+      "if": {
+       "hasName": "Gavv"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card. Then, including being in Soul State, if you control any \"Gavv\", by -2 your counters, draw a card from the deckbottom."
+   },
    {
     "trigger": "STATIC",
     "flag": "ALSO_TREATED",

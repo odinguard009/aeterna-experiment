@@ -26,9 +26,9 @@ FX_ACTIONS.OWN_LIFE_TO_VOID = {
   } };
 /* v275 HAND_TO_REMOVED {match}: cost "By putting a <X> card from your Hand face-up onto the Removed Zone, ..." (ctx.did = false when the Hand has no such card). */
 FX_ACTIONS.HAND_TO_REMOVED = {
-  chk: a => (hasMatch(a.match) || a.any === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'any', 'from', 'banish'].includes(k)) && (a.banish == null || a.banish === true) && (a.from == null || a.from === 'handOrTrash'),      // v445 any: a card of any kind (face-down); v636 from 'handOrTrash' ("by banishing a <X> card from your Hand/Trash")
-  txt: a => a.banish ? `banish a matching card from your ${a.from ? 'Hand/Trash' : 'Hand'}` : `put a ${a.any ? '' : 'matching '}card from your ${a.from ? 'Hand/Trash' : 'Hand'} face-${a.any ? 'down' : 'up'} onto the Removed Zone`,
-  cands: (c, a) => c.p.hand.concat(a.from ? c.p.trash : []).filter(h => h !== c.src && fxMatch(CARDS[h.id], a.match)),
+  chk: a => (hasMatch(a.match) || a.any === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'any', 'from', 'banish'].includes(k)) && (a.banish == null || a.banish === true) && (a.from == null || a.from === 'handOrTrash' || a.from === 'trash'),      // v445 any: a card of any kind (face-down); v636 from 'handOrTrash' ("by banishing a <X> card from your Hand/Trash")
+  txt: a => a.banish ? `banish a matching card from your ${a.from === 'trash' ? 'Trash' : a.from ? 'Hand/Trash' : 'Hand'}` : `put a ${a.any ? '' : 'matching '}card from your ${a.from ? 'Hand/Trash' : 'Hand'} face-${a.any ? 'down' : 'up'} onto the Removed Zone`,
+  cands: (c, a) => (a.from === 'trash' ? [] : c.p.hand).concat(a.from ? c.p.trash : []).filter(h => h !== c.src && fxMatch(CARDS[h.id], a.match)),
   can: (c, a) => FX_ACTIONS.HAND_TO_REMOVED.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.HAND_TO_REMOVED.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -235,9 +235,9 @@ FX_ACTIONS.BLOCKER_UNAFFECTED = {
   run: async c => { c.p.blockUnaffTurn = G.turnNo; log(`${CARDS[c.src.id].name}: ${poss(c.p)} blocking Spirits are unaffected by opposing effects this turn.`); } };
 /* v312 BLOCK_EXHAUSTED_TURN {to:'pick'|'all', match?}: "During this turn, [target Spirit you control / all your <X> Spirits] can block while exhausted." Marks blockExT = the turn number, read by canBlockState. */
 FX_ACTIONS.BLOCK_EXHAUSTED_TURN = {
-  chk: a => (a.to === 'pick' || a.to === 'all' || a.to === 'picked') && (a.match == null || hasMatch(a.match)) && (a.battle == null || (a.battle === true && a.to !== 'all')),
-  txt: a => `during this turn, ${a.to === 'all' ? 'your matching Spirits' : 'one of your Spirits'} can block while exhausted`,
-  cands: (c, a) => a.to === 'picked' ? (c.ctx.picked && c.p.spirits.includes(c.ctx.picked) ? [c.ctx.picked] : []) : c.p.spirits.filter(s => !a.match || fxMatch(CARDS[s.id], a.match, s)),      // to:'picked' = the Spirit chosen by the previous action (ctx.picked)
+  chk: a => ['pick', 'all', 'picked', 'self'].includes(a.to) && (a.match == null || hasMatch(a.match)) && (a.battle == null || (a.battle === true && a.to !== 'all')),
+  txt: a => `during this turn, ${a.to === 'all' ? 'your matching Spirits' : a.to === 'self' ? 'this Spirit' : 'one of your Spirits'} can block while exhausted`,
+  cands: (c, a) => a.to === 'self' ? c.p.spirits.filter(s => s === c.src) : a.to === 'picked' ? (c.ctx.picked && c.p.spirits.includes(c.ctx.picked) ? [c.ctx.picked] : []) : c.p.spirits.filter(s => !a.match || fxMatch(CARDS[s.id], a.match, s)),      // to:'picked' = the Spirit chosen by the previous action (ctx.picked)
   can: (c, a) => (!a.battle || !!G.attacker) && FX_ACTIONS.BLOCK_EXHAUSTED_TURN.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.BLOCK_EXHAUSTED_TURN.cands(c, a); if (!L.length) { c.ctx.did = false; return; }

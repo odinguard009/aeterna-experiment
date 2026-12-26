@@ -118,7 +118,7 @@ FX_ACTIONS.TARGET_OPP = {
       if (G.over || !c.opp.spirits.includes(t)) continue;
       if (a.mark) { TARGET_MARKS[a.mark].go(t, c); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} ${TARGET_MARKS[a.mark].txt}.`); did = true; continue; }
       const keep = c.ctx.only; c.ctx.only = [t]; c.ctx.did = true;
-      try { if (!FX_ACTIONS[a.then.do].can || FX_ACTIONS[a.then.do].can(c, a.then)) await FX_ACTIONS[a.then.do].run(c, a.then); else c.ctx.did = false; } finally { c.ctx.only = keep; }
+      try { if (actCan(c, a.then)) await actRun(c, a.then); else c.ctx.did = false; } finally { c.ctx.only = keep; }
       if (c.ctx.did !== false) did = true;
     }
     c.ctx.did = did; io.view({ type: 'board' });
@@ -391,7 +391,7 @@ FX_ACTIONS.EITHER_SIDE = {
       if (t) done.push(t);
       if (t && c.p.spirits.includes(t)) { await EITHER_OPS[a.then.do](c, t); c.ctx.did = true; continue; }
       const keep = c.ctx.only; if (t) c.ctx.only = [t];
-      try { await FX_ACTIONS[a.then.do].run(c, a.then); } finally { c.ctx.only = keep; }
+      try { await actRun(c, a.then); } finally { c.ctx.only = keep; }
     }
     if (done.length) c.ctx.did = true; io.view({ type: 'board' });
   } };

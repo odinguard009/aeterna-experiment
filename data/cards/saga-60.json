@@ -4493,7 +4493,11 @@
    "white": 2
   },
   "symbols": 0,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Compass"
   ],
@@ -27370,7 +27374,11 @@
    "yellow": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Primal",
    "Avatar",
@@ -28069,7 +28077,11 @@
   "cost": 6,
   "reduction": {},
   "symbols": 0,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "This Nexus card can't be deployed unless six costs is paid.\n\n[LV1] (Your End Step)\nIf you control Red/Purple/Green/White/Yellow/Blue Spirits, one of each, both players return all their cards to their decks and shuffle, and send all cores other than those in Life to the Void. Then, both players put six cores from the Void to their Reserve, draw two cards, play rock-paper-scissor to determine the playing order, and the game restarts from Turn 1. This effect can only be used by either you or the opponent once per game.",
   "image": "PB13-05.png",
@@ -32769,14 +32781,42 @@
   "image": "PB42-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can draw a card. Then, including being in Soul State, if you control any \"Gavv\", by -2 your counters, draw a card from the deckbottom.",
-   "[LV1][LV2] This Spirit's symbol is also treated as Yellow."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "COUNTER_PAY",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "DRAW_BOTTOM",
+        "n": 1
+       }
+      ],
+      "if": {
+       "hasName": "Gavv"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card. Then, including being in Soul State, if you control any \"Gavv\", by -2 your counters, draw a card from the deckbottom."
+   },
    {
     "trigger": "STATIC",
     "flag": "ALSO_TREATED",
@@ -34627,18 +34667,56 @@
   "image": "PB46-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Den-O\"|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Your counter +1, and put a core from the Void to any of your Spirits.",
-   "During OC [LV1][LV2] (When Attacks) Return an opposing Spirit to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Den-O"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PB46-002",
@@ -36360,11 +36438,11 @@
   "families": [
    "Incarnate"
   ],
-  "text": "Flash\nDuring this turn, give an opposing Spirit/Ultimate -5000 BP. Destroy the Spirit/Ultimate that has its BP brought to 0 by this effect.",
+  "text": "Flash\nDuring this turn, give an opposing Spirit/Ultimate -7000 BP. Destroy it when it's brought to 0 BP. This effect can be activated one more time if you control any \"Choco\", including being in Soul State/pre-advent condition. Then, (Once per Turn: Same Name) your counter +1.",
   "image": "PC02-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PC",
   "magic": {
@@ -36376,14 +36454,34 @@
    "actions": [
     {
      "do": "BP_MINUS",
-     "n": 5000,
+     "n": 7000,
      "zeroDestroy": true
+    },
+    {
+     "do": "BP_MINUS",
+     "n": 7000,
+     "zeroDestroy": true,
+     "may": true,
+     "if": {
+      "hasNameAny": [
+       "Choco",
+       "Shokou"
+      ]
+     }
+    },
+    {
+     "do": "ONCE",
+     "key": "ct",
+     "then": [
+      {
+       "do": "COUNTER",
+       "n": 1
+      }
+     ],
+     "sameName": true
     }
    ]
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  }
  },
  {
   "id": "PC02-X01",
@@ -36673,14 +36771,110 @@
   "image": "PC03-X02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "(Can't Stack) When your Life is reduced by the opponent, you can summon this card from the Hand, without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Ignoring the cost of Braves, destroy an opposing Cost 7 or less Spirit, and when you can't destroy, you can return a \"Spacium Ray\" from the Trash to your Hand.",
-   "[LV2][LV3] (When Attacks) At the end of battle, you can put a core from the Void to this Spirit. Then, you can return this Spirit to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 7,
+      "noBraveCost": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "Spacium Ray"
+       ]
+      },
+      "anyType": true,
+      "may": true,
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 7,
+      "noBraveCost": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "Spacium Ray"
+       ]
+      },
+      "anyType": true,
+      "may": true,
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) At the end of battle, you can put a core from the Void to this Spirit. Then, you can return this Spirit to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 1,
+        "to": "self",
+        "may": true
+       },
+       {
+        "do": "SELF_TO_HAND",
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) At the end of battle, you can put a core from the Void to this Spirit. Then, you can return this Spirit to the Hand."
+   }
+  ]
  },
  {
   "id": "PC03-X03",
@@ -38382,7 +38576,11 @@
    "green",
    "red"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{Mirage|Cost 2}}\nDuring Set\nOnce per turn, when opposing Spirits/Nexuses would leave the Field, or become heavily exhausted due to your effects or your Spirits, you can send the (Soul Core) from your Trash any of your \"NEXT\" family Spirits.\n\n[LV1]\nWhen your \"WILD TIGER\"/\"BARNABY BROOKS Jr.\" would leave the Field due to the opponent, besides (Soul Core), by sending three cores from your Trash to the Void, up to two of those Spirits remain on the Field in the same condition.",
   "image": "PC10-004.png",
@@ -38649,16 +38847,118 @@
   "image": "PC11-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can return an opposing Spirit to the deckbottom. When you've done so, draw a card.",
-   "[LV2][LV3] {{ua|Red/Green/Blue}} This Spirit is unaffected by opposing Red/Green/Blue Spirit/Ultimate/Nexus/Magic effects.",
-   "[LV3] (When Attacks) By discarding two \"MechaGodzilla\"/\"Type-3 Kiryu\" from your Hand, destroy an opposing Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PC",
   "mechanics": [
    "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "b",
+    "optional": true,
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can return an opposing Spirit to the deckbottom. When you've done so, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "b",
+    "optional": true,
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV3] (When Attacks) By discarding two \"MechaGodzilla\"/\"Type-3 Kiryu\" from your Hand, destroy an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 2,
+       "match": {
+        "name": [
+         "MechaGodzilla",
+         "Type-3 Kiryu"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "costLe": 30
+       }
+      ]
+     }
+    ],
+    "raw": "[LV3] (When Attacks) By discarding two \"MechaGodzilla\"/\"Type-3 Kiryu\" from your Hand, destroy an opposing Spirit/Ultimate."
+   }
   ]
  },
  {
@@ -81611,7 +81911,11 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Knight\"/\"Camelot\"-named Purple Spirit attacks, send a core from any opposing Spirit to the Reserve, and if it is depleted, draw a card.\n\n[LV1] (Either Attack Step)\nWhen you summon a Spirit card via Immortality, you can fulfill two of its reduction symbols. This effect can only be used once per turn.",
   "image": "SD59-RV005.png",
@@ -82041,7 +82345,11 @@
    "white": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{Mirage|Cost 3 ((Purple Core)(White Core))}}\nDuring Set (Opposing Attack Step)\nYour Life can't be reduced by attacks of opposing Spirits/Ultimates with one core on them.\n\n[LV1] (When Deployed)\nBy discarding a card from your Hand, draw a card.",
   "image": "SD60-008.png",
@@ -83554,7 +83862,11 @@
   "symbolColors": [
    "purple"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "NERV"
   ],
@@ -84056,7 +84368,11 @@
   "symbolColors": [
    "white"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Proximate",
    "Astroblazer"
@@ -84693,18 +85009,22 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Incarnate"
   ],
-  "text": "[LV1][LV2] (Your Attack Step)\nIf the first attack of the turn is made by your Ultimate, draw a card.\n\n[LV2] (Your Attack Step)\nWhen an opposing Spirit is destroyed by comparing BP, destroy an opposing Nexus.",
+  "text": "{{mirage|Cost 1}}\nDuring Set (Your Attack Step)\nWhen your \"Incarnate\" family Spirit/Ultimate attacks, your counter +1.\n\n[LV1] (Start of Your Attack Step)\n(Can't Stack) If you have five counters or less, your counter +1. Or, if you have six counters or more, during this turn, all your \"Incarnate\" family Spirits/Ultimates get +1 cost.",
   "image": "SD64-RV007.png",
   "block": "P",
   "saga": 60,
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2] (Your Attack Step) If the first attack of the turn is made by your Ultimate, draw a card.",
-   "[LV2] (Your Attack Step) When an opposing Spirit is destroyed by comparing BP, destroy an opposing Nexus."
+   "{{mirage|Cost 1}} During Set (Your Attack Step) When your \"Incarnate\" family Spirit/Ultimate attacks, your counter +1.",
+   "[LV1] (Start of Your Attack Step) (Can't Stack) If you have five counters or less, your counter +1. Or, if you have six counters or more, during this turn, all your \"Incarnate\" family Spirits/Ultimates get +1 cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C"
@@ -85958,7 +86278,11 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Scarlet Flame"
   ],
@@ -85966,13 +86290,58 @@
   "image": "SD66-008.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 3 ((Red Core)(Red Core))}} During Set (Your Attack Step) When your Spirit with \"Awaken\"-named effects attacks, you can destroy an opposing 5000 BP or less Spirit/Ultimate. If you have four counters or more, increase the limit of this \"BP destruction effect\" by +5000.",
-   "[LV1] (When Deployed) Your counter +1."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Awaken"
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "if": {
+       "counterGe": 4
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "not": {
+        "counterGe": 4
+       }
+      }
+     }
+    ],
+    "raw": "{{mirage|Cost 3 ((Red Core)(Red Core))}} During Set (Your Attack Step) When your Spirit with \"Awaken\"-named effects attacks, you can destroy an opposing 5000 BP or less Spirit/Ultimate. If you have four counters or more, increase the limit of this \"BP destruction effect\" by +5000."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1] (When Deployed) Your counter +1."
+   }
+  ]
  },
  {
   "id": "SD66-009",
@@ -86215,13 +86584,30 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2][LV3] (When Attacks)",
-   "Your counter +1. Then, you can destroy an opposing 3000 BP or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "may": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Your counter +1. Then, you can destroy an opposing 3000 BP or less Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "SD66-RV003",
@@ -86740,7 +87126,11 @@
   "symbolColors": [
    "ultimate"
   ],
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Incarnate"
   ],
@@ -87337,13 +87727,57 @@
   "image": "SD68-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - (Opposing Attack Step) (Once per Turn: Same Name) Including being in Soul State, if you control any \"Contractor Apollon\", you can summon this card from the Hand. When you've done so, you can deploy one of your \"Contractor Apollon\" from Soul State, without paying the cost.",
-   "[LV2][LV3] (When Destroyed by the Opponent) Destroy an opposing Spirit/Ultimate with one symbol or less."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true,
+     "hasName": "Contractor Apollon"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "DEPLOY_NAMED_TRASH_SOUL",
+      "name": "Contractor Apollon",
+      "soulOnly": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Opposing Attack Step) (Once per Turn: Same Name) Including being in Soul State, if you control any \"Contractor Apollon\", you can summon this card from the Hand. When you've done so, you can deploy one of your \"Contractor Apollon\" from Soul State, without paying the cost."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "symbolsLe": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Destroy an opposing Spirit/Ultimate with one symbol or less."
+   }
+  ]
  },
  {
   "id": "SD68-002",
@@ -87598,13 +88032,81 @@
   "image": "SD68-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "When this card was sent to the Trash from deck by your \"Apollon\" Grandwalker Nexus' effect, you can add it to the Hand. When you've done so, you can +1 core to any Red Grandwalker Nexus you control.",
-   "Flash Destroy either an opposing 10000 BP or less Spirit, or an opposing 15000 BP or less Ultimate. If you control any \"Contractor Apollon\", increase the limit of this \"BP Destruction effect\" by +10000."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Apollon"
+    ]
+   },
+   "add": true,
+   "gwCore": 1,
+   "gwColor": "red"
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 10000,
+        "match": {
+         "type": "Spirit"
+        }
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 15000,
+        "ultimate": true
+       }
+      ]
+     ],
+     "if": {
+      "not": {
+       "controlName": "Contractor Apollon"
+      }
+     }
+    },
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 20000,
+        "match": {
+         "type": "Spirit"
+        }
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 25000,
+        "ultimate": true
+       }
+      ]
+     ],
+     "if": {
+      "controlName": "Contractor Apollon"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "SD68-007",
@@ -87722,14 +88224,58 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "C",
-  "residual": [
-   "Flash - (Opposing Attack Step)",
-   "(Once per Turn: Same Name) You can summon this card from your Hand if you control \"The FlameWheelContractor Apollon\", including Soul State. When you've done so, you can deploy your \"The FlameWheelContractor Apollon\" in Soul State, without paying the cost.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Your counter +1, and draw a card."
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true,
+     "hasName": "Contractor Apollon"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "DEPLOY_NAMED_TRASH_SOUL",
+      "name": "Contractor Apollon",
+      "soulOnly": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Opposing Attack Step) (Once per Turn: Same Name) You can summon this card from your Hand if you control \"The FlameWheelContractor Apollon\", including Soul State. When you've done so, you can deploy your \"The FlameWheelContractor Apollon\" in Soul State, without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Your counter +1, and draw a card."
+   }
   ]
  },
  {
@@ -87990,13 +88536,49 @@
   "image": "SD69-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) Your counter +1. Then, destroy an opposing Nexus, and when destroys, draw a card.",
-   "[LV1][LV2] When this Spirit would leave the Field due to opposing effects, if you control any \"Contractor Brahma\", including those being in Soul State, you can send out one of your \"Rig Avatar Dragon\" Tokens."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "thenDraw": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, destroy an opposing Nexus, and when destroys, draw a card."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true,
+     "hasName": "Contractor Brahma"
+    },
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "SD69-TOKEN-RAD",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "SD69-002",
@@ -88177,13 +88759,58 @@
   "image": "SD69-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}} Draw two cards. Then, by paying the cost, activate this card's Flash effect.",
-   "Flash Destroy an opposing 10000 BP or less Spirit/Ultimate. Or, including being in Soul State, if you control any \"Contractor Brahma\", send out one of your \"Rig Avatar Dragon\" Tokens."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 10000
+       }
+      ],
+      [
+       {
+        "do": "SEND_TOKEN",
+        "token": "SD69-TOKEN-RAD",
+        "n": 1
+       }
+      ]
+     ],
+     "if": {
+      "hasName": "Contractor Brahma"
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "if": {
+      "not": {
+       "hasName": "Contractor Brahma"
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "SD69-RV001",
@@ -88219,14 +88846,60 @@
   "image": "SD69-RV001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Destroy an opposing 7000 BP or less Spirit, and draw a card. Then, by sending a core from your \"Brahma\" Grandwalker Nexus to the Void, your counter +2.",
-   "[LV2][LV3]",
-   "All your \"Ancient Dragon\" family Spirits can't return from the Field to the Hand/Deck by opposing effects."
-  ],
-  "note": "Reprint of BS48-005 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name)."
+  "fxComplete": true,
+  "note": "Reprint of BS48-005 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "name": "Brahma"
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit, and draw a card. Then, by sending a core from your \"Brahma\" Grandwalker Nexus to the Void, your counter +2."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ancient Dragon"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "SD69-RV002",
@@ -89008,7 +89681,11 @@
    "blue": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "S.E.E.S.",
    "Priestess Arcana"

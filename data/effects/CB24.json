@@ -43,6 +43,59 @@
   ]
  },
  {
+  "id": "CB24-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Roaring Azure"
+     ]
+    },
+    "spiritOnly": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "CB24-014",
   "fxComplete": true,
   "effects": [
@@ -286,6 +339,125 @@
    "count": 6,
    "bp": 5000
   }
+ },
+ {
+  "id": "CB24-047",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "familyAll": [
+        "Kamen",
+        "Beast Head"
+       ],
+       "notName": [
+        "Kamen Rider Live Bat Genome"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and you can reveal three cards from your decktop. Among them, add a \"Kamen\" & \"Beast Head\" family card, besides exactly-named \"Kamen Rider Live Bat Genome\", to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "name": [
+        "Kamen Rider Evil Bat Genome"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB24-050",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "name": [
+        "Lovekov",
+        "Igarashi Sakura"
+       ]
+      },
+      "rest": "bottom",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to this Spirit. Then, you can reveal five cards from your decktop. Add a \"Lovekov\"/\"Igarashi Sakura\" among them to your Hand. Return the remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "n": 2
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "timesPer": {
+       "per": {
+        "type": "Destroyed"
+       },
+       "n": 1
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "During Brave [LV2] (When Attacks) Destroy two opposing Cost 6 or less Spirits, and for each Spirit destroyed, put a core from the Void to this Spirit."
+   }
+  ]
  },
  {
   "id": "CB24-066",

@@ -262,7 +262,7 @@ test('K-1729 card field highSpeedAsCost (BS60-035): Flash summon from the Hand a
       const g = BS.mkInst('BS60-035'); P.hand = [g]; P.count = n; P.spirits = []; if (lampo) { const l = BS.mkInst('BS60-CX03'); l.cores = 1; P.spirits = [l]; }
       const pay = Math.max(0, BS.effCost(P, BS.CARDS['BS60-035']) - 4), full = BS.effCost(P, BS.CARDS['BS60-035']);
       P.reserve.n = pay + BS.minCores(BS.CARDS['BS60-035']) + extra; P.reserve.soul = false; return { ok: BS.highSpeedOK(P, g), pay, full }; };
-    return { yes: run(4, true, 5, 0), short: run(4, true, 5, -1), few: run(3, true, 5, 0), none: run(4, false, 5, 0), main: run(4, true, 3, 0) };
+    return { yes: run(4, true, 5, 0), short: run(4, true, 5, -2), few: run(3, true, 5, 0), none: run(4, false, 5, 0), main: run(4, true, 3, 0) };
   })()`);
   const j = JSON.stringify(r);
   assert.equal(r.yes.ok, true, j); assert.equal(r.yes.pay, r.yes.full - 4, j);

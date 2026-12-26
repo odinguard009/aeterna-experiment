@@ -3,7 +3,7 @@
 function zoneHas(zone, trigger) {
   if (zone === 'soul') return trigger === 'SHOWED_UP';      // v673 a Contract card that works in the Soul State
   const both = ['ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
-  return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
+  return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
 const zoneHears = (p, trigger) => fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === trigger && !e.zone))
@@ -127,7 +127,7 @@ FX_ACTIONS.ONCE = { chk: a => typeof a.key === 'string' && !!a.key && (a.sameNam
   run: async (c, a) => {
     if (!FX_ACTIONS.ONCE.can(c, a)) { c.ctx.did = false; return; }
     FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)] = G.turnNo; let last = true, any = false;
-    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } if (await maySkip(c, x)) { last = false; continue; } c.ctx.did = true; await FX_ACTIONS[x.do].run(c, x); last = c.ctx.did !== false; if (last) any = true; }
+    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } if (await maySkip(c, x)) { last = false; continue; } c.ctx.did = true; await actRun(c, x); last = c.ctx.did !== false; if (last) any = true; }
     if (!any) delete FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)];      // declined or impossible: not used
     c.ctx.did = any;
   } };
@@ -229,8 +229,17 @@ Object.assign(FX_ACTIONS, {
     run: async c => { if (!FX_ACTIONS.DISCARD_THIS_MIRAGE.can(c)) { c.ctx.did = false; return; } c.p.mirage = null; c.src.mirage = false; c.p.trash.push(c.src); c.ctx.did = true; log(`${_pn(c)}: the set Mirage is discarded.`); io.view({ type: 'board' }); } },
   TRASH_CORE_TO_COUNT: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'put a core (not the Soul Core) from your Trash into the Count Area', can: c => c.p.trashCores.n > 0,
     run: async c => { if (c.p.trashCores.n < 1) { c.ctx.did = false; return; } c.p.trashCores.n--; await FX_ACTIONS.COUNTER.run(c, { n: 1 }); } },
-  OPP_NO_END_ATTACK_TURN: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this turn, the opponent can't end the Attack Step via effects", can: () => true,
-    run: async c => { c.p.noEndTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: the opponent can't end the Attack Step via effects this turn.`); } },
+  OPP_NO_END_ATTACK_TURN: { chk: a => (a.battle == null || a.battle === true) && Object.keys(a).every(k => ['do', 'if', 'battle'].includes(k)), txt: a => `during this ${a.battle ? 'battle' : 'turn'}, the opponent can't end the Attack Step via effects`, can: (c, a) => !a || !a.battle || !!G.attacker,
+    run: async (c, a) => { if (a.battle) c.p.noEndBattle = G.battleNo; else c.p.noEndTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: the opponent can't end the Attack Step via effects this ${a.battle ? 'battle' : 'turn'}.`); } },
+  /* NO_BURST_TURN: "during this turn, the opponent can't activate Burst effects" */
+  NO_BURST_TURN: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this turn, the opponent can't activate Burst effects", can: () => true,
+    run: async c => { c.opp.noBurstTurn = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: ${poss(c.opp)} Burst effects can't be activated this turn.`); } },
+  /* REVEAL_OPP_TOP: "you can reveal a card from the opposing decktop ... return it to the deckbottom"; the next actions read its cost with if {pickedCostIn} (odd / even) */
+  REVEAL_OPP_TOP: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'reveal a card from the opposing decktop, then return it to the deckbottom', can: c => c.opp.deck.length > 0,
+    run: async c => { const t = c.opp.deck.shift(); c.ctx.did = !!t; c.ctx.picked = t || null; if (!t) return; c.opp.deck.push(t); log(`${_pn(c)} reveals ${CARDS[t.id].name} (cost ${CARDS[t.id].cost || 0}) from ${poss(c.opp)} decktop; it returns to the deckbottom.`); io.view({ type: 'board' }); } },
+  /* COUNTER_PAY {n}: "by -N your counters" (the cost of a BY); the counters go to the Void */
+  COUNTER_PAY: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)), txt: a => `counter -${a.n}`, can: (c, a) => c.p.count >= a.n,
+    run: async (c, a) => { c.ctx.did = c.p.count >= a.n; if (!c.ctx.did) return; c.p.count -= a.n; c.p.void += a.n; log(`${_pn(c)}: ${poss(c.p)} counter -${a.n}.`); io.view({ type: 'board' }); } },
 });
 /* STATIC LIFE_SAFE_CORES {coresGe}: "your Life can't be reduced by the attacks of opposing Spirits/Ultimates with N or more cores on them" (as long as the card is on the Field at that level) */
 STATIC_FLAGS.push('LIFE_SAFE_CORES');
@@ -268,3 +277,13 @@ function nexusLocked(q, f) {
   const L = q.nexusLockB; if (!L || nxLockBusy || L.b !== G.battleNo || !G.attacker || L.not.includes(f.uid)) return false;
   nxLockBusy = true; try { return lvNo(f) === 1; } finally { nxLockBusy = false; }
 }
+
+/** the Field and the set Mirage; mirZoneOK: a "During Set" static counts only there, the others only on the Field */
+const withMirage = p => p.mirage && p.mirage.mirage ? fieldList(p).concat([p.mirage]) : fieldList(p), mirZoneOK = (p, src, e) => (e.zone === 'mirage') === (src === p.mirage);
+const burstLocked = owner => { if (!G) return false; const opp = G.p[other(owner.key)];
+  for (const src of withMirage(opp)) { const L = lvNo(src);
+    for (const { e } of fxEntries(src)) { if (e.trigger !== 'STATIC' || e.flag !== 'NO_OPP_BURST' || !mirZoneOK(opp, src, e) || (e.burstType && !(owner.burst && CARDS[owner.burst.id].type === e.burstType)) || (e.lv && !e.lv.includes(L)) || !fxIf(opp, owner, e.if, { selfInst: src, srcInst: src })) continue;
+      if (e.mode === 'step') return true;
+      const subj = f => f && fxMatch(CARDS[f.id], e.match, f) && fieldList(opp).includes(f);
+      if (subj(G.attacker) || (e.mode === 'battling' && subj(G.blocker))) return true; } }
+  return false; };

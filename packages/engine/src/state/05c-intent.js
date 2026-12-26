@@ -212,7 +212,7 @@ async function applyIntent(key, it) {
     }
     case 'summonRemoved': { const t = removedSummonable(p).find(x => x.uid === uid); if (!t) return false; const ok = await summonFromRemoved(p, t); boardView(); return !!ok; }
     case 'act': {
-      const f = fieldOf(p, uid) || p.trash.find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
+      const f = fieldOf(p, uid) || zoneActs(p).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
       await activateFx(p, f, idx); boardView(); return true;
     }
     case 'bcombine': case 'bseparate': { const f = fieldOf(p, uid); return !!f && intentBraveField(p, f, it.type === 'bseparate'); }
@@ -268,7 +268,7 @@ function cpuAnswer(seat, d) {
         return c && c.uid != null ? c.uid : null;
       }
       if (d.cpuK === 'activate') {              // v0.105.0 (M6 step 3): the CPU activation pick of the main step (02d-effects-resolve.js cpuActivate)
-        for (const f of fieldList(p)) {
+        for (const f of fieldList(p).concat(zoneActs(p))) {
           const a = activatable(p, f, 'MAIN').find(x => !x.e.cpuSkip && !x.e.silverWheel && (!x.e.invoke || cpuInvokeOK(p, f, x.e, 'MAIN')));
           if (a) return { uid: f.uid, idx: a.idx };
         }

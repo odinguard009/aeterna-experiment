@@ -61,19 +61,102 @@
  },
  {
   "id": "CB34-006",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Faiz\"/\"Orphnoch\"|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "You can destroy an opposing 7000 BP or less Spirit. By discarding a card from your Hand, increase the limit of this \"BP Destruction Effect\" by +5000.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "Draw two cards."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Faiz",
+    "Orphnoch"
+   ],
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 12000
+       }
+      ]
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "may": true,
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 12000
+       }
+      ]
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "may": true,
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) Draw two cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) Draw two cards."
+   }
+  ]
  },
  {
   "id": "CB34-007",
@@ -109,19 +192,62 @@
  },
  {
   "id": "CB34-015",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Agito\" & C5 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents)",
-   "During this battle, this Spirit is unaffected by opposing effects, and can block while exhausted.",
-   "During OC [LV1][LV2] (When Attacks/Blocks)",
-   "You can return an \"Agito\" from your Trash to your Hand."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 8,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Agito"
+   ],
+   "counterGe": 5,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SELF_UNAFFECTED_TURN",
+      "battle": true
+     },
+     {
+      "do": "BLOCK_EXHAUSTED_TURN",
+      "to": "self",
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoBlocks": true,
+    "oc": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "Agito"
+       ]
+      },
+      "anyType": true
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) You can return an \"Agito\" from your Trash to your Hand."
+   }
+  ]
  },
  {
   "id": "CB34-016",
@@ -774,6 +900,89 @@
    "count": 2,
    "bp": 4000
   }
+ },
+ {
+  "id": "CB34-RV002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. Then, if you have six counters or more, send a core from an opposing Spirit to the Reserve."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "red",
+    "n": 1,
+    "match": {
+     "name": [
+      "Faiz",
+      "Kaixa",
+      "Delta",
+      "Orphnoch",
+      "Kaiseleon",
+      "Kaiseratlas",
+      "Kaiserin",
+      "Keizer",
+      "Botanikaiser",
+      "Glow-Kaiser",
+      "Kaiser-",
+      "Kaiser Belial"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "purple",
+    "n": 1,
+    "match": {
+     "name": [
+      "Faiz",
+      "Kaixa",
+      "Delta",
+      "Orphnoch",
+      "Kaiseleon",
+      "Kaiseratlas",
+      "Kaiserin",
+      "Keizer",
+      "Botanikaiser",
+      "Glow-Kaiser",
+      "Kaiser-",
+      "Kaiser Belial"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "CB34-RV011",

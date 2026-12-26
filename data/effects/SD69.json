@@ -1,5 +1,49 @@
 [
  {
+  "id": "SD69-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "thenDraw": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, destroy an opposing Nexus, and when destroys, draw a card."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true,
+     "hasName": "Contractor Brahma"
+    },
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "SD69-TOKEN-RAD",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD69-005",
   "fxComplete": false,
   "residual": [
@@ -9,6 +53,59 @@
   "brave": {
    "bp": 3000,
    "costGe": 3
+  }
+ },
+ {
+  "id": "SD69-006",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 10000
+       }
+      ],
+      [
+       {
+        "do": "SEND_TOKEN",
+        "token": "SD69-TOKEN-RAD",
+        "n": 1
+       }
+      ]
+     ],
+     "if": {
+      "hasName": "Contractor Brahma"
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "if": {
+      "not": {
+       "hasName": "Contractor Brahma"
+      }
+     }
+    }
+   ]
   }
  },
  {
@@ -125,6 +222,62 @@
   "residual": [
    "Neo-Core Charge: a Saga Brave summoned straight onto a Nexus/Spirit does not charge (a Brave summon is not a Spirit summon in the engine)",
    "Contract Field: the +5000 BP lasts until the end of the turn instead of only this battle; [Can't Stack] on the draw is not enforced"
+  ]
+ },
+ {
+  "id": "SD69-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "name": "Brahma"
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit, and draw a card. Then, by sending a core from your \"Brahma\" Grandwalker Nexus to the Void, your counter +2."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ancient Dragon"
+     ]
+    }
+   }
   ]
  },
  {

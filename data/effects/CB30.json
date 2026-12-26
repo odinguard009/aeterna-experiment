@@ -52,19 +52,78 @@
  },
  {
   "id": "CB30-002",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Agito\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "Once per turn, you can destroy an opposing Nexus.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "Your counter +1. Then, you can reveal three cards from your decktop. Add a \"Kamen\"/\"Bike\" family card among them to the Hand. Discard any remaining cards."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Agito"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "n",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "n",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Kamen",
+        "Bike"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB30-003",
@@ -293,20 +352,160 @@
   }
  },
  {
+  "id": "CB30-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "DGP"
+         ]
+        },
+        {
+         "familyAll": [
+          "Kamen",
+          "Imp"
+         ],
+         "type": "Spirit",
+         "notName": [
+          "Beat Form"
+         ]
+        }
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Among them, add a \"DGP\", or a \"Kamen\" & \"Imp\" family Spirit card, besides any \"Beat Form\", to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "DGP"
+         ]
+        },
+        {
+         "familyAll": [
+          "Kamen",
+          "Imp"
+         ],
+         "type": "Spirit",
+         "notName": [
+          "Beat Form"
+         ]
+        }
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB30-035",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Geats\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "(Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add a \"Goddess of Genesis\", or a \"Kamen\" & \"Imp\" family Spirit card to the Hand. Discard any remaining cards.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "Your counter +1, and put a core from the Void to this Spirit."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Geats"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Goddess of Genesis"
+         ]
+        },
+        {
+         "familyAll": [
+          "Kamen",
+          "Imp"
+         ],
+         "type": "Spirit"
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB30-037",
@@ -576,6 +775,64 @@
   }
  },
  {
+  "id": "CB30-043",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "any",
+     "to": "deckBottom",
+     "match": {
+      "noUlt": true
+     },
+     "timesPer": {
+      "per": {
+       "type": "Counter"
+      },
+      "n": 3
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED",
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true,
+      "if": {
+       "controlName": "DGP",
+       "counterGe": 8
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Return an opposing Spirit/Ultimate to the deckbottom. Also, if you control any \"DGP\", and you have eight counters or more, during this battle, the opponent can't end the Attack Step via effects."
+   }
+  ]
+ },
+ {
   "id": "CB30-047",
   "fxComplete": false,
   "residual": [
@@ -590,6 +847,60 @@
    "count": 2,
    "bp": 2000
   }
+ },
+ {
+  "id": "CB30-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "zone": "hand",
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "costLe": 4
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (Opposing Attack Step) Unless the opponent sends a core from their Reserve to their Trash, they can't attack."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Cost 5 or less Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ATK_TAX",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "costLe": 30,
+    "pay": 1,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ]
  },
  {
   "id": "CB30-050",
@@ -625,19 +936,74 @@
  },
  {
   "id": "CB30-054",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Gotchard\" & C4 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents)",
-   "Ignoring the cost of Braves, you can destroy three opposing Cost 7 or less Spirits.",
-   "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step)",
-   "(Once per Turn: Same Name) By discarding a card from your Hand, draw two cards. Then, discard a card from your Hand."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Gotchard"
+   ],
+   "counterGe": 4,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 7,
+      "noBraveCost": true,
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "oc": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "advented": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       },
+       {
+        "do": "DISCARD_HAND",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB30-057",
@@ -747,6 +1113,71 @@
    "When this Spirit-condition Brave attacks, you can destroy an opposing Spirit with the lowest cost.",
    "During Brave (When Attacks)",
    "You can destroy an opposing Spirit with the lowest cost. Also, while braved to \"Antrooper\", during this battle, this Spirit gains an extra Blue symbol."
+  ]
+ },
+ {
+  "id": "CB30-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Chemy"
+         ]
+        },
+        {
+         "familyAll": [
+          "Kamen",
+          "Creator"
+         ]
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal three cards from your decktop. Add a \"Chemy\", or a \"Kamen\" & \"Creator\" family card among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "familyAll": [
+      "Kamen",
+      "Creator"
+     ]
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "name": [
+        "Chemy"
+       ]
+      },
+      "anyType": true
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) Once per turn, when your \"Kamen\" & \"Creator\" family Spirit attacks, you can return a \"Chemy\" from your Trash to the Hand."
+   }
   ]
  },
  {

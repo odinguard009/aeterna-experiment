@@ -164,14 +164,9 @@ Object.assign(FX_ACTIONS, {
     txt: a => `during this turn, when that Spirit reduces the opposing Life, destroy an opposing Cost ${a.costLe} or less Nexus`,
     can: c => !!c.ctx.picked && c.p.spirits.includes(c.ctx.picked),
     run: async (c, a) => { const t = c.ctx.picked; if (!t || !c.p.spirits.includes(t)) { c.ctx.did = false; return; } t.lifeHitNexus = { turn: G.turnNo, costLe: a.costLe }; log(`${CARDS[t.id].name}: when it reduces the opposing Life this turn, an opposing Cost ${a.costLe} or less Nexus is destroyed.`); } },
-  MIRAGE_SET: { chk: () => true, txt: () => 'set this card as a Mirage without paying the cost (only if you have no Mirage set)',
-    can: c => !c.p.mirage && !!CARDS[c.src.id].mirage && (c.p.revealed.includes(c.src) || c.p.hand.includes(c.src)),
-    run: async c => {
-      if (!FX_ACTIONS.MIRAGE_SET.can(c)) { c.ctx.did = false; return; }
-      removeFrom(c.p.revealed, c.src); removeFrom(c.p.hand, c.src); c.src.mirage = true; c.p.mirage = c.src;
-      log(`${who(c.p)} ${c.p.cpu ? 'sets' : 'set'} a Mirage face up without paying the cost: ${CARDS[c.src.id].name}.`);
-      await fireFx(c.p, 'MIRAGE_SET', c.src, {});
-    } },
+  MIRAGE_SET: { chk: () => true, txt: () => 'set this card as a Mirage without paying the cost',
+    can: c => !!CARDS[c.src.id].mirage && (c.p.revealed.includes(c.src) || c.p.hand.includes(c.src)),
+    run: async c => { if (!FX_ACTIONS.MIRAGE_SET.can(c)) { c.ctx.did = false; return; } await setMirageFree(c.p, c.src); } },
   DEPLOY_SELF: { chk: a => a.fromTrash == null || a.fromTrash === true, txt: () => 'summon/deploy this card without paying the cost',
     can: (c, a) => (c.p.revealed.includes(c.src) || c.p.hand.includes(c.src) || (a && a.fromTrash === true && c.p.trash.includes(c.src))) && canPlaceFree(c.p, c.src),
     run: async (c, a) => {

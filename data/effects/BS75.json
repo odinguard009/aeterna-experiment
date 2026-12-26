@@ -378,7 +378,10 @@
     "optional": true,
     "actions": [
      {
-      "do": "MIRAGE_SET"
+      "do": "MIRAGE_SET",
+      "if": {
+       "mirageSet": false
+      }
      }
     ]
    },

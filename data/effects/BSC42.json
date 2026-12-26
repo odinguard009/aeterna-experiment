@@ -378,6 +378,59 @@
   }
  },
  {
+  "id": "BSC42-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "red": 1,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "DESTROY_ANY",
+      "kind": "spirit",
+      "bpLe": 3000
+     }
+    ],
+    "spiritOnly": true,
+    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 3000 BP or less Spirit. After this effect resolves, put this card face-up onto the Removed Zone."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT"
+     },
+     {
+      "do": "ONCE",
+      "key": "r",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate. When you've done so, once per turn, this Spirit can refresh."
+   }
+  ]
+ },
+ {
   "id": "BSC42-014",
   "fxComplete": true,
   "effects": [
@@ -1267,6 +1320,44 @@
     ],
     "optional": true,
     "raw": "[LV3] (When Destroyed) You can draw a card."
+   }
+  ]
+ },
+ {
+  "id": "BSC42-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "yellow": 1,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "costIn": [
+        2
+       ]
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "costIn": [
+        2
+       ]
+      }
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Yellow Core) (Six-Color Core))}} Refresh two Cost 2 Spirits you control. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },

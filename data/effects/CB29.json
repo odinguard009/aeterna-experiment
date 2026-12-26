@@ -81,6 +81,7 @@
   "id": "CB29-011",
   "fxComplete": true,
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedIf": {
    "attackStep": true,
    "oppTurn": true,

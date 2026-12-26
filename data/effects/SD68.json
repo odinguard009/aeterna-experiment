@@ -1,5 +1,57 @@
 [
  {
+  "id": "SD68-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true,
+     "hasName": "Contractor Apollon"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "DEPLOY_NAMED_TRASH_SOUL",
+      "name": "Contractor Apollon",
+      "soulOnly": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Opposing Attack Step) (Once per Turn: Same Name) Including being in Soul State, if you control any \"Contractor Apollon\", you can summon this card from the Hand. When you've done so, you can deploy one of your \"Contractor Apollon\" from Soul State, without paying the cost."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "symbolsLe": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Destroy an opposing Spirit/Ultimate with one symbol or less."
+   }
+  ]
+ },
+ {
   "id": "SD68-002",
   "fxComplete": true,
   "effects": [
@@ -101,5 +153,135 @@
     }
    ]
   }
+ },
+ {
+  "id": "SD68-006",
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Apollon"
+    ]
+   },
+   "add": true,
+   "gwCore": 1,
+   "gwColor": "red"
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 10000,
+        "match": {
+         "type": "Spirit"
+        }
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 15000,
+        "ultimate": true
+       }
+      ]
+     ],
+     "if": {
+      "not": {
+       "controlName": "Contractor Apollon"
+      }
+     }
+    },
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 20000,
+        "match": {
+         "type": "Spirit"
+        }
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "bpLe": 25000,
+        "ultimate": true
+       }
+      ]
+     ],
+     "if": {
+      "controlName": "Contractor Apollon"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD68-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true,
+     "hasName": "Contractor Apollon"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "DEPLOY_NAMED_TRASH_SOUL",
+      "name": "Contractor Apollon",
+      "soulOnly": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Opposing Attack Step) (Once per Turn: Same Name) You can summon this card from your Hand if you control \"The FlameWheelContractor Apollon\", including Soul State. When you've done so, you can deploy your \"The FlameWheelContractor Apollon\" in Soul State, without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Your counter +1, and draw a card."
+   }
+  ]
  }
 ]

@@ -125,9 +125,9 @@ function csymbols(card, inst) {
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
   const bc = !noBrave && inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
-  if (!inst || !G || G.step !== 5 || inst.exhausted || card.type !== 'Spirit') return card.cost + bc;
+  if (!inst || !G || G.step !== 5 || card.type !== 'Spirit') return card.cost + bc;
   const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
-  let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (card.families || []).some(x => (e.match.family || []).includes(x))) n += e.n;
+  let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (e.to === 'self' ? f === inst : !inst.exhausted && (card.families || []).some(x => (e.match.family || []).includes(x)))) n += e.n;      // to self: exhausted too (BSC49-019)
   return card.cost + n + bc;
 }
 

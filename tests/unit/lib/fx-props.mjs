@@ -10,7 +10,7 @@ const nid = cost => `${FIX_PREFIX}N${cost}`;                     // vanilla red 
 const FILL = `${FIX_PREFIX}F`;                                   // filler for decks
 
 /** Keys that never change what an action does on a board (the trigger gate `if` is tested with the trigger, not the action). */
-const IGNORED = new Set(['do', 'if']);
+const IGNORED = new Set(['do', 'if', 'may']);      // may: the CPU always takes it
 
 /** The shape key of an action: its verb plus its sorted keys, e.g. "DESTROY{bpLe,thenDraw}". */
 export function shapeOf(a) { return `${a.do}{${Object.keys(a).filter(k => !IGNORED.has(k)).sort().join(',')}}`; }
@@ -53,6 +53,7 @@ export function fixtureCards(cases) {
 function destroyCase(card, a) {
   if (a.ultimate) return only(a, ['ultimate']) && { body: `const before = O.spirits.length; await run(src, RA); return O.spirits.length === before ? '' : 'a non-Ultimate Spirit was destroyed by an Ultimate-only clause';` };      // v242 no Ultimate fixture: nothing may be destroyed
   if (!only(a, ['bpLe', 'costLe', 'coresLe', 'costLeSelf', 'nexus', 'costRank', 'exhaustedOnly', 'thenDraw', 'noFx', 'bpPer', 'costPerOwn'])) return null;      // bpPer: no own keyword Spirit in the fixture, so the plain bpLe bound holds
+  if (a.costLe >= 30) return null;      // "any opposing Spirit": no card costs more
   const bounds = ['bpLe', 'costLe', 'coresLe', 'costLeSelf', 'nexus', 'costRank'].filter(k => a[k] != null);
   if (bounds.length !== 1) return null;
   const k = bounds[0], ex = a.exhaustedOnly ? 'true' : 'false', draw = a.thenDraw || 0;
@@ -165,6 +166,8 @@ function simple(card, a) {
       return O.trash.length === n && O.deck.length === 7 - n ? '' : 'Crush LV' + n + ': opposing trash ' + O.trash.length;` };
       return Number.isInteger(a.n) && { body: `for (let j = 0; j < 7; j++) dk(${J(FILL)}, O); const top = O.deck.slice(0, A.n); await run(src, RA);
       if (O.trash.length !== A.n || O.deck.length !== 7 - A.n || top.some(x => !O.trash.includes(x))) return 'opposing trash ' + O.trash.length + ' deck ' + O.deck.length; if (P.trash.length) return 'own cards were discarded'; return '';` };
+    case 'BY': return only(a, ['ask', 'cost', 'then']) && ['PAY_COST', 'DISCARD_HAND'].includes(a.cost.do) && { body: `P.reserve.n = 0; P.reserve.soul = false; for (let i = 0; i < 6; i++) { dk('${FILL}'); dk('${FILL}', O); } sp('${sid(3, 3000)}', O); nx('${nid(3)}', O);
+      const snap = () => JSON.stringify([P, O].map(q => [q.hand.length, q.deck.length, q.trash.length, q.count, q.life, q.reserve.n, q.spirits.map(x => [x.id, x.cores, x.exhausted, BS.bpOf(x)]), q.nexus.map(x => [x.id, x.cores])])), b = snap(), c = await run(src, RA); if (snap() !== b) return 'something happened although the cost could not be paid'; return c.did === false ? '' : 'an unpaid cost counts as paid';` };
     case 'COUNTER': return only(a, ['n', 'max']) && { body: `await run(src, RA); const want = A.max != null ? Math.min(A.n, A.max) : A.n; if (P.count !== want) return 'count ' + P.count + ', want ' + want;
       P.count = A.max != null ? A.max : 0; if (A.max != null) { await run(src, RA); if (P.count !== A.max) return 'the counter went over its maximum'; } return '';` };
     case 'SUMMON_HAND': {      // v0.206 "You can deploy a <colour> Nexus card from your Hand, without paying the cost."

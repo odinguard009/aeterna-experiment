@@ -7582,7 +7582,11 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Astroblazer",
    "Nightling"
@@ -18110,7 +18114,11 @@
    "blue": 3
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Chrownos"
   ],
@@ -22400,7 +22408,11 @@
    "yellow": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Diva"
   ],
@@ -25776,7 +25788,11 @@
    "red": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Your Attack Step)\nWhen opposing Spirits are destroyed, you can put two cores, besides (Soul Core), from your Trash to any \"New Generation\"-named Spirits you control.\n\nDuring Set Flash - (Your Attack Step)\nBy discarding this Mirage, refresh a \"New Generation\"-named Spirit you control.\n\n[LV1] (Your Attack Step)\nWhen your \"New Generation\"-named Spirit attacks, draw a card. This effect doesn't stack.",
   "image": "CB18-052.png",
@@ -25813,7 +25829,11 @@
    "red": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{mirage|Cost 3 ( (Purple Core) (Red Core))}}\nDuring Set (Either Attack Step)\nWhen your \"Ultra Kaiju 2020\"-named Spirit would leave the Field due to the opponent, draw a card. Then, you can pay one cost to summon a Cost 8 or less \"Ultra Kaiju 2020\"-named Spirit card from your Hand/Removed Zone.\n\n[LV1] (Your Attack Step)\nWhile your \"Ultra Kaiju 2020\"-named Spirit is attacking, the opponent can't end the attack step with effects.",
   "image": "CB18-053.png",
@@ -25847,7 +25867,11 @@
    "white": 3
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{Mirage|Cost 3 ( (White Core) (White Core)}}\nDuring Set (Your Attack Step)\nWhen your White \"Zett\"-named Spirit attacks, activate a (When Summoned) effect of any Cost 6 or less \"Special Aircraft\"-named Spirit you control.\n\n[LV1] (Opposing Attack Step)\nYour life can only be reduced by one per turn by attacks of opposing Cost 4 or less Spirits.",
   "image": "CB18-054.png",
@@ -25881,7 +25905,11 @@
    "blue": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Tiga\"/\"Dyna\"/\"Gaia\"-named Spirit attacks, put a core from the Void to that Spirit.\n\n[LV1] (Your Attack Step)\nWhen your \"Tiga\"/\"Dyna\"/\"Gaia\"-named Spirit attacks, destroy an opposing Spirit with a cost equal or inferior to that Spirit's.",
   "image": "CB18-055.png",
@@ -34977,7 +35005,11 @@
    "red": 3
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "WILLE"
   ],
@@ -35235,7 +35267,11 @@
    "green": 1
   },
   "symbols": 0,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Pilot",
    "NERV"
@@ -36023,7 +36059,11 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "NERV"
   ],
@@ -38652,7 +38692,11 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [],
   "text": "{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set\nWhen cards are being banished from your deck, you can add a \"Thor\"-named card and an \"Infernal Lord\" & \"Fighting Spirit\" family card among them to your Hand, instead of banishing them.\n\n[LV1]\nWhen cards are banished from your deck, for each card banished, you can send a core from a single opposing Cost 4 or less Grandwalker Nexus to the Void.",
   "image": "CB22-053.png",

@@ -1,5 +1,5 @@
 /* an effect can resolve when at least one action that does not depend on a previous action ({"prev":true}) is possible */
-function fxCan(c, e) { return e.actions.some(a => { const d = FX_ACTIONS[a.do]; if (!d) return fxUnknown('action', a.do); return !(a.if && a.if.prev === true) && (!d.can || d.can(c, a)); }); }
+function fxCan(c, e) { return e.actions.some(a => { const d = FX_ACTIONS[a.do]; if (!d) return fxUnknown('action', a.do); return !(a.if && a.if.prev === true) && actCan(c, a); }); }
 /* run the actions of one effect. Each action sets ctx.did = false when it could not do anything; the next action can test {"prev":true/false} */
 let FX_NOW = '';
 /* Manual FAQ "About Burst" Q4 (p. 70): a Burst set by an effect cannot answer a condition that same effect meets; the set actions mark it
@@ -7,8 +7,24 @@ let FX_NOW = '';
 /** the Spirit-only flag of one action of a block: `spiritOnly` is true or the indices it covers */
 const actionSpiritOnly = (e, a) => (Array.isArray(e.spiritOnly) ? e.spiritOnly.includes(e.actions.indexOf(a)) : e.spiritOnly);
 /* v587 may: "Then, you can <action>"; nothing to do = nothing to ask. True = skipped. Also for the inner actions of ONCE, BY, CHOOSE_ONE and Show Up. */
-const maySkip = async (c, a) => !!a.may && !c.p.cpu && ((!!FX_ACTIONS[a.do].can && !FX_ACTIONS[a.do].can(c, a)) || !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key)));
+const maySkip = async (c, a) => !!a.may && !c.p.cpu && (!actCan(c, a) || !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key)));
 async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR, wave = G.wave; FX_CUR = c; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; G.wave = wave; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
+/** one action of an effect or a Burst: the count of a timesPer, the "you can" question, whose effect it is, the core and discard watchers; true = it was done */
+async function runAct(c, a) {
+  const tp = a.timesPer ? Math.min(10, Math.floor(perCount(c.p, a.timesPer.per, c.opp, c.ctx) / a.timesPer.n)) : 1;      // v592 timesPer: "for every N <per>, <action>" (count read before the first activation)
+  if (!tp) return false;
+  if (a.may && (await maySkip(c, a))) return false;
+  c.ctx.did = true; newWave();
+  const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; if (!by) G.rbFx = null; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true || c.ctx.noPrevent === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
+  for (const s of G.p[other(c.p.key)].spirits) s.lvWas = lvIndex(s);      // the level before this effect: a card depleted by it leaves from that level (official Q&A of BS57-048)
+  const cw = coreWatchBegin(), hs = c.p.hand.slice();
+  try { await actRun(c, a);
+    for (let k = 1; k < tp && !G.over; k++) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }
+    if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
+  } finally { G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
+  await coreWatchEnd(cw); await ownDiscardCheck(c, hs);
+  return c.ctx.did !== false;
+}
 async function runActions0(c, e, trg) {
   let last = false;
   if (c.src && CARDS[c.src.id]) FX_NOW = CARDS[c.src.id].name;      // the effect source named by reveal views (not game state)
@@ -20,20 +36,8 @@ async function runActions0(c, e, trg) {
     if (!fieldList(c.p).includes(c.src) && trg !== 'SUMMONED' && a.do === 'REFRESH') continue;
     if (a.if && !fxIf(c.p, c.opp, a.if, c.src ? Object.assign({}, c.ctx, { selfUid: c.src.uid, selfInst: c.src }) : c.ctx)) { if (c.src && CARDS[c.src.id]) log(`Effect · ${CARDS[c.src.id].name} effect skipped: ${ifWhy(c.p, c.opp, a.if)}`); continue; }      // task B: the skipped effect says why (display only)
     if (!FX_ACTIONS[a.do]) { fxUnknown('action', a.do); continue; }             // v0.59.4 strict effects (release: skip it)
-    const tp = a.timesPer ? Math.min(10, Math.floor(perCount(c.p, a.timesPer.per, c.opp, c.ctx) / a.timesPer.n)) : 1;      // v592 timesPer: "for every N <per>, <action>" (count read before the first activation)
-    if (!tp) { last = false; continue; }
-    if (a.may && (await maySkip(c, a))) { last = false; continue; }
-    c.ctx.did = true; newWave();
-    const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; if (!by) G.rbFx = null; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true || c.ctx.noPrevent === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
-    for (const s of G.p[other(c.p.key)].spirits) s.lvWas = lvIndex(s);      // the level before this effect: a card depleted by it leaves from that level (official Q&A of BS57-048)
-    const cw = coreWatchBegin(), hs = c.p.hand.slice();
-    try { await FX_ACTIONS[a.do].run(c, chargeAction(c, a));
-      for (let k = 1; k < tp && !G.over; k++) { newWave(); const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }
-      if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { newWave(); const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
-    } finally { G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
-    await coreWatchEnd(cw); await ownDiscardCheck(c, hs);
-    last = c.ctx.did !== false;
-    if (a.cost && !last) return;                        // v0.43: a cost that could not be paid stops the rest of the effect
+    last = await runAct(c, a);
+    if (a.cost === true && !last) return;      // v0.43 cost: true: not paid = the rest stops; after a BY the next sentence still runs
   }
 }
 /* fire a trigger. src = the card the trigger belongs to (SUMMONED/ATTACKS/MANIFEST); ctx.attacker for the ALLY_* triggers.
@@ -277,7 +281,7 @@ async function soulToNexus(p, t) {
 }
 /* v430 contractAdvent.freeGe: "(Once per Turn: Same Name) with N or more counters, treat the Soul Core as sent to the Trash" = no Soul Core needed */
 const cadvFree = (p, inst) => { const sp = CARDS[inst.id].contractAdvent; return !!sp.freeGe && p.count >= sp.freeGe && !(p.onceUsed && p.onceUsed['cadvfree:' + CARDS[inst.id].name] === G.turnNo); };
-const advTiming = (p, spec, where) => where === 'fx' ? !handFlashLocked(p) : spec.turn === 'EITHER' ? where === 'flash' && G.step === 5 : G.active === p.key;      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing; EITHER = printed (Either Attack Step): not in the Main Step
+const advTiming = (p, spec, where) => where === 'fx' ? !handFlashLocked(p) : spec.turn === 'EITHER' || spec.turn === 'OPP' ? where === 'flash' && G.step === 5 && (spec.turn !== 'OPP' || G.active !== p.key) : G.active === p.key;      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing; EITHER = printed (Either Attack Step): not in the Main Step
 const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn === G.turnNo && (CARDS[inst.id].families || []).includes('Awakened Dragon');   // Contract Field: this turn only
 const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);
 /* rules audit 2026-11-12, manual 17.0 FAQ "About Advent", question 2: no Advent onto a Brave or a Nexus that is treated as a Spirit (only a card spec with nexus:true targets p.nexus). */
@@ -474,18 +478,19 @@ function activatable(p, f, timing) {
   const inTrash = !!G && p.trash.includes(f);      // v432 zone:'trash' ACTIVATE (BS75-028): works from the Trash only
   const inMir = !!G && p.mirage === f && !!f.mirage;      // v449 zone:'mirage' ACTIVATE: works only while this card is your set Mirage
   const inFM = !!G && (p.fieldMag || []).includes(f);      // v530 Field Flash: a Magic put onto your Field (zone:'field' ACTIVATE)
-  if (!G || (!inTrash && !inMir && !inFM && !fieldList(p).includes(f))) return out;
-  const opp = G.p[other(p.key)], L = inTrash || inMir || inFM ? 0 : lvNo(f);
+  const inHand = !!G && p.hand.includes(f);      // zone:'hand' ACTIVATE: "you can summon this card from the Hand"
+  if (!G || (!inTrash && !inMir && !inFM && !inHand && !fieldList(p).includes(f))) return out;
+  const opp = G.p[other(p.key)], L = inTrash || inMir || inFM || inHand ? 0 : lvNo(f);
   if (!inTrash && card.type === 'Nexus' && nexusLocked(opp, f)) return out;      // NEXUS_LOCK
   actList(f).forEach(({ e, idx }) => {
-    if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
+    if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'hand') !== inHand || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
     if (timing && !e.timing.includes(timing)) return;
     if (e.lv && !e.nexusBrave && !e.lv.includes(L)) return;
     if (e.oc && !ocActive(f)) return;
     if (e.once && (e.oncePer === 'battle' ? usedThisBattle(f, idx) : usedThisTurn(p, f, idx, e))) return;
     if (e.invoke && (!invokeWhenOK(p, f, e.when) || !invokeCostOK(p, f, e.cost))) return;      // v0.68 Invoke: timing head + the cost paid in full (02l)
     const ctx = {};
-    if (!fxIf(p, opp, e.if, ctx)) return;
+    if (!fxIf(p, opp, e.if, { selfInst: f, srcInst: f })) return;
     if (e.cost && ((e.cost.nexusToVoid && f.cores < e.cost.nexusToVoid) || (e.cost.exhaustSelf && f.exhausted))) return;
     if (!fxCan({ p, opp, src: f, ctx }, e)) return;
     out.push({ idx, e });
@@ -527,10 +532,11 @@ async function activateFx(p, f, idx) {
   io.view({ type: 'board' }); await wait(350); await flushBursts();
   return true;
 }
+const zoneActs = p => p.trash.concat(p.hand).filter(x => (CARDS[x.id].effects || []).some(e => e.trigger === 'ACTIVATE' && (e.zone === 'trash' || e.zone === 'hand')));      // cards outside the Field with an effect to activate
 async function cpuActivate(p) {
   for (let g = 0; g < 8 && !G.over; g++) {
     let did = false;
-    for (const f of fieldList(p).concat(p.trash.filter(x => (CARDS[x.id].effects || []).some(e => e.zone === 'trash'))).slice()) {
+    for (const f of fieldList(p).concat(zoneActs(p))) {
       const a = activatable(p, f, 'MAIN').find(x => !x.e.cpuSkip && !x.e.silverWheel && (!x.e.invoke || cpuInvokeOK(p, f, x.e, 'MAIN')));   // v0.50: Silver Wheel waits for the opposing Attack Step (cpuSilverWheel)
       if (!a) continue;
       const v = await portCpu(p.key, 'activate', [f.uid]);                // v0.105.0 (M6 step 3): the host's cpuAnswer re-derives {uid, idx}

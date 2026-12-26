@@ -1,5 +1,37 @@
 [
  {
+  "id": "BSC45-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Gekiha"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When the attack of your \"Gekiha\" family Spirit reduces the opposing Life, you can draw a card."
+   }
+  ]
+ },
+ {
   "id": "BSC45-003",
   "fxComplete": true,
   "effects": [
@@ -207,6 +239,59 @@
   "mechanics": [
    "Awaken",
    "Accel"
+  ]
+ },
+ {
+  "id": "BSC45-011",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "types": [
+    "Spirit"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Clash"
+    },
+    "if": {
+     "handLe": 5
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) When your Spirits with \"Clash\"-named effects attack, if your Hand is five or less, you can draw two cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
   ]
  },
  {
@@ -1207,6 +1292,79 @@
   ]
  },
  {
+  "id": "BSC45-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Vanity Deity"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Vanity Deity",
+      "Deified General"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-050",
   "fxComplete": true,
   "effects": [
@@ -1867,6 +2025,58 @@
      }
     ],
     "raw": "[LV2] (Your Attack Step) When your Spirit with \"Assault\"-named effects attacks, you can destroy an opposing Cost 2 or less Spirit."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-081",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY_EACH_COST",
+      "costs": [
+       0,
+       2,
+       4,
+       6,
+       8
+      ],
+      "noBraveCost": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Ignoring the cost of Braves, destroy opposing Cost 0/2/4/6/8 Spirits, one of each."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
    }
   ]
  },

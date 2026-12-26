@@ -488,15 +488,53 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ()}}",
-   "During Set (When Set)",
-   "(Once per Turn: Same Name) You can set a \"Weapon Insect\" family Mirage card from your Hand, without paying the cost.",
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal five cards from your decktop.",
-   "Among them, you can add a \"Contractor Ra-Harakhti\" to the Hand.",
-   "Return any remaining cards to the deckbottom."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "green": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "MIRAGE_SET_TRASH",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Weapon Insect"
+       ]
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}} During Set (When Set) (Once per Turn: Same Name) You can set a \"Weapon Insect\" family Mirage card from your Hand, without paying the cost."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "name": [
+        "Contractor Ra-Harakhti"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Among them, you can add a \"Contractor Ra-Harakhti\" to the Hand. Return any remaining cards to the deckbottom."
+   }
   ]
  },
  {

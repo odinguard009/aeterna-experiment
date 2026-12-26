@@ -102,6 +102,79 @@
   }
  },
  {
+  "id": "BS66-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 12000,
+      "may": true
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 12000,
+      "may": true
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "kind": "bp",
+    "n": 3000,
+    "raw": "[LV2][LV3] Increase the limit of your \"BP Destruction effects\" by +3000. Also, while braved to a Brave, increase the limit of your \"BP Destruction effects\" by +5000."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "kind": "bp",
+    "n": 5000,
+    "braved": true,
+    "raw": "[LV2][LV3] Increase the limit of your \"BP Destruction effects\" by +3000. Also, while braved to a Brave, increase the limit of your \"BP Destruction effects\" by +5000."
+   }
+  ]
+ },
+ {
   "id": "BS66-008",
   "mechanics": [
    "Contract Advent"
@@ -254,6 +327,63 @@
    "After this effect resolves, summon this card without paying the cost.",
    "[LV1][LV2] (When Attacks/Blocks)",
    "You can send two cores from any opposing Spirits/Ultimates to the Reserve."
+  ]
+ },
+ {
+  "id": "BS66-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "NO_BURST_TURN",
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and put a core from the Void to this Spirit. Then, when summoned from the deck, during this turn, the opponent can't activate Burst effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 5
+       }
+      }
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "counterGe": 5
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Exhaust an opposing Spirit. If you have five counter or more, instead, heavy exhaust an opposing Spirit."
+   }
   ]
  },
  {
@@ -926,9 +1056,34 @@
    "bp": 4000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned) Exhaust an opposing Spirit/Ultimate. Then, when summoned from the deck, refresh a \"Jade Contract\" family Spirit you control."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Jade Contract"
+       ]
+      },
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) Exhaust an opposing Spirit/Ultimate. Then, when summoned from the deck, refresh a \"Jade Contract\" family Spirit you control."
+   }
   ]
  },
  {
@@ -1028,10 +1183,71 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 3 ()}} During Set Flash - (Opposing Attack Step) Once per turn, including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", by paying one cost, exhaust an opposing Spirit/Ultimate.",
-   "[LV1] (When Deployed) You can summon one of your \"Petit Lampo\" from Soul State. When you've done so, put a core from the Void to this Nexus."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "green": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true,
+     "hasNameAny": "Petit Lampo"
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1] (When Deployed) You can summon one of your \"Petit Lampo\" from Soul State. When you've done so, put a core from the Void to this Nexus."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_SUMMON",
+      "match": {
+       "name": [
+        "Petit Lampo"
+       ]
+      },
+      "pay": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Deployed) You can summon one of your \"Petit Lampo\" from Soul State. When you've done so, put a core from the Void to this Nexus."
+   }
   ]
  },
  {

@@ -20527,6 +20527,7 @@
   ],
   "rcode": "M",
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedIf": {
    "lifeReduced": true,
    "trashAllColor": "yellow"
@@ -39921,6 +39922,7 @@
   ],
   "rcode": "M",
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedOnce": true,
   "highSpeedIf": {
    "trashGe": {
@@ -40513,6 +40515,7 @@
   ],
   "rcode": "R",
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedOnce": true,
   "highSpeedIf": {
    "oppTurn": false,

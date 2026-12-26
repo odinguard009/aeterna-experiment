@@ -146,7 +146,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeHandFx(owner);      // v411 magic.lifeHand
   const b = (ctx && ctx.fromSoul) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)
   if (G.noBurst === owner.key || G.noBurst === 'both') return false;           // v0.38 "the opponent can't activate Burst effects" (this battle)
-  if (burstLocked(owner)) return false;      // v340 static NO_OPP_BURST
+  if (burstLocked(owner) || owner.noBurstTurn === G.turnNo) return false;      // v340 static NO_OPP_BURST
   if (burstKindLocked(owner, b)) return false;
   const def = CARDS[b.id].burst, opp = G.p[other(owner.key)];
   if (def && def.when === 'LIFE_ANY' && (trigger === 'LIFE_DECREASE' || trigger === 'OPP_LIFE_DECREASE')) trigger = 'LIFE_ANY'; else if (trigger === 'OPP_LIFE_DECREASE') return false;
@@ -158,7 +158,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   const cause = !also && ctx && (ctx.lost || ctx.summoned || (when === 'OPP_ATTACK' && ctx.attacker));      // the card the Burst condition names
   if (cause && (def.types ? !def.types.includes(CARDS[cause.id].type.replace('Token ', '')) : CARDS[cause.id].type === 'Nexus')) return false;
   if (def.noUlt && ctx && ctx.attacker && CARDS[ctx.attacker.id].type === 'Ultimate') return false;   // v0.71 "After an opposing Spirit attacks" (not "Spirit/Ultimate")
-  if (!def.actions.some(a => { c.spiritOnly = actionSpiritOnly(def, a); return !FX_ACTIONS[a.do].can || FX_ACTIONS[a.do].can(c, a); })) return false;
+  if (!def.actions.some(a => { c.spiritOnly = actionSpiritOnly(def, a); return actCan(c, a); })) return false;
   const use = owner.cpu ? true : (await ask({
     title: '💥 Burst', peek: true, wide: true, html: `${esc(CARDS[b.id].name)} can be activated (${esc(BURST_WHEN[def.when])}): ${esc(fxDescribe(def))}.`, cards: cardIds([b]),
     buttons: [{ label: 'Activate Burst', cls: 'primary', value: true }, { label: 'Keep it set', cls: 'cancel', value: false }]
@@ -169,22 +169,22 @@ async function maybeBurst1(owner, trigger, ctx) {
   log(`${who(owner)} ${owner.cpu ? 'activates' : 'activate'} Burst: ${CARDS[b.id].name}!`);
   io.view({ type: 'board' });
   G.resolving = (G.resolving || 0) + 1;
-  const outerFx = FX_CUR; FX_CUR = c;      // actions that walk the field read the resolving block's Spirit-only flag from here
+  let last = c.ctx.did !== false; const outerFx = FX_CUR, wave = G.wave; FX_CUR = c;      // actions that walk the field read the resolving block's Spirit-only flag from here
   const oppBefore = opp.spirits.filter(x => CARDS[x.id].type !== 'Nexus');      // v440 OPP_LEFT_BY_BURST
   try {
     for (const a of def.actions) {
       if (G.over) break;
-      c.ctx.prev = c.ctx.did !== false; c.ctx.did = true;      // v435 {prev:true} between Burst actions
+      c.ctx.prev = last; last = false;      // v435 {prev:true} between Burst actions
       c.spiritOnly = actionSpiritOnly(def, a);
       if (a.if && !fxIf(owner, opp, a.if, c.ctx)) continue;
-      await FX_ACTIONS[a.do].run(c, a);
+      last = await runAct(c, a);
       io.view({ type: 'board' });
     }
     const leftN = oppBefore.filter(x => !opp.spirits.includes(x)).length; if (leftN && !G.over) await fireFx(owner, 'OPP_LEFT_BY_BURST', null, { n: leftN });
     if (def.thenFlash && !G.over) await burstFlash(owner, b);
     if (def.thenMain && !G.over) await burstFlash(owner, b, 'main');
   } finally {
-    G.resolving--; FX_CUR = outerFx;
+    G.resolving--; FX_CUR = outerFx; G.wave = wave;
     owner.limbo = null;
     if (!fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b)) owner.trash.push(b);   // a used Magic / Spirit that was not summoned goes to the Trash
   }

@@ -446,7 +446,7 @@ FX_ACTIONS.NO_BP_DESTROY = { chk: () => true, txt: () => "can't be destroyed by 
   run: async c => { c.src.noBpDestroy = G.battleNo; log(`${CARDS[c.src.id].name} can't be destroyed by BP comparison during this battle.`); } };
 /* v162 "target an opposing <costLe> Spirit. It must attack at the start of the step if possible": mark mustAtk = turn number; startAttackFx (09-cpu) makes it attack once the Start steps are over */
 FX_ACTIONS.MUST_ATTACK_OPP = { chk: a => a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30), txt: a => `an opposing ${a.costLe != null ? 'Cost ' + a.costLe + ' or less ' : ''}Spirit must attack at the start of the step if possible`,
-  cands: (c, a) => c.opp.spirits.filter(t => !t.exhausted && !fxImmune(c.opp, t) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),
+  cands: (c, a) => c.opp.spirits.filter(t => !t.exhausted && t.mustAtk !== G.turnNo && !fxImmune(c.opp, t) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),
   can: (c, a) => FX_ACTIONS.MUST_ATTACK_OPP.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.MUST_ATTACK_OPP.cands(c, a), t = L.length && await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit (glowing).`);
@@ -493,7 +493,7 @@ const blockedInferior = (D, att, s) => flagActive(D, 'NO_BLOCK_INFERIOR', s, (e,
 /* v213 STATIC UNBLOCKABLE_LOW {bpLe} ("all your Spirits can't be blocked by opposing N BP or less Spirits"): the blocker filter
    asks the attacker's side for the flag, honouring lv/if and the to self|own scope. */
 const unblockableLow = (A, att, s) => { if (!A || !att) return false; const L = lvNo(att), opp = G.p[other(A.key)];
-  return fieldList(A).some(f => (f === att || A.spirits.includes(f) || A.nexus.includes(f)) && fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'UNBLOCKABLE_LOW'
+  return withMirage(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'UNBLOCKABLE_LOW' && mirZoneOK(A, f, e)
     && (e.to !== 'self' || f === att) && !(e.lv && !e.lv.includes(f === att ? L : lvNo(f))) && (!e.oc || ocActive(f)) && fxIf(A, opp, e.if, { selfInst: f })
     && !(isUlt(s) && blockedByNoUlt(f.id)) && (e.noSoul ? !s.soul : e.notHighest ? bpOf(s) < Math.max(...G.p[other(A.key)].spirits.map(bpOf)) : e.noAdvent ? !s.under.length : e.blockerType ? CARDS[s.id].type === e.blockerType : e.coresLe != null ? totalCores(s) <= e.coresLe : bpOf(s) <= e.bpLe) && (!e.match || fxMatch(CARDS[att.id], e.match, att)))); };      // v213      // v0.195 "can't block Spirits with BP inferior to this Spirit's"
 const shamanNoBlock = (att, s) => {      // v201 NO_BLOCK_SHAMAN: Spirits summoned via Shamanism this turn can't be blocked by opposing Cost N or less Spirits

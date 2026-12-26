@@ -116,19 +116,85 @@
  },
  {
   "id": "CB28-005",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Dorat\"/\"Ghidorah\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Destroy an opposing 7000 BP or less Spirit. By paying two costs, increase the limit of this \"BP Destruction effect\" by +5000. Then, once per turn, your counter +1.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "Destroy an opposing Nexus, and the effects of the destroyed Nexus can't activate."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Dorat",
+    "SpaceSuperKaiju King Ghidorah",
+    "Mecha-King Ghidorah",
+    "Keizer Ghidorah",
+    "Desghidorah",
+    "HighDimensionalKaiju Ghidorah",
+    "ApostleKing King Ghidorah",
+    "King Ghidorah (",
+    "King Ghidorah -",
+    "King Ghidorah ［"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 12000
+       }
+      ]
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "if": {
+       "prev": false
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "c",
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing 7000 BP or less Spirit. By paying two costs, increase the limit of this \"BP Destruction effect\" by +5000. Then, once per turn, your counter +1."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "noFx": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB28-008",
@@ -213,20 +279,124 @@
   }
  },
  {
+  "id": "CB28-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and put a core from the Void to this Spirit. Also, if you have six counters or more, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "family": [
+        "Android",
+        "Machine Beast"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB28-023",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"MechaGodzilla\"/\"Type-3 Kiryu\" & C2 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1. Then, discard an opposing Burst, and when you couldn't discard, if you have eight counters or more, during this battle, this Spirit gains an extra White symbol.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "You can return an opposing Spirit/Nexus to the Hand."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "MechaGodzilla",
+    "Type-3 Kiryu"
+   ],
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "white",
+      "self": true,
+      "battle": true,
+      "if": {
+       "prev": false,
+       "counterGe": 8
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, discard an opposing Burst, and when you couldn't discard, if you have eight counters or more, during this battle, this Spirit gains an extra White symbol."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "hand"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, discard an opposing Burst, and when you couldn't discard, if you have eight counters or more, during this battle, this Spirit gains an extra White symbol."
+   }
+  ]
  },
  {
   "id": "CB28-024",
@@ -246,19 +416,103 @@
  },
  {
   "id": "CB28-025",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"MechaGodzilla\"/\"Type-3 Kiryu\" & C4 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "Return an opposing Spirit to the deckbottom, and when returns, once per turn, put two cores from the Void to this Spirit.",
-   "During OC & During Advent [LV1][LV2] (When Attacks/Blocks)",
-   "Once per turn, at the end of battle, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "MechaGodzilla",
+    "Type-3 Kiryu"
+   ],
+   "counterGe": 4,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     },
+     {
+      "do": "ONCE",
+      "key": "v",
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 2,
+        "to": "self"
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     },
+     {
+      "do": "ONCE",
+      "key": "v",
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 2,
+        "to": "self"
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit refreshes."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoBlocks": true,
+    "oc": true,
+    "once": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit refreshes."
+   }
+  ]
  },
  {
   "id": "CB28-CX01",

@@ -1456,17 +1456,55 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ()}}",
-   "During Set (When Set)",
-   "(Once per Turn: Same Name) You can set a \"Weapon Insect\" family Mirage card from your Hand, without paying the cost.",
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal five cards from your decktop.",
-   "Among them, you can add a \"Contractor Ra-Harakhti\" to the Hand.",
-   "Return any remaining cards to the deckbottom."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "green": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "MIRAGE_SET_TRASH",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Weapon Insect"
+       ]
+      }
+     }
+    ],
+    "raw": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}} During Set (When Set) (Once per Turn: Same Name) You can set a \"Weapon Insect\" family Mirage card from your Hand, without paying the cost."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "name": [
+        "Contractor Ra-Harakhti"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Among them, you can add a \"Contractor Ra-Harakhti\" to the Hand. Return any remaining cards to the deckbottom."
+   }
+  ]
  },
  {
   "id": "BS72-027",
@@ -5497,18 +5535,101 @@
   "image": "BS73-005.png",
   "block": "73",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "Once per turn, you can reveal two cards from your decktop.",
-   "Among them, add a \"Rekka\" family card to the Hand.",
-   "Discard any remaining cards.",
-   "When cards are added to the Hand via this effect, your counter +1.",
-   "[LV2][LV3] (When Attacks)",
-   "You can target and attack an opposing Spirit.",
-   "Also, by sending your  to the Trash, during this battle, this Spirit gains +10000 BP."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "r",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "family": [
+        "Rekka"
+       ]
+      },
+      "rest": "trash"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal two cards from your decktop. Among them, add a \"Rekka\" family card to the Hand. Discard any remaining cards. When cards are added to the Hand via this effect, your counter +1."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "r",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "family": [
+        "Rekka"
+       ]
+      },
+      "rest": "trash"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. Also, by sending your (Soul Core) to the Trash, during this battle, this Spirit gains +10000 BP."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit",
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_CORE_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "BP_PLUS",
+        "n": 10000,
+        "battle": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. Also, by sending your (Soul Core) to the Trash, during this battle, this Spirit gains +10000 BP."
+   }
+  ]
  },
  {
   "id": "BS73-006",
@@ -6217,17 +6338,100 @@
   "image": "BS73-018.png",
   "block": "73",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can discard a card from your decktop. When you've done so, you can draw a card.",
-   "[LV1][LV2][LV3] This Spirit's symbol is also treated as Red.",
-   "[LV3] (Your Attack Step) (Can't Stack) All your Cost 8 or more \"Heavenly Demon King\" family Spirits gain an extra Red symbol."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "m",
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "m",
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "color": "red",
+    "n": 1,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Heavenly Demon King"
+     ],
+     "costGe": 8
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS73-019",
@@ -8362,17 +8566,55 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Parvati\"|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Manifests)",
-   "Your counter +1.",
-   "Then, during this turn, an opposing Spirit/Ultimate can't attack/block.",
-   "[LV1][LV2][LV3] (Start of Your Attack Step)",
-   "(Can't Stack) You can set a \"Hunter Beast\" family Mirage card from your Hand/Trash, without paying the cost"
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "manifest": {
+   "name": "Contractor Parvati",
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "actions": [
+     {
+      "do": "MIRAGE_SET_TRASH",
+      "from": "handOrTrash",
+      "match": {
+       "family": [
+        "Hunter Beast"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Start of Your Attack Step) (Can't Stack) You can set a \"Hunter Beast\" family Mirage card from your Hand/Trash, without paying the cost"
+   }
+  ]
  },
  {
   "id": "BS73-047",
@@ -9840,7 +10082,8 @@
       "Prismwing"
      ]
     },
-    "spiritOnly": true
+    "spiritOnly": true,
+    "to": "own"
    },
    {
     "trigger": "STATIC",
@@ -10982,7 +11225,8 @@
       "n": 1,
       "ask": true
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] (Your Main Step) (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, you can send out one of your \"Fungal Bed\" Tokens."
    },
    {
     "trigger": "OPP_SUMMONED",
@@ -12179,6 +12423,7 @@
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedOnce": true,
   "highSpeedIf": {
    "step": "ATTACK",
@@ -14250,14 +14495,32 @@
   "mechanics": [
    "Soul Burst"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
   "effects": [
    {
     "trigger": "ATTACKS",
-    "alsoBlocks": true,
     "lv": [
      1,
      2
     ],
+    "alsoBlocks": true,
     "actions": [
      {
       "do": "VOID_TO_CARD",
@@ -14266,18 +14529,37 @@
      }
     ],
     "raw": "[LV1][LV2] (When Attacks/Blocks) Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "mode": "floor3",
+    "match": {
+     "family": [
+      "Ninja Gale"
+     ]
+    },
+    "spiritOnly": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LV_COST_FIXED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Ninja Gale"
+     ]
+    },
+    "spiritOnly": true
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After the opposing Hand increases via an opposing effect}} Heavy exhaust an opposing Spirit/Ultimate. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] Including when being summoned, your \"Ninja Gale\" family Spirits' level costs can't be changed, and can't have their number of cores brought to less than three due to opposing effects."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS74-030",
@@ -14495,7 +14777,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SET_UNAFFECTED",
+    "flag": "SET_NO_DISCARD",
     "to": "self"
    },
    {
@@ -20508,7 +20790,10 @@
     "optional": true,
     "actions": [
      {
-      "do": "MIRAGE_SET"
+      "do": "MIRAGE_SET",
+      "if": {
+       "mirageSet": false
+      }
      }
     ]
    },
@@ -32906,7 +33191,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SET_UNAFFECTED"
+    "flag": "SET_NO_DISCARD"
    }
   ],
   "trashTrigger": {
@@ -34693,17 +34978,72 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can three cards from your decktop. Among them, besides any \"Chamaeleopus\", add an \"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family card to the Hand. Return any remaining cards to the deckbottom.",
-   "[LV1][LV2][LV3] (Your Main Step)",
-   "When you're summoning an originally Cost 6 or more Spirit card, this Spirit gains two extra Red symbols.",
-   "[LV2][LV3]",
-   "This Spirit's color and symbol are also treated as Blue."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Astral Soul",
+        "Astral Deity",
+        "Galaxian"
+       ],
+       "notName": [
+        "Chamaeleopus"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can three cards from your decktop. Among them, besides any \"Chamaeleopus\", add an \"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": "red",
+    "n": 2,
+    "match": {
+     "costGe": 6,
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "colors": [
+     "blue"
+    ],
+    "color": true,
+    "symbol": true
+   }
+  ]
  },
  {
   "id": "BSC49-004",
@@ -35658,17 +35998,37 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV2][LV3] (Either Attack Step)",
-   "This Spirit's cost gets +3.",
-   "During Brave [LV3] (When Attacks)",
-   "Once per turn, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "COST_PLUS",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "n": 3
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "braved": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "During Brave [LV3] (When Attacks) Once per turn, this Spirit can refresh."
+   }
+  ]
  },
  {
   "id": "BSC49-020",
@@ -38257,15 +38617,55 @@
    "bp": 2000,
    "costGe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can discard your entire Hand (at least one card). When you've done so, draw a card for each card in the opposing Hand.",
-   "During Brave",
-   "Once per turn, when the opposing Hand increases, or cards are put onto the opposing Removed Zone, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_ALL_HAND"
+     },
+     {
+      "do": "DRAW",
+      "perOppHand": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) You can discard your entire Hand (at least one card). When you've done so, draw a card for each card in the opposing Hand."
+   },
+   {
+    "trigger": "OPP_HAND_UP",
+    "braved": true,
+    "once": true,
+    "onceKey": "hu",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_REMOVED",
+    "braved": true,
+    "once": true,
+    "onceKey": "hu",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC49-063",

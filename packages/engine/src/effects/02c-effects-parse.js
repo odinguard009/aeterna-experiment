@@ -40,7 +40,7 @@ async function summonPaid(p, inst, opts) {                  // official: "summon
   let plan = null;
   if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; }
   if (p.limbo === inst) p.limbo = null; trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;
-  summon(p, inst, plan, opts); p.simul = null; if (!(opts && opts.noTribute)) await tributePay(p, inst); io.view({ type: 'board' }); await wait(350);
+  summon(p, inst, plan, opts); if (opts && opts.hs) inst.viaHS = true; p.simul = null; if (!(opts && opts.noTribute)) await tributePay(p, inst); io.view({ type: 'board' }); await wait(350);
   if (!G.over && fieldList(p).includes(inst)) await fireFx(p, 'SUMMONED', inst, opts && opts.noFx ? { noSelfFx: true } : undefined);
   return true;
 }
@@ -56,7 +56,7 @@ async function tributePay(p, inst) {      // v0.182 Tribute: after the cost is p
   checkDepletion(p);
 }
 const summonBy = (p, inst, pay, opts) => pay ? summonPaid(p, inst, opts) : summonFree(p, inst, opts);
-const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses', NameAll: 'named cards (incl. Soul State/pre-advent)', SpiritNexus: 'Spirits/Nexuses', Milled: 'cards discarded from the deck', EventN: 'cards drawn / added to the Hand' };
+const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses', NameAll: 'named cards (incl. Soul State/pre-advent)', SpiritNexus: 'Spirits/Nexuses', Milled: 'cards discarded from the deck', EventN: 'cards drawn', Destroyed: 'destroyed' };
 function fxDescribe(e) { return (e.invoke && e.cost ? invokeCostText(e.cost) + ' ▶ ' : '') + e.actions.map(a => (a.timesPer ? `for every ${a.timesPer.n} ${PER_TXT[a.timesPer.per.type]}${a.timesPer.per.side === 'opp' ? ' the opponent has' : ''}, ` : '') + (a.may ? 'you can ' : '') + FX_ACTIONS[a.do].txt(a) + (a.againPer ? ` (once more for every ${a.againPer.n} ${PER_TXT[a.againPer.per.type]}${a.againPer.per.side === 'opp' ? ' the opponent has' : ''})` : '')).join(', then '); }
 const BURST_WHEN = { LIFE_DECREASE: 'After your Life is reduced', LIFE_ANY: 'After your Life or the opposing Life is reduced', ALLY_DESTROYED: 'After your Spirit is destroyed by the opponent', ALLY_LOST: 'After your Spirit is depleted/destroyed by the opponent', OPP_SUMMON_FX: "After an opposing Spirit's (When Summoned) effect activates", OPP_HAND_UP: 'After the opposing Hand increases with an opposing effect', OPP_ATTACK: 'After an opposing Spirit attacks', OPP_SUMMON_ADV_FX: "After an opposing Spirit's (When Summoned/Advents) effect resolves" };   // v0.71 OPP_ATTACK, OPP_SUMMON_ADV_FX
 function parseCond(c) {
@@ -78,7 +78,7 @@ function parseCond(c) {
       || (k === 'ownDestroyedTurn' && (typeof v === 'boolean' || (!!v && typeof v === 'object' && Object.keys(v).every(y => ['color', 'hasTrigger'].includes(y)) && (v.color == null || COLORS.includes(v.color)) && (v.hasTrigger == null || FX_TRIGGERS.includes(v.hasTrigger)))))      // v206: the object form filters {color, hasTrigger}
       || (k === 'allHave' && allHaveShapeOK(v) && Object.keys(v).every(y => ['family', 'familyAny', 'team', 'costIn', 'color', 'spiritsOnly', 'nexusOnly'].includes(y)))
       || (k === 'ctrlFamily' && !!v && typeof v === 'object' && Array.isArray(v.any) && v.any.length > 0 && v.any.every(x => typeof x === 'string' && x) && typeof v.is === 'boolean' && Object.keys(v).every(y => ['any', 'is', 'withNexus', 'withMirage', 'soul'].includes(y)) && (v.withNexus == null || v.withNexus === true) && (v.soul == null || v.soul === true));   // v0.88 S1 (02p)
-    const okSym = ((k === 'pickedCostIn' || k === 'counterIn') && Array.isArray(v) && v.length > 0 && v.length <= 8 && v.every(Number.isInteger)) || k === 'symbolsOnGe' && !!v && typeof v === 'object' && COLORS.includes(v.color) && Number.isInteger(v.n) && v.n >= 1 && v.n <= 10 && Object.keys(v).every(y => ['color', 'n'].includes(y));      // v0.168
+    const okSym = ((k === 'pickedCostIn' || k === 'counterIn') && Array.isArray(v) && v.length > 0 && v.length <= 16 && v.every(Number.isInteger)) || k === 'symbolsOnGe' && !!v && typeof v === 'object' && COLORS.includes(v.color) && Number.isInteger(v.n) && v.n >= 1 && v.n <= 10 && Object.keys(v).every(y => ['color', 'n'].includes(y));      // v0.168
     const okMirCol = k === 'mirageColor' && Array.isArray(v) && v.length > 0 && v.every(y => COLORS.includes(y));      // v364
     const okOnlySym = k === 'onlySymbols' && COLORS.includes(v);      // v0.179
     const okByOwn = k === 'byOwnFx' && !!v && typeof v === 'object' && Array.isArray(v.family) && v.family.length > 0 && v.family.every(x => typeof x === 'string' && x);
@@ -151,7 +151,7 @@ function parseEffects(arr) {
     if (e.trigger === 'STATIC' && e.flag === 'REMAIN_MILL_OPP') { if (e.every === true) o.every = true; if (e.battle === true) o.battle = true; }
     if (e.trigger === 'STATIC' && e.flag != null) {
       if (!STATIC_FLAGS.includes(e.flag)) return { error: `STATIC "flag" must be one of ${STATIC_FLAGS.join(', ')}` };
-      o.flag = e.flag; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH') return { error: 'STATIC "to":"opp" is only for CANT_ATTACK / CANT_BLOCK / FX_SUMMON_EXHAUSTED / SUMMON_EXHAUSTED / NO_REFRESH' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) o.braved = true;      // v0.60 [When Braved] static effects
+      o.flag = e.flag; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH') return { error: 'STATIC "to":"opp" is only for CANT_ATTACK / CANT_BLOCK / FX_SUMMON_EXHAUSTED / SUMMON_EXHAUSTED / NO_REFRESH' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) o.braved = true;      // v0.60 [When Braved] static effects
       if (e.flag === 'UNAFFECTED' && e.exceptOwn === true) o.exceptOwn = true;      // v566 unaffected by every effect except its own (own side too)
       if (e.spiritFx === true && e.flag === 'NO_END_ATTACK') o.spiritFx = true;      // v623 "can't end the Attack Step via Spirit effects"
       if (e.flag === 'UNAFFECTED' && e.soulToo === true) o.soulToo = true;      // v460 also while in Soul State
@@ -227,7 +227,7 @@ function parseEffects(arr) {
         o.n = e.n;
       }
       if (e.flag === 'COST_PLUS') {                               // v529 "the cost of every <match> Spirit in refreshed state you control gets +n" (ccost, 02z)
-        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3 || !o.match) return { error: 'COST_PLUS needs "n" (1-3) and a "match"' };
+        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3 || !o.match !== (o.to === 'self')) return { error: 'COST_PLUS needs "n" (1-3), a "match" with to: own' };
         o.n = e.n;
       }
       if (e.flag === 'MAGIC_COST_EXHAUST') {                      // v528 "treat up to n costs of a <match> Magic as paid by exhausting this Nexus" (magicDiscount, 02z)
@@ -293,7 +293,7 @@ function parseEffects(arr) {
         o.match = e.match; o.pay = e.pay; if (e.cost === true) o.cost = true; }
       }
       if (e.flag === 'NO_OPP_BURST') {                            // v340 "while your <match> Spirit is attacking/battling, the opponent can't activate Bursts"
-        if (!hasMatch(e.match) || !['attacking', 'battling'].includes(e.mode)) return { error: 'NO_OPP_BURST needs a "match" and "mode" attacking/battling' };
+        if (e.mode !== 'step' && (!hasMatch(e.match) || !['attacking', 'battling'].includes(e.mode))) return { error: 'NO_OPP_BURST needs "match" and "mode"' };
         o.match = e.match; o.mode = e.mode; if (e.burstType === 'Spirit') o.burstType = 'Spirit';
       }
       if (STATIC_PARSE[e.flag]) { const r = STATIC_PARSE[e.flag](e, o); if (r) return { error: `${e.flag}: ${r}` }; }
@@ -361,7 +361,7 @@ function parseEffects(arr) {
         if (e.zeroBp === true) o.zeroBp = true;
         if (e.bySrc != null) { const b = e.bySrc; if (!b || typeof b !== 'object' || (b.type != null && !['Spirit', 'Magic'].includes(b.type)) || (b.family != null && !(Array.isArray(b.family) && b.family.length && b.family.length <= 4 && b.family.every(x => typeof x === 'string'))) || (b.type == null && b.family == null && b.self !== true)) return { error: '"bySrc" must look like {"type":"Spirit","family":["X"]}' }; o.bySrc = { type: b.type, family: b.family, self: b.self === true || undefined }; }
       }
-      if (e.zone === 'hand' && zoneHas('hand', e.trigger)) o.zone = 'hand';
+      if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';
       if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field' && e.trigger === 'ACTIVATE') o.zone = 'field'; if (e.zone === 'mirage' && (e.trigger === 'ACTIVATE' || e.trigger === 'END_STEP' || e.trigger === 'OPP_END_STEP' || e.trigger === 'ALLY_ATTACKS' || e.trigger === 'OPP_REMOVED' || e.trigger === 'OWN_DISCARD' || e.trigger === 'ALLY_SUMMONED' || e.trigger === 'COUNTER_UP')) o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
            // v432 ACTIVATE from the Trash (BS75-028)
       if (['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")

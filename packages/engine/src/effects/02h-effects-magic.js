@@ -8,7 +8,7 @@
    STATIC NO_END_ATTACK flag for the attacker (Sunya Lv3, Crimson Crater Lv2); checked when the Magic is used and again when the battle ends.
    --------------------------------------------------------------------- */
 function endAttackLocked(by, src) {                  // true = "by" can't end the current Attack Step via effects (of card src)
-  if (G && by && G.p[other(by.key)].noEndTurn === G.turnNo) return true;      // v673 OPP_NO_END_ATTACK_TURN
+  if (G && by && (G.p[other(by.key)].noEndTurn === G.turnNo || (G.attacker && G.battleNo != null && G.p[other(by.key)].noEndBattle === G.battleNo))) return true;      // v673 OPP_NO_END_ATTACK_TURN
   const att = G && G.attacker, owner = att && ownerOf(att), spirit = !!src && CARDS[src.id].type === 'Spirit';
   return !!owner && owner !== by && (flagActive(owner, 'NO_END_ATTACK', att, e => !e.spiritFx || spirit) || mirageEndLock(owner, att));      // v623 spiritFx: only Spirit effects are locked      // v461 Mirage "During Set" noEnd
 }
@@ -56,12 +56,12 @@ Object.assign(FX_ACTIONS, {
     targets: (c, a) => c.p.nexus.filter(n => isGW(n) && !n.soul && fxMatch(CARDS[n.id], a.match)),
     can: (c, a) => !!soulSource(c.p) && FX_ACTIONS.SOUL_TO_NEXUS_THEN.targets(c, a).length > 0,
     run: async (c, a) => {
-      const T = FX_ACTIONS.SOUL_TO_NEXUS_THEN.targets(c, a), again = a.then.some(x => !FX_ACTIONS[x.do].can || FX_ACTIONS[x.do].can(c, x));
+      const T = FX_ACTIONS.SOUL_TO_NEXUS_THEN.targets(c, a), again = a.then.some(x => actCan(c, x));
       if (!soulSource(c.p) || !T.length) { c.ctx.did = false; return; }
       const go = c.p.cpu ? again : await ask({ title: `✨ ${esc(_pn(c))}`, html: `Send your Soul Core to ${esc(CARDS[T[0].id].name)} and activate the effect once more?`,
         buttons: [{ label: 'Send the Soul Core', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key);
       if (!go || !(await soulToNexus(c.p, T[0]))) { c.ctx.did = false; return; }
-      for (const x of a.then) { if (G.over) return; if (!FX_ACTIONS[x.do].can || FX_ACTIONS[x.do].can(c, x)) await FX_ACTIONS[x.do].run(c, x); }
+      for (const x of a.then) { if (G.over) return; if (actCan(c, x)) await actRun(c, x); }
     } },
   /* v540 END_ATTACK_NOW: "immediately end the Attack Step" (BSC32-038 Flash). Same lock as END_ATTACK_AFTER_BATTLE; the battle in progress still resolves, then the loops stop. */
   END_ATTACK_NOW: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'immediately end the Attack Step',
@@ -93,13 +93,13 @@ Object.assign(FX_ACTIONS, {
       for (const t of picked) if (c.opp.spirits.includes(t)) { removeSpirit(c.opp, t, 'destroyed', true); c.ctx.destroyed.push(t); }
       checkDepletion(c.opp); c.ctx.did = c.ctx.destroyed.length > 0; io.view({ type: 'board' });
     } },
-  SYMBOLS_ZERO_OPP: { chk: a => (a.color == null || COLORS.includes(a.color)) && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 0 && a.bpLe <= 30000)) && (a.pick == null || (a.pick === true && a.color == null)) && Object.keys(a).every(k => ['do', 'if', 'color', 'bpLe', 'pick', 'force'].includes(k)),
+  SYMBOLS_ZERO_OPP: { chk: a => (a.color == null || COLORS.includes(a.color)) && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 0 && a.bpLe <= 30000)) && (a.pick == null || (a.pick === true && a.color == null)) && (a.ult == null || (a.ult === true && a.pick === true)) && Object.keys(a).every(k => ['do', 'if', 'color', 'bpLe', 'pick', 'force', 'ult'].includes(k)),
     txt: a => a.color ? `during this turn, every opposing ${a.bpLe || 0} BP or less Spirit loses a ${cap(a.color)} symbol` : a.pick ? (a.bpLe == null ? 'during this turn, the symbols of an opposing Spirit become zero' : `target a colour; every opposing ${a.bpLe} BP or less Spirit loses a symbol of that colour during this step`) : 'during this turn, the symbol of every opposing Spirit/Ultimate is fixed as zero',
     can: c => c.opp.spirits.length > 0,
     run: async (c, a) => {
       if (!c.opp.spirits.length) { c.ctx.did = false; return; }
       if (a.pick && a.bpLe == null) {      // "an opposing Spirit's symbols become zero"
-        const L = c.opp.spirits.filter(t => !isUlt(t) && !fxImmune(c.opp, t, c)), t = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => +(y === G.attacker) - +(x === G.attacker) || attackSymbols(y) - attackSymbols(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit; its symbols become zero (glowing).`);
+        const L = c.opp.spirits.filter(t => (a.ult || !isUlt(t)) && (a.force || !fxImmune(c.opp, t, c))), t = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => +(y === G.attacker) - +(x === G.attacker) || attackSymbols(y) - attackSymbols(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit; its symbols become zero (glowing).`);
         if (!t) { c.ctx.did = false; return; }
         t.symZeroTurn = G.turnNo; log(`${_pn(c)}: the symbols of ${poss(c.opp)} ${CARDS[t.id].name} are zero until the end of the turn.`); io.view({ type: 'board' }); return;
       }
@@ -142,9 +142,14 @@ async function trashMirageSet(c, x) {
   if (!card.mirage || p.mgTurn[card.name] === G.turnNo || !p.trash.includes(x)) return;
   if (!p.cpu && !await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash. Set it as your Mirage without paying the cost${p.mirage ? ' (your set Mirage returns to the Hand)' : ''}?`, cards: cardIds([x]), buttons: [{ label: 'Set Mirage', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) return;
   p.mgTurn[card.name] = G.turnNo;
-  if (p.mirage) { const o = p.mirage; o.mirage = false; p.mirage = null; p.hand.push(o); log(`${CARDS[o.id].name} returns to the Hand (${who(p)}).`); handUp(p, 1); }
-  removeFrom(p.trash, x); x.mirage = true; p.mirage = x;
-  log(`${who(p)} ${p.cpu ? 'sets' : 'set'} a Mirage face up without paying the cost: ${card.name}.`);
+  await setMirageFree(p, x);
+}
+/** set x (Hand, Trash or a revealed card) as the Mirage without paying; the Mirage set before returns to the Hand */
+async function setMirageFree(p, x) {
+  for (const z of [p.hand, p.trash, p.revealed]) removeFrom(z, x);
+  if (p.mirage) { const o = p.mirage; o.mirage = false; p.hand.push(o); log(`${CARDS[o.id].name} returns to the Hand (${who(p)}).`); handUp(p, 1); }
+  x.mirage = true; p.mirage = x;
+  log(`${who(p)} ${p.cpu ? 'sets' : 'set'} a Mirage face up without paying the cost: ${CARDS[x.id].name}.`);
   await fireFx(p, 'MIRAGE_SET', x, {}); io.view({ type: 'board' });
 }
 async function sentToTrashFx(c, cards, from) {

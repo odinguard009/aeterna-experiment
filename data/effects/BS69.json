@@ -567,6 +567,61 @@
   }
  },
  {
+  "id": "BS69-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "controlName": "Contractor Hades"
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS"
+       }
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your Main Step, if you control any \"Contractor Hades\", by discarding a card from your Hand, summon this card from the Trash."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "if": {
+       "hasName": "Contractor Hades"
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, including being in Soul State, if you control any \"Contractor Hades\", send a core from any opposing Spirit/Ultimate to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "BS69-014",
   "effects": [
    {
@@ -609,6 +664,65 @@
   "residual": [
    "{{mirage|Cost 3 ()}} During Set When opposing Spirit/Ultimate would become the target of your \"Seize Glory\", during this turn, the target becomes 7000 BP.",
    "[LV1][LV2] (When Summoned) (Once per turn: Same Name) You can flip one of your exactly-named \"DragonKnight Grandstone\". (All cores on it are sent to the Void.)"
+  ]
+ },
+ {
+  "id": "BS69-017",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "controlName": "Contractor Hades"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your Main Step, if you control any \"Contractor Hades\", you can summon this card from the Trash."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2,
+      "may": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Your counter +1. Then, you can send two cores from an opposing Spirit/Ultimate to the Reserve."
+   }
   ]
  },
  {
@@ -1284,6 +1398,7 @@
    }
   ],
   "highSpeed": true,
+  "highSpeedAny": true,
   "highSpeedOnce": true,
   "highSpeedIf": {
    "step": "ATTACK",
@@ -2261,7 +2376,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SET_UNAFFECTED",
+    "flag": "SET_NO_DISCARD",
     "if": {
      "nexusGe": {
       "n": 1,
