@@ -85,6 +85,7 @@ document.addEventListener('click', e => {
   else if (a === 'db-save') dbSave();                                                                              // v0.119.0: explicit Save (auto-save stays)
   else if (a === 'go-decks') { DK_MENU = -1; if ($('view-deckbuilder')) { dbSheet(''); dbSave(true); } switchView('view-decks'); }   // v0.99 U8a: also from the phone deck sheet
   else if (a.startsWith('dk-')) { if (a !== 'dk-more' && $('dk-msg')) $('dk-msg').textContent = ''; dkAct(a, v); }
+  else if (a.startsWith('ab-')) abAct(a, v);
   else if (a === 'go-lobby') switchView('view-lobby');
   else if (a === 'go-play') switchView('view-play');
   else if (a === 'go-settings' || a === 'options') switchView('view-settings');
@@ -310,13 +311,13 @@ const defBuiltin = o => { defCard(o); BUILTIN_IDS.add(o.id); };      // test fix
 window.BS = { turnGrantsOn, SND, sndSettings, sndOwn, snd, sndStart, musicTick, musicKey, sndGet, reportOpen, bugFile, playSet, playGo, randomDeckPool, puzzleStart, puzzleToday, runNew, runSwap, runOffers, runResult, runLoad, runStart, runComplete, safePickHtml, showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, setAvatarLook, avatarUpload, get AV_LOOK() { return AV_FRAME + '|' + AV_FILTER; }, AVATARS, ONL_FACTS, gateOpen, renderOnline, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, costReliefNexus, costRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, isImagine, braveHosts, imagineFree, askBraveSide, braveAutoSide, fxEntries, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuAuditOn, cpuAuditLog, cueTraceOn, cueTraceLog, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
 /* Owner 2026-11-15: one loading screen for every wait. showLoading(label) puts the opening screen (a copy kept at boot) over
    the page, hideLoading() fades it out; a lost wait never traps the page (auto-hide after LOADER_MAX_MS). */
-const BOOT_ANIM_MS = 2800, BOOT_MAX_MS = 5000, LOADER_MAX_MS = 20000;
+const BOOT_MUSIC_MS = 2500, LOADER_MAX_MS = 20000;      // the opening waits this long for the lobby music, not longer
 let LOADER_TPL = /** @type {HTMLElement|null} */ (null), LOADER_T = /** @type {any} */ (0), BOOT_MS = 0;      // BOOT_MS: when the opening screen went away (in the Report file)
 function showLoading(label = 'Loading') {
   if (!LOADER_TPL) return;
   clearTimeout(LOADER_T);
   let ld = /** @type {HTMLElement|null} */ ($('loader'));
-  if (!ld) { ld = /** @type {HTMLElement} */ (LOADER_TPL.cloneNode(true)); ld.classList.add('quick', 'play'); document.body.appendChild(ld); }
+  if (!ld) { ld = /** @type {HTMLElement} */ (LOADER_TPL.cloneNode(true)); ld.classList.add('quick'); document.body.appendChild(ld); }
   ld.classList.remove('done');
   const l = ld.querySelector('.lbl'); if (l) l.textContent = label;
   ld.setAttribute('aria-label', label);
@@ -325,7 +326,7 @@ function showLoading(label = 'Loading') {
 function hideLoading() {
   clearTimeout(LOADER_T);
   const ld = $('loader'); if (!ld || ld.classList.contains('done')) return;
-  ld.classList.add('done');
+  ld.classList.add('done'); musicTick();
   if (!BOOT_MS) BOOT_MS = Math.round(performance.now());
   setTimeout(() => homeMore(), 0);
   setTimeout(() => { if (ld.classList.contains('done')) ld.remove(); }, 700);
@@ -335,28 +336,23 @@ renderLobby();
 loadImages();
 if (SIM) startNewGame();
 {   // U16: the loading screen (first element of the page); removed at once in sims, tests and reduced / off animation.
-    // Owner 2026-12-24: the logo build starts only when boot work is done (so it does not stutter), always plays to its end,
-    // and then shows the lobby: about BOOT_ANIM_MS long, squeezed (never under 1.8 s) to be over BOOT_MAX_MS after page start.
+    // Owner 2026-12-26: the logo builds from the first picture on (its parts move beside the script, styles.css .lg-art), while the cards are unpacked, the Home page is filled
+    // and the lobby music is fetched; the lobby opens when the logo stands and all that is done. A browser that keeps sound locked until a touch gets "Tap to start", so the
+    // music begins with the lobby (13va-audio.js sndBoot).
   const ld = $('loader');
   if (ld) {
     LOADER_TPL = /** @type {HTMLElement} */ (ld.cloneNode(true));
     if (SIM || navigator.webdriver || animMode() !== 'full') { ld.remove(); requestAnimationFrame(() => setTimeout(homeMore)); }
     else {
-      let started = false;
-      const go = () => {
-        if (started) return; started = true;
-        ld.classList.add('play');
-        const ms = Math.round(Math.max(1800, Math.min(BOOT_ANIM_MS, BOOT_MAX_MS - performance.now())));
-        const build = ld.getAnimations({ subtree: true }).filter(a => /** @type {any} */ (a.effect).target instanceof SVGElement && a.effect.getTiming().iterations !== Infinity);
-        const end = Math.max(1, ...build.map(a => Number(a.effect.getComputedTiming().endTime)));
-        build.forEach(a => { a.playbackRate = end / ms; });
-        const bar = $('bar'), f = $('fill');
-        if (bar && f) { bar.classList.remove('indet'); f.style.transition = `transform ${ms}ms linear`; requestAnimationFrame(() => { f.style.transform = 'scaleX(1)'; }); }
-        Promise.all(build.map(a => a.finished)).then(() => setTimeout(() => { homeMore(); hideLoading(); }, 50), hideLoading);
-        setTimeout(hideLoading, ms + 2000);      // never trap the page
-      };
-      requestAnimationFrame(() => requestAnimationFrame(go));
-      setTimeout(go, 1500);                      // a background tab gets no animation frame
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const built = Promise.race([wait(4000), Promise.all(ld.getAnimations({ subtree: true }).filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => 0)))]);      // never trap the page
+      const music = sndBoot();
+      wait(30).then(homeMore).catch(() => 0).then(() => Promise.all([built, Promise.race([music, wait(BOOT_MUSIC_MS)])])).then(() => {
+        if (!sndLocked()) return hideLoading();
+        ld.classList.add('tap'); const l = /** @type {HTMLElement} */ (ld.querySelector('.lbl')); l.textContent = 'Tap to start'; ld.setAttribute('aria-label', 'Tap to start'); l.setAttribute('role', 'button'); l.tabIndex = 0; l.focus({ preventScroll: true });
+        const go = () => { removeEventListener('pointerup', go, true); removeEventListener('keydown', go, true); hideLoading(); };      // sndStart hears the same touch and starts the music
+        addEventListener('pointerup', go, true); addEventListener('keydown', go, true);
+      });
     }
   } else requestAnimationFrame(() => setTimeout(homeMore));
 }

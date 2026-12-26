@@ -20,7 +20,7 @@ function effectPanel(ev) {
   if (dup) { clearTimeout(+dup.dataset.t); dup.dataset.t = String(setTimeout(() => dup.remove(), EFF_MS)); const bar = /** @type {HTMLElement} */ (dup.querySelector('.ae-eff-bar')); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; } return; }
   const max = isPC() ? 4 : 2; while (st.children.length >= max) st.firstElementChild.remove();
   const d = document.createElement('div'); d.className = 'ae-eff' + (ev.side === 'opponent' ? ' cpu' : ''); d.dataset.k = key;
-  d.innerHTML = `<span class="ae-eff-h"><span class="ae-eff-who">${ev.who ? esc(ev.who) : ev.side === 'opponent' ? 'CPU' : 'YOU'}</span> ${trg ? esc(trg) : 'Effect'}</span><b>${esc(c.name)}</b><span class="ae-eff-t">${esc(text)}</span><button class="ae-eff-x" type="button" aria-label="Close this effect pop-up">✕</button><i class="ae-eff-bar" aria-hidden="true"></i>`;
+  d.innerHTML = `<span class="ae-eff-h"><span class="ae-eff-who">${ev.who ? esc(ev.who) : sideWord(ev.side, 'YOU', 'CPU')}</span> ${trg ? esc(trg) : 'Effect'}</span><b>${esc(c.name)}</b><span class="ae-eff-t">${esc(text)}</span><button class="ae-eff-x" type="button" aria-label="Close this effect pop-up">✕</button><i class="ae-eff-bar" aria-hidden="true"></i>`;
   d.querySelector('button').addEventListener('click', e => { e.stopPropagation(); clearTimeout(+d.dataset.t); d.remove(); });
   d.title = 'Tap to read the full card'; d.tabIndex = 0; d.setAttribute('role', 'button');      // owner 2026-10-30: a tap opens the full card (all its effects)
   const full = () => { clearTimeout(+d.dataset.t); d.remove(); openZoom(ev.id); };
@@ -34,7 +34,7 @@ const PLAYED_MS = 2000; let PLAYED_Q = [];
 /* PF9 item 1 (owner 2026-11-15, one animation at a time): the reveal takes its own slot in the cue queue (aeGroup/aeSlot, 13g-anim.js), so it never plays
    over a summon, a core flight or a ribbon and the engine waits for it; its length follows the Speed setting. PLAYED_Q lists the reveals still waiting.
    Revert: restore the PLAYED_ON / playedNext queue of v0.238.0 */
-const playedHead = (side, kind, who) => { const v = kind === 'MAGIC' ? 'Cast' : 'Summon'; return who && who !== 'You' ? `${esc(who)} ${v}s:` : side === 'opponent' ? `CPU ${v}s:` : `You ${v}:`; };
+const playedHead = (side, kind, who) => { const v = kind === 'MAGIC' ? 'Cast' : 'Summon'; return who && who !== 'You' ? `${esc(who)} ${v}s:` : side === 'opponent' || (G && G.watch) ? `${sideWord(side, '', 'CPU')} ${v}s:` : `You ${v}:`; };
 function playedReveal(ev, kind) {
   if (SIM || animMode() === 'off' || !CARDS[ev.id]) return;
   const L = $('ae-fx'); if (!L) return;

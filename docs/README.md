@@ -59,6 +59,7 @@ Generated reports live in `reports/` (first line names the tool).
 - `ai/token-economy.md` (hand): how to spend few tokens; poll one-liners.
 - `ai/release.md` (hand): tests and release gate.
 - `ai/lane-k-rules.md` (hand): Lane K / Grandwalker / priority-list rules and the Next-line history, moved out of CLAUDE.md (2026-11-10, 20.8 KB to 11.4 KB).
+- `ai/auto-deck.md` (hand): how the automatic deck builder works, its hard rules and how to tune it; results in `reports/auto-deck-bench.md`.
 - `ai/cards-and-rules.md` (hand): rules and card data sources and order of trust.
 - `ai/effect-format.md` (hand): the effect JSON format (trigger + actions + conditions), the reference for every card edit; schema `../packages/engine/fx-schema.json`, validator `node tools/fx_validate.mjs` (a format change bumps the schema version).
 - `ai/colour-version.md` (hand): checklist for a colour deck version.

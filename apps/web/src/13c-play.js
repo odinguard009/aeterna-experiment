@@ -11,7 +11,8 @@ function playChips(id, list, cur, act) {
   const el = $(id); if (!el) return;
   el.innerHTML = list.map(([v, l]) => `<button class="chip${v === cur ? ' on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${v === cur}">${esc(l)}</button>`).join('');
 }
-const randOn = () => !!SETTINGS.randomDeck && ['cpu', 'watch'].includes(PLAY_MODE);      // the other modes bring their own decks
+const randOn = () => !!SETTINGS.randomDeck && ['cpu', 'watch', 'online'].includes(PLAY_MODE);      // the other modes bring their own decks
+const randomDeckText = fmt => `Random deck: one of ${randomDeckPool(fmt).length} legal ${fmtName(fmt)} decks (yours and ready-made)`;
 /** start a match with a random legal deck; `pick` replays the same one (Rematch). Your slots are never touched. */
 function startRandomDeck(watch, pick) {
   if (!pick) { const pool = randomDeckPool(FORMAT); pick = pool[newSeed() % pool.length]; }      // newSeed, not Math.random: OB-04
@@ -23,7 +24,7 @@ function startRandomDeck(watch, pick) {
   if (G.meta) Object.assign(G.meta, { you: pick.name, rand: pick.id }, mirror ? { cpu: 'Mirror of ' + pick.name } : {});      // meta survives Resume
 }
 let PLAY_MODE = 'cpu';                                  // what Start does: 'cpu' (match), 'watch' (CPU vs CPU) or 'online' (online lobby)
-function playGo() { if (randOn()) startRandomDeck(PLAY_MODE === 'watch'); else if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else if (PLAY_MODE === 'tag') tagStart(); else if (PLAY_MODE === 'gauntlet') gauntletStart(); else if (PLAY_MODE === 'run') runStart(); else if (PLAY_MODE === 'puzzle') puzzleStart(); else startNewGame(); }
+function playGo() { if (randOn() && PLAY_MODE !== 'online') startRandomDeck(PLAY_MODE === 'watch'); else if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else if (PLAY_MODE === 'tag') tagStart(); else if (PLAY_MODE === 'gauntlet') gauntletStart(); else if (PLAY_MODE === 'run') runStart(); else if (PLAY_MODE === 'puzzle') puzzleStart(); else startNewGame(); }
 function renderPlay() {
   if (typeof document === 'undefined' || !$('pl-style')) return;
   const vsCpu = ['cpu', 'tag', 'gauntlet', 'run', 'puzzle'].includes(PLAY_MODE);      // owner 2026-11-13: Opponent row, then a separate mode / extra-rules row for vs CPU
@@ -44,8 +45,8 @@ function renderPlay() {
   playChips('pl-speed', PLAY_SPEEDS, SETTINGS.speed, 'play-speed');
   const gb = $('pl-gauntlet'); if (gb) { gb.hidden = !['gauntlet', 'run', 'puzzle'].includes(PLAY_MODE); if (!gb.hidden) gb.innerHTML = PLAY_MODE === 'puzzle' ? '<div class="sec" style="margin:0 0 6px">Daily puzzle</div>' + puzzleHTML() : PLAY_MODE === 'run' ? '<div class="sec" style="margin:0 0 6px">Run</div>' + runHTML() : '<div class="sec" style="margin:0 0 6px">Gauntlet</div>' + gauntletHTML(); }
   $('pl-hints').setAttribute('aria-pressed', String(SETTINGS.hints !== false));
-  const rb = $('pl-rand'); if (rb) { rb.hidden = !['cpu', 'watch'].includes(PLAY_MODE); rb.classList.toggle('on', randOn()); rb.setAttribute('aria-pressed', String(randOn())); }
-  if (randOn()) { const el = $('lobby-deck'); el.className = 'lobby-deck'; el.textContent = `Random deck: one of ${randomDeckPool(FORMAT).length} legal ${fmtName(FORMAT)} decks (yours and ready-made)`; }
+  const rb = $('pl-rand'); if (rb) { rb.hidden = !['cpu', 'watch', 'online'].includes(PLAY_MODE); rb.classList.toggle('on', randOn()); rb.setAttribute('aria-pressed', String(randOn())); }
+  if (randOn()) { const el = $('lobby-deck'); el.className = 'lobby-deck'; el.textContent = randomDeckText(PLAY_MODE === 'online' ? 'standard' : FORMAT); }
   const ok = randOn() || PLAY_MODE === 'run' || PLAY_MODE === 'puzzle' || validateDeck(PLAYER_DECK).ok;
   document.querySelectorAll('#view-play .pl-start').forEach(b => b.classList.toggle('blocked', !ok));   // still clickable: start explains why
 }
@@ -57,7 +58,7 @@ function playSet(kind, v) {
   else if (kind === 'level' && PLAY_LEVELS.some(x => x[0] === v)) { SETTINGS.cpuLevel = v; saveSettings(); }
   else if (kind === 'first' && PLAY_FIRST.some(x => x[0] === v)) { SETTINGS.firstTurn = v; saveSettings(); }
   else if (kind === 'fmt') setFormat(v);
-  else if (kind === 'rand') { SETTINGS.randomDeck = !SETTINGS.randomDeck; saveSettings(); renderLobby(); return; }
+  else if (kind === 'rand') { SETTINGS.randomDeck = !SETTINGS.randomDeck; saveSettings(); renderLobby(); onlineDeckLine(); return; }
   else if (kind === 'hints') { SETTINGS.hints = SETTINGS.hints === false; saveSettings(); }
   else if (kind === 'slot') { if (PLAY_MODE !== 'tag') { SETTINGS.randomDeck = false; saveSettings(); } if (PLAY_MODE === 'tag') tagToggle(Number(v)); else switchSlot(Number(v)); renderLobby(); return; }
   else if (kind === 'speed' && SPEEDS[v]) { SETTINGS.speed = v; saveSettings(); }

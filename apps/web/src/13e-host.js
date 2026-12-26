@@ -37,7 +37,7 @@ function webView(ev) {
     case 'screen': switchView(ev.id); break;
     case 'reset': actFlush(); clearPick(); closeModal(null); break;
     case 'matchEnd': actFlush(); if (!SIM) { if (!G.puzzle) resumeClear(); recordMatch(ev.winner); showGameOver(); } break;
-    case 'effect': effectPanel(ev); if (ev.uid != null && !SIM && cpuSide(ev.side)) focusNew(ev.uid); if (ev.magic) playedReveal(ev, 'MAGIC'); break;
+    case 'effect': if (ev.uid != null && !SIM && focusNew(ev.uid)) aeLater(() => effectPanel(ev)); else effectPanel(ev); if (ev.magic) playedReveal(ev, 'MAGIC'); break;
     case 'played': playedReveal(ev, 'SUMMON'); break;
     case 'core': coreFly(ev); break;
     case 'draw': drawFly(ev); break;

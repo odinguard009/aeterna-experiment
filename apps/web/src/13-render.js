@@ -142,13 +142,13 @@ function fieldAreaHTML(p, isPlayer) {
   const nxSet = new Set(p.nexus), sp = pc ? fieldSlots(k + ':sp', p.spirits, 6).map(slot('spirit')) : [], nx = pc ? fieldSlots(k + ':nx', p.nexus, 4).map(slot('nexus')) : [];
   let rows;
   if (pc) {                                      // PC: two rows, Spirits and Nexus
-    const handTag = isPlayer ? `<span class="nx-tag you" data-a="zone" data-v="${k}:hand">Your Hand ${p.hand.length}</span>` : `<div class="opp-hand-pill nx-tag cpu" data-a="zone" data-v="${k}:hand" title="Cards in the CPU's Hand">CPU Hand <b>${p.hand.length}</b></div>`;   // v0.155.0: the mockup's "CPU Hand 4" / "Your Hand n" tag sits beside the Nexus
+    const handTag = isPlayer ? `<span class="nx-tag you" data-a="zone" data-v="${k}:hand">${sideWord(k, 'Your', 'CPU')} Hand ${p.hand.length}</span>` : `<div class="opp-hand-pill nx-tag cpu" data-a="zone" data-v="${k}:hand" title="Cards in the CPU's Hand">${sideWord(k, 'Your', 'CPU')} Hand <b>${p.hand.length}</b></div>`;   // v0.155.0: the mockup's "CPU Hand 4" / "Your Hand n" tag sits beside the Nexus
     const nexusRow = rowHTML('NEXUS', k + '-nexus', k, nx, 'No Nexus', 'nexus-row', '', handTag, 1);      // v0.63.0: the side colour of the label says whose row it is
     const spiritRow = rowHTML('SPIRITS', k + '-spirits', k, sp, 'No Spirits', '', '', '', 5);
     rows = isPlayer ? spiritRow + nexusRow : nexusRow + spiritRow;
   } else {                                       // phone: one swipeable row, Spirits and Nexus in the slot each card first took
     const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus), 0).map(f => f && { kind: nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
-    rows = rowHTML(isPlayer ? 'YOUR FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, all, '', '', ph);
+    rows = rowHTML(sideWord(k, 'YOUR', 'CPU') + ' FIELD ↔', k + '-field', k, all, '', '', ph);
   }
   /* v0.63.0 (U1): the CPU grid is the point mirror of yours (your Life top-left, the CPU's Life bottom-right) */
   const lifeGems = '<span class="gems sm"><i class="g-core" aria-hidden="true"></i></span>';      // v0.149.0: one core icon, so the pill never changes size as Life drops
@@ -264,16 +264,18 @@ function sideHidden() {
   if (!G || !sideFmtStd() || SHOW_SIDE) return false;
   return !['player', 'opponent'].some(k => { const q = G.p[k]; return q.burst || q.mirage || q.soulState.length; });
 }
+/** the rows of the board keep their sideways scroll when it is drawn again (offline and online) */
+function scrollKeep() { const keep = {}; dqa('[data-scroll]').forEach(e => { keep[e.dataset.scroll] = e.scrollLeft; }); return keep; }
+function scrollBack(keep) { dqa('[data-scroll]').forEach(e => { if (keep[e.dataset.scroll]) { e.style.scrollBehavior = 'auto'; e.scrollLeft = keep[e.dataset.scroll]; e.style.scrollBehavior = ''; } }); }
 function renderBoard() {
   const app = $('app'); if (!app || !G) return;
   applyLook();
-  const keep = {};
-  dqa('[data-scroll]').forEach(e => { keep[e.dataset.scroll] = e.scrollLeft; });
+  const keep = scrollKeep();
   const P = G.p.player, O = G.p.opponent, stepName = G.steps[G.step];
   const cpuTurn = G.active !== 'player', nextOff = !humanCan() || !(G.step === 4 || G.step === 5 || (G.format === 'standard' && G.step === 6));
-  const turnLbl = G.over ? '<span>GAME</span> <span>OVER</span>' : cpuTurn ? `<span>OPPONENT</span> <span>TURN ${G.turnNo}</span>` : `<span>PLAYER</span> <span>TURN ${G.turnNo}</span>`;   // v0.152.0: the band carries the turn number, like the mockup
+  const turnLbl = G.over ? '<span>GAME</span> <span>OVER</span>' : `<span>${sideWord(G.active, 'PLAYER', 'OPPONENT')}</span> <span>TURN ${G.turnNo}</span>`;   // v0.152.0: the band carries the turn number, like the mockup
   app.innerHTML = `
-    <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${G.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${G.turnNo}</span>`}</div><span class="ae-step"><span>${G.over ? 'GAME OVER' : esc(stepName)}</span></span><span class="ae-fill"><span class="ae-sub">${G.format === 'standard' ? 'Standard' : 'Eternal'} · vs ${esc(cap(cpuProfileName(null)))} CPU</span></span>
+    <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${G.over ? '' : `<span class="ae-turnno">${sideWord(G.active, 'PLAYER', 'OPPONENT')} TURN ${G.turnNo}</span>`}</div><span class="ae-step"><span>${G.over ? 'GAME OVER' : esc(stepName)}</span></span><span class="ae-fill"><span class="ae-sub">${G.format === 'standard' ? 'Standard' : 'Eternal'} · ${G.watch ? 'CPU 1 vs CPU 2' : `vs ${esc(cap(cpuProfileName(null)))} CPU`}</span></span>
       <span class="ae-tools"><button class="btn-nav-small ae-btn icb" data-a="log-toggle" title="Game log (L)" aria-label="Game log"><span class="l">LOG</span><span class="s" aria-hidden="true">${icoSVG('📄')}</span></button><button class="btn-nav-small ae-btn icb" data-a="fullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen"><span class="l">FULL</span><span class="s" aria-hidden="true">${icoSVG('⛶')}</span></button>${G.over || SETTINGS.takeBack === false ? '' : `<button class="btn-nav-small ae-btn icb" data-a="takeback" title="Take back your last action (U)" aria-label="Take back your last action"${humanCan() ? '' : ' disabled'}><span class="l">UNDO</span><span class="s" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></span></button>`}<button class="btn-nav-small ae-btn icb" data-a="emote" title="Emoticon (one every 30 s)" aria-label="Emoticon"><span class="l">EMOTE</span><span class="s" aria-hidden="true">${icoSVG('☺')}</span></button><button class="btn-nav-small ae-btn icb" data-a="options" title="Settings (the match waits)" aria-label="Options"><span class="l">OPTIONS</span><span class="s" aria-hidden="true">${icoSVG('⚙')}</span></button><button class="btn-nav-small ae-btn icb" data-a="bug-open" aria-label="Report a bug" title="Report A Bug"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7a3 3 0 016 0M7 11h10M12 11v9M5 8l3 2M19 8l-3 2M4 14h3M17 14h3M5 20l3-3M19 20l-3-3"/><rect x="7" y="8" width="10" height="11" rx="5"/></svg></span></button>${G.over ? '<button class="btn-nav-small ae-btn" data-a="leave" aria-label="Back to the lobby"><span class="l">LOBBY</span><span class="s">Lobby</span></button>' : '<button class="btn-nav-small ae-btn dng" data-a="leave" aria-label="Concede and leave the match"><span class="l">CONCEDE</span><span class="s">Concede</span></button>'}</span></header>
     <div class="playmat-layout${isPC() ? ' has-cp' + (CP_MIN ? ' cp-min' : '') : ''}">${isPC() ? cardPanelHTML() : ''}
       <div class="half-field">
@@ -320,7 +322,7 @@ function renderBoard() {
         <div class="hand-area" data-scroll="hand">${sortedHand(P.hand).map((h, i, a) => handCardHTML(h, i, a.length)).join('')}</div>
       </div>
     </div>`;
-  dqa('[data-scroll]').forEach(e => { if (keep[e.dataset.scroll]) { e.style.scrollBehavior = 'auto'; e.scrollLeft = keep[e.dataset.scroll]; e.style.scrollBehavior = ''; } });   // v0.92.0: at once, not smooth, so the cues measure the real card places
+  scrollBack(keep);   // v0.92.0: at once, not smooth, so the cues measure the real card places
   fitHand(); fitNxTags();
   const ch = dq('.step-chip.active'), cont = dq('.phase-steps-container');
   if (ch && cont) {
@@ -338,7 +340,7 @@ function fitGems() {
     let z = 1; while (z > .45 && (h.scrollWidth > h.clientWidth + 1 || h.scrollHeight > h.clientHeight + 1 || h.offsetWidth > box.clientWidth + 1)) { z -= .1; h.style.zoom = String(z); }
   });
 }
-function render() { aeKeep(); renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitGems(); aliveIdle(); if (typeof tutTick === 'function') tutTick(); const rb = $('rs-reopen'); if (rb && !(G && G.over)) rb.remove(); }
+function render() { aeKeep(); if (G) aeShowGone(fieldList(G.p.player).concat(fieldList(G.p.opponent)).map(f => f.uid)); renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitGems(); aliveIdle(); if (typeof tutTick === 'function') tutTick(); const rb = $('rs-reopen'); if (rb && !(G && G.over)) rb.remove(); }
 /* ---- v0.91.0 U5: one shared overlay layer #ae-fx (index.template.html) above the board, under every dialog, never hit by a tap.
    Ribbons (turn, Main / Attack step, your Flash Timing) and the match-start banner with the motto run about 1.2 s, one at a time;
    the block strip stays while the block pick is open. Sims (?sim=1) draw nothing; reduced motion keeps them static (CSS). U5b adds the animations. */
@@ -373,7 +375,7 @@ function fxCues() {
   if (G.over) return;
   if (CUE.ban) { if (turn >= 1 && !MODAL) { CUE.ban = false; aeRibbon('GATE OPEN, RELEASE!', { banner: true, eyebrow: 'MATCH START' }); } return; }   // turn 1 starts: coin toss and starting hand are done
   if (fresh) return;
-  if (turn !== prev.turn || act !== prev.act) return aeRibbon(`${act === 'player' ? 'PLAYER' : 'OPPONENT'} TURN ${turn}`, { cpu: act !== 'player' });
+  if (turn !== prev.turn || act !== prev.act) return aeRibbon(`${sideWord(act, 'PLAYER', 'OPPONENT')} TURN ${turn}`, { cpu: act !== 'player' });
   if (step !== prev.step && /^(MAIN|ATTACK)/.test(G.steps[step] || '')) aeRibbon(`${G.steps[step]} STEP`, { cpu: act !== 'player' });
 }
 /* ---- game log drawer ---- */
@@ -449,6 +451,7 @@ function switchView(id) {
   if (id === 'view-profile') renderProfilePage();
   if (id === 'view-card') renderCardPage();
   if (id === 'view-recipe') renderRecipe();
+  if (id === 'view-autobuild') renderAutoBuild();
 }
 function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; sndSettings(); $('set-anim').value = SETTINGS.anim || 'auto'; $('set-timer').value = String(SETTINGS.turnTimer || 0); $('set-mclock').value = String(SETTINGS.matchClock || 0); $('set-haptics').value = SETTINGS.haptics === 'on' ? 'on' : 'off'; $('set-autoskip').value = SETTINGS.autoSkip === 'on' ? 'on' : 'off'; $('set-dragplay').value = SETTINGS.dragPlay === 'off' ? 'off' : 'on'; $('set-altart').value = SETTINGS.altArt ? 'on' : 'off'; $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-fieldsort').value = SETTINGS.fieldSort || 'off'; $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
   renderSetPage(); $('set-back').hidden = !G || !!G.over; }   // v0.122.0 U14b: Options from a running match shows BACK TO MATCH; v0.68.0 U4: colour grid, Dark/Light, playmat and CPU colour rows (13d-pages.js)

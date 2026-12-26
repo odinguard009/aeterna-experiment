@@ -28,7 +28,7 @@ test('FX801-01 Escape closes the deck builder card detail', async () => {
 test('FX801-02 the Library counts leave out the built-in Training cards', async () => {
   const { page, errors } = await open();
   const r = await page.evaluate(() => {
-    BS.switchView('view-library');
+    BS.switchView('view-settings');      // the count is made when Settings opens (v0.280.1)
     const ids = Object.keys(BS.CARDS).filter(k => !BS.CARDS[k].token);
     return { text: document.getElementById('lib-imgcount').textContent, all: ids.length, train: ids.filter(k => k.startsWith('TRAIN-')).length };
   });

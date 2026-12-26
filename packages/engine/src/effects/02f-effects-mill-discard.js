@@ -49,7 +49,7 @@ Object.assign(FX_ACTIONS, {
         const t = one || (c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit to take a core from (${j + 1}/${total}).`));
         if (!t) break; if (a.one) one = t;
         const m = Math.min(1, t.cores, a.ignoreImmune ? 1 : coreTakeCap(c.opp, t, 1)); if (!m) continue;
-        coreEvN(c.opp, t.uid, a.toVoid ? 'void' : 'trash', m, false); t.cores -= m; if (!a.toVoid) c.opp.trashCores.n += m; moved += m;
+        coreEvN(c.opp, t.uid, a.toVoid ? 'void' : 'trash', m, false); t.cores -= m; if (a.toVoid) c.opp.void += m; else c.opp.trashCores.n += m; moved += m;
         log(`${_pn(c)}: ${m} core from ${poss(c.opp)} ${CARDS[t.id].name} goes to the ${a.toVoid ? 'Void' : 'Trash'}.`);
       }
       if (!moved) { c.ctx.did = false; return; }

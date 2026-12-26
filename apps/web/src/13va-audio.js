@@ -31,10 +31,14 @@ function sndGet(n) {
   return SND.wait[n] || (SND.wait[n] = (async () => {
     const old = await sndStore('readonly', s => s.get(n)); let d = old && old.v === SND_VER ? old.d : null;
     if (!d && (d = await sndFetch(n))) sndStore('readwrite', s => s.put({ v: SND_VER, d }, n));
-    try { SND.buf[n] = d ? await SND.ac.decodeAudioData(d.slice(0)) : null; } catch (e) { SND.buf[n] = null; }
+    try { SND.buf[n] = d ? await (SND.ac || new OfflineAudioContext(2, 1, 44100)).decodeAudioData(d.slice(0)) : null; } catch (e) { SND.buf[n] = null; }
     if (!SND.buf[n]) SND.miss[n] = performance.now() + 60000; delete SND.wait[n]; return SND.buf[n];
   })());
 }
+/** at the start of the page, behind the loading screen: the lobby track first and alone, so it is ready when the lobby opens (it used to be fetched after the first tap, behind 27 effects) */
+async function sndBoot() { if (!sndOn() || SIM) return; try { if (SETTINGS.music) await sndGet('lobby'); if (SETTINGS.sound) await sndGet('tap'); } catch (e) { /* no sound: the page goes on */ } sndStart(); await new Promise(r => setTimeout(r, 60)); }
+/** the music waits for a touch (the rule of the browser for a page without one) */
+const sndLocked = () => !!SETTINGS.music && !!SND.ac && !!SND.buf.lobby && SND.ac.state !== 'running' && !document.hidden;
 /** the first tap or key: open the audio output, then fetch what will be needed */
 function sndStart() {
   if (SND.ac || !sndOn()) { if (SND.ac && SND.ac.state === 'suspended' && !document.hidden) SND.ac.resume(); return !!SND.ac; }
@@ -45,7 +49,7 @@ function sndStart() {
   sndStore('readonly', s => s.getAllKeys()).then(k => (k || []).filter(x => /^own:/.test(x)).forEach(x => sndStore('readonly', s => s.get(x)).then(f => f && sndOwn(x.slice(4), f.blob, f.name))));
   musicTick(); return true;
 }
-const SND_FX = ['gate', 'coin', 'card', 'draw', 'core', 'soul', 'summon', 'attack', 'block', 'hit', 'destroy', 'turn', 'turncard', 'key', 'effect', 'magic', 'nexus', 'brave', 'burst', 'reveal', 'level', 'up', 'down', 'step', 'warn', 'heart', 'emote'];
+const SND_FX = ['tap', 'gate', 'coin', 'card', 'draw', 'core', 'soul', 'summon', 'attack', 'block', 'hit', 'destroy', 'turn', 'turncard', 'key', 'effect', 'magic', 'nexus', 'brave', 'burst', 'reveal', 'level', 'up', 'down', 'step', 'warn', 'heart', 'emote'];
 function sndLevels() { if (!SND.ac) return; const t = SND.ac.currentTime; SND.mus.gain.setTargetAtTime(SETTINGS.music ? sndVol('musicVol') ** 1.6 * .9 : 0, t, .05); SND.fx.gain.setTargetAtTime(SETTINGS.sound ? sndVol('sfxVol') ** 1.6 : 0, t, .02); }
 
 /* ---- effects ---- */
@@ -69,12 +73,17 @@ function cueSnd(e) {
 }
 new MutationObserver(L => { for (const r of L) for (const e of r.addedNodes) cueSnd(/** @type {HTMLElement} */ (e)); }).observe($('ae-fx'), { childList: true, subtree: true });
 
+/* owner 2026-12-26: every press answers with a small click, on every page; a press on something that is not a control is softer. A real press only (not a click made by the script),
+   and not where the finger only scrolls. In the capture phase: a handler that stops the event does not silence it. */
+const PRESSABLE = 'button,a,label,select,input,textarea,summary,[data-a],[data-nav],[role="button"],[tabindex]';
+document.addEventListener('click', e => { if (e.isTrusted && !(e.detail === 0 && e.target instanceof HTMLInputElement)) snd('tap', e.target instanceof Element && e.target.closest(PRESSABLE) ? 1 : .35); }, true);      // the second click a label gives its input counts once
+
 /* ---- music ---- */
 function musicStop(sec) { const c = SND.cur; SND.cur = null; if (!c) return; const t = SND.ac.currentTime; c.g.gain.cancelScheduledValues(t); c.g.gain.setTargetAtTime(0, t, sec / 3); setTimeout(() => { c.src.forEach(s => { try { s.stop(); } catch (e) { /* not started */ } }); c.g.disconnect(); }, sec * 1000 + 250); }
 /** play a track in a loop (once: a piece for the end of a match);  */
 function musicPlay(n, once) {
   if (SND.cur && SND.cur.n === n) return; musicStop(once ? .25 : .7);
-  for (const k of n === 'lobby' ? ['climax', 'rival', 'win', 'lose'] : n === 'battle' ? ['lobby'] : []) delete SND.buf[k];      // memory: a track not needed now is read again from the store
+  for (const k of n === 'lobby' ? ['climax', 'rival', 'win', 'lose'] : n === 'battle' && (SND.own.battle || !SND_EMPTY.includes('battle')) ? ['lobby'] : []) delete SND.buf[k];      // memory: a track not needed now is read again from the store
   const own = SND.own[n === 'rival' ? 'climax' : n], ac = SND.ac, c = SND.cur = { n, g: ac.createGain(), src: [], vol: 1, once }; c.g.connect(SND.mus); if (SND.log) SND.log.push('music ' + n);
   const add = b => { if (!b) { if (SND.cur === c && !SND_EMPTY.includes(n)) SND.cur = null; return; } if (SND.cur !== c) return; const s = ac.createBufferSource(); s.buffer = b; s.loop = !once; if (!own && SND_LOOP[n]) [s.loopStart, s.loopEnd] = SND_LOOP[n]; c.vol = c.g.gain.value = own ? 1 : SND_GAIN[n] || 1; s.connect(c.g); s.start(); c.src.push(s); };
   if (own) add(own.b); else sndGet(n).then(add);
@@ -94,7 +103,8 @@ const keyOnField = (b, k) => { const p = b.p[k], id = b.id === G && (p.keySpirit
 /** a Key Card on the Field without its banner (Animations Reduced or Off; a match that goes on after a reload) */
 function musicKeySeen(b) { const full = animMode() === 'full'; if (SND.key || (full && AE_END > performance.now() - 1500)) return; if (!SND.seen || SND.seen.id !== b.id) SND.seen = { id: b.id }; for (const k of ['player', 'opponent']) { const on = keyOnField(b, k), was = SND.seen[k]; SND.seen[k] = on; if (on && !was && keyTime(b, k)) { snd('key'); return musicKey(k); } } }      // seen: only the entry counts, not a Key Card that was there before the Life fell
 function musicTick() {
-  if (!SND.ac || document.hidden) return; const b = sndBoard();
+  if (!SND.ac || document.hidden) return; const ld = $('loader'); if (ld && !SND.cur && !ld.classList.contains('done')) return;      // the opening: the music begins with the lobby
+  const b = sndBoard();
   if (!b || (SND.key && SND.key.id !== b.id)) SND.key = null;
   if (SND.key && !b.over && performance.now() >= SND.hold && AE_END < performance.now() + 60 && !keyOnField(b, SND.key.side)) { SND.key = null; SND.seen = { id: b.id, player: keyOnField(b, 'player'), opponent: keyOnField(b, 'opponent') }; }      // destroyed or gone, and its picture is over: the battle track again
   if (b && !b.over) { SND.end = null; musicKeySeen(b); if (b.p.player.life === 1 && !SND.heart) { SND.heart = true; snd('heart'); } if (b.p.player.life !== 1) SND.heart = false; }
