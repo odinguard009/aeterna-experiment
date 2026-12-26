@@ -5,7 +5,7 @@
 //   recipe  the official deck whose Key Card it is (group "in a recipe" only)
 //   naive   3x the Key Card and random legal cards of its colour in the official shape
 // Opponents: official decks (Standard) or official starters and the Contract test decks (Eternal) that do not hold the Key Card.
-//   node tools/auto_deck_bench.mjs run --format standard --from 0 --keys 10 --out a.jsonl     (env CPU_WEIGHTS: JSON over AD_W; --style fast)
+//   node tools/auto_deck_bench.mjs run --format standard --from 0 --keys 10 --out a.jsonl     (env CPU_WEIGHTS: JSON over AD_W, "only":1 plays the builder's deck alone; --style fast)
 //   node tools/auto_deck_bench.mjs summary a.jsonl b.jsonl
 import { readFileSync, appendFileSync } from 'node:fs';
 import { playHeadless, loadEngine } from '../packages/engine/headless.mjs';
@@ -37,7 +37,8 @@ async function run() {
     const naive = { [key]: 3 }, want = { Spirit: 27 - (K.type === 'Spirit' ? 3 : 0), Nexus: 4, Magic: 9 }, L = pool.filter(id => id !== key && E.CARDS[id].symbol === K.symbol).map(id => [r(), id]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     let tot = 3; const names = new Set([K.name]); let con = !!K.contract;
     for (const id of L) { const c = E.CARDS[id], m = Math.min(3, want[c.type] || 0, 40 - tot); if (m < 1 || names.has(c.name) || (c.contract && con) || E.__eval(`maxCopies('${id}','${format}')`) < m) continue; names.add(c.name); con = con || !!c.contract; naive[id] = m; want[c.type] -= m; tot += m; }
-    const decks = { auto: d.cards, naive }; if (tot < 40) delete decks.naive; if (recipe) decks.recipe = E.PREBUILT.find(x => x.id === recipe).cards;
+    let decks = { auto: d.cards, naive }; if (tot < 40) delete decks.naive; if (recipe) decks.recipe = E.PREBUILT.find(x => x.id === recipe).cards;
+    if (JSON.parse(w).only) decks = { auto: d.cards };
     const foes = field.filter(x => !hide.includes(x.id)).map(x => [r(), x]).sort((a, b) => a[0] - b[0]).slice(0, opp).map(x => x[1]);
     for (const who in decks) for (const f of foes) for (const seat of ['player', 'opponent']) {
       const me = seat === 'player', g = await playHeadless({ seed: 5000 + i, format, smart: true, timeoutMs: 90000, deckA: me ? decks[who] : f.cards, deckB: me ? f.cards : decks[who], keyA: me ? key : f.key || null, keyB: me ? f.key || null : key });

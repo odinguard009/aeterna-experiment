@@ -93,7 +93,7 @@ function adRecipes(format, skip) {
 function adRand(seed) { let a = (seed >>> 0) || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 /* what the parts of the score weigh against each other (measured with tools/auto_deck_bench.mjs, docs/reports/auto-deck-bench.md) */
-const AD_W = { own: 1, key: 1.5, tie: 2.1, recipe: 1.5, ref: 1, shape: 1, curve: 1, copies: 1 };
+const AD_W = { own: 1, key: 1.5, tie: 2.1, recipe: 1.5, ref: 1, shape: 1, curve: 1, copies: 1, cheap: 1, cheapN: 11, mid: 4.5, midE: 4.1, oldE: 1, lvc: .15, stop: .2, rush: -.15 };
 /** key: the Key Card. o: {format, prefs, seed, avoid: earlier decks to differ from, pool (adPoolSteps), skip: recipe ids not to learn from (bench)}
  *  -> {cards, key, name, why: {id: [text]}, notes: [text], bars: {attack, defence, removal, draw, cores, speed}, ok} or {error} */
 function autoDeck(key, o = {}) {
@@ -129,13 +129,13 @@ function autoDeck(key, o = {}) {
   /* what a card is worth by itself in this style */
   const st = AD_STYLES[pf.style], older = new Map(); for (const d of o.avoid || []) for (const id in d) older.set(id, (older.get(id) || 0) + 1);
   const own = (f, tied) => {
-    let v = 0; for (const r in f.roles) v += Math.min(1.3, .5 + .2 * f.roles[r]) * (.55 + ((st.w || {})[r] || 0));
+    let v = 0; for (const r in f.roles) v += Math.min(1.3, .5 + .2 * f.roles[r]) * (.55 + (r === 'stop' ? W.stop : r === 'rush' ? W.rush : 0) + ((st.w || {})[r] || 0));
     v = Math.min(v, 3.6);
-    if (f.kind === 'S') v += (f.bp / 1000 / Math.max(2, f.c.cost) - 1.5) * (.16 + (st.bpc || 0) * .2);
+    if (f.kind === 'S') v += (f.bp / 1000 / Math.max(2, f.c.cost) - 1.5) * (.16 + (st.bpc || 0) * .2) - W.lvc * Math.max(0, (f.c.levels[1] ? f.c.levels[1].cores : 0) - 2);
     const off = f.cols.some(c => base.includes(c)) ? 0 : 1; v -= off * (tied > .8 ? 1.2 : 3);
     let miss = 0, sum = 0; for (const [c, n] of f.red) { sum += n; if (COLORS.includes(c) && !base.includes(c)) miss += n; } if (sum) v -= .9 * miss / sum;
     if (wantFam.length) v += wantFam.some(x => f.fam.has(x)) ? 2.2 : -1.1;
-    if (f.ex) v += .25; if (format === 'eternal') v += .5 * Math.min(77, Number(f.c.block) || 40) / 77;
+    if (f.ex) v += .25; if (format === 'eternal') v += f.c.block === 'A' ? -W.oldE : .5 * Math.min(77, Number(f.c.block) || 40) / 77;      // Standard cards are weaker than Eternal ones
     return v - .75 * Math.min(3, older.get(f.id) || 0) + (o.seed > 1 ? (rnd() - .5) * 1.1 : 0);
   };
   /* candidates: the closest cards to the Key Card and the cards you asked for, then the closest to those */
@@ -143,7 +143,7 @@ function autoDeck(key, o = {}) {
   const s1 = new Map(); for (const f of ok) { let t = 0; for (const h of heads) t += tie(f, h) * (h === K ? 1 : .6); s1.set(f, { own: own(f, t), key: t }); }
   const near = ok.slice().sort((a, b) => s1.get(b).key * 1.3 + s1.get(b).own - s1.get(a).key * 1.3 - s1.get(a).own).slice(0, 36), byRank = f => { const q = s1.get(f); let t = 0; for (const n of near) if (n !== f) t += tie(f, n); return q.own + 1.3 * q.key + 2.2 * t / near.length; };
   const rank = new Map(ok.map(f => [f, byRank(f)])), best = L => L.sort((a, b) => rank.get(b) - rank.get(a)), cand = new Set(best(ok.slice()).slice(0, 90));
-  for (const [k, n] of [['M', 16], ['N', 12], ['B', pf.brave === 1 ? 14 : 5]]) best(ok.filter(f => f.kind === k)).slice(0, Number(n)).forEach(f => cand.add(f));
+  for (const [k, n] of [['M', pf.magic === 1 ? 24 : 16], ['N', pf.nexus === 1 ? 18 : 12], ['B', pf.brave === 1 ? 14 : 5]]) best(ok.filter(f => f.kind === k)).slice(0, Number(n)).forEach(f => cand.add(f));
   for (const n of K.needs) if (n.any.length) best(ok.filter(f => adMeets(f, n))).slice(0, 10).forEach(f => cand.add(f));
   const seenName = new Set(), C = heads.concat(best([...cand]).filter(f => !seenName.has(f.c.name) && !heads.some(h => h.c.name === f.c.name) && seenName.add(f.c.name))), N = C.length;
   const T = C.map(a => C.map(b => (a === b ? 0 : tie(a, b)))), V = C.map((f, i) => (i < heads.length ? 3 : W.own * s1.get(f).own + W.key * s1.get(f).key));
@@ -153,13 +153,14 @@ function autoDeck(key, o = {}) {
   for (const [k, v] of [['M', pf.magic], ['N', pf.nexus], ['B', pf.brave]]) { shape[k] += v * step[k]; shape.S -= v * step[k]; } if (shape.N < 0) shape.N = 0;
   if (pf.brave === 0 && format === 'eternal' && ok.filter(f => f.kind === 'B').length > 20) { shape.B = 2; shape.S -= 2; } if (shape.B < 0) { shape.S += shape.B; shape.B = 0; }
   if (pf.magic === -1) shape.M = Math.min(shape.M, 3); if (pf.nexus === -1) shape.N = Math.min(shape.N, 1);
-  const mid = 4.6 + (st.curve || 0) + pf.curve * 1.1, lowMin = (mid < 4 ? 26 : mid > 5.6 ? 16 : 20) * size, topMax = (mid > 5.6 ? 14 : mid < 4 ? 4 : 9) * size;
+  const mid = (format === 'standard' ? W.mid : W.midE) + (st.curve || 0) + pf.curve * 1.1, lowMin = (mid < 4 ? 26 : mid > 5.6 ? 16 : 20) * size, cheapN = Math.max(5, W.cheapN - 5 * Math.max(0, (st.curve || 0) + pf.curve)) * size, topMax = (mid > 5.6 ? 14 : mid < 4 ? 4 : 9) * size;
+  const firm = { S: 1, M: pf.magic ? 12 : 1, N: pf.nexus ? 12 : 1, B: pf.brave ? 12 : 1 }, firmC = pf.curve ? 4 : st.curve ? 3 : 1;      // a wish weighs more than the usual shape
   const D = new Array(N).fill(0); let tot = 0; const conIdx = C.map(f => !!f.c.contract), lim = C.map(f => Math.min(3, cap(f)));
   C.forEach((f, i) => { if (fixed.has(f.id)) { D[i] = fixed.get(f.id); tot += D[i]; } });
   const score = () => {
-    let v = 0, w = 0, ex = 0, tr = 0, low = 0, top = 0, sum = 0; const k = { S: 0, N: 0, M: 0, B: 0 }, on = []; for (let i = 0; i < N; i++) if (D[i]) on.push(i);
+    let v = 0, w = 0, ex = 0, tr = 0, low = 0, top = 0, sum = 0, chp = 0; const k = { S: 0, N: 0, M: 0, B: 0 }, on = []; for (let i = 0; i < N; i++) if (D[i]) on.push(i);
     for (const i of on) {
-      const n = D[i], f = C[i], cost = f.c.cost; v += n * V[i]; k[f.kind] += n; sum += n * cost; if (f.ex) ex += n; if (f.tr) tr += n; if (cost <= 4) low += n; if (cost >= 7) top += n;
+      const n = D[i], f = C[i], cost = f.c.cost; v += n * V[i]; k[f.kind] += n; sum += n * cost; if (f.ex) ex += n; if (f.tr) tr += n; if (cost <= 4) low += n; if (cost <= 3 && f.kind === 'S') chp += n; if (cost >= 7) top += n;
       for (const j of on) if (j > i) w += T[i][j] * n * D[j];
       if (refs[i].length) { let hit = 0, avg = 0; for (const r of refs[i]) { let s = 0; for (const j of on) if (r.hit[j]) s += D[j] * r.hit[j]; const q = Math.min(1, s / r.full); hit = Math.max(hit, q); avg += q / refs[i].length; } v -= W.ref * n * (1.5 * (1 - hit) + .8 * (1 - avg)); }
       for (const q of need[i]) { let s = 0; for (const j of on) if (q.hit[j]) s += D[j]; if (s < q.least) v -= n * (2.5 + 3.5 * (1 - s / q.least)); }
@@ -167,8 +168,9 @@ function autoDeck(key, o = {}) {
     }
     const p = Math.max(1, tot); v += w * W.tie / p * (1 + 2 / p);
     const dev = (a, b, q) => q * (a - b) * (a - b) / size, sc = tot / pf.size;
-    for (const x of ['S', 'N', 'M', 'B']) v -= dev(k[x], shape[x] * size * sc, (x === 'B' ? .3 : .16) * W.shape);
-    v -= 5 * W.curve * sc * Math.pow(sum / p - mid, 2); if (low < lowMin * sc) v -= .5 * (lowMin * sc - low); if (top > topMax * sc) v -= .8 * (top - topMax * sc);
+    for (const x of ['S', 'N', 'M', 'B']) v -= dev(k[x], shape[x] * size * sc, (x === 'B' ? .3 : .16) * W.shape * firm[x]);
+    v -= 5 * W.curve * firmC * sc * Math.pow(sum / p - mid, 2); if (low < lowMin * sc) v -= .5 * (lowMin * sc - low); if (top > topMax * sc) v -= .8 * (top - topMax * sc);
+    if (chp < cheapN * sc) v -= W.cheap * (cheapN * sc - chp);      // cheap Spirits to start with
     if (tr > 3) v -= .35 * Math.max(0, Math.min(14, tr) * size * sc - ex);      // True Release needs EX symbols
     return v;
   };
