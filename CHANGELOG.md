@@ -4,6 +4,19 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.280.1
+Owner review of 2026-12-26, nine points; no card changed.
+- **The first loading is smooth and shorter.** The logo starts at once and its parts move beside the page script (before: an empty screen until all cards were unpacked, then a logo drawn by that same busy script). The start no longer opens all 15,666 cards just to write one count into Settings. Measured with the processor slowed 4 times: longest freeze 3.2 s before, 0.27 s now; Home open after 12.8 s before, 8.0 s now.
+- **The lobby music begins with the lobby.** The track is fetched and prepared during the loading; before, it was asked for after the first tap and waited behind 27 effects. A browser that keeps sound locked until a touch ends the loading with "Tap to start"; that touch opens the lobby and its music together.
+- **Every press makes a small click**, on every page (softer beside a button). It follows the Effects setting and its volume.
+- **The camera moves first.** A card that is out of view is brought into view before its attack, block, effect, change or destruction plays, on both Fields, offline and online.
+- **CPU vs CPU shows CPU 1 and CPU 2** everywhere (turn, Fields, log, captions, result) instead of player and opponent.
+- **Random Legal Deck also for Online**, on the Play page and in the online lobby.
+- **All slanted buttons lean the same 15 degrees**, whatever their size (before 10 to 34), on phone, PC and in dialogs; text no longer touches the edges (Concede, the match summary, Core Trash).
+- The card in the Key Card scene stands straight.
+- Plan written, not started: a deck builder that builds a deck around one Key Card (`docs/superpowers/plans/2026-12-26-auto-deck-builder.md`).
+- Not checked: a real phone. To go back to the old look: delete the block "ONE SLANT" in `apps/web/mk-glue.css`.
+
 ## v0.280.0
 - **111 more complete cards from BS60 on: 3,792 in all, each sentence tested.** New standard: a card counts as complete only when every printed sentence is shown to act when its condition holds and to do nothing when it does not (about 100 new tests). Each new card was also read twice against its official Japanese text.
 - **Bursts follow the same rules as every other effect.** Until now they had their own path:

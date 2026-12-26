@@ -69,7 +69,7 @@ test('U67-2 pc: Watch CPU vs CPU plays both sides to the end, step clicks only w
   await page.click('#pl-mode [data-v="watch"]'); await page.click('#view-play [data-a="start"]');
   await page.waitForFunction(() => BS.G && BS.G.turnNo >= 1, null, { timeout: 15000 });
   const st = await page.evaluate(() => { BS.stepClick(4); return [BS.G.watch, BS.G.p.player.cpu, BS.G.p.player.name, BS.humanCan()]; });
-  assert.deepEqual(st.slice(0, 3), [true, true, 'Your deck']);
+  assert.deepEqual(st.slice(0, 3), [true, true, 'CPU 1']);
   assert.equal(st[3], false, 'no human input while watching');
   await page.waitForFunction(() => BS.G && BS.G.over, null, { timeout: 120000, polling: 250 });
   const end = await page.evaluate(() => [BS.HISTORY().length, document.body.innerText.includes('MATCH OVER')]);

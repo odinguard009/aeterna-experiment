@@ -79,6 +79,7 @@ function paintModal() {
     `<button class="modal-btn ${b.cls || ''}${yes && /\bprimary\b/.test(b.cls || '') ? ' yes' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
     + (c.peek && G ? `<button class="modal-btn blue" data-peek="1">${icoSVG('🔍')}View Field</button>` : '');
   $('modal-actions').classList.toggle('cards', used.size > 0);
+  requestAnimationFrame(() => document.querySelectorAll('#modal-actions .modal-btn').forEach(b => { const h = /** @type {HTMLElement} */ (b); if (h.offsetHeight) h.style.setProperty('--h', String(h.offsetHeight)); }));      // one slant for every height (mk-glue.css)
   if (used.size) requestAnimationFrame(() => document.querySelectorAll('#modal-actions .cardbtn .cb-tx').forEach(t => cbMore(t)));
   if (used.size) {
     dqa('#modal-card-desc .card-strip .mull-card').forEach(e => { if (used.has(e.dataset.v)) e.remove(); });

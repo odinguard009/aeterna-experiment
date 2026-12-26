@@ -102,7 +102,7 @@ function refreshViews() {
   renderLobby();
   if ($('view-deckbuilder').classList.contains('active')) renderDeckBuilder();
   if ($('view-library').classList.contains('active')) renderLibrary();
-  libCount();
+  if ($('view-settings').classList.contains('active')) libCount();      // it opens every card: at the start of the page that was half of the loading time (owner 2026-12-26); renderSettings counts when the page opens
   if (G && $('view-playmat').classList.contains('active')) render();
 }
 

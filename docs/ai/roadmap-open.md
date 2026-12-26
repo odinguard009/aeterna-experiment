@@ -4,6 +4,8 @@ Read the lines for the colour or mechanic you touch before starting. Newest firs
 
 **Plan to the alpha test and v1.0 (2026-12-24, proposal): `docs/ai/v1-plan.md`.**
 
+**Auto deck builder (owner idea 2026-12-26):** plan ready, waits for the owner's word: `docs/superpowers/plans/2026-12-26-auto-deck-builder.md`.
+
 ## Current focus (owner order 2026-11-30): engine and card-effect input
 - **Reprint batch (found 2026-12-24, v0.269.0): 38 cards went back to partial**: their English text and effects were copied from another printing, and the official text of their own printing differs. List: `grep -l '"Reprint: '` in `data/cards`. Read each against `textJp` in `data/sources/official-extra.json`, write the right text, then the effects. BS46-X03 is also partial: its Advent works only at the start of the Attack Step, which is not built.
 - Card pictures in our own repository: `docs/ai/card-image-download-plan.md` (plan only, waits for the owner's go-ahead for any public upload).

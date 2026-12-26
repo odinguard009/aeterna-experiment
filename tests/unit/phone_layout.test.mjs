@@ -195,7 +195,7 @@ test('PL-13 the match result fits one page without scrolling, its button rows ha
 test('PL-14 the summon caption: who acts on line one, the card name on line two, both centred', async () => {
   const { ctx, page, errors } = await board(360, 740);
   const r = await page.evaluate(async () => {
-    BS.G.watch = true; SETTINGS.anim = 'full'; const out = [];      // also in a watched match (owner, 2026-12-24)
+    BS.G.watch = true; SETTINGS.anim = 'full'; const out = [];      // also in a watched match (owner, 2026-12-24), where the sides are CPU 1 and CPU 2 (owner, 2026-12-26)
     for (const [side, kind] of [['player', 'SUMMON'], ['opponent', 'MAGIC']]) {
       for (let i = 0; i < 200 && document.querySelector('.ae-magic'); i++) await new Promise(res => setTimeout(res, 50));
       playedReveal({ id: '26RCB01-041', side }, kind); for (let i = 0; i < 200 && !document.querySelector('.ae-magic-h'); i++) await new Promise(res => setTimeout(res, 50));
@@ -204,5 +204,5 @@ test('PL-14 the summon caption: who acts on line one, the card name on line two,
     }
     return out;
   });
-  assert.deepEqual(r, [['You Summon:', true, true, true], ['CPU Casts:', true, true, true]], JSON.stringify(r)); assert.deepEqual(errors, []); await ctx.close();
+  assert.deepEqual(r, [['CPU 1 Summons:', true, true, true], ['CPU 2 Casts:', true, true, true]], JSON.stringify(r)); assert.deepEqual(errors, []); await ctx.close();
 });

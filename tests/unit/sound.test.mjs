@@ -57,3 +57,30 @@ test('SND5 browser: battle and Key Card have no built-in track: silence, and Set
   });
   assert.deepEqual(r, { cur: ['battle', 0], label: ['Built-in track', 'No track yet', 'No track yet'], own: ['battle', 1, true] }); assert.deepEqual(errors, []); await cx.close();
 });
+test('SND6 browser: every real press clicks once, on a button and (softer) beside it; a scripted click and Effects Off are silent (owner 2026-12-26)', async () => {
+  const { cx, page, errors } = await open();
+  await page.evaluate(async () => { BS.SETTINGS.sound = true; BS.SETTINGS.music = false; BS.sndStart(); for (let i = 0; i < 60 && !BS.SND.buf.tap; i++) await new Promise(r => setTimeout(r, 50)); BS.SND.log = []; });
+  const taps = () => page.evaluate(() => { const n = BS.SND.log.filter(x => x === 'tap').length; BS.SND.log = []; return n; }), rest = () => page.waitForTimeout(150);
+  await page.click('[data-nav="view-play"]:visible'); assert.equal(await taps(), 1, 'a button'); await rest();
+  await page.click('#pl-speed [data-v="fast"]'); assert.equal(await taps(), 1, 'a chip'); await rest();
+  await page.click('#view-play h2'); assert.equal(await taps(), 1, 'beside a button'); await rest();
+  await page.evaluate(() => document.querySelector('[data-nav="view-lobby"]').click()); assert.equal(await taps(), 0, 'a scripted click'); await rest();
+  await page.evaluate(() => { BS.SETTINGS.sound = false; }); await page.click('[data-nav="view-play"]:visible'); assert.equal(await taps(), 0, 'Effects Off');
+  assert.deepEqual(errors, []); await cx.close();
+});
+test('SND7 browser: the lobby track is ready before the first press; where the browser keeps sound locked the opening ends with "Tap to start", and that press opens the lobby with its music (owner 2026-12-26)', async () => {
+  const cx = await (await getBrowser()).newContext({ viewport: { width: 400, height: 800 } }), page = await cx.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message));
+  await cx.route('**/audio/*.mp3', r => r.fulfill({ path: DIR + r.request().url().split('/').pop(), contentType: 'audio/mpeg' }));
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
+    const R = AudioContext.prototype.resume, S = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'state').get; let open = false;      // the lock of a real browser, the same on every machine
+    Object.defineProperty(AudioContext.prototype, 'state', { get() { return open ? S.call(this) : 'suspended'; } }); AudioContext.prototype.resume = function () { open = true; return R.call(this); };
+  });
+  await page.goto(GAME_URL); await page.waitForSelector('#loader.tap', { timeout: 30000 });
+  const a = await page.evaluate(() => [!!BS.SND.buf.lobby, BS.SND.cur, document.querySelector('#loader .lbl').textContent, !!document.querySelector('#cotd .cfw')]);
+  assert.deepEqual(a, [true, null, 'Tap to start', true], 'track ready and silent, Home already filled');
+  await page.mouse.click(200, 600);
+  const b = await page.evaluate(() => [document.getElementById('loader').classList.contains('done'), BS.SND.cur && BS.SND.cur.n]); assert.deepEqual(b, [true, 'lobby']);
+  await page.waitForFunction(() => BS.SND.cur.src.length === 1, null, { timeout: 2000 }); await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 3000 });
+  assert.deepEqual(errors, []); await cx.close();
+});

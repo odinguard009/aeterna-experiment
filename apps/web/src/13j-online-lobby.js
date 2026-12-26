@@ -50,14 +50,19 @@ function onlAccountHTML() {
   return `<div class="srow"><div class="tx"><b>Not signed in</b><span>Optional: you can play as a guest. The first sign-in creates your account, without a password. ${privacy}</span></div>${btns ? `<span class="set-acts">${btns}</span>` : ''}</div>
     ${ONL_CFG.email ? '<div class="srow"><input id="onl-email" aria-label="Email address" class="sel" type="email" placeholder="you@example.com" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-login">EMAIL ME A SIGN-IN LINK</button></div>' : ''}${msg}`;
 }
+/** the deck of the next online match: your active deck, or a random legal one (owner 2026-12-26) */
+function onlineDeckLine() {
+  const v = validateDeck(PLAYER_DECK, 'standard'), rand = !!SETTINGS.randomDeck;
+  const el = $('onl-deck'), rb = $('onl-rand');
+  if (rb) { rb.classList.toggle('primary', rand); rb.setAttribute('aria-pressed', String(rand)); }
+  if (el) {
+    el.className = 'lobby-deck' + (v.ok || rand ? '' : ' bad');
+    el.textContent = rand ? randomDeckText('standard') : v.ok ? `Your deck: ${deckTotal(PLAYER_DECK)} cards · legal in ${fmtName('standard')}` : `Your deck is not legal in Standard: ${errSummary(v)}`;
+  }
+}
 /** Render the whole online lobby: the deck line, the server reachability and the account panel. */
 async function renderOnlineLobby() {
-  const v = validateDeck(PLAYER_DECK, 'standard');
-  const el = $('onl-deck');
-  if (el) {
-    el.className = 'lobby-deck' + (v.ok ? '' : ' bad');
-    el.textContent = v.ok ? `Your deck: ${deckTotal(PLAYER_DECK)} cards · legal in ${fmtName('standard')}` : `Your deck is not legal in Standard: ${errSummary(v)}`;
-  }
+  onlineDeckLine();
   const acc = $('onl-account'); if (acc) acc.innerHTML = '<div class="empty-note">Loading…</div>';
   const rj = $('onl-rejoin'); if (rj) rj.hidden = !onlineSaved();
   const srv = $('onl-server'); if (srv) srv.textContent = 'Checking the server… (it may need a minute to wake up)';

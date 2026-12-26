@@ -94,7 +94,7 @@ function playerFxHTML() {
   const side = (key, cls) => {
     const c = playerFx(key); if (!c.length) return '';
     const shown = c.slice(0, 3), more = c.length - shown.length;
-    return `<span class="pfx-side ${cls}"><b class="pfx-who">${key === 'player' ? 'You' : 'CPU'}</b>${shown.map(x => `<button class="pfx-chip pfx-${x.k}" data-a="field-fx" title="${esc(x.tip)}" aria-label="${esc(x.tip)}">${esc(x.t)}</button>`).join('')}${more > 0 ? `<button class="pfx-chip pfx-more" data-a="field-fx" aria-label="${more} more effects">+${more}</button>` : ''}</span>`;
+    return `<span class="pfx-side ${cls}"><b class="pfx-who">${sideWord(key, 'You', 'CPU')}</b>${shown.map(x => `<button class="pfx-chip pfx-${x.k}" data-a="field-fx" title="${esc(x.tip)}" aria-label="${esc(x.tip)}">${esc(x.t)}</button>`).join('')}${more > 0 ? `<button class="pfx-chip pfx-more" data-a="field-fx" aria-label="${more} more effects">+${more}</button>` : ''}</span>`;
   };
   const h = side('opponent', 'cpu') + side('player', 'you');
   return h ? `<div class="pfx-row" role="status" aria-label="Effects on players">${h}</div>` : '';

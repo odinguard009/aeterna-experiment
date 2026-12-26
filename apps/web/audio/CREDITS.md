@@ -35,4 +35,5 @@ The battle and Key Card tracks (`battle`, `climax`, `rival`) are empty for now; 
 | step | [interface-sounds](https://opengameart.org/content/interface-sounds) (Kenney), switch_002 | CC0 |
 | warn | [interface-sounds](https://opengameart.org/content/interface-sounds) (Kenney), error_004 | CC0 |
 | heart | [100-cc0-sfx-2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck), sfx100v2_hit_02 | CC0 |
+| tap | [interface-sounds](https://opengameart.org/content/interface-sounds) (Kenney), select_002 | CC0 |
 | emote | [interface-sounds](https://opengameart.org/content/interface-sounds) (Kenney), pluck_001 | CC0 |
