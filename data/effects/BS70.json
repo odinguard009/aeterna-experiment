@@ -1659,11 +1659,71 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Hephaestus\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2] (When Manifests/Attacks) You can reveal three cards from your decktop. Among them, add a \"Devotee\" & \"Artificial Soldier\" family card to the Hand. Discard any remaining cards.",
-   "[LV2] All your \"Devotee\" & \"Artificial Soldier\" family Spirits gain +3000 BP."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Hephaestus",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "familyAll": [
+        "Devotee",
+        "Artificial Soldier"
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "familyAll": [
+        "Devotee",
+        "Artificial Soldier"
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "familyAll": [
+      "Devotee",
+      "Artificial Soldier"
+     ],
+     "type": "Spirit"
+    },
+    "raw": "[LV2] All your \"Devotee\" & \"Artificial Soldier\" family Spirits gain +3000 BP."
+   }
   ]
  },
  {

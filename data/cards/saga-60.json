@@ -32078,19 +32078,62 @@
   "image": "PB41-005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Ultraman Zett\"& C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents) You can return an opposing Spirit to the deckbottom.",
-   "During OC [LV1][LV2] When your \"Special Aircraft\" is summoned, send up to four cores from an opposing Grandwalker Nexus to the Void."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "overCount": {
    "count": 5,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Ultraman Zett"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER",
+   "freeGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "match": {
+     "name": [
+      "Special Aircraft"
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 4
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PB41-006",
@@ -33018,18 +33061,142 @@
   "image": "PB42-005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Gavv\" & C7 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Advents/Attacks) You can return an opposing LV2/LV3 Spirit to the deckbottom. By -2 your counter, this effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
-   "During OC [LV1][LV2] Flash - (Either Attack Step) Once per turn, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "overCount": {
    "count": 8,
    "bp": 8000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Gavv"
+   ],
+   "counterGe": 7,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       2,
+       3
+      ],
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "COUNTER_PAY",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "kind": "spirit",
+        "to": "deckBottom",
+        "lv": [
+         2,
+         3
+        ],
+        "match": {
+         "type": "Spirit"
+        },
+        "pierce": "heavy"
+       }
+      ],
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       2,
+       3
+      ],
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "COUNTER_PAY",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "kind": "spirit",
+        "to": "deckBottom",
+        "lv": [
+         2,
+         3
+        ],
+        "match": {
+         "type": "Spirit"
+        },
+        "pierce": "heavy"
+       }
+      ],
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "oc": true,
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PB42-006",
@@ -34787,18 +34954,65 @@
   "image": "PB46-003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Den-O\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, you can return an opposing Burst to the deckbottom.",
-   "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "overCount": {
    "count": 6,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Den-O"
+   ],
+   "counterGe": 2,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_OPP_BURST",
+      "toBottom": true,
+      "may": true
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|\"Kamen Rider Den-O\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true,
+        "oncePerTurn": true
+       }
+      ]
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit can refresh."
+   }
+  ]
  },
  {
   "id": "PB46-004",
@@ -35976,20 +36190,98 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
-   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
-   "(Once per turn: Same Name) When your counter increases via your \"Incarnate\" family effects, you can put a core from the Void to any of your \"Incarnate\" family Spirits.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
-   "Your counters +2. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Contract X",
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "v",
+    "match": {
+     "family": [
+      "Incarnate"
+     ]
+    },
+    "zone": "soul",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "COUNTER_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "v",
+    "match": {
+     "family": [
+      "Incarnate"
+     ]
+    },
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "PC01-RV001",
@@ -36465,7 +36757,10 @@
      "if": {
       "hasNameAny": [
        "Choco",
-       "Shokou"
+       "Shokou",
+       "!Chocorone",
+       "!Chocodon",
+       "!Chocolate"
       ]
      }
     },
@@ -38461,15 +38756,93 @@
   "image": "PC10-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kotetsu\"/\"WILD TIGER\"|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If it's the opposing Attack Step, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2][LV3] (When Summoned/Advents) You can heavy exhaust an opposing Spirit. For each Red symbol you control, this \"Exhaustion effect\" exhausts +1 bodies. (Max. +2)",
-   "During Advent [LV2][LV3] (Your Attack Step) When your \"NEXT\" family Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kotetsu",
+    "WILD TIGER"
+   ],
+   "turn": "EITHER",
+   "notName": [
+    "Kotetsu-Tiger"
+   ],
+   "freeOpp": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 3,
+      "may": true,
+      "if": {
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
+      }
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "may": true,
+      "if": {
+       "hasSymbol": "red",
+       "not": {
+        "hasSymbol": [
+         "red",
+         "red"
+        ]
+       }
+      }
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "may": true,
+      "if": {
+       "not": {
+        "hasSymbol": "red"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "advented": true,
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PC10-002",
@@ -54426,7 +54799,7 @@
  },
  {
   "id": "SD18-003",
-  "name": "The SwordDragon Stegodita",
+  "name": "Blade Dragon Stegodita",
   "name_jp": "刀竜ステゴディータ",
   "type": "Spirit",
   "color": "red",
@@ -65544,7 +65917,7 @@
  },
  {
   "id": "SD36-006",
-  "name": "The Valkyrie Schwertlaute",
+  "name": "Evil Draw",
   "name_jp": "イビルドロー",
   "type": "Magic",
   "color": "red",
@@ -65555,17 +65928,49 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Burst|After Spirits/Braves are summoned via an opposing effect}}\nReturn every opposing Cost 5 or less Spirit to the deckbottom. After this effect resolves, summon this Spirit card without paying the cost.\n\n[LV2][LV3] (Opposing Attack Step)\nThis Spirit is unaffected by opposing Spirit/Magic effects.",
+  "text": "Main\nDraw two cards. Also, if (Soul Core) was used to pay the cost, destroy an opposing 4000 BP or less Spirit.\n\nFlash\nDuring this turn, give a Spirit/Ultimate +2000 BP.",
   "image": "SD36-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After Spirits/Braves are summoned via an opposing effect}} Return every opposing Cost 5 or less Spirit to the deckbottom. After this effect resolves, summon this Spirit card without paying the cost.",
-   "[LV2][LV3] (Opposing Attack Step) This Spirit is unaffected by opposing Spirit/Magic effects."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "spiritOnly": [
+      1
+     ],
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "DESTROY_ANY",
+       "kind": "spirit",
+       "bpLe": 4000,
+       "oppOnly": true,
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    }
+   }
+  }
  },
  {
   "id": "SD36-X01",
@@ -83557,15 +83962,47 @@
   "image": "SD62-007.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1] This Spirit can't attack/block.",
-   "[LV1] When you are summoning/deploying a \"NERV\" family card, this Spirit's symbol is also treated as Red/Green."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "collab": [
    "Evangelion"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1
+    ],
+    "colors": [
+     "red",
+     "green"
+    ],
+    "symbol": true,
+    "summoning": {
+     "family": [
+      "NERV"
+     ]
+    }
+   }
   ]
  },
  {
@@ -84784,14 +85221,53 @@
    "Scarlet Flame",
    "Emperor Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nThis Spirit gains +3000 BP. While you control any Ultimate, also, this Spirit gains +3000 BP.",
+  "text": "This card/Spirit's symbol and reduction symbols are also treated as Yellow/Blue.\n\n[LV1][LV2][LV3] (Your Main Step)\nWhen you're summoning an \"Incarnate\" family Spirit card/Ultimate card, this Spirit gains an extra Red symbol.\n\n[LV1][LV2][LV3] (When Attacks)\nDuring this turn, you can give this Spirit +3000 BP.",
   "image": "SD64-RV003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
+  "reductionAlso": [
+   "yellow",
+   "blue"
+  ],
   "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow",
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": "red",
+    "n": 1,
+    "match": {
+     "family": [
+      "Incarnate"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -84802,24 +85278,13 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 3000
-     },
-     {
-      "do": "BP_PLUS",
       "n": 3000,
-      "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Ultimate"
-       }
-      }
+      "to": "self",
+      "may": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP. While you control any Ultimate, also, this Spirit gains +3000 BP."
+    "raw": "[LV1][LV2][LV3] (When Attacks) During this turn, you can give this Spirit +3000 BP."
    }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -85021,13 +85486,69 @@
   "image": "SD64-RV007.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 1}} During Set (Your Attack Step) When your \"Incarnate\" family Spirit/Ultimate attacks, your counter +1.",
-   "[LV1] (Start of Your Attack Step) (Can't Stack) If you have five counters or less, your counter +1. Or, if you have six counters or more, during this turn, all your \"Incarnate\" family Spirits/Ultimates get +1 cost."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 1
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Incarnate"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "{{mirage|Cost 1}} During Set (Your Attack Step) When your \"Incarnate\" family Spirit/Ultimate attacks, your counter +1."
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1
+    ],
+    "noStack": true,
+    "actions": [
+     {
+      "do": "COST_PLUS_TURN",
+      "n": 1,
+      "match": {
+       "family": [
+        "Incarnate"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "if": {
+       "counterGe": 6
+      }
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     }
+    ],
+    "raw": "[LV1] (Start of Your Attack Step) (Can't Stack) If you have five counters or less, your counter +1. Or, if you have six counters or more, during this turn, all your \"Incarnate\" family Spirits/Ultimates get +1 cost."
+   }
+  ]
  },
  {
   "id": "SD64-RV008",
@@ -88610,13 +89131,73 @@
   "image": "SD69-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ((Red Core))}} During Set (Your Attack Step) All your \"Ancient Dragon\" family Spirits gain +3000 BP. Also, while you have four counters or more, all your \"Concluser\"/\"Creation\" family Spirits can target and attack an opposing Spirit/Ultimate. This effect can't be prevented by opposing effects.",
-   "[LV1][LV2] (When Attacks) Your counter +1, and draw a card."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Ancient Dragon"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "optional": true,
+    "match": {
+     "family": [
+      "Concluser",
+      "Creation"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "counterGe": 4
+    },
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT_ALLY",
+      "ignoreImmune": true
+     }
+    ],
+    "raw": "{{Mirage|Cost 2 ((Red Core))}} During Set (Your Attack Step) All your \"Ancient Dragon\" family Spirits gain +3000 BP. Also, while you have four counters or more, all your \"Concluser\"/\"Creation\" family Spirits can target and attack an opposing Spirit/Ultimate. This effect can't be prevented by opposing effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and draw a card."
+   }
+  ]
  },
  {
   "id": "SD69-003",
@@ -89158,18 +89739,54 @@
   "image": "SD70-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blue & Wild|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) Draw a card.",
-   "[LV2] (When Attacks) Your counter +1. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "Wild",
+   "turn": "YOURS",
+   "color": [
+    "blue"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|Blue & Wild|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "SD70-002",
@@ -89231,7 +89848,7 @@
  },
  {
   "id": "SD70-003",
-  "name": "［S.E.E.S. Official Battle Uniform］Takeba Yukari",
+  "name": "［S.E.E.S. Official Battle Uniform］ Takeba Yukari",
   "name_jp": "［S.E.E.S.制式戦闘服］岳羽 ゆかり",
   "type": "Spirit",
   "color": "blue",
@@ -89307,18 +89924,64 @@
   "image": "SD70-004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blue & Lovers Arcana|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Exhaust an opposing Spirit/Ultimate. Then, put a core from the Void to any of your Spirits.",
-   "[LV2] (When Blocks) Exhaust an opposing Spirit/Ultimate. Then, refresh a Spirit you control."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contractAdvent": {
+   "family": "Lovers Arcana",
+   "turn": "EITHER",
+   "color": [
+    "blue"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|Blue & Lovers Arcana|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (When Blocks) Exhaust an opposing Spirit/Ultimate. Then, refresh a Spirit you control."
+   }
+  ]
  },
  {
   "id": "SD70-005",
@@ -89445,7 +90108,7 @@
  },
  {
   "id": "SD70-007",
-  "name": "［S.E.E.S. Official Battle Uniform］Iori Junpei",
+  "name": "［S.E.E.S. Official Battle Uniform］ Iori Junpei",
   "name_jp": "［S.E.E.S.制式戦闘服］伊織 順平",
   "type": "Spirit",
   "color": "blue",
@@ -89571,18 +90234,64 @@
   "image": "SD70-009.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blue & Magician Arcana & C4 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Destroy an opposing Cost 9 or less Spirit/Ultimate.",
-   "[LV2] (Your Attack Step) This Spirit gains +10000 BP. Also, while you have five counters or more, this Spirit gains an extra Red symbol."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "M",
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Magician Arcana",
+   "counterGe": 4,
+   "turn": "YOURS",
+   "color": [
+    "blue"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 9
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 10000,
+    "to": "self",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "color": "red",
+    "n": 1,
+    "if": {
+     "counterGe": 5,
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "SD70-010",

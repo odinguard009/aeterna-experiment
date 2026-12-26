@@ -31,14 +31,14 @@ Object.assign(FX_ACTIONS, {
       }
     } },
   /* v160 "it has N symbols (during this turn / this battle); the number of symbols can't be increased except via this effect": sets the attack symbol count (attackSymbols), later +symbols do not add */
-  SYMBOLS_SET: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.battle == null || a.battle === true),
-    txt: a => `${a.self ? 'this Spirit' : 'one of your ' + _matchTxt(a.match) + 'Spirits'} has ${a.n} symbol${a.n === 1 ? '' : 's'} during this ${a.battle ? 'battle' : 'turn'} and cannot gain more`,
+  SYMBOLS_SET: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.battle == null || a.battle === true) && (a.color == null || COLORS.includes(a.color)),
+    txt: a => `${a.self ? 'this Spirit' : 'one of your ' + _matchTxt(a.match) + 'Spirits'} has ${a.n}${a.color ? ' ' + cap(a.color) : ''} symbol${a.n === 1 ? '' : 's'} during this ${a.battle ? 'battle' : 'turn'} and cannot gain more`,
     cands: (c, a) => a.self ? [c.src].filter(s => c.p.spirits.includes(s)) : c.p.spirits.filter(s => !a.match || fxMatch(CARDS[s.id], a.match)),
     can: (c, a) => FX_ACTIONS.SYMBOLS_SET.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.SYMBOLS_SET.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const t = a.self ? L[0] : c.p.cpu ? (L.find(s => s === G.attacker) || L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0]) : await chooseCard(c, L, `✨ ${_pn(c)}`, `Choose your Spirit that has ${a.n} symbol${a.n === 1 ? '' : 's'} ${a.battle ? 'this battle' : 'this turn'}.`, false);
-      t.symSet = { turn: G.turnNo, battle: a.battle ? G.battleNo : 0, n: a.n }; log(`${_pn(c)}: ${CARDS[t.id].name} has ${a.n} symbol${a.n === 1 ? '' : 's'} ${a.battle ? 'during this battle' : 'this turn'}.`); io.view({ type: 'board' });
+      t.symSet = { turn: G.turnNo, battle: a.battle ? G.battleNo : 0, n: a.n, color: a.color }; log(`${_pn(c)}: ${CARDS[t.id].name} has ${a.n} symbol${a.n === 1 ? '' : 's'} ${a.battle ? 'during this battle' : 'this turn'}.`); io.view({ type: 'board' });
     } },
   /* v162 "target one of your <match> Spirits. During this turn, it can't be destroyed by BP comparison": mark noBpTurn = turn number (read by the BP comparison in 08-battle) */
   NO_BP_DESTROY_TURN: { chk: a => a.match != null && hasMatch(a.match),
@@ -136,18 +136,19 @@ async function gwCorePlus(c, n, nm, color) {
   const m = takeFromVoid(c.p, n); t.cores += m;
   log(`${nm}: +${m} core to ${CARDS[t.id].name}.`); io.view({ type: 'board' }); return m;
 }
-/* v576 BS74-064 The Dana Sniper: trashTrigger {mirageSet, byFrom {hand, deck}}: once per turn (same name) the card sent to the Trash may be set from there as the Mirage without paying; the Mirage set before returns to the Hand */
+/* v576 BS74-064 The Dana Sniper: trashTrigger {mirageSet, byFrom {hand, deck}}: once per turn (same name) the card sent to the Trash may be set from there as the Mirage without paying; the Mirage set before goes to the Trash */
 async function trashMirageSet(c, x) {
   const card = CARDS[x.id], p = c.p; p.mgTurn = p.mgTurn || {};
   if (!card.mirage || p.mgTurn[card.name] === G.turnNo || !p.trash.includes(x)) return;
-  if (!p.cpu && !await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash. Set it as your Mirage without paying the cost${p.mirage ? ' (your set Mirage returns to the Hand)' : ''}?`, cards: cardIds([x]), buttons: [{ label: 'Set Mirage', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) return;
+  if (!p.cpu && !await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash. Set it as your Mirage without paying the cost${p.mirage ? ' (your set Mirage goes to the Trash)' : ''}?`, cards: cardIds([x]), buttons: [{ label: 'Set Mirage', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) return;
   p.mgTurn[card.name] = G.turnNo;
   await setMirageFree(p, x);
 }
-/** set x (Hand, Trash or a revealed card) as the Mirage without paying; the Mirage set before returns to the Hand */
+/** set x (Hand, Trash or a revealed card) as the Mirage without paying; the Mirage set before changes places with it: to the Trash when x comes from there, else to the Hand (official Q&A of BS73-046) */
 async function setMirageFree(p, x) {
-  for (const z of [p.hand, p.trash, p.revealed]) removeFrom(z, x);
-  if (p.mirage) { const o = p.mirage; o.mirage = false; p.hand.push(o); log(`${CARDS[o.id].name} returns to the Hand (${who(p)}).`); handUp(p, 1); }
+  const trash = p.trash.includes(x); for (const z of [p.hand, p.trash, p.revealed]) removeFrom(z, x);
+  if (p.mirage && trash) { const o = p.mirage; o.mirage = false; p.trash.push(o); log(`${CARDS[o.id].name} goes to the Trash (${who(p)}).`); }
+  else if (p.mirage) { const o = p.mirage; o.mirage = false; p.hand.push(o); log(`${CARDS[o.id].name} returns to the Hand (${who(p)}).`); handUp(p, 1); }
   x.mirage = true; p.mirage = x;
   log(`${who(p)} ${p.cpu ? 'sets' : 'set'} a Mirage face up without paying the cost: ${CARDS[x.id].name}.`);
   await fireFx(p, 'MIRAGE_SET', x, {}); io.view({ type: 'board' });
@@ -158,7 +159,7 @@ async function sentToTrashFx(c, cards, from) {
   for (const x of cards) {
     const card = CARDS[x.id], tt = card.trashTrigger;
     if (!tt || !tt.from.includes(from) || !c.p.trash.includes(x) || !fxMatch(CARDS[c.src.id], (tt.byFrom && tt.byFrom[from]) || tt.by) || (tt.byFrom && !tt.byFrom[from]) || G.over) continue;
-    if (tt.noStack) { if (seen.has(card.name)) continue; seen.add(card.name); }      // (Can't Stack): one copy per event
+    if (tt.noStack) { if (seen.has(plainName(card))) continue; seen.add(plainName(card)); }      // (Can't Stack): one copy per event
     if (tt.mirageSet) { await trashMirageSet(c, x); continue; }      // v576 BS74-064
     if (tt.add) {
       const yes = c.p.cpu ? true : await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash from your ${from === 'deck' ? 'Deck' : 'Hand'}. Add it to your Hand${tt.gwCore ? ' (then +' + tt.gwCore + ' core to a Grandwalker Nexus)' : ''}?`, cards: cardIds([x]),

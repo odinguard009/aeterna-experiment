@@ -14,7 +14,7 @@ import { observeShapes } from './fx_types.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const BASELINE = join(ROOT, 'tests/unread-fields.json');
-const COMMON = new Set(['do', 'if', 'cost', 'may', 'againPer', 'timesPer', 'ignoreImmune']);      // read by the shared runner (runActions0)
+const COMMON = new Set(['do', 'if', 'cost', 'may', 'againPer', 'timesPer', 'ignoreImmune', 'pierce', 'pierceIf']);      // read by the shared runner (runActions0)
 
 export function findings(S = buildSchema({ exec: true }), shapes = observeShapes()) {
   const out = {};

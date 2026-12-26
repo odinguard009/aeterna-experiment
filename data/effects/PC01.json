@@ -1,18 +1,96 @@
 [
  {
   "id": "PC01-CX01",
-  "fxComplete": false,
-  "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
-   "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
-   "(Once per turn: Same Name) When your counter increases via your \"Incarnate\" family effects, you can put a core from the Void to any of your \"Incarnate\" family Spirits.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
-   "Your counters +2. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "v",
+    "match": {
+     "family": [
+      "Incarnate"
+     ]
+    },
+    "zone": "soul",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "COUNTER_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "v",
+    "match": {
+     "family": [
+      "Incarnate"
+     ]
+    },
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Incarnate"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "noBraveCost": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "PC01-RV001",

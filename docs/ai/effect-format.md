@@ -753,6 +753,25 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - A Burst runs its actions through the same `runAct` as every other effect: `timesPer`, `againPer` and `may` work in it, and what it does counts as an effect of its owner (`NO_DESTROY_OPP`, `NEXUS_SAFE_OPP`, `byOppFx`).
   - `BY` that is declined or can't be paid no longer stops the sentences after it; the next action reads `if: {prev: false}`. Only `cost: true` stops the rest.
   - `DESTROY` of a card that can't be destroyed gives `prev: false` ("if you couldn't destroy"). `SUMMON_SELF` also summons a Brave from its Burst.
-  - `MIRAGE_SET*` replaces a set Mirage (the old one returns to the Hand); a card that says "if no Mirage is set" has `if: {mirageSet: false}`. Zone `mirage` also carries `NO_OPP_BURST` and `UNBLOCKABLE_LOW`.
+  - `MIRAGE_SET*` replaces a set Mirage (the old one changes places with it, see v681); a card that says "if no Mirage is set" has `if: {mirageSet: false}`. Zone `mirage` also carries `NO_OPP_BURST` and `UNBLOCKABLE_LOW`.
   - `NO_OPP_BURST mode: 'step'`, STATIC `attackingOnly`, `contractAdvent.turn: 'OPP'`, `BLOCK_EXHAUSTED_TURN to: 'self'`, `OPP_CORES_TO_RESERVE targets` up to 4, `SYMBOLS_ZERO_OPP pick ult force`, `timesPer: {per: {type: 'Destroyed'}}`.
   - STATIC `SET_NO_DISCARD {if}` = "this set card can't be discarded by the opponent" (it can still be looked at or returned); `SET_UNAFFECTED` stays for "is unaffected by opposing effects".
+- v679 and v680 (first batch of v0.282.0):
+  - STATIC `REMAIN_DISCARD {to: 'self', lv, oc, if}` = "once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from your Hand it remains, exhausted".
+  - `zone: 'mirage'` is read for every trigger (before: a fixed list, so a set Mirage did not hear `OPP_ATTACKS` or `MAGIC_USED`). An effect whose `zone` the engine does not read is an error now, not a silent drop.
+  - `BY costOnly: true` = the first part may be done by itself ("you can return A and B"). `ALLY_SUMMONED` with `alsoAdvent: true` and `if: {viaAdvent: 'any'}` = "when your X advents".
+- v681 (Contract Advent batch of v0.282.0):
+  - A Mirage set by an effect changes places with the old one: set from the Trash, the old one goes to the Trash; from the Hand or a reveal, to the Hand (official Q&A of BS73-046, BS65-013).
+  - `contractAdvent.turn: 'MAIN'` = your Main Step only; `contractAdvent.freeOpp: true` = once per turn (same name) without the Soul Core in the opposing Attack Step.
+  - `MILL after: true` = "you can discard N. After this effect resolves, ...": it can be chosen with an empty Deck; the next action reads `if: {prev: true}`.
+  - `BANISH_OWN_TRASH {n, match}` = exactly n cards of your Trash leave the game (a `BY` cost). `ADVENT_HAND pay: true` sends the Soul Core as printed. `LIFE_TO_RESERVE keepOne: true` never takes the last Life. `DISCARD_OPP_BURST toBottom: true`. `EXHAUST_OPP` / `HEAVY_EXHAUST_OPP pierceArmor: true` = "can't be prevented".
+  - STATIC `REMAIN_RESERVE` = leaving by an opposing effect, a core of your Reserve goes to the Trash and it remains, exhausted. `COST_PLUS` takes `match.name`, `oc` and `if`.
+  - `timesPer` works inside `BY`, `ONCE` and `CHOOSE_ONE` (`subAct`). `SUMMON_HAND types: ['Brave', ...]` summons Brave cards too, free or with `payN`.- v682, v683 (colour batch of v0.282.0):
+  - STATIC `ALSO_TREATED to: 'own'` + `match` + `symbol` = "when summoning this card, the symbols of all your X Spirits are also treated as C" (only for the card being summoned). `EXTRA_SYMBOL also: [colours]` = the added symbol counts as these colours too, one at a time.
+  - `TREAT_COLORLESS` = this card is colourless while the effect resolves, or while it attacks; its symbols keep their colour. `burst.also` with `ALLY_CADVENT` = the set card can be activated when your named card Contract Advents, before its (When Advents) effects.
+  - Conditions `hasContract: "<name>"` (Field, Soul State or under a card) and `ownColorsGe: {n, match}`. Match keys `contract: true`, `notExact: [names]`. Per type `VoidSent`.
+  - `UNBLOCKABLE_LOW bpLeSelf: true`, `DESTROY_TOTAL noBraveCost: true`, `TRASH_CORES_TO all: true`, `OPP_CORES_TO_RESERVE untilOne: true` with `targets` 1 to 4.
+  - v685 every action takes `pierce`: `heavy` (only Heavy / Ultra Heavy Armor prevents it), `ultra` (Heavy / Ultra Armor), `armor` (every Armor-named effect), `all` (nothing prevents it), with `pierceIf: <condition>` for "while you have X, this effect can only be prevented by ...". It replaces `pierceArmor` on BOUNCE_OPP and EXHAUST_OPP, which nothing stopped, not even Heavy Armor. The kind of Armor comes from the keyword of the giving card and the kinds of cards its text names (`armorName`, 02k).
+  - v684 `NEXUS_SOUL_TO_TRASH` takes a `match`: only the Soul Core on a matching Nexus pays (BS75-062).
+  - `hasNameAny` list entries that start with "!" are names that do not count (`["Siegwurm", "!Siegwurm-Nova"]`).
+  - A name that ends in "［N］" (one or two digits) is the name without it during the game (official Q&A); deck limits keep the full name.

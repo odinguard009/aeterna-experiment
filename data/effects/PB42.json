@@ -78,16 +78,140 @@
  },
  {
   "id": "PB42-005",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Gavv\" & C7 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Advents/Attacks) You can return an opposing LV2/LV3 Spirit to the deckbottom. By -2 your counter, this effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
-   "During OC [LV1][LV2] Flash - (Either Attack Step) Once per turn, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 8,
    "bp": 8000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Gavv"
+   ],
+   "counterGe": 7,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       2,
+       3
+      ],
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "COUNTER_PAY",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "kind": "spirit",
+        "to": "deckBottom",
+        "lv": [
+         2,
+         3
+        ],
+        "match": {
+         "type": "Spirit"
+        },
+        "pierce": "heavy"
+       }
+      ],
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       2,
+       3
+      ],
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "COUNTER_PAY",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "kind": "spirit",
+        "to": "deckBottom",
+        "lv": [
+         2,
+         3
+        ],
+        "match": {
+         "type": "Spirit"
+        },
+        "pierce": "heavy"
+       }
+      ],
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "oc": true,
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PB42-006",

@@ -3,9 +3,11 @@
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.281.0';
+const VERSION = '0.282.0';
 const ENGINE_FP = '@@ENGINE_FP@@';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
+/* official Q&A (CB24-053 and 174 more): during the game "X［2］" has the card name "X" (only deck building keeps them apart); a year such as ［1954］ belongs to the name */
+const plainName = card => card.name.replace(/\s*［\d{1,2}］\s*$/, ''), nameOf = i => plainName(CARDS[i.id]);
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
   CARDS[o.id].countLv = isCountLv(CARDS[o.id]);

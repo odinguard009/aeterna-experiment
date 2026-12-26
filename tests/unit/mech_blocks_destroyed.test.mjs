@@ -43,8 +43,8 @@ test('M01 parse: BLOCKS, DESTROYED, REVEALED and ALLY_DESTROYS are triggers; als
   assert.deepEqual(r, [null, ['BLOCKS', 'ATTACKS', 'ALLY_BLOCKED', 'DESTROYED', 'REVEALED', 'ALLY_DESTROYS'], true, 'a', 'hand']);
 });
 test('M02 parse: alsoBlocks only on ATTACKS, zone only on ALLY_BLOCKED', async () => {
-  const r = await ev(`const x = BS.parseEffects([{ trigger: 'SUMMONED', alsoBlocks: true, zone: 'hand', actions: [{ do: 'COUNTER', n: 1 }] }]); return [!!x.effects[0].alsoBlocks, x.effects[0].zone || null];`);
-  assert.deepEqual(r, [false, null]);
+  const r = await ev(`const x = BS.parseEffects([{ trigger: 'SUMMONED', alsoBlocks: true, actions: [{ do: 'COUNTER', n: 1 }] }]), y = BS.parseEffects([{ trigger: 'SUMMONED', zone: 'hand', actions: [{ do: 'COUNTER', n: 1 }] }]); return [!!x.effects[0].alsoBlocks, y.error];`);
+  assert.deepEqual(r, [false, '"zone": "hand" is not read for SUMMONED']);      // v682 a zone nothing reads is refused, not dropped
 });
 test('M03 parse: a bad onceKey is rejected', async () => {
   assert.match(await ev(`return BS.parseEffects([{ trigger: 'SUMMONED', onceKey: 'no spaces allowed!', actions: [{ do: 'COUNTER', n: 1 }] }]).error;`), /onceKey/);

@@ -58,16 +58,84 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blade Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, destroy an opposing 5000 BP or less Spirit/Ultimate, and draw a card.",
-   "During OC [LV1][LV2] (Your Main Step) (Once per Turn: Same Name) You can Contract Advent a \"Blade Contract\" family Spirit card from your Hand."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Blade Contract",
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "oc": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "ADVENT_HAND",
+      "pay": true,
+      "match": {
+       "family": [
+        "Blade Contract"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS68-004",
@@ -687,16 +755,74 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Thunder Contract/Jade Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) You can exhaust an opposing Spirit/Ultimate. When summoned from the deck, instead, you can heavy exhaust an opposing Spirit/Ultimate.",
-   "During OC [LV1][LV2] (When Attacks) You can banish up to two cards from the opposing Trash."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Thunder Contract",
+    "Jade Contract"
+   ],
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "may": true,
+      "if": {
+       "viaDeck": false
+      }
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "may": true,
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "n": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS68-028",
@@ -743,16 +869,72 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Thunder Contract/Jade Contract & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Your counter +1, and put two cores from the Void to your Spirits.",
-   "During OC [LV1][LV2] Flash - (Either Attack Step) By returning this Spirit to the Hand, exhaust an opposing Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Thunder Contract",
+    "Jade Contract"
+   ],
+   "counterGe": 2,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "oc": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS68-031",

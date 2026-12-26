@@ -130,16 +130,78 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Assault Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) You can draw a card. While braved to a Brave, this effect draws +1 card.",
-   "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step) By discarding a card from your Hand, destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "Assault Contract",
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "not": {
+        "selfBraved": true
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "may": true,
+      "if": {
+       "selfBraved": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can draw a card. While braved to a Brave, this effect draws +1 card."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "oc": true,
+    "if": {
+     "attackStep": true,
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLeSelf": true
+       }
+      ]
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step) By discarding a card from your Hand, destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's."
+   }
+  ]
  },
  {
   "id": "BS64-010",
@@ -626,17 +688,51 @@
    "Contract Advent",
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Zero Contract & C3 or more|(Either Attack Step)}} By sending your to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your as being sent to the Trash.",
-   "[LV1][LV2] This Spirit can block while exhausted.",
-   "During OC [LV1][LV2] {{ua|Purple/Green/Yellow}} This Spirit is unaffected by opposing Purple/Green/Yellow Spirit/Ultimate/Nexus/Magic effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Zero Contract",
+   "counterGe": 3,
+   "turn": "EITHER",
+   "freeGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "oc": true
+   }
+  ]
  },
  {
   "id": "BS64-040",
@@ -880,16 +976,61 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|King Contract & C4 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per turn: Same Name) If you have six counters or more, you can Contract Advent this card from your Hand, treating your (Soul Core) as being sent to the Trash.",
-   "During OC & During Advent [LV1][LV2] Flash - (Your Turn) Once per turn, you can return an \"Azure Wave\" family card from your Trash to the Hand. Then, you can summon a Cost 8 or less \"Azure Wave\" family Spirit card from your Hand by paying one cost."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "King Contract",
+   "counterGe": 4,
+   "turn": "YOURS",
+   "freeGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "oc": true,
+    "once": true,
+    "if": {
+     "oppTurn": false,
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "may": true,
+      "match": {
+       "family": [
+        "Azure Wave"
+       ]
+      }
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "pay": true,
+      "payN": 1,
+      "costLe": 8,
+      "may": true,
+      "match": {
+       "family": [
+        "Azure Wave"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-056",

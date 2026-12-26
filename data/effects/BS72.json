@@ -608,6 +608,207 @@
   ]
  },
  {
+  "id": "BS72-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 3,
+      "match": {
+       "family": [
+        "Machine Beast"
+       ],
+       "costLe": 5,
+       "typeAny": [
+        "Spirit",
+        "Brave",
+        "Ultimate"
+       ]
+      },
+      "pay": true,
+      "payN": 1,
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Artemis"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Your counter +1. Then, +1 core to one of your \"Artemis\" Grandwalker Nexuses."
+   }
+  ]
+ },
+ {
+  "id": "BS72-034",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "familyAll": [
+        "Machine Beast"
+       ]
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "familyAll": [
+        "Machine Beast"
+       ]
+      },
+      "rest": "bottom",
+      "also": {
+       "family": [
+        "Imagine",
+        "Olym"
+       ]
+      }
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "familyAll": [
+        "Machine Beast"
+       ]
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "familyAll": [
+        "Machine Beast"
+       ]
+      },
+      "rest": "bottom",
+      "also": {
+       "family": [
+        "Imagine",
+        "Olym"
+       ]
+      }
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS72-037",
   "mechanics": [
    "Burst"
@@ -641,17 +842,104 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash -  {{Mani|\"Contractor Artemis\" & C4 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "You can reveal a card from your decktop.",
-   "If that's a \"Devotee\"/\"Concluser\" family card, return an opposing Spirit/Ultimate to the deckbottom.",
-   "If that's a \"Machine Beast\"/\"Imagine\"/\"Olym\" family card, add it to the Hand.",
-   "Return any remaining cards to the deckbottom.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "Once per turn, this Spirit refreshes."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Artemis",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "Machine Beast",
+        "Imagine",
+        "Olym"
+       ]
+      },
+      "rest": "bottom",
+      "seen": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "if": {
+       "pickedMatch": {
+        "family": [
+         "Devotee",
+         "Concluser"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Artemis\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "Machine Beast",
+        "Imagine",
+        "Olym"
+       ]
+      },
+      "rest": "bottom",
+      "seen": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "if": {
+       "pickedMatch": {
+        "family": [
+         "Devotee",
+         "Concluser"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+   }
   ]
  },
  {

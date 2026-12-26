@@ -154,7 +154,7 @@ Object.assign(FX_ACTIONS, {
     } },
   /* v442 REFRESH_GP_NEXUS: "Besides any exactly-named <this card>, refresh a Grandphosis state Grandwalker Nexus you control" */
   REFRESH_GP_NEXUS: { chk: a => Object.keys(a).every(k => ['do', 'if', 'exceptSelfName'].includes(k)), txt: () => 'refresh a Grandwalker Nexus of yours in the Grandphosis state (besides one with this card name)',
-    cands: (c, a) => c.p.spirits.filter(x => x.gpBp && x.exhausted && isGwNexus(x) && !(a.exceptSelfName && CARDS[x.id].name === CARDS[c.src.id].name)),
+    cands: (c, a) => c.p.spirits.filter(x => x.gpBp && x.exhausted && isGwNexus(x) && !(a.exceptSelfName && nameOf(x) === nameOf(c.src))),
     can: (c, a) => FX_ACTIONS.REFRESH_GP_NEXUS.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.REFRESH_GP_NEXUS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -281,13 +281,13 @@ FX_ACTIONS.ACTIVATE_MIRAGE_FX = { chk: a => Object.keys(a).every(k => k === 'do'
   } };
 
 const MIR_FROM = a => a.from === 'hand' ? 'Hand' : a.from ? 'Hand/Trash' : 'Trash';
-/* MIRAGE_SET_TRASH {match, from: 'hand' | 'handOrTrash'}: "set a matching Mirage card from your Trash (Hand, Hand/Trash) without paying the cost"; the Mirage set before returns to the Hand.
+/* MIRAGE_SET_TRASH {match, from: 'hand' | 'handOrTrash'}: "set a matching Mirage card from your Trash (Hand, Hand/Trash) without paying the cost"; the Mirage set before changes places with it (setMirageFree).
    "If you don't have a Mirage set" is printed on some cards: if {mirageSet: false}. */
 FX_ACTIONS.MIRAGE_SET_TRASH = { chk: a => hasMatch(a.match) && (a.from == null || a.from === 'hand' || a.from === 'handOrTrash') && Object.keys(a).every(k => ['do', 'match', 'if', 'from'].includes(k)), txt: a => `set a matching Mirage card from your ${MIR_FROM(a)} without paying the cost`,
   cands: (c, a) => (a.from === 'hand' ? [] : c.p.trash).concat(a.from ? c.p.hand : []).filter(x => CARDS[x.id].mirage && fxMatch(CARDS[x.id], a.match)), can: (c, a) => FX_ACTIONS.MIRAGE_SET_TRASH.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.MIRAGE_SET_TRASH.cands(c, a); c.ctx.did = false; if (!L.length) return;
-    const t = await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Choose a Mirage card in your ${MIR_FROM(a)}.${c.p.mirage ? ' Your set Mirage returns to the Hand.' : ''}`, true); if (!t) return;
+    const t = await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Choose a Mirage card in your ${MIR_FROM(a)}.${c.p.mirage ? ' Your set Mirage changes places with it.' : ''}`, true); if (!t) return;
     await setMirageFree(c.p, t); c.ctx.did = true;
   } };
 
@@ -455,11 +455,11 @@ function mirageEndLock(owner, att) {
    nsfOK is read by magicUsable (06-rules) and prepareHumanMagic (05b-decide); nsfPay takes the Soul Core off the Nexus and marks the use. The CPU never picks this route (it pays the normal cost). */
 function nsfOK(p, card) {
   const n = card && card.magic && card.magic.nsf; if (!n || !G) return false;
-  return p.hand.some(h => CARDS[h.id] === card) && !(p.onceUsed && p.onceUsed['nsf:' + card.name] === G.turnNo) && p.nexus.some(x => x.soul && fxMatch(CARDS[x.id], n.match));
+  return p.hand.some(h => CARDS[h.id] === card) && !(p.onceUsed && p.onceUsed['nsf:' + plainName(card)] === G.turnNo) && p.nexus.some(x => x.soul && fxMatch(CARDS[x.id], n.match));
 }
 function nsfPay(p, card) {
   const x = p.nexus.find(y => y.soul && fxMatch(CARDS[y.id], card.magic.nsf.match)); if (!x) return;
-  x.soul = false; p.trashCores.soul = true; p.onceUsed = p.onceUsed || {}; p.onceUsed['nsf:' + card.name] = G.turnNo;
+  x.soul = false; p.trashCores.soul = true; p.onceUsed = p.onceUsed || {}; p.onceUsed['nsf:' + plainName(card)] = G.turnNo;
   log(`${who(p)} ${p.cpu ? 'sends' : 'send'} the Soul Core from ${CARDS[x.id].name} to the Trash.`); checkDepletion(p);
 }
 /* v464 OPP_REACT_LOCK {color}: "the opponent can't activate <colour> 'when draw / when Hand increases' effects via this effect" (Magma Draw): tags the Draw / Hand-increase events this player has queued so far. */

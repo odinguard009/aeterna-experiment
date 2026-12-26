@@ -696,7 +696,8 @@
      {
       "do": "MILL",
       "n": 3,
-      "may": true
+      "may": true,
+      "after": true
      },
      {
       "do": "RETURN_TRASH",
@@ -705,7 +706,10 @@
         "Blood Contract"
        ]
       },
-      "may": true
+      "may": true,
+      "if": {
+       "prev": true
+      }
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Blood Contract\" family Spirit card from the Trash to your Hand."
@@ -719,7 +723,8 @@
      {
       "do": "MILL",
       "n": 1,
-      "may": true
+      "may": true,
+      "after": true
      },
      {
       "do": "MIRAGE_SET_TRASH",
@@ -730,7 +735,8 @@
       },
       "may": true,
       "if": {
-       "mirageSet": false
+       "mirageSet": false,
+       "prev": true
       }
      }
     ],
@@ -875,11 +881,15 @@
      {
       "do": "MILL",
       "n": 1,
-      "may": true
+      "may": true,
+      "after": true
      },
      {
       "do": "DESTROY",
-      "coresLe": 2
+      "coresLe": 2,
+      "if": {
+       "prev": true
+      }
      }
     ],
     "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, destroy an opposing Spirit with two cores or less on it."
@@ -957,7 +967,8 @@
      {
       "do": "MILL",
       "n": 2,
-      "may": true
+      "may": true,
+      "after": true
      },
      {
       "do": "SUMMON_HAND",
@@ -971,6 +982,9 @@
        "family": [
         "Blood Crystal"
        ]
+      },
+      "if": {
+       "prev": true
       }
      }
     ],

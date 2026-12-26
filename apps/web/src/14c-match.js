@@ -10,11 +10,11 @@ let TAG_SEL = [];            // the two Play-page deck slots chosen for a Tag Ba
 let TAG = null;              // { slots:[a,b], cpu:[{deck,key,name} x2], wins:{you,cpu}, won:{you:[],cpu:[]}, game, last, cur, counted, over }
 /** why two decks cannot be used together (a list; empty = fine) */
 function tagCheck(d1, d2, format = FORMAT) {
-  const out = [], n = {};
+  const out = [], n = {}, room = {};
   for (const d of [d1, d2]) for (const id of Object.keys(d || {})) n[id] = (n[id] || 0) + d[id];
   const byName = {};
-  for (const id of Object.keys(n)) { const c = CARDS[id]; if (!c) continue; byName[c.name] = (byName[c.name] || 0) + n[id]; }
-  for (const nm of Object.keys(byName)) if (byName[nm] > 3) out.push(`Together the two decks have ${byName[nm]} copies of ${nm} (at most 3).`);
+  for (const id of Object.keys(n)) { const c = CARDS[id]; if (!c) continue; byName[c.name] = (byName[c.name] || 0) + n[id]; room[c.name] = Math.max(room[c.name] || 3, copyRoom(id)); }
+  for (const nm of Object.keys(byName)) if (byName[nm] > room[nm]) out.push(`Together the two decks have ${byName[nm]} copies of ${nm} (at most ${room[nm]}).`);
   const ct = d => Object.keys(d || {}).filter(id => CARDS[id] && CARDS[id].contract);
   const c1 = ct(d1), c2 = ct(d2); if (c1.some(id => c2.includes(id))) out.push('The two decks use the same Contract card.');
   for (const [i, d] of [d1, d2].entries()) { const v = validateDeck(d, format); if (!v.ok) out.push(`Deck ${i + 1} is not legal: ${errSummary(v)}`); }

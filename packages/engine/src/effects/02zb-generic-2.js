@@ -17,6 +17,9 @@ Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its
 const FX_COND2 = {
   /* twoOf [match, match]: "a red and a purple Spirit": two different Spirits of yours (Q&A BS09-072: one Spirit of both colours is not enough) */
   twoOf: { ok: v => Array.isArray(v) && v.length === 2 && v.every(hasMatch), is: (o, v) => o.spirits.some(a => fxMatch(CARDS[a.id], v[0], a) && o.spirits.some(b => b !== a && fxMatch(CARDS[b.id], v[1], b))) },
+  /* v682 hasContract "<name>": a Contract Spirit with that name on your Field, in your Soul State or under a Spirit; ownColorsGe {n, match}: your <match> cards have N or more colours together (one card of six colours is enough, official Q&A CB31-004) */
+  hasContract: { ok: v => typeof v === 'string' && !!v, is: (o, v) => { const F = fieldList(o); return F.concat(o.soulState, ...F.map(f => f.under || [])).some(f => fxMatch(CARDS[f.id], { type: 'Spirit', contract: true, name: [v] })); } },
+  ownColorsGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 2 && hasMatch(v.match), is: (o, v) => new Set(fieldList(o).filter(f => fxMatch(CARDS[f.id], v.match, f)).flatMap(f => ccolors(CARDS[f.id], f).filter(c => COLORS.includes(c)))).size >= v.n },
   viaManifest: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'mani') === v },
   /* v673 every: [conditions]: all of them (for two conditions with the same key); subjLvIn: the level of the Spirit the trigger names; onlyOwn {match, type}: "if your only <type>s are <match>" (Soul State and pre-advent cards included for Spirits);
      haveAny <match>: a card on your Field, a Brave combined there or your set Mirage; peekedOdd: the Cost seen by PEEK_OPP_BURST; ownSummonNo: this is your Nth summon this turn */
@@ -52,7 +55,7 @@ const FX_COND2 = {
   ownBraveColor: { ok: v => COLORS.includes(v), is: (o, v) => fieldList(o).some(s => [s, s.brave].some(b => b && CARDS[b.id].type === 'Brave' && ccolors(CARDS[b.id], b).includes(v))) },      // v671 "if you have a <color> Brave": combined or in Spirit state
   battleBlocked: { ok: v => typeof v === 'boolean', is: (o, v) => (!!G && G.blockedNo === G.battleNo) === v },      // v671 "at the end of a blocked battle"
   setGe: { ok: v => Number.isInteger(v) && v >= 1 && v <= 3, is: (o, v) => (o.burst ? 1 : 0) + (o.mirage && o.mirage !== o.burst ? 1 : 0) >= v },      // v671 "if you have N or more cards set": the Burst and the Mirage
-  fieldGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 2 && hasMatch(v.match), is: (o, v) => [...new Set(fieldList(o).flatMap(s => [s, s.brave]))].filter(b => b && fxMatch(CARDS[b.id], v.match, b)).length >= v.n },      // v672 "if you have N or more <X> cards in total": combined Braves count
+  fieldGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v) => [...new Set(fieldList(o).flatMap(s => [s, s.brave]))].filter(b => b && fxMatch(CARDS[b.id], v.match, b)).length >= v.n },      // v672 "if you have N or more <X> cards in total": combined Braves count
   symbolAny: { ok: v => Array.isArray(v) && v.length >= 1 && v.every(k => COLORS.includes(k)), is: (o, v) => v.some(k => (symbolsOn(o)[k] || 0) >= 1) },      // v671 "if you have a Red/Purple/Yellow symbol"
   destroyedBpLe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && x.destroyedBp != null && x.destroyedBp <= v },      // v673 "if this effect destroyed a target with BP N or less"
   pickedBpGe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && !!x.picked && o.spirits.includes(x.picked) && bpOf(x.picked) >= v },
@@ -230,7 +233,7 @@ FX_ACTIONS.EXHAUST_OWN_NEXUS = { chk: a => Object.keys(a).every(k => ['do', 'if'
   const O = FX_ACTIONS.OPP_CORES_TO_RESERVE, chk = O.chk, cands = O.cands, can = O.can, run = O.run, txt = O.txt, KEYS = ['do', 'if', 'may', 'cost', 'soulToo', 'pool', 'drawOne', 'targets', 'each', 'costLe', 'coresLe', 'exhaustedOnly', 'blockerOnly', 'fighting', 'keepOne', 'untilOne', 'eachPer', 'eachLegacy'];
   const own = a => !!a && (!!a.soulToo || a.pool != null || !!a.drawOne), strip = a => { const o = Object.assign({ each: 1 }, a); delete o.soulToo; delete o.pool; delete o.drawOne; return o; };
   const has = (t, a) => a.soulToo ? totalCores(t) : t.cores, floor = a => a.untilOne || a.keepOne ? 1 : 0;
-  O.chk = a => !own(a) ? chk(a) : [a.soulToo, a.drawOne].every(v => v == null || v === true) && (a.pool == null || (Number.isInteger(a.pool) && a.pool >= 1 && a.pool <= 7 && a.each == null && !a.untilOne)) && Object.keys(a).every(k => KEYS.includes(k)) && Number.isInteger(a.targets) && chk(strip(a));
+  O.chk = a => !own(a) ? chk(a) : [a.soulToo, a.drawOne].every(v => v == null || v === true) && (a.pool == null || (Number.isInteger(a.pool) && a.pool >= 1 && a.pool <= 7 && a.each == null && !a.untilOne)) && Object.keys(a).every(k => KEYS.includes(k)) && Number.isInteger(a.targets) && a.targets >= 1 && a.targets <= 4 && chk(Object.assign(strip(a), a.untilOne ? { targets: 1 } : {}));
   O.txt = a => !own(a) ? txt(a) : a.pool != null ? `send a total of ${a.pool} cores from up to ${a.targets} opposing ${a.costLe != null ? 'Cost ' + a.costLe + ' or less ' : ''}Spirits to the Reserve${a.drawOne ? '; if any is depleted, draw a card' : ''}` : txt(strip(a)) + (a.drawOne ? '; if any is depleted, draw a card' : '');
   O.cands = (c, a) => !own(a) ? cands(c, a) : c.opp.spirits.filter(t => has(t, a) > 0 && totalCores(t) > floor(a) && !fxImmune(c.opp, t) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (a.coresLe == null || totalCores(t) <= a.coresLe)
     && (!a.exhaustedOnly || t.exhausted) && (!a.blockerOnly || t === G.blocker) && (!a.fighting || t === G.attacker || t === G.blocker));
@@ -313,7 +316,7 @@ const cpuCostOK2 = (p, f, c) => { const k = invokeCost2(c); return !k || (k === 
 const taxCoreCands = (D, s) => D.spirits.filter(x => (x === s ? totalCores(x) > 1 : totalCores(x) > 0));
 function blockTaxStatic(att, kind) {
   const A = ownerOf(att), opp = A && G.p[other(A.key)];
-  return !!A && fieldList(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCK_TAX' && e.kind === kind && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(A, opp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[att.id], e.match, att)));
+  return !!A && fieldList(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCK_TAX' && e.kind === kind && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && fxIf(A, opp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[att.id], e.match, att)));
 }
 /* v669 kind 'magic' (BS71-X09): "the opponent can't block unless they discard a Magic card from their Hand" */
 const taxMagicCands = D => D.hand.filter(x => CARDS[x.id].type === 'Magic');
@@ -468,7 +471,8 @@ FX_ACTIONS.FIELD_CORE_TO_VOID = { chk: a => Object.keys(a).every(k => ['do', 'if
 /* v671 card field alsoNamed {name, trashGe} (CB34-RV011): "while there are N or more <name> Spirit cards in your Trash, this card/Nexus is also treated as <name>"; also in the Hand and the Trash.
    v673 without trashGe: always; counterGe: with N or more counters; field: only on the Field */
 function alsoNamed(card, inst) {
-  const q = card.alsoNamed; if (!q || !G || !inst) return '';
+  const q = card.alsoNamed; if (q && q.trashGe == null && q.counterGe == null && !q.field) return ' ' + q.name;      // "this card/Spirit is also treated as <name>": in every zone
+  if (!q || !G || !inst) return '';
   const o = ownerOf(inst) || ['player', 'opponent'].map(k => G.p[k]).find(p => p.hand.includes(inst) || p.trash.includes(inst)), nm = q.name.toLowerCase();
   if (q.trashGe == null) return !!o && (q.counterGe == null || o.count >= q.counterGe) && (!q.field || fieldList(o).includes(inst)) ? ' ' + q.name : '';
   return o && o.trash.filter(x => CARDS[x.id].type === 'Spirit' && CARDS[x.id].name.toLowerCase().includes(nm)).length >= q.trashGe ? ' ' + q.name : '';

@@ -92,7 +92,10 @@
      "if": {
       "hasNameAny": [
        "Choco",
-       "Shokou"
+       "Shokou",
+       "!Chocorone",
+       "!Chocodon",
+       "!Chocolate"
       ]
      }
     },

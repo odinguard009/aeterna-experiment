@@ -151,7 +151,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   const def = CARDS[b.id].burst, opp = G.p[other(owner.key)];
   if (def && def.when === 'LIFE_ANY' && (trigger === 'LIFE_DECREASE' || trigger === 'OPP_LIFE_DECREASE')) trigger = 'LIFE_ANY'; else if (trigger === 'OPP_LIFE_DECREASE') return false;
   const when = def && ((def.when === 'OPP_SUMMON_ADV_FX' && (trigger === 'OPP_SUMMON_FX' || trigger === 'OPP_ADVENT_FX')) || (def.when === 'ALLY_LOST' && (trigger === 'ALLY_DESTROYED' || trigger === 'ALLY_LOST'))) ? def.when : trigger;   // v0.71 "(When Summoned/Advents)" Burst condition
-  const also = !!def && !!def.also && def.also.when === trigger && (!ctx || !ctx.subject || fxMatch(CARDS[ctx.subject.id], def.also.match)) && (!def.also.if || fxIf(owner, opp, def.also.if));   // v0.47 Dana Draw
+  const also = !!def && !!def.also && def.also.when === trigger && (!ctx || !(ctx.subject || ctx.lost) || fxMatch(CARDS[(ctx.subject || ctx.lost).id], def.also.match)) && (!def.also.if || fxIf(owner, opp, def.also.if));   // v0.47 Dana Draw
   if (!def || (def.when !== when && !also && !(ctx && ctx.force))) return false;
   const c = { p: owner, opp, src: b, ctx: Object.assign({}, ctx), burst: true, summoned: false };
   if (!fxIf(owner, opp, def.if)) return false;
@@ -218,7 +218,7 @@ async function flushBursts() {                         // queued Bursts and even
   while (G && !G.over && (bp0Scan(), G.burstQ.length || G.evQ.length) && guard++ < 60) {
     if (!G.evQ.length) {
       const k = G.burstQ.findIndex(q => q.key !== G.active), q = G.burstQ.splice(k < 0 ? 0 : k, 1)[0];
-      await maybeBurst(G.p[q.key], q.when || 'ALLY_DESTROYED', { lost: q.inst }); continue;
+      await maybeBurst(G.p[q.key], q.when || 'ALLY_DESTROYED', { lost: q.inst, handN: q.handN }); continue;
     }
     const ev = G.evQ.shift();
     if (ev.type === 'DRAWS') {
@@ -226,7 +226,7 @@ async function flushBursts() {                         // queued Bursts and even
     } else if (ev.type === 'HAND_UP') {
       const q = G.p[other(ev.key)];
       if (handUpLocked(ev.key)) continue;      // v456 NO_OPP_HANDUP (Yellodianna)
-      if (ev.byOppFx && !(ev.noColor && q.burst && CARDS[q.burst.id].color === ev.noColor)) G.burstQ.push({ key: q.key, when: 'OPP_HAND_UP' });
+      if (ev.byOppFx && !(ev.noColor && q.burst && CARDS[q.burst.id].color === ev.noColor)) G.burstQ.push({ key: q.key, when: 'OPP_HAND_UP', handN: ev.k });
       await fireFx(q, 'OPP_HAND_UP', null, { noColor: ev.noColor, handN: ev.k, byOppFx: ev.byOppFx, noNexus: ev.noNexus });
     } else if (ev.type === 'REMOVED') {
       { const q = G.p[other(ev.key)]; if (q.burst && CARDS[q.burst.id].burst && CARDS[q.burst.id].burst.also && CARDS[q.burst.id].burst.also.when === 'OPP_REMOVED') G.burstQ.push({ key: q.key, when: 'OPP_REMOVED' }); }      // v497 "When cards are put onto the opposing Removed Zone, you can immediately activate this set card"
@@ -259,6 +259,7 @@ async function flushBursts() {                         // queued Bursts and even
     else if (ev.type === 'MIRAGE_SUMMON') await mirageSummonOffer(G.p[ev.key]);
     else if (ev.type === 'SOUL_BURST') await soulBurstCheck(G.p[ev.key]);
     else if (ev.type === 'SOUL_DEPLOY') await soulDeployOffer(G.p[ev.key], ev.inst);
+    else if (ev.type === 'REMAIN_DISCARD') { const p = G.p[ev.key]; p.remainDue = Math.max(0, p.remainDue - 1); await runAct({ p, opp: G.p[other(p.key)], src: ev.inst, ctx: {} }, { do: 'DISCARD_HAND', n: 1 }); }
     else if (ev.type === 'LEAVE_SUMMON') await leaveSummonOffer(G.p[ev.key], ev.inst);
     else if (ev.type === 'BRAVE_STAY') await braveStayOffer(G.p[ev.key], ev.inst, ev.zone);
     else if (ev.type === 'BED_SENT') await fireFx(G.p[ev.key], 'BED_SENT', ev.inst, { subject: ev.inst });

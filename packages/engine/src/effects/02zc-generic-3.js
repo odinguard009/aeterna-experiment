@@ -1,13 +1,13 @@
 /* Generic triggers, conditions and actions added for the BS60+ card input of v0.278.0 (schema 672). */
 /* Which triggers an effect with zone 'hand' / 'trash' may have: read by the parser (02c) and by collectFx (02d). A function, so that it works while the parts load. */
 function zoneHas(zone, trigger) {
-  if (zone === 'soul') return trigger === 'SHOWED_UP';      // v673 a Contract card that works in the Soul State
-  const both = ['ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
-  return both.includes(trigger) || (zone === 'hand' ? ['ALLY_BLOCKED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
+  if (zone === 'soul') return trigger === 'SHOWED_UP' || trigger === 'COUNTER_UP';      // v673 a Contract card that works in the Soul State
+  const both = ['ALLY_BLOCKED', 'ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
+  return both.includes(trigger) || (zone === 'hand' ? ['SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
 const zoneHears = (p, trigger) => fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === trigger && !e.zone))
-  || [['hand', p.hand], ['trash', p.trash]].some(([z, L]) => L.some(h => (CARDS[h.id].effects || []).some(e => e.trigger === trigger && e.zone === z)));
+  || [['hand', p.hand], ['trash', p.trash], ['mirage', p.mirage && p.mirage.mirage ? [p.mirage] : []]].some(([z, L]) => L.some(h => (CARDS[h.id].effects || []).some(e => e.trigger === trigger && e.zone === z)));
 
 FX_TRIGGERS.push('OPP_MILLED');
 /* ALLY_UNBLOCKED {self|match|other}: "when it isn't blocked": no block was declared against your attack; before the Life is reduced, so symbols gained here count (also when the Life can't be reduced). */
@@ -31,13 +31,14 @@ async function banishSummonOffer(p, inst) {
 }
 
 /* SUMMON_THIS {payN?}: "you can summon this card": from the Hand or the Trash, paying its cost (payN = paying N cost instead) */
-FX_ACTIONS.SUMMON_THIS = { chk: a => (a.payN == null || (Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 9)) && (a.free == null || (a.free === true && a.payN == null)) && Object.keys(a).every(k => ['do', 'if', 'payN', 'free'].includes(k)),
+FX_ACTIONS.SUMMON_THIS = { chk: a => (a.payN == null || (Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 9)) && (a.free == null || (a.free === true && a.payN == null)) && (a.reduceAll == null || (a.reduceAll === true && a.payN == null && !a.free)) && Object.keys(a).every(k => ['do', 'if', 'payN', 'free', 'reduceAll'].includes(k)),
+  costN: (c, a) => a.payN != null ? a.payN : a.reduceAll ? reducedCost(CARDS[c.src.id]) : effCost(c.p, CARDS[c.src.id]),      // reduceAll: "fulfilling all its reduction symbols"
   txt: a => a.free ? 'summon this card without paying the cost' : `summon this card (paying ${a.payN != null ? a.payN + ' cost' : 'its cost'})`, zone: c => [c.p.hand, c.p.trash].find(z => z.includes(c.src)),
-  can: (c, a) => !!FX_ACTIONS.SUMMON_THIS.zone(c) && (a.free ? canPlaceFree(c.p, c.src) : a.payN != null ? canPlaceN(c.p, c.src, a.payN) : canPlaceN(c.p, c.src, effCost(c.p, CARDS[c.src.id]))),
+  can: (c, a) => !!FX_ACTIONS.SUMMON_THIS.zone(c) && (a.free ? canPlaceFree(c.p, c.src) : canPlaceN(c.p, c.src, FX_ACTIONS.SUMMON_THIS.costN(c, a))),
   run: async (c, a) => {
     c.ctx.did = false; if (!FX_ACTIONS.SUMMON_THIS.can(c, a)) return;
     const z = FX_ACTIONS.SUMMON_THIS.zone(c), t = z === c.p.trash; if (t) { removeFrom(z, c.src); c.p.hand.push(c.src); }
-    if (a.free ? await summonFree(c.p, c.src) : await summonPaid(c.p, c.src, { costN: a.payN != null ? a.payN : effCost(c.p, CARDS[c.src.id]) })) c.ctx.did = true; else if (t) { removeFrom(c.p.hand, c.src); z.push(c.src); }
+    if (a.free ? await summonFree(c.p, c.src) : await summonPaid(c.p, c.src, { costN: FX_ACTIONS.SUMMON_THIS.costN(c, a) })) c.ctx.did = true; else if (t) { removeFrom(c.p.hand, c.src); z.push(c.src); }
   } };
 /* SELF_TO_REMOVED: "put this card (from the Hand, or as it leaves the Field) onto the Removed Zone" */
 FX_ACTIONS.SELF_TO_REMOVED = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'put this card onto your Removed Zone',
@@ -122,17 +123,17 @@ FX_ACTIONS.LV_COMPARE = { chk: a => (a.turn == null || a.turn === true) && Objec
   can: (c, a) => !!a.turn || !!G.attacker, run: async (c, a) => { G.lvBattle = a.turn ? { turn: G.turnNo } : { b: G.battleNo || 0 }; c.ctx.did = true; log(`${_nm(c)}: LVs are compared instead of BP.`); } };
 /* ONCE {key, then: [actions]}: "... and, once per turn, <then>" inside one effect (counted per card on the Field) */
 FX_ACTIONS.ONCE = { chk: a => typeof a.key === 'string' && !!a.key && (a.sameName == null || a.sameName === true) && Array.isArray(a.then) && !parseActionList(a.then).error && Object.keys(a).every(k => ['do', 'if', 'key', 'then', 'sameName'].includes(k)), txt: a => 'once per turn, ' + a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then '),
-  bag: (c, a) => a.sameName ? (c.p.onceNames = c.p.onceNames || {}) : (c.src.fxUsed = c.src.fxUsed || {}), key: (c, a) => 'once-' + a.key + (a.sameName ? '-' + CARDS[c.src.id].name : ''),      // sameName: "Once per Turn: Same Name"
+  bag: (c, a) => a.sameName ? (c.p.onceNames = c.p.onceNames || {}) : (c.src.fxUsed = c.src.fxUsed || {}), key: (c, a) => 'once-' + a.key + (a.sameName ? '-' + nameOf(c.src) : ''),      // sameName: "Once per Turn: Same Name"
   can: (c, a) => FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)] !== G.turnNo,
   run: async (c, a) => {
     if (!FX_ACTIONS.ONCE.can(c, a)) { c.ctx.did = false; return; }
     FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)] = G.turnNo; let last = true, any = false;
-    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } if (await maySkip(c, x)) { last = false; continue; } c.ctx.did = true; await actRun(c, x); last = c.ctx.did !== false; if (last) any = true; }
+    for (const x of a.then) { if (G.over) return; c.ctx.prev = last; if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; } last = await subAct(c, x); if (last) any = true; }
     if (!any) delete FX_ACTIONS.ONCE.bag(c, a)[FX_ACTIONS.ONCE.key(c, a)];      // declined or impossible: not used
     c.ctx.did = any;
   } };
 /* STATIC MILL_OPP_PLUS {n, crush: true}: "the number of cards discarded by your Crush gets +n" */
-const crushPlus = p => { const seen = new Set(); let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && e.crush && !(e.noStack && seen.has(CARDS[f.id].name)) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) { seen.add(CARDS[f.id].name); n += e.n || 1; } return n; };
+const crushPlus = p => { const seen = new Set(); let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && e.crush && !(e.noStack && seen.has(nameOf(f))) && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) { seen.add(nameOf(f)); n += e.n || 1; } return n; };
 /* REVEALED_TO_HAND: "when this card is revealed from the deck, you can add it to the Hand" (trigger REVEALED) */
 FX_ACTIONS.REVEALED_TO_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'add this card to the Hand', can: c => c.p.revealed.includes(c.src),
   run: async c => { c.ctx.did = removeFrom(c.p.revealed, c.src); if (!c.ctx.did) return; c.p.hand.push(c.src); handUp(c.p, 1); log(`${_nm(c)} is added to the Hand.`); } };
@@ -242,7 +243,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => { c.ctx.did = c.p.count >= a.n; if (!c.ctx.did) return; c.p.count -= a.n; c.p.void += a.n; log(`${_pn(c)}: ${poss(c.p)} counter -${a.n}.`); io.view({ type: 'board' }); } },
 });
 /* STATIC LIFE_SAFE_CORES {coresGe}: "your Life can't be reduced by the attacks of opposing Spirits/Ultimates with N or more cores on them" (as long as the card is on the Field at that level) */
-STATIC_FLAGS.push('LIFE_SAFE_CORES');
+STATIC_FLAGS.push('LIFE_SAFE_CORES', 'REMAIN_DISCARD', 'REMAIN_RESERVE');
 /* {costLe, both?}: the same for attacks of Cost N or less Spirits/Ultimates; both: neither player's Life (BSC45-055) */
 const lifeSafeCores = (D, att) => [D, G.p[other(D.key)]].some(q => fieldList(q).some(s => flagActive(q, 'LIFE_SAFE_CORES', s, e => (q === D || !!e.both) && (e.costLe != null ? ccost(CARDS[att.id], att) <= e.costLe : totalCores(att) >= e.coresGe))));
 /* keyword '~X' in a match: "with "X"-named effects" (効果名に「X」を含む): Ultra Holy Life and Great Crush are not Holy Life / Crush, but their names contain them. "High Speed" is also printed as "... Swift". */
@@ -287,3 +288,61 @@ const burstLocked = owner => { if (!G) return false; const opp = G.p[other(owner
       const subj = f => f && fxMatch(CARDS[f.id], e.match, f) && fieldList(opp).includes(f);
       if (subj(G.attacker) || (e.mode === 'battling' && subj(G.blocker))) return true; } }
   return false; };
+
+/* targets of ATTACK_SPIRIT_ALLY (02y); ignoreImmune: "this can't be prevented by opposing effects" */
+const allyAtkT = (c, a) => G.attacker ? c.opp.spirits.filter(t => (a.kind !== 'spirit' || CARDS[t.id].type !== 'Ultimate') && (a.ignoreImmune === true || !fxImmune(c.opp, t))) : [];
+/* COST_PLUS_TURN {n, match}: "during this turn, all your <match> Spirits/Ultimates get cost +n" (those that come later too); read by ccost (02z) */
+function costPlusTurn(card, inst) {
+  let n = 0;
+  for (const p of [G.p.player, G.p.opponent]) if (p.costUpT && p.costUpT.length && p.spirits.includes(inst)) for (const q of p.costUpT) if (q.turn === G.turnNo && fxMatch(card, q.match, inst)) n += q.n;
+  return n;
+}
+Object.assign(FX_ACTIONS, {
+  COST_PLUS_TURN: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'n', 'match'].includes(k)),
+    txt: a => `during this turn, all your ${_matchTxt(a.match)}cards on the Field get cost +${a.n}`, can: () => true,
+    run: async (c, a) => { c.p.costUpT = (c.p.costUpT || []).filter(q => q.turn === G.turnNo).concat({ turn: G.turnNo, n: a.n, match: a.match }); log(`${_pn(c)}: ${FX_ACTIONS.COST_PLUS_TURN.txt(a)}.`); } },
+  /* "banish n <match> cards from your Trash": all n or nothing (the cost of a BY) */
+  BANISH_OWN_TRASH: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 20 && hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'n', 'match'].includes(k)),
+    txt: a => `banish ${a.n} ${_matchTxt(a.match)}cards from your Trash`, cands: (c, a) => c.p.trash.filter(t => t !== c.src && fxMatch(CARDS[t.id], a.match, t)), can: (c, a) => FX_ACTIONS.BANISH_OWN_TRASH.cands(c, a).length >= a.n,
+    run: async (c, a) => {
+      const L = FX_ACTIONS.BANISH_OWN_TRASH.cands(c, a), got = []; if (L.length < a.n) { c.ctx.did = false; return; }
+      while (got.length < a.n) { const R = L.filter(t => !got.includes(t)); got.push((R.length > a.n - got.length && await chooseCard(c, R, `✨ ${_pn(c)}`, `Choose a card in your Trash to banish (${got.length + 1}/${a.n}).`)) || R[0]); }
+      for (const t of got) if (removeFrom(c.p.trash, t)) toBanished(c.p, t);
+      log(`${_pn(c)}: ${got.length} cards from ${poss(c.p)} Trash are banished.`); io.view({ type: 'board' }); } },
+  /* "reveal n cards from your decktop. You can set a <match> Mirage among them without paying the cost" (the set Mirage returns to the Hand); the rest to the Trash / deckbottom */
+  REVEAL_SET_MIRAGE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && hasMatch(a.match) && ['trash', 'bottom'].includes(a.rest) && Object.keys(a).every(k => ['do', 'if', 'n', 'match', 'rest'].includes(k)),
+    txt: a => `reveal ${a.n} cards from the top of your Deck, you can set a matching Mirage among them without paying the cost, ${a.rest === 'trash' ? 'discard' : 'return to the bottom of the Deck'} the rest`, can: c => c.p.deck.length > 0,
+    run: async (c, a) => {
+      const p = c.p, nm = _pn(c); p.revealed = p.deck.splice(0, a.n);
+      log(`${nm}: ${who(p)} ${p.cpu ? 'reveals' : 'reveal'} ${p.revealed.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
+      await revealedFx(p);
+      const t = await chooseCard(c, p.revealed.filter(x => CARDS[x.id].mirage && fxMatch(CARDS[x.id], a.match)), `✨ ${nm}`, `Choose a revealed Mirage to set without paying its cost${p.mirage ? ' (your set Mirage returns to the Hand)' : ''}.`, true);
+      if (t) removeFrom(p.revealed, t);
+      for (const x of p.revealed.splice(0)) (a.rest === 'trash' ? p.trash : p.deck).push(x);
+      if (t) await setMirageFree(p, t);
+      c.ctx.did = !!t;
+    } },
+  /* "you can set this Spirit as your Mirage without paying the cost": from the Field, its cores go to the Reserve */
+  SELF_TO_MIRAGE: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'set this Spirit as your Mirage without paying the cost', can: c => c.p.spirits.includes(c.src) && !!CARDS[c.src.id].mirage && !c.src.token,
+    run: async c => { bounceCard(c.p, c.src, 'mirage'); if (c.p.spirits.includes(c.src)) { c.ctx.did = false; return; } checkDepletion(c.p); await setMirageFree(c.p, c.src); } },
+});
+
+/* ===== v0.282.0: symbols and colours that count as others (schema v682) ===== */
+/* STATIC ALSO_TREATED to:'own' + match, on the card being summoned: "when summoning this card, the symbols of every <match> Spirit you control are also treated as <colours>" (official Q&A CB24-003: each symbol still pays for one reduction symbol) */
+function sumAlso(p, i, out) {
+  if (SUM_CARD && p.spirits.includes(i)) for (const e of SUM_CARD.effects || []) if (e.flag === 'ALSO_TREATED' && e.to === 'own' && fxMatch(CARDS[i.id], e.match, i)) for (const c of e.colors) if (!out.includes(c)) out.push(c);
+  return out;
+}
+/* the symbols of a card outside the Field: "this card/Spirit's symbol is also treated as <colour>" holds there too (an ALSO_TREATED without a level) */
+function cardSyms(card) {
+  const x = (card.effects || []).filter(e => e.flag === 'ALSO_TREATED' && e.symbol && e.to !== 'own' && !e.lv && !e.if && !e.summoning).flatMap(e => e.colors);
+  return symbolAttrs(card).map(a => a.concat(x.filter(c => !a.includes(c))));
+}
+/* TREAT_COLORLESS: "treat this card as colorless" while the effect resolves; an attacking Spirit stays colorless for the battle (official Q&A CB30-023, CB30-044). Its symbols keep their colour. */
+const noColNow = i => !!i.noCol && ((!!FX_CUR && FX_CUR.src === i && FX_CUR.ctx === i.noCol.ctx) || (!!G && G.attacker === i && i.noCol.battle === G.battleNo));
+FX_ACTIONS.TREAT_COLORLESS = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'treat this card as colorless', can: () => true,
+  run: async c => { c.src.noCol = { ctx: c.ctx, battle: G.attacker === c.src ? G.battleNo : -1 }; } };
+/* burst.also ALLY_CADVENT {match}: "when your <match> Contract Advents, you can immediately activate this set card": before the (When Advents) effects (official Q&A CB30-023) */
+async function cadvBurst(p, adv) {
+  if (p.burst && !p.burst.mirage && ((CARDS[p.burst.id].burst || {}).also || {}).when === 'ALLY_CADVENT') { await maybeBurst(p, 'ALLY_CADVENT', { subject: adv }); await flushBursts(); }
+}

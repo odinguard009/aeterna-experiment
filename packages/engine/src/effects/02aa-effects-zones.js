@@ -36,8 +36,9 @@ function bounceCard(owner, t, to) {                   // return a field card to 
   for (const u of t.under) { u.under = []; owner.trash.push(u); }
   t.under = [];
   if (t.token) { shedBrave(owner, t, to === 'deckBottom' || to === 'deckTop' ? owner.deck : owner.hand); tokenHome(owner, t); log(`${poss(owner)} ${CARDS[t.id].name} Token returns to the Token supply.`); return; }
-  if (to === 'deckBottom') owner.deck.push(t); else if (to === 'deckTop') owner.deck.unshift(t); else owner.hand.push(t);      // v393 deckTop
+  if (to === 'deckBottom') owner.deck.push(t); else if (to === 'deckTop') owner.deck.unshift(t); else if (to !== 'mirage') owner.hand.push(t);      // v393 deckTop
   shedBrave(owner, t, to === 'deckBottom' || to === 'deckTop' ? owner.deck : owner.hand);
+  if (to === 'mirage') return;      // SELF_TO_MIRAGE: the caller sets it
   if (wasSpirit && to !== 'deckBottom' && to !== 'deckTop') ownReturned(owner, t);
   log(`${poss(owner)} ${CARDS[t.id].name} returns to the ${to === 'deckBottom' ? 'bottom of the Deck' : to === 'deckTop' ? 'top of the Deck' : 'Hand'}.`);
 }
@@ -121,6 +122,7 @@ function symZeroOn(i) {
 }
 function symStrip(i, L) {
   if (!G || !L.length) return L; if (symZeroOn(i)) return [];
+  if (symSetOn(i)) L = Array.from({ length: i.symSet.n }, (_, k) => i.symSet.color ? [i.symSet.color] : L[k % L.length]);      // SYMBOLS_SET: exactly n symbols
   const z = i.symZeroColor && i.symZeroColor.turn === G.turnNo ? L.findIndex(a => a.includes(i.symZeroColor.color)) : -1; if (z >= 0) L = L.filter((_, k) => k !== z);
   return i.symLoseTurn === G.turnNo ? L.slice(0, -1) : L;
 }

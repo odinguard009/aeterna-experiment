@@ -11,6 +11,62 @@
   ]
  },
  {
+  "id": "BS67-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_SET_MIRAGE",
+      "n": 3,
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Among them, you can set a \"Scarlet Flame\" family Mirage card without paying the cost. When you do, return your originally set Mirage to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) By discarding a card from your Hand, your counter +1."
+   }
+  ]
+ },
+ {
   "id": "BS67-003",
   "mechanics": [
    "Contract Advent"
@@ -735,16 +791,66 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Machine Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, if you have four counters or more, return an opposing Spirit/Ultimate to the deckbottom.",
-   "During OC [LV1][LV2] (When Attacks/Blocks) During this battle, this Spirit gains +5000 BP. Also, once per turn, while braved to a Brave, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "Machine Contract",
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|Machine Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "self",
+      "battle": true
+     },
+     {
+      "do": "REFRESH",
+      "oncePerTurn": true,
+      "if": {
+       "selfBraved": true
+      }
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) During this battle, this Spirit gains +5000 BP. Also, once per turn, while braved to a Brave, this Spirit refreshes."
+   }
+  ]
  },
  {
   "id": "BS67-034",

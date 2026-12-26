@@ -3,9 +3,12 @@
    only one type of Contract card)
    --------------------------------------------------------------------- */
 const deckTotal = d => Object.values(d).reduce((s, n) => s + n, 0);
+/** the most copies a stored deck keeps: 3, or what the card itself allows ("any number" = 99); a lower printed limit is a validateDeck error, never a silent cut */
+const copyRoom = id => Math.max(3, Math.min(99, COPY_LIMIT[normCardNo(id)] || 3));
 function cleanDeck(o) {
   const out = {};
-  for (const [id, n] of Object.entries(o || {})) { const k = Math.min(3, Math.floor(Number(n))); if (CARDS[id] && !CARDS[id].token && k >= 1) out[id] = k; }
+  for (const [id, n] of Object.entries(o || {})) { const k = Math.min(copyRoom(id), Math.floor(Number(n)));      // "any number" cards keep their copies
+    if (CARDS[id] && !CARDS[id].token && k >= 1) out[id] = k; }
   return out;
 }
 function validateDeck(d, format, key) {
@@ -20,15 +23,16 @@ function validateDeck(d, format, key) {
     else if (kc.token) errors.push(`${kc.name} (${key}) cannot be the Key Card: a Token never goes in a Deck.`);
     else if (!(d[key] > 0)) errors.push(`${kc.name} (${key}) must be in the Deck to mark it as the Key Card.`);
   }
-  const byName = {};
+  const byName = {}, room = {};
   for (const [id, n] of Object.entries(d)) {
     if (!CARDS[id] || !n) continue;
     const c = CARDS[id], bad = legalityOf(id, format);
-    byName[c.name] = (byName[c.name] || 0) + n;
+    byName[c.name] = (byName[c.name] || 0) + n; room[c.name] = Math.max(room[c.name] || 3, copyRoom(id));
     if (bad) errors.push(`${c.name} (${id}): ${bad}.`);
     else if (banStatus(id, format) === 'limit1' && n > 1) errors.push(`${c.name} (${id}): limited to 1 copy.`);
+    else if (n > maxCopies(id, format) && maxCopies(id, format) !== 3) errors.push(`${c.name} (${id}): max ${maxCopies(id, format)} ${maxCopies(id, format) === 1 ? 'copy' : 'copies'}.`);
   }
-  for (const [nm, n] of Object.entries(byName)) if (n > 3) errors.push(`${nm}: max 3 copies with the same name (has ${n}).`);
+  for (const [nm, n] of Object.entries(byName)) if (n > room[nm]) errors.push(`${nm}: max ${room[nm]} copies with the same name (has ${n}).`);
   return { total, errors, ok: errors.length === 0, format };
 }
 /* Key Card (Aeterna house rule, v0.103.0; was Key Card until 2026-11-08): a marked key resolves while it is any non-Token card with at least one copy in the deck;

@@ -1583,16 +1583,61 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Machine Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Blocks) Your counter +2. Then, you can put a core from the Void to this Spirit.",
-   "During OC [LV1][LV2] (When Blocks) Return an opposing Nexus to the deckbottom. Then, you can put a core from the Void to your Trash."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "Machine Contract",
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true
+     }
+    ],
+    "raw": "During Advent [LV1][LV2] (When Blocks) Your counter +2. Then, you can put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "deckBottom"
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "During Advent [LV1][LV2] (When Blocks) Your counter +2. Then, you can put a core from the Void to this Spirit."
+   }
+  ]
  },
  {
   "id": "BS69-039",

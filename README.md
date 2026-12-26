@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not in this repository or the file. The web version shows official art, loaded from the official card site; you can also import your own images (Library).
 
 ## Status
-Current build: **v0.281.0** (15,666 of 15,668 cards playable, 3,792 complete). Download `aeterna-v0.281.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.282.0** (15,666 of 15,668 cards playable, 3,901 complete). Download `aeterna-v0.282.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.282.0 | 2026-12-26 | 109 more complete BS60+ cards (3,901): symbols of another colour, Contract Advent, exact card names, Armor rules |
 | v0.281.0 | 2026-12-26 | Auto Build: a deck around one Key Card, built the way you like to play; two core-count bugs fixed |
 | v0.280.1 | 2026-12-26 | Smooth first loading, lobby music from the first moment, click sounds, camera before action, one button shape, CPU 1 vs CPU 2 |
 | v0.280.0 | 2026-12-26 | 111 more complete cards from BS60 on, each sentence tested; Bursts follow the same rules as other effects |
@@ -89,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.237.1 | 2026-11-15 | PF8 S5, part 2. No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.237.0 | 2026-11-15 | PF8 S5, part 1. No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.236.1 | 2026-11-15 | PF8 follow-up patch. No card change: complete 3,213, playable 15,548 / 15,550. |
-| v0.236.0 | 2026-11-15 | PF8 owner requests (S1-S4): Lane K stays paused. No card change: complete 3,213, playable 15,548 / 15,550. |
 
 ## Architecture
 ```mermaid

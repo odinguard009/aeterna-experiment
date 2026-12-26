@@ -11,7 +11,7 @@ const isImagine = b => !!(b && G && G.cpuRev >= 4 && CARDS[b.id] && CARDS[b.id].
 const braveHosts = (p, b) => fieldList(p).filter(s => s.brave === b);
 const imagineFree = (p, s) => !!(s && s.brave && isImagine(s.brave) && braveHosts(p, s.brave).length === 1);      // a host whose Imagine Brave still has a free side
 /* "Condition: has a white symbol" (BS21-061): printed, added and also-treated symbols of the Spirit itself */
-const hasSymbolColor = (s, col) => { const o = ownerOf(s); return (o && symReplaced(o, s) ? [] : alsoSyms(s, symbolAttrs(CARDS[s.id]))).concat(o ? extraSymbolsOf(o, s) : [], symTurnCols(s).map(x => [x])).some(a => [].concat(a).includes(col)); };
+const hasSymbolColor = (s, col) => { if (symSetOn(s) && s.symSet.color) return s.symSet.color === col; const o = ownerOf(s); return (o && symReplaced(o, s) ? [] : alsoSyms(s, symbolAttrs(CARDS[s.id]))).concat(o ? extraSymbolsOf(o, s) : [], symTurnCols(s).map(x => [x])).some(a => [].concat(a).includes(col)); };
 /* Saga Brave (manual p. 38): a Brave with "brave.nexus" may also combine with a Grandwalker Nexus whose name matches; a Nexus treated as a Spirit cannot be braved (p. 69 Q1) */
 /* v671 brave.costGeR (BS37-073 "Right: Cost 5 or more / Left: Cost 4 or more"): costGe is the lower limit of both sides, costGeR the Right side's own */
 const rightFits = (b, s) => !(ccost(CARDS[s.id]) < (CARDS[b.id].brave.costGeR || 0));

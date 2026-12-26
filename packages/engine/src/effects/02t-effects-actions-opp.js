@@ -94,7 +94,7 @@ Object.assign(FX_ACTIONS, {
   /* v205 TREAT_LV1 "Target an opposing attacking Spirit. During this battle, treat it as LV1" (inst.lv1Battle, read by lvIndex) */
   TREAT_LV1: { chk: a => invokeMatchOK(a.match) && (a.attacking == null || a.attacking === true) && (a.turn == null || (a.turn === true && a.attacking == null)) && (a.all == null || (a.all === true && a.turn === true)),      // v333 all: every opposing Spirit
     txt: () => 'target an opposing attacking Spirit; during this battle, treat it as LV1',
-    cands: (c, a) => c.opp.spirits.filter(s => (!a.attacking || s === G.attacker) && !(a.turn && s.lv1Turn) && (!a.match || fxMatch(CARDS[s.id], a.match, s))),
+    cands: (c, a) => c.opp.spirits.concat(a.turn && a.match && (a.match.typeAny || []).includes('Nexus') ? c.opp.nexus : []).filter(s => (!a.attacking || s === G.attacker) && !(a.turn && s.lv1Turn) && (!a.match || fxMatch(CARDS[s.id], a.match, s))),
     can: (c, a) => FX_ACTIONS.TREAT_LV1.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.TREAT_LV1.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -123,8 +123,8 @@ Object.assign(FX_ACTIONS, {
       const h = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, 'Choose a card with Burst effect from your Hand to set.', false);
       h.burstHold = true; c.heldBurst = h; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
     } },
-  DISCARD_OPP_BURST: { chk: a => a.toHand == null || a.toHand === true, txt: a => a.toHand ? "return the opposing Burst to the opponent's Hand" : 'discard the opposing Burst',      // v597 toHand
-    run: async (c, a) => { const b = c.opp.burst; if (!b || burstSetSafe(c.opp, !(a && a.toHand))) { c.ctx.did = false; return; } if (a && a.toHand) { c.opp.burst = null; b.mirage = false; c.opp.hand.push(b); log(`${CARDS[c.src.id].name}: the opposing Burst returns to the Hand.`); return; }
+  DISCARD_OPP_BURST: { chk: a => (a.toHand == null || a.toHand === true) && (a.toBottom == null || (a.toBottom === true && !a.toHand)), txt: a => a.toBottom ? 'return the opposing Burst to the deckbottom' : a.toHand ? "return the opposing Burst to the opponent's Hand" : 'discard the opposing Burst',      // v597 toHand
+    run: async (c, a) => { const b = c.opp.burst; if (!b || burstSetSafe(c.opp, !(a && (a.toHand || a.toBottom)))) { c.ctx.did = false; return; } if (a && a.toBottom) { c.opp.burst = null; b.mirage = false; c.opp.deck.push(b); log(`${CARDS[c.src.id].name}: the opposing Burst returns to the deckbottom.`); return; } if (a && a.toHand) { c.opp.burst = null; b.mirage = false; c.opp.hand.push(b); log(`${CARDS[c.src.id].name}: the opposing Burst returns to the Hand.`); return; }
       if (await burstOnDiscard(c.opp, b)) return; c.opp.burst = null; b.mirage = false; c.opp.trash.push(b); log(`${CARDS[c.src.id].name}: the opposing Burst is discarded.`); } },
   /* v0.42 "Unless the opponent discards a Magic card from their Hand, <next actions>": the opponent chooses (modal for the human, CPU rule).
      ctx.did = true when the effect goes ahead (no Magic card to discard, or the opponent declines), false when they discarded, so the
@@ -171,7 +171,7 @@ Object.assign(FX_ACTIONS, {
     count: (c, a) => {
       if (!a.perBraveNames) return a.n;
       const nm = new Set();
-      for (const i of fieldList(c.p)) for (const b of [i.brave, CARDS[i.id].type === 'Brave' ? i : null]) if (b && (CARDS[b.id].families || []).includes(a.perBraveNames)) nm.add(CARDS[b.id].name);
+      for (const i of fieldList(c.p)) for (const b of [i.brave, CARDS[i.id].type === 'Brave' ? i : null]) if (b && (CARDS[b.id].families || []).includes(a.perBraveNames)) nm.add(nameOf(b));
       return nm.size;
     },
     can: c => c.opp.life > 0,
@@ -186,10 +186,10 @@ Object.assign(FX_ACTIONS, {
   OPP_NO_BLOCK: { chk: a => a.minLv == null || (Number.isInteger(a.minLv) && a.minLv >= 1 && a.minLv <= 5), txt: () => 'the opponent can\'t block during this Attack Step',
     run: async (c, a) => { c.opp.noBlock = { turn: G.turnNo, uid: c.src.uid, owner: c.p.key, minLv: a.minLv || 1 }; log(`${CARDS[c.src.id].name}: ${who(c.opp)} can't block during this Attack Step.`); io.view({ type: 'board' }); } },
   /* v0.48 Seal (manual p.49): send your Soul Core to your Life (from wherever it is: Trash, Reserve or a card that keeps enough cores) */
-  LIFE_TO_RESERVE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5, txt: a => `send ${a.n} opposing Life to the opposing Reserve`,
-    can: c => c.opp.life > 0,
+  LIFE_TO_RESERVE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && (a.keepOne == null || a.keepOne === true), txt: a => `send ${a.n} opposing Life to the opposing Reserve${a.keepOne ? ' (never to zero)' : ''}`,      // keepOne: "this effect can't bring the opposing Life to zero"
+    can: (c, a) => c.opp.life > (a && a.keepOne ? 1 : 0),
     run: async (c, a) => {
-      let m = Math.min(a.n, c.opp.life); if (!m) { c.ctx.did = false; return; }
+      let m = Math.min(a.n, c.opp.life - (a.keepOne ? 1 : 0)); if (m < 1) { c.ctx.did = false; return; }
       m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
       await lifeTakeAsk(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
@@ -241,13 +241,13 @@ Object.assign(FX_ACTIONS, {
     } },
   /* v0.45 "for each differently named <family> family Brave you control, send an opposing Life to the Trash" (Agateram Unleash).
      Braves counted: combined on your Spirits/Nexuses and Brave cards on the Field as Spirits; distinct names. Not damage: one Burst check. */
-  DESTROY_TOTAL: { chk: a => (a.boost == null || (typeof a.boost === 'object' && (a.boost.perCounter != null || a.boost.counterGe != null))) && (a.max == null || (Number.isInteger(a.max) && a.max >= 1 && a.max <= 10)) && Number.isInteger(a.total) && (a.byCost === true ? a.total >= 1 && a.total <= 30 : a.total >= 1000 && a.total <= 100000), txt: a => a.byCost ? `destroy any number of opposing Spirits/Ultimates up to a total cost of ${a.total}` : `destroy any number of opposing Spirits up to a total of ${a.total} BP`,
-    cands: (c, budget, a) => c.opp.spirits.filter(s => (a && a.byCost ? ccost(CARDS[s.id], s) : bpOf(s)) <= budget),
+  DESTROY_TOTAL: { chk: a => (a.noBraveCost == null || (a.noBraveCost === true && a.byCost === true)) && (a.boost == null || (typeof a.boost === 'object' && (a.boost.perCounter != null || a.boost.counterGe != null))) && (a.max == null || (Number.isInteger(a.max) && a.max >= 1 && a.max <= 10)) && Number.isInteger(a.total) && (a.byCost === true ? a.total >= 1 && a.total <= 30 : a.total >= 1000 && a.total <= 100000), txt: a => a.byCost ? `destroy any number of opposing Spirits/Ultimates up to a total cost of ${a.total}` : `destroy any number of opposing Spirits up to a total of ${a.total} BP`,
+    cands: (c, budget, a) => c.opp.spirits.filter(s => (a && a.byCost ? ccost(CARDS[s.id], s, a.noBraveCost) : bpOf(s)) <= budget),
     can: (c, a) => FX_ACTIONS.DESTROY_TOTAL.cands(c, a.total + dtBoost(c, a), a).length > 0,
     run: async (c, a) => {
       let budget = a.total + dtBoost(c, a); const picked = [];       // v0.41: boost = { counterGe, n } (Dana Draw)
       for (let g = 0; g < (a.max || 10); g++) {      // v0.197 max: "up to three"
-        const val = x => (a.byCost ? ccost(CARDS[x.id], x) : bpOf(x)), L = FX_ACTIONS.DESTROY_TOTAL.cands(c, budget, a).filter(s => !picked.includes(s)); if (!L.length) break;
+        const val = x => (a.byCost ? ccost(CARDS[x.id], x, a.noBraveCost) : bpOf(x)), L = FX_ACTIONS.DESTROY_TOTAL.cands(c, budget, a).filter(s => !picked.includes(s)); if (!L.length) break;
         let t;
         if (c.p.cpu) t = L.slice().sort((x, y) => (val(y) - val(x)) || (y.cores - x.cores))[0];
         else {
@@ -289,11 +289,11 @@ Object.assign(FX_ACTIONS, {
       let i = ok.indexOf(true);
       if (ok.filter(Boolean).length > 1 && !c.p.cpu) { const v = await ask({ title: `✨ ${esc(_nm(c))}`, peek: true, html: 'Choose one effect.', buttons: a.options.map((o, k) => ok[k] ? { label: cap(FX_ACTIONS.CHOOSE_ONE.txt({ options: [o] })), cls: k ? 'blue' : 'primary', value: k } : null).filter(Boolean) }, c.p.key); i = Number.isInteger(v) ? v : i; }
       c.ctx.did = true; if (i === a.onceOpt) c.src.chOnce = G.turnNo;
-      for (const x of a.options[i]) { if (G.over) return; if (!(await maySkip(c, x))) await actRun(c, x); }
+      for (const x of a.options[i]) { if (G.over) return; await subAct(c, x); }
     } },
-  BY: { chk: a => !!a.cost && typeof a.cost === 'object' && a.cost.do !== 'BY' && !parseActionList([a.cost]).error && Array.isArray(a.then) && a.then.length >= 1 && a.then.length <= 4 && a.then.every(x => x && x.do !== 'BY') && !parseActionList(a.then).error && (a.ask == null || typeof a.ask === 'boolean'),
+  BY: { chk: a => !!a.cost && typeof a.cost === 'object' && a.cost.do !== 'BY' && !parseActionList([a.cost]).error && Array.isArray(a.then) && a.then.length >= 1 && a.then.length <= 4 && a.then.every(x => x && x.do !== 'BY') && !parseActionList(a.then).error && (a.ask == null || typeof a.ask === 'boolean') && (a.costOnly == null || a.costOnly === true),      // v680 costOnly: the first part is worth doing by itself ("you can return A and B")
     txt: a => `${a.ask ? 'you can, ' : ''}by ${FX_ACTIONS[a.cost.do].txt(a.cost)}, ${a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then ')}`,
-    can: (c, a) => { const ok = x => actCan(c, x); return ok(a.cost) && ok(a.then[0]); },
+    can: (c, a) => { const ok = x => actCan(c, x); return ok(a.cost) && (a.costOnly || ok(a.then[0])) && !(a.cost.do === 'MILL' && c.p.deck.length < a.cost.n); },
     run: async (c, a) => {
       const nm = CARDS[c.src.id].name;
       if (!FX_ACTIONS.BY.can(c, a)) { c.ctx.did = false; return; }
@@ -305,8 +305,7 @@ Object.assign(FX_ACTIONS, {
         if (G.over) return;
         c.ctx.prev = last;
         if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; }
-        if (await maySkip(c, x)) { last = false; continue; }
-        c.ctx.did = true; await actRun(c, x); last = c.ctx.did !== false;
+        last = await subAct(c, x);
       }
       c.ctx.did = true;
     } }

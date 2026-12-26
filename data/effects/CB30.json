@@ -142,20 +142,127 @@
   }
  },
  {
+  "id": "CB30-005",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 5,
+    "reduction": {
+     "red": 3
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit",
+      "bpGe": 20000
+     },
+     "thenDraw": 1
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "familyAll": [
+       "Kamen",
+       "Roaring Azure"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "CB30-006",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Agito\" & C4 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Advents/Attacks)",
-   "You can destroy an opposing 20000 BP or less Spirit.",
-   "During OC [LV1][LV2] (Either Attack Step)",
-   "Once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from your Hand, it remains on the Field, exhausted."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Agito"
+   ],
+   "counterGe": 4,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "CB30-007",
@@ -321,19 +428,168 @@
  },
  {
   "id": "CB30-020",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Enemy & C3 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "Your counter +1. Then, you can send two cores from any opposing Spirits to the Reserve. By destroying one of your Spirits, this effect sends +2 cores to the Reserve.",
-   "During OC [LV1][LV2] (Either Attack Step)",
-   "Once per turn, when your \"Enemy\" family Spirit is destroyed, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Enemy",
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DESTROY_OWN",
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_CORES_TO_RESERVE",
+        "total": 4
+       }
+      ]
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "may": true,
+      "if": {
+       "prev": false
+      },
+      "total": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DESTROY_OWN",
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_CORES_TO_RESERVE",
+        "total": 4
+       }
+      ]
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "may": true,
+      "if": {
+       "prev": false
+      },
+      "total": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Enemy"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB30-023",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "also": {
+    "when": "ALLY_CADVENT",
+    "match": {
+     "name": [
+      "Agito"
+     ]
+    }
+   },
+   "actions": [
+    {
+     "do": "TREAT_COLORLESS"
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 3
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 3
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with three cores or less on it."
+   }
+  ]
  },
  {
   "id": "CB30-027",
@@ -350,6 +606,62 @@
    "count": 9,
    "bp": 9000
   }
+ },
+ {
+  "id": "CB30-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "hasContract": "Agito"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control any \"Agito\" Contract Spirit, including being in Soul State/pre-advent condition, your counter +1, and put two cores from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "mode": "attacking",
+    "match": {
+     "name": [
+      "Agito",
+      "G3",
+      "Gills"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "CB30-033",
@@ -566,19 +878,105 @@
  },
  {
   "id": "CB30-038",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Geats\" & C2 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Blocks)",
-   "Once per turn, return an opposing Spirit to the Hand. If you have four counters or more, instead, return an opposing Spirit to the deckbottom.",
-   "During OC [LV1][LV2] (Opposing Attack Step)",
-   "This Spirit can block while exhausted."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Geats"
+   ],
+   "counterGe": 2,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "b",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "not": {
+        "counterGe": 4
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "b",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "not": {
+        "counterGe": 4
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    }
+   }
+  ]
  },
  {
   "id": "CB30-039",
@@ -833,6 +1231,162 @@
   ]
  },
  {
+  "id": "CB30-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "purple"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TREAT_COLORLESS"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 4,
+      "each": 1,
+      "untilOne": true,
+      "soulToo": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       1
+      ],
+      "ultLv": [
+       3
+      ],
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "raw": "[Lv1][LV2][LV3] (When Summoned/Attacks) Treat this Spirit's color as colorless. Also, send cores from four opposing Spirits/Ultimates to the Reserve until one core remains on each of them. Then, if you have six counters or more, return an opposing LV1 Spirit, or an opposing LV3 Ultimate to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TREAT_COLORLESS"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 4,
+      "each": 1,
+      "untilOne": true,
+      "soulToo": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       1
+      ],
+      "ultLv": [
+       3
+      ],
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "raw": "[LV3] (When Attacks) Put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "raw": "[LV3] (When Attacks) Put a core from the Void to your Life."
+   }
+  ]
+ },
+ {
+  "id": "CB30-045",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Agito",
+        "G3-X",
+        "Gills"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Among them, add a \"Agito\"/\"G3-X\"/\"Gills\" to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "spread": true,
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can send up to three cores from any opposing Grandwalker Nexuses to the Void."
+   }
+  ]
+ },
+ {
   "id": "CB30-047",
   "fxComplete": false,
   "residual": [
@@ -847,6 +1401,87 @@
    "count": 2,
    "bp": 2000
   }
+ },
+ {
+  "id": "CB30-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "de",
+      "then": [
+       {
+        "do": "DESTROY",
+        "costLe": 5,
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Your counter +1. Then, once per turn, you can destroy an opposing Cost 5 or less Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "de",
+      "then": [
+       {
+        "do": "DESTROY",
+        "costLe": 5,
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can deploy a Nexus card from your Trash."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DEPLOY_TRASH",
+      "match": {
+       "type": "Nexus"
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can deploy a Nexus card from your Trash."
+   }
+  ]
  },
  {
   "id": "CB30-049",
@@ -920,19 +1555,108 @@
  },
  {
   "id": "CB30-051",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Gotchard\" & C3 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "Your counter +1. Then, you can summon/deploy a \"Chemy\" from your Hand by paying one cost.",
-   "During OC & During Brave [LV1][LV2] (When Attacks/Blocks)",
-   "You can deploy a Nexus card from your Trash by paying one cost."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Gotchard"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Chemy"
+       ]
+      },
+      "pay": true,
+      "payN": 1,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Chemy"
+       ]
+      },
+      "pay": true,
+      "payN": 1,
+      "may": true
+     }
+    ],
+    "raw": "During OC & During Brave [LV1][LV2] (When Attacks/Blocks) You can deploy a Nexus card from your Trash by paying one cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "braved": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "type": "Nexus"
+      },
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "raw": "During OC & During Brave [LV1][LV2] (When Attacks/Blocks) You can deploy a Nexus card from your Trash by paying one cost."
+   }
+  ]
  },
  {
   "id": "CB30-054",
@@ -1314,19 +2038,81 @@
  },
  {
   "id": "CB30-X04",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Geats\" & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Attacks)",
-   "Return an opposing Spirit/Ultimate to the deckbottom. If you control any \"DGP\", this effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "Once per turn, at the end of the battle, send an opposing Life to the Reserve. Also, if you control any \"DGP\", by discarding nine cards from your decktop, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 10,
    "bp": 9000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Geats"
+   ],
+   "counterGe": 7,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "pierce": "heavy",
+      "pierceIf": {
+       "controlName": "DGP"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       },
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "MILL",
+         "n": 9
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ],
+        "if": {
+         "controlName": "DGP"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB30-X06",

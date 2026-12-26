@@ -536,12 +536,124 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Nyx\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "(Once per Turn: Same Name) If you have eight counters or more, you can Mani this card from the Hand, treating (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2][LV3] (When Manifests) (Once per Turn: Same Name) You can return a \"Nyx\" and a \"Darkling\" family card from your Trash to the Hand. When this effect returns any card, you can send two cores from the opposing Field to the Reserve.",
-   "[LV2][LV3] (When Attacks) You can discard a card from your Hand. When you've done so, you can send two cores from the opposing Reserve to the Trash."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Nyx",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK",
+   "freeGe": 8
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_TRASH",
+       "anyType": true,
+       "match": {
+        "name": [
+         "Nyx"
+        ],
+        "notName": [
+         "Onyx",
+         "Mononyx",
+         "Phoenyx"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "family": [
+          "Darkling"
+         ]
+        }
+       },
+       {
+        "do": "OPP_CORES_TO_RESERVE",
+        "total": 2,
+        "nexus": true,
+        "may": true
+       }
+      ],
+      "costOnly": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "may": true,
+      "match": {
+       "family": [
+        "Darkling"
+       ]
+      },
+      "if": {
+       "prev": false,
+       "not": {
+        "trashGe": {
+         "n": 1,
+         "match": {
+          "name": [
+           "Nyx"
+          ],
+          "notName": [
+           "Onyx",
+           "Mononyx",
+           "Phoenyx"
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2,
+      "nexus": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "OPP_RESERVE_CORES_TO_TRASH",
+        "n": 2,
+        "may": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can discard a card from your Hand. When you've done so, you can send two cores from the opposing Reserve to the Trash."
+   }
   ]
  },
  {
@@ -1391,6 +1503,49 @@
    "When this effect couldn't return, you can send six cores from any opposing Grandwalker Nexuses to the Void.",
    "[LV2][LV3] (Your Attack Step)",
    "(Can't Stack) When opposing Hand increases via your effect and is five or more, you can send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS73-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "eachCore": true,
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 2
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) For every two counters you have, return an opposing Spirit/Ultimate to the deckbottom. For each target returned by this effect, put a core from the Void to any of your Spirits."
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 2
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) When only the opposing Spirit/Ultimate is destroyed by BP comparison, send two opposing Lives to the Reserve."
+   }
   ]
  },
  {

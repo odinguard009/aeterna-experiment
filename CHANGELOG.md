@@ -4,6 +4,22 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.282.0
+- **109 more complete cards from BS60 on: 3,901 in all.** Every printed sentence of a new card is tested both ways (it acts when its condition holds, it does nothing when it does not), and each new card was read twice against its official Japanese text.
+  - 46 Contract Advent cards, 27 cards whose symbols count as another colour, Mirage and Count cards, and Evil Draw (SD36-006 carried the name and text of another card).
+- **Rules corrected for many cards at once:**
+  - "This effect can only be prevented by Heavy Armor / Ultra Heavy Armor": some of these effects went through Heavy Armor too, others stopped at the wrong kind of Armor. Now each of the three printed forms stops at exactly the Armors it names (BS49-037, BS72-077, BS73-X05, BS74-059, CB30-X04, CB31-X05, PB42-005);
+  - "During OC" effects also start when an earlier effect of the same moment brings the Count up to the number (official Q&A);
+  - "for every N, do X" also counts inside "once per turn", "by paying" and "choose one" effects;
+  - a card named "X [2]" has the name X during the game (official Q&A);
+  - a Mirage set free from the Trash changes places with the one that is set (official Q&A);
+  - cards of which a deck may hold any number were cut to three copies; they are kept now;
+  - Braves named by CB23-042, CB23-044 and SD66-003 are really summoned; the discard of BS60-015, BS60-018 and BS60-019 can be chosen with an empty Deck.
+- **Names compared with the Japanese ones.** Some English names look alike but are different cards. 21 cards now help only the cards their text names, and 11 cards are written like the other copies of the same card.
+- Corrected on single cards: CB30-020 takes its cores from several Spirits, BS61-X07 and CB34-051 leave Ultimates alone where the text says Spirit, BS66-025 needs Petit Lampo, BS75-062 is paid only with the Soul Core on the Contractor Ometeotl.
+- Sample: 100 random complete cards, one mistake (BS75-062), corrected; the same mistake was looked for on every complete card and not found again.
+- Not checked: a real phone. Known limits: "On Stage" does not exist yet; older complete cards are brought to the new standard step by step.
+
 ## v0.281.0
 A deck builder that builds the deck for you (owner's idea); no card data changed.
 - **Auto Build.** Choose one Key Card and Aeterna builds a complete, legal deck around it. Two ways in: My Decks > New Deck > Auto Build, and the Auto Build button in the Deck Builder.

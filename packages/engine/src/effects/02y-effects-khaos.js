@@ -134,10 +134,10 @@ const noMagicHit = (p, card) => magicTaxHit(p, card) || !!p.noMagicB && p.noMagi
 FX_ACTIONS.OPP_NO_HAND_MAGIC = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this battle, the opponent can't use Magic cards from the Hand during Flash Timing",
   run: async c => { c.opp.noMagicB = { no: G.battleNo, all: true }; c.ctx.did = true; log(`${_nm(c)}: ${poss(c.opp)} can't use Magic from the Hand this battle.`); } };
 /* v486 ATTACK_SPIRIT_ALLY: "your <X> Spirits can target and attack an opposing Spirit" (BS69-002): same targeting as ATTACK_SPIRIT but for the attacker of an ALLY_ATTACKS effect (G.attacker), not the effect's own card */
-FX_ACTIONS.ATTACK_SPIRIT_ALLY = { chk: a => Object.keys(a).every(k => ['do', 'if', 'kind'].includes(k)) && (a.kind == null || a.kind === 'spirit'), txt: () => 'the attacking Spirit can target an opposing Spirit and attack it',
-  can: (c, a) => !!G.attacker && c.opp.spirits.some(t => (a.kind !== 'spirit' || CARDS[t.id].type !== 'Ultimate') && !fxImmune(c.opp, t)),
+FX_ACTIONS.ATTACK_SPIRIT_ALLY = { chk: a => Object.keys(a).every(k => ['do', 'if', 'kind', 'ignoreImmune'].includes(k)) && (a.kind == null || a.kind === 'spirit'), txt: () => 'the attacking Spirit can target an opposing Spirit and attack it',
+  can: (c, a) => allyAtkT(c, a).length > 0,
   run: async (c, a) => {
-    const att = G.attacker, L = att ? c.opp.spirits.filter(t => (a.kind !== 'spirit' || CARDS[t.id].type !== 'Ultimate') && !fxImmune(c.opp, t)) : [], t = L.length && await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit that ${esc(CARDS[att.id].name)} attacks instead of the Life (glowing).`);
+    const att = G.attacker, L = allyAtkT(c, a), t = L.length && await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit that ${esc(CARDS[att.id].name)} attacks instead of the Life (glowing).`);
     if (!t) { c.ctx.did = false; return; }
     att.atkT = { s: t, b: G.battleNo }; c.ctx.did = true; log(`${CARDS[att.id].name} targets ${poss(c.opp)} ${CARDS[t.id].name} and attacks it.`);
   } };
@@ -147,9 +147,9 @@ FX_ACTIONS.RETURN_TRASH_DISTINCT = { chk: a => hasMatch(a.match) && Number.isInt
   run: async (c, a) => {
     let got = 0; const names = new Set();
     while (got < a.n) {
-      const L = c.p.trash.filter(t => fxMatch(CARDS[t.id], a.match) && !names.has(CARDS[t.id].name)); if (!L.length) break;
+      const L = c.p.trash.filter(t => fxMatch(CARDS[t.id], a.match) && !names.has(nameOf(t))); if (!L.length) break;
       const t = c.p.cpu ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a card to return to the Hand (${got + 1}/${a.n}), or pass.`); if (!t) break;
-      names.add(CARDS[t.id].name); removeFrom(c.p.trash, t); c.p.hand.push(t); got++;
+      names.add(nameOf(t)); removeFrom(c.p.trash, t); c.p.hand.push(t); got++;
     }
     if (!got) { c.ctx.did = false; return; } c.ctx.did = true; log(`${_nm(c)}: ${got} card${got === 1 ? '' : 's'} return from the Trash to the Hand.`); io.view({ type: 'board' });
   } };
@@ -212,7 +212,7 @@ FX_ACTIONS.CORE_SELF_OR_NEXUS = { chk: a => hasMatch(a.match) && Object.keys(a).
 /* v494 STATIC flag FREE_REDUCTION {n, match, lv}: "when you're summoning/deploying a <match> card, fulfill n of its reduction symbols" (v582 oppAtk: n in the opposing Attack Step) */
 function freeRed(p, card, r, tot) {
   let n = 0; if (!G || tot < 1) return 0; const seen = new Set();      // v669 noStack: one copy of a (Can't Stack) card counts
-  for (const src of fieldList(p)) { const L = lvNo(src); for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && !e.colors && !(e.noStack && seen.has(CARDS[src.id].name)) && (!e.lv || e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) { n += e.oppAtk && G.step === 5 && G.active !== p.key ? e.oppAtk : e.n || 1; seen.add(CARDS[src.id].name); } }
+  for (const src of fieldList(p)) { const L = lvNo(src); for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && !e.colors && !(e.noStack && seen.has(nameOf(src))) && (!e.lv || e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) { n += e.oppAtk && G.step === 5 && G.active !== p.key ? e.oppAtk : e.n || 1; seen.add(nameOf(src)); } }
   return n ? Math.min(tot, r + n) : 0;
 }
 /* v498 costPer {nexusTrash:true}: "for each Nexus you control, and each Nexus card in your Trash and the opposing Trash combined, this card's cost in Hand gets -n (Max -max)" (BS69-NX01); one counting helper for all costPer shapes (06-rules reads it) */
@@ -314,9 +314,9 @@ FX_ACTIONS.SOUL_DRIVE_VOID = { chk: a => hasMatch(a.match) && Number.isInteger(a
     c.ctx.did = true; await oppLifeToVoid(c, a.n, nm);
   } };
 
-/* v511 NEXUS_SOUL_TO_TRASH {}: "by sending your Soul Core from your Nexus to the Trash" (BS75-062): did = true when the Soul Core sat on one of your Nexuses and went to the Trash (a plain action: the next action tests {"prev":true}). */
-FX_ACTIONS.NEXUS_SOUL_TO_TRASH = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'send your Soul Core from your Nexus to the Trash', can: c => c.p.nexus.some(n => n.soul),
-  run: async c => { c.ctx.did = false; const n = c.p.nexus.find(x => x.soul); if (!n) return;
+/* v511 NEXUS_SOUL_TO_TRASH {match}: "by sending your Soul Core from your Nexus to the Trash" (BS75-062): did = true when the Soul Core sat on one of your Nexuses and went to the Trash (a plain action: the next action tests {"prev":true}). */
+FX_ACTIONS.NEXUS_SOUL_TO_TRASH = { chk: a => Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)) && (a.match == null || hasMatch(a.match)), txt: () => 'send your Soul Core from your Nexus to the Trash', find: (c, a) => c.p.nexus.find(n => n.soul && (!a.match || fxMatch(CARDS[n.id], a.match, n))), can: (c, a) => !!FX_ACTIONS.NEXUS_SOUL_TO_TRASH.find(c, a),
+  run: async (c, a) => { c.ctx.did = false; const n = FX_ACTIONS.NEXUS_SOUL_TO_TRASH.find(c, a); if (!n) return;
     if (!c.p.cpu && !(await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Send your Soul Core from ${esc(CARDS[n.id].name)} to the Trash?`, buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) return;
     n.soul = false; c.p.trashCores.soul = true; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.p)} Soul Core goes from ${CARDS[n.id].name} to the Trash.`); io.view({ type: 'board' }); } };
 /* v511 DECK_LOCK_TURN {}: "during this turn, cards can't be discarded from either player's deck" (BS75-062): sets G.deckLockTurn, read by deckDiscardLocked. */

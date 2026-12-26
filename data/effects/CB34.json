@@ -729,37 +729,165 @@
  },
  {
   "id": "CB34-047",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Agito\" & C2 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "This card/Spirit's symbol and reduction symbols are also treated as Red.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "During this turn, you can give an opposing Spirit -10000 BP, and return it to the deckbottom when it is brought to 0 BP.",
-   "During OC & During Advent [LV1][LV2] Flash - (Either Attack Step)",
-   "Once per turn, during this turn, treat an opposing Spirit/Nexus as being LV1."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Agito"
+   ],
+   "counterGe": 2,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroBottom": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroBottom": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "oc": true,
+    "once": true,
+    "if": {
+     "advented": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV1",
+      "turn": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB34-048",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Agito\" & C2 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "This card/Spirit's symbol and reduction symbols are also treated as Red.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "You can destroy an opposing Spirit with a cost equal or inferior to this Spirit's.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "Your counter +1. Then, draw two cards, and then discard two cards from your Hand."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Agito"
+   ],
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB34-050",
@@ -777,6 +905,144 @@
    "count": 7,
    "bp": 7000
   }
+ },
+ {
+  "id": "CB34-051",
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "G3-X"
+  },
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "MILL",
+     "n": 4
+    },
+    {
+     "do": "DESTROY_TOTAL",
+     "byCost": true,
+     "total": 6,
+     "noBraveCost": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "spiritOnly": [
+    1
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DESTROY",
+       "match": {
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "END_BATTLE",
+        "then": [
+         {
+          "do": "DESTROY_SELF"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can destroy an opposing Spirit/Ultimate. When you've done so, at the end of the battle, destroy this Spirit."
+   }
+  ]
+ },
+ {
+  "id": "CB34-053",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ],
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 6,
+     "costPerOwn": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED",
+    "to": "self"
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "hand",
+        "match": {
+         "family": [
+          "Kamen"
+         ],
+         "costLe": 5
+        },
+        "allowBrave": true
+       }
+      ]
+     }
+    ],
+    "if": {
+     "selfExhausted": false
+    },
+    "raw": "[LV2] (Your Attack Step) Instead of attacking with this Spirit, by returning it to the Hand, summon a Cost 5 or less \"Kamen\" family card from your Hand, without paying the cost."
+   }
+  ]
  },
  {
   "id": "CB34-055",
@@ -985,6 +1251,78 @@
   ]
  },
  {
+  "id": "CB34-RV008",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 4,
+    "reduction": {
+     "green": 2
+    }
+   },
+   "actions": [
+    {
+     "do": "REVEAL_DEPLOY",
+     "n": 2,
+     "match": {
+      "name": [
+       "Zero-One",
+       "Vulcan",
+       "Valkyrie",
+       "Horobi",
+       "Naki",
+       "Jin",
+       "Ikazuchi",
+       "Metsubou"
+      ],
+      "notName": [
+       "Jinber",
+       "Bujin"
+      ],
+      "familyAll": [
+       "Kamen"
+      ],
+      "costLe": 7
+     },
+     "pay": false,
+     "rest": "trash",
+     "allowBrave": true
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "family": [
+       "Kamen"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) The opposing Burst can't activate."
+   }
+  ]
+ },
+ {
   "id": "CB34-RV011",
   "fxComplete": true,
   "effects": [
@@ -1005,7 +1343,15 @@
          "Orphnoch",
          "Faiz",
          "Kaixa",
-         "Delta"
+         "Delta",
+         "Keizer",
+         "Kaiseleon",
+         "Kaiseratlas",
+         "Kaiserin",
+         "Botanikaiser",
+         "Glow-Kaiser",
+         "Kaiser-",
+         "Kaiser Belial"
         ]
        }
       },

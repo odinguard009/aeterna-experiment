@@ -43,16 +43,66 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blade Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, you can summon a Cost 3 or less “Scarlet Flame” family Spirit card from your Hand.",
-   "During OC [LV1][LV2] (When Attacks) Draw a card. Then, destroy an opposing 5000 BP or less Spirit."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "Blade Contract",
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "costLe": 3,
+      "pay": true,
+      "may": true,
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Draw a card. Then, destroy an opposing 5000 BP or less Spirit."
+   }
+  ]
  },
  {
   "id": "BS63-003",
@@ -188,10 +238,81 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set (Either Attack Step) Once per turn, when your “Scarlet Flame” family Spirit is summoned, you can Contract Advent a \"Blade Contract\" family Spirit card from your Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2][LV3] (When Summoned/ Attacks) Destroy an opposing 2000 BP or less Spirit. For each Spirit you control, increase the limit of this \"BP Destruction effect\" by +1000."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "ADVENT_HAND",
+      "match": {
+       "family": [
+        "Blade Contract"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 2000,
+      "bpPer": {
+       "n": 1000,
+       "per": {
+        "type": "Spirit"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 2000,
+      "bpPer": {
+       "n": 1000,
+       "per": {
+        "type": "Spirit"
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/ Attacks) Destroy an opposing 2000 BP or less Spirit. For each Spirit you control, increase the limit of this \"BP Destruction effect\" by +1000."
+   }
   ]
  },
  {
@@ -199,26 +320,169 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blade Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, destroy an opposing Nexus, and the effects of the destroyed Nexus can't activate.",
-   "During OC [LV1][LV2] (When Attacks) Destroy an opposing 7000 BP or less Spirit. Then, if there is any \"Bladra\" among this Spirit's pre-advent cards, draw two cards."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "Blade Contract",
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "selfIs": {
+        "underName": [
+         "Bladra"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Destroy an opposing 7000 BP or less Spirit. Then, if there is any \"Bladra\" among this Spirit's pre-advent cards, draw two cards."
+   }
+  ]
  },
  {
   "id": "BS63-011",
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2}} During Set All your “Judgment” family Spirits gain an extra Red symbol that is also treated as Purple/Green/White/Yellow/Blue.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, return a Spirit card with Contract Advent, or a “Judgment” family card, besides “The JudgmentDragon Exodusk”, from your Trash to the Hand."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {}
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "zone": "mirage",
+    "color": "red",
+    "also": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "match": {
+     "family": [
+      "Judgment"
+     ],
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ret",
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "anyOf": [
+          {
+           "type": "Spirit",
+           "keyword": "Contract Advent"
+          },
+          {
+           "family": [
+            "Judgment"
+           ],
+           "notExact": [
+            "The JudgmentDragon Exodusk"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "ret",
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "anyOf": [
+          {
+           "type": "Spirit",
+           "keyword": "Contract Advent"
+          },
+          {
+           "family": [
+            "Judgment"
+           ],
+           "notExact": [
+            "The JudgmentDragon Exodusk"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -242,16 +506,78 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Blade Contract & C1 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, destroy an opposing 10000 BP or less Spirit/Ultimate.",
-   "During OC [LV1][LV2] (Your Attack Step) Once per turn, when your other \"Scarlet Flame\" Spirits are summoned/Advent, this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "Blade Contract",
+   "counterGe": 1,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "other": true,
+    "alsoAdvent": true,
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS63-015",
@@ -1193,6 +1519,16 @@
   "mechanics": [
    "Contract Advent"
   ],
+  "fxComplete": true,
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  },
+  "contractAdvent": {
+   "family": "King Contract",
+   "counterGe": 1,
+   "turn": "YOURS"
+  },
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -1207,24 +1543,42 @@
      },
      {
       "do": "DESTROY",
-      "costRank": "lowest",
-      "if": {
-       "prev": true
-      }
+      "costRank": "lowest"
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) Your counter +2. Then, destroy an opposing Spirit/Ultimate with the lowest cost."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "oc": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "oppTurn": false,
+     "hasNameUnder": "The PartnerLion Raon"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "costLe": 5,
+      "match": {
+       "family": [
+        "Azure Wave"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|King Contract & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During OC [LV1][LV2] Flash - (Your Turn) (Once per Turn: Same Name) Including being pre-advent, if you control any \"The PartnerLion Raon\", you can summon a Cost 5 or less \"Azure Wave\" family Spirit card from your Trash, without paying the cost."
-  ],
-  "overCount": {
-   "count": 4,
-   "bp": 5000
-  }
+  ]
  },
  {
   "id": "BS63-079",
@@ -1807,6 +2161,123 @@
   "residual": [
    "[LV1][LV2][LV3] Enchain (When Attacks) The opponent chooses one among the following: Core Step/Draw Step/Main Step/Attack Step. On the next turn, the chosen step doesn't occur for the opponent. Each step of your Enchain can only be chosen once per game.",
    "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Blue-only \"Astroblazer\"/\"Azure Contract\"/\"King Contract\" family Spirit attacks, activate this Spirit's Enchain."
+  ]
+ },
+ {
+  "id": "BS63-X09",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "byOpp": true,
+     "hasNameAny": [
+      "Terad",
+      "Oboro",
+      "Gataru",
+      "Vric",
+      "Fermat",
+      "Raon",
+      "Terror Dragon",
+      "Megidolaon",
+      "!Pteradia",
+      "!Oborogissha",
+      "!Roborov",
+      "!Horoboros"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "reduceAll": true
+     },
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "once": true,
+    "onceKey": "d",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 2
+      },
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "once": true,
+    "onceKey": "d",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "symbolsGe": 2
+      },
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   }
   ]
  },
  {

@@ -49,7 +49,7 @@ test('BSC48-XX01: Ultimates still affect the Spirits, and the Advent looks at th
   await is(`return CARDS['BSC48-XX01'].effects[2].from.types;`, ['Spirit', 'Nexus', 'Magic']);
 });
 test('BS74-059 and BS73-X05 pierce immunity that is not Armor', async () => {
-  const un = `effects: [{ trigger: 'STATIC', flag: 'UNAFFECTED', to: 'self', from: { types: ['Magic', 'Spirit'] } }]`;
+  const un = `effects: [{ trigger: 'STATIC', flag: 'UNAFFECTED', to: 'self', from: { types: ['Magic', 'Spirit', 'Nexus', 'Brave'] } }]`;
   await is(`const r = []; for (const mechanics of [undefined, ['Heavy Armor']]) { O.spirits = []; P.spirits = []; P.nexus = []; put(P, 'BSC48-CX02', 6); P.count = 9; put(O, def({ mechanics, ${un} })); const c = { p: P, opp: O, src: mkInst('BS74-059'), ctx: {} };
     r.push(FX_ACTIONS.DESTROY_PIERCE_ARMOR.cands(c, { do: 'DESTROY_PIERCE_ARMOR', costLe: 9 }).length, FX_ACTIONS.BOUNCE_DECKBOTTOM_PIERCE.cands({ ...c, src: mkInst('BS73-X05') }, { do: 'BOUNCE_DECKBOTTOM_PIERCE', pierceName: 'Dairokuten Maou' }).length); } return r;`, [1, 1, 0, 0]);
 });

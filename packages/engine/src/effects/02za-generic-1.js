@@ -28,17 +28,17 @@ FX_ACTIONS.REVEAL_OPP_TOP_COUNTER = { chk: a => Number.isInteger(a.per) && a.per
 FX_ACTIONS.OPP_HAND_DOWN_TO = { chk: a => Number.isInteger(a.n) && a.n >= 0 && a.n <= 9 && Object.keys(a).every(k => ['do', 'if', 'n', 'may'].includes(k)),
   txt: a => `discard cards at random from the opposing Hand until they have ${a.n}`, can: (c, a) => c.opp.hand.length > a.n,
   run: async (c, a) => { const k = c.opp.hand.length - a.n; if (k <= 0) { c.ctx.did = false; return; } await FX_ACTIONS.OPP_DISCARD_RANDOM.run(c, { n: k }); } };
-/* v602 ADVENT_HAND {match}: "you can Contract Advent a <match> Spirit card from your Hand, treating your Soul Core as being sent to the Trash" (BS60-094; the card's own counter / target rules apply, its timing does not) */
-const advHandCands = (c, a) => c.p.hand.filter(h => CARDS[h.id].contractAdvent && fxMatch(CARDS[h.id], a.match) && contractAdventTargets(c.p, h, 'fx').length);
-FX_ACTIONS.ADVENT_HAND = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match', 'may'].includes(k)),
-  txt: () => 'Contract Advent a matching Spirit card from your Hand, treating your Soul Core as being sent to the Trash', can: (c, a) => advHandCands(c, a).length > 0,
+/* pay: true = the Soul Core is sent as printed (official Q&A of BS68-003). v602 ADVENT_HAND {match}: "you can Contract Advent a <match> Spirit card from your Hand, treating your Soul Core as being sent to the Trash" (BS60-094; the card's own counter / target rules apply, its timing does not) */
+const advHandCands = (c, a) => c.p.hand.filter(h => CARDS[h.id].contractAdvent && fxMatch(CARDS[h.id], a.match) && contractAdventTargets(c.p, h, a.pay ? 'fxpay' : 'fx').length);
+FX_ACTIONS.ADVENT_HAND = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match', 'may', 'pay'].includes(k)),
+  txt: a => `Contract Advent a matching Spirit card from your Hand${a.pay ? '' : ', treating your Soul Core as being sent to the Trash'}`, can: (c, a) => advHandCands(c, a).length > 0,
   run: async (c, a) => {
     const L = advHandCands(c, a); if (!L.length) { c.ctx.did = false; return; }
     let h = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
     if (!c.p.cpu && L.length > 1) { const ids = Array.from(new Set(L.map(x => x.id))); const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: 'Choose a card to Contract Advent.', cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, c.p.key); h = L.find(x => x.id === id) || h; }
-    const T = contractAdventTargets(c.p, h, 'fx'); let t = T.slice().sort((x, y) => bpOf(y) - bpOf(x))[0];
+    const w = a.pay ? 'fxpay' : 'fx', T = contractAdventTargets(c.p, h, w); let t = T.slice().sort((x, y) => bpOf(y) - bpOf(x))[0];
     if (!c.p.cpu && T.length > 1) { const v = await ask({ title: `✨ ${CARDS[h.id].name}`, peek: true, html: 'Contract Advent: choose the target.', buttons: T.map(x => ({ label: `${CARDS[x.id].name} (${bpOf(x)} BP)`, cls: 'purple', value: x.uid })) }, c.p.key); t = T.find(x => x.uid === v) || t; }
-    if (!(await doContractAdvent(c.p, h, t, 'fx'))) c.ctx.did = false;
+    if (!(await doContractAdvent(c.p, h, t, w))) c.ctx.did = false;
   } };
 /* v608 DESTROY_OWN_NEXUS.noFx ("by destroying a Nexus you control ..., and the effects of those Nexuses can't activate"): the chosen Nexus is marked noFx before it goes */
 { const D = FX_ACTIONS.DESTROY_OWN_NEXUS, dChk = D.chk, dRun = D.run;
@@ -71,8 +71,8 @@ function chargeAction(c, a) {
   return b;
 }
 /* has this action a target: checked with the same raised numbers as it runs with */
-function actCan(c, a) { const d = FX_ACTIONS[a.do]; return !d.can || d.can(c, chargeAction(c, a)); }
-const actRun = (c, a) => FX_ACTIONS[a.do].run(c, chargeAction(c, a));
+function actCan(c, a) { const d = FX_ACTIONS[a.do], was = PIERCE; PIERCE = pierceOf(c, a); try { return !d.can || d.can(c, chargeAction(c, a)); } finally { PIERCE = was; } }
+async function actRun(c, a) { const was = PIERCE, un = G.fxUnprev; PIERCE = pierceOf(c, a); if (PIERCE) G.fxUnprev = true; try { return await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { PIERCE = was; if (!was) G.fxUnprev = un; } }
 /* v621 EXTRA_DRAW_STEP: "after the step ends, an extra Draw Step can occur (once)" — read by endAttackFx (07-turn) when your Attack Step ends this turn */
 FX_TRIGGER_TEXT.END_ATTACK = 'End of Your Attack Step';
 FX_ACTIONS.EXTRA_DRAW_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'after the Attack Step ends, an extra Draw Step occurs once', can: () => true,

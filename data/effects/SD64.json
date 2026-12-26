@@ -44,8 +44,43 @@
  },
  {
   "id": "SD64-RV003",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow",
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": "red",
+    "n": 1,
+    "match": {
+     "family": [
+      "Incarnate"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -56,24 +91,13 @@
     "actions": [
      {
       "do": "BP_PLUS",
-      "n": 3000
-     },
-     {
-      "do": "BP_PLUS",
       "n": 3000,
-      "if": {
-       "ctrl": {
-        "n": 1,
-        "type": "Ultimate"
-       }
-      }
+      "to": "self",
+      "may": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP. While you control any Ultimate, also, this Spirit gains +3000 BP."
+    "raw": "[LV1][LV2][LV3] (When Attacks) During this turn, you can give this Spirit +3000 BP."
    }
-  ],
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -159,6 +183,70 @@
    "count": 5,
    "bp": 6000
   }
+ },
+ {
+  "id": "SD64-RV007",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 1
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Incarnate"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "{{mirage|Cost 1}} During Set (Your Attack Step) When your \"Incarnate\" family Spirit/Ultimate attacks, your counter +1."
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1
+    ],
+    "noStack": true,
+    "actions": [
+     {
+      "do": "COST_PLUS_TURN",
+      "n": 1,
+      "match": {
+       "family": [
+        "Incarnate"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "if": {
+       "counterGe": 6
+      }
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     }
+    ],
+    "raw": "[LV1] (Start of Your Attack Step) (Can't Stack) If you have five counters or less, your counter +1. Or, if you have six counters or more, during this turn, all your \"Incarnate\" family Spirits/Ultimates get +1 cost."
+   }
+  ]
  },
  {
   "id": "SD64-RV009",

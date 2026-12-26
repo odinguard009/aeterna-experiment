@@ -37,8 +37,8 @@ let SUM_CARD = null;      // the card whose cost is worked out now (ALSO_TREATED
 function alsoTreated(i, what) {      // v417: a STATIC ALSO_TREATED may carry an `if` ("while you control a Purple Grandstone Nexus")
   if (!G || !i || !CARDS[i.id] || !(fieldList(G.p.player).includes(i) || fieldList(G.p.opponent).includes(i))) return [];
   const L = lvNo(i), out = [], own = fieldList(G.p.player).includes(i) ? G.p.player : G.p.opponent;
-  for (const { e } of fxEntries(i)) if (e.trigger === 'STATIC' && e.flag === 'ALSO_TREATED' && e[what] && (!e.summoning || (SUM_CARD && fxMatch(SUM_CARD, e.summoning))) && (!e.lv || e.lv.includes(L)) && (!e.if || fxIf(own, G.p[other(own.key)], e.if, { selfInst: i, srcInst: i }))) for (const c of e.colors) if (!out.includes(c)) out.push(c);
-  return out;
+  for (const { e } of fxEntries(i)) if (e.trigger === 'STATIC' && e.flag === 'ALSO_TREATED' && e.to !== 'own' && e[what] && (!e.summoning || (SUM_CARD && fxMatch(SUM_CARD, e.summoning))) && (!e.lv || e.lv.includes(L)) && (!e.if || fxIf(own, G.p[other(own.key)], e.if, { selfInst: i, srcInst: i }))) for (const c of e.colors) if (!out.includes(c)) out.push(c);
+  return what === 'symbol' ? sumAlso(own, i, out) : out;
 }
 const alsoSyms = (i, arr) => { const x = alsoTreated(i, 'symbol'); return x.length ? arr.map(a => a.concat(x.filter(c => !a.includes(c)))) : arr; };
 /* v379 STATIC ULT_SYMBOL_AS: "your Ultimate symbols are also treated as <colours> symbols" (each symbol of a matching Ultimate gains those attributes) */
@@ -153,11 +153,11 @@ function extraSymbolsOf(owner, i) {
     for (let k = 0; k < (e.n || 1); k++) out.push([e.color]);
   }
   const seen = new Set();      // v661 (Can't Stack): one copy per card name
-  for (const src of fieldList(owner)) { const SL = lvNo(src);      // v358 to:'own' + match: "all your Cost 6 or more Thunderive Spirits gain an extra Yellow symbol"
+  for (const src of withMirage(owner)) { const SL = lvNo(src);      // v358 to:'own' + match: "all your Cost 6 or more Thunderive Spirits gain an extra Yellow symbol"
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== 'EXTRA_SYMBOL' || e.to !== 'own' || (e.lv && !e.lv.includes(SL)) || !fxMatch(CARDS[i.id], e.match, i) || notNexus(e, i) || notForUlt(src, i) || !fxIf(owner, opp, e.if, { selfInst: src })) continue;
-      if (e.noStack) { const nk = CARDS[src.id].name; if (seen.has(nk)) continue; seen.add(nk); }
-      for (let k = 0; k < (e.n || 1); k++) out.push([e.color]); } }
+      if (e.trigger !== 'STATIC' || e.flag !== 'EXTRA_SYMBOL' || e.to !== 'own' || !mirZoneOK(owner, src, e) || (e.lv && !e.lv.includes(SL)) || !fxMatch(CARDS[i.id], e.match, i) || notNexus(e, i) || notForUlt(src, i) || !fxIf(owner, opp, e.if, { selfInst: src })) continue;
+      if (e.noStack) { const nk = nameOf(src); if (seen.has(nk)) continue; seen.add(nk); }
+      for (let k = 0; k < (e.n || 1); k++) out.push([e.color].concat(e.also || [])); } }
   return out;
 }
 /* symbols usable for cost reduction: Field cards only (not Soul State, p. 55, unless the card being paid says so; not the Burst Area, p. 49) */
@@ -217,7 +217,7 @@ function summonSymbols(p, card) {
     for (const { e } of fxEntries(src)) {
       if (e.trigger !== 'STATIC' || e.flag !== 'SUMMON_SYMBOL' || (e.lv && !e.lv.includes(L)) || !fxMatch(card, e.match) || !fxIf(p, opp, e.if, { selfInst: src })) continue;
       const k = e.perSpirit ? p.spirits.filter(s => fxMatch(CARDS[s.id], e.perSpirit)).length : e.n || 1;
-      for (let i = 0; i < k; i++) out.push([e.color]);
+      for (let i = 0; i < k; i++) out.push(...alsoSyms(src, [[e.color]]));
     }
   }
   return out;
@@ -253,7 +253,7 @@ function summonDiscountOf(p, card) {             // v391 STATIC SUMMON_DISCOUNT:
 const trashSymsOn = (p, card) => !!card && (card.trashSymbols || (!!G && fieldList(p).some(f => { const L = lvNo(f); return fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'TRASH_SYMBOLS' && (!e.lv || e.lv.includes(L)) && (!e.match || fxMatch(card, e.match))); })) || !!(card.trashSymbolsIf && (p.attacksThisTurn || 0) >= card.trashSymbolsIf.attacksGe));      // v192 trashSymbolsIf {attacksGe: "if you've made N or more attacks this turn"}
 function effCost(p, card) {                       // cost reduction is mandatory when possible
   let syms; SUM_CARD = card; try { syms = fieldSymbols(p, card.soulReduce, true); } finally { SUM_CARD = null; }
-  if (trashSymsOn(p, card)) for (const t of p.trash) for (const x of symbolAttrs(CARDS[t.id])) syms.push(x);   // v0.47 Lightning Tempest: "you can also use symbols from your Trash to reduce the cost; v192 trashSymbolsIf {attacksGe} ("if you've made N or more attacks this turn")
+  if (trashSymsOn(p, card)) for (const t of p.trash) for (const x of cardSyms(CARDS[t.id])) syms.push(x);   // v0.47 Lightning Tempest: "you can also use symbols from your Trash to reduce the cost; v192 trashSymbolsIf {attacksGe} ("if you've made N or more attacks this turn")
   for (const x of summonSymbols(p, card)) syms.push(x);
   symFixedOnSummon(p, card, syms); syms.push(...freeRedSyms(p, card));
   const extra = extraReduction(p, card), lp = legacyPlan(p, card, syms, extra);
@@ -426,6 +426,7 @@ function summon(p, inst, plan, opts) {
   legacyPay(p, inst); io.view({ type: 'played', side: p.key, id: inst.id });
   inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.removed, inst); removeFrom(p.trash, inst); inst.inSoulState = false; inst.mirage = false; inst.fxUsed = {};   // Contract FAQ Q3: a new summon resets 'once per turn'; v0.50: Accel Spirits are summoned from the Removed Zone; v0.183 Immortality from the Trash
   const q = plan && plan.place && isSpiritForm(card) && validPlace(p, plan, minCores(card, p)) ? plan.place : null;      // Manual placement, checked against the state before the payment
+  if (card.costAlt && card.costAlt.once && !(opts && opts.costN != null) && costAltActive(p, card)) (p.onceUsed = p.onceUsed || {})['costalt:' + plainName(card)] = G.turnNo;      // (Once per Turn: Same Name)
   const soulPaid = payCost(p, c, plan);
   inst.viaFC = false; inst.viaHS = false; inst.viaFx = false; inst.viaKind = null; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   if (isSpiritForm(card)) {
@@ -470,11 +471,11 @@ function magicFxAt(p, inst, ctx) {
   const card = CARDS[inst.id], m = magicFx(card, ctx), tu = card.magic && card.magic.trashUse;
   return m && tu && tu.actions && magicFromTrash(p, inst) ? Object.assign({}, m, { effect: 'ACTIONS', actions: tu.actions }) : m;
 }
-function magicTrashOK(p, inst) { const tu = CARDS[inst.id].magic && CARDS[inst.id].magic.trashUse; return !!tu && (!tu.if || fxIf(p, G.p[other(p.key)], tu.if)) && (!tu.gwToVoid || !!trashUseNexus(p, tu)) && !(tu.onceGame && p.onceGame && p.onceGame['trashuse:' + CARDS[inst.id].name]); }
+function magicTrashOK(p, inst) { const tu = CARDS[inst.id].magic && CARDS[inst.id].magic.trashUse; return !!tu && (!tu.if || fxIf(p, G.p[other(p.key)], tu.if)) && (!tu.gwToVoid || !!trashUseNexus(p, tu)) && !(tu.onceGame && p.onceGame && p.onceGame['trashuse:' + nameOf(inst)]); }
 const trashUseNexus = (p, tu) => p.nexus.find(n => isGW(n) && n.cores >= tu.gwToVoid && fxMatch(CARDS[n.id], tu.match));
 function payTrashUse(p, card) {      // v671 the printed price of a use from the Trash
   const tu = card.magic.trashUse; if (!tu) return;
-  if (tu.onceGame) (p.onceGame = p.onceGame || {})['trashuse:' + card.name] = true;
+  if (tu.onceGame) (p.onceGame = p.onceGame || {})['trashuse:' + plainName(card)] = true;
   const n = tu.gwToVoid && trashUseNexus(p, tu); if (!n) return;
   n.cores -= tu.gwToVoid; p.void += tu.gwToVoid; nexusVoided(p, n.uid); log(`${who(p)} ${p.cpu ? 'sends' : 'send'} ${tu.gwToVoid} core${tu.gwToVoid === 1 ? '' : 's'} from ${CARDS[n.id].name} to the Void.`);
 }
@@ -556,7 +557,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   if (!ch.free) magicTaxPay(p);      // v550 MAGIC_SOUL_TAX_TURN
   const inst = ch.inst, fromTrash = magicFromTrash(p, inst), card = CARDS[inst.id], m = magicFxAt(p, inst, ch.ctx), free = !!ch.free, sm = !free && soulMagicPick(p, card, ch), alt = !sm && !free && costAltActive(p, card), c = free ? 0 : effCostM(p, card), opp = G.p[other(p.key)];
   if (!sm && !free) legacyPay(p, inst);
-  if (alt) { p.onceUsed = p.onceUsed || {}; p.onceUsed['costalt:' + card.name] = G.turnNo; if (card.costAlt.bed) bedPay(p); if (card.costAlt.exhaust) { const x = costAltExhaustPick(p, card.costAlt); if (x) { x.exhausted = true; log(`${CARDS[x.id].name} is exhausted to pay for the Magic.`); } } }
+  if (alt) { p.onceUsed = p.onceUsed || {}; p.onceUsed['costalt:' + plainName(card)] = G.turnNo; if (card.costAlt.bed) bedPay(p); if (card.costAlt.exhaust) { const x = costAltExhaustPick(p, card.costAlt); if (x) { x.exhausted = true; log(`${CARDS[x.id].name} is exhausted to pay for the Magic.`); } } }
   if (card.magic && card.magic.once && !(card.magic.once === 'MAIN' && ch.ctx === 'flash')) { p.onceUsed = p.onceUsed || {}; p.onceUsed[magicOnceKey(card, ch.ctx)] = G.turnNo; }      // v303
   inst.soulPaid = false;
   const smHolder = sm ? soulMagicHolder(p) : null;              // chosen before the card leaves the Hand (symbols stay as they are)
@@ -583,9 +584,9 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   } finally { if (!fromBurst && p.limbo === inst) p.limbo = prevLimbo; }
   if (fromTrash && !card.magic.rtn) { toBanished(p, inst); log(`${card.name} is banished (used from the Trash).`); }
   else if (!fromBurst) {
-    const sa = card.magic && card.magic.summonAfter && !G.over && canPlaceFree(p, inst) && !(card.magic.summonOnce && p.onceUsed && p.onceUsed['sumafter:' + card.name] === G.turnNo);      // v373 alsoMagic: may be summoned free instead of going to the Trash
+    const sa = card.magic && card.magic.summonAfter && !G.over && canPlaceFree(p, inst) && !(card.magic.summonOnce && p.onceUsed && p.onceUsed['sumafter:' + plainName(card)] === G.turnNo);      // v373 alsoMagic: may be summoned free instead of going to the Trash
     if (sa && (p.cpu || await ask({ title: '✨ ' + esc(card.name), html: 'Summon this card without paying the cost?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }, p.key))) {
-      if (card.magic.summonOnce) { p.onceUsed = p.onceUsed || {}; p.onceUsed['sumafter:' + card.name] = G.turnNo; }
+      if (card.magic.summonOnce) { p.onceUsed = p.onceUsed || {}; p.onceUsed['sumafter:' + plainName(card)] = G.turnNo; }
       await summonFree(p, inst);
     } else if (inst.toBottom || inst.toField || inst.chg || inst.toBanish) magicRest(p, inst); else magicToTrash(p, inst);
   }

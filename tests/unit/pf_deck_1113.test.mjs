@@ -31,3 +31,9 @@ test('PF-14 "Exactly these colours" keeps only cards whose colours equal the sel
   });
   assert.deepEqual(r, [false, true, false, true, true]);
 });
+
+test('PF2b "any number" cards: 40 copies are legal, saved and read back; other cards stay at three', async () => {
+  const { loadEngine } = await import('../../packages/engine/headless.mjs'); const E = loadEngine({ format: 'eternal' }), q = c => JSON.parse(E.__eval(`JSON.stringify(${c})`));
+  assert.deepEqual(q(`[cleanDeck({ 'BS28-020': 40, 'BS01-001': 9, 'CB15-012': 9 }), validateDeck({ 'BS28-020': 40 }, 'eternal').ok]`), [{ 'BS28-020': 40, 'BS01-001': 3, 'CB15-012': 5 }, true]);
+  assert.equal(q(`validateDeck({ 'BS28-020': 36, 'BS01-001': 4 }, 'eternal').ok`), false); assert.equal(q(`validateDeck({ 'BS28-020': 37, 'P21-G01': 3 }, 'eternal').ok`), false);
+});

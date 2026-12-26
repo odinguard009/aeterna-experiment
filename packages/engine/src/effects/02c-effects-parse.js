@@ -56,7 +56,7 @@ async function tributePay(p, inst) {      // v0.182 Tribute: after the cost is p
   checkDepletion(p);
 }
 const summonBy = (p, inst, pay, opts) => pay ? summonPaid(p, inst, opts) : summonFree(p, inst, opts);
-const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses', NameAll: 'named cards (incl. Soul State/pre-advent)', SpiritNexus: 'Spirits/Nexuses', Milled: 'cards discarded from the deck', EventN: 'cards drawn', Destroyed: 'destroyed' };
+const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses', NameAll: 'named cards (incl. Soul State/pre-advent)', SpiritNexus: 'Spirits/Nexuses', Milled: 'cards discarded from the deck', EventN: 'cards drawn', Destroyed: 'destroyed', VoidSent: 'cores sent' };
 function fxDescribe(e) { return (e.invoke && e.cost ? invokeCostText(e.cost) + ' ▶ ' : '') + e.actions.map(a => (a.timesPer ? `for every ${a.timesPer.n} ${PER_TXT[a.timesPer.per.type]}${a.timesPer.per.side === 'opp' ? ' the opponent has' : ''}, ` : '') + (a.may ? 'you can ' : '') + FX_ACTIONS[a.do].txt(a) + (a.againPer ? ` (once more for every ${a.againPer.n} ${PER_TXT[a.againPer.per.type]}${a.againPer.per.side === 'opp' ? ' the opponent has' : ''})` : '')).join(', then '); }
 const BURST_WHEN = { LIFE_DECREASE: 'After your Life is reduced', LIFE_ANY: 'After your Life or the opposing Life is reduced', ALLY_DESTROYED: 'After your Spirit is destroyed by the opponent', ALLY_LOST: 'After your Spirit is depleted/destroyed by the opponent', OPP_SUMMON_FX: "After an opposing Spirit's (When Summoned) effect activates", OPP_HAND_UP: 'After the opposing Hand increases with an opposing effect', OPP_ATTACK: 'After an opposing Spirit attacks', OPP_SUMMON_ADV_FX: "After an opposing Spirit's (When Summoned/Advents) effect resolves" };   // v0.71 OPP_ATTACK, OPP_SUMMON_ADV_FX
 function parseCond(c) {
@@ -96,13 +96,13 @@ function parseActionList(list) {                    // validates every action; a
   for (const a of list) {
     const def = a && Object.prototype.hasOwnProperty.call(FX_ACTIONS, a.do) ? FX_ACTIONS[a.do] : null;
     if (!def) return { error: `unknown action "${a && a.do}" (${Object.keys(FX_ACTIONS).join(', ')})` };
-    const bare = Object.assign({}, a); delete bare.may; delete bare.againPer; delete bare.timesPer;      // v589 generic keys are checked below, not by each action's own chk
-    if (!def.chk(bare)) return { error: `invalid parameters for action ${a.do}` };
+    if (!pierceOk(a) || !def.chk(bareAction(a))) return { error: `invalid parameters for action ${a.do}` };
     if (a.may != null && a.may !== true) return { error: `"may" must be true (action ${a.do})` };      // v587 "Then, you can <action>": the owner is asked (CPU: yes)
     if (a.againPer != null && !(a.againPer && perOk(a.againPer.per) && Number.isInteger(a.againPer.n) && a.againPer.n >= 1 && a.againPer.n <= 5)) return { error: `invalid againPer for action ${a.do} ({per:{type}, n:1-5})` };      // v586 "for every N <per>, this effect activates once more"
     if (a.timesPer != null && !(a.againPer == null && a.timesPer && perOk(a.timesPer.per) && Number.isInteger(a.timesPer.n) && a.timesPer.n >= 1 && a.timesPer.n <= 10)) return { error: `invalid timesPer for action ${a.do} ({per:{type}, n:1-10}, not with againPer)` };      // v592
     const o = JSON.parse(JSON.stringify(a));
     if (a.if != null) { const r = parseCond(a.if); if (r.error) return r; o.if = r.cond; }
+    if (a.pierceIf) o.pierceIf = parseCond(a.pierceIf).cond;
     out.push(o);
   }
   return { actions: out };
@@ -124,7 +124,7 @@ function parseBurst(b) {
   if (b.thenMain === true) o.thenMain = true;             // v0.47 Dana Draw: "Then, by paying the cost, activate the Main effect of this card"
   if (b.also != null) {                                   // v0.47 Dana Draw: "When your Scalostle Brave is summoned, if ..., you can immediately activate this set card"
     const x = b.also;
-    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also" must look like {"when":"BRAVE_SUMMONED","match":{...},"if":{...}}' };
+    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
     o.also = { when: x.when, match: x.match || null };
     if (x.if != null) { const c = parseCond(x.if); if (c.error) return { error: 'burst.also: ' + c.error }; o.also.if = c.cond; }
   }
@@ -213,12 +213,12 @@ function parseEffects(arr) {
       if (e.flag === 'ALSO_TREATED') {                            // v384 "this Spirit's color and symbol are also treated as Red" (self, level-gated)
         if (!Array.isArray(e.colors) || !e.colors.length || e.colors.length > 7 || !e.colors.every(c => COLORS.includes(c) || (c === 'ultimate' && e.symbol === true && e.color !== true))) return { error: 'ALSO_TREATED needs "colors" (the six colours; "ultimate" with symbol only)' };
         if (e.symbol !== true && e.color !== true) return { error: 'ALSO_TREATED needs "symbol":true and/or "color":true' };
-        if (e.match != null || (e.to != null && e.to !== 'self')) return { error: 'ALSO_TREATED is applies to this card only (an `if` is allowed)' };
+        if (e.to === 'own' ? !hasMatch(e.match) || e.symbol !== true : e.match != null) return { error: 'ALSO_TREATED "match" needs "to":"own"' };
         if (e.summoning != null) { if (!hasMatch(e.summoning) || e.symbol !== true) return { error: 'ALSO_TREATED "summoning" must be a match (with "symbol")' }; o.summoning = e.summoning; }      // v661 only while such a card is being paid for
-        o.colors = e.colors.slice(); o.to = 'self'; if (e.symbol === true) o.symbol = true; if (e.color === true) o.color = true;
+        o.colors = e.colors.slice(); o.to = e.to || 'self'; if (e.symbol === true) o.symbol = true; if (e.color === true) o.color = true;
       }
       if (e.flag === 'EXTRA_SYMBOL') {                            // v193 "this Nexus gains an extra Blue symbol" (a conditional extra Field symbol)
-        if (!COLORS.includes(e.color)) return { error: 'EXTRA_SYMBOL needs a "color"' };
+        if (!COLORS.includes(e.color)) return { error: 'EXTRA_SYMBOL needs a "color"' }; if (e.also) o.also = e.also.filter(c => COLORS.includes(c));
         o.color = e.color; o.n = Number.isInteger(e.n) && e.n >= 1 && e.n <= (e.replace === true ? 6 : 3) ? e.n : 1; if (e.noStack === true && e.to === 'own') o.noStack = true; if (e.replace === true && e.to !== 'own') o.replace = true;      // v555 replace: "change this Spirit's symbols to N <colour> symbols"
       }
       if (e.flag === 'SUMMON_DISCOUNT') {                         // v391 "when you're summoning <match>, its cost gets -N" (own field; summonDiscountOf in effCost)
@@ -269,7 +269,8 @@ function parseEffects(arr) {
         if (e.blockerType != null) { if (e.blockerType !== 'Ultimate' || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "blockerType" must be "Ultimate" and replaces "bpLe"' }; o.blockerType = 'Ultimate'; }      // v349 "can't be blocked by opposing Ultimates"
         else if (e.noAdvent != null) { if (e.noAdvent !== true || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "noAdvent" must be true and replaces "bpLe"' }; o.noAdvent = true; }      // v474 "can't be blocked by opposing Spirits without Advent"
         else if (e.noSoul != null) { if (e.noSoul !== true || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "noSoul" must be true and replaces "bpLe"' }; o.noSoul = true; }      // v546 "can't be blocked by opposing Spirits/Ultimates without (Soul Core)"
-        else if (e.notHighest != null) { if (e.notHighest !== true || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "notHighest" must be true and replaces "bpLe"' }; o.notHighest = true; }      // v0.219 "the opponent can only block with their Spirit with the highest BP"
+        else if (e.notHighest != null) { if (e.notHighest !== true || e.bpLe != null) return { error: 'UNBLOCKABLE_LOW "notHighest" must be true and replaces "bpLe"' }; o.notHighest = true; }
+        else if (e.bpLeSelf === true) o.bpLeSelf = true;      // v682 BP <= the attacker's
         else if (e.coresLe != null) { if (e.bpLe != null || !Number.isInteger(e.coresLe) || e.coresLe < 0 || e.coresLe > 10) return { error: 'UNBLOCKABLE_LOW "coresLe" (0-10) replaces "bpLe"' }; o.coresLe = e.coresLe; }      // v408 "can't be blocked by opposing Spirits with N cores or less"
         else { if (!Number.isInteger(e.bpLe) || e.bpLe < 0 || e.bpLe > 999999) return { error: 'UNBLOCKABLE_LOW needs a whole-number "bpLe"' };
         o.bpLe = e.bpLe; }
@@ -362,9 +363,10 @@ function parseEffects(arr) {
         if (e.bySrc != null) { const b = e.bySrc; if (!b || typeof b !== 'object' || (b.type != null && !['Spirit', 'Magic'].includes(b.type)) || (b.family != null && !(Array.isArray(b.family) && b.family.length && b.family.length <= 4 && b.family.every(x => typeof x === 'string'))) || (b.type == null && b.family == null && b.self !== true)) return { error: '"bySrc" must look like {"type":"Spirit","family":["X"]}' }; o.bySrc = { type: b.type, family: b.family, self: b.self === true || undefined }; }
       }
       if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';
-      if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field' && e.trigger === 'ACTIVATE') o.zone = 'field'; if (e.zone === 'mirage' && (e.trigger === 'ACTIVATE' || e.trigger === 'END_STEP' || e.trigger === 'OPP_END_STEP' || e.trigger === 'ALLY_ATTACKS' || e.trigger === 'OPP_REMOVED' || e.trigger === 'OWN_DISCARD' || e.trigger === 'ALLY_SUMMONED' || e.trigger === 'COUNTER_UP')) o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
+      if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field' && e.trigger === 'ACTIVATE') o.zone = 'field'; if (e.zone === 'mirage') o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
            // v432 ACTIVATE from the Trash (BS75-028)
       if (['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")
+      if (e.zone && !o.zone) return { error: `"zone": "${e.zone}" is not read for ${e.trigger}` };
       if (e.trigger === 'BP_REACHED') { if (e.rise === true && e.bpGe == null) o.rise = true; else if (e.rise != null || !(Number.isInteger(e.bpGe) && e.bpGe >= 1000 && e.bpGe <= 100000)) return { error: 'BP_REACHED needs bpGe (1000-100000) or rise: true' }; else o.bpGe = e.bpGe; if (e.self === true) o.self = true; if (e.match != null) { if (!hasMatch(e.match)) return { error: 'BP_REACHED "match" must look like {"team":"GAIM"}' }; o.match = e.match; } }      // v217
       if (e.heavyOnly === true && e.trigger === 'EXHAUSTED_FX') o.heavyOnly = true;      // v155 "heavily exhausted"
       if (e.onceGame != null) { if (e.onceGame !== true) return { error: '"onceGame" must be true (Once per game)' }; o.once = true; o.onceGame = true; }      // v636 "Once per game": per player and card name, never reset

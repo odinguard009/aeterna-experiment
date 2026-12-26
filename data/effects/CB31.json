@@ -156,6 +156,132 @@
   ]
  },
  {
+  "id": "CB31-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "ownColorsGe": {
+        "n": 2,
+        "match": {
+         "name": [
+          "Arms",
+          "Baron"
+         ],
+         "notName": [
+          "Arms Shock",
+          "All Arms Attack",
+          "Armstronger",
+          "LongArmSwordsman",
+          "La-Illusion",
+          "Bal-Masque",
+          "Baron Jacobino",
+          "HellflameBaron",
+          "HellseaBaron",
+          "HellsoilBaron",
+          "HellwindBaron",
+          "Barone",
+          "MudKnightBaron",
+          "Vendimia",
+          "VampireBaron"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ownColorsGe": {
+        "n": 2,
+        "match": {
+         "name": [
+          "Arms",
+          "Baron"
+         ],
+         "notName": [
+          "Arms Shock",
+          "All Arms Attack",
+          "Armstronger",
+          "LongArmSwordsman",
+          "La-Illusion",
+          "Bal-Masque",
+          "Baron Jacobino",
+          "HellflameBaron",
+          "HellseaBaron",
+          "HellsoilBaron",
+          "HellwindBaron",
+          "Barone",
+          "MudKnightBaron",
+          "Vendimia",
+          "VampireBaron"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus. Also, if there are two colors or more of your \"Arms\"/\"Baron\", your counter + 1, and you draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Arms",
+      "Baron"
+     ],
+     "notName": [
+      "Arms Shock",
+      "All Arms Attack",
+      "Armstronger",
+      "LongArmSwordsman",
+      "La-Illusion",
+      "Bal-Masque",
+      "Baron Jacobino",
+      "HellflameBaron",
+      "HellseaBaron",
+      "HellsoilBaron",
+      "HellwindBaron",
+      "Barone",
+      "MudKnightBaron",
+      "Vendimia",
+      "VampireBaron"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "CB31-005",
   "fxComplete": true,
   "overCount": {
@@ -290,20 +416,171 @@
   ]
  },
  {
+  "id": "CB31-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "name": [
+          "Gaim",
+          "The ArmoredBushin Dynastes"
+         ],
+         "notName": [
+          "Gaimimus",
+          "The HellMousquetaire Gaim"
+         ],
+         "type": "Spirit"
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "not": {
+        "fieldGe": {
+         "n": 1,
+         "match": {
+          "name": [
+           "Gaim",
+           "The ArmoredBushin Dynastes"
+          ],
+          "notName": [
+           "Gaimimus",
+           "The HellMousquetaire Gaim"
+          ],
+          "type": "Spirit"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, draw a card. If you control any \"Gaim\" Spirit, this effect draws +1 card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Arms",
+      "Baron"
+     ],
+     "notName": [
+      "Arms Shock",
+      "All Arms Attack",
+      "Armstronger",
+      "LongArmSwordsman",
+      "La-Illusion",
+      "Bal-Masque",
+      "Baron Jacobino",
+      "HellflameBaron",
+      "HellseaBaron",
+      "HellsoilBaron",
+      "HellwindBaron",
+      "Barone",
+      "MudKnightBaron",
+      "Vendimia",
+      "VampireBaron"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "CB31-010",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider W\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1, and put a core from the Void to any of your Spirit. Then, if the opposing Hand is four or more, exhaust an opposing Spirit.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "During this battle, the opponent can't activate Burst effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 1,
    "bp": 2000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider W"
+   ],
+   "turn": "YOURS",
+   "notName": [
+    "Kamen Rider Wi",
+    "Kamen Rider Wo"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "oppHandGe": 4
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to any of your Spirit. Then, if the opposing Hand is four or more, exhaust an opposing Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to any of your Spirit. Then, if the opposing Hand is four or more, exhaust an opposing Spirit."
+   }
+  ]
  },
  {
   "id": "CB31-012",
@@ -318,7 +595,11 @@
     "Kamen Rider W"
    ],
    "counterGe": 1,
-   "turn": "YOURS"
+   "turn": "YOURS",
+   "notName": [
+    "Kamen Rider Wi",
+    "Kamen Rider Wo"
+   ]
   },
   "effects": [
    {
@@ -369,36 +650,139 @@
  },
  {
   "id": "CB31-014",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider W\" & C3 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If you have six counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents)",
-   "Return up to two opposing exhausted Spirits/Ultimates to the Hand or deckbottom.",
-   "During OC [LV1][LV2] (When Attacks/Blocks)",
-   "Heavy exhaust an opposing Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider W"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER",
+   "notName": [
+    "Kamen Rider Wi",
+    "Kamen Rider Wo"
+   ],
+   "freeGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "hand",
+         "exhaustedOnly": true,
+         "n": 2,
+         "upTo": true
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "deckBottom",
+         "exhaustedOnly": true,
+         "n": 2,
+         "upTo": true
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) Heavy exhaust an opposing Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "CB31-017",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Blade\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "You can put a \"Kamen\" family card from your Hand onto your Removed Zone. When you've done so, draw a card.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "During this turn, give an opposing Spirit -5000 BP, and return it to the deckbottom when it is brought to 0 BP."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Blade"
+   ],
+   "turn": "YOURS",
+   "notName": [
+    "Kamen Rider Blades"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoAdvent": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "match": {
+        "family": [
+         "Kamen"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB31-019",
@@ -665,6 +1049,116 @@
   ]
  },
  {
+  "id": "CB31-RV004",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "two",
+      "then": [
+       {
+        "do": "CHOOSE_ONE",
+        "options": [
+         [
+          {
+           "do": "EXHAUST_OPP",
+           "n": 2
+          }
+         ],
+         [
+          {
+           "do": "BOUNCE_OPP",
+           "kind": "spirit",
+           "to": "deckBottom",
+           "exhaustedOnly": true
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "{{Burst|After an opposing Spirit's (When Summoned) effect resolves}} Summon this card without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "two",
+      "then": [
+       {
+        "do": "CHOOSE_ONE",
+        "options": [
+         [
+          {
+           "do": "EXHAUST_OPP",
+           "n": 2
+          }
+         ],
+         [
+          {
+           "do": "BOUNCE_OPP",
+           "kind": "spirit",
+           "to": "deckBottom",
+           "exhaustedOnly": true
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When the opposing Life is reduced by this Spirit's attack, send an opposing Life to their Reserve."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, exhaust two opposing Spirits, or return an opposing exhausted Spirit to the deckbottom."
+   }
+  ]
+ },
+ {
   "id": "CB31-RV005",
   "fxComplete": false,
   "residual": [
@@ -759,18 +1253,84 @@
  },
  {
   "id": "CB31-X05",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Kamen Rider Gaim\" & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Advents/Attacks)",
-   "You can return an opposing Spirit/Ultimate to the deckbottom. This effect can only be prevented by Heavy Armor/Ultra Heavy Armor.",
-   "During OC & During Advent [LV1][LV2] (Your Attack Step)",
-   "When the opposing Life is reduced by the attack of your \"Kamen\" family Spirit, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 9,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kamen Rider Gaim"
+   ],
+   "counterGe": 7,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true,
+      "pierce": "heavy"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true,
+      "pierce": "heavy"
+     }
+    ],
+    "raw": "Flash - {{Contract Advent|\"Kamen Rider Gaim\" & C7 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "match": {
+     "family": [
+      "Kamen"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "advented": true,
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  }
 ]

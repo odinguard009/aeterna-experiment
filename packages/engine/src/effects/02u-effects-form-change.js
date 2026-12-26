@@ -8,7 +8,7 @@
    --------------------------------------------------------------------- */
 const fcCands = (p, src, a, extraCores) => p.hand.filter(h => {
   const k = CARDS[h.id];
-  return k.type === 'Spirit' && fxMatch(k, a.match) && (a.costIn.includes(k.cost) || (!!k.costAlt && k.costAlt.formChange && a.costIn.includes(k.costAlt.cost) && fxIf(p, G.p[other(p.key)], k.costAlt.if))) && k.name !== CARDS[src.id].name && summonOK(p, k) && minCores(k, p) <= coresAvailable(p) + extraCores;
+  return k.type === 'Spirit' && fxMatch(k, a.match) && (a.costIn.includes(k.cost) || (!!k.costAlt && k.costAlt.formChange && a.costIn.includes(k.costAlt.cost) && fxIf(p, G.p[other(p.key)], k.costAlt.if))) && plainName(k) !== nameOf(src) && summonOK(p, k) && minCores(k, p) <= coresAvailable(p) + extraCores;
 });
 Object.assign(FX_ACTIONS, {
   FORM_CHANGE: { chk: a => hasMatch(a.match) && Array.isArray(a.costIn) && a.costIn.length >= 1 && a.costIn.length <= 3 && a.costIn.every(n => Number.isInteger(n) && n >= 0 && n <= 30),
@@ -33,7 +33,7 @@ Object.assign(FX_ACTIONS, {
 function costAltExhaustPick(p, a) { return p.nexus.find(n => isGW(n) && !n.exhausted && fxMatch(CARDS[n.id], a.exhaust.match)); }   // v547 costAlt.exhaust: "by exhausting one of your <match> Grandwalker Nexuses"
 function costAltActive(p, card) {                 // e.g. Wurm Draw: "(Once per Turn: Same Name) when using this card, if you control any Wurm, this card can become Cost 3"
   const a = card.costAlt; if (!a || !G || a.formChange) return false;      // v669 formChange: "when you would activate Form Change" (fcCands), never a payment
-  if (a.once && p.onceUsed && p.onceUsed['costalt:' + card.name] === G.turnNo) return false;
+  if (a.once && p.onceUsed && p.onceUsed['costalt:' + plainName(card)] === G.turnNo) return false;
   if (a.bed && !fungalBeds(p).length) return false;
   if (a.exhaust && !costAltExhaustPick(p, a)) return false;
   return fxIf(p, G.p[other(p.key)], a.if);
