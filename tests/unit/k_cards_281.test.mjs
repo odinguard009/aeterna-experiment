@@ -14,6 +14,9 @@ const PRE = `const step = (s, who = 'player') => { G.step = STEPS.indexOf(s); G.
   const mir = async (id, set) => { const m = mkInst(id); setBurst(P, m, true); if (set) { await fireFx(P, 'MIRAGE_SET', m, {}); await flushBursts(); } return m; }, mok = (id, col) => { P.reserve.n = 9; const m = mkInst(id); P.hand.push(m); const v = mirageUsable(P, m); P.hand.pop(); P.reserve.n = 0; return !!v; };
   const can = (id, name) => ['player', 'opponent'].flatMap(w => { step('ATTACK', w); const h = mkInst(id); P.hand = [h]; P.reserve.soul = true; P.spirits = [put(P, nm(name)), put(P, plain)]; const L = contractAdventTargets(P, h, 'flash'); return [L.length]; });
   const nend = s => { step('ATTACK'); G.attacker = s; const v = !!endAttackLocked(O, null); return v; };
+  const end = async () => { await endOfBattle(); await flushBursts(); }, use = async (s, t = 'FLASH') => { const L = activatable(P, s, t === 'ATTACK' ? undefined : t); if (!L.length) return false; await activateFx(P, s, L[0].idx); return true; };
+  const hand = async id => { const h = mkInst(id); P.hand.push(h); const ok = await use(h); if (!ok) P.hand.splice(P.hand.indexOf(h), 1); return ok; };
+  const cores = p => p.spirits.concat(p.nexus).reduce((a, s) => a + s.cores, 0) + p.reserve.n;`;
 const T = (name, code, want, decide) => test(name, async () => { const got = await run(PRE + 'const r = []; ' + code + '; return r;', decide); assert.deepEqual(got, want, JSON.stringify(got)); });
 
 T('SD64-RV007: During Set an attacking Incarnate Spirit/Ultimate gives a counter; on the Field, at the start of your Attack Step a counter up to Count 5, from 6 on the Incarnate cards cost 1 more this turn; Can\'t Stack',
