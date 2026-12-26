@@ -3515,7 +3515,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.281.0';
-const ENGINE_FP = '1499240c8e47';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = 'ca2c7f53a7c5';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -12616,7 +12616,7 @@ function cpuDeckFor(format, seed) {                          // the CPU deck: th
 const AD_ROLES = {
   removal: /^(DESTROY(?!_(OWN|SELF|NEXUS))|BOUNCE|OPP_CORES|BP_MINUS|CURSE|TARGET_OPP|DEPLETE|SEND_REMOVED|RETURN_OPP|OPP_LV)/,
   stop: /^(EXHAUST_OPP|HEAVY_EXHAUST|EXHAUST_ALL_OPP|CANT_|SEAL|NO_REFRESH|NEXUS_LOCK|END_BATTLE_NOW|END_ATTACK|LIFE_GUARD|LIFE_SHIELD|LIFE_CAP|LIFE_LOCK|OPP_NO_|NO_BURST|OPP_DISCARD|OPP_REMOVE_HAND|DISCARD_OPP_BURST)/,
-  draw: /^(DRAW|REVEAL_(?!DISCARD)|LOOT|RETURN_TRASH|BRILLIANCE|SHOW_UP|TRASH_SELF_TO_HAND|MAGIC_TO_HAND|DECK_)/,
+  draw: /^(DRAW|REVEAL_(?!DISCARD)[PADS]|LOOT|RETURN_TRASH|BRILLIANCE|SHOW_UP|TRASH_SELF_TO_HAND|MAGIC_TO_HAND|DECK_)/,
   core: /^(VOID_TO_(?!LIFE)|CORE_TO|TRASH_CORES_TO|TRASH_TO_RESERVE|COUNTER$|ORACLE_CORE|AWAKEN)/,
   life: /^(VOID_TO_LIFE|RESERVE_TO_LIFE|OWN_CORE_TO_LIFE|LIFE_CORE_SHIELD)/,
   rush: /^(REFRESH(?!_NEXUS)|BP_(TARGET|PLUS)|UNBLOCKABLE|CANT_BE_BLOCKED|SYMBOL_(PLUS|TARGET)|LIFE_TO_RESERVE|OPP_LIFE|ASSAULT|ULTRA_CLASH|ATTACK_SPIRIT|EXTRA_)/,
