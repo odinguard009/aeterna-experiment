@@ -5,7 +5,7 @@
 //   recipe  the official deck whose Key Card it is (group "in a recipe" only)
 //   naive   3x the Key Card and random legal cards of its colour in the official shape
 // Opponents: official decks (Standard) or official starters and the Contract test decks (Eternal) that do not hold the Key Card.
-//   node tools/auto_deck_bench.mjs run --format standard --from 0 --keys 10 --out a.jsonl     (env CPU_WEIGHTS: JSON over AD_W, "only":1 plays the builder's deck alone; --style fast)
+//   node tools/auto_deck_bench.mjs run --format standard --from 0 --keys 10 --out a.jsonl     (env CPU_WEIGHTS: JSON over AD_W, "only":1 plays the builder's deck alone, "show":1 lets it see the official recipe; --style fast)
 //   node tools/auto_deck_bench.mjs summary a.jsonl b.jsonl
 import { readFileSync, appendFileSync } from 'node:fs';
 import { playHeadless, loadEngine } from '../packages/engine/headless.mjs';
@@ -32,7 +32,7 @@ async function run() {
   const field = E.PREBUILT.filter(d => (format === 'standard' ? !d.hidden && d.format === 'standard' && d.kind === 'ready' : (d.hidden && d.id !== 'train') || /^sd(56|59|64|70|71|72|67|61|62|63)$/.test(d.id)));
   for (let i = from; i < from + n; i++) {
     const { key, group, recipe } = keys[i % keys.length], K = E.CARDS[key], r = rng(1000 + i), hide = E.PREBUILT.filter(d => d.cards[key]).map(d => d.id);
-    const d = JSON.parse(E.__eval(`JSON.stringify(autoDeck('${key}',{format:'${format}',pool:globalThis.POOL,skip:${JSON.stringify(hide)},w:${w},prefs:{style:'${style}'}}))`));
+    const d = JSON.parse(E.__eval(`JSON.stringify(autoDeck('${key}',{format:'${format}',pool:globalThis.POOL,skip:${JSON.stringify(JSON.parse(w).show ? [] : hide)},w:${w},prefs:{style:'${style}'}}))`));
     if (d.error || !d.ok) { console.error('no deck', key, d.error || d.notes); process.exitCode = 1; continue; }
     const naive = { [key]: 3 }, want = { Spirit: 27 - (K.type === 'Spirit' ? 3 : 0), Nexus: 4, Magic: 9 }, L = pool.filter(id => id !== key && E.CARDS[id].symbol === K.symbol).map(id => [r(), id]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     let tot = 3; const names = new Set([K.name]); let con = !!K.contract;

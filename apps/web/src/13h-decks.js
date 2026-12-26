@@ -112,7 +112,8 @@ async function dkAct(a, v) {
   if (a === 'dk-more') return dkMenu(i);
   if (a === 'dk-new') {                 // mockup New Deck dialog: Blank / From a starter deck / Import a list
     if (dkFree() < 0) { dkFullMsg(); return; }
-    const c = await modal({ uiOnly: true, title: 'New deck', html: 'Start from an empty list, copy one of the starter decks, or paste a deck list.', buttons: [{ label: 'Blank deck', cls: 'primary', value: 'blank' }, { label: 'From a starter deck', value: 'starter' }, { label: 'Import a list', value: 'import' }, { label: 'Cancel', cls: 'cancel', value: null }] });
+    const c = await modal({ uiOnly: true, title: 'New deck', html: 'Let Auto Build make a deck around one card, start from an empty list, copy one of the starter decks, or paste a deck list.', buttons: [{ label: 'Auto Build', cls: 'primary', value: 'auto' }, { label: 'Blank deck', value: 'blank' }, { label: 'From a starter deck', value: 'starter' }, { label: 'Import a list', value: 'import' }, { label: 'Cancel', cls: 'cancel', value: null }] });
+    if (c === 'auto') return openAutoBuild('', 'view-decks');
     if (c === 'blank') { if (dkNewSlot()) switchView('view-deckbuilder'); }
     else if (c === 'import') return dkAct('dk-import', v);
     else if (c === 'starter') {

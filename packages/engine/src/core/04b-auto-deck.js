@@ -29,7 +29,8 @@ const AD_KIND = { Spirit: 'S', Ultimate: 'S', Nexus: 'N', Magic: 'M', Brave: 'B'
 const AD_PREFS = () => ({ style: 'balanced', colors: 'auto', families: [], magic: 0, nexus: 0, brave: 0, curve: 0, recipe: 0, size: 40, lock: {}, ban: [], partial: false });
 /** a wish list from outside (saved settings, a dialog) with every unknown value replaced by its default */
 function adPrefs(p) {
-  const o = AD_PREFS(), q = p && typeof p === 'object' ? p : {}, tri = v => (v === 1 || v === -1 ? v : 0);
+  /** @type {any} */ const o = AD_PREFS();
+  const q = p && typeof p === 'object' ? p : {}, tri = v => (v === 1 || v === -1 ? v : 0);
   if (AD_STYLES[q.style]) o.style = q.style;
   if (q.colors === 'mono') o.colors = 'mono'; else if (Array.isArray(q.colors)) { const L = COLORS.filter(c => q.colors.includes(c)); if (L.length) o.colors = L; }
   if (Array.isArray(q.families)) o.families = q.families.filter(f => typeof f === 'string' && f).slice(0, 4);
@@ -78,9 +79,10 @@ function adLegalIds(format) {
 }
 /** the cards a deck of this format may use; a generator, so that a page can stop between two parts (yields 0..1) */
 function* adPoolSteps(format, partial) {
-  const ids = adLegalIds(format), out = [];
+  const ids = adLegalIds(format), out = [], shut = new Set(partial ? [] : BUILTIN_PACK.filter(o => o && o.fxComplete === false).map(o => o.id));      // an unfinished card of the pack is known without opening it
   for (let i = 0; i < ids.length; i++) {
-    if (i % 250 === 249) yield i / ids.length;
+    if (i % 60 === 59) yield i / ids.length;
+    if (shut.has(ids[i]) && (Object.getOwnPropertyDescriptor(CARDS, ids[i]) || {}).get) continue;
     const c = CARDS[ids[i]]; if (!c || c.token || /^TRAIN/.test(ids[i]) || (c.partial && !partial) || legalityOf(ids[i], format) || maxCopies(ids[i], format) < 1) continue;
     out.push(adFeat(ids[i]));
   }
@@ -93,10 +95,12 @@ function adRecipes(format, skip) {
 function adRand(seed) { let a = (seed >>> 0) || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 /* what the parts of the score weigh against each other (measured with tools/auto_deck_bench.mjs, docs/reports/auto-deck-bench.md) */
-const AD_W = { own: 1, key: 1.5, tie: 2.1, recipe: 1.5, ref: 1, shape: 1, curve: 1, copies: 1, cheap: 1, cheapN: 11, mid: 4.5, midE: 4.1, oldE: 1, lvc: .15, stop: .2, rush: -.15 };
+const AD_W = { own: 1, key: 1, tie: 1.2, recipe: 1.5, ref: 1, shape: 1, curve: 3, copies: 1, cheap: 6, cheapN: 11, mid: 4.2, midE: 3.7, oldE: 1, lvc: .15, stop: .2, rush: -.15 };
 /** key: the Key Card. o: {format, prefs, seed, avoid: earlier decks to differ from, pool (adPoolSteps), skip: recipe ids not to learn from (bench)}
  *  -> {cards, key, name, why: {id: [text]}, notes: [text], bars: {attack, defence, removal, draw, cores, speed}, ok} or {error} */
-function autoDeck(key, o = {}) {
+function autoDeck(key, o = {}) { const it = autoDeckSteps(key, o); let s = it.next(); while (!s.done) s = it.next(); return s.value; }
+/** the same work with pauses, so that a slow phone can draw in between (yields 0..1) */
+function* autoDeckSteps(key, o = {}) {
   const format = o.format === 'eternal' ? 'eternal' : o.format === 'standard' ? 'standard' : FORMAT, pf = adPrefs(o.prefs), notes = [], K = adFeat(key);
   if (!K) return { error: 'Choose a Key Card first.' };
   const bad = legalityOf(key, format); if (bad) return { error: `${K.c.name} can't be used in ${fmtName(format)}: ${bad}.` };
@@ -140,13 +144,16 @@ function autoDeck(key, o = {}) {
   };
   /* candidates: the closest cards to the Key Card and the cards you asked for, then the closest to those */
   const heads = [...fixed.keys()].map(adFeat), ok = pool.filter(f => !ban.has(f.id) && !fixed.has(f.id) && (!hardCol || colOK(f)) && (!f.c.contract || !conId));
-  const s1 = new Map(); for (const f of ok) { let t = 0; for (const h of heads) t += tie(f, h) * (h === K ? 1 : .6); s1.set(f, { own: own(f, t), key: t }); }
-  const near = ok.slice().sort((a, b) => s1.get(b).key * 1.3 + s1.get(b).own - s1.get(a).key * 1.3 - s1.get(a).own).slice(0, 36), byRank = f => { const q = s1.get(f); let t = 0; for (const n of near) if (n !== f) t += tie(f, n); return q.own + 1.3 * q.key + 2.2 * t / near.length; };
-  const rank = new Map(ok.map(f => [f, byRank(f)])), best = L => L.sort((a, b) => rank.get(b) - rank.get(a)), cand = new Set(best(ok.slice()).slice(0, 90));
+  const s1 = new Map(); let nth = 0; for (const f of ok) { if (++nth % 300 === 0) yield .3 * nth / ok.length; let t = 0; for (const h of heads) t += tie(f, h) * (h === K ? 1 : .6); s1.set(f, { own: own(f, t), key: t }); }
+  const first = new Map([...s1].map(([f, q]) => [f, q.key * 1.3 + q.own])), line = ok.slice().sort((a, b) => first.get(b) - first.get(a)), near = line.slice(0, 36), far = new Set(line.slice(700)), byRank = f => { const q = s1.get(f); if (far.has(f)) return first.get(f) - 5;      // too far away to matter: only the closest 700 are compared with each other
+    let t = 0; for (const n of near) if (n !== f) t += tie(f, n); return q.own + 1.3 * q.key + 2.2 * t / near.length; };
+  const rank = new Map(); for (const f of ok) { rank.set(f, byRank(f)); if (rank.size % 60 === 0) yield .3 + .2 * rank.size / ok.length; }
+  const best = L => L.sort((a, b) => rank.get(b) - rank.get(a)), cand = new Set(best(ok.slice()).slice(0, 90));
   for (const [k, n] of [['M', pf.magic === 1 ? 24 : 16], ['N', pf.nexus === 1 ? 18 : 12], ['B', pf.brave === 1 ? 14 : 5]]) best(ok.filter(f => f.kind === k)).slice(0, Number(n)).forEach(f => cand.add(f));
   for (const n of K.needs) if (n.any.length) best(ok.filter(f => adMeets(f, n))).slice(0, 10).forEach(f => cand.add(f));
   const seenName = new Set(), C = heads.concat(best([...cand]).filter(f => !seenName.has(f.c.name) && !heads.some(h => h.c.name === f.c.name) && seenName.add(f.c.name))), N = C.length;
-  const T = C.map(a => C.map(b => (a === b ? 0 : tie(a, b)))), V = C.map((f, i) => (i < heads.length ? 3 : W.own * s1.get(f).own + W.key * s1.get(f).key));
+  const T = []; for (const a of C) { T.push(C.map(b => (a === b ? 0 : tie(a, b)))); if (T.length % 8 === 0) yield .5 + .2 * T.length / N; }
+  const V = C.map((f, i) => (i < heads.length ? 3 : W.own * s1.get(f).own + W.key * s1.get(f).key));
   const refs = C.map(f => f.refs.filter(w => pool.some(x => x !== f && adHas(x, w))).map(w => { const hit = C.map(x => x !== f && adHas(x, w)); return { hit: hit.map((h, j) => (h ? (C[j].fam.has(w) && C[j].kind !== 'S' ? .3 : 1) : 0)), full: C.some((x, j) => hit[j] && x.fam.has(w)) ? 9 : 3 }; })), need = C.map(f => f.needs.map(n => ({ least: n.least, hit: C.map(x => x !== f && adMeets(x, n)) })));
   /* the shape: how official decks look, moved by the style and by your wishes */
   const size = pf.size / 40, shape = { S: 28, N: 4, M: 8, B: 0 }, step = { M: 4, N: 3, B: 4 }; for (const k in st.shape || {}) shape[k] += st.shape[k];
@@ -175,7 +182,7 @@ function autoDeck(key, o = {}) {
     return v;
   };
   const conFree = i => !conIdx[i] || !D.some((n, j) => n && conIdx[j] && j !== i);
-  while (tot < pf.size) {                                                      // fill: always the card that helps this deck most
+  while (tot < pf.size) { yield .7 + .1 * tot / pf.size;                                                   // fill: always the card that helps this deck most
     let bi = -1, bv = -1e9, bn = 0;
     for (let i = heads.length; i < N; i++) { if (D[i] || !conFree(i)) continue; const n = Math.min(lim[i], pf.size - tot); D[i] = n; tot += n; const v = (score()) ; D[i] = 0; tot -= n; if (v > bv) { bv = v; bi = i; bn = n; } }
     if (bi < 0) break; D[bi] = bn; tot += bn;
@@ -185,7 +192,7 @@ function autoDeck(key, o = {}) {
   for (let round = 0; round < 6; round++) {
     let moved = false;
     for (let i = heads.length; i < N; i++) {
-      if (!D[i]) continue; const n = D[i]; let bj = -1, bm = 0, bv = cur + 1e-6;
+      if (!D[i]) continue; yield .8 + .03 * round; const n = D[i]; let bj = -1, bm = 0, bv = cur + 1e-6;
       for (let j = heads.length; j < N; j++) {
         if (j === i) continue;
         if (!D[j] && lim[j] >= n) { D[i] = 0; if (conFree(j)) { D[j] = n; const v = score(); if (v > bv) { bv = v; bj = j; bm = n; } D[j] = 0; } D[i] = n; }

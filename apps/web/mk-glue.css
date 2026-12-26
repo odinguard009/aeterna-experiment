@@ -986,3 +986,27 @@ html:not(.layout-pc) #pl-sum .sbox:nth-child(2),html:not(.layout-pc) #pl-sum .sb
 html.layout-pc #view-playmat .zone-box .zone-label{padding-inline:8px;letter-spacing:.07em}
 /* Key Card scene: the card stands straight (owner 2026-12-26) */
 .ae-a-keycut .kc-art{transform:none}
+
+/* AUTO BUILD (owner 2026-12-26; 13hb-autobuild.js). Revert: delete this block */
+.ab-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}.ab-grid.res{grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr)}
+.ab-grid.ask>.col:nth-child(1){grid-row:1/3}.ab-grid.ask>.col:nth-child(n+2){grid-column:2}.ab-grid.ask.has>.col:nth-child(1){grid-row:1}.ab-grid.ask.has>.col:nth-child(2){grid-row:1/3}.ab-grid.ask.has>.col:nth-child(3){grid-column:1}.ab-grid.ask{grid-template-rows:auto 1fr}
+@container fr (max-width:760px){.ab-grid.ask>.col:nth-child(n){grid-column:1!important;grid-row:auto!important}.ab-grid.res>.col:nth-child(2){order:-1}.ab-grid,.ab-grid.res{grid-template-columns:minmax(0,1fr)}}
+.ab-pick,.ab-box,.ab-notes{padding:12px 14px;display:flex;flex-direction:column;gap:10px}.ab-notes{border-color:var(--yes-text)!important;font-size:.9em}
+.ab-key{padding:12px 14px;display:flex;gap:14px;align-items:flex-start}.ab-key .grow{display:flex;flex-direction:column;gap:6px;min-width:0}.ab-key>.ab-art{width:112px;flex:none}.ab-kn{font-size:1.15em;line-height:1.25;overflow-wrap:anywhere}
+.ab-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.ab-tile{display:flex;flex-direction:column;gap:4px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel3);color:var(--text);font:inherit;text-align:left;cursor:pointer;min-width:0}.ab-tile:hover,.ab-tile:focus-visible,.ab-tile.on{border-color:var(--you-text);background:var(--you-soft)}
+.ab-tile b{font-size:.8em;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ab-tile .sub{font-size:.72em}
+.ab-art{display:block;pointer-events:none}.ab-art>*{width:100%}
+.ab-styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mk .ab-styles .opt{align-items:flex-start;border-radius:8px;clip-path:none;padding:10px 12px}.mk .ab-styles .opt:hover{transform:none}.mk .ab-styles .opt span{font-size:.8em;line-height:1.35;display:block}
+.ab-more{display:flex;flex-direction:column;gap:14px}.ab-opt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}.ab-opt>.in,.ab-opt>.ab-tiles{width:100%}.ab-opt .sub{font-size:.8em}.ab-opt>b{font-size:.88em}
+.ab-two{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.ab-more .seg button{min-height:36px;padding-inline:15px}#ab-famsel{max-width:190px}
+#ab-page{padding-bottom:0}body[data-view="view-autobuild"] .bugfab{display:none!important}.mk .ab-hd{flex-flow:row nowrap!important;align-items:center}.mk .ab-hd>.grow{flex:1 1 0;min-width:0}
+.ab-go{position:sticky;bottom:0;z-index:5;margin-top:auto;display:flex;gap:10px;justify-content:flex-end;padding:10px 0;background:linear-gradient(transparent,var(--page,var(--panel)) 30%)}.mk .ab-go .btn{min-width:180px}
+@container fr (max-width:760px){.mk .ab-go .btn{flex:1 1 0;min-width:0;white-space:normal;line-height:1.15}}
+.ab-row{display:grid;grid-template-columns:30px 40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line)}.ab-row:last-child{border-bottom:0}
+.ab-th{width:40px;padding:0;border:0;background:none;cursor:pointer}.ab-th>*{width:100%;pointer-events:none}.ab-tx{min-width:0;display:flex;flex-direction:column;gap:2px}.ab-tx b{overflow-wrap:anywhere;line-height:1.25}.ab-tx .sub{font-size:.78em;line-height:1.35}
+.ab-act{display:flex;gap:6px}.mk .ab-act .btn.on{background:var(--you);color:var(--you-ink)}
+@container fr (max-width:760px){.ab-row{grid-template-columns:26px 40px minmax(0,1fr)}.ab-row>.tag{justify-self:start;grid-column:3}.ab-act{grid-column:3}.mk .ab-act .btn{min-height:40px;min-width:86px}}
+.ab-hd>.ab-art{width:74px;flex:none}.ab-bar{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:10px;font-size:.86em}
+.ab-busy{margin:auto;width:min(420px,86%);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}.ab-busy .bar{width:100%;flex:none}
+html.layout-pc .mk .dact .ab-in{grid-column:1/-1}
