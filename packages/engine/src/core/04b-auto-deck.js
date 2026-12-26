@@ -150,18 +150,20 @@ function* autoDeckSteps(key, o = {}) {
   const rank = new Map(); for (const f of ok) { rank.set(f, byRank(f)); if (rank.size % 60 === 0) yield .3 + .2 * rank.size / ok.length; }
   const best = L => L.sort((a, b) => rank.get(b) - rank.get(a)), cand = new Set(best(ok.slice()).slice(0, 90));
   for (const [k, n] of [['M', pf.magic === 1 ? 24 : 16], ['N', pf.nexus === 1 ? 18 : 12], ['B', pf.brave === 1 ? 14 : 5]]) best(ok.filter(f => f.kind === k)).slice(0, Number(n)).forEach(f => cand.add(f));
+  if (Array.isArray(pf.colors)) for (const x of pf.colors) best(ok.filter(f => f.cols.includes(x))).slice(0, 24).forEach(f => cand.add(f));
   for (const n of K.needs) if (n.any.length) best(ok.filter(f => adMeets(f, n))).slice(0, 10).forEach(f => cand.add(f));
   const seenName = new Set(), C = heads.concat(best([...cand]).filter(f => !seenName.has(f.c.name) && !heads.some(h => h.c.name === f.c.name) && seenName.add(f.c.name))), N = C.length;
   const T = []; for (const a of C) { T.push(C.map(b => (a === b ? 0 : tie(a, b)))); if (T.length % 8 === 0) yield .5 + .2 * T.length / N; }
   const V = C.map((f, i) => (i < heads.length ? 3 : W.own * s1.get(f).own + W.key * s1.get(f).key));
   const refs = C.map(f => f.refs.filter(w => pool.some(x => x !== f && adHas(x, w))).map(w => { const hit = C.map(x => x !== f && adHas(x, w)); return { hit: hit.map((h, j) => (h ? (C[j].fam.has(w) && C[j].kind !== 'S' ? .3 : 1) : 0)), full: C.some((x, j) => hit[j] && x.fam.has(w)) ? 9 : 3 }; })), need = C.map(f => f.needs.map(n => ({ least: n.least, hit: C.map(x => x !== f && adMeets(x, n)) })));
   /* the shape: how official decks look, moved by the style and by your wishes */
-  const size = pf.size / 40, shape = { S: 28, N: 4, M: 8, B: 0 }, step = { M: 4, N: 3, B: 4 }; for (const k in st.shape || {}) shape[k] += st.shape[k];
+  const size = pf.size / 40, shape = { S: 28, N: 4, M: 8, B: 0 }, step = { M: 4, N: pf.nexus > 0 ? 6 : 3, B: 4 }; for (const k in st.shape || {}) shape[k] += st.shape[k];
   for (const [k, v] of [['M', pf.magic], ['N', pf.nexus], ['B', pf.brave]]) { shape[k] += v * step[k]; shape.S -= v * step[k]; } if (shape.N < 0) shape.N = 0;
   if (pf.brave === 0 && format === 'eternal' && ok.filter(f => f.kind === 'B').length > 20) { shape.B = 2; shape.S -= 2; } if (shape.B < 0) { shape.S += shape.B; shape.B = 0; }
   if (pf.magic === -1) shape.M = Math.min(shape.M, 3); if (pf.nexus === -1) shape.N = Math.min(shape.N, 1);
   const mid = (format === 'standard' ? W.mid : W.midE) + (st.curve || 0) + pf.curve * 1.1, lowMin = (mid < 4 ? 26 : mid > 5.6 ? 16 : 20) * size, cheapN = Math.max(5, W.cheapN - 5 * Math.max(0, (st.curve || 0) + pf.curve)) * size, topMax = (mid > 5.6 ? 14 : mid < 4 ? 4 : 9) * size;
   const firm = { S: 1, M: pf.magic ? 12 : 1, N: pf.nexus ? 12 : 1, B: pf.brave ? 12 : 1 }, firmC = pf.curve ? 4 : st.curve ? 3 : 1;      // a wish weighs more than the usual shape
+  const picked = Array.isArray(pf.colors) && pf.colors.length > 1 ? pf.colors : [], pickN = Math.min(9, 24 / Math.max(1, picked.length)) * size;      // every colour you pick is really played
   const D = new Array(N).fill(0); let tot = 0; const conIdx = C.map(f => !!f.c.contract), lim = C.map(f => Math.min(3, cap(f)));
   C.forEach((f, i) => { if (fixed.has(f.id)) { D[i] = fixed.get(f.id); tot += D[i]; } });
   const score = () => {
@@ -178,6 +180,7 @@ function* autoDeckSteps(key, o = {}) {
     for (const x of ['S', 'N', 'M', 'B']) v -= dev(k[x], shape[x] * size * sc, (x === 'B' ? .3 : .16) * W.shape * firm[x]);
     v -= 5 * W.curve * firmC * sc * Math.pow(sum / p - mid, 2); if (low < lowMin * sc) v -= .5 * (lowMin * sc - low); if (top > topMax * sc) v -= .8 * (top - topMax * sc);
     if (chp < cheapN * sc) v -= W.cheap * (cheapN * sc - chp);      // cheap Spirits to start with
+    for (const x of picked) { let n = 0; for (const i of on) if (C[i].cols.includes(x)) n += D[i]; if (n < pickN * sc) v -= 6 * (pickN * sc - n); }
     if (tr > 3) v -= .35 * Math.max(0, Math.min(14, tr) * size * sc - ex);      // True Release needs EX symbols
     return v;
   };
@@ -221,8 +224,10 @@ function* autoDeckSteps(key, o = {}) {
   });
   const all = C.map((f, i) => ({ f, n: D[i] })).filter(x => x.n), cnt = t => all.reduce((s, x) => s + (t(x.f) ? x.n : 0), 0), rol = r => cnt(f => !!f.roles[r]);
   if (wantFam.length) { const n = cnt(f => wantFam.some(x => f.fam.has(x))); if (n < 20) notes.push(`Only ${n} cards of ${wantFam.map(q).join(' / ')} fit: the rest was filled with cards that work with them.`); }
+  for (const x of picked) if (cnt(f => f.cols.includes(x)) < 6) notes.push(`Few ${x} cards fit this Key Card.`);
+  if (pf.nexus === 1 && cnt(f => f.kind === 'N') < shape.N * size - 2) notes.push('Not many Nexuses fit this Key Card: all good ones are in.');
   if (pf.brave === 1 && cnt(f => f.kind === 'B') < 3) notes.push('No Brave fits this Key Card well: few or none were used.');
-  if (pf.style === 'mill' && rol('mill') < 6) notes.push('Few cards of this Key Card discard the opposing deck.');
+  if (pf.style === 'mill' && rol('mill') < 6) notes.push('Few cards here discard the opposing deck: a blue Key Card suits Deck Out better.');
   if (all.reduce((s, x) => s + (x.f === K ? 0 : x.n * +(tie(K, x.f) > .5)), 0) < 9) notes.push('Few cards name this Key Card or its families, so this is a good deck of its colour with the Key Card in it.');
   const pct = (v, full) => Math.max(5, Math.min(100, Math.round(100 * v / (full * size)))), avg = all.reduce((s, x) => s + x.n * x.f.c.cost, 0) / Math.max(1, tot);
   const bars = { attack: pct(rol('rush') + .5 * cnt(f => f.kind === 'S' && f.bp >= 8000), 26), removal: pct(rol('removal'), 20), defence: pct(rol('stop') + rol('life') * 1.5, 16), draw: pct(rol('draw'), 16), cores: pct(rol('core'), 16), speed: pct(Math.max(0, 7.4 - avg), 3.8) };

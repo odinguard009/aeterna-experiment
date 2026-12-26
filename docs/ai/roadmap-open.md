@@ -6,6 +6,8 @@ Read the lines for the colour or mechanic you touch before starting. Newest firs
 
 **Auto deck builder:** built for v0.281.0 (owner's word 2026-12-26), how it works and how to tune it: `docs/ai/auto-deck.md`.
 
+**Card work, noted 2026-12-26:** when a card stays on the Field instead of being destroyed (BS60-013, REMAIN_DESTROY), `removeSpirit` returns nothing, not 'safe', so a caller can still write "is destroyed" in the log and run its "if it was destroyed" part. Find the rule source, then fix it once in the callers with a test.
+
 ## Current focus (owner order 2026-11-30): engine and card-effect input
 - **Reprint batch (found 2026-12-24, v0.269.0): 38 cards went back to partial**: their English text and effects were copied from another printing, and the official text of their own printing differs. List: `grep -l '"Reprint: '` in `data/cards`. Read each against `textJp` in `data/sources/official-extra.json`, write the right text, then the effects. BS46-X03 is also partial: its Advent works only at the start of the Attack Step, which is not built.
 - Card pictures in our own repository: `docs/ai/card-image-download-plan.md` (plan only, waits for the owner's go-ahead for any public upload).

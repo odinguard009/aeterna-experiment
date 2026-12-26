@@ -40,3 +40,16 @@ for (const [w, h] of [[360, 740], [412, 860], [768, 1024], [1366, 768]]) test(`U
   assert.deepEqual(await bad(), []); await act(p, 'ab-build'); await ready(p); await act(p, 'ab-again'); await p.waitForFunction(() => AB.list.length === 2 && AB.face === 'show'); assert.deepEqual(await bad(), []); assert.equal(await p.evaluate(() => new Set([...document.querySelectorAll('#ab-page [data-a="ab-edit"],#ab-page [data-a="ab-at"]')].map(x => x.offsetTop)).size), 1, 'the top buttons stay on one line');
   await p.evaluate(() => { document.documentElement.style.setProperty('--t', '1.25'); document.documentElement.style.fontSize = '125%'; }); assert.deepEqual(await bad(), []); assert.deepEqual(errors, []); await p.close();
 });
+test('UA-06 opened from the Deck Builder: the deck you had stays exactly as it was, the new one gets its own slot', async () => {
+  const { p, errors } = await open(1366, 768); await p.evaluate(() => switchView('view-deckbuilder'));
+  const old = await p.evaluate(() => { return { at: ACTIVE_SLOT, s: JSON.stringify(SLOTS[ACTIVE_SLOT]), d: JSON.stringify(PLAYER_DECK) }; });
+  await p.click('.dact [data-a="ab-open"]'); await p.waitForFunction(() => document.getElementById('view-autobuild').classList.contains('active')); await act(p, 'ab-key', KEY); await act(p, 'ab-build'); await ready(p);
+  assert.equal(await p.evaluate(() => JSON.stringify(PLAYER_DECK)), old.d); await act(p, 'ab-use'); await p.waitForFunction(() => MODAL && MODAL.cfg.title === 'Deck saved');
+  const now = await p.evaluate(i => ({ s: JSON.stringify(SLOTS[i].cards), at: ACTIVE_SLOT }), old.at); assert.equal(now.s, JSON.stringify(JSON.parse(old.s).cards)); assert.notEqual(now.at, old.at); assert.deepEqual(errors, []); await p.close();
+});
+test('UA-07 no free slot: a message, nothing is overwritten and the built deck stays on the screen', async () => {
+  const { p, errors } = await open(1366, 768); await p.evaluate(k => openAutoBuild(k), KEY); await act(p, 'ab-build'); await ready(p);
+  const before = await p.evaluate(() => { const c = { '26RBS01-006': 3 }; for (let i = 0; i < 2000 && dkFree() >= 0; i++) SLOTS[dkFree()] = { name: 'Full ' + i, cards: { ...c }, used: true }; return JSON.stringify([SLOTS, ACTIVE_SLOT]); });
+  await act(p, 'ab-use'); await p.waitForFunction(() => MODAL && MODAL.cfg.title === 'No free deck slot'); await p.evaluate(() => closeModal(null));
+  assert.equal(await p.evaluate(() => JSON.stringify([SLOTS, ACTIVE_SLOT])), before); assert.ok(await p.evaluate(() => AB.face === 'show' && AB.list.length === 1 && !!document.querySelector('[data-a="ab-use"]'))); assert.deepEqual(errors, []); await p.close();
+});

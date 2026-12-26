@@ -128,7 +128,7 @@ REBIRTH_B_IDS, registerRebirthB, rebirthTarget, rebirthFlip, rebirthUnflip, rebi
 ## packages/engine/src/core/04-decks.js (226 lines, ~11.1k tokens) — DECK STORAGE AND VALIDATION
 deckTotal, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, switchSlot, loadPrebuilt, randomDeckPool, CPU_DECK_NAME, cpuDeckFor
 
-## packages/engine/src/core/04b-auto-deck.js (234 lines, ~6.4k tokens) — AUTO DECK
+## packages/engine/src/core/04b-auto-deck.js (239 lines, ~6.6k tokens) — AUTO DECK
 AD_ROLES, AD_FLAGS, AD_STYLES, AD_KIND, AD_PREFS, adPrefs, AD_CACHE, adFeat, adHas, adMeets, adLegalIds, adRecipes, adRand, AD_W, autoDeck, AD_WHY, adName
 
 ## packages/engine/src/state/05-state.js (81 lines, ~1.7k tokens) — GAME STATE

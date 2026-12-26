@@ -55,3 +55,11 @@ test('AD-07 a damaged wish list falls back to the defaults', () => {
   assert.deepEqual(JSON.parse(S.__eval(`JSON.stringify(adPrefs({style:'__proto__x',colors:['pink'],families:'x',magic:9,size:1e9,lock:{nope:3},ban:7}))`)), JSON.parse(S.__eval('JSON.stringify(AD_PREFS())')));
   assert.deepEqual(JSON.parse(S.__eval('JSON.stringify(adPrefs(null))')), JSON.parse(S.__eval('JSON.stringify(AD_PREFS())')));
 });
+
+test('AD-08 every wish moves the deck the right way: more / less Nexus and Magic against no wish, and each picked colour is played', () => {
+  for (const key of ['26RBS02-X16', '26RBS02-069', '26RBS02-X01', '26RBS02-X10']) {
+    const of = (p, t) => { const d = build('standard', key, { prefs: p }); return [Object.entries(d.cards).reduce((a, [i, n]) => a + (C[i].type === t ? n : 0), 0), d.notes.length]; };
+    for (const [w, t] of [['nexus', 'Nexus'], ['magic', 'Magic']]) { const b = of({}, t)[0], [hi, note] = of({ [w]: 1 }, t), lo = of({ [w]: -1 }, t)[0]; assert.ok(hi >= b && (hi > b || note || hi >= 9), `${key} more ${t}: ${b} -> ${hi}`); assert.ok(lo < b || lo <= 3, `${key} less ${t}: ${b} -> ${lo}`); }
+  }
+  const d = build('standard', '26RBS02-X01', { prefs: { colors: ['red', 'blue'] } }), n = Object.entries(d.cards).reduce((a, [i, k]) => a + ((C[i].colors || [C[i].symbol]).includes('blue') ? k : 0), 0); assert.ok(n >= 6, `blue cards: ${n}`); assert.ok(d.ok);
+});
