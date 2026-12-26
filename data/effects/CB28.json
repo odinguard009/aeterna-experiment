@@ -515,6 +515,53 @@
   ]
  },
  {
+  "id": "CB28-028",
+  "fxComplete": true,
+  "handCost": {
+   "n": 5,
+   "if": {
+    "controlName": "Godzilla"
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit",
+      "symbolsGe": 1,
+      "symbolsLe": 1
+     },
+     "noFxIf": {
+      "fieldGe": {
+       "n": 1,
+       "match": {
+        "name": [
+         "Godzilla"
+        ],
+        "notName": [
+         "God Incarnate"
+        ],
+        "costGe": 9
+       }
+      }
+     },
+     "timesPer": {
+      "per": {
+       "type": "Counter"
+      },
+      "n": 3
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "CB28-CX01",
   "fxComplete": false,
   "residual": [
@@ -885,6 +932,66 @@
   ]
  },
  {
+  "id": "CB28-RV012",
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "MechaGodzilla"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Godzilla",
+        "Type-3 Kiryu"
+       ],
+       "notName": [
+        "Fake Godzilla",
+        "God Incarnate"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Godzilla",
+        "Type-3 Kiryu"
+       ],
+       "notName": [
+        "Fake Godzilla",
+        "God Incarnate"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) You can reveal three cards from your decktop. Add a \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirit card among them to the Hand. Discard any remaining cards."
+   }
+  ]
+ },
+ {
   "id": "CB28-RV013",
   "fxComplete": false,
   "effects": [
@@ -1159,6 +1266,91 @@
    "count": 9,
    "bp": 9000
   }
+ },
+ {
+  "id": "CB28-X05",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "MechaGodzilla City"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SELF_TO_HAND",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) This Spirit is unaffected by opposing effects, and can block while exhausted."
+   }
+  ]
  },
  {
   "id": "CB28-X06",

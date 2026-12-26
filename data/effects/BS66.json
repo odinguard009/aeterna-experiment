@@ -264,6 +264,7 @@
       "do": "TRASH_CORES_TO",
       "n": 3,
       "toSelf": true,
+      "withSoul": true,
       "may": true
      },
      {
@@ -1093,6 +1094,43 @@
   ]
  },
  {
+  "id": "BS66-045",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "match": {
+       "type": "Spirit"
+      },
+      "costPerOppTrash": {
+       "n": 5,
+       "add": 2
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing Cost 3 or less Spirit. For every five cards in the opposing Trash, increase the limit of this \"Cost Destruction Effect\" by +2."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_MILL_OPP",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 3,
+    "every": true
+   }
+  ]
+ },
+ {
   "id": "BS66-046",
   "mechanics": [
    "Contract Advent"
@@ -1615,6 +1653,65 @@
      }
     ],
     "raw": "[LV1] (When Deployed) You can summon one of your \"Petit Lampo\" from Soul State. When you've done so, put a core from the Void to this Nexus."
+   }
+  ]
+ },
+ {
+  "id": "BS66-071",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "h",
+      "then": [
+       {
+        "do": "HEAVY_EXHAUST_OPP",
+        "n": 1,
+        "may": true
+       }
+      ],
+      "if": {
+       "oppHandGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true,
+      "timesPer": {
+       "per": {
+        "type": "EventN"
+       },
+       "n": 1
+      }
+     }
+    ]
    }
   ]
  },

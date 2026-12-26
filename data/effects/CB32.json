@@ -105,13 +105,7 @@
  },
  {
   "id": "CB32-003",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned/Attacks)",
-   "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Belial\" to the Hand. Discard any remaining cards. Then, when summoned from the Trash, send two cores from one opposing Spirit to the Reserve.",
-   "[LV1][LV2]",
-   "This Spirit's symbol is also treated as Purple."
-  ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
@@ -124,6 +118,58 @@
     "symbol": true,
     "colors": [
      "purple"
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "o",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Belial"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2,
+      "if": {
+       "viaTrash": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "o",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Belial"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
     ]
    }
   ]
@@ -308,6 +354,53 @@
    "count": 6,
    "bp": 6000
   }
+ },
+ {
+  "id": "CB32-009",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Brave"
+   ],
+   "actions": [
+    {
+     "do": "DESTROY_BRAVE",
+     "loose": true
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 12000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing Nexus, and draw a card."
+   }
+  ]
  },
  {
   "id": "CB32-015",
@@ -720,6 +813,117 @@
       "kind": "spirit"
      }
     ]
+   }
+  ]
+ },
+ {
+  "id": "CB32-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "c",
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       }
+      ],
+      "if": {
+       "hasContract": {
+        "name": [
+         "Zero"
+        ],
+        "notName": [
+         "The Zero Partner"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "c",
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       }
+      ],
+      "if": {
+       "hasContract": {
+        "name": [
+         "Zero"
+        ],
+        "notName": [
+         "The Zero Partner"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "if": {
+     "hasContract": {
+      "name": [
+       "Zero"
+      ],
+      "notName": [
+       "The Zero Partner"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2,
+      "may": true
+     },
+     {
+      "do": "DISCARD_DOWN_TO",
+      "n": 3,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2] (Your End Step) Including being in Soul State/pre-advent condition, if you control any \"Zero\" Contract Spirit, you can draw two cards. When you've done so, discard cards from your Hand until your Hand is three or less."
    }
   ]
  },

@@ -395,7 +395,8 @@
       },
       "allowBrave": true
      }
-    ]
+    ],
+    "raw": "{{mirage|Cost 3 ( (Red Core) (Red Core))}} During Set (Your Turn) Once per turn, when your \"Heat Contract\" family Spirit is summoned/Contract Advents, you can summon a \"Scarlet Flame\" family Brave card from your Hand, without paying the cost."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -426,7 +427,8 @@
       },
       "allowBrave": true
      }
-    ]
+    ],
+    "raw": "{{mirage|Cost 3 ( (Red Core) (Red Core))}} During Set (Your Turn) Once per turn, when your \"Heat Contract\" family Spirit is summoned/Contract Advents, you can summon a \"Scarlet Flame\" family Brave card from your Hand, without paying the cost."
    },
    {
     "trigger": "SUMMONED",
@@ -1573,6 +1575,87 @@
   ]
  },
  {
+  "id": "BS70-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     },
+     {
+      "do": "NEXUS_OFF",
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "type": "Nexus",
+         "familyAll": [
+          "Grandwalker",
+          "Primordial"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Draw a card from the deckbottom. Then, if you control any \"Primordial\" family Grandwalker Nexus, during this turn, the effects of an opposing Nexus can't activate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     },
+     {
+      "do": "NEXUS_OFF",
+      "if": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "type": "Nexus",
+         "familyAll": [
+          "Grandwalker",
+          "Primordial"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, this Spirit can refresh."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true,
+      "oncePerTurn": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, this Spirit can refresh."
+   }
+  ]
+ },
+ {
   "id": "BS70-057",
   "mechanics": [
    "Burst"
@@ -1948,6 +2031,64 @@
   "residual": [
    "{{Mirage|Cost 2 ()}} During Set (Either Attack Step) When your Burst is set, if you control any \"Contractor Uranus\", during this battle, the effects of an opposing Spirit/Ultimate/Nexus can't activate.",
    "[LV1] The number of cores on your \"Contractor Uranus\" Grandwalker Nexuses can't be brought to less than three due to opposing effects. Also, your set \"Primordial\" family Bursts can't be discarded by the opponent."
+  ]
+ },
+ {
+  "id": "BS70-077",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "byOpp": true,
+     "controlName": "RagingGaleContractor Huracan"
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Roaring Azure"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) While you control any exhausted \"Roaring Azure\" family Spirits, the opponent can't end the Attack Step via effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Roaring Azure",
+      "exhausted": true
+     }
+    }
+   }
   ]
  },
  {

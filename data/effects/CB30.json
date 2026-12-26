@@ -811,6 +811,47 @@
   ]
  },
  {
+  "id": "CB30-034",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "every": true,
+    "if": {
+     "controlName": "DGP"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "controlName": "DGP"
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "costLe": 0,
+      "match": {
+       "type": "Spirit"
+      },
+      "costPerCounter": 1
+     }
+    ],
+    "raw": "[LV2] (When Attacks) If you control any \"DGP\", return an opposing Spirit with a cost equal or inferior to your number of counters to the deckbottom."
+   }
+  ]
+ },
+ {
   "id": "CB30-035",
   "fxComplete": true,
   "overCount": {

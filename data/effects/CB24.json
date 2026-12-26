@@ -900,6 +900,94 @@
   ]
  },
  {
+  "id": "CB24-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and put a core from the Void to your Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Rider Vice",
+          "Revice",
+          "Ultimate Vice",
+          "Demon Vice"
+         ]
+        },
+        {
+         "name": [
+          "Vice"
+         ],
+         "exact": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_RETURN",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Rider Vice",
+          "Revice",
+          "Ultimate Vice",
+          "Demon Vice"
+         ]
+        },
+        {
+         "name": [
+          "Vice"
+         ],
+         "exact": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
   "id": "CB24-049",
   "fxComplete": true,
   "effects": [
@@ -1214,6 +1302,83 @@
     "lv": [
      2
     ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "CB24-055",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      },
+      "noFxIf": {
+       "fieldGe": {
+        "n": 1,
+        "match": {
+         "anyOf": [
+          {
+           "name": [
+            "Rider Vice",
+            "Revice",
+            "Ultimate Vice",
+            "Demon Vice"
+           ]
+          },
+          {
+           "name": [
+            "Vice"
+           ],
+           "exact": true
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Your counter +1. Then, destroy an opposing 7000 BP or less Spirit, and draw a card. If you control any \"Vice\", the effects of the Spirit destroyed by this effect can't activate."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "mode": "attacking",
+    "burstType": "Spirit",
+    "match": {
+     "type": "Spirit",
+     "familyAll": [
+      "Kamen",
+      "Beast Head"
+     ]
+    },
     "if": {
      "attackStep": true,
      "oppTurn": false

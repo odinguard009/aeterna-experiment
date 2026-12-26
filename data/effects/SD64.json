@@ -1,5 +1,42 @@
 [
  {
+  "id": "SD64-003",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "END_BATTLE_NOW"
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 7000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "CANT_ATTACK_ALL",
+     "costGe": 4,
+     "if": {
+      "ctrl": {
+       "n": 1,
+       "type": "Spirit",
+       "family": "Incarnate"
+      }
+     }
+    },
+    {
+     "do": "MAGIC_BANISH"
+    }
+   ]
+  }
+ },
+ {
   "id": "SD64-CX01",
   "fxComplete": false,
   "residual": [

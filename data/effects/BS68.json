@@ -696,11 +696,22 @@
   "mechanics": [
    "High Speed"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "highSpeed": true,
-  "residual": [
-   "You can put any number of copies of this card in deck (deck limit still 3)",
-   "LV3 (When Attacks): this Spirit becomes Cost 7"
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "SUBJECT_COST_BATTLE",
+      "n": 7
+     }
+    ],
+    "raw": "[LV3] (When Attacks) This Spirit becomes Cost 7."
+   }
   ]
  },
  {

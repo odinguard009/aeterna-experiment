@@ -105,6 +105,61 @@
   ]
  },
  {
+  "id": "BSC48-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true,
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "noFx": true,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "gwColor": "red"
+      },
+      "then": [
+       {
+        "do": "NEXUS_CORES_TO_VOID",
+        "family": "Grandwalker",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC48-009",
   "fxComplete": true,
   "burst": {

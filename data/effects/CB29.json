@@ -541,6 +541,73 @@
   ]
  },
  {
+  "id": "CB29-075",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "trash",
+    "noStack": true,
+    "match": {
+     "name": [
+      "Destiny Gundam",
+      "Destiny Coord"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "zone": "trash",
+    "noStack": true,
+    "match": {
+     "name": [
+      "Destiny Gundam",
+      "Destiny Coord"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND",
+      "may": true
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand",
+     "if": {
+      "not": {
+       "controlName": "Shinn Asuka"
+      }
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom",
+     "if": {
+      "controlName": "Shinn Asuka"
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "CB29-CX01",
   "fxComplete": false,
   "residual": [

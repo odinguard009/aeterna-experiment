@@ -61,49 +61,57 @@
    "Protection",
    "Core move"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
     "lv": [
      1,
      2
     ],
-    "flag": "NO_RETURN",
-    "to": "own",
     "match": {
      "name": [
-      "Crimson",
+      "Crimson Flame",
+      "Ruby Empty Sky",
       "Wurm",
       "Kushina"
      ]
-    }
+    },
+    "returnBy": [
+     "Spirit",
+     "Nexus",
+     "Magic"
+    ]
    },
    {
     "trigger": "ALLY_ATTACKS",
     "lv": [
      2
     ],
+    "noStack": true,
     "match": {
      "name": [
-      "Crimson",
+      "Crimson Flame",
+      "Ruby Empty Sky",
       "Wurm",
       "Kushina"
      ]
     },
-    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
     "actions": [
      {
       "do": "TRASH_CORES_TO",
       "n": 2,
-      "toAttacker": true
+      "toAttacker": true,
+      "may": true
      }
     ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1-2] All your \"Crimson\"/\"Wurm\"/\"Kushina\" can't be returned from Field to Hand/Deck by opposing Spirit/Nexus/Magic effects.",
-   "[LV2](Your Attack Step) (Can't Stack) When your \"Crimson\"/\"Wurm\"/\"Kushina\" attacks, you can send two cores, besides Soul Core, from your Trash to that target."
   ]
  },
  {
@@ -409,6 +417,109 @@
   "residual": [
    "(Once per Turn: Same Name) During your Main Step, if you control any Purple Flag Nexus, including those in pre-advent condition, you can set this card from the Trash. When you've done so, your counter +1.",
    "{{Mirage|Cost 2 ()}} During Set While you control two or more \"The DemonArmyFlagbearer Amon\", including those in Trash/Soul State/pre-advent condition, all Purple \"Bannerace\" family cards in your Trash are unaffected by opposing effects. This effect can't be prevented by opposing effects."
+  ]
+ },
+ {
+  "id": "BS76-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "s",
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "The DemonArmyFlagbearer Amon"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS",
+        "free": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) (Once per Turn: Same Name) By discarding a \"The DemonArmyFlagbearer Amon\" from your Hand, summon this card from the Hand/Trash, without paying the cost."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "s",
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "The DemonArmyFlagbearer Amon"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS",
+        "free": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) (Once per Turn: Same Name) By discarding a \"The DemonArmyFlagbearer Amon\" from your Hand, summon this card from the Hand/Trash, without paying the cost."
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "purple"
+     ],
+     "family": [
+      "Bannerace"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ]
+   }
   ]
  },
  {

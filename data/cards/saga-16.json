@@ -10065,7 +10065,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Ignoring the cost of Braves, you can destroy an opposing Cost 4 or less Spirit/Ultimate. By sending two cores from any of your \"Chronos\" Grandwalker Nexuses to the Void, this effect can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -10096,7 +10097,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Once per turn, you can +1 opposing counter. Then, if the opponent has eight counters or more, this Spirit gains two extra Blue symbols."
    },
    {
     "trigger": "ATTACKS",
@@ -10133,7 +10135,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Once per turn, you can +1 opposing counter. Then, if the opponent has eight counters or more, this Spirit gains two extra Blue symbols."
    }
   ]
  },
@@ -25130,7 +25133,8 @@
        "costLe": 3
       }
      }
-    ]
+    ],
+    "raw": "{{Mirage|Cost 4 ( (Blue Core) (Blue Core))}} During Set (When Set) You can destroy opposing Red/Purple/White/Yellow Spirits or Ultimates, one of each. This effect can't be prevented by opposing originally Cost 3 or less effects."
    },
    {
     "trigger": "ATTACKS",
@@ -25153,7 +25157,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, by exhausting one of your Nexuses/Grandwalker Nexuses, refresh this Spirit."
    }
   ]
  },
@@ -31129,15 +31134,60 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks)",
-   "You can destroy an opposing Spirit with a BP equal or inferior to this Spirit's. Also, if (Soul Core) is on this Spirit, destroy an opposing Nexus, and effects of the destroyed Nexus can't activate.",
-   "[LV2] (When Attacks)",
-   "By sending one core from any of your Red-only Grandwalker Nexuses to the Void, send up to two cores from one opposing Grandwalker Nexus to the Void."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true,
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "noFx": true,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "gwColor": "red"
+      },
+      "then": [
+       {
+        "do": "NEXUS_CORES_TO_VOID",
+        "family": "Grandwalker",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC48-006",
@@ -44672,7 +44722,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate. Then, once per turn, you can draw two cards."
    },
    {
     "trigger": "STATIC",

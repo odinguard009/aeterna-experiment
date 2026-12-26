@@ -1,5 +1,60 @@
 [
  {
+  "id": "BS62-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 1,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "hasContract": {
+      "color": [
+       "red"
+      ],
+      "noSoul": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS62-002",
   "fxComplete": true,
   "effects": [
@@ -1690,6 +1745,54 @@
    "count": 9,
    "bp": 5000
   }
+ },
+ {
+  "id": "BS62-066",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasContract": {
+        "color": [
+         "green"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Put a core from the Void to this Nexus. Including being in Soul State/pre-advent condition, if you control any Green Contract Spirit, this effect puts +1 core."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND",
+      "may": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS62-069",

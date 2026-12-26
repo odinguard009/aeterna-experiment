@@ -275,10 +275,12 @@ Object.assign(FX_ACTIONS, {
   /* "By doing X, do Y" (Eternal Rule Manual FAQ, About Effects in General Q5): X must be performable, X is not done when Y cannot be done,
      and the player chooses whether to do it (ask:true asks the human; the CPU does it). {do:'BY', cost:{action X}, then:[actions Y], ask} */
   /* v0.196 PAY_COST {n}: the "pay N cost" step of "you can pay one cost. If you've done so, ..." (BY.cost); the cores go to the Trash like an Invoke cost */
-  PAY_COST: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7,
+  PAY_COST: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (a.withSelf == null || a.withSelf === true),
     txt: a => `pay ${a.n} cost${a.n === 1 ? '' : 's'}`,
-    can: (c, a) => coresForFx(c.p, c.src) >= a.n,
-    run: async (c, a) => { if (!(await payInvokeCost(c.p, c.src, { pay: a.n }))) c.ctx.did = false; } },
+    can: (c, a) => coresForFx(c.p, c.src) >= a.n || (a.withSelf === true && c.src.cores >= a.n),
+    run: async (c, a) => {
+      if (a.withSelf && coresForFx(c.p, c.src) < a.n) { coreEvN(c.p, c.src.uid, 'trash', a.n, false); c.src.cores -= a.n; c.p.trashCores.n += a.n; log(`${_nm(c)}: ${who(c.p)} ${c.p.cpu ? 'pays' : 'pay'} ${a.n} cost from its own cores.`); checkDepletion(c.p); return; }      // v689 withSelf: this card's own cores may pay, also the last one (official Q&A of BS67-001)
+      if (!(await payInvokeCost(c.p, c.src, { pay: a.n }))) c.ctx.did = false; } },
   /* v257 CHOOSE_ONE {options:[[actions],[actions]]}: "Do A. Or, do B." The player picks one list (the CPU takes the first one that can run); each list is 1-2 plain actions. */
   CHOOSE_ONE: { chk: a => Array.isArray(a.options) && a.options.length >= 2 && a.options.length <= 3 && a.options.every(o => Array.isArray(o) && o.length >= 1 && o.length <= 2 && o.every(x => x && x.do !== 'BY' && x.do !== 'CHOOSE_ONE' && x.if == null) && !parseActionList(o).error) && (a.onceOpt == null || (Number.isInteger(a.onceOpt) && a.onceOpt >= 0 && a.onceOpt < a.options.length)) && Object.keys(a).every(k => ['do', 'if', 'options', 'onceOpt'].includes(k)),      // v627 onceOpt: that option only once per turn per card ("Or, once per turn, ...")
     txt: a => a.options.map(o => o.map(x => FX_ACTIONS[x.do].txt(x)).join(', then ')).join(' / or, '),

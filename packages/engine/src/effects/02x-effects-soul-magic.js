@@ -144,8 +144,8 @@ Object.assign(FX_ACTIONS, {
       if (!t) { c.ctx.did = false; return; } c.ctx.did = await (a.free ? summonFree : summonPaid)(c.p, t);
     } },
   /* v445 REFRESH_SELF_OR: "Refresh either this Nexus, or a <match> Spirit you control" */
-  REFRESH_SELF_OR: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)), txt: () => 'refresh this Nexus or a matching Spirit you control',
-    cands: (c, a) => c.p.nexus.filter(x => x === c.src && x.exhausted).concat(c.p.spirits.filter(x => x.exhausted && !x.asSpirit && fxMatch(CARDS[x.id], a.match))),
+  REFRESH_SELF_OR: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)), txt: () => 'refresh this card or a matching Spirit you control',
+    cands: (c, a) => c.p.nexus.filter(x => x === c.src && x.exhausted).concat(c.p.spirits.filter(x => x.exhausted && (x === c.src || (!x.asSpirit && fxMatch(CARDS[x.id], a.match))))),
     can: (c, a) => FX_ACTIONS.REFRESH_SELF_OR.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.REFRESH_SELF_OR.cands(c, a); if (!L.length) { c.ctx.did = false; return; }

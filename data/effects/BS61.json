@@ -27,7 +27,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Turn) (Can't Stack) When your \"Scarlet Flame\" family Spirit Contract Advent, your counter can +1."
    },
    {
     "trigger": "ATTACKS",
@@ -1516,7 +1517,8 @@
     ],
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "{{mirage|Cost 1}} During Set (Your Turn) Once per turn, when your “Incarnate” family Spirit/Ultimate is summoned/Advent, your counter can +1. Then, if you have five counters or more, you can draw a card."
    },
    {
     "trigger": "STATIC",

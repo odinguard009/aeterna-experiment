@@ -14871,7 +14871,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Opposing Turn) When your Green Spirits are depleted by an opposing effect, besides the depleted Spirits, target one of your Spirits. Put a core from the Void to it."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -14888,7 +14889,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Turn) (Once Per Turn) When your Spirits are summoned using Legacy, put a core from the Void to your Trash."
    }
   ]
  },

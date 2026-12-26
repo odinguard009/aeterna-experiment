@@ -252,6 +252,51 @@
   ]
  },
  {
+  "id": "CB25-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "v",
+      "then": [
+       {
+        "do": "VOID_TO_MATCHING",
+        "targets": 1,
+        "other": true,
+        "incNexus": true,
+        "match": {
+         "family": [
+          "Flash"
+         ],
+         "typeAny": [
+          "Spirit",
+          "Nexus"
+         ]
+        },
+        "may": true
+       }
+      ],
+      "sameName": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to this Spirit. Also, (Once per Turn: Same Name), you can put a core from the Void to another “Flash” family Spirit/Nexus you control."
+   }
+  ]
+ },
+ {
   "id": "CB25-024",
   "fxComplete": true,
   "effects": [
@@ -808,6 +853,49 @@
    "During Brave Flash - (Either Attack Step)",
    "You can destroy every opposing 0 BP Spirit."
   ]
+ },
+ {
+  "id": "CB25-070",
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Char"
+    ],
+    "grandwalker": true
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REVEAL_PICK",
+     "n": 3,
+     "match": {
+      "family": [
+       "NZ"
+      ],
+      "typeAny": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ]
+     },
+     "rest": "trash",
+     "all": true,
+     "eachType": true
+    }
+   ]
+  }
  },
  {
   "id": "CB25-CX01",

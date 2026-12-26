@@ -631,23 +631,9 @@
      {
       "do": "RETURN_SUBJECT"
      }
-    ]
-   },
-   {
-    "trigger": "DESTROYED",
-    "lv": [
-     2,
-     3
     ],
-    "optional": true,
-    "if": {
-     "byOpp": true
-    },
-    "actions": [
-     {
-      "do": "SELF_TO_HAND"
-     }
-    ]
+    "each": true,
+    "raw": "[LV2][LV3] When your \"10th Diva\" are destroyed by the opponent, you can return them to the Hand."
    }
   ]
  },
@@ -1201,6 +1187,7 @@
       "do": "TRASH_CORES_TO",
       "n": 3,
       "toSelf": true,
+      "withSoul": true,
       "if": {
        "viaShowUp": {
         "team": "Hyakka Ryouran"

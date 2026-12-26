@@ -756,10 +756,71 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 4 ()}} During Set (Your Attack Step) When the opposing Life is reduced, you can return an opposing Spirit/Ultimate to the deckbottom.",
-   "[LV2][LV3] (When Attacks) Once per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 4,
+   "reduction": {
+    "white": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "MIRAGE_OPP_LIFE",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true
+     }
+    ],
+    "raw": "{{mirage|Cost 4 ( (White Core) (White Core))}} During Set (Your Attack Step) When the opposing Life is reduced, you can return an opposing Spirit/Ultimate to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "r",
+      "then": [
+       {
+        "do": "REFRESH_SELF_OR",
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "Zero Contract"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "selfBraved": true
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "selfBraved": true
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits."
+   }
   ]
  },
  {

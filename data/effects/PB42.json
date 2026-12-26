@@ -215,11 +215,7 @@
  },
  {
   "id": "PB42-006",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Gavv\" Nexus card, and a \"Confection\" family card, besides any \"Chocodon Form\", to the Hand. Discard any remaining cards.",
-   "[LV1][LV2] This Spirit's symbol is also treated as Purple."
-  ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
@@ -233,6 +229,36 @@
     "colors": [
      "purple"
     ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "type": "Nexus",
+       "name": [
+        "Gavv"
+       ]
+      },
+      "rest": "trash",
+      "also": {
+       "family": [
+        "Confection"
+       ],
+       "notName": [
+        "Chocodon Form"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Gavv\" Nexus card, and a \"Confection\" family card, besides any \"Chocodon Form\", to the Hand. Discard any remaining cards."
    }
   ]
  },

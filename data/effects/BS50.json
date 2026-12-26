@@ -1370,7 +1370,8 @@
       "max": 15
      }
     ],
-    "alsoAdvent": true
+    "alsoAdvent": true,
+    "raw": "Grand Field [LV2] (Your Turn) This Nexus and all your originally Cost 6 or more \"Armored Dragon\" family Spirits gain an extra White symbol."
    },
    {
     "trigger": "STATIC",

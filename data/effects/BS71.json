@@ -888,6 +888,51 @@
   }
  },
  {
+  "id": "BS71-028",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_SET_MIRAGE",
+      "n": 3,
+      "match": {
+       "family": [
+        "Weapon Insect"
+       ]
+      },
+      "rest": "bottom",
+      "orHand": true,
+      "swap": true,
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Among them, set a \"Weapon Insect\" family Mirage card without paying the cost, or add it to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "raw": "[LV2] (When Attacks) The opponent can't activate Burst effects."
+   }
+  ]
+ },
+ {
   "id": "BS71-029",
   "mechanics": [
    "Mirage"
@@ -2896,19 +2941,75 @@
  },
  {
   "id": "BS71-RV005",
-  "fxComplete": false,
-  "residual": [
-   "When your \"Z\" manis, you can pay one cost to summon this card from the Hand.",
-   "[LV1] (When Summoned)",
-   "+1 core to one \"Olym\" family Grandwalker Nexus you control.",
-   "During Brave (When Attacks)",
-   "You can draw a card.",
-   "Then, once per turn, your counter +1."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 4000,
    "costGe": 4
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "-Z-"
+     ]
+    },
+    "if": {
+     "subjManifest": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "When your \"Z\" manis, you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker",
+        "Olym"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) +1 core to one \"Olym\" family Grandwalker Nexus you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "c",
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "During Brave (When Attacks) You can draw a card. Then, once per turn, your counter +1."
+   }
+  ]
  },
  {
   "id": "BS71-RV006",

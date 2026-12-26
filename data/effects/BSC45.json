@@ -32,6 +32,36 @@
   ]
  },
  {
+  "id": "BSC45-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "noFx": true,
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can destroy an opposing Nexus, and effects of the destroyed Nexus can't activate. When this effect destroys, you can draw a card."
+   }
+  ]
+ },
+ {
   "id": "BSC45-003",
   "fxComplete": true,
   "effects": [
@@ -1606,6 +1636,36 @@
       "Magic"
      ]
     }
+   }
+  ]
+ },
+ {
+  "id": "BSC45-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "costIn": [
+      2
+     ]
+    },
+    "if": {
+     "byOpp": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (Either Attack Step) When your Cost 2 Spirits would leave the Field due to the opponent, draw a card."
    }
   ]
  },

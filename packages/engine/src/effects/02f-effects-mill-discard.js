@@ -143,7 +143,7 @@ Object.assign(FX_ACTIONS, {
         if (!L.length) { c.ctx.did = false; return; }
         for (const t of L) take(t, a.untilOne ? totalCores(t) - 1 : (a.each || 1));      // v672 a Soul Core on it is the one that stays; v298 untilOne with allTargets: all but one core from every target
       } else if (a.total || a.perSource) {
-        const total = a.perSource === 'oppColors' ? new Set(c.opp.spirits.concat(c.opp.nexus).map(x => { const k = CARDS[x.id]; return ccolors(k, x).filter(Boolean); }).flat()).size : a.perSource === 'nexus' ? c.p.nexus.length : a.perSource === 'ownSymColors' ? COLORS.filter(k => (symbolsOn(c.p)[k] || 0) >= 1).length : a.perSource === 'srcLv' ? Math.max(1, lvNo(c.src)) : a.perSource === 'own' ? perCount(c.p, a.perMatch) : a.total;
+        const total = a.perSource === 'oppColors' ? new Set(c.opp.spirits.concat(c.opp.nexus).map(x => { const k = CARDS[x.id]; return ccolors(k, x).filter(Boolean); }).flat()).size : a.perSource === 'nexus' ? c.p.nexus.length : a.perSource === 'ownSymColors' ? COLORS.filter(k => (symbolsOn(c.p)[k] || 0) >= 1).length : a.perSource === 'srcLv' ? Math.max(1, lvNo(c.src)) : a.perSource === 'own' ? perCount(c.p, a.perMatch) + (c.ctx.subject && !c.p.spirits.includes(c.ctx.subject) && fxMatch(CARDS[c.ctx.subject.id], a.perMatch, c.ctx.subject) ? 1 : 0) : a.total;
         let one = null;      // v671 one: "from one opposing Spirit": the first pick gives every core
         for (let j = 0; j < total; j++) {
           const L = FX_ACTIONS.OPP_CORES_TO_RESERVE.cands(c, a).filter(x => !one || x === one); if (!L.length) break;

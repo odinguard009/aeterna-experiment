@@ -6,7 +6,7 @@ function zoneHas(zone, trigger) {
   return both.includes(trigger) || (zone === 'hand' ? ['SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
-const zoneHears = (p, trigger) => fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === trigger && !e.zone))
+const zoneHears = (p, trigger, s) => fieldList(p).concat(s || []).some(f => fxEntries(f).some(({ e }) => e.trigger === trigger && !e.zone))
   || [['hand', p.hand], ['trash', p.trash], ['mirage', p.mirage && p.mirage.mirage ? [p.mirage] : []]].some(([z, L]) => L.some(h => (CARDS[h.id].effects || []).some(e => e.trigger === trigger && e.zone === z)));
 
 FX_TRIGGERS.push('OPP_MILLED');
@@ -154,6 +154,8 @@ const magicOnceKey = (card, ctx) => 'magic:' + card.name + (card.magic.once === 
 for (const [t, x] of Object.entries({ LIFE_GUARD: 'When your Life would go down', FLASH_RESOLVED: 'When a Flash effect resolved', NEXUS_SOUL: 'When the Soul Core is on this Nexus', NEXUS_DOWN: 'When a Nexus is deployed', STATIC: 'Always', END_MAIN: 'End of the Main Step', OWN_RETURNED: 'When your card returned' })) if (!FX_TRIGGER_TEXT[t]) FX_TRIGGER_TEXT[t] = x;      // the log and the prompts said [undefined]
 FX_TRIGGERS.push('SHOWED_UP'); FX_TRIGGER_TEXT.SHOWED_UP = 'When you use Show Up'; STATIC_FLAGS.push('SHOW_UP_ALSO', 'SHOW_UP_STAY', 'SHOW_UP_TWO');
 const STATIC_PARSE = {
+  OPP_DESTROY_NO_FX: (e, o) => { if (e.bySrc == null) return null; if (!hasMatch(e.bySrc)) return '"bySrc" must be a match'; o.bySrc = e.bySrc; return null; },
+  NO_RETURN: (e, o) => { if (e.returnBy == null) return null; if (!Array.isArray(e.returnBy) || !e.returnBy.length || !e.returnBy.every(x => ['Spirit', 'Ultimate', 'Brave', 'Nexus', 'Magic'].includes(x))) return '"returnBy" is a list of card types'; o.returnBy = e.returnBy; return null; },
   FX_PIERCE: (e, o) => { if (!Array.isArray(e.kind) || !e.kind.length || !e.kind.every(x => x in PIERCE_KIND)) return '"kind" is a list of ' + Object.keys(PIERCE_KIND).join(', '); if (!pierceBy(e.by)) return '"by" is heavy, ultra, armor, all or a match'; if (e.to === 'own' && !hasMatch(e.match)) return '"to":"own" needs a "match"';
     o.kind = e.kind; o.by = e.by; o.to = e.to === 'own' ? 'own' : 'self'; if (e.match) o.match = e.match; },
   NO_BLOCK_BY: (e, o) => { const r = noBlockSpec(e); if (r) return r; if (!hasMatch(e.match)) return 'needs a "match"'; o.match = e.match; if (e.lvIn) o.lvIn = e.lvIn; if (e.onlyLv) o.onlyLv = e.onlyLv; },
@@ -276,6 +278,7 @@ Object.assign(FX_ACTIONS, {
 /* is this Nexus of the other player without effects now? q = the locking player: OPP_FX_LOCK this turn, NEXUS_LOCK costLe, NEXUS_LOCK battle (every LV1 Nexus while this battle lasts; `not`: those unaffected by the effect) */
 let nxLockBusy = false;
 function nexusLocked(q, f) {
+  if (q.nexusOff && q.nexusOff.t === G.turnNo && q.nexusOff.uids.includes(f.uid)) return true;      // NEXUS_OFF
   if (q.fxLockTurn === G.turnNo || (q.nexusLockLe != null && CARDS[f.id].cost <= q.nexusLockLe)) return true;
   const L = q.nexusLockB; if (!L || nxLockBusy || L.b !== G.battleNo || !G.attacker || L.not.includes(f.uid)) return false;
   nxLockBusy = true; try { return lvNo(f) === 1; } finally { nxLockBusy = false; }
@@ -312,16 +315,18 @@ Object.assign(FX_ACTIONS, {
       for (const t of got) if (removeFrom(c.p.trash, t)) toBanished(c.p, t);
       log(`${_pn(c)}: ${got.length} cards from ${poss(c.p)} Trash are banished.`); io.view({ type: 'board' }); } },
   /* "reveal n cards from your decktop. You can set a <match> Mirage among them without paying the cost" (the set Mirage returns to the Hand); the rest to the Trash / deckbottom */
-  REVEAL_SET_MIRAGE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && hasMatch(a.match) && ['trash', 'bottom'].includes(a.rest) && Object.keys(a).every(k => ['do', 'if', 'n', 'match', 'rest'].includes(k)),
-    txt: a => `reveal ${a.n} cards from the top of your Deck, you can set a matching Mirage among them without paying the cost, ${a.rest === 'trash' ? 'discard' : 'return to the bottom of the Deck'} the rest`, can: c => c.p.deck.length > 0,
+  REVEAL_SET_MIRAGE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && hasMatch(a.match) && ['trash', 'bottom'].includes(a.rest) && Object.keys(a).every(k => ['do', 'if', 'n', 'match', 'rest', 'orHand', 'swap'].includes(k)) && (a.swap == null || a.swap === true) && (a.orHand == null || a.orHand === true),
+    txt: a => `reveal ${a.n} cards from the top of your Deck, you can set${a.orHand ? ' (or add to your Hand)' : ''} a matching Mirage among them without paying the cost, ${a.rest === 'trash' ? 'discard' : 'return to the bottom of the Deck'} the rest`, can: c => c.p.deck.length > 0,
     run: async (c, a) => {
       const p = c.p, nm = _pn(c); p.revealed = p.deck.splice(0, a.n);
       log(`${nm}: ${who(p)} ${p.cpu ? 'reveals' : 'reveal'} ${p.revealed.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
       await revealedFx(p);
-      const t = await chooseCard(c, p.revealed.filter(x => CARDS[x.id].mirage && fxMatch(CARDS[x.id], a.match)), `✨ ${nm}`, `Choose a revealed Mirage to set without paying its cost${p.mirage ? ' (your set Mirage returns to the Hand)' : ''}.`, true);
+      const t = await chooseCard(c, p.revealed.filter(x => CARDS[x.id].mirage && fxMatch(CARDS[x.id], a.match)), `✨ ${nm}`, `Choose a revealed Mirage to set without paying its cost${p.mirage ? ` (your set Mirage ${a.swap ? 'changes places with it' : 'returns to the Hand'})` : ''}.`, true), zone = a.rest === 'trash' ? p.trash : p.deck;
+      const add = !!t && !!a.orHand && !p.cpu && !await ask({ title: `✨ ${nm}`, html: 'Set this Mirage without paying the cost, or add it to your Hand?', cards: cardIds([t]), buttons: [{ label: 'Set', cls: 'primary', value: true }, { label: 'Add to Hand', cls: 'blue', value: false }] }, p.key);
       if (t) removeFrom(p.revealed, t);
-      for (const x of p.revealed.splice(0)) (a.rest === 'trash' ? p.trash : p.deck).push(x);
-      if (t) await setMirageFree(p, t);
+      if (t && !add && p.mirage && a.swap) { const o = p.mirage; o.mirage = false; p.mirage = null; p.revealed.push(o); log(`${CARDS[o.id].name} changes places with it (${who(p)}).`); }      // the old Mirage goes where the rest goes (official Q&A of BS71-028)
+      for (const x of p.revealed.splice(0)) zone.push(x);
+      if (add) { p.hand.push(t); handUp(p, 1); log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`); } else if (t) await setMirageFree(p, t);
       c.ctx.did = !!t;
     } },
   /* "you can set this Spirit as your Mirage without paying the cost": from the Field, its cores go to the Reserve */
@@ -367,3 +372,42 @@ function pierceFlag(c, a) {
   }
   return null;
 }
+
+/* ===== v0.283.0 (schema v689) ===== */
+Object.assign(FX_ACTIONS, {
+  /* CANT_ATTACK_ALL {costGe}: "during this turn, every opposing Cost N or more Spirit/Ultimate can't attack" (those that come later too) */
+  CANT_ATTACK_ALL: { chk: a => Number.isInteger(a.costGe) && a.costGe >= 0 && a.costGe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costGe'].includes(k)), txt: a => `during this turn, every opposing Cost ${a.costGe} or more Spirit/Ultimate can't attack`,
+    can: () => true, run: async (c, a) => { c.opp.noAtkCost = { t: G.turnNo, ge: a.costGe, src: c.src }; c.ctx.did = true; log(`${_pn(c)}: opposing Cost ${a.costGe} or more Spirits/Ultimates can't attack during this turn.`); } },
+  /* NEXUS_OFF: "during this turn, the effects of an opposing Nexus can't activate" (one target) */
+  NEXUS_OFF: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this turn, the effects of an opposing Nexus can't activate", cands: c => c.opp.nexus.filter(n => !fxImmune(c.opp, n, c) && !nexusLocked(c.p, n)), can: c => FX_ACTIONS.NEXUS_OFF.cands(c).length > 0,
+    run: async c => { const L = FX_ACTIONS.NEXUS_OFF.cands(c); c.ctx.did = false; if (!L.length) return; const t = L.length === 1 ? L[0] : c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost + y.cores - CARDS[x.id].cost - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap the opposing Nexus whose effects can't activate this turn (glowing).`); if (!t) return;
+      if (!c.p.nexusOff || c.p.nexusOff.t !== G.turnNo) c.p.nexusOff = { t: G.turnNo, uids: [] }; c.p.nexusOff.uids.push(t.uid); c.ctx.did = true; log(`${_pn(c)}: the effects of ${CARDS[t.id].name} can't activate during this turn.`); io.view({ type: 'board' }); } },
+  /* MILL_OR_DESTROY {costLe}: "target an opposing Spirit whose cost without its Braves is N or less; unless the opponent discards cards equal to its cost (Braves included, official Q&A BS65-090) from their decktop, destroy it" */
+  MILL_OR_DESTROY: { chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)), txt: a => `target an opposing Cost ${a.costLe} or less Spirit: the opponent discards as many cards as its cost from their Deck, or it is destroyed`,
+    cands: (c, a) => c.opp.spirits.filter(t => CARDS[t.id].type === 'Spirit' && CARDS[t.id].cost <= a.costLe && !fxImmune(c.opp, t, c)), can: (c, a) => FX_ACTIONS.MILL_OR_DESTROY.cands(c, a).length > 0,
+    run: async (c, a) => { const [t] = await pickOppSpirits(c, FX_ACTIONS.MILL_OR_DESTROY.cands(c, a), 1, `✨ <b>${esc(_pn(c))}</b><br>Tap the opposing Spirit (glowing).`); c.ctx.did = false; if (!t) return; const o = c.opp, n = ccost(CARDS[t.id], t);
+      const pay = o.deck.length >= n && (o.cpu ? o.deck.length > n + 6 : await ask({ title: `✨ ${_pn(c)}`, html: `Discard ${n} cards from your decktop to keep ${esc(CARDS[t.id].name)}?`, buttons: [{ label: `Discard ${n}`, cls: 'primary', value: true }, { label: 'Let it be destroyed', cls: 'blue', value: false }] }, o.key));
+      if (pay) { const was = o.trash.length; await runAct(c, { do: 'MILL_OPP', n: n - millOppPlus(c.p, c.src) }); if (o.trash.length - was >= n) return; }      // the discard was stopped part-way: the Spirit is destroyed (official Q&A)
+      const keep = c.ctx.only; c.ctx.only = [t]; try { await runAct(c, { do: 'DESTROY', match: { type: 'Spirit' } }); } finally { c.ctx.only = keep; } } },
+});
+/** CANT_ATTACK_ALL on this player's Spirits this turn; those unaffected by the card can attack */
+const atkCostLocked = (p, s) => !!p.noAtkCost && p.noAtkCost.t === G.turnNo && ccost(CARDS[s.id], s) >= p.noAtkCost.ge && !fxImmune(p, s, { p: G.p[other(p.key)], src: p.noAtkCost.src });
+/** v689 OPP_DESTROY_NO_FX, also from a set Mirage (zone:'mirage') and only for the effects of the cards in `bySrc` ("destroyed by your X family effects"): f = the destroyed card of owner */
+const destroyedSilent = (owner, opp, f) => {
+  const by = e => !e.bySrc || (!!f.killedBy && fxMatch(CARDS[f.killedBy], e.bySrc));
+  if (flagActive(owner, 'OPP_DESTROY_NO_FX', f, by)) return true;
+  const m = opp.mirage; return !!m && !!m.mirage && fxEntries(m).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'OPP_DESTROY_NO_FX' && e.zone === 'mirage' && by(e) && fxMatch(CARDS[f.id], e.match, f) && fxIf(opp, owner, e.if, { selfInst: m }));
+};
+/** v689 a Nexus's own "when this Nexus would leave the Field due to an opposing effect" (trigger LEAVES, before only read for Spirits); called while its cores are still on it, never twice for one leave */
+function nexusLeaves(p, n) {
+  if (!G || !G.evQ || !G.fxBy || G.fxBy === p.key || n.noFx || G.evQ.some(e => e.type === 'LEAVES' && e.inst === n) || !(CARDS[n.id].effects || []).some(e => e.trigger === 'LEAVES')) return;
+  n.lostLv = lvIndex(n); G.evQ.push({ type: 'LEAVES', key: p.key, inst: n, byOppFx: true });
+}
+/** v0.283.0 "when your X Spirit is destroyed / leaves the Field": a Spirit with that effect counts itself, and one that left at the same moment still hears it (official Q&A of BS29-011). hushed = its effects can't activate */
+const LEFT_TRG = new Set(['ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'SPIRIT_DIED']);
+const justLeft = (owner, opp, trigger, ctx) => {
+  if (!LEFT_TRG.has(trigger) || !ctx) return [];
+  return [owner.standby, owner.trash, owner.hand, owner.deck, owner.removed, owner.soulState].flatMap(z => z.filter(x => (x === ctx.subject || (ctx.wv && x.leftWv === ctx.wv)) && !x.hushed && !(ctx.byOppFx && destroyedSilent(owner, opp, x))));
+};
+/** v689 NO_RETURN returnBy: "is not returned by the effects of opposing Spirits/Nexuses/Magics": only those card types are stopped */
+const returnBy = e => { const s = (FX_CUR && FX_CUR.src) || (G && G.fxSrc); return !!s && e.returnBy.includes(CARDS[s.id].type); };
