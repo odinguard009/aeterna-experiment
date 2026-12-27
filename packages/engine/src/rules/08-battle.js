@@ -9,9 +9,8 @@ async function flashTiming(attKey, att, blk) {
   let passes = 0, turn = 0, plays = 0;      // rules: the window ends only after two passes in a row; FLASH_PLAY_CAP is a loop guard, not a rule (was 8 until 2026-11-09)
   while (passes < 2 && plays < FLASH_PLAY_CAP && !G.over) {
     const p = G.p[order[turn % 2]];
-    const tax = flashTaxN(p); G.flashTaxView = tax ? { key: p.key, n: tax } : null;
-    const ch = G.noFlash === p.key || (tax && payRoom(p) < 0) ? null : p.cpu ? cpuFlashChoice(p, attKey, att, blk) : await humanFlashChoice(p, attKey, att, blk); G.flashTaxView = null;
-    if (ch && tax) await payFlashTax(p, ch, tax);
+    const tx = flashTaxOpen(p);
+    const ch = G.noFlash === p.key || tx.out ? null : p.cpu ? cpuFlashChoice(p, attKey, att, blk) : await humanFlashChoice(p, attKey, att, blk); flashTaxClose(); if (ch) await flashTaxPay(p, ch, tx);
     if (ch && ch.cadv) { passes = 0; plays++; if (p.cpu) await doContractAdvent(p, ch.cadv, ch.target, 'flash'); else await humanContractAdvent(ch.cadv, 'flash'); } else if (ch && ch.manifest) { passes = 0; plays++; if (p.cpu) await doManifest(p, ch.manifest, ch.target, 'flash'); else await humanManifest(ch.manifest, 'flash'); } else if (ch && ch.hs) { passes = 0; plays++; await highSpeedSummon(p, ch.hs); } else if (ch && ch.accel) { passes = 0; plays++; await useAccel(p, ch.accel.inst, ch.accel.idx, ch.accel.plan, 'FLASH'); } else if (ch && ch.act) { passes = 0; plays++; await activateFx(p, ch.act.f, ch.act.idx); } else if (ch) { passes = 0; plays++; await castMagic(p, ch); io.view({ type: 'board' }); await wait(650); await flushBursts(); } else passes++;
     turn++;
     att = successor(G.p[attKey], att) || att; if (blk) blk = successor(G.p[other(attKey)], blk) || blk; G.attacker = att; if (blk) G.blocker = blk;

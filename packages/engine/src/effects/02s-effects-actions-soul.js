@@ -234,7 +234,7 @@ let leaveHook = function (p, s, why, battle) {
   }
   if (oppFx && s.noAB) for (const src of fieldList(q)) for (const { e } of fxEntries(src)) {
     if (e.trigger !== 'STATIC' || e.flag !== 'OPP_LEAVE_DRAW' || G.active !== q.key || (e.lv && !e.lv.includes(lvNo(src))) || (src.leaveTurn != null && src.leaveTurn === G.turnNo) || !q.deck.length || !fxIf(q, p, e.if || {}, { selfInst: src })) continue;
-    src.leaveTurn = G.turnNo; let k = 0; for (; k < e.n && q.deck.length; k++) q.hand.push(q.deck.pop()); log(`${CARDS[src.id].name}: ${poss(q)} draws ${k} from the deckbottom.`); handUp(q, k);
+    src.leaveTurn = G.turnNo; let k = 0; for (; k < (drawOneOnly() ? 1 : e.n) && q.deck.length; k++) q.hand.push(q.deck.pop()); log(`${CARDS[src.id].name}: ${poss(q)} draws ${k} from the deckbottom.`); handUp(q, k);
   }
   if (oppFx && G.evQ && p.hand.concat(p.trash).some(h => leaveSummonFits(p, h, s))) G.evQ.push({ type: 'LEAVE_SUMMON', key: p.key, inst: s });      // v426 BS75-049
   if (!oppFx || p.life < 2 || (why !== 'destroyed' && why !== 'depleted' && why !== 'returned') || !flagActive(p, 'REMAIN_LIFE', s)) return false;

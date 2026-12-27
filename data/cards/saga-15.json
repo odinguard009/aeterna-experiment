@@ -25041,15 +25041,80 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision Flash - (It can be activated while on Field)",
-   "█ (Once per Turn: Same Name) By discarding this card, your counter +1.",
-   "Flash",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", for each Nexus the opponent controls, return an opposing Spirit/Ultimate to the Hand.",
-   "Then, put this card onto your Field."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "any",
+     "to": "hand",
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "Nexus",
+       "side": "opp"
+      }
+     },
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS71-081",

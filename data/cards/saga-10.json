@@ -5135,17 +5135,57 @@
   "mechanics": [
    "Genesis"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Return up to three \"Creation\" family cards from your Hand/Removed Zone to the decktop.",
-   "When this effect returned at least one card, destroy an opposing 15000 BP or less Spirit/Ultimate.",
-   "[LV1][LV2][LV3] Genesis (When Attacks)",
-   "You can reveal cards from your decktop until you reveal a \"Creation\" family card (You can repeat this up to three times).",
-   "Put one core from your Field/Red Grandwalker Nexuses to each of those cards to summon them.",
-   "Discard any remaining cards."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HAND_TO_DECKTOP",
+      "n": 3,
+      "match": {
+       "family": [
+        "Creation"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "GENESIS",
+      "n": 3,
+      "match": {
+       "family": [
+        "Creation"
+       ]
+      },
+      "color": "red"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS48-X02",

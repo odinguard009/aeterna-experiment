@@ -2156,16 +2156,60 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Cost 1 or more & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] Draw Lock (When Advents) You can reveal three cards from each player's decktop. Both players return those cards to their decktop, face-up. While there are face-up cards in deck, when drawing via an effect, only one card can be drawn. (Effects that target decktop start below the face-up cards, and cards that return to the decktop return to the deck below the face-up cards.)",
-   "During OC [LV1][LV2] (When Attacks) For each five counters you have, destroy an opposing Spirit/Ultimate that is not during Contract Advent."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "counterGe": 3,
+   "costGe": 1
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_LOCK",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "contractAdvented": false
+      },
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Counter",
+        "div": 5
+       }
+      }
+     }
+    ],
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-X05",
@@ -2264,11 +2308,98 @@
   "mechanics": [
    "Brave Engage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{B Engage|Contract Advent Spirit with \"The ZeroPartner, Wiz\" as pre-advent}} (Once per Game: Same Name) When braving with the target, you can activate the following effect: █ Draw four cards, then discard two cards from your Hand. The opponent can't activate Nexus effects via this draw.",
-   "During Brave {{CoA|Red/Purple}} This Spirit is unaffected by opposing Red/Purple effects. Also, while you have six counters or more, this Spirit gains an extra White symbol.",
-   "During Brave (When Attacks/Blocks) Once per turn, while braved to a \"Zero Contract\" family Spirit, if you have seven counters or more, this Spirit can refresh."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BRAVED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 4,
+      "oppNoNexus": true
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     }
+    ],
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "braved": true,
+    "onceKey": "kw-engage-BS64-X09",
+    "if": {
+     "braveHost": {
+      "caUnder": [
+       "The ZeroPartner, Wiz"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "braved": true,
+    "if": {
+     "counterGe": 6
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "braved": true,
+    "optional": true,
+    "once": true,
+    "onceKey": "rf",
+    "if": {
+     "counterGe": 7,
+     "selfIs": {
+      "family": [
+       "Zero Contract"
+      ],
+      "type": "Spirit"
+     }
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "braved": true,
+    "optional": true,
+    "once": true,
+    "onceKey": "rf",
+    "if": {
+     "counterGe": 7,
+     "selfIs": {
+      "family": [
+       "Zero Contract"
+      ],
+      "type": "Spirit"
+     }
+    }
+   }
   ]
  },
  {

@@ -9,7 +9,7 @@ const FX_COND5 = {
   /* doubleDrive <match>: the Imagine Brave on this card has both sides combined, each with a Spirit that matches */
   doubleDrive: { ok: v => hasMatch(v), is: (o, v, x) => { const b = x && x.selfInst && bravesOf(x.selfInst).find(isImagine), H = b ? braveHosts(o, b) : []; return H.length === 2 && H.every(s => !isUlt(s) && fxMatch(CARDS[s.id], v, s)); } },
   /* braveHost {coresGe, name}: the card the Brave of this event was just combined with */
-  braveHost: { ok: v => !!v && kwKeys(v, ['coresGe', 'name']) && Array.isArray(v.name), is: (o, v, x) => { const f = x && x.subject && fieldList(o).find(s => bravesOf(s).includes(x.subject)); return !!f && f.cores >= (v.coresGe || 0) && fxMatch(CARDS[f.id], { name: v.name }, f); } },
+  braveHost: { ok: v => !!v && kwKeys(v, ['coresGe', 'name', 'caUnder', 'family']) && [v.name, v.caUnder, v.family].some(Array.isArray), is: (o, v, x) => { const f = x && x.subject && fieldList(o).find(s => bravesOf(s).includes(x.subject)); return !!f && f.cores >= (v.coresGe || 0) && fxMatch(CARDS[f.id], v.family ? { family: v.family } : { name: v.name }, f) && (!v.caUnder || (!!f.caSrc && f.under.some(u => fxMatch(CARDS[u.id], { name: v.caUnder })))); } },
   /* battleLifeHit: the attack of the Spirit of this event reduced the opposing Life in this very battle (oppLifeReduced looks at the whole turn) */
   battleLifeHit: { ok: v => typeof v === 'boolean', is: (o, v, x) => { const s = x && (x.attacker || x.subject); return !!(s && s.lifeB && s.lifeB === G.battleNo) === v; } },
   viaGrandAdvent: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.subject && (CARDS[x.subject.id].contractAdvent || {}).grand) === v },
@@ -92,7 +92,7 @@ FX_ACTIONS.OPP_CORE_SHIFT = { chk: a => kwKeys(a, ['n']) && Number.isInteger(a.n
 const attackAgain = s => !!(G && s && s.againB && s.againB === G.battleNo && !G.attacker);
 FX_ACTIONS.ATTACK_AGAIN = { chk: a => kwKeys(a, []), txt: () => 'after this battle this Spirit can attack once more', can: () => true, run: async c => { c.src.againB = G.battleNo; c.ctx.did = true; } };
 /* OPP_NO_HAND {}: "the opponent can't use cards from their Hand" during this battle: no Magic, no effect of a Hand card; Ultimate Hand still works (official Q&A BS38-CP02) */
-const noHand = p => !!(G && p && p.noHandB && p.noHandB === G.battleNo && G.attacker);
+const noHand = p => !!(G && p && (G.noHandTax === p.key || (p.noHandB && p.noHandB === G.battleNo && G.attacker)));
 FX_ACTIONS.OPP_NO_HAND = { chk: a => kwKeys(a, []), txt: () => "during this battle, the opponent can't use cards from their Hand", can: () => true, run: async c => { c.opp.noHandB = G.battleNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} Hand can't be used during this battle.`); } };
 /* LIFE_TO_SELF.pick: the core goes to one of your Spirits you choose */
 { const X = FX_ACTIONS.LIFE_TO_SELF, { chk, run } = X, bare = a => { const q = Object.assign({}, a); delete q.pick; return q; };

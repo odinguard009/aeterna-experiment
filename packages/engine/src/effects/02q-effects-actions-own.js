@@ -115,7 +115,7 @@ Object.assign(FX_ACTIONS, {
       && (!a.drawIfAll || (!!a.drawIfAll.match && hasMatch(a.drawIfAll.match) && Number.isInteger(a.drawIfAll.n) && a.drawIfAll.n >= 1 && a.drawIfAll.n <= 5)),
     txt: () => 'return all your Hand to the deckbottom, then draw',
     run: async (c, a) => {
-      const L = c.p.hand.splice(0), opp = G.p[other(c.p.key)].hand.length; c.ctx.did = L.length > 0; if (!L.length) return;
+      const L = c.p.hand.splice(0); if (L.length) handLess(c.p.hand); const opp = G.p[other(c.p.key)].hand.length; c.ctx.did = L.length > 0; if (!L.length) return;
       for (const t of L) c.p.deck.push(t);
       log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'returns' : 'return'} ${L.length} card${L.length === 1 ? '' : 's'} from the Hand to the deckbottom.`);
       const n = a.perOppHand ? opp : L.every(t => fxMatch(CARDS[t.id], a.drawIfAll.match)) ? a.drawIfAll.n : 0;
@@ -129,7 +129,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const L = FX_ACTIONS.DEPLOY_TRASH.cands(c, a); c.ctx.did = false; if (!L.length) return;
       if (a.all) {      // v262 "Deploy every <X> Nexus card from your Trash, without paying the costs"
-        for (const t of L.slice()) { if (!c.p.trash.includes(t) || !canPlaceFree(c.p, t)) continue; removeFrom(c.p.trash, t); c.p.hand.push(t); if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.trash.push(t); } }
+        for (const t of L.slice()) { if (!c.p.trash.includes(t) || !canPlaceFree(c.p, t)) continue; removeFrom(c.p.trash, t); c.p.hand.push(t); t.thru = true; if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.trash.push(t); } }
         return;
       }
       let t;

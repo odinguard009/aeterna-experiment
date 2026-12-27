@@ -1500,11 +1500,90 @@
   "mechanics": [
    "Mirage Flash"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Flash - {{mflash|Green/Yellow}} (Your Attack Step) Once per turn, by putting a core from the Void to your Life, activate a Flash effect of your Green/Yellow Magic card Mirage, besides any During Set effects, without paying the cost.",
-   "[LV2][LV3] (When Attacks) You can immediately use the flash effect of a Green/Yellow Magic card from your Hand, without paying the cost.",
-   "[LV3] (When Attacks) After a Flash effect, besides During Set effects, of your Green/Yellow Magic resolves, during this battle, this Spirit gains an extra Yellow symbol."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "VOID_TO_LIFE",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "MIRAGE_FLASH",
+        "match": {
+         "color": [
+          "green",
+          "yellow"
+         ],
+         "type": "Magic"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "match": {
+       "color": [
+        "green",
+        "yellow"
+       ],
+       "type": "Magic"
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "FLASH_RESOLVED",
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "self": true,
+      "color": "yellow",
+      "battle": true
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "match": {
+     "color": [
+      "green",
+      "yellow"
+     ],
+     "type": "Magic"
+    },
+    "if": {
+     "selfAttacking": true
+    }
+   }
   ]
  },
  {

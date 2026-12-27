@@ -20,7 +20,7 @@ function openZoneModal(key, zone) {
         return;
       }
       break; }
-    case 'deck': desc = `Deck: ${p.deck.length} cards`; break;
+    case 'deck': desc = `Deck: ${deckLeft(p)} cards${(p.deckUp || []).length ? `, ${p.deckUp.length} face-up on top` : ''}`; list = (p.deckUp || []).slice(); break;
     case 'hand': desc = `Hand: ${p.hand.length} cards`; if (mine) list = p.hand.slice(); break;
     case 'burst': {
       const b = p.mirage || p.burst, vis = b && (b.mirage || mine);

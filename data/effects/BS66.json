@@ -2241,17 +2241,137 @@
   "mechanics": [
    "Wave Crush"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effect, your counter +1, draw a card, then discard a card from your Hand.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] Wave Crush (When Attacks) Banish a card from the opposing decktop. For each 4 cost this Spirit has, this effect banishes +1 card. Also, this Spirit's symbol is fixed as zero."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "zone": "soul"
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "zone": "soul"
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BANISH_OPP_DECK",
+      "n": 1,
+      "perCost": 4
+     },
+     {
+      "do": "SYMBOL_ZERO_SELF"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   }
+  ]
  },
  {
   "id": "BS66-RV001",
@@ -2470,16 +2590,64 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Wave Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) Draw three cards, then discard three cards from your Hand. Summon any number of Spirit cards with Crush/Wave Crush/XV Crush discarded by this effect, without paying the cost.",
-   "During Advent [LV2] (Your Attack Step) When the opponent would use cards from their Hand/Removed Zone, for each Spirit with \"Crush\"-named effects you control, they can't use it unless they pay one extra cost. This effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 7,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "Wave Contract",
+   "turn": "YOURS",
+   "counterGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 3
+     },
+     {
+      "do": "SUMMON_DISCARDED",
+      "any": true,
+      "match": {
+       "keywordAny": [
+        "Crush",
+        "Wave Crush",
+        "XV Crush"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_USE_TAX",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "match": {
+     "keyword": "~Crush"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS66-X08",

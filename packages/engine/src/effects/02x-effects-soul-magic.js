@@ -103,7 +103,7 @@ const isGwNexus = x => !!x && CARDS[x.id].type === 'Nexus' && (CARDS[x.id].famil
 const gwNexusCount = p => p.nexus.concat(p.spirits.filter(x => x.gpBp)).filter(isGwNexus).length;
 const gpShield = (p, s, by) => !!s.gpBp && by !== 'battle' && !isGwNexus(G && G.fxSrc);
 const gpBattleSafe = (s, foe) => !!s.gpBp && !isGwNexus(foe);
-const drawOneOnly = () => !!G && [G.p.player, G.p.opponent].some(o => fieldList(o).some(f => flagActive(o, 'DRAW_ONE', f)));
+const drawOneOnly = () => !!G && [G.p.player, G.p.opponent].some(o => (o.deckUp || []).length > 0 || fieldList(o).some(f => flagActive(o, 'DRAW_ONE', f)));
 Object.assign(FX_ACTIONS, {
   NEXUS_CORE_TO_RESERVE: { chk: a => typeof a.family === 'string' && a.family.length > 0 && Object.keys(a).every(k => ['do', 'if', 'family'].includes(k)),
     txt: a => `send a core from any of your "${a.family}" Nexus to the Reserve`,
@@ -346,14 +346,14 @@ FX_ACTIONS.TRASH_SUMMON_PAY = { chk: a => hasMatch(a.match) && Number.isInteger(
     removeFrom(c.p.trash, t); c.p.hand.push(t);
     if (await summonPaid(c.p, t, { costN: a.costN })) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.trash.push(t); }
   } };
-const trashFlashOK = (p, h) => { removeFrom(p.trash, h); p.hand.push(h); const ok = magicUsable(p, h, 'flash', true); removeFrom(p.hand, h); p.trash.push(h); return ok; };
+const trashFlashOK = (p, h) => { removeFrom(p.trash, h); p.hand.push(h); h.thru = true; const ok = magicUsable(p, h, 'flash', true); removeFrom(p.hand, h); p.trash.push(h); return ok; };
 FX_ACTIONS.USE_TRASH_FLASH = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'match', 'if'].includes(k)), txt: () => 'activate a Flash effect of a matching Magic card in your Trash without paying the cost',
   cands: (c, a) => c.p.trash.filter(h => magicLike(CARDS[h.id]) && fxMatch(CARDS[h.id], a.match) && trashFlashOK(c.p, h)),
   can: (c, a) => FX_ACTIONS.USE_TRASH_FLASH.cands(c, a).length > 0,
   run: async (c, a) => {
     c.ctx.did = false; const L = FX_ACTIONS.USE_TRASH_FLASH.cands(c, a); if (!L.length) return;
     const h = await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Use the Flash effect of which card in your Trash (no cost)?', true); if (!h) return;
-    removeFrom(c.p.trash, h); c.p.hand.push(h);
+    removeFrom(c.p.trash, h); c.p.hand.push(h); h.thru = true;
     const k = CARDS[h.id], keep = k.magic && k.magic.summonAfter; if (keep) k.magic.summonAfter = false;      // the card must stay in the Trash
     try {
       let ch;

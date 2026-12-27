@@ -36,7 +36,7 @@ function boardSnapshot(viewerKey) {
   const fc = f => ({ id: f.id, uid: f.uid, c: f.cores, s: f.soul ? 1 : 0, x: f.exhausted ? 1 : 0, h: f.heavy ? 1 : 0, lv: lvNo(f), bp: bpOf(f), u: f.under.length ? f.under.map(x => x.id) : undefined, b: f.brave ? f.brave.id : undefined, xb: f.xb && f.xb.length ? f.xb.map(x => x.id) : undefined });
   const local = viewerKey === undefined;         // the same call as every viewer replay up to v0.104
   const side = p => ({
-    name: p.name, life: p.life, ls: p.lifeSoul ? 1 : 0, res: p.reserve.n, rs: p.reserve.soul ? 1 : 0, tc: p.trashCores.n, ts: p.trashCores.soul ? 1 : 0, count: p.count, void: p.void, deck: p.deck.length,
+    name: p.name, life: p.life, ls: p.lifeSoul ? 1 : 0, res: p.reserve.n, rs: p.reserve.soul ? 1 : 0, tc: p.trashCores.n, ts: p.trashCores.soul ? 1 : 0, count: p.count, void: p.void, deck: deckLeft(p),
     hand: local ? (p.cpu ? p.hand.length : p.hand.map(h => h.id)) : (p.key === viewerKey ? p.hand.map(h => h.id) : p.hand.length),
     hu: !local && p.key === viewerKey ? p.hand.map(h => h.uid) : undefined,   // v0.108.0 (M8): the seat's hand uids, same order as `hand`, so the online client can send intents by uid
     ks: !local && p.keySpirit && fieldList(p).some(f => f.id === p.keySpirit) ? p.keySpirit : undefined,      // v0.275.0: the Key Card, told only while it is on the Field (everybody sees it there)

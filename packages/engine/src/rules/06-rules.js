@@ -407,10 +407,10 @@ function drawKeyFirst(p) {   // the pick moves to the front; later natural draws
 }
 function draw(p, n) {
   let k = 0;
-  if (typeof drawLocked === 'function' && drawLocked()) return 0;      // v351 NO_DRAW_OUTSIDE
-  if (n > 1 && G && G.step !== 2 && typeof drawOneOnly === 'function' && drawOneOnly()) n = 1;      // v441 STATIC DRAW_ONE
-  for (; k < n && p.deck.length; k++) { if (p.keySpirit && keyDrawActive(p)) drawKeyFirst(p); p.hand.push(p.deck.shift()); }
-  if (k && G && !G.over && G.evQ) G.evQ.push({ type: 'DRAWS', key: p.key, n: k });      // v236 "when the opponent draws"
+  if (typeof drawLocked === 'function' && drawLocked()) return 0;
+  if (n > 1 && G && G.step !== 2 && typeof drawOneOnly === 'function' && drawOneOnly()) n = 1;
+  for (; k < n && (upTop(p) || p.deck.length); k++) { if (upTop(p)) { p.hand.push(p.deckUp.shift()); continue; } if (p.keySpirit && keyDrawActive(p)) drawKeyFirst(p); p.hand.push(p.deck.shift()); }
+  if (k && G && !G.over && G.evQ) G.evQ.push({ type: 'DRAWS', key: p.key, n: k });
   return k;
 }
 /* the owner's Hand grew by k through an own effect: the opponent sees an "opposing Hand increase" */

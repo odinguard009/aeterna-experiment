@@ -1169,6 +1169,53 @@
   "fxComplete": true
  },
  {
+  "id": "BS39-065",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "hasBrave": true,
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "PLUNDER_SPIRIT",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true,
+     "attackStep": true
+    }
+   }
+  ]
+ },
+ {
   "id": "BS39-066",
   "magic": {
    "timing": [
@@ -2186,11 +2233,83 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
-   "{{Seal|When Sealed}} [LV1][LV2][LV3] Plunder (When Attacks/Blocks) Look at the entire opposing Hand, and discard a Magic card among them. You can immediately activate the discarded Magic card's Main/Flash effect without paying the cost.",
-   "[LV3] (Either Attack Step) Up to three times per turn, when the opposing Hand decreases, refresh one of your \"God-King\"/\"Ten Crown\" family Spirits."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "PLUNDER"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "PLUNDER"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "OPP_HAND_DOWN",
+    "actions": [
+     {
+      "do": "UP_TO_TIMES",
+      "n": 3,
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "family": [
+          "God-King",
+          "Ten Crown"
+         ],
+         "type": "Spirit"
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "if": {
+     "attackStep": true
+    }
+   }
   ]
  },
  {

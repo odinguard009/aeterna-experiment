@@ -2,7 +2,7 @@
 
 Top-level names per source part. Find the part here, then `grep -n "<name>" <part path>` and read only that range.
 
-## packages/engine/src/core/00-config.js (258 lines, ~10.4k tokens)
+## packages/engine/src/core/00-config.js (258 lines, ~10.5k tokens)
 SIM, TRAIN_FIXTURES, STEPS, STEPS_STANDARD, FORMAT_KEY, FORMAT, STANDARD_BLOCKS, BAN_LIST_INFO, BANNED, LIMITED1, BAN_UPCOMING, normCardNo, BAN_LISTS, banStatus, COPY_LIMIT, maxCopies, standardLegal, legalityOf, ABORT, other, esc, cap, TC_MINOR, titleCase, TC_ABBR, termCase, RNG_STATE, KEY_WEIGHT, seedRng, rng, newSeed, shuffle, removeFrom, KEYWORD_GLOSSARY, TERM_GLOSSARY, MAGIC_FX, MAGIC_TIMINGS, SYMBOL_KINDS
 
 ## apps/web/src/00b-errors.js (57 lines, ~1.1k tokens) — IN-GAME ERROR CATCHER (v0.59.5, Q1 quality bundle, Aegis idea)
@@ -29,7 +29,7 @@ FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_IDX, nexusDeathHears, REV_BY, fxM
 ## packages/engine/src/effects/02aa-effects-zones.js (155 lines, ~3.8k tokens)
 toSoulState, chooseCard, soulInstead, underLeave, soulStayOffer, bounceCard, deadFx, shedBrave, stayCores, shedOne, braveStayOffer, underHas, releaseCores, nexusLeft, removeNexus, WAVE_TRG, newWave, evPush, liveBpAdd, liveBp, symZeroBusy, symZeroOn, symStrip
 
-## packages/engine/src/effects/02ab-effects-match-extra.js (30 lines, ~0.6k tokens)
+## packages/engine/src/effects/02ab-effects-match-extra.js (31 lines, ~0.7k tokens)
 HEAD_RE, hasHead, fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 
 ## packages/engine/src/effects/02b-effects-actions.js (159 lines, ~7.4k tokens)
@@ -95,7 +95,7 @@ fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, _h
 ## packages/engine/src/effects/02v-effects-lane-k.js (587 lines, ~14.7k tokens)
 coresFromSpirits, onlySpirits, canPursuit
 
-## packages/engine/src/effects/02w-effects-indra.js (346 lines, ~8.2k tokens)
+## packages/engine/src/effects/02w-effects-indra.js (347 lines, ~8.3k tokens)
 symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonFits, leaveSummonOffer, mirageNexusOf, mirageShield, mirageCoreSafe, bounceLocked, soulDeployOffer, soulEnterHook, destroyUnpreventable, unprevPred, nexusShielded, nexusVoided, mirageSummonOffer, symReplaced, RB_ATK, rbKey, rebirthUsed, rebirthAfter, fxPickRaw, tenmaRedirect, BURST_TYPES, trashLocked
 
 ## packages/engine/src/effects/02x-effects-soul-magic.js (521 lines, ~13.7k tokens)
@@ -128,7 +128,7 @@ fxEntries, SHARE_IDS, shareIds, sharedFx, fieldMagOn, nMatchOk, FX_COND4, lifeLi
 ## packages/engine/src/effects/02zg-advent.js (129 lines, ~4k tokens)
 advKey, advUsed, advNamed, oppSoulAt, ownSoulAt, fieldSpare, overTargets, overPay, overCores, reloadJoin, cadvFree, advTiming, soulAdventOK, cadvSources, soulAdvTargets, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores
 
-## packages/engine/src/effects/02zh-keywords-3.js (100 lines, ~3.1k tokens)
+## packages/engine/src/effects/02zh-keywords-3.js (100 lines, ~3.2k tokens)
 teamCount, FX_COND5, _clBusy, coreLocked, laterFx, bravedLater, attackAgain, noHand
 
 ## packages/engine/src/effects/02zi-keywords-4.js (122 lines, ~4k tokens)
@@ -140,8 +140,8 @@ ADV_FX, advAny, isAdvented, twinkleSeal, advCardPairs, resummonUnder, nextSeat, 
 ## packages/engine/src/effects/02zk-keywords-6.js (203 lines, ~9k tokens)
 braveCost0, costIfOK, FX_COND8, revealGwCore, taxView, flashTaxN, payRoom, payFlashTax, FX_COND9, remainThen, coreSpots, NAME_SETS, nameHas, FX_COND10, MIR_IDS, inAttackStep, revealSeen, twinLvOK, twinOf, twinLife
 
-## packages/engine/src/effects/02zl-keywords-7.js (242 lines, ~9.9k tokens)
-stampTargets, stampPick, nextRound, negateUse, awakenFrom, takeCoresOf, accelAs, immortalMirage, immortalSet, barrierGuard, contractSpirits, FX_COND11
+## packages/engine/src/effects/02zl-keywords-7.js (337 lines, ~13.7k tokens)
+stampTargets, stampPick, nextRound, negateUse, awakenFrom, takeCoresOf, accelAs, immortalMirage, immortalSet, barrierGuard, contractSpirits, FX_COND11, upTop, deckLeft, handLess, hasFxNamed, handTaxN, flashTaxOpen, flashTaxClose, flashTaxPay, borrowCast
 
 ## packages/engine/src/core/03-imported-cards.js (280 lines, ~10.3k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
@@ -191,7 +191,7 @@ burstWhenOf, NUM_WORD, textDataScreen
 ## packages/engine/src/rules/07-turn.js (115 lines, ~2.6k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, startMain, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (297 lines, ~8.7k tokens) — BATTLE
+## packages/engine/src/rules/08-battle.js (296 lines, ~8.7k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, flushBursts
 
 ## packages/engine/src/cpu/09-cpu.js (185 lines, ~3.5k tokens) — CPU

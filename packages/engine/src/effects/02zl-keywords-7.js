@@ -240,3 +240,98 @@ PER_TYPES.push('Shot'); PER_TXT.Shot = 'cards discarded this way'; { const base 
 const FX_COND11 = { trashSameGe: { ok: v => Number.isInteger(v) && v >= 2 && v <= 10, is: (o, v) => { const m = {}; return o.trash.some(x => (m[CARDS[x.id].name] = (m[CARDS[x.id].name] || 0) + 1) >= v); } },
   battleMagic: { ok: v => hasMatch(v), is: (o, v) => (G.battleMagic || []).some(x => x.key === o.key && fxMatch(CARDS[x.inst.id], v)) } };
 Object.assign(FX_COND2, FX_COND11); for (const k of Object.keys(FX_COND11)) FX_COND_KEYS.add(k);
+/* ---- v0.284.0 batch 7 (schema 702) ---- */
+/* Draw Lock: the face-up cards on top of a Deck lie in p.deckUp, so everything that looks at, discards from or returns to the decktop works on p.deck below them (official Q&A BS64-X04). Only the Draw Step of the turn player takes them
+   (06 draw); while one is left in either Deck an effect draws one card. shortcut: a cost "by drawing two cards" is not refused, when a card with that cost meets it */
+const upTop = p => G && G.step === 2 && G.active === p.key && p.deckUp && p.deckUp.length;
+const deckLeft = p => p.deck.length + (p.deckUp || []).length;
+FX_ACTIONS.DRAW_LOCK = { chk: a => kwKeys(a, ['n']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5, txt: a => `reveal ${a.n} cards from each player's decktop; their owners put them back face-up in any order`, can: c => c.p.deck.length + c.opp.deck.length > 0,
+  run: async (c, a) => { c.ctx.did = false;
+    for (const p of [c.p, c.opp]) { const L = p.deck.splice(0, a.n), out = []; if (!L.length) continue; log(`${CARDS[c.src.id].name}: ${poss(p)} decktop is revealed: ${L.map(x => CARDS[x.id].name).join(', ')}.`);
+      while (L.length > 1 && !p.cpu) { const t = await chooseCard({ p, opp: G.p[other(p.key)], src: c.src, ctx: {} }, L, `✨ ${CARDS[c.src.id].name}`, `Which card goes ${out.length ? 'next' : 'on top (it is drawn first)'}? The cards stay face-up.`) || L[0]; removeFrom(L, t); out.push(t); }
+      p.deckUp = out.concat(L, p.deckUp || []); c.ctx.did = true; }
+    io.view({ type: 'board' }); } };
+/* trigger OPP_HAND_DOWN: "when the opposing Hand decreases": discarded, used or returned, once for what one effect moves (official Q&A BS39-X06). A card that only passes through the Hand (inst.thru, p.deckSum) does not count */
+FX_TRIGGERS.push('OPP_HAND_DOWN', 'OPP_BANISHED'); Object.assign(FX_TRIGGER_TEXT, { OPP_HAND_DOWN: 'When the opposing Hand decreases', OPP_BANISHED: 'When your effect banishes cards from the opposing Deck' });
+function handLess(arr, x) {
+  const thru = x && (x.thru || G.p.player.deckSum === x || G.p.opponent.deckSum === x); if (x && x.thru) delete x.thru; if (thru || !G.evQ || G.over) return;
+  const q = G.p[arr === G.p.player.hand ? 'opponent' : 'player']; if (!zoneHears(q, 'OPP_HAND_DOWN') || G.evQ.some(e => e.trig === 'OPP_HAND_DOWN' && e.key === q.key)) return;
+  G.evQ.push({ type: 'FX', key: q.key, trig: 'OPP_HAND_DOWN', src: null, ctx: {} });
+}
+/* UP_TO_TIMES {n, then}: "up to n times per turn, ..." of this card */
+FX_ACTIONS.UP_TO_TIMES = { chk: a => kwKeys(a, ['n', 'then']) && Number.isInteger(a.n) && a.n >= 2 && a.n <= 5 && Array.isArray(a.then) && a.then.length > 0 && !parseActionList(a.then).error, txt: a => `up to ${a.n} times per turn: ${a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', ')}`,
+  can: (c, a) => !(c.src.uttT === G.turnNo && c.src.uttN >= a.n) && actCan(c, a.then[0]),
+  run: async (c, a) => { c.ctx.did = false; if (!FX_ACTIONS.UP_TO_TIMES.can(c, a)) return; c.src.uttN = c.src.uttT === G.turnNo ? c.src.uttN + 1 : 1; c.src.uttT = G.turnNo; for (const x of a.then) await subAct(c, x); } };
+/* BANISH_OPP_DECK {n, perCost}: "banish n cards from the opposing decktop, +1 for each <perCost> cost this Spirit has" (Wave Crush; not Crush, and no discard) */
+FX_ACTIONS.BANISH_OPP_DECK = { chk: a => kwKeys(a, ['n', 'perCost']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && (a.perCost == null || (Number.isInteger(a.perCost) && a.perCost >= 1)), txt: a => `banish ${a.n} card${a.n === 1 ? '' : 's'} from the opposing decktop${a.perCost ? `, +1 for each ${a.perCost} cost of this Spirit` : ''}`, can: c => c.opp.deck.length > 0,
+  run: async (c, a) => { const L = c.opp.deck.splice(0, a.n + (a.perCost ? Math.floor(ccost(CARDS[c.src.id], c.src) / a.perCost) : 0)); c.ctx.did = L.length > 0; if (!L.length) return; for (const x of L) toBanished(c.opp, x);
+    if (zoneHears(c.p, 'OPP_BANISHED')) G.evQ.push({ type: 'FX', key: c.p.key, trig: 'OPP_BANISHED', src: null, ctx: { by: c.src } });
+    log(`${CARDS[c.src.id].name}: ${L.length} card${L.length === 1 ? '' : 's'} from ${poss(c.opp)} Deck ${L.length === 1 ? 'is' : 'are'} banished (${L.map(x => CARDS[x.id].name).join(', ')}).`); io.view({ type: 'board' }); } };
+FX_ACTIONS.SYMBOL_ZERO_SELF = { chk: a => kwKeys(a, []), txt: () => "this Spirit's symbols are fixed as zero (this turn)", can: () => true, run: async c => { c.src.symZeroTurn = G.turnNo; c.ctx.did = true; } };
+/* STATIC HAND_USE_TAX {n, match} to:'own': "when the opponent would use cards from their Hand / Removed Zone, for each <match> Spirit you control they pay n more" (BS66-X07, in the owner's Attack Step, so in the Flash
+   windows). shortcut: a Hand card used through another effect ("use a Magic from your Hand without paying the cost") pays nothing more, when players ask for it */
+STATIC_FLAGS.push('HAND_USE_TAX'); STATIC_PARSE.HAND_USE_TAX = (e, o) => { if (e.to !== 'own' || !Number.isInteger(e.n) || !hasMatch(e.match)) return 'needs to:"own", n and a "match"'; o.n = e.n; o.match = e.match; return null; };
+const hasFxNamed = (s, m) => fxMatch(CARDS[s.id], m, s) || (!!s.caSrc && (CARDS[s.caSrc.id].effects || []).some(e => e.caSrc) && fxMatch(CARDS[s.caSrc.id], m));      // also through the card under it
+function handTaxN(p) {
+  const q = G.p[other(p.key)]; let n = 0;
+  for (const f of fieldList(q)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'HAND_USE_TAX' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.if || fxIf(q, p, e.if, { selfInst: f }))) n += e.n * q.spirits.filter(s => CARDS[s.id].type === 'Spirit' && hasFxNamed(s, e.match)).length;
+  return n;
+}
+/* one choice of a Flash window: base = extra cost of every Flash effect, hand = of a card from the Hand / Removed Zone. A hand tax that can't be paid only closes the Hand. */
+function flashTaxOpen(p) {
+  const base = flashTaxN(p), t = { base, hand: handTaxN(p), out: false }; if (!base && !t.hand) return t; G.flashTaxView = { key: p.key, n: base + t.hand };
+  if (t.hand && payRoom(p) < 0) { G.noHandTax = p.key; G.flashTaxView.n = base; } t.out = !!base && payRoom(p) < 0; return t;
+}
+const flashTaxClose = () => { G.flashTaxView = null; G.noHandTax = null; };
+async function flashTaxPay(p, ch, t) { const x = [ch.inst, ch.cadv, ch.hs, ch.manifest, ch.accel && ch.accel.inst].map(i => i && i.inst || i), n = t.base + (x.some(i => p.hand.includes(i) || p.removed.includes(i)) ? t.hand : 0); if (n) await payFlashTax(p, ch, n); }
+/* a Magic card that is used from another place and stays there: modes 'flash' / 'main'. back() puts it where it was. */
+async function borrowCast(c, h, modes, back) {
+  const p = c.p, k = CARDS[h.id], o = G.p[other(p.key)], own = o.hand === undefined || ![o.trash].some(z => z.includes(h)); for (const z of [p.trash, o.trash]) removeFrom(z, h); if (p.mirage === h) p.mirage = null;
+  if (!own) { p.deckSize++; o.deckSize--; } h.thru = true; p.hand.push(h); const keep = k.magic && k.magic.summonAfter; if (keep) k.magic.summonAfter = false; let did = false;
+  try {
+    const ok = modes.filter(m => magicUsable(p, h, m, true)); let m = ok[0];
+    if (ok.length && !p.cpu) m = await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: `Activate the effect of ${esc(k.name)} without paying the cost?`, cards: cardIds([h]), buttons: ok.map(x => ({ label: x === 'flash' ? 'Flash effect' : 'Main effect', cls: 'primary', value: x })).concat([{ label: 'Do not use', cls: 'cancel', value: null }]) }, p.key);
+    if (m) { let ch; if (p.cpu) { const tg = magicTargets(p, h, m); ch = { inst: h, target: tg && tg.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] || null, plan: null, ctx: m, free: true }; } else ch = await prepareHumanMagic(p, h, m, true);
+      if (ch) { log(`${CARDS[c.src.id].name}: the ${m === 'flash' ? 'Flash' : 'Main'} effect of ${k.name} is activated without paying the cost.`); await castMagic(p, ch); did = true; } }
+  } finally { if (keep) k.magic.summonAfter = true; h.thru = true; for (const z of [p.hand, p.trash, p.deck, p.removed, p.banished, p.fieldMag || []]) removeFrom(z, h); delete h.thru; if (!own) { p.deckSize--; o.deckSize++; } back(); }
+  io.view({ type: 'board' }); return did;
+}
+/* PLUNDER: "look at the entire opposing Hand and discard a Magic card among them; you can immediately activate its Main / Flash effect without paying the cost". The card stays in its owner's Trash (official Q&A BS39-X06).
+   STATIC PLUNDER_SPIRIT (No. 41): a Spirit card can be chosen too, its Accel (Main or Flash) is activated. */
+STATIC_FLAGS.push('PLUNDER_SPIRIT'); STATIC_PARSE.PLUNDER_SPIRIT = e => e.to === 'own' ? null : 'needs to:"own"';
+FX_ACTIONS.PLUNDER = { chk: a => kwKeys(a, []), txt: () => 'look at the entire opposing Hand, discard a Magic card among them, and you can activate its effect without paying the cost', can: c => c.opp.hand.length > 0,
+  run: async c => {
+    const { p, opp: o } = c, sp = flagActive(p, 'PLUNDER_SPIRIT', c.src), L = o.hand.filter(h => (CARDS[h.id].type === 'Magic' || (sp && CARDS[h.id].type === 'Spirit')) && !handSafe(h, o, c)); c.ctx.did = false;
+    let d = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
+    if (!p.cpu) { const v = await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: L.length ? 'The opposing Hand. Discard which card?' : 'The opposing Hand: no card to discard.', cards: cardIds(o.hand), buttons: L.length ? L.map((x, i) => ({ label: CARDS[x.id].name, cls: 'primary', value: i })) : [{ label: 'OK', cls: 'primary', value: 0 }] }, p.key); d = L[v] || d; }
+    if (!d) { log(`${CARDS[c.src.id].name}: ${poss(o)} Hand is looked at, no card is discarded.`); return; }
+    removeFrom(o.hand, d); o.trash.push(d); c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${CARDS[d.id].name} is discarded from ${poss(o)} Hand.`); io.view({ type: 'board' }); await handDiscardedFx(o, d); if (G.over || !o.trash.includes(d) || trashLocked(d, c.src)) return;
+    if (CARDS[d.id].type === 'Magic') { await borrowCast(c, d, ['flash', 'main'], () => o.trash.push(d)); return; }
+    const A = accelList(CARDS[d.id]).filter(({ e }) => fxIf(p, o, e.if || {}, {}) && fxCan({ p, opp: o, src: d, ctx: {} }, e)); if (!A.length) return;
+    if (!p.cpu && !await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: `Activate the Accel of ${esc(CARDS[d.id].name)} without paying the cost?`, cards: cardIds([d]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) return;
+    log(`${CARDS[c.src.id].name}: the Accel of ${CARDS[d.id].name} is activated without paying the cost.`); await asResolving(() => runActions({ p, opp: o, src: d, ctx: {} }, A[0].e, 'ACCEL')); await fireFx(p, 'ACCEL_USED', null, { subject: d }); io.view({ type: 'board' });
+  } };
+/* MIRAGE_FLASH {match}: "activate a Flash effect (other than During Set) of your set <match> Magic card without paying the cost"; the card stays set (official Q&A BS57-X06) */
+FX_ACTIONS.MIRAGE_FLASH = { chk: a => kwKeys(a, ['match']) && hasMatch(a.match), txt: () => 'activate the Flash effect of your set Mirage Magic card without paying the cost',
+  can: (c, a) => { const m = c.p.mirage; if (!m || CARDS[m.id].type !== 'Magic' || !fxMatch(CARDS[m.id], a.match)) return false; m.thru = true; c.p.hand.push(m); const ok = magicUsable(c.p, m, 'flash', true); removeFrom(c.p.hand, m); return ok; },
+  run: async (c, a) => { c.ctx.did = false; const m = c.p.mirage; if (!FX_ACTIONS.MIRAGE_FLASH.can(c, a)) return; c.ctx.did = await borrowCast(c, m, ['flash'], () => { c.p.mirage = m; m.mirage = true; }); } };
+/* HAND_TO_DECKTOP {n, match}: "return up to n <match> cards from your Hand / Removed Zone to the decktop" */
+FX_ACTIONS.HAND_TO_DECKTOP = { chk: a => kwKeys(a, ['n', 'match']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && hasMatch(a.match), txt: a => `return up to ${a.n} matching cards from your Hand/Removed Zone to the decktop`,
+  pool: (c, a) => c.p.hand.concat(c.p.removed).filter(h => fxMatch(CARDS[h.id], a.match)), can: (c, a) => FX_ACTIONS.HAND_TO_DECKTOP.pool(c, a).length > 0,
+  run: async (c, a) => { let k = 0; for (; k < a.n; k++) { const L = FX_ACTIONS.HAND_TO_DECKTOP.pool(c, a), t = await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Return a card to the decktop (${k + 1}/${a.n})? The last one is on top.`, true); if (!t) break; for (const z of [c.p.hand, c.p.removed]) removeFrom(z, t); c.p.deck.unshift(t); } c.ctx.did = k > 0; if (k) log(`${CARDS[c.src.id].name}: ${k} card${k === 1 ? '' : 's'} returned to the decktop.`); io.view({ type: 'board' }); } };
+/* GENESIS {n, match, color}: "reveal cards from your decktop until a <match> card is revealed, up to n times; put one core from your Field / <color> Grandwalker Nexuses to each of them to summon it (the cost is paid); discard the rest" (official Q&A BS48-X01) */
+FX_ACTIONS.GENESIS = { chk: a => kwKeys(a, ['n', 'match', 'color']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && hasMatch(a.match) && COLORS.includes(a.color), txt: a => `up to ${a.n} times, reveal cards from your decktop until a matching card is revealed; summon them with one core each from your Field, discard the rest`, can: c => c.p.deck.length > 0,
+  run: async (c, a) => {
+    const p = c.p, seen = [], hits = []; c.ctx.did = false;
+    for (let i = 0; i < a.n && p.deck.length && !G.over; i++) {
+      if (i && (p.cpu ? p.deck.length < 10 : !await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: `Reveal again (${i + 1}/${a.n})?`, cards: cardIds(hits), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key))) break;
+      while (p.deck.length) { const x = p.deck.shift(); seen.push(x); p.revealed.push(x); if (fxMatch(CARDS[x.id], a.match)) { hits.push(x); break; } } }
+    log(`${CARDS[c.src.id].name}: revealed ${seen.map(x => CARDS[x.id].name).join(', ')}.`); io.view({ type: 'board' }); c.ctx.did = seen.length > 0;
+    for (const x of hits) {
+      const S = fieldList(p).filter(f => f.cores > 0 && !coreLocked(f) && (!isGW(f) || ccolors(CARDS[f.id], f).includes(a.color)) && (!p.cpu || isGW(f) || spare(f) > 0)); if (!S.length || !['Spirit', 'Ultimate', 'Brave'].includes(CARDS[x.id].type) || minCores(CARDS[x.id], p) > 1 || (p.cpu && reserveTotal(p) + fieldList(p).reduce((m, f) => m + Math.max(0, spare(f)), 0) < effCost(p, CARDS[x.id]) + 1)) continue;      // the CPU never depletes a Spirit for this
+      const t = p.cpu ? S.slice().sort((m, n) => (isGW(n) ? 1 : 0) - (isGW(m) ? 1 : 0))[0] : await fxPickTarget(c, S, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Summon ${esc(CARDS[x.id].name)}: which card gives the core?`); if (!t) continue;
+      t.cores--; p.reserve.n++; removeFrom(p.revealed, x); p.hand.push(x); p.deckSum = x;      // the core passes through the Reserve: cores are alike, and exactly one is placed
+      if (!await summonPaid(p, x)) { x.thru = true; removeFrom(p.hand, x); p.deckSum = null; p.revealed.push(x); p.reserve.n--; t.cores++; } else checkDepletion(p);
+    }
+    for (const x of seen) if (removeFrom(p.revealed, x)) p.trash.push(x); io.view({ type: 'board' });
+  } };

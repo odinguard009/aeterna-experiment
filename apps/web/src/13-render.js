@@ -281,7 +281,7 @@ function renderBoard() {
       <div class="half-field">
         <div class="side-flank-pc">
           ${trashBox('opponent', O, 'cpu-sleeve')}
-          ${zoneBox('opponent', 'deck', 'Deck', pileHTML(O.deck.length, 'cpu-sleeve'))}
+          ${zoneBox('opponent', 'deck', 'Deck', pileHTML(deckLeft(O), 'cpu-sleeve'))}
           ${zoneBox('opponent', 'count', 'Count', pv(O.count))}
         </div>
         ${fieldAreaHTML(O, false)}
@@ -314,7 +314,7 @@ function renderBoard() {
         ${fieldAreaHTML(P, true)}
         <div class="side-flank-pc">
           ${zoneBox('player', 'count', 'Count', pv(P.count))}
-          ${zoneBox('player', 'deck', 'Deck', pileHTML(P.deck.length))}
+          ${zoneBox('player', 'deck', 'Deck', pileHTML(deckLeft(P)))}
           ${trashBox('player', P, '')}
         </div>
       </div>
