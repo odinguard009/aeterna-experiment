@@ -90,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.237.2 | 2026-11-15 | PF8 S5, part 3: glossary notes. No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.237.1 | 2026-11-15 | PF8 S5, part 2. No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.237.0 | 2026-11-15 | PF8 S5, part 1. No card change: complete 3,213, playable 15,548 / 15,550. |
-| v0.236.1 | 2026-11-15 | PF8 follow-up patch. No card change: complete 3,213, playable 15,548 / 15,550. |
 
 ## Architecture
 ```mermaid
