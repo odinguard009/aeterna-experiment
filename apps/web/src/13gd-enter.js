@@ -15,22 +15,24 @@ const zoneRect = (k, z) => rectOf(visEl(`[data-a$="zone"][data-v="${k}:${z}"]`))
 const zoneOf = (k, z) => zoneRect(k, z) || (z === 'soulstate' ? zoneRect(k, 'soul') : z === 'trash' ? zoneRect(k, 'trashcards') : null);
 
 const fxMix = (a, b, t) => a + (b - a) * t;
-function smoke(x, cx, cy, r, n, p, col, a) { for (let i = 0; i < n; i++) { const t = i / n * TAU + p * 2, q = r * (.4 + fxRnd(i) * .6); glow(x, cx + Math.cos(t) * q, cy + Math.sin(t) * q * .7 - p * r * .4, r * (.4 + fxRnd(i + 3) * .4), col, a); } }
-function sparks(x, g, p, n, r, col, seed = 0) { for (let i = 0; i < n; i++) { const a = (i + fxRnd(i + seed)) / n * TAU, d = r * easeO(p) * (.6 + fxRnd(i + seed + 9) * .6); star(x, g.x + Math.cos(a) * d, g.y + Math.sin(a) * d, 5 * (1 - p) + 1, a + p * 3, col, 1 - p); } }
+function smoke(x, cx, cy, r, n, p, col, a) { for (let i = 0; i < n; i++) { const t = i / n * TAU + p * 2, q = r * (.4 + fxRnd(i) * .6); spr(x, i % 2 ? 'smoke' : 'smoke2', cx + Math.cos(t) * q, cy + Math.sin(t) * q * .7 - p * r * .4, r * (.9 + fxRnd(i + 3) * .8), col, a, t + p); } }
+function sparks(x, g, p, n, r, col, seed = 0) { for (let i = 0; i < n; i++) { const a = (i + fxRnd(i + seed)) / n * TAU, d = r * easeO(p) * (.6 + fxRnd(i + seed + 9) * .6); star(x, g.x + Math.cos(a) * d, g.y + Math.sin(a) * d + p * p * r * .2, 5 * (1 - p) + 1, a + p * 3, col, 1 - p); } }
 const oval = (x, g, r, w, col, a) => { x.save(); x.translate(g.x, g.y + g.h * .46); x.scale(1, .34); ring(x, 0, 0, r, w, col, a); x.restore(); };
-function column(x, g, w, a, c1, up) { const y0 = up ? fxMix(g.y + g.h / 2, -20, easeO(up)) : -20, y1 = g.y + g.h * .5, q = x.createLinearGradient(g.x - w, 0, g.x + w, 0); q.addColorStop(0, c1 + '00'); q.addColorStop(.35, c1 + '88'); q.addColorStop(.5, '#ffffff'); q.addColorStop(.65, c1 + '88'); q.addColorStop(1, c1 + '00'); x.globalAlpha = a; x.fillStyle = q; x.fillRect(g.x - w, y0, w * 2, y1 - y0); }
-const box = (x, g, m, w, col, a) => { if (a <= 0) return; x.globalAlpha = a; x.strokeStyle = col; x.lineWidth = w; x.strokeRect(g.x - g.w / 2 - m, g.y - g.h / 2 - m, g.w + m * 2, g.h + m * 2); };
+function column(x, g, w, a, c1, up) { const y0 = up ? fxMix(g.y + g.h / 2, -20, easeO(up)) : -20, y1 = g.y + g.h * .5, h = Math.max(1, y1 - y0); spr(x, 'beam', g.x, y0 + h / 2, w * 4.6, c1, a, 0, h * 1.35); spr(x, 'beam', g.x, y0 + h / 2, w * 1.9, '#ffffff', a * .9, 0, h * 1.35); spr(x, 'soft', g.x, y1, w * 4, c1, a * .7, 0, w * 1.6); }
+const box = (x, g, m, w, col, a) => fxRim(x, { x: g.x - g.w / 2, y: g.y - g.h / 2, w: g.w, h: g.h }, m, w, col, a);
 
 /* ---- rarity (from the landing of the card on) ---- */
+/** the moment a card touches the Field: dust at its foot and one ring on the ground for every card; each tier adds one part, and only the last two have the burst */
 function tierDraw(t, x, g, p) {
-  x.globalCompositeOperation = 'lighter'; const a = 1 - p;
-  if (t === 2) { box(x, g, 3 + 3 * p, 2, g.c2, a); const q = p * 4 % 1, e = Math.min(3, Math.floor(p * 4)), W = g.w / 2 + 4, H = g.h / 2 + 4, P = [[-W, -H], [W, -H], [W, H], [-W, H], [-W, -H]]; glow(x, g.x + fxMix(P[e][0], P[e + 1][0], q), g.y + fxMix(P[e][1], P[e + 1][1], q), 14, '#ffffff', 1); return; }
-  if (t < 3) return;
-  oval(x, g, g.s * (.4 + .55 * easeO(p)), 5 * a + 1, g.c1, a); if (t >= 4) oval(x, g, g.s * (.2 + .9 * easeO(p)), 3 * a + 1, g.c2, a);
-  x.save(); x.beginPath(); x.rect(g.x - g.w / 2, g.y - g.h / 2, g.w, g.h); x.clip(); const X = g.x - g.w + g.w * 2 * easeO(p); x.globalAlpha = .7 * a; x.fillStyle = '#ffffff'; x.beginPath(); x.moveTo(X, g.y - g.h / 2); x.lineTo(X + g.w * .28, g.y - g.h / 2); x.lineTo(X + g.w * .05, g.y + g.h / 2); x.lineTo(X - g.w * .23, g.y + g.h / 2); x.fill(); x.restore();
-  if (t >= 4) sparks(x, g, p, t >= 5 ? 14 : 8, g.s * (t >= 5 ? 1.15 : .85), g.c2, 3);
-  if (t >= 5) { ring(x, g.x, g.y, g.s * 1.5 * easeO(p), 9 * a, t === 6 ? '#ffd76a' : g.c1, a); column(x, g, g.w * .5 * (1 - p), .8 * a, t === 6 ? '#ffd76a' : g.c1); }
-  if (t === 6) for (let i = 0; i < 12; i++) { x.globalAlpha = a; x.strokeStyle = `hsl(${i * 30} 95% 65%)`; x.lineWidth = 4 * a + 1; x.beginPath(); x.arc(g.x, g.y, g.s * (.5 + .7 * easeO(p)), i / 12 * TAU, (i + 1) / 12 * TAU); x.stroke(); }
+  const a = 1 - p, o = easeO(p), F = { x: g.x, y: g.y, h: g.h, w: g.w };
+  for (const s of [-1, 1]) for (let i = 0; i < 2 + (t > 3 ? 1 : 0); i++) spr(x, i % 2 ? 'smoke2' : 'smoke', g.x + s * g.w * (.34 + (.35 + i * .22) * o), g.y + g.h * (.46 - .1 * i * p), g.w * (.4 + .5 * p), '#a9b4c4', a * a * (t > 3 ? .6 : .42), s * p * 1.6 + i);
+  x.globalCompositeOperation = 'lighter'; spr(x, 'soft', g.x, g.y + g.h * .47, g.w * (1.2 + .8 * o), g.c1, a * .8, 0, g.w * .34); oval(x, F, g.s * (.34 + .5 * o), 3 * a + 1, g.c1, a); box(x, g, 1 + 5 * o, 2, g.c1, a * a);
+  if (t < 2) return;
+  if (t === 2) { const q = p * 4 % 1, e = Math.min(3, Math.floor(p * 4)), W = g.w / 2 + 3, H = g.h / 2 + 3, P = [[-W, -H], [W, -H], [W, H], [-W, H], [-W, -H]]; spr(x, 'light', g.x + fxMix(P[e][0], P[e + 1][0], q), g.y + fxMix(P[e][1], P[e + 1][1], q), g.w * .6, g.c2, Math.min(1, a * 3)); return; }
+  x.save(); x.beginPath(); x.rect(g.x - g.w / 2, g.y - g.h / 2, g.w, g.h); x.clip(); spr(x, 'beam', g.x - g.w + g.w * 2 * o, g.y, g.w * 1.1, '#ffffff', .75 * a, .35, g.h * 2); x.restore();
+  if (t >= 4) { column(x, g, g.w * (t >= 5 ? .5 : .3) * a, .85 * a, t === 6 ? '#ffd76a' : g.c1); oval(x, F, g.s * (.2 + .95 * o), 2 * a + 1, g.c2, a); sparks(x, g, p, t >= 5 ? 14 : 8, g.s * (t >= 5 ? 1.15 : .85), g.c2, 3); }
+  if (t >= 5) { spr(x, 'burst', g.x, g.y, g.s * (1.3 + 1.7 * o), t === 6 ? '#ffd76a' : g.c1, a * a, .3); spr(x, 'ring', g.x, g.y, g.s * (.8 + 2.4 * o), t === 6 ? '#ffd76a' : g.c1, a * a); }
+  if (t === 6) { spr(x, 'burst', g.x, g.y, g.s * (1 + 2.2 * o), '#ff7ad9', a * a * .7, 1.2); spr(x, 'burst', g.x, g.y, g.s * (.9 + 1.9 * o), '#7ad7ff', a * a * .7, 2.2); spr(x, 'rune', g.x, g.y, g.s * (1.4 + .5 * o), '#ffd76a', a, p * 1.5); }
 }
 
 /* ---- the way it came: [ms, picture, the card lands at this share, where it comes from, how it moves] ---- */
@@ -65,28 +67,29 @@ const ENTER = {
   ultimate: [600, (x, g, p) => { x.globalCompositeOperation = 'lighter'; const o = (1 - easeO(Math.min(1, p * 1.6))) * g.s * .8, a = p < .7 ? 1 : (1 - p) * 3.3, W = g.w / 2 + 6 + o, H = g.h / 2 + 6 + o, L = g.s * .28; for (const sx of [-1, 1]) for (const sy of [-1, 1]) fxLine(x, [[g.x + sx * W, g.y + sy * (H - L)], [g.x + sx * W, g.y + sy * H], [g.x + sx * (W - L), g.y + sy * H]], 6, '#ffcf4a', a); if (p > .6) glow(x, g.x, g.y, g.s * .9, '#ffcf4a', (1 - p) * 2.2); }, .4, null, null]
 };
 const srcRect = (how, k, by) => { const z = ENTER[how] && ENTER[how][3]; return !z ? null : z === 'side' ? { x: k === 'opponent' ? innerWidth : -40, y: 0, w: 40, h: 0 } : z === 'by' ? rectOf(by && fieldEl(by)) : zoneOf(k, z); };
-const cardGeo = (r, c, from) => () => { const q = typeof r === 'function' ? r() : r; return q && { x: q.x + q.w / 2, y: q.y + q.h / 2, w: q.w, h: q.h, s: Math.max(46, Math.min(170, Math.max(q.w, q.h))), c1: fxCol(c)[0], c2: fxCol(c)[1], fx: from ? from.x + from.w / 2 : null, fy: from ? from.y + from.h / 2 : null, side: null }; };
+const cardGeo = (r, c, src) => () => { const q = typeof r === 'function' ? r() : r, from = typeof src === 'function' ? src() : src; return q && { x: q.x + q.w / 2, y: q.y + q.h / 2, w: q.w, h: q.h, s: Math.max(46, Math.min(170, Math.max(q.w, q.h))), c1: fxCol(c)[0], c2: fxCol(c)[1], fx: from ? from.x + from.w / 2 : null, fy: from ? from.y + from.h / 2 : null, side: null }; };
 /** a drawing on a card that may move: geo() is read on every frame */
 const cardDraw = (ms, geo, draw, o) => cvPlay(ms, (x, t) => { const g = geo(); if (g) draw(x, g, t / ms); }, o);
 /** a card that comes from far away travels in the overlay: a row of the Field cuts off what is outside it */
 function flyIn(c, rg, frames, ms, lag) {
   const L = $('ae-fx'), at = aeSlot(1) + lag; if (!L) return; setTimeout(() => {
-    const r = typeof rg === 'function' ? rg() : rg; if (!r) return; const e = document.createElement('div'); e.className = 'ae-a-ghost'; e.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; e.innerHTML = cardFaceHTML(c, true); L.appendChild(e);
-    const a = e.animate(frames, { duration: ms, easing: 'cubic-bezier(.2,.8,.3,1)' }); ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => { ALIVE_ANIMS.delete(a); e.remove(); }; }, at);
+    const r = typeof rg === 'function' ? rg() : rg; if (!r) return; if (typeof frames === 'function') frames = frames(r); const e = document.createElement('div'); e.className = 'ae-a-ghost'; e.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; e.innerHTML = cardFaceHTML(c, true); L.appendChild(e);
+    const a = e.animate(frames, { duration: ms, easing: 'cubic-bezier(.2,.8,.3,1)' }); ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => { ALIVE_ANIMS.delete(a); e.remove(); };
+    const t = () => { if (!e.isConnected) return; const q = typeof rg === 'function' ? rg() : null; if (q) { e.style.left = q.x + 'px'; e.style.top = q.y + 'px'; } requestAnimationFrame(t); }; requestAnimationFrame(t); }, at);      // the row may still slide: it lands where the card is now
 }
 /** one new card (called with its group open): c = {k: side, id, r}, how = the record of the engine or null, key: it has its banner */
 function enterShow(uid, c, how, by, key) {
-  const card = CARDS[c.id], el = fieldEl(uid), r0 = c.r; if (!card || !el || !r0) return; const E = ENTER[how], from = srcRect(how, c.k, by), geo0 = cardGeo(anc(uid, r0), card, from), geo = () => { const g = geo0(); if (g) g.side = c.k; return g; };
-  const short = fxShort(), t = key || short ? Math.min(3, tierOf(card)) : tierOf(card), f = short ? .6 : 1, ult = card.type === 'Ultimate' && !short, dive = !how && t >= 5, nexus = card.type === 'Nexus' && !how; let lag = 0, /** @type {any[]} */ frames = nexus ? RISE : DROP, ms = 460;
-  if (dive) { const dx = innerWidth / 2 - r0.x - r0.w / 2, dy = innerHeight / 2 - r0.y - r0.h / 2, S = String(Math.min(3.2, 250 / Math.max(40, r0.w)).toFixed(2)); frames = [{ translate: `${dx}px ${dy}px`, scale: S, opacity: 0 }, { translate: `${dx}px ${dy}px`, scale: S, opacity: 1, offset: .15 }, { translate: '0px 0px', scale: '1', opacity: 1, offset: .8 }, { translate: '0px 5px', scale: '.98', offset: .88 }, { translate: '0px 0px', scale: '1', opacity: 1 }]; ms = 560; }
+  const card = CARDS[c.id], el = fieldEl(uid), r0 = c.r; if (!card || !el || !r0) return; const E = ENTER[how], from = srcRect(how, c.k, by), geo0 = cardGeo(anc(uid, r0), card, from && (() => srcRect(how, c.k, by) || from)), geo = () => { const g = geo0(); if (g) g.side = c.k; return g; };
+  const short = fxShort(), t = key || short ? Math.min(3, tierOf(card)) : tierOf(card), f = short ? .6 : 1, ult = card.type === 'Ultimate' && !short, dive = !how && t >= 5, nexus = card.type === 'Nexus' && !how; let lag = 0, /** @type {any} */ frames = nexus ? RISE : DROP, ms = 460;
+  if (dive) { frames = r => { const dx = innerWidth / 2 - r.x - r.w / 2, dy = innerHeight / 2 - r.y - r.h / 2, S = String(Math.min(3.2, 250 / Math.max(40, r.w)).toFixed(2)); return [{ translate: `${dx}px ${dy}px`, scale: S, opacity: 0 }, { translate: `${dx}px ${dy}px`, scale: S, opacity: 1, offset: .15 }, { translate: '0px 0px', scale: '1', opacity: 1, offset: .8 }, { translate: '0px 5px', scale: '.98', offset: .88 }, { translate: '0px 0px', scale: '1', opacity: 1 }]; }; ms = 560; }
   if (E) {
     if (E[1] && (from || !['burst', 'trash', 'deck', 'accel'].includes(how))) cardDraw(E[0], geo, E[1], { f });
-    const dx = from ? from.x + from.w / 2 - r0.x - r0.w / 2 : 0, dy = from ? from.y + from.h / 2 - r0.y - r0.h / 2 : 0; frames = typeof E[4] === 'function' ? (from ? E[4](how === 'highSpeed' ? Math.sign(dx) * 160 : dx, dy) : DROP) : E[4] || DROP; lag = E[0] * E[2] * f; ms = Math.max(300, E[0] * (1 - E[2]) * .9); fxSnd('in-' + how);
+    frames = typeof E[4] === 'function' ? (from ? r => { const q = srcRect(how, c.k, by) || from, dx = q.x + q.w / 2 - r.x - r.w / 2, dy = q.y + q.h / 2 - r.y - r.h / 2; return E[4](how === 'highSpeed' ? Math.sign(dx) * 160 : dx, dy); } : DROP) : E[4] || DROP; lag = E[0] * E[2] * f; ms = Math.max(300, E[0] * (1 - E[2]) * .9); fxSnd('in-' + how);
   }
   const d = ms * f * spdF(), w = lag * spdF(), far = dive || frames === FALL || !!(from && E && typeof E[4] === 'function'); if (far) flyIn(card, anc(uid, r0), frames, d, w);
   const a = el.animate(far ? [{ opacity: 0 }, { opacity: 0, offset: .82 }, { opacity: 1 }] : frames, { id: 'in', duration: d, delay: aeSlot(w + d) + w, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)' }); ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => ALIVE_ANIMS.delete(a);
   const land = lag + ms * .72 * f; if (ult) cardDraw(600, geo, ENTER.ultimate[1], { lag: land, start: () => fxSnd('in-ultimate') });
-  if (t >= 2) cardDraw(TIER_MS[t] * .72, geo, (x, g, p) => tierDraw(t, x, g, p), { f, lag: land / f });
+  fxWarm(geo0() ? fxCol(card)[0] : '#ffffff', fxCol(card)[1], '#ffffff', '#ffd76a'); cardDraw(TIER_MS[t] * .85, geo, (x, g, p) => tierDraw(t, x, g, p), { f, lag: land / f });
   if (nexus) cardDraw(420, geo, (x, g, p) => { for (let i = 0; i < 8; i++) glow(x, g.x + (i - 3.5) * g.w * .17, g.y + g.h * .45 - fxRnd(i) * 14 * p, g.s * .16 * (1 + p), '#c9b08c', .6 * (1 - p)); });
   if (dive) setTimeout(() => fxShake(t === 6 ? 5 : 4), aeSlot(1) + land * spdF());
   if (!short) fxSnd('tier' + t, null, aeSlot(1) + (how ? land * spdF() * .6 : 0));
