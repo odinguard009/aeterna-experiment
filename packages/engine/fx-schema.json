@@ -90,7 +90,10 @@
   "OPP_EACH_STEP",
   "ACCEL_USED",
   "OPP_BLOCKER_LOST",
-  "BURST_USED"
+  "BURST_USED",
+  "OPP_KILLED",
+  "LV_BECOMES",
+  "BATTLE_OVER"
  ],
  "conditions": [
   "advented",
@@ -106,6 +109,7 @@
   "attackerRefreshed",
   "battleBlocked",
   "battleLifeHit",
+  "battleMagic",
   "bedsGe",
   "blockerBpLe",
   "blockerIs",
@@ -254,6 +258,7 @@
   "trashCoresGe",
   "trashGe",
   "trashNoEx",
+  "trashSameGe",
   "trashSymbols",
   "twoOf",
   "underCostGe",
@@ -417,7 +422,9 @@
   "REMAIN_DRAW",
   "NEGATE_USE",
   "RETURN_LIFE",
-  "ACCEL_COST"
+  "ACCEL_COST",
+  "SOUL_OWN_DEPLETED",
+  "OUGI_FREE"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -684,6 +691,7 @@
   "costAlt",
   "costLife",
   "costPer",
+  "deckCost",
   "deckSummon",
   "desc",
   "effects",
@@ -853,6 +861,9 @@
    "fields": []
   },
   "BANISH_SELF": {
+   "fields": []
+  },
+  "BARRIER": {
    "fields": []
   },
   "BEDS_RETURN_SELF": {
@@ -1639,6 +1650,11 @@
     "n"
    ]
   },
+  "DRAGON_CORES": {
+   "fields": [
+    "n"
+   ]
+  },
   "DRAW": {
    "fields": [
     "all",
@@ -1876,6 +1892,12 @@
     "costIs"
    ]
   },
+  "HAND_DECK_TO_TRASH": {
+   "fields": [
+    "limit",
+    "n"
+   ]
+  },
   "HAND_DOWN_TO_OPP": {
    "fields": []
   },
@@ -2065,18 +2087,7 @@
   },
   "MILL_OR_DESTROY": {
    "fields": [
-    "againPer",
-    "all",
-    "bpLe",
-    "costLe",
-    "ignoreImmune",
-    "kind",
-    "match",
-    "may",
-    "nexus",
-    "pierce",
-    "pierceIf",
-    "timesPer"
+    "costLe"
    ]
   },
   "MILL_SUMMON": {
@@ -2396,7 +2407,8 @@
    "fields": [
     "match",
     "n",
-    "nexus"
+    "nexus",
+    "pick"
    ]
   },
   "OPP_MAGIC_ACCEL_UNLESS_DESTROY": {
@@ -2697,6 +2709,14 @@
     "n"
    ]
   },
+  "REUSE_FX": {
+   "fields": [
+    "action",
+    "bpLe",
+    "pierce",
+    "pierceIf"
+   ]
+  },
   "REVEALED_TO_HAND": {
    "fields": []
   },
@@ -2912,6 +2932,7 @@
   },
   "SHOOT": {
    "fields": [
+    "any",
     "match",
     "n"
    ]

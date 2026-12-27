@@ -2287,11 +2287,114 @@
   "mechanics": [
    "Heavenly Light"
   ],
-  "fxComplete": false,
-  "residual": [
-   "The cost of this face-up card in your deck becomes Cost 5.",
-   "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) For every three counters you have, return a \"Golden Cloud\" family Magic card from your Trash to the Hand. Including being in Soul State/pre-advent condition, if you control any \"Petit Feaniel\", change the \"Magic card\" written on this effect to \"card\".",
-   "[LV2][LV3] Heavenly Light (Either Attack Step) (Can't Stack) At the end of the battle which you used any Magic card, return a \"Golden Cloud\" family Spirit card/Magic card from your Trash to the Hand."
+  "fxComplete": true,
+  "deckCost": 5,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ]
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      },
+      "if": {
+       "anyIf": [
+        {
+         "haveSoul": {
+          "name": [
+           "Petit Feaniel"
+          ]
+         }
+        },
+        {
+         "hasNameUnder": "Petit Feaniel"
+        }
+       ]
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ],
+       "type": "Magic"
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      },
+      "if": {
+       "not": {
+        "anyIf": [
+         {
+          "haveSoul": {
+           "name": [
+            "Petit Feaniel"
+           ]
+          }
+         },
+         {
+          "hasNameUnder": "Petit Feaniel"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true
+   },
+   {
+    "trigger": "BATTLE_OVER",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Magic"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "if": {
+     "attackStep": true,
+     "battleMagic": {
+      "type": "Magic"
+     }
+    }
+   }
   ]
  },
  {

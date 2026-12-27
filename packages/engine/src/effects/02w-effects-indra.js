@@ -25,7 +25,7 @@ FX_ACTIONS.LIFE_TO_RESERVE_PER_CAB = { chk: a => Object.keys(a).every(k => ['do'
   can: c => c.opp.life > 0 && c.opp.spirits.some(t => t.noAB),
   run: async c => {
     let m = Math.min(c.opp.spirits.filter(t => t.noAB).length, c.opp.life); if (!m) { c.ctx.did = false; return; }
-    m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
+    m = await lifeGuardFx(c.opp, m, c.opp.spirits.filter(t => t.noAB).length); if (!m) { c.ctx.did = false; return; }
     await lifeTakeAsk(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
     if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
     await maybeBurst(c.opp, 'LIFE_DECREASE', {});
@@ -150,7 +150,7 @@ Object.assign(FX_ACTIONS, {
       checkDepletion(c.opp);
       const gone = hit.filter(t => !c.opp.spirits.includes(t)).length;
       if (gone && a.lifeIf && fxIf(c.p, c.opp, a.lifeIf, { selfInst: c.src })) {
-        const m = await lifeGuardFx(c.opp, Math.min(gone, c.opp.life));
+        const m = await lifeGuardFx(c.opp, Math.min(gone, c.opp.life), gone);
         if (m) { await lifeTakeAsk(c.opp, m, 'reserve'); log(`${_pn(c)}: ${m} opposing Life moves to the opposing Reserve.`); }
         if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
         if (m) await maybeBurst(c.opp, 'LIFE_DECREASE', {});

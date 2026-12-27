@@ -1,5 +1,71 @@
 [
  {
+  "id": "BS66-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SOUL_OWN_DEPLETED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Top Buddy, Aibou"
+     ]
+    }
+   },
+   {
+    "trigger": "LV_BECOMES",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS66-002",
   "effects": [
    {
@@ -2320,16 +2386,84 @@
    "Reverse Contract Advent",
    "Fast Draw"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Reverse Contract Advent|\"The PartnerBurai Vrick\" & C7 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.",
-   "During OC [LV1][LV2][LV3] Steel Load (When Advents) You can put cards from your decktop facedown under one of your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, until there are five cards under it.",
-   "During OC [LV1][LV2][LV3] {{Fast Draw|X}} (When Attacks) Discard any number of facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, and for every three cards discarded, during this turn, all your \"Silver Zero\" family Spirits gain an extra White symbol."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 7,
    "bp": 13000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "counterGe": 7,
+   "name": [
+    "The PartnerBurai Vrick"
+   ],
+   "rev": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "FACE_DOWN",
+      "n": 5,
+      "upToN": true,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SHOOT",
+      "any": true,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "white",
+      "all": true,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ],
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Shot"
+       }
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS66-X07",

@@ -207,12 +207,13 @@ const nyxNexus = p => p.nexus.filter(n => /Contractor Nyx/i.test(CARDS[n.id].nam
 let LV_ASK = false;      // the card that protects the LV cost asks for its own level: without the raise
 /* opp.lvCostUp [{turn, n, match, nexus, src}]: an LV cost raised during this turn. A card on the Field below its LV1 cost is depleted at once (checkDepletion), Nexuses too; a card that is summoned
    or deployed needs the raised number of cores, even one the effect can't reach on the Field (Comprehensive Rules, Depletion; official Q&A Q28907, Q28908). */
-const lvRaised = p => (p.lvCostUp || []).some(t => t.turn === G.turnNo);
+const lvUpOn = t => t.turn === G.turnNo && (t.battle == null || (t.battle === G.battleNo && !!G.attacker));      // battle: during this battle
+const lvRaised = p => (p.lvCostUp || []).some(lvUpOn);
 function lvCostRaise(p, card, i) {
   if (LV_ASK || !G || !lvRaised(p)) return 0;
   LV_ASK = true; try {
     if (flagActive(p, 'LV_COST_FIXED', i || { id: card.id })) return 0;
-    return p.lvCostUp.reduce((n, t) => n + (t.turn === G.turnNo && card.type !== (t.nexus ? 'Ultimate' : 'Nexus') && (!t.match || fxMatch(card, t.match, i)) && !(i && fxImmune(p, i, { p: G.p[other(p.key)], opp: p, src: t.src, ctx: {} })) ? t.n : 0), 0);
+    return p.lvCostUp.reduce((n, t) => n + (lvUpOn(t) && (!t.uid || (!!i && i.uid === t.uid)) && card.type !== (t.nexus ? 'Ultimate' : 'Nexus') && (!t.match || fxMatch(card, t.match, i)) && !(i && fxImmune(p, i, { p: G.p[other(p.key)], opp: p, src: t.src, ctx: {} })) ? t.n : 0), 0);
   } finally { LV_ASK = false; }
 }
 function lvCostUp(i) { const o = !LV_ASK && G ? ownerOf(i) : null; return o && o.lvCostUp ? lvCostRaise(o, CARDS[i.id], i) : 0; }

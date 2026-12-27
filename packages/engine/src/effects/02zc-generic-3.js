@@ -6,7 +6,7 @@ function zoneHas(zone, trigger) {
   return both.includes(trigger) || (zone === 'hand' ? ['ACCEL_USED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS', 'OPP_UT_HIT', 'OPP_FREE_SUMMON'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE', 'OPP_UT_HIT']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
-const zoneHears = (p, trigger, s) => fieldList(p).concat(s || []).some(f => fxEntries(f).some(({ e }) => e.trigger === trigger && !e.zone))
+const zoneHears = (p, trigger, s) => fieldList(p).concat(s || []).some(f => fxEntries(f).some(({ e }) => (e.trigger === trigger || (trigger === 'OPP_DIED' && e.trigger === 'OPP_KILLED')) && !e.zone))
   || [['hand', p.hand], ['trash', p.trash], ['mirage', p.mirage && p.mirage.mirage ? [p.mirage] : []]].some(([z, L]) => L.some(h => (CARDS[h.id].effects || []).some(e => e.trigger === trigger && e.zone === z)));
 
 FX_TRIGGERS.push('OPP_MILLED');

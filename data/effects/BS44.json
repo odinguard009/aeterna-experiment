@@ -804,6 +804,64 @@
   ]
  },
  {
+  "id": "BS44-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "all": true,
+      "match": {
+       "color": [
+        "yellow"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Birthgem Deity",
+      "Worldswalker",
+      "Avatar"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OUGI_FREE",
+    "to": "own",
+    "lv": [
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS44-054",
   "fxComplete": true,
   "effects": [

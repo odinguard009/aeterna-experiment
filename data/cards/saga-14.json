@@ -4308,16 +4308,66 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set Flash - (Your Attack Step) (Once per Turn: Same Name) By discarding a card from your Hand, activate one of your Dragon Awaken, ignoring the \"once per turn\".",
-   "[LV1] (Either Attack Step) Your \"Scarlet Flame\" family Spirits can't be returned to the Hand/Deck by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "REUSE_FX",
+        "action": "DRAGON_CORES"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS64-077",
@@ -4815,15 +4865,42 @@
   "mechanics": [
    "Excite"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand.",
-   "Flash",
-   "Including being in pre-advent conditions, for each Contract Spirit you control, put a card from your decktop facedown onto the Removed Zone.",
-   "While they are put onto the Removed Zone via this effect, they are treated as “Barrier When your Life would be reduced, by adding this card to the Hand, you reduce one less Life.” (You can only put up to three Barrier.",
-   "Besides Barrier, those cards are unaffected by any other effects, and you can't use them.)"
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 5
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BARRIER"
+    }
+   ]
+  }
  },
  {
   "id": "BS64-088",
@@ -5581,12 +5658,7 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Assault Contract/Red Contract Spirit & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Flash - Dragon Awaken Once per turn, you can send two cores from your Counter Area/Spirits to this Spirit. When you've done so, this Spirit can refresh, and you can destroy an opposing Spirit/Ultimate with the highest BP and an opposing Nexus.",
-   "During Advent & During Brave [LV1][LV2][LV3] (Your Attack Step) When opposing Spirits/Ultimates/Nexuses are destroyed, by paying one cost, send an opposing Life to the Trash."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
@@ -5595,7 +5667,78 @@
   "overCount": {
    "count": 7,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "Assault Contract",
+   "turn": "YOURS",
+   "counterGe": 6,
+   "orContract": "red"
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "DRAGON_CORES",
+      "n": 2,
+      "cost": true
+     },
+     {
+      "do": "REFRESH",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "bpRank": "highest",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_KILLED",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "advented": true,
+     "selfBraved": true
+    }
+   }
+  ]
  },
  {
   "id": "BS64-XV02",
@@ -11453,17 +11596,74 @@
   "image": "66-001.png",
   "block": "66",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Including those that are in pre-advent condition, all your \"Top Buddy, Aibou\" depleted by your effects can enter Soul State.",
-   "[LV1][LV2][LV3] (Either Attack Step) (Once per Turn: Same Name) When your Spirit becomes LV2/LV3 via your effects, you can destroy an opposing 7000 BP or less Spirit.",
-   "[LV2][LV3] (When Attacks) Your counter +1. Then, if you have five counters or less, your counter +1."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SOUL_OWN_DEPLETED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Top Buddy, Aibou"
+     ]
+    }
+   },
+   {
+    "trigger": "LV_BECOMES",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS66-002",
@@ -17119,12 +17319,7 @@
    "Reverse Contract Advent",
    "Fast Draw"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Reverse Contract Advent|\"The PartnerBurai Vrick\" & C7 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.",
-   "During OC [LV1][LV2][LV3] Steel Load (When Advents) You can put cards from your decktop facedown under one of your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, until there are five cards under it.",
-   "During OC [LV1][LV2][LV3] {{Fast Draw|X}} (When Attacks) Discard any number of facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, and for every three cards discarded, during this turn, all your \"Silver Zero\" family Spirits gain an extra White symbol."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
@@ -17133,7 +17328,80 @@
   "overCount": {
    "count": 7,
    "bp": 13000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "counterGe": 7,
+   "name": [
+    "The PartnerBurai Vrick"
+   ],
+   "rev": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "FACE_DOWN",
+      "n": 5,
+      "upToN": true,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SHOOT",
+      "any": true,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "white",
+      "all": true,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ],
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Shot"
+       }
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS66-X06",
@@ -23553,17 +23821,120 @@
   "mechanics": [
    "Heavenly Light"
   ],
-  "fxComplete": false,
-  "residual": [
-   "The cost of this face-up card in your deck becomes Cost 5.",
-   "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) For every three counters you have, return a \"Golden Cloud\" family Magic card from your Trash to the Hand. Including being in Soul State/pre-advent condition, if you control any \"Petit Feaniel\", change the \"Magic card\" written on this effect to \"card\".",
-   "[LV2][LV3] Heavenly Light (Either Attack Step) (Can't Stack) At the end of the battle which you used any Magic card, return a \"Golden Cloud\" family Spirit card/Magic card from your Trash to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "deckCost": 5,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ]
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      },
+      "if": {
+       "anyIf": [
+        {
+         "haveSoul": {
+          "name": [
+           "Petit Feaniel"
+          ]
+         }
+        },
+        {
+         "hasNameUnder": "Petit Feaniel"
+        }
+       ]
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ],
+       "type": "Magic"
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      },
+      "if": {
+       "not": {
+        "anyIf": [
+         {
+          "haveSoul": {
+           "name": [
+            "Petit Feaniel"
+           ]
+          }
+         },
+         {
+          "hasNameUnder": "Petit Feaniel"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true
+   },
+   {
+    "trigger": "BATTLE_OVER",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Magic"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "if": {
+     "attackStep": true,
+     "battleMagic": {
+      "type": "Magic"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS67-XV05",

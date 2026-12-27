@@ -2720,18 +2720,62 @@
   "image": "The DarkStoneMaiden Alice.png",
   "block": "44",
   "saga": 9,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can reveal the top card of your deck.",
-   "If it is a Yellow card, add it to the Hand.",
-   "Return any remaining card to either the decktop only or the deckbottom only.",
-   "[LV2][LV3]",
-   "Once per turn, when your \"Birthgem Deity\"/\"Worldswalker\"/\"Avatar\" family Spirit is summoned, draw a card.",
-   "[LV3]",
-   "Your Spirits' deh activate ignoring their conditions."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "all": true,
+      "match": {
+       "color": [
+        "yellow"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Birthgem Deity",
+      "Worldswalker",
+      "Avatar"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OUGI_FREE",
+    "to": "own",
+    "lv": [
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS44-054",

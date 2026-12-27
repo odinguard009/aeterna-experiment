@@ -2,7 +2,7 @@
 
 Ready = at least one card with this keyword is complete: every sentence of it runs and is tested. Open = no card with it runs yet.
 
-**325 keyword heads on the official cards: 284 ready, 41 open.**
+**325 keyword heads on the official cards: 290 ready, 35 open.**
 
 ## Open
 
@@ -22,7 +22,6 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 強奪 |  | 2 |
 | 波粉砕 |  | 2 |
 | 閃神速 |  | 2 |
-| 龍皇覚醒 |  | 2 |
 | C装甲 |  | 1 |
 | G.A.T.フィールド |  | 1 |
 | OC中&煌臨中&合体中 |  | 1 |
@@ -33,42 +32,37 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | ソウル神速・愛 |  | 1 |
 | ドローロック |  | 1 |
 | ハイパーキャストオフ |  | 1 |
-| バリア |  | 1 |
 | フィールド |  | 1 |
 | ミラージュ |  | 1 |
 | ミラージュフラッシュ |  | 1 |
 | ムーンオンザステージ |  | 1 |
 | リオリア砲 |  | 1 |
 | 創聖 |  | 1 |
-| 天光芒 |  | 1 |
-| 暗・強襲 |  | 1 |
 | 極装甲 |  | 1 |
 | 真・影武者 |  | 1 |
 | 神・強襲 |  | 1 |
 | 突破覚醒 |  | 1 |
 | 紅蓮覚醒 |  | 1 |
-| 鋼装弾 |  | 1 |
-| 闇奥義・地獄/天獄 |  | 1 |
 
 ## Ready
 
 | Keyword | English | Cards | Complete | For example |
 |---|---|---|---|---|
-| 《契約煌臨》 |  | 635 | 118 | BS60-005 |
+| 《契約煌臨》 |  | 635 | 119 | BS60-005 |
 | 《煌臨》 |  | 610 | 49 | BS40-017 |
-| セット中 |  | 516 | 68 | BS57-002 |
+| セット中 |  | 516 | 69 | BS57-002 |
 | アクセル |  | 431 | 59 | BS37-004 |
 | 《合体時》 |  | 408 | 61 | BS10-061 |
 | 合体中 |  | 384 | 33 | BS44-072 |
-| 《OC条件》 |  | 347 | 87 | BS60-005 |
+| 《OC条件》 |  | 347 | 88 | BS60-005 |
 | 《召喚条件》 |  | 340 | 34 | BS24-065 |
 | 《合体条件》 |  | 336 | 69 | BS10-061 |
 | 連鎖 |  | 261 | 106 | BS19-006 |
 | 《神託》 |  | 250 | 15 | BS44-CP02 |
 | 重装甲 |  | 244 | 63 | BS12-025 |
-| OC中 |  | 240 | 68 | BS60-005 |
+| OC中 |  | 240 | 69 | BS60-005 |
 | チェンジ |  | 224 | 9 | BSC48-052 |
-| 煌臨中 |  | 222 | 24 | BS40-X01 |
+| 煌臨中 |  | 222 | 25 | BS40-X01 |
 | 神技 |  | 216 | 13 | BS44-CP02 |
 | 神域 |  | 209 | 13 | BS44-CP02 |
 | 神速 |  | 207 | 93 | BS01-015 |
@@ -130,7 +124,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 氷壁 |  | 26 | 5 | BS08-036 |
 | アイカツオンステージ |  | 24 | 1 | SD50-005 |
 | 分身 |  | 24 | 1 | BS23-025 |
-| 早撃 |  | 24 | 1 | BS63-086 |
+| 早撃 |  | 24 | 2 | BS63-086 |
 | 超・激突 |  | 24 | 13 | BS58-025 |
 | VPS装甲 |  | 23 | 2 | CB27-X03 |
 | Fチェンジ |  | 22 | 22 | 26RCB01-008 |
@@ -138,7 +132,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 装填 |  | 22 | 2 | BS43-075 |
 | PS装甲 |  | 21 | 2 | SD52-002 |
 | WUトリガー |  | 21 | 2 | BS28-X03 |
-| 《F契約煌臨》 |  | 21 | 1 | BS76-031 |
+| 《F契約煌臨》 |  | 21 | 2 | BS76-031 |
 | 六天連鎖 |  | 18 | 17 | BS34-016 |
 | 増幅 |  | 18 | 18 | 26RBS01-048 |
 | ソロパート |  | 17 | 1 | BSC46-RV004 |
@@ -156,7 +150,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 銀輪 |  | 15 | 4 | BS70-036 |
 | クロックアップ |  | 14 | 4 | CB31-001 |
 | ゼロカウンター |  | 14 | 1 | BS44-096 |
-| 励起N |  | 14 | 1 | BS64-033 |
+| 励起N |  | 14 | 2 | BS64-033 |
 | 左合体時/右合体時 |  | 14 | 10 | BS38-CP01 |
 | 武力介入 |  | 14 | 2 | CB13-041 |
 | 装弾 |  | 14 | 1 | BS63-042 |
@@ -171,7 +165,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | アーマー進化 |  | 12 | 1 | CB05-025 |
 | スターライトアピール |  | 12 | 1 | PB44-RV001 |
 | 大粉砕 |  | 12 | 1 | BS14-062 |
-| 煌臨中&合体中 |  | 12 | 1 | BSC43-070 |
+| 煌臨中&合体中 |  | 12 | 2 | BS64-XV01 |
 | 集結 |  | 12 | 1 | CB19-009 |
 | 《神煌臨》 |  | 11 | 3 | BSC33-040 |
 | ファンネル |  | 11 | 1 | CB25-008 |
@@ -196,7 +190,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 魔光芒 |  | 7 | 1 | BS17-037 |
 | NT-D |  | 6 | 1 | CB13-017 |
 | 《星座封印》 |  | 6 | 3 | BS38-RV027 |
-| 《裏契約煌臨》 |  | 6 | 1 | BS65-X04 |
+| 《裏契約煌臨》 |  | 6 | 2 | BS65-X04 |
 | ダブルドライブ |  | 6 | 6 | BS38-CP01 |
 | 星読 |  | 6 | 1 | SD49-001 |
 | 真・起導 |  | 6 | 1 | BSC48-026 |
@@ -253,6 +247,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 縛鎖 |  | 2 | 1 | BS63-X08 |
 | 闇奥義・地獄 |  | 2 | 1 | BS47-X05 |
 | 響走 |  | 2 | 2 | 26RDB01-043 |
+| 龍皇覚醒 |  | 2 | 2 | BS64-076 |
 | CoZNパート |  | 1 | 1 | BSC43-RV007 |
 | C・Cブレイク |  | 1 | 1 | BS59-X07 |
 | Re覚醒 |  | 1 | 1 | 26RBS03-X02 |
@@ -274,6 +269,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | ダブルヒット |  | 1 | 1 | BS38-X02 |
 | トモダチカラ |  | 1 | 1 | BSC35-XA02 |
 | トリプルヒット |  | 1 | 1 | BS38-X02 |
+| バリア |  | 1 | 1 | BS64-087 |
 | バースト転召 |  | 1 | 1 | BS18-X01 |
 | 一騎打・烈火 |  | 1 | 1 | BS73-008 |
 | 六ペン連鎖 |  | 1 | 1 | PB17-X02 |
@@ -283,6 +279,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 呪滅劇 |  | 1 | 1 | BSC40-X02 |
 | 呪縛 |  | 1 | 1 | BS36-X02 |
 | 大抜刀 |  | 1 | 1 | BS29-X03 |
+| 天光芒 |  | 1 | 1 | BS67-XV04 |
 | 天聖命 |  | 1 | 1 | BSC45-XV05 |
 | 天魔・影武者 |  | 1 | 1 | SD57-X02 |
 | 契約デュエットパート |  | 1 | 1 | BSC46-RV008 |
@@ -293,6 +290,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 怨呪撃 |  | 1 | 1 | BSC45-XV02 |
 | 旗神撃 |  | 1 | 1 | BS76-X03 |
 | 旗神軍 |  | 1 | 1 | BS76-X03 |
+| 暗・強襲 |  | 1 | 1 | BS76-AX01 |
 | 混沌聖命 |  | 1 | 1 | BS59-CP05 |
 | 激暴風 |  | 1 | 1 | BSC45-XV03 |
 | 激突X |  | 1 | 1 | BS50-010 |
@@ -331,6 +329,8 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 跳躍 |  | 1 | 1 | SD35-X01 |
 | 連覇 |  | 1 | 1 | BS41-X01 |
 | 銀覚醒 |  | 1 | 1 | BS75-AX01 |
+| 鋼装弾 |  | 1 | 1 | BS66-X05 |
+| 闇奥義・地獄/天獄 |  | 1 | 1 | BS44-053 |
 | 雷神砲撃 |  | 1 | 1 | BS76-X02 |
 | 雷神速 |  | 1 | 1 | BS39-X03 |
 | 雷飛翔 |  | 1 | 1 | BS39-X03 |

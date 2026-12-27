@@ -27,7 +27,7 @@ async function chooseCard(c, L, title, text, optional) {
    because of the opponent (destroyed, depleted, returned, banished; Spirit, Ultimate or Nexus; also one under an Advent) may enter Soul State instead.
    shortcut: it enters Soul State at once and a human is asked at the next event flush (SOUL_STAY), as for a Brave that stays */
 function soulInstead(p, i, zone, foe) {
-  if (!foe || i.token || !CARDS[i.id].contract) return false;
+  if (i.token || !CARDS[i.id].contract || !(foe || (G && G.leaveWhy === 'depleted' && G.fxBy === p.key && flagActive(p, 'SOUL_OWN_DEPLETED', i)))) return false;
   i.cores = 0; i.soul = false; i.exhausted = false; i.heavy = false; i.noAB = false; i.bpMod = 0; i.inSoulState = true; p.soulState.push(i); soulEnterHook(p, i);
   log(`${poss(p)} ${CARDS[i.id].name} enters Soul State.`);
   const zn = ['trash', 'hand', 'deck'].find(n => p[n] === zone); if (!p.cpu && G.evQ && zn) G.evQ.push({ type: 'SOUL_STAY', key: p.key, inst: i, zone: zn });
@@ -128,7 +128,7 @@ function removeNexus(p, n, why) {
    shortcut: a mandatory effect takes the first card of the wave, upgrade to a choice when it matters which one. */
 const WAVE_TRG = new Set(['ALLY_DIED', 'ALLY_LOST', 'OPP_DIED', 'SPIRIT_DIED', 'OPP_DESTROYED_FX', 'ALLY_NEXUS_DESTROYED', 'ALLY_LEAVES', 'ALLY_SUMMONED', 'OPP_SUMMONED', 'ALLY_SUMMON_FX', 'OPP_REMOVED']);
 function newWave() { G.waveN = (G.waveN || 0) + 1; G.wave = G.waveN; }
-function evPush(ev) { if (G.wave) ev.wv = G.wave; G.evQ.push(ev); }
+let evPush = function (ev) { if (G.wave) ev.wv = G.wave; G.evQ.push(ev); };
 /* "During this turn, +N BP for each X" follows the number of X all turn long (Q&A BS07-082, BS08-075): action field live:true.
    t null = every matching Spirit of the player, also one that arrives later. */
 function liveBpAdd(c, a, t) {

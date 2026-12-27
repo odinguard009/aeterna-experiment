@@ -1750,10 +1750,60 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set Flash - (Your Attack Step) (Once per Turn: Same Name) By discarding a card from your Hand, activate one of your Dragon Awaken, ignoring the \"once per turn\".",
-   "[LV1] (Either Attack Step) Your \"Scarlet Flame\" family Spirits can't be returned to the Hand/Deck by opposing effects."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "REUSE_FX",
+        "action": "DRAGON_CORES"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
   ]
  },
  {
@@ -1944,14 +1994,41 @@
   "mechanics": [
    "Excite"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand.",
-   "Flash",
-   "Including being in pre-advent conditions, for each Contract Spirit you control, put a card from your decktop facedown onto the Removed Zone.",
-   "While they are put onto the Removed Zone via this effect, they are treated as “Barrier When your Life would be reduced, by adding this card to the Hand, you reduce one less Life.” (You can only put up to three Barrier.",
-   "Besides Barrier, those cards are unaffected by any other effects, and you can't use them.)"
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 5
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BARRIER"
+    }
+   ]
+  }
  },
  {
   "id": "BS64-089",
@@ -2199,16 +2276,82 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Assault Contract/Red Contract Spirit & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Flash - Dragon Awaken Once per turn, you can send two cores from your Counter Area/Spirits to this Spirit. When you've done so, this Spirit can refresh, and you can destroy an opposing Spirit/Ultimate with the highest BP and an opposing Nexus.",
-   "During Advent & During Brave [LV1][LV2][LV3] (Your Attack Step) When opposing Spirits/Ultimates/Nexuses are destroyed, by paying one cost, send an opposing Life to the Trash."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 7,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "Assault Contract",
+   "turn": "YOURS",
+   "counterGe": 6,
+   "orContract": "red"
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "DRAGON_CORES",
+      "n": 2,
+      "cost": true
+     },
+     {
+      "do": "REFRESH",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "bpRank": "highest",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_KILLED",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "advented": true,
+     "selfBraved": true
+    }
+   }
+  ]
  },
  {
   "id": "BS64-XV03",

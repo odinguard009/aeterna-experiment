@@ -168,3 +168,75 @@ FX_ACTIONS.LIFE_FILL = { chk: a => kwKeys(a, ['to']) && Number.isInteger(a.to) &
     if (n === 'pick') k = await takeCoresOf(c, F, { one: () => { p.life++; }, max: () => room }, 'To your Life');
     else { n = Math.min(Number(n) || 0, quick); while (k < n && p.reserve.n > 0) { p.reserve.n--; p.life++; k++; } for (const x of fieldList(p).filter(x => !isGW(x))) while (k < n && sp(x) > 0) { x.cores--; p.life++; k++; } }
     c.ctx.did = k > 0; if (!k) return; log(`${CARDS[c.src.id].name}: ${k} core${k === 1 ? '' : 's'} go to ${poss(p)} Life.`); checkDepletion(p); io.view({ type: 'board' }); await fireFx(p, 'LIFE_UP', null, {}); } };
+/* ---- v0.284.0 batch 6, part 2 (schema 702) ---- */
+/* Barrier: p.barrier = face-down cards that nothing else touches or uses (their own pile beside the Removed Zone, official Q&A BS64-087). When your Life would be reduced, each one added to the Hand
+   takes one off the PRINTED number: Life 1, two symbols and one Barrier still lose the Life. shortcut: not offered for a Life you pay yourself as a cost. */
+async function barrierGuard(D, hit) {
+  const L = D.barrier || [], m = Math.min(hit, D.life); if (m < 1 || !L.length) return m;
+  const max = Math.min(L.length, hit), least = hit - D.life + 1;      // fewer than that change nothing
+  let k = D.cpu ? (max >= least ? max : 0) : Number(await ask({ title: '🛡 Barrier', peek: true, html: `Your Life would be reduced by ${hit} (Life: ${D.life}). Add how many Barrier cards to your Hand? Each one reduces one less Life.`, buttons: Array.from({ length: max }, (_, i) => ({ label: String(max - i), cls: 'primary', value: max - i })).concat([{ label: 'None', cls: 'cancel', value: 0 }]) }, D.key)) || 0;
+  k = Math.max(0, Math.min(k, max)); if (!k) return m;
+  for (let i = 0; i < k; i++) D.hand.push(L.shift()); log(`Barrier: ${who(D)} ${D.cpu ? 'adds' : 'add'} ${k} card${k === 1 ? '' : 's'} to the Hand, ${k} less Life reduced.`); io.view({ type: 'board' });
+  return Math.min(hit - k, D.life);
+}
+const contractSpirits = p => fieldList(p).flatMap(x => [x].concat(x.under || [])).filter(x => CARDS[x.id].contract && CARDS[x.id].type === 'Spirit');
+FX_ACTIONS.BARRIER = { chk: a => kwKeys(a, []), txt: () => 'for each Contract Spirit you control (pre-advent cards included), put a card from your decktop face-down as a Barrier (up to three)',
+  can: c => c.p.deck.length > 0 && (c.p.barrier || []).length < 3 && contractSpirits(c.p).length > 0,
+  run: async c => { const L = c.p.barrier = c.p.barrier || [], k = Math.min(contractSpirits(c.p).length, 3 - L.length, c.p.deck.length); c.ctx.did = k > 0; if (k < 1) return; L.push(...c.p.deck.splice(0, k)); log(`${CARDS[c.src.id].name}: ${k} Barrier card${k === 1 ? '' : 's'} (${L.length} in all).`); io.view({ type: 'board' }); } };
+/* HAND_DECK_TO_TRASH {n, limit?: uses per turn of this card}: "send n cards in total from your Hand and decktop to the Trash" (all n or nothing) */
+FX_ACTIONS.HAND_DECK_TO_TRASH = { chk: a => kwKeys(a, ['n', 'limit']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (a.limit == null || (Number.isInteger(a.limit) && a.limit >= 1 && a.limit <= 5)), txt: a => `send ${a.n} cards in total from your Hand and decktop to the Trash${a.limit ? ` (up to ${a.limit} times per turn)` : ''}`,
+  can: (c, a) => !(a.limit && c.src.hdT === G.turnNo && c.src.hdN >= a.limit) && c.p.hand.filter(x => x !== c.src).length + c.p.deck.length >= a.n,
+  run: async (c, a) => {
+    c.ctx.did = false; if (!FX_ACTIONS.HAND_DECK_TO_TRASH.can(c, a)) return; const H = () => c.p.hand.filter(x => x !== c.src), got = [], low = Math.max(0, a.n - c.p.deck.length), high = Math.min(a.n, H().length);
+    let k = c.p.cpu ? Math.max(low, c.p.deck.length > a.n + 8 ? 0 : Math.min(high, 1)) : low === high ? low : Number(await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, html: `How many of the ${a.n} cards come from your Hand? The rest comes from the top of your Deck.`, buttons: Array.from({ length: high - low + 1 }, (_, i) => ({ label: String(low + i), cls: 'primary', value: low + i })) }, c.p.key)); if (!(k >= low && k <= high)) k = low;
+    for (let i = 0; i < k; i++) { const L = H(), t = c.p.cpu ? L[L.length - 1] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Send which card from your Hand to the Trash (${i + 1}/${k})?`) || L[0]; removeFrom(c.p.hand, t); got.push(t); }
+    got.push(...c.p.deck.splice(0, a.n - k)); c.p.trash.push(...got); c.src.hdN = c.src.hdT === G.turnNo ? c.src.hdN + 1 : 1; c.src.hdT = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${got.map(x => CARDS[x.id].name).join(', ')} sent to the Trash.`); io.view({ type: 'board' }); } };
+/* OPP_LV_COST_UP {n, pick:true}: "during this battle, increase the LV cost of an opposing Spirit/Nexus by n" (the card is chosen; a Grandwalker Nexus is no target) */
+{ const X = FX_ACTIONS.OPP_LV_COST_UP, { chk, txt, cands, can, run } = X, bare = a => { const q = Object.assign({}, a); delete q.pick; return q; };
+  X.chk = a => (a.pick == null || a.pick === true) && chk(bare(a)); X.txt = a => a.pick ? `during this battle, the LV cost of an opposing Spirit/Nexus gets +${a.n || 1}` : txt(a);
+  X.cands = (c, a) => !a || !a.pick ? cands(c, a) : c.opp.spirits.filter(t => CARDS[t.id].type === 'Spirit').concat(c.opp.nexus.filter(t => !isGW(t))).filter(t => !fxImmune(c.opp, t) && !flagActive(c.opp, 'LV_COST_FIXED', t));
+  X.can = (c, a) => a && a.pick ? !!G.attacker && X.cands(c, a).length > 0 : can(c, a);
+  X.run = async (c, a) => {
+    if (!a.pick) return run(c, a); const L = X.can(c, a) ? X.cands(c, a) : []; c.ctx.did = false; if (!L.length) return; const need = t => totalCores(t) - CARDS[t.id].levels[0].cores - a.n;
+    const t = c.p.cpu ? L.slice().sort((x, y) => (need(y) < 0 ? 1 : 0) - (need(x) < 0 ? 1 : 0) || bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit/Nexus whose LV cost gets +${a.n || 1}.`); if (!t) return;
+    c.opp.lvCostUp = (c.opp.lvCostUp || []).filter(x => x.turn === G.turnNo).concat({ turn: G.turnNo, battle: G.battleNo, uid: t.uid, n: a.n || 1, match: null, nexus: CARDS[t.id].type === 'Nexus', src: { id: c.src.id, uid: c.src.uid } });
+    c.ctx.did = true; log(`${CARDS[c.src.id].name}: the LV cost of ${CARDS[t.id].name} gets +${a.n || 1} during this battle.`); checkDepletion(c.opp); io.view({ type: 'board' }); }; }
+/* DRAGON_CORES {n}: "send n cores from your Counter Area / Spirits to this Spirit" (Dragon Awaken; all n or nothing). A Spirit may give its last core and is depleted; the CPU takes spare cores, then counters. */
+FX_ACTIONS.DRAGON_CORES = { chk: a => kwKeys(a, ['n']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5, txt: a => `send ${a.n} cores from your Counter Area/Spirits to this Spirit`,
+  can: (c, a) => fieldList(c.p).includes(c.src) && c.p.count + awakenFrom(c).reduce((t, x) => t + (c.p.cpu ? Math.min(spare(x), x.cores) : x.cores), 0) >= a.n,
+  run: async (c, a) => {
+    c.ctx.did = false; if (!FX_ACTIONS.DRAGON_CORES.can(c, a)) return; const p = c.p, F = () => awakenFrom(c).filter(x => !p.cpu || spare(x) > 0);
+    for (let i = 0; i < a.n; i++) {
+      const L = F(); let t = null;
+      if (p.cpu) t = L[0] || null;
+      else if (L.length && (!p.count || await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, html: `Core ${i + 1} of ${a.n}: from where?`, buttons: [{ label: 'One of your Spirits', cls: 'primary', value: 'spirit' }, { label: `Counter Area (${p.count})`, cls: 'purple', value: 'count' }] }, p.key) !== 'count')) t = await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit that gives a core.`) || (p.count ? null : L[0]);
+      if (t) { coreEv(p, 'core', t.uid, c.src.uid, i); t.cores--; } else p.count--;
+      c.src.cores++; }
+    c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${a.n} cores sent to this Spirit.`); coresSent(p, c.src, a.n); checkDepletion(p); io.view({ type: 'board' }); } };
+/* REUSE_FX {action}: "activate one of your <keyword> effects, ignoring its once per turn" (the effect of a Field card that holds that action) */
+FX_ACTIONS.REUSE_FX = { chk: a => kwKeys(a, ['action']) && !!FX_ACTIONS[a.action], txt: a => `activate one of your effects "${FX_ACTIONS[a.action].txt({ n: 2 })}", ignoring its once per turn`,
+  list: (c, a) => fieldList(c.p).flatMap(f => fxEntries(f).filter(({ e }) => e.trigger === 'ACTIVATE' && (!e.lv || e.lv.includes(lvNo(f))) && JSON.stringify(e.actions).includes(`"do":"${a.action}"`) && fxIf(c.p, c.opp, e.if || {}, { selfInst: f }) && actCan({ p: c.p, opp: c.opp, src: f, ctx: {} }, e.actions[0].do === 'BY' ? e.actions[0].cost : e.actions[0])).map(({ e }) => ({ f, e }))),
+  can: (c, a) => FX_ACTIONS.REUSE_FX.list(c, a).length > 0,
+  run: async (c, a) => { const L = FX_ACTIONS.REUSE_FX.list(c, a); c.ctx.did = false; if (!L.length) return; const t = c.p.cpu || L.length === 1 ? L[0].f : await fxPickTarget(c, L.map(x => x.f), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit whose effect activates again.`), o = L.find(x => x.f === t); if (!o) return;
+    await runActions({ p: c.p, opp: c.opp, src: o.f, ctx: {} }, o.e, 'ACTIVATE'); c.ctx.did = true; } };
+/* trigger OPP_KILLED: "when you destroy opposing Spirits / Ultimates / Nexuses" (by an effect or a BP comparison): once for everything one effect destroys (official Q&A BS64-XV01) */
+FX_TRIGGERS.push('OPP_KILLED', 'LV_BECOMES', 'BATTLE_OVER'); Object.assign(FX_TRIGGER_TEXT, { OPP_KILLED: 'When you destroy opposing Spirits/Ultimates/Nexuses', LV_BECOMES: 'When your Spirit becomes LV2/LV3 via your effects', BATTLE_OVER: 'At the end of a battle' });
+{ const base = evPush; evPush = ev => { base(ev); if ((ev.type === 'OPP_DIED' || (ev.type === 'NEXUS_DIED' && !ev.left && !['Spirit', 'Ultimate'].includes(CARDS[ev.inst.id].type))) && G.fxBy !== ev.key && !G.evQ.some(x => x.type === 'FX' && x.trig === 'OPP_KILLED' && x.key !== ev.key)) G.evQ.push({ type: 'FX', key: other(ev.key), trig: 'OPP_KILLED', src: null, ctx: { subject: ev.inst } }); }; }
+/* trigger LV_BECOMES: one of your Spirits is LV2 or LV3 after your effect and had another level before (up or down: official Q&A BS66-001) */
+{ const base = runAct; runAct = async (c, a) => {
+  if (!G || !zoneHears(c.p, 'LV_BECOMES')) return base(c, a); const was = new Map(c.p.spirits.map(s => [s, lvNo(s)])), r = await base(c, a); if (!G || G.over) return r;
+  const t = c.p.spirits.find(s => was.has(s) && CARDS[s.id].type === 'Spirit' && lvNo(s) !== was.get(s) && [2, 3].includes(lvNo(s))); if (t) G.evQ.push({ type: 'FX', key: c.p.key, trig: 'LV_BECOMES', src: null, ctx: { subject: t } }); return r; }; }
+/* STATIC SOUL_OWN_DEPLETED {match} to own: "your <match> depleted by your effects can enter the Soul State" (02aa soulInstead). STATIC OUGI_FREE to own: "your Dark Ougi - Hell / Heaven activate ignoring their conditions" (fieldOnly) */
+STATIC_FLAGS.push('SOUL_OWN_DEPLETED', 'OUGI_FREE'); STATIC_PARSE.SOUL_OWN_DEPLETED = (e, o) => { if (e.to !== 'own' || !hasMatch(e.match)) return 'needs to:"own" and a "match"'; o.match = e.match; return null; }; STATIC_PARSE.OUGI_FREE = e => e.to === 'own' ? null : 'needs to:"own"';
+{ const X = FX_COND2.fieldOnly, is = X.is; X.is = (o, v, x) => (v.with !== 'field' && !!x && !!x.selfInst && CARDS[x.selfInst.id].type === 'Spirit' && flagActive(o, 'OUGI_FREE', x.selfInst)) || is(o, v, x); }
+/* SHOOT {any:true}: "discard any number of face-down cards" (Fast Draw X); ctx.shotN = how many, read by per {type:'Shot'} */
+{ const X = FX_ACTIONS.SHOOT, { chk, txt, can, run } = X, one = a => ({ do: 'SHOOT', n: 1, match: a.match });
+  X.chk = a => a.any == null ? chk(a) : a.any === true && a.n == null && kwKeys(a, ['any', 'match']) && hasMatch(a.match); X.txt = a => a.any ? 'discard any number of face-down cards from under your matching card' : txt(a); X.can = (c, a) => can(c, a.any ? one(a) : a);
+  X.run = async (c, a) => { if (!a.any) return run(c, a); const have = X.pool(c, a).length; c.ctx.did = false; c.ctx.shotN = 0; if (!have) return;
+    const n = c.p.cpu ? have - have % 3 : Number(await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, html: `Discard how many of the ${have} face-down cards?`, buttons: Array.from({ length: have }, (_, i) => ({ label: String(have - i), cls: 'primary', value: have - i })).concat([{ label: 'None', cls: 'cancel', value: 0 }]) }, c.p.key)) || 0;
+    if (n < 1) return; await run(c, { do: 'SHOOT', n: Math.min(n, have, 10), match: a.match }); c.ctx.shotN = Math.min(n, have, 10); }; }
+PER_TYPES.push('Shot'); PER_TXT.Shot = 'cards discarded this way'; { const base = perCount; perCount = (owner, q, opp, ctx) => q.type === 'Shot' ? (ctx && ctx.shotN) || 0 : base(owner, q, opp, ctx); }
+/* conditions: trashSameGe n = "n or more cards with the same name in your Trash"; battleMagic <match> = "you used a <match> Magic card in this battle" */
+const FX_COND11 = { trashSameGe: { ok: v => Number.isInteger(v) && v >= 2 && v <= 10, is: (o, v) => { const m = {}; return o.trash.some(x => (m[CARDS[x.id].name] = (m[CARDS[x.id].name] || 0) + 1) >= v); } },
+  battleMagic: { ok: v => hasMatch(v), is: (o, v) => (G.battleMagic || []).some(x => x.key === o.key && fxMatch(CARDS[x.inst.id], v)) } };
+Object.assign(FX_COND2, FX_COND11); for (const k of Object.keys(FX_COND11)) FX_COND_KEYS.add(k);

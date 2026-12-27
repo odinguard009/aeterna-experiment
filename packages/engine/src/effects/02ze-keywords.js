@@ -1,6 +1,6 @@
 /* Keywords of the sets before BS60 (v0.284.0, "the platform first"): Evolution, Friend, My Unit, Catalyze, Ultimate Trigger family, Trigger Counter, Zero Counter,
    Summon Bolt, Unsheathe, Armed Intervention, Soul Drive, A.T. Field. Rules: docs/ai/effect-format.md, "Schema 696". */
-const kwKeys = (a, L) => Object.keys(a).every(k => k === 'do' || k === 'if' || L.includes(k));
+const kwKeys = (a, L) => Object.keys(a).every(k => k === 'do' || k === 'if' || (k === 'cost' && a.cost === true) || L.includes(k));
 /* what p could pay for if these Spirits were already back in the Hand (their cores are in the Reserve then) */
 function asIfReturned(p, L, fn) {
   const was = p.spirits.slice(), n = p.reserve.n, soul = p.reserve.soul;
