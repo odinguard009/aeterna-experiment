@@ -2102,17 +2102,88 @@
  },
  {
   "id": "BS62-CX02",
-  "fxComplete": false,
-  "residual": [
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your Spirits with AFO are summoned, your counter +1.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Your Turn) Once per turn, you can return an \"Azure Wave\" family Spirit card from your Trash to the Hand. Then, you can summon a Cost 3 or less Spirit card with AFO from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 5000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "soul",
+    "match": {
+     "type": "Spirit",
+     "keyword": "AFO"
+    },
+    "noStack": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "(Can't Stack) When your Spirits with AFO are summoned, your counter +1."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "type": "Spirit",
+     "keyword": "AFO"
+    },
+    "noStack": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "(Can't Stack) When your Spirits with AFO are summoned, your counter +1."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "once": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Azure Wave"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "keyword": "AFO"
+      },
+      "costLe": 3,
+      "may": true
+     }
+    ],
+    "raw": "Once per turn, you can return an \"Azure Wave\" family Spirit card from your Trash to the Hand. Then, you can summon a Cost 3 or less Spirit card with AFO from your Hand, without paying the cost."
+   }
+  ]
  },
  {
   "id": "BS62-X01",

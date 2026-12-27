@@ -153,7 +153,7 @@ function parseEffects(arr) {
     if (e.flag === 'REMAIN_MILL_OPP' && Number.isInteger(e.n)) o.n = e.n;
     if (e.trigger === 'STATIC' && e.flag != null) {
       if (!STATIC_FLAGS.includes(e.flag)) return { error: `STATIC "flag" must be one of ${STATIC_FLAGS.join(', ')}` };
-      o.flag = e.flag; if (e.zone === 'mirage' || e.zone === 'field') o.zone = e.zone; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH' && e.flag !== 'CORE_CAP') return { error: 'STATIC "to":"opp" is not read for this flag' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) { o.braved = true; if (e.braveSide) o.braveSide = e.braveSide; } if (e.nexusBrave) o.nexusBrave = true;      // v0.60 [When Braved] static effects
+      o.flag = e.flag; if (e.zone === 'mirage' || e.zone === 'field' || (e.zone === 'removed' && e.flag === 'UNAFFECTED' && e.to === 'own')) o.zone = e.zone; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH' && e.flag !== 'CORE_CAP') return { error: 'STATIC "to":"opp" is not read for this flag' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) { o.braved = true; if (e.braveSide) o.braveSide = e.braveSide; } if (e.nexusBrave) o.nexusBrave = true;      // v0.60 [When Braved] static effects
       if (e.flag === 'UNAFFECTED' && e.exceptOwn === true) o.exceptOwn = true;      // v566 unaffected by every effect except its own (own side too)
       if (e.spiritFx === true && e.flag === 'NO_END_ATTACK') o.spiritFx = true;      // v623 "can't end the Attack Step via Spirit effects"
       if (e.flag === 'UNAFFECTED' && e.soulToo === true) o.soulToo = true;      // v460 also while in Soul State
@@ -172,6 +172,7 @@ function parseEffects(arr) {
         if (!['cores', 'mill', 'bp', 'bpMinus', 'exhaust', 'refresh'].includes(e.kind)) return { error: 'CHARGE "kind" must be cores, mill, bp, bpMinus, exhaust or refresh' };
         if (!Number.isInteger(e.n) || e.n < 1 || e.n > 30000) return { error: 'CHARGE needs a whole-number "n"' };
         o.kind = e.kind; o.n = e.n; if (e.noUlt === true) o.noUlt = true; if (e.perCounter === true) o.perCounter = true;      // v615
+        if (e.match != null) { if (!hasMatch(e.match)) return { error: 'CHARGE "match" must be a match (the card whose effect it is)' }; o.match = e.match; }      // v704
       }
       if (e.flag === 'FREE_REDUCTION' && e.noStack === true) o.noStack = true;
       if (e.flag === 'FREE_REDUCTION' && e.colors != null) { if (!Array.isArray(e.colors) || !e.colors.length || !e.colors.every(x => x === 'ultimate' || COLORS.includes(x))) return { error: 'FREE_REDUCTION "colors" must be a list of colors' }; o.colors = e.colors.slice(); }

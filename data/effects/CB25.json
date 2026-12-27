@@ -286,6 +286,89 @@
   ]
  },
  {
+  "id": "CB25-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 2
+     },
+     {
+      "do": "DESTROY",
+      "coresLe": 3,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Milled",
+        "family": "Tekkadan"
+       }
+      }
+     }
+    ],
+    "raw": "Discard two cards from your decktop, and for each \"Tekkadan\" family card discarded, destroy an opposing Spirit with three cores or less on it."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 2
+     },
+     {
+      "do": "DESTROY",
+      "coresLe": 3,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Milled",
+        "family": "Tekkadan"
+       }
+      }
+     }
+    ],
+    "raw": "Discard two cards from your decktop, and for each \"Tekkadan\" family card discarded, destroy an opposing Spirit with three cores or less on it."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2,
+      "nexus": true
+     }
+    ],
+    "raw": "Send two cores from the opposing Field to the Reserve."
+   }
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 3,
+   "color": [
+    "purple"
+   ]
+  }
+ },
+ {
   "id": "CB25-022",
   "fxComplete": true,
   "highSpeed": true,
@@ -939,13 +1022,64 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave in Spirit condition can't attack/block.",
-   "During Brave",
-   "While braved to \"Chuchu's\", while your Hand is five or less, your Hand is unaffected by opposing effects.",
-   "During Brave (Your Attack Step)",
-   "When your \"School\" family Spirit attacks, send three cores from any opposing Grandwalker Nexuses to the Void."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1
+    ],
+    "raw": "This Brave in Spirit condition can't attack/block."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self",
+    "lv": [
+     1
+    ],
+    "raw": "This Brave in Spirit condition can't attack/block."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "if": {
+     "handLe": 5,
+     "selfIs": {
+      "name": [
+       "Chuchu's"
+      ]
+     }
+    },
+    "raw": "While braved to \"Chuchu's\", while your Hand is five or less, your Hand is unaffected by opposing effects."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "braved": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "School"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "spread": true
+     }
+    ],
+    "raw": "When your \"School\" family Spirit attacks, send three cores from any opposing Grandwalker Nexuses to the Void."
+   }
   ]
  },
  {

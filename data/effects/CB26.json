@@ -761,6 +761,89 @@
   ]
  },
  {
+  "id": "CB26-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Mr. BLACK",
+        "HE IS THOMAS",
+        "Buddy System"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Add a \"Mr. BLACK\"/\"HE IS THOMAS\"/\"Buddy System\" among them to your Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "re",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Mr. BLACK",
+        "HE IS THOMAS",
+        "Buddy System"
+       ]
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "NO_BURST_BY_THIS"
+     }
+    ],
+    "raw": "Once per turn, you can activate this Spirit's (When Summoned) effect. The opponent can't activate Burst effects via this effect."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "re",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Mr. BLACK",
+        "HE IS THOMAS",
+        "Buddy System"
+       ]
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "NO_BURST_BY_THIS"
+     }
+    ],
+    "raw": "Once per turn, you can activate this Spirit's (When Summoned) effect. The opponent can't activate Burst effects via this effect."
+   }
+  ]
+ },
+ {
   "id": "CB26-054",
   "fxComplete": true,
   "contractAdvent": {

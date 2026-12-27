@@ -1315,11 +1315,89 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set {{Load|1}} (When Set) Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition.",
-   "[LV1][LV2] (When Summoned/Attacks) Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "FACE_DOWN",
+      "n": 1,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "sa",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "from": "handOrSoul",
+      "may": true
+     }
+    ],
+    "raw": "Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "sa",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "from": "handOrSoul",
+      "may": true
+     }
+    ],
+    "raw": "Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
+   }
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS63-042",
@@ -1415,10 +1493,112 @@
   "mechanics": [
    "Fast Draw"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Fast Draw|1}} (When Summoned/Attacks) Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit.",
-   "[LV2][LV3] Give every Spirit with Load/Fast Draw you control: \"{{ua|Purple/Green/Blue}} This Spirit is unaffected by opposing Purple/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\""
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SHOOT",
+       "n": 1,
+       "match": {
+        "name": [
+         "The PartnerBurai Vrick"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "VOID_TO_SELF",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SHOOT",
+       "n": 1,
+       "match": {
+        "name": [
+         "The PartnerBurai Vrick"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "VOID_TO_SELF",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "keywordAny": [
+      "Load",
+      "Fast Draw"
+     ]
+    },
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "raw": "Give every Spirit with Load/Fast Draw you control: \"{{ua|Purple/Green/Blue}} This Spirit is unaffected by opposing Purple/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\""
+   }
   ]
  },
  {
@@ -1819,10 +1999,75 @@
   "mechanics": [
    "Load"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Load|1}} (When Deployed) You can summon one of your “The PartnerBurai Vrick” that is in Soul State/Hand, without paying the cost. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. When you've done so, your counter +1.",
-   "[LV2] (Your Main Step) You can summon one of your “The PartnerBurai Vrick” that is in Soul State by paying two costs. When you've done so, your counter +1."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "from": "handOrSoul",
+      "may": true
+     },
+     {
+      "do": "FACE_DOWN",
+      "n": 1,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can summon one of your “The PartnerBurai Vrick” that is in Soul State/Hand, without paying the cost. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. When you've done so, your counter +1."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN"
+    ],
+    "lv": [
+     2
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SOUL_SUMMON",
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "pay": true,
+      "payN": 2
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can summon one of your “The PartnerBurai Vrick” that is in Soul State by paying two costs. When you've done so, your counter +1."
+   }
   ]
  },
  {
@@ -1921,11 +2166,66 @@
    "effect": "DRAW",
    "value": 1
   },
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 3 ()}} During Set (When Set) Send a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.",
-   "During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "if": {
+       "controlName": "The OracleTwentyOnePillars XV The Devil"
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1,
+      "if": {
+       "not": {
+        "controlName": "The OracleTwentyOnePillars XV The Devil"
+       }
+      }
+     }
+    ],
+    "raw": "Send a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.",
+    "spiritOnly": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 0,
+      "untilOne": true,
+      "if": {
+       "milledFamily": "Blood Crystal"
+      }
+     }
+    ],
+    "raw": "Once per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains."
+   }
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "purple": 2
+   }
+  }
  },
  {
   "id": "BS63-085",

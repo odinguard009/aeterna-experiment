@@ -35,7 +35,7 @@ HEAD_RE, hasHead, fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 ## packages/engine/src/effects/02b-effects-actions.js (161 lines, ~7.5k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (394 lines, ~14.9k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (395 lines, ~15k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
 ## packages/engine/src/effects/02d-effects-resolve.js (540 lines, ~13.8k tokens)
@@ -149,8 +149,8 @@ lifeWentDown, quantumN, handToBottomAll, shieldOn, shieldHit, flashSpeedSummon, 
 ## packages/engine/src/effects/02zn-keywords-9.js (63 lines, ~2.6k tokens)
 rebirthJoin, magAccOut, turnCut, redLock
 
-## packages/engine/src/effects/02zo-cards-287.js (15 lines, ~0.5k tokens)
-lifeBack
+## packages/engine/src/effects/02zo-cards-287.js (40 lines, ~1.3k tokens)
+lifeBack, REM_IDS, removedGuard, setOnlyKw, FX_COND13
 
 ## packages/engine/src/core/03-imported-cards.js (281 lines, ~10.5k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens

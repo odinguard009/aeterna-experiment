@@ -875,3 +875,9 @@ Built in `02zo-cards-287.js`; tests in `tests/unit/k_cards_287.test.mjs`.
 - Trigger `OPP_ORACLE` (Field or `zone: "trash"`): the opponent Core Charges, also when no card matched. Actions `LIFE_BACK_TURN` (each Life the opponent takes this turn comes back), `UNAFFECTED_ALL_TURN {match}` (all your matching Spirits, later ones too).
 - `contractAdvent.freeTrashGe`: no Soul Core needed (once per turn, same name) while the opposing Trash holds that many cards. `DESTROY_TOTAL {selfCost, noBraveCost}`. `nexusBrave` also for STATIC `HAND_UNAFFECTED`.
 - "When your X Spirit reduces the opposing Life" without "by its attack" also hears the effects of that Spirit: `lifeFx: "by"` (Excite, official Q&A of BS49-X08).
+
+## Schema 704 (v0.287.0)
+Also in `02zo-cards-287.js`; tests in `tests/unit/k_cards_287b.test.mjs`.
+- STATIC `CHARGE {match}`: only the effects of your matching cards reach further. STATIC `UNAFFECTED {to: "own", zone: "removed"}`: works while the card lies on your Removed Zone.
+- `zone: "soul"` also for `ALLY_SUMMONED`. `DESTROY_OWN_NEXUS {match}`. Condition `ctrlTwo [match, match]`: two different cards of yours. `NO_BURST_BY_THIS` after a draw or reveal: that Hand increase sets off no opposing Burst.
+- Load / Fast Draw printed only on a "During Set" effect does not count for a card on the Field (official Q&A of BS63-041).

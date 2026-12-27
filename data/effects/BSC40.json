@@ -1147,6 +1147,80 @@
   ]
  },
  {
+  "id": "BSC40-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SUMMON_HAND",
+       "match": {
+        "name": [
+         "Pentan"
+        ],
+        "notName": [
+         "The Wonderland Trump Pentans"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "counterGe": 8
+      }
+     }
+    ],
+    "raw": "Once per turn, by summoning a “Pentan” from your Hand without paying the cost, this Spirit refreshes. Then, if you have eight counters or more, send an opposing Life to the Reserve."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "max": 6,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "name": [
+          "Pentan"
+         ],
+         "notName": [
+          "The Wonderland Trump Pentans"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "raw": "For each “Pentan” Spirit you control, your counter +2 (Max. up to 6 counters)."
+   }
+  ]
+ },
+ {
   "id": "BSC40-057",
   "fxComplete": true,
   "effects": [

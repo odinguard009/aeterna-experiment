@@ -427,7 +427,7 @@ function freeRedSyms(p, card) {
 }
 /* v671 a Spirit that is given Clash ("Give all your <X> Spirits Clash": STATIC MUST_BLOCK to:'own' on a card that prints Clash, or GRANT_FLAG) is a Spirit with Clash */
 const clashGiven = i => { const o = ownerOf(i); return !!o && flagActive(o, 'MUST_BLOCK', i, (e, h) => e.granted === true || (e.to === 'own' && !!h && cardHasKeyword(CARDS[h.id], 'Clash'))); };
-const instKeyword = (card, i, kw) => cardHasKeyword(card, kw) || (!!i && !!G && /^(clash|rage)$/i.test(kw) && clashGiven(i));
+const instKeyword = (card, i, kw) => (cardHasKeyword(card, kw) && !setOnlyKw(card, i, kw)) || (!!i && !!G && /^(clash|rage)$/i.test(kw) && clashGiven(i));
 /* v671 DESTROY_BOTH {n, bpLe, draw}: "Target a total of n <bpLe> BP or less Spirits you or the opponent controls. Destroy them. For each Spirit destroyed, draw a card" (own Spirits count and must be named, Q31889) */
 FX_ACTIONS.DESTROY_BOTH = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000 && (a.draw == null || a.draw === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'bpLe', 'draw'].includes(k)),
   txt: a => `destroy a total of ${a.n} ${a.bpLe} BP or less Spirits on both sides${a.draw ? ' and draw a card for each one destroyed' : ''}`, can: () => true,

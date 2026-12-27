@@ -61,7 +61,7 @@ function fxMatch(card, m, inst) {
   if (m.familyAll && !m.familyAll.every(n => cfam(card, inst).includes(n))) return false;
   if (m.keyword && !instKeyword(card, inst, m.keyword)) return false;
   if (m.notKeyword && [].concat(m.notKeyword).some(k => cardHasKeyword(card, k))) return false;
-  if (m.keywordAny && !m.keywordAny.some(k => cardHasKeyword(card, k))) return false;
+  if (m.keywordAny && !m.keywordAny.some(k => cardHasKeyword(card, k) && !setOnlyKw(card, inst, k))) return false;
   if (m.noText) { const t = String(card.desc || card.text || '').trim(); if (t && t !== 'Vanilla card (no effect text).') return false; }      // v0.90 S1 'with no printed effects'
   if (!m.name && !m.family) return true;
   return [].concat(m.name || []).some(n => nameHas(card.name + alsoNamed(card, inst), n)) || [].concat(m.family || []).some(n => cfam(card, inst).includes(n));
@@ -282,7 +282,7 @@ function flagActiveField(owner, flag, subject, pred) {
   for (const side of [owner, opp]) for (const src of fieldMagOn(side)) {      // v0.183 to:'all' reaches the Spirits of both players ("Cost 0/3 Spirits can't attack/block")
     const L = lvNo(src), sideOpp = side === owner ? opp : owner;
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== flag || e.zone === 'mirage' || (e.zone === 'field') !== !!(side.fieldMag || []).includes(src) || (pred && !pred(e, src))) continue;      // zone mirage: only while set as Mirage (flagActive)
+      if (e.trigger !== 'STATIC' || e.flag !== flag || e.zone === 'mirage' || e.zone === 'removed' || (e.zone === 'field') !== !!(side.fieldMag || []).includes(src) || (pred && !pred(e, src))) continue;      // zone mirage: only while set as Mirage (flagActive)
       if (side !== owner ? e.to !== 'all' && e.to !== 'opp' : e.to === 'opp') continue;     
       if ((e.lv && !e.lv.includes(L)) || (e.returnBy && !returnBy(e))) continue;
       if ((e.oc && !ocActive(src)) || (e.attackingOnly && subject !== G.attacker)) continue;

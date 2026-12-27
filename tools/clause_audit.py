@@ -123,6 +123,8 @@ def ultimate_reach(c):
     mg = c.get('magic') or {}
     for e in (c.get('effects') or []) + [c.get('burst') or {}] + (list(mg['by'].values()) if mg.get('by') else [mg]):
         if not isinstance(e, dict) or e.get('spiritOnly') or (e.get('match') or {}).get('noUlt'): continue
+        raw = TEMPL.sub(' ', e.get('raw') or '')      # an effect whose own sentence names Ultimates and no lone Spirit reaches both
+        if re.search(r'\bUltimates?\b', raw) and not any(r.search(x) for x in re.split(r'\. |, |\[LV|\]|: ', raw) if 'Ultimate' not in x for r in (U_OPP, U_OWN)): continue
         if own and (e.get('trigger') == 'STATIC' and e.get('to') in ('own', 'all') or str(e.get('trigger')).startswith('ALLY_') and not e.get('self') and e.get('trigger') != 'ALLY_LIFE_HIT') and not U_SAFE.search(json.dumps(e.get('match') or {})): out.append(('ULTIMATE', e['trigger']))
         for a in flat({k: v for k, v in e.items() if k != 'raw'}):
             if not U_SAFE.search(json.dumps(a)) and (opp and A_OPP.match(a['do']) or own and A_OWN.match(a['do'])): out.append(('ULTIMATE', a['do']))
