@@ -869,6 +869,7 @@ body:has(#tmr-chip) #mclk-chip{right:76px}
 /* Fixed field slots (2026-11-12): an empty kept slot (13-render.js fieldSlots) shows a faint dashed card outline; the PC hand tag sits at the right edge of the Nexus row so it never covers a slot; the phone row starts at the left so a new card never moves the others. Revert with the "battle field: fixed card slots" commit. */
 #view-playmat .field-row .fgap::before{content:'';height:92%;aspect-ratio:63/88;border:1px dashed var(--ae-line2,#ffffff40);border-radius:6px;opacity:.45}
 html.layout-pc #view-playmat .nx-tag{left:auto;right:12px}
+html.layout-pc #view-playmat .nx-tag.cpu,html.layout-pc #view-playmat .opp-hand-pill:not(.nx-tag){left:12px;right:auto} html.layout-pc #view-playmat .opp-hand-pill:not(.nx-tag){transform:none}   /* owner 2026-12-27: the CPU's hand tag mirrors yours. Revert: delete this line and the .cpu line of fitNxTags */
 /* owner 2026-11-15 (PF8 g): the phone row is centred again while it fits (auto margins, styles.css .field-row); it scrolls from the left once it overflows */
 /* PF9 item 4: columns follow the text size (2 at 360 px or larger text, 3 at 410 px), the label starts at the left edge when it still overflows (safe center). Revert: repeat(3,minmax(0,1fr)) and justify-content:center. */
 /* Owner 2026-11-15 (phone buttons): the filter rows of Deck Builder and Library are an even 3-column grid on a phone instead of a

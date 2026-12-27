@@ -16,6 +16,7 @@ function fitNxTags() {
     const tag = /** @type {HTMLElement | null} */ (w.querySelector('.nx-tag')), cs = w.querySelectorAll('.field-row > :not(.empty-note)'); if (!tag) continue;
     if (cs.length < 2) { tag.style.removeProperty('left'); continue; }
     const wr = w.getBoundingClientRect(), r = cs[cs.length - 1].getBoundingClientRect();
+    if (tag.classList.contains('cpu')) { tag.style.left = Math.max(8, cs[0].getBoundingClientRect().left - wr.left - 24 - tag.offsetWidth) + 'px'; continue; }      // owner 2026-12-27: the CPU's tag mirrors yours (left of its first Nexus slot)
     tag.style.left = Math.max(0, Math.min(r.right - wr.left + 24, wr.width - tag.offsetWidth - 8)) + 'px';
   }
 }
