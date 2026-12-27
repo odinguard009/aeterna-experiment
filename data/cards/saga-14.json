@@ -4916,7 +4916,8 @@
        "if": {
         "hasNameAny": "The Eagle Partner, Gut"
        },
-       "max": 3
+       "max": 3,
+       "addMay": true
       }
      ]
     },

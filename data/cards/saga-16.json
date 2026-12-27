@@ -2147,7 +2147,8 @@
         "Imagine",
         "Olym"
        ]
-      }
+      },
+      "alsoMay": true
      },
      {
       "do": "COUNTER",
@@ -2214,7 +2215,8 @@
         "Imagine",
         "Olym"
        ]
-      }
+      },
+      "alsoMay": true
      },
      {
       "do": "COUNTER",
@@ -9643,7 +9645,8 @@
         "Nexus",
         "Magic"
        ]
-      }
+      },
+      "alsoMay": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add either a \"Devotee\" family Yellow Rebirth card, or a \"Prismwing\" family Spirit card with Mani to the Hand. Discard any remaining cards."
