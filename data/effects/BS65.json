@@ -711,10 +711,59 @@
   "mechanics": [
    "Excite"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand.",
-   "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void each to this Spirit and a \"Zero Contract\" family Spirit you control."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "lifeFx": "by",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 5
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Zero Contract"
+       ]
+      }
+     }
+    ],
+    "raw": "Your counter +1. Then, put a core from the Void each to this Spirit and a \"Zero Contract\" family Spirit you control."
+   }
   ]
  },
  {
@@ -745,15 +794,91 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Zero Contract & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand.",
-   "[LV1][LV2] (When Advents/Attacks) Your counters +1. Then, for every three counters you have, return an opposing Spirit/Ultimate to the deckbottom."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 8000
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "lifeFx": "by",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 3
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      }
+     }
+    ],
+    "raw": "Your counters +1. Then, for every three counters you have, return an opposing Spirit/Ultimate to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      }
+     }
+    ],
+    "raw": "Your counters +1. Then, for every three counters you have, return an opposing Spirit/Ultimate to the deckbottom."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Zero Contract"
+   ],
+   "counterGe": 1,
+   "turn": "YOURS"
   }
  },
  {
@@ -891,15 +1016,102 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Artificial Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can reveal two cards from your decktop. Add an \"Azure Wave\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards.",
-   "During OC [LV1][LV2] (When Attacks) Once per turn, discard two cards from the opposing decktop, and this Spirit refreshes."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 8,
    "bp": 8000
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ],
+       "family": [
+        "Azure Wave"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "During Advent [LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can reveal two cards from your decktop. Add an \"Azure Wave\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ],
+       "family": [
+        "Azure Wave"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "During Advent [LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can reveal two cards from your decktop. Add an \"Azure Wave\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 2
+     },
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "Once per turn, discard two cards from the opposing decktop, and this Spirit refreshes."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Artificial Contract"
+   ],
+   "counterGe": 2,
+   "turn": "YOURS"
   }
  },
  {
@@ -919,16 +1131,50 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Artificial Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If there are five or more cards in the opposing Trash, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents) Ignoring the cost of Braves, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost.",
-   "During OC [LV1][LV2] (When Attacks) Discard three cards from the opposing decktop."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 4,
    "bp": 4000
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "selfCost": true,
+      "noBraveCost": true
+     }
+    ],
+    "raw": "Ignoring the cost of Braves, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 3
+     }
+    ],
+    "raw": "Discard three cards from the opposing decktop."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Artificial Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER",
+   "freeTrashGe": 5
   }
  },
  {
@@ -1095,6 +1341,59 @@
   }
  },
  {
+  "id": "BS65-055",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "Your counter +1. Then, draw a card from the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     5
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Magic",
+       "family": [
+        "Holies"
+       ]
+      },
+      "anyType": true
+     }
+    ],
+    "raw": "Return a \"Holies\" family Magic card from your Trash to the Hand."
+   }
+  ],
+  "summonIf": {
+   "spiritsLe": 0,
+   "trashLe": {
+    "n": 0,
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  }
+ },
+ {
   "id": "BS65-056",
   "mechanics": [
    "Contract Advent"
@@ -1158,18 +1457,89 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You control one or more “The Extreme Partner, Zetter”, including being in Soul State/pre-advent condition}}",
-   "This set card can't be discarded by the opponent.",
-   "{{Burst|After your Life is reduced}}",
-   "Destroy an opposing Spirit/Ultimate with the highest cost.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks)",
-   "When Ultimate Trigger hits, you can draw two cards.",
-   "When you've done so, discard cards from your Hand so that five or less cards left.",
-   "utb"
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_NO_DISCARD",
+    "raw": "This set card can't be discarded by the opponent."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DRAW",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "DISCARD_DOWN_TO",
+        "n": 5
+       }
+      ],
+      "ask": true,
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks) When Ultimate Trigger hits, you can draw two cards. When you've done so, discard cards from your Hand so that five or less cards left. utb"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DRAW",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "DISCARD_DOWN_TO",
+        "n": 5
+       }
+      ],
+      "ask": true,
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks) When Ultimate Trigger hits, you can draw two cards. When you've done so, discard cards from your Hand so that five or less cards left. utb"
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costRank": "highest"
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "summonIf": {
+   "hasNameAny": "The ExtremePartner, Zetter"
+  }
  },
  {
   "id": "BS65-061",

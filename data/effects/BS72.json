@@ -1259,17 +1259,76 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This set card can't be discarded by the opponent.",
-   "{{Burst|After an opposing Sprit/Ultimate attacks}}",
-   "During this turn, all your \"Machine Beast\" family Spirits are unaffected by opposing effects.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (Opposing Attack Step)",
-   "This Spirit gains +5000 BP, and can block while exhausted.",
-   "[LV2][LV3] (When Blocks)",
-   "You can put a core from the Void to this Spirit."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_NO_DISCARD",
+    "raw": "This set card can't be discarded by the opponent."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "raw": "This Spirit gains +5000 BP, and can block while exhausted."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "raw": "This Spirit gains +5000 BP, and can block while exhausted."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "You can put a core from the Void to this Spirit."
+   }
+  ],
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "UNAFFECTED_ALL_TURN",
+     "match": {
+      "family": [
+       "Machine Beast"
+      ]
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS72-045",

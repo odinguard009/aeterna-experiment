@@ -330,14 +330,64 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}}",
-   "During Set (Your Attack Step)",
-   "Once per turn, when your Red-only “Devotee”/\"Concluser\" family Spirit attacks, you can draw a card.",
-   "[LV2][LV3] (Your Attack Step)",
-   "When your Red “Devotee”/\"Concluser\" family Spirit attacks, you can destroy an oposing Spirit/Ultimate with the lowest BP."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "once": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ],
+     "color": [
+      "red"
+     ],
+     "mono": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Once per turn, when your Red-only “Devotee”/\"Concluser\" family Spirit attacks, you can draw a card."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ],
+     "color": [
+      "red"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpRank": "lowest"
+     }
+    ],
+    "raw": "When your Red “Devotee”/\"Concluser\" family Spirit attacks, you can destroy an oposing Spirit/Ultimate with the lowest BP."
+   }
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS68-010",
@@ -1564,24 +1614,54 @@
    {
     "trigger": "ALLY_LIFE_HIT",
     "self": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
     "actions": [
      {
       "do": "VOID_TO_LIFE",
       "n": 1
      }
     ],
+    "raw": "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ATTACKS",
     "lv": [
-     1,
      2,
      3
     ],
-    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "bs68049",
+      "sameName": true,
+      "if": {
+       "oppLifeGe": 4,
+       "controlName": "Contractor Kinich-Ahau"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "all": true
+       },
+       {
+        "do": "SELF_UNAFFECTED_TURN",
+        "battle": true
+       }
+      ]
+     }
+    ],
+    "raw": "Your counter +1. Then, (Once per Turn: Same Name) if the opposing Life is at four or more, and you control any \"Contractor Kinich-Ahau\", during this battle, this Spirit can't be blocked, and is unaffected by opposing effects."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2][LV3] (When Attacks) Your counter +1. Then, (Once per Turn: Same Name) if the opposing Life is at four or more, and you control any \"Contractor Kinich-Ahau\", during this battle, this Spirit can't be blocked, and is unaffected by opposing effects."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS68-050",

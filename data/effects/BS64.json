@@ -501,16 +501,52 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Flower Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents) (Once per Turn: Same Name) During this turn, when your Life is reduced by the opponent, for each Life reduced, put a core from the Void to your Life.",
-   "During OC [LV1][LV2] (When Attacks/Blocks) You can heavy exhaust an opposing Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "LIFE_BACK_TURN"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During this turn, when your Life is reduced by the opponent, for each Life reduced, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Flower Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER",
+   "freeGe": 4
   }
  },
  {
@@ -612,7 +648,8 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "lifeFx": "by"
    },
    {
     "trigger": "SUMMONED",
@@ -2017,7 +2054,8 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "lifeFx": "by"
    }
   ],
   "magic": {

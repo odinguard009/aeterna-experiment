@@ -116,7 +116,7 @@ async function doBattleInner(attKey, att) {
   if (D.life <= 0) { win(attKey, `${poss(D)} Life reached 0`); return; }
   if (dmg > 0) att.lifeB = G.battleNo;
   if (dmg > 0 && att.lifeHitNexus && att.lifeHitNexus.turn === G.turnNo) await runActions({ p: A, opp: D, src: att, ctx: {} }, { actions: [{ do: 'DESTROY', nexus: true, costLe: att.lifeHitNexus.costLe }] });      // v167 LIFE_HIT_NEXUS
-  if (dmg > 0) { await fireFxMulti([{ owner: A, trigger: 'ALLY_LIFE_HIT', src: null, ctx: { attacker: att } }, { owner: A, trigger: 'MIRAGE_OPP_LIFE', src: null, ctx: {} }, { owner: D, trigger: 'OWN_LIFE_HIT', src: null, ctx: { attacker: att, byOpp: true, lifeN: dmg } }, { owner: D, trigger: 'MIRAGE_OWN_LIFE', src: null, ctx: {} }]); if (G.over) return; }
+  if (dmg > 0) { await fireFxMulti([{ owner: A, trigger: 'ALLY_LIFE_HIT', src: null, ctx: { attacker: att } }, { owner: A, trigger: 'MIRAGE_OPP_LIFE', src: null, ctx: {} }, { owner: D, trigger: 'OWN_LIFE_HIT', src: null, ctx: { attacker: att, byOpp: true, lifeN: dmg } }, { owner: D, trigger: 'MIRAGE_OWN_LIFE', src: null, ctx: {} }]); if (!G.over) await lifeBack(D, dmg); if (G.over) return; }
   if (dmg > 0 && D.lifeHitDestroy === G.turnNo && !CARDS[att.id].tribute && A.spirits.includes(att) && !fxImmune(A, att)) { log(`${CARDS[att.id].name} is destroyed by ${poss(D)} trap.`); removeSpirit(A, att, 'destroyed', true); checkDepletion(A); if (G.over) return; }      // v329 LIFE_HIT_DESTROY_TURN
   await maybeBurst(D, 'LIFE_DECREASE', { attacker: att });
   await flushBursts();
@@ -130,7 +130,7 @@ async function doBattleInner(attKey, att) {
 async function lifeFxHit(D, own) {
   const A = G.p[other(D.key)], src = !own && FX_CUR && FX_CUR.src, sp = src && ['Spirit', 'Ultimate'].includes(CARDS[src.id].type) ? src : null, ev = (owner, trigger, ctx) => ({ owner, trigger, src: null, ctx });
   await fireFxMulti([ev(A, 'ALLY_LIFE_HIT', { attacker: G.attacker, lifeFx: 'any' }), ...(sp ? [ev(A, 'ALLY_LIFE_HIT', { attacker: sp, lifeFx: 'by' })] : []), ev(A, 'MIRAGE_OPP_LIFE', {}),
-    ev(D, 'OWN_LIFE_HIT', { attacker: sp, byOpp: !own, lifeFx: 'any', lifeN: D.lifeLostN || 0 }), ev(D, 'MIRAGE_OWN_LIFE', {})]);
+    ev(D, 'OWN_LIFE_HIT', { attacker: sp, byOpp: !own, lifeFx: 'any', lifeN: D.lifeLostN || 0 }), ev(D, 'MIRAGE_OWN_LIFE', {})]); if (!own && !G.over) await lifeBack(D, D.lifeLostN || 0);
 }
 async function maybeBurst(owner, trigger, ctx) {      // v435 LIFE_ANY: a Life reduction also lets the other player's "your Life or the opposing Life" Burst answer
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.attacker) && G && !G.over) { await lifeFxHit(owner, !!(ctx && ctx.selfCost)); if (G.over) return; }

@@ -684,15 +684,65 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}}",
-   "During Set (Your Attack Step)",
-   "Once per turn, when your Red-only “Devotee”/\"Concluser\" family Spirit attacks, you can draw a card.",
-   "[LV2][LV3] (Your Attack Step)",
-   "When your Red “Devotee”/\"Concluser\" family Spirit attacks, you can destroy an oposing Spirit/Ultimate with the lowest BP."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "once": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ],
+     "color": [
+      "red"
+     ],
+     "mono": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Once per turn, when your Red-only “Devotee”/\"Concluser\" family Spirit attacks, you can draw a card."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ],
+     "color": [
+      "red"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpRank": "lowest"
+     }
+    ],
+    "raw": "When your Red “Devotee”/\"Concluser\" family Spirit attacks, you can destroy an oposing Spirit/Ultimate with the lowest BP."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS68-009",
@@ -3343,25 +3393,55 @@
    {
     "trigger": "ALLY_LIFE_HIT",
     "self": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
     "actions": [
      {
       "do": "VOID_TO_LIFE",
       "n": 1
      }
     ],
+    "raw": "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ATTACKS",
     "lv": [
-     1,
      2,
      3
     ],
-    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "bs68049",
+      "sameName": true,
+      "if": {
+       "oppLifeGe": 4,
+       "controlName": "Contractor Kinich-Ahau"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "all": true
+       },
+       {
+        "do": "SELF_UNAFFECTED_TURN",
+        "battle": true
+       }
+      ]
+     }
+    ],
+    "raw": "Your counter +1. Then, (Once per Turn: Same Name) if the opposing Life is at four or more, and you control any \"Contractor Kinich-Ahau\", during this battle, this Spirit can't be blocked, and is unaffected by opposing effects."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2][LV3] (When Attacks) Your counter +1. Then, (Once per Turn: Same Name) if the opposing Life is at four or more, and you control any \"Contractor Kinich-Ahau\", during this battle, this Spirit can't be blocked, and is unaffected by opposing effects."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
@@ -17655,16 +17735,68 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}} During this turn, every opposing Cost 4 or more Spirit/Ultimate can't attack. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2] (When Summoned/Attacks) Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE"
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "costBoost": {
+       "counterGe": 5,
+       "n": 3
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE"
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "costBoost": {
+       "counterGe": 5,
+       "n": 3
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "CANT_ATTACK_ALL",
+     "costGe": 4
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS70-067",
@@ -21565,17 +21697,60 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ()}}",
-   "During Set (When Set)",
-   "(Once per Turn: Same Name) You can reveal four cards from your decktop.",
-   "Among them, add either a \"Contractor Ra-Harakhti\", or a \"Concluser\" & \"Weapon Insect\" family card to the Hand.",
-   "Return any remaining cards to the deckbottom.",
-   "[LV1][LV2] (When Attacks)",
-   "Banish three cards from the opposing Trash."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Contractor Ra-Harakhti"
+         ]
+        },
+        {
+         "type": "Spirit",
+         "familyAll": [
+          "Concluser",
+          "Weapon Insect"
+         ]
+        }
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can reveal four cards from your decktop. Among them, add either a \"Contractor Ra-Harakhti\", or a \"Concluser\" & \"Weapon Insect\" family card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "n": 3
+     }
+    ],
+    "raw": "Banish three cards from the opposing Trash."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "green": 2
+   }
+  }
  },
  {
   "id": "BS71-027",
@@ -24162,14 +24337,8 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "During Spirit Brave {{ua|Red/Purple/White}}",
-   "This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects.",
-   "During Nexus Brave Contract Field",
-   "While your Hand is five or less, your Hand is unaffected by opposing effects."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "brave": {
    "bp": 4000,
    "on": [
@@ -24184,7 +24353,39 @@
      ]
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "raw": "This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "nexusBrave": true,
+    "if": {
+     "handLe": 5
+    },
+    "raw": "While your Hand is five or less, your Hand is unaffected by opposing effects."
+   }
+  ]
  },
  {
   "id": "BS71-063",

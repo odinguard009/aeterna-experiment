@@ -869,3 +869,9 @@ Built in `02zl-keywords-7.js`, `02zm-keywords-8.js`, `02zn-keywords-9.js`; every
 - Battle and turn: `BATTLE_OVER`, `OPP_KILLED`, `LV_BECOMES`, `SHOOT {any}`, `UP_TO_TIMES`, `SUPREMACY`, `END_TURN`, `SYMBOLS_ZERO_OPP {battle}`, `SYMBOL_ZERO_SELF`, `SYMBOL_PLUS {color}`, `QUANTUM_BURST` / `QUANTUM_SET`, `GENESIS`, `MIRAGE_FLASH`, `OUGI_FREE`, `REUSE_FX`.
 - Other fields: `noSoul: true` (Standard wording "besides the Soul Core"), `RETURN_TRASH {n <= 6}`, `alsoNamed.families`, `CHANGE_REPLACE {costGe, soul}`, `SHOW_UP {stage}`, `COST_UP_SELF`, `MILL_OPP {perDestroyedCost}`, `DESTROY_TOTAL {selfCost}`, `SUMMON_THIS` from the Removed Zone.
 - Rules revision 9 (`G.cpuRev`): the queued "destroyed / left / lost" events of one moment are one pool (`sameMoment`, 08-battle), so the turn player orders all of them; opposing effects reach the Soul Core.
+
+## Schema 703 (v0.287.0)
+Built in `02zo-cards-287.js`; tests in `tests/unit/k_cards_287.test.mjs`.
+- Trigger `OPP_ORACLE` (Field or `zone: "trash"`): the opponent Core Charges, also when no card matched. Actions `LIFE_BACK_TURN` (each Life the opponent takes this turn comes back), `UNAFFECTED_ALL_TURN {match}` (all your matching Spirits, later ones too).
+- `contractAdvent.freeTrashGe`: no Soul Core needed (once per turn, same name) while the opposing Trash holds that many cards. `DESTROY_TOTAL {selfCost, noBraveCost}`. `nexusBrave` also for STATIC `HAND_UNAFFECTED`.
+- "When your X Spirit reduces the opposing Life" without "by its attack" also hears the effects of that Spirit: `lifeFx: "by"` (Excite, official Q&A of BS49-X08).

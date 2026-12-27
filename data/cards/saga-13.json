@@ -20366,16 +20366,54 @@
   "image": "BS63-004.png",
   "block": "63",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "(Can't Stack) When the opponent Core Charge, you can return this card from the Trash to your Hand.",
-   "[LV1][LV2] (When Attacks) Draw a card. Then, including being in pre-advent condition, if you control any Red Contract Spirit, send four cores from any opposing Grandwalker Nexuses to the Void."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "OPP_ORACLE",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Can't Stack) When the opponent Core Charge, you can return this card from the Trash to your Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 4,
+      "spread": true,
+      "if": {
+       "hasContract": {
+        "color": [
+         "red"
+        ],
+        "noSoul": true
+       }
+      }
+     }
+    ],
+    "raw": "Draw a card. Then, including being in pre-advent condition, if you control any Red Contract Spirit, send four cores from any opposing Grandwalker Nexuses to the Void."
+   }
+  ]
  },
  {
   "id": "BS63-005",
@@ -23584,16 +23622,60 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set When your “Golden Cloud” family Spirits would leave the Field due to opposing effects, if you control any “The PartnerCat Fermat”, you can draw a card from the deckbottom.",
-   "[LV1][LV2][LV3] (When Summoned) Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, your counter +1."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "mirage",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Golden Cloud"
+     ]
+    },
+    "if": {
+     "byOppFx": true,
+     "controlName": "The PartnerCat Fermat"
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "When your “Golden Cloud” family Spirits would leave the Field due to opposing effects, if you control any “The PartnerCat Fermat”, you can draw a card from the deckbottom."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "hasNameAny": "The PartnerCat Fermat"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, your counter +1."
+   }
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
+  }
  },
  {
   "id": "BS63-058",
@@ -49717,7 +49799,8 @@
        "Ultimate"
       ]
      }
-    ]
+    ],
+    "lifeFx": "by"
    }
   ]
  },

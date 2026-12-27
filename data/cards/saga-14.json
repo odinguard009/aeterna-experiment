@@ -1438,14 +1438,8 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Flower Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents) (Once per Turn: Same Name) During this turn, when your Life is reduced by the opponent, for each Life reduced, put a core from the Void to your Life.",
-   "During OC [LV1][LV2] (When Attacks/Blocks) You can heavy exhaust an opposing Spirit/Ultimate."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
@@ -1453,6 +1447,48 @@
   "overCount": {
    "count": 5,
    "bp": 5000
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "LIFE_BACK_TURN"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During this turn, when your Life is reduced by the opponent, for each Life reduced, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Flower Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER",
+   "freeGe": 4
   }
  },
  {
@@ -1800,7 +1836,8 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "lifeFx": "by"
    },
    {
     "trigger": "SUMMONED",
@@ -4889,7 +4926,8 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "lifeFx": "by"
    }
   ],
   "magic": {
@@ -7862,16 +7900,65 @@
   "mechanics": [
    "Excite"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand.",
-   "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void each to this Spirit and a \"Zero Contract\" family Spirit you control."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "lifeFx": "by",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 5
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Zero Contract"
+       ]
+      }
+     }
+    ],
+    "raw": "Your counter +1. Then, put a core from the Void each to this Spirit and a \"Zero Contract\" family Spirit you control."
+   }
+  ]
  },
  {
   "id": "BS65-030",
@@ -7997,13 +8084,8 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Zero Contract & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand.",
-   "[LV1][LV2] (When Advents/Attacks) Your counters +1. Then, for every three counters you have, return an opposing Spirit/Ultimate to the deckbottom."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
@@ -8011,6 +8093,87 @@
   "overCount": {
    "count": 6,
    "bp": 8000
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "lifeFx": "by",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 3
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      }
+     }
+    ],
+    "raw": "Your counters +1. Then, for every three counters you have, return an opposing Spirit/Ultimate to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      }
+     }
+    ],
+    "raw": "Your counters +1. Then, for every three counters you have, return an opposing Spirit/Ultimate to the deckbottom."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Zero Contract"
+   ],
+   "counterGe": 1,
+   "turn": "YOURS"
   }
  },
  {
@@ -8525,13 +8688,8 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Artificial Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can reveal two cards from your decktop. Add an \"Azure Wave\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards.",
-   "During OC [LV1][LV2] (When Attacks) Once per turn, discard two cards from the opposing decktop, and this Spirit refreshes."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
@@ -8539,6 +8697,98 @@
   "overCount": {
    "count": 8,
    "bp": 8000
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ],
+       "family": [
+        "Azure Wave"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "During Advent [LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can reveal two cards from your decktop. Add an \"Azure Wave\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ],
+       "family": [
+        "Azure Wave"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "During Advent [LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can reveal two cards from your decktop. Add an \"Azure Wave\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 2
+     },
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "Once per turn, discard two cards from the opposing decktop, and this Spirit refreshes."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Artificial Contract"
+   ],
+   "counterGe": 2,
+   "turn": "YOURS"
   }
  },
  {
@@ -8622,14 +8872,8 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Artificial Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If there are five or more cards in the opposing Trash, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents) Ignoring the cost of Braves, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost.",
-   "During OC [LV1][LV2] (When Attacks) Discard three cards from the opposing decktop."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
@@ -8637,6 +8881,46 @@
   "overCount": {
    "count": 4,
    "bp": 4000
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "selfCost": true,
+      "noBraveCost": true
+     }
+    ],
+    "raw": "Ignoring the cost of Braves, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 3
+     }
+    ],
+    "raw": "Discard three cards from the opposing decktop."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Artificial Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER",
+   "freeTrashGe": 5
   }
  },
  {
@@ -9145,16 +9429,57 @@
   "image": "65-055.png",
   "block": "65",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You control no Spirits & have 0 Spirit cards in your Trash}}",
-   "[LV3][LV4][LV5] (When Summoned)",
-   "Your counter +1.",
-   "Then, draw a card from the deckbottom.",
-   "[LV5] (When Attacks)",
-   "Return a \"Holies\" family Magic card from your Trash to the Hand."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "Your counter +1. Then, draw a card from the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     5
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Magic",
+       "family": [
+        "Holies"
+       ]
+      },
+      "anyType": true
+     }
+    ],
+    "raw": "Return a \"Holies\" family Magic card from your Trash to the Hand."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "summonIf": {
+   "spiritsLe": 0,
+   "trashLe": {
+    "n": 0,
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  }
  },
  {
   "id": "BS65-056",
@@ -9383,19 +9708,90 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You control one or more “The Extreme Partner, Zetter”, including being in Soul State/pre-advent condition}}",
-   "This set card can't be discarded by the opponent.",
-   "{{Burst|After your Life is reduced}}",
-   "Destroy an opposing Spirit/Ultimate with the highest cost.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks)",
-   "When Ultimate Trigger hits, you can draw two cards.",
-   "When you've done so, discard cards from your Hand so that five or less cards left.",
-   "utb"
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_NO_DISCARD",
+    "raw": "This set card can't be discarded by the opponent."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DRAW",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "DISCARD_DOWN_TO",
+        "n": 5
+       }
+      ],
+      "ask": true,
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks) When Ultimate Trigger hits, you can draw two cards. When you've done so, discard cards from your Hand so that five or less cards left. utb"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DRAW",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "DISCARD_DOWN_TO",
+        "n": 5
+       }
+      ],
+      "ask": true,
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks) When Ultimate Trigger hits, you can draw two cards. When you've done so, discard cards from your Hand so that five or less cards left. utb"
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costRank": "highest"
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "summonIf": {
+   "hasNameAny": "The ExtremePartner, Zetter"
+  }
  },
  {
   "id": "BS65-061",
@@ -15631,16 +16027,58 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned) Your counter +1. Then, return a “Heat Contract” family Spirit card from your Trash to the Hand.",
-   "During Brave (When Attacks) Destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's. After this effect resolves, while braved to a \"Heat Contract\" family Spirit, activate this effect once and only once more."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Heat Contract"
+       ]
+      }
+     }
+    ],
+    "raw": "Your counter +1. Then, return a “Heat Contract” family Spirit card from your Trash to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true,
+      "if": {
+       "selfIs": {
+        "family": [
+         "Heat Contract"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's. After this effect resolves, while braved to a \"Heat Contract\" family Spirit, activate this effect once and only once more."
+   }
+  ]
  },
  {
   "id": "BS66-063",

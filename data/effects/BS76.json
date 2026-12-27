@@ -1377,6 +1377,87 @@
   ]
  },
  {
+  "id": "BS76-052",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Huracan"
+    },
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1,
+      "famAny": "Roaring Azure"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "If you control any \"Contractor Huracan\", draw a card, then discard a card from your Hand. When this effect discards any \"Roaring Azure\" family card, your counter +1."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Huracan"
+    },
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1,
+      "famAny": "Roaring Azure"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "If you control any \"Contractor Huracan\", draw a card, then discard a card from your Hand. When this effect discards any \"Roaring Azure\" family card, your counter +1."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Roaring Azure"
+     ]
+    },
+    "if": {
+     "sealed": true
+    },
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 5
+     }
+    ],
+    "raw": "{{Seal|During Seal}} [LV2] (Your Attack Step) When your \"Roaring Azure\" family Spirit attacks, you can discard five cards from the opposing decktop."
+   }
+  ]
+ },
+ {
   "id": "BS76-053",
   "mechanics": [
    "Mirage"

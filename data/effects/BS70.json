@@ -1987,11 +1987,63 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}} During this turn, every opposing Cost 4 or more Spirit/Ultimate can't attack. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2] (When Summoned/Attacks) Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE"
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "costBoost": {
+       "counterGe": 5,
+       "n": 3
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE"
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "costBoost": {
+       "counterGe": 5,
+       "n": 3
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "CANT_ATTACK_ALL",
+     "costGe": 4
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS70-068",

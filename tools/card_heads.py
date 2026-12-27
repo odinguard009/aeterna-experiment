@@ -15,8 +15,10 @@ def heads(card):
     return {'contractAdvent': out}
 
 def norm(a):
-    a = dict(a)
+    a = {k: v for k, v in a.items() if k not in ('freeGe', 'freeTrashGe')}      # a sentence of its own, not part of the head
+    c = a.pop('orContract', None)
     if isinstance(a.get('family'), str): a['family'] = [a['family']]
+    if c: a['family'] = a['family'] + [f'{c.title()} Contract Spirit']
     if not a.get('counterGe'): a.pop('counterGe', None)
     return a
 

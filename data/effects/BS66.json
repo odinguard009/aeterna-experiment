@@ -1557,10 +1557,52 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned) Your counter +1. Then, return a “Heat Contract” family Spirit card from your Trash to the Hand.",
-   "During Brave (When Attacks) Destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's. After this effect resolves, while braved to a \"Heat Contract\" family Spirit, activate this effect once and only once more."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Heat Contract"
+       ]
+      }
+     }
+    ],
+    "raw": "Your counter +1. Then, return a “Heat Contract” family Spirit card from your Trash to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true,
+      "if": {
+       "selfIs": {
+        "family": [
+         "Heat Contract"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's. After this effect resolves, while braved to a \"Heat Contract\" family Spirit, activate this effect once and only once more."
+   }
   ]
  },
  {
