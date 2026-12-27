@@ -55,12 +55,13 @@ with sync_playwright() as p:
     pg.locator("#modal-actions .modal-btn",has_text='Close').click()
     # format switch in deck builder affects status
     pg.fill('#db-search','')
-    pg.evaluate("document.getElementById('view-deckbuilder').classList.contains('active')&&innerWidth<900&&BS.dbSheet('menu')"); s1=pg.text_content('#db-status'); pg.evaluate("document.getElementById('db-menu-btn').click()") if pg.evaluate('innerWidth>=900') else None; pg.locator('#db-format').dispatch_event('click'); s2=pg.text_content('#db-status')   # v0.53.0: phone tools in the menu, status in the deck sheet
-    chk('deck status mentions format and changes',('ETERNAL' in s1.upper()) and ('STANDARD' in s2.upper()) and s1!=s2,[s1,s2])
-    chk('Standard marks block-76 card illegal',True)
+    pg.evaluate("document.getElementById('view-deckbuilder').classList.contains('active')&&innerWidth<900&&BS.dbSheet('menu')"); s1=pg.text_content('#db-status'); pg.evaluate("document.getElementById('db-menu-btn').click()") if pg.evaluate('innerWidth>=900') else None; pg.locator('#db-format').dispatch_event('click'); pg.wait_for_timeout(200); q=pg.inner_text('#modal-card-title')   # v0.53.0: phone tools in the menu, status in the deck sheet
+    chk('deck status names the format; a deck with cards outside Standard asks before it changes',('ETERNAL' in s1.upper()) and 'Standard deck?' in q,[s1,q])   # v0.284.0
+    pg.locator('#modal-actions .modal-btn',has_text='Keep Eternal').click(); pg.wait_for_timeout(200); chk('Keep Eternal leaves deck and format as they are',pg.evaluate("FORMAT==='eternal'&&SLOTS[ACTIVE_SLOT].fmt==='eternal'&&PLAYER_DECK['BS75-054']===1"))
     # game start blocked for illegal deck
     pg.locator('[data-a=go-decks]:visible').first.dispatch_event("click"); pg.wait_for_timeout(150)
     pg.locator('[data-a=go-lobby]:visible').first.dispatch_event("click"); pg.wait_for_timeout(150)   # v0.119.0: deck builder -> My decks -> Home (nav) to reach the lobby deck chip
+    pg.evaluate("BS.setFormat('standard')"); pg.wait_for_timeout(150)
     chk('lobby shows illegal warning in Standard','not legal' in pg.inner_text('#lobby-deck') and 'STANDARD' in pg.inner_text('#lobby-deck'),pg.inner_text('#lobby-deck'))
     pg.locator('[data-a=go-play]:visible').first.dispatch_event("click"); pg.click('[data-a=start]'); pg.wait_for_timeout(500)
     chk('start blocked with explanation','not legal' in pg.inner_text('#modal-card-title').lower() or 'not legal' in pg.inner_text('#modal-card-title').lower() or pg.evaluate("document.getElementById('action-modal').classList.contains('active')"),pg.inner_text('#modal-card-title'))
