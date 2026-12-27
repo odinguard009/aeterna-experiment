@@ -12,7 +12,7 @@ test('SND1 every track and effect the game asks for has a file, no file is unuse
   const size = f => statSync(DIR + f + '.mp3').size, sum = files.reduce((a, f) => a + size(f), 0); assert.ok(sum < 6e6, String(sum)); for (const f of FX) assert.ok(size(f) > 500 && size(f) < 60000, f);
 });
 test('SND2 the credits name the source and the CC0 licence of every file; the lobby track is the owner\'s', () => {
-  const c = readFileSync(DIR + 'CREDITS.md', 'utf8'); assert.match(c, /^\| lobby \| .*supplied by the project owner/m); for (const f of files) if (f !== 'lobby') assert.match(c, new RegExp('^\\| ' + f + ' \\|.*opengameart\\.org.*CC0', 'm'), f);
+  const c = readFileSync(DIR + 'CREDITS.md', 'utf8'); assert.match(c, /^\| lobby \| .*supplied by the project owner/m); for (const f of files) if (f !== 'lobby') assert.match(c, new RegExp('^\\| ' + f + ' \\|.*(opengameart\\.org|tools/make_sfx\\.py).*CC0', 'm'), f);
 });
 async function open() {
   const cx = await (await getBrowser()).newContext({ viewport: { width: 1000, height: 760 } }), page = await cx.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message)); await cx.route('**/audio/*.mp3', r => r.fulfill({ body: readFileSync(DIR + r.request().url().split('/').pop()), contentType: 'audio/mpeg', headers: { 'access-control-allow-origin': '*' } })); await page.goto(GAME_URL); await page.waitForFunction(() => window.BS);
