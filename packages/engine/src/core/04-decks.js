@@ -179,7 +179,7 @@ function loadSlots() {
   try {
     const o = JSON.parse(localStorage.getItem(SLOT_KEY));
     if (o && Array.isArray(o.slots) && o.slots.length >= 1 && o.slots.length <= SLOT_MAX) {      // any saved length: the 8-slot saves of before 2026-11-12 keep their decks and are padded to 10
-      SLOTS = o.slots.map((x, i) => Object.assign({ name: String(x && x.name || 'Deck ' + (i + 1)).slice(0, 24), cards: cleanDeck(x && x.cards) }, x && x.used ? { used: true } : {}, x && x.look && typeof x.look === 'object' ? { look: x.look } : {}, x && x.key && CARDS[x.key] && CARDS[x.key].type === 'Spirit' ? { key: x.key } : {}, x && x.cover && CARDS[x.cover] ? { cover: x.cover } : {}));   // cover: chosen Deck look cover card (kept on reload since v0.205.1); used: listed on My decks (v0.93.0); look: Deck look (v0.94.0); key: marked Key Card (v0.103.0)
+      SLOTS = o.slots.map((x, i) => Object.assign({ name: String(x && x.name || 'Deck ' + (i + 1)).slice(0, 24), cards: cleanDeck(x && x.cards) }, x && x.used ? { used: true } : {}, x && x.look && typeof x.look === 'object' ? { look: x.look } : {}, x && x.key && CARDS[x.key] && !CARDS[x.key].token ? { key: x.key } : {}, x && (x.fmt === 'standard' || x.fmt === 'eternal') ? { fmt: x.fmt } : {}, x && x.cover && CARDS[x.cover] ? { cover: x.cover } : {}));   // cover: chosen Deck look cover card (kept on reload since v0.205.1); used: listed on My decks (v0.93.0); look: Deck look (v0.94.0); key: marked Key Card (v0.103.0)
       while (SLOTS.length % SLOT_COUNT) SLOTS.push({ name: 'Deck ' + (SLOTS.length + 1), cards: {} });
       ACTIVE_SLOT = Number.isInteger(o.active) && o.active >= 0 && o.active < SLOTS.length ? o.active : 0; return;
     }
@@ -195,13 +195,18 @@ function saveDeck() {
   SLOTS[ACTIVE_SLOT].cards = Object.assign({}, PLAYER_DECK);
   try { localStorage.setItem(SLOT_KEY, JSON.stringify({ active: ACTIVE_SLOT, slots: SLOTS })); localStorage.setItem('bse.deck.v3', JSON.stringify(PLAYER_DECK)); } catch (e) { /* storage blocked */ }
 }
+/** the format a saved deck is built for (owner, 2026-12-27: it belongs to the deck, not to the app): the chosen one, else Standard when every card is Standard-legal; an empty deck takes the current format */
+function deckFmt(i) {
+  const s = SLOTS[i]; if (!s) return FORMAT; if (s.fmt) return s.fmt;
+  const ids = Object.keys(i === ACTIVE_SLOT ? PLAYER_DECK : s.cards); return !ids.length ? FORMAT : ids.every(id => standardLegal(id)) ? 'standard' : 'eternal';
+}
 function switchSlot(i) {
   if (!Number.isInteger(i) || i < 0 || i >= SLOTS.length) return false;
   saveDeck(); ACTIVE_SLOT = i; PLAYER_DECK = Object.assign({}, SLOTS[i].cards); saveDeck(); return true;
 }
 function loadPrebuilt(id) {
   const d = PREBUILT.find(x => x.id === id); if (!d) return false;
-  PLAYER_DECK = cleanDeck(d.cards); if (SLOTS[ACTIVE_SLOT].name.startsWith('Deck ')) SLOTS[ACTIVE_SLOT].name = d.name.slice(0, 24); SLOTS[ACTIVE_SLOT].key = d.key || null; saveDeck(); return true;
+  PLAYER_DECK = cleanDeck(d.cards); if (SLOTS[ACTIVE_SLOT].name.startsWith('Deck ')) SLOTS[ACTIVE_SLOT].name = d.name.slice(0, 24); SLOTS[ACTIVE_SLOT].key = d.key || null; SLOTS[ACTIVE_SLOT].fmt = prebuiltFmt(d); saveDeck(); return true;
 }
 /* Random Legal Deck (owner 2026-12-24): your own legal slots plus every complete ready-made deck legal in the format. `id` is the
    ready-made deck's id ('' for a slot of yours). The caller picks outside the match stream, so a replay shuffles the same. */

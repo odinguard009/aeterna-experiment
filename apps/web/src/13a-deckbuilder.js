@@ -147,10 +147,10 @@ function dbSortCmp(key, dir) {
 }
 function dbFilter() {
   const q = ($('db-search').value || '').trim().toLowerCase(), only = DBF.only, fam = DBF.family.trim().toLowerCase();
-  const idx = dbIndex(), key = [CARDS_VER, q, only ? Object.keys(PLAYER_DECK).filter(id => PLAYER_DECK[id]).sort().join(',') : '', [...DBF.colors].join(), [...DBF.costs].join(), [...DBF.types].join(), [...DBF.groups].join(), [...DBF.bps].join(), [...DBF.cores].join(), [...DBF.fams].join('~'), [...DBF.icons].join(), [...DBF.rars].join(), [...DBF.collabs].join(), DBF.cmode, DBF.cxmode, DBF.ffall, DBF.set, fam, DBF.fmt, DBF.status, DBF.sort, DBF.sortDir, FORMAT].join('|');
+  const idx = dbIndex(), key = [CARDS_VER, q, only ? Object.keys(PLAYER_DECK).filter(id => PLAYER_DECK[id]).sort().join(',') : '', [...DBF.colors].join(), [...DBF.costs].join(), [...DBF.types].join(), [...DBF.groups].join(), [...DBF.bps].join(), [...DBF.cores].join(), [...DBF.fams].join('~'), [...DBF.icons].join(), [...DBF.rars].join(), [...DBF.collabs].join(), DBF.cmode, DBF.cxmode, DBF.ffall, DBF.set, fam, DBF.fmt, FORMAT, DBF.status, DBF.sort, DBF.sortDir, FORMAT].join('|');
   if (key === DBV.key) return DBV.list;
   DBV.key = key;
-  let l = idx.filter(e => (!only || PLAYER_DECK[e.id]) && (!q || e.s.includes(q)) && (!fam || e.f.includes(fam)) && (!DBF.set || dbSetOf(e.id) === DBF.set) && dbFilterOK(CARDS[e.id], DBF.colors, DBF.costs, DBF.types, DBF.cxmode ? 'x' : DBF.cmode) && dbPlusOK(CARDS[e.id], DBF) && ([...DBF.groups].every(g => dbGroupOK(CARDS[e.id], g))) && (!DBF.fmt || !legalityOf(e.id, DBF.fmt)) && (!DBF.status || (DBF.status === 'partial') === fxMarked(CARDS[e.id])));
+  let l = idx.filter(e => (!only || PLAYER_DECK[e.id]) && (!q || e.s.includes(q)) && (!fam || e.f.includes(fam)) && (!DBF.set || dbSetOf(e.id) === DBF.set) && dbFilterOK(CARDS[e.id], DBF.colors, DBF.costs, DBF.types, DBF.cxmode ? 'x' : DBF.cmode) && dbPlusOK(CARDS[e.id], DBF) && ([...DBF.groups].every(g => dbGroupOK(CARDS[e.id], g))) && (DBF.fmt === 'any' || !legalityOf(e.id, DBF.fmt || FORMAT) || !!PLAYER_DECK[e.id]) && (!DBF.status || (DBF.status === 'partial') === fxMarked(CARDS[e.id])));
   const cmp = dbSortCmp(DBF.sort, DBF.sortDir); if (cmp) l = l.slice().sort(cmp);
   DBV.list = l.map(e => e.id);
   const tr = DBV.list.filter(id => id.startsWith('TRAIN-')).length;      // v0.99 U8a: Home counts real cards only; say which extra cards the builder shows
@@ -304,7 +304,22 @@ function dbChange(id, d) {
   if (from) dbFlyTo(id, from);
   return true;
 }
-function dbReplace(deck) { dbSnap(); PLAYER_DECK = deck; saveDeck(); renderDeckBuilder(); }
+function dbReplace(deck) {      // an imported list with cards outside Standard makes an Eternal deck
+  dbSnap(); PLAYER_DECK = deck; const sl = SLOTS[ACTIVE_SLOT], ids = Object.keys(deck); if (ids.length && deckFmt(ACTIVE_SLOT) === 'standard' && ids.some(id => !standardLegal(id))) sl.fmt = 'eternal';
+  saveDeck(); renderDeckBuilder();
+}
+/** the format of this deck (Standard | Eternal above the deck list): cards outside it can't be added; a deck that holds some asks first */
+async function dbSetFmt(f) {
+  if (f !== 'standard' && f !== 'eternal') return; const sl = SLOTS[ACTIVE_SLOT], bad = Object.keys(PLAYER_DECK).filter(id => PLAYER_DECK[id] && legalityOf(id, f));
+  if (f === deckFmt(ACTIVE_SLOT) && sl.fmt) return;
+  if (bad.length) {
+    const n = bad.reduce((t, id) => t + PLAYER_DECK[id], 0);
+    const v = await modal({ uiOnly: true, title: `Make this a ${cap(f)} deck?`, html: `${n} card${n === 1 ? ' is' : 's are'} not legal in ${cap(f)}:<br>${bad.slice(0, 8).map(id => `${PLAYER_DECK[id]}× ${esc(CARDS[id].name)}`).join('<br>')}${bad.length > 8 ? `<br>and ${bad.length - 8} more` : ''}`,
+      buttons: [{ label: 'Remove them and switch', cls: 'primary', value: 'ok' }, { label: `Keep ${cap(deckFmt(ACTIVE_SLOT))}`, cls: 'cancel', value: null }] });
+    if (v !== 'ok') return; dbSnap(); for (const id of bad) { delete PLAYER_DECK[id]; if (sl.key === id) delete sl.key; }
+  }
+  sl.fmt = f; saveDeck(); setFormat(f); renderDeckBuilder();
+}
 async function dbClear() {                       // v0.99 U8a: Clear asks first (Undo still brings the deck back)
   const n = Object.values(PLAYER_DECK).reduce((t, x) => t + x, 0);
   if (n && !(await modal({ uiOnly: true, title: 'Clear the deck?', html: `All ${n} cards leave this deck. Undo brings them back.`, buttons: [{ label: 'Clear deck', cls: 'danger', value: 1 }, { label: 'Cancel', cls: 'cancel', value: 0 }] }))) return;
@@ -538,6 +553,8 @@ function dbSheet(which) {             // phone: 'deck' opens the deck sheet, '' 
 }
 
 function renderDeckBuilder() {
+  if ($('view-deckbuilder').classList.contains('active') && FORMAT !== deckFmt(ACTIVE_SLOT)) { setFormat(deckFmt(ACTIVE_SLOT)); }      // the open deck decides the format
+  dqa('#db-dfmt button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === FORMAT)));
   $('db-card-list').style.setProperty('--cols', String(DB_SIZES[DB_SIZE]));
   const v = validateDeck(PLAYER_DECK, null, SLOTS[ACTIVE_SLOT].key);
   const fb = $('db-format'); if (fb) fb.textContent = fmtButton(FORMAT);

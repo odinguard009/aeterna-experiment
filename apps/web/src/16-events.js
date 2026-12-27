@@ -152,7 +152,8 @@ document.addEventListener('click', e => {
   else if (a === 'libcard') openZoom(v);                                    // v0.111.0 (card images): the Library browse grid
   else if (/^lib-(f|size|tab|min|complete|partly|clear|lore-|dd)/.test(a)) libTool(a, v);
   else if (a.startsWith('lib-')) libAction(a);
-  else if (a === 'format') setFormat(FORMAT === 'eternal' ? 'standard' : 'eternal');
+  else if (a === 'format') { const f = FORMAT === 'eternal' ? 'standard' : 'eternal'; if ($('view-deckbuilder').classList.contains('active')) dbSetFmt(f); else setFormat(f); }
+  else if (a === 'db-dfmt') dbSetFmt(v);
   else if (a === 'rules') showRules();
   else if (a === 'db-reset') { dbSheet(''); dbReplace(defaultDeck()); }
   else if (a === 'db-clear') dbClear();

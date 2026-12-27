@@ -2797,6 +2797,8 @@ html.layout-pc #view-playmat .zone-box .zone-label{padding-inline:8px;letter-spa
 .ab-hd>.ab-art{width:74px;flex:none}.ab-bar{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:10px;font-size:.86em}
 .ab-busy{margin:auto;width:min(420px,86%);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}.ab-busy .bar{width:100%;flex:none}
 html.layout-pc .mk .dact .ab-in{grid-column:1/-1}
+.dfmt{display:flex;align-items:center;gap:10px;padding:2px 16px 8px}.dfmt .lbl{font-size:.78em;opacity:.8}.dfmt .seg{flex:1}.dfmt .seg button{flex:1}
+.dbox.off:not(.on){opacity:.55}
 </style>
 </head>
 <body>
@@ -3010,7 +3012,7 @@ html.layout-pc .mk .dact .ab-in{grid-column:1/-1}
           <div class="seg hidem" role="group" aria-label="Card size" id="db-size"></div></div>
         <div class="r2"><span id="db-colbtn"></span><div class="pips" id="db-pips"></div><span class="vsep"></span><span id="db-types" class="row" style="gap:7px"></span><span class="vsep"></span><div class="costs" id="db-costs"></div></div>
         <div class="r2"><span id="db-groups" class="row" style="gap:7px"></span></div>
-        <div class="r2"><span id="db-sortbtn"></span><select class="in chip" id="db-cstatus" aria-label="Card status"><option value="">Status: All</option><option value="complete">Complete</option><option value="partial">Partial</option></select><button class="chip" id="db-in" data-a="db-chip" data-v="flag:only" aria-pressed="false">In Deck</button><select class="in chip" id="db-fmt" aria-label="Format"><option value="">Format: Any</option><option value="eternal">Eternal</option><option value="standard">Standard</option></select><span id="db-clear-f"></span><span class="grow"></span><span id="db-count" class="sub hidem" role="status" style="font-size:.78em"></span></div></div>
+        <div class="r2"><span id="db-sortbtn"></span><select class="in chip" id="db-cstatus" aria-label="Card status"><option value="">Status: All</option><option value="complete">Complete</option><option value="partial">Partial</option></select><button class="chip" id="db-in" data-a="db-chip" data-v="flag:only" aria-pressed="false">In Deck</button><select class="in chip" id="db-fmt" aria-label="Format"><option value="">Format: this deck</option><option value="any">Any</option><option value="eternal">Eternal</option><option value="standard">Standard</option></select><span id="db-clear-f"></span><span class="grow"></span><span id="db-count" class="sub hidem" role="status" style="font-size:.78em"></span></div></div>
       <div class="pgrid scroll" id="db-card-list" style="--cols:6" aria-label="Cards"></div>
     </section>
     <div class="scrim" data-a="db-sheet" data-v="" aria-hidden="true"></div>
@@ -3023,6 +3025,7 @@ html.layout-pc .mk .dact .ab-in{grid-column:1/-1}
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="go-decks">‹ My decks</button><button class="btn sm" data-a="format" id="db-format" title="Switch format">STANDARD</button><select id="db-slot" class="in" title="Deck slot" aria-label="Deck slot"></select></div>
         <div class="row" style="gap:8px;flex-wrap:wrap"><select id="db-preset" class="in" title="Load a ready-made deck into this slot" aria-label="Load ready-made" style="flex:1;min-width:0"></select><button class="btn sm" data-a="db-reset">Default deck</button><button class="btn sm" data-a="db-clear">Clear</button></div>
       </div>
+      <div class="dfmt"><span class="lbl">Deck format</span><div class="seg mini" role="group" aria-label="Deck format" id="db-dfmt"><button data-a="db-dfmt" data-v="standard" aria-pressed="false">Standard</button><button data-a="db-dfmt" data-v="eternal" aria-pressed="false">Eternal</button></div></div>
       <div class="vchips" id="db-status"></div>
       <div class="dtabs" role="tablist" aria-label="Deck panel"><button role="tab" data-a="db-tab" data-v="list" aria-selected="true">Deck list</button><button role="tab" data-a="db-tab" data-v="curve" aria-selected="false">Stats</button><button role="tab" data-a="db-tab" data-v="look" aria-selected="false">Look</button></div>
       <div class="dpane scroll db-dk-list" id="db-dk-list" data-pane="list" role="tabpanel"></div>
@@ -3521,7 +3524,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.283.0';
-const ENGINE_FP = '99e0072fe213';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = '96d29b6a7733';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 /* official Q&A (CB24-053 and 174 more): during the game "X［2］" has the card name "X" (only deck building keeps them apart); a year such as ［1954］ belongs to the name */
 const plainName = card => card.name.replace(/\s*［\d{1,2}］\s*$/, ''), nameOf = i => plainName(CARDS[i.id]);
@@ -12849,7 +12852,7 @@ function loadSlots() {
   try {
     const o = JSON.parse(localStorage.getItem(SLOT_KEY));
     if (o && Array.isArray(o.slots) && o.slots.length >= 1 && o.slots.length <= SLOT_MAX) {      // any saved length: the 8-slot saves of before 2026-11-12 keep their decks and are padded to 10
-      SLOTS = o.slots.map((x, i) => Object.assign({ name: String(x && x.name || 'Deck ' + (i + 1)).slice(0, 24), cards: cleanDeck(x && x.cards) }, x && x.used ? { used: true } : {}, x && x.look && typeof x.look === 'object' ? { look: x.look } : {}, x && x.key && CARDS[x.key] && CARDS[x.key].type === 'Spirit' ? { key: x.key } : {}, x && x.cover && CARDS[x.cover] ? { cover: x.cover } : {}));   // cover: chosen Deck look cover card (kept on reload since v0.205.1); used: listed on My decks (v0.93.0); look: Deck look (v0.94.0); key: marked Key Card (v0.103.0)
+      SLOTS = o.slots.map((x, i) => Object.assign({ name: String(x && x.name || 'Deck ' + (i + 1)).slice(0, 24), cards: cleanDeck(x && x.cards) }, x && x.used ? { used: true } : {}, x && x.look && typeof x.look === 'object' ? { look: x.look } : {}, x && x.key && CARDS[x.key] && !CARDS[x.key].token ? { key: x.key } : {}, x && (x.fmt === 'standard' || x.fmt === 'eternal') ? { fmt: x.fmt } : {}, x && x.cover && CARDS[x.cover] ? { cover: x.cover } : {}));   // cover: chosen Deck look cover card (kept on reload since v0.205.1); used: listed on My decks (v0.93.0); look: Deck look (v0.94.0); key: marked Key Card (v0.103.0)
       while (SLOTS.length % SLOT_COUNT) SLOTS.push({ name: 'Deck ' + (SLOTS.length + 1), cards: {} });
       ACTIVE_SLOT = Number.isInteger(o.active) && o.active >= 0 && o.active < SLOTS.length ? o.active : 0; return;
     }
@@ -12865,13 +12868,18 @@ function saveDeck() {
   SLOTS[ACTIVE_SLOT].cards = Object.assign({}, PLAYER_DECK);
   try { localStorage.setItem(SLOT_KEY, JSON.stringify({ active: ACTIVE_SLOT, slots: SLOTS })); localStorage.setItem('bse.deck.v3', JSON.stringify(PLAYER_DECK)); } catch (e) { /* storage blocked */ }
 }
+/** the format a saved deck is built for (owner, 2026-12-27: it belongs to the deck, not to the app): the chosen one, else Standard when every card is Standard-legal; an empty deck takes the current format */
+function deckFmt(i) {
+  const s = SLOTS[i]; if (!s) return FORMAT; if (s.fmt) return s.fmt;
+  const ids = Object.keys(i === ACTIVE_SLOT ? PLAYER_DECK : s.cards); return !ids.length ? FORMAT : ids.every(id => standardLegal(id)) ? 'standard' : 'eternal';
+}
 function switchSlot(i) {
   if (!Number.isInteger(i) || i < 0 || i >= SLOTS.length) return false;
   saveDeck(); ACTIVE_SLOT = i; PLAYER_DECK = Object.assign({}, SLOTS[i].cards); saveDeck(); return true;
 }
 function loadPrebuilt(id) {
   const d = PREBUILT.find(x => x.id === id); if (!d) return false;
-  PLAYER_DECK = cleanDeck(d.cards); if (SLOTS[ACTIVE_SLOT].name.startsWith('Deck ')) SLOTS[ACTIVE_SLOT].name = d.name.slice(0, 24); SLOTS[ACTIVE_SLOT].key = d.key || null; saveDeck(); return true;
+  PLAYER_DECK = cleanDeck(d.cards); if (SLOTS[ACTIVE_SLOT].name.startsWith('Deck ')) SLOTS[ACTIVE_SLOT].name = d.name.slice(0, 24); SLOTS[ACTIVE_SLOT].key = d.key || null; SLOTS[ACTIVE_SLOT].fmt = prebuiltFmt(d); saveDeck(); return true;
 }
 /* Random Legal Deck (owner 2026-12-24): your own legal slots plus every complete ready-made deck legal in the format. `id` is the
    ready-made deck's id ('' for a slot of yours). The caller picks outside the match stream, so a replay shuffles the same. */
@@ -17031,10 +17039,10 @@ function dbSortCmp(key, dir) {
 }
 function dbFilter() {
   const q = ($('db-search').value || '').trim().toLowerCase(), only = DBF.only, fam = DBF.family.trim().toLowerCase();
-  const idx = dbIndex(), key = [CARDS_VER, q, only ? Object.keys(PLAYER_DECK).filter(id => PLAYER_DECK[id]).sort().join(',') : '', [...DBF.colors].join(), [...DBF.costs].join(), [...DBF.types].join(), [...DBF.groups].join(), [...DBF.bps].join(), [...DBF.cores].join(), [...DBF.fams].join('~'), [...DBF.icons].join(), [...DBF.rars].join(), [...DBF.collabs].join(), DBF.cmode, DBF.cxmode, DBF.ffall, DBF.set, fam, DBF.fmt, DBF.status, DBF.sort, DBF.sortDir, FORMAT].join('|');
+  const idx = dbIndex(), key = [CARDS_VER, q, only ? Object.keys(PLAYER_DECK).filter(id => PLAYER_DECK[id]).sort().join(',') : '', [...DBF.colors].join(), [...DBF.costs].join(), [...DBF.types].join(), [...DBF.groups].join(), [...DBF.bps].join(), [...DBF.cores].join(), [...DBF.fams].join('~'), [...DBF.icons].join(), [...DBF.rars].join(), [...DBF.collabs].join(), DBF.cmode, DBF.cxmode, DBF.ffall, DBF.set, fam, DBF.fmt, FORMAT, DBF.status, DBF.sort, DBF.sortDir, FORMAT].join('|');
   if (key === DBV.key) return DBV.list;
   DBV.key = key;
-  let l = idx.filter(e => (!only || PLAYER_DECK[e.id]) && (!q || e.s.includes(q)) && (!fam || e.f.includes(fam)) && (!DBF.set || dbSetOf(e.id) === DBF.set) && dbFilterOK(CARDS[e.id], DBF.colors, DBF.costs, DBF.types, DBF.cxmode ? 'x' : DBF.cmode) && dbPlusOK(CARDS[e.id], DBF) && ([...DBF.groups].every(g => dbGroupOK(CARDS[e.id], g))) && (!DBF.fmt || !legalityOf(e.id, DBF.fmt)) && (!DBF.status || (DBF.status === 'partial') === fxMarked(CARDS[e.id])));
+  let l = idx.filter(e => (!only || PLAYER_DECK[e.id]) && (!q || e.s.includes(q)) && (!fam || e.f.includes(fam)) && (!DBF.set || dbSetOf(e.id) === DBF.set) && dbFilterOK(CARDS[e.id], DBF.colors, DBF.costs, DBF.types, DBF.cxmode ? 'x' : DBF.cmode) && dbPlusOK(CARDS[e.id], DBF) && ([...DBF.groups].every(g => dbGroupOK(CARDS[e.id], g))) && (DBF.fmt === 'any' || !legalityOf(e.id, DBF.fmt || FORMAT) || !!PLAYER_DECK[e.id]) && (!DBF.status || (DBF.status === 'partial') === fxMarked(CARDS[e.id])));
   const cmp = dbSortCmp(DBF.sort, DBF.sortDir); if (cmp) l = l.slice().sort(cmp);
   DBV.list = l.map(e => e.id);
   const tr = DBV.list.filter(id => id.startsWith('TRAIN-')).length;      // v0.99 U8a: Home counts real cards only; say which extra cards the builder shows
@@ -17186,7 +17194,22 @@ function dbChange(id, d) {
   if (from) dbFlyTo(id, from);
   return true;
 }
-function dbReplace(deck) { dbSnap(); PLAYER_DECK = deck; saveDeck(); renderDeckBuilder(); }
+function dbReplace(deck) {      // an imported list with cards outside Standard makes an Eternal deck
+  dbSnap(); PLAYER_DECK = deck; const sl = SLOTS[ACTIVE_SLOT], ids = Object.keys(deck); if (ids.length && deckFmt(ACTIVE_SLOT) === 'standard' && ids.some(id => !standardLegal(id))) sl.fmt = 'eternal';
+  saveDeck(); renderDeckBuilder();
+}
+/** the format of this deck (Standard | Eternal above the deck list): cards outside it can't be added; a deck that holds some asks first */
+async function dbSetFmt(f) {
+  if (f !== 'standard' && f !== 'eternal') return; const sl = SLOTS[ACTIVE_SLOT], bad = Object.keys(PLAYER_DECK).filter(id => PLAYER_DECK[id] && legalityOf(id, f));
+  if (f === deckFmt(ACTIVE_SLOT) && sl.fmt) return;
+  if (bad.length) {
+    const n = bad.reduce((t, id) => t + PLAYER_DECK[id], 0);
+    const v = await modal({ uiOnly: true, title: `Make this a ${cap(f)} deck?`, html: `${n} card${n === 1 ? ' is' : 's are'} not legal in ${cap(f)}:<br>${bad.slice(0, 8).map(id => `${PLAYER_DECK[id]}× ${esc(CARDS[id].name)}`).join('<br>')}${bad.length > 8 ? `<br>and ${bad.length - 8} more` : ''}`,
+      buttons: [{ label: 'Remove them and switch', cls: 'primary', value: 'ok' }, { label: `Keep ${cap(deckFmt(ACTIVE_SLOT))}`, cls: 'cancel', value: null }] });
+    if (v !== 'ok') return; dbSnap(); for (const id of bad) { delete PLAYER_DECK[id]; if (sl.key === id) delete sl.key; }
+  }
+  sl.fmt = f; saveDeck(); setFormat(f); renderDeckBuilder();
+}
 async function dbClear() {                       // v0.99 U8a: Clear asks first (Undo still brings the deck back)
   const n = Object.values(PLAYER_DECK).reduce((t, x) => t + x, 0);
   if (n && !(await modal({ uiOnly: true, title: 'Clear the deck?', html: `All ${n} cards leave this deck. Undo brings them back.`, buttons: [{ label: 'Clear deck', cls: 'danger', value: 1 }, { label: 'Cancel', cls: 'cancel', value: 0 }] }))) return;
@@ -17420,6 +17443,8 @@ function dbSheet(which) {             // phone: 'deck' opens the deck sheet, '' 
 }
 
 function renderDeckBuilder() {
+  if ($('view-deckbuilder').classList.contains('active') && FORMAT !== deckFmt(ACTIVE_SLOT)) { setFormat(deckFmt(ACTIVE_SLOT)); }      // the open deck decides the format
+  dqa('#db-dfmt button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === FORMAT)));
   $('db-card-list').style.setProperty('--cols', String(DB_SIZES[DB_SIZE]));
   const v = validateDeck(PLAYER_DECK, null, SLOTS[ACTIVE_SLOT].key);
   const fb = $('db-format'); if (fb) fb.textContent = fmtButton(FORMAT);
@@ -17611,7 +17636,7 @@ function renderPlay() {
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
   $('pl-sum').innerHTML = [['Deck', randOn() ? 'Random legal deck' : PLAY_MODE === 'puzzle' ? 'Puzzle board' : PLAY_MODE === 'run' ? 'Run deck' : PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Online: a friend or the bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'run' ? GAUNTLET[(runLoad().run || { stage: 0 }).stage].n : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   $('play-decks').innerHTML = SLOTS.map((x, i) => { if (!dkListed(i)) return ''; const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Card, key Nexus, most played)
-    return `<button class="dbox${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
+    return `<button class="dbox${t && !ok ? ' off' : ''}${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? cap(deckFmt(i)) + (validateDeck(x.cards, deckFmt(i)).ok ? '' : ' · not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
   $('pl-level').innerHTML = PLAY_LEVELS.map(([v, l]) => `<button data-a="play-level" data-v="${v}" aria-pressed="${v === lvl}" style="flex:1">${l}</button>`).join('');
   playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal · Preview']], FORMAT, 'play-fmt');
@@ -17632,10 +17657,10 @@ function playSet(kind, v) {
   else if (kind === 'style' && CPU_PROFILES[v]) { SETTINGS.cpuRandom = false; setCpuProfile(v); }
   else if (kind === 'level' && PLAY_LEVELS.some(x => x[0] === v)) { SETTINGS.cpuLevel = v; saveSettings(); }
   else if (kind === 'first' && PLAY_FIRST.some(x => x[0] === v)) { SETTINGS.firstTurn = v; saveSettings(); }
-  else if (kind === 'fmt') setFormat(v);
+  else if (kind === 'fmt') { setFormat(v); if (PLAY_MODE !== 'tag' && !validateDeck(PLAYER_DECK, v).ok) { const j = SLOTS.findIndex((s, i) => dkListed(i) && deckFmt(i) === v && validateDeck(i === ACTIVE_SLOT ? PLAYER_DECK : s.cards, v).ok); if (j >= 0) switchSlot(j); } }      // the format picks a deck that is legal in it
   else if (kind === 'rand') { SETTINGS.randomDeck = !SETTINGS.randomDeck; saveSettings(); renderLobby(); onlineDeckLine(); return; }
   else if (kind === 'hints') { SETTINGS.hints = SETTINGS.hints === false; saveSettings(); }
-  else if (kind === 'slot') { if (PLAY_MODE !== 'tag') { SETTINGS.randomDeck = false; saveSettings(); } if (PLAY_MODE === 'tag') tagToggle(Number(v)); else switchSlot(Number(v)); renderLobby(); return; }
+  else if (kind === 'slot') { if (PLAY_MODE !== 'tag') { SETTINGS.randomDeck = false; saveSettings(); } if (PLAY_MODE === 'tag') tagToggle(Number(v)); else { switchSlot(Number(v)); const f = deckFmt(ACTIVE_SLOT); if (!validateDeck(PLAYER_DECK, FORMAT).ok && validateDeck(PLAYER_DECK, f).ok) setFormat(f); } renderLobby(); return; }
   else if (kind === 'speed' && SPEEDS[v]) { SETTINGS.speed = v; saveSettings(); }
   renderPlay();
 }
@@ -18115,8 +18140,8 @@ function dkGrow() { if (SLOTS.length >= dkCap() || SLOTS.some((s, i) => !dkUsed(
 const dkFree = () => { dkGrow(); return SLOTS.findIndex((s, i) => !dkUsed(i)); };
 const dkListed = i => i < SLOT_COUNT || i === ACTIVE_SLOT || dkUsed(i);      // pickers list the first 10 slots and every used one, not hundreds of empty ones
 const dkFullMsg = () => uiInfo('No free deck slot', `All ${SLOTS.length} deck slots are in use. ${SLOTS.length < SLOT_MAX && !(typeof ONL_ACCOUNT !== 'undefined' && ONL_ACCOUNT) ? 'Sign in on the Online page to get up to 1,000 slots, or delete a deck.' : 'Delete a deck first.'}`);
-function dkStatus(cards, key) {
-  const t = deckTotal(cards), v = validateDeck(cards, FORMAT, key);
+function dkStatus(cards, key, fmt) {
+  const t = deckTotal(cards), v = validateDeck(cards, fmt || FORMAT, key);
   if (v.ok) return { ok: true, txt: `${t} cards · Ready` };
   if (t < 40) return { ok: false, txt: `${t} / 40 · add ${40 - t} card${40 - t === 1 ? '' : 's'}` };
   return { ok: false, txt: 'Not ready: ' + errSummary(v) };
@@ -18156,7 +18181,7 @@ function dkAgo(t) {
 }
 function dkTile(i, name, cards, starter) {
   const key = starter ? ((PREBUILT[i] || {}).key || null) : (SLOTS[i] && SLOTS[i].key || null);
-  const st = dkStatus(cards, key), act = !starter && i === ACTIVE_SLOT, open = !starter && DK_MENU === i, nm = esc(name), kb = key && CARDS[key] ? '<span class="tag dim" title="Key Card: draws favour it">Key</span>' : '';
+  const df = starter ? FORMAT : deckFmt(i), st = dkStatus(cards, key, df), act = !starter && i === ACTIVE_SLOT, open = !starter && DK_MENU === i, nm = esc(name), kb = key && CARDS[key] ? '<span class="tag dim" title="Key Card: draws favour it">Key</span>' : '';
   const dots = dkColors(cards).map(c => `<i class="dot" style="display:inline-block;width:11px;height:11px;background:${colorVar(c)};clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)" title="${cap(c)}"></i>`).join('');
   const item = (a, l, cls) => `<button class="opt ${cls || ''}" role="menuitem" data-a="${a}" data-v="${i}"><b>${l}</b></button>`;
   const menu = open ? `<div class="dk-menu" role="menu" aria-label="${nm}"><div class="dk-mh">${nm}</div>${item('dk-edit', 'Edit cards')}${item('dk-play', 'Play with this deck')}${act ? '' : item('dk-active', 'Set active')}${item('dk-rename', 'Rename…')}${item('dk-dup', 'Duplicate')}${item('dk-look', 'Deck look')}${item('dk-code', 'Copy deck code')}${item('dk-link', 'Copy share link')}${item('dk-del', 'Delete…', 'del')}<button class="btn sm dk-x" data-a="dk-more" data-v="-1">Cancel</button></div>` : '';
@@ -18166,7 +18191,7 @@ function dkTile(i, name, cards, starter) {
     : `<button class="btn sm grow" data-a="dk-edit" data-v="${i}" aria-label="Edit ${nm}">Edit</button><button class="btn sm pri grow" data-a="dk-play" data-v="${i}" aria-label="Play with ${nm}"${st.ok ? '' : ' disabled'}>Play</button><button class="ibtn sq dk-more" data-a="dk-more" data-v="${i}" aria-label="More actions for ${nm}" aria-haspopup="menu" aria-expanded="${open}">⋯</button>`;
   if (starter) { const kc = dkFront(cards) || dkCover(cards, key)[0];   // the thumbnail is the Key Card (else the most played card)
     return `<div class="card flat dk-st-row" data-v="${i}"><div class="dk-st-th">${kc ? cardFaceHTML(CARDS[kc], false) : ''}</div><div class="dk-st-nm"><b>${nm}</b> ${kb}<span class="dk-st-sub">${esc(st.ok ? st.txt : deckTotal(cards) + ' cards')}</span></div>${btns}</div>`; }
-  return `<div class="card dtile${act ? ' on' : ''}${open ? ' open' : ''}" data-v="${i}">${dkFan(cards, key, SLOTS[i] && SLOTS[i].cover)}<div class="row"><b class="grow" style="font-size:1.02em" title="${nm}">${nm}</b>${kb}${act ? '<span class="tag">Active</span>' : ''}</div><div class="row" style="gap:6px">${dots}<span class="grow"></span><span class="${st.ok ? 'vc' : 'vc warn'}">${st.ok ? '✓ Legal' : deckTotal(cards) < 40 ? 'Needs ' + (40 - deckTotal(cards)) + ' more' : 'Not legal'}</span></div>${stat}<div class="row" style="gap:6px">${btns}</div>${menu}</div>`;
+  return `<div class="card dtile${act ? ' on' : ''}${open ? ' open' : ''}" data-v="${i}">${dkFan(cards, key, SLOTS[i] && SLOTS[i].cover)}<div class="row"><b class="grow" style="font-size:1.02em" title="${nm}">${nm}</b>${kb}${act ? '<span class="tag">Active</span>' : ''}</div><div class="row" style="gap:6px">${dots}<span class="grow"></span><span class="${st.ok ? 'vc' : 'vc warn'}">${st.ok ? '✓ ' + cap(df) : deckTotal(cards) < 40 ? 'Needs ' + (40 - deckTotal(cards)) + ' more' : 'Not legal'}</span></div>${stat}<div class="row" style="gap:6px">${btns}</div>${menu}</div>`;
 }
 function renderDecks() {
   if (!$('dk-list')) return;
@@ -18195,11 +18220,11 @@ function dkMenu(i) {
   if (m.scrollIntoView && getComputedStyle(m).position !== 'fixed') m.scrollIntoView({ block: 'nearest' });   // PC: the last tile's menu stays on screen
   const f = m.querySelector('button'); if (f) f.focus({ preventScroll: true });
 }
-function dkNewSlot(name, cards, keep, key) {        // the first free slot (made active unless keep); false when every slot is in use and no more can open
+function dkNewSlot(name, cards, keep, key, fmt) {        // the first free slot (made active unless keep); false when every slot is in use and no more can open
   const i = dkFree();
   if (i < 0) { dkFullMsg(); return false; }      // the result screen asks dkFree() first: it must wait for this message
   const sl = { name: (name || SLOTS[i].name).slice(0, 24), cards: cleanDeck(cards || {}), used: true };
-  const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Card (v0.103.0)
+  if (fmt) sl.fmt = fmt; const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Card (v0.103.0)
   if (keep) { SLOTS[i] = sl; if (i === ACTIVE_SLOT) PLAYER_DECK = Object.assign({}, sl.cards); saveDeck(); return true; }   // the active slot's cards live in PLAYER_DECK: without this saveDeck() wiped the copy
   switchSlot(i); SLOTS[i] = sl; PLAYER_DECK = Object.assign({}, sl.cards); saveDeck();
   return true;
@@ -18216,7 +18241,7 @@ async function dkAct(a, v) {
     else if (c === 'import') return dkAct('dk-import', v);
     else if (c === 'starter') {
       const k = await modal({ uiOnly: true, title: 'Choose a starter deck', html: 'The copy is yours to edit; the starter itself stays unchanged.', buttons: /** @type {any[]} */ (PREBUILT.map((d, n) => ({ d, n })).filter(e => !e.d.hidden).map(({ d, n }) => ({ label: d.name, value: 's' + n }))).concat([{ label: 'Cancel', cls: 'cancel', value: null }]) });
-      const d = PREBUILT[Number(String(k).slice(1))]; if (k && d) { if (dkNewSlot(d.name, d.cards, false, d.key)) switchView('view-deckbuilder'); }
+      const d = PREBUILT[Number(String(k).slice(1))]; if (k && d) { if (dkNewSlot(d.name, d.cards, false, d.key, prebuiltFmt(d))) switchView('view-deckbuilder'); }
     }
     return;
   }
@@ -18226,15 +18251,15 @@ async function dkAct(a, v) {
     if (!deckTotal(PLAYER_DECK)) { SLOTS[ACTIVE_SLOT].used = false; switchSlot(back); }
     return renderDecks();
   }
-  if (a === 'dk-copy') { const d = PREBUILT[i]; if (d) dkNewSlot(d.name, d.cards, true, d.key); return renderDecks(); }
+  if (a === 'dk-copy') { const d = PREBUILT[i]; if (d) dkNewSlot(d.name, d.cards, true, d.key, prebuiltFmt(d)); return renderDecks(); }
   if (a === 'dk-recipe') { if (PREBUILT[i]) openRecipe(i); return; }
-  if (a === 'dk-rc-copy') { const d = PREBUILT[i]; if (d && dkNewSlot(d.name, d.cards, true, d.key)) { RC_MSG = `Copied to My decks: ${d.name}.`; renderRecipe(); } return; }
+  if (a === 'dk-rc-copy') { const d = PREBUILT[i]; if (d && dkNewSlot(d.name, d.cards, true, d.key, prebuiltFmt(d))) { RC_MSG = `Copied to My decks: ${d.name}.`; renderRecipe(); } return; }
   if (a === 'dk-rc-back') return switchView('view-decks');
   if (!(i >= 0 && i < SLOTS.length)) return renderDecks();
   if (a === 'dk-edit' || a === 'dk-look') { switchSlot(i); return switchView('view-deckbuilder'); }   // Deck look: the builder's Look tab comes with U7
-  if (a === 'dk-play') { if (!dkStatus(dkCards(i), SLOTS[i] && SLOTS[i].key).ok) return; switchSlot(i); return switchView('view-play'); }
+  if (a === 'dk-play') { if (!dkStatus(dkCards(i), SLOTS[i] && SLOTS[i].key, deckFmt(i)).ok) return; switchSlot(i); if (!validateDeck(PLAYER_DECK, FORMAT).ok) setFormat(deckFmt(i)); return switchView('view-play'); }
   if (a === 'dk-active') { switchSlot(i); renderHome(); return renderDecks(); }
-  if (a === 'dk-dup') { dkNewSlot(SLOTS[i].name.slice(0, 17) + ' (copy)', Object.assign({}, dkCards(i)), true, SLOTS[i].key); return renderDecks(); }
+  if (a === 'dk-dup') { dkNewSlot(SLOTS[i].name.slice(0, 17) + ' (copy)', Object.assign({}, dkCards(i)), true, SLOTS[i].key, deckFmt(i)); return renderDecks(); }
   if (a === 'dk-link') { const u = deckShareLink(SLOTS[i].name, dkCards(i), SLOTS[i].key); try { await navigator.clipboard.writeText(u); $('dk-msg').textContent = `Share link of ${SLOTS[i].name} copied. Open it on any device to import the deck.`; } catch (e) { $('dk-msg').textContent = 'The browser blocked the clipboard; use "Copy deck code" instead.'; } return renderDecks(); }
   if (a === 'dk-code') { try { await navigator.clipboard.writeText(deckToText(dkCards(i), SLOTS[i].key)); $('dk-msg').textContent = `Deck code of ${SLOTS[i].name} copied. Paste it into Import code on any device.`; } catch (e) { dbExport(dkCards(i)); } return renderDecks(); }
   if (a === 'dk-rename') {
@@ -22718,7 +22743,8 @@ document.addEventListener('click', e => {
   else if (a === 'libcard') openZoom(v);                                    // v0.111.0 (card images): the Library browse grid
   else if (/^lib-(f|size|tab|min|complete|partly|clear|lore-|dd)/.test(a)) libTool(a, v);
   else if (a.startsWith('lib-')) libAction(a);
-  else if (a === 'format') setFormat(FORMAT === 'eternal' ? 'standard' : 'eternal');
+  else if (a === 'format') { const f = FORMAT === 'eternal' ? 'standard' : 'eternal'; if ($('view-deckbuilder').classList.contains('active')) dbSetFmt(f); else setFormat(f); }
+  else if (a === 'db-dfmt') dbSetFmt(v);
   else if (a === 'rules') showRules();
   else if (a === 'db-reset') { dbSheet(''); dbReplace(defaultDeck()); }
   else if (a === 'db-clear') dbClear();

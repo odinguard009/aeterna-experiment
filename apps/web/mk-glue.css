@@ -1016,3 +1016,6 @@ html.layout-pc #view-playmat .zone-box .zone-label{padding-inline:8px;letter-spa
 .ab-hd>.ab-art{width:74px;flex:none}.ab-bar{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:10px;font-size:.86em}
 .ab-busy{margin:auto;width:min(420px,86%);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}.ab-busy .bar{width:100%;flex:none}
 html.layout-pc .mk .dact .ab-in{grid-column:1/-1}
+/* v0.284.0 the format of the open deck, above its check chips; decks that are not legal in the chosen play format are dimmed (a tap switches the format). Revert: delete these lines and the .dfmt row */
+.dfmt{display:flex;align-items:center;gap:10px;padding:2px 16px 8px}.dfmt .lbl{font-size:.78em;opacity:.8}.dfmt .seg{flex:1}.dfmt .seg button{flex:1}
+.dbox.off:not(.on){opacity:.55}

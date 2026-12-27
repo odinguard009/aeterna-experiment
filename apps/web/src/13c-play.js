@@ -36,7 +36,7 @@ function renderPlay() {
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
   $('pl-sum').innerHTML = [['Deck', randOn() ? 'Random legal deck' : PLAY_MODE === 'puzzle' ? 'Puzzle board' : PLAY_MODE === 'run' ? 'Run deck' : PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Online: a friend or the bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'run' ? GAUNTLET[(runLoad().run || { stage: 0 }).stage].n : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   $('play-decks').innerHTML = SLOTS.map((x, i) => { if (!dkListed(i)) return ''; const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Card, key Nexus, most played)
-    return `<button class="dbox${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
+    return `<button class="dbox${t && !ok ? ' off' : ''}${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? cap(deckFmt(i)) + (validateDeck(x.cards, deckFmt(i)).ok ? '' : ' · not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
   $('pl-level').innerHTML = PLAY_LEVELS.map(([v, l]) => `<button data-a="play-level" data-v="${v}" aria-pressed="${v === lvl}" style="flex:1">${l}</button>`).join('');
   playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal · Preview']], FORMAT, 'play-fmt');
@@ -57,10 +57,10 @@ function playSet(kind, v) {
   else if (kind === 'style' && CPU_PROFILES[v]) { SETTINGS.cpuRandom = false; setCpuProfile(v); }
   else if (kind === 'level' && PLAY_LEVELS.some(x => x[0] === v)) { SETTINGS.cpuLevel = v; saveSettings(); }
   else if (kind === 'first' && PLAY_FIRST.some(x => x[0] === v)) { SETTINGS.firstTurn = v; saveSettings(); }
-  else if (kind === 'fmt') setFormat(v);
+  else if (kind === 'fmt') { setFormat(v); if (PLAY_MODE !== 'tag' && !validateDeck(PLAYER_DECK, v).ok) { const j = SLOTS.findIndex((s, i) => dkListed(i) && deckFmt(i) === v && validateDeck(i === ACTIVE_SLOT ? PLAYER_DECK : s.cards, v).ok); if (j >= 0) switchSlot(j); } }      // the format picks a deck that is legal in it
   else if (kind === 'rand') { SETTINGS.randomDeck = !SETTINGS.randomDeck; saveSettings(); renderLobby(); onlineDeckLine(); return; }
   else if (kind === 'hints') { SETTINGS.hints = SETTINGS.hints === false; saveSettings(); }
-  else if (kind === 'slot') { if (PLAY_MODE !== 'tag') { SETTINGS.randomDeck = false; saveSettings(); } if (PLAY_MODE === 'tag') tagToggle(Number(v)); else switchSlot(Number(v)); renderLobby(); return; }
+  else if (kind === 'slot') { if (PLAY_MODE !== 'tag') { SETTINGS.randomDeck = false; saveSettings(); } if (PLAY_MODE === 'tag') tagToggle(Number(v)); else { switchSlot(Number(v)); const f = deckFmt(ACTIVE_SLOT); if (!validateDeck(PLAYER_DECK, FORMAT).ok && validateDeck(PLAYER_DECK, f).ok) setFormat(f); } renderLobby(); return; }
   else if (kind === 'speed' && SPEEDS[v]) { SETTINGS.speed = v; saveSettings(); }
   renderPlay();
 }

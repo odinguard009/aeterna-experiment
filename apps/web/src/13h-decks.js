@@ -16,8 +16,8 @@ function dkGrow() { if (SLOTS.length >= dkCap() || SLOTS.some((s, i) => !dkUsed(
 const dkFree = () => { dkGrow(); return SLOTS.findIndex((s, i) => !dkUsed(i)); };
 const dkListed = i => i < SLOT_COUNT || i === ACTIVE_SLOT || dkUsed(i);      // pickers list the first 10 slots and every used one, not hundreds of empty ones
 const dkFullMsg = () => uiInfo('No free deck slot', `All ${SLOTS.length} deck slots are in use. ${SLOTS.length < SLOT_MAX && !(typeof ONL_ACCOUNT !== 'undefined' && ONL_ACCOUNT) ? 'Sign in on the Online page to get up to 1,000 slots, or delete a deck.' : 'Delete a deck first.'}`);
-function dkStatus(cards, key) {
-  const t = deckTotal(cards), v = validateDeck(cards, FORMAT, key);
+function dkStatus(cards, key, fmt) {
+  const t = deckTotal(cards), v = validateDeck(cards, fmt || FORMAT, key);
   if (v.ok) return { ok: true, txt: `${t} cards · Ready` };
   if (t < 40) return { ok: false, txt: `${t} / 40 · add ${40 - t} card${40 - t === 1 ? '' : 's'}` };
   return { ok: false, txt: 'Not ready: ' + errSummary(v) };
@@ -58,7 +58,7 @@ function dkAgo(t) {
 }
 function dkTile(i, name, cards, starter) {
   const key = starter ? ((PREBUILT[i] || {}).key || null) : (SLOTS[i] && SLOTS[i].key || null);
-  const st = dkStatus(cards, key), act = !starter && i === ACTIVE_SLOT, open = !starter && DK_MENU === i, nm = esc(name), kb = key && CARDS[key] ? '<span class="tag dim" title="Key Card: draws favour it">Key</span>' : '';
+  const df = starter ? FORMAT : deckFmt(i), st = dkStatus(cards, key, df), act = !starter && i === ACTIVE_SLOT, open = !starter && DK_MENU === i, nm = esc(name), kb = key && CARDS[key] ? '<span class="tag dim" title="Key Card: draws favour it">Key</span>' : '';
   const dots = dkColors(cards).map(c => `<i class="dot" style="display:inline-block;width:11px;height:11px;background:${colorVar(c)};clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)" title="${cap(c)}"></i>`).join('');
   const item = (a, l, cls) => `<button class="opt ${cls || ''}" role="menuitem" data-a="${a}" data-v="${i}"><b>${l}</b></button>`;
   const menu = open ? `<div class="dk-menu" role="menu" aria-label="${nm}"><div class="dk-mh">${nm}</div>${item('dk-edit', 'Edit cards')}${item('dk-play', 'Play with this deck')}${act ? '' : item('dk-active', 'Set active')}${item('dk-rename', 'Rename…')}${item('dk-dup', 'Duplicate')}${item('dk-look', 'Deck look')}${item('dk-code', 'Copy deck code')}${item('dk-link', 'Copy share link')}${item('dk-del', 'Delete…', 'del')}<button class="btn sm dk-x" data-a="dk-more" data-v="-1">Cancel</button></div>` : '';
@@ -68,7 +68,7 @@ function dkTile(i, name, cards, starter) {
     : `<button class="btn sm grow" data-a="dk-edit" data-v="${i}" aria-label="Edit ${nm}">Edit</button><button class="btn sm pri grow" data-a="dk-play" data-v="${i}" aria-label="Play with ${nm}"${st.ok ? '' : ' disabled'}>Play</button><button class="ibtn sq dk-more" data-a="dk-more" data-v="${i}" aria-label="More actions for ${nm}" aria-haspopup="menu" aria-expanded="${open}">⋯</button>`;
   if (starter) { const kc = dkFront(cards) || dkCover(cards, key)[0];   // the thumbnail is the Key Card (else the most played card)
     return `<div class="card flat dk-st-row" data-v="${i}"><div class="dk-st-th">${kc ? cardFaceHTML(CARDS[kc], false) : ''}</div><div class="dk-st-nm"><b>${nm}</b> ${kb}<span class="dk-st-sub">${esc(st.ok ? st.txt : deckTotal(cards) + ' cards')}</span></div>${btns}</div>`; }
-  return `<div class="card dtile${act ? ' on' : ''}${open ? ' open' : ''}" data-v="${i}">${dkFan(cards, key, SLOTS[i] && SLOTS[i].cover)}<div class="row"><b class="grow" style="font-size:1.02em" title="${nm}">${nm}</b>${kb}${act ? '<span class="tag">Active</span>' : ''}</div><div class="row" style="gap:6px">${dots}<span class="grow"></span><span class="${st.ok ? 'vc' : 'vc warn'}">${st.ok ? '✓ Legal' : deckTotal(cards) < 40 ? 'Needs ' + (40 - deckTotal(cards)) + ' more' : 'Not legal'}</span></div>${stat}<div class="row" style="gap:6px">${btns}</div>${menu}</div>`;
+  return `<div class="card dtile${act ? ' on' : ''}${open ? ' open' : ''}" data-v="${i}">${dkFan(cards, key, SLOTS[i] && SLOTS[i].cover)}<div class="row"><b class="grow" style="font-size:1.02em" title="${nm}">${nm}</b>${kb}${act ? '<span class="tag">Active</span>' : ''}</div><div class="row" style="gap:6px">${dots}<span class="grow"></span><span class="${st.ok ? 'vc' : 'vc warn'}">${st.ok ? '✓ ' + cap(df) : deckTotal(cards) < 40 ? 'Needs ' + (40 - deckTotal(cards)) + ' more' : 'Not legal'}</span></div>${stat}<div class="row" style="gap:6px">${btns}</div>${menu}</div>`;
 }
 function renderDecks() {
   if (!$('dk-list')) return;
@@ -97,11 +97,11 @@ function dkMenu(i) {
   if (m.scrollIntoView && getComputedStyle(m).position !== 'fixed') m.scrollIntoView({ block: 'nearest' });   // PC: the last tile's menu stays on screen
   const f = m.querySelector('button'); if (f) f.focus({ preventScroll: true });
 }
-function dkNewSlot(name, cards, keep, key) {        // the first free slot (made active unless keep); false when every slot is in use and no more can open
+function dkNewSlot(name, cards, keep, key, fmt) {        // the first free slot (made active unless keep); false when every slot is in use and no more can open
   const i = dkFree();
   if (i < 0) { dkFullMsg(); return false; }      // the result screen asks dkFree() first: it must wait for this message
   const sl = { name: (name || SLOTS[i].name).slice(0, 24), cards: cleanDeck(cards || {}), used: true };
-  const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Card (v0.103.0)
+  if (fmt) sl.fmt = fmt; const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Card (v0.103.0)
   if (keep) { SLOTS[i] = sl; if (i === ACTIVE_SLOT) PLAYER_DECK = Object.assign({}, sl.cards); saveDeck(); return true; }   // the active slot's cards live in PLAYER_DECK: without this saveDeck() wiped the copy
   switchSlot(i); SLOTS[i] = sl; PLAYER_DECK = Object.assign({}, sl.cards); saveDeck();
   return true;
@@ -118,7 +118,7 @@ async function dkAct(a, v) {
     else if (c === 'import') return dkAct('dk-import', v);
     else if (c === 'starter') {
       const k = await modal({ uiOnly: true, title: 'Choose a starter deck', html: 'The copy is yours to edit; the starter itself stays unchanged.', buttons: /** @type {any[]} */ (PREBUILT.map((d, n) => ({ d, n })).filter(e => !e.d.hidden).map(({ d, n }) => ({ label: d.name, value: 's' + n }))).concat([{ label: 'Cancel', cls: 'cancel', value: null }]) });
-      const d = PREBUILT[Number(String(k).slice(1))]; if (k && d) { if (dkNewSlot(d.name, d.cards, false, d.key)) switchView('view-deckbuilder'); }
+      const d = PREBUILT[Number(String(k).slice(1))]; if (k && d) { if (dkNewSlot(d.name, d.cards, false, d.key, prebuiltFmt(d))) switchView('view-deckbuilder'); }
     }
     return;
   }
@@ -128,15 +128,15 @@ async function dkAct(a, v) {
     if (!deckTotal(PLAYER_DECK)) { SLOTS[ACTIVE_SLOT].used = false; switchSlot(back); }
     return renderDecks();
   }
-  if (a === 'dk-copy') { const d = PREBUILT[i]; if (d) dkNewSlot(d.name, d.cards, true, d.key); return renderDecks(); }
+  if (a === 'dk-copy') { const d = PREBUILT[i]; if (d) dkNewSlot(d.name, d.cards, true, d.key, prebuiltFmt(d)); return renderDecks(); }
   if (a === 'dk-recipe') { if (PREBUILT[i]) openRecipe(i); return; }
-  if (a === 'dk-rc-copy') { const d = PREBUILT[i]; if (d && dkNewSlot(d.name, d.cards, true, d.key)) { RC_MSG = `Copied to My decks: ${d.name}.`; renderRecipe(); } return; }
+  if (a === 'dk-rc-copy') { const d = PREBUILT[i]; if (d && dkNewSlot(d.name, d.cards, true, d.key, prebuiltFmt(d))) { RC_MSG = `Copied to My decks: ${d.name}.`; renderRecipe(); } return; }
   if (a === 'dk-rc-back') return switchView('view-decks');
   if (!(i >= 0 && i < SLOTS.length)) return renderDecks();
   if (a === 'dk-edit' || a === 'dk-look') { switchSlot(i); return switchView('view-deckbuilder'); }   // Deck look: the builder's Look tab comes with U7
-  if (a === 'dk-play') { if (!dkStatus(dkCards(i), SLOTS[i] && SLOTS[i].key).ok) return; switchSlot(i); return switchView('view-play'); }
+  if (a === 'dk-play') { if (!dkStatus(dkCards(i), SLOTS[i] && SLOTS[i].key, deckFmt(i)).ok) return; switchSlot(i); if (!validateDeck(PLAYER_DECK, FORMAT).ok) setFormat(deckFmt(i)); return switchView('view-play'); }
   if (a === 'dk-active') { switchSlot(i); renderHome(); return renderDecks(); }
-  if (a === 'dk-dup') { dkNewSlot(SLOTS[i].name.slice(0, 17) + ' (copy)', Object.assign({}, dkCards(i)), true, SLOTS[i].key); return renderDecks(); }
+  if (a === 'dk-dup') { dkNewSlot(SLOTS[i].name.slice(0, 17) + ' (copy)', Object.assign({}, dkCards(i)), true, SLOTS[i].key, deckFmt(i)); return renderDecks(); }
   if (a === 'dk-link') { const u = deckShareLink(SLOTS[i].name, dkCards(i), SLOTS[i].key); try { await navigator.clipboard.writeText(u); $('dk-msg').textContent = `Share link of ${SLOTS[i].name} copied. Open it on any device to import the deck.`; } catch (e) { $('dk-msg').textContent = 'The browser blocked the clipboard; use "Copy deck code" instead.'; } return renderDecks(); }
   if (a === 'dk-code') { try { await navigator.clipboard.writeText(deckToText(dkCards(i), SLOTS[i].key)); $('dk-msg').textContent = `Deck code of ${SLOTS[i].name} copied. Paste it into Import code on any device.`; } catch (e) { dbExport(dkCards(i)); } return renderDecks(); }
   if (a === 'dk-rename') {
