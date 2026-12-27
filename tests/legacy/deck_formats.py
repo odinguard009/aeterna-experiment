@@ -39,6 +39,7 @@ with sync_playwright() as p:
     # deck builder with banned card
     pg.evaluate("BS.importCards(%s)"%json.dumps(json.dumps(cards)))
     pg.locator('[data-a=go-deck]:visible').first.dispatch_event("click"); pg.wait_for_timeout(200)
+    pg.evaluate("(()=>{const f=document.getElementById('db-fmt');f.value='any';f.dispatchEvent(new Event('change',{bubbles:true}))})()")   # v0.284.0: a card outside the format is listed only with "any format"
     pg.fill('#db-search','Mad Foot'); pg.wait_for_timeout(150)
     chk('banned card shows 🚫 badge',pg.locator('.ban-badge').count()==1)
     pg.locator('[data-a=dbcard] [data-a=dbinfo]').first.dispatch_event('click'); pg.wait_for_timeout(200)
