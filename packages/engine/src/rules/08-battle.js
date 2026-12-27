@@ -34,7 +34,7 @@ async function doBattleInner(attKey, att) {
   if (!(await payAtkTax(A, D, att))) { io.view({ type: 'board' }); return; }          // v223 ATK_TAX
   A.attacksThisTurn = (A.attacksThisTurn || 0) + 1; const lowLim = activeLowAtk(); if (lowLim && ccost(CARDS[att.id], att) <= lowLim) G.lowAtkTurn = G.turnNo;      // v214      // v0.185 'first / second or subsequent attack of the turn' (reset in beginTurn)
   if (attackAgain(att)) { att.againB = 0; log(`${CARDS[att.id].name} attacks once more.`); } else if (att.exhausted && !att.heavy) { att.heavy = true; log(`${CARDS[att.id].name}: Pursuit, heavily exhausted to attack.`); }      // v408 PURSUIT
-  att.exhausted = true; G.battleNo = (G.battleNo || 0) + 1; G.blocker = null;      // v0.68: battle counter for (Once Per Battle) / "during this battle" (02l)
+  att.exhausted = true; exhByBattle([att]); G.battleNo = (G.battleNo || 0) + 1; G.blocker = null;      // v0.68: battle counter for (Once Per Battle) / "during this battle" (02l)
   log(`${who(A)} ${A.cpu ? 'attacks' : 'attack'} with ${CARDS[att.id].name} (${bpOf(att)} BP).`);
   G.attacker = att; turnGrantsOn(A, att);
   io.view({ type: 'board' }); await wait(450);
@@ -63,7 +63,7 @@ async function doBattleInner(attKey, att) {
   if (blk && !atkT && !(await payBlockTax(D, att, blk))) blk = null;
   if (blk) {
     G.blocker = blk; G.blockedNo = G.battleNo; G.foe = { s: blk, no: G.battleNo }; const tired = exhaustedEvs(null, null, [blk].concat(team).filter((x, i, L) => !x.exhausted && L.indexOf(x) === i));      // v661 the block declaration exhausts them
-    if (atkT) { blk.exhausted = true; log(`${CARDS[att.id].name} attacks ${CARDS[blk.id].name} (${bpOf(blk)} BP) directly.`); }      // official Q&A BS59-011 / Q31705: the targeted Spirit is treated as declaring a block, so a refreshed one is exhausted (it cannot block again this turn)
+    exhByBattle([blk, ...team].filter(x => !x.exhausted)); if (atkT) { blk.exhausted = true; log(`${CARDS[att.id].name} attacks ${CARDS[blk.id].name} (${bpOf(blk)} BP) directly.`); }      // official Q&A BS59-011 / Q31705: the targeted Spirit is treated as declaring a block, so a refreshed one is exhausted (it cannot block again this turn)
     else { blk.exhausted = true; for (const x of team) x.exhausted = true; D.blocksThisTurn = (D.blocksThisTurn || 0) + 1;
     log(`${who(D)} ${D.cpu ? 'blocks' : 'block'} with ${CARDS[blk.id].name} (${bpOf(blk)} BP).`);
     io.view({ type: 'board' }); await wait(450);
@@ -160,11 +160,13 @@ async function maybeBurst1(owner, trigger, ctx) {
   if (cause && (def.types ? !def.types.includes(CARDS[cause.id].type.replace('Token ', '')) : CARDS[cause.id].type === 'Nexus')) return false;
   if (def.noUlt && ctx && ctx.attacker && CARDS[ctx.attacker.id].type === 'Ultimate') return false;   // v0.71 "After an opposing Spirit attacks" (not "Spirit/Ultimate")
   if (!def.actions.some(a => { c.spiritOnly = actionSpiritOnly(def, a); return actCan(c, a); })) return false;
+  if (!burstTaxOK(owner)) return false;
   const use = owner.cpu ? true : (await ask({
     title: '💥 Burst', peek: true, wide: true, html: `${esc(CARDS[b.id].name)} can be activated (${esc(BURST_WHEN[def.when])}): ${esc(fxDescribe(def))}.`, cards: cardIds([b]),
     buttons: [{ label: 'Activate Burst', cls: 'primary', value: true }, { label: 'Keep it set', cls: 'cancel', value: false }]
   }, owner.key));
   if (!use || (owner.burst !== b && !(ctx && ctx.fromSoul === b && owner.soulState.includes(b)) && !(uh && owner.hand.includes(b)))) return false;
+  if (!(await payBurstTax(owner))) return false;
   io.view({ type: 'burst', side: owner.key, id: b.id });   // v0.126.0 U14d3: display only, before the card leaves the Burst Area
   if (ctx && ctx.fromSoul === b) { removeFrom(owner.soulState, b); b.inSoulState = false; } else if (uh) removeFrom(owner.hand, b); else owner.burst = null; owner.limbo = b;                // the card is flipped and leaves the Burst Area while its effect resolves
   log(`${who(owner)} ${owner.cpu ? 'activates' : 'activate'} Burst: ${CARDS[b.id].name}!`);

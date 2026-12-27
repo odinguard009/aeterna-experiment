@@ -323,7 +323,7 @@ function parseEffects(arr) {
         if (typeof f !== 'object' || (f.colors != null && (!Array.isArray(f.colors) || !f.colors.length || f.colors.some(x => !COLORS.includes(x))))
           || (f.types != null && (!Array.isArray(f.types) || !f.types.length || f.types.some(x => !TY.includes(x))))
           || (f.oppField != null && f.oppField !== true) || (f.kind != null && !FROM_KINDS[f.kind]) || (f.costLe != null && !(Number.isInteger(f.costLe) && f.costLe >= 0 && f.costLe <= 20) && f.costLe !== 'self' && f.costLe !== 'counters')) return { error: 'UNAFFECTED "from" must look like {"colors":["purple"],"types":["Spirit","Magic"],"costLe":5|"self"|"counters"}' };
-        o.from = {}; if (f.kind) o.from.kind = f.kind; if (f.colors) o.from.colors = f.colors.slice(); if (f.types) o.from.types = f.types.slice(); if (f.costLe != null) o.from.costLe = f.costLe; if (f.oppField) o.from.oppField = true; if (f.noSoul) o.from.noSoul = true;
+        o.from = {}; if (f.kind) o.from.kind = f.kind; if (f.colors) o.from.colors = f.colors.slice(); if (f.types) o.from.types = f.types.slice(); if (f.costLe != null) o.from.costLe = f.costLe; if (f.oppField) o.from.oppField = true; if (f.noSoul) o.from.noSoul = true; if (f.lvIn) o.from.lvIn = f.lvIn;
       }
       if (e.flag === 'COST_DESTROY_PLUS') {                       // v0.37: the limit of your "Cost Destruction effects" +n (optionally per Saga Brave you control, optionally only for sources of a family)
         if (!Number.isInteger(e.n) || e.n < 1 || e.n > 10) return { error: 'COST_DESTROY_PLUS needs a whole-number "n" (1-10)' };
@@ -357,7 +357,7 @@ function parseEffects(arr) {
       if (e.lifeFx != null) { if (e.trigger !== 'ALLY_LIFE_HIT' || !['any', 'by'].includes(e.lifeFx)) return { error: '"lifeFx" (ALLY_LIFE_HIT only) must be "any" or "by"' }; o.lifeFx = e.lifeFx; } if (e.byAttack === true && e.trigger === 'OWN_LIFE_HIT') o.byAttack = true;      // v670
       if (e.blockingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.blockingOnly = true;   // v0.74 (When Blocks) battle result: only as the blocker
       if (e.alsoBlocks && e.trigger === 'ATTACKS') o.alsoBlocks = true; if (e.alsoDepleted === true && (e.trigger === 'DESTROYED' || e.trigger === 'OPP_DESTROYED_FX')) o.alsoDepleted = true;      // v0.177 "(When Depleted/Destroyed by the Opponent)"
-      if (e.trigger === 'EXHAUSTED_FX') { if (['own', 'opp', 'any'].includes(e.exSide)) o.exSide = e.exSide; if (['own', 'opp', 'any'].includes(e.cause)) o.cause = e.cause; }      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect
+      if (e.trigger === 'EXHAUSTED_FX') { if (['own', 'opp', 'any'].includes(e.exSide)) o.exSide = e.exSide; if (['own', 'opp', 'any', 'all'].includes(e.cause)) o.cause = e.cause; }      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect
       if (e.trigger === 'EXHAUSTED_FX' && e.match != null) { if (!hasMatch(e.match)) return { error: 'EXHAUSTED_FX "match" must look like {"family":["Cyantree"]}' }; o.match = e.match; }      // v220
       if (e.trigger === 'OPP_DESTROYED_FX' || e.trigger === 'EXHAUSTED_FX') {      // v0.196 "When opposing Spirits are destroyed by your effect"
         if (e.zeroBp === true) o.zeroBp = true;

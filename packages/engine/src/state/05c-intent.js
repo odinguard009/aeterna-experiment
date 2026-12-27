@@ -49,6 +49,7 @@ const handOf = (p, uid) => p.hand.find(h => h.uid === uid) || null;
 const fieldOf = (p, uid) => fieldList(p).find(x => x.uid === uid) || null;
 async function intentNext(key) {
   if (!seatCan(key)) return false;
+  if (oddTurn(G.p[key]) && !G.xAtk) { G.busy = true; if (await oddStep(G.p[key], G.step) == null) { if (G && !G.over) endTurnNow(); } else { G.busy = false; boardView(); } return true; }
   if (G.step === 4) {
     if (endMainHas(G.p[key])) { await endMainFx(G.p[key]); if (!G || G.over) return true; }
     if (G.turnNo === 1) { log(G.format === 'standard' ? 'First turn: the Attack and Second Main Steps are skipped.' : 'First turn: the Attack Step is skipped.'); endTurnNow(); }
@@ -59,6 +60,7 @@ async function intentNext(key) {
     }
   } else if (G.step === 5) {
     await endAttackFx(G.p[key]); if (!G || G.over) return true;
+    if (G.xAtk) { endTurnNow(); return true; }      // the extra Attack Step after the turn (02zj)
     if (G.format === 'standard') { setStep(6); log('Second Main Step.'); await eachStepFx(G.p[key]); }
     else endTurnNow();
   } else if (G.step === 6 && G.format === 'standard') endTurnNow();

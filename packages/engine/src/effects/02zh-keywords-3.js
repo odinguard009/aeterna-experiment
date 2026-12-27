@@ -19,7 +19,7 @@ Object.assign(FX_COND2, FX_COND5); for (const k of Object.keys(FX_COND5)) FX_CON
 STATIC_FLAGS.push('CORE_LOCK'); STATIC_PARSE.CORE_LOCK = e => e.to === 'self' ? null : 'CORE_LOCK needs to:"self"';
 let _clBusy = false;
 function coreLocked(f) {
-  if (_clBusy || !G || !(CARDS[f.id].effects || []).some(e => e.flag === 'CORE_LOCK')) return false;
+  if (G && coresFrozen(f)) return true; if (_clBusy || !G || !(CARDS[f.id].effects || []).some(e => e.flag === 'CORE_LOCK')) return false;
   _clBusy = true; try { return fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'CORE_LOCK' && (!e.lv || e.lv.includes(lvNo(f)))); } finally { _clBusy = false; }
 }
 /* SYMBOL_PLUS.per {type, ...}: the extra symbols are counted ("for each opposing exhausted Spirit, add a symbol") */

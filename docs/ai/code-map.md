@@ -119,13 +119,13 @@ zoneHas, zoneHears, banishInstead, banishSummonOffer, FROM_KINDS, KIND_ONLY, fro
 ## packages/engine/src/effects/02zd-generic-4.js (68 lines, ~1.9k tokens)
 lifeFxCap, attackLifeOff, pickBrave, coreChargeOK
 
-## packages/engine/src/effects/02ze-keywords.js (127 lines, ~4.1k tokens)
+## packages/engine/src/effects/02ze-keywords.js (127 lines, ~4.2k tokens)
 kwKeys, asIfReturned, isSoulBurst, reactNow, zeroCounter, atPasses, FX_COND3
 
-## packages/engine/src/effects/02zf-keywords-2.js (160 lines, ~4.9k tokens)
+## packages/engine/src/effects/02zf-keywords-2.js (160 lines, ~5k tokens)
 fxEntries, SHARE_IDS, shareIds, sharedFx, fieldMagOn, nMatchOk, FX_COND4, lifeLim, lifeLimUse, sumLocked, fdDrop, fdHosts, fdCount, fdMatch, BUNSHIN_ID, ultHandBurst, DISPERSE_N, disperse, kageCards, kageAll, kageOut
 
-## packages/engine/src/effects/02zg-advent.js (120 lines, ~3.7k tokens)
+## packages/engine/src/effects/02zg-advent.js (121 lines, ~3.7k tokens)
 advKey, advUsed, advNamed, oppSoulAt, ownSoulAt, fieldSpare, overTargets, overPay, overCores, reloadJoin, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores
 
 ## packages/engine/src/effects/02zh-keywords-3.js (100 lines, ~3.1k tokens)
@@ -133,6 +133,9 @@ teamCount, FX_COND5, _clBusy, coreLocked, laterFx, bravedLater, attackAgain, noH
 
 ## packages/engine/src/effects/02zi-keywords-4.js (122 lines, ~3.9k tokens)
 GIVE_IDS, giveIds, TAX_MORE, voidPool, taxesOn, eachStepFx, fieldMagN, FX_COND6, nexusCostLock
+
+## packages/engine/src/effects/02zj-keywords-5.js (171 lines, ~5.9k tokens)
+ADV_FX, advAny, isAdvented, twinkleSeal, advCardPairs, resummonUnder, nextSeat, extraAttack, coreFrozen, coresFrozen, coreCap, burstTaxN, payBurstTax, stepOff, oddPlan, oddStep, oddBody, exhByBattle, fxSafe, accelHandLock, FX_COND7, accelFree, sameCostSets, advCost
 
 ## packages/engine/src/core/03-imported-cards.js (280 lines, ~10.1k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
@@ -155,7 +158,7 @@ SET_KEY, PAY_DEFAULT, SETTINGS, SPEEDS, saveSettings, G, fnv, recIn, SIM_DECK_B,
 ## packages/engine/src/state/05b-decide.js (167 lines, ~3.8k tokens) — DECISIONS (v0.83.0, phase F3 = monorepo step M3 part 1; docs/ai/monorepo-plan.md "Design" 1)
 DECISION_KINDS, cardIds, portAsk, decide, ask, info, pickFromField, portPick, portCpu, askBlock, askLegacy, wantPayChoice, validPayPlan, validPlace, askPayment, uniqById, prepareHumanMagic, prepareHumanMagic0, humanFlashChoice
 
-## packages/engine/src/state/05c-intent.js (326 lines, ~5.8k tokens) — INTENTS (v0.84.0, phase F3 part 2 = monorepo step M3 rest; docs/ai/monorepo-plan.md "Design" 1)
+## packages/engine/src/state/05c-intent.js (328 lines, ~5.9k tokens) — INTENTS (v0.84.0, phase F3 part 2 = monorepo step M3 rest; docs/ai/monorepo-plan.md "Design" 1)
 INTENT_TYPES, CORE_OPS, INTENT_MAX, SEAT_LOOP, seatCan, seatLoopOpen, boardView, endTurnNow, seatTurn, handOf, fieldOf, intentNext, intentSummon, intentCast, intentMirage, intentBraveSummon, pickOwnBrave, intentBraveMove, intentBraveField, intentCore, intentAttack, applyIntent, cpuPaymentPlan, cpuIntent, cpuAnswer
 
 ## packages/engine/src/state/05d-odds.js (64 lines, ~1.1k tokens) — DRAW ODDS (2026-11-29, Aegis function E1; docs/ai/aegis-missing-functions.md): the exact chance to have SEEN a key card
@@ -179,10 +182,10 @@ legacyPlan, legacyPay
 ## packages/engine/src/rules/06m-text-screen.js (28 lines, ~0.7k tokens)
 burstWhenOf, NUM_WORD, textDataScreen
 
-## packages/engine/src/rules/07-turn.js (109 lines, ~2.5k tokens) — TURN FLOW
-isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
+## packages/engine/src/rules/07-turn.js (115 lines, ~2.6k tokens) — TURN FLOW
+isMainStep, revertNexusSpirits, setStep, beginTurn, startMain, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (279 lines, ~7.9k tokens) — BATTLE
+## packages/engine/src/rules/08-battle.js (281 lines, ~8k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, flushBursts
 
 ## packages/engine/src/cpu/09-cpu.js (185 lines, ~3.5k tokens) — CPU

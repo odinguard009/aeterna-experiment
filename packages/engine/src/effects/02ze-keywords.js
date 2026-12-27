@@ -116,8 +116,8 @@ FX_ACTIONS.SUMMON_KIN = { chk: a => kwKeys(a, ['by', 'match']) && ['family', 'br
   X.can = (c, a) => can(c, a) && (a.to !== 'gone' || totalCores(c.src) - 1 >= CARDS[c.src.id].levels[0].cores);
   X.run = async (c, a) => { if (a.to !== 'gone') return run(c, a); c.ctx.did = false; if (!X.can(c, a)) return; c.src.soul = false; c.p.soulGone = true; coreEvN(c.p, c.src.uid, 'void', 0, true); c.ctx.did = true; log(`${CARDS[c.src.id].name}: the Soul Core is removed from the game.`); io.view({ type: 'board' }); }; }
 /* A.T. Field: STATIC UNAFFECTED {from:{noSoul}, fightingOnly}: every opposing effect except those of an opposing Spirit with the Soul Core on it; fightingOnly = while this Spirit attacks or blocks */
-STATIC_PARSE.UNAFFECTED = (e, o) => { if (e.fightingOnly != null) { if (e.fightingOnly !== true) return '"fightingOnly" must be true'; o.fightingOnly = true; } return e.from && e.from.noSoul != null && e.from.noSoul !== true ? '"from.noSoul" must be true' : null; };
-const atPasses = (e, src, t) => (e.fightingOnly && t !== G.attacker && t !== G.blocker) || (!!(e.from && e.from.noSoul) && CARDS[src.id].type === 'Spirit' && !!src.soul);
+STATIC_PARSE.UNAFFECTED = (e, o) => { if (e.fightingOnly != null) { if (e.fightingOnly !== true) return '"fightingOnly" must be true'; o.fightingOnly = true; } return e.from && e.from.noSoul != null && e.from.noSoul !== true ? '"from.noSoul" must be true' : e.from && e.from.lvIn != null && !(Array.isArray(e.from.lvIn) && e.from.lvIn.length && e.from.lvIn.every(Number.isInteger)) ? '"from.lvIn" is a list of levels' : null; };
+const atPasses = (e, src, t) => (e.fightingOnly && t !== G.attacker && t !== G.blocker) || (!!(e.from && e.from.noSoul) && CARDS[src.id].type === 'Spirit' && !!src.soul) || (!!(e.from && e.from.lvIn) && !e.from.lvIn.includes(src.lostLv != null && !ownerOf(src) ? src.lostLv + lvBase(CARDS[src.id]) : lvNo(src)));
 const FX_COND3 = {
   utHitsGe: { ok: v => Number.isInteger(v) && v >= 1 && v <= 10, is: (o, v, x) => !!x && (x.utHits || 0) >= v },
   viaCatalyze: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.catalyze) === v },

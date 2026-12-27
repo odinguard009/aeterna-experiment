@@ -53,12 +53,12 @@ const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn =
 const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);
 /* rules audit 2026-11-12, manual 17.0 FAQ "About Advent", question 2: no Advent onto a Brave or a Nexus that is treated as a Spirit (only a card spec with nexus:true targets p.nexus). */
 function contractAdventTargets(p, inst, where) {
-  const spec = CARDS[inst.id].contractAdvent; if (!spec || !(p.hand.includes(inst) || soulAdventOK(p, inst)) || !advTiming(p, spec, where)) return [];
+  const spec = CARDS[inst.id].contractAdvent; if (!spec || !(p.hand.includes(inst) || soulAdventOK(p, inst) || (ADV_FX && ADV_FX.inst === inst)) || !advTiming(p, spec, where)) return [];
   if (p.count < (spec.counterGe || 0)) return [];
   if (!summonOK(p, CARDS[inst.id]) || advUsed(p, inst) || (noHand(p) && p.hand.includes(inst))) return [];
   if (spec.over || spec.rev) return overTargets(p, inst, spec);
   if (spec.soulTo && !p.reserve.soul && !p.trashCores.soul) return [];      // v425 UTadvent: the Soul Core comes from the Reserve/Trash and goes to the target
-  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp) || flagActive(p, 'RELOAD', sp)) && (spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && (!spec.name || fxMatch(CARDS[sp.id], { name: spec.name, notName: spec.notName }, sp)) && (!spec.color || fxMatch(CARDS[sp.id], { color: spec.color }, sp)) && ccost(CARDS[sp.id], sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp, true))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
+  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp) || flagActive(p, 'RELOAD', sp)) && (advAny(p, inst, sp) || ((spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && (!spec.name || fxMatch(CARDS[sp.id], { name: spec.name, notName: spec.notName }, sp)) && (!spec.color || fxMatch(CARDS[sp.id], { color: spec.color }, sp)) && advCost(p, sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp, true))))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus || spec.grand ? p.nexus.find(n => n.cores > 0 && isGW(n) && (spec.grand || (CARDS[n.id].families || []).includes(spec.orNexus))) || null : null;
@@ -80,14 +80,14 @@ async function doContractAdvent(p, adv, src, where) {
   const free = (alt && alt !== 'own') || (nxG && src.soul) || fxFree || (!nxc && !CARDS[adv.id].contractAdvent.soulTo && cadvFree(p, adv)), sh = src.soul ? src : soulCoreHolder(p, null), toTarget = !!CARDS[adv.id].contractAdvent.soulTo;
   if (nxc || (alt && alt !== 'own')) { /* the Nexus core is paid below; Super / Reverse paid in overPay */ } else if (free) { if (!fxFree && !nxG) { p.onceUsed = p.onceUsed || {}; p.onceUsed['cadvfree:' + nameOf(adv)] = G.turnNo; } }      // the Soul Core stays where it is
   else if (toTarget) { if (!src.soul) { if (p.reserve.soul) p.reserve.soul = false; else p.trashCores.soul = false; } }      // v425 the Soul Core ends up on the adventing card
-  else if (CARDS[adv.id].contractAdvent.seal) soulToLife(p, sh); else soulToTrash(p, sh);   // v0.48 Seal Contract Advent: the Soul Core goes to the Life
+  else if (CARDS[adv.id].contractAdvent.seal || await twinkleSeal(p, src)) soulToLife(p, sh); else soulToTrash(p, sh);   // v0.48 Seal Contract Advent: the Soul Core goes to the Life
   if (!onSoul) await fireFx(p, 'ADVENT_SOURCE', src, { subject: adv }); if (G.over || !(onSoul ? p.soulState : fieldList(p)).includes(src)) return true;      // "when a card is stacked on this Spirit via Advent": while the source is still on the Field (BS42-039)
   const fromSoul = p.soulState.includes(adv);
-  removeFrom(p.hand, adv); removeFrom(p.soulState, adv); adv.inSoulState = false;
+  removeFrom(p.hand, adv); removeFrom(p.soulState, adv); adv.inSoulState = false; if (p.limbo === adv) p.limbo = null;
   const nx = p.nexus.indexOf(src), idx = nx >= 0 ? -1 : p.spirits.indexOf(src);
   adv.cores = src.cores + (nxc ? (nxc.cores--, 1) : 0); adv.soul = S.over ? alt === 'soul' : toTarget || (free && src.soul); adv.exhausted = src.exhausted; adv.summonedTurn = src.summonedTurn; adv.bpMod = src.bpMod; adv.fxUsed = {};
   adv.under = src.under.concat([src]); adv.caSrc = S.over || S.rev ? (advNamed(S, src) ? src : adv.under.find(u => advNamed(S, u))) : /contract advent/i.test(CARDS[adv.id].desc || '') ? src : null;      // v632 only a 《Contract Advent》 inherits [Contract Advent Source] effects, a plain 《Advent》 does not (manual PDF p. 55)
-  src.under = []; src.cores = 0; src.soul = false; src.exhausted = false; src.heavy = false; src.noAB = false; src.bpMod = 0;
+  src.underLv = onSoul ? 0 : lvNo(src); src.under = []; src.cores = 0; src.soul = false; src.exhausted = false; src.heavy = false; src.noAB = false; src.bpMod = 0;
   if (onSoul) { removeFrom(p.soulState, src); src.inSoulState = false; adv.exhausted = false; adv.summonedTurn = G.turnNo; adv.bpMod = 0; p.spirits.push(adv); overCores(p, adv); }
   else if (nx >= 0) { p.nexus.splice(nx, 1); p.spirits.push(adv); } else p.spirits[idx] = adv;
   if (src.brave) { moveBraves(src, adv); braveRecheck(p, adv); }
@@ -107,6 +107,7 @@ async function doContractAdvent(p, adv, src, where) {
   if (reload) await reloadJoin(p, adv, src);
   if (!G.over && adv.caSrc) await cadvBurst(p, adv);
   if (!G.over && p.spirits.includes(adv)) await fireFx(p, 'ADVENT', adv, { adv: true });
+  await resummonUnder(p, adv, src);
   return true;
 }
 async function adventFieldCores(p, adv) {

@@ -20,7 +20,7 @@ function accelOK(p, inst, idx, timing) {
   if (p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) return false;      // v498 BS69-NX01
   if (cardUseLocked(p, CARDS[inst.id]) || (noHand(p) && p.hand.includes(inst)) || (timing === 'FLASH' && flashCostLocked(CARDS[inst.id]))) return false;      // v584 OPP_CARD_LOCK_TURN, v580 FLASH_COST_LOCK
   if (timing === 'FLASH' ? !e.timing.includes('FLASH') : (e.flashOnly || !accelMainStep(p))) return false;
-  if (e.once && usedThisTurn(p, inst, idx, e)) return false;
+  if (accelHandLock(p) || (e.once && usedThisTurn(p, inst, idx, e))) return false;
   const opp = G.p[other(p.key)], ctx = {};
   if (!fxIf(p, opp, e.if, ctx)) return false;
   if (accelCost(p, e) > coresAvailable(p)) return false;
@@ -46,7 +46,7 @@ async function useAccel(p, inst, idx, plan, timing) {
   if (G && e.discard) { if (!p.spirits.includes(inst) && !p.trash.includes(inst) && !p.removed.includes(inst)) { p.trash.push(inst); log(`${card.name} is discarded to the Trash.`); } }      // v512 discard: not Removed
   else if (G && !p.removed.includes(inst) && !p.spirits.includes(inst)) { toRemoved(p, inst); log(`${card.name} is put onto the Removed Zone (Accel).`); }
   checkDepletion(p); checkDepletion(opp);
-  io.view({ type: 'board' }); await wait(300); await flushBursts();
+  io.view({ type: 'board' }); await wait(300); await fireFx(p, 'ACCEL_USED', null, { subject: inst }); await flushBursts();
   return true;
 }
 /* Fandom Q5: an Accel Spirit in your Removed Zone can be summoned in your Main Step by paying its cost */

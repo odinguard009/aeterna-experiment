@@ -94,7 +94,7 @@ function handFlashLocked(p, card) { if (noHand(p)) return true; const a = G && p
   && (!e.match || (!!card && card.type === 'Magic' && !!G.attacker && fieldList(a).includes(G.attacker) && fxMatch(CARDS[G.attacker.id], e.match, G.attacker))))); }      // v671 match (BS60-CX03): only Magic cards, only while a matching Spirit attacks
 /* v661 exSide: whose Spirits ('any' = "your or the opposing Spirits", one event per effect); cause: whose effect ('own' unless exSide is 'own'; 'any' = also an attack or block) */
 function exhaustHeard(owner, e, ctx) {
-  const side = e.exSide || 'opp', cause = e.cause || (side === 'own' ? 'any' : 'own');
+  const side = e.exSide || 'opp', cause = e.cause === 'all' ? 'any' : e.cause || (side === 'own' ? 'any' : 'own'); if (ctx.battle && e.cause !== 'all') return false;
   if (side === 'any' ? ctx.again : side !== ctx.side) return false;
   return cause === 'any' || ctx.by === undefined || (cause === 'own' ? ctx.by === owner.key : !!ctx.by && ctx.by !== owner.key);
 }

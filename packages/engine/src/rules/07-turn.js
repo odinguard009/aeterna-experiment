@@ -8,21 +8,26 @@ async function beginTurn(key) {
   const p = G.p[key];
   G.active = key; G.turnNo++; p.burstSetThisTurn = false; p.nexusLockLe = null; p.nexusLockLv1 = false; p.symShield = null; p.mirageSetThisTurn = false; p.attacksThisTurn = 0; G.p.player.blocksThisTurn = G.p.opponent.blocksThisTurn = 0; G.burstQ.length = 0; releaseStandby(true); G.evQ.length = 0;
   log(`— Turn ${G.turnNo}: ${p.name} —`);
+  if (p.skipNext) { p.skipNow = p.skipNext; p.skipNext = null; } else if (p.skipNow) p.skipNow = null;      // 02zj Shackles
   setStep(0); await wait(300);
   if (p.deck.length === 0) { win(other(key), `${poss(p)} deck is empty at the start step`); return; }
-  await eachStepFx(p); if (G.over) return; setStep(1); if (G.turnNo > 1) await eachStepFx(p);
+  await eachStepFx(p); if (G.over) return; const noCore = stepOff(p, 1); if (!noCore) setStep(1); if (G.turnNo > 1 && !noCore) await eachStepFx(p);
   if (!G.over) { await fireFxBoth([{ owner: p, trigger: 'START_STEP', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_START_STEP', src: null, ctx: {} }], true); await flushBursts(); }      // v238 "(Your Start Step)"
   if (G.turnNo === 1) log('First turn: the Core Step is skipped.');
-  else {
+  else if (!noCore) {
     io.view({ type: 'core', side: key, kind: 'core', from: 'void', to: 'reserve' });   // v0.138.0: display cue, the old board still shows the core in the Void
     takeFromVoid(p, 1); p.reserve.n++; log(`${who(p)} ${p.cpu ? 'adds' : 'add'} 1 core from the Void to the Reserve.`);   // Comprehensive Rules 7-3-2
     io.view({ type: 'board' });
   }
   await wait(450);
-  await eachStepFx(p, 2); if (G.over) return; await drawStep(p, key);
+  if (!stepOff(p, 2)) { await eachStepFx(p, 2); if (G.over) return; await drawStep(p, key); }
   await wait(450);
+  if (G.over || oddTurn(p)) return;      // oddBody goes on (02zj)
   await eachStepFx(p, 3); if (G.over) return; refreshStep(p, key);
   await wait(450);
+  await startMain(p);
+}
+async function startMain(p) {
   setStep(4); await eachStepFx(p);
   if (!G.over) { await fireFx(p, 'START_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v0.197 "(Start of Your Main Step)" effects
 }
@@ -74,11 +79,12 @@ async function matchLoop() {
       const key = G.next, p = G.p[key];
       await beginTurn(key);
       if (G.over) break;
-      if (p.cpu) { G.busy = true; io.view({ type: 'board' }); await cpuTurn(p); }
+      if (oddTurn(p)) await oddBody(p);
+      else if (p.cpu) { G.busy = true; io.view({ type: 'board' }); await cpuTurn(p); }
       else { await seatTurn(key); G.busy = true; }       // v0.84.0: the seat's board actions are intents through io.decide (05c-intent.js)
       if (G.over || SESSION !== my) break;
-      await endStep(key);
-      G.next = other(key);
+      await endStep(key); if (p.extraAtk === G.turnNo) await extraAttack(p); if (G.over || SESSION !== my) break;
+      G.next = nextSeat(key);
     }
   } catch (e) { if (e !== ABORT) throw e; }
 }

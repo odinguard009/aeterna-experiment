@@ -43,7 +43,7 @@ function fxMatch(card, m, inst) {
   if (m.coresLe != null && !(inst && totalCores(inst) <= m.coresLe)) return false;
   if (m.hasSoul != null && !(inst && !!inst.soul === m.hasSoul)) return false;
   if (m.underName && !underHas(inst, m.underName)) return false;
-  if (m.advented != null && !(inst && !!(inst.under || []).length === m.advented)) return false;      // v609 "During Advent": the Spirit has pre-advent cards
+  if (m.advented != null && !(inst && isAdvented(inst) === m.advented)) return false;      // v609 "During Advent": the Spirit has pre-advent cards
   if (m.exhausted != null && !(inst && !!inst.exhausted === m.exhausted)) return false;
   if (m.cantAB && !(inst && inst.noAB)) return false;      // v422 "under can't attack/block effects"
   if (m.bpLe != null && !(inst && bpOf(inst) <= m.bpLe)) return false;
@@ -144,7 +144,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.milledFamily != null && !((ctx && ctx.milled) || []).some(x => (CARDS[x.id].families || []).includes(c.milledFamily))) return false;      // v589 "When this effect discards any <family> card" (after MILL)
   if (c.hasNameAny != null) { const F = fieldList(owner); if (!F.concat(owner.soulState, ...F.map(f => f.under || [])).some(f => { const nm = CARDS[f.id].name.toLowerCase(), h = n => nm.includes(n.toLowerCase()), L = [].concat(c.hasNameAny); return L.some(n => n[0] !== '!' && h(n)) && !L.some(n => n[0] === '!' && h(n.slice(1))); })) return false; }      // v589 "if you control any <name>, including being in Soul State/pre-advent"
   if (c.hasNameUnder != null) { const nm = c.hasNameUnder.toLowerCase(), F = fieldList(owner); if (!F.concat(...F.map(f => f.under || [])).some(f => CARDS[f.id].name.toLowerCase().includes(nm))) return false; }      // v610 "... including being pre-advent" (not Soul State)
-  if (c.advented != null && !!(ctx && ctx.selfInst && ctx.selfInst.under && ctx.selfInst.under.length) !== c.advented) return false;      // v588 "During Advent": this Spirit has pre-advent cards
+  if (c.advented != null && !!(ctx && ctx.selfInst && isAdvented(ctx.selfInst)) !== c.advented) return false;      // v588 "During Advent": this Spirit has pre-advent cards
   if (c.underName && !(ctx && ctx.selfInst && (ctx.selfInst.under || []).some(u => nameOf(u) === c.underName))) return false;      // v597 "if there is any <name> among this Spirit's pre-advent cards"
   if (c.underFamily && !(ctx && ctx.selfInst && ctx.selfInst.under.some(u => (CARDS[u.id].families || []).includes(c.underFamily)))) return false;      // v474
   if (c.underCostGe != null && !(ctx && ctx.selfInst && ctx.selfInst.under.some(u => CARDS[u.id].cost >= c.underCostGe))) return false;      // v425 "a Cost N or more card among the pre-Advent cards"
