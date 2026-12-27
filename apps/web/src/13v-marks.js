@@ -113,6 +113,8 @@ function playerFx(key) {
   const o = G.p[other(key)], add = (k, t, tip) => out.push({ k, t, tip });
   if (p.lifeCapAll === G.turnNo) add('lifecap', 'Life −1 max', 'During this turn, your Life can only be reduced by one per attack of an opposing unblocked Spirit.');
   if (fieldList(o).some(s => s.lifeCapTurn && s.lifeCapTurn.turn === G.turnNo)) add('lifecap', 'Life cap vs 1 Spirit', 'This turn, one opposing Spirit can reduce your Life by one at most.');
+  if ((p.barrier || []).length) add('nolose', `Barrier ${p.barrier.length}`, `${p.barrier.length} face-down card(s) of your Barrier stand before your Life.`);
+  if ((p.deckUp || []).length) add('noaccel', `Deck: ${p.deckUp.length} face-up`, 'Draw Lock: these cards lie face-up on top of the deck; they are listed in the deck view.');
   const nm = p.noMagicB;
   if (nm && nm.no === G.battleNo && G.attacker) add('nomagic', nm.all ? "No Magic" : `No ${nm.color} Magic`, nm.all ? "You can't use Magic cards this battle." : `You can't use ${nm.color} Magic cards this battle.`);
   if (p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) add('noaccel', 'No Accel', "You can't use Accel this battle.");

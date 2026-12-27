@@ -90,13 +90,13 @@ const onlineResPlate = p => `<span class="gems">${gemsHTML(p.res, !!p.rs, 10)}</
 
 function onlineFieldCard(key, kind, f) {
   const card = CARDS[f.id]; if (!card) return '';
-  const stack = (f.u && f.u.length) ? `<div class="stack-badge">STK:${f.u.length}</div>` : '';
-  const bp = isSpiritForm(card) ? f.bp : 'Lv' + f.lv;
+  const stack = (f.u && f.u.length) ? `<div class="stack-badge">STK:${f.u.length}</div>` : '', fdn = fdBadge(f.fd || 0, f.u && f.u.length);
+  const bp = isSpiritForm(card) ? f.bp : f.fm ? 'Field' : 'Lv' + f.lv;
   const pickable = ON.pick && ON.pick.uids.has(f.uid);
   const pickAtt = ON.pick && ON.pick.mark === f.uid;
   return `<div class="slot ${f.x && !f.h ? 'ex' : ''}"><div class="tcg-card ${f.x ? 'exhausted' : ''}${f.h ? ' heavy' : ''} ${f.s ? 'has-soul-core' : ''}${pickable ? ' pickable' : ''}${pickAtt ? ' pick-att' : ''}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="ofield" data-v="${key}:${kind}:${f.uid}">
     <div class="cost">${card.cost}</div><div class="type-badge">${f.u && f.u.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.c, !!f.s)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${f.lv}"><b>${f.lv}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div></div>`;
+    <div class="name">${nameHTML(card.name)}</div>${f.fm ? '' : coreTagHTML(f.c, !!f.s)}${stack}${fdn}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${f.lv}"><b>${f.lv}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div></div>`;
 }
 function onlineHandCard(id, uid, dim) {
   const card = CARDS[id]; if (!card) return '';
@@ -109,9 +109,11 @@ function onlineRow(title, scroll, key, items, emptyText, cls) {
   return `<div class="field-row-wrapper ${cls || ''}"><div class="row-header-badge"><span>${title}</span></div>
     <div class="field-row" data-scroll="${scroll}">${items.length ? items.map(o => onlineFieldCard(key, o.kind, o.f)).join('') : `<span class="empty-note">${emptyText}</span>`}</div></div>`;
 }
+/** Magic cards lying on the Field, in the shape of a Field card */
+const onlineFM = p => (p.fieldMag || []).map((id, i) => ({ id, uid: p.fmu ? p.fmu[i] : -1 - i, c: 0, s: 0, x: 0, h: 0, lv: 1, fm: 1 }));
 function onlineFieldArea(p, isPlayer) {
   const k = isPlayer ? 'player' : 'opponent';
-  const sp = p.spirits.map(f => ({ kind: 'spirit', f })), nx = p.nexus.map(f => ({ kind: 'nexus', f }));
+  const sp = p.spirits.map(f => ({ kind: 'spirit', f })), nx = p.nexus.concat(onlineFM(p)).map(f => ({ kind: f.fm ? 'magic' : 'nexus', f }));
   let rows;
   if (isPC()) {
     const nexusRow = onlineRow('NEXUS', k + '-nexus', k, nx, 'No Nexus', 'nexus-row');
@@ -353,24 +355,24 @@ function onlineFieldTap(vStr) {
 }
 function onlineFieldMenu(key, uid) {
   const side = ON.frame && ON.frame.p[key]; if (!side) return;
-  const f = side.spirits.concat(side.nexus).find(x => x.uid === uid); if (!f) return;
+  const f = side.spirits.concat(side.nexus, onlineFM(side)).find(x => x.uid === uid); if (!f) return;
   const card = CARDS[f.id]; if (!card) return;
   const mine = key === 'player', main = ON.frame.st === 4 || ON.frame.st === 6, att = ON.frame.st === 5;
   const brave = f.b ? ` · Brave: ${esc(CARDS[f.b] ? CARDS[f.b].name : f.b)}` : '';
   const html = `${esc(card.token ? 'Token Spirit' : card.type)} · Lv${f.lv}${isSpiritForm(card) ? ' · ' + f.bp + ' BP' : ''} · Cores ${f.c}${f.s ? ' + Soul Core' : ''}${f.x ? ' · Exhausted' : ''}${f.h ? ' · Heavy' : ''}${brave}`;
-  const buttons = [{ label: '🔎 Full Card Details', cls: 'blue', value: 'detail' }];
+  const buttons = [{ label: '🔎 Full Card Details', cls: 'blue', value: 'detail' }], zoneOk = e => f.fm ? e.zone === 'field' : !e.zone;
   if (mine && ON.myTurn) {
     if (att && isSpiritForm(card)) buttons.push({ label: '⚔ Attack', cls: 'primary', value: 'attack' });
-    if (att) for (const { e, idx } of (card.effects || []).map((e, i) => ({ e, idx: i })).filter(x => x.e.trigger === 'ACTIVATE' && !x.e.zone && x.e.timing && x.e.timing.includes('ATTACK'))) buttons.push({ label: `✨ ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
+    if (att) for (const { e, idx } of (card.effects || []).map((e, i) => ({ e, idx: i })).filter(x => x.e.trigger === 'ACTIVATE' && zoneOk(x.e) && x.e.timing && x.e.timing.includes('ATTACK'))) buttons.push({ label: `✨ ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
     if (main) {
       // v0.110.0 (M8 part 3): activated [Main] effects, Brave combine/separate on the field, and the core moves.
-      for (const { e, idx } of (card.effects || []).map((e, i) => ({ e, idx: i })).filter(x => x.e.trigger === 'ACTIVATE' && !x.e.zone && x.e.timing && x.e.timing.includes('MAIN'))) {
+      for (const { e, idx } of (card.effects || []).map((e, i) => ({ e, idx: i })).filter(x => x.e.trigger === 'ACTIVATE' && zoneOk(x.e) && x.e.timing && x.e.timing.includes('MAIN'))) {
         buttons.push({ label: `⚡ Activate: ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
       }
       if (card.type === 'Brave' && card.brave && !f.b) buttons.push({ label: '🗡 Combine with a Spirit (Brave)…', cls: 'primary', value: 'bcombine' });
       if (f.b) buttons.push({ label: '🗡 Move the Brave to another card, or exchange…', cls: 'primary', value: 'bmove' });
       if (f.b) buttons.push({ label: `🗡 Separate ${esc(CARDS[f.b] ? CARDS[f.b].name : f.b)}`, cls: 'blue', value: 'bseparate' });
-      buttons.push({ label: '💎 + Core (from Reserve)', cls: 'primary', value: 'add' });
+      if (!f.fm) buttons.push({ label: '💎 + Core (from Reserve)', cls: 'primary', value: 'add' });
       if (f.c > 0) buttons.push({ label: '📤 − Core (to Reserve)', cls: 'blue', value: 'remove' });
     }
   }

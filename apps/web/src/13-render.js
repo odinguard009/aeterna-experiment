@@ -81,10 +81,12 @@ function coreTagHTML(cores, soul) {
   const total = cores + (soul ? 1 : 0);
   return `<div class="core-tag${soul ? ' soul-active' : ''}${total ? '' : ' none'}" title="${total} core${total === 1 ? '' : 's'}${soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(cores, soul, 6)}</span><span class="sr-only">C:${total}${soul ? ' S' : ''}</span></div>`;
 }
+/** face-down cards under a Field card (Load, Fast Draw, Bunshin): only their number is known to both players */
+const fdBadge = (n, up) => n ? `<div class="stack-badge fd${up ? ' two' : ''}" title="${n} face-down card${n > 1 ? 's' : ''} under this card">▾${n}</div>` : '';
 function fieldCardHTML(key, kind, f, join) {
   const card = CARDS[f.id];
-  const stack = f.under.length ? `<div class="stack-badge">STK:${f.under.length}</div>` : '';
-  const bp = isSpiritForm(card) ? bpOf(f) : 'Lv' + lvNo(f);
+  const stack = (f.under.length ? `<div class="stack-badge">STK:${f.under.length}</div>` : '') + fdBadge((f.fd || []).length, f.under.length);
+  const bp = isSpiritForm(card) ? bpOf(f) : kind === 'magic' ? 'Field' : 'Lv' + lvNo(f);
   const sel = PEEK && PEEK.cfg.selected ? PEEK.cfg.selected(f.uid) : 0;
   const pk = PICK ? (PICK.uids.has(f.uid) ? ' pickable' : PICK.mark === f.uid ? ' pick-att' : '') : (PEEK && PEEK.cfg.tappable && PEEK.cfg.tappable(f.uid) ? ' pickable' : '');
   const selB = sel ? `<span class="sel-badge">−${sel}</span>` : '';
@@ -92,7 +94,7 @@ function fieldCardHTML(key, kind, f, join) {
   const mk = own ? marksHTML(own, f) : '', strip = f.brave && SETTINGS.braveLook === 'strip', md = own ? modesOf(own, f) : [];
   return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? strip ? ' has-strip' : ' has-brave' : ''}${mk ? ' has-marks' : ''}"${strip ? ` style="--bn:${bravesOf(f).length}"` : ''}>${strip ? braveStripHTML(f) : f.brave ? `<div class="bv-grp ${braveMid(f) ? 'mid s' + (f.braveSide || 'L') + (join ? ' join' : '') : 'n' + Math.min(2, bravesOf(f).length) + (f.exhausted ? f.heavy ? ' turn heavy' : ' turn' : '')}">` : ''}<div class="tcg-card${md.length ? ' md md-' + md[0].k : ''}${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
     ${selB}<div class="cost${f.brave ? ' plus' : ''}">${f.brave ? ccost(card, f) : card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id, own ? (isSpiritForm(card) ? attackSymbols(f) : symCount(card) + extraSymbolsOf(own, f).length) : null)}</div>${f.brave && !strip ? braveCardsHTML(f, key, kind, pk, join) + '</div>' : ''}${modeHTML(md)}${mk}</div>`;
+    <div class="name">${nameHTML(card.name)}</div>${kind === 'magic' ? '' : coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id, own ? (isSpiritForm(card) ? attackSymbols(f) : symCount(card) + extraSymbolsOf(own, f).length) : null)}</div>${f.brave && !strip ? braveCardsHTML(f, key, kind, pk, join) + '</div>' : ''}${modeHTML(md)}${mk}</div>`;
 }
 function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}] or null = a kept empty slot (fieldSlots); tag (v0.155.0): the hand-count tag beside a Nexus
   const any = items.some(o => o);
@@ -139,7 +141,7 @@ function fieldAreaHTML(p, isPlayer) {
   const k = p.key, pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="zone" data-v="${k}:${z}"><span class="pl" data-f="${PILL_FULL[label] || label}">${label}:</span> ${pre || ''}<b>${val}</b></div>`;
   const pc = isPC(), slot = kind => f => f && { kind, f };
   // PF3.3 (2026-11-13): the phone row is one slot map for Spirits and Nexus in arrival order, so a new card never pushes another one (was: Spirits, then Nexus)
-  const nxSet = new Set(p.nexus), sp = pc ? fieldSlots(k + ':sp', p.spirits, 6).map(slot('spirit')) : [], nx = pc ? fieldSlots(k + ':nx', p.nexus, 4).map(slot('nexus')) : [];
+  const nxSet = new Set(p.nexus), sp = pc ? fieldSlots(k + ':sp', p.spirits, 6).map(slot('spirit')) : [], fm = new Set(p.fieldMag || []), nx = pc ? fieldSlots(k + ':nx', p.nexus.concat(p.fieldMag || []), 4).map(f => f && { kind: fm.has(f) ? 'magic' : 'nexus', f }) : [];      // a Magic put onto the Field lies in the Nexus row, as at the table (v0.284.0)
   let rows;
   if (pc) {                                      // PC: two rows, Spirits and Nexus
     const handTag = isPlayer ? `<span class="nx-tag you" data-a="zone" data-v="${k}:hand">${sideWord(k, 'Your', 'CPU')} Hand ${p.hand.length}</span>` : `<div class="opp-hand-pill nx-tag cpu" data-a="zone" data-v="${k}:hand" title="Cards in the CPU's Hand">${sideWord(k, 'Your', 'CPU')} Hand <b>${p.hand.length}</b></div>`;   // v0.155.0: the mockup's "CPU Hand 4" / "Your Hand n" tag sits beside the Nexus
@@ -147,7 +149,7 @@ function fieldAreaHTML(p, isPlayer) {
     const spiritRow = rowHTML('SPIRITS', k + '-spirits', k, sp, 'No Spirits', '', '', '', 5);
     rows = isPlayer ? spiritRow + nexusRow : nexusRow + spiritRow;
   } else {                                       // phone: one swipeable row, Spirits and Nexus in the slot each card first took
-    const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus), 0).map(f => f && { kind: nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
+    const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus, p.fieldMag || []), 0).map(f => f && { kind: fm.has(f) ? 'magic' : nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
     rows = rowHTML(sideWord(k, 'YOUR', 'CPU') + ' FIELD ↔', k + '-field', k, all, '', '', ph);
   }
   /* v0.63.0 (U1): the CPU grid is the point mirror of yours (your Life top-left, the CPU's Life bottom-right) */

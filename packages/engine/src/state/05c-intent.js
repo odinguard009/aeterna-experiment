@@ -204,7 +204,7 @@ async function applyIntent(key, it) {
     case 'revive': { const t = reviveTargets(p).find(x => x.uid === uid); if (!t) return false; const ok = await doRevive(p, t); boardView(); return !!ok; }
   }
   if (it.type === 'act' && G.step === 5) {             // v673 "instead of attacking" effects (Show Up)
-    const f = fieldOf(p, uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'ATTACK').some(x => x.idx === idx)) return false;
+    const f = fieldOf(p, uid) || (p.fieldMag || []).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'ATTACK').some(x => x.idx === idx)) return false;
     G.busy = true; boardView(); const ok = await activateFx(p, f, idx); if (G.over) return true; G.busy = false;
     if (attackStepOver()) await intentNext(key); else boardView(); return !!ok;
   }
@@ -232,7 +232,7 @@ async function applyIntent(key, it) {
     }
     case 'summonRemoved': { const t = removedSummonable(p).find(x => x.uid === uid); if (!t) return false; const ok = await summonFromRemoved(p, t); boardView(); return !!ok; }
     case 'act': {
-      const f = fieldOf(p, uid) || zoneActs(p).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
+      const f = fieldOf(p, uid) || (p.fieldMag || []).find(x => x.uid === uid) || zoneActs(p).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
       await activateFx(p, f, idx); boardView(); return true;
     }
     case 'bmove': { const f = fieldOf(p, uid); return !!f && intentBraveMove(p, f); }

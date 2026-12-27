@@ -310,12 +310,12 @@ async function openHandModal(uid) {
   else runHandAction(p, inst, v);
 }
 async function openFieldModal(key, kind, uid) {
-  const p = G.p[key], f = fieldList(p).find(x => x.uid === uid); if (!f) return;
-  const card = CARDS[f.id], mine = key === 'player' && humanCan();
+  const p = G.p[key], f = fieldList(p).concat(p.fieldMag || []).find(x => x.uid === uid); if (!f) return;
+  const card = CARDS[f.id], mine = key === 'player' && humanCan(), onField = (p.fieldMag || []).includes(f);      // onField: a Magic lying on the Field
   if (key === 'opponent' || G.watch) { showCardDetail(f.id); return; }   // v0.216 UI: an opponent card (both sides in CPU vs CPU) opens its card info at once, no choice dialog; nothing to act on
   const k = lvIndex(f);
   const stack = f.under.length ? cardStripHTML(f.under, 'Under this card') : '';
-  const html = `${esc(card.token ? 'Token Spirit' : card.type)} · Lv${k + lvBase(card)}${isSpiritForm(card) ? ' · ' + bpOf(f) + ' BP' : ''} · Cores ${f.cores}${f.soul ? ' + Soul Core' : ''}${f.exhausted ? ' · Exhausted' : ''}${f.brave ? ' · Brave: ' + esc(CARDS[f.brave.id].name) + ' (+' + CARDS[f.brave.id].brave.bp + ' BP)' : ''}${ocActive(f) ? ' · Over Count active' : ''}${stack}`;
+  const html = onField ? 'Magic on your Field' : `${esc(card.token ? 'Token Spirit' : card.type)} · Lv${k + lvBase(card)}${isSpiritForm(card) ? ' · ' + bpOf(f) + ' BP' : ''} · Cores ${f.cores}${f.soul ? ' + Soul Core' : ''}${f.exhausted ? ' · Exhausted' : ''}${f.brave ? ' · Brave: ' + esc(CARDS[f.brave.id].name) + ' (+' + CARDS[f.brave.id].brave.bp + ' BP)' : ''}${ocActive(f) ? ' · Over Count active' : ''}${stack}`;
   /** the empty-cell + info buttons: cls is optional (plain disabled info buttons have none). */
   const buttons = /** @type {{label: string, cls?: string, value: string | null, dis?: boolean, hidden?: boolean}[]} */ ([{ label: '🔎 Card Info', cls: 'blue', value: 'detail' }]);
   if (mine && isMainStep()) {
@@ -325,7 +325,8 @@ async function openFieldModal(key, kind, uid) {
     if (f.brave) { const L = bravesOf(f), nm = L.length > 1 ? 'a Brave' : CARDS[f.brave.id].name;
       buttons.push({ label: `🗡 Move ${nm} to another card, or exchange…`, cls: 'primary', value: 'bmove', dis: !L.some(b => exchangeTargets(p, f, b).length) });
       buttons.push({ label: `🗡 Separate ${nm}${L.some(b => canSeparate(p, f, b)) ? '' : ' (no cores for Lv1: to the Trash)'}`, cls: 'blue', value: 'bseparate' }); }
-    if (isGW(f)) buttons.push({ label: 'ℹ Grandwalker cores cannot be moved or used to pay costs', cls: 'blue', value: 'x', dis: true });
+    if (onField) { /* no cores, no Lv */ }
+    else if (isGW(f)) buttons.push({ label: 'ℹ Grandwalker cores cannot be moved or used to pay costs', cls: 'blue', value: 'x', dis: true });
     else buttons.push({ label: '💎 + Core (from Reserve)', cls: 'primary', value: 'add', dis: p.reserve.n < 1 });
     if (f.cores > 0 && !isGW(f)) {
       const dep = isSpiritForm(card) && totalCores(f) - 1 < minCores(card);
@@ -337,7 +338,8 @@ async function openFieldModal(key, kind, uid) {
       buttons.push({ label: `➡ Move 1 core to another card…${dep ? ' — depletes!' : ''}`, cls: 'blue', value: 'movecore' });
     }
     const holder = others.find(x => x.soul);
-    if (f.soul) {
+    if (onField) { /* nothing to move */ }
+    else if (f.soul) {
       buttons.push({ label: '↩ Return Soul Core to Reserve', cls: 'purple', value: 'unsoul' });
       buttons.push({ label: '🔄 Swap Soul Core with a core on another card…', cls: 'purple', value: 'swapsoul', dis: !others.some(x => x.cores > 0) });
     } else if (p.reserve.soul) {

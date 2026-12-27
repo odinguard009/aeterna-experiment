@@ -206,6 +206,7 @@ html.layout-pc .inline-next-btn{width:54px;height:54px;}
 .tcg-card .core-tag{font-size:11.5cqw;font-weight:bold;background:var(--accent);color:#000;padding:1px 3px;border-radius:2px;text-align:center;white-space:nowrap;flex:none;display:flex;align-items:center;justify-content:center;gap:2px;}
 .tcg-card .core-tag.soul-active{background:linear-gradient(135deg,#d9383a 0%,#e0e0e0 100%);color:#000;border:1px solid #fff;font-weight:900;}
 .stack-badge{position:absolute;bottom:2px;left:2px;background:rgba(0,0,0,0.85);color:#e5a93c;border:1px solid #e5a93c;font-size:9cqw;font-weight:bold;padding:0px 2px;border-radius:2px;}
+.stack-badge.fd{color:#c9d4e6;border-color:#8fa0bb;}.stack-badge.fd.two{left:auto;right:2px;}
 #pick-bar,#peek-bar{position:fixed;left:50%;top:6px;transform:translate(-50%,-160%);z-index:90;width:min(94vw,520px);background:var(--ae-panel1);color:var(--ae-text);padding:12px 14px 10px;text-align:center;font-size:calc(12px*var(--t));line-height:1.4;box-shadow:inset 0 3px 0 var(--you),inset 0 0 0 1px var(--ae-line2),0 14px 30px #0009;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px));transition:transform .2s;pointer-events:none;}
 #pick-bar.active{transform:translate(-50%,0);pointer-events:auto;}
 #pick-text .pk-l{display:block;margin-top:3px;}#pick-text .pk-hint{opacity:.75;font-size:.92em;}#pick-text .pk-ic{width:1.05em;height:1.05em;vertical-align:-2px;fill:currentColor;margin-right:2px;}
@@ -3559,7 +3560,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.283.0';
-const ENGINE_FP = 'bbb4257c0bbe';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = '2892159056e6';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 /* official Q&A (CB24-053 and 174 more): during the game "X［2］" has the card name "X" (only deck building keeps them apart); a year such as ［1954］ belongs to the name */
 const plainName = card => card.name.replace(/\s*［\d{1,2}］\s*$/, ''), nameOf = i => plainName(CARDS[i.id]);
@@ -15129,7 +15130,7 @@ async function applyIntent(key, it) {
     case 'revive': { const t = reviveTargets(p).find(x => x.uid === uid); if (!t) return false; const ok = await doRevive(p, t); boardView(); return !!ok; }
   }
   if (it.type === 'act' && G.step === 5) {             // v673 "instead of attacking" effects (Show Up)
-    const f = fieldOf(p, uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'ATTACK').some(x => x.idx === idx)) return false;
+    const f = fieldOf(p, uid) || (p.fieldMag || []).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'ATTACK').some(x => x.idx === idx)) return false;
     G.busy = true; boardView(); const ok = await activateFx(p, f, idx); if (G.over) return true; G.busy = false;
     if (attackStepOver()) await intentNext(key); else boardView(); return !!ok;
   }
@@ -15157,7 +15158,7 @@ async function applyIntent(key, it) {
     }
     case 'summonRemoved': { const t = removedSummonable(p).find(x => x.uid === uid); if (!t) return false; const ok = await summonFromRemoved(p, t); boardView(); return !!ok; }
     case 'act': {
-      const f = fieldOf(p, uid) || zoneActs(p).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
+      const f = fieldOf(p, uid) || (p.fieldMag || []).find(x => x.uid === uid) || zoneActs(p).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
       await activateFx(p, f, idx); boardView(); return true;
     }
     case 'bmove': { const f = fieldOf(p, uid); return !!f && intentBraveMove(p, f); }
@@ -17772,12 +17773,12 @@ async function openHandModal(uid) {
   else runHandAction(p, inst, v);
 }
 async function openFieldModal(key, kind, uid) {
-  const p = G.p[key], f = fieldList(p).find(x => x.uid === uid); if (!f) return;
-  const card = CARDS[f.id], mine = key === 'player' && humanCan();
+  const p = G.p[key], f = fieldList(p).concat(p.fieldMag || []).find(x => x.uid === uid); if (!f) return;
+  const card = CARDS[f.id], mine = key === 'player' && humanCan(), onField = (p.fieldMag || []).includes(f);      // onField: a Magic lying on the Field
   if (key === 'opponent' || G.watch) { showCardDetail(f.id); return; }   // v0.216 UI: an opponent card (both sides in CPU vs CPU) opens its card info at once, no choice dialog; nothing to act on
   const k = lvIndex(f);
   const stack = f.under.length ? cardStripHTML(f.under, 'Under this card') : '';
-  const html = `${esc(card.token ? 'Token Spirit' : card.type)} · Lv${k + lvBase(card)}${isSpiritForm(card) ? ' · ' + bpOf(f) + ' BP' : ''} · Cores ${f.cores}${f.soul ? ' + Soul Core' : ''}${f.exhausted ? ' · Exhausted' : ''}${f.brave ? ' · Brave: ' + esc(CARDS[f.brave.id].name) + ' (+' + CARDS[f.brave.id].brave.bp + ' BP)' : ''}${ocActive(f) ? ' · Over Count active' : ''}${stack}`;
+  const html = onField ? 'Magic on your Field' : `${esc(card.token ? 'Token Spirit' : card.type)} · Lv${k + lvBase(card)}${isSpiritForm(card) ? ' · ' + bpOf(f) + ' BP' : ''} · Cores ${f.cores}${f.soul ? ' + Soul Core' : ''}${f.exhausted ? ' · Exhausted' : ''}${f.brave ? ' · Brave: ' + esc(CARDS[f.brave.id].name) + ' (+' + CARDS[f.brave.id].brave.bp + ' BP)' : ''}${ocActive(f) ? ' · Over Count active' : ''}${stack}`;
   /** the empty-cell + info buttons: cls is optional (plain disabled info buttons have none). */
   const buttons = /** @type {{label: string, cls?: string, value: string | null, dis?: boolean, hidden?: boolean}[]} */ ([{ label: '🔎 Card Info', cls: 'blue', value: 'detail' }]);
   if (mine && isMainStep()) {
@@ -17787,7 +17788,8 @@ async function openFieldModal(key, kind, uid) {
     if (f.brave) { const L = bravesOf(f), nm = L.length > 1 ? 'a Brave' : CARDS[f.brave.id].name;
       buttons.push({ label: `🗡 Move ${nm} to another card, or exchange…`, cls: 'primary', value: 'bmove', dis: !L.some(b => exchangeTargets(p, f, b).length) });
       buttons.push({ label: `🗡 Separate ${nm}${L.some(b => canSeparate(p, f, b)) ? '' : ' (no cores for Lv1: to the Trash)'}`, cls: 'blue', value: 'bseparate' }); }
-    if (isGW(f)) buttons.push({ label: 'ℹ Grandwalker cores cannot be moved or used to pay costs', cls: 'blue', value: 'x', dis: true });
+    if (onField) { /* no cores, no Lv */ }
+    else if (isGW(f)) buttons.push({ label: 'ℹ Grandwalker cores cannot be moved or used to pay costs', cls: 'blue', value: 'x', dis: true });
     else buttons.push({ label: '💎 + Core (from Reserve)', cls: 'primary', value: 'add', dis: p.reserve.n < 1 });
     if (f.cores > 0 && !isGW(f)) {
       const dep = isSpiritForm(card) && totalCores(f) - 1 < minCores(card);
@@ -17799,7 +17801,8 @@ async function openFieldModal(key, kind, uid) {
       buttons.push({ label: `➡ Move 1 core to another card…${dep ? ' — depletes!' : ''}`, cls: 'blue', value: 'movecore' });
     }
     const holder = others.find(x => x.soul);
-    if (f.soul) {
+    if (onField) { /* nothing to move */ }
+    else if (f.soul) {
       buttons.push({ label: '↩ Return Soul Core to Reserve', cls: 'purple', value: 'unsoul' });
       buttons.push({ label: '🔄 Swap Soul Core with a core on another card…', cls: 'purple', value: 'swapsoul', dis: !others.some(x => x.cores > 0) });
     } else if (p.reserve.soul) {
@@ -18075,10 +18078,12 @@ function coreTagHTML(cores, soul) {
   const total = cores + (soul ? 1 : 0);
   return `<div class="core-tag${soul ? ' soul-active' : ''}${total ? '' : ' none'}" title="${total} core${total === 1 ? '' : 's'}${soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(cores, soul, 6)}</span><span class="sr-only">C:${total}${soul ? ' S' : ''}</span></div>`;
 }
+/** face-down cards under a Field card (Load, Fast Draw, Bunshin): only their number is known to both players */
+const fdBadge = (n, up) => n ? `<div class="stack-badge fd${up ? ' two' : ''}" title="${n} face-down card${n > 1 ? 's' : ''} under this card">▾${n}</div>` : '';
 function fieldCardHTML(key, kind, f, join) {
   const card = CARDS[f.id];
-  const stack = f.under.length ? `<div class="stack-badge">STK:${f.under.length}</div>` : '';
-  const bp = isSpiritForm(card) ? bpOf(f) : 'Lv' + lvNo(f);
+  const stack = (f.under.length ? `<div class="stack-badge">STK:${f.under.length}</div>` : '') + fdBadge((f.fd || []).length, f.under.length);
+  const bp = isSpiritForm(card) ? bpOf(f) : kind === 'magic' ? 'Field' : 'Lv' + lvNo(f);
   const sel = PEEK && PEEK.cfg.selected ? PEEK.cfg.selected(f.uid) : 0;
   const pk = PICK ? (PICK.uids.has(f.uid) ? ' pickable' : PICK.mark === f.uid ? ' pick-att' : '') : (PEEK && PEEK.cfg.tappable && PEEK.cfg.tappable(f.uid) ? ' pickable' : '');
   const selB = sel ? `<span class="sel-badge">−${sel}</span>` : '';
@@ -18086,7 +18091,7 @@ function fieldCardHTML(key, kind, f, join) {
   const mk = own ? marksHTML(own, f) : '', strip = f.brave && SETTINGS.braveLook === 'strip', md = own ? modesOf(own, f) : [];
   return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? strip ? ' has-strip' : ' has-brave' : ''}${mk ? ' has-marks' : ''}"${strip ? ` style="--bn:${bravesOf(f).length}"` : ''}>${strip ? braveStripHTML(f) : f.brave ? `<div class="bv-grp ${braveMid(f) ? 'mid s' + (f.braveSide || 'L') + (join ? ' join' : '') : 'n' + Math.min(2, bravesOf(f).length) + (f.exhausted ? f.heavy ? ' turn heavy' : ' turn' : '')}">` : ''}<div class="tcg-card${md.length ? ' md md-' + md[0].k : ''}${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
     ${selB}<div class="cost${f.brave ? ' plus' : ''}">${f.brave ? ccost(card, f) : card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id, own ? (isSpiritForm(card) ? attackSymbols(f) : symCount(card) + extraSymbolsOf(own, f).length) : null)}</div>${f.brave && !strip ? braveCardsHTML(f, key, kind, pk, join) + '</div>' : ''}${modeHTML(md)}${mk}</div>`;
+    <div class="name">${nameHTML(card.name)}</div>${kind === 'magic' ? '' : coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id, own ? (isSpiritForm(card) ? attackSymbols(f) : symCount(card) + extraSymbolsOf(own, f).length) : null)}</div>${f.brave && !strip ? braveCardsHTML(f, key, kind, pk, join) + '</div>' : ''}${modeHTML(md)}${mk}</div>`;
 }
 function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}] or null = a kept empty slot (fieldSlots); tag (v0.155.0): the hand-count tag beside a Nexus
   const any = items.some(o => o);
@@ -18132,7 +18137,7 @@ function fieldSlots(key, list, min) {
 function fieldAreaHTML(p, isPlayer) {
   const k = p.key, pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="zone" data-v="${k}:${z}"><span class="pl" data-f="${PILL_FULL[label] || label}">${label}:</span> ${pre || ''}<b>${val}</b></div>`;
   const pc = isPC(), slot = kind => f => f && { kind, f };
-  const nxSet = new Set(p.nexus), sp = pc ? fieldSlots(k + ':sp', p.spirits, 6).map(slot('spirit')) : [], nx = pc ? fieldSlots(k + ':nx', p.nexus, 4).map(slot('nexus')) : [];
+  const nxSet = new Set(p.nexus), sp = pc ? fieldSlots(k + ':sp', p.spirits, 6).map(slot('spirit')) : [], fm = new Set(p.fieldMag || []), nx = pc ? fieldSlots(k + ':nx', p.nexus.concat(p.fieldMag || []), 4).map(f => f && { kind: fm.has(f) ? 'magic' : 'nexus', f }) : [];      // a Magic put onto the Field lies in the Nexus row, as at the table (v0.284.0)
   let rows;
   if (pc) {                                      // PC: two rows, Spirits and Nexus
     const handTag = isPlayer ? `<span class="nx-tag you" data-a="zone" data-v="${k}:hand">${sideWord(k, 'Your', 'CPU')} Hand ${p.hand.length}</span>` : `<div class="opp-hand-pill nx-tag cpu" data-a="zone" data-v="${k}:hand" title="Cards in the CPU's Hand">${sideWord(k, 'Your', 'CPU')} Hand <b>${p.hand.length}</b></div>`;   // v0.155.0: the mockup's "CPU Hand 4" / "Your Hand n" tag sits beside the Nexus
@@ -18140,7 +18145,7 @@ function fieldAreaHTML(p, isPlayer) {
     const spiritRow = rowHTML('SPIRITS', k + '-spirits', k, sp, 'No Spirits', '', '', '', 5);
     rows = isPlayer ? spiritRow + nexusRow : nexusRow + spiritRow;
   } else {                                       // phone: one swipeable row, Spirits and Nexus in the slot each card first took
-    const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus), 0).map(f => f && { kind: nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
+    const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus, p.fieldMag || []), 0).map(f => f && { kind: fm.has(f) ? 'magic' : nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
     rows = rowHTML(sideWord(k, 'YOUR', 'CPU') + ' FIELD ↔', k + '-field', k, all, '', '', ph);
   }
   /* v0.63.0 (U1): the CPU grid is the point mirror of yours (your Life top-left, the CPU's Life bottom-right) */
@@ -20134,13 +20139,13 @@ const onlineResPlate = p => `<span class="gems">${gemsHTML(p.res, !!p.rs, 10)}</
 
 function onlineFieldCard(key, kind, f) {
   const card = CARDS[f.id]; if (!card) return '';
-  const stack = (f.u && f.u.length) ? `<div class="stack-badge">STK:${f.u.length}</div>` : '';
-  const bp = isSpiritForm(card) ? f.bp : 'Lv' + f.lv;
+  const stack = (f.u && f.u.length) ? `<div class="stack-badge">STK:${f.u.length}</div>` : '', fdn = fdBadge(f.fd || 0, f.u && f.u.length);
+  const bp = isSpiritForm(card) ? f.bp : f.fm ? 'Field' : 'Lv' + f.lv;
   const pickable = ON.pick && ON.pick.uids.has(f.uid);
   const pickAtt = ON.pick && ON.pick.mark === f.uid;
   return `<div class="slot ${f.x && !f.h ? 'ex' : ''}"><div class="tcg-card ${f.x ? 'exhausted' : ''}${f.h ? ' heavy' : ''} ${f.s ? 'has-soul-core' : ''}${pickable ? ' pickable' : ''}${pickAtt ? ' pick-att' : ''}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="ofield" data-v="${key}:${kind}:${f.uid}">
     <div class="cost">${card.cost}</div><div class="type-badge">${f.u && f.u.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.c, !!f.s)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${f.lv}"><b>${f.lv}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div></div>`;
+    <div class="name">${nameHTML(card.name)}</div>${f.fm ? '' : coreTagHTML(f.c, !!f.s)}${stack}${fdn}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${f.lv}"><b>${f.lv}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div></div>`;
 }
 function onlineHandCard(id, uid, dim) {
   const card = CARDS[id]; if (!card) return '';
@@ -20153,9 +20158,11 @@ function onlineRow(title, scroll, key, items, emptyText, cls) {
   return `<div class="field-row-wrapper ${cls || ''}"><div class="row-header-badge"><span>${title}</span></div>
     <div class="field-row" data-scroll="${scroll}">${items.length ? items.map(o => onlineFieldCard(key, o.kind, o.f)).join('') : `<span class="empty-note">${emptyText}</span>`}</div></div>`;
 }
+/** Magic cards lying on the Field, in the shape of a Field card */
+const onlineFM = p => (p.fieldMag || []).map((id, i) => ({ id, uid: p.fmu ? p.fmu[i] : -1 - i, c: 0, s: 0, x: 0, h: 0, lv: 1, fm: 1 }));
 function onlineFieldArea(p, isPlayer) {
   const k = isPlayer ? 'player' : 'opponent';
-  const sp = p.spirits.map(f => ({ kind: 'spirit', f })), nx = p.nexus.map(f => ({ kind: 'nexus', f }));
+  const sp = p.spirits.map(f => ({ kind: 'spirit', f })), nx = p.nexus.concat(onlineFM(p)).map(f => ({ kind: f.fm ? 'magic' : 'nexus', f }));
   let rows;
   if (isPC()) {
     const nexusRow = onlineRow('NEXUS', k + '-nexus', k, nx, 'No Nexus', 'nexus-row');
@@ -20395,23 +20402,23 @@ function onlineFieldTap(vStr) {
 }
 function onlineFieldMenu(key, uid) {
   const side = ON.frame && ON.frame.p[key]; if (!side) return;
-  const f = side.spirits.concat(side.nexus).find(x => x.uid === uid); if (!f) return;
+  const f = side.spirits.concat(side.nexus, onlineFM(side)).find(x => x.uid === uid); if (!f) return;
   const card = CARDS[f.id]; if (!card) return;
   const mine = key === 'player', main = ON.frame.st === 4 || ON.frame.st === 6, att = ON.frame.st === 5;
   const brave = f.b ? ` · Brave: ${esc(CARDS[f.b] ? CARDS[f.b].name : f.b)}` : '';
   const html = `${esc(card.token ? 'Token Spirit' : card.type)} · Lv${f.lv}${isSpiritForm(card) ? ' · ' + f.bp + ' BP' : ''} · Cores ${f.c}${f.s ? ' + Soul Core' : ''}${f.x ? ' · Exhausted' : ''}${f.h ? ' · Heavy' : ''}${brave}`;
-  const buttons = [{ label: '🔎 Full Card Details', cls: 'blue', value: 'detail' }];
+  const buttons = [{ label: '🔎 Full Card Details', cls: 'blue', value: 'detail' }], zoneOk = e => f.fm ? e.zone === 'field' : !e.zone;
   if (mine && ON.myTurn) {
     if (att && isSpiritForm(card)) buttons.push({ label: '⚔ Attack', cls: 'primary', value: 'attack' });
-    if (att) for (const { e, idx } of (card.effects || []).map((e, i) => ({ e, idx: i })).filter(x => x.e.trigger === 'ACTIVATE' && !x.e.zone && x.e.timing && x.e.timing.includes('ATTACK'))) buttons.push({ label: `✨ ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
+    if (att) for (const { e, idx } of (card.effects || []).map((e, i) => ({ e, idx: i })).filter(x => x.e.trigger === 'ACTIVATE' && zoneOk(x.e) && x.e.timing && x.e.timing.includes('ATTACK'))) buttons.push({ label: `✨ ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
     if (main) {
-      for (const { e, idx } of (card.effects || []).map((e, i) => ({ e, idx: i })).filter(x => x.e.trigger === 'ACTIVATE' && !x.e.zone && x.e.timing && x.e.timing.includes('MAIN'))) {
+      for (const { e, idx } of (card.effects || []).map((e, i) => ({ e, idx: i })).filter(x => x.e.trigger === 'ACTIVATE' && zoneOk(x.e) && x.e.timing && x.e.timing.includes('MAIN'))) {
         buttons.push({ label: `⚡ Activate: ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
       }
       if (card.type === 'Brave' && card.brave && !f.b) buttons.push({ label: '🗡 Combine with a Spirit (Brave)…', cls: 'primary', value: 'bcombine' });
       if (f.b) buttons.push({ label: '🗡 Move the Brave to another card, or exchange…', cls: 'primary', value: 'bmove' });
       if (f.b) buttons.push({ label: `🗡 Separate ${esc(CARDS[f.b] ? CARDS[f.b].name : f.b)}`, cls: 'blue', value: 'bseparate' });
-      buttons.push({ label: '💎 + Core (from Reserve)', cls: 'primary', value: 'add' });
+      if (!f.fm) buttons.push({ label: '💎 + Core (from Reserve)', cls: 'primary', value: 'add' });
       if (f.c > 0) buttons.push({ label: '📤 − Core (to Reserve)', cls: 'blue', value: 'remove' });
     }
   }
@@ -21996,6 +22003,8 @@ function playerFx(key) {
   const o = G.p[other(key)], add = (k, t, tip) => out.push({ k, t, tip });
   if (p.lifeCapAll === G.turnNo) add('lifecap', 'Life −1 max', 'During this turn, your Life can only be reduced by one per attack of an opposing unblocked Spirit.');
   if (fieldList(o).some(s => s.lifeCapTurn && s.lifeCapTurn.turn === G.turnNo)) add('lifecap', 'Life cap vs 1 Spirit', 'This turn, one opposing Spirit can reduce your Life by one at most.');
+  if ((p.barrier || []).length) add('nolose', `Barrier ${p.barrier.length}`, `${p.barrier.length} face-down card(s) of your Barrier stand before your Life.`);
+  if ((p.deckUp || []).length) add('noaccel', `Deck: ${p.deckUp.length} face-up`, 'Draw Lock: these cards lie face-up on top of the deck; they are listed in the deck view.');
   const nm = p.noMagicB;
   if (nm && nm.no === G.battleNo && G.attacker) add('nomagic', nm.all ? "No Magic" : `No ${nm.color} Magic`, nm.all ? "You can't use Magic cards this battle." : `You can't use ${nm.color} Magic cards this battle.`);
   if (p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) add('noaccel', 'No Accel', "You can't use Accel this battle.");
@@ -23927,7 +23936,7 @@ function portRecord() {
  *  key ('player' / 'opponent') to stream that seat its full Hand and Burst only, or null for a spectator who is shown
  *  every Hand as a count and every Burst as "set" - hidden-card ids never leave the server through this filter. */
 function boardSnapshot(viewerKey) {
-  const fc = f => ({ id: f.id, uid: f.uid, c: f.cores, s: f.soul ? 1 : 0, x: f.exhausted ? 1 : 0, h: f.heavy ? 1 : 0, lv: lvNo(f), bp: bpOf(f), u: f.under.length ? f.under.map(x => x.id) : undefined, b: f.brave ? f.brave.id : undefined, xb: f.xb && f.xb.length ? f.xb.map(x => x.id) : undefined });
+  const fc = f => ({ id: f.id, uid: f.uid, c: f.cores, s: f.soul ? 1 : 0, x: f.exhausted ? 1 : 0, h: f.heavy ? 1 : 0, lv: lvNo(f), bp: bpOf(f), u: f.under.length ? f.under.map(x => x.id) : undefined, fd: f.fd && f.fd.length ? f.fd.length : undefined, b: f.brave ? f.brave.id : undefined, xb: f.xb && f.xb.length ? f.xb.map(x => x.id) : undefined });
   const local = viewerKey === undefined;         // the same call as every viewer replay up to v0.104
   const side = p => ({
     name: p.name, life: p.life, ls: p.lifeSoul ? 1 : 0, res: p.reserve.n, rs: p.reserve.soul ? 1 : 0, tc: p.trashCores.n, ts: p.trashCores.soul ? 1 : 0, count: p.count, void: p.void, deck: deckLeft(p),
@@ -23935,7 +23944,7 @@ function boardSnapshot(viewerKey) {
     hu: !local && p.key === viewerKey ? p.hand.map(h => h.uid) : undefined,   // v0.108.0 (M8): the seat's hand uids, same order as `hand`, so the online client can send intents by uid
     ks: !local && p.keySpirit && fieldList(p).some(f => f.id === p.keySpirit) ? p.keySpirit : undefined,      // v0.275.0: the Key Card, told only while it is on the Field (everybody sees it there)
     spirits: p.spirits.map(fc), nexus: p.nexus.map(fc), trash: p.trash.map(x => x.id), soulState: p.soulState.map(x => x.id),
-    removed: p.removed.map(x => x.faceDown && !local && p.key !== viewerKey ? 'set' : x.id).concat((p.barrier || []).map(x => !local && p.key !== viewerKey ? 'set' : x.id)), banished: p.banished.map(x => x.id), burst: p.burst ? (local ? (p.cpu ? 'set' : p.burst.id) : (p.key === viewerKey ? p.burst.id : 'set')) : null, mirage: p.mirage ? p.mirage.id : null, fieldMag: (p.fieldMag || []).map(x => x.id)
+    removed: p.removed.map(x => x.faceDown && !local && p.key !== viewerKey ? 'set' : x.id).concat((p.barrier || []).map(x => !local && p.key !== viewerKey ? 'set' : x.id)), banished: p.banished.map(x => x.id), burst: p.burst ? (local ? (p.cpu ? 'set' : p.burst.id) : (p.key === viewerKey ? p.burst.id : 'set')) : null, mirage: p.mirage ? p.mirage.id : null, fieldMag: (p.fieldMag || []).map(x => x.id), fmu: (p.fieldMag || []).length ? p.fieldMag.map(x => x.uid) : undefined
   });
   const log = !local ? G.history.slice(-200) : undefined;
   return { t: G.turnNo, st: G.step, sn: G.steps[G.step] || '', steps: G.steps.slice(), a: G.active, n: G.hn || 0, last: G.history.length ? G.history[G.history.length - 1] : '', log, over: !!G.over, w: G.winner || null, p: { player: side(G.p.player), opponent: side(G.p.opponent) } };
