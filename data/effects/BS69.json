@@ -1757,8 +1757,24 @@
   "mechanics": [
    "Accel"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "zone": "removed",
+    "cards": true,
+    "match": {
+     "family": [
+      "Devotee",
+      "Concluser"
+     ],
+     "color": "white",
+     "mono": true
+    },
+    "raw": "While this card is in the Removed Zone, all your White-only \"Devotee\"/\"Concluser\" family cards in your Removed Zone are unaffected by opposing effects."
+   },
    {
     "trigger": "ACCEL",
     "cost": 4,
@@ -1795,11 +1811,8 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can return two opposing Spirits/Ultimates to the deckbottom."
+    "raw": "You can return two opposing Spirits/Ultimates to the deckbottom."
    }
-  ],
-  "residual": [
-   "While in the Removed Zone: your White-only Devotee/Concluser cards in the Removed Zone are unaffected by opposing effects"
   ]
  },
  {

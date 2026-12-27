@@ -7,77 +7,77 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | Grandwalker Nexus | Kind | Family (JP) | Family (EN) | Shared | Cards SD44-BS77 | In Aeterna library (SD44-BS77) | Complete in Aeterna (SD44-BS77) | Complete %  | Cards all series | Complete in Aeterna (all series) |
 |---|---|---|---|---|---|---|---|---|---|
 | BS75-CX03 The HeavenlyThunderContractor Indra | Contract | 雷武 | Thunderive |  | 23 | 23 | 23 | 100% | 23 | 23 |
-| BS75-CX03 The HeavenlyThunderContractor Indra | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS75-CX03 The HeavenlyThunderContractor Indra | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS75-CX03 The HeavenlyThunderContractor Indra | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS75-CX04 The ChaosContractor Khaos | Contract | 勇傑 | Soldier |  | 61 | 61 | 33 | 54% | 111 | 47 |
 | BS75-CX04 The ChaosContractor Khaos | Contract | 原初 | Primordial |  | 106 | 106 | 41 | 39% | 106 | 41 |
 | BS75-CX04 The ChaosContractor Khaos | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS74-CX01 The Light-DarkContractor Ometeotl | Contract | 溶魚 | Lava Fish |  | 32 | 32 | 32 | 100% | 40 | 38 |
-| BS74-CX01 The Light-DarkContractor Ometeotl | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS74-CX01 The Light-DarkContractor Ometeotl | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS74-CX01 The Light-DarkContractor Ometeotl | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS74-CX02 The NetherContractor Dionysus | Contract | 無魔 | Zombie |  | 65 | 65 | 11 | 17% | 161 | 53 |
-| BS74-CX02 The NetherContractor Dionysus | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS74-CX02 The NetherContractor Dionysus | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS74-CX02 The NetherContractor Dionysus | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS74-CX03 The CovenantContractor Mitra | Contract | 覚竜 | Awakened Dragon |  | 23 | 23 | 23 | 100% | 23 | 23 |
-| BS74-CX03 The CovenantContractor Mitra | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS74-CX03 The CovenantContractor Mitra | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS74-CX03 The CovenantContractor Mitra | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS73-CX01 The ForestMasterContractor Yum-Kaax | Contract | 菌樹 | Fungal Tree |  | 18 | 18 | 18 | 100% | 18 | 18 |
-| BS73-CX01 The ForestMasterContractor Yum-Kaax | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS73-CX01 The ForestMasterContractor Yum-Kaax | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS73-CX01 The ForestMasterContractor Yum-Kaax | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS73-CX02 The MagicJewelContractor Morrigan | Contract | 彩羽 | Prismwing |  | 18 | 18 | 18 | 100% | 18 | 18 |
-| BS73-CX02 The MagicJewelContractor Morrigan | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS73-CX02 The MagicJewelContractor Morrigan | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS73-CX02 The MagicJewelContractor Morrigan | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS73-CX03 The CycleForceContractor Yamato Takeru | Contract | 動器 | Machine |  | 24 | 24 | 7 | 29% | 47 | 17 |
 | BS73-CX03 The CycleForceContractor Yamato Takeru | Contract | 氣兵 | Force Fighter |  | 11 | 11 | 2 | 18% | 11 | 2 |
-| BS73-CX03 The CycleForceContractor Yamato Takeru | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS73-CX03 The CycleForceContractor Yamato Takeru | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS73-CX03 The CycleForceContractor Yamato Takeru | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS72-CX01 The MartialArtsContractor Lugh | Contract | 武迅 | Martial |  | 26 | 26 | 3 | 12% | 26 | 3 |
-| BS72-CX01 The MartialArtsContractor Lugh | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS72-CX01 The MartialArtsContractor Lugh | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS72-CX01 The MartialArtsContractor Lugh | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS72-CX02 The NightlyDarknessContractor Nyx | Contract | 幽魔 | Darkling |  | 30 | 30 | 14 | 47% | 46 | 28 |
 | BS72-CX02 The NightlyDarknessContractor Nyx | Contract | 原初 | Primordial |  | 106 | 106 | 41 | 39% | 106 | 41 |
 | BS72-CX02 The NightlyDarknessContractor Nyx | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS72-CX03 The MoonlightContractor Artemis | Contract | 機獣 | Machine Beast |  | 110 | 110 | 25 | 23% | 297 | 106 |
-| BS72-CX03 The MoonlightContractor Artemis | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS72-CX03 The MoonlightContractor Artemis | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS72-CX03 The MoonlightContractor Artemis | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
-| BS71-CX01 The ThunderboltContractor Zeus | Contract | 皇獣 | Emperor Beast |  | 84 | 84 | 23 | 27% | 205 | 68 |
-| BS71-CX01 The ThunderboltContractor Zeus | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS71-CX01 The ThunderboltContractor Zeus | Contract | 皇獣 | Emperor Beast |  | 84 | 84 | 24 | 29% | 205 | 69 |
+| BS71-CX01 The ThunderboltContractor Zeus | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS71-CX01 The ThunderboltContractor Zeus | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS71-CX02 The SkyContractor Ra-Harakhti | Contract | 兵虫 | Weapon Insect |  | 31 | 31 | 9 | 29% | 31 | 9 |
-| BS71-CX02 The SkyContractor Ra-Harakhti | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS71-CX02 The SkyContractor Ra-Harakhti | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS71-CX02 The SkyContractor Ra-Harakhti | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS71-CX03 The SilverArmContractor Nuadha | Contract | 鱗徒 | Scalostle |  | 26 | 26 | 26 | 100% | 26 | 26 |
-| BS71-CX03 The SilverArmContractor Nuadha | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS71-CX03 The SilverArmContractor Nuadha | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS71-CX03 The SilverArmContractor Nuadha | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS70-CX01 The CurseConsortContractor Hera | Contract | 呪鬼 | Ogre Wizard |  | 79 | 79 | 17 | 22% | 152 | 47 |
-| BS70-CX01 The CurseConsortContractor Hera | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS70-CX01 The CurseConsortContractor Hera | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS70-CX01 The CurseConsortContractor Hera | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
-| BS70-CX02 The SilverWheelContractor Brigit | Contract | 霜精 | Frostling |  | 26 | 26 | 9 | 35% | 26 | 9 |
-| BS70-CX02 The SilverWheelContractor Brigit | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS70-CX02 The SilverWheelContractor Brigit | Contract | 霜精 | Frostling |  | 26 | 26 | 10 | 38% | 26 | 10 |
+| BS70-CX02 The SilverWheelContractor Brigit | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS70-CX02 The SilverWheelContractor Brigit | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS70-CX03 The AstralNightContractor Uranus | Contract | 空創 | Cloudbuilt |  | 24 | 24 | 5 | 21% | 24 | 5 |
 | BS70-CX03 The AstralNightContractor Uranus | Contract | 原初 | Primordial |  | 106 | 106 | 41 | 39% | 106 | 41 |
 | BS70-CX03 The AstralNightContractor Uranus | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | SD69-CX01 The GenesisContractor Brahma | Contract | 古竜 | Ancient Dragon |  | 56 | 56 | 10 | 18% | 124 | 33 |
-| SD69-CX01 The GenesisContractor Brahma | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| SD69-CX01 The GenesisContractor Brahma | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | SD69-CX01 The GenesisContractor Brahma | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS69-CX01 The AstralMaterContractor Gaia | Contract | 爬獣 | Reptile Beast |  | 35 | 35 | 29 | 83% | 62 | 50 |
 | BS69-CX01 The AstralMaterContractor Gaia | Contract | 原初 | Primordial |  | 106 | 106 | 41 | 39% | 106 | 41 |
 | BS69-CX01 The AstralMaterContractor Gaia | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
-| BS69-CX02 The SwiftContractor Hermes | Contract | 剣獣 | Blade Beast |  | 123 | 123 | 53 | 43% | 255 | 94 |
-| BS69-CX02 The SwiftContractor Hermes | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS69-CX02 The SwiftContractor Hermes | Contract | 剣獣 | Blade Beast |  | 123 | 123 | 54 | 44% | 255 | 95 |
+| BS69-CX02 The SwiftContractor Hermes | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS69-CX02 The SwiftContractor Hermes | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
-| BS69-CX03 The RagingGaleContractor Huracan | Contract | 爆蒼 | Roaring Azure |  | 38 | 38 | 13 | 34% | 60 | 20 |
-| BS69-CX03 The RagingGaleContractor Huracan | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS69-CX03 The RagingGaleContractor Huracan | Contract | 爆蒼 | Roaring Azure |  | 38 | 38 | 14 | 37% | 60 | 21 |
+| BS69-CX03 The RagingGaleContractor Huracan | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS69-CX03 The RagingGaleContractor Huracan | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
-| BS68-CX01 The SorcererContractor Hades | Contract | 冥主 | Infernal Lord |  | 45 | 45 | 13 | 29% | 101 | 30 |
-| BS68-CX01 The SorcererContractor Hades | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS68-CX01 The SorcererContractor Hades | Contract | 冥主 | Infernal Lord |  | 45 | 45 | 15 | 33% | 101 | 32 |
+| BS68-CX01 The SorcererContractor Hades | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS68-CX01 The SorcererContractor Hades | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
-| BS68-CX02 The SteelContractor Athena | Contract | 機人 | Android |  | 74 | 74 | 9 | 12% | 144 | 35 |
-| BS68-CX02 The SteelContractor Athena | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS68-CX02 The SteelContractor Athena | Contract | 機人 | Android |  | 74 | 74 | 11 | 15% | 144 | 37 |
+| BS68-CX02 The SteelContractor Athena | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS68-CX02 The SteelContractor Athena | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS68-CX03 The ToolcraftContractor Kinich-Ahau | Contract | 動玩 | Puppet Beast |  | 26 | 26 | 13 | 50% | 34 | 16 |
-| BS68-CX03 The ToolcraftContractor Kinich-Ahau | Contract | 眷属 | Devotee | yes | 287 | 287 | 122 | 43% | 290 | 122 |
+| BS68-CX03 The ToolcraftContractor Kinich-Ahau | Contract | 眷属 | Devotee | yes | 287 | 287 | 129 | 45% | 290 | 129 |
 | BS68-CX03 The ToolcraftContractor Kinich-Ahau | Contract | 締皇 | Concluser | yes | 62 | 62 | 19 | 31% | 62 | 19 |
 | BS62-X09 Grandwalker Kukulkan | Grandwalker | 妖蛇 | Dark Snake |  | 65 | 65 | 10 | 15% | 165 | 50 |
 | BS62-X09 Grandwalker Kukulkan | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
@@ -86,7 +86,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS59-X09 Grandwalker Chronos | Grandwalker | 時冠 | Chrownos |  | 20 | 20 | 3 | 15% | 20 | 3 |
 | BS58-X09 Grandwalker Parvati | Grandwalker | 戯狩 | Hunter Beast |  | 42 | 42 | 8 | 19% | 85 | 27 |
 | BS55-X09 Grandwalkers Izanagi & Izanami | Grandwalker | 霊獣 | Spiritual Beast |  | 31 | 31 | 6 | 19% | 87 | 40 |
-| BS55-X09 Grandwalkers Izanagi & Izanami | Grandwalker | 樹魔 | Plant Spirit |  | 42 | 42 | 9 | 21% | 78 | 30 |
+| BS55-X09 Grandwalkers Izanagi & Izanami | Grandwalker | 樹魔 | Plant Spirit |  | 42 | 42 | 10 | 24% | 78 | 31 |
 | BS53-X09 Grandwalker Lakshmi | Grandwalker | 闘神 | Fighting Spirit |  | 50 | 50 | 12 | 24% | 177 | 41 |
 | BS53-X09 Grandwalker Lakshmi | Grandwalker | 起幻 | Primal |  | 275 | 275 | 50 | 18% | 275 | 50 |
 | BS52-X07 Grandwalker Demeter | Grandwalker | 導魔 | Dark Artes |  | 33 | 33 | 2 | 6% | 58 | 6 |
@@ -116,7 +116,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS50-X12 Grandwalker of Preservation Vishnu | Grandwalker | 甲竜 | Armored Dragon |  | 48 | 48 | 8 | 17% | 85 | 20 |
 | BS50-X12 Grandwalker of Preservation Vishnu | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 12 | 7% | 177 | 12 |
 | BS50-X12 Grandwalker of Preservation Vishnu | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
-| BS50-X13 Grandwalker Hephaestus | Grandwalker | 造兵 | Artificial Soldier |  | 81 | 81 | 16 | 20% | 167 | 40 |
+| BS50-X13 Grandwalker Hephaestus | Grandwalker | 造兵 | Artificial Soldier |  | 81 | 81 | 17 | 21% | 167 | 41 |
 | BS50-X13 Grandwalker Hephaestus | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 12 | 7% | 177 | 12 |
 | BS50-X13 Grandwalker Hephaestus | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
 | BS50-XX02 Grandwalker Zeus-Lolo | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 21 | 10% | 200 | 21 |
@@ -168,7 +168,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS47-X08 Grandwalker Thoth | Grandwalker | 武装 | Armed Machine |  | 89 | 89 | 12 | 13% | 262 | 66 |
 | BS47-X08 Grandwalker Thoth | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 21 | 10% | 200 | 21 |
 | BS47-X08 Grandwalker Thoth | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
-| BS47-X09 Grandwalker Poseidon | Grandwalker | 異合 | Fusion Beast |  | 63 | 63 | 10 | 16% | 224 | 67 |
+| BS47-X09 Grandwalker Poseidon | Grandwalker | 異合 | Fusion Beast |  | 63 | 63 | 11 | 17% | 224 | 68 |
 | BS47-X09 Grandwalker Poseidon | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 21 | 10% | 200 | 21 |
 | BS47-X09 Grandwalker Poseidon | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
 | BS47-XX02 Grandwalker Manaka | Grandwalker | (cost only) | - | | - | - | - | - | - | - |
@@ -182,13 +182,13 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS46-CP02 Rekka Yukimura | Grandwalker | 主君 | Lord |  | 12 | 12 | 0 | 0% | 22 | 2 |
 | BS46-CP02 Rekka Yukimura | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 21 | 10% | 200 | 21 |
 | BS46-CP02 Rekka Yukimura | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
-| BS46-X09 Grandwalker Zeus | Grandwalker | 皇獣 | Emperor Beast |  | 84 | 84 | 23 | 27% | 205 | 68 |
+| BS46-X09 Grandwalker Zeus | Grandwalker | 皇獣 | Emperor Beast |  | 84 | 84 | 24 | 29% | 205 | 69 |
 | BS46-X09 Grandwalker Zeus | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 21 | 10% | 200 | 21 |
 | BS46-X09 Grandwalker Zeus | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
 | BS46-X10 Grandwalker Hera | Grandwalker | 呪鬼 | Ogre Wizard |  | 79 | 79 | 17 | 22% | 152 | 47 |
 | BS46-X10 Grandwalker Hera | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 21 | 10% | 200 | 21 |
 | BS46-X10 Grandwalker Hera | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
-| BS46-X11 Grandwalker Athena | Grandwalker | 機人 | Android |  | 74 | 74 | 9 | 12% | 144 | 35 |
+| BS46-X11 Grandwalker Athena | Grandwalker | 機人 | Android |  | 74 | 74 | 11 | 15% | 144 | 37 |
 | BS46-X11 Grandwalker Athena | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 21 | 10% | 200 | 21 |
 | BS46-X11 Grandwalker Athena | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
 | BS46-X12 Grandwalker Ra | Grandwalker | 想獣 | Imaginary Beast |  | 57 | 57 | 9 | 16% | 165 | 41 |
@@ -200,7 +200,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS45-CP01 Bashin Toppa | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
 | BS45-CP02 Rei the Number One Star | Grandwalker | 新生 | Incarnate |  | 13 | 13 | 1 | 8% | 99 | 12 |
 | BS45-CP02 Rei the Number One Star | Grandwalker | 竜人 | Dragon |  | 40 | 40 | 13 | 32% | 111 | 39 |
-| BS45-X07 Grandwalker Hermes | Grandwalker | 剣獣 | Blade Beast |  | 123 | 123 | 53 | 43% | 255 | 94 |
+| BS45-X07 Grandwalker Hermes | Grandwalker | 剣獣 | Blade Beast |  | 123 | 123 | 54 | 44% | 255 | 95 |
 | BS45-X07 Grandwalker Hermes | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 21 | 10% | 200 | 21 |
 | BS45-X07 Grandwalker Hermes | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 4 | 8% | 51 | 4 |
 | BS45-X08 Grandwalker Isis | Grandwalker | 天霊 | Divine Spirit |  | 81 | 81 | 7 | 9% | 207 | 37 |

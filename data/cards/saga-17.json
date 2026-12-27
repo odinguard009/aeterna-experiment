@@ -29,19 +29,63 @@
   ],
   "image": "BS76-001.png",
   "block": "76",
-  "note": "Mirage COST 2, \"During Set\" effect",
+  "note": "Mirage COST 2, \"During Set\" effect Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
   },
   "saga": 17,
   "bicon": [
    "13"
   ],
   "rcode": "C",
-  "fxComplete": false,
-  "residual": [
-   "[Can't Stack] By adding this card to the Hand, sent to the Trash by your Soul Core, +1 core to one of your \"Zeus\" Grandwalker Nexuses. [LV2] All your \"Contracto"
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NEXUS_SAFE_OPP",
+    "to": "own",
+    "zone": "mirage",
+    "match": {
+     "name": [
+      "Contractor Zeus"
+     ],
+     "grandwalker": true,
+     "type": "Nexus"
+    },
+    "raw": "[LV2] All your \"Contractor Zeus\" Grandwalker Nexuses can't be destroyed, nor have their cores brought to less than two by opposing effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "mode": "floor2",
+    "to": "own",
+    "zone": "mirage",
+    "match": {
+     "name": [
+      "Contractor Zeus"
+     ],
+     "grandwalker": true,
+     "type": "Nexus"
+    },
+    "raw": "[LV2] All your \"Contractor Zeus\" Grandwalker Nexuses can't be destroyed, nor have their cores brought to less than two by opposing effects."
+   }
+  ],
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "grandwalker": true
+   },
+   "oracle": true,
+   "orSet": true,
+   "gwCore": 1,
+   "gwName": "Zeus",
+   "noStack": true
+  }
  },
  {
   "id": "BS76-002",

@@ -491,9 +491,23 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] When you're summoning \"The Flower Partner, Frau\" from the Hand/Removed Zone, fulfill two of its reduction symbols."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 2,
+    "match": {
+     "name": [
+      "The Flower Partner, Frau"
+     ]
+    },
+    "raw": "When you're summoning \"The Flower Partner, Frau\" from the Hand/Removed Zone, fulfill two of its reduction symbols."
+   }
   ]
  },
  {
@@ -1706,9 +1720,27 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "[LV1] Flash - (Either Attack Step) You can brave this Spirit-condition Brave to any Spirit you control in the same state as that Spirit."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "COMBINE_THIS"
+     }
+    ],
+    "raw": "You can brave this Spirit-condition Brave to any Spirit you control in the same state as that Spirit."
+   }
   ]
  },
  {

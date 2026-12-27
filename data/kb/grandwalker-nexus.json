@@ -2374,7 +2374,6 @@
     "BS73-010",
     "BS74-RV001",
     "BS74-X12",
-    "BS76-001",
     "BS76-004",
     "BS76-080",
     "BS77-003",
@@ -2455,7 +2454,6 @@
     "BS73-010",
     "BS74-RV001",
     "BS74-X12",
-    "BS76-001",
     "BS76-004",
     "BS76-080",
     "BS77-003",
@@ -3079,7 +3077,6 @@
     "BS70-041",
     "BS70-043",
     "BS70-044",
-    "BS70-045",
     "BS70-047",
     "BS70-073",
     "BS70-085",
@@ -3100,7 +3097,6 @@
     "BS70-041",
     "BS70-043",
     "BS70-044",
-    "BS70-045",
     "BS70-047",
     "BS70-073",
     "BS70-085",
@@ -4220,7 +4216,6 @@
     "BS59-TX02",
     "BS59-X04",
     "BS60-X04",
-    "BS63-036",
     "BS63-CP06",
     "BS64-021",
     "BS64-028",
@@ -4304,7 +4299,6 @@
     "BS59-TX02",
     "BS59-X04",
     "BS60-X04",
-    "BS63-036",
     "BS63-CP06",
     "BS64-021",
     "BS64-028",
@@ -4423,9 +4417,7 @@
     "BS76-X12",
     "BS77-RV006"
    ],
-   "revival_open": [
-    "BS71-RV004"
-   ],
+   "revival_open": [],
    "deck_incomplete": [
     "BS54-059",
     "BS60-063",
@@ -4450,7 +4442,6 @@
     "BS70-X06",
     "BS71-055",
     "BS71-CP06",
-    "BS71-RV004",
     "BS72-052",
     "BS76-054",
     "BS77-RV006"
@@ -4480,7 +4471,6 @@
     "BS70-X06",
     "BS71-055",
     "BS71-CP06",
-    "BS71-RV004",
     "BS72-052",
     "BS76-054",
     "BS77-RV006"
@@ -4619,8 +4609,6 @@
     "SD67-001",
     "SD67-RV001",
     "BS68-012",
-    "BS68-017",
-    "BS68-020",
     "BS68-023",
     "BS68-NX01",
     "BS68-X03",
@@ -4661,8 +4649,6 @@
     "SD67-001",
     "SD67-RV001",
     "BS68-012",
-    "BS68-017",
-    "BS68-020",
     "BS68-023",
     "BS68-NX01",
     "BS68-X03",
@@ -4864,7 +4850,6 @@
     "BS65-054",
     "BS66-034",
     "BS67-034",
-    "BS68-035",
     "BS68-036",
     "BS68-038",
     "BS68-039",
@@ -4880,7 +4865,6 @@
     "BS69-036",
     "BS69-039",
     "BS69-040",
-    "BS69-043",
     "BS69-074",
     "BS69-085",
     "BS69-X05",
@@ -4937,7 +4921,6 @@
     "BS65-054",
     "BS66-034",
     "BS67-034",
-    "BS68-035",
     "BS68-036",
     "BS68-038",
     "BS68-039",
@@ -4953,7 +4936,6 @@
     "BS69-036",
     "BS69-039",
     "BS69-040",
-    "BS69-043",
     "BS69-074",
     "BS69-085",
     "BS69-X05",
@@ -6002,7 +5984,6 @@
     "BS63-023",
     "BS63-037",
     "BS64-013",
-    "BS64-020",
     "BS64-027",
     "BS64-029",
     "BS65-027",
@@ -6071,7 +6052,6 @@
     "BS63-023",
     "BS63-037",
     "BS64-013",
-    "BS64-020",
     "BS64-027",
     "BS64-029",
     "BS65-027",
@@ -13486,7 +13466,6 @@
     "BS67-046",
     "BS67-051",
     "BS67-CP06",
-    "BS68-061",
     "SD69-RVX02",
     "BS72-055",
     "BS72-067",
@@ -13565,7 +13544,6 @@
     "BS67-046",
     "BS67-051",
     "BS67-CP06",
-    "BS68-061",
     "BS72-055",
     "BS72-067",
     "BS74-X10",
@@ -21033,7 +21011,6 @@
     "BS66-050",
     "BS67-053",
     "BS67-062",
-    "BS68-059",
     "BS68-063",
     "BS68-064",
     "BS68-X08",
@@ -21076,7 +21053,6 @@
     "BS66-050",
     "BS67-053",
     "BS67-062",
-    "BS68-059",
     "BS68-063",
     "BS68-064",
     "BS77-059",
@@ -21769,7 +21745,6 @@
     "BS73-010",
     "BS74-RV001",
     "BS74-X12",
-    "BS76-001",
     "BS76-004",
     "BS76-080",
     "BS77-003",
@@ -22164,7 +22139,6 @@
     "BS65-054",
     "BS66-034",
     "BS67-034",
-    "BS68-035",
     "BS68-036",
     "BS68-038",
     "BS68-039",
@@ -22180,7 +22154,6 @@
     "BS69-036",
     "BS69-039",
     "BS69-040",
-    "BS69-043",
     "BS69-074",
     "BS69-085",
     "BS69-X05",
@@ -23260,7 +23233,6 @@
     "BS59-TX02",
     "BS59-X04",
     "BS60-X04",
-    "BS63-036",
     "BS63-CP06",
     "BS64-021",
     "BS64-028",
@@ -26748,7 +26720,7 @@
     "眷属",
     "爆蒼"
    ],
-   "complete": false
+   "complete": true
   },
   {
    "id": "BS71-RV005",
@@ -27177,7 +27149,7 @@
     "name": "The SorcererBirdGeneral Naberidus",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-018",
@@ -27198,7 +27170,7 @@
     "name": "The SorcererWolf Volgoat",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-023",
@@ -27212,7 +27184,7 @@
     "name": "The SteelKnight Cleomenes",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-037",
@@ -27520,7 +27492,7 @@
     "name": "The SteelKnight Charicles",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-046",
@@ -27779,7 +27751,7 @@
     "name": "The FrostyHeavenFairy Lemusir",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-046",
@@ -28157,7 +28129,7 @@
     "name": "The Sixth's ExplosiveBeast Armor Rhider",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-RV005",
@@ -29249,7 +29221,7 @@
     "name": "Thunder-Z-Mole",
     "type": "Spirit",
     "cost": 0,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-002",
@@ -34970,7 +34942,7 @@
     "name": "Thunder-Z-Mole",
     "type": "Spirit",
     "cost": 0,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-004",
@@ -36135,7 +36107,7 @@
     "name": "The FrostyHeavenFairy Lemusir",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-047",
@@ -38056,7 +38028,7 @@
     "name": "Shephed",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-CP06",
@@ -38681,7 +38653,7 @@
     "name": "The Sixth's ExplosiveBeast Armor Rhider",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-052",
@@ -38900,7 +38872,7 @@
     "name": "The SorcererBirdGeneral Naberidus",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-018",
@@ -38921,7 +38893,7 @@
     "name": "The SorcererWolf Volgoat",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-022",
@@ -39476,7 +39448,7 @@
     "name": "The SteelKnight Cleomenes",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-036",
@@ -39609,7 +39581,7 @@
     "name": "The SteelKnight Charicles",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-074",
@@ -42243,7 +42215,7 @@
     "name": "The TreeSpirit Saplin",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-027",
@@ -48269,7 +48241,7 @@
     "name": "Bugs Rod",
     "type": "Brave",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-070",
@@ -51587,7 +51559,7 @@
     "name": "Folly-Golem",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-063",
@@ -59384,7 +59356,7 @@
     "name": "Specimen No.6 Fropper",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-063",

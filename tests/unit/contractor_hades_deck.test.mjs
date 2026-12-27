@@ -166,9 +166,9 @@ test('P33 sending cores never affects Spirits with no cores or an empty opposing
   const r = await ev(`const v = sp('${ALVAN}', P, 1); await BS.fireFx(P, 'SUMMONED', v); return [O.spirits.length, O.reserve.n];`);
   assert.deepEqual(r, [0, 10]);
 });
-test('P34 Volgoat is a plain Spirit for now: no effects, residual text lists what is missing', async () => {
-  const r = await g.page.evaluate(i => { const c = BS.CARDS[i]; return [!c.effects, c.fxComplete === true]; }, VOLG);
-  assert.deepEqual(r, [true, false]);
+test('P34 Volgoat is complete since v0.287.0 (its sentences: k_cards_287f)', async () => {
+  const r = await g.page.evaluate(i => { const c = BS.CARDS[i]; return [!c.effects, !!c.partial]; }, VOLG);
+  assert.deepEqual(r, [false, false]);
 });
 test('P35 DISCARD_HAND with a Purple filter only offers Purple cards', async () => {
   const r = await ev(`hd('${T3}'); hd('${SOLD}'); const h = nx('${HADES}', P, 0); return [BS.FX_ACTIONS.DISCARD_HAND.cands({ p: P, opp: O, src: h, ctx: {} }, { n: 1, match: { color: 'purple' } }).map(x => x.id)];`);

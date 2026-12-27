@@ -21,9 +21,9 @@ Object.assign(FX_ACTIONS, {
   DRAW_BOTTOM: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7, txt: a => `draw ${a.n} card${a.n === 1 ? '' : 's'} from the bottom of the Deck`,
     can: c => c.p.deck.length > 0,
     run: async (c, a) => {
-      let k = 0; for (; k < (drawOneOnly() ? 1 : a.n) && c.p.deck.length; k++) c.p.hand.push(c.p.deck.pop());
+      let k = 0; if (!drawLocked(c.p)) for (; k < (drawOneOnly() ? 1 : a.n) && c.p.deck.length; k++) c.p.hand.push(c.p.deck.pop());
       if (!k) { c.ctx.did = false; return; }
-      log(`${_pn(c)}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'} from the bottom of the Deck.`); handUp(c.p, k);
+      log(`${_pn(c)}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'} from the bottom of the Deck.`); drawnEv(c.p, k); handUp(c.p, k);
     } },
   /* discard the entire Hand (at least one card); cost of BY (Airavajdra) */
   DISCARD_ALL_HAND: { chk: () => true, txt: () => 'discard your entire Hand (at least one card)',

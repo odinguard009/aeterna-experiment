@@ -132,8 +132,8 @@ Object.assign(FX_ACTIONS, {
      and pay the cost to use the card from the Hand (its Flash effect).
    - burst.also BRAVE_SUMMONED + burst.thenMain (Dana Draw): braveSummonedFx / maybeBurst / burstFlash(..., 'main').
    --------------------------------------------------------------------- */
-async function gwCorePlus(c, n, nm, color) {
-  const L = c.p.nexus.filter(x => isGW(x) && (!color || ccolors(CARDS[x.id], x).includes(color))); if (!L.length || n <= 0) return 0;
+async function gwCorePlus(c, n, nm, color, name) {
+  const L = c.p.nexus.filter(x => isGW(x) && (!color || ccolors(CARDS[x.id], x).includes(color)) && (!name || fxMatch(CARDS[x.id], { name: [name] }, x))); if (!L.length || n <= 0) return 0;
   const t = L.length === 1 || c.p.cpu ? L[0] : await chooseCard(c, L, `✨ ${nm}`, `Choose the Grandwalker Nexus that gets +${n} core.`, false);
   const m = takeFromVoid(c.p, n); t.cores += m;
   log(`${nm}: +${m} core to ${CARDS[t.id].name}.`); io.view({ type: 'board' }); return m;
@@ -147,12 +147,12 @@ async function trashMirageSet(c, x) {
   await setMirageFree(p, x);
 }
 /** set x (Hand, Trash or a revealed card) as the Mirage without paying; the Mirage set before changes places with it: to the Trash when x comes from there, else to the Hand (official Q&A of BS73-046) */
-async function setMirageFree(p, x) {
+async function setMirageFree(p, x, paid) {
   const trash = p.trash.includes(x); for (const z of [p.hand, p.trash, p.revealed]) removeFrom(z, x);
   if (p.mirage && trash) { const o = p.mirage; o.mirage = false; p.trash.push(o); log(`${CARDS[o.id].name} goes to the Trash (${who(p)}).`); }
   else if (p.mirage) { const o = p.mirage; o.mirage = false; p.hand.push(o); log(`${CARDS[o.id].name} returns to the Hand (${who(p)}).`); handUp(p, 1); }
   x.mirage = true; p.mirage = x;
-  log(`${who(p)} ${p.cpu ? 'sets' : 'set'} a Mirage face up without paying the cost: ${CARDS[x.id].name}.`);
+  log(`${who(p)} ${p.cpu ? 'sets' : 'set'} a Mirage face up${paid ? '' : ' without paying the cost'}: ${CARDS[x.id].name}.`);
   await fireFx(p, 'MIRAGE_SET', x, {}); io.view({ type: 'board' });
 }
 async function sentToTrashFx(c, cards, from) {
@@ -160,16 +160,17 @@ async function sentToTrashFx(c, cards, from) {
   const seen = new Set();
   for (const x of cards) {
     const card = CARDS[x.id], tt = card.trashTrigger;
-    if (!tt || !tt.from.includes(from) || !c.p.trash.includes(x) || !fxMatch(CARDS[c.src.id], (tt.byFrom && tt.byFrom[from]) || tt.by) || (tt.byFrom && !tt.byFrom[from]) || G.over) continue;
+    if (!tt || !tt.from.includes(from) || !c.p.trash.includes(x) || !fxMatch(CARDS[c.src.id], (tt.byFrom && tt.byFrom[from]) || tt.by) || (tt.byFrom && !tt.byFrom[from]) || (tt.oracle && !c.oracle) || G.over) continue;
     if (tt.noStack) { if (seen.has(plainName(card))) continue; seen.add(plainName(card)); }      // (Can't Stack): one copy per event
     if (tt.mirageSet) { await trashMirageSet(c, x); continue; }      // v576 BS74-064
-    if (tt.add) {
+    if (tt.orSet) { if (!await addOrSet(c, x)) continue; }
+    else if (tt.add) {
       const yes = c.p.cpu ? true : await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash from your ${from === 'deck' ? 'Deck' : 'Hand'}. Add it to your Hand${tt.gwCore ? ' (then +' + tt.gwCore + ' core to a Grandwalker Nexus)' : ''}?`, cards: cardIds([x]),
         buttons: [{ label: 'Add to Hand', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] }, c.p.key);
       if (!yes) continue;
       removeFrom(c.p.trash, x); c.p.hand.push(x); log(`${card.name} is added to the Hand (${who(c.p)}).`); handUp(c.p, 1);
     }
-    if (tt.gwCore) await gwCorePlus(c, tt.gwCore, card.name, tt.gwColor);
+    if (tt.gwCore) await gwCorePlus(c, tt.gwCore, card.name, tt.gwColor, tt.gwName);
     if (tt.token && FX_ACTIONS.SEND_TOKEN) await FX_ACTIONS.SEND_TOKEN.run(c, { do: 'SEND_TOKEN', token: tt.token, n: 1, ask: true });      // v518 BS73-077: "when you've done so, you can send out one of your Fungal Bed Tokens"
   }
 }

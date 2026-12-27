@@ -35,13 +35,13 @@ HEAD_RE, hasHead, fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 ## packages/engine/src/effects/02b-effects-actions.js (161 lines, ~7.5k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (390 lines, ~14.8k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (391 lines, ~14.9k tokens)
 canPlaceFree, canPlaceBraveFree, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (543 lines, ~13.8k tokens)
+## packages/engine/src/effects/02d-effects-resolve.js (544 lines, ~13.9k tokens)
 fxCan, FX_NOW, actionSpiritOnly, maySkip, runActions, runAct, subAct, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, exhaustHeard, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulFrom, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulCost, soulTake, soulOk, soulToNexus, manifestTargets, maniAlt, maniFree, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, onceWide, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, zoneActs, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
-## packages/engine/src/effects/02e-effects-removed.js (220 lines, ~6.2k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
+## packages/engine/src/effects/02e-effects-removed.js (221 lines, ~6.2k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
 setHeavy, refreshOne, toRemoved, toBanished, fromHandRemoved, _nm, handSafe, handLocked, fxMore, pickOppSpirits, turnAll, turnAllStamp, turnAllSide, rumbleNOf
 
 ## packages/engine/src/effects/02f-effects-mill-discard.js (181 lines, ~5.5k tokens)
@@ -50,7 +50,7 @@ deckSummonOffer, _pn, dhN
 ## packages/engine/src/effects/02g-effects-attack-lock.js (96 lines, ~2.5k tokens) — v0.40 YELLOW (Contractor Indra / Thunderive): "can't attack/block" (permanent flag noAB), drawing from the bottom of the Deck, discarding the whole Hand,
 
 
-## packages/engine/src/effects/02h-effects-magic.js (252 lines, ~6.8k tokens) — v0.41 MAGIC effect types (Dana Draw, Whirling Tide, Magic Bullet, Hades Disaster, Thunder Counter, Lightning Tempest).
+## packages/engine/src/effects/02h-effects-magic.js (253 lines, ~6.8k tokens) — v0.41 MAGIC effect types (Dana Draw, Whirling Tide, Magic Bullet, Hades Disaster, Thunder Counter, Lightning Tempest).
 endAttackLocked, _matchTxt, gwCorePlus, trashMirageSet, setMirageFree, sentToTrashFx, abTaxOn, abTaxOK, payAbTax, oppAttackHandFx, lifeHandFx, braveSummonedFx, braveSummonedEvs
 
 ## packages/engine/src/effects/02i-effects-keywords.js (86 lines, ~2.5k tokens) — v0.49 KEYWORD EFFECTS as engine data (session D, part 1): High Speed, Crush, Holy Life.
@@ -140,7 +140,7 @@ ADV_FX, advAny, isAdvented, twinkleSeal, advCardPairs, resummonUnder, nextSeat, 
 ## packages/engine/src/effects/02zk-keywords-6.js (203 lines, ~9k tokens)
 braveCost0, costIfOK, FX_COND8, revealGwCore, taxView, flashTaxN, payRoom, payFlashTax, FX_COND9, remainThen, coreSpots, NAME_SETS, nameHas, FX_COND10, MIR_IDS, inAttackStep, revealSeen, twinLvOK, twinOf, twinLife
 
-## packages/engine/src/effects/02zl-keywords-7.js (337 lines, ~13.7k tokens)
+## packages/engine/src/effects/02zl-keywords-7.js (337 lines, ~13.9k tokens)
 stampTargets, stampPick, nextRound, negateUse, awakenFrom, takeCoresOf, accelAs, immortalMirage, immortalSet, barrierGuard, contractSpirits, FX_COND11, upTop, deckLeft, handLess, hasFxNamed, handTaxN, flashTaxOpen, flashTaxClose, flashTaxPay, borrowCast
 
 ## packages/engine/src/effects/02zm-keywords-8.js (132 lines, ~6k tokens)
@@ -149,8 +149,8 @@ lifeWentDown, quantumN, handToBottomAll, shieldOn, shieldHit, flashSpeedSummon, 
 ## packages/engine/src/effects/02zn-keywords-9.js (63 lines, ~2.6k tokens)
 rebirthJoin, magAccOut, turnCut, redLock
 
-## packages/engine/src/effects/02zo-cards-287.js (135 lines, ~4.6k tokens)
-lifeBack, REM_IDS, removedGuard, setOnlyKw, FX_COND13, MILLS, millsOpp, FX_COND14, fxOffNow, counterBurst, useTaxed, wantsAll, givenName, condName, trashSummonLock, killMark, millN, bombardN, FX_COND15
+## packages/engine/src/effects/02zo-cards-287.js (202 lines, ~6.8k tokens)
+lifeBack, REM_IDS, removedGuard, setOnlyKw, FX_COND13, MILLS, millsOpp, FX_COND14, fxOffNow, counterBurst, useTaxed, wantsAll, givenName, condName, trashSummonLock, killMark, millN, bombardN, FX_COND15, remSafe, FX_COND16, braveFx, kindDrawLocked, drawnEv, drawnUp, addOrSet, mirageStatic, mirageFloor
 
 ## packages/engine/src/core/03-imported-cards.js (281 lines, ~10.5k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
@@ -200,7 +200,7 @@ burstWhenOf, NUM_WORD, textDataScreen, magicFromTrash, magicFxAt, magicTrashOK, 
 ## packages/engine/src/rules/07-turn.js (115 lines, ~2.6k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, startMain, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (322 lines, ~9.5k tokens) — BATTLE
+## packages/engine/src/rules/08-battle.js (324 lines, ~9.6k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, sameMoment, flushBursts
 
 ## packages/engine/src/rules/08c-pictures.js (30 lines, ~0.7k tokens) — WHAT THE PICTURE NEEDS TO KNOW (v0.285.0, docs/ai/battle-fx-plan.md F1). Nothing here changes a rule, the log or the rng.

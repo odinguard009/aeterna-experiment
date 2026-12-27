@@ -332,7 +332,7 @@ FX_ACTIONS.TREAT_HIGHEST_ALL = {
 FX_ACTIONS.DISCARD_OPP_REMOVED = {
   chk: a => ((Number.isInteger(a.n) && a.n >= 1 && a.n <= 10) || a.all === true || a.perSpirit === true) && (a.match == null || hasMatch(a.match)) && (a.exact == null || (a.exact === true && Number.isInteger(a.n))) && (a.orFaceDown == null || a.orFaceDown === true) && (a.banish == null || a.banish === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'all', 'perSpirit', 'match', 'exact', 'orFaceDown', 'banish'].includes(k)),
   txt: a => `${a.banish ? 'banish' : 'discard'} ${a.all ? 'every' : a.perSpirit ? 'one per Spirit you control' : a.n} ${a.match ? 'matching ' : ''}card${a.n === 1 ? '' : 's'} from the opposing Removed Zone`,
-  cands: (c, a) => c.opp.removed.filter(t => !a.match || (t.faceDown ? !!a.orFaceDown : fxMatch(CARDS[t.id], a.match))),
+  cands: (c, a) => c.opp.removed.filter(t => !remSafe(t, c.opp, c) && (!a.match || (t.faceDown ? !!a.orFaceDown : fxMatch(CARDS[t.id], a.match)))),
   can: (c, a) => { const L = FX_ACTIONS.DISCARD_OPP_REMOVED.cands(c, a); return L.length >= (a.exact ? a.n : 1); },
   run: async (c, a) => {
     const L = FX_ACTIONS.DISCARD_OPP_REMOVED.cands(c, a), want = a.all ? L.length : a.perSpirit ? c.p.spirits.length : a.n;

@@ -76,7 +76,7 @@ async function endOfBattle() {
       if (await deckGuard(q.opp)) { log(`${name}: cards can't be discarded from a Deck.`); continue; }
       const top = q.opp.deck.splice(0, Math.min(n + millOppPlus(q.p, q.src), q.opp.deck.length));
       for (const x of top) q.opp.trash.push(x);
-      if (top.length) turnNote(q.p, 'milled', q.src);
+      if (top.length) turnNote(q.p, 'milled', q.src, top);
       log(`${name}: Rumble discards ${top.length} card${top.length === 1 ? '' : 's'} from ${poss(q.opp)} Deck.`);
       io.view({ type: 'board' });
       await fireFx(q.p, 'RUMBLE_DISCARD', q.src, { subject: q.src, exCount: top.filter(x => CARDS[x.id].exSymbols > 0).length });      // v0.185 "When cards are discarded by your Rumble"

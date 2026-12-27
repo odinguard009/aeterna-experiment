@@ -135,7 +135,7 @@ Object.assign(FX_ACTIONS, {
         removeFrom(c.p.trash, x); c.p.hand.push(x); log(`${CARDS[x.id].name} is added to the Hand (${who(c.p)}).`); handUp(c.p, 1);
         if (CARDS[x.id].trashCore) await trashCoreGw(c);      // v447 Acid Shot: "When you've done so, +1 core to one of your Grandwalker Nexuses"
       }
-      await sentToTrashFx(c, top, 'deck');               // v0.47 Whirling Tide / Thunder Counter / Hades Disaster
+      c.oracle = !!a.fresh; await sentToTrashFx(c, top, 'deck');               // v0.47 Whirling Tide / Thunder Counter / Hades Disaster
       if (a.orCounter && k > 0 && (c.p.cpu ? c.p.count < 5 : await ask({ title: `✨ ${CARDS[c.src.id].name}`, html: `Neo-Core Charge: +${k} core${k === 1 ? '' : 's'}. Take +1 counter in place of one of them?`, buttons: [{ label: '+1 counter', cls: 'primary', value: true }, { label: 'Cores only', cls: 'cancel', value: false }] }, c.p.key))) { k--; await FX_ACTIONS.COUNTER.run(c, { n: 1 }); }      // v671 Contract Field "instead of +1 core, you can +1 counter": once per Charge (official Q&A of BS71-CX03)
       let got = 0; if (fieldList(c.p).includes(c.src)) for (let j = 0; j < k; j++) { if (a.void ? (!a.max || c.src.cores < a.max) && (takeFromVoid(c.p, 1), c.src.cores++, true) : voidCore(c.p, c.src)) got++; }      // v420 void:true = Oracle (cores come from the Void, max = cap on this Nexus)
       c.ctx.did = got > 0; if (got) log(`${CARDS[c.src.id].name}: +${got} core${got === 1 ? '' : 's'}.`);
@@ -235,7 +235,7 @@ let leaveHook = function (p, s, why, battle) {
   }
   if (oppFx && s.noAB) for (const src of fieldList(q)) for (const { e } of fxEntries(src)) {
     if (e.trigger !== 'STATIC' || e.flag !== 'OPP_LEAVE_DRAW' || G.active !== q.key || (e.lv && !e.lv.includes(lvNo(src))) || (src.leaveTurn != null && src.leaveTurn === G.turnNo) || !q.deck.length || !fxIf(q, p, e.if || {}, { selfInst: src })) continue;
-    src.leaveTurn = G.turnNo; let k = 0; for (; k < (drawOneOnly() ? 1 : e.n) && q.deck.length; k++) q.hand.push(q.deck.pop()); log(`${CARDS[src.id].name}: ${poss(q)} draws ${k} from the deckbottom.`); handUp(q, k);
+    src.leaveTurn = G.turnNo; let k = 0; if (!drawLocked(q)) for (; k < (drawOneOnly() ? 1 : e.n) && q.deck.length; k++) q.hand.push(q.deck.pop()); log(`${CARDS[src.id].name}: ${poss(q)} draws ${k} from the deckbottom.`); if (k) { drawnEv(q, k); handUp(q, k); }
   }
   if (oppFx && G.evQ && p.hand.concat(p.trash).some(h => leaveSummonFits(p, h, s))) G.evQ.push({ type: 'LEAVE_SUMMON', key: p.key, inst: s });      // v426 BS75-049
   if (!oppFx || p.life < 2 || (why !== 'destroyed' && why !== 'depleted' && why !== 'returned') || !flagActive(p, 'REMAIN_LIFE', s)) return false;

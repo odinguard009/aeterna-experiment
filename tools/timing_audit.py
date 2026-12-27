@@ -53,7 +53,7 @@ for c in cards:
         has = lambda rx: any(re.search(rx, s) for s in txt)
         need = lambda name, ok: ok or out[name].append(c['id'])
         if re.search(r'once per turn|CSOPT|once per battle', p, re.I):
-            need('once per turn', has(r'"once": true|[Oo]nce[A-Z]|_ONCE|ASSAULT'))
+            need('once per turn', has(r'"once": true|[Oo]nce[A-Z]|_ONCE|"ONCE"|ASSAULT'))
         if re.search(r"CSOPT|same card name once|Same Name", p):
             need('once per turn for the card name', has('sameName') or has('CORES_DRAW'))
         elif "Can't Stack" in p:

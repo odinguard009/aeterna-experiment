@@ -18,7 +18,7 @@ let REM_IDS = null;
 function removedGuard(owner, subject, pred) {
   if (!G || !owner || !subject || !owner.removed.length) return false;
   REM_IDS = REM_IDS || new Set(Object.keys(CARDS).filter(k => ((CARDS[k] || {}).effects || []).some(e => e.zone === 'removed')));
-  return REM_IDS.size > 0 && owner.removed.some(r => REM_IDS.has(r.id) && CARDS[r.id].effects.some(e => e.zone === 'removed' && e.flag === 'UNAFFECTED' && fxMatch(CARDS[subject.id], e.match, subject) && (!pred || pred(e, r)) && fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: r })));
+  return REM_IDS.size > 0 && owner.removed.some(r => REM_IDS.has(r.id) && CARDS[r.id].effects.some(e => e.zone === 'removed' && !e.cards && e.flag === 'UNAFFECTED' && fxMatch(CARDS[subject.id], e.match, subject) && (!pred || pred(e, r)) && fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: r })));
 }
 /* a card on the Field whose Load / Fast Draw is printed only on its "During Set" effect is no Spirit with that keyword (official Q&A of BS63-041, BS63-050) */
 const setOnlyKw = (card, i, kw) => !!i && !!G && !!card.mirage && /^(load|fast draw)$/i.test(kw) && !!ownerOf(i) && !(card.desc || card.text || '').split('\n').some(l => !/^During Set/.test(l) && l.toLowerCase().includes('{{' + kw.toLowerCase()));
@@ -133,3 +133,70 @@ Object.assign(FX_COND2, FX_COND15); for (const k of Object.keys(FX_COND15)) FX_C
 { const X = FX_ACTIONS.STAGE_GUARD_PICK, { chk, txt, run } = X, bare = a => { const q = Object.assign({}, a); delete q.plain; return q; };
   X.chk = a => [undefined, true].includes(a.plain) && chk(bare(a)); X.txt = a => a.plain ? "one of your matching Spirits can't be blocked in this battle" : txt(a);
   X.run = async (c, a) => { const was = new Map(c.p.spirits.map(s => [s, (s.grantFx || []).length])); await run(c, bare(a)); if (a.plain) for (const [s, n] of was) if (s.grantFx && s.grantFx.length > n) s.grantFx.length = n; }; }
+/* ---- sixth batch (schema 708) ---- */
+/* COMBINE_THIS: "you can brave this Spirit-condition Brave to any Spirit you control in the same state as that Spirit": the state of the Spirit stays (official Q&A BS64-069) */
+FX_ACTIONS.COMBINE_THIS = { chk: a => kwKeys(a, []), txt: () => 'combine this Brave with one of your Spirits, which keeps its state',
+  cands: c => c.p.spirits.includes(c.src) && CARDS[c.src.id].brave ? c.p.spirits.filter(s => s !== c.src && CARDS[s.id].type === 'Spirit' && braveFits(c.src, s)) : [], can: c => FX_ACTIONS.COMBINE_THIS.cands(c).length > 0,
+  run: async c => { const L = FX_ACTIONS.COMBINE_THIS.cands(c); c.ctx.did = false; if (!L.length) return;
+    const s = c.p.cpu || L.length === 1 ? L.slice().sort((x, y) => (x.exhausted ? 1 : 0) - (y.exhausted ? 1 : 0) || bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit to combine with (glowing).`); if (!s) return;
+    const ex = s.exhausted; combineBrave(c.p, c.src, s); s.exhausted = ex; c.ctx.did = true; checkDepletion(c.p); io.view({ type: 'board' }); } };
+/* REFRESH_ALL_SAFE {match}: "refresh all your Spirits/Nexuses with <X>, and during this turn, all the targets that refreshed are unaffected by opposing effects" (BS70-045) */
+FX_ACTIONS.REFRESH_ALL_SAFE = { chk: a => kwKeys(a, ['match']) && hasMatch(a.match), txt: () => 'refresh all your matching Spirits/Nexuses; those are unaffected by opposing effects this turn',
+  cands: (c, a) => c.p.spirits.filter(s => !isUlt(s)).concat(c.p.nexus).filter(t => t.exhausted && fxMatch(CARDS[t.id], a.match, t)), can: (c, a) => FX_ACTIONS.REFRESH_ALL_SAFE.cands(c, a).length > 0,
+  run: async (c, a) => { let n = 0;
+    for (const t of FX_ACTIONS.REFRESH_ALL_SAFE.cands(c, a)) { const h = t.heavy; refreshOne(t); if (t.exhausted && !(h && !t.heavy)) continue; n++; t.unaffTurn = G.turnNo; t.unaffB = false; log(`${CARDS[t.id].name} is refreshed and unaffected by opposing effects this turn.`); await fireFx(c.p, 'REFRESHED', t, {}); }
+    c.ctx.did = n > 0; io.view({ type: 'board' }); } };
+/* Removed Zone cards an opposing effect can't touch: the card says so itself ("in Hand/Removed Zone"), or a STATIC UNAFFECTED {zone:'removed', cards:true, match} among them covers it (BS69-043) */
+function remSafe(x, o, c) {
+  if (!c || !c.p || c.p === o || x.faceDown) return false; const k = CARDS[x.id];
+  return (k.handUnaffected === true && /Removed Zone is unaffected/.test(k.text || k.desc || '')) || o.removed.some(r => !r.faceDown && (CARDS[r.id].effects || []).some(e => e.zone === 'removed' && e.cards && fxMatch(k, e.match)));
+}
+/* conditions of OPP_MILLED / OPP_BANISHED: milled [types] = such a card is among them; byCrush = they were discarded by Crush. selfRemoved: this card is in your Removed Zone */
+const FX_COND16 = {
+  milled: { ok: v => Array.isArray(v) && v.length > 0 && v.every(t => ['Spirit', 'Ultimate', 'Nexus', 'Magic', 'Brave'].includes(t)), is: (o, v, x) => !!x && (x.milled || []).some(i => v.includes(CARDS[i.id].type)) },
+  byCrush: { ok: v => v === true, is: (o, v, x) => !!x && !!x.crush },
+  selfRemoved: { ok: v => v === true, is: (o, v, x) => !!x && !!x.selfInst && o.removed.includes(x.selfInst) } };
+Object.assign(FX_COND2, FX_COND16); for (const k of Object.keys(FX_COND16)) FX_COND_KEYS.add(k);
+/* SET_THIS_MIRAGE: "you can set this card from the Trash": the ordinary once-per-turn action of the Main Step with its Mirage cost; the Mirage set before goes to the Trash (official Q&A BS68-017) */
+FX_ACTIONS.SET_THIS_MIRAGE = { chk: a => kwKeys(a, []), txt: () => 'set this card as your Mirage by paying its Mirage cost', can: c => c.p.trash.includes(c.src) && mirageUsable(c.p, c.src),
+  run: async c => { const p = c.p, x = c.src, k = CARDS[x.id]; c.ctx.did = false; if (!FX_ACTIONS.SET_THIS_MIRAGE.can(c)) return; const n = mirageCost(p, k); let plan = null;
+    if (!p.cpu && wantPayChoice(p, n, 0)) { plan = await askPayment(p, k, n, 0); if (!plan) return; }
+    payCost(p, n, plan); checkDepletion(p); await setMirageFree(p, x, true); p.mirageSetThisTurn = true; c.ctx.did = true; } };
+/* STATIC KIND_DRAW_LOCK {n, match}: "if you control n or more <match> Spirits/Braves/Nexuses, the opponent can't draw via Brave/Nexus effects": Bursts of such cards and sources this card can't reach too (official Q&A CB25-021) */
+STATIC_FLAGS.push('KIND_DRAW_LOCK'); STATIC_PARSE.KIND_DRAW_LOCK = (e, o) => { if (!hasMatch(e.match) || !Number.isInteger(e.n) || e.n < 1 || e.n > 9) return 'needs "match" and "n" 1-9'; o.match = e.match; o.n = e.n; return null; };
+const braveFx = (src, e) => !!e && (bravesOf(src).some(b => (CARDS[b.id].effects || []).includes(e)) || (src.deadBrave || []).includes(e));
+function kindDrawLocked(p) {
+  const c = FX_CUR; if (!p || !c || !c.src || !CARDS[c.src.id]) return false;
+  if (!['Brave', 'Nexus'].includes(CARDS[c.src.id].type) && !braveFx(c.src, c.fxE)) return false; const o = G.p[other(p.key)];
+  return fieldList(o).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'KIND_DRAW_LOCK' && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(o, p, e.if || {}, { selfInst: f })
+    && fieldList(o).filter(x => !isUlt(x)).concat(...fieldList(o).map(bravesOf)).filter(x => fxMatch(CARDS[x.id], e.match, x)).length >= e.n));
+}
+/* STATIC SUMMON_FX_MUTE {to:'own', match}: "when you activate the (When Summoned/Advents) effect of a <match> Spirit, the opponent can't activate Burst effects due to that effect" (02d sets G.burstMute): the Burst can be
+   activated, but its effect does nothing and the card goes to the Trash (official Q&A BS63-036) */
+STATIC_FLAGS.push('SUMMON_FX_MUTE', 'DRAW_FX_MUTE');
+/* STATIC DRAW_FX_MUTE {to:'own', match}: "when you draw via your <match> effect, the opponent can't activate 'when draw / when increase Hand' effects"; a Burst with such a condition still works (official Q&A BS71-RV004) */
+for (const k of ['SUMMON_FX_MUTE', 'DRAW_FX_MUTE']) STATIC_PARSE[k] = (e, o) => { if (e.to !== 'own' || !hasMatch(e.match)) return 'needs to:"own" and "match"'; o.match = e.match; return null; };
+/* p has drawn k cards: the event the "when the opponent draws" effects hear */
+function drawnEv(p, k) {
+  if (!k || !G || G.over || !G.evQ) return; const src = G.fxBy === p.key ? G.fxSrc : null, k0 = src && CARDS[src.id];
+  const mute = !!k0 && fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'DRAW_FX_MUTE' && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(k0, e.match, src)));
+  G.evQ.push({ type: 'DRAWS', key: p.key, n: k, mute });
+}
+/* the Hand went up by the draw just before it */
+const drawnUp = p => { const l = G.evQ[G.evQ.length - 1]; return !!l && l.type === 'DRAWS' && l.key === p.key && !!l.mute; };
+/* DISCARD_THIS_REMOVED: "by discarding this card from the Removed Zone" */
+FX_ACTIONS.DISCARD_THIS_REMOVED = { chk: a => kwKeys(a, []), txt: () => 'discard this card from the Removed Zone', can: c => c.p.removed.includes(c.src),
+  run: async c => { c.ctx.did = removeFrom(c.p.removed, c.src); if (!c.ctx.did) return; c.p.trash.push(c.src); log(`${CARDS[c.src.id].name} is discarded from the Removed Zone.`); io.view({ type: 'board' }); } };
+/* trashTrigger orSet: "by adding it to the Hand or setting it" (the effect sets it, so also when a Mirage was set this turn) */
+async function addOrSet(c, x) {
+  const p = c.p, k = CARDS[x.id], v = p.cpu ? (p.mirage ? 'hand' : 'set') : await ask({ title: `✨ ${k.name}`, peek: true, wide: true, html: `It was sent to the Trash by your Core Charge. Add it to your Hand, or set it as your Mirage${p.mirage ? ' (your set Mirage goes to the Trash)' : ''}?`, cards: cardIds([x]),
+    buttons: [{ label: 'Add to Hand', cls: 'primary', value: 'hand' }, { label: 'Set as Mirage', cls: 'purple', value: 'set' }, { label: 'Keep in Trash', cls: 'cancel', value: 'no' }] }, p.key);
+  if (v === 'set') { await setMirageFree(p, x); return true; } if (v !== 'hand') return false;
+  removeFrom(p.trash, x); p.hand.push(x); log(`${k.name} is added to the Hand (${who(p)}).`); handUp(p, 1); return true;
+}
+/* "During Set": the STATIC of this flag on the set Mirage that covers t (NEXUS_SAFE_OPP in nexusGuarded 02z, CORE_SAFE floorN below), against opposing effects */
+function mirageStatic(p, flag, t) {
+  const m = p.mirage; if (!m || !m.mirage || !G.fxBy || G.fxBy === p.key || pierced(p, m)) return null;
+  const x = fxEntries(m).find(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === flag && fxMatch(CARDS[t.id], e.match, t) && fxIf(p, G.p[other(p.key)], e.if || {}, { selfInst: m })); return x ? x.e : null;
+}
+const mirageFloor = (p, t) => { const e = mirageStatic(p, 'CORE_SAFE', t); return e && !notNexus(e, t) ? e.mode : null; };

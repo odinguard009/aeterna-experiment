@@ -8,7 +8,7 @@ let FX_NOW = '';
 const actionSpiritOnly = (e, a) => (Array.isArray(e.spiritOnly) ? e.spiritOnly.includes(e.actions.indexOf(a)) : e.spiritOnly);
 /* v587 may: "Then, you can <action>"; nothing to do = nothing to ask. True = skipped. Also for the inner actions of ONCE, BY, CHOOSE_ONE and Show Up. */
 const maySkip = async (c, a) => !!a.may && !c.p.cpu && (!actCan(c, a) || !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key)));
-async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR, wave = G.wave; FX_CUR = c; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; G.wave = wave; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
+async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR, wave = G.wave; const was = c.fxE; FX_CUR = c; c.fxE = e; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; c.fxE = was; G.wave = wave; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
 /** one action of an effect or a Burst: the count of a timesPer, the "you can" question, whose effect it is, the core and discard watchers; true = it was done */
 let runAct = async function (c, a) {
   const tp = a.timesPer ? Math.min(10, Math.floor(perCount(c.p, a.timesPer.per, c.opp, c.ctx) / a.timesPer.n)) : 1;      // v592 timesPer: "for every N <per>, <action>" (count read before the first activation)
@@ -223,12 +223,13 @@ async function resolvePool(pending) {
     if (ctx.wv && WAVE_TRG.has(trg)) f.wvUsed = Object.assign(f.wvUsed || {}, { [idx]: ctx.wv });
     log(`${card.name}: [${trigger === 'ADVENT' && trg === 'SUMMONED' ? 'When Advents' : FX_TRIGGER_TEXT[trg]}] ${fxDescribe(e)}.`);
     const nb0 = G.noBurst; if (e.noBurst === true) G.noBurst = 'both'; else if (e.noBurst && fxIf(owner, opp, e.noBurst, c.ctx)) G.noBurst = opp.key;
+    const bm0 = G.burstMute; if ((trg === 'SUMMONED' || trg === 'ADVENT') && !isUlt(f) && flagActive(owner, 'SUMMON_FX_MUTE', f)) G.burstMute = opp.key;
     G.resolving = (G.resolving || 0) + 1;
     try { await runActions(c, e, trigger === 'ADVENT' ? 'SUMMONED' : trg); } finally { G.resolving--; }
     if (trg === 'SUMMONED') summonFxDone(owner, f);
     io.view({ type: 'board' }); await wait(350);
     if (trg === 'SUMMONED' && (trigger === 'SUMMONED' || trigger === 'ADVENT') && !G.over) await maybeBurst(opp, trigger === 'ADVENT' ? 'OPP_ADVENT_FX' : 'OPP_SUMMON_FX', { summoned: f });   // v0.71: an Advent's (When Summoned) effect only answers the "/Advents" condition
-    await flushBursts(); if (e.noBurst) G.noBurst = nb0;
+    await flushBursts(); if (e.noBurst) G.noBurst = nb0; G.burstMute = bm0;
     await flushDerived();                                   // effects caused by this one resolve before the ones still pending
   }
 }

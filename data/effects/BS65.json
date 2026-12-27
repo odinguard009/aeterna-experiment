@@ -1529,6 +1529,7 @@
         "name": [
          "The Extreme Partner, Zetter"
         ],
+        "type": "Ultimate",
         "noSoul": true
        }
       }
@@ -1543,6 +1544,7 @@
          "name": [
           "The Extreme Partner, Zetter"
          ],
+         "type": "Ultimate",
          "noSoul": true
         }
        }
@@ -1684,7 +1686,7 @@
    ]
   },
   "summonIf": {
-   "hasNameAny": "The ExtremePartner, Zetter"
+   "hasNameAny": "The Extreme Partner, Zetter"
   }
  },
  {

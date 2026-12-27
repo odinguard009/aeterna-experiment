@@ -3277,7 +3277,7 @@
   "mechanics": [
    "Accel"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ACCEL",
@@ -3296,10 +3296,23 @@
      "blue": 3
     },
     "raw": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_FX_MUTE",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Roaring Azure"
+     ]
+    },
+    "raw": "When you draw via your \"Roaring Azure\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects."
    }
-  ],
-  "residual": [
-   "LV1-3: when you draw via your \"Roaring Azure\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects"
   ]
  },
  {

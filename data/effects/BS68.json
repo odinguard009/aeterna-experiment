@@ -689,8 +689,42 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "if": {
+     "hasName": "Contractor Hades"
+    },
+    "actions": [
+     {
+      "do": "SET_THIS_MIRAGE"
+     }
+    ],
+    "raw": "Including being in Soul State, while you control any \"Contractor Hades\", you can set this card from the Trash."
+   },
+   {
+    "trigger": "OWN_DISCARD",
+    "zone": "mirage",
+    "anyCause": true,
+    "once": true,
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     }
+    ],
+    "raw": "Once per turn, when your Hand is discarded, you can destroy an opposing Spirit/Ultimate with two cores or less on it."
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -700,10 +734,10 @@
     ],
     "once": true,
     "onceKey": "nab",
+    "optional": true,
     "actions": [
      {
       "do": "BY",
-      "ask": true,
       "cost": {
        "do": "DISCARD_HAND",
        "n": 1
@@ -716,7 +750,7 @@
       ]
      }
     ],
-    "raw": "{{Mirage|Cost 3 }} During Set (Either Attack Step) Once per turn, when your Hand is discarded, you can destroy an opposing Spirit/Ultimate with two cores or less on it."
+    "raw": "Once per turn, by discarding a card from your Hand, draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -727,10 +761,10 @@
     ],
     "once": true,
     "onceKey": "nab",
+    "optional": true,
     "actions": [
      {
       "do": "BY",
-      "ask": true,
       "cost": {
        "do": "DISCARD_HAND",
        "n": 1
@@ -743,12 +777,15 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, by discarding a card from your Hand, draw two cards."
+    "raw": "Once per turn, by discarding a card from your Hand, draw two cards."
    }
   ],
-  "residual": [
-   "Setting this card from the Trash as a Mirage (cost 3) and its Mirage effect (destroy when your Hand is discarded) are not built"
-  ]
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "purple": 2
+   }
+  }
  },
  {
   "id": "BS68-018",
@@ -872,6 +909,136 @@
      }
     ],
     "raw": "If the opponent doesn't control any Spirit, during this battle, this Spirit gains an extra Purple symbol."
+   }
+  ]
+ },
+ {
+  "id": "BS68-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "volg",
+    "actions": [
+     {
+      "do": "OPP_LV_COST_UP",
+      "n": 2,
+      "pickTurn": "spirit",
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "Sorcerer"
+        ],
+        "color": "purple"
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_LV_COST_UP",
+        "n": 2,
+        "pickTurn": "nexus"
+       }
+      ]
+     }
+    ],
+    "raw": "Once per turn, during this turn, you can increase the LV cost of an opposing Spirit/Ultimate by +2. Also, by discarding a Purple \"Sorcerer\" card from your Hand, during this turn, increase the LV cost of an opposing Nexus by +2."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "volg",
+    "actions": [
+     {
+      "do": "OPP_LV_COST_UP",
+      "n": 2,
+      "pickTurn": "spirit",
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "Sorcerer"
+        ],
+        "color": "purple"
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_LV_COST_UP",
+        "n": 2,
+        "pickTurn": "nexus"
+       }
+      ]
+     }
+    ],
+    "raw": "Once per turn, during this turn, you can increase the LV cost of an opposing Spirit/Ultimate by +2. Also, by discarding a Purple \"Sorcerer\" card from your Hand, during this turn, increase the LV cost of an opposing Nexus by +2."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Sorcerer"
+     ],
+     "color": "purple",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "oppSpiritsLe": 0
+    },
+    "raw": "When your Purple \"Sorcerer\" would leave the Field due to opposing effects, if the opponent doesn't control any Spirit, all those Spirits can remain on the Field, exhausted."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Sorcerer"
+     ],
+     "color": "purple",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "oppSpiritsLe": 0
+    },
+    "raw": "When your Purple \"Sorcerer\" would leave the Field due to opposing effects, if the opponent doesn't control any Spirit, all those Spirits can remain on the Field, exhausted."
    }
   ]
  },
@@ -1398,8 +1565,37 @@
   "mechanics": [
    "Accel"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "orRemoved": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfRemoved": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_THIS_REMOVED"
+      },
+      "then": [
+       {
+        "do": "DEPLOY_NAMED_TRASH_SOUL",
+        "name": "Athena",
+        "removed": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - By discarding this card from the Removed Zone, deploy an \"Athena\" from your Removed Zone/Soul State."
+   },
    {
     "trigger": "ACCEL",
     "cost": 4,
@@ -1424,9 +1620,6 @@
     },
     "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Discard an opposing Burst, and when you couldn't discard, return an opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card onto your Removed Zone."
    }
-  ],
-  "residual": [
-   "Flash: discard this card from the Removed Zone to deploy an \"Athena\" from your Removed Zone/Soul State"
   ]
  },
  {
@@ -2177,8 +2370,52 @@
   "mechanics": [
    "Crush"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "zone": "trash",
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "if": {
+     "milled": [
+      "Magic"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Can't Stack) When Magic cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effects, you can return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "zone": "trash",
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "if": {
+     "milled": [
+      "Magic"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Can't Stack) When Magic cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effects, you can return this card from your Trash to the Hand."
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -2191,11 +2428,8 @@
       "n": "lv"
      }
     ],
-    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
-  ],
-  "residual": [
-   "(Can't Stack) return this card from the Trash to the Hand when Magic cards are discarded/banished from the opposing deck via your \"Azure Wave\" effects"
   ]
  },
  {
@@ -2263,7 +2497,7 @@
   "mechanics": [
    "Crush"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -2276,11 +2510,56 @@
       "do": "CRUSH",
       "n": "lv"
      }
-    ]
+    ],
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "oppTurn": false,
+     "byCrush": true,
+     "milled": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "When Spirit cards/Ultimate cards are discarded from the opposing deck by your Crush, once per turn, your counter +1."
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "oppTurn": false,
+     "byCrush": true,
+     "milled": [
+      "Nexus"
+     ]
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "noUlt": true
+      }
+     }
+    ],
+    "raw": "When Nexus cards are discarded, once per turn, put a core from the Void to any of your Spirits."
    }
-  ],
-  "residual": [
-   "LV2 (Your Turn): counter +1 / Void core to a Spirit when Spirit/Ultimate or Nexus cards are discarded by your Crush"
   ]
  },
  {

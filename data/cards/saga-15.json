@@ -1344,9 +1344,43 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "if": {
+     "hasName": "Contractor Hades"
+    },
+    "actions": [
+     {
+      "do": "SET_THIS_MIRAGE"
+     }
+    ],
+    "raw": "Including being in Soul State, while you control any \"Contractor Hades\", you can set this card from the Trash."
+   },
+   {
+    "trigger": "OWN_DISCARD",
+    "zone": "mirage",
+    "anyCause": true,
+    "once": true,
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     }
+    ],
+    "raw": "Once per turn, when your Hand is discarded, you can destroy an opposing Spirit/Ultimate with two cores or less on it."
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -1356,10 +1390,10 @@
     ],
     "once": true,
     "onceKey": "nab",
+    "optional": true,
     "actions": [
      {
       "do": "BY",
-      "ask": true,
       "cost": {
        "do": "DISCARD_HAND",
        "n": 1
@@ -1372,7 +1406,7 @@
       ]
      }
     ],
-    "raw": "{{Mirage|Cost 3 }} During Set (Either Attack Step) Once per turn, when your Hand is discarded, you can destroy an opposing Spirit/Ultimate with two cores or less on it."
+    "raw": "Once per turn, by discarding a card from your Hand, draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -1383,10 +1417,10 @@
     ],
     "once": true,
     "onceKey": "nab",
+    "optional": true,
     "actions": [
      {
       "do": "BY",
-      "ask": true,
       "cost": {
        "do": "DISCARD_HAND",
        "n": 1
@@ -1399,16 +1433,19 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, by discarding a card from your Hand, draw two cards."
+    "raw": "Once per turn, by discarding a card from your Hand, draw two cards."
    }
-  ],
-  "residual": [
-   "Setting this card from the Trash as a Mirage (cost 3) and its Mirage effect (destroy when your Hand is discarded) are not built"
   ],
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "purple": 2
+   }
+  }
  },
  {
   "id": "BS68-018",
@@ -1638,15 +1675,138 @@
   "image": "BS68-020.png",
   "block": "68",
   "saga": 15,
-  "fxComplete": false,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. God reduction icon from official card list (battlespirits.com) and Fandom, v0.44.6.",
-  "residual": [
-   "LV effects (raise the LV cost of opposing Spirits/Nexuses, keep Sorcerers on the Field) are not built: LV cost increases have no engine yet"
-  ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. God reduction icon from official card list (battlespirits.com) and Fandom, v0.44.6. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "volg",
+    "actions": [
+     {
+      "do": "OPP_LV_COST_UP",
+      "n": 2,
+      "pickTurn": "spirit",
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "Sorcerer"
+        ],
+        "color": "purple"
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_LV_COST_UP",
+        "n": 2,
+        "pickTurn": "nexus"
+       }
+      ]
+     }
+    ],
+    "raw": "Once per turn, during this turn, you can increase the LV cost of an opposing Spirit/Ultimate by +2. Also, by discarding a Purple \"Sorcerer\" card from your Hand, during this turn, increase the LV cost of an opposing Nexus by +2."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "volg",
+    "actions": [
+     {
+      "do": "OPP_LV_COST_UP",
+      "n": 2,
+      "pickTurn": "spirit",
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "Sorcerer"
+        ],
+        "color": "purple"
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_LV_COST_UP",
+        "n": 2,
+        "pickTurn": "nexus"
+       }
+      ]
+     }
+    ],
+    "raw": "Once per turn, during this turn, you can increase the LV cost of an opposing Spirit/Ultimate by +2. Also, by discarding a Purple \"Sorcerer\" card from your Hand, during this turn, increase the LV cost of an opposing Nexus by +2."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Sorcerer"
+     ],
+     "color": "purple",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "oppSpiritsLe": 0
+    },
+    "raw": "When your Purple \"Sorcerer\" would leave the Field due to opposing effects, if the opponent doesn't control any Spirit, all those Spirits can remain on the Field, exhausted."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Sorcerer"
+     ],
+     "color": "purple",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "oppSpiritsLe": 0
+    },
+    "raw": "When your Purple \"Sorcerer\" would leave the Field due to opposing effects, if the opponent doesn't control any Spirit, all those Spirits can remain on the Field, exhausted."
+   }
+  ]
  },
  {
   "id": "BS68-021",
@@ -2683,9 +2843,38 @@
   "mechanics": [
    "Accel"
   ],
-  "fxComplete": false,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2).",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "orRemoved": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfRemoved": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_THIS_REMOVED"
+      },
+      "then": [
+       {
+        "do": "DEPLOY_NAMED_TRASH_SOUL",
+        "name": "Athena",
+        "removed": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - By discarding this card from the Removed Zone, deploy an \"Athena\" from your Removed Zone/Soul State."
+   },
    {
     "trigger": "ACCEL",
     "cost": 4,
@@ -2710,9 +2899,6 @@
     },
     "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Discard an opposing Burst, and when you couldn't discard, return an opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card onto your Removed Zone."
    }
-  ],
-  "residual": [
-   "Flash: discard this card from the Removed Zone to deploy an \"Athena\" from your Removed Zone/Soul State"
   ],
   "bicon": [
    "11"
@@ -4294,9 +4480,53 @@
   "mechanics": [
    "Crush"
   ],
-  "fxComplete": false,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.49.0: keyword effect wired (session D).",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.49.0: keyword effect wired (session D). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "zone": "trash",
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "if": {
+     "milled": [
+      "Magic"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Can't Stack) When Magic cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effects, you can return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "zone": "trash",
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "if": {
+     "milled": [
+      "Magic"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Can't Stack) When Magic cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effects, you can return this card from your Trash to the Hand."
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -4309,11 +4539,8 @@
       "n": "lv"
      }
     ],
-    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
-  ],
-  "residual": [
-   "(Can't Stack) return this card from the Trash to the Hand when Magic cards are discarded/banished from the opposing deck via your \"Azure Wave\" effects"
   ],
   "bicon": [
    "11"
@@ -4445,8 +4672,8 @@
   "mechanics": [
    "Crush"
   ],
-  "fxComplete": false,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.49.0: keyword effect wired (session D).",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.49.0: keyword effect wired (session D). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -4459,11 +4686,56 @@
       "do": "CRUSH",
       "n": "lv"
      }
-    ]
+    ],
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "oppTurn": false,
+     "byCrush": true,
+     "milled": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "When Spirit cards/Ultimate cards are discarded from the opposing deck by your Crush, once per turn, your counter +1."
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "oppTurn": false,
+     "byCrush": true,
+     "milled": [
+      "Nexus"
+     ]
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "noUlt": true
+      }
+     }
+    ],
+    "raw": "When Nexus cards are discarded, once per turn, put a core from the Void to any of your Spirits."
    }
-  ],
-  "residual": [
-   "LV2 (Your Turn): counter +1 / Void core to a Spirit when Spirit/Ultimate or Nexus cards are discarded by your Crush"
   ],
   "bicon": [
    "11"
@@ -9671,9 +9943,25 @@
   "mechanics": [
    "Accel"
   ],
-  "fxComplete": false,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2).",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "zone": "removed",
+    "cards": true,
+    "match": {
+     "family": [
+      "Devotee",
+      "Concluser"
+     ],
+     "color": "white",
+     "mono": true
+    },
+    "raw": "While this card is in the Removed Zone, all your White-only \"Devotee\"/\"Concluser\" family cards in your Removed Zone are unaffected by opposing effects."
+   },
    {
     "trigger": "ACCEL",
     "cost": 4,
@@ -9710,11 +9998,8 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can return two opposing Spirits/Ultimates to the deckbottom."
+    "raw": "You can return two opposing Spirits/Ultimates to the deckbottom."
    }
-  ],
-  "residual": [
-   "While in the Removed Zone: your White-only Devotee/Concluser cards in the Removed Zone are unaffected by opposing effects"
   ],
   "bicon": [
    "11"
@@ -16657,8 +16942,8 @@
    "Burst",
    "Silver Wheel"
   ],
-  "fxComplete": false,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2).",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -16682,16 +16967,31 @@
       "to": "self"
      }
     ],
-    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, put a core from the Void to this Spirit."
+    "raw": "You can exhaust this Spirit. When you've done so, put a core from the Void to this Spirit."
    }
-  ],
-  "residual": [
-   "Burst (after an opposing attack): refresh your Silver Wheel Spirits/Nexuses, they are unaffected this turn, then summon this card for free"
   ],
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ],
+   "actions": [
+    {
+     "do": "REFRESH_ALL_SAFE",
+     "match": {
+      "keyword": "Silver Wheel"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS70-046",
@@ -26368,8 +26668,8 @@
   "mechanics": [
    "Accel"
   ],
-  "fxComplete": false,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2).",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "effects": [
    {
     "trigger": "ACCEL",
@@ -26388,10 +26688,23 @@
      "blue": 3
     },
     "raw": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_FX_MUTE",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Roaring Azure"
+     ]
+    },
+    "raw": "When you draw via your \"Roaring Azure\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects."
    }
-  ],
-  "residual": [
-   "LV1-3: when you draw via your \"Roaring Azure\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects"
   ],
   "bicon": [
    "11"

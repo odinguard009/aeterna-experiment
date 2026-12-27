@@ -2,11 +2,11 @@
 /* What an effect of a player did this turn: G.p[x].turnNotes = {t, L: [{k, fam}]}.
    k 'milled' (own effects discarded from the opposing Deck), 'depleted' / 'returned' (an opposing card left through an own effect; fam = the families of
    the card whose effect it was), 'lost' (an own Spirit was destroyed, any cause; fam = its own families). Read by the conditions below. */
-function turnNote(p, k, inst) {
+function turnNote(p, k, inst, cards, crush) {
   if (!p || !G) return;
   if (!p.turnNotes || p.turnNotes.t !== G.turnNo) p.turnNotes = { t: G.turnNo, L: [] };
   p.turnNotes.L.push({ k, fam: inst && CARDS[inst.id] ? (CARDS[inst.id].families || []).slice() : [] });
-  if (k === 'milled' && inst && G.evQ && zoneHears(p, 'OPP_MILLED')) G.evQ.push({ type: 'OPP_MILLED', key: p.key, src: inst });
+  if (k === 'milled' && inst && G.evQ && zoneHears(p, 'OPP_MILLED')) G.evQ.push({ type: 'OPP_MILLED', key: p.key, src: inst, cards, crush });
 }
 const turnNoted = (p, k, fam) => !!G && !!p.turnNotes && p.turnNotes.t === G.turnNo && p.turnNotes.L.some(x => x.k === k && (!fam || x.fam.includes(fam)));
 const fxLeft = (owner, k) => { if (G && G.fxBy && G.fxBy !== owner.key) turnNote(G.p[G.fxBy], k, G.fxSrc); };
@@ -18,7 +18,7 @@ const FX_COND2 = {
   /* twoOf [match, match]: "a red and a purple Spirit": two different Spirits of yours (Q&A BS09-072: one Spirit of both colours is not enough) */
   twoOf: { ok: v => Array.isArray(v) && v.length === 2 && v.every(hasMatch), is: (o, v) => o.spirits.some(a => fxMatch(CARDS[a.id], v[0], a) && o.spirits.some(b => b !== a && fxMatch(CARDS[b.id], v[1], b))) },
   /* v682 hasContract "<name>": a Contract Spirit with that name on your Field, in your Soul State or under a Spirit; ownColorsGe {n, match}: your <match> cards have N or more colours together (one card of six colours is enough, official Q&A CB31-004) */
-  hasContract: { ok: v => (typeof v === 'string' && !!v) || (hasMatch(v) && (v.noSoul == null || v.noSoul === true)), is: (o, v) => { const F = fieldList(o), { noSoul, ...m } = typeof v === 'string' ? { name: [v] } : v; return F.concat(noSoul ? [] : o.soulState, ...F.map(f => f.under || [])).some(f => fxMatch(CARDS[f.id], { ...m, type: 'Spirit', contract: true })); } },      // v689 a match; noSoul: pre-advent cards count, the Soul State does not
+  hasContract: { ok: v => (typeof v === 'string' && !!v) || (hasMatch(v) && (v.noSoul == null || v.noSoul === true)), is: (o, v) => { const F = fieldList(o), { noSoul, ...m } = typeof v === 'string' ? { name: [v] } : v; return F.concat(noSoul ? [] : o.soulState, ...F.map(f => f.under || [])).some(f => fxMatch(CARDS[f.id], { type: 'Spirit', ...m, contract: true })); } },      // v689 a match; noSoul: pre-advent cards count, the Soul State does not
   viaTrash: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.fromTrash) === v },      // v689 (When Summoned) "if it was summoned from the Trash"
   ownColorsGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 2 && hasMatch(v.match), is: (o, v) => new Set(fieldList(o).filter(f => fxMatch(CARDS[f.id], v.match, f)).flatMap(f => ccolors(CARDS[f.id], f).filter(c => COLORS.includes(c)))).size >= v.n },
   viaManifest: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'mani') === v },

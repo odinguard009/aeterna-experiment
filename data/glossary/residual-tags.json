@@ -51794,13 +51794,6 @@
   "M_OPTIONAL",
   "T_MIRAGE_LIFE"
  ],
- "BS63-036": [
-  "A_NO_BURST",
-  "C_LEVEL",
-  "K_ADVENT",
-  "K_BURST",
-  "T_SUMMONED"
- ],
  "BS63-037": [
   "A_VOID",
   "C_LEVEL"
@@ -53899,11 +53892,6 @@
   "T_ATTACKS",
   "T_DURING_BRAVE"
  ],
- "CB25-021": [
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_BRAVE"
- ],
  "CB25-025": [
   "A_COUNTER",
   "C_LEVEL",
@@ -55569,10 +55557,6 @@
   "M_THEN",
   "T_DESTROYED"
  ],
- "BS64-020": [
-  "A_REMOVED_ZONE",
-  "C_LEVEL"
- ],
  "BS64-021": [
   "A_COUNTER",
   "A_EXHAUST",
@@ -55911,11 +55895,6 @@
   "M_OPTIONAL",
   "M_THEN",
   "T_SUMMONED"
- ],
- "BS64-069": [
-  "C_LEVEL",
-  "K_BRAVE",
-  "M_OPTIONAL"
  ],
  "BS64-070": [
   "A_SOUL_STATE",
@@ -60823,10 +60802,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BS68-017": [
-  "K_MIRAGE"
- ],
- "BS68-020": [],
  "BS68-023": [],
  "BS68-027": [
   "A_EXHAUST",
@@ -60866,10 +60841,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL",
   "T_SUMMONED"
- ],
- "BS68-035": [
-  "A_REMOVED_ZONE",
-  "A_SOUL_STATE"
  ],
  "BS68-036": [
   "A_CORE_TO_SELF",
@@ -61011,19 +60982,6 @@
   "M_THEN",
   "T_ADVENT",
   "T_ATTACKS"
- ],
- "BS68-059": [
-  "A_BANISH",
-  "A_RETURN_TRASH",
-  "F_OTHER_NOSTACK",
-  "M_UNSTACKABLE"
- ],
- "BS68-061": [
-  "A_COUNTER",
-  "A_VOID",
-  "C_OPP_TURN",
-  "K_CRUSH",
-  "K_ULTIMATE"
  ],
  "BS68-062": [
   "A_LOOT",
@@ -61501,10 +61459,6 @@
   "M_THEN",
   "S_UNAFFECTED",
   "T_ADVENT"
- ],
- "BS69-043": [
-  "A_REMOVED_ZONE",
-  "S_UNAFFECTED"
  ],
  "BS69-044": [
   "C_LEVEL",
@@ -62132,11 +62086,6 @@
   "M_OPTIONAL",
   "M_UP_TO",
   "T_SUMMONED"
- ],
- "BS70-045": [
-  "A_REFRESH",
-  "K_BURST",
-  "K_SILVER_WHEEL"
  ],
  "BS70-046": [
   "A_REMOVED_ZONE",
@@ -63272,7 +63221,6 @@
   "S_UNAFFECTED",
   "T_SUMMONED"
  ],
- "BS71-RV004": [],
  "BS71-RV006": [
   "A_DESTROY_COST",
   "A_VOID",
@@ -72975,13 +72923,6 @@
   "M_OPTIONAL",
   "M_THEN",
   "T_ATTACKS"
- ],
- "BS76-001": [
-  "A_CORE_TO_SELF",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "K_GRANDWALKER",
-  "M_UNSTACKABLE"
  ],
  "BS76-004": [
   "A_CORE_TO_SELF",

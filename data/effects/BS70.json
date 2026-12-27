@@ -1496,7 +1496,7 @@
    "Burst",
    "Silver Wheel"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -1520,12 +1520,27 @@
       "to": "self"
      }
     ],
-    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, put a core from the Void to this Spirit."
+    "raw": "You can exhaust this Spirit. When you've done so, put a core from the Void to this Spirit."
    }
   ],
-  "residual": [
-   "Burst (after an opposing attack): refresh your Silver Wheel Spirits/Nexuses, they are unaffected this turn, then summon this card for free"
-  ]
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ],
+   "actions": [
+    {
+     "do": "REFRESH_ALL_SAFE",
+     "match": {
+      "keyword": "Silver Wheel"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS70-046",

@@ -882,7 +882,7 @@ Also in `02zo-cards-287.js`; tests in `tests/unit/k_cards_287b.test.mjs`.
 - `zone: "soul"` also for `ALLY_SUMMONED`. `DESTROY_OWN_NEXUS {match}`. Condition `ctrlTwo [match, match]`: two different cards of yours. `NO_BURST_BY_THIS` after a draw or reveal: that Hand increase sets off no opposing Burst.
 - Load / Fast Draw printed only on a "During Set" effect does not count for a card on the Field (official Q&A of BS63-041).
 
-## Schema 705-707 (v0.287.0)
+## Schema 705-708 (v0.287.0)
 - A match with `name` AND `family` means "one of them"; for "a <name> Grandwalker Nexus" use `name` + `grandwalker: true`, for other families `name` + `familyAll`.
 - `MILL {put}` ("send" to the Trash: no discard, a Deck-discard lock does not stop it), `MILL {upTo}` (number declared first); `REVEAL_ADD {match3}`; `REVEALED_SUMMON` without `payN` pays the cost; `SHOW_HAND {match}`, `DISCARD_THIS_HAND`, `BANISH_SELF` from the Trash as BY costs; `STAGE_GUARD_PICK {plain}` (only "can't be blocked"); conditions `discardedSelf`, `ctrlOrSoul {match}`; STATIC `BOMBARD_N {n, match}`, `OPP_DESTROY_NO_FX {bySrc, byField}` (cards on the Field only, battle included); `TRASH_LOCK` without `exceptFamily`; `OWN_DISCARD` works with `zone:"trash"`.
 - `REVEAL_PICK {pay: n}` ("by paying N costs, add ..."; paid after the reveal). A Burst may hold `PUT_SELF_ONTO_FIELD`; then `thenFlash` is not offered ("or, by paying the cost").
@@ -892,3 +892,6 @@ Also in `02zo-cards-287.js`; tests in `tests/unit/k_cards_287b.test.mjs`.
 - `BOTH_RESET_HAND {own}` (only you), `once` / `sameName` on REVEALED effects, a granted LEAVES effect.
 - `END_ATTACK_NOW {cut}` (resolves first, nothing else that waits does), `VOID_TO_CARD {other}`.
 - Actions `FX_OFF_PICK {until, ult}`, `LIFE_ON_USE_TURN {n}`, `STAGE_GUARD_PICK {match}`; STATIC `NAME_GIVE {to:"own", match:{name}, also}`. `OPP_TRASH_SUMMON_LOCK` stops one Spirit per copy.
+- 708: actions `COMBINE_THIS`, `REFRESH_ALL_SAFE {match}`, `SET_THIS_MIRAGE`, `DISCARD_THIS_REMOVED`; `OPP_LV_COST_UP` takes `pickTurn: "spirit" | "nexus"` (one target, for the turn); `DEPLOY_NAMED_TRASH_SOUL` takes `removed` (Removed Zone / Soul State).
+  Conditions `milled [types]`, `byCrush` (OPP_MILLED / OPP_BANISHED) and `selfRemoved`. STATIC `KIND_DRAW_LOCK {n, match}`, `SUMMON_FX_MUTE` and `DRAW_FX_MUTE` (`to: "own"`, `match`); `UNAFFECTED` with `zone: "removed"` and `cards: true` protects the cards in the Removed Zone;
+  `NEXUS_SAFE_OPP` and `CORE_SAFE` accept `zone: "mirage"` (During Set). `trashTrigger` takes `oracle`, `orSet`, `gwName`. `match.grandwalker` reaches STATIC effects. `oppSpiritsLe` no longer counts Ultimates.

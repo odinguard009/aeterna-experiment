@@ -116,7 +116,7 @@ FX_ACTIONS.REVEAL_SUMMON_PAY_ANY = { chk: a => Number.isInteger(a.pay) && a.pay 
     if (rest.length) log(`${nm}: ${rest.length} revealed card${rest.length === 1 ? '' : 's'} discarded.`);
   } };
 
-/* v483 STATIC NO_DRAW_REMOVED: "while this card is in the Removed Zone, neither player can draw via Red/Purple/Yellow/Blue Spirit/Nexus effects" (BS45-024). Read by drawLocked(): an effect draw whose source (G.fxSrc) is a Spirit/Ultimate/Nexus holding one of those colours (or symbol) is cancelled while any Removed Zone card carries the flag. The Draw Step itself is no effect and is never blocked. */
+/* v483 STATIC NO_DRAW_REMOVED (BS45-024, from the Removed Zone): neither player can draw via Red/Purple/Yellow/Blue Spirit/Nexus effects; read by drawLocked() */
 const removedDrawLocked = () => { const src = G && G.fxSrc, k = src && CARDS[src.id]; if (!k || !['Spirit', 'Ultimate', 'Nexus'].includes(k.type)) return false;
   if (!(k.colors || [k.symbol]).some(x => ['red', 'purple', 'yellow', 'blue'].includes(x))) return false;
   if (G.noDraw && G.noDraw.turn === G.turnNo && (ownerOf(src) || {}).key === G.noDraw.key && (k.colors || [k.symbol]).includes(G.noDraw.color)) return true;      // v522 DEPLOY_SELF_FROM lockOppDraw
@@ -253,9 +253,9 @@ FX_ACTIONS.OPP_MAGIC_ACCEL_UNLESS_DESTROY = { chk: a => Object.keys(a).every(k =
 /* v499 RETURN_OPP_REMOVED {voidIfCostGe?, voidN?}: "return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost N or more card, put M cores from the Void to your Spirits." (BS69-031) The CPU takes the most expensive card; the cores go one each to the lowest-core Spirits. */
 FX_ACTIONS.RETURN_OPP_REMOVED = { chk: a => Object.keys(a).every(k => ['do', 'if', 'voidIfCostGe', 'voidN'].includes(k)) && (a.voidIfCostGe == null || (Number.isInteger(a.voidIfCostGe) && Number.isInteger(a.voidN) && a.voidN >= 1 && a.voidN <= 5)),
   txt: a => `return a card from the opposing Removed Zone to the deckbottom${a.voidIfCostGe != null ? `; when that is a Cost ${a.voidIfCostGe}+ card, put ${a.voidN} cores from the Void to your Spirits` : ''}`,
-  can: c => c.opp.removed.length > 0,
+  can: c => c.opp.removed.some(x => !remSafe(x, c.opp, c)),
   run: async (c, a) => {
-    const L = c.opp.removed; if (!L.length) { c.ctx.did = false; return; }
+    const L = c.opp.removed.filter(x => !remSafe(x, c.opp, c)); if (!L.length) { c.ctx.did = false; return; }
     const t = c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await chooseCard(c, L, `✨ ${_nm(c)}`, 'Choose a card from the opposing Removed Zone to return to the bottom of their Deck.');
     if (!t || !removeFrom(c.opp.removed, t)) { c.ctx.did = false; return; }
     c.opp.deck.push(t); log(`${_nm(c)}: a card from ${poss(c.opp)} Removed Zone returns to the bottom of their Deck.`);
@@ -432,8 +432,8 @@ FX_ACTIONS.VOID_TO_BEDS = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <
       if (!takeFromVoid(c.p, 1)) break; t.cores++; L = L.filter(x => x !== t); c.ctx.did = true; log(`${_nm(c)}: a core moves from the Void to ${CARDS[t.id].name}.`);
     }
     io.view({ type: 'board' }); } };
-const _deployPool = (c, a) => (a.soulOnly ? c.p.soulState : c.p.trash.concat(c.p.soulState)).filter(x => a.family ? (CARDS[x.id].families || []).includes(a.family) : CARDS[x.id].name.includes(a.name));      // v521 family / soulOnly (BS74-026)
-FX_ACTIONS.DEPLOY_NAMED_TRASH_SOUL = { chk: a => ((typeof a.name === 'string' && a.name.length > 0) !== (typeof a.family === 'string' && a.family.length > 0)) && (a.soulOnly == null || a.soulOnly === true) && Object.keys(a).every(k => ['do', 'if', 'name', 'family', 'soulOnly'].includes(k)), txt: a => `deploy one of your "${a.name || a.family}" from the ${a.soulOnly ? '' : 'Trash/'}Soul State without paying the cost`,
+const _deployPool = (c, a) => (a.soulOnly ? c.p.soulState : a.removed ? c.p.removed.concat(c.p.soulState).filter(x => CARDS[x.id].type === 'Nexus') : c.p.trash.concat(c.p.soulState)).filter(x => a.family ? (CARDS[x.id].families || []).includes(a.family) : CARDS[x.id].name.includes(a.name));      // v521 family / soulOnly (BS74-026)
+FX_ACTIONS.DEPLOY_NAMED_TRASH_SOUL = { chk: a => ((typeof a.name === 'string' && a.name.length > 0) !== (typeof a.family === 'string' && a.family.length > 0)) && [a.soulOnly, a.removed].every(v => v == null || v === true) && kwKeys(a, ['name', 'family', 'soulOnly', 'removed']), txt: a => `deploy one of your "${a.name || a.family}" from the ${a.soulOnly ? '' : a.removed ? 'Removed Zone/' : 'Trash/'}Soul State without paying the cost`,
   can: (c, a) => _deployPool(c, a).length > 0,
   run: async (c, a) => {
     c.ctx.did = false; const L = _deployPool(c, a); if (!L.length) return;

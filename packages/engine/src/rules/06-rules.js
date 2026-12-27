@@ -408,14 +408,14 @@ function drawKeyFirst(p) {   // the pick moves to the front; later natural draws
 }
 function draw(p, n) {
   let k = 0;
-  if (typeof drawLocked === 'function' && drawLocked()) return 0;
+  if (typeof drawLocked === 'function' && drawLocked(p)) return 0;
   if (n > 1 && G && G.step !== 2 && typeof drawOneOnly === 'function' && drawOneOnly()) n = 1;
   for (; k < n && (upTop(p) || p.deck.length); k++) { if (upTop(p)) { p.hand.push(p.deckUp.shift()); continue; } if (p.keySpirit && keyDrawActive(p)) drawKeyFirst(p); p.hand.push(p.deck.shift()); }
-  if (k && G && !G.over && G.evQ) G.evQ.push({ type: 'DRAWS', key: p.key, n: k });
+  drawnEv(p, k);
   return k;
 }
 /* the owner's Hand grew by k through an own effect: the opponent sees an "opposing Hand increase" */
-function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key), src: G.fxSrc }); }
+function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key), src: G.fxSrc, mute: drawnUp(p) }); }
 function summon(p, inst, plan, opts) {
   if (CARDS[inst.id].type === 'Magic') return;      // PF1: a Magic is never summoned/deployed
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);

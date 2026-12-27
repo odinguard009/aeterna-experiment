@@ -56,10 +56,10 @@ T('BS65-055: summoned only with no Spirit and no Spirit card in the Trash; a cou
    clr(); const b = P.deck[P.deck.length - 1]; await sum('BS65-055'); r.push([P.count, P.hand.includes(b)].join());
    for (const [lv, f, t] of [[3, 'Holies', 'Magic'], [2, 'Holies', 'Magic'], [3, 'Other', 'Magic'], [3, 'Holies', 'Spirit']]) { clr(); P.trash = [mkInst(fam(f, { type: t }))]; await atk('BS65-055', lv); r.push(P.hand.length); }`,
   [true, false, false, true, '1,true', 1, 0, 0, 0]);
-T('BS65-060: needs "The ExtremePartner, Zetter" (also Soul State); set it stays; Burst destroys the highest cost and it is summoned; a hit draws two, then the Hand goes down to five, no hit does nothing',
-  `for (const w of ['field', 'soul', 'none']) { clr(); const id = nm('The ExtremePartner, Zetter'); if (w === 'field') put(P, id); if (w === 'soul') P.soulState.push(mkInst(id)); r.push(!!summonOK(P, CARDS['BS65-060'])); }
+T('BS65-060: needs "The Extreme Partner, Zetter" (also Soul State); set it stays; Burst destroys the highest cost and it is summoned; a hit draws two, then the Hand goes down to five, no hit does nothing',
+  `for (const w of ['field', 'soul', 'none']) { clr(); const id = 'BS65-CX04'; if (w === 'field') put(P, id); if (w === 'soul') P.soulState.push(mkInst(id)); r.push(!!summonOK(P, CARDS['BS65-060'])); }
    for (const id of ['BS65-060', def({ burst: { when: 'LIFE_DECREASE', actions: [{ do: 'DRAW', n: 1 }] } })]) { clr(); P.burst = mkInst(id); await oppDo({ do: 'DISCARD_OPP_BURST' }); r.push(!!P.burst); }
-   for (const when of ['LIFE_DECREASE', 'OPP_ATTACK']) { clr(); P.reserve.n = 5; put(P, nm('The ExtremePartner, Zetter')); const a = pl({ cost: 3 }), b = put(O, ult({ cost: 6 })); r.push([await burst('BS65-060', when), inn(a, b)].join()); }
+   for (const when of ['LIFE_DECREASE', 'OPP_ATTACK']) { clr(); P.reserve.n = 5; put(P, 'BS65-CX04'); const a = pl({ cost: 3 }), b = put(O, ult({ cost: 6 })); r.push([await burst('BS65-060', when), inn(a, b)].join()); }
    for (const [c, h] of [[7, 5], [7, 1], [8, 5]]) { clr(); P.hand = cards(h); O.deck = cards(3, def({ cost: c })); await sum('BS65-060'); r.push([P.hand.length, P.trash.length].join()); }`,
   [true, true, false, true, false, 'true,true,false', 'false,true,true', '5,2', '3,0', '5,0']);
 T('BS66-062: summoned a counter and a "Heat Contract" Spirit card back; braved attack destroys one with BP up to its own, two while on a "Heat Contract" Spirit',

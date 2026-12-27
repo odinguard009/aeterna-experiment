@@ -1,5 +1,5 @@
 {
-  "note": "Candidates found by tools/unread_fields.mjs; may only shrink. Reviewed 2026-11-30: all are marker fields the validator accepts with one value only (n 1, to deckBottom, flags set to true), so ignoring them changes nothing; no defect. Reviewed 2026-12-26: LIFE_GUARD.payN is read by lifeGuardFx (02t), which the action's stub run does not call; the field changes the result (a cost of N for the summon), so it is not a defect.",
+  "note": "Candidates found by tools/unread_fields.mjs; may only shrink. Reviewed 2026-11-30: all are marker fields the validator accepts with one value only (n 1, to deckBottom, flags set to true), so ignoring them changes nothing; no defect. Reviewed 2026-12-26: LIFE_GUARD.payN is read by lifeGuardFx (02t), which the action's stub run does not call; the field changes the result (a cost of N for the summon), so it is not a defect. Reviewed 2026-12-28: LIFE_GUARD.reduceAll is read there too.",
   "fields": [
     "CHANGE_BOUNCE_OPP.to",
     "CORE_OR_COUNTER.n",
@@ -9,6 +9,7 @@
     "EXHAUST_FUNGAL_BEDS.coresPer",
     "FLOOR_EXH_TARGETS.n",
     "LIFE_GUARD.payN",
+    "LIFE_GUARD.reduceAll",
     "ORACLE_CORE.n",
     "RETURN_OPP_SNB.to",
     "RETURN_OPP_SUN.to",

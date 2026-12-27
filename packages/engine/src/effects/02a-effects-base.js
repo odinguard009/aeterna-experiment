@@ -87,7 +87,7 @@ function symZeroLocked(p, s) {
 const cantAttack = (p, s) => (turnAllStamp(s), !!s.noAB) || (!!G && s.noAtkTurn === G.turnNo) || flagActive(p, 'CANT_ATTACK', s) || oppAttackLock(p, s) || lowAtkLocked(p, s) || isImagine(s) || atkCostLocked(p, s);   // v214 LOW_ATK_ONCE; v0.170: the printed "This Spirit can't attack." (STATIC flag CANT_ATTACK) besides the effect lock noAB
 const canBlockState = (p, s) => (turnAllStamp(s), !s.noAB) && !isImagine(s) && !(s.noBlockB && s.noBlockB === G.battleNo) && !(s.noBlockT != null && s.noBlockT === G.turnNo) && !flagActive(p, 'CANT_BLOCK', s, (e, h) => !(h && isUlt(G.attacker) && clauseNoUlt(h.id, /can.t block opposing Spirits/i))) && (!s.exhausted || flagActive(p, 'BLOCK_EXHAUSTED', s) || (s.blockExB != null && s.blockExB === G.battleNo) || (s.blockExT != null && s.blockExT === G.turnNo));      // v312 BLOCK_EXHAUSTED_TURN; v0.89 S1: BLOCK_EXHAUSTED_OPP (02p)
 /* v351 NO_DRAW_OUTSIDE: "Neither player can draw outside Draw Step" (read by draw(): any active copy on either Field blocks draws unless G.step is the Draw Step) */
-const drawLocked = () => { if (!G || G.over) return false; if (removedDrawLocked()) return true; if (G.step === 2) return false;
+const drawLocked = p => { if (!G || G.over) return false; if (removedDrawLocked() || kindDrawLocked(p)) return true; if (G.step === 2) return false;
   for (const q of [G.p.player, G.p.opponent]) for (const src of fieldList(q)) { const L = lvNo(src);
     for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'NO_DRAW_OUTSIDE' && (!e.lv || e.lv.includes(L)) && fxIf(q, G.p[other(q.key)], e.if, { selfInst: src, srcInst: src })) return true; }
   return false; };
@@ -120,7 +120,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.attackStep != null && (G.step === 5) !== c.attackStep) return false;
   if (c.step != null && G.step !== STEPS.indexOf(c.step)) return false;
   if (c.nexusBraved != null) { const nm = String(c.nexusBraved).toLowerCase(); if (!owner.nexus.some(n => n.brave && CARDS[n.id].name.toLowerCase().includes(nm))) return false; }   // "if you control any braved Contractor Nuadha" (v0.37)
-  if (c.oppSpiritsLe != null && !(opp.spirits.length <= c.oppSpiritsLe)) return false;      // v0.39: "if the opponent doesn't control any Spirit"
+  if (c.oppSpiritsLe != null && !(opp.spirits.filter(s => !isUlt(s)).length <= c.oppSpiritsLe)) return false;      // v0.39: "if the opponent doesn't control any Spirit"
   if (c.oppExhaustedGe != null && opp.spirits.filter(x => x.exhausted && CARDS[x.id].type !== 'Ultimate').length < c.oppExhaustedGe) return false;      // v207 "if the opponent controls N or more exhausted Spirits"
   if (c.reserveGe != null && (owner.reserve.n + (owner.reserve.soul ? 1 : 0)) < c.reserveGe) return false;      // v258 "while there is any core in your Reserve"
   if (c.oppReserveGe != null && (opp.reserve.n + (opp.reserve.soul ? 1 : 0)) < c.oppReserveGe) return false;      // v208 "if there are N or more cores in the opposing Reserve"
@@ -306,7 +306,7 @@ function coreSafeMode(owner, target) {
   for (const side of [owner, opp]) for (const src of fieldList(side)) {
     const L = lvNo(src), sideOpp = side === owner ? opp : owner;
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== 'CORE_SAFE' || (e.lv && !e.lv.includes(L)) || (e.oc && !ocActive(src))) continue;
+      if (e.trigger !== 'STATIC' || e.flag !== 'CORE_SAFE' || e.zone || (e.lv && !e.lv.includes(L)) || (e.oc && !ocActive(src))) continue;
       if (!fxIf(side, sideOpp, e.if, { selfInst: src, srcInst: src })) continue;
       if (side === owner) {
         if (!G.fxBy || G.fxBy === owner.key || pierced(owner, src)) continue;      // only opposing effects
@@ -317,7 +317,7 @@ function coreSafeMode(owner, target) {
       }
     }
   }
-  return !pierced(owner) && coreFloorMark(owner, target) ? 'floor3' : null;
+  return !pierced(owner) && coreFloorMark(owner, target) ? 'floor3' : mirageFloor(owner, target);
 }
 const coreTakeCap = (owner, target, n) => { const mode = coreSafeMode(owner, target); return !mode ? n : mode === 'move' ? 0 : Math.max(0, Math.min(n, totalCores(target) - (+mode.slice(5) || 1))); };
 /* v0.37 "Cost Destruction effects" (destroy a Spirit/Ultimate with cost N or less): the limit grows with STATIC COST_DESTROY_PLUS effects of the owner's Field cards and of a Brave combined with a Nexus

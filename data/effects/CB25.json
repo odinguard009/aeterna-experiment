@@ -369,6 +369,30 @@
   }
  },
  {
+  "id": "CB25-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "KIND_DRAW_LOCK",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 3,
+    "match": {
+     "family": [
+      "Flash"
+     ]
+    },
+    "if": {
+     "oppTurn": true
+    },
+    "raw": "If you control three or more “Flash” family Spirits/Braves/Nexuses, the opponent can't draw via Brave/Nexus effects."
+   }
+  ]
+ },
+ {
   "id": "CB25-022",
   "fxComplete": true,
   "highSpeed": true,
