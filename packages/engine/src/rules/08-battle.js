@@ -199,12 +199,12 @@ async function maybeBurst1(owner, trigger, ctx) {
       io.view({ type: 'board' });
     }
     const leftN = oppBefore.filter(x => !opp.spirits.includes(x)).length; if (leftN && !G.over) await fireFx(owner, 'OPP_LEFT_BY_BURST', null, { n: leftN });
-    if (def.thenFlash && !G.over) await burstFlash(owner, b);
+    if (def.thenFlash && !G.over && !b.toField) await burstFlash(owner, b);
     if (def.thenMain && !G.over) await burstFlash(owner, b, 'main');
   } finally {
     G.resolving--; FX_CUR = outerFx; G.wave = wave;
-    owner.limbo = null;
-    if (!fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b) && owner.burst !== b) owner.trash.push(b);   // a used Magic / Spirit that was not summoned goes to the Trash
+    owner.limbo = null; if (b.toField) magicRest(owner, b);      // v704 "you can put this card onto your Field" as a Burst effect
+    if (!(owner.fieldMag || []).includes(b) && !fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b) && owner.burst !== b) owner.trash.push(b);   // a used Magic / Spirit that was not summoned goes to the Trash
   }
   checkDepletion(owner); checkDepletion(opp);
   io.view({ type: 'board' });

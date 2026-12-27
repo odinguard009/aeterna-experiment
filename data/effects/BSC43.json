@@ -227,20 +227,82 @@
  },
  {
   "id": "BSC43-023",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Rei-Ohba\" & C1 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[Teams: Twilight Gothic/Shiny Hearts]",
-   "This card/Spirit is also treated as \"Rei-Ohba\".",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "Return two opposing Spirits to the Hand. If this Spirit was advented, this effect can't be prevented by opposing effects.",
-   "During Advent [LV2] (When Attacks)",
-   "(Once per Turn: Same Name) Send the (Soul Core) from your Trash to this Spirit."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 4000
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "n": 2,
+      "to": "hand",
+      "kind": "spirit",
+      "pierce": "all",
+      "pierceIf": {
+       "advented": true
+      }
+     }
+    ],
+    "raw": "Return two opposing Spirits to the Hand. If this Spirit was advented, this effect can't be prevented by opposing effects."
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "n": 2,
+      "to": "hand",
+      "kind": "spirit",
+      "pierce": "all",
+      "pierceIf": {
+       "advented": true
+      }
+     }
+    ],
+    "raw": "Return two opposing Spirits to the Hand. If this Spirit was advented, this effect can't be prevented by opposing effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "advented": true,
+     "soulInTrash": true
+    },
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "self": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Send the (Soul Core) from your Trash to this Spirit."
+   }
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Rei-Ohba"
+   ],
+   "counterGe": 1,
+   "turn": "EITHER"
+  },
+  "alsoNamed": {
+   "name": "Rei-Ohba"
   }
  },
  {
@@ -593,6 +655,59 @@
     "invoke": true
    }
   ]
+ },
+ {
+  "id": "BSC43-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "viaManifest": true
+      }
+     }
+    ],
+    "raw": "Draw two cards. Then, when it was manid, refresh a Spirit you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "At the end of battle, send an opposing Life to the Reserve."
+   }
+  ],
+  "manifest": {
+   "name": "Adept Producer",
+   "counterGe": 4,
+   "turn": "YOUR_ATTACK"
+  }
  },
  {
   "id": "BSC43-048",
@@ -1131,6 +1246,49 @@
    "During Left Brave (Your Attack Step)",
    "This Spirit becomes Cost 3."
   ]
+ },
+ {
+  "id": "BSC43-077",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Diva"
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "may": true
+    }
+   ]
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "END_BATTLE_NOW"
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "may": true
+    }
+   ],
+   "thenFlash": true
+  }
  },
  {
   "id": "BSC43-CX01",

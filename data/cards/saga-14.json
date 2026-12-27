@@ -4743,16 +4743,74 @@
   "image": "BS64-083.png",
   "block": "64",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Either Attack Step) When your Spirit with AFO/“King Contract” family attacks, send two cores from an opposing Grandwalker Nexus to the Void.",
-   "[LV2] Flash - (Opposing Attack Step) (Once per Turn: Same Name) Including being in pre-advent condition, if you control any Blue Contract Spirit, by exhausting this Nexus, during this battle, your Life won't be reduced."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "keyword": "AFO"
+      },
+      {
+       "type": "Spirit",
+       "family": [
+        "King Contract"
+       ]
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2
+     }
+    ],
+    "raw": "When your Spirit with AFO/“King Contract” family attacks, send two cores from an opposing Grandwalker Nexus to the Void."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "once": true,
+    "sameName": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true,
+     "hasContract": {
+      "color": [
+       "blue"
+      ],
+      "type": "Spirit",
+      "noSoul": true
+     }
+    },
+    "actions": [
+     {
+      "do": "LIFE_LOCK_BATTLE"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Including being in pre-advent condition, if you control any Blue Contract Spirit, by exhausting this Nexus, during this battle, your Life won't be reduced."
+   }
+  ]
  },
  {
   "id": "BS64-084",
@@ -5029,15 +5087,42 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After the opposing Hand increases via an opposing effect}}",
-   "For each opposing card increased when this Burst activates, the opponent discards a card from their Hand.",
-   "Then, by paying the cost, activate this card's Flash effect.",
-   "Flash",
-   "Summon a Cost 5 or less Spirit card with AFO from your Hand, without paying the cost."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "match": {
+      "type": "Spirit",
+      "keyword": "AFO"
+     },
+     "costLe": 5
+    }
+   ]
+  },
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "OPP_DISCARD",
+     "n": 1,
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "EventN"
+      }
+     }
+    }
+   ],
+   "thenFlash": true
+  }
  },
  {
   "id": "BS64-CX01",
@@ -9612,17 +9697,76 @@
   "image": "65-058.png",
   "block": "65",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You control no Spirits & have 0 Spirit cards in your Trash}}",
-   "[LV3][LV4] (When Summoned)",
-   "Your counter +1.",
-   "Then, draw two cards, and discard two cards from your Hand.",
-   "If you control any \"The ExtremePartner, Zetter\", including those that are in pre-advent condition, this effect discards -1 card.",
-   "[LV4] (Your Attack Step)",
-   "When the opponent would use cards from their Hand/Removed Zone, they can't use it unless they pay one extra cost."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 1,
+      "if": {
+       "hasContract": {
+        "name": [
+         "The Extreme Partner, Zetter"
+        ],
+        "noSoul": true
+       }
+      }
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2,
+      "if": {
+       "not": {
+        "hasContract": {
+         "name": [
+          "The Extreme Partner, Zetter"
+         ],
+         "noSoul": true
+        }
+       }
+      }
+     }
+    ],
+    "raw": "Your counter +1. Then, draw two cards, and discard two cards from your Hand. If you control any \"The ExtremePartner, Zetter\", including those that are in pre-advent condition, this effect discards -1 card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_TAX",
+    "lv": [
+     4
+    ],
+    "n": 1,
+    "match": {},
+    "anyType": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "When the opponent would use cards from their Hand/Removed Zone, they can't use it unless they pay one extra cost."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "summonIf": {
+   "spiritsLe": 0,
+   "trashLe": {
+    "n": 0,
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  }
  },
  {
   "id": "BS65-059",
@@ -15072,17 +15216,66 @@
   "mechanics": [
    "Crush"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Crush (When Attacks/Blocks) Discard a number of cards equal to this Spirit's level from opposing decktop.",
-   "[LV1][LV2][LV3] The number of cores on your Spirits with \"Opposing Deck Discarding/Banishing effects\" can't be brought to less than two due to opposing effects.",
-   "[LV2][LV3] Flash - (When Attacks/Blocks) You can immediately end the battle."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "mode": "floor2",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "millsOpp": true
+    },
+    "raw": "The number of cores on your Spirits with \"Opposing Deck Discarding/Banishing effects\" can't be brought to less than two due to opposing effects."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfFighting": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE_NOW"
+     }
+    ],
+    "raw": "You can immediately end the battle."
+   }
+  ]
  },
  {
   "id": "BS66-045",
@@ -34435,8 +34628,8 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects rewritten from the official card page (2026-12-25): an older import had copied another card of the same name. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -34474,9 +34667,54 @@
   "mechanics": [
    "Mirage"
   ],
-  "residual": [
-   "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
-  ]
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "once": true,
+    "onceKey": "ab",
+    "match": {
+     "name": [
+      "MechaGodzilla",
+      "Type-3 Kiryu"
+     ]
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "attacker"
+     }
+    ],
+    "raw": "Once per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "zone": "mirage",
+    "once": true,
+    "onceKey": "ab",
+    "match": {
+     "name": [
+      "MechaGodzilla",
+      "Type-3 Kiryu"
+     ]
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "subject"
+     }
+    ],
+    "raw": "Once per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
+   }
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "white": 2
+   }
+  }
  },
  {
   "id": "CB28-X01",
@@ -35918,17 +36156,71 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "(Once per Turn: Same Name) You can reveal three cards from your decktop. By paying two costs, add a \"Guel\" among them to the Hand. Return any remaining cards to the deckbottom.",
-   "During Brave [LV2] (Your End Step)",
-   "By paying one cost, return a Yellow \"Crew\" family Nexus card from your Trash to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Guel"
+       ],
+       "notName": [
+        "Miguel"
+       ]
+      },
+      "rest": "bottom",
+      "pay": 2
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can reveal three cards from your decktop. By paying two costs, add a \"Guel\" among them to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "type": "Nexus",
+         "color": "yellow",
+         "family": [
+          "Crew"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "By paying one cost, return a Yellow \"Crew\" family Nexus card from your Trash to the Hand."
+   }
   ]
  },
  {

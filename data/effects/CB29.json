@@ -144,6 +144,70 @@
   ]
  },
  {
+  "id": "CB29-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Guel"
+       ],
+       "notName": [
+        "Miguel"
+       ]
+      },
+      "rest": "bottom",
+      "pay": 2
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can reveal three cards from your decktop. By paying two costs, add a \"Guel\" among them to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "type": "Nexus",
+         "color": "yellow",
+         "family": [
+          "Crew"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "By paying one cost, return a Yellow \"Crew\" family Nexus card from your Trash to the Hand."
+   }
+  ]
+ },
+ {
   "id": "CB29-020",
   "fxComplete": true,
   "effects": [

@@ -1998,7 +1998,6 @@
     "BS72-037",
     "BS72-038",
     "BS72-042",
-    "BS72-063",
     "BS72-073",
     "BS72-080",
     "BS72-081",
@@ -2111,7 +2110,6 @@
     "BS72-037",
     "BS72-038",
     "BS72-042",
-    "BS72-063",
     "BS72-073",
     "BS72-080",
     "BS72-081",
@@ -13504,7 +13502,6 @@
     "BS64-045",
     "BS64-052",
     "BS65-041",
-    "BS65-058",
     "BS65-XV05",
     "BS66-015",
     "BS66-019",
@@ -13588,7 +13585,6 @@
     "SD63-TCP01",
     "BS64-052",
     "BS65-041",
-    "BS65-058",
     "BS65-XV05",
     "BS66-047",
     "BS66-052",
@@ -21072,7 +21068,6 @@
     "BS65-039",
     "SD65-005",
     "SD65-X04",
-    "BS66-044",
     "BS66-049",
     "BS66-050",
     "BS67-053",
@@ -21117,7 +21112,6 @@
     "BS65-039",
     "SD65-005",
     "SD65-X04",
-    "BS66-044",
     "BS66-049",
     "BS66-050",
     "BS67-053",
@@ -24807,7 +24801,6 @@
     "BS72-037",
     "BS72-038",
     "BS72-042",
-    "BS72-063",
     "BS72-073",
     "BS72-080",
     "BS72-081",
@@ -28464,7 +28457,7 @@
     "name": "Bow Demon-God",
     "type": "Brave",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-084",
@@ -34204,7 +34197,7 @@
     "name": "Bow Demon-God",
     "type": "Brave",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-073",
@@ -51593,7 +51586,7 @@
     "name": "The PrimeSapper Artifact-Golem",
     "type": "Ultimate",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS65-XV05",
@@ -59390,7 +59383,7 @@
     "name": "The ClawWarrior Lobsteed",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-049",

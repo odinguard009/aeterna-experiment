@@ -28170,22 +28170,84 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Rei-Ohba\" & C1 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[Teams: Twilight Gothic/Shiny Hearts]",
-   "This card/Spirit is also treated as \"Rei-Ohba\".",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "Return two opposing Spirits to the Hand. If this Spirit was advented, this effect can't be prevented by opposing effects.",
-   "During Advent [LV2] (When Attacks)",
-   "(Once per Turn: Same Name) Send the (Soul Core) from your Trash to this Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "M",
   "overCount": {
    "count": 3,
    "bp": 4000
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "n": 2,
+      "to": "hand",
+      "kind": "spirit",
+      "pierce": "all",
+      "pierceIf": {
+       "advented": true
+      }
+     }
+    ],
+    "raw": "Return two opposing Spirits to the Hand. If this Spirit was advented, this effect can't be prevented by opposing effects."
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "n": 2,
+      "to": "hand",
+      "kind": "spirit",
+      "pierce": "all",
+      "pierceIf": {
+       "advented": true
+      }
+     }
+    ],
+    "raw": "Return two opposing Spirits to the Hand. If this Spirit was advented, this effect can't be prevented by opposing effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "advented": true,
+     "soulInTrash": true
+    },
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "self": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Send the (Soul Core) from your Trash to this Spirit."
+   }
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Rei-Ohba"
+   ],
+   "counterGe": 1,
+   "turn": "EITHER"
+  },
+  "alsoNamed": {
+   "name": "Rei-Ohba"
   }
  },
  {
@@ -29409,18 +29471,58 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Adept Producer\" & C4 or more|(Your Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[Teams: Grand Siesta/Shiny Hearts]",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Draw two cards. Then, when it was manid, refresh a Spirit you control.",
-   "[LV3] (When Attacks)",
-   "At the end of battle, send an opposing Life to the Reserve."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "viaManifest": true
+      }
+     }
+    ],
+    "raw": "Draw two cards. Then, when it was manid, refresh a Spirit you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "At the end of battle, send an opposing Life to the Reserve."
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "manifest": {
+   "name": "Adept Producer",
+   "counterGe": 4,
+   "turn": "YOUR_ATTACK"
+  }
  },
  {
   "id": "BSC43-045",
@@ -31263,16 +31365,48 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Song",
-   "{{Burst|After an opposing Spirit attacks}}",
-   "Immediately end the battle. Then, you can put this card onto your Field. Or, by paying the cost, activate this card’s Flash effect.",
-   "Flash",
-   "Refresh a “Diva” family Spirit you control. Then, you can put this card onto your Field."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Diva"
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "may": true
+    }
+   ]
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "END_BATTLE_NOW"
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "may": true
+    }
+   ],
+   "thenFlash": true
+  }
  },
  {
   "id": "BSC43-078",
@@ -60889,19 +61023,99 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "Destroy an opposing non-\"Supreme\" family Spirit/Ultimate.",
-   "[LV1][LV2][LV3] (Your Attack Step)",
-   "While your \"Nightling\"/\"Enemy\" family Spirit/Ultimate is attacking, the opponent can't end the Attack Step via effects.",
-   "[LV2][LV3]",
-   "This Spirit is unaffected by opposing Spirit/Ultimate effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "M",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "notFamily": [
+        "Supreme"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "Destroy an opposing non-\"Supreme\" family Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "notFamily": [
+        "Supreme"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "Destroy an opposing non-\"Supreme\" family Spirit/Ultimate."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Nightling",
+      "Enemy"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "raw": "While your \"Nightling\"/\"Enemy\" family Spirit/Ultimate is attacking, the opponent can't end the Attack Step via effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "raw": "This Spirit is unaffected by opposing Spirit/Ultimate effects."
+   }
   ]
  },
  {

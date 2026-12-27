@@ -1432,6 +1432,78 @@
   ]
  },
  {
+  "id": "BS65-058",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 1,
+      "if": {
+       "hasContract": {
+        "name": [
+         "The Extreme Partner, Zetter"
+        ],
+        "noSoul": true
+       }
+      }
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2,
+      "if": {
+       "not": {
+        "hasContract": {
+         "name": [
+          "The Extreme Partner, Zetter"
+         ],
+         "noSoul": true
+        }
+       }
+      }
+     }
+    ],
+    "raw": "Your counter +1. Then, draw two cards, and discard two cards from your Hand. If you control any \"The ExtremePartner, Zetter\", including those that are in pre-advent condition, this effect discards -1 card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_TAX",
+    "lv": [
+     4
+    ],
+    "n": 1,
+    "match": {},
+    "anyType": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "When the opponent would use cards from their Hand/Removed Zone, they can't use it unless they pay one extra cost."
+   }
+  ],
+  "summonIf": {
+   "spiritsLe": 0,
+   "trashLe": {
+    "n": 0,
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  }
+ },
+ {
   "id": "BS65-059",
   "mechanics": [
    "Contract Advent"

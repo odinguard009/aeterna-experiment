@@ -1924,17 +1924,7 @@
  },
  {
   "id": "BS72-063",
-  "fxComplete": false,
-  "residual": [
-   "This Brave does not exhaust, and while in Spirit condition, cannot attack nor block.",
-   "[LV1] (When Summoned)",
-   "You can reveal three cards from your decktop.",
-   "Among them, you can pay one cost to summon a \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirit card.",
-   "Return any remaining cards to the deckbottom.",
-   "During Left/Right Brave (When Attacks/Blocks)",
-   "Your counter +1.",
-   "Then, put a core from the Void to any of your Spirit."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 5000,
    "on": [
@@ -1946,7 +1936,53 @@
      "costGe": 4
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 3,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "familyAll": [
+        "Machine Beast"
+       ]
+      },
+      "pay": true,
+      "payN": 1,
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Among them, you can pay one cost to summon a \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirit card. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ],
+    "raw": "Your counter +1. Then, put a core from the Void to any of your Spirit."
+   }
+  ]
  },
  {
   "id": "BS72-064",

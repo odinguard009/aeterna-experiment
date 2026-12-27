@@ -1281,7 +1281,7 @@
  },
  {
   "id": "CB28-RV022",
-  "fxComplete": false,
+  "fxComplete": true,
   "magic": {
    "timing": [
     "FLASH"
@@ -1315,9 +1315,54 @@
   "mechanics": [
    "Mirage"
   ],
-  "residual": [
-   "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
-  ]
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "once": true,
+    "onceKey": "ab",
+    "match": {
+     "name": [
+      "MechaGodzilla",
+      "Type-3 Kiryu"
+     ]
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "attacker"
+     }
+    ],
+    "raw": "Once per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "zone": "mirage",
+    "once": true,
+    "onceKey": "ab",
+    "match": {
+     "name": [
+      "MechaGodzilla",
+      "Type-3 Kiryu"
+     ]
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "subject"
+     }
+    ],
+    "raw": "Once per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
+   }
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "white": 2
+   }
+  }
  },
  {
   "id": "CB28-X02",

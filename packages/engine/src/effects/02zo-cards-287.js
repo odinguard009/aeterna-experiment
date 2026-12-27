@@ -38,3 +38,22 @@ FX_ACTIONS.NO_BURST_BY_THIS = { chk: a => kwKeys(a, []), txt: () => 'the opponen
 const FX_COND13 = {
   ctrlTwo: { ok: v => Array.isArray(v) && v.length === 2 && v.every(hasMatch), is: (o, v) => { const F = fieldList(o), [A, B] = v.map(m => F.filter(f => fxMatch(CARDS[f.id], m, f))); return A.some(a => B.some(b => a !== b)); } } };
 Object.assign(FX_COND2, FX_COND13); for (const k of Object.keys(FX_COND13)) FX_COND_KEYS.add(k);
+/* match millsOpp: a card with "opposing Deck discarding / banishing effects" (BS66-044): its data has such an action, or a partial card prints it */
+const MILLS = new Map();
+function millsOpp(card) {
+  if (!MILLS.has(card)) MILLS.set(card, /"do":"(MILL_OPP\w*|CRUSH|\w*RUMBLE\w*|BANISH_OPP_DECK)"/.test(JSON.stringify([card.effects, card.magic, card.burst])) || /(discard|banish)[^.\n]{0,70}(opposing deck(?!.?discard)|both player)/i.test(card.text || card.desc || ''));
+  return MILLS.get(card);
+}
+/* conditions: subjMark = how the subject was summoned this turn ("armed" = by Armed Intervention) */
+const FX_COND14 = { subjMark: { ok: v => typeof v === 'string' && !!v, is: (o, v, x) => { const s = x && x.subject; return !!s && !!s.mark && s.mark.m === v && s.mark.t === s.summonedTurn; } } };
+Object.assign(FX_COND2, FX_COND14); FX_COND_KEYS.add('subjMark');
+/* REMAIN_BATTLE_TURN {match}: "during this turn, your <match> Spirits destroyed by an opposing Spirit via BP comparison can remain on the Field, exhausted" (BSC42-082) */
+FX_ACTIONS.REMAIN_BATTLE_TURN = { chk: a => kwKeys(a, ['match']) && hasMatch(a.match), can: () => true, txt: () => 'during this turn, your matching Spirits destroyed by an opposing Spirit in a BP comparison remain on the Field, exhausted',
+  run: async (c, a) => { c.p.remainBattle = { t: G.turnNo, match: a.match }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: matching Spirits of ${who(c.p)} that lose a BP comparison this turn stay on the Field, exhausted.`); } };
+{ const base = leaveHook;
+  leaveHook = (p, s, why, battle) => {
+    const r = p.remainBattle, foe = s === G.attacker ? G.blocker : G.attacker;
+    if (why === 'destroyed' && battle && r && r.t === G.turnNo && !s.noRemain && p.spirits.includes(s) && CARDS[s.id].type === 'Spirit' && fxMatch(CARDS[s.id], r.match, s) && foe && CARDS[foe.id].type === 'Spirit') {
+      s.exhausted = true; log(`${CARDS[s.id].name} remains on the Field, exhausted.`); return true; }
+    return base(p, s, why, battle);
+  }; }

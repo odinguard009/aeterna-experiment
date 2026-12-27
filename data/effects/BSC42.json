@@ -2029,6 +2029,51 @@
   }
  },
  {
+  "id": "BSC42-082",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "ONCE",
+       "key": "m",
+       "sameName": true,
+       "then": [
+        {
+         "do": "SUMMON_HAND",
+         "match": {
+          "type": "Spirit"
+         },
+         "costLe": 3,
+         "from": "trash"
+        }
+       ]
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "REMAIN_BATTLE_TURN",
+       "match": {
+        "type": "Spirit",
+        "keyword": "Curse"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
   "id": "BSC42-083",
   "fxComplete": true,
   "magic": {

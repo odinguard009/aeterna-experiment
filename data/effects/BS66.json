@@ -1205,11 +1205,60 @@
   "mechanics": [
    "Crush"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Crush (When Attacks/Blocks) Discard a number of cards equal to this Spirit's level from opposing decktop.",
-   "[LV1][LV2][LV3] The number of cores on your Spirits with \"Opposing Deck Discarding/Banishing effects\" can't be brought to less than two due to opposing effects.",
-   "[LV2][LV3] Flash - (When Attacks/Blocks) You can immediately end the battle."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "mode": "floor2",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "millsOpp": true
+    },
+    "raw": "The number of cores on your Spirits with \"Opposing Deck Discarding/Banishing effects\" can't be brought to less than two due to opposing effects."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfFighting": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE_NOW"
+     }
+    ],
+    "raw": "You can immediately end the battle."
+   }
   ]
  },
  {

@@ -1965,6 +1965,72 @@
   ]
  },
  {
+  "id": "BS64-083",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "keyword": "AFO"
+      },
+      {
+       "type": "Spirit",
+       "family": [
+        "King Contract"
+       ]
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2
+     }
+    ],
+    "raw": "When your Spirit with AFO/“King Contract” family attacks, send two cores from an opposing Grandwalker Nexus to the Void."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "once": true,
+    "sameName": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true,
+     "hasContract": {
+      "color": [
+       "blue"
+      ],
+      "type": "Spirit",
+      "noSoul": true
+     }
+    },
+    "actions": [
+     {
+      "do": "LIFE_LOCK_BATTLE"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Including being in pre-advent condition, if you control any Blue Contract Spirit, by exhausting this Nexus, during this battle, your Life won't be reduced."
+   }
+  ]
+ },
+ {
   "id": "BS64-084",
   "fxComplete": true,
   "magic": {
@@ -2092,14 +2158,41 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After the opposing Hand increases via an opposing effect}}",
-   "For each opposing card increased when this Burst activates, the opponent discards a card from their Hand.",
-   "Then, by paying the cost, activate this card's Flash effect.",
-   "Flash",
-   "Summon a Cost 5 or less Spirit card with AFO from your Hand, without paying the cost."
-  ]
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "match": {
+      "type": "Spirit",
+      "keyword": "AFO"
+     },
+     "costLe": 5
+    }
+   ]
+  },
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "OPP_DISCARD",
+     "n": 1,
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "EventN"
+      }
+     }
+    }
+   ],
+   "thenFlash": true
+  }
  },
  {
   "id": "BS64-CX01",

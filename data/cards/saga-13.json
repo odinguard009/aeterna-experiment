@@ -51730,17 +51730,85 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Destroyed)",
-   "You can reveal three cards from your decktop. Besides \"Guel's Dilanza\", add a \"Suletta\"/\"Miorine\"/\"Guel\" among them to your Hand. Return the remaining cards to the deckbottom.",
-   "[LV2][LV3] (When Attacks)",
-   "During this turn, you can give an opposing Spirit -3000 BP, and destroy it when its BP reaches 0."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Suletta",
+        "Miorine",
+        "Guel"
+       ],
+       "notName": [
+        "Guel's Dilanza",
+        "Miguel"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Besides \"Guel's Dilanza\", add a \"Suletta\"/\"Miorine\"/\"Guel\" among them to your Hand. Return the remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Suletta",
+        "Miorine",
+        "Guel"
+       ],
+       "notName": [
+        "Guel's Dilanza",
+        "Miguel"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Besides \"Guel's Dilanza\", add a \"Suletta\"/\"Miorine\"/\"Guel\" among them to your Hand. Return the remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true,
+      "may": true
+     }
+    ],
+    "raw": "During this turn, you can give an opposing Spirit -3000 BP, and destroy it when its BP reaches 0."
+   }
   ]
  },
  {
@@ -51877,17 +51945,61 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Draw a card from the deckbottom. Then, while braved to \"Sophie\", return an opposing Nexus to the deckbottom.",
-   "[LV2][LV3] (Your Attack Step)",
-   "When your \"Gundam\" attacks, during this turn, you can give an opposing Spirit -7000 BP, and destroy it when its BP is brought to 0."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus",
+      "if": {
+       "selfBraved": {
+        "name": [
+         "Sophie"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "Draw a card from the deckbottom. Then, while braved to \"Sophie\", return an opposing Nexus to the deckbottom."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Gundam"
+     ]
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "zeroDestroy": true,
+      "may": true
+     }
+    ],
+    "raw": "When your \"Gundam\" attacks, during this turn, you can give an opposing Spirit -7000 BP, and destroy it when its BP is brought to 0."
+   }
   ]
  },
  {
@@ -52021,19 +52133,71 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ( (Blue Core))}}",
-   "During Set",
-   "Once per turn, when you used Armed Intervention, you can put a core from the Void to any of your \"CB\" family Spirits.",
-   "Flash - {{Arm Int|Cost 1 ( (Blue Core))}} (Opposing Attack Step)",
-   "(Once per Game: Same Name) You can summon this card from your Hand at Cost 1 ( (Blue Core))."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "subjMark": "armed"
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "CB"
+       ],
+       "type": "Spirit"
+      },
+      "may": true
+     }
+    ],
+    "raw": "Once per turn, when you used Armed Intervention, you can put a core from the Void to any of your \"CB\" family Spirits."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "onceGame": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1,
+      "reduce": {
+       "blue": 1
+      },
+      "mark": "armed"
+     }
+    ],
+    "raw": "Flash - {{Arm Int|Cost 1 ( (Blue Core))}} (Opposing Attack Step) (Once per Game: Same Name) You can summon this card from your Hand at Cost 1 ( (Blue Core))."
+   }
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "blue": 1
+   }
+  }
  },
  {
   "id": "CB27-013",
