@@ -1,6 +1,6 @@
 # Battle effects plan: attack, block, summon animations and sound (owner request 2026-12-27)
 
-The Brave look is a setting with both layouts (cards at the upper corners / strip below), owner 2026-12-27. Status: F1 to F7 are built (v0.285.0), F8 and F9 are open. Times are base values in ms; the speed setting multiplies them (`spdF`). Judged from the code, the credits and the file lengths; nobody has listened to the sounds for this plan.
+The Brave look is a setting with both layouts (cards at the upper corners / strip below), owner 2026-12-27. Status: F1 to F7 are built (v0.285.0 and v0.285.1), F8 and F9 are open. Times are base values in ms; the speed setting multiplies them (`spdF`). Judged from the code, the credits and the file lengths; nobody has listened to the sounds for this plan.
 
 ## 1. What is there now and what is wrong with it
 
@@ -187,7 +187,7 @@ Rules for every new file: CC0 or made by ourselves, line in `CREDITS.md`, MP3 mo
 
 ## 9. Order of work
 
-Built in v0.285.0 (one release instead of five): F1 `rules/08c-pictures.js`; F2 and F3 `13gc-strike.js` with the family table in `13gb-styles.js` (not a JSON file); F4, F5 and F7 `13gd-enter.js`; F6 `apps/web/audio`. Tests: `pictures.test.mjs`, `strike_fx.test.mjs`, `sound.test.mjs`. Changed on the way: the attacking card keeps its place (owner, 2026-12-27), so no style moves it; section 6 item 16 (weather) is not built.
+Built in v0.285.0 (one release instead of five): F1 `rules/08c-pictures.js`; F2 and F3 `13gc-strike.js` with the family table in `13gb-styles.js` (not a JSON file); F4, F5 and F7 `13gd-enter.js`; F6 `apps/web/audio`. Tests: `pictures.test.mjs`, `strike_fx.test.mjs`, `sound.test.mjs`. Changed on the way: the attacking card keeps its place (owner, 2026-12-27), so no style moves it; section 6 items 7 (torn core), 9 (climbing frame) and 16 (weather, off by default) followed in v0.285.1. Page size: +71 KB instead of the planned +40 KB at most (20 styles and 17 entrances are drawn by code); the load time measured the same before and after.
 
 | Phase | Content | Files | Proof before the next phase | Release |
 |---|---|---|---|---|

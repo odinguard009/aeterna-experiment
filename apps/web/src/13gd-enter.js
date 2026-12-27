@@ -153,3 +153,11 @@ function pilesPlay(prev, now) {
   if (!prev.pl || !now.pl) return;
   for (const k of ['player', 'opponent']) { const a = prev.pl[k], b = now.pl[k], n = b.tr.length - a.tr.length, zone = b.deck < a.deck && b.hand <= a.hand ? 'deck' : b.hand < a.hand ? 'hand' : null; if (n > 0 && zone) { const m = Math.min(n, zone === 'deck' ? a.deck - b.deck : a.hand - b.hand), left = [...prev.cards].filter(([u, c]) => c.k === k && !now.cards.has(u)).map(x => x[1].id), ids = b.tr.slice(-n).filter(id => { const i = left.indexOf(id); if (i >= 0) left.splice(i, 1); return i < 0; }); if (ids.length) dropShow(k, ids.slice(-Math.max(m, 1)), zone); } const d = now.zn[k].count - prev.zn[k].count; if (d) countShow(k, d); }
 }
+/** v0.285.1 a core that an effect takes off a card: six splinters where it sat */
+function gemCrack(r) {
+  const g = { x: r.x + r.w / 2, y: r.y + r.h / 2 }, L = $('ae-fx'); if (!L) return; fxSnd('hit-glass', 'core');
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('div'), t = (i + fxRnd(i + 3)) / 6 * TAU, R = 14 + fxRnd(i) * 14; s.className = 'ae-a-chip'; s.style.cssText = `left:${g.x - 3}px;top:${g.y - 3}px`; L.appendChild(s);
+    s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(t) * R}px,${Math.sin(t) * R + 8}px) rotate(${i * 70}deg) scale(.3)`, opacity: 0 }], { duration: 380 * spdF(), easing: 'ease-out', fill: 'forwards' }).onfinish = () => s.remove();
+  }
+}

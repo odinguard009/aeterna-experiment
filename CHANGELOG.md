@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.285.1
+- **Weather** (Settings, off by default): a few faint particles over the board in the colour of the active Nexus, the turn player's newest one first. It uses more battery.
+- **A core that an effect takes off a card cracks** before it flies away. A core you move yourself, or one that goes to another card, does not. On the online board only a core sent to the Void cracks.
+- **Level up and down:** the frame climbs up the card or drops off it.
+- No card changed, so no 100-card sample for this version. This completes phases F1 to F7 of the battle picture plan. Not checked on a real phone.
+- Tests: three checks of the full Regression follow rules and pages that changed in v0.284.0; the game itself was right.
+
 ## v0.285.0
 - **Battles tell what happens.** The order is fixed: attack, shield of the blocker, strike, result, exit. A blocked attack that does not get through stops at the shield; one that does breaks it. No card changed.
 - **20 attack styles by family:** fire for dragons, claws for beasts, blades for warriors, ice, lightning, water, swarms, songs and more; every family of a Spirit or an Ultimate has one, in the colour of the card. The attacking card keeps its place, only the effect travels (this replaces the short dash of older versions).

@@ -89,7 +89,7 @@ function aeBeam(a, b, cpu, still, blk) {               // a, b: rect getters (an
 /* v0.126.0 U14d3: engine records 'core' and 'burst' (06-rules.js, 08-battle.js) arrive just before the board is redrawn, so the old DOM still
    holds both ends: a gem flies from one rect to the other (Full only; Reduced and Off draw nothing), and a flipped Burst turns face up where it was set. */
 const CF_SEEN = {};                                // v0.151.0: explicit engine core cues of this board update ("side|from|to" -> count), so the board diff below never repeats them
-function flyGem(a, b, side, soul, nth) {            // a, b: rects or live getters; one core gem travels from a to b (Full only)
+function flyGem(a, b, side, soul, nth, torn = false) {            // a, b: rects or live getters; one core gem travels from a to b (Full only). torn: an effect takes it off a card
   const L = $('ae-fx'); if (!a || !b || !L) return;
   const d = document.createElement('div'); d.className = 'ae-a-fly' + (soul ? ' soul' : '') + (side === 'opponent' ? ' cpu' : '');
   const f = spdF(), q = aeSlot((480 + (nth || 0) * 110 + 350) * f), lag = (nth || 0) * 110 * f;
@@ -97,8 +97,8 @@ function flyGem(a, b, side, soul, nth) {            // a, b: rects or live gette
     if (typeof a === 'function') a = a(); if (typeof b === 'function') b = b(); if (!a || !b) return;   // PF9 item 2: ends read when the gem starts, not when it was queued
     const dx = b.x + b.w / 2 - a.x - a.w / 2, dy = b.y + b.h / 2 - a.y - a.h / 2;
     d.style.cssText = `left:${a.x + a.w / 2 - 10}px;top:${a.y + a.h / 2 - 10}px;width:20px;height:20px`;
-    L.appendChild(d);
-    const run = d.animate([{ transform: 'translate(0,0) scale(1.35)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.9)`, opacity: .95 }], { duration: 480 * f, delay: lag, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)' });
+    L.appendChild(d); if (torn) gemCrack(a);
+    const run = d.animate([...(torn ? [{ transform: 'translate(0,0) scale(1.7) rotate(0)', opacity: 1 }, { transform: 'translate(-3px,-5px) scale(1.7) rotate(-16deg)', opacity: 1, offset: .14 }] : []), { transform: 'translate(0,0) scale(1.35)', opacity: 1, offset: torn ? .28 : 0 }, { transform: `translate(${dx}px,${dy}px) scale(.9)`, opacity: .95 }], { duration: 480 * f, delay: lag, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)' });
     run.onfinish = () => { d.remove(); const g = 'land' + (++AE_SEQ); aeGroup(g); AE_TICK.set(g, performance.now()); aeFx('ae-a-land' + (side === 'opponent' ? ' cpu' : ''), { x: b.x, y: b.y, w: b.w, h: b.h }, '', 350); };
     setTimeout(() => d.remove(), 900 * f + lag);
   };
@@ -109,6 +109,7 @@ const coreEnd = (x, side) => ['reserve', 'void', 'trash', 'life', 'count'].inclu
    (the attack, a destruction, the Life break first; then the cores travel), not before it. Ends are read again after the redraw,
    so a gem lands where its card now stands; with no redraw within 250 ms they play anyway. */
 let CF_PEND = [], CF_T = 0;
+const isUid = z => !['reserve', 'void', 'trash', 'life', 'count'].includes(String(z));
 function coreFly(ev) {
   if (SIM || animMode() !== 'full') return;
   const k = `${ev.side}|${ev.from}|${ev.to}`; CF_SEEN[k] = (CF_SEEN[k] || 0) + 1;
@@ -117,7 +118,7 @@ function coreFly(ev) {
 }
 function cfFlush() {
   const L = CF_PEND; CF_PEND = []; clearTimeout(CF_T); CF_T = 0;
-  for (const x of L) { const e = x.ev; aeGroup('core' + e.side); flyGem(() => coreEnd(e.from, e.side) || x.a, () => coreEnd(e.to, e.side) || x.b, e.side, e.kind === 'soul', e.nth); }
+  for (const x of L) { const e = x.ev; aeGroup('core' + e.side); flyGem(() => coreEnd(e.from, e.side) || x.a, () => coreEnd(e.to, e.side) || x.b, e.side, e.kind === 'soul', e.nth, isUid(e.from) && !isUid(e.to)); }
 }
 /* v0.151.0: every other core move (summon payment, destroyed Spirit, Void and Life moves, effects without a cue) is found by comparing the cores in each place
    with the last board: places that lost cores send gems to places that gained them. Net moves only; cues the engine already sent are skipped. */
@@ -137,7 +138,7 @@ function coreFlows(prev, now, full) {
         s.n--; t.n--;
         const key = `${side}|${s.id}|${t.id}`;
         if (CF_SEEN[key] > 0) { CF_SEEN[key]--; continue; }
-        flyGem(s.r, t.r, side, false, nth++);
+        flyGem(s.r, t.r, side, false, nth++, isUid(s.id) && now.cards.has(s.id) && (t.id === 'void' || (t.id === 'reserve' && !!now.turn && now.turn !== side)));      // the cards of the player whose turn it is may give cores by themselves
       }
     }
   }
@@ -193,7 +194,7 @@ function animCues() {
   for (const [uid, c] of cards) c.r = rectOf(fieldEl(uid));
   const zn = {}; for (const k of ['player', 'opponent']) { const p = G.p[k]; zn[k] = { reserve: p.reserve.n + (p.reserve.soul ? 1 : 0), trash: p.trashCores.n + (p.trashCores.soul ? 1 : 0), void: p.void, count: p.count, life: p.life }; }
   const now = { g: G, cards, zn, hand: new Set(G.p.player.hand.map(h => h.uid)), life: { player: G.p.player.life, opponent: G.p.opponent.life },
-    att: G.attacker ? G.attacker.uid : null, blk: G.blocker ? G.blocker.uid : null };
+    att: G.attacker ? G.attacker.uid : null, blk: G.blocker ? G.blocker.uid : null, turn: G.active };
   const prev = ANIM; ANIM = now; now.way = exitWay; now.pl = { player: pileOf(G.p.player), opponent: pileOf(G.p.opponent) };
   if (!prev || prev.g !== G || G.over) { for (const k in CF_SEEN) delete CF_SEEN[k]; CF_PEND = []; clearTimeout(CF_T); CF_T = 0; aeSettle(); return; }      // the first board of a match sets the baseline
   animPlay(prev, now, mode === 'full');
