@@ -423,7 +423,7 @@ let payBlockTax = async function (D, att, s) {                // true = the Spir
 /* v671 FREE_REDUCTION colors: "fulfill one of its red/yellow reduction symbols" = one more symbol that counts as any of these colours */
 function freeRedSyms(p, card) {
   const out = []; if (!G) return out;
-  for (const src of fieldList(p)) for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && e.colors && (!e.lv || e.lv.includes(lvNo(src))) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) for (let i = 0; i < (e.n || 1); i++) out.push(e.colors);
+  for (const src of fieldList(p).concat(p.mirage || [])) for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && e.colors && (e.zone === 'mirage') === (src === p.mirage) && (!e.lv || e.lv.includes(lvNo(src))) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) for (let i = 0; i < (e.n || 1); i++) out.push(e.colors);
   return out;
 }
 /* v671 a Spirit that is given Clash ("Give all your <X> Spirits Clash": STATIC MUST_BLOCK to:'own' on a card that prints Clash, or GRANT_FLAG) is a Spirit with Clash */

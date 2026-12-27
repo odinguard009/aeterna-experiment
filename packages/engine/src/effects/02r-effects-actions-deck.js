@@ -60,7 +60,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top;
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
-      await revealedFx(c.p);
+      await revealedFx(c.p); await revealSeen(c, a, top); if (G.over) return;
       let k = 0; const paid = [];      // cards summoned by one effect are paid for at the same time: no symbol of the first reduces the second (official Q31837); summonPaid ends p.simul before the summoned card's own effects run
       try { for (let j = 0; j < (a.maxSummon || 1); j++) {
         c.p.simul = paid;

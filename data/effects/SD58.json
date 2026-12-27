@@ -68,5 +68,59 @@
     "optional": true
    }
   ]
+ },
+ {
+  "id": "SD58-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "name": [
+        "Key",
+        "Ba",
+        "Dr"
+       ]
+      },
+      "rest": "trash",
+      "allowBrave": true,
+      "seen": {
+       "lvGe": 2,
+       "match": {
+        "anyOf": [
+         {
+          "name": [
+           "Rias Urovorun"
+          ]
+         },
+         {
+          "family": [
+           "Diva"
+          ],
+          "costGe": 6
+         }
+        ]
+       },
+       "then": [
+        {
+         "do": "LIFE_TO_RESERVE",
+         "n": 1
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  }
 ]

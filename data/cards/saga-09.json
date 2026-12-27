@@ -29912,19 +29912,76 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - DNA Digivolution (Your Turn)",
-   "By returning two \"Champion\" family Spirits you control to the Hand, summon this card from the Hand, without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Destroy an opposing 15000 BP or less Spirit. Also, when summoned via DNA Digivolution, the cores of the Spirit destroyed by this effect are sent to the Trash, not the Reserve.",
-   "[LV2][LV3] (When Attacks)",
-   "At the end of the battle, put a core from the Void to your Life."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
    "Digimon"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_SELF_BY_RETURN",
+      "n": 2,
+      "mark": "dna",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Champion"
+       ]
+      }
+     }
+    ],
+    "zone": "hand",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "match": {
+       "type": "Spirit"
+      },
+      "coresTrash": {
+       "mark": "dna"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "VOID_TO_LIFE",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {

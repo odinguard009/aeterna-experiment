@@ -92,7 +92,7 @@ dtBoost, lifeGuardFx
 ## packages/engine/src/effects/02u-effects-form-change.js (58 lines, ~2k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
 fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, _hasKw, magicTaxOn, magicTaxHit, magicTaxPay
 
-## packages/engine/src/effects/02v-effects-lane-k.js (596 lines, ~14.9k tokens)
+## packages/engine/src/effects/02v-effects-lane-k.js (587 lines, ~14.7k tokens)
 coresFromSpirits, onlySpirits, canPursuit
 
 ## packages/engine/src/effects/02w-effects-indra.js (346 lines, ~8.2k tokens)
@@ -137,8 +137,8 @@ GIVE_IDS, giveIds, TAX_MORE, voidPool, taxesOn, eachStepFx, fieldMagN, FX_COND6,
 ## packages/engine/src/effects/02zj-keywords-5.js (171 lines, ~5.9k tokens)
 ADV_FX, advAny, isAdvented, twinkleSeal, advCardPairs, resummonUnder, nextSeat, extraAttack, coreFrozen, coresFrozen, coreCap, burstTaxN, payBurstTax, stepOff, oddPlan, oddStep, oddBody, exhByBattle, fxSafe, accelHandLock, FX_COND7, accelFree, sameCostSets, advCost
 
-## packages/engine/src/effects/02zk-keywords-6.js (126 lines, ~5.4k tokens)
-braveCost0, costIfOK, FX_COND8, revealGwCore, taxView, flashTaxN, payRoom, payFlashTax, FX_COND9, remainThen, coreSpots, NAME_SETS, nameHas
+## packages/engine/src/effects/02zk-keywords-6.js (203 lines, ~8.9k tokens)
+braveCost0, costIfOK, FX_COND8, revealGwCore, taxView, flashTaxN, payRoom, payFlashTax, FX_COND9, remainThen, coreSpots, NAME_SETS, nameHas, FX_COND10, MIR_IDS, inAttackStep, revealSeen, twinLvOK, twinOf, twinLife
 
 ## packages/engine/src/core/03-imported-cards.js (280 lines, ~10.1k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
@@ -188,7 +188,7 @@ burstWhenOf, NUM_WORD, textDataScreen
 ## packages/engine/src/rules/07-turn.js (115 lines, ~2.6k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, startMain, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (284 lines, ~8k tokens) — BATTLE
+## packages/engine/src/rules/08-battle.js (294 lines, ~8.5k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, flushBursts
 
 ## packages/engine/src/cpu/09-cpu.js (185 lines, ~3.5k tokens) — CPU

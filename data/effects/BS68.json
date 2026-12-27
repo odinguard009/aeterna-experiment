@@ -2000,6 +2000,66 @@
   ]
  },
  {
+  "id": "BS68-060",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MIRAGE_TRANCE",
+    "to": "self",
+    "colors": [
+     "purple",
+     "blue"
+    ],
+    "lv": [
+     2
+    ],
+    "if": {
+     "oppTurn": false,
+     "fieldGe": {
+      "n": 2,
+      "match": {
+       "name": [
+        "SpacePirate"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
   "id": "BS68-061",
   "mechanics": [
    "Crush"

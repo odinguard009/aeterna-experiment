@@ -41132,20 +41132,104 @@
   "bicon": [
    "4"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 5 or more|(Your Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
-   "{{SuAdcon|Your Life is at three or less}}",
-   "[LV3][LV4][LV5] (When Summoned/Advents)",
-   "Destroy every non-\"Supreme\" family Spirit/Ultimate.",
-   "During Advent [LV4][LV5] Flash - (When Attacks)",
-   "By destroying an opposing 20000 BP or less non-\"Supreme\" family Spirit, refresh this Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "XX",
   "collab": [
    "Kamen Rider"
+  ],
+  "summonIf": {
+   "lifeLe": 3
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOUR_ATTACK",
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 30,
+      "match": {
+       "notFamily": [
+        "Supreme"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 30,
+      "match": {
+       "notFamily": [
+        "Supreme"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DESTROY",
+       "bpLe": 20000,
+       "match": {
+        "notFamily": [
+         "Supreme"
+        ],
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     4,
+     5
+    ],
+    "if": {
+     "selfAttacking": true,
+     "selfExhausted": true,
+     "advented": true
+    }
+   }
   ]
  }
 ]

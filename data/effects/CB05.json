@@ -1,5 +1,74 @@
 [
  {
+  "id": "CB05-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_SELF_BY_RETURN",
+      "n": 2,
+      "mark": "dna",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Champion"
+       ]
+      }
+     }
+    ],
+    "zone": "hand",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "match": {
+       "type": "Spirit"
+      },
+      "coresTrash": {
+       "mark": "dna"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "VOID_TO_LIFE",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB05-025",
   "fxComplete": true,
   "effects": [

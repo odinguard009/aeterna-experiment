@@ -3460,14 +3460,126 @@
   "image": "BS74-AX02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You control one or more Ultimates/\"Contractor Dionysus\"}}",
-   "Double Count Ultimate Trigger [LV3][LV4][LV5][LV6] (When Summoned/Attacks) For each Count Ultimate Trigger hits, send as many as three cores from the opposing Field to the Reserve. Double Hit When it hits twice, during this turn, the symbols of all your Cost 6 or more Ultimates are fixed as three Purple symbols. dcutb",
-   "[LV4][LV5][LV6] This Ultimate's \"Core Removal Effects\" can't be prevented by opposing effects, and effects of the targets depleted by such effects can't activate."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "AX"
+  "rcode": "AX",
+  "summonIf": {
+   "anyIf": [
+    {
+     "ctrl": {
+      "type": "Ultimate",
+      "n": 1
+     }
+    },
+    {
+     "hasNameAny": "Contractor Dionysus"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 2,
+      "vs": "counter"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "nexus": true,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "SYMBOLS_FIX_ALL",
+      "n": 3,
+      "color": "purple",
+      "match": {
+       "type": "Ultimate",
+       "costGe": 6
+      },
+      "if": {
+       "utHitsGe": 2
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 2,
+      "vs": "counter"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "nexus": true,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "SYMBOLS_FIX_ALL",
+      "n": 3,
+      "color": "purple",
+      "match": {
+       "type": "Ultimate",
+       "costGe": 6
+      },
+      "if": {
+       "utHitsGe": 2
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "to": "self",
+    "kind": [
+     "cores"
+    ],
+    "by": "all",
+    "lv": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DEPLETE_NO_FX",
+    "to": "self",
+    "lv": [
+     4,
+     5,
+     6
+    ]
+   }
+  ]
  },
  {
   "id": "BS74-AX03",
@@ -83986,14 +84098,59 @@
   "image": "SD58-011.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Pretty Animals/Shiny Hearts]",
-   "[LV1][LV2][LV3] {{Resn Blast|Key/Ba/Dr}} (When Attacks) You can reveal two cards from your decktop. Among them, you can summon/deploy a \"Key\"/\"Ba\"/\"Dr\"-named card, without paying the cost. Discard any remaining cards.",
-   "[LV2][LV3] (When Attacks) When this Spirit's Resonance Blast reveals a \"Rias Urovorun\" or a Cost 6 or more \"Diva\" family card, immediately send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "name": [
+        "Key",
+        "Ba",
+        "Dr"
+       ]
+      },
+      "rest": "trash",
+      "allowBrave": true,
+      "seen": {
+       "lvGe": 2,
+       "match": {
+        "anyOf": [
+         {
+          "name": [
+           "Rias Urovorun"
+          ]
+         },
+         {
+          "family": [
+           "Diva"
+          ],
+          "costGe": 6
+         }
+        ]
+       },
+       "then": [
+        {
+         "do": "LIFE_TO_RESERVE",
+         "n": 1
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "SD58-012",

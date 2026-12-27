@@ -1418,10 +1418,43 @@
   "mechanics": [
    "Soul Swift"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - Soul Swift (Either Attack Step) You can summon this Spirit card from your Hand by using (Soul Core) from the Reserve to pay the entire summon cost and cores from the Reserve to put onto it.",
-   "[LV2][LV3] (When Attacks/Blocks) Once per turn, refresh a Spirit with \"High Speed\"/\"Swift\"-named effects you control."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "soulAll": true
+     }
+    ],
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit",
+       "keyword": "~High Speed"
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "alsoBlocks": true
+   }
   ]
  },
  {

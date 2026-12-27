@@ -173,7 +173,7 @@ function parseEffects(arr) {
         o.kind = e.kind; o.n = e.n; if (e.noUlt === true) o.noUlt = true; if (e.perCounter === true) o.perCounter = true;      // v615
       }
       if (e.flag === 'FREE_REDUCTION' && e.noStack === true) o.noStack = true;
-      if (e.flag === 'FREE_REDUCTION' && e.colors != null) { if (!Array.isArray(e.colors) || !e.colors.length || !e.colors.every(x => COLORS.includes(x))) return { error: 'FREE_REDUCTION "colors" must be a list of colors' }; o.colors = e.colors.slice(); }
+      if (e.flag === 'FREE_REDUCTION' && e.colors != null) { if (!Array.isArray(e.colors) || !e.colors.length || !e.colors.every(x => x === 'ultimate' || COLORS.includes(x))) return { error: 'FREE_REDUCTION "colors" must be a list of colors' }; o.colors = e.colors.slice(); }
       if (e.flag === 'FREE_REDUCTION' && e.n != null) { if (!Number.isInteger(e.n) || e.n < 1 || e.n > 9) return { error: 'FREE_REDUCTION "n" must be 1-9' }; o.n = e.n; }
       if (e.flag === 'FREE_REDUCTION' && e.oppAtk != null) { if (!Number.isInteger(e.oppAtk) || e.oppAtk < 1 || e.oppAtk > 5) return { error: 'FREE_REDUCTION "oppAtk" must be 1-5' }; o.oppAtk = e.oppAtk; }      // v582 more symbols in the opposing Attack Step
       if (e.flag === 'TREAT_LV3' && e.n != null) { if (e.n !== 2) return { error: 'TREAT_LV3 "n" must be 2 (default 3)' }; o.n = 2; }      // v0.184 "treated as being at LV2"

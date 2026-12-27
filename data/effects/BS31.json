@@ -1417,11 +1417,52 @@
   "mechanics": [
    "Consecutive Blade"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3][LV4] (When Summoned) Destroy all opposing 20000 BP or less Ultimates.",
-   "[LV1][LV2][LV3][LV4] Consecutive Blade (When Attacks) By sending (Soul Core) from this Spirit to your Trash, the opponent must block with two of their Spirits/Ultimates if possible, and simultaneously battle this Spirit.",
-   "[LV2][LV3][LV4] (When Attacks) For each opposing Spirit destroyed by comparing BP via Consecutive Blade, send an opposing Life to the Reserve."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "all": true,
+      "bpLe": 20000,
+      "match": {
+       "type": "Ultimate"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "TWIN_BATTLE",
+        "life": 2
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
   ]
  },
  {

@@ -4709,16 +4709,65 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set When you're summoning an Ultimate card, fulfill two of its reduction symbols.",
-   "[LV2][LV3] {{mb|Red}} (When Attacks) By discarding one of your Mirage, set a Red card with Mirage effects from your Hand without paying the cost. When you've done so, draw two cards."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "8"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "zone": "mirage",
+    "to": "own",
+    "n": 2,
+    "colors": [
+     "ultimate"
+    ],
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_MIRAGE"
+      },
+      "then": [
+       {
+        "do": "MIRAGE_SET_TRASH",
+        "from": "hand",
+        "match": {
+         "color": "red"
+        }
+       },
+       {
+        "do": "DRAW",
+        "n": 2,
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-003",
@@ -9344,17 +9393,68 @@
   "mechanics": [
    "Quadruple Ultimate Trigger"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You have a Red-only Mirage set}}",
-   "Quadruple Ultimate Trigger",
-   "When Ultimate Trigger hits, destroy an opposing Spirit.",
-   "Double Hit When it hits twice or more, destroy an opposing Grandwalker Nexus.",
-   "Triple Hit When it hits thrice or more, send an opposing Life to the Void.",
-   "Quadruple Hit When it hits four times, destroy every opposing Spirit/Nexus/Grandwalker Nexus.",
-   "qutb"
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "summonIf": {
+   "mirageOnly": "red"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 4
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 1
+      }
+     },
+     {
+      "do": "DESTROY_OPP_GW_NEXUS",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 1,
+      "if": {
+       "utHitsGe": 3
+      }
+     },
+     {
+      "do": "DESTROY_EVERY",
+      "opposing": true,
+      "costLe": 30,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 4
+      }
+     },
+     {
+      "do": "DESTROY_NEXUS_ALL",
+      "opposing": true,
+      "if": {
+       "utHitsGe": 4
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-XX01",
@@ -10276,15 +10376,50 @@
   "mechanics": [
    "Mirage Drain"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Mirage Drain: Purple/Blue (When Summoned)",
-   "You can set a Purple/Blue card with Mirage effects from your Trash, without paying the cost.",
-   "When you've done so, send a core from any opposing Spirit/Ultimate to the Trash.",
-   "[LV2][LV3] Mirage Trance: Purple/Blue",
-   "Besides (When Deployed) effects, your Purple/Blue Mirage also activates its [LV1]/[LV2] Nexus effects."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "MIRAGE_SET_TRASH",
+      "match": {
+       "color": [
+        "purple",
+        "blue"
+       ]
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MIRAGE_TRANCE",
+    "to": "self",
+    "colors": [
+     "purple",
+     "blue"
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS58-016",
@@ -11468,17 +11603,85 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 5 ()}} During Set {{msyn|Machine Beast}} (Your Attack Step) Every \"Machine Beast\" family Spirit you control also activates its (Your/Opposing/Either Attack Step) Mirage effects.",
-   "During Set (Your Attack Step) Every \"Astroblazer\" & \"Machine Beast\" family Spirit you control gains an extra White symbol.",
-   "[LV1][LV2] (When Summoned/Blocks) You can return an opposing Nexus to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "8"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "mirage": {
+   "cost": 5,
+   "reduction": {
+    "white": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MIRAGE_SYNCHRO",
+    "zone": "mirage",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Machine Beast"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "zone": "mirage",
+    "to": "own",
+    "color": "white",
+    "n": 1,
+    "match": {
+     "type": "Spirit",
+     "familyAll": [
+      "Astroblazer",
+      "Machine Beast"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "deckBottom"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "deckBottom"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS58-036",

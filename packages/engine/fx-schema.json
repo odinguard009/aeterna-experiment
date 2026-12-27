@@ -95,6 +95,7 @@
   "allHave",
   "anyFieldGe",
   "anyHeavy",
+  "anyIf",
   "anyLifeLe",
   "atkTarget",
   "attackStep",
@@ -164,6 +165,7 @@
   "milledMatch",
   "milledOppTurn",
   "mirageColor",
+  "mirageOnly",
   "mirageSet",
   "nameTotal",
   "nexusBraved",
@@ -406,7 +408,10 @@
   "OPP_ACCEL_LOCK",
   "ADVENT_COST",
   "BRAVE_COST_ZERO",
-  "REMAIN_VOID"
+  "REMAIN_VOID",
+  "MIRAGE_TRANCE",
+  "MIRAGE_SYNCHRO",
+  "DEPLETE_NO_FX"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -1315,6 +1320,7 @@
     "bpPerLegacy",
     "bpRank",
     "coresLe",
+    "coresTrash",
     "costBoost",
     "costIn",
     "costIs",
@@ -1562,6 +1568,9 @@
    ]
   },
   "DISCARD_HAND_FUNGAL_DRAW": {
+   "fields": []
+  },
+  "DISCARD_MIRAGE": {
    "fields": []
   },
   "DISCARD_OPP_BURST": {
@@ -2682,7 +2691,8 @@
     "n",
     "pay",
     "payN",
-    "rest"
+    "rest",
+    "seen"
    ]
   },
   "REVEAL_DISCARD": {
@@ -2912,6 +2922,9 @@
   "SOUL_NO_PREVENT": {
    "fields": []
   },
+  "SOUL_OR_GW_TO_TRASH": {
+   "fields": []
+  },
   "SOUL_RETURN": {
    "fields": [
     "match"
@@ -3039,7 +3052,9 @@
   },
   "SUMMON_SELF_BY_RETURN": {
    "fields": [
-    "match"
+    "mark",
+    "match",
+    "n"
    ]
   },
   "SUMMON_SELF_PAY": {
@@ -3061,10 +3076,12 @@
     "free",
     "gw",
     "mark",
+    "n",
     "payN",
     "reduce",
     "reduceAll",
-    "soul"
+    "soul",
+    "soulAll"
    ]
   },
   "SUMMON_TRASH_TOTAL": {
@@ -3087,6 +3104,13 @@
     "oncePer",
     "self",
     "subject"
+   ]
+  },
+  "SYMBOLS_FIX_ALL": {
+   "fields": [
+    "color",
+    "match",
+    "n"
    ]
   },
   "SYMBOLS_SET": {
@@ -3185,6 +3209,9 @@
     "step"
    ]
   },
+  "TRASH_ALL_TO_SELF": {
+   "fields": []
+  },
   "TRASH_CORES_BACK": {
    "fields": [
     "summon"
@@ -3276,6 +3303,16 @@
     "highest",
     "match",
     "self"
+   ]
+  },
+  "TWIN_BATTLE": {
+   "fields": [
+    "life"
+   ]
+  },
+  "TWIN_TARGET": {
+   "fields": [
+    "life"
    ]
   },
   "ULTRA_CLASH": {

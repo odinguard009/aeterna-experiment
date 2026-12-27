@@ -2,36 +2,24 @@
 
 Ready = at least one card with this keyword is complete: every sentence of it runs and is tested. Open = no card with it runs yet.
 
-**325 keyword heads on the official cards: 244 ready, 81 open.**
+**325 keyword heads on the official cards: 257 ready, 68 open.**
 
 ## Open
 
 | Keyword | English | Cards |
 |---|---|---|
-| 《召喚/煌臨条件》 |  | 16 |
 | 超変身 |  | 15 |
 | 幻魂 |  | 12 |
 | バディ |  | 6 |
 | 覇導 |  | 6 |
-| ジョグレス進化 |  | 4 |
-| ミラージュトランス |  | 4 |
-| 共鳴砲 |  | 4 |
-| 戦起導 |  | 4 |
-| 連刃 |  | 4 |
 | 《解封》 |  | 3 |
 | スピリット/アルティメット合体中 |  | 3 |
 | 神秘 |  | 3 |
 | 闇奥義・天獄 |  | 3 |
-| QUトリガー |  | 2 |
-| WCUトリガー |  | 2 |
 | 《出撃転醒》 |  | 2 |
 | 《超顕現》 |  | 2 |
 | アルティメット |  | 2 |
 | クアンタムバースト |  | 2 |
-| ソウル神速 |  | 2 |
-| ミラージュシンクロ |  | 2 |
-| ミラージュドレイン |  | 2 |
-| ミラージュブースト |  | 2 |
 | ヤタノカガミ |  | 2 |
 | 大煌海 |  | 2 |
 | 強奪 |  | 2 |
@@ -79,7 +67,6 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 皇帝連激 |  | 1 |
 | 真・影武者 |  | 1 |
 | 真・無限焔 |  | 1 |
-| 真・連刃 |  | 1 |
 | 神・強襲 |  | 1 |
 | 神跳躍 |  | 1 |
 | 神速・秘 |  | 1 |
@@ -95,20 +82,20 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | Keyword | English | Cards | Complete | For example |
 |---|---|---|---|---|
 | 《契約煌臨》 |  | 635 | 118 | BS60-005 |
-| 《煌臨》 |  | 610 | 44 | BS40-017 |
-| セット中 |  | 516 | 65 | BS58-001 |
+| 《煌臨》 |  | 610 | 45 | BS40-017 |
+| セット中 |  | 516 | 67 | BS57-002 |
 | アクセル |  | 431 | 57 | BS37-004 |
 | 《合体時》 |  | 408 | 59 | BS10-061 |
 | 合体中 |  | 384 | 33 | BS44-072 |
 | 《OC条件》 |  | 347 | 87 | BS60-005 |
-| 《召喚条件》 |  | 340 | 29 | BS24-065 |
+| 《召喚条件》 |  | 340 | 31 | BS24-065 |
 | 《合体条件》 |  | 336 | 69 | BS10-061 |
 | 連鎖 |  | 261 | 106 | BS19-006 |
 | 《神託》 |  | 250 | 15 | BS44-CP02 |
 | 重装甲 |  | 244 | 62 | BS12-025 |
 | OC中 |  | 240 | 68 | BS60-005 |
 | チェンジ |  | 224 | 9 | BSC48-052 |
-| 煌臨中 |  | 222 | 21 | BS40-X01 |
+| 煌臨中 |  | 222 | 22 | BS40-X01 |
 | 神技 |  | 216 | 13 | BS44-CP02 |
 | 神域 |  | 209 | 11 | BS44-CP02 |
 | 神速 |  | 207 | 93 | BS01-015 |
@@ -183,6 +170,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 増幅 |  | 18 | 18 | 26RBS01-048 |
 | ソロパート |  | 17 | 1 | BSC46-RV004 |
 | 増食 |  | 17 | 7 | BS35-045 |
+| 《召喚/煌臨条件》 |  | 16 | 1 | CB04-XX01 |
 | 《合体結誓》 |  | 16 | 1 | BS70-X07 |
 | 《超契約煌臨》 |  | 16 | 1 | BS67-CP04 |
 | 地鳴 |  | 16 | 16 | 26RBS01-076 |
@@ -250,10 +238,15 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | ネクサス |  | 5 | 1 | BS74-CX03 |
 | 武士道 |  | 5 | 1 | CB16-X06 |
 | 追撃 |  | 5 | 2 | BS54-RV001 |
+| ジョグレス進化 |  | 4 | 1 | CB05-009 |
 | デュエットパート |  | 4 | 1 | BSC35-009 |
 | トランザム |  | 4 | 1 | SD53-001 |
+| ミラージュトランス |  | 4 | 2 | BS58-015 |
+| 共鳴砲 |  | 4 | 1 | SD58-011 |
+| 戦起導 |  | 4 | 1 | BS74-033 |
 | 砲撃 |  | 4 | 1 | BS37-X01 |
 | 神聖命 |  | 4 | 1 | BSC45-072 |
+| 連刃 |  | 4 | 1 | BS31-X01 |
 | CUトリガー |  | 3 | 1 | SD65-X02 |
 | TP装甲 |  | 3 | 1 | CB13-037 |
 | TUトリガー |  | 3 | 2 | BS38-X02 |
@@ -269,9 +262,15 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 煌砲撃 |  | 3 | 1 | SD37-008 |
 | 煌起導 |  | 3 | 1 | BS43-039 |
 | 絶対音速 |  | 3 | 1 | BS52-X03 |
+| QUトリガー |  | 2 | 1 | BS57-X09 |
+| WCUトリガー |  | 2 | 1 | BS74-AX02 |
 | 《六天転醒》 |  | 2 | 2 | BSC48-CP03 |
 | 《封印顕現》 |  | 2 | 1 | BS76-X02 |
 | グランステージ |  | 2 | 1 | BSC33-038 |
+| ソウル神速 |  | 2 | 1 | BS38-RV010 |
+| ミラージュシンクロ |  | 2 | 1 | BS58-035 |
+| ミラージュドレイン |  | 2 | 1 | BS58-015 |
+| ミラージュブースト |  | 2 | 1 | BS57-002 |
 | ラブミーゾーン |  | 2 | 1 | BSC35-A016 |
 | 神砲撃 |  | 2 | 1 | SD46-X02 |
 | 縛鎖 |  | 2 | 1 | BS63-X08 |
@@ -317,6 +316,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 煌飛翔 |  | 1 | 1 | BS43-033 |
 | 真・要塞 |  | 1 | 1 | BS76-X08 |
 | 真・覚醒 |  | 1 | 1 | SD19-X01 |
+| 真・連刃 |  | 1 | 1 | BS34-X01 |
 | 砲撃零式 |  | 1 | 1 | SD37-X01 |
 | 祈願歌 |  | 1 | 1 | BSC33-039 |
 | 神撃 |  | 1 | 1 | BS39-X02 |

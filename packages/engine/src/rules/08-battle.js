@@ -44,44 +44,54 @@ async function doBattleInner(attKey, att) {
   if (G.over) { G.attacker = null; return; }
   if (A.spirits.includes(att)) { await maybeBurst(D, 'OPP_ATTACK', { attacker: att }); await flushBursts(); if (G.over) { G.attacker = null; return; }
     if (A.spirits.includes(att)) { await maybeBurst(A, 'ALLY_ATTACK', { subject: att, attacker: att }); await flushBursts(); if (G.over) { G.attacker = null; return; } } }   // v427 burst.also ALLY_ATTACK (BS75-051)   // v0.71 Burst "After an opposing Spirit attacks": after the attack's (When Attacks) effects
-  att = (await flashTiming(attKey, att, null))[0];
+  /* a targeted attack is settled once every effect of the declaration has resolved; then the Flash Timing before the block is skipped and the target counts as declaring the block, exhausted or not (official Q&A BS31-048, BS37-047, BS49-X08) */
+  const aimed = () => { const t = att.atkT && att.atkT.b === G.battleNo && D.spirits.includes(att.atkT.s) ? att.atkT.s : null; return t && att.noBlockTurn !== G.turnNo && !blockedByMark(att, t) && !noBlockLv(A, att, t) && !blockedInferior(D, att, t) && !unblockableLow(A, att, t) ? t : null; };
+  if (twinOf(att) && twinOf(att).s && !(att.atkT && D.spirits.includes(att.atkT.s))) { const n = twinOf(att).s.find(x => D.spirits.includes(x)); if (n) att.atkT = { s: n, b: G.battleNo }; }
+  if (!aimed()) att = (await flashTiming(attKey, att, null))[0];
   if (G.over) return;
   if (G.battleCut === G.battleNo) { log('The battle ends immediately.'); io.view({ type: 'board' }); return; }
   if (!A.spirits.includes(att)) { log('The attack ends: the attacking Spirit left the field.'); io.view({ type: 'board' }); return; }
   const blockers = noBlockActive(D) || att.noBlockTurn === G.turnNo ? [] : D.spirits.filter(s => canBlockState(D, s) && abTaxOK(D, s) && !blockedByMark(att, s) && !noBlockLv(A, att, s) && blockTaxOK(D, att, s) && !blockedInferior(D, att, s) && !unblockableLow(A, att, s));      // v213
-  const atkT = att.atkT && att.atkT.b === G.battleNo && D.spirits.includes(att.atkT.s) ? att.atkT.s : null;      // v385 ATTACK_SPIRIT: this attack targets that Spirit instead of the Life: no block, BP comparison with it
+  const atkT = aimed(), tw = twinOf(att) && twinOf(att).s && !atkT ? null : twinOf(att);      // v385 ATTACK_SPIRIT: this attack targets that Spirit instead of the Life: no block, BP comparison with it
   let blk = null;
   /* v0.58 priority "cannot" > "must" > "do" = "can" (JP 17.0 item 9): Spirits that can't block were removed above; a Spirit unaffected by the
      attacker's effects is not bound by its "must block" (FAQ Q4: unaffected > the effect) */
   const ultra = att.ultraB === G.battleNo, bound = ultra ? blockers : blockers.filter(b => !fxImmune0(D, b, { p: A, src: att }) && (!isUlt(b) || flagActive(A, 'MUST_BLOCK', att, (e, h) => !!h && clashBindsUlt(h.id))));      // v414 Ultra Clash ignores "unaffected"
-  const must = bound.length > 0 && (ultra || flagActive(A, 'MUST_BLOCK', att));
+  const twinB = !!tw && !tw.s && bound.length > 0, must = bound.length > 0 && (ultra || twinB || flagActive(A, 'MUST_BLOCK', att));
   const marked = bound.filter(b => b.mustB === G.battleNo);      // v0.185 MUST_BLOCK_OPP: only the marked Spirits are bound (and are the only choice)
   if (must) log(`${CARDS[att.id].name}: opposing Spirits must block if possible.`);
-  const needB = att.blockN && att.blockN.b === G.battleNo ? att.blockN.n : 1; let team = [];      // v477 BLOCK_MIN: block with N Spirits or not at all (BS46-X03)
-  if (blockers.length >= needB && !atkT) { blk = await askBlock(att, D, marked.length ? marked : blockers, must || marked.length > 0, marked.length ? marked : bound);
-    if (blk && needB > 1) { team = [blk]; while (team.length < needB) { const rest = blockers.filter(x => !team.includes(x)), nx = await askBlock(att, D, rest, true, rest); if (!nx) break; team.push(nx); } if (team.length < needB) { team = []; blk = null; } else blk = await pickFightingBlocker(A, att, team); } }   // v0.105.0 (M6 step 1): CPU seats answer the port too; cpuAnswer routes this pick to the same cpuChooseBlock
-  if (atkT) blk = atkT;
+  const needB = twinB ? Math.min(2, bound.length) : att.blockN && att.blockN.b === G.battleNo ? att.blockN.n : 1; let team = [];      // v477 BLOCK_MIN: block with N Spirits or not at all (BS46-X03)
+  if (blockers.length >= needB && !atkT) { blk = await askBlock(att, D, twinB ? bound : marked.length ? marked : blockers, must || marked.length > 0, twinB ? bound : marked.length ? marked : bound);
+    if (blk && needB > 1) { team = [blk]; while (team.length < needB) { const rest = (twinB ? bound : blockers).filter(x => !team.includes(x)), nx = await askBlock(att, D, rest, true, rest); if (!nx) break; team.push(nx); } if (team.length < needB) { team = []; blk = null; } else if (!twinB) blk = await pickFightingBlocker(A, att, team); } }   // v0.105.0 (M6 step 1): CPU seats answer the port too; cpuAnswer routes this pick to the same cpuChooseBlock
+  if (atkT) { blk = atkT; if (tw && tw.s) team = tw.s.filter(x => D.spirits.includes(x)); }
+  let pair = tw && blk ? (team.length ? team.slice() : [blk]) : null;      // Consecutive Blade: both battle at once
   if (blk && !atkT && !(await payAbTax(D, blk, 'block'))) blk = null;
   if (blk && !atkT && !(await payBlockTax(D, att, blk))) blk = null;
   if (blk) {
     G.blocker = blk; G.blockedNo = G.battleNo; G.foe = { s: blk, no: G.battleNo }; const tired = exhaustedEvs(null, null, [blk].concat(team).filter((x, i, L) => !x.exhausted && L.indexOf(x) === i));      // v661 the block declaration exhausts them
-    exhByBattle([blk, ...team].filter(x => !x.exhausted)); if (atkT) { blk.exhausted = true; log(`${CARDS[att.id].name} attacks ${CARDS[blk.id].name} (${bpOf(blk)} BP) directly.`); }      // official Q&A BS59-011 / Q31705: the targeted Spirit is treated as declaring a block, so a refreshed one is exhausted (it cannot block again this turn)
-    else { blk.exhausted = true; for (const x of team) x.exhausted = true; D.blocksThisTurn = (D.blocksThisTurn || 0) + 1;
-    log(`${who(D)} ${D.cpu ? 'blocks' : 'block'} with ${CARDS[blk.id].name} (${bpOf(blk)} BP).`);
+    exhByBattle([blk, ...team].filter(x => !x.exhausted)); if (atkT) log(`${CARDS[att.id].name} attacks ${(pair || [blk]).map(x => `${CARDS[x.id].name} (${bpOf(x)} BP)`).join(' and ')} directly.`);      // official Q&A BS59-011 / Q31705: the targeted Spirit is treated as declaring a block, so a refreshed one is exhausted (it cannot block again this turn)
+    blk.exhausted = true; for (const x of team) x.exhausted = true; if (!atkT) D.blocksThisTurn = (D.blocksThisTurn || 0) + 1;
+    if (!atkT) log(`${who(D)} ${D.cpu ? 'blocks' : 'block'} with ${(pair || [blk]).map(x => `${CARDS[x.id].name} (${bpOf(x)} BP)`).join(' and ')}.`);
     io.view({ type: 'board' }); await wait(450);
-    await fireFxMulti([{ owner: A, trigger: 'ALLY_BLOCKED', src: att, ctx: { attacker: att, blocker: blk } }, { owner: D, trigger: 'BLOCKS', src: blk, ctx: { attacker: att, blocker: blk } }, { owner: D, trigger: 'ALLY_BLOCKS', src: blk, ctx: { attacker: att, blocker: blk, subject: blk } }].concat(team.filter(x => x !== blk).map(x => ({ owner: D, trigger: 'BLOCKS', src: x, ctx: { attacker: att, blocker: x } })), tired)); }   // manual p. 30: one pool after the block
+    await fireFxMulti([{ owner: A, trigger: 'ALLY_BLOCKED', src: att, ctx: { attacker: att, blocker: blk } }, { owner: D, trigger: 'BLOCKS', src: blk, ctx: { attacker: att, blocker: blk } }, { owner: D, trigger: 'ALLY_BLOCKS', src: blk, ctx: { attacker: att, blocker: blk, subject: blk } }].concat(team.filter(x => x !== blk).map(x => ({ owner: D, trigger: 'BLOCKS', src: x, ctx: { attacker: att, blocker: x } })), tired));   // manual p. 30: one pool after the block
     if (G.over) return;
     [att, blk] = await flashTiming(attKey, att, blk);
+    while (pair && !G.over && A.spirits.includes(att)) {      // the other one is still battling: the Flash Timing goes on with it
+      const fell = pair.filter(b => b.lostB === G.battleNo && !D.spirits.includes(successor(D, b) || b)), left = pair.map(b => successor(D, b) || b).filter(b => D.spirits.includes(b)); pair = left;
+      if (tw.s) await twinLife(A, D, att, tw, fell.length, lvNo(att)); if (G.over || D.spirits.includes(blk) || !left.length) break; blk = G.blocker = left[0]; [att, blk] = await flashTiming(attKey, att, blk); }
+    if (G.over) return;
     if (G.over) return;
     if (G.battleCut === G.battleNo) { log('The battle ends immediately.'); io.view({ type: 'board' }); return; }
     if (!A.spirits.includes(att) || !D.spirits.includes(blk)) { log('The battle ends: a fighting Spirit left the field.'); io.view({ type: 'board' }); return; }
-    const lvc = lvCompare(), ab = lvc ? lvNo(att) : bpOf(att), bb = lvc ? lvNo(blk) : bpOf(blk); G.battleResolved = true;      // v0.78 Curse: armed only when the battle reaches the BP comparison
-    const safe = s => gpBattleSafe(s, s === att ? blk : att) || s.noBpDestroy === G.battleNo || s.noBpTurn === G.turnNo || bpCompareLocked(s);      // v0.196 NO_BP_DESTROY: "can't be destroyed by BP comparison" (this battle)
-    newWave(); if (ab >= bb && !safe(blk)) removeSpirit(D, blk, 'destroyed', 'battle');            // v0.73 'battle' = by the opponent, not by an opposing effect
-    if (ab <= bb && !safe(att)) removeSpirit(A, att, 'destroyed', 'battle');
+    const lvc = lvCompare(), ab = lvc ? lvNo(att) : bpOf(att), foes = pair && pair.length ? pair : [blk], pow = new Map(foes.map(b => [b, lvc ? lvNo(b) : bpOf(b)])), lvA = lvNo(att); G.battleResolved = true;      // v0.78 Curse: armed only when the battle reaches the BP comparison
+    const safe = (s, foe) => gpBattleSafe(s, foe) || s.noBpDestroy === G.battleNo || s.noBpTurn === G.turnNo || bpCompareLocked(s);      // v0.196 NO_BP_DESTROY: "can't be destroyed by BP comparison" (this battle)
+    const better = foes.filter(b => ab <= pow.get(b)); newWave(); for (const b of foes) if (ab >= pow.get(b) && !safe(b, att)) removeSpirit(D, b, 'destroyed', 'battle');            // v0.73 'battle' = by the opponent, not by an opposing effect
+    if (better.length && !safe(att, better[0])) removeSpirit(A, att, 'destroyed', 'battle');
+    for (const blk of foes) { const bb = pow.get(blk);
     if (G.evQ) { if (ab >= bb && !D.spirits.includes(blk)) G.evQ.push({ type: 'DESTROYS', key: A.key, inst: att }); if (ab <= bb && !A.spirits.includes(att)) G.evQ.push({ type: 'DESTROYS', key: D.key, inst: blk }); }      // ALLY_DESTROYS: the attacker or the blocker, only when the other one really left
     if (ab > bb && blk.winBounce && blk.winBounce.battleNo === G.battleNo) await runActions({ p: D, opp: A, src: blk, ctx: {} }, { actions: [{ do: 'BOUNCE_OPP', bpLe: blk.winBounce.bpLe, kind: 'spirit', to: 'hand' }] });      // v225
-    if (ab !== bb && G.evQ && !safe(ab > bb ? blk : att)) G.evQ.push(ab > bb ? { type: 'BATTLE_WIN', key: A.key, inst: att, att: true, vic: blk.id } : { type: 'BATTLE_WIN', key: D.key, inst: blk, att: false, vic: att.id });   // v0.55 (When Battles): only the opposing Spirit destroyed (CR 8-1-6-2)
+    if (ab !== bb && G.evQ && !(ab > bb ? safe(blk, att) : safe(att, blk))) G.evQ.push(ab > bb ? { type: 'BATTLE_WIN', key: A.key, inst: att, att: true, vic: blk.id } : { type: 'BATTLE_WIN', key: D.key, inst: blk, att: false, vic: att.id }); }   // v0.55 (When Battles): only the opposing Spirit destroyed (CR 8-1-6-2)
+    if (tw) await twinLife(A, D, att, tw, foes.filter(b => ab >= pow.get(b) && !D.spirits.includes(b)).length, lvA); if (G.over) return;
     G.wave = 0; checkDepletion(A); checkDepletion(D);
     io.view({ type: 'board' });
     await flushBursts();

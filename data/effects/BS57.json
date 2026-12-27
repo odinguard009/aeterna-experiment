@@ -30,10 +30,59 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set When you're summoning an Ultimate card, fulfill two of its reduction symbols.",
-   "[LV2][LV3] {{mb|Red}} (When Attacks) By discarding one of your Mirage, set a Red card with Mirage effects from your Hand without paying the cost. When you've done so, draw two cards."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "zone": "mirage",
+    "to": "own",
+    "n": 2,
+    "colors": [
+     "ultimate"
+    ],
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_MIRAGE"
+      },
+      "then": [
+       {
+        "do": "MIRAGE_SET_TRASH",
+        "from": "hand",
+        "match": {
+         "color": "red"
+        }
+       },
+       {
+        "do": "DRAW",
+        "n": 2,
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -1441,15 +1490,66 @@
   "mechanics": [
    "Quadruple Ultimate Trigger"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You have a Red-only Mirage set}}",
-   "Quadruple Ultimate Trigger",
-   "When Ultimate Trigger hits, destroy an opposing Spirit.",
-   "Double Hit When it hits twice or more, destroy an opposing Grandwalker Nexus.",
-   "Triple Hit When it hits thrice or more, send an opposing Life to the Void.",
-   "Quadruple Hit When it hits four times, destroy every opposing Spirit/Nexus/Grandwalker Nexus.",
-   "qutb"
+  "fxComplete": true,
+  "summonIf": {
+   "mirageOnly": "red"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 4
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 1
+      }
+     },
+     {
+      "do": "DESTROY_OPP_GW_NEXUS",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 1,
+      "if": {
+       "utHitsGe": 3
+      }
+     },
+     {
+      "do": "DESTROY_EVERY",
+      "opposing": true,
+      "costLe": 30,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 4
+      }
+     },
+     {
+      "do": "DESTROY_NEXUS_ALL",
+      "opposing": true,
+      "if": {
+       "utHitsGe": 4
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   }
   ]
  },
  {
