@@ -56,7 +56,7 @@ let bounceCard = function (owner, t, to) {                   // return a field c
   t.lostEx = t.exhausted; if (!removeFrom(owner.spirits, t)) removeFrom(owner.nexus, t);
   fxLeft(owner, 'returned');
   if (!wasSpirit && CARDS[t.id].type === 'Nexus') nexusLeft(owner, t);
-  if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key) { t.noFx = bounceLocked(owner); leaveEvent(owner, t, true, true); delete t.noFx; }   // v0.73 LEAVES: returned by an opposing effect
+  if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key) { t.noFx = bounceLocked(owner) || fxOffNow(t); leaveEvent(owner, t, true, true); delete t.noFx; }   // v0.73 LEAVES: returned by an opposing effect
   releaseCores(owner, t);
   t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.viaFC = false; t.viaHS = false; t.legacyN = 0; t.viaFx = false;
   const foe = !!G && !!G.fxBy && G.fxBy !== owner.key, dest = to === 'deckBottom' || to === 'deckTop' ? owner.deck : owner.hand;

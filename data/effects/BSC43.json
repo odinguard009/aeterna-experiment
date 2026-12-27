@@ -1248,6 +1248,33 @@
   ]
  },
  {
+  "id": "BSC43-076",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "STAGE_GUARD_PICK",
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Diva"
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "may": true
+    }
+   ]
+  }
+ },
+ {
   "id": "BSC43-077",
   "fxComplete": true,
   "effects": [],

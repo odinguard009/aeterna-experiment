@@ -882,7 +882,11 @@ Also in `02zo-cards-287.js`; tests in `tests/unit/k_cards_287b.test.mjs`.
 - `zone: "soul"` also for `ALLY_SUMMONED`. `DESTROY_OWN_NEXUS {match}`. Condition `ctrlTwo [match, match]`: two different cards of yours. `NO_BURST_BY_THIS` after a draw or reveal: that Hand increase sets off no opposing Burst.
 - Load / Fast Draw printed only on a "During Set" effect does not count for a card on the Field (official Q&A of BS63-041).
 
-## Schema 705 (v0.287.0)
+## Schema 705-706 (v0.287.0)
 - `REVEAL_PICK {pay: n}` ("by paying N costs, add ..."; paid after the reveal). A Burst may hold `PUT_SELF_ONTO_FIELD`; then `thenFlash` is not offered ("or, by paying the cost").
 - match `millsOpp: true` (a card with opposing Deck discarding / banishing effects). Condition `subjMark` (the subject was summoned by e.g. Armed Intervention). Action `REMAIN_BATTLE_TURN {match}`.
 - `SUMMON_TAX` with `anyType` and an empty match = "use cards from the Hand / Removed Zone": nothing extra for a Hand that is unaffected by opposing effects (official Q&A of BS65-058).
+- `REVEAL_PICK {orAll: match}` ("either one X or every Y"), `LIFE_GUARD {pay:'summon', reduceAll}` , `SYMBOL_ZERO_SELF {battle}`, burst `also.when: "COUNTER_UP"` with an `if`.
+- `BOTH_RESET_HAND {own}` (only you), `once` / `sameName` on REVEALED effects, a granted LEAVES effect.
+- `END_ATTACK_NOW {cut}` (resolves first, nothing else that waits does), `VOID_TO_CARD {other}`.
+- Actions `FX_OFF_PICK {until, ult}`, `LIFE_ON_USE_TURN {n}`, `STAGE_GUARD_PICK {match}`; STATIC `NAME_GIVE {to:"own", match:{name}, also}`. `OPP_TRASH_SUMMON_LOCK` stops one Spirit per copy.

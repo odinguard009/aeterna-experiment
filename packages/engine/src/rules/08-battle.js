@@ -8,7 +8,7 @@ async function flashTiming(attKey, att, blk) {
   const order = [other(attKey), attKey];
   let passes = 0, turn = 0, plays = 0;      // rules: the window ends only after two passes in a row; FLASH_PLAY_CAP is a loop guard, not a rule (was 8 until 2026-11-09)
   let gone = false;      // cpuRev 9: a fighting Spirit left the Field: the Flash Timing still goes on until both players pass (official manual 17.1, battle steps 1 and 2); the CPU passes
-  while (passes < 2 && plays < FLASH_PLAY_CAP && !turnCut()) {
+  while (passes < 2 && plays < FLASH_PLAY_CAP && !turnCut() && !(attackStepOver() && G.battleCut === G.battleNo)) {
     const p = G.p[order[turn % 2]]; if (!gone && G.cpuRev >= 9) gone = !G.p[attKey].spirits.includes(att);
     const tx = flashTaxOpen(p);
     const ch = G.noFlash === p.key || tx.out ? null : p.cpu ? gone ? null : cpuFlashChoice(p, attKey, att, blk) : await humanFlashChoice(p, attKey, att, blk); flashTaxClose(); if (ch) await flashTaxPay(p, ch, tx);
@@ -174,7 +174,9 @@ async function maybeBurst1(owner, trigger, ctx) {
   const cause = !also && ctx && (ctx.lost || ctx.summoned || (when === 'OPP_ATTACK' && ctx.attacker));      // the card the Burst condition names
   if (cause && (def.types ? !def.types.includes(CARDS[cause.id].type.replace('Token ', '')) : CARDS[cause.id].type === 'Nexus')) return false;
   if (def.noUlt && ctx && ctx.attacker && CARDS[ctx.attacker.id].type === 'Ultimate') return false;   // v0.71 "After an opposing Spirit attacks" (not "Spirit/Ultimate")
-  if (!def.actions.some(a => { c.spiritOnly = actionSpiritOnly(def, a); return actCan(c, a); })) return false;
+  /* with nothing to destroy, refresh or draw the Burst can still be activated for its "then, by paying the cost" Flash / Main effect (official Q&A BS14-092, BS14-096, BS15-074 and 9 more) */
+  const next = def.thenFlash ? 'flash' : def.thenMain ? 'main' : null;
+  if (!def.actions.some(a => { c.spiritOnly = actionSpiritOnly(def, a); return actCan(c, a); }) && !(next && magicUsable(owner, b, next) && (!owner.cpu || cpuBurstFlash(owner, b, next)))) return false;
   if (!burstTaxOK(owner)) return false;
   const use = owner.cpu ? true : (await ask({
     title: '💥 Burst', peek: true, wide: true, html: `${esc(CARDS[b.id].name)} can be activated (${esc(BURST_WHEN[def.when])}): ${esc(fxDescribe(def))}.`, cards: cardIds([b]),

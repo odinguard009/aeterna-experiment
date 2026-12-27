@@ -16,6 +16,104 @@
   }
  },
  {
+  "id": "CB29-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 3,
+       "name": "Char",
+       "gw": true
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS",
+        "payN": 2
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) By sending three cores from any of your \"Char\" Grandwalker Nexuses to the Void, pay two costs to summon this card from the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "noBraveBp": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "Ignoring the \"BP+\" of Braves, you can destroy an opposing 15000 BP or less Spirit/Ultimate."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DESTROY_TOTAL",
+        "total": 12000,
+        "pierce": "all"
+       }
+      ]
+     },
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 12000,
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. By paying one cost, this effect can't be prevented by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "CB29-004",
   "fxComplete": false,
   "residual": [

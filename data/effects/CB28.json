@@ -197,6 +197,111 @@
   ]
  },
  {
+  "id": "CB28-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "rv",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "name": [
+        "Godzilla"
+       ],
+       "notName": [
+        "God Incarnate Godzilla"
+       ]
+      },
+      "orAll": {
+       "name": [
+        "S.P"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "rv",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "name": [
+        "Godzilla"
+       ],
+       "notName": [
+        "God Incarnate Godzilla"
+       ]
+      },
+      "orAll": {
+       "name": [
+        "S.P"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_TO_BOTTOM"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "hand",
+        "match": {
+         "name": [
+          "Godzilla Terrestris"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "Destroy an opposing 7000 BP or less Spirit. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Terrestris\" from your Hand, without paying the cost."
+   }
+  ]
+ },
+ {
   "id": "CB28-008",
   "fxComplete": false,
   "residual": [

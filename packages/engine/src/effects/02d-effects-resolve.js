@@ -184,10 +184,12 @@ function zoneOfInst(p, f) {
 }
 async function resolvePool(pending) {
   let planned = null, answered = new Map();             // planned: the order the human chose (pool items); answered: Yes/No already given in the sheet
+  const cut0 = G.poolCut;
   while (pending.length) {
-    if (G.over) return;
-    const cands = pending.filter(fxValid);
+    if (G.over || G.poolCut !== cut0) return;
+    let cands = pending.filter(fxValid);
     if (!cands.length) return;
+    const ends = cands.find(x => (x.e.actions || []).some(a => a.do === 'END_ATTACK_NOW' && a.cut)); if (ends) cands = [ends];
     const turnP = G.p[G.active];
     let chosen = cands.find(x => x.owner === turnP) || cands[0];                  // CPU turn player: its own effects first, in card order
     if (planned) chosen = planned.find(x => cands.includes(x)) || chosen;
@@ -395,13 +397,14 @@ async function revealedFx(p) {
       const e = card.effects[idx];
       if (e.trigger !== 'REVEALED' || G.over || !p.revealed.includes(x) || (e.noStack && seen.has(plainName(card)))) continue;
       const c = { p, opp: G.p[other(p.key)], src: x, ctx: {} };
-      if (!fxIf(p, c.opp, e.if, c.ctx) || !fxCan(c, e)) continue;
+      if (!fxIf(p, c.opp, e.if, c.ctx) || !fxCan(c, e) || (e.once && usedThisTurn(p, x, idx, e))) continue;
       if (e.optional && !p.cpu) {
         const yes = await ask({ title: `✨ ${card.name}`, peek: true, html: `[${FX_TRIGGER_TEXT.REVEALED}] You can ${esc(fxDescribe(e))}.`,
           buttons: [{ label: 'Use effect', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, p.key);
         if (!yes) continue;
       }
       log(`${card.name}: [${FX_TRIGGER_TEXT.REVEALED}] ${fxDescribe(e)}.`);
+      if (e.once) markUsed(p, x, idx, e);
       seen.add(plainName(card)); await runActions(c, e, 'REVEALED');
       io.view({ type: 'board' }); await wait(300);
     }

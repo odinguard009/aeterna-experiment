@@ -31336,14 +31336,32 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Song",
-   "Flash",
-   "During this battle, a \"Diva\" family Spirit you control can't be blocked, and when it would leave the Field due to opposing effects, you can return it to the Hand. Then, you can put this card onto your Field."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "STAGE_GUARD_PICK",
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Diva"
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "may": true
+    }
+   ]
+  }
  },
  {
   "id": "BSC43-077",
@@ -33673,15 +33691,55 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Flower Flash - (While on the Field, you can activate it)",
-   "█ (Can't use in Main Step) Once per turn, you can send a core from any of your \"Aphrodite\" Grandwalker Nexuses to the Void. When you've done so, during this turn, give an opposing Spirit/Ultimate -5000 BP, and destroy it when it is brought to 0 BP.",
-   "Flash",
-   "During this turn, an opposing Spirit/Ultimate can't attack/block. Then, put this card onto your Field."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "name": "Aphrodite",
+       "gw": true
+      },
+      "then": [
+       {
+        "do": "BP_MINUS",
+        "n": 5000,
+        "zeroDestroy": true
+       }
+      ]
+     }
+    ],
+    "raw": "█ (Can't use in Main Step) Once per turn, you can send a core from any of your \"Aphrodite\" Grandwalker Nexuses to the Void. When you've done so, during this turn, give an opposing Spirit/Ultimate -5000 BP, and destroy it when it is brought to 0 BP."
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CANT_ATTACK_BLOCK",
+     "n": 1,
+     "turn": true
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD"
+    }
+   ]
+  }
  },
  {
   "id": "BSC44-CX01",

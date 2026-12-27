@@ -62,13 +62,13 @@ FX_ACTIONS.REMOVE_ANY_DRAW = {
   } };
 /* v0.208 BOTH_RESET_HAND {n}: "Both players discard their entire Hand. Then, both players draw N cards" (own side first, then the opponent). */
 FX_ACTIONS.BOTH_RESET_HAND = {
-  chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)),
-  txt: a => `both players discard their entire Hand, then draw ${a.n} cards`,
+  chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && [undefined, true].includes(a.own) && Object.keys(a).every(k => ['do', 'if', 'n', 'own'].includes(k)),      // v706 own: only you
+  txt: a => `${a.own ? 'discard your' : 'both players discard their'} entire Hand, then draw ${a.n} cards`,
   can: () => true,
   run: async (c, a) => {
-    const sides = [c, { ...c, p: c.opp, opp: c.p }];
+    const sides = a.own ? [c] : [c, { ...c, p: c.opp, opp: c.p }];
     for (const q of sides) {
-      const out = q.p.hand.filter(h => h !== c.src);
+      const out = q.p.hand.filter(h => h !== c.src && !(q !== c && handSafe(h, q.p, c)));
       for (const d of out) { removeFrom(q.p.hand, d); q.p.trash.push(d); }
       if (out.length) log(`${CARDS[c.src.id].name}: ${who(q.p)} ${q.p.cpu ? 'discards' : 'discard'} ${out.length} card${out.length === 1 ? '' : 's'}.`);
       await sentToTrashFx(q, out, 'hand');

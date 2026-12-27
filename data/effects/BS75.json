@@ -4172,19 +4172,109 @@
   "mechanics": [
    "Soul Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After your Life is reduced}}",
-   "Reveal three cards from your decktop.",
-   "Among them, you can summon a \"Catalyst\"/\"Ninja Gale\"/\"Shellman\" family card without paying the cost.",
-   "Return any remaining cards to the deckbottom.",
-   "When summoned via this effect, you can put three cores from the Void to any of your Spirits.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "You can heavy exhaust an opposing Spirit/Ultimate.",
-   "[LV2][LV3] (When Attacks)",
-   "At the end of battle, by paying three costs, refresh this Spirit."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "PAY_COST",
+         "n": 3
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "At the end of battle, by paying three costs, refresh this Spirit."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "REVEAL_DEPLOY",
+     "n": 3,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate",
+       "Brave"
+      ],
+      "family": [
+       "Catalyst",
+       "Ninja Gale",
+       "Shellman"
+      ]
+     },
+     "pay": false,
+     "allowBrave": true,
+     "may": true,
+     "rest": "bottom"
+    },
+    {
+     "do": "VOID_TO_CARD",
+     "n": 3,
+     "to": "anySpirit",
+     "match": {
+      "noUlt": true
+     },
+     "may": true,
+     "if": {
+      "prev": true
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS75-X07",

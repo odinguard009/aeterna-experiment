@@ -2231,6 +2231,67 @@
   }
  },
  {
+  "id": "BSC49-098",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "ONCE",
+       "key": "rh",
+       "sameName": true,
+       "then": [
+        {
+         "do": "BY",
+         "ask": true,
+         "cost": {
+          "do": "BANISH_OWN_TRASH",
+          "n": 5,
+          "match": {
+           "familyAll": [
+            "Devotee"
+           ],
+           "family": [
+            "Astral Soul",
+            "Galaxian"
+           ]
+          }
+         },
+         "then": [
+          {
+           "do": "BOTH_RESET_HAND",
+           "n": 4
+          }
+         ]
+        },
+        {
+         "do": "BOTH_RESET_HAND",
+         "n": 4,
+         "own": true,
+         "if": {
+          "prev": false
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  }
+ },
+ {
   "id": "BSC49-101",
   "fxComplete": true,
   "magic": {

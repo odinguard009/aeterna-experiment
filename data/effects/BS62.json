@@ -1650,6 +1650,45 @@
   ]
  },
  {
+  "id": "BS62-054",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NAME_GIVE",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "The PartnerShark Shack"
+     ]
+    },
+    "also": "GrandseaPirate",
+    "raw": "All your “The PartnerShark Shack” are also treated as “GrandseaPirate”."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 2
+     },
+     {
+      "do": "SYMBOL_ZERO_SELF",
+      "battle": true
+     }
+    ],
+    "raw": "Discard two cards from the opposing decktop. Also, this Spirit's symbol is fixed as 0."
+   }
+  ]
+ },
+ {
   "id": "BS62-055",
   "mechanics": [
    "Contract Advent"

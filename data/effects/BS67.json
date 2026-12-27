@@ -2261,6 +2261,22 @@
   ],
   "effects": [
    {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "if": {
+     "hasNameAny": "Petit Stark"
+    },
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "prevent",
+      "pay": "summon",
+      "reduceAll": true
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, if you control any \"Petit Stark\", including being in Soul State/pre-advent condition, you can summon this card from the Hand, treating all reduction symbols as fulfilled. When you've done so, your Life isn't reduced."
+   },
+   {
     "trigger": "STATIC",
     "flag": "UNAFFECTED",
     "to": "self",
@@ -2275,14 +2291,55 @@
       "purple",
       "green"
      ]
-    }
+    },
+    "raw": "This Spirit is unaffected by opposing Red/Purple/Green effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green",
+      "yellow",
+      "blue"
+     ]
+    },
+    "raw": "Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Machine Contract"
+     ]
+    },
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green",
+      "yellow",
+      "blue"
+     ]
+    },
+    "raw": "Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your Life would be reduced by an opposing effect, if you control any \"Petit Stark\", including being in Soul State/pre-advent condition, you can summon this card from the Hand, treating all reduction symbols as fulfilled. When you've done so, your Life isn't reduced.",
-   "[LV2][LV3] Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS67-XV04",

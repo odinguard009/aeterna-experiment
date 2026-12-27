@@ -64,10 +64,12 @@ Object.assign(FX_ACTIONS, {
       for (const x of a.then) { if (G.over) return; if (actCan(c, x)) await actRun(c, x); }
     } },
   /* v540 END_ATTACK_NOW: "immediately end the Attack Step" (BSC32-038 Flash). Same lock as END_ATTACK_AFTER_BATTLE; the battle in progress still resolves, then the loops stop. */
-  END_ATTACK_NOW: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'immediately end the Attack Step',
-    can: c => !!G.attacker && !endAttackLocked(c.p, c.src),
-    run: async c => {
-      if (!G.attacker || endAttackLocked(c.p, c.src)) { c.ctx.did = false; log(`${_pn(c)}: the Attack Step can't be ended via effects now.`); return; }
+  /* v706 cut ("when this Spirit would leave the Field due to the opponent"): resolves first; the battle in progress and every effect or Burst still waiting end with the step (official Q&A CBX01-010) */
+  END_ATTACK_NOW: { chk: a => [undefined, true].includes(a.cut) && Object.keys(a).every(k => ['do', 'if', 'cut'].includes(k)), txt: () => 'immediately end the Attack Step',
+    can: (c, a) => (a && a.cut ? G.step === 5 : !!G.attacker) && !endAttackLocked(c.p, c.src),
+    run: async (c, a) => {
+      if (!FX_ACTIONS.END_ATTACK_NOW.can(c, a) || endAttackLocked(c.p, c.src)) { c.ctx.did = false; log(`${_pn(c)}: the Attack Step can't be ended via effects now.`); return; }
+      if (a.cut) { if (G.attacker) G.battleCut = G.battleNo; G.evQ = []; G.burstQ = []; G.derivedQ = []; G.poolCut = (G.poolCut || 0) + 1; }
       G.attackEnded = G.turnNo; log(`${_pn(c)}: the Attack Step ends.`);
     } },
   END_ATTACK_AFTER_BATTLE: { chk: () => true, txt: () => 'when this battle ends, end the Attack Step',

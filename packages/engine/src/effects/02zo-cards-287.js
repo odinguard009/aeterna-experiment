@@ -57,3 +57,45 @@ FX_ACTIONS.REMAIN_BATTLE_TURN = { chk: a => kwKeys(a, ['match']) && hasMatch(a.m
       s.exhausted = true; log(`${CARDS[s.id].name} remains on the Field, exhausted.`); return true; }
     return base(p, s, why, battle);
   }; }
+/* FX_OFF_PICK {until, ult}: "during this turn / battle, the effects of an opposing Spirit (ult: /Ultimate) can't activate" */
+const fxOffNow = f => f.fxOffT === G.turnNo || (!!f.fxOffB && f.fxOffB === G.battleNo && !!G.attacker);
+FX_ACTIONS.FX_OFF_PICK = { chk: a => kwKeys(a, ['until', 'ult']) && ['turn', 'battle'].includes(a.until) && [undefined, true].includes(a.ult), txt: a => `the effects of an opposing Spirit${a.ult ? '/Ultimate' : ''} can't activate (this ${a.until})`,
+  cands: (c, a) => c.opp.spirits.filter(t => (a.ult || !isUlt(t)) && !fxOffNow(t)), can: (c, a) => (a.until === 'turn' || !!G.attacker) && FX_ACTIONS.FX_OFF_PICK.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const L = FX_ACTIONS.FX_OFF_PICK.cands(c, a); c.ctx.did = false; if (!L.length) return;
+    const t = c.p.cpu || L.length === 1 ? L.find(x => x === G.attacker || x === G.blocker) || L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing card whose effects can't activate (glowing).`); if (!t) return;
+    if (a.until === 'turn') t.fxOffT = G.turnNo; else t.fxOffB = G.battleNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: the effects of ${CARDS[t.id].name} can't activate during this ${a.until}.`); io.view({ type: 'board' }); } };
+/* burst "also" COUNTER_UP {if}: "when your counter increases to N or more, you can immediately activate this set card", before the other effects of that moment (official Q&A BS63-082) */
+async function counterBurst(p) { if (!G.over && p.burst && !p.burst.mirage && ((CARDS[p.burst.id].burst || {}).also || {}).when === 'COUNTER_UP') await maybeBurst(p, 'COUNTER_UP', {}); }
+/* LIFE_ON_USE_TURN {n}: "during this turn, when the opponent uses a Magic card / Accel, after that effect resolves, send an opposing Life to the Trash" */
+FX_ACTIONS.LIFE_ON_USE_TURN = { chk: a => kwKeys(a, ['n']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 3, can: () => true, txt: a => `this turn, after each Magic card / Accel the opponent uses, send ${a.n} opposing Life to the Trash`,
+  run: async (c, a) => { if (!c.p.useTax || c.p.useTax.t !== G.turnNo) c.p.useTax = { t: G.turnNo, L: [] }; c.p.useTax.L.push({ n: a.n, src: c.src }); c.ctx.did = true; log(`${CARDS[c.src.id].name}: this turn, each Magic card / Accel of ${who(c.opp)} costs a Life.`); } };
+async function useTaxed(user) { const h = G.p[other(user.key)], q = h.useTax; if (!q || q.t !== G.turnNo) return; for (const x of q.L) if (!G.over) await asResolving(() => FX_ACTIONS.OPP_LIFE_TO_TRASH.run({ p: h, opp: user, src: x.src, ctx: {} }, { do: 'OPP_LIFE_TO_TRASH', n: x.n })); }
+/* REVEAL_PICK orAll {match}: "add either one <match>, or every <orAll> among them": asked after the reveal; the CPU takes the larger number */
+async function wantsAll(c, a, nm) {
+  const one = c.p.revealed.some(x => fxMatch(CARDS[x.id], a.match)), L = c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.orAll)); if (!L.length) return false; if (!one || c.p.cpu) return !one || L.length > 1;
+  return (await ask({ title: `✨ ${nm}`, peek: true, wide: true, html: `Add every one of these ${L.length} card(s), or choose one other card?`, cards: cardIds(L), buttons: [{ label: `Add all ${L.length}`, cls: 'primary', value: true }, { label: 'Choose one', cls: 'blue', value: false }] }, c.p.key)) === true; }
+/* STAGE_GUARD_PICK {match}: "during this battle, one of your <match> Spirits can't be blocked, and when it would leave the Field due to opposing effects, you can return it to the Hand" (BSC43-076) */
+FX_ACTIONS.STAGE_GUARD_PICK = { chk: a => kwKeys(a, ['match']) && hasMatch(a.match), txt: () => "one of your matching Spirits can't be blocked in this battle and may return to your Hand when an opposing effect removes it",
+  cands: (c, a) => c.p.spirits.filter(t => fxMatch(CARDS[t.id], a.match, t)), can: (c, a) => !!G.attacker && FX_ACTIONS.STAGE_GUARD_PICK.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const L = FX_ACTIONS.STAGE_GUARD_PICK.cands(c, a); c.ctx.did = false; if (!L.length) return;
+    const t = c.p.cpu || L.length === 1 ? L.find(x => x === G.attacker || x === G.blocker) || L[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit to protect (glowing).`); if (!t) return;
+    t.noBlockBtl = G.battleNo; const e = parseEffects([{ trigger: 'LEAVES', optional: true, if: { byOppFx: true }, actions: [{ do: 'SELF_TO_HAND' }] }]).effects[0];
+    (t.grantFx = t.grantFx || []).push({ e, until: 'battle', turnNo: G.turnNo, battleNo: G.battleNo }); c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} can't be blocked in this battle.`); io.view({ type: 'board' }); } };
+/* STATIC NAME_GIVE {to:'own', match, also: name}: "all your <match> are also treated as <name>": Spirits on the Field only (official Q&A BS62-054) */
+STATIC_FLAGS.push('NAME_GIVE'); STATIC_PARSE.NAME_GIVE = (e, o) => { if (e.to !== 'own' || !e.match || !Array.isArray(e.match.name) || typeof e.also !== 'string' || !e.also) return 'needs to:"own", "match" {name} and "also" (a name)'; o.match = e.match; o.also = e.also; return null; };
+function givenName(card, inst) {
+  const o = inst && G && G.p ? ownerOf(inst) : null; if (!o || !o.spirits.includes(inst)) return ''; let add = '';
+  for (const h of fieldList(o)) for (const e of CARDS[h.id].effects || []) if (e.flag === 'NAME_GIVE' && (!e.lv || e.lv.includes(lvNo(h))) && !fxLocked(h) && e.match.name.some(n => nameHas(card.name, n))) add += ' ' + e.also;
+  return add; }
+/* the name a condition ("if you control any <name>") reads: the printed one and every "also treated as" */
+const condName = f => (CARDS[f.id].name + alsoNamed(CARDS[f.id], f)).toLowerCase();
+function trashSummonLock(p, inst) {      // v422 OPP_TRASH_SUMMON_LOCK (Shimavajdra): the opponent summons from the Trash -> this turn the effects of one of their Spirits can't activate
+  if (!G || !p.trash.includes(inst)) return;
+  const foe = G.p[other(p.key)];
+  // each copy stops one opposing Spirit (official Q&A: two copies stop two), the summoned one first. shortcut: the player is not asked for another target, when somebody wants one
+  const n = fieldList(foe).reduce((k, src) => k + (CARDS[src.id].effects || []).filter(e => e.trigger === 'STATIC' && e.flag === 'OPP_TRASH_SUMMON_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && fxIf(foe, p, e.if, { selfInst: src })).length, 0); if (!n) return;
+  const more = p.spirits.filter(t => t !== inst && !isUlt(t) && !fxOffNow(t)).sort((x, y) => bpOf(y) - bpOf(x));
+  for (const t of (CARDS[inst.id].type === 'Spirit' ? [inst] : []).concat(more).slice(0, n)) { t.fxOffT = G.turnNo; log(`The effects of ${poss(p)} ${CARDS[t.id].name} can't activate during this turn.`); }
+}

@@ -26,6 +26,176 @@
   }
  },
  {
+  "id": "PB44-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "other": true,
+      "match": {
+       "noUlt": true,
+       "family": [
+        "Idol"
+       ]
+      },
+      "if": {
+       "counterGe": 4
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "other": true,
+      "match": {
+       "noUlt": true,
+       "family": [
+        "Idol"
+       ]
+      },
+      "if": {
+       "not": {
+        "counterGe": 4
+       }
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Put a core from the Void to your other \"Idol\" family Spirit. If you have four counters or more, this effect puts +1 core."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_CORES_TO_TRASH",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "hand",
+        "match": {
+         "family": [
+          "Idol"
+         ],
+         "notName": [
+          "Arisugawa Otome"
+         ]
+        },
+        "types": [
+         "Spirit",
+         "Ultimate",
+         "Brave",
+         "Nexus"
+        ],
+        "may": true,
+        "if": {
+         "selfLvGe": 3
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "You can send a core from this Spirit to the Trash. When you've done so, besides any \"Arisugawa Otome\", you can summon/deploy an \"Idol\" family card from your Hand, without paying the cost."
+   }
+  ]
+ },
+ {
+  "id": "PB44-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "alsoAdvent": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "viaAdvent": "any"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "When your Spirit advents, you can summon this card from the Hand by paying one cost."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "You can reveal four cards from your decktop. Among them, add an \"Idol\" family card to your Hand. Return any remaining cards to either the decktop or deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_CORES_TO_TRASH",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 2,
+        "if": {
+         "selfLvGe": 2
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "Draw a card. Then, you can send a core from this Spirit to the Trash. When you've done so, your counter +2."
+   }
+  ]
+ },
+ {
   "id": "PB44-CX01",
   "fxComplete": false,
   "residual": [

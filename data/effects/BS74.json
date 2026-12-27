@@ -1204,12 +1204,85 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Houryokuin Kanetsugu\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2] (When Summoned/Destroyed) You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost.",
-   "[LV2] {{W Catl|Green}} (When Attacks) By sending your , or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Ninja Gale"
+       ]
+      },
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "raw": "You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Ninja Gale"
+       ]
+      },
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "raw": "You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_OR_GW_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "soulBurst": true,
+        "colors": [
+         "green"
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+   }
+  ],
+  "manifest": {
+   "name": "Contractor Houryokuin Kanetsugu",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  }
  },
  {
   "id": "BS74-033",

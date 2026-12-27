@@ -100,12 +100,12 @@ function fxIf(owner, opp, c, ctx) {
   if (c.handLe != null && !(owner.hand.length <= c.handLe)) return false;      // v0.166 "If your Hand is five or less"
   if (c.handGe != null && !(owner.hand.length >= c.handGe)) return false;
   if (c.voidGe != null && !(owner.void >= c.voidGe)) return false;
-  if (c.controlName != null && ![].concat(c.controlName).some(n => fieldList(owner).some(f => CARDS[f.id].name.toLowerCase().includes(String(n).toLowerCase())))) return false;
-  if (c.controlLv2 != null && !fieldList(owner).some(f => lvNo(f) === 2 && CARDS[f.id].name.toLowerCase().includes(c.controlLv2.toLowerCase()))) return false;      // v541
+  if (c.controlName != null && ![].concat(c.controlName).some(n => fieldList(owner).some(f => condName(f).includes(String(n).toLowerCase())))) return false;
+  if (c.controlLv2 != null && !fieldList(owner).some(f => lvNo(f) === 2 && condName(f).includes(c.controlLv2.toLowerCase()))) return false;      // v541
   if (c.oppTurn != null && (G.active !== owner.key) !== c.oppTurn) return false;
   if (c.soulLe != null && !(owner.soulState.length <= c.soulLe)) return false;
   if (c.putGe != null && !((ctx && ctx.put || 0) >= c.putGe)) return false;
-  if (c.hasName != null) { const nm = String(c.hasName).toLowerCase(); if (!fieldList(owner).concat(owner.soulState).some(f => CARDS[f.id].name.toLowerCase().includes(nm))) return false; }
+  if (c.hasName != null) { const nm = String(c.hasName).toLowerCase(); if (!fieldList(owner).concat(owner.soulState).some(f => condName(f).includes(nm))) return false; }
   if (c.prev != null && !!(ctx && ctx.prev) !== c.prev) return false;
   if (c.sealed != null && isSealed(owner) !== c.sealed) return false;        // v0.48 [During Seal]
   if (c.lifeLe != null && !(owner.life <= c.lifeLe)) return false;
@@ -146,7 +146,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.milledMatch != null && !((ctx && ctx.milled) || []).some(x => fxMatch(CARDS[x.id], c.milledMatch))) return false;      // v603 "if that's a <match> card" (after MILL)
   if (c.discardedMatch != null && !((ctx && ctx.discarded) || []).some(x => fxMatch(CARDS[x.id], c.discardedMatch))) return false;      // v604 OWN_DISCARD: "when <match> cards are discarded from your Hand"
   if (c.milledFamily != null && !((ctx && ctx.milled) || []).some(x => (CARDS[x.id].families || []).includes(c.milledFamily))) return false;      // v589 "When this effect discards any <family> card" (after MILL)
-  if (c.hasNameAny != null) { const F = fieldList(owner); if (!F.concat(owner.soulState, ...F.map(f => f.under || [])).some(f => { const nm = CARDS[f.id].name.toLowerCase(), h = n => nm.includes(n.toLowerCase()), L = [].concat(c.hasNameAny); return L.some(n => n[0] !== '!' && h(n)) && !L.some(n => n[0] === '!' && h(n.slice(1))); })) return false; }      // v589 "if you control any <name>, including being in Soul State/pre-advent"
+  if (c.hasNameAny != null) { const F = fieldList(owner); if (!F.concat(owner.soulState, ...F.map(f => f.under || [])).some(f => { const nm = condName(f), h = n => nm.includes(n.toLowerCase()), L = [].concat(c.hasNameAny); return L.some(n => n[0] !== '!' && h(n)) && !L.some(n => n[0] === '!' && h(n.slice(1))); })) return false; }      // v589 "if you control any <name>, including being in Soul State/pre-advent"
   if (c.hasNameUnder != null) { const nm = c.hasNameUnder.toLowerCase(), F = fieldList(owner); if (!F.concat(...F.map(f => f.under || [])).some(f => CARDS[f.id].name.toLowerCase().includes(nm))) return false; }      // v610 "... including being pre-advent" (not Soul State)
   if (c.advented != null && !!(ctx && ctx.selfInst && isAdvented(ctx.selfInst)) !== c.advented) return false;      // v588 "During Advent": this Spirit has pre-advent cards
   if (c.underName && !(ctx && ctx.selfInst && (ctx.selfInst.under || []).some(u => nameOf(u) === c.underName))) return false;      // v597 "if there is any <name> among this Spirit's pre-advent cards"

@@ -472,7 +472,8 @@ FX_ACTIONS.FIELD_CORE_TO_VOID = { chk: a => Object.keys(a).every(k => ['do', 'if
   } };
 /* v671 card field alsoNamed {name, trashGe} (CB34-RV011): "while there are N or more <name> Spirit cards in your Trash, this card/Nexus is also treated as <name>"; also in the Hand and the Trash.
    v673 without trashGe: always; counterGe: with N or more counters; field: only on the Field */
-function alsoNamed(card, inst) {
+const alsoNamed = (card, inst) => alsoNamed1(card, inst) + givenName(card, inst);
+function alsoNamed1(card, inst) {
   const q = card.alsoNamed; if (q && q.trashGe == null && q.counterGe == null && !q.field) return ' ' + q.name;      // "this card/Spirit is also treated as <name>": in every zone
   if (!q || !G || !inst) return '';
   const o = ownerOf(inst) || ['player', 'opponent'].map(k => G.p[k]).find(p => p.hand.includes(inst) || p.trash.includes(inst)), nm = q.name.toLowerCase();

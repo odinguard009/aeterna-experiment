@@ -46,7 +46,7 @@ async function useAccel(p, inst, idx, plan, timing) {
   if (G && (e.discard || neg)) { if (!p.spirits.includes(inst) && !p.trash.includes(inst) && !p.removed.includes(inst)) { p.trash.push(inst); log(`${card.name} is discarded to the Trash.`); } }      // v512 discard: not Removed
   else if (G && !p.removed.includes(inst) && !p.spirits.includes(inst)) { toRemoved(p, inst); log(`${card.name} is put onto the Removed Zone (Accel).`); }
   checkDepletion(p); checkDepletion(opp);
-  io.view({ type: 'board' }); await wait(300); if (e.flashSpeed) await flashSpeedSummon(p, inst, full); await fireFx(p, 'ACCEL_USED', null, { subject: inst }); await flushBursts();
+  io.view({ type: 'board' }); await wait(300); if (e.flashSpeed) await flashSpeedSummon(p, inst, full); if (!neg) await useTaxed(p); await fireFx(p, 'ACCEL_USED', null, { subject: inst }); await flushBursts();
   return true;
 }
 /* Fandom Q5: an Accel Spirit in your Removed Zone can be summoned in your Main Step by paying its cost */

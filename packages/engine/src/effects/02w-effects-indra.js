@@ -13,7 +13,7 @@ let fxLockBusy = false;
 function fxLocked(f) {      // v422 OPP_CAB_FX_LOCK (Nazuma): effects of opposing Cost <= counters Spirits under can't attack/block can't activate; v422 p.fxLockTurn (Shimavajdra): all opposing Spirit effects this turn
   const own = G.p.player.spirits.includes(f) ? G.p.player : G.p.opponent.spirits.includes(f) ? G.p.opponent : null; if (!own) return false;
   const foe = G.p[other(own.key)];
-  if (foe.fxLockTurn === G.turnNo) return true;
+  if (foe.fxLockTurn === G.turnNo || fxOffNow(f)) return true;
   if (!f.noAB) return false;
   fxLockBusy = true;
   try { return fieldList(foe).some(src => (CARDS[src.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'OPP_CAB_FX_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && ccost(CARDS[f.id], f) <= foe.count && fxIf(foe, own, e.if, { selfInst: src }))); }
@@ -261,7 +261,7 @@ FX_ACTIONS.REBIRTH_FLIP = { chk: a => (a.ask == null || a.ask === true) && (a.li
 STATIC_FLAGS.push('REBIRTH_ON_LEAVE');      // v573 "when it would leave the Field due to an opposing effect, you can flip (and deploy) it": Nexus -> Spirit and Return to Prime (rebirthLeave, 03b)
 /** after a flip: Count +1 (one core from the Void becomes a counter) and the back face's (When Reborn) effects */
 async function rebirthAfter(p, src) {
-  { takeFromVoid(p, 1); p.count += 1; log(`${CARDS[src.id].name}: counter +1 (Count +1).`); await fireFx(p, 'COUNTER_UP', null, { by: src }); }
+  { takeFromVoid(p, 1); p.count += 1; log(`${CARDS[src.id].name}: counter +1 (Count +1).`); await counterBurst(p); await fireFx(p, 'COUNTER_UP', null, { by: src }); }
   if (!G.over) await fireFx(p, 'REBORN', src, {}); if (!G.over && fieldList(p).includes(src)) await fireFx(p, 'ALLY_REBORN', null, { subject: src });
 }
 /* v573 DESTROY_OPP_GW_NEXUS {n, notFamily}: "destroy N opposing non-<family> Grandwalker Nexuses" (Six Heaven Rush 5, SD57-006B). Not a target: the strongest (most cores) go first when there are more than N. */

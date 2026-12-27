@@ -14830,7 +14830,6 @@
     "BS75-022",
     "BS75-025",
     "BS75-040",
-    "BS75-X06",
     "BS75-X07",
     "BS77-025",
     "BS77-RV007",
@@ -14895,7 +14894,6 @@
     "BS75-022",
     "BS75-025",
     "BS75-040",
-    "BS75-X06",
     "BS75-X07",
     "BS77-025",
     "P035",
@@ -20531,7 +20529,6 @@
     "BS70-XV03",
     "BS71-NX02",
     "BS74-028",
-    "BS74-032",
     "BS75-027",
     "BS76-022",
     "BS77-RV003"
@@ -20569,7 +20566,6 @@
     "BS68-X04",
     "BS70-XV03",
     "BS74-028",
-    "BS74-032",
     "BS75-027",
     "BS76-022",
     "BS77-RV003"
@@ -21060,7 +21056,6 @@
     "BS55-TX03",
     "BS60-065",
     "BS62-051",
-    "BS62-054",
     "BS62-063",
     "BS63-069",
     "BS63-CP09",
@@ -21104,7 +21099,6 @@
     "BS51-072",
     "BS60-065",
     "BS62-051",
-    "BS62-054",
     "BS62-063",
     "BS63-069",
     "BS63-CP09",
@@ -21355,7 +21349,6 @@
     "BS64-007",
     "BS65-002",
     "BS65-006",
-    "BS65-008",
     "BS65-X01",
     "BS66-011",
     "BS74-X01",
@@ -21384,7 +21377,6 @@
     "BS64-007",
     "BS65-002",
     "BS65-006",
-    "BS65-008",
     "BS65-X01",
     "BS66-011",
     "BS74-X03",
@@ -29276,7 +29268,7 @@
     "name": "The HornetKing Fong-Need X",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-X08",
@@ -54389,7 +54381,7 @@
     "name": "The HornetKing Fong-Need X",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-X07",
@@ -58933,7 +58925,7 @@
     "name": "The WindDemon Kujagara",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-RV002",
@@ -59313,7 +59305,7 @@
     "name": "The ChildOfGrandsea Dolph",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-063",
@@ -59623,7 +59615,7 @@
     "name": "The DinosaurKnight Rajiard",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS65-X01",

@@ -167,6 +167,56 @@
   ]
  },
  {
+  "id": "BSC44-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "name": "Aphrodite",
+       "gw": true
+      },
+      "then": [
+       {
+        "do": "BP_MINUS",
+        "n": 5000,
+        "zeroDestroy": true
+       }
+      ]
+     }
+    ],
+    "raw": "█ (Can't use in Main Step) Once per turn, you can send a core from any of your \"Aphrodite\" Grandwalker Nexuses to the Void. When you've done so, during this turn, give an opposing Spirit/Ultimate -5000 BP, and destroy it when it is brought to 0 BP."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CANT_ATTACK_BLOCK",
+     "n": 1,
+     "turn": true
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD"
+    }
+   ]
+  }
+ },
+ {
   "id": "BSC44-CX01",
   "fxComplete": false,
   "residual": [

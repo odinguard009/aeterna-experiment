@@ -2130,15 +2130,64 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision Flash - (It can be activated while on Field)",
-   "█ By discarding this card, during this battle, an opposing Spirit/Ultimate can't activate its effects.",
-   "Flash",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", draw a card from the deckbottom.",
-   "Then, during this turn, either treat an opposing Spirit/Nexus as LV1, or treat an opposing Ultimate as LV3.",
-   "Then, put this card onto your Field."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "FX_OFF_PICK",
+      "until": "battle",
+      "ult": true
+     }
+    ],
+    "raw": "█ By discarding this card, during this battle, an opposing Spirit/Ultimate can't activate its effects."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DRAW_BOTTOM",
+     "n": 1,
+     "if": {
+      "hasNameAny": "The Phantom Partner, Palm"
+     }
+    },
+    {
+     "do": "TREAT_LV1",
+     "turn": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Nexus",
+       "Ultimate"
+      ]
+     },
+     "if": {
+      "hasNameAny": "The Phantom Partner, Palm"
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "hasNameAny": "The Phantom Partner, Palm"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS66-084",

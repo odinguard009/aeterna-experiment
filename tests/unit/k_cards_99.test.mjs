@@ -300,13 +300,13 @@ test('K-1068 BS76-X11 Nazuma: cost 4 when no opposing Spirit can attack/block; I
   assert.ok(r.had > 0, JSON.stringify(r)); assert.equal(r.locked, 0, JSON.stringify(r)); assert.equal(r.free, r.had, JSON.stringify(r));
 });
 
-test('K-1069 BS75-046 Shimavajdra: with Contractor Indra, an opposing Trash summon turns off their Spirit effects this turn; LV2 fixes its symbol as two Yellow for Cost 5+ Thunderive cards', async () => {
+test('K-1069 BS75-046 Shimavajdra: with Contractor Indra, an opposing Trash summon turns off the effects of that Spirit, only that one, this turn; LV2 fixes its symbol as two Yellow for Cost 5+ Thunderive cards', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key; G.step = 4;
     const fxc = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token && (BS.CARDS[k].effects || []).some(e => e.trigger !== 'STATIC'));
     const sh = BS.mkInst('BS75-046'); sh.cores = 1; P.spirits = [sh]; P.nexus = []; const f = BS.mkInst(fxc); f.cores = 1; O.spirits = [f]; const had = BS.fxEntries(f).length;
     const t1 = BS.mkInst(fxc); O.trash = [t1]; O.reserve.n = 5; await BS.summonFree(O, t1); const noInd = BS.fxEntries(f).length;
-    P.nexus = [BS.mkInst('${INDRA}')]; const t2 = BS.mkInst(fxc); O.trash = [t2]; await BS.summonFree(O, t2); const lockedN = BS.fxEntries(f).filter(x => x.e.trigger !== 'STATIC').length, mine = BS.fxEntries(sh).length;
+    P.nexus = [BS.mkInst('${INDRA}')]; const t2 = BS.mkInst(fxc); O.trash = [t2]; await BS.summonFree(O, t2); const lockedN = BS.fxEntries(t2).filter(x => x.e.trigger !== 'STATIC').length + (BS.fxEntries(f).length === had ? 0 : 9), mine = BS.fxEntries(sh).length;
     G.turnNo++; const free = BS.fxEntries(f).length;
     const th = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && (BS.CARDS[k].families || []).includes('Thunderive') && BS.CARDS[k].cost >= 5 && Object.keys(BS.CARDS[k].reduction || {}).some(c => c === 'yellow'));
     P.spirits = []; const c0 = BS.effCost(P, BS.CARDS[th]); sh.cores = 3; P.spirits = [sh]; const c1 = BS.effCost(P, BS.CARDS[th]);

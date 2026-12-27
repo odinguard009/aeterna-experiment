@@ -253,6 +253,174 @@
   ]
  },
  {
+  "id": "CBX01-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "viaFxOf": {
+      "family": [
+       "Compass"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_SUMMON",
+      "payN": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When this card is revealed from deck by your \"Compass\" family effect, you can pay one cost to summon it."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "ONCE",
+      "key": "rf",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true
+       }
+      ],
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "Discard an opposing Burst, and when you couldn't discard, once per turn, this Spirit can refresh."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "ONCE",
+      "key": "rf",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true
+       }
+      ],
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "Discard an opposing Burst, and when you couldn't discard, once per turn, this Spirit can refresh."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 5
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 5 or less effects."
+   }
+  ]
+ },
+ {
+  "id": "CBX01-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "viaFxOf": {
+      "family": [
+       "Compass"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_SUMMON",
+      "payN": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When this card is revealed from deck by your \"Compass\" family effect, you can pay one cost to summon it."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus"
+     }
+    ],
+    "raw": "You can return an opposing Nexus to the deckbottom."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus"
+     }
+    ],
+    "raw": "You can return an opposing Nexus to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 5
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 5 or less effects."
+   }
+  ]
+ },
+ {
   "id": "CBX01-008",
   "fxComplete": false,
   "residual": [
@@ -272,20 +440,89 @@
  },
  {
   "id": "CBX01-010",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Compass & C4 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "During this turn, the effects of an opposing Spirit can't activate. Then, return an opposing Spirit to the deckbottom.",
-   "[LV1][LV2] {{VPSa|Cost 7 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 7 or less effects.",
-   "During OC [LV1][LV2] (Opposing Attack Step)",
-   "When this Spirit would leave the Field due to the opponent, immediately end the Attack Step."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 6000
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "FX_OFF_PICK",
+      "until": "turn"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "During this turn, the effects of an opposing Spirit can't activate. Then, return an opposing Spirit to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "FX_OFF_PICK",
+      "until": "turn"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "During this turn, the effects of an opposing Spirit can't activate. Then, return an opposing Spirit to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "costLe": 7
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 7 or less effects."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true,
+     "counterGe": 6
+    },
+    "actions": [
+     {
+      "do": "END_ATTACK_NOW",
+      "cut": true
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, immediately end the Attack Step."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Compass"
+   ],
+   "counterGe": 4,
+   "turn": "EITHER"
   }
  },
  {

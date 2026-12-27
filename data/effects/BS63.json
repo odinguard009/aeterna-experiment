@@ -2128,16 +2128,67 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your counter increases to three or more, if you control any \"Bladra\", you can immediately activate this set card.",
-   "{{Burst|After your Life is reduced}}",
-   "Destroy two opposing 12000 or less Spirits.",
-   "Then, by paying the cost, activate this card's Main effect.",
-   "Main",
-   "Draw two cards.",
-   "Or, including being in Soul State/pre-advent condition, if you control any \"Wanderer Dan's Bladra\", draw cards until you have four cards in Hand."
-  ]
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ],
+      [
+       {
+        "do": "DRAW_UNTIL",
+        "n": 4
+       }
+      ]
+     ],
+     "if": {
+      "hasNameAny": "Wanderer Dan's Bladra"
+     }
+    },
+    {
+     "do": "DRAW",
+     "n": 2,
+     "if": {
+      "not": {
+       "hasNameAny": "Wanderer Dan's Bladra"
+      }
+     }
+    }
+   ]
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "also": {
+    "when": "COUNTER_UP",
+    "if": {
+     "counterGe": 3,
+     "controlName": "Bladra"
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "n": 2,
+     "bpLe": 12000,
+     "match": {
+      "type": "Spirit"
+     }
+    }
+   ],
+   "thenMain": true
+  }
  },
  {
   "id": "BS63-083",

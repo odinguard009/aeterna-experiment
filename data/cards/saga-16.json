@@ -16030,17 +16030,90 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Houryokuin Kanetsugu\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2] (When Summoned/Destroyed) You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost.",
-   "[LV2] {{W Catl|Green}} (When Attacks) By sending your , or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Ninja Gale"
+       ]
+      },
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "raw": "You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Ninja Gale"
+       ]
+      },
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "raw": "You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_OR_GW_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "soulBurst": true,
+        "colors": [
+         "green"
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+   }
+  ],
+  "manifest": {
+   "name": "Contractor Houryokuin Kanetsugu",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  }
  },
  {
   "id": "BS74-033",
@@ -29483,20 +29556,110 @@
   "mechanics": [
    "Soul Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After your Life is reduced}}",
-   "Reveal three cards from your decktop.",
-   "Among them, you can summon a \"Catalyst\"/\"Ninja Gale\"/\"Shellman\" family card without paying the cost.",
-   "Return any remaining cards to the deckbottom.",
-   "When summoned via this effect, you can put three cores from the Void to any of your Spirits.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "You can heavy exhaust an opposing Spirit/Ultimate.",
-   "[LV2][LV3] (When Attacks)",
-   "At the end of battle, by paying three costs, refresh this Spirit."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "PAY_COST",
+         "n": 3
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "At the end of battle, by paying three costs, refresh this Spirit."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "REVEAL_DEPLOY",
+     "n": 3,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate",
+       "Brave"
+      ],
+      "family": [
+       "Catalyst",
+       "Ninja Gale",
+       "Shellman"
+      ]
+     },
+     "pay": false,
+     "allowBrave": true,
+     "may": true,
+     "rest": "bottom"
+    },
+    {
+     "do": "VOID_TO_CARD",
+     "n": 3,
+     "to": "anySpirit",
+     "match": {
+      "noUlt": true
+     },
+     "may": true,
+     "if": {
+      "prev": true
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS75-X07",
@@ -43307,15 +43470,66 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "(Once per Turn: Same Name) Discard your entire Hand, and you draw four cards. By banishing five \"Devotee\" & \"Astral Soul\"/\"Galaxian\" family cards from your Trash, the \"you/your\" written in this effect is changed to \"both player/both players'\"",
-   "Flash",
-   "During this turn, give a Spirit/Ultimate +3000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "ONCE",
+       "key": "rh",
+       "sameName": true,
+       "then": [
+        {
+         "do": "BY",
+         "ask": true,
+         "cost": {
+          "do": "BANISH_OWN_TRASH",
+          "n": 5,
+          "match": {
+           "familyAll": [
+            "Devotee"
+           ],
+           "family": [
+            "Astral Soul",
+            "Galaxian"
+           ]
+          }
+         },
+         "then": [
+          {
+           "do": "BOTH_RESET_HAND",
+           "n": 4
+          }
+         ]
+        },
+        {
+         "do": "BOTH_RESET_HAND",
+         "n": 4,
+         "own": true,
+         "if": {
+          "prev": false
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  }
  },
  {
   "id": "BSC49-099",

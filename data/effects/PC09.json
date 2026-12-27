@@ -1,5 +1,75 @@
 [
  {
+  "id": "PC09-X02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 0,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SWAP_HAND_WITH_FIELD",
+      "match": {
+       "name": [
+        "Oozora Akari"
+       ],
+       "type": "Spirit",
+       "costIn": [
+        4,
+        7
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "eachSpirit",
+      "match": {
+       "type": "Spirit",
+       "team": "Luminas"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Your Turn) (Once per Turn: Same Name) You can switch this card from the Hand with a Cost 4/7 \"Oozora Akari\" you control in the same condition. When you've done so, put a core from the Void each to every Luminas Spirit you control."
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "team": "Luminas"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "(Can't Stack) At the end of the battle of your Luminas Spirits, send an opposing Life to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "PC09-X03",
   "fxComplete": true,
   "effects": [

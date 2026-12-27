@@ -1,10 +1,5 @@
 const canPlaceFree = (p, inst) => { const k = CARDS[inst.id]; return (k.type === 'Spirit' || k.type === 'Ultimate' || k.type === 'Nexus') && summonOK(p, k) && minCores(k, p) <= coresAvailable(p); };
 const canPlaceBraveFree = (p, inst) => CARDS[inst.id].type === 'Brave' && !sumLocked(p, CARDS[inst.id]) && minCores(CARDS[inst.id], p) <= coresAvailable(p);  // v0.37: an effect may summon a Brave card as a Spirit (Lv1), without paying its cost
-function trashSummonLock(p, inst) {      // v422 OPP_TRASH_SUMMON_LOCK (Shimavajdra): the opponent summons from the Trash -> this turn the effects of their Spirits can't activate
-  if (!G || !p.trash.includes(inst)) return;
-  const foe = G.p[other(p.key)];
-  if (fieldList(foe).some(src => (CARDS[src.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'OPP_TRASH_SUMMON_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && fxIf(foe, p, e.if, { selfInst: src })))) { foe.fxLockTurn = G.turnNo; log(`${CARDS[inst.id].name}: the effects of ${poss(p)} Spirits can't activate during this turn.`); }
-}
 /* v450 STATIC NO_FREE_SUMMON (Onnendama BS61-008): a Spirit summoned by an effect other than a Burst/Magic resolving from the Burst zone must have its original cost paid (printed cost, no reduction), else it is not summoned. */
 const freeSummonLocked = (p, inst) => !!G && CARDS[inst.id].type === 'Spirit' && p.limbo !== inst && [p, G.p[other(p.key)]].some(side => !(side !== p && p.canSummon === G.turnNo) && fieldList(side).some(src => (CARDS[src.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'NO_FREE_SUMMON' && (!e.lv || e.lv.includes(lvNo(src))))));
 async function summonFree(p, inst, opts) {           // summon/deploy without paying the cost (Lv1 cores still come from your cores)
@@ -125,7 +120,7 @@ function parseBurst(b) {
   if (b.thenMain === true) o.thenMain = true;             // v0.47 Dana Draw: "Then, by paying the cost, activate the Main effect of this card"
   if (b.also != null) {                                   // v0.47 Dana Draw: "When your Scalostle Brave is summoned, if ..., you can immediately activate this set card"
     const x = b.also;
-    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
+    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT', 'COUNTER_UP'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
     o.also = { when: x.when, match: x.match || null };
     if (x.if != null) { const c = parseCond(x.if); if (c.error) return { error: 'burst.also: ' + c.error }; o.also.if = c.cond; }
   }

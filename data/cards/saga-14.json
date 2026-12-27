@@ -6709,16 +6709,90 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set (Either Attack Step) When your Hand is discarded via your \"Scarlet Flame\" family effect, your counter +1. Then, once per turn, you can draw a card.",
-   "[LV1][LV2][LV3] (Start of Your Attack Step) By discarding a \"Scarlet Flame\" family card from your Hand, during this turn, when the opponent uses a Magic card/Accel, after that effect resolves, send an opposing Life to the Trash."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "OWN_DISCARD",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "When your Hand is discarded via your \"Scarlet Flame\" family effect, your counter +1."
+   },
+   {
+    "trigger": "OWN_DISCARD",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "optional": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Then, once per turn, you can draw a card."
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "family": [
+         "Scarlet Flame"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "LIFE_ON_USE_TURN",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "By discarding a \"Scarlet Flame\" family card from your Hand, during this turn, when the opponent uses a Magic card/Accel, after that effect resolves, send an opposing Life to the Trash."
+   }
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
  },
  {
   "id": "BS65-009",
@@ -17305,16 +17379,65 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision Flash - (It can be activated while on Field)",
-   "█ By discarding this card, during this battle, an opposing Spirit/Ultimate can't activate its effects.",
-   "Flash",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", draw a card from the deckbottom.",
-   "Then, during this turn, either treat an opposing Spirit/Nexus as LV1, or treat an opposing Ultimate as LV3.",
-   "Then, put this card onto your Field."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "FX_OFF_PICK",
+      "until": "battle",
+      "ult": true
+     }
+    ],
+    "raw": "█ By discarding this card, during this battle, an opposing Spirit/Ultimate can't activate its effects."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DRAW_BOTTOM",
+     "n": 1,
+     "if": {
+      "hasNameAny": "The Phantom Partner, Palm"
+     }
+    },
+    {
+     "do": "TREAT_LV1",
+     "turn": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Nexus",
+       "Ultimate"
+      ]
+     },
+     "if": {
+      "hasNameAny": "The Phantom Partner, Palm"
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "hasNameAny": "The Phantom Partner, Palm"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS66-084",
@@ -25011,6 +25134,22 @@
   ],
   "effects": [
    {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "if": {
+     "hasNameAny": "Petit Stark"
+    },
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "prevent",
+      "pay": "summon",
+      "reduceAll": true
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, if you control any \"Petit Stark\", including being in Soul State/pre-advent condition, you can summon this card from the Hand, treating all reduction symbols as fulfilled. When you've done so, your Life isn't reduced."
+   },
+   {
     "trigger": "STATIC",
     "flag": "UNAFFECTED",
     "to": "self",
@@ -25025,15 +25164,56 @@
       "purple",
       "green"
      ]
-    }
+    },
+    "raw": "This Spirit is unaffected by opposing Red/Purple/Green effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green",
+      "yellow",
+      "blue"
+     ]
+    },
+    "raw": "Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Machine Contract"
+     ]
+    },
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green",
+      "yellow",
+      "blue"
+     ]
+    },
+    "raw": "Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your Life would be reduced by an opposing effect, if you control any \"Petit Stark\", including being in Soul State/pre-advent condition, you can summon this card from the Hand, treating all reduction symbols as fulfilled. When you've done so, your Life isn't reduced.",
-   "[LV2][LV3] Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
@@ -31528,17 +31708,112 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards.",
-   "[LV2][LV3] (When Attacks)",
-   "Destroy an opposing 7000 BP or less Spirit. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Terrestris\" from your Hand, without paying the cost."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Godzilla"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "rv",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "name": [
+        "Godzilla"
+       ],
+       "notName": [
+        "God Incarnate Godzilla"
+       ]
+      },
+      "orAll": {
+       "name": [
+        "S.P"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "rv",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "name": [
+        "Godzilla"
+       ],
+       "notName": [
+        "God Incarnate Godzilla"
+       ]
+      },
+      "orAll": {
+       "name": [
+        "S.P"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_TO_BOTTOM"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "hand",
+        "match": {
+         "name": [
+          "Godzilla Terrestris"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "Destroy an opposing 7000 BP or less Spirit. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Terrestris\" from your Hand, without paying the cost."
+   }
   ]
  },
  {
@@ -35298,19 +35573,105 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - (Either Attack Step)",
-   "By sending three cores from any of your \"Char\" Grandwalker Nexuses to the Void, pay two costs to summon this card from the Hand.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Ignoring the \"BP+\" of Braves, you can destroy an opposing 15000 BP or less Spirit/Ultimate.",
-   "[LV2][LV3] Flash - {{Funnel|12000}} (Either Attack Step)",
-   "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. By paying one cost, this effect can't be prevented by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "M",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 3,
+       "name": "Char",
+       "gw": true
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS",
+        "payN": 2
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) By sending three cores from any of your \"Char\" Grandwalker Nexuses to the Void, pay two costs to summon this card from the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "noBraveBp": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "Ignoring the \"BP+\" of Braves, you can destroy an opposing 15000 BP or less Spirit/Ultimate."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DESTROY_TOTAL",
+        "total": 12000,
+        "pierce": "all"
+       }
+      ]
+     },
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 12000,
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. By paying one cost, this effect can't be prevented by opposing effects."
+   }
   ]
  },
  {
