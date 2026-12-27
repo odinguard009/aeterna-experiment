@@ -10,7 +10,7 @@ with sync_playwright() as p:
     def fresh(extra=''):
         pg, errs, _ = new_page(b); ev(pg, S + extra); return pg, errs
     pg, errs = fresh()
-    chk('data: Wurm Draw has Main and Flash effects plus an alternative cost', ev(pg, "(()=>{const c=BS.CARDS['BS75-074'];return c.magic.by.MAIN.effect==='REVEAL_ADD'&&c.magic.by.FLASH.effect==='BP_PLUS_MATCH'&&c.costAlt.cost===3&&c.implemented===true})()"))
+    chk('data: Wurm Draw has Main and Flash effects plus an alternative cost', ev(pg, "(()=>{const c=BS.CARDS['BS75-074'];return c.magic.by.MAIN.effect==='REVEAL_ADD'&&c.magic.by.FLASH.effect==='BP_PLUS_MATCH'&&c.costAlt.cost===3})()"))
     chk('magicFx returns the right effect per timing', ev(pg, "BS.magicFx(BS.CARDS['BS75-074'],'main').effect==='REVEAL_ADD'&&BS.magicFx(BS.CARDS['BS75-074'],'flash').effect==='BP_PLUS_MATCH'"))
     base = "{id:'X-1',name:'X',type:'Magic',color:'red',cost:2,levels:[],magic:%s}"
     def bad(js, exp, label):

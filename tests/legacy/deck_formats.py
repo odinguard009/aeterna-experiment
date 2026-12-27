@@ -35,7 +35,7 @@ with sync_playwright() as p:
     pg.locator('[data-a=go-play]:visible').first.dispatch_event("click"); lb=pg.locator('#pl-fmt [aria-pressed=true]'); chk('format default ETERNAL','Eternal' in lb.inner_text())
     pg.click('#pl-fmt [data-v=standard]'); chk('toggles to STANDARD','Standard' in lb.inner_text())
     pg.reload(); pg.wait_for_timeout(300); pg.locator('[data-a=go-play]:visible').first.dispatch_event("click"); chk('format persisted','Standard' in pg.locator('#pl-fmt [aria-pressed=true]').inner_text())
-    pg.evaluate("BS.setFormat('eternal')")
+    pg.evaluate("(BS.setFormat('eternal'),SLOTS[ACTIVE_SLOT].fmt='eternal',1)")   # v0.284.0: the Deck Builder follows the format of the open deck
     # deck builder with banned card
     pg.evaluate("BS.importCards(%s)"%json.dumps(json.dumps(cards)))
     pg.locator('[data-a=go-deck]:visible').first.dispatch_event("click"); pg.wait_for_timeout(200)
