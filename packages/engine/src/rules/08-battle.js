@@ -47,6 +47,7 @@ async function doBattleInner(attKey, att) {
   /* a targeted attack is settled once every effect of the declaration has resolved; then the Flash Timing before the block is skipped and the target counts as declaring the block, exhausted or not (official Q&A BS31-048, BS37-047, BS49-X08) */
   const aimed = () => { const t = att.atkT && att.atkT.b === G.battleNo && D.spirits.includes(att.atkT.s) ? att.atkT.s : null; return t && att.noBlockTurn !== G.turnNo && !blockedByMark(att, t) && !noBlockLv(A, att, t) && !blockedInferior(D, att, t) && !unblockableLow(A, att, t) ? t : null; };
   if (twinOf(att) && twinOf(att).s && !(att.atkT && D.spirits.includes(att.atkT.s))) { const n = twinOf(att).s.find(x => D.spirits.includes(x)); if (n) att.atkT = { s: n, b: G.battleNo }; }
+  const round = async () => {      // one battle; Stampede and Emperor Road go on with another one before the battle ends (02zl nextRound)
   if (!aimed()) att = (await flashTiming(attKey, att, null))[0];
   if (G.over) return;
   if (G.battleCut === G.battleNo) { log('The battle ends immediately.'); io.view({ type: 'board' }); return; }
@@ -60,9 +61,9 @@ async function doBattleInner(attKey, att) {
   const twinB = !!tw && !tw.s && bound.length > 0, must = bound.length > 0 && (ultra || twinB || flagActive(A, 'MUST_BLOCK', att));
   const marked = bound.filter(b => b.mustB === G.battleNo);      // v0.185 MUST_BLOCK_OPP: only the marked Spirits are bound (and are the only choice)
   if (must) log(`${CARDS[att.id].name}: opposing Spirits must block if possible.`);
-  const needB = twinB ? Math.min(2, bound.length) : att.blockN && att.blockN.b === G.battleNo ? att.blockN.n : 1; let team = [];      // v477 BLOCK_MIN: block with N Spirits or not at all (BS46-X03)
-  if (blockers.length >= needB && !atkT) { blk = await askBlock(att, D, twinB ? bound : marked.length ? marked : blockers, must || marked.length > 0, twinB ? bound : marked.length ? marked : bound);
-    if (blk && needB > 1) { team = [blk]; while (team.length < needB) { const rest = (twinB ? bound : blockers).filter(x => !team.includes(x)), nx = await askBlock(att, D, rest, true, rest); if (!nx) break; team.push(nx); } if (team.length < needB) { team = []; blk = null; } else if (!twinB) blk = await pickFightingBlocker(A, att, team); } }   // v0.105.0 (M6 step 1): CPU seats answer the port too; cpuAnswer routes this pick to the same cpuChooseBlock
+  const bn = att.blockN && att.blockN.b === G.battleNo ? att.blockN : null, needB = twinB ? Math.min(2, bound.length) : bn ? bn.n : 1, enough = L => L.length >= needB && (!bn || !bn.lv || L.reduce((n, x) => n + lvNo(x), 0) >= bn.lv); let team = [];      // v477 BLOCK_MIN: block with N Spirits or not at all (BS46-X03)
+  if (enough(blockers) && !atkT) { blk = await askBlock(att, D, twinB ? bound : marked.length ? marked : blockers, must || marked.length > 0, twinB ? bound : marked.length ? marked : bound);
+    if (blk && !enough([blk])) { team = [blk]; while (!enough(team)) { const rest = (twinB ? bound : blockers).filter(x => !team.includes(x)), nx = await askBlock(att, D, rest, true, rest); if (!nx) break; team.push(nx); } if (!enough(team)) { team = []; blk = null; } else if (!twinB) blk = await pickFightingBlocker(A, att, team); } }   // v0.105.0 (M6 step 1): CPU seats answer the port too; cpuAnswer routes this pick to the same cpuChooseBlock
   if (atkT) { blk = atkT; if (tw && tw.s) team = tw.s.filter(x => D.spirits.includes(x)); }
   let pair = tw && blk ? (team.length ? team.slice() : [blk]) : null;      // Consecutive Blade: both battle at once
   if (blk && !atkT && !(await payAbTax(D, blk, 'block'))) blk = null;
@@ -79,7 +80,6 @@ async function doBattleInner(attKey, att) {
     while (pair && !G.over && A.spirits.includes(att)) {      // the other one is still battling: the Flash Timing goes on with it
       const fell = pair.filter(b => b.lostB === G.battleNo && !D.spirits.includes(successor(D, b) || b)), left = pair.map(b => successor(D, b) || b).filter(b => D.spirits.includes(b)); pair = left;
       if (tw.s) await twinLife(A, D, att, tw, fell.length, lvNo(att)); if (G.over || D.spirits.includes(blk) || !left.length) break; blk = G.blocker = left[0]; [att, blk] = await flashTiming(attKey, att, blk); }
-    if (G.over) return;
     if (G.over) return;
     if (G.battleCut === G.battleNo) { log('The battle ends immediately.'); io.view({ type: 'board' }); return; }
     if (!A.spirits.includes(att) || !D.spirits.includes(blk)) { log('The battle ends: a fighting Spirit left the field.'); io.view({ type: 'board' }); return; }
@@ -120,6 +120,8 @@ async function doBattleInner(attKey, att) {
   await maybeBurst(D, 'LIFE_DECREASE', { attacker: att });
   await flushBursts();
   io.view({ type: 'board' });
+  };
+  do await round(); while (await nextRound(A, D, att));
 }
 /* Burst: a face-down card in the Burst Area flips when its condition happens. All effects are engine actions (card.burst = {when, actions}). */
 /* v670 Life reduced by an effect (not by the attack itself): the "when your / the opposing Life is reduced" effects answer too, before the Burst. lifeFx 'any' = "when the opposing Life is reduced",

@@ -10768,17 +10768,71 @@
   "mechanics": [
    "Twinkle Clash"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card's cost is the same as your Life.",
-   "[LV1][LV2][LV3] Twinkle Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. When blocked, you can Advent a card from your Hand onto this Spirit, without sending the (Soul Core) to the Trash.",
-   "[LV2][LV3] (Your Attack Step) When you would Advent an \"Astral Dragon\" family Spirit card onto this Spirit, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "6"
   ],
-  "rcode": "CP"
+  "rcode": "CP",
+  "costLife": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "actions": [
+     {
+      "do": "ADVENT_CARD",
+      "who": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "onto": "self",
+      "free": "keep"
+     }
+    ],
+    "self": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ADVENT_SOURCE",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astral Dragon"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS41-CP05",
@@ -12012,17 +12066,73 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Your Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Great Twinkle Navigation (When Advents) You can add any number of your Nexuses to beneath your Spirits with Advent as pre-advent cards. When you've done so, for each of such Nexuses, destroy an opposing Spirit.",
-   "During Advent [LV2][LV3] (When Attacks) When this Spirit wasn't blocked, for each pre-Advent card it has, it gains an extra Blue symbol."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "6"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOUR_ATTACK",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "PREADVENT_ADD",
+      "from": "nexus",
+      "onto": {
+       "keyword": "Advent",
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Added"
+       }
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "per": {
+       "type": "Under"
+      }
+     }
+    ],
+    "self": true,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS41-XX01",
@@ -25202,17 +25312,80 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|During Advent|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2][LV3] (Your Attack Step) When the opponent uses a Magic card/Accel, before the effect activates, by adding an \"Ancient Dragon\" family card from your Hand as a pre-advent card underneath this Spirit, negate that effect.",
-   "[LV2][LV3] Flash - Twinkle Dragonpulse (When Attacks) By summoning one \"Siegfried\"-named pre-advent card underneath this Spirit without paying the cost, send an opposing Life to their Reserve."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "advented": true
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NEGATE_USE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "cost": {
+     "do": "PREADVENT_ADD",
+     "from": "hand",
+     "n": 1,
+     "match": {
+      "family": [
+       "Ancient Dragon"
+      ]
+     }
+    },
+    "if": {
+     "advented": true,
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "under",
+      "match": {
+       "name": [
+        "Siegfried"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "selfAttacking": true
+    }
+   }
+  ]
  },
  {
   "id": "BS43-X02",
@@ -25370,17 +25543,53 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this card from your Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Flash - (Either Attack Step) You can add as many of your Spirits as pre-Advent cards underneath this Spirit. When you've done so, refresh this Spirit.",
-   "[LV2][LV3] Twinkle Body Substitution When this Spirit would become the target of an opposing effect, you can summon a pre-advent card underneath this Spirit, without paying the cost. Then, change the target of that effect to that Spirit only."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "targetSummon": {
+   "under": true,
+   "lv": 2
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "PREADVENT_ADD",
+      "from": "field",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS43-X04",

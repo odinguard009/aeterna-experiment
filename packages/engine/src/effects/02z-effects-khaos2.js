@@ -110,7 +110,7 @@ FX_ACTIONS.MAGIC_RELIEF_EXHAUST = { chk: a => Object.keys(a).every(k => ['do', '
 /* v529 STATIC COST_PLUS {n, match}: "(Either Attack Step) the cost of every <match> Spirit in refreshed state you control gets +n" (BS73-070). ccost(card, inst) is the printed cost plus this bonus; fxMatch costGe/costLe read it (a direct CARDS[].cost check elsewhere does not). */
 STATIC_FLAGS.push('COST_PLUS');
 /* a Nexus combined with a Saga Brave also has the Brave's Family (manual p. 38-39); a braved Spirit does not (p. 35) */
-const cfam = (card, inst) => (card.families || []).concat(inst && inst.brave && card.type === 'Nexus' ? bravesOf(inst).flatMap(b => CARDS[b.id].families || []) : []);
+const cfam = (card, inst) => (card.families || []).concat(card.alsoNamed && card.alsoNamed.families || [], inst && inst.brave && card.type === 'Nexus' ? bravesOf(inst).flatMap(b => CARDS[b.id].families || []) : []);
 /* a combined Spirit / Nexus also has its Brave's colours and symbols (official Q&A BS12-X04, BS51-084; manual p. 33-34) */
 function ccolors(card, inst) {
   if (inst && noColNow(inst)) return [];
@@ -124,14 +124,15 @@ function csymbols(card, inst) {
   _csym = true; try { return attackSymbols(inst); } finally { _csym = false; }
 }
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
+  const own = card.costLife && inst && G && [G.p.player, G.p.opponent].find(q => q && q.spirits.includes(inst)), cost = own ? own.life : card.cost;      // card field costLife: "this card's cost is the same as your Life"
   const bc = noBrave ? 0 : bravesOf(inst).reduce((n, b) => n + (braveCost0(b) ? 0 : CARDS[b.id].cost || 0), 0);      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
-  if (!inst || !G || G.step !== 5) return card.cost + bc;
+  if (!inst || !G || G.step !== 5) return cost + bc;
   const turnUp = costPlusTurn(card, inst);
-  if (card.type !== 'Spirit') return card.cost + turnUp + bc;
-  const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
+  if (card.type !== 'Spirit') return cost + turnUp + bc;
+  const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return cost + bc;
   let n = turnUp; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && (!e.if || fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) && (e.to === 'self' ? f === inst : e.match.name ? fxMatch(card, { name: e.match.name, notName: e.match.notName }, inst) : !inst.exhausted && (card.families || []).some(x => (e.match.family || []).includes(x)))) n += e.n;      // to self: exhausted too (BSC49-019)
-  return card.cost + n + bc;
+  return cost + n + bc;
 }
 
 /* v530 Field Flash: a resolved Magic marked inst.toBottom goes to the deckbottom, inst.toField onto the Field (p.fieldMag, activatable via zone:'field' ACTIVATE; cost {discardSelf:true} moves it to the Trash). */

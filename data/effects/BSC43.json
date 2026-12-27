@@ -1229,6 +1229,45 @@
   }
  },
  {
+  "id": "BSC43-RV007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "team": "CoZ12"
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "BLOCK_MIN",
+      "lv": 4,
+      "who": "attacker"
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "team": "CoZ12"
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC43-RV009",
   "fxComplete": false,
   "residual": [

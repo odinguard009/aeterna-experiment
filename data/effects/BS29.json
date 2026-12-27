@@ -1332,18 +1332,77 @@
   ],
   "summonIf": {
    "ctrl": {
-    "n": 1,
     "type": "Spirit",
+    "n": 1,
     "colors": [
      "red"
     ]
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV3][LV4][LV5] Great Unsheathe (When Summoned) You can summon up to two \"Exalted Sword\" family Brave cards that can brave with this Ultimate from your Hand, without paying the cost.",
-   "[LV3][LV4][LV5] This Ultimate can brave with up to two Braves.",
-   "During Brave Ultimate Trigger When Ultimate Trigger hits, for each Brave on this Ultimate, destroy an opposing Spirit. utb"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_KIN",
+      "by": "brave",
+      "n": 2,
+      "match": {
+       "family": [
+        "Exalted Sword"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 2,
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "BraveOnAttacker"
+       }
+      },
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     4,
+     5
+    ],
+    "if": {
+     "selfBraved": true
+    }
+   }
   ]
  },
  {

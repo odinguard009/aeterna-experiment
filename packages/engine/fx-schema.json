@@ -88,7 +88,8 @@
   "SOUL_DRIVEN",
   "BRAVED",
   "OPP_EACH_STEP",
-  "ACCEL_USED"
+  "ACCEL_USED",
+  "OPP_BLOCKER_LOST"
  ],
  "conditions": [
   "advented",
@@ -411,7 +412,10 @@
   "REMAIN_VOID",
   "MIRAGE_TRANCE",
   "MIRAGE_SYNCHRO",
-  "DEPLETE_NO_FX"
+  "DEPLETE_NO_FX",
+  "REMAIN_DRAW",
+  "NEGATE_USE",
+  "RETURN_LIFE"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -674,6 +678,7 @@
   "contractAdvent",
   "cost",
   "costAlt",
+  "costLife",
   "costPer",
   "deckSummon",
   "desc",
@@ -719,6 +724,7 @@
   "reductionAllColors",
   "reductionAlso",
   "residual",
+  "revealAs",
   "revive",
   "shamanReduction",
   "soulBurst",
@@ -870,7 +876,9 @@
   },
   "BLOCK_MIN": {
    "fields": [
-    "n"
+    "lv",
+    "n",
+    "who"
    ]
   },
   "BLOCK_TAX": {
@@ -1116,6 +1124,12 @@
     "small"
    ]
   },
+  "CHAIN_BATTLES": {
+   "fields": [
+    "lv",
+    "n"
+   ]
+  },
   "CHANGE_BOUNCE_OPP": {
    "fields": [
     "noNexus",
@@ -1341,6 +1355,7 @@
     "lifeBoost",
     "match",
     "n",
+    "nPer",
     "nexus",
     "noBraveBp",
     "noBraveCost",
@@ -2211,6 +2226,11 @@
     "then"
    ]
   },
+  "ON_TARGET_LOST": {
+   "fields": [
+    "then"
+   ]
+  },
   "OPP_BOUNCE_OR_NOBLOCK": {
    "fields": []
   },
@@ -2494,6 +2514,14 @@
   },
   "PEEK_OPP_BURST": {
    "fields": []
+  },
+  "PREADVENT_ADD": {
+   "fields": [
+    "from",
+    "match",
+    "n",
+    "onto"
+   ]
   },
   "PREADVENT_REFRESH": {
    "fields": []
@@ -2990,6 +3018,13 @@
   "SPIRIT_TO_DECKTOP": {
    "fields": []
   },
+  "STAMPEDE": {
+   "fields": [
+    "any",
+    "mill",
+    "sure"
+   ]
+  },
   "SUBJECT_BOOST": {
    "fields": [
     "n",
@@ -3036,7 +3071,9 @@
   "SUMMON_KIN": {
    "fields": [
     "by",
-    "match"
+    "match",
+    "n",
+    "total"
    ]
   },
   "SUMMON_MIRAGE_SELF": {
@@ -3073,6 +3110,7 @@
   },
   "SUMMON_THIS": {
    "fields": [
+    "countKeep",
     "free",
     "gw",
     "mark",
@@ -3286,7 +3324,9 @@
    "fields": []
   },
   "TREAT_HIGHEST_ALL": {
-   "fields": []
+   "fields": [
+    "self"
+   ]
   },
   "TREAT_LV1": {
    "fields": [

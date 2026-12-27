@@ -1993,11 +1993,68 @@
   "mechanics": [
    "High Speed - Mystery"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed - Mystery Including being in Soul State/pre-advent condition, while you control any \"The PartnerBug Gataru\", you can summon this card from the Hand by paying costs from your Reserve, or paying costs from your count to your Trash such that your count won't be less than four.",
-   "[LV1][LV2] (When Summoned) Heavy exhaust an opposing Spirit/Ultimate. Then, if you have 6 counters or more, refresh all your “Gataru”/“Grün∴Baum\".",
-   "[LV2] (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "countKeep": 4
+     }
+    ],
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "hasNameAny": "PartnerBug Gataru"
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "name": [
+        "Gataru",
+        "Grün∴Baum"
+       ]
+      },
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Jade Thunder"
+     ]
+    }
+   }
   ]
  },
  {

@@ -1419,11 +1419,65 @@
   "mechanics": [
    "Twinkle Clash"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card's cost is the same as your Life.",
-   "[LV1][LV2][LV3] Twinkle Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. When blocked, you can Advent a card from your Hand onto this Spirit, without sending the (Soul Core) to the Trash.",
-   "[LV2][LV3] (Your Attack Step) When you would Advent an \"Astral Dragon\" family Spirit card onto this Spirit, send an opposing Life to the Reserve."
+  "fxComplete": true,
+  "costLife": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "actions": [
+     {
+      "do": "ADVENT_CARD",
+      "who": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "onto": "self",
+      "free": "keep"
+     }
+    ],
+    "self": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ADVENT_SOURCE",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astral Dragon"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -1823,11 +1877,67 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Your Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Great Twinkle Navigation (When Advents) You can add any number of your Nexuses to beneath your Spirits with Advent as pre-advent cards. When you've done so, for each of such Nexuses, destroy an opposing Spirit.",
-   "During Advent [LV2][LV3] (When Attacks) When this Spirit wasn't blocked, for each pre-Advent card it has, it gains an extra Blue symbol."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOUR_ATTACK",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "PREADVENT_ADD",
+      "from": "nexus",
+      "onto": {
+       "keyword": "Advent",
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Added"
+       }
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "per": {
+       "type": "Under"
+      }
+     }
+    ],
+    "self": true,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "advented": true
+    }
+   }
   ]
  }
 ]

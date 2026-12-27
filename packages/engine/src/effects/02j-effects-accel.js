@@ -41,9 +41,9 @@ async function useAccel(p, inst, idx, plan, timing) {
   log(`${who(p)} ${p.cpu ? 'uses' : 'use'} the Accel effect of ${card.name} (paid ${c}): ${fxDescribe(e)}.`);
   checkDepletion(p);
   const prev = p.limbo; p.limbo = inst;                    // the card is revealed while its effect resolves (in no zone)
-  try { io.view({ type: 'board' }); await wait(300); await asResolving(() => runActions({ p, opp, src: inst, ctx: {} }, e, 'ACCEL')); }
+  let neg = false; try { io.view({ type: 'board' }); await wait(300); neg = await negateUse(p, opp, inst); if (!neg) await asResolving(() => runActions({ p, opp, src: inst, ctx: {} }, e, 'ACCEL')); }
   finally { if (p.limbo === inst) p.limbo = prev; }
-  if (G && e.discard) { if (!p.spirits.includes(inst) && !p.trash.includes(inst) && !p.removed.includes(inst)) { p.trash.push(inst); log(`${card.name} is discarded to the Trash.`); } }      // v512 discard: not Removed
+  if (G && (e.discard || neg)) { if (!p.spirits.includes(inst) && !p.trash.includes(inst) && !p.removed.includes(inst)) { p.trash.push(inst); log(`${card.name} is discarded to the Trash.`); } }      // v512 discard: not Removed
   else if (G && !p.removed.includes(inst) && !p.spirits.includes(inst)) { toRemoved(p, inst); log(`${card.name} is put onto the Removed Zone (Accel).`); }
   checkDepletion(p); checkDepletion(opp);
   io.view({ type: 'board' }); await wait(300); await fireFx(p, 'ACCEL_USED', null, { subject: inst }); await flushBursts();

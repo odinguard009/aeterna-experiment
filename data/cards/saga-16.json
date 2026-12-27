@@ -5260,17 +5260,98 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash -  {{Mani|\"Contractor Artemis\" & C5 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] {{Seal|Moonlight Seal}} (When Manifests/Attacks)",
-   "(Once per Turn: Same Name) If you control any \"Contractor Artemis\", you can send the  from this Spirit/your Trash to your Life.",
-   "[LV2][LV3] Grand Leap (When Attacks/Blocks)",
-   "You can return an opposing Spirit/Ultimate to the deckbottom.",
-   "{{Seal|During Seal}} Then, +1 core each to every \"Artemis\" Grandwalker Nexus you control, and you can send an opposing Life to the Reserve."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "manifest": {
+   "name": "Contractor Artemis",
+   "counterGe": 5,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "selfOrTrash"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "seal",
+    "if": {
+     "hasNameAny": "Contractor Artemis"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "selfOrTrash"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "seal",
+    "if": {
+     "hasNameAny": "Contractor Artemis"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "name": [
+        "Artemis"
+       ],
+       "familyAll": [
+        "Grandwalker"
+       ]
+      },
+      "if": {
+       "sealed": true
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "may": true,
+      "if": {
+       "sealed": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true
+   }
+  ]
  },
  {
   "id": "BS72-CX01",
@@ -28513,16 +28594,91 @@
   "mechanics": [
    "Soul Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}} Summon this card without paying the cost. Then, return a \"Rekka\"/\"Ninja Gale\" family card from your Trash to the Hand.",
-   "[LV1][LV2][LV3] True Infinite Flame (Your Attack Step) When your Red/Green Spirit attacks, you can target and attack an opposing Spirit/Ultimate, and during this battle, the opponent can't activate Burst effects. When the specified target is depleted/destroyed, either refresh the attacking Spirit, or, for each symbol the attacking Spirit has, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "RETURN_TRASH",
+     "n": 1,
+     "match": {
+      "family": [
+       "Rekka",
+       "Ninja Gale"
+      ]
+     },
+     "anyType": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT_ALLY"
+     },
+     {
+      "do": "NO_BURST_BATTLE",
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "ON_TARGET_LOST",
+      "then": [
+       {
+        "do": "CHOOSE_ONE",
+        "options": [
+         [
+          {
+           "do": "REFRESH_SPIRIT",
+           "subject": true
+          }
+         ],
+         [
+          {
+           "do": "LIFE_TO_RESERVE",
+           "n": 1,
+           "timesPer": {
+            "n": 1,
+            "per": {
+             "type": "AttackerSymbol"
+            }
+           }
+          }
+         ]
+        ]
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "red",
+      "green"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS75-RV002",

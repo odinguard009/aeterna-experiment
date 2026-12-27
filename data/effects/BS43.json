@@ -2162,11 +2162,74 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|During Advent|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During Advent [LV1][LV2][LV3] (Your Attack Step) When the opponent uses a Magic card/Accel, before the effect activates, by adding an \"Ancient Dragon\" family card from your Hand as a pre-advent card underneath this Spirit, negate that effect.",
-   "[LV2][LV3] Flash - Twinkle Dragonpulse (When Attacks) By summoning one \"Siegfried\"-named pre-advent card underneath this Spirit without paying the cost, send an opposing Life to their Reserve."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "advented": true
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NEGATE_USE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "cost": {
+     "do": "PREADVENT_ADD",
+     "from": "hand",
+     "n": 1,
+     "match": {
+      "family": [
+       "Ancient Dragon"
+      ]
+     }
+    },
+    "if": {
+     "advented": true,
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "under",
+      "match": {
+       "name": [
+        "Siegfried"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "selfAttacking": true
+    }
+   }
   ]
  },
  {
@@ -2257,11 +2320,47 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this card from your Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Flash - (Either Attack Step) You can add as many of your Spirits as pre-Advent cards underneath this Spirit. When you've done so, refresh this Spirit.",
-   "[LV2][LV3] Twinkle Body Substitution When this Spirit would become the target of an opposing effect, you can summon a pre-advent card underneath this Spirit, without paying the cost. Then, change the target of that effect to that Spirit only."
+  "fxComplete": true,
+  "targetSummon": {
+   "under": true,
+   "lv": 2
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "PREADVENT_ADD",
+      "from": "field",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true
+    }
+   }
   ]
  },
  {

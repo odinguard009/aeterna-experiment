@@ -282,7 +282,7 @@ async function fxPickRaw(c, cands, text) {
   const uid = await pickFromField({ text, uids: cands.map(t => t.uid) }, c.p.key);
   return cands.find(t => t.uid === uid) || cands[0];
 }
-async function tenmaRedirect(c, t) {
+let tenmaRedirect = async function (c, t) {
   const owner = G.p[other(c.p.key)];
   if (G.over || c.opp !== owner || !owner.spirits.includes(t)) return t;
   const fams = CARDS[t.id].families || [];

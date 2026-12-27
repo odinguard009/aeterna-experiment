@@ -9020,16 +9020,49 @@
   "mechanics": [
    "Emperor Road"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Red/White \"Proximate\"/\"Astroblazer\" family Spirits you control can't be returned to the Hand/deck by opposing effects. When those Spirits would return to the Hand/deck by opposing effects, send an opposing Life to the Trash.",
-   "[LV2][LV3] Emperor Road (When Attacks) Once per turn, this Spirit can battle up to four times in a row. (Before the end of battle, you can carry out another battle from the before-block Flash Timing (Max. 3 times).)"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "8"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "RETURN_LIFE",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Proximate",
+      "Astroblazer"
+     ],
+     "color": [
+      "red",
+      "white"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHAIN_BATTLES",
+      "n": 4,
+      "lv": 2
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-X02",

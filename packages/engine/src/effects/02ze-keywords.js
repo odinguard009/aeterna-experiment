@@ -100,12 +100,16 @@ async function zeroCounter(p, inst) {
   const by = FX_CUR || { p }; if (G.over || by.burst || !['Spirit', 'Brave'].includes(CARDS[inst.id].type)) return;
   await reactNow(G.p[other(by.p.key)], 'OPP_FREE_SUMMON', { subject: inst });
 }
-/* SUMMON_KIN {by:'family'|'brave', match}: summon a card from your Hand that shares a family with this Spirit (Summon Bolt) / a Brave that can be combined with it (Unsheathe), without paying the cost */
-FX_ACTIONS.SUMMON_KIN = { chk: a => kwKeys(a, ['by', 'match']) && ['family', 'brave'].includes(a.by) && (a.match == null || hasMatch(a.match)), txt: a => `summon ${a.by === 'brave' ? 'a Brave that fits this Spirit' : 'a Spirit of the same family'} from your Hand without paying the cost`,
-  cards: (c, a) => { const f = () => c.p.hand.filter(h => fxMatch(CARDS[h.id], a.match) && (a.by === 'brave' ? canPlaceBraveFree(c.p, h) && braveFits(h, c.src) : CARDS[h.id].type === 'Spirit' && cfam(CARDS[h.id], h).some(x => cfam(CARDS[c.src.id], c.src).includes(x)) && canPlaceFree(c.p, h)));
+/* SUMMON_KIN {by:'family'|'brave'|'any', match, n?, total?}: summon a card from your Hand that shares a family with this Spirit (Summon Bolt) / a Brave that can be combined with it (Unsheathe) / a matching Brave ('any'), without paying the cost; n = up to so many, total = any number whose costs add up to so much */
+FX_ACTIONS.SUMMON_KIN = { chk: a => kwKeys(a, ['by', 'match', 'n', 'total']) && ['family', 'brave', 'any'].includes(a.by) && (a.by === 'any' ? hasMatch(a.match) : a.match == null || hasMatch(a.match)) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 9)) && (a.total == null || (Number.isInteger(a.total) && a.total >= 1 && a.total <= 30)),
+  txt: a => `summon ${a.total ? `Braves with a total cost of ${a.total} or less` : a.by === 'family' ? 'a Spirit of the same family' : `${a.n ? 'up to ' + a.n : 'a'} Brave${a.n ? 's' : ''}${a.by === 'brave' ? ' that fit this card' : ''}`} from your Hand without paying the cost`,
+  cards: (c, a, left) => { const f = () => c.p.hand.filter(h => fxMatch(CARDS[h.id], a.match) && (left == null || CARDS[h.id].cost <= left) && (a.by === 'family' ? CARDS[h.id].type === 'Spirit' && cfam(CARDS[h.id], h).some(x => cfam(CARDS[c.src.id], c.src).includes(x)) && canPlaceFree(c.p, h) : CARDS[h.id].type === 'Brave' && canPlaceBraveFree(c.p, h) && (a.by === 'any' || braveFits(h, c.src))));
     return a.by === 'family' && c.p.spirits.includes(c.src) ? asIfReturned(c.p, [c.src], f) : f(); },
-  can: (c, a) => FX_ACTIONS.SUMMON_KIN.cards(c, a).length > 0,
-  run: async (c, a) => { const L = FX_ACTIONS.SUMMON_KIN.cards(c, a), k = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Summon which card without paying the cost?', true); c.ctx.did = !!k && await summonFree(c.p, k); } };
+  can: (c, a) => FX_ACTIONS.SUMMON_KIN.cards(c, a, a.total).length > 0,
+  run: async (c, a) => { let k = 0, left = a.total, any = false;
+    while (k < (a.total ? 20 : a.n || 1)) { const L = FX_ACTIONS.SUMMON_KIN.cards(c, a, left), t = !L.length ? null : c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Summon which card without paying the cost?${left != null ? ` (total cost left: ${left})` : ''}`, true);
+      if (!t || !await summonFree(c.p, t)) break; k++; any = true; if (left != null) left -= CARDS[t.id].cost; if (G.over) break; }
+    c.ctx.did = any; } };
 /* SUMMON_THIS {payN, reduce, mark}: "you can summon this card at Cost 4 (blue blue blue)": payN with its own reduction symbols; mark: how it came (condition viaMark), e.g. "armed" for Armed Intervention */
 { const X = FX_ACTIONS.SUMMON_THIS, { chk, costN, run } = X, rest = a => { const q = Object.assign({}, a); delete q.reduce; delete q.mark; return q; };
   X.chk = a => (a.reduce == null || (a.payN != null && Object.entries(a.reduce).every(([k, n]) => COLORS.includes(k) && Number.isInteger(n) && n > 0))) && (a.mark == null || (typeof a.mark === 'string' && !!a.mark)) && chk(rest(a));

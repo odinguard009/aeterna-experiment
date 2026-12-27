@@ -42,7 +42,7 @@ async function soulStayOffer(p, i, zn) {
   if (!removeFrom(p.soulState, i)) return;
   i.inSoulState = false; fdDrop(p, i); p[zn].push(i); log(`${k.name} goes to the ${where}.`); io.view({ type: 'board' });
 }
-function bounceCard(owner, t, to) {                   // return a field card to the Hand or the bottom of the Deck (cores go to the Reserve)
+let bounceCard = function (owner, t, to) {                   // return a field card to the Hand or the bottom of the Deck (cores go to the Reserve)
   const wasSpirit = owner.spirits.includes(t); if (wasSpirit) t.lostLv = lvIndex(t);
   if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key && (flagActive(owner, 'REMAIN_RETURN', t) || leaveHook(owner, t, 'returned', false))) { t.exhausted = true; log(`${CARDS[t.id].name} remains on the Field, exhausted.`); return; }      // v404
   t.lostEx = t.exhausted; if (!removeFrom(owner.spirits, t)) removeFrom(owner.nexus, t);

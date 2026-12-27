@@ -1197,14 +1197,64 @@
   "mechanics": [
    "Sky Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When revealed from the deck by your Green effect, this card is also treated as a \"Worldswalker\" family Brave card.",
-   "[LV1][LV2] (When Deployed)",
-   "Put two cores from the Void to any of your \"Sky\"-named Spirits/Ultimates.",
-   "[LV2] {{Seal|Sky Seal}} (Your Turn)",
-   "When your \"Sky\"-named Spirit/Ultimate is summoned, you can send the  from your Reserve to your Life.",
-   "This effect can only be used once per turn."
+  "fxComplete": true,
+  "revealAs": {
+   "color": "green",
+   "type": "Brave",
+   "families": [
+    "Worldswalker"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "match": {
+       "name": [
+        "Sky"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "reserve"
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "match": {
+     "name": [
+      "Sky"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
+   }
   ]
  },
  {

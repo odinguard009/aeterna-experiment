@@ -126,7 +126,7 @@ const symSetOn = i => !!i.symSet && i.symSet.turn === G.turnNo && (!i.symSet.bat
 const attackSymbols = i => { if (symAllColorsOn(i)) return 6;
   const z = i.symZeroColor && i.symZeroColor.turn === G.turnNo ? i.symZeroColor.color : null;
   const base = symZeroOn(i) ? 0 : symSetOn(i) ? i.symSet.n : (Math.max(0, (CARDS[i.id].symbols || 0) + bravesOf(i).reduce((n, b) => n + (CARDS[b.id].symbols || 0), 0)) + extraSymbolsOf(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i).length) + (i.symLockBattle != null && i.symLockBattle === G.battleNo ? (i.symLockN || 0) : (i.symBattle || 0) + symTurnCols(i).length);
-  const lost = i.symLoseTurn === G.turnNo ? 1 : 0;      // v0.205 SYMBOL_LOSE_OPP: "it loses one of its symbols" (the owner's choice of symbol does not change the count)
+  const lost = i.symLoseTurn === G.turnNo ? 1 : 0;      // v0.205 SYMBOL_LOSE_OPP: "it loses one of its symbols" (whichever symbol the owner picks)
   return Math.max(0, (z && symbolAttrs(CARDS[i.id]).some(a => [].concat(a).includes(z)) ? Math.max(0, base - 1) : base) - lost); };
 /* Symbols (Eternal rule manual VER.17.0): each printed symbol has one or more attributes.
    colour; "ultimate" (Ultimates, p. 39: reduces only Ultimate reduction symbols); "god" (Grandwalker Nexuses, p. 42: never reduces the six colours);
@@ -230,7 +230,7 @@ function summonSymbols(p, card) {
 const hasExSym = t => !!CARDS[t.id] && (CARDS[t.id].exSymbols > 0 || (!!t.exMark && !!G && t.exMark.turn === G.turnNo && t.exMark.step === G.step));
 /* v0.186 STATIC HAND_COST {n, match} ("The cost of all <family> Spirit cards in your Hand becomes N"): the base cost of a matching card the owner pays for */
 function handCostSet(p, card) {
-  if (!G) return null; const opp = G.p[other(p.key)];
+  if (!G) return null; if (card.costLife) return p.life; const opp = G.p[other(p.key)];
   for (const src of fieldList(p)) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'HAND_COST' && !(e.lv && !e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, opp, e.if, { selfInst: src })) return e.n;
@@ -570,7 +570,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   await bpReachedCheck(p, 'base');
   const prevLimbo = p.limbo; if (!fromBurst) p.limbo = inst;   // the card being resolved is in no zone: count it while its effect runs (SIM invariants)
   try {
-    if (!fromBurst && await magicWallNegate(p, opp, inst)) { /* v392 negated */ }
+    if (!fromBurst && (await magicWallNegate(p, opp, inst) || await negateUse(p, opp, inst))) { /* negated */ }
     else if (m && m.effect) {
       const fx = MAGIC_FX[m.effect], t = ch.target;
       if (!fx.side) await fx.apply(p, opp, null, m.value, m, inst);

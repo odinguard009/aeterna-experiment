@@ -1433,10 +1433,43 @@
   "mechanics": [
    "Emperor Road"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Red/White \"Proximate\"/\"Astroblazer\" family Spirits you control can't be returned to the Hand/deck by opposing effects. When those Spirits would return to the Hand/deck by opposing effects, send an opposing Life to the Trash.",
-   "[LV2][LV3] Emperor Road (When Attacks) Once per turn, this Spirit can battle up to four times in a row. (Before the end of battle, you can carry out another battle from the before-block Flash Timing (Max. 3 times).)"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "RETURN_LIFE",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Proximate",
+      "Astroblazer"
+     ],
+     "color": [
+      "red",
+      "white"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHAIN_BATTLES",
+      "n": 4,
+      "lv": 2
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {

@@ -22597,16 +22597,76 @@
     "type": "Ultimate"
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Double Ultimate Trigger For each Ultimate Trigger hit, this Ultimate gains an extra Red symbol. Double Hit Also, when it hits twice, destroy every opposing 5000 BP or less Spirit. wutb",
-   "[LV4][LV5][LV6] Ultimate Energy (Your Attack Step) Besides \"Ultimate-Mugendragon\", every \"Incarnate\"/\"Next Generation\" family Ultimate you control gains an extra Red symbol."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "5"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 2
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "per": {
+       "type": "UtHits"
+      },
+      "if": {
+       "utHit": true
+      }
+     },
+     {
+      "do": "DESTROY",
+      "all": true,
+      "bpLe": 5000,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 2
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "color": "red",
+    "n": 1,
+    "lv": [
+     4,
+     5,
+     6
+    ],
+    "match": {
+     "type": "Ultimate",
+     "family": [
+      "Incarnate",
+      "Next Generation"
+     ],
+     "notName": [
+      "=Ultimate-Mugendragon"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS28-X04",
@@ -26838,21 +26898,80 @@
   ],
   "summonIf": {
    "ctrl": {
-    "n": 1,
     "type": "Spirit",
+    "n": 1,
     "colors": [
      "red"
     ]
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV3][LV4][LV5] Great Unsheathe (When Summoned) You can summon up to two \"Exalted Sword\" family Brave cards that can brave with this Ultimate from your Hand, without paying the cost.",
-   "[LV3][LV4][LV5] This Ultimate can brave with up to two Braves.",
-   "During Brave Ultimate Trigger When Ultimate Trigger hits, for each Brave on this Ultimate, destroy an opposing Spirit. utb"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_KIN",
+      "by": "brave",
+      "n": 2,
+      "match": {
+       "family": [
+        "Exalted Sword"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 2,
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "BraveOnAttacker"
+       }
+      },
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     4,
+     5
+    ],
+    "if": {
+     "selfBraved": true
+    }
+   }
+  ]
  },
  {
   "id": "BS29-X04",
@@ -39734,16 +39853,66 @@
   "mechanics": [
    "Ultimate Unsheathe"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Sumcon|You control one or more Cost 3 or higher Spirit}}",
-   "Ultimate Unsheathe",
-   "You can summon any number of \"Exalted Sword\" family Brave cards from your Hand, up to a total cost of 7.",
-   "When a Brave is summoned via this effect, draw a card.",
-   "When Braved [LV4][LV5] (When Brave Attacks)",
-   "During this turn, all your Brave Ultimates gain +3000 BP."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "summonIf": {
+   "ctrl": {
+    "type": "Spirit",
+    "n": 1,
+    "costGe": 3
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_KIN",
+      "by": "any",
+      "total": 7,
+      "match": {
+       "family": [
+        "Exalted Sword"
+       ]
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "own",
+      "match": {
+       "type": "Ultimate",
+       "hasBrave": true
+      }
+     }
+    ],
+    "lv": [
+     4,
+     5
+    ],
+    "if": {
+     "selfBraved": true
+    }
+   }
+  ]
  },
  {
   "id": "CP14-X15",
