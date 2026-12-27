@@ -3,10 +3,17 @@
   "id": "CB20-027",
   "brave": {
    "bp": 8000,
-   "costGe": 5,
-   "familyAll": [
-    "Kamen",
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ],
+     "costGe": 5
+    }
    ]
   },
   "fxComplete": false,
@@ -21,7 +28,32 @@
   "id": "CB20-028",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Kiva Kiva Form",
+      "Decade Kiva",
+      "Kamen Rider Dark Kiva",
+      "Kamen Rider Kiva Basshaa Form",
+      "Kamen Rider Kiva Basshaa Form［2］",
+      "Kamen Rider Kiva Dogabaki Form",
+      "Kamen Rider Kiva Dogabaki Form［2］",
+      "Kamen Rider Kiva Dogga Form",
+      "Kamen Rider Kiva Dogga Form［2］",
+      "Kamen Rider Kiva Emperor Form",
+      "Kamen Rider Kiva Emperor Form［2］",
+      "Kamen Rider Kiva Flight Style",
+      "Kamen Rider Kiva Garulu Form",
+      "Kamen Rider Kiva Garulu Form［2］",
+      "Kamen Rider Kiva Kiva Form",
+      "Kamen Rider Kiva Kiva Form［2］",
+      "The StrangeFangShinobi Kurokiba",
+      "The WindFangHeadKnight Ookibateus"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36,7 +68,32 @@
   "id": "CB20-029",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ]
+    },
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Blades Lion Senki",
+      "Binarater, Blaze Glow",
+      "Blaze Zaku Phantom ［Rey Use］",
+      "Kamen Rider Blades King Lion Daisenki (Lion Mode)",
+      "Kamen Rider Blades Lion Senki",
+      "Kamen Rider Blades Lion Senki［2］",
+      "Kamen Rider Blades Tategami Hyoujuusenki",
+      "The BraveShineHero BlueBlaze",
+      "The FlameEmperorTigerDeity Blaze-Tiger"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

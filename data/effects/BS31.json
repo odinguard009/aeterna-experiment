@@ -732,7 +732,12 @@
   "id": "BS31-073",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -749,7 +754,12 @@
   "id": "BS31-074",
   "brave": {
    "bp": 3000,
-   "costGe": 1
+   "on": [
+    {
+     "t": "S",
+     "costGe": 1
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -761,7 +771,12 @@
   "id": "BS31-075",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -773,7 +788,12 @@
   "id": "BS31-076",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -785,7 +805,12 @@
   "id": "BS31-077",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -821,7 +846,12 @@
   "id": "BS31-078",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -832,7 +862,12 @@
   "id": "BS31-079",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Ultra Armor"
@@ -847,7 +882,12 @@
   "id": "BS31-080",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "Ultra Armor"
@@ -893,7 +933,12 @@
   "id": "BS31-081",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -905,7 +950,12 @@
   "id": "BS31-082",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -917,7 +967,12 @@
   "id": "BS31-083",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -928,7 +983,12 @@
   "id": "BS31-084",
   "brave": {
    "bp": 4000,
-   "costGe": 1
+   "on": [
+    {
+     "t": "S",
+     "costGe": 1
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

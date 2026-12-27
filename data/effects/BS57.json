@@ -1166,7 +1166,12 @@
   "id": "BS57-TCP01",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1186,7 +1191,12 @@
   "id": "BS57-TCP02",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1205,7 +1215,12 @@
   "id": "BS57-TCP03",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

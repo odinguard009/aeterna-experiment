@@ -753,7 +753,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -769,7 +777,26 @@
    "(At least three cores on this Nexus) Opposing Grandwalker Nexuses can't activate Grand Skill."
   ],
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "purple"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "purple"
+     ],
+     "mono": true,
+     "familyAll": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -787,7 +814,19 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "green"
+     ],
+     "mono": true
+    }
+   ]
   }
  },
  {
@@ -804,7 +843,18 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Ares"
+     ]
+    }
+   ]
   }
  },
  {
@@ -822,7 +872,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -841,7 +902,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Egyt"
+     ]
+    }
+   ]
   }
  },
  {
@@ -856,7 +928,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -1227,7 +1307,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Galaxian"
+     ]
+    }
+   ]
   }
  },
  {

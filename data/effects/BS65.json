@@ -1175,8 +1175,13 @@
   "id": "BS65-061",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "effects": [
@@ -1220,10 +1225,15 @@
   "id": "BS65-062",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Blood Crystal"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1271,8 +1281,13 @@
   "id": "BS65-063",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1285,10 +1300,15 @@
   "id": "BS65-064",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1300,8 +1320,13 @@
   "id": "BS65-065",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Artificial Contract"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Contract"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1314,10 +1339,15 @@
   "id": "BS65-066",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Azure Wave"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1829,10 +1859,15 @@
   "id": "BS65-X07",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Blood Crystal"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -1848,8 +1883,13 @@
   "id": "BS65-X08",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -1865,10 +1905,15 @@
   "id": "BS65-X09",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Azure Wave"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"

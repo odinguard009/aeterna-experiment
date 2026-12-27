@@ -1264,7 +1264,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Parvati"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1595,7 +1606,12 @@
   "id": "BS58-TCP01",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1615,7 +1631,12 @@
   "id": "BS58-TCP02",
   "brave": {
    "bp": 7000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

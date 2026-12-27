@@ -2629,7 +2629,22 @@
    "The effects of opposing Spirits/Ultimates/Nexuses destroyed by you can't activate."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2642,13 +2657,28 @@
   "fxComplete": false,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Scalostle"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scalostle"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
    ],
-   "costGe": 4,
-   "nexus": {
+   "free": {
     "name": [
      "Contractor Nuadha"
+    ],
+    "mono": true,
+    "color": [
+     "blue"
     ]
    }
   },

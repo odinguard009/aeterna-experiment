@@ -117,7 +117,7 @@ test('RB-06 status markers come from the engine state; the Brave card sits behin
     BS.render();
     const kinds = statusMarks(P, a).map(x => x.k), slotA = document.querySelector(`[data-v="player:spirit:${a.uid}"]`), slotB = document.querySelector(`[data-v="player:spirit:${b.uid}"]`);
     const out = { kinds, badges: slotA ? slotA.closest('.fslot').querySelectorAll('.st-marks .stm').length : -1, left: slotA ? slotA.closest('.fslot').querySelector('.st-marks').getBoundingClientRect().right <= slotA.getBoundingClientRect().left + 2 : false,
-      brave: slotB ? !!slotB.closest('.fslot').querySelector('.brave-under') : false, glow: slotB ? slotB.classList.contains('can-act') : false, noGlowA: slotA ? !slotA.classList.contains('can-act') : false,
+      brave: slotB ? !!slotB.closest('.fslot').querySelector('.bv-strip') : false, glow: slotB ? slotB.classList.contains('can-act') : false, noGlowA: slotA ? !slotA.classList.contains('can-act') : false,
       info: /Can(&#0?39;|')t attack/.test(liveStatusHTML(a)) };
     activatable = old; return out;
   });

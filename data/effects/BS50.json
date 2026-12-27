@@ -692,7 +692,22 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "Apollon's Shooting Stardragon Temple",
+      "Grandwalker Apollon",
+      "The FlameWheelContractor Apollon",
+      "Zodiacwalker Apollon"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -710,7 +725,22 @@
    "This effect doesn't trigger Core Charge."
   ],
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Evil Shadow",
+      "Youkai"
+     ]
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Amahara"
+     ]
+    }
+   ]
   }
  },
  {
@@ -730,7 +760,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -747,7 +785,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "white"
+     ]
+    }
+   ]
   }
  },
  {
@@ -766,7 +815,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -784,7 +844,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -802,7 +873,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1073,7 +1155,12 @@
   "id": "BS50-RV009",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1211,7 +1298,28 @@
    "(At least three cores on this Nexus) Decrease the amount of cores designated on this Nexus' Grand Skill by -1 (It can't become 0)."
   ],
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ancient Dragon"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "S",
+     "fam": [
+      "Creation"
+     ]
+    },
+    {
+     "t": "N",
+     "color": [
+      "red"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1228,7 +1336,18 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1245,7 +1364,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {

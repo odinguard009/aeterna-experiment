@@ -3,8 +3,13 @@
   "id": "BSC35-033",
   "brave": {
    "bp": 1000,
-   "family": [
-    "Idol"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Idol"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -19,8 +24,13 @@
   "id": "BSC35-034",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Diva"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -33,10 +43,15 @@
   "id": "BSC35-A017",
   "brave": {
    "bp": 2000,
-   "family": [
-    "School Style"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School Style"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

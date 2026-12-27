@@ -3,8 +3,13 @@
   "id": "BSC18-036",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Diva"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -17,7 +22,12 @@
   "id": "BSC18-037",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

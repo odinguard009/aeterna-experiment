@@ -804,7 +804,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -821,7 +829,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "purple"
+     ]
+    }
+   ]
   }
  },
  {
@@ -838,7 +857,18 @@
   ],
   "brave": {
    "bp": 1000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Saraswati"
+     ]
+    }
+   ]
   }
  },
  {
@@ -852,7 +882,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -869,7 +907,22 @@
    "(Once per turn, send two cores from this Nexus to the Void) Destroy an opposing Spirit with a (When Summoned) effect."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Hephaestus"
+     ]
+    }
+   ]
   }
  },
  {
@@ -887,7 +940,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -904,7 +965,15 @@
   ],
   "brave": {
    "bp": 8000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -1060,7 +1129,12 @@
   ],
   "brave": {
    "bp": 10000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ]
   }
  },
  {
@@ -1079,7 +1153,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -1098,7 +1177,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -1117,7 +1201,12 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -1135,7 +1224,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1153,7 +1247,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -1186,7 +1285,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "red"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1204,7 +1314,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "purple"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1223,7 +1344,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "green"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1242,7 +1374,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "yellow"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1259,7 +1402,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1439,7 +1593,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {

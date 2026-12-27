@@ -4,6 +4,7 @@
   "mechanics": [
    "Forced block"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ALLY_BLOCKED",
@@ -54,12 +55,12 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     }
    }
-  ],
-  "fxComplete": true
+  ]
  },
  {
   "id": "BS75-002",
@@ -67,6 +68,7 @@
    "Soul State",
    "Summon from Hand"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -114,7 +116,8 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "optional": true,
@@ -125,14 +128,14 @@
      }
     ]
    }
-  ],
-  "fxComplete": true
+  ]
  },
  {
   "id": "BS75-003",
   "mechanics": [
    "Grandwalker Nexus"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ALLY_ATTACKS",
@@ -155,7 +158,8 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "actions": [
@@ -169,9 +173,7 @@
     ],
     "raw": "[LV1][LV2](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can send two cores from any opposing Grandwalker Nexuses to the Void. Or, if your Life is three or less, you can send all cores from an opposing Grandwalker Nexus to the Void."
    }
-  ],
-  "fxComplete": true,
-  "residual": []
+  ]
  },
  {
   "id": "BS75-004",
@@ -422,6 +424,7 @@
    "Awaken",
    "Core move"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -484,6 +487,9 @@
         "Ruby Empty Sky",
         "Crimson Crater",
         "Crimson Flame"
+       ],
+       "notName": [
+        "SacredHorse Execeed-Red"
        ]
       },
       "anyType": true
@@ -495,9 +501,7 @@
      "oppTurn": false
     }
    }
-  ],
-  "fxComplete": true,
-  "residual": []
+  ]
  },
  {
   "id": "BS75-009",
@@ -658,42 +662,7 @@
    "Core move",
    "Start of Attack Step trigger"
   ],
-  "burst": {
-   "when": "LIFE_DECREASE",
-   "actions": [
-    {
-     "do": "SUMMON_SELF"
-    },
-    {
-     "do": "BP_PLUS",
-     "to": "own",
-     "n": 10000,
-     "match": {
-      "name": [
-       "CrimsonDragonStar",
-       "CrimsonS",
-       "CrimsonT",
-       "Crimson Meteor Defense",
-       "Crimson Howling Effect",
-       "Crimson Lavafalls",
-       "Ruby Empty Sky",
-       "Crimson Crater",
-       "Crimson Flame",
-       "Wurm"
-      ],
-      "notName": [
-       "SengokuSuperDragon Siegwurm-Nova"
-      ]
-     }
-    },
-    {
-     "do": "REFRESH_SPIRIT",
-     "if": {
-      "lifeLe": 3
-     }
-    }
-   ]
-  },
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "START_ATTACK",
@@ -720,7 +689,8 @@
         "Wurm"
        ],
        "notName": [
-        "SengokuSuperDragon Siegwurm-Nova"
+        "SengokuSuperDragon Siegwurm-Nova",
+        "SacredHorse Execeed-Red"
        ]
       },
       "onlyCards": true,
@@ -729,7 +699,43 @@
     ]
    }
   ],
-  "fxComplete": true
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BP_PLUS",
+     "to": "own",
+     "n": 10000,
+     "match": {
+      "name": [
+       "CrimsonDragonStar",
+       "CrimsonS",
+       "CrimsonT",
+       "Crimson Meteor Defense",
+       "Crimson Howling Effect",
+       "Crimson Lavafalls",
+       "Ruby Empty Sky",
+       "Crimson Crater",
+       "Crimson Flame",
+       "Wurm"
+      ],
+      "notName": [
+       "SengokuSuperDragon Siegwurm-Nova",
+       "SacredHorse Execeed-Red"
+      ]
+     }
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "if": {
+      "lifeLe": 3
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS75-012",

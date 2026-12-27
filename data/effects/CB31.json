@@ -1192,7 +1192,24 @@
   "id": "CB31-RV008",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Claydoll Xtreme",
+      "Kamen Rider W CycloneJokerGoldXtreme",
+      "Kamen Rider W CycloneJokerGoldXtreme［2］",
+      "Kamen Rider W CycloneJokerGoldXtreme［3］",
+      "Kamen Rider W CycloneJokerXtreme",
+      "Kamen Rider W CycloneJokerXtreme ［2］",
+      "Kamen Rider W CycloneJokerXtreme ［4］",
+      "Kamen Rider W CycloneJokerXtreme［3］",
+      "The SkyMobile Extreme-Stark"
+     ],
+     "costGe": 5,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

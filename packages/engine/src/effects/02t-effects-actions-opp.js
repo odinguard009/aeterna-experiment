@@ -171,7 +171,7 @@ Object.assign(FX_ACTIONS, {
     count: (c, a) => {
       if (!a.perBraveNames) return a.n;
       const nm = new Set();
-      for (const i of fieldList(c.p)) for (const b of [i.brave, CARDS[i.id].type === 'Brave' ? i : null]) if (b && (CARDS[b.id].families || []).includes(a.perBraveNames)) nm.add(nameOf(b));
+      for (const i of fieldList(c.p)) for (const b of [...bravesOf(i), CARDS[i.id].type === 'Brave' ? i : null]) if (b && (CARDS[b.id].families || []).includes(a.perBraveNames)) nm.add(nameOf(b));
       return nm.size;
     },
     can: c => c.opp.life > 0,

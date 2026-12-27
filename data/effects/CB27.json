@@ -19,10 +19,15 @@
   "id": "CB27-014",
   "brave": {
    "bp": 6000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36,10 +41,15 @@
   "id": "CB27-015",
   "brave": {
    "bp": 6000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -54,8 +64,13 @@
   "id": "CB27-016",
   "brave": {
    "bp": 4000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -71,8 +86,13 @@
   "id": "CB27-017",
   "brave": {
    "bp": 4000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": false,

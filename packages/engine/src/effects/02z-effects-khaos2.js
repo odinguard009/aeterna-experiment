@@ -110,21 +110,21 @@ FX_ACTIONS.MAGIC_RELIEF_EXHAUST = { chk: a => Object.keys(a).every(k => ['do', '
 /* v529 STATIC COST_PLUS {n, match}: "(Either Attack Step) the cost of every <match> Spirit in refreshed state you control gets +n" (BS73-070). ccost(card, inst) is the printed cost plus this bonus; fxMatch costGe/costLe read it (a direct CARDS[].cost check elsewhere does not). */
 STATIC_FLAGS.push('COST_PLUS');
 /* a Nexus combined with a Saga Brave also has the Brave's Family (manual p. 38-39); a braved Spirit does not (p. 35) */
-const cfam = (card, inst) => (card.families || []).concat(inst && inst.brave && card.type === 'Nexus' && CARDS[inst.brave.id] ? CARDS[inst.brave.id].families || [] : []);
+const cfam = (card, inst) => (card.families || []).concat(inst && inst.brave && card.type === 'Nexus' ? bravesOf(inst).flatMap(b => CARDS[b.id].families || []) : []);
 /* a combined Spirit / Nexus also has its Brave's colours and symbols (official Q&A BS12-X04, BS51-084; manual p. 33-34) */
 function ccolors(card, inst) {
   if (inst && noColNow(inst)) return [];
-  const own = card.colors || [card.symbol], b = inst && inst.brave && CARDS[inst.brave.id];
-  return b ? [...new Set(own.concat(b.colors || [b.symbol]).filter(x => COLORS.includes(x)))] : own;
+  const own = card.colors || [card.symbol], B = bravesOf(inst).map(b => CARDS[b.id]);
+  return B.length ? [...new Set(own.concat(B.flatMap(b => b.colors || [b.symbol])).filter(x => COLORS.includes(x)))] : own;
 }
 let _csym = false;      // re-entrancy guard: attackSymbols reads static effects, whose match may ask for a symbol count again
 function csymbols(card, inst) {
-  const plain = (card.symbols || 0) + (inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].symbols || 0 : 0);
+  const plain = (card.symbols || 0) + bravesOf(inst).reduce((n, b) => n + (CARDS[b.id].symbols || 0), 0);
   if (_csym || !inst || !G || !(G.p.player.spirits.includes(inst) || G.p.opponent.spirits.includes(inst))) return plain;
   _csym = true; try { return attackSymbols(inst); } finally { _csym = false; }
 }
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
-  const bc = !noBrave && inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
+  const bc = noBrave ? 0 : bravesOf(inst).reduce((n, b) => n + (CARDS[b.id].cost || 0), 0);      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
   if (!inst || !G || G.step !== 5) return card.cost + bc;
   const turnUp = costPlusTurn(card, inst);
@@ -180,7 +180,7 @@ function changeRep(p, inst) {
   const t = inst.chg; inst.chg = null;
   if (!t || !p.spirits.includes(t)) return magicToTrash(p, inst);
   const i = p.spirits.indexOf(t);
-  inst.cores = t.cores; inst.soul = t.soul; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.bpMod = 0; inst.fxUsed = {}; inst.viaFx = true; inst.summonedTurn = t.summonedTurn; inst.under = []; inst.brave = t.brave; t.brave = null;
+  inst.cores = t.cores; inst.soul = t.soul; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.bpMod = 0; inst.fxUsed = {}; inst.viaFx = true; inst.summonedTurn = t.summonedTurn; inst.under = []; moveBraves(t, inst);
   for (const u of t.under) { u.under = []; p.trash.push(u); }
   t.under = []; t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0;
   p.spirits[i] = inst; p.trash.push(t);

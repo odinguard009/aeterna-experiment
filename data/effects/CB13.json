@@ -293,10 +293,15 @@
   "id": "CB13-055",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Sleeves"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Sleeves"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -309,11 +314,16 @@
   "id": "CB13-056",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -326,10 +336,15 @@
   "id": "CB13-057",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Sleeves"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Sleeves"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -346,11 +361,16 @@
   "id": "CB13-058",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS",
-    "Support Fighter"
-   ],
-   "costLe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "costLe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -365,12 +385,17 @@
   "id": "CB13-059",
   "brave": {
    "bp": 4000,
-   "family": [
-    "MA",
-    "MS",
-    "Support Fighter"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA",
+      "Support Fighter"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -385,7 +410,23 @@
   "id": "CB13-060",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Duel Blitz Gundam",
+      "Duel Gundam"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -398,10 +439,15 @@
   "id": "CB13-061",
   "brave": {
    "bp": 6000,
-   "family": [
-    "ZAFT"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -417,11 +463,16 @@
   "id": "CB13-062",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -435,10 +486,15 @@
   "id": "CB13-063",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -453,11 +509,16 @@
   "id": "CB13-064",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -472,10 +533,15 @@
   "id": "CB13-065",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -491,10 +557,15 @@
   "id": "CB13-066",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -509,7 +580,28 @@
   "id": "CB13-067",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "S",
+     "name": [
+      "GN Armor Type-E［Gundam Exia］",
+      "Gundam Exia",
+      "Gundam Exia Repair",
+      "Gundam Exia Repair II",
+      "Gundam Exia Repair IV ［Graham Gundam］",
+      "Gundam Exia ［Setsuna F. Seiei］",
+      "Gundam Exia ［Trans-Am］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -524,11 +616,16 @@
   "id": "CB13-068",
   "brave": {
    "bp": 7000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

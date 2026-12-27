@@ -239,7 +239,10 @@
     "Exia"
    ],
    "counterGe": 2,
-   "turn": "YOURS"
+   "turn": "YOURS",
+   "notName": [
+    "Zexia"
+   ]
   },
   "effects": [
    {
@@ -331,10 +334,15 @@
   "id": "CB29-044",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -349,10 +357,15 @@
   "id": "CB29-045",
   "brave": {
    "bp": 4000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -366,10 +379,15 @@
   "id": "CB29-046",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -384,7 +402,21 @@
   "id": "CB29-047",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Orb"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Waltfeld"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -399,7 +431,22 @@
   "id": "CB29-048",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "fam": [
+      "Support Fighter"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -413,7 +460,21 @@
   "id": "CB29-049",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Splendor ［Operation"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -427,11 +488,16 @@
   "id": "CB29-050",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -445,8 +511,13 @@
   "id": "CB29-051",
   "brave": {
    "bp": 4000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -462,7 +533,145 @@
   "id": "CB29-052",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "0 Gundam ［Rollout Color］",
+      "Aegis Gundam",
+      "Aile Strike Gundam",
+      "Arche Gundam",
+      "Blast Impulse Gundam",
+      "Blitz Gundam",
+      "Buster Gundam",
+      "Buster Gundam ［Loaded in Archangel］",
+      "Calamity Gundam",
+      "Destiny Gundam",
+      "Destiny Gundam Spec II",
+      "Destiny Gundam ［Battle of Messiah］",
+      "Destroy Gundam",
+      "Duel Blitz Gundam",
+      "Duel Gundam",
+      "Forbidden Gundam",
+      "Force Impulse Gundam",
+      "Force Impulse Gundam Spec II",
+      "Force Impulse Gundam ［Operation Angel Down］",
+      "Freedom Gundam",
+      "Freedom Gundam［C.E. 73］",
+      "Freedom Gundam［HiMAT Full Burst］",
+      "Full Armor Unicorn Gundam ［Unicorn Mode］",
+      "Full Armor Unicorn Gundam［Destroy Mode］",
+      "GN Armor Type-D［Gundam Dynames］",
+      "GN Armor Type-E［Gundam Exia］",
+      "Gaia Gundam ［Waltfeld Custom］",
+      "Gundam Aerial",
+      "Gundam Aerial (Rebuild)",
+      "Gundam Aerial (Rebuild) ［Permet Score Eight］",
+      "Gundam Aerial (Rebuild) ［Quiet Zero］",
+      "Gundam Aerial ［Battle VS. Michaelis］",
+      "Gundam Aerial［Beam Blade］",
+      "Gundam Aerial［Beam Saber］",
+      "Gundam Aerial［Bit On Form］",
+      "Gundam Aerial［GUND-Bit］",
+      "Gundam Bael",
+      "Gundam Barbatos Lupus",
+      "Gundam Barbatos Lupus Rex",
+      "Gundam Barbatos Lupus Rex［Final Battle］",
+      "Gundam Barbatos Lupus ［Tekkadan］",
+      "Gundam Barbatos ［1st Form］",
+      "Gundam Barbatos ［2nd Form］",
+      "Gundam Barbatos ［3rd Form］",
+      "Gundam Barbatos ［4th Form］",
+      "Gundam Barbatos ［5th Form Ground Type］",
+      "Gundam Calibarn",
+      "Gundam Calibarn ［Final Battle］",
+      "Gundam Dynames",
+      "Gundam Dynames ［Trans-Am］",
+      "Gundam Exia",
+      "Gundam Exia Repair",
+      "Gundam Exia Repair II",
+      "Gundam Exia Repair IV ［Graham Gundam］",
+      "Gundam Exia ［Setsuna F. Seiei］",
+      "Gundam Exia ［Trans-Am］",
+      "Gundam Flauros［Ryusei-Go］",
+      "Gundam Gusion",
+      "Gundam Gusion Rebake",
+      "Gundam Gusion Rebake Full City",
+      "Gundam Harute",
+      "Gundam Kimaris Vidar",
+      "Gundam Kyrios",
+      "Gundam Kyrios ［Trans-Am］",
+      "Gundam Kyrios［Flight Form］",
+      "Gundam Lfrith",
+      "Gundam Lfrith Thorn",
+      "Gundam Lfrith Ur",
+      "Gundam Lfrith ［Bit On Form］",
+      "Gundam Nadleeh",
+      "Gundam Pharact",
+      "Gundam Pharact ［Rumble Ring］",
+      "Gundam Schwarzette",
+      "Gundam Throne Drei",
+      "Gundam Throne Eins",
+      "Gundam Throne Eins ［2］",
+      "Gundam Throne Zwei",
+      "Gundam Throne Zwei ［Saachez Use］",
+      "Gundam Virtue",
+      "Gundam Virtue ［Trans-Am］",
+      "Gundam Zabanya",
+      "Immortal Justice Gundam",
+      "Infinite Justice Gundam",
+      "Infinite Justice Gundam Type II",
+      "Infinite Justice Gundam ［Meteor Equipped］",
+      "Justice Gundam",
+      "Justice Gundam ［Riding on Fatum-00］",
+      "Launcher Strike Gundam",
+      "Legend Gundam",
+      "Lightning Buster Gundam",
+      "Mighty Strike Freedom Gundam",
+      "Nu Gundam",
+      "Nu Gundam HWS",
+      "Nu Gundam［Decisive Battle］",
+      "Nu Gundam［Fall of Axis］",
+      "Nu Gundam［Fin Funnel Barrier］",
+      "Nu Gundam［Long Range Fin Funnel Beam Saber］",
+      "Nu Gundam［Long Range Fin Funnel］",
+      "Odysseus Gundam",
+      "Perfect Strike Gundam［Orb-Defending Battle］",
+      "Providence Gundam",
+      "Raider Gundam",
+      "Raphael Gundam",
+      "Rising Freedom Gundam",
+      "Seraphim Gundam",
+      "Strike Freedom Gundam",
+      "Strike Freedom Gundam Type II",
+      "Strike Freedom Gundam ［Meteor Equipped］",
+      "Strike Gundam",
+      "Strike Gundam IWSP",
+      "Strike Gundam ［Deactive Mode］",
+      "Sword Impulse Gundam",
+      "Sword Impulse Gundam［Lunamaria Use］",
+      "Sword Strike Gundam",
+      "Unicorn Gundam 02 Banshee Norn ［Awakened］",
+      "Unicorn Gundam 02 Banshee Norn ［Destroy Mode Psyco-Field］",
+      "Unicorn Gundam 02 Banshee Norn ［Destroy Mode］",
+      "Unicorn Gundam 02 Banshee Norn ［Unicorn Mode］",
+      "Unicorn Gundam 02 Banshee［Destroy Mode］",
+      "Unicorn Gundam 03 Phenex ［Destroy Mode］",
+      "Unicorn Gundam ［Awakened Shield Funnel Equipment］",
+      "Unicorn Gundam ［Crystal Body］",
+      "Unicorn Gundam ［Destroy Mode Beam Gatling Gun Equipped］",
+      "Unicorn Gundam ［Unicorn Mode］",
+      "Unicorn Gundam［Awakened］",
+      "Unicorn Gundam［Destroy Mode］",
+      "Xi Gundam",
+      "Xi Gundam ［Beam Barrier］",
+      "Xi Gundam ［Funnel Missile］",
+      "Xi Gundam［First Battle］",
+      "Xi Gundam［Flight Form］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -477,10 +686,15 @@
   "id": "CB29-053",
   "brave": {
    "bp": 4000,
-   "family": [
-    "School"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -494,7 +708,21 @@
   "id": "CB29-054",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Lauda's"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -510,8 +738,13 @@
   "id": "CB29-055",
   "brave": {
    "bp": 6000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -527,8 +760,13 @@
   "id": "CB29-056",
   "brave": {
    "bp": 1000,
-   "family": [
-    "MS"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -544,10 +782,15 @@
   "id": "CB29-057",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -562,10 +805,15 @@
   "id": "CB29-058",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -580,7 +828,28 @@
   "id": "CB29-059",
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 6
+    },
+    {
+     "t": "S",
+     "name": [
+      "GN Armor Type-E［Gundam Exia］",
+      "Gundam Exia",
+      "Gundam Exia Repair",
+      "Gundam Exia Repair II",
+      "Gundam Exia Repair IV ［Graham Gundam］",
+      "Gundam Exia ［Setsuna F. Seiei］",
+      "Gundam Exia ［Trans-Am］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -595,10 +864,15 @@
   "id": "CB29-060",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -774,7 +1048,12 @@
   "id": "CB29-X09",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

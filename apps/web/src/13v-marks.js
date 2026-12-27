@@ -43,7 +43,6 @@ function statusMarks(p, f) {
     if (d) add(d > 0 ? 'bpup' : 'bpdn', '', `BP ${d > 0 ? '+' : '−'}${Math.abs(d)} (now ${bpOf(f)})`, (d > 0 ? '+' : '−') + kBP(Math.abs(d)));
   }
   const ex = extraSymbolsOf(p, f).length + symTurnCols(f).length; if (ex) add('sym', markSvg(MARK_D.sym), `+${ex} symbol${ex === 1 ? '' : 's'} from effects`, '+' + ex);
-  if (f.brave && CARDS[f.brave.id]) add('brave', markSvg(SWORD_D), `Brave: ${CARDS[f.brave.id].name} is combined with it`);
   return out;
 }
 function marksHTML(p, f) {
@@ -51,10 +50,10 @@ function marksHTML(p, f) {
   return `<div class="st-marks">${m.slice(0, 6).map(x => `<span class="stm stm-${x.k}" title="${esc(x.tip)}" aria-label="${esc(x.tip)}">${x.ico}${x.txt ? `<b>${esc(x.txt)}</b>` : ''}</span>`).join('')}</div>`;
 }
 function marksText(p, f) { const m = statusMarks(p, f); return m.length ? `<div class="live-st marks">${m.map(x => esc(x.tip)).join(' · ')}</div>` : ''; }
-/** the Brave card behind its Spirit (a second card face, shifted up and right) */
-function braveUnderHTML(f) {
-  const b = f.brave && CARDS[f.brave.id]; if (!b) return '';
-  return `<div class="brave-under tcg-card${imgCls(b.id)}" style="${colorSty(b)}${imgSty(b.id)}" aria-hidden="true"><div class="name">${nameHTML(b.name)}</div></div>`;
+/** the Braves combined with a card: one readable strip each below it (name, BP+, cost, symbols); a tap opens the Brave's card info */
+function braveStripHTML(f) {
+  return bravesOf(f).map((x, i, L) => { const b = CARDS[x.id], side = isImagine(x) ? (f.braveSide === 'R' ? 'Right · ' : 'Left · ') : '', sy = b.symbols || 0;
+    return `<button class="bv-strip" style="--bvc:${colorVar(b.symbol)};--i:${L.length - 1 - i}" data-a="zoom" data-v="${b.id}" title="${esc(`Brave: ${b.name} · Cost +${b.cost}${b.brave ? ` · BP +${b.brave.bp}` : ''}${sy ? ` · ${sy} symbol${sy === 1 ? '' : 's'}` : ''}`)}">${markSvg(SWORD_D)}<b>${side}${esc(b.name.replace(/^The /, ''))}</b>${b.brave && CARDS[f.id].type !== 'Nexus' ? `<i>+${kBP(b.brave.bp)}</i>` : ''}</button>`; }).join('');
 }
 const actCls = () => ' can-act' + (animMode() === 'full' ? '' : ' still');      // Reduced / Off: a steady outline, no pulse
 /** does the human player have an effect of this Field card to use now? (Main Step [Main] effects; the Flash window has its own dialog) */

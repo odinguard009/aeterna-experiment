@@ -368,6 +368,7 @@ function onlineFieldMenu(key, uid) {
         buttons.push({ label: `⚡ Activate: ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
       }
       if (card.type === 'Brave' && card.brave && !f.b) buttons.push({ label: '🗡 Combine with a Spirit (Brave)…', cls: 'primary', value: 'bcombine' });
+      if (f.b) buttons.push({ label: '🗡 Move the Brave to another card, or exchange…', cls: 'primary', value: 'bmove' });
       if (f.b) buttons.push({ label: `🗡 Separate ${esc(CARDS[f.b] ? CARDS[f.b].name : f.b)}`, cls: 'blue', value: 'bseparate' });
       buttons.push({ label: '💎 + Core (from Reserve)', cls: 'primary', value: 'add' });
       if (f.c > 0) buttons.push({ label: '📤 − Core (to Reserve)', cls: 'blue', value: 'remove' });
@@ -380,7 +381,7 @@ function onlineFieldMenu(key, uid) {
     else if (v === 'attack') onlineIntent({ type: 'attack', uid });
     else if (v === 'add') onlineIntent({ type: 'core', op: 'add', uid });
     else if (v === 'remove') onlineIntent({ type: 'core', op: 'remove', uid });
-    else if (v === 'bcombine' || v === 'bseparate') onlineIntent({ type: v, uid });
+    else if (v === 'bcombine' || v === 'bseparate' || v === 'bmove') onlineIntent({ type: v, uid });
   });
 }
 function onlineZoneMenu(vStr) {

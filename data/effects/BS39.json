@@ -725,7 +725,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -733,7 +744,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -770,7 +786,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -778,7 +805,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -814,7 +846,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -858,7 +895,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -876,7 +918,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -884,7 +937,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -930,7 +988,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   }
  },
  {
@@ -938,7 +1007,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -985,7 +1059,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -993,7 +1072,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -1631,7 +1715,12 @@
   "id": "BS39-RV024",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1643,7 +1732,18 @@
   "id": "BS39-RV025",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1656,7 +1756,18 @@
   "id": "BS39-RV026",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1669,7 +1780,12 @@
   "id": "BS39-RV027",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "Crush"

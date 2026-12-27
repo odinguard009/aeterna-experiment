@@ -323,7 +323,12 @@
   "id": "BS13-049",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -335,7 +340,12 @@
   "id": "BS13-050",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -346,7 +356,12 @@
   "id": "BS13-051",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -380,7 +395,12 @@
   "id": "BS13-052",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -392,7 +412,12 @@
   "id": "BS13-053",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -404,7 +429,12 @@
   "id": "BS13-054",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -428,7 +458,12 @@
   "id": "BS13-055",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Heavy Armor"
@@ -443,7 +478,12 @@
   "id": "BS13-056",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -455,7 +495,12 @@
   "id": "BS13-057",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -466,7 +511,12 @@
   "id": "BS13-058",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -477,7 +527,12 @@
   "id": "BS13-059",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -489,8 +544,13 @@
   "id": "BS13-060",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,

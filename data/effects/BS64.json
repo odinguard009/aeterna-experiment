@@ -1420,8 +1420,13 @@
   "id": "BS64-063",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -1468,10 +1473,15 @@
   "id": "BS64-064",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -1495,10 +1505,15 @@
   "id": "BS64-065",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1509,8 +1524,13 @@
   "id": "BS64-066",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1523,10 +1543,15 @@
   "id": "BS64-067",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Jade Thunder"
-   ],
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1537,7 +1562,12 @@
   "id": "BS64-068",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1587,7 +1617,12 @@
   "id": "BS64-069",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -1602,8 +1637,13 @@
   "id": "BS64-070",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1616,7 +1656,12 @@
   "id": "BS64-071",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1634,15 +1679,21 @@
    "Or, by showing to the opponent a facedown “Judgment”/“Silver Zero” family card under any of your “The PartnerBurai Vrick”, including those that are in Soul State/pre-advent condition, add the card to the Hand."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": []
   }
  },
  {
   "id": "BS64-073",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -1664,7 +1715,21 @@
    "Also, while you have seven counters or more, all your \"Judgment\"/\"Azure Wave\" family Spirits are treated as being on their highest levels."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The DragonRider Raon",
+      "The MightyKing King-Raon",
+      "The PartnerLion Raon",
+      "The StrangeBeast Chimai-Raon",
+      "The SupremeEmperor Kaiser-Raon",
+      "［This Is Megidolaon］ Elizabeth"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -2046,10 +2111,15 @@
   "id": "BS64-X07",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -2065,10 +2135,15 @@
   "id": "BS64-X08",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Jade Thunder"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -2084,8 +2159,13 @@
   "id": "BS64-X09",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [

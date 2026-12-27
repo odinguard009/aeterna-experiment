@@ -19404,7 +19404,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverWheelContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -19459,7 +19470,26 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Primordial"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Gaia's Crust Temple",
+      "The AstralMaterContractor Gaia",
+      "The AstralNightContractor Uranus",
+      "Uranus' Astral Night Temple"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -23989,7 +24019,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverWheelContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -24028,14 +24069,20 @@
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); gaps the export lacks (Neo-Core Charge target, Brave BP+ and combine condition, Nexus levels) filled from cardrush-bs.jp; not yet checked against the card image. God reduction icon from Fandom (official list did not load BS71/BS72), v0.44.7.",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scalostle"
-   ],
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scalostle"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -24117,12 +24164,18 @@
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); gaps the export lacks (Neo-Core Charge target, Brave BP+ and combine condition, Nexus levels) filled from cardrush-bs.jp; not yet checked against the card image. God reduction icon from Fandom (official list did not load BS71/BS72), v0.44.7.",
   "brave": {
    "bp": 3000,
-   "costGe": 4,
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -25800,7 +25853,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -25906,8 +25964,13 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Puppet Beast"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Puppet Beast"
+     ]
+    }
    ]
   }
  },
@@ -30433,10 +30496,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "Diva"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -30480,10 +30548,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Diva"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -30524,7 +30597,24 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "10th Diva"
+     ]
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "name": [
+      "10th Diva"
+     ],
+     "costGe": 6,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33374,7 +33464,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33418,7 +33519,21 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33463,7 +33578,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -42769,6 +42895,10 @@
        ],
        "familyAll": [
         "Diva"
+       ],
+       "notName": [
+        "Fantasia",
+        "Asian Night"
        ]
       }
      }
@@ -42790,6 +42920,10 @@
      ],
      "familyAll": [
       "Diva"
+     ],
+     "notName": [
+      "Fantasia",
+      "Asian Night"
      ]
     },
     "if": {
@@ -43057,16 +43191,111 @@
   ],
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Stage Style"
-   ],
-   "name": [
-    "Diana Fleur",
-    "Rei-Ohba",
-    "Noa Fleur",
-    "Rias Urovorun",
-    "Blackster",
-    "Fongneena"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Stage Style"
+     ],
+     "name": [
+      "Diana Fleur",
+      "［10th Diva - Prima］Diana Fleur",
+      "［10th Diva］Diana Fleur",
+      "［Academy Uniform］Diana Fleur",
+      "［Christmas Party］Diana Fleur",
+      "［Halloween Vampire］Diana Fleur",
+      "［Monochrome Fantasia］Diana Fleur",
+      "［Off Shot］Diana Fleur",
+      "［Raven Goddess］Diana Fleur",
+      "［School Band］Diana Fleur (Key)",
+      "［School Festival Princess］Diana Fleur",
+      "［Sengoku Goddess］Diana Fleur"
+     ],
+     "exact": true
+    },
+    {
+     "t": "S",
+     "name": [
+      "Fongneena",
+      "Noa Fleur",
+      "Rei-Ohba",
+      "The ClownPrincess Blackster",
+      "［10th Diva - Prima］Rei-Ohba",
+      "［10th Diva］Fongneena",
+      "［10th Diva］Noa Fleur",
+      "［10th Diva］Rei-Ohba",
+      "［10th Diva］Rias Urovorun",
+      "［Academy Uniform］Fongneena",
+      "［Academy Uniform］Noa Fleur",
+      "［Academy Uniform］Rei-Ohba",
+      "［Academy Uniform］Rias Urovorun",
+      "［Airy Dancer］Fongneena",
+      "［Chocolate Operation］Fongneena",
+      "［Chocolate Operation］Noa Fleur",
+      "［Chocolate Operation］Rei-Ohba",
+      "［Chocolate Operation］Rias Urovorun",
+      "［Christmas Party］Blackster",
+      "［Christmas Party］Fongneena",
+      "［Christmas Party］Rei-Ohba",
+      "［Chromatic Shine］Rei-Ohba",
+      "［Cyber Future］Fongneena",
+      "［Cyber Melody］Rias Urovorun",
+      "［Dancing Bee］Fongneena",
+      "［Diva Academy］Rei-Ohba",
+      "［Divine Star Goddess］Noa Fleur",
+      "［Dragon Origin］Rias Urovorun",
+      "［Eternal Idol］Noa Fleur",
+      "［Fleeting Dark Princess］Rias Urovorun",
+      "［Halloween Ghost］Rias Urovorun",
+      "［Halloween Party］Rei-Ohba",
+      "［Halloween Vampire］Noa Fleur",
+      "［Halloween Zombie］Fongneena",
+      "［Hornet King Origin］Fongneena",
+      "［Mission School］Fongneena",
+      "［Monochrome Fantasia］Fongneena",
+      "［Monochrome Fantasia］Noa Fleur",
+      "［Monochrome Fantasia］Rei-Ohba",
+      "［Monochrome Fantasia］Rias Urovorun",
+      "［Nova Princess］Noa Fleur",
+      "［Off Shot］Fongneena",
+      "［Off Shot］Noa Fleur",
+      "［Off Shot］Rei-Ohba",
+      "［Off Shot］Rias Urovorun",
+      "［Passionate Dancer］Fongneena",
+      "［Promise After School］Rei-Ohba",
+      "［Sacred Swords］Rei-Ohba",
+      "［School Band］Fongneena (Dr)",
+      "［School Band］Noa Fleur (Vo/Gt)",
+      "［School Band］Rei-Ohba (Vo/Gt)",
+      "［School Band］Rias Urovorun (Ba)",
+      "［School Festival Princess］Fongneena",
+      "［School Festival Princess］Rei-Ohba",
+      "［Sengoku Dancing Princess］Fongneena",
+      "［Sengoku Trancing Princess］Blackster",
+      "［Shining Nymph］Rei-Ohba",
+      "［Shining Origin］Rei-Ohba",
+      "［Shining Song］Rei-Ohba",
+      "［Splash Dancer］Fongneena",
+      "［Star Fest］Fongneena",
+      "［Star Fest］Rei-Ohba",
+      "［Star Fest］Rias Urovorun",
+      "［Summer Holiday］Fongneena",
+      "［Summer Holiday］Rei-Ohba",
+      "［Supernova Idol］Noa Fleur",
+      "［Superstar Origin］Noa Fleur",
+      "［Together Forever］Blackster",
+      "［Together Forever］Fongneena",
+      "［Together Forever］Rei-Ohba",
+      "［Together Forever］Rias Urovorun",
+      "［Twilight Diva］Rias Urovorun",
+      "［Winter Attire］Fongneena",
+      "［Winter Attire］Noa Fleur",
+      "［Winter Attire］Rei-Ohba",
+      "［Winter Attire］Rias Urovorun",
+      "［Wonderland］Rias Urovorun"
+     ],
+     "exact": true
+    }
    ]
   },
   "fxComplete": true,
@@ -47879,7 +48108,24 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Claydoll Xtreme",
+      "Kamen Rider W CycloneJokerGoldXtreme",
+      "Kamen Rider W CycloneJokerGoldXtreme［2］",
+      "Kamen Rider W CycloneJokerGoldXtreme［3］",
+      "Kamen Rider W CycloneJokerXtreme",
+      "Kamen Rider W CycloneJokerXtreme ［2］",
+      "Kamen Rider W CycloneJokerXtreme ［4］",
+      "Kamen Rider W CycloneJokerXtreme［3］",
+      "The SkyMobile Extreme-Stark"
+     ],
+     "costGe": 5,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -51515,7 +51761,21 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "New Generation Ultraman Arc",
+      "The Giant of Light who Protects the Future, Ultraman Arc",
+      "Ultraman Arc -Arc Eye Sword Equipped-",
+      "Ultraman Arc Galaxy Armor",
+      "Ultraman Arc Luna Armor",
+      "Ultraman Arc Satur Armor",
+      "Ultraman Arc Solis Armor"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -51560,7 +51820,17 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "blue"
+     ],
+     "name": [
+      "Ultraman Zero"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -61377,7 +61647,19 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ],
+     "costGe": 7,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -61426,7 +61708,19 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ],
+     "costGe": 7,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -61483,7 +61777,19 @@
   ],
   "brave": {
    "bp": 10000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ],
+     "costGe": 7,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

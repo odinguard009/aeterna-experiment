@@ -254,8 +254,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   }
  },

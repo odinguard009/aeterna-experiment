@@ -685,7 +685,12 @@
   "id": "BS34-058",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Soul Burst"
@@ -717,7 +722,12 @@
   "id": "BS34-059",
   "brave": {
    "bp": 6000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

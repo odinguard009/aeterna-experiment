@@ -8389,7 +8389,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8437,7 +8442,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8484,7 +8494,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -12829,7 +12844,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Parvati"
+     ]
+    }
+   ]
   }
  },
  {
@@ -13730,7 +13756,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -13778,7 +13809,12 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -19141,7 +19177,12 @@
   "saga": 12,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Accel"
@@ -19187,7 +19228,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -19235,7 +19281,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -19283,7 +19334,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -22383,8 +22439,13 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "Private Wear"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Private Wear"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -25761,7 +25822,61 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "New Generation Ultraman Zett Alpha Edge",
+      "Re-Special Aircraft No.1 Space Sevenger",
+      "Shadowjuggler",
+      "Shadowjuggler LT",
+      "Special Aircraft No. 1 Sevenger",
+      "Special Aircraft No. 1 Sevenger ~Sevenger Fight~",
+      "Special Aircraft No. 1 Sevenger ［2］",
+      "The BelialFusionMonster Pedanium Zetton",
+      "The DragonKnight Hexette",
+      "The Evil God of Destruction Hyper Zetton (Imago)",
+      "The GourmetFairy Rosette",
+      "The GourmetFairy Suzette",
+      "The KingDemonBeast of Light Maga-Zetton",
+      "The MakaiKnight Beelzett",
+      "The PhantomDemon Jugglus Juggler (Majin Form)",
+      "The PhantomDemon Jugglus Juggler［Ultra Kaiju 2020］",
+      "The PirateAlien Barossa Seijin (The Fourth)",
+      "The PirateAlien Barossa Seijin (The Second)［Ultra Kaiju 2020］",
+      "The RoseLady Barossa",
+      "The SpaceDinosaur Hyper Zetton (Cocoon)",
+      "The SpaceDinosaur Hyper Zetton (Imago)",
+      "The SpaceDinosaur Hyper-Zetton (Gigant)",
+      "The SpaceDinosaur Zetton",
+      "The SpaceDinosaur Zetton［2］",
+      "The SpaceDinosaur Zetton［First Generation Ultra Kaiju］",
+      "The SpaceDinosaur Zetton［First Generation Ultra Kaiju］［2］",
+      "The SwordEmperorWarDragon Zettou-Dragon",
+      "The TransformingPhantom Zetton Seijin",
+      "Ultra's Bond, Ultraman Zett",
+      "Ultraman Zett (Red Damage)",
+      "Ultraman Zett Alpha Edge",
+      "Ultraman Zett Alpha Edge ［2］",
+      "Ultraman Zett Alpha Edge ［3］",
+      "Ultraman Zett Alpha Edge ［4］",
+      "Ultraman Zett Alpha Edge ［5］",
+      "Ultraman Zett Beta Smash",
+      "Ultraman Zett Beta Smash ［2］",
+      "Ultraman Zett Deathcium Rise Claw",
+      "Ultraman Zett Delta Rise Claw",
+      "Ultraman Zett Delta Rise Claw ［2］",
+      "Ultraman Zett Delta Rise Claw ［3］",
+      "Ultraman Zett Delta Rise Claw ［4］",
+      "Ultraman Zett Gamma Future",
+      "Ultraman Zett Gamma Future ［2］",
+      "Ultraman Zett Original",
+      "Ultraman Zett Original［2］",
+      "Zetton ［Shin Ultraman］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -32171,10 +32286,17 @@
   ],
   "brave": {
    "bp": 8000,
-   "costGe": 5,
-   "familyAll": [
-    "Kamen",
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ],
+     "costGe": 5
+    }
    ]
   },
   "fxComplete": false,
@@ -32219,7 +32341,32 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Kiva Kiva Form",
+      "Decade Kiva",
+      "Kamen Rider Dark Kiva",
+      "Kamen Rider Kiva Basshaa Form",
+      "Kamen Rider Kiva Basshaa Form［2］",
+      "Kamen Rider Kiva Dogabaki Form",
+      "Kamen Rider Kiva Dogabaki Form［2］",
+      "Kamen Rider Kiva Dogga Form",
+      "Kamen Rider Kiva Dogga Form［2］",
+      "Kamen Rider Kiva Emperor Form",
+      "Kamen Rider Kiva Emperor Form［2］",
+      "Kamen Rider Kiva Flight Style",
+      "Kamen Rider Kiva Garulu Form",
+      "Kamen Rider Kiva Garulu Form［2］",
+      "Kamen Rider Kiva Kiva Form",
+      "Kamen Rider Kiva Kiva Form［2］",
+      "The StrangeFangShinobi Kurokiba",
+      "The WindFangHeadKnight Ookibateus"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -32264,7 +32411,32 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ]
+    },
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Blades Lion Senki",
+      "Binarater, Blaze Glow",
+      "Blaze Zaku Phantom ［Rey Use］",
+      "Kamen Rider Blades King Lion Daisenki (Lion Mode)",
+      "Kamen Rider Blades Lion Senki",
+      "Kamen Rider Blades Lion Senki［2］",
+      "Kamen Rider Blades Tategami Hyoujuusenki",
+      "The BraveShineHero BlueBlaze",
+      "The FlameEmperorTigerDeity Blaze-Tiger"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34753,7 +34925,37 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Unicorn Gundam 02 Banshee Norn ［Awakened］",
+      "Unicorn Gundam 02 Banshee Norn ［Destroy Mode Psyco-Field］",
+      "Unicorn Gundam 02 Banshee Norn ［Destroy Mode］",
+      "Unicorn Gundam 02 Banshee Norn ［Unicorn Mode］",
+      "Unicorn Gundam 02 Banshee［Destroy Mode］"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34800,7 +35002,19 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "EVANGELION Mark. 09 -Wunder Raiding-",
+      "EVANGELION Mark.09",
+      "EVANGELION Mark.09 -Descending In Central Dogma-",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "The First Adams' Vessel"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34848,7 +35062,38 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -",
+      "Unit-13's Arm Unit"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34893,7 +35138,79 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "costIn": [
+      4,
+      5
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34936,7 +35253,12 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35933,7 +36255,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35979,7 +36306,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36032,7 +36364,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -38572,7 +38909,37 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "colorAll": [
+      "red",
+      "blue"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Evil Trigger",
+      "Glitter Trigger Eternity",
+      "Kamen Rider W HeatTrigger",
+      "Kamen Rider W LunaTrigger",
+      "Kamen Rider W LunaTrigger ［3］",
+      "Kamen Rider W LunaTrigger［2］",
+      "New Generation Ultraman Trigger Multi Type",
+      "Trigger Dark",
+      "Trigger Dopant",
+      "Trigger Truth",
+      "Trigger Truth ［2］",
+      "Ultraman Trigger Multi Type",
+      "Ultraman Trigger Multi Type［2］",
+      "Ultraman Trigger Power Type",
+      "Ultraman Trigger Sky Type"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -38614,7 +38981,139 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Soldier"
+     ],
+     "name": [
+      "New Generation Ultraman Arc",
+      "New Generation Ultraman Blazar",
+      "New Generation Ultraman Blu Aqua",
+      "New Generation Ultraman Decker Flash Type",
+      "New Generation Ultraman Exceed X Beta Spark Armor",
+      "New Generation Ultraman Fuma",
+      "New Generation Ultraman Ginga",
+      "New Generation Ultraman Ginga Victory",
+      "New Generation Ultraman Gruebe",
+      "New Generation Ultraman Orb Orb Origin",
+      "New Generation Ultraman Orb Orb Trinity",
+      "New Generation Ultraman Reiga",
+      "New Generation Ultraman Rosso Flame",
+      "New Generation Ultraman Taiga Photon-Earth",
+      "New Generation Ultraman Titas",
+      "New Generation Ultraman Trigger Multi Type",
+      "New Generation Ultraman Victory",
+      "New Generation Ultraman X",
+      "New Generation Ultraman Zett Alpha Edge",
+      "Shining Ultraman Zero",
+      "Taiga's Father Ultraman Tarou",
+      "The BelatedProtagonist Ultraman Zero Beyond",
+      "The Fated Hero, Ultraman Geed Primitive",
+      "The First Ultraman",
+      "The Giant of Light who Protects the Future, Ultraman Arc",
+      "The New Ultra Brothers, Ultraman Mebius",
+      "The SuperAncientGiantOfLight Ultraman Tiga",
+      "The Superhuman who Watches Over the Space, Ultraman King",
+      "The Young Ultra Hero, Ultraman Zero",
+      "The YoungUltraWarrior Ultraman Zero",
+      "Ultra Brothers First Generation Ultraman",
+      "Ultra Brothers First Generation Ultraman ［2］",
+      "Ultra Brothers Ultraman 80",
+      "Ultra Brothers Ultraman Ace",
+      "Ultra Brothers Ultraman Ace ［2］",
+      "Ultra Brothers Ultraman Hikari",
+      "Ultra Brothers Ultraman Jack",
+      "Ultra Brothers Ultraman Leo",
+      "Ultra Brothers Ultraman Mebius",
+      "Ultra Brothers Ultraman Taro",
+      "Ultra Brothers Ultraman Taro ［2］",
+      "Ultra Hero, Ultraman Zero",
+      "Ultra's Bond, Ultraman Zett",
+      "Ultraman Ace",
+      "Ultraman Arc -Arc Eye Sword Equipped-",
+      "Ultraman Arc Galaxy Armor",
+      "Ultraman Arc Luna Armor",
+      "Ultraman Arc Satur Armor",
+      "Ultraman Arc Solis Armor",
+      "Ultraman Belial",
+      "Ultraman Belial Atrocious",
+      "Ultraman Blazar",
+      "Ultraman Blazar ［2］",
+      "Ultraman Blu Aqua",
+      "Ultraman Decker Dynamic Type",
+      "Ultraman Dyna",
+      "Ultraman Dyna Miracle Type",
+      "Ultraman Dyna Strong Type",
+      "Ultraman Fuma",
+      "Ultraman Gaia (SV)",
+      "Ultraman Gaia (V2)",
+      "Ultraman Geed Acro Smasher",
+      "Ultraman Geed Galaxy Rising",
+      "Ultraman Geed Magnificent",
+      "Ultraman Geed Primitive",
+      "Ultraman Geed Primitive ［2］",
+      "Ultraman Geed Royal Megamaster",
+      "Ultraman Geed Solid Burning",
+      "Ultraman Geed Ultimate Final",
+      "Ultraman Ginga",
+      "Ultraman Jack",
+      "Ultraman Mebius",
+      "Ultraman Nexus Anphans",
+      "Ultraman Nexus Junis Blue",
+      "Ultraman Noa",
+      "Ultraman Orb Dark Noir Black Schwarz",
+      "Ultraman Orb Emerium Slugger",
+      "Ultraman Orb Lightning Attacker",
+      "Ultraman Orb Orb Origin",
+      "Ultraman Orb Orb Trinity",
+      "Ultraman Orb Spacium Zeperion",
+      "Ultraman Orb Thunder Breaster",
+      "Ultraman Ribut",
+      "Ultraman Rosso Flame",
+      "Ultraman Ruebe",
+      "Ultraman Taiga",
+      "Ultraman Tarou",
+      "Ultraman Tiga",
+      "Ultraman Tiga Multi Type",
+      "Ultraman Tiga Power Type",
+      "Ultraman Tiga Sky Type",
+      "Ultraman Titas",
+      "Ultraman Tregear",
+      "Ultraman Trigger Multi Type",
+      "Ultraman Trigger Multi Type［2］",
+      "Ultraman Trigger Power Type",
+      "Ultraman Trigger Sky Type",
+      "Ultraman Victory",
+      "Ultraman X",
+      "Ultraman Zero",
+      "Ultraman Zero Beyond",
+      "Ultraman Zett (Red Damage)",
+      "Ultraman Zett Alpha Edge",
+      "Ultraman Zett Alpha Edge ［2］",
+      "Ultraman Zett Alpha Edge ［3］",
+      "Ultraman Zett Alpha Edge ［4］",
+      "Ultraman Zett Alpha Edge ［5］",
+      "Ultraman Zett Beta Smash",
+      "Ultraman Zett Beta Smash ［2］",
+      "Ultraman Zett Deathcium Rise Claw",
+      "Ultraman Zett Delta Rise Claw",
+      "Ultraman Zett Delta Rise Claw ［2］",
+      "Ultraman Zett Delta Rise Claw ［3］",
+      "Ultraman Zett Delta Rise Claw ［4］",
+      "Ultraman Zett Gamma Future",
+      "Ultraman Zett Gamma Future ［2］",
+      "Ultraman Zett Original",
+      "Ultraman Zett Original［2］",
+      "Ultraman ［Shin Ultraman］",
+      "Ultraman ［Ultraman: Rising］",
+      "Zetton ［Shin Ultraman］",
+      "Zoffy ［Shin Ultraman］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

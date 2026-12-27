@@ -954,7 +954,12 @@
   "id": "BS27-061",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -993,14 +998,25 @@
    "This Spirit's Poison Blade puts +1 card."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "keyword": "Poison Blade"
+    }
+   ]
   }
  },
  {
   "id": "BS27-063",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1012,7 +1028,12 @@
   "id": "BS27-064",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Trigger Counter"
@@ -1040,7 +1061,12 @@
   "id": "BS27-065",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1052,10 +1078,15 @@
   "id": "BS27-066",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Guardian",
-    "Astral Soul",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Guardian",
+      "Astral Soul",
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -1072,7 +1103,12 @@
   "id": "BS27-067",
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1094,7 +1130,12 @@
   "id": "BS27-068",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -1140,7 +1181,12 @@
   "id": "BS27-069",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1368,7 +1414,12 @@
   "id": "BS27-X06",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1390,14 +1441,28 @@
    "When opposing LV3 or below Spirits/Ultimates are exhausted, refresh this Spirit."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8,
+     "fam": [
+      "Astral Guardian"
+     ]
+    }
+   ]
   }
  },
  {
   "id": "BS27-X08",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

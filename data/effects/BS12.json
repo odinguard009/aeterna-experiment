@@ -657,10 +657,15 @@
   "id": "BS12-049",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -672,7 +677,12 @@
   "id": "BS12-050",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -702,10 +712,15 @@
   "id": "BS12-051",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -736,7 +751,12 @@
   "id": "BS12-052",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -748,7 +768,12 @@
   "id": "BS12-053",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -760,10 +785,15 @@
   "id": "BS12-054",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "effects": [
@@ -809,10 +839,15 @@
   "id": "BS12-055",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -828,7 +863,12 @@
   "id": "BS12-056",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -840,7 +880,12 @@
   "id": "BS12-057",
   "brave": {
    "bp": 2000,
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -852,10 +897,15 @@
   "id": "BS12-058",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -868,7 +918,12 @@
   "id": "BS12-059",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -879,10 +934,15 @@
   "id": "BS12-060",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "effects": [

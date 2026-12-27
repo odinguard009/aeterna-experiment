@@ -615,7 +615,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -633,7 +644,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -650,7 +669,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -663,7 +693,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -681,7 +719,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Horus"
+     ]
+    }
+   ]
   }
  },
  {
@@ -699,7 +748,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -717,7 +774,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Thoth"
+     ]
+    }
+   ]
   }
  },
  {
@@ -732,7 +800,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -749,7 +825,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -768,7 +855,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -784,7 +879,22 @@
    "(At least three cores on this Nexus) When your \"Fusion Beast\" family Spirit attacks, put a core from the Void to any \"Fusion Beast\" family Spirit you control."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fusion Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Poseidon"
+     ]
+    }
+   ]
   }
  },
  {
@@ -802,7 +912,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -1223,7 +1341,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {

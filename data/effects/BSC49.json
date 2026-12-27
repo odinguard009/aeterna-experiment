@@ -1266,7 +1266,12 @@
   "id": "BSC49-051",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1280,7 +1285,12 @@
   "id": "BSC49-052",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1295,11 +1305,16 @@
   "id": "BSC49-053",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1313,7 +1328,12 @@
   "id": "BSC49-054",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1326,7 +1346,12 @@
   "id": "BSC49-055",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1339,7 +1364,12 @@
   "id": "BSC49-056",
   "brave": {
    "bp": 2000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1374,7 +1404,12 @@
   "id": "BSC49-057",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1388,11 +1423,16 @@
   "id": "BSC49-058",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Concluser",
-    "Astral Soul",
-    "Astral Deity",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -1438,7 +1478,12 @@
   "id": "BSC49-059",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1501,7 +1546,12 @@
   "id": "BSC49-060",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1516,7 +1566,12 @@
   "id": "BSC49-061",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": true,
   "highSpeed": true,
@@ -1537,7 +1592,12 @@
   "id": "BSC49-062",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1591,7 +1651,12 @@
   "id": "BSC49-063",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1615,12 +1680,17 @@
   "id": "BSC49-064",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Devotee",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1635,7 +1705,12 @@
   "id": "BSC49-065",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1651,7 +1726,12 @@
   "id": "BSC49-066",
   "brave": {
    "bp": 3000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1699,12 +1779,17 @@
   "id": "BSC49-067",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Devotee",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -1749,7 +1834,12 @@
   "id": "BSC49-068",
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1763,7 +1853,12 @@
   "id": "BSC49-069",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1777,7 +1872,12 @@
   "id": "BSC49-070",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1791,7 +1891,12 @@
   "id": "BSC49-071",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1804,7 +1909,12 @@
   "id": "BSC49-072",
   "brave": {
    "bp": 4000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1818,11 +1928,16 @@
   "id": "BSC49-073",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1837,8 +1952,13 @@
   "id": "BSC49-074",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,

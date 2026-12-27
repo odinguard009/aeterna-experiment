@@ -810,8 +810,13 @@
   "id": "BS23-055",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fencer"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -824,7 +829,12 @@
   "id": "BS23-056",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -836,7 +846,12 @@
   "id": "BS23-057",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Rush"
@@ -850,7 +865,12 @@
   "id": "BS23-058",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -862,7 +882,12 @@
   "id": "BS23-059",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -876,7 +901,12 @@
   "id": "BS23-060",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -888,8 +918,13 @@
   "id": "BS23-061",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "effects": [
@@ -910,7 +945,12 @@
   "id": "BS23-062",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -922,7 +962,12 @@
   "id": "BS23-063",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -933,7 +978,12 @@
   "id": "BS23-064",
   "brave": {
    "bp": 8000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -944,8 +994,13 @@
   "id": "BS23-065",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fencer"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -957,7 +1012,12 @@
   "id": "BS23-066",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1148,7 +1208,12 @@
   "id": "BS23-X07",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1161,7 +1226,12 @@
   "id": "BS23-X08",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Charge"

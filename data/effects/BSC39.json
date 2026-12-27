@@ -93,8 +93,13 @@
   "id": "BSC39-051",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Private Wear"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Private Wear"
+     ]
+    }
    ]
   },
   "fxComplete": false,

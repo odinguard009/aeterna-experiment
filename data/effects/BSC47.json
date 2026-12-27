@@ -84,7 +84,21 @@
   "id": "BSC47-011",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Hunter Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "AffectionContractor"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

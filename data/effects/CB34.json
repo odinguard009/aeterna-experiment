@@ -1248,7 +1248,19 @@
   "id": "CB34-055",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ],
+     "costGe": 7,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1264,7 +1276,19 @@
   "id": "CB34-056",
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ],
+     "costGe": 7,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1280,7 +1304,19 @@
   "id": "CB34-057",
   "brave": {
    "bp": 10000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ],
+     "costGe": 7,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

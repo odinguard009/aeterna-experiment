@@ -1429,15 +1429,25 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
   "id": "BS67-064",
   "brave": {
    "bp": 1000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1450,10 +1460,15 @@
   "id": "BS67-065",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Judgment"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Judgment"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -1480,8 +1495,13 @@
   "id": "BS67-066",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "effects": [
@@ -1523,8 +1543,13 @@
   "id": "BS67-067",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -1540,10 +1565,15 @@
   "id": "BS67-068",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1555,7 +1585,12 @@
   "id": "BS67-069",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Burst"
@@ -2038,8 +2073,13 @@
   "id": "BS67-X10",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -2056,8 +2096,13 @@
   "id": "BS67-X11",
   "brave": {
    "bp": 7000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -2074,8 +2119,13 @@
   "id": "BS67-X12",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [

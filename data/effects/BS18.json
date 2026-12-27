@@ -546,7 +546,12 @@
   "id": "BS18-055",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -581,7 +586,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4,
+     "fam": [
+      "Evil Shadow"
+     ]
+    }
+   ]
   }
  },
  {
@@ -595,14 +608,25 @@
    "Exhaust an opposing Cost 3 or less Spirit."
   ],
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "symbolsGe": 2
+    }
+   ]
   }
  },
  {
   "id": "BS18-058",
   "brave": {
    "bp": 3000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -629,7 +653,12 @@
   "id": "BS18-059",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -640,7 +669,12 @@
   "id": "BS18-060",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

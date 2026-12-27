@@ -3615,8 +3615,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -3691,10 +3696,15 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3746,10 +3756,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3788,8 +3803,13 @@
   "saga": 14,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -3830,10 +3850,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Jade Thunder"
-   ],
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3872,7 +3897,12 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
@@ -3950,7 +3980,12 @@
   "saga": 14,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -3993,8 +4028,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -4035,7 +4075,12 @@
   "saga": 14,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4082,7 +4127,8 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": []
   }
  },
  {
@@ -4112,8 +4158,13 @@
   "saga": 14,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -4164,7 +4215,21 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The DragonRider Raon",
+      "The MightyKing King-Raon",
+      "The PartnerLion Raon",
+      "The StrangeBeast Chimai-Raon",
+      "The SupremeEmperor Kaiser-Raon",
+      "［This Is Megidolaon］ Elizabeth"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -5324,10 +5389,15 @@
   "saga": 14,
   "brave": {
    "bp": 4000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -5378,10 +5448,15 @@
   "saga": 14,
   "brave": {
    "bp": 6000,
-   "family": [
-    "Jade Thunder"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -5429,8 +5504,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -8997,8 +9077,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "effects": [
@@ -9070,10 +9155,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Blood Crystal"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
@@ -9149,8 +9239,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -9191,10 +9286,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -9234,8 +9334,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Artificial Contract"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Contract"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -9276,10 +9381,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Azure Wave"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -10803,10 +10913,15 @@
   "saga": 14,
   "brave": {
    "bp": 6000,
-   "family": [
-    "Blood Crystal"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -10854,8 +10969,13 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -10906,10 +11026,15 @@
   "saga": 14,
   "brave": {
    "bp": 6000,
-   "family": [
-    "Azure Wave"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -14807,8 +14932,13 @@
   "saga": 14,
   "brave": {
    "bp": 4000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -14858,10 +14988,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Dark Snake"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Dark Snake"
+     ],
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -14891,7 +15026,12 @@
   "saga": 14,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
@@ -14966,10 +15106,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Armored Beast"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Armored Beast"
+     ],
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -15009,7 +15154,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -15039,8 +15189,13 @@
   "saga": 14,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Azure Wave"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -17037,10 +17192,15 @@
   "saga": 14,
   "brave": {
    "bp": 7000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -17087,8 +17247,13 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Jade Thunder"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -17136,8 +17301,13 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Azure Wave"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -21096,7 +21266,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -21126,8 +21301,13 @@
   "saga": 14,
   "brave": {
    "bp": 1000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -21168,10 +21348,15 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Judgment"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Judgment"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -21226,8 +21411,13 @@
   "saga": 14,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "effects": [
@@ -21297,8 +21487,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -21342,10 +21537,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -21385,7 +21585,12 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Burst"
@@ -22850,8 +23055,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -22900,8 +23110,13 @@
   "saga": 14,
   "brave": {
    "bp": 7000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -22950,8 +23165,13 @@
   "saga": 14,
   "brave": {
    "bp": 6000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -32271,7 +32491,31 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Anti-Godzilla Super Heavy Mass Nanometal Decisive Battle Weapon: MechaGodzilla",
+      "G-Force MechaGodzilla",
+      "Godzilla (x Mechagodzilla)",
+      "MFS-3 Anti-G Special Weapon Type-3 Kiryu (Modified)",
+      "MFS-3 Type-3 Kiryu",
+      "MechaGodzilla［1974］",
+      "MechaGodzilla［1993］",
+      "Modified Type-3 Kiryu",
+      "Super MechaGodzilla (1993)",
+      "The Anti-G Special Weapon Type-3 Kiryu (Berserk)",
+      "The Anti-G Special Weapon Type-3 Kiryu (Modified)",
+      "The Anti-G Weapon Super MechaGodzilla",
+      "The CyborgKaiju MechaGodzilla",
+      "Type-3 Kiryu",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35072,7 +35316,10 @@
     "Exia"
    ],
    "counterGe": 2,
-   "turn": "YOURS"
+   "turn": "YOURS",
+   "notName": [
+    "Zexia"
+   ]
   },
   "effects": [
    {
@@ -35371,10 +35618,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35419,10 +35671,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35467,10 +35724,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35517,7 +35779,21 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Orb"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Waltfeld"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35563,7 +35839,22 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "fam": [
+      "Support Fighter"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35609,7 +35900,21 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Splendor ［Operation"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35654,11 +35959,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35703,8 +36013,13 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35751,7 +36066,145 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "0 Gundam ［Rollout Color］",
+      "Aegis Gundam",
+      "Aile Strike Gundam",
+      "Arche Gundam",
+      "Blast Impulse Gundam",
+      "Blitz Gundam",
+      "Buster Gundam",
+      "Buster Gundam ［Loaded in Archangel］",
+      "Calamity Gundam",
+      "Destiny Gundam",
+      "Destiny Gundam Spec II",
+      "Destiny Gundam ［Battle of Messiah］",
+      "Destroy Gundam",
+      "Duel Blitz Gundam",
+      "Duel Gundam",
+      "Forbidden Gundam",
+      "Force Impulse Gundam",
+      "Force Impulse Gundam Spec II",
+      "Force Impulse Gundam ［Operation Angel Down］",
+      "Freedom Gundam",
+      "Freedom Gundam［C.E. 73］",
+      "Freedom Gundam［HiMAT Full Burst］",
+      "Full Armor Unicorn Gundam ［Unicorn Mode］",
+      "Full Armor Unicorn Gundam［Destroy Mode］",
+      "GN Armor Type-D［Gundam Dynames］",
+      "GN Armor Type-E［Gundam Exia］",
+      "Gaia Gundam ［Waltfeld Custom］",
+      "Gundam Aerial",
+      "Gundam Aerial (Rebuild)",
+      "Gundam Aerial (Rebuild) ［Permet Score Eight］",
+      "Gundam Aerial (Rebuild) ［Quiet Zero］",
+      "Gundam Aerial ［Battle VS. Michaelis］",
+      "Gundam Aerial［Beam Blade］",
+      "Gundam Aerial［Beam Saber］",
+      "Gundam Aerial［Bit On Form］",
+      "Gundam Aerial［GUND-Bit］",
+      "Gundam Bael",
+      "Gundam Barbatos Lupus",
+      "Gundam Barbatos Lupus Rex",
+      "Gundam Barbatos Lupus Rex［Final Battle］",
+      "Gundam Barbatos Lupus ［Tekkadan］",
+      "Gundam Barbatos ［1st Form］",
+      "Gundam Barbatos ［2nd Form］",
+      "Gundam Barbatos ［3rd Form］",
+      "Gundam Barbatos ［4th Form］",
+      "Gundam Barbatos ［5th Form Ground Type］",
+      "Gundam Calibarn",
+      "Gundam Calibarn ［Final Battle］",
+      "Gundam Dynames",
+      "Gundam Dynames ［Trans-Am］",
+      "Gundam Exia",
+      "Gundam Exia Repair",
+      "Gundam Exia Repair II",
+      "Gundam Exia Repair IV ［Graham Gundam］",
+      "Gundam Exia ［Setsuna F. Seiei］",
+      "Gundam Exia ［Trans-Am］",
+      "Gundam Flauros［Ryusei-Go］",
+      "Gundam Gusion",
+      "Gundam Gusion Rebake",
+      "Gundam Gusion Rebake Full City",
+      "Gundam Harute",
+      "Gundam Kimaris Vidar",
+      "Gundam Kyrios",
+      "Gundam Kyrios ［Trans-Am］",
+      "Gundam Kyrios［Flight Form］",
+      "Gundam Lfrith",
+      "Gundam Lfrith Thorn",
+      "Gundam Lfrith Ur",
+      "Gundam Lfrith ［Bit On Form］",
+      "Gundam Nadleeh",
+      "Gundam Pharact",
+      "Gundam Pharact ［Rumble Ring］",
+      "Gundam Schwarzette",
+      "Gundam Throne Drei",
+      "Gundam Throne Eins",
+      "Gundam Throne Eins ［2］",
+      "Gundam Throne Zwei",
+      "Gundam Throne Zwei ［Saachez Use］",
+      "Gundam Virtue",
+      "Gundam Virtue ［Trans-Am］",
+      "Gundam Zabanya",
+      "Immortal Justice Gundam",
+      "Infinite Justice Gundam",
+      "Infinite Justice Gundam Type II",
+      "Infinite Justice Gundam ［Meteor Equipped］",
+      "Justice Gundam",
+      "Justice Gundam ［Riding on Fatum-00］",
+      "Launcher Strike Gundam",
+      "Legend Gundam",
+      "Lightning Buster Gundam",
+      "Mighty Strike Freedom Gundam",
+      "Nu Gundam",
+      "Nu Gundam HWS",
+      "Nu Gundam［Decisive Battle］",
+      "Nu Gundam［Fall of Axis］",
+      "Nu Gundam［Fin Funnel Barrier］",
+      "Nu Gundam［Long Range Fin Funnel Beam Saber］",
+      "Nu Gundam［Long Range Fin Funnel］",
+      "Odysseus Gundam",
+      "Perfect Strike Gundam［Orb-Defending Battle］",
+      "Providence Gundam",
+      "Raider Gundam",
+      "Raphael Gundam",
+      "Rising Freedom Gundam",
+      "Seraphim Gundam",
+      "Strike Freedom Gundam",
+      "Strike Freedom Gundam Type II",
+      "Strike Freedom Gundam ［Meteor Equipped］",
+      "Strike Gundam",
+      "Strike Gundam IWSP",
+      "Strike Gundam ［Deactive Mode］",
+      "Sword Impulse Gundam",
+      "Sword Impulse Gundam［Lunamaria Use］",
+      "Sword Strike Gundam",
+      "Unicorn Gundam 02 Banshee Norn ［Awakened］",
+      "Unicorn Gundam 02 Banshee Norn ［Destroy Mode Psyco-Field］",
+      "Unicorn Gundam 02 Banshee Norn ［Destroy Mode］",
+      "Unicorn Gundam 02 Banshee Norn ［Unicorn Mode］",
+      "Unicorn Gundam 02 Banshee［Destroy Mode］",
+      "Unicorn Gundam 03 Phenex ［Destroy Mode］",
+      "Unicorn Gundam ［Awakened Shield Funnel Equipment］",
+      "Unicorn Gundam ［Crystal Body］",
+      "Unicorn Gundam ［Destroy Mode Beam Gatling Gun Equipped］",
+      "Unicorn Gundam ［Unicorn Mode］",
+      "Unicorn Gundam［Awakened］",
+      "Unicorn Gundam［Destroy Mode］",
+      "Xi Gundam",
+      "Xi Gundam ［Beam Barrier］",
+      "Xi Gundam ［Funnel Missile］",
+      "Xi Gundam［First Battle］",
+      "Xi Gundam［Flight Form］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35797,10 +36250,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "School"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35845,7 +36303,21 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Lauda's"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35892,8 +36364,13 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35941,8 +36418,13 @@
   ],
   "brave": {
    "bp": 1000,
-   "family": [
-    "MS"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35990,10 +36472,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36040,10 +36527,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36090,7 +36582,28 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 6
+    },
+    {
+     "t": "S",
+     "name": [
+      "GN Armor Type-E［Gundam Exia］",
+      "Gundam Exia",
+      "Gundam Exia Repair",
+      "Gundam Exia Repair II",
+      "Gundam Exia Repair IV ［Graham Gundam］",
+      "Gundam Exia ［Setsuna F. Seiei］",
+      "Gundam Exia ［Trans-Am］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36137,10 +36650,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37598,7 +38116,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41964,9 +42487,16 @@
   ],
   "brave": {
    "bp": 6000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42011,9 +42541,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42060,9 +42597,16 @@
   ],
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42109,9 +42653,16 @@
   ],
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42156,9 +42707,16 @@
   ],
   "brave": {
    "bp": 7000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42205,9 +42763,16 @@
   ],
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,

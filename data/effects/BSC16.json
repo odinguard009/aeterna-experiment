@@ -3,8 +3,13 @@
   "id": "BSC16-030",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Diva"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -26,7 +31,12 @@
   "id": "BSC16-031",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -38,7 +48,12 @@
   "id": "BSC16-032",
   "brave": {
    "bp": 2000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

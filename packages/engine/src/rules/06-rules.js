@@ -65,7 +65,7 @@ let _th = false;  // v322 re-entrancy guard
 function treatHighest(i) {      // STATIC TREAT_HIGHEST: "all your <match> Spirits are treated as being on their highest level"
   if (_th || !G) return false;
   const o = ownerOf(i); if (!o || !o.spirits.includes(i)) return false;
-  if (!fieldList(o).some(f => thIds().has(f.id) || (f.brave && thIds().has(f.brave.id)))) return false;      // cheap exit: only a source on the Field with the flag can matter
+  if (!fieldList(o).some(f => thIds().has(f.id) || bravesOf(f).some(b => thIds().has(b.id)))) return false;      // cheap exit: only a source on the Field with the flag can matter
   _th = true; try { return flagActive(o, 'TREAT_HIGHEST', i); } finally { _th = false; }
 }
 let _lp = false;  // v341 re-entrancy guard
@@ -125,7 +125,7 @@ const symZeroAllOn = (q, i) => q.symZeroAll === G.turnNo && !fxImmune(q, i, q.sy
 const symSetOn = i => !!i.symSet && i.symSet.turn === G.turnNo && (!i.symSet.battle || i.symSet.battle === G.battleNo);   // v160 SYMBOLS_SET
 const attackSymbols = i => { if (symAllColorsOn(i)) return 6;
   const z = i.symZeroColor && i.symZeroColor.turn === G.turnNo ? i.symZeroColor.color : null;
-  const base = symZeroOn(i) ? 0 : symSetOn(i) ? i.symSet.n : (Math.max(0, (CARDS[i.id].symbols || 0) + (i.brave ? CARDS[i.brave.id].symbols || 0 : 0)) + extraSymbolsOf(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i).length) + (i.symLockBattle != null && i.symLockBattle === G.battleNo ? (i.symLockN || 0) : (i.symBattle || 0) + symTurnCols(i).length);
+  const base = symZeroOn(i) ? 0 : symSetOn(i) ? i.symSet.n : (Math.max(0, (CARDS[i.id].symbols || 0) + bravesOf(i).reduce((n, b) => n + (CARDS[b.id].symbols || 0), 0)) + extraSymbolsOf(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i).length) + (i.symLockBattle != null && i.symLockBattle === G.battleNo ? (i.symLockN || 0) : (i.symBattle || 0) + symTurnCols(i).length);
   const lost = i.symLoseTurn === G.turnNo ? 1 : 0;      // v0.205 SYMBOL_LOSE_OPP: "it loses one of its symbols" (the owner's choice of symbol does not change the count)
   return Math.max(0, (z && symbolAttrs(CARDS[i.id]).some(a => [].concat(a).includes(z)) ? Math.max(0, base - 1) : base) - lost); };
 /* Symbols (Eternal rule manual VER.17.0): each printed symbol has one or more attributes.
@@ -163,7 +163,7 @@ function extraSymbolsOf(owner, i) {
 /* symbols usable for cost reduction: Field cards only (not Soul State, p. 55, unless the card being paid says so; not the Burst Area, p. 49) */
 function fieldSymbols(p, withSoulState, withStandby) {     // withStandby: cost reduction also counts cards waiting in Standby (v0.57.0)
   const out = [];
-  for (const i of fieldList(p).concat(withSoulState ? p.soulState : [], withStandby ? (p.standby || []) : [])) if (!(SUM_CARD && p.simul && p.simul.includes(i))) for (const a of symStrip(i, alsoSyms(i, (symReplaced(p, i) ? [] : CARDS[i.id].type === 'Ultimate' && G ? symbolAttrs(CARDS[i.id]).map(a => a.concat(ultSymbolExtra(p, CARDS[i.id]).filter(c => !a.includes(c)))) : symbolAttrs(CARDS[i.id])).concat(i.brave ? symbolAttrs(CARDS[i.brave.id]) : [], symTurnCols(i).map(k => [k]), fieldList(p).includes(i) ? extraSymbolsOf(p, i) : [])))) out.push(a);
+  for (const i of fieldList(p).concat(withSoulState ? p.soulState : [], withStandby ? (p.standby || []) : [])) if (!(SUM_CARD && p.simul && p.simul.includes(i))) for (const a of symStrip(i, alsoSyms(i, (symReplaced(p, i) ? [] : CARDS[i.id].type === 'Ultimate' && G ? symbolAttrs(CARDS[i.id]).map(a => a.concat(ultSymbolExtra(p, CARDS[i.id]).filter(c => !a.includes(c)))) : symbolAttrs(CARDS[i.id])).concat(bravesOf(i).flatMap(b => symbolAttrs(CARDS[b.id])), symTurnCols(i).map(k => [k]), fieldList(p).includes(i) ? extraSymbolsOf(p, i) : [])))) out.push(a);
   return out;
 }
 function symbolsOn(p, withSoulState) {        // count per attribute (a two-attribute symbol counts in both)
@@ -327,7 +327,7 @@ function removeSpirit(p, s, why, byOpponent) {
   const lv = p.spirits.includes(s) ? lvIndex(s) : -1;
   const kill = (why === 'destroyed' || why === 'depleted') && byOpponent !== 'battle' && !!G && !!G.evQ && !!G.fxBy && G.fxBy !== p.key && zoneHears(G.p[G.fxBy], 'OPP_DESTROYED_FX'),      // v0.196 someone can react to "opposing Spirits destroyed by your effect"
     bp0 = kill ? bpOf(s) : 0, bpAt = why === 'destroyed' ? bpOf(s) : 0;      // v192 OPP_DIED carries the BP it had when it was destroyed
-  if (!removeFrom(p.spirits, s)) return;
+  if (!removeFrom(p.spirits, s)) return; s.lostEx = s.exhausted;
   if (why === 'destroyed' && CARDS[s.id].type === 'Nexus' && nexusDeathHears(p)) evPush({ type: 'NEXUS_DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle' });      // v223      // v189 "your Spirits that are originally Nexuses are destroyed"
   if ((why === 'destroyed' || why === 'depleted') && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key) { G.p[G.fxBy].oppFxLossTurn = G.turnNo; if (why === 'depleted') G.p[G.fxBy].oppDepletedTurn = G.turnNo; }      // v0.196 condition oppLostByFx; v0.199 oppDepleted
   if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy === p.key) {      // v0.200 condition ownDestroyedTurn; v206 remembers what was destroyed (colour + a When Destroyed effect) for the filtered form
@@ -351,19 +351,15 @@ function removeSpirit(p, s, why, byOpponent) {
   coreEvN(p, s.uid, 'reserve', s.cores, s.soul);          // v0.149.0: the cores of a destroyed / depleted Spirit fly to the Reserve
   p.reserve.n += s.cores; if (s.soul) p.reserve.soul = true;
   s.cores = 0; s.soul = false; s.exhausted = false; s.heavy = false; s.noAB = false; s.bpMod = 0; s.lv2Turn = false; s.lvHighTurn = false; s.lv1Turn = false; s.lvPlusTurn = false; s.lv2Battle = null; s.bpB = null; s.fxBattle = null; s.symBattle = 0; s.symLockBattle = null; s.symLockN = 0;      // v0.68: battle BP / Once Per Battle end when it leaves; v189 battle symbol marks
-  const under = s.under; s.under = [];
-  for (const u of under) { u.under = []; p.trash.push(u); }
+  const foe = !!byOpponent || oppFx; underLeave(p, s, p.trash, foe);      // Contract cards under it: Soul State
   shedBrave(p, s, p.trash);
   if (s.token) {                                 // Token rule 3: back to the Token supply, never the Trash, so "after destroyed" Bursts cannot activate
     tokenHome(p, s); log(`${poss(p)} ${CARDS[s.id].name} Token is ${why} and returns to the Token supply.`);
     if (G && G.evQ && ((why === 'destroyed' && byOpponent) || why === 'depleted')) evPush({ type: 'LOST', key: p.key, inst: s, depl: why === 'depleted', byOpp: !!(byOpponent || oppFx) });      // v212 depleted/byOpp
     return;
   }
-  if (why === 'destroyed' && byOpponent && CARDS[s.id].contract) {     // Contract card: Soul State instead of Trash
-    s.inSoulState = true; p.soulState.push(s);
-    log(`${poss(p)} ${CARDS[s.id].name} enters Soul State.`);
-    if (G && G.burstQ) G.burstQ.push({ key: p.key, inst: s });
-    if (G && G.evQ) evPush({ type: 'LOST', key: p.key, inst: s });
+  if (soulInstead(p, s, p.trash, foe)) {      // it is not in the Trash, so an "after your Spirit is destroyed" Burst can't activate (official manual)
+    if (G && G.evQ && (why === 'destroyed' || why === 'depleted')) evPush({ type: 'LOST', key: p.key, inst: s, depl: why === 'depleted', byOpp: true });
     return;
   }
   log(`${poss(p)} ${CARDS[s.id].name} is ${why}.`);

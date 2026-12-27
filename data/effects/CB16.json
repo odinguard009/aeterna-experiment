@@ -117,11 +117,16 @@
   "id": "CB16-051",
   "brave": {
    "bp": 1000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 7
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 7
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -137,11 +142,16 @@
   "id": "CB16-052",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -156,10 +166,15 @@
   "id": "CB16-053",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -174,12 +189,17 @@
   "id": "CB16-054",
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Tekkadan"
-   ],
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "familyAll": [
+      "Tekkadan"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -193,10 +213,15 @@
   "id": "CB16-055",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -211,12 +236,17 @@
   "id": "CB16-056",
   "brave": {
    "bp": 6000,
-   "familyAll": [
-    "Tekkadan"
-   ],
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "familyAll": [
+      "Tekkadan"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -230,11 +260,16 @@
   "id": "CB16-057",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -249,8 +284,13 @@
   "id": "CB16-058",
   "brave": {
    "bp": 3000,
-   "family": [
-    "ZAFT"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -265,7 +305,21 @@
   "id": "CB16-059",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Splendor ［Operation"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -280,10 +334,15 @@
   "id": "CB16-060",
   "brave": {
    "bp": 4000,
-   "family": [
-    "ZAFT"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -298,11 +357,16 @@
   "id": "CB16-061",
   "brave": {
    "bp": 6000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -316,7 +380,23 @@
   "id": "CB16-062",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "blue"
+     ],
+     "familyAll": [
+      "MS"
+     ]
+    },
+    {
+     "t": "S",
+     "fam": [
+      "MA"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -331,10 +411,15 @@
   "id": "CB16-063",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -349,11 +434,16 @@
   "id": "CB16-064",
   "brave": {
    "bp": 4000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

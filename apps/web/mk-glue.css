@@ -650,12 +650,18 @@ html.layout-mobile .fxo-list{max-height:46vh}
 .st-marks .stm-sym{color:#ffd56b;border-color:#ffc35c66}.st-marks .stm-brave{color:#ffb35c}
 html.layout-mobile .st-marks .stm{min-width:15px;height:15px;font-size:8px}html.layout-mobile .st-marks .stm svg{width:9px;height:9px}
 .live-st.marks{color:var(--you-text,#7fe3ff)}
-/* Brave stack: the Brave card behind its Spirit, shifted up and right */
-.field-row .fslot.has-brave{position:relative}
-.field-row .fslot.has-brave>*{grid-area:1/1}
-.field-row .fslot .brave-under{height:100%;width:auto;aspect-ratio:var(--card-ar,63/88);transform:translate(16%,-9%) scale(.94);z-index:0;opacity:.95;filter:brightness(.8);pointer-events:none;margin:0}
-.field-row .fslot .brave-under .name{font-size:calc(7px*var(--t,1))}
-.field-row .fslot.has-brave>.tcg-card{position:relative;z-index:1}
+/* Brave (v0.284.0): a readable strip per combined Brave below its card; it stays upright when the card is exhausted. Revert: the .brave-under block of v0.283.0 */
+.field-row .fslot.has-brave{position:relative;--bh:clamp(13px,calc(15%*var(--t,1)),24px)}
+.field-row .fslot.has-brave>.tcg-card{grid-area:1/1;align-self:start;height:calc(100% - var(--bn,1)*(var(--bh) + 1px))}
+.field-row .fslot .bv-strip{position:absolute;left:50%;translate:-50% 0;bottom:calc(var(--i,0)*(var(--bh) + 1px));z-index:3;width:96%;height:var(--bh);display:flex;align-items:center;gap:3px;padding:0 5px;border:1px solid var(--bvc,#8fa3bf);border-left-width:4px;background:#0b0f16f2;color:#eef3fa;font-size:clamp(7px,calc(8.5px*var(--t,1)),11px)!important;line-height:1;letter-spacing:0;text-transform:none;font-weight:700;cursor:pointer;overflow:hidden}
+.bv-strip svg{width:10px;height:10px;flex:none;fill:var(--bvc,#ffb35c)}
+.bv-strip b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;text-align:left}
+.bv-strip i{flex:none;font-style:normal;color:#6ff0b0}
+.bv-strip:focus-visible{outline:2px solid var(--you);outline-offset:1px}
+.tcg-card .cost.plus{box-shadow:0 0 0 2px #ffb35c}
+#view-playmat .ba-card.set-mirage .cface.ph .ph-name{font-size:clamp(7px,calc(7.5px*var(--t,1)),10px);line-height:1.12;white-space:normal;overflow-wrap:anywhere;max-height:72%;overflow:hidden;padding:0 2px}
+#view-playmat .soul-area .ss-list{position:absolute;inset:3px 3px 18px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+#view-playmat .soul-area .ss-list i{font:700 calc(7.5px*var(--t,1))/1.1 inherit;font-style:normal;font-size:calc(7.5px*var(--t,1));color:#fff;padding:2px;background:#0b0f16b0;border-left:2px solid var(--ae-soulstate);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;flex:none}
 /* "can act" glow: an effect the human player can use now (Field card, Trash, Soul State) */
 @keyframes ae-canact{0%,100%{box-shadow:0 0 0 1px var(--you,#2dd4bf),0 0 6px 1px color-mix(in srgb,var(--you,#2dd4bf) 55%,transparent)}50%{box-shadow:0 0 0 2px var(--you,#2dd4bf),0 0 14px 4px color-mix(in srgb,var(--you,#2dd4bf) 70%,transparent)}}
 .tcg-card.can-act,.soul-area.can-act,.tr-half.can-act{animation:ae-canact 1.8s ease-in-out infinite}

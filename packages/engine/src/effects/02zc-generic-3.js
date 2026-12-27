@@ -105,7 +105,7 @@ FX_ACTIONS.BOUNCE_BRAVE = { chk: a => Object.keys(a).every(k => ['do', 'if', 'ma
     const L = FX_ACTIONS.BOUNCE_BRAVE.cands(c); c.ctx.did = false; if (!L.length) return;
     const t = c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Brave Spirit whose Brave returns to the Hand (glowing).`);
     if (!t || !t.brave) return;
-    const b = t.brave; t.brave = null; for (const h of braveHosts(c.opp, b)) h.brave = null;
+    const b = await pickBrave(c, t); for (const h of braveHosts(c.opp, b)) dropBrave(h, b);
     c.opp.hand.push(b); handUp(c.opp, 1); c.ctx.did = true; log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} returns to the Hand.`); checkDepletion(c.opp); io.view({ type: 'board' });
   } };
 /* OPP_HAND_DISCARD_LOOK match: "look at the entire opposing Hand and discard a <match> card from among them" */

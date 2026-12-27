@@ -2843,7 +2843,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "effects": [
    {
@@ -2904,7 +2909,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "Clash"
@@ -2944,7 +2954,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
@@ -2989,7 +3004,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "effects": [
    {
@@ -3048,7 +3068,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3085,7 +3110,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3121,7 +3151,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "effects": [
    {
@@ -3179,7 +3214,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3226,7 +3266,12 @@
   "saga": 2,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Whirlwind",
@@ -3265,7 +3310,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "effects": [
    {
@@ -3317,7 +3367,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
@@ -3373,7 +3428,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -3421,7 +3481,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3458,7 +3523,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3494,7 +3564,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -3540,7 +3615,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "mechanics": [
    "Assault"
@@ -3580,7 +3660,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3616,7 +3701,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -7665,7 +7755,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "Awaken"
@@ -7723,7 +7818,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -7759,7 +7859,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -7796,7 +7901,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -7832,7 +7942,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -7885,7 +8000,12 @@
   "saga": 2,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -7920,7 +8040,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -7978,7 +8103,12 @@
   "saga": 2,
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8014,7 +8144,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "Brilliance"
@@ -8054,7 +8189,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8090,7 +8230,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "Crush"
@@ -8152,7 +8297,12 @@
   "saga": 2,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -11499,10 +11649,15 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -11540,7 +11695,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -11595,10 +11755,15 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -11654,7 +11819,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -11690,7 +11860,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -11731,10 +11906,15 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "effects": [
@@ -11805,10 +11985,15 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -11849,7 +12034,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -11883,7 +12073,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -11920,10 +12115,15 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -11961,7 +12161,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -11997,10 +12202,15 @@
   "saga": 2,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Astral Deity",
-    "Galaxian",
-    "Astral Soul"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    }
    ]
   },
   "effects": [
@@ -15180,7 +15390,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15218,7 +15433,12 @@
   "saga": 2,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15253,7 +15473,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
@@ -15312,7 +15537,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15348,7 +15578,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15385,7 +15620,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Clauses authored by hand in Lane K (v0.202.0).",
@@ -15433,7 +15673,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Heavy Armor"
@@ -15473,7 +15718,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15510,7 +15760,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15547,7 +15802,12 @@
   "saga": 2,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15583,7 +15843,12 @@
   "saga": 2,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15620,8 +15885,13 @@
   "saga": 2,
   "brave": {
    "bp": 6000,
-   "family": [
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -17576,7 +17846,12 @@
   "saga": 2,
   "brave": {
    "bp": 2000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -17614,7 +17889,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -17654,7 +17934,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
@@ -17710,7 +17995,12 @@
   "saga": 2,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

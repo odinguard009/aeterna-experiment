@@ -1835,9 +1835,16 @@
   "id": "CB30-057",
   "brave": {
    "bp": 6000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1852,9 +1859,16 @@
   "id": "CB30-058",
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1871,9 +1885,16 @@
   "id": "CB30-059",
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1890,9 +1911,16 @@
   "id": "CB30-060",
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1907,9 +1935,16 @@
   "id": "CB30-061",
   "brave": {
    "bp": 7000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1926,9 +1961,16 @@
   "id": "CB30-062",
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,

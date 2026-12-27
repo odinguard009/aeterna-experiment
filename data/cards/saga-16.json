@@ -3619,7 +3619,21 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3661,7 +3675,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -3698,15 +3717,21 @@
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Darkling"
-   ],
-   "costGe": 5,
-   "nexus": {
-    "name": [
-     "Contractor Nyx"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Darkling"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "NightlyDarknessContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -3800,7 +3825,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 7
+    }
+   ]
   }
  },
  {
@@ -3841,7 +3877,24 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Flower Contract"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3882,10 +3935,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Weapon Insect"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Weapon Insect"
+     ],
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -3924,7 +3982,24 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ],
+     "costLe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3968,10 +4043,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Machine Beast"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -4010,7 +4090,25 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The ImaginateAngelia Fuwael",
+      "The ImaginateAngelia Melniel",
+      "The ImaginateAngelia Mifael",
+      "The ImaginateAngelia Mikael",
+      "The ImaginateAngelia Moriel",
+      "The ImaginateArcanaBeast KingLion",
+      "The ImaginateArcanaBeast SpadeKoala",
+      "The ImaginateBarista Coffee Pentan",
+      "The ImaginateCat Nyapurin",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -4051,7 +4149,22 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 10000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "name": [
+      "The ArcAngelia Avrielle",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -4088,15 +4201,21 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 10000,
-   "family": [
-    "Scalostle"
-   ],
-   "costGe": 5,
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scalostle"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -4162,7 +4281,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   }
  },
  {
@@ -4201,12 +4331,18 @@
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); gaps the export lacks (Neo-Core Charge target, Brave BP+ and combine condition, Nexus levels) filled from cardrush-bs.jp; not yet checked against the card image. God reduction icon from Fandom (official list did not load BS71/BS72), v0.44.7.",
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -5792,7 +5928,23 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Celtica"
+     ]
+    }
+   ]
   }
  },
  {
@@ -5846,7 +5998,23 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "N",
+     "contract": true
+    }
+   ]
   }
  },
  {
@@ -10506,7 +10674,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -13221,7 +13404,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Rekka"
+     ],
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "Rekka"
+     ]
+    }
+   ]
   }
  },
  {
@@ -18092,7 +18290,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -18130,13 +18343,28 @@
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); gaps the export lacks (Neo-Core Charge target, Brave BP+ and combine condition, Nexus levels) filled from cardrush-bs.jp; not yet checked against the card image.",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Scalostle"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scalostle"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
    ],
-   "costGe": 4,
-   "nexus": {
+   "free": {
     "name": [
      "Contractor Nuadha"
+    ],
+    "mono": true,
+    "color": [
+     "blue"
     ]
    }
   },
@@ -21120,6 +21348,13 @@
   ],
   "image": "BS75-001.png",
   "block": "75",
+  "fxComplete": true,
+  "saga": 16,
+  "note": "Wired: draw two when a Wurm is blocked; LV2 opposing Spirits must block a Crimson/Wurm attacker (Red-only limit on the draw is not checked). Issue #5 (2026-10-16): set to Fandom export (owner priority). Clauses authored by hand in Lane K (v0.202.0).",
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "ALLY_BLOCKED",
@@ -21170,18 +21405,12 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     }
    }
-  ],
-  "fxComplete": true,
-  "saga": 16,
-  "note": "Wired: draw two when a Wurm is blocked; LV2 opposing Spirits must block a Crimson/Wurm attacker (Red-only limit on the draw is not checked). Issue #5 (2026-10-16): set to Fandom export (owner priority). Clauses authored by hand in Lane K (v0.202.0).",
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS75-002",
@@ -21215,6 +21444,13 @@
   ],
   "image": "BS75-002.png",
   "block": "75",
+  "fxComplete": true,
+  "saga": 16,
+  "note": "Fully wired (summon a Wurm from Hand/Soul State once per turn; destroy a Spirit with BP equal or inferior to the attacker).",
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -21262,7 +21498,8 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "optional": true,
@@ -21273,14 +21510,7 @@
      }
     ]
    }
-  ],
-  "fxComplete": true,
-  "saga": 16,
-  "note": "Fully wired (summon a Wurm from Hand/Soul State once per turn; destroy a Spirit with BP equal or inferior to the attacker).",
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS75-003",
@@ -21313,6 +21543,11 @@
   "image": "BS75-003.png",
   "block": "75",
   "saga": 16,
+  "fxComplete": true,
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "ALLY_ATTACKS",
@@ -21335,7 +21570,8 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "actions": [
@@ -21349,13 +21585,7 @@
     ],
     "raw": "[LV1][LV2](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can send two cores from any opposing Grandwalker Nexuses to the Void. Or, if your Life is three or less, you can send all cores from an opposing Grandwalker Nexus to the Void."
    }
-  ],
-  "fxComplete": true,
-  "residual": [],
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS75-004",
@@ -21765,6 +21995,12 @@
   "image": "BS75-008.png",
   "block": "75",
   "saga": 16,
+  "note": "Wired: Awaken (Flash, human only; the CPU does not use it), draw once per turn when your effects send cores to it, LV2-3 return a Crimson from the Trash. Flash with no step restriction can also be used in the Main Step (official rule).",
+  "fxComplete": true,
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -21827,6 +22063,9 @@
         "Ruby Empty Sky",
         "Crimson Crater",
         "Crimson Flame"
+       ],
+       "notName": [
+        "SacredHorse Execeed-Red"
        ]
       },
       "anyType": true
@@ -21838,14 +22077,7 @@
      "oppTurn": false
     }
    }
-  ],
-  "note": "Wired: Awaken (Flash, human only; the CPU does not use it), draw once per turn when your effects send cores to it, LV2-3 return a Crimson from the Trash. Flash with no step restriction can also be used in the Main Step (official rule).",
-  "fxComplete": true,
-  "residual": [],
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS75-009",
@@ -22100,43 +22332,12 @@
   "image": "BS75-011.png",
   "block": "75",
   "saga": 16,
-  "burst": {
-   "when": "LIFE_DECREASE",
-   "actions": [
-    {
-     "do": "SUMMON_SELF"
-    },
-    {
-     "do": "BP_PLUS",
-     "to": "own",
-     "n": 10000,
-     "match": {
-      "name": [
-       "CrimsonDragonStar",
-       "CrimsonS",
-       "CrimsonT",
-       "Crimson Meteor Defense",
-       "Crimson Howling Effect",
-       "Crimson Lavafalls",
-       "Ruby Empty Sky",
-       "Crimson Crater",
-       "Crimson Flame",
-       "Wurm"
-      ],
-      "notName": [
-       "SengokuSuperDragon Siegwurm-Nova"
-      ]
-     }
-    },
-    {
-     "do": "REFRESH_SPIRIT",
-     "if": {
-      "lifeLe": 3
-     }
-    }
-   ]
-  },
   "note": "Fully wired (Burst + LV2-3 Start of Attack Step core move and Nexus destroy).",
+  "fxComplete": true,
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "START_ATTACK",
@@ -22163,7 +22364,8 @@
         "Wurm"
        ],
        "notName": [
-        "SengokuSuperDragon Siegwurm-Nova"
+        "SengokuSuperDragon Siegwurm-Nova",
+        "SacredHorse Execeed-Red"
        ]
       },
       "onlyCards": true,
@@ -22172,11 +22374,43 @@
     ]
    }
   ],
-  "fxComplete": true,
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BP_PLUS",
+     "to": "own",
+     "n": 10000,
+     "match": {
+      "name": [
+       "CrimsonDragonStar",
+       "CrimsonS",
+       "CrimsonT",
+       "Crimson Meteor Defense",
+       "Crimson Howling Effect",
+       "Crimson Lavafalls",
+       "Ruby Empty Sky",
+       "Crimson Crater",
+       "Crimson Flame",
+       "Wurm"
+      ],
+      "notName": [
+       "SengokuSuperDragon Siegwurm-Nova",
+       "SacredHorse Execeed-Red"
+      ]
+     }
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "if": {
+      "lifeLe": 3
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS75-012",
@@ -29570,7 +29804,21 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Hunter Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "AffectionContractor"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33195,7 +33443,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33237,7 +33490,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33280,7 +33538,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33325,7 +33588,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33369,7 +33637,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33412,7 +33685,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33457,7 +33735,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33502,7 +33785,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33546,7 +33834,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35859,7 +36152,19 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "SU",
+     "fam": [
+      "Vassal",
+      "Lord"
+     ],
+     "familyAll": [
+      "Emperor Beast"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39391,7 +39696,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39435,7 +39745,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39479,11 +39794,16 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -39527,7 +39847,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39571,7 +39896,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39612,7 +39942,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
@@ -39676,7 +40011,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39719,11 +40059,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Concluser",
-    "Astral Soul",
-    "Astral Deity",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -39798,7 +40143,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -39892,7 +40242,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39937,7 +40292,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -39986,7 +40346,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -40069,7 +40434,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
@@ -40124,12 +40494,17 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Devotee",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -40173,7 +40548,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40218,7 +40598,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -40296,12 +40681,17 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Devotee",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -40376,7 +40766,12 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40419,7 +40814,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40464,7 +40864,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40508,7 +40913,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40550,7 +40960,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40594,11 +41009,16 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -40642,8 +41062,13 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -43743,7 +44168,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -43787,7 +44217,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -43832,7 +44267,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -43875,7 +44315,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -43962,7 +44407,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44006,7 +44456,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44051,7 +44506,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44096,7 +44556,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44140,7 +44605,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44183,7 +44653,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44226,7 +44701,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -44308,7 +44788,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

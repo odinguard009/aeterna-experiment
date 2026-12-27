@@ -1,7 +1,7 @@
 /* Generic effect parts, fourth file (schema 691): small shapes that several BS60+ cards share. */
 /* PER types: Brave = your Braves (combined ones too), Symbol = the symbols on your Field; both take div ("for every two symbols") and max */
 PER_TYPES.push('Brave', 'Symbol'); Object.assign(PER_TXT, { Brave: 'Braves', Symbol: 'symbols on the Field' });
-{ const base = perCount, braves = o => new Set(fieldList(o).flatMap(f => [f.brave, f.braveL, f.braveR, CARDS[f.id].type === 'Brave' ? f : null]).filter(Boolean)).size;
+{ const base = perCount, braves = o => new Set(fieldList(o).flatMap(f => CARDS[f.id].type === 'Brave' ? [f] : bravesOf(f))).size;
   perCount = (owner, q, opp, ctx) => {
     if (q.type !== 'Brave' && q.type !== 'Symbol') return base(owner, q, opp, ctx);
     const o = q.side === 'opp' && opp ? opp : owner, n = q.type === 'Brave' ? braves(o) : fieldList(o).reduce((s, f) => s + csymbols(CARDS[f.id], f), 0);
@@ -16,14 +16,14 @@ Object.assign(FX_ACTIONS, {
   RETURN_OWN: { chk: a => hasMatch(a.match) && ['hand', 'deckBottom'].includes(a.to) && (a.other == null || a.other === true) && (a.brave == null || a.brave === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'to', 'other', 'brave'].includes(k)),
     txt: a => `return one of your matching Spirits${a.brave ? '/Braves' : ''} to ${a.to === 'hand' ? 'your Hand' : 'the bottom of your Deck'}`,
     cands: (c, a) => c.p.spirits.filter(s => (!a.other || s !== c.src) && (CARDS[s.id].type === 'Spirit' || (a.brave && CARDS[s.id].type === 'Brave')) && fxMatch(CARDS[s.id], a.match, s))
-      .concat(a.brave ? [...new Set(fieldList(c.p).map(s => s.brave).filter(b => b && fxMatch(CARDS[b.id], a.match, b)))] : []),
+      .concat(a.brave ? [...new Set(fieldList(c.p).flatMap(bravesOf).filter(b => fxMatch(CARDS[b.id], a.match, b)))] : []),
     can: (c, a) => FX_ACTIONS.RETURN_OWN.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.RETURN_OWN.cands(c, a); c.ctx.did = false; if (!L.length) return;
       const t = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Return which card to ${a.to === 'hand' ? 'your Hand' : 'the bottom of your Deck'}?`, true);
       if (!t) return;
       if (c.p.spirits.includes(t)) bounceCard(c.p, t, a.to);
-      else { for (const h of braveHosts(c.p, t)) h.brave = null; (a.to === 'hand' ? c.p.hand : c.p.deck).push(t); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} returns to ${a.to === 'hand' ? 'the Hand' : 'the bottom of the Deck'}.`); }
+      else { for (const h of braveHosts(c.p, t)) dropBrave(h, t); (a.to === 'hand' ? c.p.hand : c.p.deck).push(t); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} returns to ${a.to === 'hand' ? 'the Hand' : 'the bottom of the Deck'}.`); }
       if (a.to === 'hand') handUp(c.p, 1); c.ctx.did = true; checkDepletion(c.p); io.view({ type: 'board' });
     } },
   /* SET_BURST_SELF: "or, by paying N cost, set this card" (after its Burst effect) */
@@ -52,3 +52,6 @@ const attackLifeOff = att => !!G && ['player', 'opponent'].some(k => { const o =
     const was = new Map(c.opp.spirits.map(t => [t, t.bpMod || 0])); await run(c, rest(a));
     if ([...was].some(([t, n]) => !c.opp.spirits.includes(t) || ((t.bpMod || 0) < n && bpOf(t) === 0))) await FX_ACTIONS.REFRESH.run(c, {});
   }; }
+/* a card with two or more Braves: which one the effect takes (the CPU takes the highest cost) */
+async function pickBrave(c, t) { const L = bravesOf(t); return L.length < 2 ? L[0] : c.p.cpu ? L.slice().sort((a, b) => CARDS[b.id].cost - CARDS[a.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Choose the Brave.'); }
+STATIC_FLAGS.push('BRAVE_LIMIT'); STATIC_PARSE.BRAVE_LIMIT = (e, o) => { if (!Number.isInteger(e.n) || e.n < 2 || e.n > 9) return '"n" is 2-9'; o.n = e.n; if (e.match) o.match = e.match; return null; };

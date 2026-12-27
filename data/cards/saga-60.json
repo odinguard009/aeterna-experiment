@@ -414,7 +414,22 @@
   "rcode": "CP",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian",
+      "Artificial Soldier"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2940,7 +2955,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Reptile Beast"
+     ],
+     "costGe": 8
+    },
+    {
+     "t": "N",
+     "name": [
+      "AstralMaterContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2979,7 +3008,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Infernal Lord"
+     ],
+     "costGe": 7
+    },
+    {
+     "t": "N",
+     "name": [
+      "SorcererContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3018,7 +3061,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blade Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SwiftContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3059,7 +3116,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Android"
+     ],
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "SteelContractor"
+     ]
+    }
+   ]
   },
   "mechanics": [
    "Accel"
@@ -3100,7 +3171,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Puppet Beast"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "ToolcraftContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3140,7 +3225,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Roaring Azure"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "RagingGaleContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -4225,7 +4324,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ],
+     "costGe": 10,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4272,10 +4380,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "Compass"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4321,8 +4434,13 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "Compass"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -4367,8 +4485,13 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Compass"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -4415,8 +4538,13 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Compass"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -4463,10 +4591,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Compass"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4512,10 +4645,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -6195,7 +6333,12 @@
   "rcode": "EX",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -6642,7 +6785,12 @@
   "rcode": "EX",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -9063,7 +9211,18 @@
   "rcode": "LM",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "red"
+     ]
+    }
+   ]
   }
  },
  {
@@ -20436,7 +20595,16 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "red"
+     ],
+     "mono": true,
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -27033,7 +27201,58 @@
   "rcode": "PB",
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Baltan Seijin",
+      "MaloMyotismon",
+      "Mefilas ［Alien］",
+      "The AntennaAlien Bat Seijin",
+      "The BelialFusionMonster Chimeraberus",
+      "The BelialFusionMonster Pedanium Zetton",
+      "The BelialFusionMonster Skull Gomora",
+      "The BelialFusionMonster Skull Gomora［2］",
+      "The BelialFusionMonster Thunder Killer",
+      "The BelialGalacticEmpire Darklops Zero",
+      "The CloneAlien Guts Seijin",
+      "The CloneAlien Guts Seijin Doppel",
+      "The CloneAlien Guts Seijin［2］",
+      "The CloneAlien Guts Seijin［First Generation Ultra Kaiju］",
+      "The DarkSeijin Shapley Seijin",
+      "The DarkSpaceGreatEmperor Empera Seijin",
+      "The EvilAlien Zarab Seijin",
+      "The EvilAlien Zarab Seijin［First Generation Ultra Kaiju］",
+      "The FallenKnight Beliard",
+      "The GalaxyEmperor Kaiser Belial",
+      "The GreatGalacticEmperor Arch Belial",
+      "The HallucinationAlien Metron Seijin",
+      "The HallucinationAlien Metron Seijin［First Generation Ultra Kaiju］",
+      "The HellAlien Hipporito Seijin",
+      "The HellAlien Hipporito Seijin Callisto",
+      "The MaliciousAlien Mefilas Seijin［First Generation Ultra Kaiju］",
+      "The MaliciousAlien Mephilas Seijin",
+      "The MetronSeijin Marluru",
+      "The OddMachineAlien Gapiya Seijin Sades",
+      "The PegassaSeijin Pega",
+      "The PirateAlien Barossa Seijin (The Fourth)",
+      "The PirateAlien Barossa Seijin (The Second)［Ultra Kaiju 2020］",
+      "The RebornStarTwelveZodiac DemonStar Stein-Goyle",
+      "The SpaceNinja Baltan Seijin",
+      "The SpaceNinja Baltan Seijin Basical Version",
+      "The SpaceNinja Baltan Seijin［2］",
+      "The SpaceNinja Baltan Seijin［First Generation Ultra Kaiju］",
+      "The SuperScientificSeijin Dark Baltan",
+      "The TransformingPhantom Zetton Seijin",
+      "The UltraLifeForm Rayblood Seijin",
+      "The VillainousAlien Temperor Seijin Batista",
+      "Ultraman Belial",
+      "Ultraman Belial Atrocious"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -29655,7 +29874,12 @@
   "rcode": "X",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -29692,7 +29916,12 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -31879,8 +32108,13 @@
   "rcode": "X",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Pen Contract"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Pen Contract"
+     ]
+    }
    ]
   }
  },
@@ -32648,7 +32882,33 @@
   "rcode": "PB",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "New Generation Ultraman Zett Alpha Edge",
+      "Ultra's Bond, Ultraman Zett",
+      "Ultraman Zett (Red Damage)",
+      "Ultraman Zett Alpha Edge",
+      "Ultraman Zett Alpha Edge ［2］",
+      "Ultraman Zett Alpha Edge ［3］",
+      "Ultraman Zett Alpha Edge ［4］",
+      "Ultraman Zett Alpha Edge ［5］",
+      "Ultraman Zett Beta Smash",
+      "Ultraman Zett Beta Smash ［2］",
+      "Ultraman Zett Deathcium Rise Claw",
+      "Ultraman Zett Delta Rise Claw",
+      "Ultraman Zett Delta Rise Claw ［2］",
+      "Ultraman Zett Delta Rise Claw ［3］",
+      "Ultraman Zett Delta Rise Claw ［4］",
+      "Ultraman Zett Gamma Future",
+      "Ultraman Zett Gamma Future ［2］",
+      "Ultraman Zett Original",
+      "Ultraman Zett Original［2］"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -35419,7 +35679,15 @@
   "rcode": "PB",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -35457,7 +35725,15 @@
   "rcode": "PB",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -35495,7 +35771,15 @@
   "rcode": "PB",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -35533,7 +35817,14 @@
   "rcode": "PB",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ]
+    }
+   ]
   }
  },
  {
@@ -35748,7 +36039,15 @@
   "rcode": "XX",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -40014,7 +40313,76 @@
   "rcode": "PC",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -40060,7 +40428,75 @@
   "rcode": "PC",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -40106,7 +40542,76 @@
   "rcode": "PC",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -49406,7 +49911,12 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -49456,7 +49966,12 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -49519,7 +50034,12 @@
   "rcode": "U",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -51592,7 +52112,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "keyword": "Charge"
+   "on": [
+    {
+     "t": "S",
+     "keyword": "Charge"
+    }
+   ]
   },
   "effects": [
    {
@@ -51888,7 +52413,12 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Charge"
@@ -52358,7 +52888,12 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -52938,8 +53473,13 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Zombie"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Zombie"
+     ]
+    }
    ]
   },
   "effects": [
@@ -53350,8 +53890,13 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Parasite"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Parasite"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -53730,8 +54275,13 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Divine Spirit"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Divine Spirit"
+     ]
+    }
    ]
   }
  },
@@ -54107,8 +54657,13 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Fighting Spirit"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fighting Spirit"
+     ]
+    }
    ]
   }
  },
@@ -54751,8 +55306,13 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Terra Dragon"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Terra Dragon"
+     ]
+    }
    ]
   }
  },
@@ -55026,7 +55586,12 @@
   "saga": 60,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -60337,7 +60902,12 @@
   "rcode": "C",
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "U",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -60375,7 +60945,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -60628,7 +61203,12 @@
   "rcode": "X",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -60907,7 +61487,18 @@
   "rcode": "M",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ]
+    },
+    {
+     "t": "U",
+     "costGe": 6
+    }
+   ]
   }
  },
  {
@@ -61502,7 +62093,12 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "U",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -61543,7 +62139,12 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -61736,7 +62337,12 @@
   "note": "Reprint of BS45-RV006 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -63238,7 +63844,12 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -63715,7 +64326,12 @@
   "rcode": "U",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -65350,7 +65966,18 @@
   "rcode": "X",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -65838,7 +66465,18 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -68050,7 +68688,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -68088,7 +68731,12 @@
   "rcode": "R",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -68592,7 +69240,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Accel"
@@ -69090,7 +69743,12 @@
   "rcode": "M",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -69806,7 +70464,12 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "collab": [
    "Kamen Rider"
@@ -70786,7 +71449,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -70824,7 +71492,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -70860,7 +71533,12 @@
   "rcode": "C",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -71185,7 +71863,12 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -71941,7 +72624,12 @@
   "rcode": "M",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Accel"
@@ -71974,7 +72662,12 @@
   "saga": 60,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -74442,8 +75135,15 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "nexus": true
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "effects": [
    {
@@ -74496,7 +75196,15 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -74638,7 +75346,15 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -74894,7 +75610,21 @@
   "rcode": "M",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Galaxian"
+     ]
+    }
+   ]
   }
  },
  {
@@ -77177,10 +77907,15 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77221,10 +77956,15 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77789,10 +78529,15 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77833,10 +78578,15 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77877,10 +78627,15 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77921,10 +78676,15 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77965,7 +78725,12 @@
   "rcode": "C",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -78624,10 +79389,15 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -78668,10 +79438,15 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -80726,10 +81501,15 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "costGe": 4,
-   "family": [
-    "Heavenly Demon King",
-    "Evil Shadow"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Heavenly Demon King",
+      "Evil Shadow"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "effects": [
@@ -83077,7 +83857,12 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Rush"
@@ -84490,7 +85275,75 @@
   "rcode": "R",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   },
   "collab": [
    "Evangelion"
@@ -84532,7 +85385,75 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   },
   "collab": [
    "Evangelion"
@@ -84574,7 +85495,37 @@
   "rcode": "R",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -",
+      "Unit-13's Arm Unit"
+     ],
+     "exact": true
+    }
+   ]
   },
   "collab": [
    "Evangelion"
@@ -84619,7 +85570,75 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   },
   "collab": [
    "Evangelion"
@@ -87343,8 +88362,13 @@
   "rcode": "X",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   }
  },
@@ -89731,7 +90755,20 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ancient Dragon"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "GenesisContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -90113,7 +91150,18 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "GenesisContractor"
+     ]
+    }
+   ]
   }
  },
  {

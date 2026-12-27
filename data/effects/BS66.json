@@ -1482,8 +1482,13 @@
   "id": "BS66-062",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1503,17 +1508,27 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Dark Snake"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Dark Snake"
+     ],
+     "costGe": 5
+    }
+   ]
   }
  },
  {
   "id": "BS66-064",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1558,10 +1573,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Armored Beast"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Armored Beast"
+     ],
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -1574,15 +1594,25 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
   "id": "BS66-067",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Azure Wave"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -2337,10 +2367,15 @@
   "id": "BS66-X09",
   "brave": {
    "bp": 7000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -2355,8 +2390,13 @@
   "id": "BS66-X10",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Jade Thunder"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -2372,8 +2412,13 @@
   "id": "BS66-X11",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Azure Wave"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ]
+    }
    ]
   },
   "mechanics": [

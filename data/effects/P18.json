@@ -8,7 +8,16 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "red"
+     ],
+     "mono": true,
+     "costGe": 4
+    }
+   ]
   }
  },
  {

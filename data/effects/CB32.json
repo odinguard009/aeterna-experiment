@@ -1112,7 +1112,21 @@
   "id": "CB32-046",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "New Generation Ultraman Arc",
+      "The Giant of Light who Protects the Future, Ultraman Arc",
+      "Ultraman Arc -Arc Eye Sword Equipped-",
+      "Ultraman Arc Galaxy Armor",
+      "Ultraman Arc Luna Armor",
+      "Ultraman Arc Satur Armor",
+      "Ultraman Arc Solis Armor"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1127,7 +1141,17 @@
   "id": "CB32-047",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "blue"
+     ],
+     "name": [
+      "Ultraman Zero"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

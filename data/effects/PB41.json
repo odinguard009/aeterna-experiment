@@ -192,7 +192,33 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "New Generation Ultraman Zett Alpha Edge",
+      "Ultra's Bond, Ultraman Zett",
+      "Ultraman Zett (Red Damage)",
+      "Ultraman Zett Alpha Edge",
+      "Ultraman Zett Alpha Edge ［2］",
+      "Ultraman Zett Alpha Edge ［3］",
+      "Ultraman Zett Alpha Edge ［4］",
+      "Ultraman Zett Alpha Edge ［5］",
+      "Ultraman Zett Beta Smash",
+      "Ultraman Zett Beta Smash ［2］",
+      "Ultraman Zett Deathcium Rise Claw",
+      "Ultraman Zett Delta Rise Claw",
+      "Ultraman Zett Delta Rise Claw ［2］",
+      "Ultraman Zett Delta Rise Claw ［3］",
+      "Ultraman Zett Delta Rise Claw ［4］",
+      "Ultraman Zett Gamma Future",
+      "Ultraman Zett Gamma Future ［2］",
+      "Ultraman Zett Original",
+      "Ultraman Zett Original［2］"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {

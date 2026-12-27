@@ -9,7 +9,21 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Galaxian"
+     ]
+    }
+   ]
   }
  }
 ]

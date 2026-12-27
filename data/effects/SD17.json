@@ -220,8 +220,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Terra Dragon"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Terra Dragon"
+     ]
+    }
    ]
   }
  },
@@ -317,7 +322,12 @@
   "id": "SD17-X02",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

@@ -3011,7 +3011,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Awaken"
@@ -3064,7 +3069,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3099,7 +3109,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3147,7 +3162,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3192,7 +3212,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3227,7 +3252,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -7402,7 +7432,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -7437,7 +7472,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -7491,7 +7531,13 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4,
+     "keyword": "Windstorm"
+    }
+   ]
   }
  },
  {
@@ -7520,7 +7566,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Heavy Armor"
@@ -7575,7 +7626,12 @@
   "saga": 3,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -7616,7 +7672,13 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5,
+     "keyword": "Crush"
+    }
+   ]
   }
  },
  {
@@ -11230,7 +11292,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -11265,9 +11332,14 @@
   "saga": 3,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Supreme Hero",
-    "Great General"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -11329,7 +11401,12 @@
   "saga": 3,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "highSpeed": true,
   "effects": [
@@ -11375,7 +11452,12 @@
   "saga": 3,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -11415,7 +11497,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -11459,9 +11546,14 @@
   "saga": 3,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Supreme Hero",
-    "Great General"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -15004,10 +15096,15 @@
   "saga": 3,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Dragon Warrior"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Dragon Warrior"
+     ]
+    }
    ]
   },
   "effects": [
@@ -15068,10 +15165,15 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Evil Shadow"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Evil Shadow"
+     ]
+    }
    ]
   },
   "effects": [
@@ -15133,7 +15235,17 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "costIn": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
   }
  },
  {
@@ -15163,7 +15275,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -15216,10 +15333,15 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Dark Artes"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Dark Artes"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -15269,10 +15391,15 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -18724,7 +18851,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -18786,7 +18918,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4,
+     "fam": [
+      "Evil Shadow"
+     ]
+    }
+   ]
   }
  },
  {
@@ -18825,7 +18965,13 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "symbolsGe": 2
+    }
+   ]
   }
  },
  {
@@ -18854,7 +19000,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -18905,7 +19056,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -18940,7 +19096,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

@@ -698,7 +698,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -712,10 +717,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Ogre Wizard"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ogre Wizard"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -723,7 +733,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -754,14 +769,24 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
   "id": "BS46-085",
   "brave": {
    "bp": 3000,
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -782,7 +807,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {

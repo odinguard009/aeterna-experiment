@@ -29,12 +29,12 @@ const FX_COND2 = {
   onlyOwn: { ok: v => !!v && ['Spirit', 'Nexus'].includes(v.type) && hasMatch(v.match), is: (o, v) => {
     const L = v.type === 'Nexus' ? o.nexus : o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit'), o.spirits.flatMap(s => s.under || []));
     return L.length > 0 && L.every(s => fxMatch(CARDS[s.id], v.match, s)); } },
-  haveAny: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).flatMap(s => s.brave ? [s, s.brave] : [s]).concat(o.mirage ? [o.mirage] : []).some(s => fxMatch(CARDS[s.id], v, s)) },
+  haveAny: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).flatMap(s => [s, ...bravesOf(s)]).concat(o.mirage ? [o.mirage] : []).some(s => fxMatch(CARDS[s.id], v, s)) },
   /* v673 haveSoul: like haveAny, Spirits only, with the Soul State; nameTotal {n, match}: matching cards on the Field, in the Trash and under Spirits together; selfIs / selfBraved: the card with the effect */
   haveSoul: { ok: v => hasMatch(v), is: (o, v) => o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit')).some(s => fxMatch(CARDS[s.id], v, s)) },
   nameTotal: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v) => fieldList(o).flatMap(s => [s].concat(s.under || [])).concat(o.trash).filter(s => fxMatch(CARDS[s.id], v.match)).length >= v.n },
   selfIs: { ok: v => hasMatch(v), is: (o, v, x) => !!(x && x.selfInst && CARDS[x.selfInst.id]) && fxMatch(CARDS[x.selfInst.id], v, x.selfInst) },
-  selfBraved: { ok: v => typeof v === 'boolean' || hasMatch(v), is: (o, v, x) => { const f = x && x.selfInst; return typeof v === 'boolean' ? !!(f && f.brave) === v : !!f && [f.brave, f.braveL, f.braveR].some(b => b && fxMatch(CARDS[b.id], v, b)); } },      // v691 a match: "while combined with <name>"
+  selfBraved: { ok: v => typeof v === 'boolean' || hasMatch(v), is: (o, v, x) => { const f = x && x.selfInst; return typeof v === 'boolean' ? !!(f && f.brave) === v : !!f && bravesOf(f).some(b => fxMatch(CARDS[b.id], v, b)); } },      // v691 a match: "while combined with <name>"
   /* v691 soulNexus <match>: a Nexus of yours on the Field or in the Soul State */
   soulNexus: { ok: v => hasMatch(v), is: (o, v) => o.nexus.concat(o.soulState.filter(s => CARDS[s.id].type === 'Nexus')).some(s => fxMatch(CARDS[s.id], v, s)) },
   viaFxOf: { ok: v => hasMatch(v), is: (o, v, x) => { const s = x && 'fxSrc' in x ? x.fxSrc : FX_CUR && FX_CUR.p === o ? FX_CUR.src : null; return !!s && !!CARDS[s.id] && fxMatch(CARDS[s.id], v, s); } },      // "when an effect of your <match> sets a Burst"
@@ -55,10 +55,10 @@ const FX_COND2 = {
   legacyMatchGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v, x) => !!x && !!x.selfInst && (x.selfInst.legacyN || 0) >= v.n && (x.selfInst.legacyCards || []).filter(id => fxMatch(CARDS[id], v.match)).length >= v.n },      // v671 "if you banished N or more <X> cards via this Legacy"
   legacyFam: { ok: v => typeof v === 'string' && !!v, is: (o, v, x) => !!x && !!x.selfInst && (x.selfInst.legacyN || 0) > 0 && (x.selfInst.legacyCards || []).some(id => (CARDS[id].families || []).includes(v)) },
   pickedMatch: { ok: v => hasMatch(v), is: (o, v, x) => !!x && !!x.picked && fxMatch(CARDS[x.picked.id], v, x.picked) },
-  ownBraveColor: { ok: v => COLORS.includes(v), is: (o, v) => fieldList(o).some(s => [s, s.brave].some(b => b && CARDS[b.id].type === 'Brave' && ccolors(CARDS[b.id], b).includes(v))) },      // v671 "if you have a <color> Brave": combined or in Spirit state
+  ownBraveColor: { ok: v => COLORS.includes(v), is: (o, v) => fieldList(o).some(s => [s, ...bravesOf(s)].some(b => b && CARDS[b.id].type === 'Brave' && ccolors(CARDS[b.id], b).includes(v))) },      // v671 "if you have a <color> Brave": combined or in Spirit state
   battleBlocked: { ok: v => typeof v === 'boolean', is: (o, v) => (!!G && G.blockedNo === G.battleNo) === v },      // v671 "at the end of a blocked battle"
   setGe: { ok: v => Number.isInteger(v) && v >= 1 && v <= 3, is: (o, v) => (o.burst ? 1 : 0) + (o.mirage && o.mirage !== o.burst ? 1 : 0) >= v },      // v671 "if you have N or more cards set": the Burst and the Mirage
-  fieldGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v) => [...new Set(fieldList(o).flatMap(s => [s, s.brave]))].filter(b => b && fxMatch(CARDS[b.id], v.match, b)).length >= v.n },      // v672 "if you have N or more <X> cards in total": combined Braves count
+  fieldGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v) => [...new Set(fieldList(o).flatMap(s => [s, ...bravesOf(s)]))].filter(b => b && fxMatch(CARDS[b.id], v.match, b)).length >= v.n },      // v672 "if you have N or more <X> cards in total": combined Braves count
   symbolAny: { ok: v => Array.isArray(v) && v.length >= 1 && v.every(k => COLORS.includes(k)), is: (o, v) => v.some(k => (symbolsOn(o)[k] || 0) >= 1) },      // v671 "if you have a Red/Purple/Yellow symbol"
   destroyedBpLe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && x.destroyedBp != null && x.destroyedBp <= v },      // v673 "if this effect destroyed a target with BP N or less"
   pickedBpGe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && !!x.picked && o.spirits.includes(x.picked) && bpOf(x.picked) >= v },

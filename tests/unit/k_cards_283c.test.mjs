@@ -184,3 +184,11 @@ T('BS61-032: Cost -1 for each counter with "The PartnerBug Gataru" (Soul State c
   `for (const [n, c] of [['The PartnerBug Gataru', 3], ['The PartnerBug Gataru', 0], ['Other', 3]]) { clr(); P.count = c; soul(n); r.push(CARDS['BS61-032'].cost - effCost(P, CARDS['BS61-032'])); } r.push(!!CARDS['BS61-032'].highSpeed);
    for (const m of ['s', 'a']) { clr(); const t = put(O, ult()); m === 's' ? await sum('BS61-032') : await atk('BS61-032', 1); r.push(!!t.heavy || O.deck.includes(t)); } clr(); const t = pl(); t.exhausted = t.heavy = true; await sum('BS61-032'); r.push(O.deck.includes(t));`,
   [3, 0, 0, true, true, true, true]);
+T('names inside other names (v0.283.1): Tartargar knows every "Crimson" card, "Ian" is not "Giant", "Exia" is not "Zexia", "Asia" is not "Fantasia"',
+  `const N = i => CARDS[i].name, real = n => Object.keys(CARDS).find(k => N(k) === n), M = (id, e, a) => { const f = CARDS[id].effects[e]; return a == null ? f.match : f.actions[a].match; }, ok = (n, m) => +fxMatch(CARDS[real(n)], m, mkInst(real(n)));
+   for (const n of ['The CrimsonDragonStar Goradon', 'The CrimsonDragonStar Tartargar', 'The CrimsonThunderEmperorDragon Siegwurm', 'The CrimsonSacredHorse Execeed-Red', 'Giant-Panguard']) r.push([0, 1].map(e => ok(n, M('BS76-003', e))).join(''));
+   for (const n of ['Ian', 'Ryan Goldsmith', 'Drian', 'Diana Fleur', 'Bianco-Tiger', 'The FiveGoodDragonEmperors Hadrianus'].filter(real)) r.push(ok(n, M('BS61-059', 1, 0)));
+   for (const n of ['［10th Diva］Asia', '［Monochrome Fantasia］Noa Fleur', '［Asian Night Coord］Kasumi Yozora']) r.push(ok(n, M('BSC46-036', 1)));
+   r.push(adve('CB29-039', nm('Gundam Exia'), 'ATTACK', 'player', 2), adve('CB29-039', real('［10th Diva］Zexia Tenma'), 'ATTACK', 'player', 2));
+   clr(); step('ATTACK'); at(P, 'BS76-003', 2); P.trashCores.n = 3; const a = put(P, 'BS75-001'), k = a.cores; await atk(a); r.push(a.cores - k); clr(); step('MAIN', 'opponent'); at(P, 'BS76-003', 1); const b = put(P, 'BS75-001'), c = put(P, plain); G.fxSrc = mkInst(plain); await oppDo({ do: 'BOUNCE_OPP', kind: 'spirit', to: 'hand', n: 3 }); G.fxSrc = null; r.push(mine(b, c));`,
+  ['11', '11', '11', '00', '00', 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 2, 'true,false']);

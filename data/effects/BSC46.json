@@ -502,6 +502,10 @@
        ],
        "familyAll": [
         "Diva"
+       ],
+       "notName": [
+        "Fantasia",
+        "Asian Night"
        ]
       }
      }
@@ -523,6 +527,10 @@
      ],
      "familyAll": [
       "Diva"
+     ],
+     "notName": [
+      "Fantasia",
+      "Asian Night"
      ]
     },
     "if": {
@@ -543,16 +551,111 @@
   "id": "BSC46-042",
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Stage Style"
-   ],
-   "name": [
-    "Diana Fleur",
-    "Rei-Ohba",
-    "Noa Fleur",
-    "Rias Urovorun",
-    "Blackster",
-    "Fongneena"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Stage Style"
+     ],
+     "name": [
+      "Diana Fleur",
+      "［10th Diva - Prima］Diana Fleur",
+      "［10th Diva］Diana Fleur",
+      "［Academy Uniform］Diana Fleur",
+      "［Christmas Party］Diana Fleur",
+      "［Halloween Vampire］Diana Fleur",
+      "［Monochrome Fantasia］Diana Fleur",
+      "［Off Shot］Diana Fleur",
+      "［Raven Goddess］Diana Fleur",
+      "［School Band］Diana Fleur (Key)",
+      "［School Festival Princess］Diana Fleur",
+      "［Sengoku Goddess］Diana Fleur"
+     ],
+     "exact": true
+    },
+    {
+     "t": "S",
+     "name": [
+      "Fongneena",
+      "Noa Fleur",
+      "Rei-Ohba",
+      "The ClownPrincess Blackster",
+      "［10th Diva - Prima］Rei-Ohba",
+      "［10th Diva］Fongneena",
+      "［10th Diva］Noa Fleur",
+      "［10th Diva］Rei-Ohba",
+      "［10th Diva］Rias Urovorun",
+      "［Academy Uniform］Fongneena",
+      "［Academy Uniform］Noa Fleur",
+      "［Academy Uniform］Rei-Ohba",
+      "［Academy Uniform］Rias Urovorun",
+      "［Airy Dancer］Fongneena",
+      "［Chocolate Operation］Fongneena",
+      "［Chocolate Operation］Noa Fleur",
+      "［Chocolate Operation］Rei-Ohba",
+      "［Chocolate Operation］Rias Urovorun",
+      "［Christmas Party］Blackster",
+      "［Christmas Party］Fongneena",
+      "［Christmas Party］Rei-Ohba",
+      "［Chromatic Shine］Rei-Ohba",
+      "［Cyber Future］Fongneena",
+      "［Cyber Melody］Rias Urovorun",
+      "［Dancing Bee］Fongneena",
+      "［Diva Academy］Rei-Ohba",
+      "［Divine Star Goddess］Noa Fleur",
+      "［Dragon Origin］Rias Urovorun",
+      "［Eternal Idol］Noa Fleur",
+      "［Fleeting Dark Princess］Rias Urovorun",
+      "［Halloween Ghost］Rias Urovorun",
+      "［Halloween Party］Rei-Ohba",
+      "［Halloween Vampire］Noa Fleur",
+      "［Halloween Zombie］Fongneena",
+      "［Hornet King Origin］Fongneena",
+      "［Mission School］Fongneena",
+      "［Monochrome Fantasia］Fongneena",
+      "［Monochrome Fantasia］Noa Fleur",
+      "［Monochrome Fantasia］Rei-Ohba",
+      "［Monochrome Fantasia］Rias Urovorun",
+      "［Nova Princess］Noa Fleur",
+      "［Off Shot］Fongneena",
+      "［Off Shot］Noa Fleur",
+      "［Off Shot］Rei-Ohba",
+      "［Off Shot］Rias Urovorun",
+      "［Passionate Dancer］Fongneena",
+      "［Promise After School］Rei-Ohba",
+      "［Sacred Swords］Rei-Ohba",
+      "［School Band］Fongneena (Dr)",
+      "［School Band］Noa Fleur (Vo/Gt)",
+      "［School Band］Rei-Ohba (Vo/Gt)",
+      "［School Band］Rias Urovorun (Ba)",
+      "［School Festival Princess］Fongneena",
+      "［School Festival Princess］Rei-Ohba",
+      "［Sengoku Dancing Princess］Fongneena",
+      "［Sengoku Trancing Princess］Blackster",
+      "［Shining Nymph］Rei-Ohba",
+      "［Shining Origin］Rei-Ohba",
+      "［Shining Song］Rei-Ohba",
+      "［Splash Dancer］Fongneena",
+      "［Star Fest］Fongneena",
+      "［Star Fest］Rei-Ohba",
+      "［Star Fest］Rias Urovorun",
+      "［Summer Holiday］Fongneena",
+      "［Summer Holiday］Rei-Ohba",
+      "［Supernova Idol］Noa Fleur",
+      "［Superstar Origin］Noa Fleur",
+      "［Together Forever］Blackster",
+      "［Together Forever］Fongneena",
+      "［Together Forever］Rei-Ohba",
+      "［Together Forever］Rias Urovorun",
+      "［Twilight Diva］Rias Urovorun",
+      "［Winter Attire］Fongneena",
+      "［Winter Attire］Noa Fleur",
+      "［Winter Attire］Rei-Ohba",
+      "［Winter Attire］Rias Urovorun",
+      "［Wonderland］Rias Urovorun"
+     ],
+     "exact": true
+    }
    ]
   },
   "fxComplete": true,

@@ -718,7 +718,12 @@
   "id": "BS32-055",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Soul Burst"
@@ -745,7 +750,12 @@
   "id": "BS32-056",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Soul Burst"
@@ -767,14 +777,30 @@
    "By sending (Soul Core) from this Spirit to your trash, immediately activate one of your Soul Bursts."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "symbol": [
+      "purple",
+      "white",
+      "yellow"
+     ],
+     "costGe": 3
+    }
+   ]
   }
  },
  {
   "id": "BS32-058",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -785,7 +811,12 @@
   "id": "BS32-059",
   "brave": {
    "bp": 10000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true
  },
@@ -793,7 +824,12 @@
   "id": "BS32-060",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -804,7 +840,12 @@
   "id": "BS32-061",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

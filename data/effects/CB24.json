@@ -1578,10 +1578,17 @@
   "id": "CB24-066",
   "brave": {
    "bp": 6000,
-   "costGe": 4,
-   "familyAll": [
-    "Kamen",
-    "Roaring Azure"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Roaring Azure"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "fxComplete": false,
@@ -1597,9 +1604,16 @@
   "id": "CB24-067",
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Kamen",
-    "Beast Head"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Beast Head"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1615,7 +1629,21 @@
   "id": "CB24-068",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Hibiki",
+      "Decade Hibiki",
+      "Kamen Rider Armed Hibiki",
+      "Kamen Rider Armed Hibiki［2］",
+      "Kamen Rider Hibiki",
+      "Kamen Rider Hibiki Kurenai"
+     ],
+     "costGe": 3,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

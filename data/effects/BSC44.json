@@ -170,7 +170,18 @@
   "id": "BSC44-RV005",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -184,7 +195,21 @@
   "id": "BSC44-RV006",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -199,7 +224,18 @@
   "id": "BSC44-RV007",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

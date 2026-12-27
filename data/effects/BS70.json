@@ -2603,7 +2603,18 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverWheelContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2622,7 +2633,26 @@
    "Once per turn, you can immediately activate one of this Nexus' Contract Skill, treating cores as being sent to the Void."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Primordial"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Gaia's Crust Temple",
+      "The AstralMaterContractor Gaia",
+      "The AstralNightContractor Uranus",
+      "Uranus' Astral Night Temple"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {

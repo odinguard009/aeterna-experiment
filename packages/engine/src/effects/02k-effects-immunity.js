@@ -58,7 +58,7 @@ const ARMOR_CODE = { 'Heavy Armor': 'ha', 'Ultra Armor': 'ua', 'Ultra Heavy Armo
 let PIERCE = null;
 function armorName(e, h) {
   if (!e.from || !h) return null;
-  const has = n => [h].concat(h.brave || [], h.under || []).some(i => CARDS[i.id] && (cardHasKeyword(CARDS[i.id], n) || (CARDS[i.id].desc || '').includes(n) || (ARMOR_CODE[n] && (CARDS[i.id].desc || '').toLowerCase().includes('{{' + ARMOR_CODE[n] + '|')))), n = ARMOR_TYPES[(e.from.types || []).slice().sort().join()];
+  const has = n => [h].concat(bravesOf(h), h.under || []).some(i => CARDS[i.id] && (cardHasKeyword(CARDS[i.id], n) || (CARDS[i.id].desc || '').includes(n) || (ARMOR_CODE[n] && (CARDS[i.id].desc || '').toLowerCase().includes('{{' + ARMOR_CODE[n] + '|')))), n = ARMOR_TYPES[(e.from.types || []).slice().sort().join()];
   return ARMOR_OTHER.find(has) || (n && ((e.from.types && e.from.colors) || has(n)) ? n : null);
 }
 const armorStops = (owner, t, P) => { const by = PIERCE_BY[P.by]; return unaffectedBy(owner, t, P.src, (e, h) => { if (typeof P.by === 'object') return !weakHolder(P.by, h); const n = armorName(e, h); return !!n && (!by || by.includes(n)); }); };

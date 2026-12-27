@@ -2541,7 +2541,22 @@
    "This Nexus can't be destroyed, nor has its core brought to less than three by opposing effects."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3908,7 +3923,22 @@
    "When your \"Rekka\" family Spirits are depleted/destroyed by the opponent and sent to the Trash, by sending four cores from this Nexus to the Void, summon one of those targets, without paying the cost."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Rekka"
+     ],
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "Rekka"
+     ]
+    }
+   ]
   }
  }
 ]

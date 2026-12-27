@@ -271,8 +271,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Pen Contract"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Pen Contract"
+     ]
+    }
    ]
   }
  }

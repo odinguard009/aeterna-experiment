@@ -1072,7 +1072,12 @@
   "id": "BS43-072",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Reload"
@@ -1087,7 +1092,12 @@
   "id": "BS43-073",
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Soul Burst"
@@ -1102,7 +1112,12 @@
   "id": "BS43-074",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Accel"
@@ -1117,7 +1132,12 @@
   "id": "BS43-075",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Reload"
@@ -1150,7 +1170,12 @@
   "id": "BS43-076",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Reload"
@@ -1165,7 +1190,12 @@
   "id": "BS43-077",
   "brave": {
    "bp": 4000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "mechanics": [
    "Reload"

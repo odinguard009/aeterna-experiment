@@ -472,7 +472,18 @@
   "id": "BS36-057",
   "brave": {
    "bp": 4000,
-   "costLe": 3
+   "on": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -506,7 +517,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 2000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -542,7 +564,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 2000,
-   "costLe": 3
+   "on": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -576,7 +609,18 @@
   "id": "BS36-060",
   "brave": {
    "bp": 3000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -610,7 +654,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -625,7 +680,18 @@
   ],
   "brave": {
    "bp": 2000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   }
  },
  {
@@ -633,7 +699,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -674,7 +751,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -711,7 +799,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {

@@ -8685,7 +8685,24 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Primal"
+     ],
+     "familyAll": [
+      "Fighting Spirit"
+     ]
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -10100,7 +10117,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Primal"
+     ],
+     "costGe": 3
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Primal"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15534,7 +15566,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -25494,10 +25531,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Sleeves"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Sleeves"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25541,11 +25583,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25588,10 +25635,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Sleeves"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Sleeves"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25638,11 +25690,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS",
-    "Support Fighter"
-   ],
-   "costLe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "costLe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25687,12 +25744,17 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "MA",
-    "MS",
-    "Support Fighter"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA",
+      "Support Fighter"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25737,7 +25799,23 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Duel Blitz Gundam",
+      "Duel Gundam"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25780,10 +25858,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "ZAFT"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25829,11 +25912,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25878,10 +25966,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25927,11 +26020,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25977,10 +26075,15 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26027,10 +26130,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26076,7 +26184,28 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "S",
+     "name": [
+      "GN Armor Type-E［Gundam Exia］",
+      "Gundam Exia",
+      "Gundam Exia Repair",
+      "Gundam Exia Repair II",
+      "Gundam Exia Repair IV ［Graham Gundam］",
+      "Gundam Exia ［Setsuna F. Seiei］",
+      "Gundam Exia ［Trans-Am］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26121,11 +26250,16 @@
   ],
   "brave": {
    "bp": 7000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33499,10 +33633,17 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4,
-   "familyAll": [
-    "Kamen",
-    "Mounted Warrior"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Mounted Warrior"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "fxComplete": false,
@@ -33547,10 +33688,17 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 5,
-   "familyAll": [
-    "Kamen",
-    "Mounted Warrior"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Mounted Warrior"
+     ],
+     "costGe": 5
+    }
    ]
   },
   "fxComplete": false,
@@ -33595,7 +33743,94 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider W CycloneJoker",
+      "DarkSkullpione",
+      "Demon's Skull",
+      "EWAC Jegan",
+      "Flyskull",
+      "Flyskull LT",
+      "Glasscargot",
+      "Godseeker WBS ExclusiveCommentator Vihan",
+      "HERO WILD TIGER",
+      "Kamen Rider Shadowmoon",
+      "Kamen Rider Skull",
+      "Kamen Rider Skull ［3］",
+      "Kamen Rider Skull［2］",
+      "Kamen Rider W CycloneJoker",
+      "Kamen Rider W CycloneJoker ［2］",
+      "Kamen Rider W CycloneJoker ［3］",
+      "Kamen Rider W CycloneJokerGoldXtreme",
+      "Kamen Rider W CycloneJokerGoldXtreme［2］",
+      "Kamen Rider W CycloneJokerGoldXtreme［3］",
+      "Kamen Rider W CycloneJokerXtreme",
+      "Kamen Rider W CycloneJokerXtreme ［2］",
+      "Kamen Rider W CycloneJokerXtreme ［4］",
+      "Kamen Rider W CycloneJokerXtreme［3］",
+      "Kamen Rider W CycloneMetal",
+      "Kamen Rider W FangJoker",
+      "Kamen Rider W FangJoker ［3］",
+      "Kamen Rider W FangJoker［2］",
+      "Kamen Rider W HeatMetal",
+      "Kamen Rider W HeatMetal ［3］",
+      "Kamen Rider W HeatMetal［2］",
+      "Kamen Rider W HeatTrigger",
+      "Kamen Rider W LunaMetal",
+      "Kamen Rider W LunaTrigger",
+      "Kamen Rider W LunaTrigger ［3］",
+      "Kamen Rider W LunaTrigger［2］",
+      "Nu Gundam HWS",
+      "Re-GZ［BWS］",
+      "Skull Dragon",
+      "Skull-Fish",
+      "SkullGreymon",
+      "SkullSatamon",
+      "Skulldemon",
+      "Skulldevil",
+      "Skullgoyle",
+      "Skullzard",
+      "Strike Gundam IWSP",
+      "The Aide Hell-Skull",
+      "The AzureLightning WBS Wrestler Syria",
+      "The BelialFusionMonster Skull Gomora",
+      "The BelialFusionMonster Skull Gomora［2］",
+      "The DarkSkulldemon",
+      "The HeroQuintet WBS Zeophilus",
+      "The ImperialLionGuard Former WBS King, Aditya",
+      "The PegasusGodKing Execeed-Wing",
+      "The RighteousCrusher WILD TIGER",
+      "The SixTwinkleGuard NobleSergeant WG-7",
+      "The SkeletonSnake Skullpione",
+      "The SkeletonSnake Skullpione LT",
+      "The SkeletonSwordMaster Exoskull",
+      "The UnpredictableMagician WBS Wrestler Mask-The-Mysterio",
+      "The WBS Ace FortuneGoddess Lokamata",
+      "The WBS BlueCharisma Anik",
+      "The WBS FirstGenerationChampion The-Beast",
+      "The WBS Legend FlameDeity FireDragon",
+      "The WBS Legend TigerMaster",
+      "The WBS LegendWrestler Orgun",
+      "The WBS MagicStoneWrestler Ishan",
+      "The WBS RookieWrestler Aarush",
+      "The WBS Wrestler Clyde",
+      "The WBS Wrestler Cthulhu-The-Vader",
+      "The WBS Wrestler Dhruv",
+      "The WBS Wrestler Gabiah",
+      "The WBS Wrestler Mask-The-Mysterio",
+      "The WBS Wrestler Syria",
+      "The WhiteSearcher WG-7",
+      "WILD TIGER",
+      "WILD TIGER & BARNABY BROOKS Jr.",
+      "WILD TIGER & BARNABY BROOKS Jr. ［2］",
+      "WILD TIGER ［2］",
+      "WILD TIGER ［3］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33638,7 +33873,30 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Wizard Flame Style",
+      "Decade Wizard",
+      "Kamen Rider Geiz Wizard Armor",
+      "Kamen Rider Wizard & Wizardragon",
+      "Kamen Rider Wizard All-Dragon",
+      "Kamen Rider Wizard Flame Dragon",
+      "Kamen Rider Wizard Flame Style",
+      "Kamen Rider Wizard Hurricane Dragon",
+      "Kamen Rider Wizard Hurricane Style",
+      "Kamen Rider Wizard Infinity Dragon",
+      "Kamen Rider Wizard Infinity Style",
+      "Kamen Rider Wizard Land Dragon",
+      "Kamen Rider Wizard Land Style",
+      "Kamen Rider Wizard Water Dragon",
+      "Kamen Rider Wizard Water Style",
+      "Wizard-Dragon"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37034,11 +37292,16 @@
   ],
   "brave": {
    "bp": 1000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 7
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 7
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37085,11 +37348,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37135,10 +37403,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37184,12 +37457,17 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Tekkadan"
-   ],
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "familyAll": [
+      "Tekkadan"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -37234,10 +37512,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37283,12 +37566,17 @@
   ],
   "brave": {
    "bp": 6000,
-   "familyAll": [
-    "Tekkadan"
-   ],
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "familyAll": [
+      "Tekkadan"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -37332,11 +37620,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37382,8 +37675,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "ZAFT"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -37429,7 +37727,21 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Splendor ［Operation"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37475,10 +37787,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "ZAFT"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37524,11 +37841,16 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37572,7 +37894,23 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "blue"
+     ],
+     "familyAll": [
+      "MS"
+     ]
+    },
+    {
+     "t": "S",
+     "fam": [
+      "MA"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37617,10 +37955,15 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37665,11 +38008,16 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41315,7 +41663,40 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ]
+    },
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Saber Brave Dragon",
+      "Foxsaber",
+      "Kamen Rider Almighty Saber",
+      "Kamen Rider Saber Brave Dragon",
+      "Kamen Rider Saber Brave Dragon［2］",
+      "Kamen Rider Saber Dragonic Knight",
+      "Kamen Rider Saber Elemental Primitive Dragon",
+      "Kamen Rider Xross Saber",
+      "Saber Gurnard",
+      "Saberhornet",
+      "Swift Sabre",
+      "Teranosaber",
+      "The BlackNinthBeast BloodySaber",
+      "The HolyDragonEmperor Ultimate-Saviour",
+      "The SevenGreatHeroBeasts LightSpeedDeityKing Odyssaber",
+      "The SuperHero Lord-Dragon-Saviour",
+      "The SuperHero Lord-Dragon-Saviour X"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41406,7 +41787,14 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Rider Eternal"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41449,10 +41837,17 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "familyAll": [
-    "Kamen",
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "fxComplete": false,
@@ -41500,10 +41895,17 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3,
-   "familyAll": [
-    "Kamen",
-    "Ogre Wizard"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Ogre Wizard"
+     ],
+     "costGe": 3
+    }
    ]
   },
   "fxComplete": false,
@@ -41546,10 +41948,17 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4,
-   "familyAll": [
-    "Kamen",
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "fxComplete": false,
@@ -41599,7 +42008,36 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider OOO Tatoba Combo",
+      "Kamen Rider OOO Burakawani Combo",
+      "Kamen Rider OOO Gatakiriba Combo",
+      "Kamen Rider OOO Gatatoradol",
+      "Kamen Rider OOO Latoratar Combo",
+      "Kamen Rider OOO PuToTyra Combo",
+      "Kamen Rider OOO PuToTyra Combo［2］",
+      "Kamen Rider OOO Sagohzo Combo",
+      "Kamen Rider OOO Seishirogin Combo",
+      "Kamen Rider OOO Shauta Combo",
+      "Kamen Rider OOO Super TaToBa Combo",
+      "Kamen Rider OOO Super TaToBa Combo［2］",
+      "Kamen Rider OOO TaToBa Combo (True OOO)",
+      "Kamen Rider OOO TaToBa Combo［2］",
+      "Kamen Rider OOO TaToBa Combo［3］",
+      "Kamen Rider OOO Tajadol Combo",
+      "Kamen Rider OOO Tajadol Combo (Final Episode Version)",
+      "Kamen Rider OOO Tajadol Combo Eternity",
+      "Kamen Rider OOO Takakiriba",
+      "The GalaxianDeity Zodiac-Piooze",
+      "The PyroclasticDragon Prometeors",
+      "The SnakeMasterDeity Asklepiooze"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

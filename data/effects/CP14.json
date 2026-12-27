@@ -122,7 +122,17 @@
    "When blocked, compare the number of symbols on this Spirit with the blocking opposing Spirit/Ultimate, and for each extra symbol this Spirit has, send an opposing Life to their Reserve."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8,
+     "costLe": 8,
+     "fam": [
+      "Astral Guardian"
+     ]
+    }
+   ]
   }
  },
  {
@@ -198,7 +208,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -211,7 +226,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -224,7 +244,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -237,7 +262,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -250,7 +280,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -263,7 +298,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  }
 ]

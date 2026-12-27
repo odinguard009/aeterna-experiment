@@ -33,7 +33,7 @@ function portRecord() {
 function boardSnapshot(viewerKey) {
   // h / bp (v0.108.0, M8 online client): the online board reads a frame without the engine, so a field card carries its
   // heavy flag and its current BP as the engine computes them (buffs, Brave and Over Count included) - display only.
-  const fc = f => ({ id: f.id, uid: f.uid, c: f.cores, s: f.soul ? 1 : 0, x: f.exhausted ? 1 : 0, h: f.heavy ? 1 : 0, lv: lvNo(f), bp: bpOf(f), u: f.under.length ? f.under.map(x => x.id) : undefined, b: f.brave ? f.brave.id : undefined });
+  const fc = f => ({ id: f.id, uid: f.uid, c: f.cores, s: f.soul ? 1 : 0, x: f.exhausted ? 1 : 0, h: f.heavy ? 1 : 0, lv: lvNo(f), bp: bpOf(f), u: f.under.length ? f.under.map(x => x.id) : undefined, b: f.brave ? f.brave.id : undefined, xb: f.xb && f.xb.length ? f.xb.map(x => x.id) : undefined });
   const local = viewerKey === undefined;         // the same call as every viewer replay up to v0.104
   const side = p => ({
     name: p.name, life: p.life, ls: p.lifeSoul ? 1 : 0, res: p.reserve.n, rs: p.reserve.soul ? 1 : 0, tc: p.trashCores.n, ts: p.trashCores.soul ? 1 : 0, count: p.count, void: p.void, deck: p.deck.length,

@@ -285,10 +285,15 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "costGe": 4,
-   "family": [
-    "Heavenly Demon King",
-    "Evil Shadow"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Heavenly Demon King",
+      "Evil Shadow"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "effects": [

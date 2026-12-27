@@ -33,7 +33,40 @@
   "id": "CB17-056",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ]
+    },
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Saber Brave Dragon",
+      "Foxsaber",
+      "Kamen Rider Almighty Saber",
+      "Kamen Rider Saber Brave Dragon",
+      "Kamen Rider Saber Brave Dragon［2］",
+      "Kamen Rider Saber Dragonic Knight",
+      "Kamen Rider Saber Elemental Primitive Dragon",
+      "Kamen Rider Xross Saber",
+      "Saber Gurnard",
+      "Saberhornet",
+      "Swift Sabre",
+      "Teranosaber",
+      "The BlackNinthBeast BloodySaber",
+      "The HolyDragonEmperor Ultimate-Saviour",
+      "The SevenGreatHeroBeasts LightSpeedDeityKing Odyssaber",
+      "The SuperHero Lord-Dragon-Saviour",
+      "The SuperHero Lord-Dragon-Saviour X"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -63,7 +96,14 @@
   "id": "CB17-058",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Rider Eternal"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -76,10 +116,17 @@
   "id": "CB17-059",
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "familyAll": [
-    "Kamen",
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "fxComplete": false,
@@ -94,10 +141,17 @@
   "id": "CB17-060",
   "brave": {
    "bp": 3000,
-   "costGe": 3,
-   "familyAll": [
-    "Kamen",
-    "Ogre Wizard"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Ogre Wizard"
+     ],
+     "costGe": 3
+    }
    ]
   },
   "fxComplete": false,
@@ -110,10 +164,17 @@
   "id": "CB17-061",
   "brave": {
    "bp": 3000,
-   "costGe": 4,
-   "familyAll": [
-    "Kamen",
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "fxComplete": false,
@@ -129,7 +190,36 @@
   "id": "CB17-062",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider OOO Tatoba Combo",
+      "Kamen Rider OOO Burakawani Combo",
+      "Kamen Rider OOO Gatakiriba Combo",
+      "Kamen Rider OOO Gatatoradol",
+      "Kamen Rider OOO Latoratar Combo",
+      "Kamen Rider OOO PuToTyra Combo",
+      "Kamen Rider OOO PuToTyra Combo［2］",
+      "Kamen Rider OOO Sagohzo Combo",
+      "Kamen Rider OOO Seishirogin Combo",
+      "Kamen Rider OOO Shauta Combo",
+      "Kamen Rider OOO Super TaToBa Combo",
+      "Kamen Rider OOO Super TaToBa Combo［2］",
+      "Kamen Rider OOO TaToBa Combo (True OOO)",
+      "Kamen Rider OOO TaToBa Combo［2］",
+      "Kamen Rider OOO TaToBa Combo［3］",
+      "Kamen Rider OOO Tajadol Combo",
+      "Kamen Rider OOO Tajadol Combo (Final Episode Version)",
+      "Kamen Rider OOO Tajadol Combo Eternity",
+      "Kamen Rider OOO Takakiriba",
+      "The GalaxianDeity Zodiac-Piooze",
+      "The PyroclasticDragon Prometeors",
+      "The SnakeMasterDeity Asklepiooze"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

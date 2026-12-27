@@ -90,8 +90,8 @@ function fieldCardHTML(key, kind, f) {
   const selB = sel ? `<span class="sel-badge">−${sel}</span>` : '';
   const own = G && G.p[key], glow = canActGlow(key, f) ? actCls() : '';     // 2026-11-08 (b): status markers, Brave stack, "can act" glow (13v-marks.js)
   const mk = own ? marksHTML(own, f) : '';
-  return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? ' has-brave' : ''}${mk ? ' has-marks' : ''}">${braveUnderHTML(f)}<div class="tcg-card${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
-    ${selB}<div class="cost">${card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
+  return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? ' has-brave' : ''}${mk ? ' has-marks' : ''}"${f.brave ? ` style="--bn:${bravesOf(f).length}"` : ''}>${braveStripHTML(f)}<div class="tcg-card${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
+    ${selB}<div class="cost${f.brave ? ' plus' : ''}">${f.brave ? ccost(card, f) : card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
     <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id, own ? (isSpiritForm(card) ? attackSymbols(f) : symCount(card) + extraSymbolsOf(own, f).length) : null)}</div>${mk}</div>`;
 }
 function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}] or null = a kept empty slot (fieldSlots); tag (v0.155.0): the hand-count tag beside a Nexus
@@ -102,7 +102,7 @@ function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {  
 /* Burst / Mirage Area (top-left corner of each field): sleeve = Burst set face down, card face = Mirage set face up */
 function burstAreaHTML(p) {
   const b = p.burst, m = p.mirage; let title = 'BURST·MIR', card = '<div class="ba-card"></div>', lab = '<div class="ba-lab empty">EMPTY</div>';
-  if (m) { const c = CARDS[m.id]; title = b ? 'MIRAGE+BURST' : 'MIRAGE'; card = `<div class="ba-card set-mirage" style="--card-col:${colorVar(c.symbol)}">${cardFaceHTML(c, false)}<span class="btag">MIRAGE SET</span></div>`; lab = `<div class="ba-lab set">${b ? 'SET +B' : 'SET'}</div>`; }
+  if (m) { const c = CARDS[m.id]; title = b ? 'MIRAGE+BURST' : 'MIRAGE'; card = `<div class="ba-card set-mirage" style="--card-col:${colorVar(c.symbol)}" title="Mirage: ${esc(c.name)}">${cardFaceHTML(c, false)}<span class="btag">SET</span></div>`; lab = `<div class="ba-lab set">${b ? 'SET +B' : 'SET'}</div>`; }
   else if (b) { title = 'BURST'; card = '<div class="ba-card set-burst"><span class="sleeve fill" aria-hidden="true"></span><span class="btag">BURST SET</span></div>'; lab = '<div class="ba-lab set">SET</div>'; }
   return `<div class="burst-area" data-a="zone" data-v="${p.key}:burst" title="Burst / Mirage Area"><div class="ba-title">${title.replace(/[·+]/g, '$&<wbr>')}</div>${card}${lab}</div>`;   // <wbr>: the narrow phone title wraps after the dot
 }
@@ -110,9 +110,9 @@ function burstAreaHTML(p) {
 function soulAreaHTML(p) {
   const n = p.soulState.length, last = n ? p.soulState[n - 1] : null, lc = last && CARDS[last.id];
   /* v0.63.0 (U1): the last card that entered is the cover (its image, or its name), the count sits in the corner */
-  const card = n ? `<div class="ba-card has-soul${imgCls(last.id)}" style="${imgSty(last.id).replace(/^;/, '')}">${lc && !imgCls(last.id) ? `<span class="ss-name">${nameHTML(lc.name)}</span>` : ''}<span class="ss-count">${n}</span><span class="ss-sub">CARD${n === 1 ? '' : 'S'}</span></div>` : '<div class="ba-card"></div>';
+  const card = n ? `<div class="ba-card has-soul${imgCls(last.id)}" style="${imgSty(last.id).replace(/^;/, '')}">${lc && (n > 1 || !imgCls(last.id)) ? `<span class="ss-list">${p.soulState.slice(-5).reverse().map(x => `<i>${esc(CARDS[x.id].name)}</i>`).join('')}</span>` : ''}<span class="ss-count">${n}</span><span class="ss-sub">CARD${n === 1 ? '' : 'S'}</span></div>` : '<div class="ba-card"></div>';
   const lab = n ? `<div class="ba-lab set">${n} IN</div>` : '<div class="ba-lab empty">EMPTY</div>';
-  return `<div class="soul-area${zoneGlow(p.key, 'soul') ? actCls() : ''}" data-a="zone" data-v="${p.key}:soulstate" title="Soul State Area (no card limit)"><div class="ba-title">SOUL STATE</div>${card}${lab}</div>`;
+  return `<div class="soul-area${zoneGlow(p.key, 'soul') ? actCls() : ''}" data-a="zone" data-v="${p.key}:soulstate" title="Soul State: ${esc(p.soulState.map(x => CARDS[x.id].name).join(', ') || 'empty')} (no card limit)"><div class="ba-title">SOUL STATE</div>${card}${lab}</div>`;
 }
 const PILL_FULL = {LIFE:'Life',RES:'Reserve',HD:'Hand',DECK:'Deck',TR:'Trash',CNT:'Count',VD:'Void',BAN:'Banished'};   // v0.152.0: the phone stat cells read as full words (CSS shows data-f; the text itself keeps the short label)
 /* Fixed field slots (owner 2026-11-12: "cards change position although no effect moves them"): a card keeps its slot while it stays

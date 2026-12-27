@@ -119,7 +119,7 @@ function fxValid(it) {
     if (!(subj && fxMatch(CARDS[subj.id], mm, subj))) return false;
     if (e.match.bpLe != null && !(ctx.bp != null ? ctx.bp <= e.match.bpLe : (subj && bpOf(subj) <= e.match.bpLe))) return false;
   }
-  if (e.subjBraved && !(subj && subj.brave && [subj, subj.brave].some(x => (CARDS[x.id].families || []).includes(e.subjBraved)))) return false;
+  if (e.subjBraved && !(subj && subj.brave && [subj, ...bravesOf(subj)].some(x => (CARDS[x.id].families || []).includes(e.subjBraved)))) return false;
   if (e.self && subj !== f && (trg === 'BP_REACHED' || trg === 'EXHAUSTED_FX' || trg === 'SOUL_PLACED' || trg === 'ALLY_LIFE_HIT' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BATTLE_END' || trg === 'ALLY_DESTROYS')) return false;
   if (e.other && subj === f) return false;
   if (e.diffName && subj && nameOf(subj) === nameOf(f)) return false;      // v0.197
@@ -323,7 +323,7 @@ async function doContractAdvent(p, adv, src, where) {
   adv.under = src.under.concat([src]); adv.caSrc = /contract advent/i.test(CARDS[adv.id].desc || '') ? src : null;      // v632 only a 《Contract Advent》 inherits [Contract Advent Source] effects, a plain 《Advent》 does not (manual PDF p. 55)
   src.under = []; src.cores = 0; src.soul = false; src.exhausted = false; src.heavy = false; src.noAB = false; src.bpMod = 0;
   if (nx >= 0) { p.nexus.splice(nx, 1); p.spirits.push(adv); } else p.spirits[idx] = adv;
-  if (src.brave) { adv.brave = src.brave; src.brave = null; braveRecheck(p, adv); }
+  if (src.brave) { moveBraves(src, adv); braveRecheck(p, adv); }
   log(`${who(p)} ${p.cpu ? 'performs' : 'perform'} ${CARDS[adv.id].contractAdvent.seal ? 'Seal ' : ''}Contract Advent${fromSoul ? ' from Soul State' : ''}: ${CARDS[adv.id].name} on ${CARDS[src.id].name}.`);
   if (fromSoul && p.reserve.n > 0) {                       // Contract Field: put any number of Reserve cores onto the adventing card
     let k = Math.min(p.reserve.n, 2);
@@ -478,7 +478,7 @@ async function handDiscardedFx(o, d) {
 const NB_IDX = 100;
 function actList(f) {
   const out = fxEntries(f).map(({ e, idx }) => ({ e, idx }));
-  if (f.brave && CARDS[f.id].type === 'Nexus') (CARDS[f.brave.id].effects || []).forEach((e, j) => { if (e.nexusBrave) out.push({ e, idx: NB_IDX + j }); });
+  if (f.brave && CARDS[f.id].type === 'Nexus') bravesOf(f).forEach((b, m) => (CARDS[b.id].effects || []).forEach((e, j) => { if (e.nexusBrave) out.push({ e, idx: NB_IDX + 20 * m + j }); }));
   return out;
 }
 function effAt(f, idx) { const x = actList(f).find(y => y.idx === idx); return x ? x.e : null; }

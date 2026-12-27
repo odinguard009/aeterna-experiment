@@ -164,10 +164,21 @@
     ],
     "match": {
      "name": [
-      "Crimson Flame",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
       "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm",
       "Kushina"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "returnBy": [
@@ -184,10 +195,21 @@
     "noStack": true,
     "match": {
      "name": [
-      "Crimson Flame",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
       "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm",
       "Kushina"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "if": {
@@ -3607,15 +3629,25 @@
   "saga": 17,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Ancient Dragon",
-    "Creation"
-   ],
-   "nexus": {
-    "name": [
-     "Brahma"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ancient Dragon",
+      "Creation"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "Brahma's Creation Temple",
+      "Grandwalker Brahma",
+      "Grandwalker of Creation Brahma",
+      "The GenesisContractor Brahma"
+     ],
+     "exact": true
+    }
+   ]
   },
   "effects": [
    {
@@ -3712,10 +3744,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Bannerace"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Bannerace"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -3755,7 +3792,25 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Bannerace"
+     ],
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Bannerace"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -3797,7 +3852,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Frostling"
+     ],
+     "costGe": 8
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverWheelContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3842,7 +3912,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Hunter Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Parvati"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3882,7 +3967,26 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The ImaginateAngelia Fuwael",
+      "The ImaginateAngelia Melniel",
+      "The ImaginateAngelia Mifael",
+      "The ImaginateAngelia Mikael",
+      "The ImaginateAngelia Moriel",
+      "The ImaginateArcanaBeast KingLion",
+      "The ImaginateArcanaBeast SpadeKoala",
+      "The ImaginateBarista Coffee Pentan",
+      "The ImaginateCat Nyapurin",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "costGe": 5,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -3921,7 +4025,26 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The ImaginateAngelia Fuwael",
+      "The ImaginateAngelia Melniel",
+      "The ImaginateAngelia Mifael",
+      "The ImaginateAngelia Mikael",
+      "The ImaginateAngelia Moriel",
+      "The ImaginateArcanaBeast KingLion",
+      "The ImaginateArcanaBeast SpadeKoala",
+      "The ImaginateBarista Coffee Pentan",
+      "The ImaginateCat Nyapurin",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "costGe": 6,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -3965,7 +4088,21 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ]
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -4010,7 +4147,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -6377,7 +6529,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 7000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {

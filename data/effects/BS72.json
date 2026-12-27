@@ -1602,7 +1602,21 @@
    "For each counter you have, increase the limit of this \"BP Destruction effect\" by +1000."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1618,7 +1632,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1630,15 +1649,21 @@
   "residual": null,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Darkling"
-   ],
-   "costGe": 5,
-   "nexus": {
-    "name": [
-     "Contractor Nyx"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Darkling"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "NightlyDarknessContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -1707,7 +1732,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 7
+    }
+   ]
   }
  },
  {
@@ -1723,7 +1759,24 @@
    "Then, once per turn, this Spirit can refresh."
   ],
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Flower Contract"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1740,10 +1793,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Weapon Insect"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Weapon Insect"
+     ],
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -1757,7 +1815,24 @@
    "This Spirit gains +5000 BP."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ],
+     "costLe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1775,10 +1850,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Machine Beast"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1793,7 +1873,25 @@
    "Return an opposing Spirit/Ultimate with the lowest LV to the Hand."
   ],
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The ImaginateAngelia Fuwael",
+      "The ImaginateAngelia Melniel",
+      "The ImaginateAngelia Mifael",
+      "The ImaginateAngelia Mikael",
+      "The ImaginateAngelia Moriel",
+      "The ImaginateArcanaBeast KingLion",
+      "The ImaginateArcanaBeast SpadeKoala",
+      "The ImaginateBarista Coffee Pentan",
+      "The ImaginateCat Nyapurin",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -1810,7 +1908,22 @@
   ],
   "brave": {
    "bp": 10000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "name": [
+      "The ArcAngelia Avrielle",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -1821,15 +1934,21 @@
   "fxComplete": false,
   "brave": {
    "bp": 10000,
-   "family": [
-    "Scalostle"
-   ],
-   "costGe": 5,
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scalostle"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -1871,7 +1990,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   }
  },
  {
@@ -1884,12 +2014,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -2548,7 +2684,23 @@
    "Once per turn, when your Brave Spirits would leave the Field due to opposing effects, one of those targets can remain on the Field, exhausted."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Celtica"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2566,7 +2718,23 @@
    "All your \"Devotee\"/\"Concluser\" family Spirits gain +5000 BP, and are unaffected by opposing Nexus effects."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "N",
+     "contract": true
+    }
+   ]
   }
  }
 ]

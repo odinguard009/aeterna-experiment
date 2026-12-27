@@ -58,8 +58,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Fighting Spirit"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fighting Spirit"
+     ]
+    }
    ]
   }
  }

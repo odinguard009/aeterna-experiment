@@ -3,8 +3,13 @@
   "id": "BSC28-048",
   "brave": {
    "bp": 2000,
-   "family": [
-    "School Style"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School Style"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -18,7 +23,12 @@
   "id": "BSC28-049",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31,7 +41,12 @@
   "id": "BSC28-050",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

@@ -983,10 +983,15 @@
   "id": "BSC43-070",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Diva"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1002,10 +1007,15 @@
   "id": "BSC43-071",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Diva"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1018,7 +1028,24 @@
   "id": "BSC43-072",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "10th Diva"
+     ]
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "name": [
+      "10th Diva"
+     ],
+     "costGe": 6,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

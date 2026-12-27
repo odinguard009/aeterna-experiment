@@ -3,8 +3,13 @@
   "id": "BSC31-048",
   "brave": {
    "bp": 1000,
-   "family": [
-    "Private Wear"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Private Wear"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -21,7 +26,12 @@
   "id": "BSC31-049",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36,7 +46,12 @@
   "id": "BSC31-050",
   "brave": {
    "bp": 1000,
-   "costGe": 1
+   "on": [
+    {
+     "t": "S",
+     "costGe": 1
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

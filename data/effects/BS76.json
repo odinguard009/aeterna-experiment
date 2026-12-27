@@ -73,10 +73,21 @@
     ],
     "match": {
      "name": [
-      "Crimson Flame",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
       "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm",
       "Kushina"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "returnBy": [
@@ -93,10 +104,21 @@
     "noStack": true,
     "match": {
      "name": [
-      "Crimson Flame",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
       "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm",
       "Kushina"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "if": {
@@ -1496,15 +1518,25 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Ancient Dragon",
-    "Creation"
-   ],
-   "nexus": {
-    "name": [
-     "Brahma"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ancient Dragon",
+      "Creation"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "Brahma's Creation Temple",
+      "Grandwalker Brahma",
+      "Grandwalker of Creation Brahma",
+      "The GenesisContractor Brahma"
+     ],
+     "exact": true
+    }
+   ]
   },
   "effects": [
    {
@@ -1572,10 +1604,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Bannerace"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Bannerace"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1590,7 +1627,25 @@
    "When your \"Bannerace\" family Green Brave Spirit attacks, during this battle, that target can become Cost 6."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Bannerace"
+     ],
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Bannerace"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1606,7 +1661,22 @@
    "When you've done so, until your next Start Step, all your \"Contractor Brigit\" Grandwalker Nexuses can't be destroyed by opposing effects."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Frostling"
+     ],
+     "costGe": 8
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverWheelContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1625,7 +1695,22 @@
    "Also, this Nexus gains the \"Hunter Beast\" family."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Hunter Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Parvati"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1641,7 +1726,26 @@
    "Double Drive Then, while this Brave is braved to \"Imaginate\", or \"God-King\" family Spirits on the left and right, by sending a core from your Life to this Spirit, during this battle, the effects of every opposing Grandwalker Nexus can't activate."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The ImaginateAngelia Fuwael",
+      "The ImaginateAngelia Melniel",
+      "The ImaginateAngelia Mifael",
+      "The ImaginateAngelia Mikael",
+      "The ImaginateAngelia Moriel",
+      "The ImaginateArcanaBeast KingLion",
+      "The ImaginateArcanaBeast SpadeKoala",
+      "The ImaginateBarista Coffee Pentan",
+      "The ImaginateCat Nyapurin",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "costGe": 5,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -1656,7 +1760,26 @@
    "This Spirit can't be blocked by opposing LV1/LV3 Spirits/Ultimates."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The ImaginateAngelia Fuwael",
+      "The ImaginateAngelia Melniel",
+      "The ImaginateAngelia Mifael",
+      "The ImaginateAngelia Mikael",
+      "The ImaginateAngelia Moriel",
+      "The ImaginateArcanaBeast KingLion",
+      "The ImaginateArcanaBeast SpadeKoala",
+      "The ImaginateBarista Coffee Pentan",
+      "The ImaginateCat Nyapurin",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "costGe": 6,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -1674,7 +1797,21 @@
    "(Once per turn, send five cores from this Nexus to the Void) Destroy an opposing Spirit with a (When Manifests) effect."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ]
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1694,7 +1831,22 @@
    "(Once per turn, send three cores from this Nexus to the Void) Destroy an opposing Cost 7 or less Spirit/Ultimate."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2449,7 +2601,12 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  }
 ]

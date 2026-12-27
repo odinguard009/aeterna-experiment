@@ -1638,8 +1638,30 @@
       "pay": true,
       "payN": 1,
       "match": {
-       "name": [
-        "Ian"
+       "anyOf": [
+        {
+         "name": [
+          "Ian"
+         ],
+         "exact": true
+        },
+        {
+         "name": [
+          "Drian",
+          "Triangle-Dragon",
+          "GiantHero Marvelous",
+          "GiantHero Hydraman",
+          "GiantHero Metalknuckle",
+          "Giant-Panguard",
+          "Ryan Goldsmith",
+          "Iron-Golem",
+          "Iron Golem"
+         ],
+         "notName": [
+          "Adrian",
+          "Hadrianus"
+         ]
+        }
        ]
       },
       "may": true

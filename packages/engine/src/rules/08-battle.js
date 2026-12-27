@@ -262,6 +262,7 @@ async function flushBursts() {                         // queued Bursts and even
     else if (ev.type === 'REMAIN_DISCARD') { const p = G.p[ev.key]; p.remainDue = Math.max(0, p.remainDue - 1); await runAct({ p, opp: G.p[other(p.key)], src: ev.inst, ctx: {} }, { do: 'DISCARD_HAND', n: 1 }); }
     else if (ev.type === 'LEAVE_SUMMON') await leaveSummonOffer(G.p[ev.key], ev.inst);
     else if (ev.type === 'BRAVE_STAY') await braveStayOffer(G.p[ev.key], ev.inst, ev.zone);
+    else if (ev.type === 'SOUL_STAY') await soulStayOffer(G.p[ev.key], ev.inst, ev.zone);
     else if (ev.type === 'BED_SENT') await fireFx(G.p[ev.key], 'BED_SENT', ev.inst, { subject: ev.inst });
     else if (ev.type === 'ALLY_LEAVES') await fireFx(G.p[ev.key], 'ALLY_LEAVES', ev.inst, { wv: ev.wv, subject: ev.inst, byOpp: true, byOppFx: ev.byOppFx });
     else if (ev.type === 'REBORN') await rebirthAfter(G.p[ev.key], ev.inst);

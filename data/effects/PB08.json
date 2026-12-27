@@ -101,7 +101,58 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Baltan Seijin",
+      "MaloMyotismon",
+      "Mefilas ［Alien］",
+      "The AntennaAlien Bat Seijin",
+      "The BelialFusionMonster Chimeraberus",
+      "The BelialFusionMonster Pedanium Zetton",
+      "The BelialFusionMonster Skull Gomora",
+      "The BelialFusionMonster Skull Gomora［2］",
+      "The BelialFusionMonster Thunder Killer",
+      "The BelialGalacticEmpire Darklops Zero",
+      "The CloneAlien Guts Seijin",
+      "The CloneAlien Guts Seijin Doppel",
+      "The CloneAlien Guts Seijin［2］",
+      "The CloneAlien Guts Seijin［First Generation Ultra Kaiju］",
+      "The DarkSeijin Shapley Seijin",
+      "The DarkSpaceGreatEmperor Empera Seijin",
+      "The EvilAlien Zarab Seijin",
+      "The EvilAlien Zarab Seijin［First Generation Ultra Kaiju］",
+      "The FallenKnight Beliard",
+      "The GalaxyEmperor Kaiser Belial",
+      "The GreatGalacticEmperor Arch Belial",
+      "The HallucinationAlien Metron Seijin",
+      "The HallucinationAlien Metron Seijin［First Generation Ultra Kaiju］",
+      "The HellAlien Hipporito Seijin",
+      "The HellAlien Hipporito Seijin Callisto",
+      "The MaliciousAlien Mefilas Seijin［First Generation Ultra Kaiju］",
+      "The MaliciousAlien Mephilas Seijin",
+      "The MetronSeijin Marluru",
+      "The OddMachineAlien Gapiya Seijin Sades",
+      "The PegassaSeijin Pega",
+      "The PirateAlien Barossa Seijin (The Fourth)",
+      "The PirateAlien Barossa Seijin (The Second)［Ultra Kaiju 2020］",
+      "The RebornStarTwelveZodiac DemonStar Stein-Goyle",
+      "The SpaceNinja Baltan Seijin",
+      "The SpaceNinja Baltan Seijin Basical Version",
+      "The SpaceNinja Baltan Seijin［2］",
+      "The SpaceNinja Baltan Seijin［First Generation Ultra Kaiju］",
+      "The SuperScientificSeijin Dark Baltan",
+      "The TransformingPhantom Zetton Seijin",
+      "The UltraLifeForm Rayblood Seijin",
+      "The VillainousAlien Temperor Seijin Batista",
+      "Ultraman Belial",
+      "Ultraman Belial Atrocious"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   }
  },
  {

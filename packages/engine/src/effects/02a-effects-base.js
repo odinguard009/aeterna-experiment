@@ -21,8 +21,8 @@ function fxEntries(f) {
   const card = CARDS[f.id], out = [];
   if (f.asSpirit && !f.gpBp) return out;      // v154 NEXUS_AS_SPIRIT: a Nexus treated as a Spirit activates no Nexus effects
   (card.effects || []).forEach((e, idx) => { if (!e.nexusBrave && (!e.braved || f.brave)) out.push({ e, idx }); });
-  if (f.brave && card.type !== 'Nexus' && CARDS[f.brave.id]) (CARDS[f.brave.id].effects || []).forEach((e, j) => { if (e.braved && !e.nexusBrave && (!e.braveSide || e.braveSide === f.braveSide)) out.push({ e, idx: BR_IDX + j, fromBrave: true }); });
-  if (f.brave && card.type === 'Nexus' && CARDS[f.brave.id]) (CARDS[f.brave.id].effects || []).forEach((e, j) => { if (e.nexusBrave && e.trigger !== 'STATIC' && e.trigger !== 'ACTIVATE') out.push({ e, idx: BR_IDX + j, fromBrave: true }); });      // v669 triggered effects of a Nexus Brave (BS72-058)
+  if (f.brave && card.type !== 'Nexus') bravesOf(f).forEach((b, m) => (CARDS[b.id].effects || []).forEach((e, j) => { if (e.braved && !e.nexusBrave && (!e.braveSide || e.braveSide === f.braveSide)) out.push({ e, idx: BR_IDX + 20 * m + j, fromBrave: true }); }));
+  if (f.brave && card.type === 'Nexus') bravesOf(f).forEach((b, m) => (CARDS[b.id].effects || []).forEach((e, j) => { if (e.nexusBrave && e.trigger !== 'STATIC' && e.trigger !== 'ACTIVATE') out.push({ e, idx: BR_IDX + 20 * m + j, fromBrave: true }); }));      // v669 triggered effects of a Nexus Brave (BS72-058)
   if (f.caSrc && (f.under || []).includes(f.caSrc)) caEntries(f.caSrc).forEach((e, j) => { if (e) out.push({ e, idx: CA_IDX + j }); });
   if (f.grantFx) f.grantFx.forEach((g, j) => { if (G && (g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo)) out.push({ e: g.e, idx: GRANT_IDX + j }); });      // v0.205 GRANT_FX: a temporarily granted effect (this turn / this battle)
   return G && (trashLocked(f) || heavyLocked(f)) ? [] : G && !fxLockBusy && (card.type === 'Spirit' || card.type === 'Ultimate') && fxLocked(f) ? out.filter(({ e }) => e.trigger === 'STATIC') : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && nexusLocked(G.p[other(p.key)], f)) ? [] : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && G.p[other(p.key)].nexusLockLv1) ? out.filter(({ e }) => !(e.lv && e.lv.includes(1))) : out;      // v617 NEXUS_LOCK lv1
@@ -329,7 +329,7 @@ const coreTakeCap = (owner, target, n) => { const mode = coreSafeMode(owner, tar
    (Bulwark Temple: +1 per Saga Brave for Celtica/Scalostle sources; Railgun on a Nexus: +1). src = the card whose effect destroys. */
 function costDestroyBonus(p, src) {
   if (!G) return 0;
-  const sagaBraves = () => fieldList(p).reduce((n, f) => n + (CARDS[f.id].type === 'Brave' && (CARDS[f.id].families || []).includes('Saga') ? 1 : 0) + (f.brave && (CARDS[f.brave.id].families || []).includes('Saga') ? 1 : 0), 0);
+  const sagaBraves = () => fieldList(p).reduce((n, f) => n + (CARDS[f.id].type === 'Brave' && (CARDS[f.id].families || []).includes('Saga') ? 1 : 0) + bravesOf(f).filter(b => (CARDS[b.id].families || []).includes('Saga')).length, 0);
   let n = 0;
   const one = (e, f, L, braveSrc) => {
     if (e.trigger !== 'STATIC' || e.flag !== 'COST_DESTROY_PLUS') return;
@@ -340,7 +340,7 @@ function costDestroyBonus(p, src) {
   for (const f of fieldList(p)) {
     const card = CARDS[f.id], L = lvNo(f);
     for (const e of card.effects || []) if (!e.nexusBrave) one(e, f, L);
-    if (f.brave && card.type === 'Nexus') for (const e of CARDS[f.brave.id].effects || []) if (e.nexusBrave) one(e, f, 0);
+    if (f.brave && card.type === 'Nexus') for (const b of bravesOf(f)) for (const e of CARDS[b.id].effects || []) if (e.nexusBrave) one(e, f, 0);
   }
   return n;
 }

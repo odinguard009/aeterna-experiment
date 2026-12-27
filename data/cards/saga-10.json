@@ -3348,7 +3348,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3391,7 +3402,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -3433,7 +3452,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3471,7 +3501,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -3515,7 +3553,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Horus"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3558,7 +3607,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -3602,7 +3659,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Thoth"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3642,7 +3710,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -3684,7 +3760,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3728,7 +3815,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -3770,7 +3865,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fusion Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Poseidon"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3813,7 +3923,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -5291,7 +5409,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -9601,7 +9727,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -9643,7 +9777,26 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "purple"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "purple"
+     ],
+     "mono": true,
+     "familyAll": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -9687,7 +9840,19 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "green"
+     ],
+     "mono": true
+    }
+   ]
   }
  },
  {
@@ -9730,7 +9895,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Ares"
+     ]
+    }
+   ]
   }
  },
  {
@@ -9774,7 +9950,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -9818,7 +10005,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Egyt"
+     ]
+    }
+   ]
   }
  },
  {
@@ -9859,7 +10057,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -11214,7 +11420,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Galaxian"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15051,7 +15268,22 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "Apollon's Shooting Stardragon Temple",
+      "Grandwalker Apollon",
+      "The FlameWheelContractor Apollon",
+      "Zodiacwalker Apollon"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -15095,7 +15327,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Evil Shadow",
+      "Youkai"
+     ]
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Amahara"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15141,7 +15388,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -15183,7 +15438,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "white"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15227,7 +15493,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15270,7 +15547,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15314,7 +15602,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -16474,7 +16773,12 @@
   "saga": 10,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -16959,7 +17263,28 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ancient Dragon"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "S",
+     "fam": [
+      "Creation"
+     ]
+    },
+    {
+     "t": "N",
+     "color": [
+      "red"
+     ]
+    }
+   ]
   }
  },
  {
@@ -17002,7 +17327,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -17045,7 +17381,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -21268,7 +21612,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -21311,7 +21663,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "purple"
+     ]
+    }
+   ]
   }
  },
  {
@@ -21354,7 +21717,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 1000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Saraswati"
+     ]
+    }
+   ]
   }
  },
  {
@@ -21395,7 +21769,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -21438,7 +21820,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Hephaestus"
+     ]
+    }
+   ]
   }
  },
  {
@@ -21481,7 +21878,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -21533,7 +21938,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 8000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "reductionAlso": [
    "red",
@@ -22171,7 +22584,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 10000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ]
   }
  },
  {
@@ -22215,7 +22633,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -22259,7 +22682,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -22303,7 +22731,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 7000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -22346,7 +22779,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22389,7 +22827,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -22613,7 +23056,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "red"
+     ]
+    }
+   ]
   }
  },
  {
@@ -22657,7 +23111,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "purple"
+     ]
+    }
+   ]
   }
  },
  {
@@ -22702,7 +23167,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "green"
+     ]
+    }
+   ]
   }
  },
  {
@@ -22747,7 +23223,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "yellow"
+     ]
+    }
+   ]
   }
  },
  {
@@ -22790,7 +23277,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -23339,7 +23837,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -24614,7 +25120,22 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "Apollon's Shooting Stardragon Temple",
+      "Grandwalker Apollon",
+      "The FlameWheelContractor Apollon",
+      "Zodiacwalker Apollon"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24657,7 +25178,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Osiris"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24700,7 +25232,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24745,7 +25285,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24789,7 +25337,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24832,7 +25388,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26689,8 +27253,13 @@
   ],
   "brave": {
    "bp": 1000,
-   "family": [
-    "Idol"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Idol"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -26733,8 +27302,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Diva"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -27715,10 +28289,15 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "School Style"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School Style"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31298,10 +31877,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Kamen"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31346,9 +31930,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -31393,9 +31984,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -31440,9 +32038,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -31489,9 +32094,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -31536,9 +32148,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -31583,7 +32202,59 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Baron Banana Arms",
+      "50th Kamen Rider Duke Lemon Energy Arms",
+      "50th Kamen Rider Gaim Orange Arms",
+      "50th Kamen Rider Ryugen Budou Arms",
+      "50th Kamen Rider Zangetsu Melon Arms",
+      "AI Heli-Armscopter",
+      "Kamen Rider Baron Banana Arms",
+      "Kamen Rider Baron Banana Arms ［2］",
+      "Kamen Rider Baron Banana Arms ［3］",
+      "Kamen Rider Baron Lemon Energy Arms",
+      "Kamen Rider Baron Mango Arms",
+      "Kamen Rider Baron Ringo Arms",
+      "Kamen Rider Bravo Durian Arms",
+      "Kamen Rider Bravo King Durian Arms",
+      "Kamen Rider Duke Dragon Energy Arms",
+      "Kamen Rider Duke Lemon Energy Arms",
+      "Kamen Rider Gaim Jimber Lemon Arms",
+      "Kamen Rider Gaim Jimber Lemon Arms ［2］",
+      "Kamen Rider Gaim Jinber Cherry Arms",
+      "Kamen Rider Gaim Jinber Peach Arms",
+      "Kamen Rider Gaim Kachidoki Arms",
+      "Kamen Rider Gaim Kachidoki Arms ［3］",
+      "Kamen Rider Gaim Kachidoki Arms［2］",
+      "Kamen Rider Gaim Kiwami Arms",
+      "Kamen Rider Gaim Kiwami Arms ［2］",
+      "Kamen Rider Gaim Orange Arms",
+      "Kamen Rider Gaim Orange Arms ［3］",
+      "Kamen Rider Gaim Orange Arms［2］",
+      "Kamen Rider Gaim Strawberry Arms",
+      "Kamen Rider Gaim Suika Arms",
+      "Kamen Rider Gridon Donguri Arms",
+      "Kamen Rider Gridon Lychee Arms",
+      "Kamen Rider Knuckle Kurumi Arms",
+      "Kamen Rider Kurokage Matsubokkuri Arms",
+      "Kamen Rider Kurokage-Shin Matsubokkuri Energy Arms",
+      "Kamen Rider Marika Peach Energy Arms",
+      "Kamen Rider Ryugen Budou Arms",
+      "Kamen Rider Ryugen Budou Arms ［2］",
+      "Kamen Rider Ryugen-Yomi Yomotsuheguri Arms",
+      "Kamen Rider Sigurd Cherry Energy Arms",
+      "Kamen Rider Zangetsu Kachidoki Arms",
+      "Kamen Rider Zangetsu Melon Arms",
+      "Kamen Rider Zangetsu Melon Arms ［2］",
+      "Kamen Rider Zangetsu-Shin Melon Energy Arms",
+      "The NobleGunner Arms-Organizer"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31628,7 +32299,14 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Blade King Form"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35578,8 +36256,13 @@
   "saga": 10,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Kamen"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35623,9 +36306,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Evil Shadow"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Evil Shadow"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35671,9 +36361,16 @@
   ],
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35718,9 +36415,16 @@
   ],
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35765,9 +36469,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -38980,7 +39691,58 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Vulcan Shooting Wolf",
+      "50th Kamen Rider Zero-One Rising Hopper",
+      "Gran-Dolbalkan",
+      "Kamen Rider Jin Burning Falcon",
+      "Kamen Rider Jin Flying Falcon",
+      "Kamen Rider Jin Flying Falcon ［3］",
+      "Kamen Rider Jin Flying Falcon［2］",
+      "Kamen Rider MetsubouJinrai",
+      "Kamen Rider Orthoros Vulcan",
+      "Kamen Rider Rampage Vulcan",
+      "Kamen Rider Rampage Vulcan［2］",
+      "Kamen Rider Vulcan Assault Wolf",
+      "Kamen Rider Vulcan Assault Wolf［2］",
+      "Kamen Rider Vulcan Lone Wolf",
+      "Kamen Rider Vulcan Punching Kong",
+      "Kamen Rider Vulcan Shooting Wolf",
+      "Kamen Rider Vulcan Shooting Wolf ［2］",
+      "Kamen Rider Zero-One",
+      "Kamen Rider Zero-One & Zero-Two (Izu)",
+      "Kamen Rider Zero-One Biting Shark",
+      "Kamen Rider Zero-One Breaking Mammoth",
+      "Kamen Rider Zero-One Flaming Tiger",
+      "Kamen Rider Zero-One Flying Falcon",
+      "Kamen Rider Zero-One Flying Falcon［2］",
+      "Kamen Rider Zero-One Freezing Bear",
+      "Kamen Rider Zero-One Hellrising Hopper",
+      "Kamen Rider Zero-One Hellrising Hopper ［2］",
+      "Kamen Rider Zero-One Metal Cluster Hopper",
+      "Kamen Rider Zero-One Metal Cluster Hopper ［3］",
+      "Kamen Rider Zero-One Metal Cluster Hopper［2］",
+      "Kamen Rider Zero-One Realizing Hopper",
+      "Kamen Rider Zero-One Rising Hopper",
+      "Kamen Rider Zero-One Rising Hopper ［4］",
+      "Kamen Rider Zero-One Rising Hopper［3］",
+      "Kamen Rider Zero-One Shining Assault Hopper",
+      "Kamen Rider Zero-One Shining Assault Hopper ［3］",
+      "Kamen Rider Zero-One Shining Assault Hopper［2］",
+      "Kamen Rider Zero-One Shining Hopper",
+      "Kamen Rider Zero-One Shining Hopper ［2］",
+      "The EngineBeast Vulcan-Tiger",
+      "The MartialArtRider Slei-Vanir",
+      "The QuickSwordLionheart Stichiox",
+      "VulcanBison"
+     ],
+     "costGe": 3,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39026,7 +39788,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39071,7 +39841,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39116,7 +39894,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39691,7 +40477,14 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
