@@ -151,10 +151,10 @@ FX_ACTIONS.SWAP_IN = { chk: a => hasMatch(a.match) && ['subject', 'self'].every(
     if (c.p.spirits.includes(pr[0])) { pr[0].exhausted = false; pr[0].heavy = false; c.ctx.did = true; }
   } };
 /* Kagemusha for effects without a pick ("all", "each"): the owner is asked once before the action; the effect then reaches only the summoned Spirit (every other card of the owner is out of it) */
-const kageCards = p => p.hand.filter(h => CARDS[h.id] && CARDS[h.id].targetSummon && CARDS[h.id].targetSummon.soul && summonOK(p, CARDS[h.id]) && canPlacePaid(p, h));
-async function kageAll(c, a) {
+const kageCards = p => p.hand.filter(h => CARDS[h.id] && CARDS[h.id].targetSummon && (CARDS[h.id].targetSummon.soul || CARDS[h.id].targetSummon.any) && summonOK(p, CARDS[h.id]) && canPlacePaid(p, h));
+let kageAll = async function (c, a) {
   const o = c.opp, X = FX_ACTIONS[a.do]; if (!(a.all || /_ALL/.test(a.do)) || !X || !o || o === c.p || G.kageOnly || c.ctx.tenmaDone) return null;
-  const hit = o.spirits.filter(s => s.soul && !fxImmune(o, s, c) && (X.cands ? X.cands(c, a).includes(s) : fxMatch(CARDS[s.id], a.match, s))); if (!hit.length || !kageCards(o).length) return null;
+  const hit = o.spirits.filter(s => (s.soul || kageCards(o).some(h => CARDS[h.id].targetSummon.any)) && !fxImmune(o, s, c) && (X.cands ? X.cands(c, a).includes(s) : fxMatch(CARDS[s.id], a.match, s))); if (!hit.length || !kageCards(o).length) return null;
   const t = await tenmaRedirect(c, hit[0]); return t !== hit[0] ? t : null;
 }
-const kageOut = (owner, t) => !!G && !!G.kageOnly && ownerOf(G.kageOnly) === owner && t !== G.kageOnly;
+let kageOut = (owner, t) => !!G && !!G.kageOnly && ownerOf(G.kageOnly) === owner && t !== G.kageOnly;

@@ -41475,15 +41475,51 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3]",
-   "When this Spirit exhausts, you can destroy an opposing Spirit/Ultimate with the highest cost. For each cost of the target destroyed by this effect, discard a card from the opposing decktop.",
-   "[LV1][LV2][LV3] {{G Assault|2}} (When Attacks)",
-   "Up to twice per turn, you can exhaust a Nexus/Grandwalker Nexus you control. When you've done so, this Spirit refreshes twice, and during this battle, the cost of every card in the opposing Hand/Removed Zone increases by +2."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XV"
+  "rcode": "XV",
+  "effects": [
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "highest"
+     },
+     {
+      "do": "MILL_OPP",
+      "perDestroyedCost": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "exSide": "own",
+    "cause": "all",
+    "self": true,
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "G_ASSAULT",
+      "n": 2
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BSC46-001",
@@ -45169,16 +45205,54 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Pretty Animals/Shiny Hearts]",
-   "[LV1][LV2][LV3] {{Resn Blast|Key/Ba/Dr}} (When Attacks)",
-   "You can reveal two cards from your decktop. Among them, you can summon/deploy a \"Key\"/\"Ba\"/\"Dr\"-named card, without paying the cost. Discard any remaining cards.",
-   "[LV2][LV3] (When Attacks)",
-   "When this Spirit's Resonance Blast reveals a \"Rias Urovorun\" or a Cost 6 or more \"Diva\" family card, immediately send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "counterGe": 8,
+     "viaFxOf": {
+      "family": "Diva"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_SUMMON",
+      "payN": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "familyAll": [
+        "Diva"
+       ],
+       "name": [
+        "Riolu",
+        "Rias"
+       ]
+      },
+      "maxSummon": 1,
+      "rest": "hand"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC46-RV010",
@@ -59320,16 +59394,78 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{CHen|Cost 3 ( (Red Core))}}During this turn, all your \"Kuuga\" can't be returned to the Hand/Deck by opposing effects. After this effect resolves, either discard this card or or replace a Cost 5 or more \"Kuuga\" without Advent you control, including those in Soul State, in refreshed condition.",
-   "[LV2][LV3] (Your Attack Step)",
-   "This Spirit gains +5000 BP, and can't be destroyed by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 3,
+    "reduction": {
+     "red": 1
+    }
+   },
+   "actions": [
+    {
+     "do": "GRANT_FLAG",
+     "flag": "NO_RETURN",
+     "all": true,
+     "match": {
+      "name": [
+       "Kuuga"
+      ],
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "name": [
+       "Kuuga"
+      ],
+      "type": "Spirit",
+      "notKeyword": "Advent"
+     },
+     "costGe": 5,
+     "soul": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "self",
+    "bp": 5000,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
   ]
  },
  {

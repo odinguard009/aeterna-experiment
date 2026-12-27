@@ -7,7 +7,8 @@
 function bravesOf(s) { return s && s.brave ? (s.xb && s.xb.length ? [s.brave].concat(s.xb) : [s.brave]) : []; }
 function dropBrave(s, b) { if (s.brave === b || b == null) s.brave = (s.xb && s.xb.shift()) || null; else if (s.xb) removeFrom(s.xb, b); }
 function moveBraves(from, to) { to.brave = from.brave; to.xb = from.xb; to.braveSide = from.braveSide; from.brave = null; from.xb = undefined; }
-const braveFree = (b, s) => { const f = CARDS[b.id].brave && CARDS[b.id].brave.free; return !!f && fxMatch(CARDS[s.id], f, s); };
+const braveFree = (b, s) => { const f = CARDS[b.id].brave && CARDS[b.id].brave.free; if (!f) return false; if (!f.with) return fxMatch(CARDS[s.id], f, s);
+  const L = bravesOf(s).filter(x => x !== b); return L.some(x => fxMatch(CARDS[x.id], f.with, x)) && !L.some(x => CARDS[x.id].name === CARDS[b.id].name); };      // with: one copy, on a Spirit braved with that card (CB29-056)
 function braveLimit(s) {
   const o = ownerOf(s); let n = 1; if (!o) return n;
   for (const f of fieldList(o)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'BRAVE_LIMIT' && (e.to === 'own' || f === s) && (!e.lv || e.lv.includes(lvNo(f))) && (!e.match || fxMatch(CARDS[s.id], e.match, s)) && fxIf(o, G.p[other(o.key)], e.if || {}, { selfInst: f })) n = Math.max(n, e.n);

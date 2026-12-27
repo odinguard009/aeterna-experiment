@@ -1317,11 +1317,31 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, if there is any Magic card with Field on the opposing Field, this card becomes Cost 3.",
-   "[LV1] (When Summoned)",
-   "Destroy an opposing 10000 BP or less Spirit. Then, you can discard a Magic card on the opposing Field."
+  "fxComplete": true,
+  "costAlt": {
+   "cost": 3,
+   "if": {
+    "oppFieldType": "Field"
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     },
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 30,
+      "may": true
+     }
+    ],
+    "lv": [
+     1
+    ]
+   }
   ]
  },
  {

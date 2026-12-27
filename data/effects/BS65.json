@@ -1762,21 +1762,73 @@
  },
  {
   "id": "BS65-CX04",
-  "fxComplete": false,
-  "residual": [
-   "{{Sumcon|You control no Spirits & have 0 Spirit cards in your Trash}}",
-   "Contract Pre-Advent/Ultimate [LV3][LV4]",
-   "Once per turn, when your Ultimate Trigger hits, you can refresh an Ultimate you control, and you can send the  from your Trash to the Reserve.",
-   "Contract Pre-Advent/Ultimate [LV3][LV4] (When Attacks)",
-   "The opponent can't activate Burst effects.",
-   "Also, your counters +2, and put a core from the Void to any of your Ultimates."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 5000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "summonIf": {
+   "spiritsLe": 0,
+   "trashLe": {
+    "n": 0,
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "UT_HIT",
+    "lv": [
+     3,
+     4
+    ],
+    "caSrc": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "type": "Ultimate"
+      },
+      "may": true
+     },
+     {
+      "do": "TRASH_SOUL_TO_RESERVE",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Ultimate"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS65-X02",

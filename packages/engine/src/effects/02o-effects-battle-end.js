@@ -123,6 +123,23 @@ Object.assign(FX_ACTIONS, {
       checkDepletion(c.opp); c.ctx.did = gone.length > 0;
       io.view({ type: 'board' });
     } } });
+/* A card changes places with your Spirit (Change, Super Transform, Equip, NT-D, God-Sechs). Official Q&A (BS35-XX02, BSC48-X09, BSC48-052, CB34-005, CB34-010, BSC40-011): it is not a summon; the new card takes the cores, the battle role, the Braves,
+   the face-down cards and everything that lasts for the turn or the battle; the old Spirit and its Advent Source cards go where the new card came from (Hand, or Trash when it was used from there), which is not a Hand increase; an effect of the same card already used this turn stays used. */
+const SWAP_KEEP = ['uid', 'id', 'under', 'caSrc', 'brave', 'xb', 'baseId', 'flipTurn', 'mirage', 'inSoulState', 'fxUsed', 'swUsed', 'chg', 'chgZone', 'soulPaid', '_caE'];
+function swapPlaces(p, t, n, zone, ready) {
+  p.spirits[p.spirits.indexOf(t)] = n;
+  for (const k of Object.keys(t)) if (!SWAP_KEEP.includes(k)) n[k] = t[k];
+  n.swUsed = Object.assign({}, t.swUsed, { [t.id]: t.fxUsed || {} }); n.fxUsed = n.swUsed[n.id] || {}; n.under = []; n.caSrc = null; n.mirage = false; n.viaFx = true;
+  for (const e of (G && G.turnAll) || []) if (e.seen[t.uid]) e.seen[n.uid] = 1;
+  if (t.brave) moveBraves(t, n);
+  for (const k of Object.keys(t)) if (!SWAP_KEEP.includes(k)) delete t[k];
+  t.fxUsed = {}; t.swUsed = null; t.caSrc = null; swapOut(p, t, zone);
+  if (G.attacker === t) G.attacker = n; if (G.blocker === t) G.blocker = n;
+  if (ready) { n.exhausted = false; n.heavy = false; }
+  if (n.brave) braveRecheck(p, n);
+  log(`${CARDS[n.id].name} changes places with ${CARDS[t.id].name} (the cores stay).`); checkDepletion(p); io.view({ type: 'board' });
+}
+function swapOut(p, t, zone) { for (const x of [t].concat(t.under || [])) { x.under = []; x.cores = 0; x.soul = false; x.exhausted = false; x.bpMod = 0; if (x.token) tokenHome(p, x); else p[zone || 'hand'].push(x); } }
 Object.assign(FX_ACTIONS, {
   /* v535 "swap this card from the Hand with a <match> Spirit you control in the same condition" (BS35-XX02): this card takes the Spirit's place with its cores, Soul Core, exhausted/heavy state and battle role; the Spirit returns to the Hand. */
   SWAP_HAND_WITH_FIELD: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
@@ -134,16 +151,7 @@ Object.assign(FX_ACTIONS, {
       const L = FX_ACTIONS.SWAP_HAND_WITH_FIELD.cands(c, a);
       const t = c.swapWith ? c.swapWith : c.p.cpu ? L.slice().sort((x, y) => y.cores - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit to swap with (glowing).`);
       if (!t) { c.ctx.did = false; return; }
-      const n = c.src, i = c.p.spirits.indexOf(t);
-      removeFrom(c.p.hand, n); if (c.p.limbo === n) c.p.limbo = null; c.p.spirits[i] = n;
-      n.cores = t.cores; n.soul = t.soul; n.exhausted = t.exhausted; n.heavy = t.heavy; n.viaFx = true;
-      t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; t.viaFC = false; t.viaHS = false; t.legacyN = 0;
-      c.p.hand.push(t); for (const u of t.under) { u.under = []; c.p.hand.push(u); } t.under = []; t.caSrc = null;      // Advent FAQ Q6 (p. 71): the Advent Source cards go to the Hand too (not a Hand increase)
-      if (G.attacker === t) G.attacker = n; if (G.blocker === t) G.blocker = n;
-      if (t.brave) { moveBraves(t, n); braveRecheck(c.p, n); }      // About Braves Q8 (manual p. 70): the Brave combines with the swapped-in card, or separates
-      log(`${CARDS[n.id].name} swaps places with ${CARDS[t.id].name} (the cores stay).`);
-      checkDepletion(c.p); c.ctx.did = true;
-      io.view({ type: 'board' });
+      const n = c.src; removeFrom(c.p.hand, n); if (c.p.limbo === n) c.p.limbo = null; swapPlaces(c.p, t, n, 'hand'); c.ctx.did = true;
     } } });
 /* v535 SYM_ALL_COLORS (Six Heaven Rush 6, BS35-XX02): the attacker's symbols are fixed as one of each of the six colours (six symbols) */
 const symAllColorsOn = i => !!G && i.symLoseTurn !== G.turnNo && flagActive(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, 'SYM_ALL_COLORS', i);

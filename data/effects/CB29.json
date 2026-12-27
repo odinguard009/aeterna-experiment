@@ -767,15 +767,61 @@
       "MS"
      ]
     }
-   ]
+   ],
+   "free": {
+    "with": {
+     "name": [
+      "Setsuna"
+     ]
+    }
+   }
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave in Spirit condition can't attack/block.",
-   "When your \"Qan［T］\" is summoned/advents, you can summon this card from the Trash, without paying the cost.",
-   "One copy of this card/Brave can brave to a Spirit you control that's braved to \"Setsuna\", ignoring the number of Braves on it.",
-   "During Brave (Your Attack Step)",
-   "Change the \"25 cards\" written on your Quantum Burst to \"20 cards\"."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "zone": "trash",
+    "alsoAdvent": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "Qan"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "QUANTUM_SET",
+    "to": "self",
+    "braved": true,
+    "n": 20,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -1032,19 +1078,76 @@
  },
  {
   "id": "CB29-X07",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Exia\"/\"00\" & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "By returning six Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, this Spirit's cost increases by +6. Then, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost.",
-   "During OC & During Advent [LV1][LV2] Quantum Burst (When Attacks)",
-   "You can discard 25 cards from your decktop. When you've done so, return both players' Hand to the deckbottom."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 9,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "counterGe": 7,
+   "name": [
+    "Exia",
+    "00"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_TRASH",
+       "n": 6,
+       "toBottom": true,
+       "anyType": true,
+       "match": {
+        "family": [
+         "CB",
+         "Federation"
+        ],
+        "costGe": 5
+       }
+      },
+      "then": [
+       {
+        "do": "COST_UP_SELF",
+        "n": 6
+       }
+      ]
+     },
+     {
+      "do": "DESTROY_TOTAL",
+      "selfCost": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "QUANTUM_BURST",
+      "n": 25
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "CB29-X09",

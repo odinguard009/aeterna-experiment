@@ -37,7 +37,7 @@ FX_ACTIONS.SUMMON_THIS = { chk: a => (a.payN == null || (Number.isInteger(a.payN
   can: (c, a) => !!FX_ACTIONS.SUMMON_THIS.zone(c) && (a.free ? canPlaceFree(c.p, c.src) : canPlaceN(c.p, c.src, FX_ACTIONS.SUMMON_THIS.costN(c, a))),
   run: async (c, a) => {
     c.ctx.did = false; if (!FX_ACTIONS.SUMMON_THIS.can(c, a)) return;
-    const z = FX_ACTIONS.SUMMON_THIS.zone(c), t = z === c.p.trash; if (t) { removeFrom(z, c.src); c.p.hand.push(c.src); }
+    const z = FX_ACTIONS.SUMMON_THIS.zone(c), t = z !== c.p.hand; if (t) { removeFrom(z, c.src); c.p.hand.push(c.src); }
     if (a.free ? await summonFree(c.p, c.src) : await summonPaid(c.p, c.src, { costN: FX_ACTIONS.SUMMON_THIS.costN(c, a) })) c.ctx.did = true; else if (t) { removeFrom(c.p.hand, c.src); z.push(c.src); }
   } };
 /* SELF_TO_REMOVED: "put this card (from the Hand, or as it leaves the Field) onto the Removed Zone" */

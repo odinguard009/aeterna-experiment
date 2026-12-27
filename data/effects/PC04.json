@@ -1,5 +1,55 @@
 [
  {
+  "id": "PC04-004",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "blue": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "zone": "mirage",
+    "if": {
+     "oppTurn": true,
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Ultraman"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 2,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Ultraman"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "PC04-X01",
   "fxComplete": true,
   "effects": [

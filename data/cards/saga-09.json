@@ -43157,25 +43157,114 @@
   "block": "8",
   "saga": 9,
   "colors": [
-   "white",
-   "purple"
+   "purple",
+   "white"
   ],
   "bicon": [
    "8"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{DK Grand Advent|Purple/White & Cost 5 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, or putting one core from your \"Dan Kuroto\"-named Grandwalker Nexus to a Spirit you control, stack this from your Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] (When Advents/Attacks)",
-   "Return an opposing Spirit to the deckbottom, and when returns, during this battle, this Spirit gains an extra Purple symbol.",
-   "[LV2][LV3] Flash - (Your Attack Step)",
-   "You can pay two costs to summon a \"Gamer\"-named Spirit card from your Hand/Trash."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
    "Kamen Rider"
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "color": [
+    "purple",
+    "white"
+   ],
+   "costGe": 5,
+   "turn": "EITHER",
+   "orNexusName": [
+    "Dan Kuroto"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "color": "purple",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "color": "purple",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Spirit"
+      ],
+      "match": {
+       "name": [
+        "Gamer"
+       ]
+      },
+      "pay": true,
+      "payN": 2
+     }
+    ]
+   }
   ]
  },
  {

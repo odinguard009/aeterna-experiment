@@ -36,7 +36,7 @@ async function useAccel(p, inst, idx, plan, timing) {
   if (!accelOK(p, inst, idx, timing || (accelMainStep(p) ? 'MAIN' : 'FLASH'))) return false;
   const card = CARDS[inst.id], e = card.effects[idx], c = accelCost(p, e, inst), opp = G.p[other(p.key)];
   removeFrom(p.hand, inst);
-  payCost(p, c, plan);
+  const had = reserveTotal(p); payCost(p, c, plan); const full = had - reserveTotal(p) >= c;
   if (e.once) markUsed(p, inst, idx, e);
   log(`${who(p)} ${p.cpu ? 'uses' : 'use'} the Accel effect of ${card.name} (paid ${c}): ${fxDescribe(e)}.`);
   checkDepletion(p);
@@ -46,7 +46,7 @@ async function useAccel(p, inst, idx, plan, timing) {
   if (G && (e.discard || neg)) { if (!p.spirits.includes(inst) && !p.trash.includes(inst) && !p.removed.includes(inst)) { p.trash.push(inst); log(`${card.name} is discarded to the Trash.`); } }      // v512 discard: not Removed
   else if (G && !p.removed.includes(inst) && !p.spirits.includes(inst)) { toRemoved(p, inst); log(`${card.name} is put onto the Removed Zone (Accel).`); }
   checkDepletion(p); checkDepletion(opp);
-  io.view({ type: 'board' }); await wait(300); await fireFx(p, 'ACCEL_USED', null, { subject: inst }); await flushBursts();
+  io.view({ type: 'board' }); await wait(300); if (e.flashSpeed) await flashSpeedSummon(p, inst, full); await fireFx(p, 'ACCEL_USED', null, { subject: inst }); await flushBursts();
   return true;
 }
 /* Fandom Q5: an Accel Spirit in your Removed Zone can be summoned in your Main Step by paying its cost */

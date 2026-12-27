@@ -32,6 +32,54 @@
   ]
  },
  {
+  "id": "SD47-002",
+  "fxComplete": true,
+  "alsoNamed": {
+   "families": [
+    "Ten Crown",
+    "Winged Beast"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "swap"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "to": "own",
+    "mode": "floor",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Winged Beast"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "sealed": true
+    }
+   }
+  ]
+ },
+ {
   "id": "SD47-004",
   "fxComplete": false,
   "residual": [

@@ -2867,5 +2867,51 @@
     }
    }
   ]
+ },
+ {
+  "id": "BSC45-XV06",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "highest"
+     },
+     {
+      "do": "MILL_OPP",
+      "perDestroyedCost": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "exSide": "own",
+    "cause": "all",
+    "self": true,
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "G_ASSAULT",
+      "n": 2
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  }
 ]

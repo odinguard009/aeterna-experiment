@@ -26341,15 +26341,36 @@
   "bicon": [
    "4"
   ],
-  "fxComplete": false,
-  "residual": [
-   "True-Kagemusha",
-   "When your Spirit becomes the target of an opposing effect, you can summon this Spirit card from the Hand. Then, change the target of that effect to this Spirit only.",
-   "[LV1][LV2] {{ha|Purple/Yellow/Blue}}",
-   "This Spirit is unaffected by opposing Purple/Yellow/Blue Spirit/Brave/Nexus/Magic effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "targetSummon": {
+   "any": true
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BSC30-012",
@@ -27784,14 +27805,36 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Absolutes/Sacred Swords]",
-   "[LV1][LV2] On Stage (Your Attack Step)",
-   "Instead of attacking with this Spirit, by returning this Spirit to the deckbottom, summon a \"Stage Style\" family \"Jakomina Kit\" from your Hand/Removed Zone, without paying the cost, and draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Jakomina Kit"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC31-015",

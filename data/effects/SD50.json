@@ -19,6 +19,10 @@
    },
    {
     "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
     "actions": [
      {
       "do": "EVOLVE",
@@ -27,16 +31,12 @@
        "name": [
         "Kitaouji Sakura"
        ],
-       "family": [
+       "familyAll": [
         "Stage Style"
        ]
       }
      }
-    ],
-    "lv": [
-     2
-    ],
-    "optional": true
+    ]
    }
   ]
  },
@@ -78,6 +78,69 @@
         "do": "LIFE_TO_RESERVE",
         "n": 1
        }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD50-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "ADVENT_CARD",
+         "who": {
+          "type": "Spirit",
+          "name": [
+           "Kanzaki Mizuki"
+          ]
+         },
+         "onto": "self"
+        }
+       ],
+       [
+        {
+         "do": "EVOLVE",
+         "match": {
+          "type": "Spirit",
+          "name": [
+           "Kanzaki Mizuki"
+          ],
+          "familyAll": [
+           "Stage Style"
+          ]
+         }
+        }
+       ]
       ]
      }
     ]

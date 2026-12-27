@@ -372,12 +372,12 @@ function parseEffects(arr) {
         if (!o.timing) return { error: 'ACCEL needs "timing": ["MAIN"] or ["FLASH"]' };
         if (e.reduction != null) { if (typeof e.reduction !== 'object' || Object.entries(e.reduction).some(([k, n]) => !(COLORS.includes(k) || k === 'all') || !Number.isInteger(n) || n < 1 || n > 5)) return { error: 'ACCEL "reduction" must look like {"white":2}' }; o.reduction = Object.assign({}, e.reduction); }
         if (e.cpuSkip) o.cpuSkip = true; if (e.costIf) { if (!costIfOK(e.costIf)) return { error: 'bad "costIf"' }; o.costIf = e.costIf; }
-        if (e.flashOnly === true) o.flashOnly = true;       // v535: "Flash - ..." from the Hand that is not usable in the Main Step (BS35-XX02)
+        if (e.flashSpeed === true) o.flashSpeed = true; if (e.flashOnly === true) o.flashOnly = true;       // v535: "Flash - ..." from the Hand that is not usable in the Main Step (BS35-XX02)
         if (e.discard === true) o.discard = true;           // v512: "By discarding this card from the Hand" (BS75-X02): the card goes to the Trash instead of the Removed Zone
       }
       if (e.trigger === 'ACTIVATE') {
         if (e.silverWheel === true) o.silverWheel = true;   // v0.50 "Flash - Silver Wheel": fires SILVER_WHEEL after it resolves
-        o.once = e.once !== false; if (e.sameName) o.sameName = true; if (e.cpuSkip) o.cpuSkip = true; if (e.nexusBrave === true) o.nexusBrave = true;
+        o.once = e.once !== false; if (e.sameName) o.sameName = true; if (e.orRemoved === true && e.zone === 'hand') o.orRemoved = true; if (e.cpuSkip) o.cpuSkip = true; if (e.nexusBrave === true) o.nexusBrave = true;
         o.timing = Array.isArray(e.timing) && e.timing.every(x => ['MAIN', 'FLASH', 'ATTACK'].includes(x)) && e.timing.length ? e.timing.slice() : ['MAIN'];
         if (e.invoke === true) {      // v0.68 Invoke (02l-effects-invoke.js): when / oncePer / Invoke costs
           const r = invokeParse(e, o); if (r) return { error: r };

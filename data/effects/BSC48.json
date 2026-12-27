@@ -1785,6 +1785,95 @@
   "contract": true
  },
  {
+  "id": "BSC48-X03",
+  "fxComplete": true,
+  "alsoNamed": {
+   "families": [
+    "Devotee",
+    "Concluser",
+    "Vassal",
+    "Lord"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "orRemoved": true,
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "soulAll": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ACTIVATE_SET_BURST",
+      "soulBurst": true
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "nexus": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC48-X08",
   "fxComplete": true,
   "manifest": {

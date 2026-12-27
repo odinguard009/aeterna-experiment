@@ -95,7 +95,9 @@
   "LV_BECOMES",
   "BATTLE_OVER",
   "OPP_HAND_DOWN",
-  "OPP_BANISHED"
+  "OPP_BANISHED",
+  "OPP_LIFE_DOWN",
+  "TARGET_SHIELD"
  ],
  "conditions": [
   "advented",
@@ -120,6 +122,7 @@
   "blocksGe",
   "bouncedGe",
   "braveHost",
+  "bravedWith",
   "burstSet",
   "byBattle",
   "byOpp",
@@ -133,6 +136,7 @@
   "counterIn",
   "crushedSpiritGe",
   "ctrl",
+  "ctrlDeep",
   "ctrlFamily",
   "depleted",
   "depletedByFam",
@@ -188,6 +192,7 @@
   "oppCtrlMatch",
   "oppDepleted",
   "oppExhaustedGe",
+  "oppFieldType",
   "oppHandGe",
   "oppLifeGe",
   "oppLifeReduced",
@@ -224,6 +229,7 @@
   "sealed",
   "selfAttacking",
   "selfBlocked",
+  "selfBlocks",
   "selfBpGe",
   "selfBraved",
   "selfExhausted",
@@ -242,6 +248,7 @@
   "soulNexus",
   "soulOn",
   "soulPaid",
+  "spiritsLe",
   "srcSoul",
   "step",
   "subjFromTrash",
@@ -250,6 +257,7 @@
   "subjViaEffect",
   "subjViaHS",
   "subjViaShowUp",
+  "subjViaStage",
   "symColorsGe",
   "symColorsPlain",
   "symbolAny",
@@ -259,6 +267,7 @@
   "trashAllMatch",
   "trashCoresGe",
   "trashGe",
+  "trashLe",
   "trashNoEx",
   "trashSameGe",
   "trashSymbols",
@@ -269,6 +278,7 @@
   "utHit",
   "utHitsGe",
   "viaAdvent",
+  "viaAwaken",
   "viaBurst",
   "viaCatalyze",
   "viaDeck",
@@ -428,7 +438,9 @@
   "SOUL_OWN_DEPLETED",
   "OUGI_FREE",
   "HAND_USE_TAX",
-  "PLUNDER_SPIRIT"
+  "PLUNDER_SPIRIT",
+  "QUANTUM_SET",
+  "GAIN_UNDER"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -516,6 +528,7 @@
   "fightingOnly",
   "flag",
   "flashOnly",
+  "flashSpeed",
   "forTeam",
   "from",
   "fx",
@@ -551,6 +564,7 @@
   "oppAtk",
   "oppLife",
   "optional",
+  "orRemoved",
   "other",
   "pay",
   "per",
@@ -1043,6 +1057,11 @@
     "to"
    ]
   },
+  "BRAVE_SUBJECT": {
+   "fields": [
+    "n"
+   ]
+  },
   "BRILLIANCE": {
    "fields": []
   },
@@ -1170,9 +1189,11 @@
   },
   "CHANGE_REPLACE": {
    "fields": [
+    "costGe",
     "costLe",
     "family",
-    "match"
+    "match",
+    "soul"
    ]
   },
   "CHANGE_SELF": {
@@ -1197,12 +1218,20 @@
     "name"
    ]
   },
+  "CORES_ANY_TO": {
+   "fields": [
+    "match"
+   ]
+  },
   "CORES_ANY_TO_RESERVE": {
    "fields": [
     "excludeSelf",
     "thenVoidCore",
     "total"
    ]
+  },
+  "CORE_ALLY_LIFE_TO_SELF": {
+   "fields": []
   },
   "CORE_ANY_FROM_ALLY": {
    "fields": [
@@ -1253,6 +1282,11 @@
   "COST_PLUS_TURN": {
    "fields": [
     "match",
+    "n"
+   ]
+  },
+  "COST_UP_SELF": {
+   "fields": [
     "n"
    ]
   },
@@ -1570,6 +1604,7 @@
     "byCost",
     "max",
     "noBraveCost",
+    "selfCost",
     "total"
    ]
   },
@@ -1648,6 +1683,9 @@
     "match",
     "n"
    ]
+  },
+  "DISCARD_SELF_FIELD": {
+   "fields": []
   },
   "DISCARD_THIS_MIRAGE": {
    "fields": []
@@ -1915,6 +1953,11 @@
     "costIs"
    ]
   },
+  "G_ASSAULT": {
+   "fields": [
+    "n"
+   ]
+  },
   "HAND_DECK_TO_TRASH": {
    "fields": [
     "limit",
@@ -2107,6 +2150,7 @@
     "each",
     "n",
     "perCounterMax",
+    "perDestroyedCost",
     "perLostCores",
     "perMatchSpirit",
     "perOppHand",
@@ -2465,7 +2509,9 @@
    ]
   },
   "OPP_NO_HAND": {
-   "fields": []
+   "fields": [
+    "removed"
+   ]
   },
   "OPP_NO_HAND_MAGIC": {
    "fields": []
@@ -2593,6 +2639,11 @@
   },
   "PUT_SELF_ONTO_FIELD": {
    "fields": []
+  },
+  "QUANTUM_BURST": {
+   "fields": [
+    "n"
+   ]
   },
   "REBIRTH_FLIP": {
    "fields": [
@@ -2752,6 +2803,11 @@
     "bpLe",
     "pierce",
     "pierceIf"
+   ]
+  },
+  "REVEALED_SUMMON": {
+   "fields": [
+    "payN"
    ]
   },
   "REVEALED_TO_HAND": {
@@ -2990,7 +3046,8 @@
   },
   "SHOW_UP": {
    "fields": [
-    "match"
+    "match",
+    "stage"
    ]
   },
   "SOUL_AWAKEN": {
@@ -3223,7 +3280,8 @@
    "fields": [
     "color",
     "match",
-    "n"
+    "n",
+    "self"
    ]
   },
   "SYMBOLS_SET": {
@@ -3260,6 +3318,7 @@
   },
   "SYMBOL_PLUS": {
    "fields": [
+    "color",
     "n",
     "per"
    ]
@@ -3378,6 +3437,9 @@
    "fields": [
     "match"
    ]
+  },
+  "TRASH_SOUL_TO_RESERVE": {
+   "fields": []
   },
   "TRASH_SUMMON_PAY": {
    "fields": [

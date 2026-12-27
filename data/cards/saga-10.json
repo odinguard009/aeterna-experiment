@@ -29810,17 +29810,58 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Clock Up (When Attacks)",
-   "By sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects.",
-   "[LV2] Hyper Cast Off (When Attacks)",
-   "When your Life is at three or less, this Spirit can change places with an exactly-named \"Kamen Rider Kabuto Hyper Form\" from your Hand in refreshed condition."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "reserve"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "notKeyword": "~Clock Up"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "self": true,
+      "match": {
+       "name": [
+        "Kamen Rider Kabuto Hyper Form"
+       ],
+       "exact": true
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "lifeLe": 3
+    }
+   }
   ]
  },
  {

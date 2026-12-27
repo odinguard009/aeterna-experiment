@@ -19,7 +19,7 @@ FX_ACTIONS.OWN_LIFE_TO_VOID = {
   can: (c, a) => Math.min(c.p.life - (c.p.lifeSoul ? 1 : 0), lifeLim(c.p)) >= a.n,
   run: async (c, a) => {
     if (!FX_ACTIONS.OWN_LIFE_TO_VOID.can(c, a)) { c.ctx.did = false; return; }
-    coreEvN(c.p, 'life', 'void', a.n, false); c.p.life -= a.n; lifeLimUse(c.p, a.n); c.p.void += a.n; c.p.lifeRedTurn = G.turnNo;
+    coreEvN(c.p, 'life', 'void', a.n, false); c.p.life -= a.n; lifeLimUse(c.p, a.n); c.p.void += a.n; lifeWentDown(c.p);
     log(`${CARDS[c.src.id].name}: ${a.n} core${a.n === 1 ? '' : 's'} move from ${poss(c.p)} Life to the Void.`); io.view({ type: 'board' });
     if (c.p.life <= 0) { win(c.opp.key, `${poss(c.p)} Life reached 0`); return; }
     if (!a.noBurst) await maybeBurst(c.p, 'LIFE_DECREASE', { selfCost: true }); else await lifeFxHit(c.p, true);

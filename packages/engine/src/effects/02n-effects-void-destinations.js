@@ -87,7 +87,7 @@ async function oppLifeToVoid(c, n, nm) {
   let m = Math.min(n, c.opp.life, lifeLim(c.opp)); if (!m) return 0;
   m = await lifeGuardFx(c.opp, m, Math.min(n, lifeLim(c.opp))); if (!m) return 0;
   const soul = c.opp.lifeSoul && m >= c.opp.life, k = m - (soul ? 1 : 0);
-  if (k > 0) { coreEvN(c.opp, 'life', 'void', k, false); c.opp.life -= k; lifeLimUse(c.opp, k); c.opp.void += k; c.opp.lifeRedTurn = G.turnNo; }
+  if (k > 0) { coreEvN(c.opp, 'life', 'void', k, false); c.opp.life -= k; lifeLimUse(c.opp, k); c.opp.void += k; lifeWentDown(c.opp); }
   if (soul) lifeTake(c.opp, 1, 'trash');
   log(`${nm}: ${m} opposing Life${m === 1 ? ' is' : 's are'} sent to the Void.`); io.view({ type: 'board' });
   if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return m; }

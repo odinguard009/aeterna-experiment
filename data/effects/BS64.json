@@ -2228,21 +2228,75 @@
   "mechanics": [
    "Final Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Final Contract Advent|Hell Contract & C10 or more|(Your Turn)}}",
-   "By banishing the  from your Field/Reserve, stack this from the Hand onto your target Ultimate.",
-   "{{SuAdcon| You control one or more “The PartnerDemonLord Javad”, including being in Soul State/pre-advent condition}}",
-   "During Advent Quadruple Ultimate Trigger",
-   "For each Ultimate Trigger hit, send two cores from the opposing Field to the Trash.",
-   "Triple Hit When it hits thrice or more, look at the entire opposing Hand, and discard three Spirit cards among them.",
-   "Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols.",
-   "qutb"
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 10,
    "bp": 12000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Hell Contract"
+   ],
+   "counterGe": 10,
+   "turn": "YOURS",
+   "ult": true,
+   "final": true
+  },
+  "summonIf": {
+   "ctrlDeep": {
+    "name": [
+     "PartnerDemonLord Javad"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 4
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "nexus": true,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "OPP_HAND_DISCARD_LOOK",
+      "n": 3,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 3
+      }
+     },
+     {
+      "do": "SYMBOLS_FIX_ALL",
+      "self": true,
+      "n": 4,
+      "color": "ultimate",
+      "if": {
+       "utHitsGe": 4
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-X07",

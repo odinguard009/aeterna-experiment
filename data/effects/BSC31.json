@@ -1,5 +1,36 @@
 [
  {
+  "id": "BSC31-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Jakomina Kit"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC31-048",
   "brave": {
    "bp": 1000,

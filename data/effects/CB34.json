@@ -191,6 +191,77 @@
   }
  },
  {
+  "id": "CB34-012",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "change": {
+    "cost": 3,
+    "reduction": {
+     "red": 1
+    }
+   },
+   "actions": [
+    {
+     "do": "GRANT_FLAG",
+     "flag": "NO_RETURN",
+     "all": true,
+     "match": {
+      "name": [
+       "Kuuga"
+      ],
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "match": {
+      "name": [
+       "Kuuga"
+      ],
+      "type": "Spirit",
+      "notKeyword": "Advent"
+     },
+     "costGe": 5,
+     "soul": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "self",
+    "bp": 5000,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "CB34-015",
   "fxComplete": true,
   "overCount": {

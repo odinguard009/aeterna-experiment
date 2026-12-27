@@ -266,19 +266,127 @@
  },
  {
   "id": "SD66-CX01",
-  "fxComplete": false,
-  "residual": [
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - Toppa Awaken",
-   "You can put any number of cores from your Reserve/Field to a \"Scarlet Flame\" family Spirit/Nexus you control. (Once per Turn: Same Name) When cores are put via this effect, your counter +1. Also, if it's your Attack Step, your counter +1.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
-   "Once per turn, when your Spirits become LV2/LV3 via your \"Awaken\"-named effects, you can draw a card."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 1,
    "bp": 3000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "CORES_ANY_TO",
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "toppa",
+      "sameName": true,
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       },
+       {
+        "do": "COUNTER",
+        "n": 1,
+        "if": {
+         "step": "ATTACK",
+         "oppTurn": false
+        }
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "zone": "soul"
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "CORES_ANY_TO",
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "toppa",
+      "sameName": true,
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       },
+       {
+        "do": "COUNTER",
+        "n": 1,
+        "if": {
+         "step": "ATTACK",
+         "oppTurn": false
+        }
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   },
+   {
+    "trigger": "LV_BECOMES",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "optional": true,
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "viaAwaken": true
+    }
+   }
+  ]
  },
  {
   "id": "SD66-RV001",

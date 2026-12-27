@@ -1286,16 +1286,50 @@
  },
  {
   "id": "BS59-CP03",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}}",
-   "Return an opposing exhausted Spirit to the deckbottom. After this effect resolves, put this card face-up beside your Hand.",
-   "Flash Speed: Then, if you paid the whole cost from your Reserve during either Attack Step, you can summon this card without paying the cost.",
-   "[LV2] (Your Attack Step)",
-   "When the attack of your Spirit with an effect whose name includes \"High Speed\" reduces the opposing Life, send an opposing Life to the Trash."
-  ],
+  "fxComplete": true,
   "mechanics": [
    "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "green": 2
+    },
+    "flashSpeed": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "match": {
+     "keyword": "~High Speed",
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {

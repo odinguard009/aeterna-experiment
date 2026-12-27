@@ -103,7 +103,7 @@ function fxValid(it) {
   if (ctx.wv && f.wvUsed && f.wvUsed[idx] === ctx.wv && !e.each && WAVE_TRG.has(trg)) return false;
   const isMir = trg === 'MIRAGE_OWN_LIFE' || trg === 'MIRAGE_OPP_LIFE' || trg === 'MIRAGE_SET' || e.zone === 'mirage';
   const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', fromSoul = e.zone === 'soul', dead = trg === 'DESTROYED' || trg === 'LEAVES'; let gone = false;
-  if (isMir ? !(owner.mirage === f && f.mirage) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f) && !(gone = !e.zone && justLeft(owner, opp, trg, ctx).includes(f))) return false;
+  if (isMir ? !(owner.mirage === f && f.mirage) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f) && !(e.zone === 'field' && (owner.fieldMag || []).includes(f)) && !(gone = !e.zone && justLeft(owner, opp, trg, ctx).includes(f))) return false;
   if (fromHand && handFlashLocked(owner, CARDS[f.id])) return false;
   if (!isMir && !fromHand && !fromTrash && !fromSoul && e.lv && !e.lv.includes(dead || gone ? f.lostLv + lvBase(CARDS[f.id]) : lvNo(f))) return false;
   if (e.oc && (dead || gone || !ocActive(f))) return false;
@@ -255,7 +255,7 @@ function lifeTake(p, m, dest, soulFirst) {               // m Life cores leave t
   m = Math.min(m, p.life, lifeLim(p)); if (m <= 0) return 0; lifeLimUse(p, m);
   const soul = p.lifeSoul && (soulFirst || m >= p.life), n = m - (soul ? 1 : 0);
   coreEvN(p, 'life', dest === 'reserve' || dest === 'trash' ? dest : dest.uid, n, soul);          // v0.149.0: Life cores fly to where they go
-  p.life -= m; if (soul) p.lifeSoul = false; p.lifeRedTurn = G.turnNo; p.lifeLostN = m;      // v0.88 S1: condition lifeReduced
+  p.life -= m; if (soul) p.lifeSoul = false; lifeWentDown(p); p.lifeLostN = m;      // v0.88 S1: condition lifeReduced
   if (dest === 'reserve') { p.reserve.n += n; if (soul) p.reserve.soul = true; }
   else if (dest === 'trash') { p.trashCores.n += n; if (soul) p.trashCores.soul = true; }
   else { dest.cores += n; if (soul) dest.soul = true; }
@@ -291,7 +291,8 @@ async function soulToNexus(p, t) {
 function manifestTargets(p, inst, where) {
   const spec = CARDS[inst.id].manifest; if (!spec || !G || !p.hand.includes(inst) || noHand(p) || p.count < (spec.counterGe || 0)) return [];
   if (spec.turn === 'YOUR_ATTACK' ? !(where === 'flash' && G.step === 5 && G.active === p.key) : spec.turn === 'EITHER_ATTACK' ? !(where === 'flash' && G.step === 5) : G.active !== p.key) return [];
-  if (!canPlaceFree(p, inst) || (soulCoreHolder(p, null) === null && !maniAlt(p, inst) && !maniFree(p, inst))) return [];
+  const far = spec.ultra && ['life', 'trash'].includes(ownSoulAt(p));      // the Soul Core comes onto the card from outside the Field / Reserve: it pays one Lv1 core
+  if (!(far ? summonOK(p, CARDS[inst.id]) && minCores(CARDS[inst.id], p) - 1 <= coresAvailable(p) : canPlaceFree(p, inst)) || ((spec.ultra ? ownSoulAt(p) : soulCoreHolder(p, null)) === null && !maniAlt(p, inst) && !maniFree(p, inst))) return [];
   if (spec.ultra && p.onceUsed && p.onceUsed['ultra:' + nameOf(inst)] === G.turnNo) return [];      // (Once per Turn: Same Name)
   return p.nexus.filter(n => (spec.nexusFamily ? spec.nexusFamily.every(f => cfam(CARDS[n.id], n).includes(f)) : CARDS[n.id].name.toLowerCase().includes(spec.name.toLowerCase())) && (spec.ultra || n.cores >= 1));
 }
@@ -301,7 +302,7 @@ const maniFree = (p, inst) => { const g = (CARDS[inst.id].manifest || {}).freeGe
 async function doManifest(p, inst, target, where) {
   if (!manifestTargets(p, inst, where || 'main').includes(target)) return false;
   if (CARDS[inst.id].manifest.ultra) {        // v0.46 Ultra Manifest (BS76-CP01 text): Soul Core onto this card, +1 core to the target, summon treating all costs as paid
-    const h = soulCoreHolder(p, null); if (h === 'reserve') p.reserve.soul = false; else h.soul = false;
+    if (!takeOwnSoul(p)) return false;
     p.onceUsed = p.onceUsed || {}; p.onceUsed['ultra:' + nameOf(inst)] = G.turnNo;
     takeFromVoid(p, 1); target.cores++; log(`${who(p)} ${p.cpu ? 'performs' : 'perform'} Ultra Manifest: the Soul Core goes onto ${CARDS[inst.id].name}, +1 core to ${CARDS[target.id].name}.`);
     checkDepletion(p);
@@ -425,14 +426,14 @@ function activatable(p, f, timing) {
   const inTrash = !!G && p.trash.includes(f);      // v432 zone:'trash' ACTIVATE (BS75-028): works from the Trash only
   const inMir = !!G && p.mirage === f && !!f.mirage;      // v449 zone:'mirage' ACTIVATE: works only while this card is your set Mirage
   const inFM = !!G && (p.fieldMag || []).includes(f);      // v530 Field Flash: a Magic put onto your Field (zone:'field' ACTIVATE)
-  const inHand = !!G && p.hand.includes(f);      // zone:'hand' ACTIVATE: "you can summon this card from the Hand"
+  const inRem = !!G && p.removed.includes(f) && !removedLocked(p), inHand = !!G && (p.hand.includes(f) || inRem);      // zone:'hand' ACTIVATE: "you can summon this card from the Hand"
   const inSoul = !!G && p.soulState.includes(f);      // zone:'soul' ACTIVATE: a Contract card in the Soul State
   if (inHand && noHand(p)) return out;
   if (!G || (!inTrash && !inMir && !inFM && !inHand && !inSoul && !fieldList(p).includes(f))) return out;
   const opp = G.p[other(p.key)], L = inTrash || inMir || inFM || inHand || inSoul ? 0 : lvNo(f);
   if (!inTrash && card.type === 'Nexus' && nexusLocked(opp, f)) return out;      // NEXUS_LOCK
   actList(f).forEach(({ e, idx }) => {
-    if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'hand') !== inHand || (e.zone === 'soul') !== inSoul || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
+    if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'hand') !== inHand || (inRem && !e.orRemoved) || (e.zone === 'soul') !== inSoul || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
     if (timing && !e.timing.includes(timing)) return;
     if (e.lv && !e.nexusBrave && !e.lv.includes(L)) return;
     if (e.oc && !ocActive(f)) return;
@@ -481,7 +482,7 @@ async function activateFx(p, f, idx) {
   io.view({ type: 'board' }); await wait(350); await flushBursts();
   return true;
 }
-const zoneActs = p => p.trash.concat(p.hand, p.soulState).filter(x => (CARDS[x.id].effects || []).some(e => e.trigger === 'ACTIVATE' && ['trash', 'hand', 'soul'].includes(e.zone)));      // cards outside the Field with an effect to activate
+const zoneActs = p => p.trash.concat(p.hand, p.soulState, p.removed.filter(x => (CARDS[x.id].effects || []).some(e => e.orRemoved))).filter(x => (CARDS[x.id].effects || []).some(e => e.trigger === 'ACTIVATE' && ['trash', 'hand', 'soul'].includes(e.zone)));      // cards outside the Field with an effect to activate
 async function cpuActivate(p) {
   for (let g = 0; g < 8 && !G.over; g++) {
     let did = false;

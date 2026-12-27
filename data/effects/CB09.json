@@ -46,6 +46,57 @@
   ]
  },
  {
+  "id": "CB09-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "reserve"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "notKeyword": "~Clock Up"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "self": true,
+      "match": {
+       "name": [
+        "Kamen Rider Kabuto Hyper Form"
+       ],
+       "exact": true
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "lifeLe": 3
+    }
+   }
+  ]
+ },
+ {
   "id": "CB09-065",
   "brave": {
    "bp": 3000,

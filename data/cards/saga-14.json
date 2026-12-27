@@ -5475,22 +5475,76 @@
   "mechanics": [
    "Final Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Final Contract Advent|Hell Contract & C10 or more|(Your Turn)}}",
-   "By banishing the  from your Field/Reserve, stack this from the Hand onto your target Ultimate.",
-   "{{SuAdcon| You control one or more “The PartnerDemonLord Javad”, including being in Soul State/pre-advent condition}}",
-   "During Advent Quadruple Ultimate Trigger",
-   "For each Ultimate Trigger hit, send two cores from the opposing Field to the Trash.",
-   "Triple Hit When it hits thrice or more, look at the entire opposing Hand, and discard three Spirit cards among them.",
-   "Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols.",
-   "qutb"
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "overCount": {
    "count": 10,
    "bp": 12000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Hell Contract"
+   ],
+   "counterGe": 10,
+   "turn": "YOURS",
+   "ult": true,
+   "final": true
+  },
+  "summonIf": {
+   "ctrlDeep": {
+    "name": [
+     "PartnerDemonLord Javad"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 4
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "nexus": true,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "OPP_HAND_DISCARD_LOOK",
+      "n": 3,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 3
+      }
+     },
+     {
+      "do": "SYMBOLS_FIX_ALL",
+      "self": true,
+      "n": 4,
+      "color": "ultimate",
+      "if": {
+       "utHitsGe": 4
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-X07",
@@ -10848,22 +10902,74 @@
   "image": "65-cx04.png",
   "block": "65",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "{{Sumcon|You control no Spirits & have 0 Spirit cards in your Trash}}",
-   "Contract Pre-Advent/Ultimate [LV3][LV4]",
-   "Once per turn, when your Ultimate Trigger hits, you can refresh an Ultimate you control, and you can send the  from your Trash to the Reserve.",
-   "Contract Pre-Advent/Ultimate [LV3][LV4] (When Attacks)",
-   "The opponent can't activate Burst effects.",
-   "Also, your counters +2, and put a core from the Void to any of your Ultimates."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "overCount": {
    "count": 2,
    "bp": 5000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "summonIf": {
+   "spiritsLe": 0,
+   "trashLe": {
+    "n": 0,
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "UT_HIT",
+    "lv": [
+     3,
+     4
+    ],
+    "caSrc": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "type": "Ultimate"
+      },
+      "may": true
+     },
+     {
+      "do": "TRASH_SOUL_TO_RESERVE",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Ultimate"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS65-X01",
@@ -16472,16 +16578,91 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision (It can be activated while on Field)",
-   "█ When the opposing Life is reduced, by discarding this card, put a core from the Void to your Reserve.",
-   "Flash",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", during this turn, give an opposing Spirit -5000.",
-   "Also, if it's the opposing Attack Step, immediately end the battle.",
-   "Then, put this card onto your Field."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "OPP_LIFE_DOWN",
+    "actions": [
+     {
+      "do": "DISCARD_SELF_FIELD"
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "zone": "field",
+    "optional": true
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 5000,
+     "targets": 1,
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "END_BATTLE_NOW",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ],
+      "attackStep": true,
+      "oppTurn": true
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS66-085",
@@ -37245,20 +37426,66 @@
       "MS"
      ]
     }
-   ]
+   ],
+   "free": {
+    "with": {
+     "name": [
+      "Setsuna"
+     ]
+    }
+   }
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave in Spirit condition can't attack/block.",
-   "When your \"Qan［T］\" is summoned/advents, you can summon this card from the Trash, without paying the cost.",
-   "One copy of this card/Brave can brave to a Spirit you control that's braved to \"Setsuna\", ignoring the number of Braves on it.",
-   "During Brave (Your Attack Step)",
-   "Change the \"25 cards\" written on your Quantum Burst to \"20 cards\"."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "zone": "trash",
+    "alsoAdvent": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "Qan"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "QUANTUM_SET",
+    "to": "self",
+    "braved": true,
+    "n": 20,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -38821,15 +39048,7 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Exia\"/\"00\" & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "By returning six Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, this Spirit's cost increases by +6. Then, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost.",
-   "During OC & During Advent [LV1][LV2] Quantum Burst (When Attacks)",
-   "You can discard 25 cards from your decktop. When you've done so, return both players' Hand to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "X",
   "collab": [
@@ -38838,7 +39057,72 @@
   "overCount": {
    "count": 9,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "counterGe": 7,
+   "name": [
+    "Exia",
+    "00"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_TRASH",
+       "n": 6,
+       "toBottom": true,
+       "anyType": true,
+       "match": {
+        "family": [
+         "CB",
+         "Federation"
+        ],
+        "costGe": 5
+       }
+      },
+      "then": [
+       {
+        "do": "COST_UP_SELF",
+        "n": 6
+       }
+      ]
+     },
+     {
+      "do": "DESTROY_TOTAL",
+      "selfCost": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "QUANTUM_BURST",
+      "n": 25
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "CB29-X08",

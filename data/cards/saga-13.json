@@ -41820,19 +41820,67 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Yata-no-Kagami",
-   "When this Spirit would become the target of an opposing Spirit/Nexus effect, this Spirit is unaffected by that effect. After that effect resolves, you can return an opposing Spirit to the deckbottom.",
-   "[LV2][LV3] (When Attacks)",
-   "Discard an opposing Burst. Then, if the opponent has a Burst set, return an opposing Nexus to the deckbottom.",
-   "[LV3] Flash - (When Blocks)",
-   "Once per turn, you can immediately end the battle."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "TARGET_SHIELD",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus",
+      "if": {
+       "oppBurstSet": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "lv": [
+     3
+    ],
+    "if": {
+     "selfBlocks": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE_NOW"
+     }
+    ]
+   }
   ]
  },
  {

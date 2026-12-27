@@ -225,7 +225,7 @@ FX_TRIGGERS.push('OPP_KILLED', 'LV_BECOMES', 'BATTLE_OVER'); Object.assign(FX_TR
 /* trigger LV_BECOMES: one of your Spirits is LV2 or LV3 after your effect and had another level before (up or down: official Q&A BS66-001) */
 { const base = runAct; runAct = async (c, a) => {
   if (!G || !zoneHears(c.p, 'LV_BECOMES')) return base(c, a); const was = new Map(c.p.spirits.map(s => [s, lvNo(s)])), r = await base(c, a); if (!G || G.over) return r;
-  const t = c.p.spirits.find(s => was.has(s) && CARDS[s.id].type === 'Spirit' && lvNo(s) !== was.get(s) && [2, 3].includes(lvNo(s))); if (t) G.evQ.push({ type: 'FX', key: c.p.key, trig: 'LV_BECOMES', src: null, ctx: { subject: t } }); return r; }; }
+  const t = c.p.spirits.find(s => was.has(s) && CARDS[s.id].type === 'Spirit' && lvNo(s) !== was.get(s) && [2, 3].includes(lvNo(s))); if (t) G.evQ.push({ type: 'FX', key: c.p.key, trig: 'LV_BECOMES', src: null, ctx: { subject: t, awaken: isAwakenFx(c, a) } }); return r; }; }
 /* STATIC SOUL_OWN_DEPLETED {match} to own: "your <match> depleted by your effects can enter the Soul State" (02aa soulInstead). STATIC OUGI_FREE to own: "your Dark Ougi - Hell / Heaven activate ignoring their conditions" (fieldOnly) */
 STATIC_FLAGS.push('SOUL_OWN_DEPLETED', 'OUGI_FREE'); STATIC_PARSE.SOUL_OWN_DEPLETED = (e, o) => { if (e.to !== 'own' || !hasMatch(e.match)) return 'needs to:"own" and a "match"'; o.match = e.match; return null; }; STATIC_PARSE.OUGI_FREE = e => e.to === 'own' ? null : 'needs to:"own"';
 { const X = FX_COND2.fieldOnly, is = X.is; X.is = (o, v, x) => (v.with !== 'field' && !!x && !!x.selfInst && CARDS[x.selfInst.id].type === 'Spirit' && flagActive(o, 'OUGI_FREE', x.selfInst)) || is(o, v, x); }
@@ -272,7 +272,7 @@ FX_ACTIONS.SYMBOL_ZERO_SELF = { chk: a => kwKeys(a, []), txt: () => "this Spirit
    windows). shortcut: a Hand card used through another effect ("use a Magic from your Hand without paying the cost") pays nothing more, when players ask for it */
 STATIC_FLAGS.push('HAND_USE_TAX'); STATIC_PARSE.HAND_USE_TAX = (e, o) => { if (e.to !== 'own' || !Number.isInteger(e.n) || !hasMatch(e.match)) return 'needs to:"own", n and a "match"'; o.n = e.n; o.match = e.match; return null; };
 const hasFxNamed = (s, m) => fxMatch(CARDS[s.id], m, s) || (!!s.caSrc && (CARDS[s.caSrc.id].effects || []).some(e => e.caSrc) && fxMatch(CARDS[s.caSrc.id], m));      // also through the card under it
-function handTaxN(p) {
+let handTaxN = function (p) {
   const q = G.p[other(p.key)]; let n = 0;
   for (const f of fieldList(q)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'HAND_USE_TAX' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.if || fxIf(q, p, e.if, { selfInst: f }))) n += e.n * q.spirits.filter(s => CARDS[s.id].type === 'Spirit' && hasFxNamed(s, e.match)).length;
   return n;

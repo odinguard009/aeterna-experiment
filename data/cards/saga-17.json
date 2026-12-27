@@ -5400,6 +5400,17 @@
   "block": "76",
   "text_partial": true,
   "saga": 17,
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Brahma",
+   "counterGe": 7,
+   "turn": "YOURS",
+   "ultra": true
+  },
+  "bicon": [
+   "13"
+  ],
+  "rcode": "CP",
   "effects": [
    {
     "trigger": "MANIFEST",
@@ -5473,24 +5484,45 @@
       "n": 2,
       "ask": true
      }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
     ],
-    "raw": "(Flash) ULTRA MANIFEST \"Contractor Brahma\" & C7 or more (Your Turn). (Once per Turn: Same Name) By putting your Soul Core on top, +1 core to one of the targets, and summon this card from the Hand, treating all summon costs as paid. [LV1-2-3](When Manifests/Attacks) Once per turn, you can return up to two \"Generator\"/\"HermitDragon\" from your Trash to the Hand. Then, you can send out up to two of your \"Rig Avatar Dragon\" Tokens. [LV2-3](Flash)(Your Attack Step) By destroying one of your \"Creation\" family Spirits, send an opposing Life to the Trash."
+    "lv": [
+     2,
+     3
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DESTROY_OWN",
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Creation"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1
+       }
+      ]
+     }
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2-3](Flash)(Your Attack Step) By destroying one of your \"Creation\" family Spirits, send an opposing Life to the Trash"
-  ],
-  "manifest": {
-   "name": "Contractor Brahma",
-   "counterGe": 7,
-   "turn": "YOURS",
-   "ultra": true
-  },
-  "bicon": [
-   "13"
-  ],
-  "rcode": "CP"
+  ]
  },
  {
   "id": "BS76-CP02",
@@ -5881,19 +5913,100 @@
   ],
   "image": "BS76-X01.png",
   "block": "76",
-  "text_partial": true,
   "saga": 17,
   "overCount": {
    "count": 4,
    "bp": 5000
   },
-  "residual": [
-   "Other effects: only the Over Count BP is implemented."
-  ],
   "bicon": [
    "13"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": "Crimson Contract",
+   "turn": "EITHER",
+   "counterGe": 2
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "if": {
+     "advented": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "CORE_ALLY_LIFE_TO_SELF"
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 3,
+      "match": {
+       "name": [
+        "CrimsonDragonStar",
+        "CrimsonS",
+        "CrimsonT",
+        "Crimson Meteor Defense",
+        "Crimson Howling Effect",
+        "Crimson Lavafalls",
+        "Ruby Empty Sky",
+        "Crimson Crater",
+        "Crimson Flame"
+       ],
+       "notName": [
+        "SacredHorse Execeed-Red"
+       ]
+      },
+      "onlyCards": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true,
+         "match": {
+          "type": "Nexus"
+         }
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "bpRank": "highest"
+        }
+       ]
+      ]
+     }
+    ],
+    "oc": true,
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS76-X02",

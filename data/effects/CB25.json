@@ -473,6 +473,66 @@
   }
  },
  {
+  "id": "CB25-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "TARGET_SHIELD",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus",
+      "if": {
+       "oppBurstSet": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "lv": [
+     3
+    ],
+    "if": {
+     "selfBlocks": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE_NOW"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB25-037",
   "fxComplete": true,
   "effects": [

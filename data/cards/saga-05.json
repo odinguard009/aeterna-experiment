@@ -32358,16 +32358,53 @@
   "image": "BSC16-001.png",
   "block": "P",
   "saga": 5,
-  "fxComplete": false,
-  "residual": [
-   "[Team: Shiny Hearts]",
-   "[LV1][LV2] On Stage (Your Attack Step)",
-   "Instead of attacking with this Spirit, by returning this Spirit to the deckbottom, summon a \"Stage Style\" family \"Ran Blasear\" from your Hand/Removed Zone, without paying the cost, and draw a card.",
-   "[LV2] (Either Attack Step)",
-   "Every \"Seina Ryumin\"/\"Noa Fleur\" you control gains +2000 BP."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Ran Blasear"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "to": "own",
+    "bp": 2000,
+    "match": {
+     "name": [
+      "Seina Ryumin",
+      "Noa Fleur"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC16-002",
@@ -32736,14 +32773,35 @@
   "image": "BSC16-010.png",
   "block": "P",
   "saga": 5,
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV3] On Stage (Your Attack Step)",
-   "Instead of attacking with this Spirit, by returning it to the deckbottom, summon a \"Stage Style\" family \"Hilda Margaret\" from your Hand/Removed Zone without paying the cost, and draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Hilda Margaret"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC16-011",
@@ -32816,14 +32874,37 @@
   "image": "BSC16-012.png",
   "block": "P",
   "saga": 5,
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV1][LV2][LV3] On Stage (Your Attack Step)",
-   "Instead of attacking with this Spirit, by returning this Spirit to the deckbottom, summon a \"Stage Style\" family \"Delis Pertio\" from your Hand/Removed Zone, without paying the cost, and draw one card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Delis Pertio"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC16-013",

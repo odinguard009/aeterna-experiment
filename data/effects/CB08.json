@@ -1,5 +1,106 @@
 [
  {
+  "id": "CB08-045",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "color": [
+    "purple",
+    "white"
+   ],
+   "costGe": 5,
+   "turn": "EITHER",
+   "orNexusName": [
+    "Dan Kuroto"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "color": "purple",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "color": "purple",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Spirit"
+      ],
+      "match": {
+       "name": [
+        "Gamer"
+       ]
+      },
+      "pay": true,
+      "payN": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB08-069",
   "brave": {
    "bp": 5000,

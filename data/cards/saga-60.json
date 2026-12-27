@@ -2273,19 +2273,121 @@
   "image": "BS63-CP07.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Ultra Contract Advent|\"The PartnerMachine Stark\" & C6 or more|(Your Turn)}} (Once per Turn: Same Name) By stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition, send your (Soul Core) to this Spirit.",
-   "When this card is revealed from the deck, you can add it to your Hand.",
-   "During OC [LV1][LV2][LV3] (When Advents/Attacks) Your counter +1. Then, you can return an opposing Spirit to the Hand. This effect can't be prevented by opposing effects.",
-   "During OC & During Advent [LV1][LV2][LV3] {{Aua|Purple/White/Yellow/Blue}} This Spirit is unaffected by opposing Purple/White/Yellow/Blue effects. Also, this Spirit gains every effect of a \"Super-Stark\" pre-advent card beneath this Spirit, ignoring levels."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "CP",
   "overCount": {
    "count": 6,
    "bp": 12000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "PartnerMachine Stark"
+   ],
+   "counterGe": 6,
+   "turn": "YOURS",
+   "over": true
+  },
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "pierce": "all"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "pierce": "all"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "from": {
+     "colors": [
+      "purple",
+      "white",
+      "yellow",
+      "blue"
+     ]
+    },
+    "if": {
+     "advented": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GAIN_UNDER",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "match": {
+     "name": [
+      "Super-Stark"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS63-CP08",
@@ -5148,17 +5250,7 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Compass & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] {{VPSa|Cost 7 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 7 or less effects.",
-   "[LV1][LV2] (When Attacks)",
-   "This Spirit can't be blocked. Also, return up to two opposing Spirits/Ultimates/Nexuses to the deckbottom.",
-   "During OC & During Advent & During Brave [LV2] (When Attacks)",
-   "While braved to \"Kira Yamato\" and \"Lacus Clyne\", the opponent can't use cards from the Hand/Removed Zone."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "X",
   "collab": [
@@ -5167,7 +5259,69 @@
   "overCount": {
    "count": 12,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Compass"
+   ],
+   "counterGe": 7,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "costLe": 7
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any",
+      "n": 2,
+      "upTo": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "oc": true,
+    "braved": true,
+    "if": {
+     "advented": true,
+     "bravedWith": [
+      "Kira Yamato",
+      "Lacus Clyne"
+     ]
+    },
+    "actions": [
+     {
+      "do": "OPP_NO_HAND",
+      "removed": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CP14-01",
@@ -38111,17 +38265,58 @@
   "image": "PC04-004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "This card/Mirage's reduction symbols are also treated as Red/White.",
-   "{{Mirage|Cost 2 ((Blue Core))}} During Set (Opposing Turn) When the opposing Hand increases via an opposing effect, +1 core to one of your \"Ultraman\" Grandwalker Nexuses.",
-   "[LV1][LV2] (When Summoned) Put one core from the Void each to two \"Ultraman\" Spirits you control."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PC",
   "reductionAlso": [
    "red",
    "white"
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "blue": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "zone": "mirage",
+    "if": {
+     "oppTurn": true,
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Ultraman"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 2,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Ultraman"
+       ]
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -40570,14 +40765,68 @@
   "image": "PC11-X03.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit is also treated as \"Godzilla\", and this set card can't be discarded by the opponent.",
-   "{{Burst|After your Life is reduced}} Summon this card without paying the cost. Then, send cores from every opposing Spirit/Ultimate to the Reserve so that one core remains on each of them.",
-   "[LV1][LV2][LV3] G.A.T. Field (Either Attack Step) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it. Also, when an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's attacks, destroy that Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "alsoNamed": {
+   "name": "Godzilla"
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "allTargets": true,
+     "each": 1,
+     "untilOne": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_NO_DISCARD",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "noSoul": true
+    },
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "n": 1,
+      "attacking": true,
+      "then": {
+       "do": "DESTROY",
+       "bpLeSelf": true
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PC12-001",
@@ -75316,14 +75565,53 @@
   "image": "SD47-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit gains the \"Ten Crown\"/\"Winged Beast\" families.",
-   "[LV1][LV2] {{Seal|Mystery Seal}} (When Summoned) You can exchange one of your Life cores for (Soul Core) on your Reserve.",
-   "{{Seal|During Seal}} [LV1][LV2] The number of cores on your \"Winged Beast\" family Spirits/Ultimates can't be brought to 0 by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "alsoNamed": {
+   "families": [
+    "Ten Crown",
+    "Winged Beast"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "swap"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "to": "own",
+    "mode": "floor",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Winged Beast"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "sealed": true
+    }
+   }
+  ]
  },
  {
   "id": "SD47-003",
@@ -77266,6 +77554,10 @@
    },
    {
     "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
     "actions": [
      {
       "do": "EVOLVE",
@@ -77274,16 +77566,12 @@
        "name": [
         "Kitaouji Sakura"
        ],
-       "family": [
+       "familyAll": [
         "Stage Style"
        ]
       }
      }
-    ],
-    "lv": [
-     2
-    ],
-    "optional": true
+    ]
    }
   ]
  },
@@ -77709,15 +77997,70 @@
   "image": "SD50-014.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 7000 BP or less Spirit.",
-   "[LV3] Moon On The Stage (When Attacks) You can Advent a \"Kanzaki Mizuki\" from your Hand onto this Spirit. Or, you can put a \"Stage Style\" family \"Kanzaki Mizuki\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "collab": [
    "Aikatsu!"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "ADVENT_CARD",
+         "who": {
+          "type": "Spirit",
+          "name": [
+           "Kanzaki Mizuki"
+          ]
+         },
+         "onto": "self"
+        }
+       ],
+       [
+        {
+         "do": "EVOLVE",
+         "match": {
+          "type": "Spirit",
+          "name": [
+           "Kanzaki Mizuki"
+          ],
+          "familyAll": [
+           "Stage Style"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -89923,13 +90266,7 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - Toppa Awaken",
-   "You can put any number of cores from your Reserve/Field to a \"Scarlet Flame\" family Spirit/Nexus you control. (Once per Turn: Same Name) When cores are put via this effect, your counter +1. Also, if it's your Attack Step, your counter +1.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
-   "Once per turn, when your Spirits become LV2/LV3 via your \"Awaken\"-named effects, you can draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Contract X",
   "overCount": {
@@ -89937,7 +90274,121 @@
    "bp": 3000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "CORES_ANY_TO",
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "toppa",
+      "sameName": true,
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       },
+       {
+        "do": "COUNTER",
+        "n": 1,
+        "if": {
+         "step": "ATTACK",
+         "oppTurn": false
+        }
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "zone": "soul"
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "CORES_ANY_TO",
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "toppa",
+      "sameName": true,
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       },
+       {
+        "do": "COUNTER",
+        "n": 1,
+        "if": {
+         "step": "ATTACK",
+         "oppTurn": false
+        }
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   },
+   {
+    "trigger": "LV_BECOMES",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "optional": true,
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "viaAwaken": true
+    }
+   }
+  ]
  },
  {
   "id": "SD66-RV001",

@@ -1099,6 +1099,55 @@
   ]
  },
  {
+  "id": "BSC46-RV009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "counterGe": 8,
+     "viaFxOf": {
+      "family": "Diva"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_SUMMON",
+      "payN": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "familyAll": [
+        "Diva"
+       ],
+       "name": [
+        "Riolu",
+        "Rias"
+       ]
+      },
+      "maxSummon": 1,
+      "rest": "hand"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC46-RV010",
   "fxComplete": true,
   "mechanics": [

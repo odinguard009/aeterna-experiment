@@ -27215,14 +27215,37 @@
   "image": "BSC23-006.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": false,
-  "residual": [
-   "[Team: Shiny Hearts]",
-   "[LV1][LV2][LV3] On Stage (Your Attack Step)",
-   "Instead of attacking with this Spirit, by returning this Spirit to the deckbottom, summon one \"Stage Style\" family \"Kasane\" from your Hand/Removed Zone without paying the cost, and draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Kasane"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC23-007",
@@ -29328,16 +29351,75 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Shiny Hearts]",
-   "[LV1][LV2][LV3]",
-   "All your Shiny Hearts Spirits can brave with up to two Braves. Also, when summoned via On Stage, the summoned Spirit can brave with up to two Braves on your Field.",
-   "[LV2][LV3] (Your Attack Step)",
-   "When your Shiny Hearts Spirit attacks, for each Brave on that Spirit, return an opposing Spirit to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "match": {
+     "team": "Shiny Hearts",
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "SHOWED_UP",
+    "actions": [
+     {
+      "do": "BRAVE_SUBJECT",
+      "n": 2
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "subjViaStage": {
+      "team": "Shiny Hearts",
+      "type": "Spirit"
+     }
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "BraveOnAttacker"
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "team": "Shiny Hearts",
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC23-X02",

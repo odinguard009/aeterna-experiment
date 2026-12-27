@@ -1,5 +1,36 @@
 [
  {
+  "id": "BSC30-011",
+  "fxComplete": true,
+  "targetSummon": {
+   "any": true
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC30-018",
   "brave": {
    "bp": 4000,

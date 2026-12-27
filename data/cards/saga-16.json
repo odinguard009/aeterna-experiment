@@ -36307,18 +36307,94 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit gains the \"Devotee\"/\"Concluser\"/\"Vassal\"/\"Lord\" families.",
-   "Flash - Soul Swift - Love (Either Attack Step)",
-   "You can summon this card from the Hand/Removed Zone by using one (Soul Core) to pay for the entire summon cost, and putting cores from your Reserve onto it.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "You can exhaust two opposing Spirits/Nexuses/Grandwalker Nexuses.",
-   "[LV2][LV3] True Catalyze (When Attacks)",
-   "If (Soul Core) is on this Spirit, you can immediately activate one of your Soul Bursts. After that Burst activates, you can heavy exhaust two opposing Spirits/Nexuses/Grandwalker Nexuses."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "alsoNamed": {
+   "families": [
+    "Devotee",
+    "Concluser",
+    "Vassal",
+    "Lord"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "orRemoved": true,
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "soulAll": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ACTIVATE_SET_BURST",
+      "soulBurst": true
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "nexus": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC48-X04",
@@ -40492,14 +40568,34 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, if there is any Magic card with Field on the opposing Field, this card becomes Cost 3.",
-   "[LV1] (When Summoned)",
-   "Destroy an opposing 10000 BP or less Spirit. Then, you can discard a Magic card on the opposing Field."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "costAlt": {
+   "cost": 3,
+   "if": {
+    "oppFieldType": "Field"
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     },
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 30,
+      "may": true
+     }
+    ],
+    "lv": [
+     1
+    ]
+   }
+  ]
  },
  {
   "id": "BSC49-054",
