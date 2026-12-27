@@ -342,7 +342,7 @@ if (SIM) startNewGame();
   const ld = $('loader');
   if (ld) {
     LOADER_TPL = /** @type {HTMLElement} */ (ld.cloneNode(true));
-    if (SIM || navigator.webdriver || animMode() !== 'full') { ld.remove(); requestAnimationFrame(() => setTimeout(homeMore)); }
+    if (SIM || navigator.webdriver || animMode() !== 'full') { ld.remove(); requestAnimationFrame(() => setTimeout(homeMore)); if (!SIM && !navigator.webdriver) setTimeout(warmCards, 2500); }
     else {
       const wait = ms => new Promise(r => setTimeout(r, ms));
       const parts = () => ld.getAnimations({ subtree: true }).filter(a => a.effect instanceof KeyframeEffect && a.effect.target instanceof Element && a.effect.getTiming().iterations !== Infinity);

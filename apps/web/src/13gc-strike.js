@@ -14,7 +14,7 @@ const fxRnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s
 /** @type {{ c: HTMLCanvasElement|null, x: CanvasRenderingContext2D|null, L: any[], P: Set<any>, T: Set<any>, raf: number, slow: number, last: number, low: number }} */
 const CV = { c: null, x: null, L: [], P: new Set(), T: new Set(), raf: 0, slow: 0, last: 0, low: 0 };
 /** the canvas has exactly the size of the page area the cards are measured in (100vh is taller than that while a phone shows its address bar: every picture stood too low) */
-function cvSize() { const c = CV.c; if (!c) return; const W = innerWidth, H = innerHeight, k = Math.min(devicePixelRatio || 1, CV.low ? 1.2 : isPC() ? 2 : 1.6); c.width = Math.round(W * k); c.height = Math.round(H * k); c.style.width = W + 'px'; c.style.height = H + 'px'; }
+function cvSize() { const c = CV.c; if (!c) return; const W = innerWidth, H = innerHeight, k = Math.min(devicePixelRatio || 1, CV.low ? 1.1 : isPC() ? 2 : 1.4); c.width = Math.round(W * k); c.height = Math.round(H * k); c.style.width = W + 'px'; c.style.height = H + 'px'; }
 addEventListener('resize', cvSize);
 function cvFrame(t) {
   const x = CV.x, c = CV.c; if (!x || !c) { CV.raf = 0; return; }
@@ -56,7 +56,7 @@ function fxTint(n, col) {
 /** the pictures of these colours are ready before the first frame needs them */
 function fxWarm(...cols) { fxLoad(); setTimeout(() => { for (const c of new Set(cols)) for (const n of ['soft', 'light', 'burst', 'ring', 'trace', 'flare', 'smoke', 'smoke2']) fxTint(n, c); }, 0); }
 /** one picture: centre, width, colour, strength, turn, height */
-function spr(x, n, cx, cy, w, col, a = 1, rot = 0, h = w) { if (a <= .004 || w <= 0 || h <= 0) return; const c = fxTint(n, col); if (!c) return; x.globalAlpha = Math.min(1, a); if (rot) { x.save(); x.translate(cx, cy); x.rotate(rot); x.drawImage(c, -w / 2, -h / 2, w, h); x.restore(); } else x.drawImage(c, cx - w / 2, cy - h / 2, w, h); }
+function spr(x, n, cx, cy, w, col, a = 1, rot = 0, h = w) { if (a <= .02 || w <= 0 || h <= 0) return; const c = fxTint(n, col); if (!c) return; x.globalAlpha = Math.min(1, a); if (rot) { x.save(); x.translate(cx, cy); x.rotate(rot); x.drawImage(c, -w / 2, -h / 2, w, h); x.restore(); } else x.drawImage(c, cx - w / 2, cy - h / 2, w, h); }
 /** the explosion, p = 0..1 */
 function fxBoom(x, cx, cy, w, p, a = 1) { const im = FXS.boom; if (!im || !im.complete || !im.naturalWidth || a <= 0) return; const i = Math.min(24, Math.floor(clamp01(p) * 25)), s = im.naturalWidth / 5; x.save(); x.globalCompositeOperation = 'source-over'; x.globalAlpha = Math.min(1, a); x.drawImage(im, i % 5 * s, Math.floor(i / 5) * s, s, s, cx - w / 2, cy - w / 2, w, w); x.restore(); }
 function glow(x, cx, cy, r, col, a = 1) { spr(x, 'soft', cx, cy, r * 2.5, col, a); }
@@ -79,7 +79,7 @@ const fxOut = (g, i, r) => { const t = fxRnd(i) * TAU; return [g.bx + Math.cos(t
 /* ---- the hit: eight materials. Common part: a flash, a burst, one shock ring and sparks that fall; each material adds what it is made of ---- */
 function fxImpact(x, g, t, c1, c2, n = 14) {
   x.globalCompositeOperation = 'lighter'; const o = easeO(t), a = 1 - t, r = g.s * .5;
-  spr(x, 'light', g.bx, g.by, g.s * (1.3 + 1.1 * o), c1, .95 - t * 3.4); spr(x, 'burst', g.bx, g.by, g.s * (.9 + 1.25 * o), c1, a * a, .4); spr(x, 'burst', g.bx, g.by, g.s * (.6 + .9 * o), c2, a * a * .9, 2.1); spr(x, 'ring', g.bx, g.by, g.s * (.4 + 2.3 * o), c1, a * a);
+  spr(x, 'light', g.bx, g.by, g.s * (1.2 + .8 * o), c1, .95 - t * 3.4); spr(x, 'burst', g.bx, g.by, g.s * (.9 + 1.25 * o), c1, a * a, .4); if (t < .5) spr(x, 'burst', g.bx, g.by, g.s * (.6 + .9 * o), c2, (1 - t * 2) * .9, 2.1); spr(x, 'ring', g.bx, g.by, g.s * (.4 + 2.3 * o), c1, a * a);
   for (let i = 0; i < n; i++) { const an = (i + fxRnd(i)) / n * TAU, v = .7 + fxRnd(i + 7) * 1.1, d = r * (.3 + v * 1.7 * o), y = t * t * g.s * .45 * v, px = g.bx + Math.cos(an) * d, py = g.by + Math.sin(an) * d + y, l = g.s * .3 * v * a; spr(x, 'trace', px, py, 5 + 5 * a, i % 3 ? c1 : c2, a, Math.atan2(Math.sin(an) * 1.7 * v * r + t * g.s * .9 * v, Math.cos(an) * 1.7 * v * r) + Math.PI / 2, l * 2.2); }
 }
 const fxPuff = (x, g, t, col, a, n = 6) => { x.globalCompositeOperation = 'source-over'; for (let i = 0; i < n; i++) { const [px, py] = fxOut(g, i + 90, g.s * easeO(t) * .55); spr(x, i % 2 ? 'smoke' : 'smoke2', px, py - t * g.s * .25, g.s * (.5 + .6 * t), col, a * (1 - t) * Math.min(1, t * 6), fxRnd(i) * 6 + t); } };

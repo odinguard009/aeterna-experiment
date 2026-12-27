@@ -19921,7 +19921,7 @@ const fxRnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s
 /** @type {{ c: HTMLCanvasElement|null, x: CanvasRenderingContext2D|null, L: any[], P: Set<any>, T: Set<any>, raf: number, slow: number, last: number, low: number }} */
 const CV = { c: null, x: null, L: [], P: new Set(), T: new Set(), raf: 0, slow: 0, last: 0, low: 0 };
 /** the canvas has exactly the size of the page area the cards are measured in (100vh is taller than that while a phone shows its address bar: every picture stood too low) */
-function cvSize() { const c = CV.c; if (!c) return; const W = innerWidth, H = innerHeight, k = Math.min(devicePixelRatio || 1, CV.low ? 1.2 : isPC() ? 2 : 1.6); c.width = Math.round(W * k); c.height = Math.round(H * k); c.style.width = W + 'px'; c.style.height = H + 'px'; }
+function cvSize() { const c = CV.c; if (!c) return; const W = innerWidth, H = innerHeight, k = Math.min(devicePixelRatio || 1, CV.low ? 1.1 : isPC() ? 2 : 1.4); c.width = Math.round(W * k); c.height = Math.round(H * k); c.style.width = W + 'px'; c.style.height = H + 'px'; }
 addEventListener('resize', cvSize);
 function cvFrame(t) {
   const x = CV.x, c = CV.c; if (!x || !c) { CV.raf = 0; return; }
@@ -19963,7 +19963,7 @@ function fxTint(n, col) {
 /** the pictures of these colours are ready before the first frame needs them */
 function fxWarm(...cols) { fxLoad(); setTimeout(() => { for (const c of new Set(cols)) for (const n of ['soft', 'light', 'burst', 'ring', 'trace', 'flare', 'smoke', 'smoke2']) fxTint(n, c); }, 0); }
 /** one picture: centre, width, colour, strength, turn, height */
-function spr(x, n, cx, cy, w, col, a = 1, rot = 0, h = w) { if (a <= .004 || w <= 0 || h <= 0) return; const c = fxTint(n, col); if (!c) return; x.globalAlpha = Math.min(1, a); if (rot) { x.save(); x.translate(cx, cy); x.rotate(rot); x.drawImage(c, -w / 2, -h / 2, w, h); x.restore(); } else x.drawImage(c, cx - w / 2, cy - h / 2, w, h); }
+function spr(x, n, cx, cy, w, col, a = 1, rot = 0, h = w) { if (a <= .02 || w <= 0 || h <= 0) return; const c = fxTint(n, col); if (!c) return; x.globalAlpha = Math.min(1, a); if (rot) { x.save(); x.translate(cx, cy); x.rotate(rot); x.drawImage(c, -w / 2, -h / 2, w, h); x.restore(); } else x.drawImage(c, cx - w / 2, cy - h / 2, w, h); }
 /** the explosion, p = 0..1 */
 function fxBoom(x, cx, cy, w, p, a = 1) { const im = FXS.boom; if (!im || !im.complete || !im.naturalWidth || a <= 0) return; const i = Math.min(24, Math.floor(clamp01(p) * 25)), s = im.naturalWidth / 5; x.save(); x.globalCompositeOperation = 'source-over'; x.globalAlpha = Math.min(1, a); x.drawImage(im, i % 5 * s, Math.floor(i / 5) * s, s, s, cx - w / 2, cy - w / 2, w, w); x.restore(); }
 function glow(x, cx, cy, r, col, a = 1) { spr(x, 'soft', cx, cy, r * 2.5, col, a); }
@@ -19986,7 +19986,7 @@ const fxOut = (g, i, r) => { const t = fxRnd(i) * TAU; return [g.bx + Math.cos(t
 /* ---- the hit: eight materials. Common part: a flash, a burst, one shock ring and sparks that fall; each material adds what it is made of ---- */
 function fxImpact(x, g, t, c1, c2, n = 14) {
   x.globalCompositeOperation = 'lighter'; const o = easeO(t), a = 1 - t, r = g.s * .5;
-  spr(x, 'light', g.bx, g.by, g.s * (1.3 + 1.1 * o), c1, .95 - t * 3.4); spr(x, 'burst', g.bx, g.by, g.s * (.9 + 1.25 * o), c1, a * a, .4); spr(x, 'burst', g.bx, g.by, g.s * (.6 + .9 * o), c2, a * a * .9, 2.1); spr(x, 'ring', g.bx, g.by, g.s * (.4 + 2.3 * o), c1, a * a);
+  spr(x, 'light', g.bx, g.by, g.s * (1.2 + .8 * o), c1, .95 - t * 3.4); spr(x, 'burst', g.bx, g.by, g.s * (.9 + 1.25 * o), c1, a * a, .4); if (t < .5) spr(x, 'burst', g.bx, g.by, g.s * (.6 + .9 * o), c2, (1 - t * 2) * .9, 2.1); spr(x, 'ring', g.bx, g.by, g.s * (.4 + 2.3 * o), c1, a * a);
   for (let i = 0; i < n; i++) { const an = (i + fxRnd(i)) / n * TAU, v = .7 + fxRnd(i + 7) * 1.1, d = r * (.3 + v * 1.7 * o), y = t * t * g.s * .45 * v, px = g.bx + Math.cos(an) * d, py = g.by + Math.sin(an) * d + y, l = g.s * .3 * v * a; spr(x, 'trace', px, py, 5 + 5 * a, i % 3 ? c1 : c2, a, Math.atan2(Math.sin(an) * 1.7 * v * r + t * g.s * .9 * v, Math.cos(an) * 1.7 * v * r) + Math.PI / 2, l * 2.2); }
 }
 const fxPuff = (x, g, t, col, a, n = 6) => { x.globalCompositeOperation = 'source-over'; for (let i = 0; i < n; i++) { const [px, py] = fxOut(g, i + 90, g.s * easeO(t) * .55); spr(x, i % 2 ? 'smoke' : 'smoke2', px, py - t * g.s * .25, g.s * (.5 + .6 * t), col, a * (1 - t) * Math.min(1, t * 6), fxRnd(i) * 6 + t); } };
@@ -20162,8 +20162,8 @@ function tierDraw(t, x, g, p) {
   if (t === 2) { const q = p * 4 % 1, e = Math.min(3, Math.floor(p * 4)), W = g.w / 2 + 3, H = g.h / 2 + 3, P = [[-W, -H], [W, -H], [W, H], [-W, H], [-W, -H]]; spr(x, 'light', g.x + fxMix(P[e][0], P[e + 1][0], q), g.y + fxMix(P[e][1], P[e + 1][1], q), g.w * .6, g.c2, Math.min(1, a * 3)); return; }
   x.save(); x.beginPath(); x.rect(g.x - g.w / 2, g.y - g.h / 2, g.w, g.h); x.clip(); spr(x, 'beam', g.x - g.w + g.w * 2 * o, g.y, g.w * 1.1, '#ffffff', .75 * a, .35, g.h * 2); x.restore();
   if (t >= 4) { column(x, g, g.w * (t >= 5 ? .5 : .3) * a, .85 * a, t === 6 ? '#ffd76a' : g.c1); oval(x, F, g.s * (.2 + .95 * o), 2 * a + 1, g.c2, a); sparks(x, g, p, t >= 5 ? 14 : 8, g.s * (t >= 5 ? 1.15 : .85), g.c2, 3); }
-  if (t >= 5) { spr(x, 'burst', g.x, g.y, g.s * (1.3 + 1.7 * o), t === 6 ? '#ffd76a' : g.c1, a * a, .3); spr(x, 'ring', g.x, g.y, g.s * (.8 + 2.4 * o), t === 6 ? '#ffd76a' : g.c1, a * a); }
-  if (t === 6) { spr(x, 'burst', g.x, g.y, g.s * (1 + 2.2 * o), '#ff7ad9', a * a * .7, 1.2); spr(x, 'burst', g.x, g.y, g.s * (.9 + 1.9 * o), '#7ad7ff', a * a * .7, 2.2); spr(x, 'rune', g.x, g.y, g.s * (1.4 + .5 * o), '#ffd76a', a, p * 1.5); }
+  if (t >= 5) { spr(x, 'burst', g.x, g.y, g.s * (1.1 + 1.2 * o), t === 6 ? '#ffd76a' : g.c1, a * a, .3); spr(x, 'ring', g.x, g.y, g.s * (.8 + 1.7 * o), t === 6 ? '#ffd76a' : g.c1, a * a); }
+  if (t === 6) { spr(x, 'burst', g.x, g.y, g.s * (.9 + 1.4 * o), '#ff9ad0', a * a * .8, 1.2); spr(x, 'rune', g.x, g.y, g.s * (1.4 + .5 * o), '#ffd76a', a, p * 1.5); }
 }
 
 /* ---- the way it came: [ms, picture, the card lands at this share, where it comes from, how it moves] ---- */
@@ -23287,7 +23287,7 @@ function pageEnter(id, from) {
   const go = (e, k, ms, delay = 0, easing = PAGE_EASE) => { const a = e.animate(k, { duration: ms, delay, easing, fill: 'backwards' }); a.id = 'page'; return a; };
   document.querySelectorAll('.app-view').forEach(e => e.getAnimations().forEach(a => { if (a.id === 'page') a.cancel(); })); document.querySelectorAll('.app-view.leaving').forEach(e => e.classList.remove('leaving'));
   const dx = back ? -22 : 22, o = from && $(from), flat = PAGE_FLAT.includes(id);
-  if (o && id !== 'view-playmat' && from !== 'view-playmat') { const q = [v.offsetLeft, v.offsetTop, v.offsetWidth, v.offsetHeight]; ['--lx', '--ly', '--lw', '--lh'].forEach((n, i) => o.style.setProperty(n, q[i] + 'px')); o.classList.add('leaving'); const a = go(o, [{ opacity: 1, translate: '0px 0px' }, { opacity: 0, translate: PAGE_FLAT.includes(from) ? '0px 0px' : `${-dx / 2}px 0px` }], 140, 0, 'linear'); a.onfinish = a.oncancel = () => o.classList.remove('leaving'); }
+  if (o && id !== 'view-playmat' && from !== 'view-playmat') { const q = [v.offsetLeft, v.offsetTop, v.offsetWidth, v.offsetHeight]; ['--lx', '--ly', '--lw', '--lh'].forEach((n, i) => o.style.setProperty(n, q[i] + 'px')); o.classList.add('leaving'); const a = go(o, PAGE_FLAT.includes(from) ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, translate: '0px 0px' }, { opacity: 0, translate: `${-dx / 2}px 0px` }], 140, 0, 'linear');      /* a translate, even of 0, would move the fixed parts of the Deck Builder */ a.onfinish = a.oncancel = () => o.classList.remove('leaving'); }
   if (flat) { go(v, [{ opacity: 0 }, { opacity: 1 }], 240, 40); return; }
   go(v, [{ opacity: 0 }, { opacity: 1 }], from ? 190 : 160, from ? 30 : 0, 'ease-out'); if (from) go(v, [{ translate: `${dx}px 0px` }, { translate: '0px 0px' }], 340);
   const box = v.querySelector('.pg, .hero, .ae-page') || v, H = innerHeight; let L = [...box.children].flatMap(e => (e.children.length > 3 && /tiles|grid/.test(e.id + e.className) ? [...e.children] : [e])).slice(0, 24);
@@ -25325,7 +25325,7 @@ if (SIM) startNewGame();
   const ld = $('loader');
   if (ld) {
     LOADER_TPL = /** @type {HTMLElement} */ (ld.cloneNode(true));
-    if (SIM || navigator.webdriver || animMode() !== 'full') { ld.remove(); requestAnimationFrame(() => setTimeout(homeMore)); }
+    if (SIM || navigator.webdriver || animMode() !== 'full') { ld.remove(); requestAnimationFrame(() => setTimeout(homeMore)); if (!SIM && !navigator.webdriver) setTimeout(warmCards, 2500); }
     else {
       const wait = ms => new Promise(r => setTimeout(r, ms));
       const parts = () => ld.getAnimations({ subtree: true }).filter(a => a.effect instanceof KeyframeEffect && a.effect.target instanceof Element && a.effect.getTiming().iterations !== Infinity);

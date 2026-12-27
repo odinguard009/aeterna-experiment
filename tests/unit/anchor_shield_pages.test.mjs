@@ -12,7 +12,7 @@ async function open(vp = { width: 390, height: 780 }, mob = true) {
 }
 test('AN-01 the canvas has the size of the page area, also where 100vh is taller (a phone with its address bar), and follows a resize', async () => {
   const { cx, page, errors } = await open();
-  const r = await page.evaluate(async () => { put('player'); full(); const real = innerHeight; Object.defineProperty(window, 'innerHeight', { configurable: true, get: () => real - 60 }); cvPlay(700, () => {}); await w(150); const c = document.querySelector('.ae-cv'), a = c.getBoundingClientRect(), k = Math.min(devicePixelRatio, 1.6);
+  const r = await page.evaluate(async () => { put('player'); full(); const real = innerHeight; Object.defineProperty(window, 'innerHeight', { configurable: true, get: () => real - 60 }); cvPlay(700, () => {}); await w(150); const c = document.querySelector('.ae-cv'), a = c.getBoundingClientRect(), k = Math.min(devicePixelRatio, 1.4);
     const o = [a.width === innerWidth, a.height === real - 60, c.height === Math.round((real - 60) * k)]; Object.defineProperty(window, 'innerHeight', { configurable: true, get: () => real }); dispatchEvent(new Event('resize')); o.push(c.getBoundingClientRect().height === real); return o; });
   assert.deepEqual(r, [true, true, true, true]); assert.deepEqual(errors, []); await cx.close();
 });
@@ -30,9 +30,13 @@ test('AN-03 a Brave stays on its Spirit while the row slides (the distance betwe
     assert.deepEqual(r.slice(0, 2), [true, true], String(style) + ' ' + r); assert.deepEqual(errors, []); await cx.close();
   }
 });
-test('AN-04 a card comes in with its light on it: every frame of the entrance is drawn at the place of the card', async () => {
+test('AN-04 a card comes into a full row on a phone with its address bar: the light is on the screen where the card is, in every frame while the row slides', async () => {
   const { cx, page, errors } = await open();
-  const r = await page.evaluate(async () => { put('player'); put('player'); full(); const L = [], keep = tierDraw, X = Object.values(CARDS).find(c => c.rcode === 'M' && c.type === 'Spirit'); let u = 0; window.tierDraw = (t, x, g, p) => { const e = fieldEl(u); if (e) { const s = mid(e.closest('.fslot,.slot')); L.push(Math.abs(g.x - s[0])); } keep(t, x, g, p); }; const c = put('player', X.id); u = c.uid; BS.render(); await w(250); document.getElementById('app').style.transform = 'translateX(30px)'; await w(1300); return [L.length > 5, Math.max(...L) < 6, Math.max(...L)]; });
+  const r = await page.evaluate(async () => {
+    const real = innerHeight; Object.defineProperty(window, 'innerHeight', { configurable: true, get: () => real - 60 }); for (let i = 0; i < 6; i++) put('player'); full();
+    const L = [], S = [], keep = tierDraw, X = Object.values(CARDS).find(c => c.rcode === 'M' && c.type === 'Spirit'); let u = 0;
+    window.tierDraw = (t, x, g, p) => { const e = fieldEl(u), c = x.canvas, a = c.getBoundingClientRect(), m = x.getTransform(); if (e) { const s = mid(e.closest('.fslot,.slot')); S.push(s[0]); L.push(Math.hypot(a.x + (m.a * g.x + m.e) * a.width / c.width - s[0], a.y + (m.d * g.y + m.f) * a.height / c.height - s[1])); } keep(t, x, g, p); };
+    const c = put('player', X.id); u = c.uid; BS.render(); await w(1800); return [L.length > 5, Math.max(...L) < 6, Math.round(Math.max(...L)), Math.round(Math.max(...S) - Math.min(...S))]; });
   assert.deepEqual(r.slice(0, 2), [true, true], String(r)); assert.deepEqual(errors, []); await cx.close();
 });
 test('SH-01 one shield per colour, none of them like another; an Ultimate has the gold form; several colours: the first; no colour: steel', async () => {

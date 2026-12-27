@@ -31,8 +31,8 @@ function tierDraw(t, x, g, p) {
   if (t === 2) { const q = p * 4 % 1, e = Math.min(3, Math.floor(p * 4)), W = g.w / 2 + 3, H = g.h / 2 + 3, P = [[-W, -H], [W, -H], [W, H], [-W, H], [-W, -H]]; spr(x, 'light', g.x + fxMix(P[e][0], P[e + 1][0], q), g.y + fxMix(P[e][1], P[e + 1][1], q), g.w * .6, g.c2, Math.min(1, a * 3)); return; }
   x.save(); x.beginPath(); x.rect(g.x - g.w / 2, g.y - g.h / 2, g.w, g.h); x.clip(); spr(x, 'beam', g.x - g.w + g.w * 2 * o, g.y, g.w * 1.1, '#ffffff', .75 * a, .35, g.h * 2); x.restore();
   if (t >= 4) { column(x, g, g.w * (t >= 5 ? .5 : .3) * a, .85 * a, t === 6 ? '#ffd76a' : g.c1); oval(x, F, g.s * (.2 + .95 * o), 2 * a + 1, g.c2, a); sparks(x, g, p, t >= 5 ? 14 : 8, g.s * (t >= 5 ? 1.15 : .85), g.c2, 3); }
-  if (t >= 5) { spr(x, 'burst', g.x, g.y, g.s * (1.3 + 1.7 * o), t === 6 ? '#ffd76a' : g.c1, a * a, .3); spr(x, 'ring', g.x, g.y, g.s * (.8 + 2.4 * o), t === 6 ? '#ffd76a' : g.c1, a * a); }
-  if (t === 6) { spr(x, 'burst', g.x, g.y, g.s * (1 + 2.2 * o), '#ff7ad9', a * a * .7, 1.2); spr(x, 'burst', g.x, g.y, g.s * (.9 + 1.9 * o), '#7ad7ff', a * a * .7, 2.2); spr(x, 'rune', g.x, g.y, g.s * (1.4 + .5 * o), '#ffd76a', a, p * 1.5); }
+  if (t >= 5) { spr(x, 'burst', g.x, g.y, g.s * (1.1 + 1.2 * o), t === 6 ? '#ffd76a' : g.c1, a * a, .3); spr(x, 'ring', g.x, g.y, g.s * (.8 + 1.7 * o), t === 6 ? '#ffd76a' : g.c1, a * a); }
+  if (t === 6) { spr(x, 'burst', g.x, g.y, g.s * (.9 + 1.4 * o), '#ff9ad0', a * a * .8, 1.2); spr(x, 'rune', g.x, g.y, g.s * (1.4 + .5 * o), '#ffd76a', a, p * 1.5); }
 }
 
 /* ---- the way it came: [ms, picture, the card lands at this share, where it comes from, how it moves] ---- */
