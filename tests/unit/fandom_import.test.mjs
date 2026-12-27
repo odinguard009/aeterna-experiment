@@ -121,8 +121,8 @@ test('I25 the typo type "Spirt" was corrected', () => {
   for (const id of ['BS13-009', 'BS14-009']) assert.equal((all.find(c => c.id === id) || pack.find(c => c.id === id)).type, 'Spirit');
 });
 test('I26b wiki "gold" is mapped to the ultimate reduction symbol (v0.41.5); the wiki "god" icon is still dropped and reported', () => {
-  assert.equal(all.find(c => c.id === 'CP14-X14R').reduction.ultimate, 1);
-  assert.ok(!report.odd_reduction.some(o => o.id === 'CP14-X14R'));
+  assert.equal(all.find(c => c.id === 'BS25-005').reduction.ultimate, 1);
+  assert.ok(!report.odd_reduction.some(o => o.id === 'BS25-005'));
   assert.ok(report.odd_reduction.some(o => o.id === 'BS44-005' && o.dropped.includes('god')));
 });
 test('I26 stats in the report add up to the files', () => {

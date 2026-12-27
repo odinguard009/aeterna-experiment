@@ -124,7 +124,7 @@ async function takeCoresOf(c, L, put, what) {      // the human names the cards 
     const t = await fxPickTarget(c, F, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>${what}: tap a card that gives cores (glowing), or cancel to finish.`); if (!t) break;
     let n = t.cores; if (n > 1) n = Number(await ask({ title: `✨ ${esc(CARDS[t.id].name)}`, peek: true, html: 'How many cores?', buttons: Array.from({ length: Math.min(n, 12) }, (_, i) => ({ label: String(i + 1), cls: 'primary', value: i + 1 })) }, c.p.key)) || 0;
     n = Math.min(n, t.cores, put.max ? put.max() - moved : 99); if (n < 1) break;
-    for (let i = 0; i < n; i++) { t.cores--; put.one(t); moved++; } io.view({ type: 'board' }); if (put.max && moved >= put.max()) break;
+    for (let i = 0; i < n; i++) { t.cores--; put.one(t); moved++; } checkDepletion(c.p); io.view({ type: 'board' }); if (put.max && moved >= put.max()) break;
   }
   return moved;
 }

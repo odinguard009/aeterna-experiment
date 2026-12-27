@@ -75,3 +75,8 @@ test('AU-13 "to the deckbottom in any order": the player orders the cards, may k
   await c(go('Return them to the deckbottom in any order.', ['Keep this order']), [true, 'AaBbCc']);
   await c(go('Return them to the deckbottom.', ['Cc', 'Bb']), [true, 'AaBbCc']);
 });
+test('AU-14 Spell Blight: destroyed by the opponent it stays refreshed and an opposing Life goes to the opposing Trash; an own effect or no Life left to send: it is destroyed', async () => {
+  const go = by => `G.cpuRev = 9; const s = put(P, def({ effects: [{ trigger: 'STATIC', flag: 'REMAIN_DESTROYED', to: 'self', state: 'refreshed', oppLife: 'trash' }] }), 1); s.exhausted = true; const l = O.life, t = O.trashCores.n, r = O.reserve.n;
+    G.fxBy = '${by}'; removeSpirit(P, s, 'destroyed', false); G.fxBy = null; return [P.spirits.includes(s), !!s.exhausted, O.life - l, O.trashCores.n - t, O.reserve.n - r];`;
+  await is(go('opponent'), [true, false, -1, 1, 0]); await is(go('player'), [false, false, 0, 0, 0]);
+});

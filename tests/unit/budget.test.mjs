@@ -115,7 +115,7 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // 2026-12-26 (card input 0.279): raised B01 2380 -> 2440 KB on purpose (Show Up and the card mechanics that follow).
 // 2026-12-26 (v0.281.0): raised B01 2440 -> 2500 KB on purpose (Auto Build: engine 26 KB, page 22 KB; 37 KB over; the parked card batch follows).
 // 2026-12-26 (v0.283.0): raised B01 2500 -> 2560 KB on purpose (new effect rules for the card input; 11 KB over).
-test('B01 index.html without the card pack stays under 2700 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2700e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
+test('B01 index.html without the card pack stays under 2830 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2830e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.
 // v0.195.0 (Lane K): raised B02 294 -> 296 KB on purpose: viaLegacy and BOUNCE_OPP n/bpLe put the engine 0.01 KB over the limit.
@@ -151,7 +151,7 @@ test('B01 index.html without the card pack stays under 2700 KB', () => assert.ok
 // 2026-12-26 (card input 0.279): raised B02 670 -> 690 KB on purpose: Show Up, level comparison, card-level conditions (the page was 2.3 KB over; more card mechanics follow).
 // 2026-12-26 (v0.281.0): raised B02 690 -> 710 KB on purpose (Auto Build; 11 KB over).
 // 2026-12-26 (v0.283.0): raised B02 710 -> 730 KB on purpose (new effect rules for the card input; 1.3 KB over).
-test('B02 index.html without the card pack, gzipped, stays under 760 KB (625 -> 630 on 2026-12-25: find an opponent, open rooms, watching, clock)', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 760e3, n); });
+test('B02 index.html without the card pack, gzipped, stays under 805 KB (625 -> 630 on 2026-12-25: find an opponent, open rooms, watching, clock)', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 805e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.
@@ -250,3 +250,4 @@ test('B16 the Rebirth Side B blob stays under 80 KB and is decoded lazily', () =
 // 2026-11-03: B01 1440 -> 1460 KB (v429-431 Soul State Magic, Contract Advent freeGe; the body was 0.9 KB over).
 // 2026-11-03: B01 1460 -> 1470 KB (v438-442 Grandwalker Nexus mechanics: ACTIVATE_SET_BURST, OPP_LEFT_BY_BURST, PREADVENT_REFRESH, DRAW_ONE, pickToHand, ownNexusLe; the body was 1.2 KB over).
 // 2026-11-03: B01 1470 -> 1480 KB (v447 Contractor Nyx mechanics: NEXUS_DOWN, OPP_CORES_UNTIL_ONE, NYX_CORES_TO_VOID, DESTROY_CORES_GE, trashCore, magic.rtn; the body was 3.8 KB over).
+// v0.284.0 (2026-12-27): raised B01 2700 -> 2830 KB and B02 760 -> 805 KB on purpose (every glossary keyword runs in the engine, the rules of the full manual, the board marks and both Brave looks; 101 KB / 33 KB over).

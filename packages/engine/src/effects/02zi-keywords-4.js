@@ -66,17 +66,17 @@ const fieldMagN = (p, m) => (p.fieldMag || []).filter(x => fxMatch(CARDS[x.id], 
 /* STATIC REBIRTH_ZERO {to:'own', match}: "when your <match> card would activate 0Rebirth, the number of your counters is treated as zero" */
 STATIC_FLAGS.push('REBIRTH_ZERO'); STATIC_PARSE.REBIRTH_ZERO = (e, o) => { o.match = e.match; return e.to === 'own' && hasMatch(e.match) ? null : 'needs to:"own" and a "match"'; };
 { const X = FX_ACTIONS.REBIRTH_FLIP, can = X.can; X.can = (c, a) => can(c, a && a.countLe === 0 && c.p.count > 0 && c.src && flagActive(c.p, 'REBIRTH_ZERO', c.src) ? Object.assign({}, a, { countLe: c.p.count }) : a); }
-/* STATIC REMAIN_DESTROYED {state, oppLife?}: "when destroyed by the opponent (, by sending an opposing Life to the Reserve), this Spirit remains on the Field refreshed | exhausted" (Curse Death Play): battle or effect */
+/* STATIC REMAIN_DESTROYED {state, oppLife?}: "when destroyed by the opponent (, by sending an opposing Life to the Reserve), this Spirit remains on the Field refreshed | exhausted" (Curse Death Play): battle or effect. oppLife:'trash' = the Life goes to the opposing Trash (Spell Blight) */
 STATIC_FLAGS.push('REMAIN_DESTROYED');
-STATIC_PARSE.REMAIN_DESTROYED = (e, o) => { if (e.to !== 'self' || !['refreshed', 'exhausted'].includes(e.state) || (e.oppLife != null && e.oppLife !== true)) return 'needs to:"self" and "state" refreshed | exhausted'; o.state = e.state; if (e.oppLife) o.oppLife = true; return null; };
+STATIC_PARSE.REMAIN_DESTROYED = (e, o) => { if (e.to !== 'self' || !['refreshed', 'exhausted'].includes(e.state) || ![undefined, null, true, 'trash'].includes(e.oppLife)) return 'needs to:"self" and "state" refreshed | exhausted'; o.state = e.state; if (e.oppLife) o.oppLife = e.oppLife; return null; };
 { const base = leaveHook;
   leaveHook = (p, s, why, battle) => {
     const q = G && G.p[other(p.key)], byOpp = battle || (G && G.fxBy && G.fxBy !== p.key);
     if (why === 'destroyed' && byOpp && p.spirits.includes(s) && !s.noRemain) {
       const x = fxEntries(s).find(({ e }) => e.trigger === 'STATIC' && e.flag === 'REMAIN_DESTROYED' && (!e.lv || e.lv.includes(lvNo(s))) && (!e.oppLife || q.life > 0) && fxIf(p, q, e.if || {}, { selfInst: s }));
-      if (x && (!x.e.oppLife || lifeTake(q, 1, 'reserve'))) {
+      if (x && (!x.e.oppLife || lifeTake(q, 1, x.e.oppLife === 'trash' ? 'trash' : 'reserve'))) {
         s.exhausted = x.e.state === 'exhausted'; if (!s.exhausted) s.heavy = false;
-        log(`${CARDS[s.id].name}${x.e.oppLife ? `: an opposing Life goes to the Reserve; it` : ''} remains on the Field, ${x.e.state}.`);
+        log(`${CARDS[s.id].name}${x.e.oppLife ? `: an opposing Life goes to the ${x.e.oppLife === 'trash' ? 'Trash' : 'Reserve'}; it` : ''} remains on the Field, ${x.e.state}.`);
         if (x.e.oppLife) { if (q.life <= 0) win(p.key, `${poss(q)} Life reached 0`); else G.burstQ.push({ key: q.key, when: 'LIFE_DECREASE', inst: s }); }
         return true;
       }

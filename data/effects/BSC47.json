@@ -393,7 +393,8 @@
       "do": "REFRESH_SPIRIT",
       "n": 1
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ]
  },

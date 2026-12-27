@@ -11,7 +11,7 @@
    trigger SILVER_WHEEL ("when you activate Silver Wheel") fires on your field cards and on zone:"hand" cards.
    --------------------------------------------------------------------- */
 const accelList = card => (card && card.effects || []).map((e, idx) => ({ e, idx })).filter(x => x.e.trigger === 'ACCEL');
-const accelCost = (p, e, i) => (e = accelAs(p, e, i), Math.max(0, (e.costIf && fxIf(p, G.p[other(p.key)], e.costIf.if, {}) ? e.costIf.cost : e.cost) - (e.reduction ? reductionOf({ reduction: e.reduction }, redLock(p, CARDS[i.id]) ? [] : fieldSymbols(p, false, true)) : 0)));
+const accelCost = (p, e, i) => (e = accelAs(p, e, i), Math.max(0, (e.costIf && fxIf(p, G.p[other(p.key)], e.costIf.if, {}) ? e.costIf.cost : e.cost) - (e.reduction ? reductionOf({ reduction: e.reduction }, i && redLock(p, CARDS[i.id]) ? [] : fieldSymbols(p, false, true)) : 0)));
 const accelMainStep = p => !!G && !G.over && G.active === p.key && (G.step === 4 || (G.format === 'standard' && G.step === 6));
 /* timing 'MAIN' = your Main Step (Main and Flash Accel), 'FLASH' = a Flash Timing (Flash Accel only) */
 function accelOK(p, inst, idx, timing) {

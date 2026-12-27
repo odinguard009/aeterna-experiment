@@ -14621,6 +14621,7 @@
   "M_UP_TO"
  ],
  "BS28-X03": [
+  "T_ATTACKS",
   "A_SYMBOL",
   "C_LEVEL",
   "K_ULTIMATE",
@@ -15565,7 +15566,9 @@
  "BS30-046": [
   "A_BP_PLUS",
   "A_REFRESH",
-  "K_ULTIMATE"
+  "C_LEVEL",
+  "K_ULTIMATE",
+  "T_BLOCKS"
  ],
  "BS30-047": [
   "T_SUMMONED",
@@ -17110,6 +17113,7 @@
   "K_ULTIMATE"
  ],
  "CP14-X14R": [
+  "T_SUMMONED",
   "T_ALLY_SUMMONED",
   "A_BP_PLUS",
   "C_LEVEL",
@@ -23954,6 +23958,8 @@
   "A_REMOVED_ZONE"
  ],
  "BS38-X02": [
+  "T_ATTACKS",
+  "C_LEVEL",
   "K_ULTIMATE",
   "A_LIFE_TO_TRASH"
  ],
@@ -34057,8 +34063,10 @@
   "M_THEN"
  ],
  "BS45-078": [
+  "T_ATTACKS",
   "A_VOID",
   "A_LIFE_TO_RESERVE",
+  "C_LEVEL",
   "K_GRANDWALKER",
   "K_ULTIMATE"
  ],
@@ -55359,8 +55367,10 @@
   "M_BY_DOING"
  ],
  "BS57-X09": [
+  "T_ATTACKS",
   "C_MIRAGE_SET",
   "A_VOID",
+  "C_LEVEL",
   "K_MIRAGE",
   "K_GRANDWALKER",
   "K_ULTIMATE"
@@ -69263,10 +69273,12 @@
   "A_NO_BURST"
  ],
  "BS64-X06": [
+  "T_ATTACKS",
   "A_BANISH",
   "A_SOUL_STATE",
   "C_COUNTER",
   "C_OPP_TURN",
+  "C_LEVEL",
   "K_ADVENT",
   "K_ULTIMATE"
  ],
@@ -80896,9 +80908,8 @@
  ],
  "BSC43-RV007": [
   "T_ALLY_ATTACKS",
-  "T_ALLY_BLOCKED",
   "C_LEVEL",
-  "K_ULTIMATE"
+  "M_UP_TO"
  ],
  "BSC43-RV008": [
   "T_SUMMONED",
@@ -82853,12 +82864,16 @@
  "BSC46-RV008": [
   "A_SUMMON_FREE",
   "C_LEVEL",
-  "K_BURST"
+  "K_BURST",
+  "K_ADVENT",
+  "K_ULTIMATE",
+  "M_THEN",
+  "M_UP_TO"
  ],
  "BSC46-RV009": [
   "T_ATTACKS",
+  "T_REVEALED",
   "A_SUMMON_FREE",
-  "A_LIFE_TO_RESERVE",
   "C_LEVEL",
   "M_OPTIONAL"
  ],
@@ -91309,17 +91324,19 @@
   "A_BP_PLUS",
   "A_REFRESH",
   "A_VOID",
+  "C_OPP_TURN",
   "C_LEVEL",
   "K_BRAVE",
+  "K_ULTIMATE",
   "M_OPTIONAL"
  ],
  "BSC47-RV014": [
   "T_ALLY_SUMMONED",
+  "A_DRAW",
   "A_VOID",
   "C_LEVEL",
   "K_BRAVE",
-  "M_OPTIONAL",
-  "A_LOOT"
+  "M_OPTIONAL"
  ],
  "BSC47-RV015": [
   "K_ULTIMATE"
@@ -91348,6 +91365,7 @@
  ],
  "BSC47-RVTX04": [
   "A_SUMMON_FREE",
+  "C_LIFE",
   "C_ONCE",
   "K_ULTIMATE",
   "M_OPTIONAL",
@@ -106406,12 +106424,10 @@
  ],
  "PB44-RV001": [
   "T_SUMMONED",
-  "T_ATTACKS",
   "A_REFRESH",
-  "A_SYMBOL",
   "C_LEVEL",
   "M_OPTIONAL",
-  "A_SYMBOL_PLUS"
+  "M_IF_YOU_DO"
  ],
  "PB44-RV002": [
   "T_SUMMONED",
@@ -113176,7 +113192,7 @@
   "A_REFRESH",
   "C_LEVEL",
   "S_UNAFFECTED",
-  "M_BY_DOING"
+  "K_ARMOR"
  ],
  "SD52-007": [
   "A_BOUNCE",
