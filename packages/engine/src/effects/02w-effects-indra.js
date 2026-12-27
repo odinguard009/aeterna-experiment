@@ -287,13 +287,13 @@ async function tenmaRedirect(c, t) {
   if (G.over || c.opp !== owner || !owner.spirits.includes(t)) return t;
   const fams = CARDS[t.id].families || [];
   for (const h of owner.hand.slice()) {
-    const k = CARDS[h.id]; if (!k.targetSummon || !fams.includes(k.targetSummon.family) || !summonOK(owner, k) || !canPlacePaid(owner, h)) continue;
+    const k = CARDS[h.id]; if (!k.targetSummon || (k.targetSummon.soul ? !t.soul : !fams.includes(k.targetSummon.family)) || !summonOK(owner, k) || !canPlacePaid(owner, h)) continue;
     if (!owner.cpu && !await ask({ title: `✨ ${k.name}`, peek: true, html: `${esc(CARDS[t.id].name)} is targeted by an opposing effect. Summon ${esc(k.name)} from your Hand (paying its cost)?`, cards: cardIds([h]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, owner.key)) continue;
     c.ctx.tenmaDone = true;
     log(`${k.name}: summoned from the Hand as ${CARDS[t.id].name} is targeted.`);
     await summonPaid(owner, h);
     if (!owner.spirits.includes(h)) return t;
-    const mode = owner.cpu ? 'target' : await ask({ title: `✨ ${k.name}`, html: 'Choose how the effect changes.', buttons: [{ label: 'Target this Spirit only', cls: 'primary', value: 'target' }, { label: 'Opposing becomes yours (you choose)', value: 'you' }] }, owner.key);
+    const mode = owner.cpu || k.targetSummon.soul ? 'target' : await ask({ title: `✨ ${k.name}`, html: 'Choose how the effect changes.', buttons: [{ label: 'Target this Spirit only', cls: 'primary', value: 'target' }, { label: 'Opposing becomes yours (you choose)', value: 'you' }] }, owner.key);
     if (mode !== 'you' || !c.p.spirits.length) { log(`${k.name}: the effect now targets ${k.name} only.`); return h; }
     c.opp = c.p; const own = c.p.spirits.slice();
     log(`${k.name}: the effect now affects ${poss(c.p)} own Spirits, ${poss(owner)} chooses.`);

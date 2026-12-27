@@ -77734,19 +77734,86 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Striker Pack",
-   "When your \"Strike Gundam\"-named Spirit attacks/blocks, this card in your Hand can change places with it in refreshed condition. Exchange can only be used once per turn.",
-   "[LV2] Cost 4 or less",
-   "This Spirit is unaffected by opposing Cost 4 or less effects.",
-   "[LV2] Zero Rebirth",
-   "By paying one cost during the Flash Timing of either Attack Step, flip this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Strike Gundam"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "subject": true,
+      "oncePer": "equip",
+      "match": {
+       "name": [
+        "Strike Gundam"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Strike Gundam"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "subject": true,
+      "oncePer": "equip",
+      "match": {
+       "name": [
+        "Strike Gundam"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 4
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "costSelf": true,
+      "duringLv": [
+       3
+      ]
+     }
+    ]
+   }
   ]
  },
  {

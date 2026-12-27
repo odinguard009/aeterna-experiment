@@ -62,6 +62,85 @@
   ]
  },
  {
+  "id": "SD52-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Strike Gundam"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "subject": true,
+      "oncePer": "equip",
+      "match": {
+       "name": [
+        "Strike Gundam"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Strike Gundam"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "subject": true,
+      "oncePer": "equip",
+      "match": {
+       "name": [
+        "Strike Gundam"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 4
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "costSelf": true,
+      "duringLv": [
+       3
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD52-009",
   "mechanics": [
    "Zero Rebirth"

@@ -42,9 +42,29 @@
   "mechanics": [
    "Showdown"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Showdown (Opposing Start Step) The opponent chooses a Spirit they control and compares BP with this Spirit. Destroy the Spirit(s) with equal or lower BP. When only the opposing Spirit is destroyed, activate the following effect: █ During this turn, the opponent can't summon Cost 4 or less Spirits/Ultimates/Braves."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_START_STEP",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "SHOWDOWN",
+      "oppPicks": true
+     },
+     {
+      "do": "OPP_SUMMON_LOCK",
+      "costLe": 4,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -629,6 +649,30 @@
      "to": "picked",
      "if": {
       "prev": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS33-079",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit"
+    },
+    {
+     "do": "LIFE_LIMIT",
+     "if": {
+      "soulPaid": true
      }
     }
    ]

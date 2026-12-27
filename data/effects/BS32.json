@@ -459,10 +459,10 @@
   "mechanics": [
    "Kagemusha"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Kagemusha When your Spirit with Soul Core on it becomes the target of an opposing effect, you can summon this Spirit card from your Hand. Then, change the target of that effect to this Spirit only."
-  ]
+  "fxComplete": true,
+  "targetSummon": {
+   "soul": true
+  }
  },
  {
   "id": "BS32-032",

@@ -476,10 +476,34 @@
   "mechanics": [
    "Dispersion"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Cards can't be discarded from either player's deck, and this Spirit can't be destroyed by opposing effects.",
-   "[LV2] {{Disp|2}} (When Battles) When you use a Magic card that targets one opposing Spirit/Ultimate, change the number of targets to two."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DISPERSE",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 2
+   }
   ]
  },
  {

@@ -23639,18 +23639,68 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Spirit is destroyed by the Opponent}}",
-   "Destroy any number of opposing Spirits up to a total of 10000 BP. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] Flash - NT-D",
-   "When any player controls a Spirit with at least two symbols, this Spirit can change places with a \"Destroy Mode\"-named Spirit card from your Hand in refreshed state. When you've done so, you can destroy an opposing Nexus."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "anyFieldGe": {
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "symbolsGe": 2
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "self": true,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Destroy Mode"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 10000
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "types": [
+    "Spirit"
+   ]
+  }
  },
  {
   "id": "CB13-018",

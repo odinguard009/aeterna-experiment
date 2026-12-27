@@ -871,6 +871,7 @@
     "costGe": 1
    }
   },
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -883,13 +884,20 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ULT_HAND",
+    "to": "self",
+    "lv": [
+     3,
+     4
     ],
-    "raw": "[LV3][LV4] (When Summoned) Put two cores from the Void to your Reserve."
+    "colors": [
+     "green"
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "uhand"
   ]
  },
  {

@@ -1,5 +1,5 @@
 const canPlaceFree = (p, inst) => { const k = CARDS[inst.id]; return (k.type === 'Spirit' || k.type === 'Ultimate' || k.type === 'Nexus') && summonOK(p, k) && minCores(k, p) <= coresAvailable(p); };
-const canPlaceBraveFree = (p, inst) => CARDS[inst.id].type === 'Brave' && minCores(CARDS[inst.id], p) <= coresAvailable(p);        // v0.37: an effect may summon a Brave card as a Spirit (Lv1), without paying its cost
+const canPlaceBraveFree = (p, inst) => CARDS[inst.id].type === 'Brave' && !sumLocked(p, CARDS[inst.id]) && minCores(CARDS[inst.id], p) <= coresAvailable(p);        // v0.37: an effect may summon a Brave card as a Spirit (Lv1), without paying its cost
 function trashSummonLock(p, inst) {      // v422 OPP_TRASH_SUMMON_LOCK (Shimavajdra): the opponent summons from the Trash -> this turn the effects of their Spirits can't activate
   if (!G || !p.trash.includes(inst)) return;
   const foe = G.p[other(p.key)];
@@ -139,7 +139,7 @@ function parseEffects(arr) {
     const o = { trigger: e.trigger };
     if (e.spiritOnly === true || (Array.isArray(e.spiritOnly) && e.spiritOnly.length && e.spiritOnly.every(Number.isInteger))) o.spiritOnly = e.spiritOnly;      // true, or the action indices it covers      // v0.259 this effect's sentence says "Spirit" only, on a card that also names Ultimates
     if (e.lv != null) { if (!Array.isArray(e.lv) || !e.lv.length || e.lv.some(x => !Number.isInteger(x) || x < 1 || x > 6)) return { error: 'effect "lv" must be a list of levels 1-6' }; o.lv = e.lv.slice(); }
-    if (e.caSrc != null) { if (e.caSrc !== true) return { error: 'effect "caSrc" must be true (Contract Pre-Advent: also an effect of the Spirit that Contract Advented onto this card)' }; o.caSrc = true; }
+    if (e.caSrc != null) { if (e.caSrc !== true) return { error: '"caSrc" must be true' }; o.caSrc = true; } if (e.share) { if (!hasMatch(e.share.match)) return { error: 'bad "share"' }; o.share = e.share; }
     if (e.oc != null) { if (e.oc !== true) return { error: 'effect "oc" must be true ([During OC], needs the card\'s "overCount")' }; o.oc = true; }
     if (e.if != null) {
       if (typeof e.if !== 'object') return { error: 'effect "if" must be an object' };
@@ -152,7 +152,7 @@ function parseEffects(arr) {
     if (e.flag === 'REMAIN_MILL_OPP' && Number.isInteger(e.n)) o.n = e.n;
     if (e.trigger === 'STATIC' && e.flag != null) {
       if (!STATIC_FLAGS.includes(e.flag)) return { error: `STATIC "flag" must be one of ${STATIC_FLAGS.join(', ')}` };
-      o.flag = e.flag; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH') return { error: 'STATIC "to":"opp" is only for CANT_ATTACK / CANT_BLOCK / FX_SUMMON_EXHAUSTED / SUMMON_EXHAUSTED / NO_REFRESH' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) o.braved = true;      // v0.60 [When Braved] static effects
+      o.flag = e.flag; if (e.zone === 'mirage' || e.zone === 'field') o.zone = e.zone; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH') return { error: 'STATIC "to":"opp" is only for CANT_ATTACK / CANT_BLOCK / FX_SUMMON_EXHAUSTED / SUMMON_EXHAUSTED / NO_REFRESH' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) o.braved = true;      // v0.60 [When Braved] static effects
       if (e.flag === 'UNAFFECTED' && e.exceptOwn === true) o.exceptOwn = true;      // v566 unaffected by every effect except its own (own side too)
       if (e.spiritFx === true && e.flag === 'NO_END_ATTACK') o.spiritFx = true;      // v623 "can't end the Attack Step via Spirit effects"
       if (e.flag === 'UNAFFECTED' && e.soulToo === true) o.soulToo = true;      // v460 also while in Soul State
@@ -364,7 +364,7 @@ function parseEffects(arr) {
         if (e.bySrc != null) { const b = e.bySrc; if (!b || typeof b !== 'object' || (b.type != null && !['Spirit', 'Magic'].includes(b.type)) || (b.family != null && !(Array.isArray(b.family) && b.family.length && b.family.length <= 4 && b.family.every(x => typeof x === 'string'))) || (b.type == null && b.family == null && b.self !== true)) return { error: '"bySrc" must look like {"type":"Spirit","family":["X"]}' }; o.bySrc = { type: b.type, family: b.family, self: b.self === true || undefined }; }
       }
       if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';
-      if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field' && e.trigger === 'ACTIVATE') o.zone = 'field'; if (e.zone === 'mirage') o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
+      if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field') o.zone = 'field'; if (e.zone === 'mirage') o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
            // v432 ACTIVATE from the Trash (BS75-028)
       if (['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")
       if (e.zone && !o.zone) return { error: `"zone": "${e.zone}" is not read for ${e.trigger}` };

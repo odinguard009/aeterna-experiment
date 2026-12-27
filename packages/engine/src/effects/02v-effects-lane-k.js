@@ -16,10 +16,10 @@ FX_ACTIONS.DESTROY_OPP_OWN = {
 FX_ACTIONS.OWN_LIFE_TO_VOID = {
   chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 2 && (a.noBurst == null || a.noBurst === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'noBurst'].includes(k)),      // v595 noBurst: "you can't activate Burst effects via this Life reducing"
   txt: a => `send ${a.n} core${a.n === 1 ? '' : 's'} from your Life to the Void`,
-  can: (c, a) => c.p.life - (c.p.lifeSoul ? 1 : 0) >= a.n,
+  can: (c, a) => Math.min(c.p.life - (c.p.lifeSoul ? 1 : 0), lifeLim(c.p)) >= a.n,
   run: async (c, a) => {
-    if (c.p.life - (c.p.lifeSoul ? 1 : 0) < a.n) { c.ctx.did = false; return; }
-    coreEvN(c.p, 'life', 'void', a.n, false); c.p.life -= a.n; c.p.void += a.n; c.p.lifeRedTurn = G.turnNo;
+    if (!FX_ACTIONS.OWN_LIFE_TO_VOID.can(c, a)) { c.ctx.did = false; return; }
+    coreEvN(c.p, 'life', 'void', a.n, false); c.p.life -= a.n; lifeLimUse(c.p, a.n); c.p.void += a.n; c.p.lifeRedTurn = G.turnNo;
     log(`${CARDS[c.src.id].name}: ${a.n} core${a.n === 1 ? '' : 's'} move from ${poss(c.p)} Life to the Void.`); io.view({ type: 'board' });
     if (c.p.life <= 0) { win(c.opp.key, `${poss(c.p)} Life reached 0`); return; }
     if (!a.noBurst) await maybeBurst(c.p, 'LIFE_DECREASE', { selfCost: true }); else await lifeFxHit(c.p, true);

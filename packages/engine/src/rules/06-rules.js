@@ -18,7 +18,7 @@ const isUlt = i => !!i && !!CARDS[i.id] && CARDS[i.id].type === 'Ultimate';
 const lvBase = card => (card && card.lvBase) || 1;
 const lvNo = i => lvIndex(i) + lvBase(CARDS[i.id]);
 /* Summon condition (Ultimates, {{sumcon|...}}): checked for every summon or Advent of the card; house reading v0.46 (manual page not read this session) */
-const summonOK = (p, card) => !card || (!cardUseLocked(p, card) && (!card.summonIf || (!!G && (fxIf(p, G.p[other(p.key)], card.summonIf, null) || ignoreSumCond(p, card)))));
+const summonOK = (p, card) => !card || (!sumLocked(p, card) && !cardUseLocked(p, card) && (!card.summonIf || (!!G && (fxIf(p, G.p[other(p.key)], card.summonIf, null) || ignoreSumCond(p, card)))));
 /* v584 OPP_CARD_LOCK_TURN: p.useLock = { t, color | notColor }: this turn the player can't use cards of that colour (or of any other colour) from the Hand: summon, deploy, Magic, Accel */
 function cardUseLocked(p, card) {
   const u = p && p.useLock; if (!u || !G || u.t !== G.turnNo || !card) return false;
@@ -118,7 +118,7 @@ function sendToken(p, id) {
   checkDepletion(p);
   return t;
 }
-function tokenHome(p, t) { t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; p.tokens = p.tokens || {}; p.tokens[t.id] = (p.tokens[t.id] || 0) + 1; }
+function tokenHome(p, t) { if (t.id === BUNSHIN_ID) return; t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; p.tokens = p.tokens || {}; p.tokens[t.id] = (p.tokens[t.id] || 0) + 1; }
 /* symbols an attacker takes from the Life: its own, a combined Brave's (manual p. 34) and "+N symbol during this battle" effects */
 const symTurnCols = i => (turnAllStamp(i), i.symTurn) && G && i.symTurn.turn === G.turnNo ? i.symTurn.cols.filter(x => !x.c || (G.attacker && x.b === G.battleNo)).map(x => x.c || x) : [];   // v0.44 "during this turn, an extra Red symbol"
 const symZeroAllOn = (q, i) => q.symZeroAll === G.turnNo && !fxImmune(q, i, q.symZeroBy);    // v0.58: an unaffected later arrival keeps its symbols

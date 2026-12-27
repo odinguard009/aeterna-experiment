@@ -475,9 +475,22 @@
   "mechanics": [
    "Bunshin"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Bunshin|1}} (When Summoned) By placing one cards from your decktop onto the Field facedown and putting at least one core from the Reserve onto it, until the end of the game, it is treated as \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirits. (Bunshin Spirits can't be braved, and are discarded when sent to the Hand/Deck.)"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BUNSHIN",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {

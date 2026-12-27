@@ -95,7 +95,7 @@ async function doBattleInner(attKey, att) {
       && (!e.lv || e.lv.includes(L)) && (!e.to || e.to !== 'self' || f === att) && (!e.oc || ocActive(f)) && (!e.match || fxMatch(CARDS[att.id], e.match, att))
       && fxIf(A, oppp, e.if || {}, { selfInst: f })) n += e.n; }
     return n; })();
-  const dmg = shield || bedSave ? 0 : Math.min(attackSymbols(att) + lifePlus, D.life, Math.min(att.lifeCapTurn && att.lifeCapTurn.turn === G.turnNo ? att.lifeCapTurn.cap : 99, D.lifeCapAll === G.turnNo ? 1 : 99, lifeEachLeft(D, att))); lifeDealt(att, dmg);      // v196 LIFE_CAP_ONE: "your Life can only be reduced by one by that"
+  const dmg = shield || bedSave ? 0 : Math.min(attackSymbols(att) + lifePlus, D.life, lifeLim(D), Math.min(att.lifeCapTurn && att.lifeCapTurn.turn === G.turnNo ? att.lifeCapTurn.cap : 99, D.lifeCapAll === G.turnNo ? 1 : 99, lifeEachLeft(D, att))); lifeDealt(att, dmg);      // v196 LIFE_CAP_ONE: "your Life can only be reduced by one by that"
   if (shield) log(`${CARDS[att.id].name}'s attack can't reduce ${poss(D)} Life.`);
   await lifeTakeAsk(D, dmg, flagActive(A, 'LIFE_CORE_TO_TRASH', att) ? 'trash' : 'reserve');                    // v191 LIFE_CORE_TO_TRASH: "sent to the Trash instead of the Reserve"
   log(`${CARDS[att.id].name} is not blocked: ${who(D)} ${D.cpu ? 'loses' : 'lose'} ${dmg} Life.`);
@@ -118,7 +118,7 @@ async function lifeFxHit(D, own) {
 }
 async function maybeBurst(owner, trigger, ctx) {      // v435 LIFE_ANY: a Life reduction also lets the other player's "your Life or the opposing Life" Burst answer
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.attacker) && G && !G.over) { await lifeFxHit(owner, !!(ctx && ctx.selfCost)); if (G.over) return; }
-  const r = await maybeBurst1(owner, trigger, ctx);
+  const r = await maybeBurst1(owner, trigger, ctx); await ultHandBurst(owner, trigger, ctx);
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await maybeBurst1(G.p[other(owner.key)], 'OPP_LIFE_DECREASE', {});
   if (!r && trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeFlashDiscard(owner);
   return r;
@@ -144,10 +144,10 @@ async function lifeFlashDiscard(owner) {
 const burstKindLocked = (p, b) => { const k = G.noBurstType, c = CARDS[b.id]; return !!k && k.key === p.key && (k.color ? (c.colors || [c.color || c.symbol]).includes(k.color) : c.type === k.type); };
 async function maybeBurst1(owner, trigger, ctx) {
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeHandFx(owner);      // v411 magic.lifeHand
-  const b = (ctx && ctx.fromSoul) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)
-  if (G.noBurst === owner.key || G.noBurst === 'both') return false;           // v0.38 "the opponent can't activate Burst effects" (this battle)
-  if (burstLocked(owner) || owner.noBurstTurn === G.turnNo) return false;      // v340 static NO_OPP_BURST
-  if (burstKindLocked(owner, b)) return false;
+  const uh = !!(ctx && ctx.fromHand), b = (ctx && (ctx.fromSoul || ctx.fromHand)) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)
+  if (!uh && (G.noBurst === owner.key || G.noBurst === 'both')) return false;           // v0.38 "the opponent can't activate Burst effects" (this battle)
+  if (!uh && (burstLocked(owner) || owner.noBurstTurn === G.turnNo)) return false;      // v340 static NO_OPP_BURST
+  if (!uh && burstKindLocked(owner, b)) return false;
   const def = CARDS[b.id].burst, opp = G.p[other(owner.key)];
   if (def && def.when === 'LIFE_ANY' && (trigger === 'LIFE_DECREASE' || trigger === 'OPP_LIFE_DECREASE')) trigger = 'LIFE_ANY'; else if (trigger === 'OPP_LIFE_DECREASE') return false;
   const when = def && ((def.when === 'OPP_SUMMON_ADV_FX' && (trigger === 'OPP_SUMMON_FX' || trigger === 'OPP_ADVENT_FX')) || (def.when === 'ALLY_LOST' && (trigger === 'ALLY_DESTROYED' || trigger === 'ALLY_LOST'))) ? def.when : trigger;   // v0.71 "(When Summoned/Advents)" Burst condition
@@ -163,9 +163,9 @@ async function maybeBurst1(owner, trigger, ctx) {
     title: '💥 Burst', peek: true, wide: true, html: `${esc(CARDS[b.id].name)} can be activated (${esc(BURST_WHEN[def.when])}): ${esc(fxDescribe(def))}.`, cards: cardIds([b]),
     buttons: [{ label: 'Activate Burst', cls: 'primary', value: true }, { label: 'Keep it set', cls: 'cancel', value: false }]
   }, owner.key));
-  if (!use || (owner.burst !== b && !(ctx && ctx.fromSoul === b && owner.soulState.includes(b)))) return false;
+  if (!use || (owner.burst !== b && !(ctx && ctx.fromSoul === b && owner.soulState.includes(b)) && !(uh && owner.hand.includes(b)))) return false;
   io.view({ type: 'burst', side: owner.key, id: b.id });   // v0.126.0 U14d3: display only, before the card leaves the Burst Area
-  if (ctx && ctx.fromSoul === b) { removeFrom(owner.soulState, b); b.inSoulState = false; } else owner.burst = null; owner.limbo = b;                // the card is flipped and leaves the Burst Area while its effect resolves
+  if (ctx && ctx.fromSoul === b) { removeFrom(owner.soulState, b); b.inSoulState = false; } else if (uh) removeFrom(owner.hand, b); else owner.burst = null; owner.limbo = b;                // the card is flipped and leaves the Burst Area while its effect resolves
   log(`${who(owner)} ${owner.cpu ? 'activates' : 'activate'} Burst: ${CARDS[b.id].name}!`);
   io.view({ type: 'board' });
   G.resolving = (G.resolving || 0) + 1;

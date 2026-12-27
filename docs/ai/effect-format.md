@@ -776,6 +776,20 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - `hasNameAny` list entries that start with "!" are names that do not count (`["Siegwurm", "!Siegwurm-Nova"]`).
   - A name that ends in "［N］" (one or two digits) is the name without it during the game (official Q&A); deck limits keep the full name.
 
+### Schema 696-698 (v0.284.0, keywords of the older sets)
+
+Engine: `02ze-keywords.js`, `02zf-keywords-2.js`; each keyword is proven on a real card in `tests/unit/keywords_284.test.mjs`; state in `docs/reports/keyword-readiness.md`.
+
+- `EVOLVE {match, from?, pay?}` (Evolution family), `ALIGN {n, match}` (My Unit: cost), `USE_THIS {free?, then}` (Counters), `SUMMON_THIS {payN, reduce, mark}` (Armed Intervention), `SUMMON_KIN {by, match}` (Unsheathe, Summon Bolt), `SELF_SOUL_TO {to}` (Appeal cost), `UT_GUARD`, `ULT_TRIGGER {times}`, `ACTIVATE_SET_BURST {catalyze, colors?}`. Triggers `OPP_UT_HIT`, `OPP_FREE_SUMMON` (zone hand). `UNAFFECTED {fightingOnly, from: {noSoul}}` = A.T. Field. Conditions `utHitsGe`, `viaCatalyze`, `viaMark`, `soulCoreGone`; count `UtHits`.
+- Face-down cards under a card (`inst.fd`): `FACE_DOWN {n, match}` = Load, `{n, opp: true}` = Poison Blade, `upToN` = until n are there; `SHOOT {n, match}` = the cost of Fast Draw; trigger `FAST_DRAWN` = this card was discarded that way. They go to the Trash when the card leaves and stay when it enters the Soul State.
+- `BUNSHIN {n}`: the decktop becomes a face-down Token Spirit.
+- Effect field `share: {match}` = All For One: matching cards (pre-advent source included) have this effect too.
+- Card field `targetSummon: {soul: true}` = Kagemusha. STATIC `ULT_HAND {colors}` = Ultimate Hand. STATIC `DISPERSE {n}` = Dispersion.
+- `SHOWDOWN {oppPicks?}` = Showdown / Bushido; the reward follows with `if: {prev: true}`.
+- `SWAP_IN {match, subject?, self?, oncePer?}` = Equip, Super Transform (from the Hand) and NT-D (`self`).
+- `LIFE_LIMIT {both?}` = "during this turn, your Life can only be reduced by one"; `OPP_SUMMON_LOCK {costLe}`; `CANT_BE_BLOCKED_BY {costSelf: true}`.
+- `zone: 'field'` on a STATIC or triggered effect of a Magic: it works while the Magic lies on the Field. Conditions `fieldMagicGe`, `anyFieldGe` `{n, match}`.
+
 ### Schema 694-695 (v0.284.0)
 
 - Card field `brave.on` = the printed combine condition as a list of alternatives `{t: 'S'|'U'|'SU'|'N', fam: [any], symbol: [any], colorAll: [all], ...match keys}` (N = Grandwalker Nexus); `brave.onL` = the Left side of an Imagine Brave; `brave.free: <match>` = not counted on such a card. Generated from the official Japanese texts for every Brave; it replaces `costGe`, `family`, `nexus`, ... (still read when `on` is missing).

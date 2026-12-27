@@ -4,7 +4,7 @@ function toSoulState(p, inst) {                       // any zone (Hand, Trash, 
   if (p.spirits.includes(inst) || p.nexus.includes(inst)) {
     removeFrom(p.spirits, inst); removeFrom(p.nexus, inst);
     releaseCores(p, inst);
-    underLeave(p, inst, p.trash, false); shedBrave(p, inst, p.trash);
+    const fd = inst.fd; inst.fd = null; underLeave(p, inst, p.trash, false); inst.fd = fd; shedBrave(p, inst, p.trash);
     if (inst.token) { tokenHome(p, inst); log(`${poss(p)} ${CARDS[inst.id].name} Token returns to the Token supply.`); return false; }
   } else if (![p.hand, p.trash, p.standby, p.deck, p.revealed, p.soulState].some(z => removeFrom(z, inst))) return false;
   inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.bpMod = 0; inst.mirage = false; inst.inSoulState = true;
@@ -33,14 +33,14 @@ function soulInstead(p, i, zone, foe) {
   const zn = ['trash', 'hand', 'deck'].find(n => p[n] === zone); if (!p.cpu && G.evQ && zn) G.evQ.push({ type: 'SOUL_STAY', key: p.key, inst: i, zone: zn });
   return true;
 }
-function underLeave(p, i, zone, foe, top) { for (const u of i.under || []) { u.under = []; if (soulInstead(p, u, zone, foe)) continue; if (top) zone.unshift(u); else zone.push(u); } i.under = []; }
+function underLeave(p, i, zone, foe, top) { if (!(foe && !i.token && CARDS[i.id].contract)) fdDrop(p, i); for (const u of i.under || []) { u.under = []; if (soulInstead(p, u, zone, foe)) continue; fdDrop(p, u); if (top) zone.unshift(u); else zone.push(u); } i.under = []; }
 async function soulStayOffer(p, i, zn) {
   if (!G || G.over || !p.soulState.includes(i)) return;
   const k = CARDS[i.id], where = zn[0].toUpperCase() + zn.slice(1);
   if (await ask({ title: `📜 ${k.name}`, peek: true, html: `${esc(k.name)} left the Field because of the opponent. Keep it in Soul State, or let it go to the ${where}?`, cards: cardIds([i]),
     buttons: [{ label: 'Soul State', cls: 'primary', value: true }, { label: `To the ${where}`, cls: 'cancel', value: false }] }, p.key) !== false) return;
   if (!removeFrom(p.soulState, i)) return;
-  i.inSoulState = false; p[zn].push(i); log(`${k.name} goes to the ${where}.`); io.view({ type: 'board' });
+  i.inSoulState = false; fdDrop(p, i); p[zn].push(i); log(`${k.name} goes to the ${where}.`); io.view({ type: 'board' });
 }
 function bounceCard(owner, t, to) {                   // return a field card to the Hand or the bottom of the Deck (cores go to the Reserve)
   const wasSpirit = owner.spirits.includes(t); if (wasSpirit) t.lostLv = lvIndex(t);

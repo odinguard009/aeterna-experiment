@@ -92,7 +92,7 @@ Object.assign(FX_ACTIONS, {
   /* v533 "by returning one of your X Spirits to the Hand, summon this card (from the Hand/Trash) without paying the cost" (BS34-XX02). The CPU returns the attacker when it matches, else the first match. */
   SUMMON_SELF_BY_RETURN: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
     txt: () => 'by returning one of your matching Spirits to the Hand, summon this card without paying the cost',
-    cands: (c, a) => c.p.spirits.filter(s => s !== c.src && fxMatch(CARDS[s.id], a.match, s)),
+    cands: (c, a) => c.swapWith ? [c.swapWith] : c.p.spirits.filter(s => s !== c.src && fxMatch(CARDS[s.id], a.match, s)),
     can: (c, a) => (c.p.hand.includes(c.src) || c.p.trash.includes(c.src)) && FX_ACTIONS.SUMMON_SELF_BY_RETURN.cands(c, a).length > 0,
     run: async (c, a) => {
       if (!FX_ACTIONS.SUMMON_SELF_BY_RETURN.can(c, a)) { c.ctx.did = false; return; }
@@ -132,7 +132,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       if (!FX_ACTIONS.SWAP_HAND_WITH_FIELD.can(c, a)) { c.ctx.did = false; return; }
       const L = FX_ACTIONS.SWAP_HAND_WITH_FIELD.cands(c, a);
-      const t = c.p.cpu ? L.slice().sort((x, y) => y.cores - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit to swap with (glowing).`);
+      const t = c.swapWith ? c.swapWith : c.p.cpu ? L.slice().sort((x, y) => y.cores - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit to swap with (glowing).`);
       if (!t) { c.ctx.did = false; return; }
       const n = c.src, i = c.p.spirits.indexOf(t);
       removeFrom(c.p.hand, n); if (c.p.limbo === n) c.p.limbo = null; c.p.spirits[i] = n;

@@ -18,10 +18,11 @@ async function runAct(c, a) {
   const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; if (!by) G.rbFx = null; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true || c.ctx.noPrevent === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
   for (const s of G.p[other(c.p.key)].spirits) s.lvWas = lvIndex(s);      // the level before this effect: a card depleted by it leaves from that level (official Q&A of BS57-048)
   const cw = coreWatchBegin(), hs = c.p.hand.slice();
+  a = disperse(c, a); const kg = await kageAll(c, a); if (kg) G.kageOnly = kg;
   try { await actRun(c, a);
     for (let k = 1; k < tp && !G.over; k++) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }
     if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
-  } finally { G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
+  } finally { if (kg) G.kageOnly = null; G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
   await coreWatchEnd(cw); await ownDiscardCheck(c, hs);
   return c.ctx.did !== false;
 }
@@ -75,6 +76,7 @@ function collectFx(ev) {
   else for (const f of fieldList(owner).concat(justLeft(owner, opp, trigger, ctx))) collect(trigger, f);
   if (!/^MIRAGE_|^SUMMONED$|^ADVENT$/.test(trigger) && owner.mirage && owner.mirage.mirage) for (const { e, idx } of fxEntries(owner.mirage)) if (e.trigger === trigger && e.zone === 'mirage') add(trigger, owner.mirage, e, idx);      // v680 every event, not a fixed list
   if (zoneHas('trash', trigger)) for (const t of owner.trash) collect(trigger, t, true);      // v155 zone:'trash'
+  for (const m of owner.fieldMag || []) for (const { e, idx } of fxEntries(m)) if (e.trigger === trigger && e.zone === 'field') add(trigger, m, e, idx);
   if (zoneHas('soul', trigger)) for (const s of owner.soulState) collect(trigger, s, true);
   if (zoneHas('hand', trigger)) for (const h of owner.hand) collect(trigger, h, true);      // zone:'hand' effects (e.g. deploy this from the Hand)
   if (trigger === 'SUMMONED' || trigger === 'ADVENT') for (const f of [...fieldList(owner), ...owner.hand, ...owner.trash, ...(owner.mirage && owner.mirage.mirage ? [owner.mirage] : [])]) collect('ALLY_SUMMONED', f, true);      // v671 the Hand, the Trash and the set Mirage hear a real summon too
@@ -250,7 +252,7 @@ function soulToLife(p, holder) {
   p.life++; p.lifeSoul = true; log(`${poss(p)} Soul Core is sent to the Life: Sealed.`); return true;
 }
 function lifeTake(p, m, dest, soulFirst) {               // m Life cores leave to 'reserve' | 'trash' | a card on the Field; returns how many left
-  m = Math.min(m, p.life); if (m <= 0) return 0;
+  m = Math.min(m, p.life, lifeLim(p)); if (m <= 0) return 0; lifeLimUse(p, m);
   const soul = p.lifeSoul && (soulFirst || m >= p.life), n = m - (soul ? 1 : 0);
   coreEvN(p, 'life', dest === 'reserve' || dest === 'trash' ? dest : dest.uid, n, soul);          // v0.149.0: Life cores fly to where they go
   p.life -= m; if (soul) p.lifeSoul = false; p.lifeRedTurn = G.turnNo; p.lifeLostN = m;      // v0.88 S1: condition lifeReduced
