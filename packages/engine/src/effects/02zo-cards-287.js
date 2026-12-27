@@ -200,3 +200,11 @@ function mirageStatic(p, flag, t) {
   const x = fxEntries(m).find(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === flag && fxMatch(CARDS[t.id], e.match, t) && fxIf(p, G.p[other(p.key)], e.if || {}, { selfInst: m })); return x ? x.e : null;
 }
 const mirageFloor = (p, t) => { const e = mirageStatic(p, 'CORE_SAFE', t); return e && !notNexus(e, t) ? e.mode : null; };
+/* REVEAL_LIFE_RESERVE.miss on the other copies: "when your Bombardment did not reduce the opposing Life" hears the Bombardment of any copy, not only its own (BS37-X01, BS76-X02) */
+async function missHeard(c) {
+  for (const f of c.p.spirits.filter(x => x !== c.src && x.id === c.src.id)) for (const { e } of fxEntries(f)) {
+    const a = (e.actions || []).find(x => x.do === 'REVEAL_LIFE_RESERVE' && x.miss);
+    if (!a || G.over || (e.lv && !e.lv.includes(lvNo(f))) || !fxIf(c.p, c.opp, e.if || {}, { selfInst: f })) continue;
+    for (const x of a.miss) await subAct({ ...c, src: f, ctx: {} }, x);
+  }
+}

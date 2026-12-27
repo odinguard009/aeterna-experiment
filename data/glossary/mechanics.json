@@ -513,14 +513,14 @@
  {
   "id": "kw:afo",
   "name": "AFO",
-  "status": "missing",
+  "status": "done",
   "glossary": [],
   "prep": {
    "rules": "",
    "data": "",
    "lever": ""
   },
-  "note": "no engine/compiler/test match (A4 grep 2026-10-19)",
+  "note": "runs since v0.284.0 / v0.287.0 (docs/reports/keyword-readiness.md)",
   "verified": true
  },
  {
@@ -707,27 +707,27 @@
  {
   "id": "kw:excite",
   "name": "Excite",
-  "status": "missing",
+  "status": "done",
   "glossary": [],
   "prep": {
    "rules": "",
    "data": "",
    "lever": ""
   },
-  "note": "no engine/compiler/test match (A4 grep 2026-10-19)",
+  "note": "runs since v0.284.0 / v0.287.0 (docs/reports/keyword-readiness.md)",
   "verified": true
  },
  {
   "id": "kw:true-curse",
   "name": "True-Curse",
-  "status": "missing",
+  "status": "done",
   "glossary": [],
   "prep": {
    "rules": "",
    "data": "",
    "lever": ""
   },
-  "note": "no code (BS68-021 residual) (A4 2026-10-19)",
+  "note": "runs since v0.284.0 / v0.287.0 (docs/reports/keyword-readiness.md)",
   "verified": true
  },
  {
@@ -1005,14 +1005,14 @@
  {
   "id": "kw:load",
   "name": "Load",
-  "status": "missing",
+  "status": "done",
   "glossary": [],
   "prep": {
    "rules": "",
    "data": "",
    "lever": ""
   },
-  "note": "no code; {{Load|n}} not compiled (A4 2026-10-19)",
+  "note": "runs since v0.284.0 / v0.287.0 (docs/reports/keyword-readiness.md)",
   "verified": true
  },
  {
@@ -1188,20 +1188,20 @@
  {
   "id": "kw:fast-draw",
   "name": "Fast Draw",
-  "status": "missing",
+  "status": "done",
   "glossary": [],
   "prep": {
    "rules": "",
    "data": "",
    "lever": ""
   },
-  "note": "no engine/compiler/test match (A4 grep 2026-10-19)",
+  "note": "runs since v0.284.0 / v0.287.0 (docs/reports/keyword-readiness.md)",
   "verified": true
  },
  {
   "id": "kw:ultra-holy-life",
   "name": "Ultra Holy Life",
-  "status": "missing",
+  "status": "done",
   "glossary": [
    "K_ULTRA_HOLY_LIFE"
   ],
@@ -1210,7 +1210,7 @@
    "data": "",
    "lever": ""
   },
-  "note": "no code; BS69-052 playable only through plain Holy Life (residual lists Ultra Holy Life) (A4 2026-10-19)",
+  "note": "runs since v0.284.0 / v0.287.0 (docs/reports/keyword-readiness.md)",
   "verified": true
  },
  {

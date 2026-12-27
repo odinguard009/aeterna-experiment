@@ -204,7 +204,7 @@ Object.assign(FX_ACTIONS, {
       const k = c.p.revealed.filter(x => a.match ? fxMatch(CARDS[x.id], a.match, x) : a.names.some(s => nameHas(CARDS[x.id].name + alsoNamed(CARDS[x.id], x), s))).length;
       const got = c.p.revealed.splice(0); for (const x of got) c.p.hand.push(x); if (got.length) { handUp(c.p, got.length); log(`${nm}: ${got.length} revealed card${got.length === 1 ? '' : 's'} added to the Hand.`); }
       c.ctx.did = k > 0; if (a.gwCore && k) await revealGwCore(c, a, k);
-      let m = Math.min(k, c.opp.life); if (m) m = await lifeGuardFx(c.opp, m, k); if (!m) { if (a.miss) for (const x of a.miss) await subAct(c, x); return; }
+      let m = Math.min(k, c.opp.life); if (m) m = await lifeGuardFx(c.opp, m, k); if (!m) { if (a.miss) for (const x of a.miss) await subAct(c, x); await missHeard(c); return; }
       await lifeTakeAsk(c.opp, m, 'reserve'); log(`${nm}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});

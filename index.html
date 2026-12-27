@@ -3364,6 +3364,11 @@ const TERM_GLOSSARY = {
   'Rush': 'Rush <colour>: while you have a Field symbol of that colour, the effect printed after it takes place. Without the symbol the effect after it is skipped.',
   'Accel': 'Accel: use this card\'s Accel effect from your Hand by paying the Accel cost. Symbols on your Field reduce that cost. The card then goes where its text says (often the Removed Zone), not to the Trash.',
   'Invoke': 'Invoke Flash / Invoke Main: an ability usable at that timing. Pay the cost shown before the arrow (▶) in full; if you cannot, the effect after the arrow does not happen.',
+  'Curse': 'Curse (When Attacks): when an opposing Spirit blocked this Spirit, that Spirit is destroyed at the end of the battle.',
+  'True-Curse': 'True-Curse (Your Turn): when this Spirit leaves the Field because of the opponent, destroy an opposing Spirit/Ultimate.',
+  'A.T. Field': 'A.T. Field (When Attacks/Blocks): in this battle this Spirit is unaffected by opposing effects, except those of an opposing Spirit with the Soul Core on it.',
+  'Starlight Appeal': 'Starlight Appeal (When Attacks): the name of an attack effect of "Idol" cards that takes a core from this Spirit; do what the text after it says.',
+  'AFO': 'AFO (All For One): this Spirit shares the printed effect with the cards its text names, pre-advent cards included.',
   'Seal': 'Seal: put your Soul Core from the place the card names onto your Life. While it sits in your Life you are Sealed, and "During Seal" effects are active.',
   'Unleash': 'Unleash N: when the trigger happens you can send N cores from the named Grandwalker Nexus to this Spirit. The rest of the effect works only if you did.',
   'Tribute': 'Tribute: after paying the summon cost you must send all cores from one of your Spirits that meets the stated cost to the stated place (Trash or Void). Summoning without paying skips Tribute.',
@@ -3597,8 +3602,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.286.0';
-const ENGINE_FP = 'a95ae07b197f';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.287.0';
+const ENGINE_FP = 'a8b9d38ba91b';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 /* official Q&A (CB24-053 and 174 more): during the game "X［2］" has the card name "X" (only deck building keeps them apart); a year such as ［1954］ belongs to the name */
 const plainName = card => card.name.replace(/\s*［\d{1,2}］\s*$/, ''), nameOf = i => plainName(CARDS[i.id]);
@@ -8797,7 +8802,7 @@ Object.assign(FX_ACTIONS, {
       const k = c.p.revealed.filter(x => a.match ? fxMatch(CARDS[x.id], a.match, x) : a.names.some(s => nameHas(CARDS[x.id].name + alsoNamed(CARDS[x.id], x), s))).length;
       const got = c.p.revealed.splice(0); for (const x of got) c.p.hand.push(x); if (got.length) { handUp(c.p, got.length); log(`${nm}: ${got.length} revealed card${got.length === 1 ? '' : 's'} added to the Hand.`); }
       c.ctx.did = k > 0; if (a.gwCore && k) await revealGwCore(c, a, k);
-      let m = Math.min(k, c.opp.life); if (m) m = await lifeGuardFx(c.opp, m, k); if (!m) { if (a.miss) for (const x of a.miss) await subAct(c, x); return; }
+      let m = Math.min(k, c.opp.life); if (m) m = await lifeGuardFx(c.opp, m, k); if (!m) { if (a.miss) for (const x of a.miss) await subAct(c, x); await missHeard(c); return; }
       await lifeTakeAsk(c.opp, m, 'reserve'); log(`${nm}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
@@ -14160,6 +14165,14 @@ function mirageStatic(p, flag, t) {
   const x = fxEntries(m).find(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === flag && fxMatch(CARDS[t.id], e.match, t) && fxIf(p, G.p[other(p.key)], e.if || {}, { selfInst: m })); return x ? x.e : null;
 }
 const mirageFloor = (p, t) => { const e = mirageStatic(p, 'CORE_SAFE', t); return e && !notNexus(e, t) ? e.mode : null; };
+/* REVEAL_LIFE_RESERVE.miss on the other copies: "when your Bombardment did not reduce the opposing Life" hears the Bombardment of any copy, not only its own (BS37-X01, BS76-X02) */
+async function missHeard(c) {
+  for (const f of c.p.spirits.filter(x => x !== c.src && x.id === c.src.id)) for (const { e } of fxEntries(f)) {
+    const a = (e.actions || []).find(x => x.do === 'REVEAL_LIFE_RESERVE' && x.miss);
+    if (!a || G.over || (e.lv && !e.lv.includes(lvNo(f))) || !fxIf(c.p, c.opp, e.if || {}, { selfInst: f })) continue;
+    for (const x of a.miss) await subAct({ ...c, src: f, ctx: {} }, x);
+  }
+}
 /* ---------------------------------------------------------------------
    IMPORTED CARD DATA  (user supplied JSON; validated, stored in localStorage)
    --------------------------------------------------------------------- */

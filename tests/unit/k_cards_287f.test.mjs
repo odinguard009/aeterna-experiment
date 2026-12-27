@@ -95,3 +95,9 @@ W('BS76-001: sent to the Trash by your Core Charge it is set or added to the Han
 W('Fixed: "no opposing Spirit" does not count Ultimates (BS41-025, BS68-019, BS68-022)', `
   clr(); r.push(fxIf(P, O, { oppSpiritsLe: 0 }, {})); put(O, ult()); r.push(fxIf(P, O, { oppSpiritsLe: 0 }, {})); pl(); r.push(fxIf(P, O, { oppSpiritsLe: 0 }, {}));`,
   [true, true, false]);
+W('Fixed: "your Bombardment did not reduce the opposing Life" hears another copy (BS37-X01, BS76-X02): from LV2, sealed, only on a miss, the same card only', `
+  for (const [id, by, lv, seal, hit] of [['BS76-X02', 'BS76-X02', 2, 1, 0], ['BS76-X02', 'BS76-X02', 1, 1, 0], ['BS76-X02', 'BS76-X02', 2, 0, 0], ['BS76-X02', 'BS76-X02', 2, 1, 1], ['BS76-X02', 'BS37-X01', 2, 1, 0]]) {
+    clr(); P.lifeSoul = !!seal; P.reserve.soul = false; const s = at(P, by, 1), f = at(P, id, lv); f.exhausted = true; P.deck = [...(hit ? ['BS76-X02', plain] : [plain, plain]).map(i => mkInst(i)), ...cards(5)];
+    const e = CARDS[by].effects.flatMap(x => x.actions || []).find(a => a.do === 'REVEAL_LIFE_RESERVE'); await actRun({ p: P, opp: O, src: s, ctx: {} }, e); r.push(f.exhausted); P.lifeSoul = false; }
+  for (const n of [1, 2]) { clr(); P.lifeSoul = true; const L = Array.from({ length: n }, () => at(P, 'BS37-X01', 2)), t = put(P, def({ color: 'red' })), b0 = bpOf(t); P.deck = cards(5); const e = CARDS['BS37-X01'].effects.flatMap(x => x.actions || []).find(a => a.miss); await actRun({ p: P, opp: O, src: L[0], ctx: {} }, e); r.push(bpOf(t) - b0); P.lifeSoul = false; }`,
+  [false, true, true, true, true, 10000, 20000]);

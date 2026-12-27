@@ -187,20 +187,20 @@ Rules for every new file: CC0 or made by ourselves, line in `CREDITS.md`, MP3 mo
 
 ## 9. Order of work
 
-Built in v0.285.0 (one release instead of five): F1 `rules/08c-pictures.js`; F2 and F3 `13gc-strike.js` with the family table in `13gb-styles.js` (not a JSON file); F4, F5 and F7 `13gd-enter.js`; F6 `apps/web/audio`. Tests: `pictures.test.mjs`, `strike_fx.test.mjs`, `sound.test.mjs`. Changed on the way: the attacking card keeps its place (owner, 2026-12-27), so no style moves it; section 6 items 7 (torn core), 9 (climbing frame) and 16 (weather, off by default) followed in v0.285.1. Page size: +71 KB instead of the planned +40 KB at most (20 styles and 17 entrances are drawn by code); the load time measured the same before and after.
+Built in v0.285.0 (one release instead of five): F1 `08c-pictures.js`; F2 and F3 `13gc-strike.js` with the family table in `13gb-styles.js` (not a JSON file); F4, F5 and F7 `13gd-enter.js`; F6 `apps/web/audio`. Tests: `pictures.test.mjs`, `strike_fx.test.mjs`, `sound.test.mjs`. Changed on the way: the attacking card keeps its place (owner, 2026-12-27), so no style moves it; section 6 items 7 (torn core), 9 (climbing frame) and 16 (weather, off by default) followed in v0.285.1. Page size: +71 KB instead of the planned +40 KB at most (20 styles and 17 entrances are drawn by code); the load time measured the same before and after.
 
 | Phase | Content | Files | Proof before the next phase | Release |
 |---|---|---|---|---|
 | F0 | v0.284.0 (keywords) is out | - | release checks | v0.284.0 |
 | F1 | records `strike`, `how`, exit reason; hold; online path | `08-battle.js`, `06-rules.js`, summon functions, `host.mjs`, `packages/protocol` | tests: right record for each case of section 2, one for each `how`; engine speed unchanged | with F2 |
-| F2 | shield, strike frame with the colour bolt, results, counter-strike, exits, prevented | new `13gb-strike.js`, CSS | order test for each case, screenshots PC and phone | v0.285.0 |
-| F3 | 20 styles, 8 hits; family table as data with a test that no family is missing | `data/glossary/attack-styles.json` | one picture of every style, frame times on the phone size | v0.286.0 |
+| F2 | shield, strike frame with the colour bolt, results, counter-strike, exits, prevented | `13gc-strike.js`, CSS | order test for each case, screenshots PC and phone | v0.285.0 |
+| F3 | 20 styles, 8 hits; family table as data with a test that no family is missing | `13gb-styles.js` | one picture of every style, frame times on the phone size | v0.286.0 |
 | F4 | rarity tiers, Key Card order, played-card window joined | `13y-alive.js`, `13w-reveal.js` | tier for every code, "large once per match" | v0.287.0 |
 | F5 | 15 special summons, Magic by colour, Brave | same | one for each `how` on a real card | v0.288.0 |
 | F6 | replaced sounds, compare page for the owner | `apps/web/audio`, `13va-audio.js` | length rule, credits, loudness test; the owner listens | runs beside F2-F5 |
 | F7 | rest of section 6 by worth, fine tuning after the owner's phone check | - | full Regression, 20 watched matches without a cue out of order | v0.289.0 |
 
-| F8 | pages: transitions, windows, lists and lobby (section 11) | `styles.css`, new `13gc-pages.js`, `13va-audio.js` | every page opened and closed on PC and phone without a stuck state; frame times | with F7 |
+| F8 | pages: transitions, windows, lists and lobby (section 11) | `styles.css`, `13zb-pages.js`, `13va-audio.js` | every page opened and closed on PC and phone without a stuck state; frame times | with F7 |
 | F9 | what makes the game feel alive (section 12) | small own files | as F8 | with F7 |
 
 Card input goes on between the phases. Each phase is its own backup branch and can be taken back alone.
