@@ -3426,7 +3426,8 @@
     "notBurstMani": true,
     "alsoAdvent": true
    }
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS73-CX02",
@@ -3580,7 +3581,8 @@
    "{{cs|2}} [LV1] Flash",
    "(Once per turn, send two cores from this Nexus to the Void) Return every Cost 3 or less card in the opposing Trash to the deckbottom.",
    "After this effect resolves, return to the deckbottom an opposing Spirit with a cost equal or inferior to your number of counters, or destroy it."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS73-TCP01",

@@ -4996,7 +4996,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counters +2. Then, you can return an opposing Spirit with a BP equal or inferior to this Spirit's to the deckbottom.",
    "[LV2] {{VPSa|Cost 5 or less}}",
@@ -5012,7 +5011,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CBX01-X01",
@@ -31518,7 +31519,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -31529,7 +31529,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB39-RV001",
@@ -33009,7 +33011,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Either Attack Step)",
    "Once per turn, you can pay one cost to summon from your Hand a \"Special Aircraft\" with a cost equal or inferior to your number of counters.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -33020,7 +33021,9 @@
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB41-RV001",
@@ -34310,7 +34313,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "(Can't Stack) When your counter is reduced, if your Hand is six or less, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] Flash -",
@@ -34321,7 +34323,9 @@
   "overCount": {
    "count": 4,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB42-X01",
@@ -34964,7 +34968,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "(Once per Turn: Same Name) When your \"Idol\" family Spirit attacks, your counters +2, and draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -34975,7 +34978,9 @@
   "overCount": {
    "count": 4,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB44-RV001",
@@ -35932,7 +35937,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Start of Your Attack Step)",
    "(Can't Stack) You can return a \"Den-O\" with Contract Advent from your Trash to the Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Summoned/Attacks)",
@@ -35943,7 +35947,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB46-RV001",
@@ -36559,14 +36565,15 @@
   "fxComplete": false,
   "residual": [
    "[Teams: Twilight Gothic/Shiny Hearts]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "Once per turn, when your Hand or the opposing Hand increases via this Spirit's effect, you can immediately use one of the Flash effects of a Magic card with Song from your Hand, without paying the cost.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counter +2. Then, you can reveal two cards from your decktop. Among them, add either a \"Fleur\", or a Magic card with Song to the Hand. Return any remaining cards to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB48-CP04",
@@ -36652,14 +36659,15 @@
   "fxComplete": false,
   "residual": [
    "[Teams: Shiny Hearts/Twilight Gothic]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "Once per turn, when opposing Spirits would leave the Field due to this Spirit, you can pay one cost to summon from your Hand a \"Fleur\"/\"Spitz Dracony\" with a cost equal or inferior to this Spirit's.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counter +2. Then, destroy an opposing Spirit with a BP equal or inferior to this Spirit's, and draw a card from the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB48-RV001",
@@ -37007,7 +37015,8 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
    }
-  ]
+  ],
+  "caSoul": true
  },
  {
   "id": "PC01-RV001",
@@ -37366,7 +37375,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "(Once per turn: Same Name) When your counter increases via your \"Incarnate\" family effects, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -37377,7 +37385,9 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PC02-RV001",
@@ -87922,7 +87932,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "(Once per turn: Same Name) When your counter increases via your \"Incarnate\" family effects, you can send the (Soul Core) from the Trash to any of your Spirits/Ultimates.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -87933,7 +87942,9 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD64-RV001",
@@ -88857,7 +88868,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "{{Sumcon|Your Life is at two or more}}",
    "Soul StateContract Pre-Advent/Ultimate [LV3][LV4]",
    "(Can't Stack) When your cores or the opposing cores are sent to the Void/Trash from the Life/Field/Reserve/Trash by your \"Evil God\" family effects, your counters +2. Also, if that's a \"DemonLord\" effect, you can draw a card.",
@@ -88869,7 +88879,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD65-RV001",
@@ -89913,7 +89925,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - Toppa Awaken",
    "You can put any number of cores from your Reserve/Field to a \"Scarlet Flame\" family Spirit/Nexus you control. (Once per Turn: Same Name) When cores are put via this effect, your counter +1. Also, if it's your Attack Step, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
@@ -89924,7 +89935,9 @@
   "overCount": {
    "count": 1,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD66-RV001",
@@ -90695,7 +90708,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "(Can't Stack) After your Ultimate Trigger resolves, you can draw a card. Also, if the hit card is Cost 7 or more, during this battle, that Ultimate gains an extra Red symbol.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -90706,7 +90718,9 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD67-RV001",
@@ -91614,7 +91628,8 @@
    "(Can't Stack) When your \"Astral Dragon\" family Spirit attacks, you can reveal a card from your decktop. If it's a \"Devotee\"/\"Concluser\" family card, send an opposing Life to the Reserve. Add the revealed card to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "SD68-RV001",
@@ -93488,7 +93503,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
    "(Once per Turn: Same Name) When your other \"S.E.E.S.\"/\"Persona\" family card is summoned/deployed/Contract Advents, or when this Spirit attacks, your counters +2, and draw two cards, then discard two cards from your Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -93499,7 +93513,9 @@
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD70-X01",

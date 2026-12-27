@@ -2380,7 +2380,8 @@
    "Contract Field [LV2]",
    "All \"Devotee\"/\"Concluser\" & \"Ogre Wizard\" family cards in your Trash are unaffected by opposing effects.",
    "This effect can't be prevented by opposing effects."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS70-CX02",
@@ -2400,7 +2401,8 @@
    "Return the revealed cards to the deckbottom.",
    "{{cs|5}} [LV2] Flash - (Either Attack Step)",
    "(Send five cores from this Nexus to the Void) Return an opposing Spirit/Ultimate to the deckbottom."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS70-CX03",
@@ -2420,7 +2422,8 @@
    "{{cs|3}} [LV2] Flash - (Either Attack Step)",
    "(Send three cores from this Nexus to the Void) You can set a Burst card from your Hand.",
    "When you've done so, once per turn, you can draw a card from deckbottom."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS70-NX01",

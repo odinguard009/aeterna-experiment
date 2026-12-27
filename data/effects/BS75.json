@@ -3233,7 +3233,106 @@
   "mechanics": [
    "Silver Awaken"
   ],
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "life3",
+    "if": {
+     "hasContract": {
+      "costIn": [
+       6
+      ]
+     },
+     "lifeLe": 3
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "life3",
+    "if": {
+     "hasContract": {
+      "costIn": [
+       6
+      ]
+     },
+     "not": {
+      "oppLifeGe": 4
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "lifeFx": "any"
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "AWAKEN"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "may": true
+     }
+    ]
+   },
    {
     "trigger": "STATIC",
     "flag": "UNAFFECTED",
@@ -3252,15 +3351,9 @@
      ]
     },
     "if": {
-     "step": "ATTACK"
+     "attackStep": true
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck, you can add it to the Hand.",
-   "(Once per Turn: Same Name) When your Life or the opposing Life is reduced to three or less, if you control any originally Cost 6 Contract Spirit, including those in Soul State/pre-advent condition, you can summon this card from the Hand by paying one cost.",
-   "[LV1][LV2][LV3][LV4] Flash Silver Awaken (Either Attack Step) (Once per Turn: Same Name) Put a core from the Void and any number of cores from your Spirits to this Spirit, and when cores are put, you can return an opposing Spirit/Ultimate to the deckbottom."
   ]
  },
  {
@@ -3514,7 +3607,9 @@
   },
   "residual": [
    "Other effects: only the Over Count BP is implemented."
-  ]
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS75-CX02",
@@ -3675,7 +3770,9 @@
      "type": "Spirit"
     }
    }
-  ]
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS75-CX03",
@@ -3814,7 +3911,8 @@
    "Then, (Once per Turn: Same Name) your counter +2.",
    "{{cs|2}} [LV2] Flash- (Either Attack Step)",
    "(Once per turn, send two cores from this Nexus to the Void) Draw a card, then discard a card from your Hand."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS75-RV001",

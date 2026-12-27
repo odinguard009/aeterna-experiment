@@ -8048,7 +8048,6 @@
   "saga": 13,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) All your \"Scarlet Flame\" family Spirit/Nexus/Magic's \"BP destruction effects\" can't be prevented by opposing White effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and you draw a card. The opponent can't activate Nexus effects due to this draw."
   ],
@@ -8060,7 +8059,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS60-CX02",
@@ -8093,7 +8094,6 @@
   "saga": 13,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When \"Blood Crystal\" family cards are discarded from your deck, your counter +1. Also, your deck is unaffected by opposing \"cards can't be discarded from deck\" effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Summoned/Attacks) You can discard a card from your decktop. Then, if you have four counters or more, you can send a core from any opposing Spirit to the Reserve."
   ],
@@ -8105,7 +8105,9 @@
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS60-CX03",
@@ -8196,7 +8198,8 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-CX04",
@@ -8298,7 +8301,8 @@
   "overCount": {
    "count": 4,
    "bp": 7000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-CX05",
@@ -8400,7 +8404,8 @@
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-CX06",
@@ -8496,7 +8501,8 @@
   "overCount": {
    "count": 3,
    "bp": 6000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-X01",
@@ -13842,7 +13848,6 @@
   "saga": 13,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your \"Blood Crystal\" family effect destroys Spirits/Ultimates you or the opponent controls, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can destroy a Spirit/Ultimate you or the opponent controls with one core or less on it."
   ],
@@ -13854,7 +13859,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS61-CX02",
@@ -13887,7 +13894,6 @@
   "saga": 13,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When Green-only Spirits are summoned/Advent via your effects, your counter +1. Also, if it's during Either Attack step, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) Once per turn, at the end of battle of your \"Jade Thunder\" family Spirit, you can return that Spirit to the Hand."
   ],
@@ -13899,7 +13905,9 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS61-X01",
@@ -19207,7 +19215,9 @@
      "advented": true
     }
    }
-  ]
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS62-CP02",
@@ -19404,7 +19414,6 @@
   "saga": 13,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] The cores on opposing Spirits that are destroyed via BP comparison with your Red-only Spirits are sent to the Trash instead of Reserve. Also, (Can't Stack) when cores are sent from your Trash to Spirits via your \"Scarlet Flame\" effects, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Summoned/Attacks) Besides , send a core from your Trash to this Spirit."
   ],
@@ -19416,7 +19425,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS62-CX02",
@@ -19449,7 +19460,6 @@
   "saga": 13,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your Spirits with AFO are summoned, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Your Turn) Once per turn, you can return an \"Azure Wave\" family Spirit card from your Trash to the Hand. Then, you can summon a Cost 3 or less Spirit card with AFO from your Hand, without paying the cost."
   ],
@@ -19461,7 +19471,9 @@
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS62-X01",
@@ -25195,7 +25207,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
    "Once per turn, by using one or more cores on this Spirit to put cores onto a Red-only Spirit during its summon, your counter +1. When you do, if this Spirit is depleted, it can enter Soul State.",
    "Contract Pre-Advent (When Attacks)",
@@ -25206,7 +25217,9 @@
   "overCount": {
    "count": 4,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS63-CP10",
@@ -25313,7 +25326,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] You can add a card with Load/Fast Draw discarded by your Fast Draw to your Hand. Also, this Spirit is unaffected by opposing Mirage effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] {{Load|2}} (When Attacks/Blocks) Your counters +2. Then, you can put up to two cards from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. (The cards beneath are discarded when that card/Spirit has left the Field.)"
   ],
@@ -25325,7 +25337,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS63-CX02",
@@ -25358,7 +25372,6 @@
   "saga": 13,
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your other Cost 3 or more \"Golden Cloud\" family Spirit is summoned, you can draw a card from the deckbottom.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, if you've summoned for three times or more during this turn, you can return an opposing LV2 Spirit to the deckbottom."
   ],
@@ -25370,7 +25383,9 @@
   "overCount": {
    "count": 2,
    "bp": 6000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS63-X01",
@@ -29857,7 +29872,8 @@
      }
     ]
    }
-  ]
+  ],
+  "caSoul": true
  },
  {
   "id": "BSC40-CX02",
@@ -29894,7 +29910,6 @@
   "fxComplete": false,
   "residual": [
    "[Teams: Pretty Animals/Twilight Gothic]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
    "When your Yellow-only \"Deck-revealing effect\" activates, your counter +1. Also, once per turn, if your \"［Together Forever］Rias Urovorun\" isn't sent to the Trash this turn, you can put a core from the Void to this Spirit.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -29905,7 +29920,9 @@
   "overCount": {
    "count": 6,
    "bp": 6000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BSC40-RV001",
@@ -39496,7 +39513,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Start of Your Attack Step)",
    "(Can't Stack) You counter +1. Also, if you control any \"Revi\" Spirit/Grandwalker Nexus, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
@@ -39510,7 +39526,9 @@
   "overCount": {
    "count": 3,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB24-X01",
@@ -44166,7 +44184,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "Besides this Spirit, when your \"LB\" family card is summoned/deployed/used, your counters +2 (Max. up to 10 counters). Then, (Once per Turn: Same Name), you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -44180,7 +44197,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB25-CX02",
@@ -44216,7 +44235,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counters +2, and put a core from the Void each to two \"Flash\" family Spirits/Nexuses you control.",
    "Contract Pre-Advent/Spirit [LV2] (When Attacks)",
@@ -44230,7 +44248,9 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB25-CX03",
@@ -44265,7 +44285,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "For each \"School\" family Spirit/Brave/Nexus/Mirage you have, this card/Spirit's cost increases by +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
@@ -44279,7 +44298,9 @@
   "overCount": {
    "count": 1,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB25-X01",
@@ -49451,7 +49472,9 @@
   "rcode": "Contract X",
   "collab": [
    "Tiger & Bunny"
-  ]
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB26-CX02",
@@ -49510,7 +49533,8 @@
   "rcode": "Contract X",
   "collab": [
    "Tiger & Bunny"
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "CB26-CX03",
@@ -49569,7 +49593,9 @@
   "rcode": "Contract X",
   "collab": [
    "Tiger & Bunny"
-  ]
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB26-CX04",
@@ -49614,7 +49640,9 @@
   "rcode": "Contract X",
   "collab": [
    "Tiger & Bunny"
-  ]
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB26-CX05",
@@ -49665,7 +49693,9 @@
   "rcode": "Contract X",
   "collab": [
    "Tiger & Bunny"
-  ]
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB26-CX06",
@@ -49716,7 +49746,9 @@
   "rcode": "Contract X",
   "collab": [
    "Tiger & Bunny"
-  ]
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB26-X01",

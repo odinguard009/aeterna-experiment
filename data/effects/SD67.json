@@ -115,7 +115,6 @@
   "id": "SD67-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "(Can't Stack) After your Ultimate Trigger resolves, you can draw a card. Also, if the hit card is Cost 7 or more, during this battle, that Ultimate gains an extra Red symbol.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -124,7 +123,9 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD67-RV001",

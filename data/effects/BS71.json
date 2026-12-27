@@ -2900,7 +2900,8 @@
    "Revive [Main](Once per Turn: Same Name) You can deploy this card from Soul State.",
    "[LV1][LV2] Contract Skill: 2/3/5 [Flash][Either Attack Step] (Once per Turn) Send two/three/five cores from this Nexus to the Void; your counters +2. Then, if you sent three, draw a card. If you sent five, destroy an opposing Spirit with one symbol.",
    "[LV2] Contract Field (Either Attack Step) (Once per Turn: Same Name) When you would send any \"Z\" if all your Nexuses are \"Zeus\", you can treat it as being sent to the Trash."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS71-CX02",
@@ -2921,7 +2922,8 @@
    "Then, you can reveal three cards from your decktop.",
    "Among them, you can set one \"Weapon Insect\" family Mirage card without paying the cost.",
    "When you do, either summon your originally set Mirage without paying the cost, or return it to the Hand. Return any remaining cards to the deckbottom."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS71-CX03",

@@ -1062,7 +1062,6 @@
   "id": "CB25-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "Besides this Spirit, when your \"LB\" family card is summoned/deployed/used, your counters +2 (Max. up to 10 counters). Then, (Once per Turn: Same Name), you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -1071,13 +1070,14 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB25-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counters +2, and put a core from the Void each to two \"Flash\" family Spirits/Nexuses you control.",
    "Contract Pre-Advent/Spirit [LV2] (When Attacks)",
@@ -1086,13 +1086,14 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB25-CX03",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "For each \"School\" family Spirit/Brave/Nexus/Mirage you have, this card/Spirit's cost increases by +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
@@ -1101,7 +1102,9 @@
   "overCount": {
    "count": 1,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB25-X02",

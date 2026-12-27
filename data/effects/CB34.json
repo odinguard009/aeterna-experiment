@@ -1363,7 +1363,6 @@
   "id": "CB34-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "(Can't Stack) When \"Faiz\"/\"Kaixa\"/\"Delta\"/\"Orphnoch\" in your Hand is discarded by your effect, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -1372,7 +1371,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB34-CX02",
@@ -1387,13 +1388,13 @@
   "overCount": {
    "count": 1,
    "bp": 2000
-  }
+  },
+  "contract": true
  },
  {
   "id": "CB34-CX03",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "(Can't Stack) When cards are revealed from the deck via your \"Zero-One\"/\"Izu\" effect, from among them, you can add one \"Zero-One\" with Contract Advent to the Hand, or you can summon a Purple/Green \"Vulcan\"/\"Valkyrie\"/\"Horobi\"/\"Naki\"/\"Jin\"/\"Ikazuchi\" by paying one cost.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
@@ -1402,7 +1403,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB34-RV002",

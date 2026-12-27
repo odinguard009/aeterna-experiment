@@ -1613,6 +1613,21 @@
   ]
  },
  {
+  "id": "BSC48-CX01",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Emperor Beast/Vassal/Lord & Cost 2 or more) (Emperor Beast & Ultimate) (Brave)}}",
+   "◆When your target Spirit/Ultimate/Brave is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1] Flash - (Either Attack Step)",
+   "(Once per turn, send three cores from this Nexus to the Void) Return a \"Vassal\"/\"Lord\" & \"Emperor Beast\" family card from your Trash to the Hand.",
+   "Contract Field [LV1] (Your Attack Step)",
+   "(Once per Turn: Same Name) When your Cost 6 or more \"Tiger\"/\"LeonLancer\"'s \"Destruction effect\" activates, if the opponent controls no Spirits/Ultimates, by sending six cores from this Nexus to the Void, send up to two opposing Lives to the Reserve."
+  ],
+  "contract": true
+ },
+ {
   "id": "BSC48-CX02",
   "fxComplete": true,
   "effects": [
@@ -1751,7 +1766,23 @@
     ]
    }
   ],
-  "revive": true
+  "revive": true,
+  "contract": true
+ },
+ {
+  "id": "BSC48-CX03",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Fighting Spirit/Vassal/Lord) (Soul Burst & Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "Contract Field [LV1] (After Your Burst Activates)",
+   "Once per turn, you can set a Burst card from your Hand.",
+   "Contract Field [LV1] (Your Attack Step)",
+   "(Once per Turn: Same Name, four or more cores on this Nexus) When your \"LotusMonarch\"/\"WisdomKing\" with (Soul Core) on it attacks, you can send 1-2 cores from this Nexus to that target. When you've done so, you can destroy every opposing Spirit/Ultimate with the lowest cost."
+  ],
+  "contract": true
  },
  {
   "id": "BSC48-X08",

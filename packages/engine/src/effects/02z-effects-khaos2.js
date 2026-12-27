@@ -125,7 +125,7 @@ function csymbols(card, inst) {
 }
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
   const own = card.costLife && inst && G && [G.p.player, G.p.opponent].find(q => q && q.spirits.includes(inst)), cost = own ? own.life : card.cost;      // card field costLife: "this card's cost is the same as your Life"
-  const bc = noBrave ? 0 : bravesOf(inst).reduce((n, b) => n + (braveCost0(b) ? 0 : CARDS[b.id].cost || 0), 0);      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
+  const bc = noBrave ? 0 : bravesOf(inst).reduce((n, b) => n + (braveCost0(b, inst) ? 0 : CARDS[b.id].cost || 0), 0);      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
   if (!inst || !G || G.step !== 5) return cost + bc;
   const turnUp = costPlusTurn(card, inst);

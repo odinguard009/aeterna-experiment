@@ -4937,27 +4937,29 @@
   "id": "BS60-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) All your \"Scarlet Flame\" family Spirit/Nexus/Magic's \"BP destruction effects\" can't be prevented by opposing White effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and you draw a card. The opponent can't activate Nexus effects due to this draw."
   ],
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS60-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When \"Blood Crystal\" family cards are discarded from your deck, your counter +1. Also, your deck is unaffected by opposing \"cards can't be discarded from deck\" effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Summoned/Attacks) You can discard a card from your decktop. Then, if you have four counters or more, you can send a core from any opposing Spirit to the Reserve."
   ],
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS60-CX03",
@@ -5016,7 +5018,8 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-CX04",
@@ -5086,7 +5089,8 @@
   "overCount": {
    "count": 4,
    "bp": 7000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-CX05",
@@ -5156,7 +5160,8 @@
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-CX06",
@@ -5220,7 +5225,8 @@
   "overCount": {
    "count": 3,
    "bp": 6000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-X01",

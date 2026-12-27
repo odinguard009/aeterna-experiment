@@ -1750,11 +1750,70 @@
   "mechanics": [
    "Dark Esoterica - Heaven"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Return any number of Spirit cards with Accel from your Trash to the Hand.",
-   "[LV1][LV2][LV3] (Either Attack Step) Each Purple Accel in your Hand is treated as Cost 2 ().",
-   "[LV2][LV3] deh (When Attacks) When your Field and Removed Zone is Purple cards only & 10 cards or more, send two opposing Lives to the Void, and put two cores from the Void to your Life."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "all": true,
+      "match": {
+       "type": "Spirit",
+       "keyword": "Accel"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ACCEL_COST",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "colors": [
+     "purple"
+    ],
+    "cost": 2,
+    "reduction": {
+     "purple": 1
+    },
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 2
+     },
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 2
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "fieldOnly": {
+      "n": 10,
+      "color": "purple",
+      "with": "removed"
+     }
+    }
+   }
   ]
  },
  {

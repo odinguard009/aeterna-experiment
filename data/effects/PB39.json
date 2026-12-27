@@ -29,7 +29,6 @@
   "id": "PB39-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -38,7 +37,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB39-RV001",

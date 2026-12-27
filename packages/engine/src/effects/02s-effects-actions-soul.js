@@ -111,23 +111,6 @@ Object.assign(FX_ACTIONS, {
       log(`${CARDS[c.src.id].name}: ${moved} core${moved === 1 ? '' : 's'} put from ${CARDS[t.id].name}.`);
       coresSent(c.p, c.src, moved); checkDepletion(c.p);
     } },
-  AWAKEN: { chk: () => true, txt: () => 'send any number of cores from your other Spirits to this Spirit',
-    can: c => fieldList(c.p).includes(c.src) && c.p.spirits.some(x => x !== c.src && !isUlt(x) && spare(x) > 0),      // Awaken moves cores of your Spirits, never of an Ultimate
-    run: async (c, a) => {
-      const src = c.p.spirits.filter(x => x !== c.src && !isUlt(x) && spare(x) > 0), max = src.reduce((t, x) => t + spare(x), 0);
-      if (!max) { c.ctx.did = false; return; }
-      let n = max;
-      if (!c.p.cpu) {
-        const opts = [1, 2, 3, max].filter((v, i, arr) => v <= max && arr.indexOf(v) === i);
-        const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: 'Awaken: send how many cores from your other Spirits to this Spirit?', buttons: opts.map(k => ({ label: k === max && max > 3 ? `All (${k})` : String(k), cls: 'primary', value: k })).concat([{ label: 'None', cls: 'cancel', value: 0 }]) }, c.p.key);
-        n = Number.isInteger(v) ? v : 0;
-      }
-      let moved = 0;
-      for (const x of src.sort((p, q) => spare(q) - spare(p))) { while (moved < n && spare(x) > 0 && x.cores > 0) { coreEv(c.p, 'core', x.uid, c.src.uid, moved); x.cores--; c.src.cores++; moved++; } }
-      c.ctx.did = moved > 0; if (!moved) return;
-      log(`${CARDS[c.src.id].name}: Awaken, ${moved} core${moved === 1 ? '' : 's'} sent from other Spirits.`);
-      coresSent(c.p, c.src, moved);
-    } },
   CONTRACT_FIELD_ADVENT: { chk: () => true, txt: () => 'this turn, you can Contract Advent onto your Awakened Dragon Spirits from Soul State',
     can: c => c.p.soulState.some(x => CARDS[x.id].contractAdvent),
     run: async c => { c.p.csAdventTurn = G.turnNo; log(`${CARDS[c.src.id].name}: until the end of this turn, ${who(c.p)} ${c.p.cpu ? 'can' : 'can'} Contract Advent from Soul State.`); } },

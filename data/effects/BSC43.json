@@ -1197,14 +1197,14 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2. Then, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. While braved, change the \"-5000 BP\" written on this effect to \"-12000 BP\"."
    }
-  ]
+  ],
+  "caSoul": true
  },
  {
   "id": "BSC43-CX02",
   "fxComplete": false,
   "residual": [
    "[Team: Legendoll]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2]",
    "Once per turn, when your \"Diva\" family Spirit attacks, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -1213,7 +1213,24 @@
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "BSC43-CX03",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Grand Siesta) (This Nexus can only hold up to 6 cores)}}",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|2}} [LV1][LV2] Flash - (Your Turn)",
+   "(Once per turn, send two cores from this Nexus to the Void) Your counter +1. Then, during this turn, a Grand Siesta Spirit you control is treated as one level higher.",
+   "Contract Field [LV2]",
+   "Once per turn, when your Spirits would leave the Field due to opposing effects, you can send the (Soul Core) from your Trash to the Reserve."
+  ],
+  "contract": true
  },
  {
   "id": "BSC43-RV001",

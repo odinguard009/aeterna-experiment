@@ -52,13 +52,21 @@ const advTiming = (p, spec, where) => where === 'fx' || where === 'fxpay' ? !han
 const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn === G.turnNo && (CARDS[inst.id].families || []).includes('Awakened Dragon');   // Contract Field: this turn only
 const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);
 /* rules audit 2026-11-12, manual 17.0 FAQ "About Advent", question 2: no Advent onto a Brave or a Nexus that is treated as a Spirit (only a card spec with nexus:true targets p.nexus). */
+/* card field caSoul: "you can Contract Advent onto this card in Soul State" (a Contract Nexus in Soul State: only by a Flag Contract Advent). The new Spirit gets its cores from the Field / Reserve (overCores). */
+function soulAdvTargets(p, inst, spec, where, fits) {
+  const L = p.soulState.filter(x => x !== inst && (CARDS[x.id].caSoul || (spec.nexus && !p.cpu && CARDS[x.id].contract && CARDS[x.id].type === 'Nexus')) && !spec.advented && fits(x));
+  if (!L.length || !(where === 'fx' || spec.soulTo || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || advNexus(p, spec))) return [];
+  const pool = p.reserve.n + fieldList(p).filter(x => !isGW(x)).reduce((n, x) => n + fieldSpare(x), 0) + (spec.soulTo ? 1 : 0);
+  return pool >= minCores(CARDS[inst.id]) ? L : [];
+}
 function contractAdventTargets(p, inst, where) {
   const spec = CARDS[inst.id].contractAdvent; if (!spec || !(p.hand.includes(inst) || soulAdventOK(p, inst) || (ADV_FX && ADV_FX.inst === inst)) || !advTiming(p, spec, where)) return [];
   if (p.count < (spec.counterGe || 0)) return [];
   if (!summonOK(p, CARDS[inst.id]) || advUsed(p, inst) || (noHand(p) && p.hand.includes(inst))) return [];
   if (spec.over || spec.rev) return overTargets(p, inst, spec);
   if (spec.soulTo && !p.reserve.soul && !p.trashCores.soul) return [];      // v425 UTadvent: the Soul Core comes from the Reserve/Trash and goes to the target
-  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp) || flagActive(p, 'RELOAD', sp)) && (!spec.advented || (sp.under || []).length > 0) && (advAny(p, inst, sp) || ((spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && (!spec.name || fxMatch(CARDS[sp.id], { name: spec.name, notName: spec.notName }, sp)) && (!spec.color || fxMatch(CARDS[sp.id], { color: spec.color }, sp)) && advCost(p, sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp, true))))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
+  const fits = sp => ((spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && (!spec.name || fxMatch(CARDS[sp.id], { name: spec.name, notName: spec.notName }, sp)) && (!spec.color || fxMatch(CARDS[sp.id], { color: spec.color }, sp)) && advCost(p, sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp, true))));
+  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp) || flagActive(p, 'RELOAD', sp)) && (!spec.advented || (sp.under || []).length > 0) && (advAny(p, inst, sp) || fits(sp)) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec)))).concat(soulAdvTargets(p, inst, spec, where, fits));
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus || spec.grand ? p.nexus.find(n => n.cores > 0 && isGW(n) && (spec.grand || (CARDS[n.id].families || []).includes(spec.orNexus))) || null : null;

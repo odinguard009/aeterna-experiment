@@ -795,16 +795,7 @@
   "mechanics": [
    "Grand Field"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While Braved, this Brave becomes Cost 0.",
-   "During Spirit/Ultimate Brave (When Attacks)",
-   "Exhaust an opposing Spirit/Ultimate.",
-   "This effect can only be prevented by Heavy Armor/Ultra Armor.",
-   "During Nexus Brave Grand Field (Your Attack Step)",
-   "(At least four cores on this Nexus) When your \"Winged Beast\" family Spirit/Ultimate attacks, put one core from the Void to your Reserve.",
-   "This effect doesn't stack."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 4000,
    "on": [
@@ -816,7 +807,52 @@
      "t": "N"
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_COST_ZERO",
+    "to": "self"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "pierce": "ultra"
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "nexusBrave": true,
+    "noStack": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "familyAll": [
+      "Winged Beast"
+     ]
+    },
+    "if": {
+     "oppTurn": false,
+     "selfIs": {
+      "type": "Nexus",
+      "coresGe": 4
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS50-077",

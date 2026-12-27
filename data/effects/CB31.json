@@ -873,7 +873,6 @@
   "id": "CB31-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "When your Spirits would Clock Up, you can activate it treating your (Soul Core) as being sent to the Reserve. When you've done so, once per turn, your counters +2. Then, you can draw a card.",
    "Contract Pre-Advent Flash Clock Up (When Attacks)",
@@ -882,13 +881,14 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB31-CX02",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2] (Start of Your Attack Step)",
    "(Can't Stack) For every four cards in the opposing Hand, you can put a core from the Void to any of your \"Kamen\" family Spirits.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -897,13 +897,14 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB31-CX03",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "When you Contract Advent onto this Spirit, you can pay one cost to summon a \"Baron\"/\"Arms\" from your Hand with a cost equal or inferior to this Spirit's cost.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
@@ -912,13 +913,14 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB31-CX04",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "When any \"Kamen\" & \"Magician\" family card is put onto your Removed Zone, during this turn, you can give an opposing Spirit/Ultimate -3000 BP, and return it to the deckbottom when it is brought to 0 BP. Then, (Once per Turn: Same Name) your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -927,7 +929,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB31-RV001",

@@ -1687,10 +1687,17 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on the Left/Right (When Destroyed) Separate the destroyed Spirit, and only that Spirit returns to your Hand."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ],
+    "braved": true
+   }
   ]
  },
  {

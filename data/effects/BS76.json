@@ -2375,6 +2375,36 @@
   }
  },
  {
+  "id": "BS76-CX01",
+  "fxComplete": false,
+  "residual": [
+   "FArule",
+   "Contract Pre-Advent/Nexus [LV1] (When Deployed/Attacks) Your counter can +1. Then, you can send two cards from your decktop to the Trash. When you've done so, you can send a core from the opposing Field to the Reserve.",
+   "Contract Pre-Advent/Nexus [LV1] (Once per Turn: Same Name) When any Purple card is sent from your Hand/Deck to the Trash, you can summon from your Trash without paying the cost a Purple \"Bannerace\" family card with a cost equal or inferior to this Spirit/Nexus'."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BS76-CX02",
+  "fxComplete": false,
+  "residual": [
+   "FArule",
+   "Soul State Contract Pre-Advent/Nexus [LV1] (Your Attack Step) (Can't Stack) When your \"Bannerace\" family Brave Spirit attacks, you can put a core from the Void to that target. Then, your counter can +1.",
+   "Contract Pre-Advent/Nexus [LV1] (When Advents/Deployed) Your counter can +1. Then, (Once per Turn: Same Name) you can discard any number of cards from your Hand. When this effect discards any Green \"Bannerace\" family card, for each card discarded via this effect, draw a card. The opponent can't activate effects via this effect."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BS76-CX03",
+  "fxComplete": false,
+  "residual": [
+   "FArule",
+   "Contract Pre-Advent/Nexus [LV1] (When Deployed/Attacks) You can send out one of your \"Platinum Bug\" Tokens. When you do, once per turn, you can send the target out putting cores from the Void onto it, equal to its LV1 cost.",
+   "Contract Pre-Advent/Nexus [LV1] When your Flag Contract Advent, or send out \"Platinum Bug\", your counter can +1. (Max. up to 10 counters.) Then, if you have Flag Contract Advented, you can destroy one of your \"Platinum Bug\". When you've done so, return an opposing Burst to the deckbottom."
+  ],
+  "contract": true
+ },
+ {
   "id": "BS76-X01",
   "mechanics": [
    "CONTRACT ADVENT",

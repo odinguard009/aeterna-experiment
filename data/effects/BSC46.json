@@ -740,7 +740,6 @@
   "fxComplete": false,
   "residual": [
    "[Team: Twilight Gothic]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Main Step)",
    "Once per turn, by discarding a \"Witch Quartet\", or a Magic card with Song from your Hand, draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -749,14 +748,15 @@
   "overCount": {
    "count": 1,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BSC46-CX02",
   "fxComplete": false,
   "residual": [
    "[Teams: Pretty Animals/Absolutes]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "When your counter increases via this Spirit's effect, you can send a card from the opposing decktop to the Trash. If that card has a cost equal or inferior to this Spirit's, draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -765,14 +765,15 @@
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BSC46-CX03",
   "fxComplete": false,
   "residual": [
    "[Teams: Hyakka Ryouran/Absolutes]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent (Your Turn)",
    "Fulfill one of the Team conditions of your Diva Rush. Also, while you have ten counters or more, all your \"Diva\" family Spirits are unaffected by opposing Spirit effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -781,7 +782,24 @@
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "BSC46-CX04",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Grand Siesta) (This Nexus can only hold up to 6 cores)}}",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "Contract Field [LV1][LV2]",
+   "(Once per Turn: Same Name) When your Grand Siesta Spirit exhausts, you can +1 counter, and you can return from your Trash a Spirit card with Mani but with a different Stage Name to the Spirit that exhausts to the Hand.",
+   "{{cs|4}} [LV2] Flash - (Your Attack Step)",
+   "(Send four cores from this Nexus to the Void) During this battle, one of your Spirits with Mani gains an extra Yellow symbol."
+  ],
+  "contract": true
  },
  {
   "id": "BSC46-RV001",

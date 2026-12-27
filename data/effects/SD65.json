@@ -17,7 +17,6 @@
   "id": "SD65-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "{{Sumcon|Your Life is at two or more}}",
    "Soul StateContract Pre-Advent/Ultimate [LV3][LV4]",
    "(Can't Stack) When your cores or the opposing cores are sent to the Void/Trash from the Life/Field/Reserve/Trash by your \"Evil God\" family effects, your counters +2. Also, if that's a \"DemonLord\" effect, you can draw a card.",
@@ -27,7 +26,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD65-RV001",

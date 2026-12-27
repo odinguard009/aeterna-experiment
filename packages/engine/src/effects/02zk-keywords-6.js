@@ -1,7 +1,7 @@
 /* Keywords, part 6 (v0.284.0). docs/ai/effect-format.md, "Schema 701". */
 /* STATIC BRAVE_COST_ZERO to self, on a Brave: "while combined, this Brave is Cost 0" (read by ccost) */
-STATIC_FLAGS.push('BRAVE_COST_ZERO'); STATIC_PARSE.BRAVE_COST_ZERO = STATIC_PARSE.ADVENT_ANY;
-const braveCost0 = b => (CARDS[b.id].effects || []).some(e => e.flag === 'BRAVE_COST_ZERO');
+STATIC_FLAGS.push('BRAVE_COST_ZERO'); STATIC_PARSE.BRAVE_COST_ZERO = (e, o) => { if (e.to !== 'self' || (e.match != null && !(e.match.type && Object.keys(e.match).length === 1))) return 'needs to:"self" (and a "match" with only the type of the card it is combined with)'; if (e.match) o.match = e.match; return null; };
+const braveCost0 = (b, host) => (CARDS[b.id].effects || []).some(e => e.flag === 'BRAVE_COST_ZERO' && (!e.match || (!!host && CARDS[host.id].type === e.match.type)));
 /* ACCEL costIf {cost, if}: "during <condition> the Accel cost of this card is N" (the reduction still applies) */
 const costIfOK = v => !!v && Number.isInteger(v.cost) && v.cost >= 0 && v.cost <= 15 && !!v.if && !parseCond(v.if).error;
 /* conditions: trashCoresGe n = n or more cores in your Trash, the Soul Core included; handSrc [types] = the opposing Hand grew by the effect of a card of these types (OPP_HAND_UP; a braved effect counts as
@@ -114,7 +114,7 @@ FX_ACTIONS.OPP_CORES_DOWN_TO = { chk: a => kwKeys(a, ['n', 'banish']) && Number.
 { const X = FX_ACTIONS.BOUNCE_OPP, { chk, run } = X, bare = a => { const q = Object.assign({}, a); delete q.perBrave; return q; }, k = c => { const s = c.ctx.subject || c.ctx.attacker || c.src; return s ? bravesOf(s).length : 0; };
   X.chk = a => (a.perBrave == null || (a.perBrave === true && a.n == null && !a.all)) && chk(bare(a)); const can = X.can; X.can = (c, a) => a && a.perBrave ? k(c) > 0 && can(c, bare(a)) : can(c, a); X.run = (c, a) => a.perBrave ? run(c, Object.assign(bare(a), { n: k(c) })) : run(c, a); }
 /* STATIC IMMORTALITY to self: costIn [costs] | family | match: which destroyed Spirit of yours lets this card come from the Trash (match: Nether Immortality; a Nexus is deployed) */
-STATIC_PARSE.IMMORTALITY = (e, o) => { const ci = e.costIn, fam = e.family; if ([ci, fam, e.match].filter(x => x != null).length !== 1) return 'needs one of "costIn", "family", "match"';
+STATIC_PARSE.IMMORTALITY = (e, o) => { const ci = e.costIn, fam = e.family; if ([ci, fam, e.match].filter(x => x != null).length !== 1 || (e.mirage != null && e.mirage !== true)) return 'needs one of "costIn", "family", "match" (and "mirage": true)'; if (e.mirage) o.mirage = true;
   if (e.match) { o.match = e.match; return hasMatch(e.match) ? null : '"match" is empty'; }
   if (ci != null) { o.costIn = ci; return Array.isArray(ci) && ci.length && ci.length <= 8 && ci.every(x => Number.isInteger(x) && x >= 0 && x <= 30) ? null : '"costIn" must be a list of costs 0-30'; }
   o.family = fam; return typeof fam === 'string' && fam && fam.length <= 60 ? null : '"family" must be a family name'; };

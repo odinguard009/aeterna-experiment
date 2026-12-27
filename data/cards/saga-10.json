@@ -15507,16 +15507,7 @@
   "mechanics": [
    "Grand Field"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While Braved, this Brave becomes Cost 0.",
-   "During Spirit/Ultimate Brave (When Attacks)",
-   "Exhaust an opposing Spirit/Ultimate.",
-   "This effect can only be prevented by Heavy Armor/Ultra Armor.",
-   "During Nexus Brave Grand Field (Your Attack Step)",
-   "(At least four cores on this Nexus) When your \"Winged Beast\" family Spirit/Ultimate attacks, put one core from the Void to your Reserve.",
-   "This effect doesn't stack."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
@@ -15529,7 +15520,52 @@
      "t": "N"
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_COST_ZERO",
+    "to": "self"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "pierce": "ultra"
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "nexusBrave": true,
+    "noStack": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "familyAll": [
+      "Winged Beast"
+     ]
+    },
+    "if": {
+     "oppTurn": false,
+     "selfIs": {
+      "type": "Nexus",
+      "coresGe": 4
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS50-077",
@@ -23446,15 +23482,7 @@
   "mechanics": [
    "Grand Field"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While braved to an Ultimate, this Brave becomes Cost 0.",
-   "During Spirit/Ultimate Brave (When Attacks)",
-   "During this turn, give an opposing Spirit -5000 BP, and, once per turn, refresh this Spirit/Ultimate.",
-   "When this effect brings it to 0 BP, return it to the Hand.",
-   "During Nexus Brave Grand Field",
-   "Your “BP- effect” decreases 3000 further."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
@@ -23470,7 +23498,45 @@
      ]
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_COST_ZERO",
+    "to": "self",
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroHand": true
+     },
+     {
+      "do": "ONCE",
+      "key": "rf",
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "nexusBrave": true,
+    "kind": "bpMinus",
+    "n": 3000
+   }
+  ]
  },
  {
   "id": "BS51-RV009",

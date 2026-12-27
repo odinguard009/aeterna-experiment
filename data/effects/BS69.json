@@ -3399,7 +3399,8 @@
    "Then, destroy an opposing Spirit/Ultimate with a cost equal or inferior to your number of counters.",
    "Contract Field [LV2]",
    "While every card in your Trash is in \"Devotee\"/\"Roaring Azure\"/\"Grandwalker\" families, for both players, instead of exhausting Spirits/Ultimates to attack/block, heavy exhaust them."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS69-NX01",

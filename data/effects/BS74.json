@@ -3907,7 +3907,8 @@
    "{{cs|1}} [LV1] Flash -",
    "(Once per turn, send one core from this Nexus to the Void) Your counter +1.",
    "Then, by destroying a \"Nether\" Spirit/Ultimate you control, your counter +1."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS74-CX03",

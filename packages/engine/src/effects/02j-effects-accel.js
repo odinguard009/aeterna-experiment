@@ -11,7 +11,7 @@
    trigger SILVER_WHEEL ("when you activate Silver Wheel") fires on your field cards and on zone:"hand" cards.
    --------------------------------------------------------------------- */
 const accelList = card => (card && card.effects || []).map((e, idx) => ({ e, idx })).filter(x => x.e.trigger === 'ACCEL');
-const accelCost = (p, e) => Math.max(0, (e.costIf && fxIf(p, G.p[other(p.key)], e.costIf.if, {}) ? e.costIf.cost : e.cost) - (e.reduction ? reductionOf({ reduction: e.reduction }, fieldSymbols(p, false, true)) : 0));
+const accelCost = (p, e, i) => (e = accelAs(p, e, i), Math.max(0, (e.costIf && fxIf(p, G.p[other(p.key)], e.costIf.if, {}) ? e.costIf.cost : e.cost) - (e.reduction ? reductionOf({ reduction: e.reduction }, fieldSymbols(p, false, true)) : 0)));
 const accelMainStep = p => !!G && !G.over && G.active === p.key && (G.step === 4 || (G.format === 'standard' && G.step === 6));
 /* timing 'MAIN' = your Main Step (Main and Flash Accel), 'FLASH' = a Flash Timing (Flash Accel only) */
 function accelOK(p, inst, idx, timing) {
@@ -23,7 +23,7 @@ function accelOK(p, inst, idx, timing) {
   if (accelHandLock(p) || (e.once && usedThisTurn(p, inst, idx, e))) return false;
   const opp = G.p[other(p.key)], ctx = {};
   if (!fxIf(p, opp, e.if, ctx)) return false;
-  if (accelCost(p, e) > coresAvailable(p)) return false;
+  if (accelCost(p, e, inst) > coresAvailable(p)) return false;
   return fxCan({ p, opp, src: inst, ctx }, e);
 }
 function accelSources(p, timing) {
@@ -31,10 +31,10 @@ function accelSources(p, timing) {
   for (const h of p.hand) for (const { e, idx } of accelList(CARDS[h.id])) if (accelOK(p, h, idx, timing)) out.push({ inst: h, idx, e });
   return out;
 }
-const accelLabel = (p, x) => `⚡ Accel: ${CARDS[x.inst.id].name} (Pay ${accelCost(p, x.e)}) — ${fxDescribe(x.e)}`.slice(0, 150);
+const accelLabel = (p, x) => `⚡ Accel: ${CARDS[x.inst.id].name} (Pay ${accelCost(p, x.e, x.inst)}) — ${fxDescribe(x.e)}`.slice(0, 150);
 async function useAccel(p, inst, idx, plan, timing) {
   if (!accelOK(p, inst, idx, timing || (accelMainStep(p) ? 'MAIN' : 'FLASH'))) return false;
-  const card = CARDS[inst.id], e = card.effects[idx], c = accelCost(p, e), opp = G.p[other(p.key)];
+  const card = CARDS[inst.id], e = card.effects[idx], c = accelCost(p, e, inst), opp = G.p[other(p.key)];
   removeFrom(p.hand, inst);
   payCost(p, c, plan);
   if (e.once) markUsed(p, inst, idx, e);
@@ -59,11 +59,11 @@ async function summonFromRemoved(p, inst) {
   return ok;
 }
 /* v0.183 Immortality: when your Spirit is destroyed in an Attack Step, an Immortality Spirit card in your Trash whose printed Cost / family matches can be summoned by paying its cost */
-const immortalCands = (p, dead) => { const k = CARDS[dead.id]; return p.trash.filter(x => (isSpiritForm(CARDS[x.id]) || CARDS[x.id].type === 'Nexus') && (CARDS[x.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'IMMORTALITY' && (e.match ? fxMatch(k, e.match, dead) : e.costIn ? e.costIn.includes(k.cost) : (k.families || []).includes(e.family))) && canPlacePaid(p, x)); };
+const immortalCands = (p, dead) => { const k = CARDS[dead.id]; return p.trash.filter(x => (isSpiritForm(CARDS[x.id]) || CARDS[x.id].type === 'Nexus') && (CARDS[x.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'IMMORTALITY' && (e.match ? fxMatch(k, e.match, dead) : e.costIn ? e.costIn.includes(k.cost) : (k.families || []).includes(e.family))) && (canPlacePaid(p, x) || immortalMirage(p, x))); };
 async function immortalOffer(p, dead) {
   const L = immortalCands(p, dead); if (!L.length) return;
   const pick = await chooseCard({ p }, L, 'Immortality', `Pay the cost to summon an Immortality Spirit card from your Trash (${CARDS[dead.id].name} was destroyed).`, true);
-  if (!pick) return;
+  if (!pick || await immortalSet(p, pick)) return;
   log(`${who(p)} ${p.cpu ? 'summons' : 'summon'} ${CARDS[pick.id].name} from the Trash (Immortality).`);
   await summonPaid(p, pick);
 }
@@ -71,7 +71,7 @@ async function immortalOffer(p, dead) {
 async function humanAccel(inst, idx, timing) {
   const p = G.p.player, x = { inst, idx, e: CARDS[inst.id].effects[idx] };
   if (!accelOK(p, inst, idx, timing)) return null;
-  const c = accelCost(p, x.e); let plan = null;
+  const c = accelCost(p, x.e, x.inst); let plan = null;
   if (wantPayChoice(p, c, 0)) { plan = await askPayment(p, CARDS[inst.id], c, 0); if (!plan) return null; }
   return { inst, idx, plan };
 }
@@ -97,14 +97,14 @@ function cpuAccelScore(p, x, att, blk) {
 }
 async function cpuAccelMain(p) {
   for (let g = 0; g < 3 && !G.over; g++) {
-    const L = accelSources(p, 'MAIN').filter(x => !x.e.cpuSkip && x.e.timing.includes('MAIN') && accelCost(p, x.e) <= reserveTotal(p))
+    const L = accelSources(p, 'MAIN').filter(x => !x.e.cpuSkip && x.e.timing.includes('MAIN') && accelCost(p, x.e, x.inst) <= reserveTotal(p))
       .map(x => ({ x, sc: cpuAccelScore(p, x, null, null) })).filter(y => y.sc > 0).sort((a, b) => b.sc - a.sc);
     if (!L.length) break;
     await useAccel(p, L[0].x.inst, L[0].x.idx, null, 'MAIN');
   }
 }
 function cpuAccelFlash(p, att, blk) {
-  const L = accelSources(p, 'FLASH').filter(x => !x.e.cpuSkip && accelCost(p, x.e) <= reserveTotal(p))
+  const L = accelSources(p, 'FLASH').filter(x => !x.e.cpuSkip && accelCost(p, x.e, x.inst) <= reserveTotal(p))
     .map(x => ({ x, sc: cpuAccelScore(p, x, att, blk) })).filter(y => y.sc >= 7).sort((a, b) => b.sc - a.sc);
   return L.length ? { accel: { inst: L[0].x.inst, idx: L[0].x.idx, plan: null } } : null;
 }

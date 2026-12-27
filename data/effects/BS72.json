@@ -2500,7 +2500,8 @@
    "Revive [Main](Once per Turn: Same Name) You can deploy this card from Soul State.",
    "[LV1][LV2] Contract Skill: 2 [Your Main Step] (Once per Turn) Send two cores from this Nexus to the Void; your counters +2. Then reveal three cards from your decktop. Among them, you can pay one cost to summon a \"Devotee\"/\"Martial\" family Saga Brave card. Return any remaining cards to either the decktop or deckbottom.",
    "[LV2] Contract Field: This Nexus can brave with up to two Braves. Also, all your \"Martial\" family Spirits are treated as During Brave, and gain all the During Spirit Brave effects of all \"Devotee\"/\"Martial\" family Braves that are braved to this Nexus."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS72-CX02",
@@ -2633,7 +2634,8 @@
    "Then, during this step, all your \"Machine Beast\" family Spirits/Nexuses, and all your \"Artemis\" Grandwalker Nexuses gain an extra White symbol.",
    "Contract Field [LV2] (Either Attack Step)",
    "Once per turn, when your \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirits would leave the Field due to opposing effects, by sending three cores from this Nexus to the Void, return one of those targets to the Hand."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS72-X01",
@@ -2817,15 +2819,7 @@
   "mechanics": [
    "Contract Field"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and can't attack/block while in Spirit condition.",
-   "During Right Brave with Spirit (When Attacks/Blocks)",
-   "You can return an opposing Spirit/Ultimate to the deckbottom.",
-   "Then, +1 core to one of your Grandwalker Nexuses.",
-   "During Left Brave with Nexus Contract Field (Either Attack Step)",
-   "All your \"Devotee\"/\"Concluser\" family Spirits gain +5000 BP, and are unaffected by opposing Nexus effects."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 5000,
    "on": [
@@ -2844,6 +2838,77 @@
      "contract": true
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "grandwalker": true
+      }
+     }
+    ],
+    "braved": true,
+    "braveSide": "R",
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "STATIC",
+    "to": "own",
+    "bp": 5000,
+    "nexusBrave": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "nexusBrave": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    },
+    "from": {
+     "types": [
+      "Nexus"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  }
 ]

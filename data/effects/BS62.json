@@ -2052,7 +2052,9 @@
      "advented": true
     }
    }
-  ]
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS62-CP02",
@@ -2088,27 +2090,29 @@
   "id": "BS62-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] The cores on opposing Spirits that are destroyed via BP comparison with your Red-only Spirits are sent to the Trash instead of Reserve. Also, (Can't Stack) when cores are sent from your Trash to Spirits via your \"Scarlet Flame\" effects, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Summoned/Attacks) Besides , send a core from your Trash to this Spirit."
   ],
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS62-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your Spirits with AFO are summoned, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Your Turn) Once per turn, you can return an \"Azure Wave\" family Spirit card from your Trash to the Hand. Then, you can summon a Cost 3 or less Spirit card with AFO from your Hand, without paying the cost."
   ],
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS62-X01",

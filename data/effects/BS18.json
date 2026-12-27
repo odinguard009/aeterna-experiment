@@ -924,11 +924,72 @@
   "mechanics": [
    "Burst Tribute"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|tribute|After your Life is reduced}} By sending all cores from a \"Supreme Hero\" family Spirit you control to the Void, summon this card without paying the cost. After this effect resolves, put any number of cores from your Field/Reserve to your Life, until you have at most five Lives.",
-   "[LV2][LV3] (When Attacks/Blocks) By sending one of your Lives to this Spirit, during this turn, every Spirit you control gains +5000 BP.",
-   "[LV3] (After Your Burst Activates) Refresh this Spirit."
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "if": {
+    "ownCtrlMatch": {
+     "type": "Spirit",
+     "family": [
+      "Supreme Hero"
+     ]
+    }
+   },
+   "actions": [
+    {
+     "do": "BURST_TRIBUTE",
+     "tribute": {
+      "family": "Supreme Hero",
+      "to": "void"
+     }
+    },
+    {
+     "do": "LIFE_FILL",
+     "to": 5,
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "LIFE_TO_SELF",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "BP_PLUS",
+        "n": 5000,
+        "to": "own"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "BURST_USED",
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ],
+    "lv": [
+     3
+    ]
+   }
   ]
  },
  {

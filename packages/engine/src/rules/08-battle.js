@@ -207,6 +207,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   }
   checkDepletion(owner); checkDepletion(opp);
   io.view({ type: 'board' });
+  if (!G.over) await fireFx(owner, 'BURST_USED', null, { subject: b });
   await flushDerived();
   return true;
 }

@@ -663,6 +663,52 @@
   }
  },
  {
+  "id": "BSC50-CX01",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Astral Deity/Galaxian & Cost 3 or more, \"LT\") (Brave) (Astral Deity/Devotee & Nexus)}}",
+   "◆When your target Spirit/Brave/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1][LV2] (Your Main Step)",
+   "(Once per turn, send three cores from this Nexus to the Void) Your counters +3. Then, you can summon a Red \"Astral Deity\" family card, or a \"Devotee\" family Brave card from your Hand, treating all reduction symbols as fulfilled.",
+   "Contract Field [LV2] (Start of Your Attack Step)",
+   "(Can't Stack) Besides (Soul Core), send up to one core for every counter you have from your Trash to any of your \"Apollo\"/\"LT\" Spirits/Nexuses. When four or more cores are sent via this effect, you can draw a card."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC50-CX02",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Superstar/Astral Dragon & Cost 3 or more) (\"Bashin Dan\" & Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "This card/Nexus is also treated as \"Viole Mai\".",
+   "Contract Field [LV1]",
+   "(At least three cores on this Nexus) Your \"Astral Dragon\"/\"Superstar\" family effects that target the opposing Field are treated as colorless, and the limit of their \"BP Destruction effects\" increase by +5000.",
+   "{{cs|3}} [LV1] (Your Main Step)",
+   "(Once per turn, send three cores from this Nexus to the Void) Either return a \"Wurm\" from your Trash to your Hand, or deploy a \"Bashin Dan\"/\"Viole Mai\" from your Trash by paying one cost."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC50-CX03",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Astral Deity/Galaxian & Cost 3 or more, \"LT\") (Brave) (Astral Deity/Devotee & Nexus)}}",
+   "◆When your target Spirit/Brave/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|4}} [LV1][LV2] Flash -",
+   "(Once per turn, send four cores from this Nexus to the Void) You can reveal one card from your decktop. If that's a White \"Astral Soul\"/\"Astral Deity\" family card, you can summon it, without paying the cost. Add any remaining card to the Hand. Core Charge doesn't activate via this effect. Then, (Once per Turn: Same Name), your counters +4.",
+   "Contract Field [LV2]",
+   "When the \"Hand/Deck Returning\" effects of your \"Strike\" would activate, by exhausting this Nexus, that effect can't be prevented by opposing effects."
+  ],
+  "contract": true
+ },
+ {
   "id": "BSC50-X02",
   "fxComplete": true,
   "manifest": {

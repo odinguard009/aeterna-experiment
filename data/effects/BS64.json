@@ -1987,40 +1987,43 @@
   "id": "BS64-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1 (Max. +6). Also, when an opposing Spirit/Ultimate attacks, by discarding a \"Scarlet Flame\" family card from your Hand, during this battle, your Life can't be reduced by opposing 15000 BP or less Spirits/Ultimates.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's."
   ],
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS64-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "When your \"Jade Thunder\" family card is summoned/deployed, you can put this card from your Hand onto the Removed Zone. When you've done so, your counters +2. Also, (Once per Game: Same Name), put two cores from the Void to your Life.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attack/Blocks) Your counters +2. Then, you can summon/deploy a Green-only Spirit card/Nexus card with a cost equal or inferior to this Spirit's from your Hand/Removed Zone, without paying the cost."
   ],
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS64-CX03",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1. (Max. +6) Also, when you Contract Advent onto this Spirit, put a core from the Void to this Spirit, and discard an opposing Burst.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, this Spirit can't be blocked by opposing Spirits/Ultimates with a cost equal or inferior to this Spirit's."
   ],
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS64-X01",

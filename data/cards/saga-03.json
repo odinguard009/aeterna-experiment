@@ -20010,14 +20010,75 @@
   "mechanics": [
    "Burst Tribute"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|tribute|After your Life is reduced}} By sending all cores from a \"Supreme Hero\" family Spirit you control to the Void, summon this card without paying the cost. After this effect resolves, put any number of cores from your Field/Reserve to your Life, until you have at most five Lives.",
-   "[LV2][LV3] (When Attacks/Blocks) By sending one of your Lives to this Spirit, during this turn, every Spirit you control gains +5000 BP.",
-   "[LV3] (After Your Burst Activates) Refresh this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "if": {
+    "ownCtrlMatch": {
+     "type": "Spirit",
+     "family": [
+      "Supreme Hero"
+     ]
+    }
+   },
+   "actions": [
+    {
+     "do": "BURST_TRIBUTE",
+     "tribute": {
+      "family": "Supreme Hero",
+      "to": "void"
+     }
+    },
+    {
+     "do": "LIFE_FILL",
+     "to": 5,
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "LIFE_TO_SELF",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "BP_PLUS",
+        "n": 5000,
+        "to": "own"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "BURST_USED",
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ],
+    "lv": [
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS18-X012A",

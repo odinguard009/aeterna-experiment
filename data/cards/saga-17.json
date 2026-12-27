@@ -5720,7 +5720,8 @@
   "bicon": [
    "13"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BS76-CX02",
@@ -5757,7 +5758,8 @@
   "bicon": [
    "13"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BS76-CX03",
@@ -5794,7 +5796,8 @@
   "bicon": [
    "13"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BS76-X01",

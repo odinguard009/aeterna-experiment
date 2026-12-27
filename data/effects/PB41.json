@@ -171,7 +171,6 @@
   "id": "PB41-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Either Attack Step)",
    "Once per turn, you can pay one cost to summon from your Hand a \"Special Aircraft\" with a cost equal or inferior to your number of counters.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -180,7 +179,9 @@
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB41-RV002",

@@ -953,7 +953,6 @@
   "id": "CB29-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "When your \"School\" family Spirit is summoned/attacks, your counter +1. (Max. up to 10 counters) Then, once per turn, during this turn, an opposing Spirit can't attack/block.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2] Flash - (Either Attack Step)",
@@ -962,13 +961,14 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB29-CX02",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "Once per turn, when any Cost 5 or more card is returned from your Hand/Trash to the deck via your Blue-only effect, you can draw two cards. When you've done so, discard a card from your Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -977,7 +977,9 @@
   "overCount": {
    "count": 7,
    "bp": 8000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB29-X02",

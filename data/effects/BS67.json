@@ -319,10 +319,41 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 }} During Set (End of Your Attack Step) Once per turn, you can summon a Cost 5 or less Spirit card with \"Curse\"-named effects from your Trash, without paying the cost.",
-   "{{ii|Cost 3 or less}} (Either Attack Step) You can summon/set this card from the Trash when your Cost 3 or less Spirit is destroyed."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "purple": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "END_ATTACK",
+    "zone": "mirage",
+    "optional": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costLe": 5,
+       "keyword": "~Curse"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "match": {
+     "costLe": 3,
+     "type": "Spirit"
+    },
+    "mirage": true
+   }
   ]
  },
  {
@@ -1930,40 +1961,43 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your \"Blood Crystal\" family Spirit attacks, your counter +2 (Max. up to 10 counters). At the end of that Spirit's battle, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
   ],
   "overCount": {
    "count": 10,
    "bp": 10000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS67-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Opposing End Step) (Can't Stack) Your counter +1. Also, during this turn, if your Life wasn't reduced, your counter +2, and if you control this Spirit, draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Opposing Attack Step) This Spirit can block while exhausted. Also, while you have seven counters or more, when the opposing Spirit/Ultimate that this Spirit blocks is depleted/destroyed, send an opposing Life to the Reserve."
   ],
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS67-CX03",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash If the topmost card of your deck is facedown, flip it face-up (If that card is no longer the topmost card, flip it facedown). Then, once per turn, your counter +1, draw a card, then return a card from your Hand to decktop, face-up.",
    "Contract Pre-Advent/Spirit [LV1][LV2] When drawing a face-up \"Golden Cloud\" family card with a cost equal or inferior to your number of counters from your deck, instead of adding it to the Hand, you can summon it by paying one cost."
   ],
   "overCount": {
    "count": 4,
    "bp": 6000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS67-RV001",

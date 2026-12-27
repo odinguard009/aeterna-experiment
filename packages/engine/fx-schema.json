@@ -89,7 +89,8 @@
   "BRAVED",
   "OPP_EACH_STEP",
   "ACCEL_USED",
-  "OPP_BLOCKER_LOST"
+  "OPP_BLOCKER_LOST",
+  "BURST_USED"
  ],
  "conditions": [
   "advented",
@@ -415,7 +416,8 @@
   "DEPLETE_NO_FX",
   "REMAIN_DRAW",
   "NEGATE_USE",
-  "RETURN_LIFE"
+  "RETURN_LIFE",
+  "ACCEL_COST"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -517,6 +519,7 @@
   "lvLimit",
   "magic",
   "match",
+  "mirage",
   "mode",
   "n",
   "nexusBrave",
@@ -670,6 +673,7 @@
   "block",
   "brave",
   "burst",
+  "caSoul",
   "collab",
   "color",
   "colorlessIf",
@@ -977,6 +981,7 @@
     "zeroBottom",
     "zeroDestroy",
     "zeroDraw",
+    "zeroHand",
     "zeroRefresh"
    ]
   },
@@ -1030,6 +1035,11 @@
   "BURST_TAX": {
    "fields": [
     "n"
+   ]
+  },
+  "BURST_TRIBUTE": {
+   "fields": [
+    "tribute"
    ]
   },
   "BY": {
@@ -1647,7 +1657,8 @@
     "plusOppRemoved",
     "zeroBottom",
     "zeroDestroy",
-    "zeroDraw"
+    "zeroDraw",
+    "zeroHand"
    ]
   },
   "DRAW_BOTH": {
@@ -1920,6 +1931,11 @@
   "LIFE_COST_SHIELD": {
    "fields": [
     "costGe"
+   ]
+  },
+  "LIFE_FILL": {
+   "fields": [
+    "to"
    ]
   },
   "LIFE_GUARD": {

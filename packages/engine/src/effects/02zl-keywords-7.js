@@ -113,3 +113,58 @@ STATIC_FLAGS.push('RETURN_LIFE'); STATIC_PARSE.RETURN_LIFE = (e, o) => { if (e.t
   X.chk = a => a.nPer == null ? chk(a) : perOk(a.nPer) && a.n == null && a.upTo == null && a.all == null && chk(bare(a)); X.txt = a => txt(bare(a)) + (a.nPer ? ` (up to one for each of ${PER_TXT[a.nPer.type]})` : '');
   X.can = (c, a) => can(c, a.nPer ? bare(a) : a) && (!a.nPer || perCount(c.p, a.nPer, c.opp, c.ctx) > 0);
   X.run = async (c, a) => { if (!a.nPer) return run(c, a); const n = Math.min(20, perCount(c.p, a.nPer, c.opp, c.ctx)); if (n < 1) { c.ctx.did = false; return; } await run(c, bare(a, n)); }; }
+/* AWAKEN: "send any number of cores from your other Spirits to this Spirit", in the Reserve's place never (official Q&A BS33-010, BS25-002: a Spirit may give its last core and is depleted).
+   The CPU and the quick buttons only take the cores a Spirit can spare; "Choose the Spirits" takes any. */
+const awakenFrom = c => c.p.spirits.filter(x => x !== c.src && !isUlt(x) && !coreLocked(x) && x.cores > 0);
+/** @param {any} put {one(card), max?()} */
+async function takeCoresOf(c, L, put, what) {      // the human names the cards and the number, one card after the other
+  let moved = 0;
+  for (;;) {
+    const F = L().filter(x => x.cores > 0); if (!F.length) break;
+    const t = await fxPickTarget(c, F, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>${what}: tap a card that gives cores (glowing), or cancel to finish.`); if (!t) break;
+    let n = t.cores; if (n > 1) n = Number(await ask({ title: `✨ ${esc(CARDS[t.id].name)}`, peek: true, html: 'How many cores?', buttons: Array.from({ length: Math.min(n, 12) }, (_, i) => ({ label: String(i + 1), cls: 'primary', value: i + 1 })) }, c.p.key)) || 0;
+    n = Math.min(n, t.cores, put.max ? put.max() - moved : 99); if (n < 1) break;
+    for (let i = 0; i < n; i++) { t.cores--; put.one(t); moved++; } io.view({ type: 'board' }); if (put.max && moved >= put.max()) break;
+  }
+  return moved;
+}
+FX_ACTIONS.AWAKEN = { chk: a => kwKeys(a, []), txt: () => 'send any number of cores from your other Spirits to this Spirit',
+  can: c => fieldList(c.p).includes(c.src) && awakenFrom(c).some(x => !c.p.cpu || spare(x) > 0),
+  run: async c => {
+    const sp = x => Math.min(spare(x), x.cores), F = awakenFrom(c), max = F.reduce((t, x) => t + sp(x), 0), put = { one: x => { coreEv(c.p, 'core', x.uid, c.src.uid, 0); c.src.cores++; } }; /** @type {any} */ let n = max; let moved = 0;
+    if (!F.length || (c.p.cpu && !max)) { c.ctx.did = false; return; }
+    if (!c.p.cpu) { const opts = [1, 2, 3, max].filter((v, i, r) => v > 0 && v <= max && r.indexOf(v) === i);
+      n = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: 'Awaken: send how many cores from your other Spirits to this Spirit? (Quick numbers leave every Spirit on the Field.)', buttons: opts.map(k => ({ label: k === max && max > 3 ? `All spare (${k})` : String(k), cls: 'primary', value: k })).concat([{ label: 'Choose the Spirits', cls: 'purple', value: 'pick' }, { label: 'None', cls: 'cancel', value: 0 }]) }, c.p.key); }
+    if (n === 'pick') moved = await takeCoresOf(c, () => awakenFrom(c), put, 'Awaken');
+    else for (const x of F.slice().sort((p, q) => sp(q) - sp(p))) while (moved < (Number(n) || 0) && sp(x) > 0) { coreEv(c.p, 'core', x.uid, c.src.uid, moved); x.cores--; c.src.cores++; moved++; }
+    c.ctx.did = moved > 0; if (!moved) return;
+    log(`${CARDS[c.src.id].name}: Awaken, ${moved} core${moved === 1 ? '' : 's'} sent from other Spirits.`); coresSent(c.p, c.src, moved); checkDepletion(c.p); io.view({ type: 'board' }); } };
+/* STATIC ACCEL_COST {colors, cost, reduction} to own: "treat every <colour> Accel in your Hand as Cost N" (its own reduction symbols, nothing else of the card changes) */
+STATIC_FLAGS.push('ACCEL_COST'); STATIC_PARSE.ACCEL_COST = (e, o) => { if (e.to !== 'own' || !Array.isArray(e.colors) || !e.colors.length || !e.colors.every(x => COLORS.includes(x)) || !Number.isInteger(e.cost) || e.cost < 0 || e.cost > 12) return 'needs to:"own", "colors" and "cost" 0-12'; o.colors = e.colors.slice(); o.cost = e.cost; if (e.reduction) o.reduction = e.reduction; return null; };
+function accelAs(p, e, i) {
+  if (!i || !G || !p.hand.includes(i)) return e;
+  for (const f of fieldList(p)) for (const { e: q } of fxEntries(f)) if (q.trigger === 'STATIC' && q.flag === 'ACCEL_COST' && (!q.lv || q.lv.includes(lvNo(f))) && ccolors(CARDS[i.id], i).some(x => q.colors.includes(x)) && fxIf(p, G.p[other(p.key)], q.if || {}, { selfInst: f })) return { cost: q.cost, reduction: q.reduction };
+  return e;
+}
+/* IMMORTALITY mirage:true (Illusive Immortality): the card may also be set as your Mirage from the Trash, paying its Mirage cost (not the one set of the turn) */
+const immortalMirage = (p, x) => !!CARDS[x.id].mirage && (CARDS[x.id].effects || []).some(e => e.flag === 'IMMORTALITY' && e.mirage) && mirageCost(p, CARDS[x.id]) <= coresAvailable(p);
+async function immortalSet(p, x) {
+  if (!immortalMirage(p, x)) return false; const sum = canPlacePaid(p, x), c = mirageCost(p, CARDS[x.id]);
+  if (sum && (p.cpu || await ask({ title: `✨ ${esc(CARDS[x.id].name)}`, peek: true, html: 'Illusive Immortality: summon it, or set it as your Mirage?', buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: `Set as Mirage (Pay ${c})`, cls: 'purple', value: false }] }, p.key) !== false)) return false;
+  payCost(p, c, null); checkDepletion(p); await setMirageFree(p, x); return true;
+}
+/* trigger BURST_USED: "after your Burst activates" (when its effects have resolved; subject = the Burst card) */
+FX_TRIGGERS.push('BURST_USED'); FX_TRIGGER_TEXT.BURST_USED = 'After your Burst activates';
+/* BURST_TRIBUTE {tribute: {family | costGe, to}}: "by sending all cores of one of your <family> Spirits to the Void, summon this card" (Burst Tribute); official Q&A BS18-X01: without such a Spirit nothing of the Burst works.
+   LIFE_FILL {to}: "until your Life is <to>, send any number of cores from your Field / Reserve to your Life" (never the Soul Core) */
+FX_ACTIONS.BURST_TRIBUTE = { chk: a => kwKeys(a, ['tribute']) && !!a.tribute && ['void', 'trash'].includes(a.tribute.to) && (typeof a.tribute.family === 'string') !== Number.isInteger(a.tribute.costGe),
+  txt: a => `by sending all cores from one of your ${a.tribute.family || `Cost ${a.tribute.costGe} or more`} Spirits to the ${a.tribute.to === 'void' ? 'Void' : 'Trash'}, summon this card`,
+  can: (c, a) => tributeList(c.p, a).some(s => s !== c.src) && canPlaceFree(c.p, c.src), run: async (c, a) => { c.ctx.did = false; if (!FX_ACTIONS.BURST_TRIBUTE.can(c, a)) return; await tributePay(c.p, c.src, a.tribute); if (G.over || !canPlaceFree(c.p, c.src)) return; await summonFree(c.p, c.src); c.ctx.did = fieldList(c.p).includes(c.src); } };
+FX_ACTIONS.LIFE_FILL = { chk: a => kwKeys(a, ['to']) && Number.isInteger(a.to) && a.to >= 1 && a.to <= 10, txt: a => `until your Life is ${a.to}, send any number of cores from your Field / Reserve to your Life`,
+  can: (c, a) => c.p.life < a.to, run: async (c, a) => {
+    const p = c.p, sp = x => coreLocked(x) ? 0 : isGW(x) ? x.cores : Math.min(spare(x), x.cores), F = () => fieldList(p).filter(x => !coreLocked(x) && x.cores > 0), room = a.to - p.life, quick = Math.min(room, p.reserve.n + fieldList(p).filter(x => !isGW(x)).reduce((t, x) => t + sp(x), 0)); let k = 0;
+    /** @type {any} */ let n = quick; c.ctx.did = false; if (room < 1) return;
+    if (!p.cpu) n = await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, html: `Send how many cores to your Life? (Reserve first, then cores your Field cards can spare.)`, buttons: /** @type {any[]} */ (Array.from({ length: quick }, (_, i) => ({ label: String(quick - i), cls: 'primary', value: quick - i }))).concat([{ label: 'Choose the cards', cls: 'purple', value: 'pick' }, { label: 'None', cls: 'cancel', value: 0 }]) }, p.key);
+    if (n === 'pick') k = await takeCoresOf(c, F, { one: () => { p.life++; }, max: () => room }, 'To your Life');
+    else { n = Math.min(Number(n) || 0, quick); while (k < n && p.reserve.n > 0) { p.reserve.n--; p.life++; k++; } for (const x of fieldList(p).filter(x => !isGW(x))) while (k < n && sp(x) > 0) { x.cores--; p.life++; k++; } }
+    c.ctx.did = k > 0; if (!k) return; log(`${CARDS[c.src.id].name}: ${k} core${k === 1 ? '' : 's'} go to ${poss(p)} Life.`); checkDepletion(p); io.view({ type: 'board' }); await fireFx(p, 'LIFE_UP', null, {}); } };

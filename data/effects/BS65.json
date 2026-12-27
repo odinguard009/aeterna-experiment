@@ -1722,46 +1722,48 @@
   "id": "BS65-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Opposing Attack Step) While there are two or more \"Blood Crystal\" family cards in your Removed Zone, your Life can't be reduced by opposing effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can put a Cost 7 or less \"Blood Crystal\" family card from your Hand onto the Removed Zone. Activate one of the (When Attacks) effects written on that card you put via this effect as this Spirit's effect, ignoring During Brave and levels."
   ],
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS65-CX02",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] When you're using \"Golden Cloud\" family Magic card, fulfill one of its reduction symbols. After that Magic effect resolves, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks) You can immediately use one of the Main/Flash effects of a Magic card with Vision that has a cost equal or inferior to this Spirit's from your Hand, without paying the cost."
   ],
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS65-CX03",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1. (Max. +6) Also, for every ten cards in the opposing Trash, this Sprit gains an extra Blue symbol.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's, and discard two cards from the opposing decktop."
   ],
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS65-CX04",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "{{Sumcon|You control no Spirits & have 0 Spirit cards in your Trash}}",
    "Contract Pre-Advent/Ultimate [LV3][LV4]",
    "Once per turn, when your Ultimate Trigger hits, you can refresh an Ultimate you control, and you can send the  from your Trash to the Reserve.",
@@ -1772,7 +1774,9 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS65-X02",

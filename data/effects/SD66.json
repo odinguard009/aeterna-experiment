@@ -268,7 +268,6 @@
   "id": "SD66-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - Toppa Awaken",
    "You can put any number of cores from your Reserve/Field to a \"Scarlet Flame\" family Spirit/Nexus you control. (Once per Turn: Same Name) When cores are put via this effect, your counter +1. Also, if it's your Attack Step, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
@@ -277,7 +276,9 @@
   "overCount": {
    "count": 1,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD66-RV001",

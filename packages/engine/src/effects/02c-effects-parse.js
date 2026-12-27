@@ -44,8 +44,8 @@ async function summonPaid(p, inst, opts) {                  // official: "summon
   if (!G.over && fieldList(p).includes(inst)) await fireFx(p, 'SUMMONED', inst, opts && opts.noFx ? { noSelfFx: true } : undefined);
   return true;
 }
-async function tributePay(p, inst) {      // v0.182 Tribute: after the cost is paid, send all cores of one of your matching Spirits to the Trash/Void (a Soul Core stays and returns to the Reserve when it depletes)
-  const k = CARDS[inst.id], L = tributeList(p, k).filter(s => s !== inst);
+async function tributePay(p, inst, by) {      // v0.182 Tribute: after the cost is paid, send all cores of one of your matching Spirits to the Trash/Void (a Soul Core stays and returns to the Reserve when it depletes)
+  const k = by ? { tribute: by } : CARDS[inst.id], L = tributeList(p, k).filter(s => s !== inst);
   if (!k.tribute || !L.length) return;
   const safe = s => !s.exhausted && flagActive(p, 'TRIBUTE_SAFE', s), s = p.cpu ? L.slice().sort((a, b) => (Number(safe(b)) - Number(safe(a))) || totalCores(a) - totalCores(b))[0] : await chooseCard({ p }, L, 'Tribute', `Send all cores from one of your Spirits to the ${k.tribute.to === 'void' ? 'Void' : 'Trash'}.`, false);   // shortcut: the human pick is by card id, so same-name Spirits are not told apart; upgrade with a uid pick if it matters
   if (safe(s)) { s.exhausted = true; log(`${CARDS[inst.id].name}: Tribute, ${CARDS[s.id].name} is exhausted instead (its cores count as sent).`); await fireFx(p, 'TRIBUTED', s); return; }      // v0.183 TRIBUTE_SAFE
@@ -326,7 +326,7 @@ function parseEffects(arr) {
       }
     } else if (e.trigger === 'STATIC') {
       if (!Number.isInteger(e.bp) || e.bp === 0 || Math.abs(e.bp) > 30000) return { error: 'STATIC effect needs a whole-number "bp"' };
-      o.bp = e.bp; o.to = e.to === 'own' ? 'own' : 'self'; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.attackingOnly) o.attackingOnly = true; if (e.blockingOnly) o.blockingOnly = true; if (e.fightingOnly === true) o.fightingOnly = true; if (e.noStack === true) o.noStack = true; if (e.targetRefreshed === true) o.targetRefreshed = true; if (e.other === true && e.to === 'own') o.other = true; if (e.braved === true) o.braved = true; if (e.braveSide) o.braveSide = e.braveSide;
+      o.bp = e.bp; o.to = e.to === 'own' ? 'own' : 'self'; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.attackingOnly) o.attackingOnly = true; if (e.blockingOnly) o.blockingOnly = true; if (e.fightingOnly === true) o.fightingOnly = true; if (e.noStack === true) o.noStack = true; if (e.targetRefreshed === true) o.targetRefreshed = true; if (e.other === true && e.to === 'own') o.other = true; if (e.braved === true) o.braved = true; if (e.nexusBrave === true) o.nexusBrave = true; if (e.braveSide) o.braveSide = e.braveSide;
       if (e.per != null) { if (!perOk(e.per) || (o.to !== 'self' && o.to !== 'own')) return { error: 'STATIC "per" must look like {"type":"Spirit","family":"X"} (to: self or own)' }; o.per = JSON.parse(JSON.stringify(e.per)); }   // v0.72
       if (e.besides === true) { if (!o.per) return { error: 'STATIC "besides" needs per' }; o.besides = true; }      // v0.195 "Besides this Spirit, for each X ..."
       if (e.perCores === true) { if (o.to !== 'self' || o.per) return { error: 'STATIC "perCores" needs to: self and no per' }; o.perCores = true; }

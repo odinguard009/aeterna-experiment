@@ -83,7 +83,7 @@ voidCore
 ## packages/engine/src/effects/02r-effects-actions-deck.js (150 lines, ~5.8k tokens)
 
 
-## packages/engine/src/effects/02s-effects-actions-soul.js (274 lines, ~8.1k tokens)
+## packages/engine/src/effects/02s-effects-actions-soul.js (257 lines, ~7.8k tokens)
 trashSoulToo, leaveHook, sealHolder
 
 ## packages/engine/src/effects/02t-effects-actions-opp.js (340 lines, ~10.1k tokens)
@@ -125,8 +125,8 @@ kwKeys, asIfReturned, isSoulBurst, reactNow, zeroCounter, atPasses, FX_COND3
 ## packages/engine/src/effects/02zf-keywords-2.js (160 lines, ~5k tokens)
 fxEntries, SHARE_IDS, shareIds, sharedFx, fieldMagOn, nMatchOk, FX_COND4, lifeLim, lifeLimUse, sumLocked, fdDrop, fdHosts, fdCount, fdMatch, BUNSHIN_ID, ultHandBurst, DISPERSE_N, disperse, kageCards, kageAll, kageOut
 
-## packages/engine/src/effects/02zg-advent.js (121 lines, ~3.7k tokens)
-advKey, advUsed, advNamed, oppSoulAt, ownSoulAt, fieldSpare, overTargets, overPay, overCores, reloadJoin, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores
+## packages/engine/src/effects/02zg-advent.js (129 lines, ~3.9k tokens)
+advKey, advUsed, advNamed, oppSoulAt, ownSoulAt, fieldSpare, overTargets, overPay, overCores, reloadJoin, cadvFree, advTiming, soulAdventOK, cadvSources, soulAdvTargets, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores
 
 ## packages/engine/src/effects/02zh-keywords-3.js (100 lines, ~3.1k tokens)
 teamCount, FX_COND5, _clBusy, coreLocked, laterFx, bravedLater, attackAgain, noHand
@@ -137,13 +137,13 @@ GIVE_IDS, giveIds, TAX_MORE, voidPool, taxesOn, eachStepFx, fieldMagN, FX_COND6,
 ## packages/engine/src/effects/02zj-keywords-5.js (171 lines, ~5.9k tokens)
 ADV_FX, advAny, isAdvented, twinkleSeal, advCardPairs, resummonUnder, nextSeat, extraAttack, coreFrozen, coresFrozen, coreCap, burstTaxN, payBurstTax, stepOff, oddPlan, oddStep, oddBody, exhByBattle, fxSafe, accelHandLock, FX_COND7, accelFree, sameCostSets, advCost
 
-## packages/engine/src/effects/02zk-keywords-6.js (203 lines, ~8.9k tokens)
+## packages/engine/src/effects/02zk-keywords-6.js (203 lines, ~9k tokens)
 braveCost0, costIfOK, FX_COND8, revealGwCore, taxView, flashTaxN, payRoom, payFlashTax, FX_COND9, remainThen, coreSpots, NAME_SETS, nameHas, FX_COND10, MIR_IDS, inAttackStep, revealSeen, twinLvOK, twinOf, twinLife
 
-## packages/engine/src/effects/02zl-keywords-7.js (115 lines, ~4.8k tokens)
-stampTargets, stampPick, nextRound, negateUse
+## packages/engine/src/effects/02zl-keywords-7.js (170 lines, ~6.7k tokens)
+stampTargets, stampPick, nextRound, negateUse, awakenFrom, takeCoresOf, accelAs, immortalMirage, immortalSet
 
-## packages/engine/src/core/03-imported-cards.js (280 lines, ~10.2k tokens) — IMPORTED CARD DATA
+## packages/engine/src/core/03-imported-cards.js (280 lines, ~10.3k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
 
 ## packages/engine/src/effects/03a-effects-immunity-final.js (3 lines, ~0.1k tokens)
@@ -191,7 +191,7 @@ burstWhenOf, NUM_WORD, textDataScreen
 ## packages/engine/src/rules/07-turn.js (115 lines, ~2.6k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, startMain, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (296 lines, ~8.6k tokens) — BATTLE
+## packages/engine/src/rules/08-battle.js (297 lines, ~8.6k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, flushBursts
 
 ## packages/engine/src/cpu/09-cpu.js (185 lines, ~3.5k tokens) — CPU

@@ -109,6 +109,67 @@
   ]
  },
  {
+  "id": "BSC47-CX01",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Spiritual Beast/Plant Spirit/Devotee/Concluser & Cost 3 or more)}}",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "This card/Nexus is also treated as being exactly-named \"Grandwalkers Izanagi & Izanami\".",
+   "Contract Field [LV1][LV2]",
+   "This non-braved Nexus is unaffected by opposing originally Cost 5 or less effect.",
+   "{{cs|4}} [LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send four cores from this Nexus to the Void) Return a \"Yomi\"/\"Kamiumi\" from your Trash to your Hand. Or, summon a \"Yomi\"/\"Kamiumi\" from your Hand/Trash."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC47-CX02",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Ice Princess/Devotee/Concluser & Cost 3 or more) (Rebirth Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Send three cores from this Nexus to the Void) Return an opposing Cost 6 or less Spirit/Ultimate to the Hand. If you have two counters or more, instead, return an opposing Spirit/Ultimate to the Hand.",
+   "Contract Field [LV2]",
+   "Once per step, when the opposing Hand increases via an effect, if your Hand is four or less, you can draw a card."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC47-CX03",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Hunter Beast/Devotee/Concluser & Cost 3 or more) (Yellow & God Arms & Brave) (Rebirth Nexus)}}",
+   "◆When your target Spirit/Brave/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1][LV2] Flash",
+   "(Once per turn, send three cores from this Nexus to the Void) You can set a \"Hunter Beast\" family Mirage card from your Hand/Trash without paying the cost. When you've done so, during this turn, an opposing Spirit can't block.",
+   "Contract Field [LV2] (Your Attack Step)",
+   "Once per turn, when your \"Hunter Beast\" family Spirit attacks, you can draw a card from the deckbottom. Then, you can return a card from your Hand to the decktop."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC47-CX04",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Chrownos/Devotee/Concluser & Cost 3 or more) (Chrownos & Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send three cores from this Nexus to the Void) Your counter +1/-1. Then, draw a card, and then discard a card from your Hand. For any \"Chrownos\" family card to be discarded via this effect, instead of sending it to the Trash, you can summon/Mani/deploy it.",
+   "Contract Field [LV2] (Either Attack Step)",
+   "Once per turn, when your \"Chrownos\" family Spirit/Nexus is summoned/deployed/reborn, you can refresh a Spirit you control."
+  ],
+  "contract": true
+ },
+ {
   "id": "BSC47-RV001",
   "fxComplete": false,
   "effects": [

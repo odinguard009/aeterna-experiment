@@ -5418,7 +5418,8 @@
    "Contract Field [LV2] Flash - (Either Attack Step)",
    "Once per turn, by returning a \"Steel\" card from your Removed Zone to the Hand, refresh 1~3 \"Android\" family Spirit you control."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "contract": true
  },
  {
   "id": "BS68-CX03",
@@ -5573,7 +5574,8 @@
     }
    }
   ],
-  "revive": true
+  "revive": true,
+  "contract": true
  },
  {
   "id": "BS68-NX01",
@@ -12645,7 +12647,8 @@
    "Contract Field [LV2]",
    "While every card in your Trash is in \"Devotee\"/\"Roaring Azure\"/\"Grandwalker\" families, for both players, instead of exhausting Spirits/Ultimates to attack/block, heavy exhaust them."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "contract": true
  },
  {
   "id": "BS69-NX01",
@@ -18832,7 +18835,8 @@
    "All \"Devotee\"/\"Concluser\" & \"Ogre Wizard\" family cards in your Trash are unaffected by opposing effects.",
    "This effect can't be prevented by opposing effects."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "contract": true
  },
  {
   "id": "BS70-CX02",
@@ -18878,7 +18882,8 @@
    "{{cs|5}} [LV2] Flash - (Either Attack Step)",
    "(Send five cores from this Nexus to the Void) Return an opposing Spirit/Ultimate to the deckbottom."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "contract": true
  },
  {
   "id": "BS70-CX03",
@@ -18924,7 +18929,8 @@
    "(Send three cores from this Nexus to the Void) You can set a Burst card from your Hand.",
    "When you've done so, once per turn, you can draw a card from deckbottom."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "contract": true
  },
  {
   "id": "BS70-NX01",
@@ -25372,7 +25378,8 @@
   "bicon": [
    "11"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BS71-CX02",
@@ -25416,7 +25423,8 @@
    "Among them, you can set one \"Weapon Insect\" family Mirage card without paying the cost.",
    "When you do, either summon your originally set Mirage without paying the cost, or return it to the Hand. Return any remaining cards to the deckbottom."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "contract": true
  },
  {
   "id": "BS71-CX03",
@@ -31317,7 +31325,8 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2. Then, during this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. While braved, change the \"-5000 BP\" written on this effect to \"-12000 BP\"."
    }
-  ]
+  ],
+  "caSoul": true
  },
  {
   "id": "BSC43-CX02",
@@ -31354,7 +31363,6 @@
   "fxComplete": false,
   "residual": [
    "[Team: Legendoll]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2]",
    "Once per turn, when your \"Diva\" family Spirit attacks, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -31365,7 +31373,9 @@
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BSC43-CX03",
@@ -31411,7 +31421,8 @@
    "Once per turn, when your Spirits would leave the Field due to opposing effects, you can send the (Soul Core) from your Trash to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC43-RV001",
@@ -33294,7 +33305,8 @@
    "Once per turn, while you only control \"Kukulkan\" as Nexuses, you can pay one cost from your Life to summon a Cost 7 \"Dark Snake\" family Spirit card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC44-CX02",
@@ -33338,7 +33350,8 @@
    "You can attack simultaneously with two \"Shellman\" family Spirits. The opponent can block one of them, but the other can't be blocked (Both battles conclude at the same time)."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC44-CX03",
@@ -33382,7 +33395,8 @@
    "While you control only \"Tezcatlipoca\" as Nexuses, your Life can only be reduced by one per turn by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC44-CX04",
@@ -33426,7 +33440,8 @@
    "Once per turn, you can use the Flash effect of a Flower Magic card from your Hand, without paying the cost. This effect doesn't trigger Core Charge."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC44-CX05",
@@ -33470,7 +33485,8 @@
    "The (When Reborn) effects of Spirits/Braves/Nexuses can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC44-RV001",
@@ -44285,7 +44301,6 @@
   "fxComplete": false,
   "residual": [
    "[Team: Twilight Gothic]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Main Step)",
    "Once per turn, by discarding a \"Witch Quartet\", or a Magic card with Song from your Hand, draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -44296,7 +44311,9 @@
   "overCount": {
    "count": 1,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BSC46-CX02",
@@ -44333,7 +44350,6 @@
   "fxComplete": false,
   "residual": [
    "[Teams: Pretty Animals/Absolutes]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "When your counter increases via this Spirit's effect, you can send a card from the opposing decktop to the Trash. If that card has a cost equal or inferior to this Spirit's, draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -44344,7 +44360,9 @@
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BSC46-CX03",
@@ -44381,7 +44399,6 @@
   "fxComplete": false,
   "residual": [
    "[Teams: Hyakka Ryouran/Absolutes]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent (Your Turn)",
    "Fulfill one of the Team conditions of your Diva Rush. Also, while you have ten counters or more, all your \"Diva\" family Spirits are unaffected by opposing Spirit effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -44392,7 +44409,9 @@
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BSC46-CX04",
@@ -44438,7 +44457,8 @@
    "(Send four cores from this Nexus to the Void) During this battle, one of your Spirits with Mani gains an extra Yellow symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC46-RV001",
@@ -47918,7 +47938,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "When your Spirits would Clock Up, you can activate it treating your (Soul Core) as being sent to the Reserve. When you've done so, once per turn, your counters +2. Then, you can draw a card.",
    "Contract Pre-Advent Flash Clock Up (When Attacks)",
@@ -47932,7 +47951,9 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB31-CX02",
@@ -47967,7 +47988,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2] (Start of Your Attack Step)",
    "(Can't Stack) For every four cards in the opposing Hand, you can put a core from the Void to any of your \"Kamen\" family Spirits.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -47981,7 +48001,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB31-CX03",
@@ -48017,7 +48039,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "When you Contract Advent onto this Spirit, you can pay one cost to summon a \"Baron\"/\"Arms\" from your Hand with a cost equal or inferior to this Spirit's cost.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
@@ -48031,7 +48052,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB31-CX04",
@@ -48067,7 +48090,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "When any \"Kamen\" & \"Magician\" family card is put onto your Removed Zone, during this turn, you can give an opposing Spirit/Ultimate -3000 BP, and return it to the deckbottom when it is brought to 0 BP. Then, (Once per Turn: Same Name) your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -48081,7 +48103,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB31-RV001",
@@ -53088,7 +53112,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "For each counter you have, this Spirit gains +1000 BP. Also, while this Spirit is at 30000 BP or more, it's unaffected by opposing Spirit/Ultimate/Nexus effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -53102,7 +53125,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB32-CX02",
@@ -53137,7 +53162,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "(Once per Turn: Same Name) When the \"Core Removal effects\" of your \"Ultraman\" activates, send three cores from an opposing Grandwalker Nexus to the Void, and you draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -53151,7 +53175,9 @@
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB32-CX03",
@@ -53186,7 +53212,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "When your \"Ultraman\" attacks, you can destroy an opposing Spirit/Ultimate with a cost equal or inferior to that Spirit's.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -53200,7 +53225,9 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB32-CX04",
@@ -53252,7 +53279,8 @@
   "rcode": "Contract X",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "CB32-X01",
@@ -57842,7 +57870,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "When this card in Soul State/pre-advent condition would be returned to the Hand by your effect, if you have three counters or more, you can summon it instead of returning it to the Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
    "Your counters +2. Then, by paying one cost, Contract Advent a \"Persona\"/\"Chariot Arcana\" family card from your Hand, treating (Soul Core) as being sent to the Trash, onto this Spirit, or any \"S.E.E.S.\" family Spirit you control."
@@ -57855,7 +57882,9 @@
   "overCount": {
    "count": 8,
    "bp": 8000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB33-CX02",
@@ -57909,7 +57938,8 @@
   "rcode": "Contract X",
   "collab": [
    "Persona"
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "CB33-X01",
@@ -62972,7 +63002,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "(Can't Stack) When \"Faiz\"/\"Kaixa\"/\"Delta\"/\"Orphnoch\" in your Hand is discarded by your effect, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -62986,7 +63015,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB34-CX02",
@@ -63035,7 +63066,8 @@
   "overCount": {
    "count": 1,
    "bp": 2000
-  }
+  },
+  "contract": true
  },
  {
   "id": "CB34-CX03",
@@ -63070,7 +63102,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "(Can't Stack) When cards are revealed from the deck via your \"Zero-One\"/\"Izu\" effect, from among them, you can add one \"Zero-One\" with Contract Advent to the Hand, or you can summon a Purple/Green \"Vulcan\"/\"Valkyrie\"/\"Horobi\"/\"Naki\"/\"Jin\"/\"Ikazuchi\" by paying one cost.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
@@ -63084,7 +63115,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB34-RV001",

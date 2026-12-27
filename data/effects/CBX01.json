@@ -449,7 +449,6 @@
   "id": "CBX01-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counters +2. Then, you can return an opposing Spirit with a BP equal or inferior to this Spirit's to the deckbottom.",
    "[LV2] {{VPSa|Cost 5 or less}}",
@@ -460,7 +459,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CBX01-X03",

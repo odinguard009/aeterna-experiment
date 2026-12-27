@@ -96,7 +96,8 @@ test('K-1137 BS74-026 RiRisu: returns from the Trash when a Grandwalker Nexus is
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key; G.step = 5;
     const any = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token);
-    const rr = BS.mkInst('BS74-026'); P.trash = [rr]; const yk = BS.mkInst('BS73-CX01'); P.nexus = [yk];
+    const rr = BS.mkInst('BS74-026'); P.trash = [rr]; const yk = BS.mkInst(Object.keys(BS.CARDS).find(k => { const c = BS.CARDS[k]; return c.type === 'Nexus' && !c.contract && !c.token && !(c.effects || []).length && (c.families || []).includes('Grandwalker'); }) || 'BS54-CX01'); P.nexus = [yk];      // not a Contract card: that one enters the Soul State and the Hand effect answers at once
+   
     G.fxBy = O.key; BS.removeNexus(P, yk, 'destroyed'); await flushBursts(); G.fxBy = null;
     const back = P.hand.includes(rr);
     const r2 = BS.mkInst('BS74-026'); P.hand = [r2]; P.trash = []; const y1 = BS.mkInst('BS73-CX01'), y2 = BS.mkInst('BS73-CX01'); P.nexus = [y1]; P.soulState = [y2]; y2.inSoulState = true; P.spirits = []; O.spirits = [BS.mkInst(any)]; O.spirits[0].cores = 1;

@@ -2146,27 +2146,29 @@
   "id": "BS66-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1. (Max. +6) Also, once per turn, when your counter increases, you can destroy an opposing Nexus/Grandwalker Nexus.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and draw a card. The opponent can't activate Nexus effects via this draw."
   ],
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS66-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) You can switch a card from Hand with a \"Jade Thunder\" family Spirit card revealed from deck by this Spirit's effect.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can reveal a card from your decktop. For each six counters you have, this effect reveals +1 card. You can pay one cost to summon/deploy one \"Jade Thunder\" family card among them. Discard any remaining cards."
   ],
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS66-CX03",
@@ -2175,14 +2177,15 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effect, your counter +1, draw a card, then discard a card from your Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] Wave Crush (When Attacks) Banish a card from the opposing decktop. For each 4 cost this Spirit has, this effect banishes +1 card. Also, this Spirit's symbol is fixed as zero."
   ],
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS66-RV001",

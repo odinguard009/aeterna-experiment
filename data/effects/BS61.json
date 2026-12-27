@@ -1906,27 +1906,29 @@
   "id": "BS61-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your \"Blood Crystal\" family effect destroys Spirits/Ultimates you or the opponent controls, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can destroy a Spirit/Ultimate you or the opponent controls with one core or less on it."
   ],
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS61-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When Green-only Spirits are summoned/Advent via your effects, your counter +1. Also, if it's during Either Attack step, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) Once per turn, at the end of battle of your \"Jade Thunder\" family Spirit, you can return that Spirit to the Hand."
   ],
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS61-X02",

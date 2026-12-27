@@ -625,7 +625,6 @@
   "id": "CB28-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "All the Red symbols on your Field are also treated as Green. Also, while you have ten counters or more, all your Spirits gain an extra Red symbol.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -634,13 +633,14 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB28-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "(Can't Stack) When your \"Ghidorah\" refreshes via an effect, you can send up to three cores, besides (Soul Core), from your Trash to any of your \"Ghidorah\".",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -649,13 +649,26 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "CB28-CX03",
+  "fxComplete": false,
+  "residual": [
+   "You can't Contract Advent onto this card/Spirit.",
+   "Soul State",
+   "When this Spirit enters Soul State, you can reveal three cards from your decktop. Return the revealed cards to the deckbottom.",
+   "[LV2][LV3] (When Attacks)",
+   "For each of your symbols, you can reveal a card from your decktop (Max. 5). Destroy any number of opposing Spirits up to (the total number of symbols among the \"Destoroyah\" revealed). Return the revealed cards to the deckbottom."
+  ],
+  "contract": true
  },
  {
   "id": "CB28-CX04",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "Once per turn, when opposing Spirits/Ultimates are returned to the Hand/Deck, you can put a core from the Void to any of your Spirits.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -664,7 +677,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB28-RV002",
