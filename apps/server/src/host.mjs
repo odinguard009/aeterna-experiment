@@ -29,15 +29,16 @@ export function newRoomHost(E, opts) {
   const CUES = {
     effect: e => (e.text ? { id: e.id, text: e.text, trg: e.trg, ...(e.magic ? { magic: true } : {}) } : null),
     played: e => ({ id: e.id }), burst: e => ({ id: e.id }), reveal: e => ({ ids: e.ids, src: e.src }),
-    strike: e => ({ uid: e.uid, foes: e.foes, down: e.down, fall: e.fall, life: e.life, last: e.last, guard: e.guard, direct: e.direct })
+    strike: e => ({ uid: e.uid, foes: e.foes, down: e.down, fall: e.fall, life: e.life, last: e.last, guard: e.guard, direct: e.direct, bp: e.bp }), guard: e => ({ uid: e.uid }),
+    trigger: e => ({ id: e.id, cost: e.cost, need: e.need, hit: e.hit, guard: e.guard })
   };
   const cue = c => { cues.push(c); if (cues.length > 40) cues.shift(); };
   const note = ev => {
     if (Object.hasOwn(CUES, ev.type)) { const c = CUES[ev.type](ev); if (c) cue({ type: ev.type, side: ev.side, ...c }); return; }
     const G = ev.type === 'board' ? E.G : null; if (!G) return;
     const on = new Map(); for (const k of ['player', 'opponent']) for (const f of G.p[k].spirits.concat(G.p[k].nexus)) on.set(f.uid, k);      // how a card came and where it went (engine 08c-pictures.js); both are in the public log
-    if (field) { for (const [u, side] of field) if (!on.has(u)) { const way = E.exitWay(u); if (way) cue({ type: 'exit', side, uid: u, way }); }
-      for (const [u, side] of on) if (!field.has(u)) { const f = G.p[side].spirits.concat(G.p[side].nexus).find(x => x.uid === u); if (f.how) cue({ type: 'enter', side, uid: u, how: f.how }); } }
+    if (field) { for (const [u, side] of field) if (!on.has(u)) { cue({ type: 'exit', side, uid: u, way: E.exitWay(u) || 'stay' }); }
+      for (const [u, side] of on) if (!field.has(u)) { const f = G.p[side].spirits.concat(G.p[side].nexus).find(x => x.uid === u); if (f.how) cue({ type: 'enter', side, uid: u, how: f.how, ...(f.howBy ? { by: f.howBy } : {}) }); } }
     field = on;
     const a = G.attacker, b = G.blocker, now = a ? a.uid + '|' + (b ? b.uid : '') : '';
     if (now && now !== fight) cue({ type: 'attack', side: G.p.player.spirits.includes(a) ? 'player' : 'opponent', uid: a.uid, ...(b ? { blk: b.uid } : {}) });

@@ -6,7 +6,7 @@
    Effects belong to the picture: a cue makes its sound in the moment its element appears in the overlay (CUE_SND), never when the engine is already further.
    Browsers allow sound only after the first tap or key; a hidden page is silent. Settings: music / effects on or off, two volumes, own files.
    --------------------------------------------------------------------- */
-const SND_VER = 3;                                     // raise it when a file in apps/web/audio changes: stored sounds of another version are thrown away
+const SND_VER = 4;                                     // raise it when a file in apps/web/audio changes: stored sounds of another version are thrown away
 const SND_BASES = (/^https?:/.test(location.protocol) ? ['audio/'] : []).concat('https://raw.githubusercontent.com/odinguard009/aeterna-experiment/main/apps/web/audio/');      // the site's own copy, else the repo (the downloaded game file)
 const SND_EMPTY = ['battle', 'climax', 'rival'];        // owner 2026-12-25: no built-in track for these; the timing rules stay and a player's own file plays. To fill one: put NAME.mp3 into apps/web/audio, take it off this list, raise SND_VER
 const SND_OWN = ['lobby', 'battle', 'climax'];         // the tracks a player can replace with a file (climax also stands for rival)
@@ -49,7 +49,8 @@ function sndStart() {
   sndStore('readonly', s => s.getAllKeys()).then(k => (k || []).filter(x => /^own:/.test(x)).forEach(x => sndStore('readonly', s => s.get(x)).then(f => f && sndOwn(x.slice(4), f.blob, f.name))));
   musicTick(); return true;
 }
-const SND_FX = ['tap', 'gate', 'coin', 'card', 'draw', 'core', 'soul', 'summon', 'attack', 'block', 'hit', 'destroy', 'turn', 'turncard', 'key', 'effect', 'magic', 'nexus', 'brave', 'burst', 'reveal', 'level', 'up', 'down', 'step', 'warn', 'heart', 'emote'];
+const SND_FX = ['tap', 'gate', 'coin', 'card', 'draw', 'core', 'soul', 'summon', 'attack', 'block', 'hit', 'destroy', 'turn', 'turncard', 'key', 'effect', 'magic', 'nexus', 'brave', 'burst', 'reveal', 'level', 'up', 'down', 'step', 'warn', 'heart', 'emote'].concat(      // v0.285.0: go-/hit- the attack styles (13gb-styles.js), tier/in- how a card enters, magic- by colour, out- how it leaves (13gc-strike.js, 13gd-enter.js)
+  'go-fire go-slash go-claw go-kick go-ice go-bolt go-wind go-wave go-rock go-curse go-venom go-holy go-star go-beam go-bloom go-swarm go-arcane go-song go-ninja go-toy go-plain hit-burning hit-metal hit-stone hit-glass hit-electric hit-water hit-magic hit-body hit-shield hit-guard hit-break tier1 tier2 tier3 tier4 tier5 tier6 in-advent in-contractAdvent in-manifest in-rebirth in-burst in-highSpeed in-accel in-mirage in-trash in-deck in-soulState in-evolution in-removed in-free in-change in-apart in-ultimate magic-red magic-purple magic-green magic-white magic-yellow magic-blue out-depleted out-trash out-hand out-deck out-removed out-soulState lock drop'.split(' '));
 function sndLevels() { if (!SND.ac) return; const t = SND.ac.currentTime; SND.mus.gain.setTargetAtTime(SETTINGS.music ? sndVol('musicVol') ** 1.6 * .9 : 0, t, .05); SND.fx.gain.setTargetAtTime(SETTINGS.sound ? sndVol('sfxVol') ** 1.6 : 0, t, .02); }
 
 /* ---- effects ---- */
@@ -59,7 +60,7 @@ function snd(n, vol = 1) {
   if (!SND.ac || !SND.buf[n]) { if (SND.log) SND.log.push('(' + n + ')'); return; }      // the test log: in brackets = asked for, not ready
   if (SND.ac.state === 'suspended') SND.ac.resume();
   const s = SND.ac.createBufferSource(), g = SND.ac.createGain(); s.buffer = SND.buf[n]; g.gain.value = vol; s.connect(g); g.connect(SND.fx); s.start(); if (SND.log) SND.log.push(n);
-  const c = SND.cur; if (c && /^(hit|destroy|burst|summon|turn)$/.test(n)) { const a = SND.ac.currentTime, p = c.g.gain; p.cancelScheduledValues(a); p.setTargetAtTime((c.vol || 1) / 2, a, .02); p.setTargetAtTime(c.vol || 1, a + .3, .25); }      // the music steps back for a big hit
+  const c = SND.cur; if (c && /^(hit.*|destroy|burst|summon|turn|tier[56])$/.test(n)) { const a = SND.ac.currentTime, p = c.g.gain; p.cancelScheduledValues(a); p.setTargetAtTime((c.vol || 1) / 2, a, .02); p.setTargetAtTime(c.vol || 1, a + .3, .25); }      // the music steps back for a big hit
 }
 const SFX_OF = { card: 'draw', win: 'win', lose: 'lose' };
 function sfx(kind) { snd(SFX_OF[kind] || kind); }      // log lines and warnings (13e-host.js, 14f-timer.js, 14k-comfort.js)
@@ -69,6 +70,8 @@ const CUE_SND = [['ae-a-keycut', 'key'], ['snd-nexus', 'nexus'], ['snd-brave', '
 function cueSnd(e) {
   const c = e.classList; if (!c) return; const m = CUE_SND.find(x => c.contains(x[0])); if (!m) return; let n = m[1];
   if (n === 'up' && c.contains('down')) n = 'down'; else if (n === 'core' && c.contains('soul')) n = 'soul'; else if (n === 'step' && c.contains('banner')) n = 'turn'; else if (n === 'magic' && e.dataset.kind !== 'MAGIC') n = 'card';
+  if (n === 'summon' && SND.buf.tier1 && animMode() === 'full' && !fxShort()) return;      // the entrance plays the sound of its tier
+  if (n === 'magic' && SND.buf['magic-' + e.dataset.col]) n = 'magic-' + e.dataset.col;
   snd(n); if (n === 'key') musicKey(c.contains('cpu') ? 'opponent' : 'player');
 }
 new MutationObserver(L => { for (const r of L) for (const e of r.addedNodes) cueSnd(/** @type {HTMLElement} */ (e)); }).observe($('ae-fx'), { childList: true, subtree: true });

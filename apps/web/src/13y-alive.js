@@ -2,7 +2,7 @@
    LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
    Added on top of the U5b cues (13g-anim.js), Animations "Full" only, transforms and opacity only, every cue under ~700 ms:
    - summon: the card drops in with a burst of light in its colour; level-up: the card pulses
-   - attack: the attacker dashes a short way toward its target and back; Life hit: the Life box shakes
+   - Life hit: the Life box shakes (the dash of an attacking card was taken out, owner 2026-12-27: a card keeps its place)
    - Burst: a burst of light where it flips; turn / step ribbons get a light sweep (CSS)
    - idle: a few slow particles in the side colour drift over the board while a match runs
    A tap anywhere finishes the running cues at once (they never block input; the engine never waits for them).
@@ -23,21 +23,11 @@ function animAlive(prev, now) {
   for (const [uid, c] of now.cards) {
     const o = prev.cards.get(uid), el = fieldEl(uid); aeGroup('c' + uid);
     if (!o) {                                            // summon / deploy: drop in + light in the card's colour
-      aliveRun(el, [{ translate: '0px -34px', scale: '1.12', opacity: 0 }, { translate: '0px 4px', scale: '.98', opacity: 1, offset: .7 }, { translate: '0px 0px', scale: '1', opacity: 1 }], { id: 'in', duration: 460 });
+      enterShow(uid, c, c.how, c.by, now.net ? !!now.key && now.key[c.k] === c.id : !!G && G.p[c.k].keySpirit === c.id);      // 13gd-enter.js
       const k = CARDS[c.id], col = k ? `var(--color-${(k.colors || [k.symbol])[0]})` : '';
       aliveBurst(c.r, col, false, 500); continue;   // PF9 item 1: as long as the summon cue of its group, so the next group never starts under it (was 650). Revert: drop the 500
     }
     if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el, [{ scale: '1' }, { scale: '1.09', offset: .4 }, { scale: '1' }], { duration: 520 });
-  }
-  if (now.att && now.att !== prev.att) {                 // attack: a short dash toward the target and back
-    aeGroup('att' + now.att);
-    const a = now.cards.get(now.att), el = fieldEl(now.att);
-    const def = a && (a.k === 'player' ? 'opponent' : 'player'), t = now.blk ? now.cards.get(now.blk) : null;
-    const tr = t ? t.r : rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`));
-    if (a && a.r && tr) {
-      const dx = (tr.x + tr.w / 2 - a.r.x - a.r.w / 2) * .18, dy = (tr.y + tr.h / 2 - a.r.y - a.r.h / 2) * .18;
-      aliveRun(el, [{ translate: '0px 0px', scale: '1' }, { translate: `${-dx * .25}px ${-dy * .25}px`, scale: '.97', offset: .25 }, { translate: `${dx}px ${dy}px`, scale: '1.04', offset: .6 }, { translate: '0px 0px', scale: '1' }], { duration: 520 });
-    }
   }
   for (const k of ['player', 'opponent']) {              // Life hit: the Life box shakes
     if (!(now.life[k] < prev.life[k]) || FIGHT.shown === k) continue;

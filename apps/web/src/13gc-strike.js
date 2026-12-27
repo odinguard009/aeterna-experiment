@@ -85,9 +85,6 @@ const DRAW = {
   ninja(x, g, ms) { for (let i = 0; i < 3; i++) { const k = seg(ms, 130 + i * 65, 330 + i * 55); if (!k || k >= 1) continue; const [px, py] = at(g, k, Math.sin(k * Math.PI) * (i - 1) * g.s * .45); line(x, [at(g, Math.max(0, k - .16), Math.sin(Math.max(0, k - .16) * Math.PI) * (i - 1) * g.s * .45), [px, py]], 3, g.c1, .6); poly(x, px, py, g.s * .24, 8, ms / 35, '#dfe7f2', 1, .3); poly(x, px, py, g.s * .07, 8, 0, '#2b3446', 1); } if (ms > 330) for (let i = 0; i < 3; i++) { const t = seg(ms, 335 + i * 55, 520 + i * 55), an = g.an + (i - 1) * .7; if (t && t < 1) line(x, [[g.bx - Math.cos(an) * g.s * .55, g.by - Math.sin(an) * g.s * .55], [g.bx + Math.cos(an) * g.s * .55 * (t * 2 - .2), g.by + Math.sin(an) * g.s * .55 * (t * 2 - .2)]], 4 * (1 - t), '#ffffff', 1 - t); } },
   toy(x, g, ms) { const o = easeO(seg(ms, 60, 200)), a = 1 - seg(ms, 420, 560), b = g.s * .26; if (a > 0) { x.globalAlpha = a; x.fillStyle = '#e0486b'; x.fillRect(g.ax - b, g.ay - b * .2, b * 2, b * 1.4); x.fillStyle = '#ffd447'; x.fillRect(g.ax - b * .18, g.ay - b * .2, b * .36, b * 1.4); x.save(); x.translate(g.ax - b, g.ay - b * .2); x.rotate(-1.9 * o); x.fillStyle = '#ff6d8c'; x.fillRect(0, -b * .28, b * 2, b * .3); x.restore(); } const C = ['#ffd447', '#4fd1ff', '#ff7ab8', '#8dff7a', '#ffffff']; for (let i = 0; i < 18; i++) { const k = easeO(seg(ms, 180 + rnd(i) * 60, 400 + rnd(i + 2) * 60)); if (!k) continue; const t = seg(ms, 420, 700), [px, py] = at(g, k * (.9 + rnd(i + 4) * .25), (rnd(i + 6) - .5) * g.s * 1.1 * k), y = py - Math.sin(k * Math.PI) * g.s * .5 + t * t * g.s * .5; if (i % 3) { x.save(); x.translate(px, y); x.rotate(i + ms / 80); x.globalAlpha = 1 - t; x.fillStyle = C[i % 5]; x.fillRect(-4, -2, 8, 5); x.restore(); } else star(x, px, y, g.s * .13, ms / 90 + i, C[i % 5], 1 - t); } }
 };
-/** how far the card itself goes toward its target (share of the way), and when it is there */
-const LUNGE = { kick: .8, claw: .55, slash: .4, venom: .35, ninja: .25 };
-
 /* ---- shield and guard ---- */
 function shieldPath(x, r) { x.beginPath(); x.moveTo(0, -r); x.quadraticCurveTo(r * .5, -r * .78, r * .86, -r * .78); x.quadraticCurveTo(r * .95, r * .35, 0, r * 1.08); x.quadraticCurveTo(-r * .95, r * .35, -r * .86, -r * .78); x.quadraticCurveTo(-r * .5, -r * .78, 0, -r); x.closePath(); }
 function shieldDraw(x, g, r, a, crack = 0) {
@@ -111,12 +108,11 @@ const FIGHT = { turn: null, n: 0, life: null, shown: null };
 const lifeSeen = k => { FIGHT.shown = null; if (FIGHT.life !== k) return false; FIGHT.life = null; FIGHT.shown = k; return true; };
 const lifeEl = k => visEl(`[data-a$="zone"][data-v="${k}:life"]`);
 function strikeGeo(A, B, ca, cb) { const g = { ax: A.x + A.w / 2, ay: A.y + A.h / 2, bx: B.x + B.w / 2, by: B.y + B.h / 2, s: Math.max(46, Math.min(150, Math.max(B.w, B.h) * .8)), c1: fxCol(ca)[0], c2: fxCol(ca)[1], d1: fxCol(cb)[0] }; return Object.assign(g, { d: Math.hypot(g.bx - g.ax, g.by - g.ay), an: Math.atan2(g.by - g.ay, g.bx - g.ax) }); }
-/** the blow of card `ca` from rect A on rect B, on the scale of 700; el: the element that lunges, hitEl: the one that shakes */
+/** the blow of card `ca` from rect A on rect B, on the scale of 700; hitEl: the element that shakes */
 function blow(ca, cb, A, B, o) {
   const g = strikeGeo(A, B, ca, cb), st = strikeStyle(ca), hit = strikeHit(st), f = o.f || 1, big = o.big ? 1.45 : 1; g.s *= big; const drawn = DRAW[st] || DRAW.plain;
   cvPlay(700, (x, ms) => { if (o.shield) { x.save(); shieldAct(x, g, ms, o.shield === 'break'); x.restore(); } x.save(); drawn(x, g, ms); x.restore(); if (ms > 400 && !o.miss) { x.save(); HITS[hit](x, g, seg(ms, 400, 700)); x.restore(); } if (o.over) o.over(x, g, ms); }, { f, lag: o.lag, skip: true, start: () => strikeSnd(st, 'go') });
-  const lag = (o.lag || 0) * f * spdF(), L = (LUNGE[st] || .16) * (o.life ? .7 : 1), dx = (g.bx - g.ax) * L, dy = (g.by - g.ay) * L, D = 700 * f;
-  if (o.el) fxMove(o.el, [{ translate: '0px 0px', scale: '1' }, { translate: `${-dx * .12}px ${-dy * .12}px`, scale: '1.04', offset: .22, easing: 'cubic-bezier(.5,0,.9,.4)' }, { translate: `${dx}px ${dy}px`, scale: '1.08', offset: .57 }, { translate: `${dx}px ${dy}px`, scale: '1.08', offset: .66 }, { translate: '0px 0px', scale: '1' }], D, lag);
+  const lag = (o.lag || 0) * f * spdF(), D = 700 * f;      // owner 2026-12-27: the attacking card keeps its place, only the effect travels
   const k = 400 / 700; if (o.hitEl) fxMove(o.hitEl, [{ translate: '0px 0px' }, { translate: '0px 0px', offset: k }, { translate: `${Math.cos(g.an) * 12}px ${Math.sin(g.an) * 12}px`, offset: k + .05 }, { translate: `${-Math.cos(g.an) * 6}px ${-Math.sin(g.an) * 6}px`, offset: k + .14 }, { translate: `${Math.cos(g.an) * 3}px 0px`, offset: k + .22 }, { translate: '0px 0px' }], D, lag);
   strikeSnd(o.miss ? 'guard' : o.shield === 'hold' ? 'shield' : hit, 'hit', aeSlot(1) + lag + 400 * f * spdF()); if (o.shield === 'break') strikeSnd('break', 'hit', aeSlot(1) + lag + 455 * f * spdF());
 }
@@ -127,22 +123,23 @@ function strikeView(ev, at0, card, turn) {
   if (FIGHT.turn !== turn) Object.assign(FIGHT, { turn, n: 0 }); FIGHT.n++;
   const def = ev.side === 'player' ? 'opponent' : 'player', ca = card(ev.uid), A = at0(ev.uid), foe = ev.foes[0], B = foe ? at0(foe) : rectOf(lifeEl(def)); if (!ca || !A || !B) return;
   aeGroup('strike' + (++AE_SEQ)); FIGHT.life = ev.life > 0 ? def : null;
-  const cb = foe ? card(foe) : null, short = fxShort() || FIGHT.n > 5 || AE_END - performance.now() > 1500, big = !short && (ev.life > 2 || (ca.symbols || 1) > 2), g = strikeGeo(A, B, ca, cb);
+  const cb = foe ? card(foe) : null, short = fxShort() || FIGHT.n > 5 || AE_END - performance.now() > 1500, big = !short && (ev.life > 2 || (ca.symbols || 1) > 2 || (ev.bp || 0) >= 20000), g = strikeGeo(A, B, ca, cb);
   if (mode !== 'full') { cvPlay(350, (x, ms) => { const t = ms / 350; if (ev.guard) guardDraw(x, g, t); else { glow(x, g.bx, g.by, g.s, g.c1, 1 - t); ring(x, g.bx, g.by, g.s * .7, 4, '#ffffff', 1 - t); } }, { start: () => strikeSnd(strikeHit(strikeStyle(ca)), 'hit') }); return; }
+  if (big || ev.last) setTimeout(() => fxShake(ev.last ? 6 : 4), aeSlot(1) + 400 * (ev.last ? 1.5 : 1) * spdF());
   const f = short ? .55 : ev.last ? 1.5 : 1, el = fieldEl(ev.uid), fell = foe && ev.down.includes(foe);
-  if (!foe) { const n = Math.min(6, ev.life); blow(ca, null, A, B, { f, el, hitEl: lifeEl(def), life: true, big: big || ev.last, miss: ev.guard, over: (x, q, ms) => { if (ms < 400) return; const t = seg(ms, 400, 700); if (ev.guard) return guardDraw(x, q, t);
+  if (!foe) { const n = Math.min(6, ev.life); blow(ca, null, A, B, { f, hitEl: lifeEl(def), life: true, big: big || ev.last, miss: ev.guard, over: (x, q, ms) => { if (ms < 400) return; const t = seg(ms, 400, 700); if (ev.guard) return guardDraw(x, q, t);
     for (let i = 0; i < n * 2; i++) { const an = i / (n * 2) * TAU + .5, P = [[q.bx, q.by]]; for (let j = 1; j < 5; j++) P.push([q.bx + Math.cos(an + (rnd(i * 4 + j) - .5) * .8) * B.w * .14 * j * easeO(Math.min(1, t * 4)), q.by + Math.sin(an + (rnd(i * 7 + j) - .5) * .8) * B.h * .14 * j * easeO(Math.min(1, t * 4))]); line(x, P, 2.4, '#ffffff', 1 - t); }
     if (ev.last && ms < 455) { x.globalAlpha = .75 * (1 - seg(ms, 400, 455)); x.fillStyle = '#ffffff'; x.fillRect(0, 0, innerWidth, innerHeight); } } }); return; }
   const wins = ev.fall && !fell, lose = ev.fall && fell;
-  blow(ca, cb, A, B, { f, el, hitEl: fieldEl(foe), big, shield: ev.direct ? null : fell ? 'break' : 'hold', over: (x, q, ms) => { if (!fell && !ev.fall && ms > 400) guardDraw(x, q, seg(ms, 400, 700)); } });
+  blow(ca, cb, A, B, { f, hitEl: fieldEl(foe), big, shield: ev.direct ? null : fell ? 'break' : 'hold', over: (x, q, ms) => { if (!fell && !ev.fall && ms > 400) guardDraw(x, q, seg(ms, 400, 700)); } });
   for (const u of ev.foes.slice(1)) { const R = at0(u), q = R && strikeGeo(A, R, ca, card(u)), dn = ev.down.includes(u); if (q) cvPlay(700, (x, ms) => { shieldAct(x, q, ms, dn); if (dn && ms > 400) HITS[strikeHit(strikeStyle(ca))](x, q, seg(ms, 400, 700)); }, { f }); }
-  if (wins || lose) blow(cb, ca, B, A, { f: f * .8, lag: (lose ? 260 : 850) / .8, el: fieldEl(foe), hitEl: el, big: false });      // the blocker strikes back in its own style; same BP: the two blows cross
+  if (wins || lose) blow(cb, ca, B, A, { f: f * .8, lag: (lose ? 260 : 850) / .8, hitEl: el, big: false });      // the blocker strikes back in its own style; same BP: the two blows cross
 }
 /** the shield of a block opens (called with the arrow of the block, in its group) */
 function shieldOpen(c, r) { if (!c || !r) return; const d = fxCol(c)[0]; cvPlay(450, (x, ms) => { const q = r(); if (!q) return; const g = { bx: q.x + q.w / 2, by: q.y + q.h / 2, d1: d }, s = Math.max(46, Math.min(150, Math.max(q.w, q.h) * .8)) * .62, t = easeO(seg(ms, 0, 260)); shieldDraw(x, g, s * (.4 + .6 * t), Math.min(1, t * 2) * (1 - seg(ms, 380, 450))); if (t < 1) ring(x, g.bx, g.by, s * 1.5 * t, 4 * (1 - t), '#ffffff', 1 - t); }, { lag: 380 }); }
 
 /* ---- the way out (section 6, 1): each reason has its own picture ---- */
-const WAY_TO = { hand: k => rectOf(k === 'player' ? visEl('.hand-area') : visEl('.opp-hand-pill')), deck: k => rectOf(visEl(`[data-a$="zone"][data-v="${k}:deck"]`)), soulState: k => rectOf(visEl(`[data-a$="zone"][data-v="${k}:soul"]`)) || rectOf(visEl(`[data-a$="zone"][data-v="${k}:trash"]`)) };
+const WAY_TO = { hand: k => rectOf(k === 'player' ? visEl('.hand-area') : visEl('.opp-hand-pill')), deck: k => zoneOf(k, 'deck'), soulState: k => zoneOf(k, 'soulstate') };
 function exitShow(o, k, way) {
   const L = $('ae-fx'), c = CARDS[o.id], f = spdF(); if (!L || !c || !k) return; const to = WAY_TO[way] && WAY_TO[way](o.k), d = document.createElement('div'); d.className = 'ae-a-ghost out-' + way; d.style.cssText = `left:${k.x - k.w / 2}px;top:${k.y - k.h / 2}px;width:${k.w}px;height:${k.h}px;rotate:${o.ex}deg`; if (k.r) d.style.opacity = '0';
   d.innerHTML = cardFaceHTML(c, true); L.appendChild(d); const ms = to ? 460 : 520, dx = to ? to.x + to.w / 2 - k.x : 0, dy = to ? to.y + to.h / 2 - k.y : 0, wait = aeSlot(ms * f);

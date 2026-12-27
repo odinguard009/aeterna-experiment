@@ -14,7 +14,7 @@ THEME_KEY, THEME_COLS, THEME, applyTheme, setTheme
 ## apps/web/src/00d-cardback.js (2 lines, ~6.4k tokens)
 CARD_BACK_DATA
 
-## packages/protocol/src/00p-protocol.js (42 lines, ~1k tokens) — HOST PORT (v0.82.0, phase F2 = monorepo step M2; docs/ai/monorepo-plan.md "Design" 1)
+## packages/protocol/src/00p-protocol.js (44 lines, ~1.1k tokens) — HOST PORT (v0.82.0, phase F2 = monorepo step M2; docs/ai/monorepo-plan.md "Design" 1)
 VIEW_TYPES, HOST_NONE, io, bindHost
 
 ## packages/engine/src/core/01-cards.js (36 lines, ~0.8k tokens) — CARD DATABASE (Training cards + the built-in pack is registered further below)
@@ -53,7 +53,7 @@ deckSummonOffer, _pn, dhN
 ## packages/engine/src/effects/02h-effects-magic.js (250 lines, ~6.7k tokens) — v0.41 MAGIC effect types (Dana Draw, Whirling Tide, Magic Bullet, Hades Disaster, Thunder Counter, Lightning Tempest).
 endAttackLocked, _matchTxt, gwCorePlus, trashMirageSet, setMirageFree, sentToTrashFx, abTaxOn, abTaxOK, payAbTax, oppAttackHandFx, lifeHandFx, braveSummonedFx, braveSummonedEvs
 
-## packages/engine/src/effects/02i-effects-keywords.js (86 lines, ~2.4k tokens) — v0.49 KEYWORD EFFECTS as engine data (session D, part 1): High Speed, Crush, Holy Life.
+## packages/engine/src/effects/02i-effects-keywords.js (86 lines, ~2.5k tokens) — v0.49 KEYWORD EFFECTS as engine data (session D, part 1): High Speed, Crush, Holy Life.
 hsFulfil, hsCost, hsCores, highSpeedOK, fsNexus, highSpeedSources, highSpeedSummon, cpuHighSpeed, _nmK
 
 ## packages/engine/src/effects/02j-effects-accel.js (121 lines, ~2.3k tokens) — v0.50 KEYWORD EFFECTS part 2 (session D): Accel and Silver Wheel.
@@ -119,7 +119,7 @@ zoneHas, zoneHears, banishInstead, banishSummonOffer, FROM_KINDS, KIND_ONLY, fro
 ## packages/engine/src/effects/02zd-generic-4.js (69 lines, ~1.9k tokens)
 lifeFxCap, attackLifeOff, pickBrave, coreChargeOK
 
-## packages/engine/src/effects/02ze-keywords.js (131 lines, ~4.4k tokens)
+## packages/engine/src/effects/02ze-keywords.js (131 lines, ~4.5k tokens)
 kwKeys, asIfReturned, isSoulBurst, reactNow, zeroCounter, atPasses, FX_COND3
 
 ## packages/engine/src/effects/02zf-keywords-2.js (160 lines, ~5k tokens)
@@ -200,8 +200,8 @@ isMainStep, revertNexusSpirits, setStep, beginTurn, startMain, refreshStep, draw
 ## packages/engine/src/rules/08-battle.js (320 lines, ~9.4k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, sameMoment, flushBursts
 
-## packages/engine/src/rules/08c-pictures.js (24 lines, ~0.6k tokens) — WHAT THE PICTURE NEEDS TO KNOW (v0.285.0, docs/ai/battle-fx-plan.md F1). Nothing here changes a rule, the log or the rng.
-cameFrom, exitWay, strikeShow
+## packages/engine/src/rules/08c-pictures.js (30 lines, ~0.7k tokens) — WHAT THE PICTURE NEEDS TO KNOW (v0.285.0, docs/ai/battle-fx-plan.md F1). Nothing here changes a rule, the log or the rng.
+cameFrom, exitWay, strikeShow, triggerShow
 
 ## packages/engine/src/cpu/09-cpu.js (187 lines, ~3.5k tokens) — CPU
 cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMain, cpuMain, cpuBrave, cpuAttack, startAttackFx, cpuTurn
@@ -242,20 +242,23 @@ PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, randOn, randomDeck
 ## apps/web/src/13d-pages.js (73 lines, ~1.2k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
 MAT_KEY, MAT, matUse, LOBBYBG_KEY, LOBBYBG, lobbyBgUse, lobbyBgSet, lobbyBgClear, shrinkMat, matSet, matClear, setMsg, setSection, renderSetPage
 
-## apps/web/src/13e-host.js (83 lines, ~1.5k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
+## apps/web/src/13e-host.js (85 lines, ~1.5k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
 ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTML, webDecide, askHuman
 
 ## apps/web/src/13f-replay.js (62 lines, ~1.5k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
 
-## apps/web/src/13g-anim.js (249 lines, ~5.8k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
+## apps/web/src/13g-anim.js (254 lines, ~6.1k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
 spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, AE_WAIT, aeCut, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, keyCut, turnSlot, keyCutShow, animCues, animPlay
 
 ## apps/web/src/13gb-styles.js (31 lines, ~1.3k tokens) — ATTACK STYLES (v0.285.0, docs/ai/battle-fx-plan.md section 3): style -> [what the hit sounds and looks like, the families that attack this way].
 STRIKES, STRIKE_GENERAL, STRIKE_OF, strikeStyle, strikeHit
 
-## apps/web/src/13gc-strike.js (158 lines, ~8.8k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
-FXC, fxCol, TAU, rnd, CV, cvFrame, cvPlay, glow, ring, line, poly, star, crescent, at, out, HITS, jag, DRAW, LUNGE, shieldPath, shieldDraw, shieldAct, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, blow, fxMove, strikeView, shieldOpen, WAY_TO, exitShow, STRIKE_ALT, strikeSnd, strikeSkip
+## apps/web/src/13gc-strike.js (155 lines, ~8.7k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
+FXC, fxCol, TAU, rnd, CV, cvFrame, cvPlay, glow, ring, line, poly, star, crescent, at, out, HITS, jag, DRAW, shieldPath, shieldDraw, shieldAct, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, blow, fxMove, strikeView, shieldOpen, WAY_TO, exitShow, STRIKE_ALT, strikeSnd, strikeSkip
+
+## apps/web/src/13gd-enter.js (155 lines, ~7.6k tokens) — ENTRANCES (v0.285.0, docs/ai/battle-fx-plan.md F4, F5, F7): how a card comes onto the Field. Two layers in one step of the queue: the way it came (record `how` of
+TIERS, tierOf, TIER_MS, BIG, bigEnter, zoneRect, zoneOf, mix, smoke, sparks, oval, column, box, tierDraw, DROP, FALL, RISE, COME, SHAPE, adventDraw, ENTER, srcRect, cardGeo, cardDraw, flyIn, enterShow, fxShake, flipShow, dockShow, MAGIC_LIGHT, windowFx, GUARDED, guardShow, refreshWave, dropShow, triggerView, countShow, fxSnd, pileOf, pilesPlay
 
 ## apps/web/src/13h-decks.js (201 lines, ~5.8k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
@@ -263,7 +266,7 @@ DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, 
 ## apps/web/src/13hb-autobuild.js (150 lines, ~5.4k tokens) — AUTO BUILD (owner 2026-12-26): "choose one Key Card, the system builds the best deck for it, say yes or let it build again".
 AB_KEY, AB, AB_OPTS, AB_BARS, abLoad, abStore, openAutoBuild, abFresh, abFind, abIdeas, abTile, abSeg, abChip, abFamilies, abAsk, abChanged, abShow, renderAutoBuild, abPool, abSteps, abBuild, abUse, abSet, abAct
 
-## apps/web/src/13i-online.js (642 lines, ~13.3k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
+## apps/web/src/13i-online.js (646 lines, ~13.4k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
 ONL_DEF, onlineViewFrame, ONL_NAMES, onlineLine, onlineLines, onlineMe, ON, onlineBoard, ONL_LAG, onlineShow, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFM, onlineFieldArea, onlineInvite, renderOnline, onlineSend, onlineIntent, onlineAnswer, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineMoves, onlineMove, onlineZoneMenu, onlineLog, ONL_KEY, onlineSaved, onlineKeep, onlineDropAsk, onlineDisconnect, onlineLeave, onlineLeaveAsk, onlineFail, onlineNextRoom, onlineEnd, onlineMsg, onlineOpen, onlineLost, ONL_SAY, onlineSayPop, onlineSay, onlineMute, onlineSaid, onlineWho, onlineClock, onlineCheck, connectOnline, onlineRejoin, onlineClosedText, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
 
 ## apps/web/src/13ib-online-wait.js (54 lines, ~1.2k tokens) — GATE OPEN (owner 2026-12-25): before an offline match the Aeterna gate builds itself once, the call "Gate Open! Release!" appears and a fact stays below it;
@@ -275,7 +278,7 @@ ONL_CFG, ONL_ACCOUNT, onlConfig, onlAccount, onlAccountHTML, onlineDeckLine, ren
 ## apps/web/src/13k-cardpanel.js (33 lines, ~0.7k tokens) — CARD PANEL (v0.122.0, U14b battle PC; docs/design/mockup-v14.html)
 PANEL_ID, CP_MIN, cpMinToggle, cardPanelHTML, panelCardOf
 
-## apps/web/src/13l-emote.js (77 lines, ~1.7k tokens) — EFFECT ACTIVE PANEL + EMOTICONS (v0.125.0, U14d2; docs/design/mockup-v14.html)
+## apps/web/src/13l-emote.js (77 lines, ~1.8k tokens) — EFFECT ACTIVE PANEL + EMOTICONS (v0.125.0, U14d2; docs/design/mockup-v14.html)
 EMOTES, EMOTE_GAP, EMOTE_AT, emoteLeft, EFF_MS, effectPanel, PLAYED_MS, playedHead, playedReveal, emotePop, emoteSend, uiTakeBack
 
 ## apps/web/src/13m-lore.js (56 lines, ~1.8k tokens) — LORE (v0.131.0, U14g; docs/design/mockup-v14.html): the English flavor texts of the cards, read in order by series.
@@ -311,7 +314,7 @@ fxParagraph, fxPanelHTML, FXO, webOrder, confirmFxHTML
 ## apps/web/src/13v-marks.js (136 lines, ~3.2k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
 MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveMid, braveCardsHTML, pairHosts, hostJoin, braveStripHTML, MODES, condsOf, modesOf, modeHTML, actCls, canActGlow, zoneGlow, playerFx, playerFxHTML
 
-## apps/web/src/13va-audio.js (138 lines, ~4.5k tokens) — MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
+## apps/web/src/13va-audio.js (141 lines, ~4.7k tokens) — MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
 SND_VER, SND_BASES, SND_EMPTY, SND_OWN, SND_GAIN, sndVol, sndOn, sndDb, sndStore, sndFetch, sndGet, sndBoot, sndLocked, sndStart, SND_FX, sndLevels, snd, SFX_OF, sfx, CUE_SND, cueSnd, PRESSABLE, musicStop, musicPlay, sndBoard, KEY_LIFE, musicKey, musicKeyOf, keyOnField, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
 
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
@@ -323,7 +326,7 @@ sideIds, deckTileHTML, resultData, resultHTML, randOf, sameDeck, deckOfMatchHTML
 ## apps/web/src/13xa-result-online.js (50 lines, ~1.3k tokens) — ONLINE RESULT (owner review 2026-12-25): the same result screen as against the CPU (13x-result.js), filled from the last board, and from the match record
 deckNameOf, onlineNote, onlineResultData, onlineLeft, onlineOver, onlineReport
 
-## apps/web/src/13y-alive.js (63 lines, ~1.2k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
+## apps/web/src/13y-alive.js (53 lines, ~1k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
 ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, animAlive, aliveIdle
 
 ## apps/web/src/13z-why.js (42 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D3/D6): "why did that happen?" for the game log.

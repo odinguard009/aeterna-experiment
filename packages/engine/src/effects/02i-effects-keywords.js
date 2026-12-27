@@ -80,7 +80,7 @@ Object.assign(FX_ACTIONS, {
       const k = CARDS[x.id], hit = k.cost < CARDS[c.src.id].cost;
       c.ctx.utHit = hit; c.ctx.utCost = k.cost; c.ctx.did = hit;
       log(`${_nmK(c)}: Ultimate Trigger sends ${k.name} (cost ${k.cost}) from ${poss(c.opp)} Deck to the Trash - ${hit ? 'hit!' : 'no hit.'}`);
-      io.view({ type: 'board' });
+      await triggerShow(c.p, x.id, CARDS[c.src.id].cost, hit); io.view({ type: 'board' });
     } },
 });
 const _nmK = c => CARDS[c.src.id].name;

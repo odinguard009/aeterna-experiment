@@ -7,7 +7,7 @@ const STRIKES = {
   fire: ['burning', 'Astral Dragon|Dragon|Ancient Dragon|Dragon Emperor|Ultimate Dragon|Origin Dragon|Awakened Dragon|Soaring Dragon|Tri-Dragon Deity|Armored Dragon|War Dragon|Rouse Emperor|Scarlet Flame|Flame Contract|Crimson Contract|Vermillion Contract|Heat Contract|Rekka|Lava Fish|Bloodrouse|Showa|Jade Emperor Dragon|Gekiha'],
   slash: ['metal', 'Android|Fencer|Dragon Warrior|Dragon Knight|Dragon Rider|Mounted Warrior|Soldier|Lord|Vassal|Great General|Guardian General|Deified General|Sword Eye|Exalted Sword|Blade Contract|Knight Contract|War Princess|Supreme Hero|Sengoku God|King Contract|Concluser|Gaudy Trooper|Persona|S.E.E.S.|Strega|Chariot Arcana|Magician Arcana|Emperor Arcana|Empress Arcana|Justice Arcana|Lovers Arcana|Hierophant Arcana|Strength Arcana|Death Arcana|Fortune Arcana|Hermit Arcana|Hanged Man Arcana|Fool Arcana|Aeon Arcana|Master|Butler Contract'],
   claw: ['body', 'Blade Beast|Fusion Beast|Emperor Beast|Hunter Beast|Fighting Beast|Giant Beast|Beast Head|Reptile Beast|Armored Beast|Wild|Ferobeast|Beastleptic|Venabeast|Spiritual Beast|Rampaleg|Primal|Imaginary Beast|Benevoclaw|Dinoscale|Mega|Champion|Rookie|Ultimate|Fresh|Baby|Tri-Disaster Beast|Armor'],
-  kick: ['body', 'Kamen|Fighting Spirit|Martial|Force Fighter|GAIM|EX-AID|ZEZTZ|RYUKI|Accel Hero|Bike|Investigator|Negotiator|Mutant|Terminal|Deity|Supreme|Extreme|Next Generation|NEXT|Mirror Monster|Number Contract|Extreme Contract|Assault Contract|Mystery Contract|Phantom Contract|Supreme Contract'],
+  kick: ['body', 'Kamen|Training|Fighting Spirit|Martial|Force Fighter|GAIM|EX-AID|ZEZTZ|RYUKI|Accel Hero|Bike|Investigator|Negotiator|Mutant|Terminal|Deity|Supreme|Extreme|Next Generation|NEXT|Mirror Monster|Number Contract|Extreme Contract|Assault Contract|Mystery Contract|Phantom Contract|Supreme Contract'],
   ice: ['glass', 'Ice Princess|Frostling|Silver Zero|Crystalline Deity|Glaciesnow|Vitaglass|Primeval Floodragon|Leucomyst|Silver Contract|Zero Contract|Pen Contract'],
   bolt: ['electric', 'Jade Thunder|Golden Cloud|Thunderive|Thunder Dragon|Thunder Contract|Topaz|Flash|Jade Contract|Tri-Heaven Deity'],
   wind: ['body', 'Winged Beast|Song Bird|Winged Dragon|Flying Fang|Windfang|Windflame|Gale Contract|Cloudbuilt|Red Cloud|Cloud Contract|Sky Contract|Prismwing|Heavensoar|Divewind|Wollaguard|Stormland'],
@@ -22,7 +22,7 @@ const STRIKES = {
   swarm: ['metal', 'Shellman|Blade Insect|Shell Insect|Weapon Insect|Glow Insect'],
   arcane: ['magic', 'Magician|Ogre Wizard|Magi Deity|Alchemy|Hexcraft|Phantasion|Grandwalker'],
   song: ['magic', 'Diva|Idol|Stage Style|School Style|Private Wear|Grand Style|School|Echochant|Devotee'],
-  ninja: ['metal', 'Ninja Gale'],
+  ninja: ['metal', 'Ninja Gale|Bunshin'],
   toy: ['body', 'Clown|Clown Deity|Puppet Beast|Toy Beast|Confection|Imp|Minion'],
 };
 const STRIKE_GENERAL = new Set('Primal|Devotee|Incarnate|Avatar|Enemy|Private Wear|School Style|Proximate|Worldswalker|Ten Crown|Primordial|Catalyst|Mega|Champion|Rookie|Ultimate|Next Generation|NEXT'.split('|'));

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { getBrowser, closeBrowser, GAME_URL } from './lib/game.mjs';
 after(closeBrowser);
-const DIR = 'apps/web/audio/', src = readFileSync('apps/web/src/13va-audio.js', 'utf8'), FX = JSON.parse(src.match(/const SND_FX = (\[.*?\]);/)[1].replace(/'/g, '"')), EMPTY = JSON.parse(src.match(/const SND_EMPTY = (\[.*?\]);/)[1].replace(/'/g, '"')), TRACKS = ['lobby', 'battle', 'climax', 'rival', 'win', 'lose'].filter(x => !EMPTY.includes(x));
+const DIR = 'apps/web/audio/', src = readFileSync('apps/web/src/13va-audio.js', 'utf8'), FX = JSON.parse(src.match(/const SND_FX = (\[.*?\])/)[1].replace(/'/g, '"')).concat(src.match(/const SND_FX = [^\n]*\n\s*'(.*?)'\.split/)[1].split(' ')), EMPTY = JSON.parse(src.match(/const SND_EMPTY = (\[.*?\]);/)[1].replace(/'/g, '"')), TRACKS = ['lobby', 'battle', 'climax', 'rival', 'win', 'lose'].filter(x => !EMPTY.includes(x));
 const files = readdirSync(DIR).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4));
 
 test('SND1 every track and effect the game asks for has a file, no file is unused, and all together stay small', () => {
@@ -27,7 +27,7 @@ test('SND3 browser: no sound before the first tap; the cues make their sounds; O
     G.p.opponent.life--; BS.render(); await w(1200); out.life = S.log.slice(); S.log = [];
     BS.SETTINGS.sound = false; G.p.opponent.life--; BS.render(); await w(1200); out.off = S.log.slice(); return out;
   });
-  assert.equal(r.before, false); assert.deepEqual(r.early, ['(hit)'], 'not ready yet = not played'); assert.ok(r.enter.includes('summon') && r.enter.includes('nexus'), r.enter.join()); assert.ok(r.life.includes('hit'), r.life.join()); assert.deepEqual(r.off, []); assert.deepEqual(errors, []); await cx.close();
+  assert.equal(r.before, false); assert.deepEqual(r.early, ['(hit)'], 'not ready yet = not played'); assert.ok(r.enter.some(n => /^(summon|tier\d)$/.test(n)) && r.enter.includes('nexus'), r.enter.join()); assert.ok(r.life.includes('hit'), r.life.join()); assert.deepEqual(r.off, []); assert.deepEqual(errors, []); await cx.close();
 });
 test('SND4 browser: lobby, battle from the loading page on, climax when a Key Card enters at 2 Life or less, battle again when it leaves the Field, the end piece; music Off stops it; the volume follows the slider', async () => {
   const { cx, page, errors } = await open();
