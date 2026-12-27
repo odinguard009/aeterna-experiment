@@ -227,7 +227,7 @@ humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descVersions, desc
 ## apps/web/src/12-zones.js (161 lines, ~4.2k tokens) — ZONES, LOG, RULES COVERAGE
 sideWord, openZoneModal, fxPrinted, fxNotNow, fieldFxRows, fxCondText, openFieldFx, openLogModal, showRules
 
-## apps/web/src/13-render.js (473 lines, ~12.9k tokens) — RENDERING
+## apps/web/src/13-render.js (475 lines, ~12.9k tokens) — RENDERING
 fitHand, fitNxTags, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, coreTagHTML, fdBadge, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, SLOT_G, fieldSlots, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, SLEEVE_MUL, sleeveMul, CORE_LOOKS, SOUL_GLOW, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, loadCardBack, sleeveSrc, cssUrl, sleeveImgCss, applyLook, hintText, SHOW_SIDE, sideFmtStd, sideHidden, scrollKeep, scrollBack, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, matchOverlaysOff, switchView, renderSettings, renderLobby
 
 ## apps/web/src/13a-deckbuilder.js (590 lines, ~14.7k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
@@ -248,17 +248,23 @@ ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTM
 ## apps/web/src/13f-replay.js (62 lines, ~1.5k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
 
-## apps/web/src/13g-anim.js (255 lines, ~6.2k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
-spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, AE_WAIT, aeCut, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, isUid, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, keyCut, turnSlot, keyCutShow, animCues, animPlay
+## apps/web/src/13g-anim.js (260 lines, ~6.4k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
+spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, AE_WAIT, aeCut, anc, ancLast, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, isUid, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, keyCut, turnSlot, keyCutShow, animCues, animPlay
+
+## apps/web/src/13ga-fxart.js (4 lines, ~26.1k tokens)
+FX_AT, FX_SHAPES, FX_BOOM
 
 ## apps/web/src/13gb-styles.js (31 lines, ~1.3k tokens) — ATTACK STYLES (v0.285.0, docs/ai/battle-fx-plan.md section 3): style -> [what the hit sounds and looks like, the families that attack this way].
 STRIKES, STRIKE_GENERAL, STRIKE_OF, strikeStyle, strikeHit
 
-## apps/web/src/13gc-strike.js (155 lines, ~8.8k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
-FXC, fxCol, TAU, fxRnd, CV, cvFrame, cvPlay, glow, ring, fxLine, poly, star, crescent, fxAt, fxOut, HITS, jag, STRIKE_DRAW, shieldPath, shieldDraw, shieldAct, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, blow, fxMove, strikeView, shieldOpen, WAY_TO, exitShow, STRIKE_ALT, strikeSnd, strikeSkip
+## apps/web/src/13gc-strike.js (224 lines, ~12.2k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
+FXC, fxCol, TAU, fxRnd, CV, cvSize, cvFrame, cvPlay, FXS, fxLoad, fxHex, fxMasks, fxTint, fxWarm, spr, fxBoom, glow, ring, fxPath, fxLine, ribbon, poly, star, crescent, fxRim, fxFocus, fxAt, fxOut, fxImpact, fxPuff, HITS, jag, comet, STRIKE_DRAW, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, BLOW, blow, fxMove, strikeView, sideCol, aimShow, fallShow, lifeShow, WAY_TO, exitShow, STRIKE_ALT, strikeSnd, strikeSkip
 
-## apps/web/src/13gd-enter.js (163 lines, ~7.9k tokens) — ENTRANCES (v0.285.0, docs/ai/battle-fx-plan.md F4, F5, F7): how a card comes onto the Field. Two layers in one step of the queue: the way it came (record `how` of
+## apps/web/src/13gd-enter.js (166 lines, ~8.1k tokens) — ENTRANCES (v0.285.0, docs/ai/battle-fx-plan.md F4, F5, F7): how a card comes onto the Field. Two layers in one step of the queue: the way it came (record `how` of
 TIERS, tierOf, TIER_MS, BIG, bigEnter, zoneRect, zoneOf, fxMix, smoke, sparks, oval, column, box, tierDraw, DROP, FALL, RISE, COME, SHAPE, adventDraw, ENTER, srcRect, cardGeo, cardDraw, flyIn, enterShow, fxShake, flipShow, dockShow, MAGIC_LIGHT, windowFx, GUARDED, guardShow, refreshWave, dropShow, triggerView, countShow, fxSnd, pileOf, pilesPlay, gemCrack
+
+## apps/web/src/13ge-shield.js (103 lines, ~4.7k tokens) — SHIELDS (v0.286.0, owner 2026-12-28): a block shows the shield of the colour of the blocking card. Seven designs (six colours and colourless), each with its own
+SHIELD_KEYS, shieldKey, SHIELD_PATH, SHIELD_COL, SHIELD_IMG, shieldPaint, shieldCrown, shieldImg, SHIELD_PIECES, shieldDraw, shieldBits, shieldRise, shieldAct, shieldOpen
 
 ## apps/web/src/13h-decks.js (201 lines, ~5.8k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
@@ -314,8 +320,8 @@ fxParagraph, fxPanelHTML, FXO, webOrder, confirmFxHTML
 ## apps/web/src/13v-marks.js (136 lines, ~3.2k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
 MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveMid, braveCardsHTML, pairHosts, hostJoin, braveStripHTML, MODES, condsOf, modesOf, modeHTML, actCls, canActGlow, zoneGlow, playerFx, playerFxHTML
 
-## apps/web/src/13va-audio.js (141 lines, ~4.7k tokens) — MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
-SND_VER, SND_BASES, SND_EMPTY, SND_OWN, SND_GAIN, sndVol, sndOn, sndDb, sndStore, sndFetch, sndGet, sndBoot, sndLocked, sndStart, SND_FX, sndLevels, snd, SFX_OF, sfx, CUE_SND, cueSnd, PRESSABLE, musicStop, musicPlay, sndBoard, KEY_LIFE, musicKey, musicKeyOf, keyOnField, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
+## apps/web/src/13va-audio.js (143 lines, ~5k tokens) — MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
+SND_VER, SND_BASES, SND_EMPTY, SND_OWN, SND_GAIN, sndVol, sndOn, sndDb, sndStore, sndFetch, sndGet, sndBoot, sndLocked, sndStart, SND_FX, sndLevels, SND_OFTEN, snd, SFX_OF, sfx, CUE_SND, cueSnd, PRESSABLE, musicStop, musicPlay, sndBoard, KEY_LIFE, musicKey, musicKeyOf, keyOnField, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
 
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
@@ -332,8 +338,11 @@ ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, animAlive, weather, aliveIdle
 ## apps/web/src/13z-why.js (42 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D3/D6): "why did that happen?" for the game log.
 LOG_WHY, whyFor, logRowsHTML, whyToggle
 
-## apps/web/src/13za-anchor.js (90 lines, ~1.8k tokens) — ANCHORED CARDS (owner review 2026-12-25): a Field card never moves before its turn.
-AE_KEEP, AE_DONE, fieldEls, uidOf, isSlide, aeKeep, aeCarry, inView, aeShow, aeShowOne, aeFocus, aeShowGone, aeSettle, aeGhost
+## apps/web/src/13za-anchor.js (111 lines, ~2.5k tokens) — ANCHORED CARDS (owner review 2026-12-25): a Field card never moves before its turn.
+AE_KEEP, AE_DONE, fieldEls, uidOf, isSlide, slotOf, bodyOf, turnOf, OWN_MOVE, RUNS, runsOf, restOf, aeKeep, aeCarry, inView, aeShow, aeShowOne, aeFocus, aeShowGone, aeSettle, aeGhost
+
+## apps/web/src/13zb-pages.js (26 lines, ~1k tokens) — PAGES (v0.286.0, owner 2026-12-28): the movement and sound between pages and of the windows. The old page leaves in 170 ms while the new one comes from the side it lies on (further in the menu, or deeper: from the
+PAGE_FX, PAGE_FLAT, pageFxOn, pageSnd, pageEnter
 
 ## apps/web/src/14-images.js (355 lines, ~8k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, libCount, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, altBadgeHTML, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction

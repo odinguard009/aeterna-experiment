@@ -4,6 +4,17 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.286.0
+- **Battle pictures drawn anew.** Attacks, hits, entrances and exits use real light, smoke, spark and explosion pictures instead of plain circles and lines. In a strike the board steps back, attacker and target stay bright, and the hit has one clear moment. The attacking card still keeps its place. The arrow runs from edge to edge and no longer crosses the pictures; a frame closes on the target.
+- **A shield for each colour.** Seven designs: red dragon scales, purple bat wings with a crystal, green beetle leaves, white ice plates, yellow sun, blue fortress, and steel for a card without a colour. An Ultimate carries the same shield with a gold frame and a crown, so there are 14. Each opens, holds and breaks in its own way, with its own sound. A card of several colours uses its first.
+- **The crackling sound is gone.** It came from two recordings that played whenever a card turned or a core moved. 43 battle sounds are new and softer (made for this project, `tools/make_sfx.py`); sounds that repeat get quieter, and a limiter keeps several sounds at once from distorting.
+- **Pictures sit on their card, on phones too.** The drawing layer was taller than the visible page while a phone shows its address bar, and places were read before the row moved. Every picture now reads the place of its card in each frame.
+- **A Brave moves together with its Spirit** when the row slides, when the camera follows and when the card is exhausted.
+- **The opening is smooth.** Something moves from the first picture on, the gate builds in long overlapping movements, the six gems swing to their places, and a tap opens the lobby through the gate. Still 5 seconds.
+- **Pages move.** A new page comes in from the side it lies on, its parts follow one after the other, tabs and folds fade in. Pages and windows have soft sounds; Settings > Animation And Sound > Page sounds turns them off. The Deck Builder keeps its look and only fades.
+- A phone that cannot keep up now gets fewer pixels first and short pictures only until the page is opened again; before, it stayed on short pictures for good.
+- No card changed, so no 100-card sample for this version. Not checked on a real phone; the sounds were measured, not judged by ear. With the processor slowed down four times a strike runs at about 46 pictures per second (v0.285.1: 54).
+
 ## v0.285.1
 - **Weather** (Settings, off by default): a few faint particles over the board in the colour of the active Nexus, the turn player's newest one first. It uses more battery.
 - **A core that an effect takes off a card cracks** before it flies away. A core you move yourself, or one that goes to another card, does not. On the online board only a core sent to the Void cracks.
