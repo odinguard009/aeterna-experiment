@@ -3973,14 +3973,7 @@
   "image": "BS72-062.png",
   "block": "72",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "This Brave does not exhaust, and while in Spirit condition, cannot attack nor block.",
-   "During Right Brave",
-   "The Spirit is unaffected by opposing Spirit effects.",
-   "During Left Brave (Either Attack Step)",
-   "This Spirit gains +5000 BP."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
@@ -4001,7 +3994,41 @@
      ]
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "braveSide": "R",
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "braved": true,
+    "braveSide": "L",
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS72-063",

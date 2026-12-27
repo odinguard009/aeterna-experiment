@@ -32,12 +32,26 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] Reload",
-   "You can Advent onto this Spirit-condition Brave. When you Advent onto this Brave, you can brave this pre-Advent card to that Spirit.",
-   "When Braved (When Attacks)",
-   "Send a core from any opposing Spirit to another opposing Spirit."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "RELOAD",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_CORE_SHIFT",
+      "n": 1
+     }
+    ],
+    "braved": true
+   }
   ]
  },
  {

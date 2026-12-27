@@ -48,7 +48,7 @@ function ultSymbolExtra(p, card) {
     for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'ULT_SYMBOL_AS' && (!e.lv || e.lv.includes(L)) && (!e.match || fxMatch(card, e.match)) && fxIf(p, opp, e.if, { selfInst: src })) for (const c of e.colors) if (!out.includes(c)) out.push(c); }
   return out;
 }
-const spare = f => totalCores(f) - minCores(CARDS[f.id]) - lvCostUp(f);
+const spare = f => coreLocked(f) ? 0 : totalCores(f) - minCores(CARDS[f.id]) - lvCostUp(f);
 const coresAvailable = p => reserveTotal(p) + fieldList(p).reduce((s, i) => s + freeTotal(i), 0);
 /* Official rule (Eternal manual): the Lv of a Contract Grandwalker Nexus ("...Contractor ...") is decided by your Count, not by the cores on it. levels[].cores is then the Count needed. */
 function isCountLv(card) { return card.type === 'Nexus' && (card.families || []).includes('Grandwalker') && /Contractor/i.test(card.name); }
@@ -508,7 +508,7 @@ function soulMagicPick(p, card, ch) {
 function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" (USE_FLASH)
   const card = CARDS[inst.id]; if (!card || (card.type !== 'Magic' && !(card.magic && card.magic.alsoMagic && ctx === 'flash' && p.hand.includes(inst)))) return false;      // v371 alsoMagic: a Spirit "also treated as a Magic card" can be used from the Hand only
   if (noMagicHit(p, card)) return false;      // v421 OPP_NO_MAGIC
-  if (cardUseLocked(p, card)) return false;      // v584 OPP_CARD_LOCK_TURN
+  if (cardUseLocked(p, card) || (noHand(p) && p.hand.includes(inst))) return false;      // v584 OPP_CARD_LOCK_TURN
   const timing = card.magic ? card.magic.timing : ['MAIN'];
   if (ctx === 'flash' && !timing.includes('FLASH')) return false;
   if (ctx !== 'flash' && card.magic && card.magic.noMain) return false;   // v0.44 (Can't Use in Main)

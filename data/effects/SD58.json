@@ -21,5 +21,52 @@
     }
    }
   ]
+ },
+ {
+  "id": "SD58-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckTop",
+      "kind": "spirit",
+      "costLe": 4
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "name": [
+        "Gt",
+        "(Key",
+        "/Key",
+        "Ba)",
+        "(Ba"
+       ]
+      },
+      "pay": false,
+      "rest": "trash",
+      "allowBrave": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   }
+  ]
  }
 ]

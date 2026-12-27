@@ -993,14 +993,65 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can return a \"Rei-Ohba\" from your Trash to the Hand. When you've done so, you can return an opposing Spirit to the Hand.",
-   "During Brave (Your Attack Step)",
-   "This Spirit's \"BP Decrease\" effect decreases 2000 further.",
-   "During Advent & During Brave Flash - (Your Attack Step)",
-   "Once per turn, this Spirit can refresh."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "name": [
+        "Rei-Ohba"
+       ]
+      },
+      "anyType": true,
+      "may": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "kind": "bpMinus",
+    "n": 2000,
+    "to": "self",
+    "braved": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "braved": true,
+    "if": {
+     "advented": true,
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
   ]
  },
  {

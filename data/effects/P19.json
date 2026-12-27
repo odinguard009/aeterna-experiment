@@ -1,0 +1,69 @@
+[
+ {
+  "id": "P19-21",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": [
+    "Diva"
+   ],
+   "costGe": 5,
+   "turn": "EITHER",
+   "grand": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "n": 2
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BLOCK_BY",
+    "any": true,
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Diva"
+     ],
+     "hasBrave": true
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ }
+]

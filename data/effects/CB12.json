@@ -187,6 +187,62 @@
   ]
  },
  {
+  "id": "CB12-X02",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kuuga"
+   ],
+   "costGe": 6,
+   "turn": "YOURS",
+   "grand": true
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "notFamily": [
+        "Supreme"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "advented": true
+    }
+   }
+  ]
+ },
+ {
   "id": "CB12-XX01",
   "brave": {
    "bp": 6000,

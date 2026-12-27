@@ -33,7 +33,7 @@ async function doBattleInner(attKey, att) {
   if (!(await payAbTax(A, att, 'attack'))) { io.view({ type: 'board' }); return; }   // v0.47 Plutonic Wall
   if (!(await payAtkTax(A, D, att))) { io.view({ type: 'board' }); return; }          // v223 ATK_TAX
   A.attacksThisTurn = (A.attacksThisTurn || 0) + 1; const lowLim = activeLowAtk(); if (lowLim && ccost(CARDS[att.id], att) <= lowLim) G.lowAtkTurn = G.turnNo;      // v214      // v0.185 'first / second or subsequent attack of the turn' (reset in beginTurn)
-  if (att.exhausted && !att.heavy) { att.heavy = true; log(`${CARDS[att.id].name}: Pursuit, heavily exhausted to attack.`); }      // v408 PURSUIT
+  if (attackAgain(att)) { att.againB = 0; log(`${CARDS[att.id].name} attacks once more.`); } else if (att.exhausted && !att.heavy) { att.heavy = true; log(`${CARDS[att.id].name}: Pursuit, heavily exhausted to attack.`); }      // v408 PURSUIT
   att.exhausted = true; G.battleNo = (G.battleNo || 0) + 1; G.blocker = null;      // v0.68: battle counter for (Once Per Battle) / "during this battle" (02l)
   log(`${who(A)} ${A.cpu ? 'attacks' : 'attack'} with ${CARDS[att.id].name} (${bpOf(att)} BP).`);
   G.attacker = att; turnGrantsOn(A, att);
@@ -101,6 +101,7 @@ async function doBattleInner(attKey, att) {
   log(`${CARDS[att.id].name} is not blocked: ${who(D)} ${D.cpu ? 'loses' : 'lose'} ${dmg} Life.`);
   io.view({ type: 'board' });
   if (D.life <= 0) { win(attKey, `${poss(D)} Life reached 0`); return; }
+  if (dmg > 0) att.lifeB = G.battleNo;
   if (dmg > 0 && att.lifeHitNexus && att.lifeHitNexus.turn === G.turnNo) await runActions({ p: A, opp: D, src: att, ctx: {} }, { actions: [{ do: 'DESTROY', nexus: true, costLe: att.lifeHitNexus.costLe }] });      // v167 LIFE_HIT_NEXUS
   if (dmg > 0) { await fireFxMulti([{ owner: A, trigger: 'ALLY_LIFE_HIT', src: null, ctx: { attacker: att } }, { owner: A, trigger: 'MIRAGE_OPP_LIFE', src: null, ctx: {} }, { owner: D, trigger: 'OWN_LIFE_HIT', src: null, ctx: { attacker: att, byOpp: true, lifeN: dmg } }, { owner: D, trigger: 'MIRAGE_OWN_LIFE', src: null, ctx: {} }]); if (G.over) return; }
   if (dmg > 0 && D.lifeHitDestroy === G.turnNo && !CARDS[att.id].tribute && A.spirits.includes(att) && !fxImmune(A, att)) { log(`${CARDS[att.id].name} is destroyed by ${poss(D)} trap.`); removeSpirit(A, att, 'destroyed', true); checkDepletion(A); if (G.over) return; }      // v329 LIFE_HIT_DESTROY_TURN
@@ -221,7 +222,8 @@ async function flushBursts() {                         // queued Bursts and even
       await maybeBurst(G.p[q.key], q.when || 'ALLY_DESTROYED', { lost: q.inst, handN: q.handN }); continue;
     }
     const ev = G.evQ.shift();
-    if (ev.type === 'DRAWS') {
+    if (ev.type === 'FX') await fireFx(G.p[ev.key], ev.trig, ev.src, ev.ctx);      // 02zh
+    else if (ev.type === 'DRAWS') {
       await fireFx(G.p[other(ev.key)], 'OPP_DRAWS', null, { drawN: ev.n, noColor: ev.noColor, noNexus: ev.noNexus });
     } else if (ev.type === 'HAND_UP') {
       const q = G.p[other(ev.key)];

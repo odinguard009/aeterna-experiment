@@ -1773,14 +1773,7 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This brave does not exhaust, and while in Spirit condition, cannot attack nor block.",
-   "During Left/Right Brave (When Attacks)",
-   "Discard an opposing Burst.",
-   "Or, destroy two opposing 10000 BP or less Spirits/20000 BP or less Ultimates, and effects of the destroyed Spirits/Ultimates can't activate.",
-   "Double Drive If there are \"Primal\"/\"God-King\" family Spirits braved to the left and right of this Brave, and you have three counters or more, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 6000,
    "on": [
@@ -1789,7 +1782,57 @@
      "costGe": 4
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DISCARD_OPP_BURST"
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "n": 2,
+         "noFx": true,
+         "match": {
+          "anyOf": [
+           {
+            "type": "Spirit",
+            "bpLe": 10000
+           },
+           {
+            "type": "Ultimate",
+            "bpLe": 20000
+           }
+          ]
+         }
+        }
+       ]
+      ]
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "counterGe": 3,
+       "doubleDrive": {
+        "family": [
+         "Primal",
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS54-X09",

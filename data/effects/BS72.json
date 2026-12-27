@@ -1807,14 +1807,7 @@
  },
  {
   "id": "BS72-062",
-  "fxComplete": false,
-  "residual": [
-   "This Brave does not exhaust, and while in Spirit condition, cannot attack nor block.",
-   "During Right Brave",
-   "The Spirit is unaffected by opposing Spirit effects.",
-   "During Left Brave (Either Attack Step)",
-   "This Spirit gains +5000 BP."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 3000,
    "on": [
@@ -1834,7 +1827,41 @@
      ]
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "braveSide": "R",
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "braved": true,
+    "braveSide": "L",
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS72-063",

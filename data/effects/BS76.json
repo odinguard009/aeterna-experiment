@@ -796,11 +796,31 @@
   "mechanics": [
    "Flag Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Flag Contract Advent|Gale Contract & C6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit/Nexus.",
-   "{{Seal|During Seal}} (Once per Turn: Same Name) You can Flag Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash.",
-   "[LV1-2] (When Advents) You can heavy exhaust three opposing Spirits/Ultimates."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": [
+    "Gale Contract"
+   ],
+   "counterGe": 6,
+   "turn": "EITHER",
+   "nexus": true,
+   "sealFree": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 3
+     }
+    ]
+   }
   ]
  },
  {
@@ -1714,13 +1734,7 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "During Left/Right Brave (When Attacks)",
-   "You can return an opposing LV1 Spirit to the deckbottom.",
-   "Double Drive Then, while this Brave is braved to \"Imaginate\", or \"God-King\" family Spirits on the left and right, by sending a core from your Life to this Spirit, during this battle, the effects of every opposing Grandwalker Nexus can't activate."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 3000,
    "on": [
@@ -1742,7 +1756,66 @@
      "exact": true
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "lv": [
+       1
+      ],
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "LIFE_TO_SELF",
+       "n": 1,
+       "pick": true
+      },
+      "then": [
+       {
+        "do": "NEXUS_LOCK",
+        "battle": true,
+        "gw": true
+       }
+      ],
+      "if": {
+       "doubleDrive": {
+        "anyOf": [
+         {
+          "name": [
+           "The ImaginateAngelia Fuwael",
+           "The ImaginateAngelia Melniel",
+           "The ImaginateAngelia Mifael",
+           "The ImaginateAngelia Mikael",
+           "The ImaginateAngelia Moriel",
+           "The ImaginateArcanaBeast KingLion",
+           "The ImaginateArcanaBeast SpadeKoala",
+           "The ImaginateBarista Coffee Pentan",
+           "The ImaginateCat Nyapurin",
+           "The ImaginateUltraAngelia Avrielle"
+          ],
+          "exact": true
+         },
+         {
+          "family": [
+           "God-King"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS76-066",
@@ -2586,15 +2659,7 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave does not exhaust, and while in Spirit condition, can't attack or block.",
-   "[LV1] (When Summoned)",
-   "You can banish all cards from the opposing Trash, and when banished, you can send six cores from any opposing Grandwalker Nexuses to the Void.",
-   "During Left/Right Brave (When Attacks)",
-   "The opponent can't activate Burst effects.",
-   "Double Drive While this Brave is braved to \"Gale Contract\"/\"God-King\" family Spirits on the left and right, if your counter is six or more, the opponent can't use cards from their Hand."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 7000,
    "on": [
@@ -2603,6 +2668,52 @@
      "costGe": 4
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "all": true,
+      "may": true
+     },
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "n": 6,
+      "spread": true,
+      "family": "Grandwalker",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "OPP_NO_HAND",
+      "if": {
+       "counterGe": 6,
+       "doubleDrive": {
+        "family": [
+         "Gale Contract",
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  }
 ]

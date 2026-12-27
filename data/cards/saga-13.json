@@ -40214,17 +40214,78 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can return a \"Char\" Brave card/Nexus card, or a Cost 5 or more Spirit card with Funnel from your Trash to the Hand.",
-   "[LV2] Flash - {{Funnel|5000}} (Either Attack Step)",
-   "Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. Also, by paying one cost, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "anyOf": [
+        {
+         "typeAny": [
+          "Brave",
+          "Nexus"
+         ],
+         "name": [
+          "Char Aznable"
+         ]
+        },
+        {
+         "type": "Spirit",
+         "keyword": "Funnel",
+         "costGe": 5
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 5000
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {

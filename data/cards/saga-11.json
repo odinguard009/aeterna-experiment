@@ -941,17 +941,50 @@
   "mechanics": [
    "Sound Speed"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your Green Spirit effect, if your Hand is five or less, you can add it to the Hand.",
-   "Flash - Sound Speed (Either Attack Step) You can summon this card from the Hand by paying the cost from either your Reserve or by paying from your Red/Green Grandwalker Nexuses and sending the cores to the Void."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "7"
   ],
   "rcode": "C",
   "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "handLe": 5,
+     "viaFxOf": {
+      "type": "Spirit",
+      "color": "green"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "gw": [
+       "red",
+       "green"
+      ],
+      "mark": "sonic"
+     }
+    ]
+   },
    {
     "trigger": "STATIC",
     "flag": "ALSO_TREATED",
@@ -15555,14 +15588,7 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This brave does not exhaust, and while in Spirit condition, cannot attack nor block.",
-   "During Left/Right Brave (When Attacks)",
-   "Discard an opposing Burst.",
-   "Or, destroy two opposing 10000 BP or less Spirits/20000 BP or less Ultimates, and effects of the destroyed Spirits/Ultimates can't activate.",
-   "Double Drive If there are \"Primal\"/\"God-King\" family Spirits braved to the left and right of this Brave, and you have three counters or more, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
@@ -15572,7 +15598,57 @@
      "costGe": 4
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DISCARD_OPP_BURST"
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "n": 2,
+         "noFx": true,
+         "match": {
+          "anyOf": [
+           {
+            "type": "Spirit",
+            "bpLe": 10000
+           },
+           {
+            "type": "Ultimate",
+            "bpLe": 20000
+           }
+          ]
+         }
+        }
+       ]
+      ]
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "counterGe": 3,
+       "doubleDrive": {
+        "family": [
+         "Primal",
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS54-X09",
@@ -26393,19 +26469,71 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Barrage|Cost 4 or less}}",
-   "This Nexus is unaffected by opposing Cost 4 or less effects.",
-   "[LV1][LV2] Flash - (Either Attack Step)",
-   "By exhausting this Nexus, destroy an opposing 4000 BP or less Spirit.",
-   "[LV2] (Your Main Step)",
-   "Once per turn, when your \"Sleeves\" family Spirit is summoned, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "costLe": 4
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Sleeves"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -27269,19 +27397,62 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Put a core from the Void to your Life. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Return an opposing exhausted Spirit to the deckbottom.",
-   "[LV3] Constellation Appeal (When Attacks)",
-   "By sending (Soul Core) from this Spirit to the Trash, set this Spirit as Burst."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
    "Aikatsu!"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "VOID_TO_LIFE",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "SELF_TO_BURST"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3
+    ]
+   }
   ]
  },
  {
@@ -28135,17 +28306,53 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "During this turn, give three opposing Spirits -10000 BP, and destroy them when they are brought to 0 BP.",
-   "[LV3] Fever Appeal (When Attacks)",
-   "By sending (Soul Core) from this Spirit to the Trash, draw three cards. This effect can only be used once per turn."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Aikatsu!"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "targets": 3,
+      "zeroDestroy": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "once": true,
+    "sameName": true
+   }
   ]
  },
  {
@@ -28727,17 +28934,65 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Draw a card. Then, if you control any \"Nikaidou Yuzu\", return an opposing Spirit to the Hand.",
-   "[LV2][LV3] Star Appeal (When Attacks)",
-   "By sending (Soul Core) from this Spirit to the Trash, for each Spirit with Star Appeal written on them you control, send one core from any opposing Spirits to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Aikatsu!"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "if": {
+       "controlName": "Nikaidou Yuzu"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "OPP_CORES_TO_RESERVE",
+        "total": 1,
+        "timesPer": {
+         "n": 1,
+         "per": {
+          "type": "Spirit",
+          "keyword": "Star Appeal"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -36772,17 +37027,61 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{TopG|Cost 1 ( (Blue Core))}}",
-   "If you control no Spirits other than Braves, you can summon this card from the Hand as Cost 1 ( (Blue Core)).",
-   "[LV1][LV2] (When Attacks/Blocks)",
-   "At the end of battle, draw two cards, then discard a card from your Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "not": {
+      "fieldGe": {
+       "n": 1,
+       "match": {
+        "type": "Spirit"
+       }
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1,
+      "reduce": {
+       "blue": 1
+      },
+      "mark": "topgun"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LOOT",
+        "draw": 2,
+        "discard": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "alsoBlocks": true
+   }
   ]
  },
  {

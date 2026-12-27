@@ -1829,16 +1829,73 @@
  },
  {
   "id": "BS67-CP04",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Ultra Contract Advent|\"The Zero Partner, Wiz\" & C8 or more|(Your Turn)}} (Once per Turn: Same Name) By stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition, send your (Soul Core) to this Spirit.",
-   "Ultra Excite (Once per Turn: Same Name) At the end of the battle of your \"Zero Contract\" family Spirit, you can return this card from your Trash to the Hand.",
-   "During OC & During Advent [LV1][LV2][LV3] (When Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. When you've done so, this Spirit can refresh. While braved to a Brave, this \"return to deck\" effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 8,
    "bp": 7000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Zero Partner, Wiz"
+   ],
+   "counterGe": 8,
+   "turn": "YOURS",
+   "over": true
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "excite",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any",
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "selfBraved": true
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS67-CP05",

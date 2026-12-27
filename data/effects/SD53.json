@@ -1,5 +1,84 @@
 [
  {
+  "id": "SD53-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 4,
+      "reduce": {
+       "blue": 2
+      },
+      "mark": "armed"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "core"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "core"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "zone": "trash",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Gundam Kyrios ［Trans-Am］"
+       ],
+       "exact": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   }
+  ]
+ },
+ {
   "id": "SD53-008",
   "fxComplete": false,
   "residual": [

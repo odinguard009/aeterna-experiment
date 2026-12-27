@@ -27138,17 +27138,38 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV1][LV2] {{Assemble|1}} (When Summoned)",
-   "You can reveal one card from your decktop. Among them, summon any number of \"Showa\" family cards without paying the cost. Return any remaining cards to the deckbottom. Assemble can only be used once per turn."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Showa"
+       ]
+      },
+      "pay": false,
+      "rest": "bottom"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "kw-gather",
+    "optional": true
+   }
   ]
  },
  {

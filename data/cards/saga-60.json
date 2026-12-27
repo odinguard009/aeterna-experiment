@@ -2557,18 +2557,75 @@
   "image": "BS67-CP04.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Ultra Contract Advent|\"The Zero Partner, Wiz\" & C8 or more|(Your Turn)}} (Once per Turn: Same Name) By stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition, send your (Soul Core) to this Spirit.",
-   "Ultra Excite (Once per Turn: Same Name) At the end of the battle of your \"Zero Contract\" family Spirit, you can return this card from your Trash to the Hand.",
-   "During OC & During Advent [LV1][LV2][LV3] (When Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. When you've done so, this Spirit can refresh. While braved to a Brave, this \"return to deck\" effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "CP",
   "overCount": {
    "count": 8,
    "bp": 7000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Zero Partner, Wiz"
+   ],
+   "counterGe": 8,
+   "turn": "YOURS",
+   "over": true
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "excite",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any",
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "selfBraved": true
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS67-CP05",
@@ -21458,15 +21515,72 @@
   "image": "P19-21.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Grand Advent|Diva & Cost 5 or more|(Either Attack Step)}} By either sending your (Soul Core) to the Trash, or putting a core from your Grandwalker Nexus to any Spirit, stack this from your Hand onto your target Spirit.",
-   "[Team: Shiny Hearts]",
-   "[LV1][LV2][LV3] (When Summoned/Advents) Return two opposing Spirits to the deckbottom.",
-   "[LV2][LV3] (Your Attack Step) \"Diva\" family Brave Spirits you control can't be blocked."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "P"
+  "rcode": "P",
+  "contractAdvent": {
+   "family": [
+    "Diva"
+   ],
+   "costGe": 5,
+   "turn": "EITHER",
+   "grand": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "n": 2
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BLOCK_BY",
+    "any": true,
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Diva"
+     ],
+     "hasBrave": true
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "P19-22",
@@ -34785,28 +34899,102 @@
   "image": "PB44-RV001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) You can draw a card.",
-   "[LV3] Constellation Appeal (When Attacks) Once per turn, by sending (Soul Core) from this Spirit to the Trash, refresh all \"Kiriya Aoi\" you control, and during this turn, all your Cost 3/6 \"Kiriya Aoi\" can't be blocked."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "effects": [
    {
-    "trigger": "STATIC",
-    "flag": "EXTRA_SYMBOL",
-    "to": "self",
-    "color": "yellow",
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
     "lv": [
      1,
      2,
      3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "lv": [
+     3
     ],
     "if": {
-     "step": "MAIN",
-     "oppTurn": false
-    }
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "SELF_CORES_TO_TRASH",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "name": [
+          "Hoshimiya Ichigo"
+         ]
+        }
+       },
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "name": [
+          "Kiriya Aoi"
+         ]
+        }
+       },
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "name": [
+          "Shibuki Ran"
+         ]
+        }
+       },
+       {
+        "do": "UNBLOCKABLE_PICK",
+        "all": true,
+        "match": {
+         "name": [
+          "Hoshimiya Ichigo",
+          "Kiriya Aoi",
+          "Shibuki Ran"
+         ]
+        }
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -74314,15 +74502,36 @@
   "image": "SD47-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. During Seal Also, return an opposing exhausted Spirit to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "mechanics": [
    "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "if": {
+       "sealed": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
   ]
  },
  {
@@ -75458,14 +75667,56 @@
   "image": "SD49-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow/Blue.",
-   "[LV1][LV2] Horoscoping (When Attacks) You can reveal a card from your decktop. If it's a \"Galaxian\" family card, add it to your Hand. Otherwise, return it to your deckbottom. When you added it to the Hand, draw a card.",
-   "[LV1][LV2] (Your Attack Step) For each other Spirit you control, this Spirit gains +2000 BP."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAllColors": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "Galaxian"
+       ]
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "per": {
+     "type": "Spirit"
+    },
+    "besides": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "SD49-002",
@@ -76140,15 +76391,48 @@
   "image": "SD50-005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] This Spirit is unaffected by opposing Spirit effects.",
-   "[LV2] Aikatsu On Stage (When Attacks) You can put a \"Stage Style\" family \"Kitaouji Sakura\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "collab": [
    "Aikatsu!"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Kitaouji Sakura"
+       ],
+       "family": [
+        "Stage Style"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true
+   }
   ]
  },
  {
@@ -78360,16 +78644,86 @@
   "image": "SD53-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Arm Int|Cost 4 ((Blue Core)(Blue Core))}} (Opposing Attack Step) You can summon this card from your Hand at Cost 4 ((Blue Core)(Blue Core)).",
-   "[LV1][LV2] (When Summoned/Attacks) Once per turn, put a core from the Void to this Spirit.",
-   "[LV1][LV2] Trans-Am (When Attacks) By returning this Spirit to your Hand, summon an exactly-named \"Gundam Kyrios (Trans-Am)\" from your Trash, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 4,
+      "reduce": {
+       "blue": 2
+      },
+      "mark": "armed"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "core"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "core"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "zone": "trash",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Gundam Kyrios ［Trans-Am］"
+       ],
+       "exact": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   }
   ]
  },
  {
@@ -82699,14 +83053,52 @@
   "image": "SD58-007.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Absolutes/Sacred Swords]",
-   "[LV1][LV2] (When Summoned) Return an opposing Cost 4 or less Spirit to the decktop.",
-   "[LV1][LV2] {{Resn|Gt/Key/Ba}} (When Attacks) You can reveal a card from the decktop. If that card is \"Gt\"/\"Key\"/\"Ba\"-named, you can summon/deploy it without paying the cost. Remaining card is discarded."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckTop",
+      "kind": "spirit",
+      "costLe": 4
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "name": [
+        "Gt",
+        "(Key",
+        "/Key",
+        "Ba)",
+        "(Ba"
+       ]
+      },
+      "pay": false,
+      "rest": "trash",
+      "allowBrave": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "SD58-008",

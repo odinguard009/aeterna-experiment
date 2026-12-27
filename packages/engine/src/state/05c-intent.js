@@ -250,7 +250,9 @@ function cpuPaymentPlan(p, cost, keep) {
     const k = Math.max(0, Math.min(need, freeCores(f), isSpiritForm(CARDS[f.id]) ? spare(f) : f.cores));
     if (k > 0) { by[f.uid] = k; need -= k; }
   }
-  return need > 0 ? null : { reserve: r, by };
+  const q = { reserve: r, by }; if (need !== 1 || !p.reserve.soul) return need > 0 ? null : q;      // one core short: the Soul Core of the Reserve helps, on the new card if it can, else as payment
+  if (keep > 0 && r < p.reserve.n) q.reserve = r + 1; else q.rsoul = true;
+  return q;
 }
 /** The CPU's answer to an action decision: summon what cpuPlayChoice likes, set a Burst, attack by cpuAttackChoice, else NEXT. */
 function cpuIntent(key) {

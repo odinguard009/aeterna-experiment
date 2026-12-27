@@ -110,10 +110,45 @@
   "mechanics": [
    "Ultra Awaken"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1]LV2][LV3] Neither player can remove the cores on this Spirit.",
-   "[LV1][LV2][LV3] Flash - Ultra Awaken You can put any number of cores from your Spirits to this Spirit. When you've done so, refresh this Spirit."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_LOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "AWAKEN"
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
   ]
  },
  {

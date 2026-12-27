@@ -19392,18 +19392,7 @@
   "mechanics": [
    "Brave Engage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "During Spirit Brave (When Attacks)",
-   "During this battle, this Spirit can't be blocked.",
-   "{{B Engage|\"The SilverWheelContractor Brigit\" with five cores or more}}",
-   "(Once per Game: Same Name) When braving with the target, you can activate the following effect:",
-   "█ For every two counters you have, draw a card.",
-   "(Max.",
-   "4)",
-   "During Nexus Brave Contract Field",
-   "This Nexus is unaffected by opposing Red/Purple/Yellow/Blue effects."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
@@ -19419,7 +19408,63 @@
      ]
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "BRAVED",
+    "nexusBrave": true,
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-engage-BS70-X07",
+    "if": {
+     "braveHost": {
+      "coresGe": 5,
+      "name": [
+       "SilverWheelContractor Brigit"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Counter",
+        "div": 2,
+        "max": 4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "nexusBrave": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "yellow",
+      "blue"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS70-X08",
@@ -30545,17 +30590,68 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can return a \"Rei-Ohba\" from your Trash to the Hand. When you've done so, you can return an opposing Spirit to the Hand.",
-   "During Brave (Your Attack Step)",
-   "This Spirit's \"BP Decrease\" effect decreases 2000 further.",
-   "During Advent & During Brave Flash - (Your Attack Step)",
-   "Once per turn, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "name": [
+        "Rei-Ohba"
+       ]
+      },
+      "anyType": true,
+      "may": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "kind": "bpMinus",
+    "n": 2000,
+    "to": "self",
+    "braved": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "braved": true,
+    "if": {
+     "advented": true,
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC43-071",

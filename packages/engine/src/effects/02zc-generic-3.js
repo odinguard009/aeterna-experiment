@@ -158,7 +158,7 @@ const STATIC_PARSE = {
   NO_RETURN: (e, o) => { if (e.returnBy == null) return null; if (!Array.isArray(e.returnBy) || !e.returnBy.length || !e.returnBy.every(x => ['Spirit', 'Ultimate', 'Brave', 'Nexus', 'Magic'].includes(x))) return '"returnBy" is a list of card types'; o.returnBy = e.returnBy; return null; },
   FX_PIERCE: (e, o) => { if (!Array.isArray(e.kind) || !e.kind.length || !e.kind.every(x => x in PIERCE_KIND)) return '"kind" is a list of ' + Object.keys(PIERCE_KIND).join(', '); if (!pierceBy(e.by)) return '"by" is heavy, ultra, armor, all or a match'; if (e.to === 'own' && !hasMatch(e.match)) return '"to":"own" needs a "match"';
     o.kind = e.kind; o.by = e.by; o.to = e.to === 'own' ? 'own' : 'self'; if (e.match) o.match = e.match; },
-  NO_BLOCK_BY: (e, o) => { const r = noBlockSpec(e); if (r) return r; if (!hasMatch(e.match)) return 'needs a "match"'; o.match = e.match; if (e.lvIn) o.lvIn = e.lvIn; if (e.onlyLv) o.onlyLv = e.onlyLv; },
+  NO_BLOCK_BY: (e, o) => { const r = noBlockSpec(e); if (r) return r; if (!hasMatch(e.match)) return 'needs a "match"'; o.match = e.match; if (e.any === true) o.any = true; if (e.lvIn) o.lvIn = e.lvIn; if (e.onlyLv) o.onlyLv = e.onlyLv; },
   LIFE_SAFE_CORES: (e, o) => { if (e.costLe != null) { if (!Number.isInteger(e.costLe) || e.costLe < 0 || e.costLe > 20) return '"costLe" must be 0-20'; o.costLe = e.costLe; if (e.both === true) o.both = true; return; } if (!Number.isInteger(e.coresGe) || e.coresGe < 1 || e.coresGe > 9) return '"coresGe" must be 1-9'; o.coresGe = e.coresGe; },
   SHOW_UP_ALSO: (e, o) => {
     if (!hasMatch(e.match)) return 'needs a "match"';
@@ -257,9 +257,9 @@ const fxNamed = (card, w) => cardHasKeyword(card, w) || (w === 'High Speed' && c
   || (FX_NAMED_RE[w] || (FX_NAMED_RE[w] = new RegExp("(?:^|\\n|[\\])}-] ?|\\{\\{)(?:[A-Z][\\w'-]* )*(?:[A-Z]\\w*-)?" + (w === 'High Speed' ? '(?:High Speed|Swift)' : w.replace(/[^A-Za-z ]/g, '')) + '(?:(?: -)? [A-Z]\\w*)*\\s*(?:\\(|\\||\\}\\}|\\n|$|:)'))).test(card.desc || card.text || '');
 /* "your <match> Spirits can't be blocked by opposing LV<lvIn> Spirits" / "can only be blocked by opposing LV<onlyLv> Spirits" (then an Ultimate can't block either):
    action NO_BLOCK_TURN {match, lvIn | onlyLv, all?}: during this turn, one Spirit you choose or (all) every one, also those summoned later; STATIC NO_BLOCK_BY {match, lvIn | onlyLv}: while the card is on the Field. */
-const noBlockSpec = a => { const L = a.lvIn || a.onlyLv; return !!a.lvIn === !!a.onlyLv || !Array.isArray(L) || !L.length || !L.every(n => Number.isInteger(n) && n >= 1 && n <= 5) ? 'needs "lvIn" or "onlyLv": a list of levels' : ''; };
+const noBlockSpec = a => { if (a.any === true) return a.lvIn || a.onlyLv ? '"any" goes without levels' : ''; const L = a.lvIn || a.onlyLv; return !!a.lvIn === !!a.onlyLv || !Array.isArray(L) || !L.length || !L.every(n => Number.isInteger(n) && n >= 1 && n <= 5) ? 'needs "lvIn" or "onlyLv": a list of levels' : ''; };
 STATIC_FLAGS.push('NO_BLOCK_BY');
-const noBlockHit = (q, s) => q.onlyLv ? isUlt(s) || !q.onlyLv.includes(lvNo(s)) : !isUlt(s) && q.lvIn.includes(lvNo(s));
+const noBlockHit = (q, s) => q.any ? true : q.onlyLv ? isUlt(s) || !q.onlyLv.includes(lvNo(s)) : !isUlt(s) && q.lvIn.includes(lvNo(s));
 const noBlockLv = (A, att, s) => (A.noBlockTurn || []).some(q => q.turn === G.turnNo && (q.uid != null ? q.uid === att.uid : !isUlt(att) && (!q.match || fxMatch(CARDS[att.id], q.match, att))) && noBlockHit(q, s))
   || fieldList(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NO_BLOCK_BY' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && !isUlt(att) && fxMatch(CARDS[att.id], e.match, att) && fxIf(A, G.p[other(A.key)], e.if || {}, { selfInst: f }) && noBlockHit(e, s)));
 Object.assign(FX_ACTIONS, {
@@ -281,6 +281,7 @@ function nexusLocked(q, f) {
   if (q.nexusOff && q.nexusOff.t === G.turnNo && q.nexusOff.uids.includes(f.uid)) return true;      // NEXUS_OFF
   if (q.fxLockTurn === G.turnNo || (q.nexusLockLe != null && CARDS[f.id].cost <= q.nexusLockLe)) return true;
   const L = q.nexusLockB; if (!L || nxLockBusy || L.b !== G.battleNo || !G.attacker || L.not.includes(f.uid)) return false;
+  if (L.gw) return isGW(f);
   nxLockBusy = true; try { return lvNo(f) === 1; } finally { nxLockBusy = false; }
 }
 

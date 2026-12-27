@@ -22,11 +22,11 @@ const BR_IDX = 200, GRANT_IDX = 300, CA_IDX = 400;
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED'));
 function fxMatch(card, m, inst) {
   if (m && m.anyOf) return m.anyOf.some(x => fxMatch(card, x, inst));      // v420 OR of match objects
-  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.typeAny && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
+  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.notFamily && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.typeAny && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
   if (m.notName && [].concat(m.notName).some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
-  if ((m.grandwalker || m.heavy || m.hasEx || m.viaDeckTurn || m.exact || m.contract || m.notExact || m.lvIn || m.manifest) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
+  if ((m.notFamily || m.grandwalker || m.heavy || m.hasEx || m.viaDeckTurn || m.exact || m.contract || m.notExact || m.lvIn || m.manifest) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
   if (m.notColor && [].concat(m.notColor).some(x => ccolors(card, inst).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
   if (m.mono === true && ccolors(card, inst).length !== 1) return false;
   if (m.color && ![].concat(m.color).some(x => ccolors(card, inst).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
@@ -297,7 +297,7 @@ function flagActiveField(owner, flag, subject, pred) {
    to 'oppBlockers' (+match on your attacker) protects the opposing Spirit that blocks your matching Spirit for this battle. */
 function coreSafeMode(owner, target) {
   if (!G || !target || !owner) return null;
-  if ((!pierced(owner, owner.mirage) && mirageCoreSafe(owner, target)) || coreSafeEvery(target)) return 'move';
+  if ((!pierced(owner, owner.mirage) && mirageCoreSafe(owner, target)) || coreSafeEvery(target) || coreLocked(target)) return 'move';
   const opp = G.p[other(owner.key)];
   for (const side of [owner, opp]) for (const src of fieldList(side)) {
     const L = lvNo(src), sideOpp = side === owner ? opp : owner;
@@ -405,4 +405,4 @@ async function fxPickTarget(c, cands, text) {      // v574: fxPickRaw (02w) is t
   return t && c.src && c.ctx && !c.ctx.tenmaDone ? tenmaRedirect(c, t) : t;
 }
 const SOUL_SRC = ['self', 'hand', 'trash', 'handOrTrash', 'reveal', 'trashOrUnder'];
-const hasMatch = m => !!m && (m.anyOf || m.noUlt || m.name || m.underName || m.notName || m.bpBoosted || m.family || m.costGe != null || m.costLe != null || m.costIn || m.type || m.typeAny || m.color || m.notColor || m.familyAll || m.keyword || m.keywordAny || m.notKeyword || m.noText || m.hasTrigger || m.team || m.coresGe != null || m.coresLe != null || m.originalNexus || m.symbolsGe != null || m.symbolsLe != null || m.bpGe != null || m.hasBrave || m.noBrave || m.hasBurst || m.noBurst || m.cantAB || m.grandwalker);      // v300 symbolsGe counts as a match key
+const hasMatch = m => !!m && (m.anyOf || m.noUlt || m.name || m.underName || m.notName || m.bpBoosted || m.family || m.costGe != null || m.costLe != null || m.costIn || m.type || m.typeAny || m.color || m.notColor || m.familyAll || m.notFamily || m.keyword || m.keywordAny || m.notKeyword || m.noText || m.hasTrigger || m.team || m.coresGe != null || m.coresLe != null || m.originalNexus || m.symbolsGe != null || m.symbolsLe != null || m.bpGe != null || m.hasBrave || m.noBrave || m.hasBurst || m.noBurst || m.cantAB || m.grandwalker);      // v300 symbolsGe counts as a match key

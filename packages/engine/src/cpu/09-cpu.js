@@ -164,6 +164,7 @@ async function cpuAttack(p) {
     const choice = v ? p.spirits.find(s => s.uid === v) : null;
     if (!choice) break;
     await doBattle(p.key, choice);
+    while (!G.over && attackAgain(choice) && !cantAttack(p, choice) && !attackStepOver()) await doBattle(p.key, choice);      // Double Drive
     await wait(450);
     if (attackStepOver()) break;
   }

@@ -1,5 +1,5 @@
 const canPlaceFree = (p, inst) => { const k = CARDS[inst.id]; return (k.type === 'Spirit' || k.type === 'Ultimate' || k.type === 'Nexus') && summonOK(p, k) && minCores(k, p) <= coresAvailable(p); };
-const canPlaceBraveFree = (p, inst) => CARDS[inst.id].type === 'Brave' && !sumLocked(p, CARDS[inst.id]) && minCores(CARDS[inst.id], p) <= coresAvailable(p);        // v0.37: an effect may summon a Brave card as a Spirit (Lv1), without paying its cost
+const canPlaceBraveFree = (p, inst) => CARDS[inst.id].type === 'Brave' && !sumLocked(p, CARDS[inst.id]) && minCores(CARDS[inst.id], p) <= coresAvailable(p);  // v0.37: an effect may summon a Brave card as a Spirit (Lv1), without paying its cost
 function trashSummonLock(p, inst) {      // v422 OPP_TRASH_SUMMON_LOCK (Shimavajdra): the opponent summons from the Trash -> this turn the effects of their Spirits can't activate
   if (!G || !p.trash.includes(inst)) return;
   const foe = G.p[other(p.key)];
@@ -10,26 +10,26 @@ const freeSummonLocked = (p, inst) => !!G && CARDS[inst.id].type === 'Spirit' &&
 async function summonFree(p, inst, opts) {           // summon/deploy without paying the cost (Lv1 cores still come from your cores)
   const card = CARDS[inst.id];
   if (freeSummonLocked(p, inst)) { log(`${card.name}: its original cost must be paid to be summoned.`); return summonPaid(p, inst, { ...opts, costN: card.cost }); }
-  trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;      // v614 "if summoned from the deck" (revealed/discarded decktop summons mark p.deckSum)
-  inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.trash, inst); removeFrom(p.standby, inst); inst.inSoulState = false; inst.fxUsed = {}; if (p.limbo === inst) p.limbo = null;       // a Burst card that is summoned leaves the resolving zone
-  inst.viaFC = !!(opts && opts.formChange); inst.viaHS = false; inst.legacyN = 0; inst.viaFx = true; if (opts && opts.viaShaman) inst.viaShamanTurn = G.turnNo;      // v201 Shamanism summon mark
+  trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;  // v614 "if summoned from the deck" (revealed/discarded decktop summons mark p.deckSum)
+  inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.trash, inst); removeFrom(p.standby, inst); inst.inSoulState = false; inst.fxUsed = {}; if (p.limbo === inst) p.limbo = null;  // a Burst card that is summoned leaves the resolving zone
+  inst.viaFC = !!(opts && opts.formChange); inst.viaHS = false; inst.legacyN = 0; inst.viaFx = true; if (opts && opts.viaShaman) inst.viaShamanTurn = G.turnNo;  // v201 Shamanism summon mark
   inst.showBy = (opts && opts.showBy) || null; inst.viaKind = opts && opts.manifest ? 'mani' : inst.showBy ? 'show' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : null; inst.soulPaid = false; inst.soulLost = false; inst.mirage = false; inst.cores = 0; inst.soul = false; inst.exhausted = !!(opts && opts.exhausted); inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   if (card.type === 'Spirit' || card.type === 'Brave' || card.type === 'Ultimate') {
-    if (opts && opts.soul) inst.soul = true;                                   // v0.46 Ultra Manifest: the Soul Core is already on this card
+    if (opts && opts.soul) inst.soul = true;  // v0.46 Ultra Manifest: the Soul Core is already on this card
     const got = takeCores(p, Math.max(0, minCores(card, p) - (inst.soul ? 1 : 0)), inst.uid);
     inst.cores += got.n; if (got.soul) inst.soul = true;
     p.spirits.push(inst);
-    if ((card.type === 'Spirit' && flagActive(p, 'FX_SUMMON_EXHAUSTED', inst)) || ((card.type === 'Spirit' || card.type === 'Ultimate') && flagActive(p, 'SUMMON_EXHAUSTED', inst))) inst.exhausted = true;      // v368 BS35-026: opposing effect summons enter exhausted
+    if ((card.type === 'Spirit' && flagActive(p, 'FX_SUMMON_EXHAUSTED', inst)) || ((card.type === 'Spirit' || card.type === 'Ultimate') && flagActive(p, 'SUMMON_EXHAUSTED', inst))) inst.exhausted = true;  // v368 BS35-026: opposing effect summons enter exhausted
   } else deployNexus(p, inst);
   log(`${who(p)} ${card.type !== 'Nexus' ? (p.cpu ? 'summons' : 'summon') : (p.cpu ? 'deploys' : 'deploy')} ${card.name} without paying the cost.`);
   checkDepletion(p);
   io.view({ type: 'board' }); await wait(350); await zeroCounter(p, inst);
   if (!G.over && fieldList(p).includes(inst)) {
-    const evs = [{ owner: p, trigger: 'SUMMONED', src: inst, ctx: opts && opts.noFx ? { noSelfFx: true } : undefined }];      // v0.180 noFx: "any (When Summoned) effects can't activate" for the card summoned by this effect
+    const evs = [{ owner: p, trigger: 'SUMMONED', src: inst, ctx: opts && opts.noFx ? { noSelfFx: true } : undefined }];  // v0.180 noFx: "any (When Summoned) effects can't activate" for the card summoned by this effect
     if (opts && opts.manifest && !isMainStep()) evs.push({ owner: p, trigger: 'MANIFEST', src: inst, ctx: undefined });   // official: When Manifests activates together with the summon effects, not in the Main Step
     await fireFxMulti(evs);
   }
-  return true;      // v0.37: false = no summon happened
+  return true;  // v0.37: false = no summon happened
 }
 const canPlacePaid = (p, inst, noTribute) => { const k = CARDS[inst.id]; return (k.type === 'Spirit' || k.type === 'Ultimate' || k.type === 'Nexus') && canPlayCard(p, inst, noTribute); };
 const canPlaceBy = (p, inst, pay, noTribute) => pay ? canPlacePaid(p, inst, noTribute) : canPlaceFree(p, inst);
@@ -152,7 +152,7 @@ function parseEffects(arr) {
     if (e.flag === 'REMAIN_MILL_OPP' && Number.isInteger(e.n)) o.n = e.n;
     if (e.trigger === 'STATIC' && e.flag != null) {
       if (!STATIC_FLAGS.includes(e.flag)) return { error: `STATIC "flag" must be one of ${STATIC_FLAGS.join(', ')}` };
-      o.flag = e.flag; if (e.zone === 'mirage' || e.zone === 'field') o.zone = e.zone; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH') return { error: 'STATIC "to":"opp" is only for CANT_ATTACK / CANT_BLOCK / FX_SUMMON_EXHAUSTED / SUMMON_EXHAUSTED / NO_REFRESH' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) o.braved = true;      // v0.60 [When Braved] static effects
+      o.flag = e.flag; if (e.zone === 'mirage' || e.zone === 'field') o.zone = e.zone; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH') return { error: 'STATIC "to":"opp" is only for CANT_ATTACK / CANT_BLOCK / FX_SUMMON_EXHAUSTED / SUMMON_EXHAUSTED / NO_REFRESH' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) { o.braved = true; if (e.braveSide) o.braveSide = e.braveSide; } if (e.nexusBrave) o.nexusBrave = true;      // v0.60 [When Braved] static effects
       if (e.flag === 'UNAFFECTED' && e.exceptOwn === true) o.exceptOwn = true;      // v566 unaffected by every effect except its own (own side too)
       if (e.spiritFx === true && e.flag === 'NO_END_ATTACK') o.spiritFx = true;      // v623 "can't end the Attack Step via Spirit effects"
       if (e.flag === 'UNAFFECTED' && e.soulToo === true) o.soulToo = true;      // v460 also while in Soul State
@@ -365,7 +365,7 @@ function parseEffects(arr) {
       }
       if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';
       if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field') o.zone = 'field'; if (e.zone === 'mirage') o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
-           // v432 ACTIVATE from the Trash (BS75-028)
+ // v432 ACTIVATE from the Trash (BS75-028)
       if (['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")
       if (e.zone && !o.zone) return { error: `"zone": "${e.zone}" is not read for ${e.trigger}` };
       if (e.trigger === 'BP_REACHED') { if (e.rise === true && e.bpGe == null) o.rise = true; else if (e.rise != null || !(Number.isInteger(e.bpGe) && e.bpGe >= 1000 && e.bpGe <= 100000)) return { error: 'BP_REACHED needs bpGe (1000-100000) or rise: true' }; else o.bpGe = e.bpGe; if (e.self === true) o.self = true; if (e.match != null) { if (!hasMatch(e.match)) return { error: 'BP_REACHED "match" must look like {"team":"GAIM"}' }; o.match = e.match; } }      // v217

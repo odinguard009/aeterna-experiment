@@ -1795,16 +1795,63 @@
   "mechanics": [
    "Reverse Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Reverse Contract Advent|\"The PartnerBug Gataru\" & C7 or more|(Your Attack Step)}} (Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.",
-   "During OC [LV1][LV2][LV3] (When Advents) You can discard a card from your decktop. You can summon a \"Jade Thunder\" family card from among them, without paying the cost. When summoned via this effect, after this effect resolves, you can activate the same effect again. (Max. 4 times extra)",
-   "During OC [LV1][LV2][LV3] (When Attacks) Once per turn, you can return two opposing exhausted Spirits/Ultimates to the deckbottom."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 7,
    "bp": 13000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "PartnerBug Gataru"
+   ],
+   "counterGe": 7,
+   "turn": "YOUR_ATTACK",
+   "rev": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL_SUMMON",
+      "match": {
+       "family": [
+        "Jade Thunder"
+       ]
+      },
+      "max": 5
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any",
+      "exhaustedOnly": true,
+      "n": 2
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "once": true,
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS65-X05",

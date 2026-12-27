@@ -65,6 +65,7 @@ function combineBrave(p, b, s, side) {             // from the Field (Spirit for
   const two = isImagine(b) ? braveHosts(p, b) : [];
   if (isImagine(b)) s.braveSide = two.length ? (two[0].braveSide === 'L' ? 'R' : 'L') : !rightFits(b, s) ? 'L' : !sideFits(b, s, 'L') ? 'R' : side || (G.cpuRev >= 5 ? braveAutoSide(b) : 'L');      // the second host takes the other side; read before the Brave adds its cost
   if (s.brave) (s.xb = s.xb || []).push(b); else s.brave = b;
+  bravedLater(p, b, s);
   log(`${CARDS[b.id].name} combines with ${poss(p)} ${CARDS[s.id].name} (${nx ? 'Nexus Brave' : 'Brave +' + CARDS[b.id].brave.bp + ' BP'}).`);
 }
 /* Imagine slice 2 (cpuRev 5): the first host picks its side; a side effect (braveSide 'L' / 'R') runs only on the host on that side.

@@ -1,13 +1,34 @@
 [
  {
   "id": "SD47-001",
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. During Seal Also, return an opposing exhausted Spirit to the Hand."
-  ],
+  "fxComplete": true,
   "mechanics": [
    "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "if": {
+       "sealed": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
   ]
  },
  {

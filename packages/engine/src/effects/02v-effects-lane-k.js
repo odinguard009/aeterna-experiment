@@ -542,10 +542,10 @@ FX_ACTIONS.OWN_NEXUS_CORE_TO_VOID = {
 
 /* v330+ NEXUS_LOCK {costLe}: "until your next Start Step, the effects of every opposing Cost N or less Nexus can't activate" (flag on the locking player, cleared in beginTurn of that player; read by `activatable` and `fxEntries`). */
 FX_ACTIONS.NEXUS_LOCK = {
-  chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'lv1', 'battle'].includes(k)) && (a.battle == null || (a.battle === true && a.lv1 === true)) && (a.lv1 === true ? a.costLe == null : Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20),      // v617 lv1: only the [LV1] effects
-  txt: a => a.battle ? 'during this battle, the effects of every opposing LV1 Nexus can\'t activate' : `until your next Start Step, the ${a.lv1 ? 'LV1 effects of every opposing' : `effects of every opposing Cost ${a.costLe} or less`} Nexus can't activate`,
+  chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'lv1', 'battle', 'gw'].includes(k)) && (a.battle == null || (a.battle === true && (a.lv1 === true) !== (a.gw === true))) && (a.gw == null || a.battle === true) && (a.lv1 === true || a.gw === true ? a.costLe == null : Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20),      // v617 lv1: only the [LV1] effects
+  txt: a => a.battle ? 'during this battle, the effects of every opposing ' + (a.gw ? 'Grandwalker' : 'LV1') + ' Nexus can\'t activate' : `until your next Start Step, the ${a.lv1 ? 'LV1 effects of every opposing' : `effects of every opposing Cost ${a.costLe} or less`} Nexus can't activate`,
   can: () => true,
-  run: async (c, a) => { if (a.battle) { c.p.nexusLockB = { b: G.battleNo, not: c.opp.nexus.filter(n => fxImmune(c.opp, n, c)).map(n => n.uid) }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: the effects of every opposing LV1 Nexus can't activate during this battle.`); return; } if (a.lv1) { c.p.nexusLockLv1 = true; c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Nexus LV1 effects can't activate until ${poss(c.p)} next Start Step.`); return; } c.p.nexusLockLe = Math.max(c.p.nexusLockLe == null ? -1 : c.p.nexusLockLe, a.costLe); c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Cost ${a.costLe} or less Nexus effects can't activate until ${poss(c.p)} next Start Step.`); } };
+  run: async (c, a) => { if (a.battle) { c.p.nexusLockB = { b: G.battleNo, gw: !!a.gw, not: c.opp.nexus.filter(n => fxImmune(c.opp, n, c)).map(n => n.uid) }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: the effects of every opposing ${a.gw ? 'Grandwalker' : 'LV1'} Nexus can't activate during this battle.`); return; } if (a.lv1) { c.p.nexusLockLv1 = true; c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Nexus LV1 effects can't activate until ${poss(c.p)} next Start Step.`); return; } c.p.nexusLockLe = Math.max(c.p.nexusLockLe == null ? -1 : c.p.nexusLockLe, a.costLe); c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Cost ${a.costLe} or less Nexus effects can't activate until ${poss(c.p)} next Start Step.`); } };
 
 /* v398 LIFE_SYMBOL_SHIELD {symbolsGe, battle?}: "during this battle/turn, your Life can't be reduced by the attacks of opposing Spirits/Ultimates with N symbols or more" (BS75-069 Charged Crystal Cave) */
 FX_ACTIONS.LIFE_SYMBOL_SHIELD = { chk: a => ((Number.isInteger(a.symbolsGe) && a.symbolsGe >= 1 && a.symbolsGe <= 5) || (a.printed === true && a.symbolsGe == null)) && (a.battle == null || a.battle === true),      // v592 printed: "... by opposing Spirits/Ultimates with printed effects"
@@ -557,7 +557,7 @@ FX_ACTIONS.LIFE_SYMBOL_SHIELD = { chk: a => ((Number.isInteger(a.symbolsGe) && a
 FX_ACTIONS.CANT_AB_UNPREVENTABLE = { chk: () => true, txt: () => "during this turn, your Can't Attack/Block effects can't be prevented by opposing effects", can: () => true,
   run: async c => { c.p.cantAbFree = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.p)} Can't Attack/Block effects can't be prevented this turn.`); } };
 
-const canPursuit = (p, s) => !s.heavy && flagActive(p, 'PURSUIT', s);      // v408 "This exhausted Spirit can heavy exhaust to attack"
+const canPursuit = (p, s) => attackAgain(s) || !s.heavy && flagActive(p, 'PURSUIT', s);      // v408 "This exhausted Spirit can heavy exhaust to attack"
 /* v410 OPP_CORES_DOWN_TO_SELF: "Send cores from an opposing Spirit to the Reserve until the number of cores on that Spirit is the same as this Spirit's" (BS53-020). */
 FX_ACTIONS.OPP_CORES_DOWN_TO_SELF = {
   chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),

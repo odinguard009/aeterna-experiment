@@ -1262,10 +1262,113 @@
   "mechanics": [
    "Celestial Unleash"
   ],
-  "fxComplete": false,
-  "residual": [
-   "At the end of a battle where your \"Evil Shadow\"/\"Youkai\" family Spirit reduced the opposing Life, you can summon this card from the Hand, without paying the cost. This effect can only be used once per turn.",
-   "{{Unleash|1|Celestial}} [LV1][LV2][LV3] (When Summoned/Attacks) You can put a core from any of your Purple/Yellow Grandwalker Nexus to this Spirit. When you've done so, during this turn, an opposing Spirit can't block. Also, if you control any Purple symbols, during this battle, the opponent can't end the Attack Step via effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "hand",
+    "once": true,
+    "onceKey": "kw-BS50-X05",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Evil Shadow",
+      "Youkai"
+     ]
+    },
+    "if": {
+     "battleLifeHit": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 1,
+       "match": {
+        "family": [
+         "Grandwalker"
+        ],
+        "color": [
+         "purple",
+         "yellow"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "TARGET_OPP",
+        "n": 1,
+        "mark": "noBlockTurn"
+       }
+      ]
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true,
+      "if": {
+       "hasSymbol": "purple"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 1,
+       "match": {
+        "family": [
+         "Grandwalker"
+        ],
+        "color": [
+         "purple",
+         "yellow"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "TARGET_OPP",
+        "n": 1,
+        "mark": "noBlockTurn"
+       }
+      ]
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true,
+      "if": {
+       "hasSymbol": "purple"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
   ]
  },
  {

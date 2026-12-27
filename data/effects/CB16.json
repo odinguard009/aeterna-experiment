@@ -82,6 +82,60 @@
   ]
  },
  {
+  "id": "CB16-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "not": {
+      "fieldGe": {
+       "n": 1,
+       "match": {
+        "type": "Spirit"
+       }
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1,
+      "reduce": {
+       "blue": 1
+      },
+      "mark": "topgun"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LOOT",
+        "draw": 2,
+        "discard": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "alsoBlocks": true
+   }
+  ]
+ },
+ {
   "id": "CB16-040",
   "mechanics": [
    "Zero Rebirth"

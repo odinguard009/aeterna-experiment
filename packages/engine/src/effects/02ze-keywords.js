@@ -64,11 +64,11 @@ FX_TRIGGERS.push('OPP_UT_HIT', 'UT_HIT', 'OPP_FREE_SUMMON');
 Object.assign(FX_TRIGGER_TEXT, { OPP_UT_HIT: 'When an opposing Ultimate Trigger hits', UT_HIT: 'When your Ultimate Trigger hits', OPP_FREE_SUMMON: 'When the opponent summons a Spirit/Brave without paying the cost (not by a Burst)' });
 PER_TYPES.push('UtHits'); PER_TXT.UtHits = 'Ultimate Trigger hits';
 { const was = perCount; perCount = (o, q, opp, ctx) => q.type === 'UtHits' ? (ctx && ctx.utHits) || 0 : was(o, q, opp, ctx); }
-FX_ACTIONS.ULT_TRIGGER = { chk: a => kwKeys(a, ['times']) && (a.times == null || (Number.isInteger(a.times) && a.times >= 2 && a.times <= 10)),
+FX_ACTIONS.ULT_TRIGGER = { chk: a => kwKeys(a, ['times', 'vs']) && (a.vs == null || a.vs === 'counter') && (a.times == null || (Number.isInteger(a.times) && a.times >= 2 && a.times <= 10)),
   txt: a => `${a.times ? `Ultimate Trigger x${a.times}` : 'Ultimate Trigger'}: send ${a.times || 'the'} opposing decktop card${a.times ? 's' : ''} to the Trash; a lower cost than this card is a hit`,
   can: c => c.opp.deck.length > 0,
   run: async (c, a) => {
-    const cost = ccost(CARDS[c.src.id], c.src); c.ctx.utHit = false; c.ctx.utHits = 0; c.ctx.utCost = 0; c.ctx.did = false;
+    const cost = a.vs === 'counter' ? c.p.count : ccost(CARDS[c.src.id], c.src); c.ctx.utHit = false; c.ctx.utHits = 0; c.ctx.utCost = 0; c.ctx.did = false;
     for (let i = 0; i < (a.times || 1) && !G.over; i++) {
       const x = c.opp.deck.shift(); if (!x) { log(`${_nmK(c)}: Ultimate Trigger - the opposing deck is empty, no hit.`); break; }
       c.opp.trash.push(x); turnNote(c.p, 'milled', c.src);

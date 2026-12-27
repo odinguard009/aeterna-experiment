@@ -26467,18 +26467,70 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV1][LV2][LV3]",
-   "\"Winter Attire\"-named Spirits you control are unaffected by opposing Spirit/Nexus effects.",
-   "{{Diva Rush|4}}",
-   "While you control four or more Spirits with different team names, opposing Spirits/Ultimates can't refresh.",
-   "[LV2][LV3] (When Attacks)",
-   "Return an opposing Spirit to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Winter Attire"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_REFRESH",
+    "to": "opp",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit"
+      },
+      {
+       "type": "Ultimate"
+      }
+     ]
+    },
+    "if": {
+     "teamsGe": 4
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC33-010",
@@ -27943,16 +27995,54 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Grand Siesta/Shiny Hearts]",
-   "[LV1][LV2][LV3]",
-   "While you control any \"Producer\" Grandwalker Nexus, this Spirit is unaffected by opposing Spirit/Nexus effects.",
-   "[LV2][LV3]",
-   "When you Grand Advent onto this Spirit, draw two cards."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "ownCtrlMatch": {
+      "type": "Nexus",
+      "family": [
+       "Grandwalker"
+      ],
+      "name": [
+       "Producer"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "ADVENT_SOURCE",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "viaGrandAdvent": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC33-041",

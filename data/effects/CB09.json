@@ -1,5 +1,51 @@
 [
  {
+  "id": "CB09-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Kamen Rider TheBee Rider Form"
+       ],
+       "exact": true
+      }
+     },
+     {
+      "do": "DESTROY",
+      "all": true,
+      "bpLe": 5000,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true
+   }
+  ]
+ },
+ {
   "id": "CB09-065",
   "brave": {
    "bp": 3000,

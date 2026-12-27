@@ -1,5 +1,46 @@
 [
  {
+  "id": "SD50-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Kitaouji Sakura"
+       ],
+       "family": [
+        "Stage Style"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true
+   }
+  ]
+ },
+ {
   "id": "SD50-010",
   "fxComplete": true,
   "effects": [

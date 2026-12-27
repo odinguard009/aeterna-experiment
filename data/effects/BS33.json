@@ -173,13 +173,37 @@
  },
  {
   "id": "BS33-021",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Spirit Soul: Green - When you are summoning an Ultimate card, this Spirit gains an extra (Green Symbol).",
-   "[LV2] After your Soul Drive effect resolves, put three cores from the void to your Reserve."
-  ],
+  "fxComplete": true,
   "mechanics": [
    "Spirit Soul"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "green",
+    "n": 1,
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "SOUL_DRIVEN",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 3
+     }
+    ]
+   }
   ]
  },
  {
@@ -447,9 +471,48 @@
   "summonIf": {
    "lifeLe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV3][LV4][LV5] (When Attacks) You can summon a Cost 6 or less Yellow Spirit card/Ultimate card from your Hand, without paying the cost. Soul Drive If you banish the (Soul Core) on this Ultimate from the game, also, put cores from the Void to your Life until your Life is six."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "color": "yellow",
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "costLe": 6,
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "gone"
+      },
+      "then": [
+       {
+        "do": "VOID_TO_LIFE",
+        "until": 6
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   }
   ]
  },
  {

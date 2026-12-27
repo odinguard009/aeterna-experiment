@@ -834,9 +834,48 @@
     "costGe": 3
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Ultimate Trigger [LV3][LV4] (When Attacks) When Ultimate Trigger hits, exhaust all opposing Spirits. After Ultimate Trigger, if your Life is at three or less, also, proceed to Cross Ultimate Trigger. Cross Ultimate Trigger When Cross Ultimate Trigger hits, for each opposing exhausted Spirit, this Ultimate gains an extra Ultimate symbol. xutb"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "EXHAUST_ALL_OPP",
+      "costLe": 30,
+      "if": {
+       "utHit": true
+      }
+     },
+     {
+      "do": "ULT_TRIGGER",
+      "if": {
+       "lifeLe": 3
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "per": {
+       "type": "Spirit",
+       "side": "opp",
+       "match": {
+        "exhausted": true
+       }
+      },
+      "if": {
+       "utHit": true,
+       "lifeLe": 3
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4
+    ]
+   }
   ]
  },
  {
@@ -1091,15 +1130,7 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "[LV1] (When Summoned)",
-   "Discard an opposing Burst.",
-   "During Left/Right Brave (When Attacks)",
-   "This Spirit gains +5000 BP.",
-   "Double Drive Also, while there are \"God-King\" family Spirits braved to the Left and Right of this Brave, after the battle ends, this Spirit can continue to attack for once and only once more."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 5000,
    "on": [
@@ -1108,20 +1139,48 @@
      "costGe": 4
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ],
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "self"
+     },
+     {
+      "do": "ATTACK_AGAIN",
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS38-CP02",
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "During Left/Right Brave (When Attacks)",
-   "The opponent can't activate their Bursts.",
-   "Double Drive Also, while there are \"God-King\" family Spirits braved to the Left and Right of this Brave, the opponent can't use cards from their Hand."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 5000,
    "on": [
@@ -1130,20 +1189,35 @@
      "costGe": 4
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "OPP_NO_HAND",
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS38-CP03",
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on the Left/Right (When Attacks)",
-   "Destroy an opposing 5000 BP or less Spirit.",
-   "Double Drive While there are \"God-King\"/\"Ten Crown\" family Spirits braved to the Left and Right of this Brave, also, draw a card, and put a core from the Void to this Spirit."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 4000,
    "on": [
@@ -1152,7 +1226,43 @@
      "costGe": 4
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King",
+         "Ten Crown"
+        ]
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King",
+         "Ten Crown"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS38-CP04",

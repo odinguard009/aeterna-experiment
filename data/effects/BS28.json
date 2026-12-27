@@ -89,26 +89,58 @@
   "mechanics": [
    "Ultra Awaken"
   ],
+  "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
+    "flag": "CORE_LOCK",
+    "to": "self",
     "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "lv": [
+     1,
      2,
      3
     ],
+    "actions": [
+     {
+      "do": "AWAKEN"
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
     "actions": [
      {
       "do": "DESTROY",
       "bpLe": 4000
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit."
+    "lv": [
+     2,
+     3
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Neither player can remove cores from this Spirit.",
-   "[LV1][LV2][LV3] Flash - Ultra Awaken You can put any number of cores from your Spirits to this Spirit. When cores are put via this effect, refresh this Spirit."
   ]
  },
  {

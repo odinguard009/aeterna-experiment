@@ -776,6 +776,14 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - `hasNameAny` list entries that start with "!" are names that do not count (`["Siegwurm", "!Siegwurm-Nova"]`).
   - A name that ends in "［N］" (one or two digits) is the name without it during the game (official Q&A); deck limits keep the full name.
 
+### Schema 699 (v0.284.0, later forms of Advent, Double Drive and more)
+- Card field `contractAdvent`: `over` (Super: also a matching card in the Soul State; the Soul Core of the Life / Reserve goes onto this card), `rev` (Reverse: paid with an opposing counter), `grand` (a core of any Grandwalker Nexus may pay), `sealFree` (during Seal the Soul Core on the Life counts as paid), `once` (once per turn by name), `turn: 'YOUR_ATTACK'`.
+- Conditions: `teamsGe n` (Diva Chain), `doubleDrive <match>` (both sides of this Imagine Brave are combined, each with a matching Spirit), `braveHost {coresGe, name}`, `viaGrandAdvent`, `battleLifeHit` (this Spirit's attack reduced the opposing Life in this battle; `oppLifeReduced` = this turn).
+- STATIC `RELOAD` (a card can be stacked on this Brave in Spirit form, the Brave then combines with it), `CORE_LOCK` (nobody removes the cores on it).
+- Triggers `SOUL_DRIVEN` (after your Soul Drive), `BRAVED` (this Brave was combined; on a Nexus write `nexusBrave: true`).
+- Actions: `ATTACK_AGAIN` (one more attack right after this battle, also while exhausted), `OPP_NO_HAND` (this battle the opponent uses no Hand card; Ultimate Hand stays allowed), `SELF_TO_BURST`, `MILL_SUMMON {match, max}`, `OPP_CORE_SHIFT {n}`, `NEXUS_LOCK {battle, gw}` (every opposing Grandwalker Nexus), `LIFE_TO_SELF {pick}` (to a Spirit you choose), `VOID_TO_LIFE {until}`, `SYMBOL_PLUS {per}`, `EVOLVE {zone: 'trash'}`, `SUMMON_THIS {gw: [colours]}` (Sonic), `ULT_TRIGGER {vs: 'counter'}`, `NO_BLOCK_BY {any}`.
+- `match.notFamily`; `braveSide` and `nexusBrave` also on STATIC flags. An `onceKey` that starts with `kw-` is one limit for all your cards. `tests/unit/data_reaches_engine.test.mjs` fails when a field of the data is dropped or a match key is read by no code.
+
 ### Schema 696-698 (v0.284.0, keywords of the older sets)
 
 Engine: `02ze-keywords.js`, `02zf-keywords-2.js`; each keyword is proven on a real card in `tests/unit/keywords_284.test.mjs`; state in `docs/reports/keyword-readiness.md`.

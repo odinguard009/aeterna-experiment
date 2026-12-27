@@ -104,5 +104,26 @@
    "During Brave (When Attacks)",
    "This Spirit gains +5000 BP. Also, while braved to a \"Diva\" family Spirit, return an opposing Nexus to the deckbottom."
   ]
+ },
+ {
+  "id": "BSC23-051",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_COST_SHIELD",
+     "costGe": 4
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "may": true
+    }
+   ]
+  }
  }
 ]

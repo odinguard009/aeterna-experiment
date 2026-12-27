@@ -5,7 +5,7 @@ function fxEntries(f) {
   if (f.asSpirit && !f.gpBp) return out;      // v154 NEXUS_AS_SPIRIT: a Nexus treated as a Spirit activates no Nexus effects
   (card.effects || []).forEach((e, idx) => { if (!e.nexusBrave && (!e.braved || f.brave)) out.push({ e, idx }); });
   if (f.brave && card.type !== 'Nexus') bravesOf(f).forEach((b, m) => (CARDS[b.id].effects || []).forEach((e, j) => { if (e.braved && !e.nexusBrave && (!e.braveSide || e.braveSide === f.braveSide)) out.push({ e, idx: BR_IDX + 20 * m + j, fromBrave: true }); }));
-  if (f.brave && card.type === 'Nexus') bravesOf(f).forEach((b, m) => (CARDS[b.id].effects || []).forEach((e, j) => { if (e.nexusBrave && e.trigger !== 'STATIC' && e.trigger !== 'ACTIVATE') out.push({ e, idx: BR_IDX + 20 * m + j, fromBrave: true }); }));      // v669 triggered effects of a Nexus Brave (BS72-058)
+  if (f.brave && card.type === 'Nexus') bravesOf(f).forEach((b, m) => (CARDS[b.id].effects || []).forEach((e, j) => { if (e.nexusBrave && (e.trigger !== 'STATIC' || e.flag === 'UNAFFECTED') && e.trigger !== 'ACTIVATE') out.push({ e, idx: BR_IDX + 20 * m + j, fromBrave: true }); }));      // v669 triggered effects of a Nexus Brave (BS72-058)
   if (f.caSrc && (f.under || []).includes(f.caSrc)) caEntries(f.caSrc).forEach((e, j) => { if (e) out.push({ e, idx: CA_IDX + j }); });
   for (const x of sharedFx(f)) out.push(x);
   if (f.grantFx) f.grantFx.forEach((g, j) => { if (G && (g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo)) out.push({ e: g.e, idx: GRANT_IDX + j }); });      // v0.205 GRANT_FX: a temporarily granted effect (this turn / this battle)

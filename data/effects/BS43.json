@@ -1142,12 +1142,10 @@
   "mechanics": [
    "Reload"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
-    "lv": [
-     1
-    ],
     "actions": [
      {
       "do": "DESTROY",
@@ -1158,12 +1156,18 @@
       "n": 1
      }
     ],
-    "raw": "[LV1] (When Summoned) Destroy an opposing exhausted Spirit, and draw a card."
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "RELOAD",
+    "to": "self",
+    "lv": [
+     1
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1] Reload You can Advent onto this Spirit-condition Brave. When you Advent onto this Brave, you can brave this pre-Advent card to that Spirit."
   ]
  },
  {

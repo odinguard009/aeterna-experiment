@@ -2589,18 +2589,7 @@
   "mechanics": [
    "Brave Engage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "During Spirit Brave (When Attacks)",
-   "During this battle, this Spirit can't be blocked.",
-   "{{B Engage|\"The SilverWheelContractor Brigit\" with five cores or more}}",
-   "(Once per Game: Same Name) When braving with the target, you can activate the following effect:",
-   "█ For every two counters you have, draw a card.",
-   "(Max.",
-   "4)",
-   "During Nexus Brave Contract Field",
-   "This Nexus is unaffected by opposing Red/Purple/Yellow/Blue effects."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 6000,
    "on": [
@@ -2615,7 +2604,63 @@
      ]
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "BRAVED",
+    "nexusBrave": true,
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-engage-BS70-X07",
+    "if": {
+     "braveHost": {
+      "coresGe": 5,
+      "name": [
+       "SilverWheelContractor Brigit"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Counter",
+        "div": 2,
+        "max": 4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "nexusBrave": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "yellow",
+      "blue"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS70-X08",

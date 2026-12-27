@@ -5,6 +5,7 @@
 const HEAD_RE = { BLOCKS: /\(When [^)]*Block/, ATTACKS: /\(When [^)]*Attack/ };
 const hasHead = (card, t) => (card.effects || []).some(e => e.trigger === t) || !!(HEAD_RE[t] && HEAD_RE[t].test(card.desc || card.text || ''));
 function fxMatchExtra(card, m, inst) {
+  if (m.notFamily && [].concat(m.notFamily).some(f => cfam(card, inst).includes(f))) return false;      // "without the X family"
   if (m.heavy && !(inst && inst.heavy)) return false;      // v0.266 'heavily exhausted'
   if (m.grandwalker && !(card.type === 'Nexus' && (card.families || []).some(x => x === 'Grandwalker' || x === 'Grandstone'))) return false;
   if (m.hasEx && !(card.exSymbols > 0)) return false;      // "with EX Symbol"
