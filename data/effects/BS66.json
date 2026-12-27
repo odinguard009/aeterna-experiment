@@ -1,5 +1,71 @@
 [
  {
+  "id": "BS66-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SOUL_OWN_DEPLETED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Top Buddy, Aibou"
+     ]
+    }
+   },
+   {
+    "trigger": "LV_BECOMES",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS66-002",
   "effects": [
    {
@@ -1482,8 +1548,13 @@
   "id": "BS66-062",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1503,17 +1574,27 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Dark Snake"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Dark Snake"
+     ],
+     "costGe": 5
+    }
+   ]
   }
  },
  {
   "id": "BS66-064",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1558,10 +1639,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Armored Beast"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Armored Beast"
+     ],
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -1574,15 +1660,25 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
   "id": "BS66-067",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Azure Wave"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -1958,15 +2054,90 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision (It can be activated while on Field)",
-   "█ When the opposing Life is reduced, by discarding this card, put a core from the Void to your Reserve.",
-   "Flash",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", during this turn, give an opposing Spirit -5000.",
-   "Also, if it's the opposing Attack Step, immediately end the battle.",
-   "Then, put this card onto your Field."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_LIFE_DOWN",
+    "actions": [
+     {
+      "do": "DISCARD_SELF_FIELD"
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "zone": "field",
+    "optional": true
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 5000,
+     "targets": 1,
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "END_BATTLE_NOW",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ],
+      "attackStep": true,
+      "oppTurn": true
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS66-085",
@@ -2116,43 +2287,166 @@
   "id": "BS66-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1. (Max. +6) Also, once per turn, when your counter increases, you can destroy an opposing Nexus/Grandwalker Nexus.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and draw a card. The opponent can't activate Nexus effects via this draw."
   ],
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS66-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) You can switch a card from Hand with a \"Jade Thunder\" family Spirit card revealed from deck by this Spirit's effect.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can reveal a card from your decktop. For each six counters you have, this effect reveals +1 card. You can pay one cost to summon/deploy one \"Jade Thunder\" family card among them. Discard any remaining cards."
   ],
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS66-CX03",
   "mechanics": [
    "Wave Crush"
   ],
-  "fxComplete": false,
-  "residual": [
-   "CArule",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effect, your counter +1, draw a card, then discard a card from your Hand.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] Wave Crush (When Attacks) Banish a card from the opposing decktop. For each 4 cost this Spirit has, this effect banishes +1 card. Also, this Spirit's symbol is fixed as zero."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "zone": "soul"
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "zone": "soul"
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BANISH_OPP_DECK",
+      "n": 1,
+      "perCost": 4
+     },
+     {
+      "do": "SYMBOL_ZERO_SELF"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   }
+  ]
  },
  {
   "id": "BS66-RV001",
@@ -2246,7 +2540,19 @@
   "overCount": {
    "count": 7,
    "bp": 10000
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 3
+   }
+  ]
  },
  {
   "id": "BS66-X02",
@@ -2287,32 +2593,148 @@
    "Reverse Contract Advent",
    "Fast Draw"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Reverse Contract Advent|\"The PartnerBurai Vrick\" & C7 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.",
-   "During OC [LV1][LV2][LV3] Steel Load (When Advents) You can put cards from your decktop facedown under one of your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, until there are five cards under it.",
-   "During OC [LV1][LV2][LV3] {{Fast Draw|X}} (When Attacks) Discard any number of facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, and for every three cards discarded, during this turn, all your \"Silver Zero\" family Spirits gain an extra White symbol."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 7,
    "bp": 13000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "counterGe": 7,
+   "name": [
+    "The PartnerBurai Vrick"
+   ],
+   "rev": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "FACE_DOWN",
+      "n": 5,
+      "upToN": true,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SHOOT",
+      "any": true,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "white",
+      "all": true,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ],
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Shot"
+       }
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS66-X07",
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Wave Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) Draw three cards, then discard three cards from your Hand. Summon any number of Spirit cards with Crush/Wave Crush/XV Crush discarded by this effect, without paying the cost.",
-   "During Advent [LV2] (Your Attack Step) When the opponent would use cards from their Hand/Removed Zone, for each Spirit with \"Crush\"-named effects you control, they can't use it unless they pay one extra cost. This effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 7,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "Wave Contract",
+   "turn": "YOURS",
+   "counterGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 3
+     },
+     {
+      "do": "SUMMON_DISCARDED",
+      "any": true,
+      "match": {
+       "keywordAny": [
+        "Crush",
+        "Wave Crush",
+        "XV Crush"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_USE_TAX",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "match": {
+     "keyword": "~Crush"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS66-X08",
@@ -2337,10 +2759,15 @@
   "id": "BS66-X09",
   "brave": {
    "bp": 7000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -2355,8 +2782,13 @@
   "id": "BS66-X10",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Jade Thunder"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -2372,8 +2804,13 @@
   "id": "BS66-X11",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Azure Wave"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ]
+    }
    ]
   },
   "mechanics": [

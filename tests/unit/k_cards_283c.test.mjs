@@ -45,7 +45,7 @@ T('BSC45-075: exhausted in the Main Step it reveals a card: a Nexus or a Vanity 
    const two = f => fam(f, { levels: [{ lv: 1, cores: 1, bp: 1000 }, { lv: 2, cores: 5, bp: 9000 }] }); for (const [lv, f] of [[3, 'Vanity Deity'], [3, 'Deified General'], [3, 'Other'], [2, 'Vanity Deity']]) { clr(); at(P, 'BSC45-075', lv); r.push(lvNo(put(P, two(f)))); }`,
   ['true,true,1,0,false', 'true,true,1,0,false', 'true,true,1,0,false', 'true,true,0,1,false', 2, 2, 1, 1]);
 T('CB34-018: from the Trash, banished, your Life is not reduced by an opposing effect while you have a "Faiz" (a card under an Advent counts, the Soul State does not); summoned one draw, two with Snake / Horse Orphnoch',
-  `const loss = async (own, f) => { clr(); P.trash = [mkInst('CB34-018')]; if (f === 1) put(P, nm('Faiz')); if (f === 2) put(P, plain).under = [mkInst(nm('Faiz'))]; if (f === 3) soul('Faiz'); G.fxBy = own ? 'player' : 'opponent'; const n = await lifeGuardFx(P, 2, G.fxBy); G.fxBy = null; r.push([n, P.banished.some(x => x.id === 'CB34-018')].join()); P.banished = []; };
+  `const loss = async (own, f) => { clr(); P.trash = [mkInst('CB34-018')]; if (f === 1) put(P, nm('Faiz')); if (f === 2) put(P, plain).under = [mkInst(nm('Faiz'))]; if (f === 3) soul('Faiz'); G.fxBy = own ? 'player' : 'opponent'; const n = await lifeGuardFx(P, 2); G.fxBy = null; r.push([n, P.banished.some(x => x.id === 'CB34-018')].join()); P.banished = []; };
    for (const f of [1, 2, 3, 0]) await loss(false, f);
    for (const n of ['Snake Orphnoch', 'Horse Orphnoch', 'Other']) { clr(); put(P, nm(n)); await sum('CB34-018'); r.push(P.hand.length); }`,
   ['0,true', '0,true', '2,false', '2,false', 2, 2, 1]);
@@ -54,8 +54,8 @@ T('BS66-029: two cores to your Spirits, at three counters three cards of the opp
    for (const [lv, n, f] of [[2, 'Petit Lampo', 'Jade Thunder'], [2, 'Other', 'Jade Thunder'], [2, 'Petit Lampo', 'Other'], [1, 'Petit Lampo', 'Jade Thunder']]) { clr(); at(P, 'BS66-029', lv).cores = 0; const g = P.spirits.pop(); soul(n); const x = put(P, fam(f)); x.cores = 5; g.cores = CARDS[g.id].levels[lv - 1].cores; P.spirits.push(g); P.spirits = [x, g]; await oppDo({ do: 'OPP_CORES_TO_RESERVE', targets: 2, each: 4 }); r.push(x.cores); }`,
   ['3,2', '3,5', 2, 1, 1, 1]);
 T('BS71-041: from the Hand for one cost when an opposing effect reduces your Life (the reduction still happens); in the opposing Attack Step effects take one Life per turn only; from LV2 Ultra Armor red/white/yellow',
-  `for (const [n, own] of [[3, 0], [0, 0]]) { clr(); step('MAIN', 'opponent'); P.reserve.n = n; P.hand = [mkInst('BS71-041')]; G.fxBy = own ? 'player' : 'opponent'; const k = await lifeGuardFx(P, 2, G.fxBy); G.fxBy = null; r.push([k, P.spirits.length, P.trashCores.n].join()); }
-   for (const [st, w] of [['ATTACK', 'opponent'], ['MAIN', 'opponent'], ['ATTACK', 'player']]) { clr(); step(st, w); at(P, 'BS71-041', 1); G.fxBy = 'opponent'; const L = [await lifeGuardFx(P, 2, 'opponent'), await lifeGuardFx(P, 1, 'opponent')]; G.turnNo++; L.push(await lifeGuardFx(P, 3, 'opponent')); G.fxBy = null; r.push(L.join()); }
+  `for (const [n, own] of [[3, 0], [0, 0]]) { clr(); step('MAIN', 'opponent'); P.reserve.n = n; P.hand = [mkInst('BS71-041')]; G.fxBy = own ? 'player' : 'opponent'; const k = await lifeGuardFx(P, 2); G.fxBy = null; r.push([k, P.spirits.length, P.trashCores.n].join()); }
+   for (const [st, w] of [['ATTACK', 'opponent'], ['MAIN', 'opponent'], ['ATTACK', 'player']]) { clr(); step(st, w); at(P, 'BS71-041', 1); G.fxBy = 'opponent'; const L = [await lifeGuardFx(P, 2), await lifeGuardFx(P, 1)]; G.turnNo++; L.push(await lifeGuardFx(P, 3)); G.fxBy = null; r.push(L.join()); }
    for (const lv of [2, 1]) { clr(); const s = at(P, 'BS71-041', lv); r.push(imm(s), imm(s, 'Brave')); }`,
   ['2,1,1', '2,0,0', '1,0,1', '2,1,3', '2,1,3', '100110', '000000', '000000', '000000']);
 T('PC08-002: two cores to your Idol Spirits; from LV2 an Idol Spirit that leaves by an opposing effect brings an Idol Spirit card from the Hand',
@@ -184,3 +184,11 @@ T('BS61-032: Cost -1 for each counter with "The PartnerBug Gataru" (Soul State c
   `for (const [n, c] of [['The PartnerBug Gataru', 3], ['The PartnerBug Gataru', 0], ['Other', 3]]) { clr(); P.count = c; soul(n); r.push(CARDS['BS61-032'].cost - effCost(P, CARDS['BS61-032'])); } r.push(!!CARDS['BS61-032'].highSpeed);
    for (const m of ['s', 'a']) { clr(); const t = put(O, ult()); m === 's' ? await sum('BS61-032') : await atk('BS61-032', 1); r.push(!!t.heavy || O.deck.includes(t)); } clr(); const t = pl(); t.exhausted = t.heavy = true; await sum('BS61-032'); r.push(O.deck.includes(t));`,
   [3, 0, 0, true, true, true, true]);
+T('names inside other names (v0.283.1): Tartargar knows every "Crimson" card, "Ian" is not "Giant", "Exia" is not "Zexia", "Asia" is not "Fantasia"',
+  `const N = i => CARDS[i].name, real = n => Object.keys(CARDS).find(k => N(k) === n), M = (id, e, a) => { const f = CARDS[id].effects[e]; return a == null ? f.match : f.actions[a].match; }, ok = (n, m) => +fxMatch(CARDS[real(n)], m, mkInst(real(n)));
+   for (const n of ['The CrimsonDragonStar Goradon', 'The CrimsonDragonStar Tartargar', 'The CrimsonThunderEmperorDragon Siegwurm', 'The CrimsonSacredHorse Execeed-Red', 'Giant-Panguard']) r.push([0, 1].map(e => ok(n, M('BS76-003', e))).join(''));
+   for (const n of ['Ian', 'Ryan Goldsmith', 'Drian', 'Diana Fleur', 'Bianco-Tiger', 'The FiveGoodDragonEmperors Hadrianus'].filter(real)) r.push(ok(n, M('BS61-059', 1, 0)));
+   for (const n of ['［10th Diva］Asia', '［Monochrome Fantasia］Noa Fleur', '［Asian Night Coord］Kasumi Yozora']) r.push(ok(n, M('BSC46-036', 1)));
+   r.push(adve('CB29-039', nm('Gundam Exia'), 'ATTACK', 'player', 2), adve('CB29-039', real('［10th Diva］Zexia Tenma'), 'ATTACK', 'player', 2));
+   clr(); step('ATTACK'); at(P, 'BS76-003', 2); P.trashCores.n = 3; const a = put(P, 'BS75-001'), k = a.cores; await atk(a); r.push(a.cores - k); clr(); step('MAIN', 'opponent'); at(P, 'BS76-003', 1); const b = put(P, 'BS75-001'), c = put(P, plain); G.fxSrc = mkInst(plain); await oppDo({ do: 'BOUNCE_OPP', kind: 'spirit', to: 'hand', n: 3 }); G.fxSrc = null; r.push(mine(b, c));`,
+  ['11', '11', '11', '00', '00', 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 2, 'true,false']);

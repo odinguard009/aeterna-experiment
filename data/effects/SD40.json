@@ -102,10 +102,80 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Accel"
+  ]
+ },
+ {
+  "id": "SD40-X01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "AttackerSymbol"
+       }
+      }
+     },
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "self": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "atkTarget": true,
+     "foeLost": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {

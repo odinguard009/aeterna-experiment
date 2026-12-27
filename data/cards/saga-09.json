@@ -2720,18 +2720,62 @@
   "image": "The DarkStoneMaiden Alice.png",
   "block": "44",
   "saga": 9,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can reveal the top card of your deck.",
-   "If it is a Yellow card, add it to the Hand.",
-   "Return any remaining card to either the decktop only or the deckbottom only.",
-   "[LV2][LV3]",
-   "Once per turn, when your \"Birthgem Deity\"/\"Worldswalker\"/\"Avatar\" family Spirit is summoned, draw a card.",
-   "[LV3]",
-   "Your Spirits' deh activate ignoring their conditions."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "all": true,
+      "match": {
+       "color": [
+        "yellow"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Birthgem Deity",
+      "Worldswalker",
+      "Avatar"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OUGI_FREE",
+    "to": "own",
+    "lv": [
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS44-054",
@@ -3350,7 +3394,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -3389,7 +3438,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -3426,7 +3480,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -3465,7 +3524,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -3495,7 +3559,12 @@
   "saga": 9,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3537,7 +3606,12 @@
   "note": "Official card data; no printed effect text (2026-11-01 playable pass).",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -4334,14 +4408,45 @@
   "mechanics": [
    "Zero Counter"
   ],
-  "fxComplete": false,
-  "residual": [
-   "zc Destroy an opposing Spirit.",
-   "After this effect resolves, by paying one cost, return this card to the Hand.",
-   "Flash",
-   "Ignoring the costs of Braves, destroy three opposing Cost 7 or less Spirits."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "OPP_FREE_SUMMON",
+    "zone": "hand",
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_THIS",
+      "free": true,
+      "back": 1,
+      "then": [
+       {
+        "do": "DESTROY",
+        "match": {
+         "type": "Spirit"
+        }
+       }
+      ]
+     }
+    ]
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 7,
+     "noBraveCost": true,
+     "n": 3
+    }
+   ]
+  }
  },
  {
   "id": "BS44-10THX01",
@@ -5598,16 +5703,64 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}} Summon this card without paying the cost. Then, destroy an opposing Spirit with a (When Summoned/Advents) effect, and if it's the Opposing Turn, end the turn.",
-   "[LV2][LV3] Dark Esoterica - Heaven (Your Attack Step) When your Field & Removed Zone is Blue cards only & 5 cards or more, while your Blue Spirit is attacking, the opponent can't use reduction symbols to reduce costs."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit",
+      "anyOf": [
+       {
+        "hasTrigger": "SUMMONED"
+       },
+       {
+        "hasTrigger": "ADVENT"
+       }
+      ]
+     }
+    },
+    {
+     "do": "END_TURN",
+     "if": {
+      "oppTurn": true
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_NO_REDUCTION",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "color": "blue"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "fieldOnly": {
+      "n": 5,
+      "color": "blue",
+      "with": "removed"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS44-X07",
@@ -5837,7 +5990,7 @@
    "Grandwalker",
    "Uru"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n{{gs|3}} (Your Main Step)\n(Once per turn, send three cores from this Nexus to the Void) Draw a card. Or, put a core from the Void to your Reserve.\n\nGrand Field [LV2] (Your Main Step)\nThis Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.",
+  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n{{gs|3}} [LV1][LV2] (Your Main Step)\n(Once per turn, send three cores from this Nexus to the Void) Draw a card. Or, put a core from the Void to your Reserve.\n\nGrand Field [LV2] (Your Main Step)\nThis Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.",
   "image": null,
   "block": "44",
   "saga": 9,
@@ -9627,7 +9780,7 @@
    "Worldswalker",
    "Beast Head"
   ],
-  "text": "{{sumcon|You control one or more Beast Head Spirit/Ultimate}}\n\nTriple Ultimate Trigger\nWhen Ultimate-Trigger hits, destroy an opposing Cost 10 or less Spirit.\nDouble Hit When it hits twice or more, send an opposing Life to their Reserve.\nTriple Hit When it hits thrice, send three cores from any opposing Grandwalker Nexuses to the Void.\ntutb",
+  "text": "{{sumcon|You control one or more Beast Head Spirit/Ultimate}}\n\nTriple Ultimate Trigger [LV3][LV4] (When Attacks)\nWhen Ultimate-Trigger hits, destroy an opposing Cost 10 or less Spirit.\nDouble Hit When it hits twice or more, send an opposing Life to their Reserve.\nTriple Hit When it hits thrice, send three cores from any opposing Grandwalker Nexuses to the Void.\ntutb",
   "image": "The SunSandseaKing Ramsets II.jpg",
   "block": "45",
   "saga": 9,
@@ -9641,15 +9794,51 @@
     "family": "Beast Head"
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Triple Ultimate Trigger When Ultimate-Trigger hits, destroy an opposing Cost 10 or less Spirit. Double Hit When it hits twice or more, send an opposing Life to their Reserve. Triple Hit When it hits thrice, send three cores from any opposing Grandwalker Nexuses to the Void. tutb"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "5"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 3
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 10,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 1
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_GW_CORES_TO_VOID",
+      "n": 3,
+      "if": {
+       "utHitsGe": 3
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4
+    ]
+   }
+  ]
  },
  {
   "id": "BS45-079",
@@ -9680,7 +9869,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -9723,7 +9917,12 @@
   "saga": 9,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder. Effects written by hand 2026-11-15 from the compiler output of the library text (the staged record joins its families in one string).",
@@ -9785,7 +9984,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -9827,7 +10031,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -9867,7 +10082,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -9908,7 +10128,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -10807,7 +11032,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -11036,17 +11266,117 @@
   "mechanics": [
    "Super Boost"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Super Boost (When Summoned)",
-   "(Once per Game: Same Name) You can +3 cores each to every Red-only Grandwalker Nexus you control.",
-   "[LV1][LV2][LV3] Dragonshot (When Summoned)",
-   "Destroy an opposing 20000 BP or less Spirit/Ultimate.",
-   "This \"BP Destruction effect\" can't be prevented by any effect.",
-   "[LV3] (When Attacks)",
-   "Activate this Spirit's Dragonshot."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "color": [
+        "red"
+       ],
+       "mono": true
+      }
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "color": [
+        "red"
+       ],
+       "mono": true
+      }
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "color": [
+        "red"
+       ],
+       "mono": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-prayer-BS45-X01"
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "pierce": "all"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "pierce": "all"
+     }
+    ],
+    "lv": [
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS45-X02",
@@ -15389,7 +15719,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -15428,10 +15763,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Ogre Wizard"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ogre Wizard"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -15464,7 +15804,12 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -15520,7 +15865,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -15552,7 +15902,12 @@
   "saga": 9,
   "brave": {
    "bp": 3000,
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15603,7 +15958,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22168,7 +22528,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22200,10 +22565,15 @@
   "saga": 9,
   "brave": {
    "bp": 4000,
-   "family": [
-    "Ogre Wizard"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ogre Wizard"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -22261,7 +22631,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22306,7 +22681,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22348,7 +22728,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22388,7 +22773,21 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Imaginary Beast"
+     ],
+     "costIn": [
+      2,
+      4,
+      6,
+      8
+     ]
+    }
+   ]
   }
  },
  {
@@ -22428,8 +22827,13 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Fusion Beast"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fusion Beast"
+     ]
+    }
    ]
   }
  },
@@ -22461,16 +22865,66 @@
   "mechanics": [
    "Sky Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When revealed from the deck by your Green effect, this card is also treated as a \"Worldswalker\" family Brave card.",
-   "[LV1][LV2] (When Deployed)",
-   "Put two cores from the Void to any of your \"Sky\"-named Spirits/Ultimates.",
-   "[LV2] {{Seal|Sky Seal}} (Your Turn)",
-   "When your \"Sky\"-named Spirit/Ultimate is summoned, you can send the  from your Reserve to your Life.",
-   "This effect can only be used once per turn."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "revealAs": {
+   "color": "green",
+   "type": "Brave",
+   "families": [
+    "Worldswalker"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "match": {
+       "name": [
+        "Sky"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "reserve"
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "match": {
+     "name": [
+      "Sky"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS47-095",
@@ -23575,16 +24029,86 @@
   "mechanics": [
    "Dark Esoterica - Hell"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3]",
-   "When this Spirit is depleted/destroyed by opposing effects, by putting a core from the Void to this Spirit, it remains on the Field, exhausted.",
-   "Then, you can summon an \"Imaginary Beast\" family card from your Hand.",
-   "[LV2][LV3] deh (When Attacks)",
-   "Draw a card.",
-   "Or, if your Field and Trash are Yellow cards only & 5 cards or more, draw until you have five cards in Hand."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_VOID",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "then": [
+     {
+      "do": "SUMMON_HAND",
+      "pay": true,
+      "match": {
+       "family": [
+        "Imaginary Beast"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "not": {
+      "fieldOnly": {
+       "n": 5,
+       "color": "yellow",
+       "with": "trash"
+      }
+     }
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DRAW_UNTIL",
+         "n": 5
+        }
+       ],
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "fieldOnly": {
+      "n": 5,
+      "color": "yellow",
+      "with": "trash"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS47-X06",
@@ -26201,12 +26725,24 @@
    "[LV1][LV2][LV3] (When Summoned)",
    "You can summon up to two \"School Item\"/\"Flying Ship\" family Brave cards from your Hand, paying one cost for each.",
    "[LV1][LV2][LV3]",
-   "This Spirit can Brave with up to two Braves.",
    "During Brave [LV2][LV3] (When Attacks)",
    "Once per turn, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
  },
  {
   "id": "BSC33-008",
@@ -26291,18 +26827,71 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV1][LV2][LV3]",
-   "\"Winter Attire\"-named Spirits you control are unaffected by opposing Spirit/Nexus effects.",
-   "{{Diva Rush|4}}",
-   "While you control four or more Spirits with different team names, opposing Spirits/Ultimates can't refresh.",
-   "[LV2][LV3] (When Attacks)",
-   "Return an opposing Spirit to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Winter Attire"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_REFRESH",
+    "to": "opp",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit"
+      },
+      {
+       "type": "Ultimate"
+      }
+     ]
+    },
+    "if": {
+     "teamsGe": 4
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "spiritOnly": true
+   }
+  ]
  },
  {
   "id": "BSC33-010",
@@ -27670,16 +28259,64 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Grand Siesta]",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Put one core from the Void to any Grandwalker Nexus with three or less cores you control.",
-   "[LV1][LV2][LV3] Grand Stage (When Attacks)",
-   "By returning this Spirit to your Hand, pay one cost to summon a \"Grand Style\" family \"Lycia Auth\" from your Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "grandwalker": true,
+       "coresLe": 3
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "pay": true,
+        "payN": 1,
+        "from": "hand",
+        "match": {
+         "type": "Spirit",
+         "familyAll": [
+          "Grand Style"
+         ],
+         "name": [
+          "Lycia Auth"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC33-039",
@@ -27718,16 +28355,67 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Grand Siesta]",
-   "[LV1][LV2][LV3] Charge Song (When Summoned)",
-   "You can put two cores each from the Void to every \"Producer\"-named Grandwalker Nexus you control. This effect can only be used once per game.",
-   "[LV2][LV3] (When Attacks)",
-   "During this turn, give an opposing Spirit -10000 BP, and destroy it when its BP is brought to 0."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker"
+       ],
+       "name": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker"
+       ],
+       "name": [
+        "Producer"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-prayer-BSC33-039"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC33-040",
@@ -27767,16 +28455,54 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Grand Siesta/Shiny Hearts]",
-   "[LV1][LV2][LV3]",
-   "While you control any \"Producer\" Grandwalker Nexus, this Spirit is unaffected by opposing Spirit/Nexus effects.",
-   "[LV2][LV3]",
-   "When you Grand Advent onto this Spirit, draw two cards."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "ownCtrlMatch": {
+      "type": "Nexus",
+      "family": [
+       "Grandwalker"
+      ],
+      "name": [
+       "Producer"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "ADVENT_SOURCE",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "viaGrandAdvent": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC33-041",
@@ -28183,7 +28909,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -28225,7 +28956,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -28267,10 +29003,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Diva"
-   ],
-   "costGe": 1
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ],
+     "costGe": 1
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -29326,19 +30067,76 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - DNA Digivolution (Your Turn)",
-   "By returning two \"Champion\" family Spirits you control to the Hand, summon this card from the Hand, without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Destroy an opposing 15000 BP or less Spirit. Also, when summoned via DNA Digivolution, the cores of the Spirit destroyed by this effect are sent to the Trash, not the Reserve.",
-   "[LV2][LV3] (When Attacks)",
-   "At the end of the battle, put a core from the Void to your Life."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
    "Digimon"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_SELF_BY_RETURN",
+      "n": 2,
+      "mark": "dna",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Champion"
+       ]
+      }
+     }
+    ],
+    "zone": "hand",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "match": {
+       "type": "Spirit"
+      },
+      "coresTrash": {
+       "mark": "dna"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "VOID_TO_LIFE",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -30083,19 +30881,70 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{ArmDigiv|Rookie}}",
-   "By returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.",
-   "[LV1][LV2] (When Summoned)",
-   "Return an opposing exhausted Spirit to the Hand.",
-   "[LV2]",
-   "While your \"Ultimate\"/\"Mega\"/\"Armor\" family Spirit is attacking, the opposing Burst can't activate."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Digimon"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "from": "hand",
+      "pay": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Rookie"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ],
+    "spiritOnly": true
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ultimate",
+      "Mega",
+      "Armor"
+     ]
+    },
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ]
+   }
   ]
  },
  {
@@ -35636,7 +36485,32 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Kiva Kiva Form",
+      "Decade Kiva",
+      "Kamen Rider Dark Kiva",
+      "Kamen Rider Kiva Basshaa Form",
+      "Kamen Rider Kiva Basshaa Form［2］",
+      "Kamen Rider Kiva Dogabaki Form",
+      "Kamen Rider Kiva Dogabaki Form［2］",
+      "Kamen Rider Kiva Dogga Form",
+      "Kamen Rider Kiva Dogga Form［2］",
+      "Kamen Rider Kiva Emperor Form",
+      "Kamen Rider Kiva Emperor Form［2］",
+      "Kamen Rider Kiva Flight Style",
+      "Kamen Rider Kiva Garulu Form",
+      "Kamen Rider Kiva Garulu Form［2］",
+      "Kamen Rider Kiva Kiva Form",
+      "Kamen Rider Kiva Kiva Form［2］",
+      "The StrangeFangShinobi Kurokiba",
+      "The WindFangHeadKnight Ookibateus"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35683,7 +36557,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39059,10 +39938,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Ruin Dragon"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ruin Dragon"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39105,7 +39989,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39163,11 +40052,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "Champion",
-    "Mega",
-    "Rookie",
-    "Ultimate"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Rookie",
+      "Champion",
+      "Ultimate (Family)",
+      "Mega"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -39357,17 +40251,63 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "When your \"Rookie\"/\"Champion\"/\"Ultimate\"/\"Mega\" family Spirit is summoned/advents, you can draw a card. This effect can only be used once per turn.",
-   "[LV2] Flash - Card Slash",
-   "Discard one \"Rookie\"/\"Champion\"/\"Ultimate\"/\"Mega\" family Spirit card from your Hand. Destroy an opposing Spirit/Ultimate with BP equal or inferior to the LV1 BP of the discarded card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Digimon"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Rookie",
+      "Champion",
+      "Ultimate",
+      "Mega"
+     ]
+    },
+    "alsoAdvent": true,
+    "once": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "DISCARD_DESTROY_BP",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Rookie",
+        "Champion",
+        "Ultimate",
+        "Mega"
+       ]
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -42281,25 +43221,114 @@
   "block": "8",
   "saga": 9,
   "colors": [
-   "white",
-   "purple"
+   "purple",
+   "white"
   ],
   "bicon": [
    "8"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{DK Grand Advent|Purple/White & Cost 5 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, or putting one core from your \"Dan Kuroto\"-named Grandwalker Nexus to a Spirit you control, stack this from your Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] (When Advents/Attacks)",
-   "Return an opposing Spirit to the deckbottom, and when returns, during this battle, this Spirit gains an extra Purple symbol.",
-   "[LV2][LV3] Flash - (Your Attack Step)",
-   "You can pay two costs to summon a \"Gamer\"-named Spirit card from your Hand/Trash."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
    "Kamen Rider"
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "color": [
+    "purple",
+    "white"
+   ],
+   "costGe": 5,
+   "turn": "EITHER",
+   "orNexusName": [
+    "Dan Kuroto"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "color": "purple",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "color": "purple",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Spirit"
+      ],
+      "match": {
+       "name": [
+        "Gamer"
+       ]
+      },
+      "pay": true,
+      "payN": 2
+     }
+    ]
+   }
   ]
  },
  {
@@ -43441,7 +44470,32 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Kiva Kiva Form",
+      "Decade Kiva",
+      "Kamen Rider Dark Kiva",
+      "Kamen Rider Kiva Basshaa Form",
+      "Kamen Rider Kiva Basshaa Form［2］",
+      "Kamen Rider Kiva Dogabaki Form",
+      "Kamen Rider Kiva Dogabaki Form［2］",
+      "Kamen Rider Kiva Dogga Form",
+      "Kamen Rider Kiva Dogga Form［2］",
+      "Kamen Rider Kiva Emperor Form",
+      "Kamen Rider Kiva Emperor Form［2］",
+      "Kamen Rider Kiva Flight Style",
+      "Kamen Rider Kiva Garulu Form",
+      "Kamen Rider Kiva Garulu Form［2］",
+      "Kamen Rider Kiva Kiva Form",
+      "Kamen Rider Kiva Kiva Form［2］",
+      "The StrangeFangShinobi Kurokiba",
+      "The WindFangHeadKnight Ookibateus"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -43487,9 +44541,16 @@
   ],
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Kamen",
-    "Magician"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Magician"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -43543,7 +44604,42 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider OOO Tatoba Combo",
+      "Ankh (Lost)",
+      "Ankh Greeed Form",
+      "Ankh Snake",
+      "Ankh［2］",
+      "Gino-Ankh",
+      "Kamen Rider OOO Burakawani Combo",
+      "Kamen Rider OOO Gatakiriba Combo",
+      "Kamen Rider OOO Gatatoradol",
+      "Kamen Rider OOO Latoratar Combo",
+      "Kamen Rider OOO PuToTyra Combo",
+      "Kamen Rider OOO PuToTyra Combo［2］",
+      "Kamen Rider OOO Sagohzo Combo",
+      "Kamen Rider OOO Seishirogin Combo",
+      "Kamen Rider OOO Shauta Combo",
+      "Kamen Rider OOO Super TaToBa Combo",
+      "Kamen Rider OOO Super TaToBa Combo［2］",
+      "Kamen Rider OOO TaToBa Combo (True OOO)",
+      "Kamen Rider OOO TaToBa Combo［2］",
+      "Kamen Rider OOO TaToBa Combo［3］",
+      "Kamen Rider OOO Tajadol Combo",
+      "Kamen Rider OOO Tajadol Combo (Final Episode Version)",
+      "Kamen Rider OOO Tajadol Combo Eternity",
+      "Kamen Rider OOO Takakiriba",
+      "The GalaxianDeity Zodiac-Piooze",
+      "The PyroclasticDragon Prometeors",
+      "The SnakeMasterDeity Asklepiooze",
+      "Ultimate-AnkhSnake"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

@@ -71,9 +71,9 @@ FX_ACTIONS.SOUL_CORE_TO_SELF = { chk: a => Object.keys(a).every(k => ['do', 'if'
   can: c => !!soulSource(c.p) && !c.src.soul && c.p.spirits.includes(c.src),
   run: async c => {
     c.ctx.did = false; if (!FX_ACTIONS.SOUL_CORE_TO_SELF.can(c)) return; const nm = CARDS[c.src.id].name, h = soulSource(c.p);
-    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Put your Soul Core on this Spirit?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) return;
-    if (h === 'trash') c.p.trashCores.soul = false; else if (h === 'reserve') c.p.reserve.soul = false; else h.soul = false;
-    c.src.soul = true; c.ctx.did = true; log(`${nm}: ${poss(c.p)} Soul Core is put on this Spirit.`); io.view({ type: 'board' });
+    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Put your Soul Core on this Spirit?' + soulCost(c.p, h), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) return;
+    if (!soulTake(c.p, h)) return;
+    c.src.soul = true; c.ctx.did = true; log(`${nm}: ${poss(c.p)} Soul Core is put on this Spirit.`); checkDepletion(c.p); io.view({ type: 'board' });
     await fireFx(c.p, 'SOUL_PLACED', c.src, { subject: c.src });
   } };
 
@@ -103,7 +103,7 @@ const isGwNexus = x => !!x && CARDS[x.id].type === 'Nexus' && (CARDS[x.id].famil
 const gwNexusCount = p => p.nexus.concat(p.spirits.filter(x => x.gpBp)).filter(isGwNexus).length;
 const gpShield = (p, s, by) => !!s.gpBp && by !== 'battle' && !isGwNexus(G && G.fxSrc);
 const gpBattleSafe = (s, foe) => !!s.gpBp && !isGwNexus(foe);
-const drawOneOnly = () => !!G && [G.p.player, G.p.opponent].some(o => fieldList(o).some(f => flagActive(o, 'DRAW_ONE', f)));
+const drawOneOnly = () => !!G && [G.p.player, G.p.opponent].some(o => (o.deckUp || []).length > 0 || fieldList(o).some(f => flagActive(o, 'DRAW_ONE', f)));
 Object.assign(FX_ACTIONS, {
   NEXUS_CORE_TO_RESERVE: { chk: a => typeof a.family === 'string' && a.family.length > 0 && Object.keys(a).every(k => ['do', 'if', 'family'].includes(k)),
     txt: a => `send a core from any of your "${a.family}" Nexus to the Reserve`,
@@ -207,12 +207,13 @@ const nyxNexus = p => p.nexus.filter(n => /Contractor Nyx/i.test(CARDS[n.id].nam
 let LV_ASK = false;      // the card that protects the LV cost asks for its own level: without the raise
 /* opp.lvCostUp [{turn, n, match, nexus, src}]: an LV cost raised during this turn. A card on the Field below its LV1 cost is depleted at once (checkDepletion), Nexuses too; a card that is summoned
    or deployed needs the raised number of cores, even one the effect can't reach on the Field (Comprehensive Rules, Depletion; official Q&A Q28907, Q28908). */
-const lvRaised = p => (p.lvCostUp || []).some(t => t.turn === G.turnNo);
+const lvUpOn = t => t.turn === G.turnNo && (t.battle == null || (t.battle === G.battleNo && !!G.attacker));      // battle: during this battle
+const lvRaised = p => (p.lvCostUp || []).some(lvUpOn);
 function lvCostRaise(p, card, i) {
   if (LV_ASK || !G || !lvRaised(p)) return 0;
   LV_ASK = true; try {
     if (flagActive(p, 'LV_COST_FIXED', i || { id: card.id })) return 0;
-    return p.lvCostUp.reduce((n, t) => n + (t.turn === G.turnNo && card.type !== (t.nexus ? 'Ultimate' : 'Nexus') && (!t.match || fxMatch(card, t.match, i)) && !(i && fxImmune(p, i, { p: G.p[other(p.key)], opp: p, src: t.src, ctx: {} })) ? t.n : 0), 0);
+    return p.lvCostUp.reduce((n, t) => n + (lvUpOn(t) && (!t.uid || (!!i && i.uid === t.uid)) && card.type !== (t.nexus ? 'Ultimate' : 'Nexus') && (!t.match || fxMatch(card, t.match, i)) && !(i && fxImmune(p, i, { p: G.p[other(p.key)], opp: p, src: t.src, ctx: {} })) ? t.n : 0), 0);
   } finally { LV_ASK = false; }
 }
 function lvCostUp(i) { const o = !LV_ASK && G ? ownerOf(i) : null; return o && o.lvCostUp ? lvCostRaise(o, CARDS[i.id], i) : 0; }
@@ -229,14 +230,13 @@ Object.assign(FX_ACTIONS, {
       c.opp.lvCostUp = (c.opp.lvCostUp || []).filter(t => t.turn === G.turnNo).concat({ turn: G.turnNo, n: a.n || 1, match: a.match || null, nexus: !!a.nexus, src: { id: c.src.id, uid: c.src.uid } });
       c.ctx.did = true; log(`${_pn(c)}: ${FX_ACTIONS.OPP_LV_COST_UP.txt(a)}.`); checkDepletion(c.opp); io.view({ type: 'board' }); } },
   OPP_CORES_UNTIL_ONE: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'send cores from an opposing Spirit/Ultimate/Nexus to the Reserve until one core remains on it',
-    cands: c => c.opp.spirits.concat(c.opp.nexus.filter(x => !isGW(x))).filter(t => totalCores(t) > 1 && t.cores > 0 && !fxImmune(c.opp, t)),
+    cands: c => c.opp.spirits.concat(c.opp.nexus.filter(x => !isGW(x))).filter(t => totalCores(t) > 1 && !fxImmune(c.opp, t)),
     can: c => FX_ACTIONS.OPP_CORES_UNTIL_ONE.cands(c).length > 0,
     run: async c => {
       const L = FX_ACTIONS.OPP_CORES_UNTIL_ONE.cands(c); if (!L.length) { c.ctx.did = false; return; }
       const t = c.p.cpu ? L.slice().sort((x, y) => totalCores(y) - totalCores(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit/Ultimate/Nexus to send cores from (glowing).`);
       if (!t) { c.ctx.did = false; return; }
-      const m = Math.max(0, Math.min(t.cores, totalCores(t) - 1, coreTakeCap(c.opp, t, Infinity))); if (!m) { c.ctx.did = false; return; }
-      coreEvN(c.opp, t.uid, 'reserve', m, false); t.cores -= m; c.opp.reserve.n += m; c.ctx.did = true;
+      const m = await takeFx(c.opp, t, totalCores(t) - 1, 'reserve'); if (!m) { c.ctx.did = false; return; } c.ctx.did = true;
       log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`); checkDepletion(c.opp); io.view({ type: 'board' });
     } },
   /* NYX_CORES_TO_VOID {n}: "you can send n cores from any of your Contractor Nyx Grandwalker Nexuses to the Void" (optional; c.ctx.did tells the next "when you've done so" action) */
@@ -345,14 +345,14 @@ FX_ACTIONS.TRASH_SUMMON_PAY = { chk: a => hasMatch(a.match) && Number.isInteger(
     removeFrom(c.p.trash, t); c.p.hand.push(t);
     if (await summonPaid(c.p, t, { costN: a.costN })) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.trash.push(t); }
   } };
-const trashFlashOK = (p, h) => { removeFrom(p.trash, h); p.hand.push(h); const ok = magicUsable(p, h, 'flash', true); removeFrom(p.hand, h); p.trash.push(h); return ok; };
+const trashFlashOK = (p, h) => { removeFrom(p.trash, h); p.hand.push(h); h.thru = true; const ok = magicUsable(p, h, 'flash', true); removeFrom(p.hand, h); p.trash.push(h); return ok; };
 FX_ACTIONS.USE_TRASH_FLASH = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'match', 'if'].includes(k)), txt: () => 'activate a Flash effect of a matching Magic card in your Trash without paying the cost',
   cands: (c, a) => c.p.trash.filter(h => magicLike(CARDS[h.id]) && fxMatch(CARDS[h.id], a.match) && trashFlashOK(c.p, h)),
   can: (c, a) => FX_ACTIONS.USE_TRASH_FLASH.cands(c, a).length > 0,
   run: async (c, a) => {
     c.ctx.did = false; const L = FX_ACTIONS.USE_TRASH_FLASH.cands(c, a); if (!L.length) return;
     const h = await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Use the Flash effect of which card in your Trash (no cost)?', true); if (!h) return;
-    removeFrom(c.p.trash, h); c.p.hand.push(h);
+    removeFrom(c.p.trash, h); c.p.hand.push(h); h.thru = true;
     const k = CARDS[h.id], keep = k.magic && k.magic.summonAfter; if (keep) k.magic.summonAfter = false;      // the card must stay in the Trash
     try {
       let ch;

@@ -20,12 +20,12 @@ function openZoneModal(key, zone) {
         return;
       }
       break; }
-    case 'deck': desc = `Deck: ${p.deck.length} cards`; break;
+    case 'deck': desc = `Deck: ${deckLeft(p)} cards${(p.deckUp || []).length ? `, ${p.deckUp.length} face-up on top` : ''}`; list = (p.deckUp || []).slice(); break;
     case 'hand': desc = `Hand: ${p.hand.length} cards`; if (mine) list = p.hand.slice(); break;
     case 'burst': {
-      const b = p.mirage || p.burst, vis = b && (b.mirage || mine);
+      const b = p.mirage || p.burst, vis = b && (b.mirage || mine), ma = mine && p.mirage && humanCan() && isMainStep() ? activatable(p, p.mirage, 'MAIN') : [];
       desc = !b ? 'The Burst / Mirage Area is empty.' : [p.mirage ? `Mirage set face up: ${CARDS[p.mirage.id].name}` : '', p.burst ? (mine ? `Burst set face down: ${CARDS[p.burst.id].name}` : 'A Burst is set (face down).') : ''].filter(Boolean).join(' · ');
-      if (vis) { modal({ uiOnly: true, title: `${label} BURST / MIRAGE AREA`, wide: true, html: esc(desc) + cardStripHTML([p.mirage, mine ? p.burst : null].filter(Boolean)), buttons: [{ label: '🔎 Full Card Details', cls: 'blue', value: 'detail' }, { label: 'Close', cls: 'cancel', value: null }] }).then(v => { if (v === 'detail') showCardDetail(b.id); }); return; }
+      if (vis) { modal({ uiOnly: true, title: `${label} BURST / MIRAGE AREA`, wide: true, html: esc(desc) + cardStripHTML([p.mirage, mine ? p.burst : null].filter(Boolean)), buttons: /** @type {any[]} */ (ma.map(x => ({ label: `⚡ ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: 'x' + x.idx }))).concat([{ label: '🔎 Full Card Details', cls: 'blue', value: 'detail' }, { label: 'Close', cls: 'cancel', value: null }]) }).then(v => { if (v === 'detail') showCardDetail(b.id); else if (typeof v === 'string' && v[0] === 'x' && p.mirage && humanCan()) sendIntent({ type: 'act', uid: p.mirage.uid, idx: Number(v.slice(1)) }); }); return; }
       break; }
     case 'void': desc = `Void: ${p.void} core${p.void === 1 ? '' : 's'}`; break;
     case 'soulstate': {
@@ -33,10 +33,12 @@ function openZoneModal(key, zone) {
       const rv = mine && humanCan() ? reviveTargets(p) : [];
       const ms = mine && humanCan() && isMainStep() ? p.soulState.filter(x => CARDS[x.id].mirage && CARDS[x.id].mirageNexus && CARDS[x.id].mirageNexus.soul && mirageUsable(p, x)) : [];      // v433 Mirage set from Soul State
       const ca = mine && humanCan() && isMainStep() ? cadvSources(p).filter(x => p.soulState.includes(x) && contractAdventTargets(p, x, 'main').length) : [];
-      if (rv.length || ca.length || ms.length) {
-        modal({ uiOnly: true, title: `${label} SOUL STATE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: rv.map(t => ({ label: `⚡ Revive: deploy ${CARDS[t.id].name}`, cls: 'primary', value: 'r' + t.uid, card: t.id, zone: 'Soul State' })).concat(ca.map(t => ({ label: `✨ Contract Advent: ${CARDS[t.id].name}`, cls: 'purple', value: 'c' + t.uid, card: t.id, zone: 'Soul State' }))).concat(ms.map(t => ({ label: `🌀 Set as Mirage: ${CARDS[t.id].name} (Pay ${CARDS[t.id].mirage.cost})`, cls: 'blue', value: 'm' + t.uid, card: t.id, zone: 'Soul State' }))).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
+      const sa = mine && humanCan() && isMainStep() ? p.soulState.flatMap(t => activatable(p, t, 'MAIN').map(x => ({ t, idx: x.idx, e: x.e }))) : [];      // Soul State effects to activate
+      if (rv.length || ca.length || ms.length || sa.length) {
+        modal({ uiOnly: true, title: `${label} SOUL STATE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: sa.map((x, i) => ({ label: `⚡ ${CARDS[x.t.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: 'a' + i, card: x.t.id, zone: 'Soul State' })).concat(rv.map(t => ({ label: `⚡ Revive: deploy ${CARDS[t.id].name}`, cls: 'primary', value: 'r' + t.uid, card: t.id, zone: 'Soul State' }))).concat(ca.map(t => ({ label: `✨ Contract Advent: ${CARDS[t.id].name}`, cls: 'purple', value: 'c' + t.uid, card: t.id, zone: 'Soul State' }))).concat(ms.map(t => ({ label: `🌀 Set as Mirage: ${CARDS[t.id].name} (Pay ${CARDS[t.id].mirage.cost})`, cls: 'blue', value: 'm' + t.uid, card: t.id, zone: 'Soul State' }))).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
           .then(async v => {
             if (typeof v !== 'string' || !humanCan()) return;
+            const s0 = v[0] === 'a' && sa[Number(v.slice(1))]; if (s0) { await sendIntent({ type: 'act', uid: s0.t.uid, idx: s0.idx }); return; }
             const m = ms.find(x => 'm' + x.uid === v); if (m) { await sendIntent({ type: 'mirage', uid: m.uid }); return; }
             const t = rv.find(x => 'r' + x.uid === v); if (t) { await sendIntent({ type: 'revive', uid: t.uid }); return; }
             const u = ca.find(x => 'c' + x.uid === v); if (u) await sendIntent({ type: 'cadvent', uid: u.uid });
@@ -45,8 +47,8 @@ function openZoneModal(key, zone) {
       }
       break; }
     case 'removed': {
-      const hid = mine ? 0 : p.removed.filter(x => x.faceDown).length;      // two places, one box: the Removed Zone (cards that can still be used) and cards banished from the game
-      desc = `Removed Zone: ${p.removed.length}${hid ? ` (${hid} face-down)` : ''}. Banished from the game: ${p.banished.length}.`; list = p.removed.filter(x => mine || !x.faceDown).concat(p.banished);
+      const wall = p.barrier || [], hid = mine ? 0 : p.removed.filter(x => x.faceDown).length;      // two places, one box: the Removed Zone (cards that can still be used) and cards banished from the game
+      desc = `Removed Zone: ${p.removed.length}${hid ? ` (${hid} face-down)` : ''}. Banished from the game: ${p.banished.length}.${wall.length ? ` Barrier (face-down): ${wall.length}.` : ''}`; list = p.removed.filter(x => mine || !x.faceDown).concat(mine ? wall : [], p.banished);
       const rs = mine && humanCan() && isMainStep() ? removedSummonable(p) : [];      // v0.50: Accel Spirits can be summoned from here
       if (rs.length) {
         modal({ uiOnly: true, title: `${label} REMOVED ZONE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: rs.map(t => ({ label: `🎴 Summon ${CARDS[t.id].name} (Pay ${effCost(p, CARDS[t.id])})`, cls: 'primary', value: 'z' + t.uid })).concat([{ label: 'Close', cls: 'cancel', value: null }]) })

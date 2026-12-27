@@ -236,3 +236,9 @@ A first scan listed 24 cards with effects above their level list; it was wrong: 
 ## Online play (v0.271.0)
 - Ready to host; the owner's steps are in `docs/online-guide.md`, the technical side in `docs/ai/online-hosting.md`, what comes next in `docs/ai/surpass-plan.md`.
 - Open: a guest's address comes from a header that a direct call to the server can fake (`apps/server/src/run.mjs`; `MAX_ROOMS` still holds); the online board has no effect log, arrows or animations; nothing was measured on a real host yet.
+
+## Known engine gaps after v0.284.0 (2026-12-27; all rare, most touch no complete card)
+- Choices: a mandatory effect takes the first card of a wave; the CPU picks the opposing side where either side is allowed; Camou payment is automatic; a lost Life at one moment keeps the normal cores first.
+- Extra Draw / Refresh Steps start no "start of step" effects; a Hand tax or Draw Lock does not see a card used through another effect; a once-per-turn limit is shared between a Spirit and its Soul State.
+- Card shapes not built: a Life limit from cards (BS38-073, BS41-091, BS47-100, BS47-101, BS49-004, BS49-017, BS52-RV008), one Imagine Brave on each side (BS72-X06), redirected effects (BS31-048, BS37-047), CB26-CX02, CB28-CX03, BS73-066 with every cause, BS40-049.
+- 16 Contract cards have no `rcode`; the swap is refused with the Hand limit of BS41-XX02.

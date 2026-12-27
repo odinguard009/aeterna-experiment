@@ -861,7 +861,12 @@
   "id": "BS14-067",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Awaken"
@@ -890,7 +895,12 @@
   "id": "BS14-068",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -901,7 +911,12 @@
   "id": "BS14-069",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -924,7 +939,12 @@
   "id": "BS14-070",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -944,7 +964,12 @@
   "id": "BS14-071",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -955,7 +980,12 @@
   "id": "BS14-072",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {

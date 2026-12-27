@@ -98,8 +98,13 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "Parasite"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Parasite"
+     ]
+    }
    ]
   },
   "mechanics": [

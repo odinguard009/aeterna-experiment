@@ -1,5 +1,43 @@
 [
  {
+  "id": "SD62-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    }
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Evangelion"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD62-006",
   "fxComplete": false,
   "residual": [
@@ -73,7 +111,75 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -86,7 +192,75 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -99,7 +273,37 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -",
+      "Unit-13's Arm Unit"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -112,7 +316,75 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {

@@ -81,7 +81,8 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const L = FX_ACTIONS.SOUL_TO_NEXUS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const nm = CARDS[c.src.id].name;
-      if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Send your Soul Core to your ' + esc(CARDS[L[0].id].name) + '?', buttons: [{ label: 'Send the Soul Core', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) { c.ctx.did = false; return; }
+      if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Send your Soul Core to your ' + esc(CARDS[L[0].id].name) + '?' + soulCost(c.p, soulSource(c.p)), buttons: [{ label: 'Send the Soul Core', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) { c.ctx.did = false; return; }
+      if (!a.ask && !(await soulOk(c.p, c.src, soulSource(c.p)))) { c.ctx.did = false; return; }
       const t = await fxPickTarget(c, L, `✨ <b>${esc(nm)}</b><br>Tap the Nexus that receives your Soul Core (glowing).`);
       if (!t || !(await soulToNexus(c.p, t))) { c.ctx.did = false; return; }
     } },
@@ -89,7 +90,7 @@ Object.assign(FX_ACTIONS, {
   SEAL: { chk: a => Object.keys(a).every(k => ['do', 'if', 'from', 'family'].includes(k)) && (a.from == null || a.from === 'self') && (a.family == null || (Array.isArray(a.family) && a.family.length > 0 && a.family.every(x => typeof x === 'string'))),
     txt: a => a && a.from === 'self' ? 'Seal: send the Soul Core from this Spirit to your Life' : a && a.family ? `Seal: send the Soul Core from your ${a.family.join('/')} family Spirit to your Life` : 'Seal: send your Soul Core to your Life',
     can: (c, a) => !isSealed(c.p) && sealHolder(c, a) !== null,      // v535 from:'self'; v0.254 family (Constellation Seal)
-    run: async (c, a) => { c.ctx.did = soulToLife(c.p, sealHolder(c, a)); io.view({ type: 'board' }); } },
+    run: async (c, a) => { const h = sealHolder(c, a); c.ctx.did = await soulOk(c.p, c.src, h) && soulToLife(c.p, h); checkDepletion(c.p); io.view({ type: 'board' }); } },
   /* v0.48 "Thunder God Bombardment" (BS76-X02): reveal n from the decktop; per card whose name contains one of names (case-sensitive,
      so "Z" is the capital letter of "Z"-named cards), send an opposing Life to the Reserve; the revealed cards go to the Hand */
   /* v196 "Target one of your Spirits. Put any number of cores from it to this Spirit" (Re Awaken); any number = every spare core of that one Spirit */
@@ -111,23 +112,6 @@ Object.assign(FX_ACTIONS, {
       log(`${CARDS[c.src.id].name}: ${moved} core${moved === 1 ? '' : 's'} put from ${CARDS[t.id].name}.`);
       coresSent(c.p, c.src, moved); checkDepletion(c.p);
     } },
-  AWAKEN: { chk: () => true, txt: () => 'send any number of cores from your other Spirits to this Spirit',
-    can: c => fieldList(c.p).includes(c.src) && c.p.spirits.some(x => x !== c.src && !isUlt(x) && spare(x) > 0),      // Awaken moves cores of your Spirits, never of an Ultimate
-    run: async (c, a) => {
-      const src = c.p.spirits.filter(x => x !== c.src && !isUlt(x) && spare(x) > 0), max = src.reduce((t, x) => t + spare(x), 0);
-      if (!max) { c.ctx.did = false; return; }
-      let n = max;
-      if (!c.p.cpu) {
-        const opts = [1, 2, 3, max].filter((v, i, arr) => v <= max && arr.indexOf(v) === i);
-        const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: 'Awaken: send how many cores from your other Spirits to this Spirit?', buttons: opts.map(k => ({ label: k === max && max > 3 ? `All (${k})` : String(k), cls: 'primary', value: k })).concat([{ label: 'None', cls: 'cancel', value: 0 }]) }, c.p.key);
-        n = Number.isInteger(v) ? v : 0;
-      }
-      let moved = 0;
-      for (const x of src.sort((p, q) => spare(q) - spare(p))) { while (moved < n && spare(x) > 0 && x.cores > 0) { coreEv(c.p, 'core', x.uid, c.src.uid, moved); x.cores--; c.src.cores++; moved++; } }
-      c.ctx.did = moved > 0; if (!moved) return;
-      log(`${CARDS[c.src.id].name}: Awaken, ${moved} core${moved === 1 ? '' : 's'} sent from other Spirits.`);
-      coresSent(c.p, c.src, moved);
-    } },
   CONTRACT_FIELD_ADVENT: { chk: () => true, txt: () => 'this turn, you can Contract Advent onto your Awakened Dragon Spirits from Soul State',
     can: c => c.p.soulState.some(x => CARDS[x.id].contractAdvent),
     run: async c => { c.p.csAdventTurn = G.turnNo; log(`${CARDS[c.src.id].name}: until the end of this turn, ${who(c.p)} ${c.p.cpu ? 'can' : 'can'} Contract Advent from Soul State.`); } },
@@ -136,7 +120,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       if (a.fresh && c.p.nexus.concat(c.p.spirits.filter(x => x.gpBp)).some(x => x !== c.src && nameOf(x) === nameOf(c.src))) { c.ctx.did = false; return; }      // v420 Oracle Core Charge: only when no same-named Grandwalker Nexus is controlled
       const top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); let k = 0;
-      for (const x of top) { c.p.trash.push(x); if (fxMatch(CARDS[x.id], a.match)) k++; }
+      for (const x of top) { c.p.trash.push(x); if (coreChargeOK(CARDS[x.id], a.match)) k++; }
       log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the Deck go to the Trash.`);
       for (const x of top.filter(y => CARDS[y.id].trashSoul && CARDS[c.src.id].name.includes('Contractor Mitra') && c.p.trash.includes(y)).slice(0, 1)) {      // e.g. Do: "when sent to the Trash from the Deck by Contractor Mitra, you can let it enter Soul State"
         const yes = c.p.cpu ? true : (await ask({ title: `✨ ${CARDS[x.id].name}`, peek: true, wide: true, html: 'It was sent to the Trash from your Deck. Let it enter Soul State?', cards: cardIds([x]), buttons: [{ label: 'Enter Soul State', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] }, c.p.key));
@@ -231,7 +215,7 @@ async function trashSoulToo(c, a) {
 /* v422 leaveHook(p, s, why, battle): "when your Spirits would leave the Field due to the opponent" for the Spirit s of p. Called before it leaves; true = it stays.
    STATIC REMAIN_LIFE (to own, match): send 1 Life core to it and it remains unchanged (opposing effects only; Life >= 2). LEAVE_VOID_LIFE (once per turn, match): a Void core to your Life.
    OPP_LEAVE_DRAW {n} (to the source's owner, if): when an opposing Spirit under can't attack/block leaves due to your effect, draw n from the deckbottom (once per turn). */
-function leaveHook(p, s, why, battle) {
+let leaveHook = function (p, s, why, battle) {
   if (!G || !p.spirits.includes(s)) return false;
   const q = G.p[other(p.key)], oppFx = !battle && !!G.fxBy && G.fxBy !== p.key;
   if ((!oppFx && !battle) || s.noRemain) return false;
@@ -251,7 +235,7 @@ function leaveHook(p, s, why, battle) {
   }
   if (oppFx && s.noAB) for (const src of fieldList(q)) for (const { e } of fxEntries(src)) {
     if (e.trigger !== 'STATIC' || e.flag !== 'OPP_LEAVE_DRAW' || G.active !== q.key || (e.lv && !e.lv.includes(lvNo(src))) || (src.leaveTurn != null && src.leaveTurn === G.turnNo) || !q.deck.length || !fxIf(q, p, e.if || {}, { selfInst: src })) continue;
-    src.leaveTurn = G.turnNo; let k = 0; for (; k < e.n && q.deck.length; k++) q.hand.push(q.deck.pop()); log(`${CARDS[src.id].name}: ${poss(q)} draws ${k} from the deckbottom.`); handUp(q, k);
+    src.leaveTurn = G.turnNo; let k = 0; for (; k < (drawOneOnly() ? 1 : e.n) && q.deck.length; k++) q.hand.push(q.deck.pop()); log(`${CARDS[src.id].name}: ${poss(q)} draws ${k} from the deckbottom.`); handUp(q, k);
   }
   if (oppFx && G.evQ && p.hand.concat(p.trash).some(h => leaveSummonFits(p, h, s))) G.evQ.push({ type: 'LEAVE_SUMMON', key: p.key, inst: s });      // v426 BS75-049
   if (!oppFx || p.life < 2 || (why !== 'destroyed' && why !== 'depleted' && why !== 'returned') || !flagActive(p, 'REMAIN_LIFE', s)) return false;
@@ -267,7 +251,7 @@ FX_ACTIONS.TRASH_SAFE_TURN = { chk: a => typeof a.family === 'string' && !!a.fam
    defined here get the same wrapper; it is idempotent. */
 wrapImmunity(Object.values(FX_ACTIONS));
 /* the card the Seal takes the Soul Core from: this Spirit, a Spirit of a family, or wherever it is (null = none) */
-function sealHolder(c, a) {
+let sealHolder = function (c, a) {
   if (a && a.from === 'self') return c.src.soul && c.p.spirits.includes(c.src) && spare(c.src) >= 1 ? c.src : null;
   if (a && a.family) return c.p.spirits.find(x => x.soul && spare(x) >= 1 && cfam(CARDS[x.id], x).some(y => a.family.includes(y))) || null;
   return soulSource(c.p);

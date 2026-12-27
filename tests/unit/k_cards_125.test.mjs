@@ -431,6 +431,6 @@ test('K-1933 BS70-080: one less per Primordial Nexus; one target, all of them wi
 });
 
 test('K-1934 a combine condition with several families takes any of them and nothing else (BSC49-067, CB13-056)', async () => {
-  const r = await run(`const b = CARDS['BSC49-067'], f = fam => braveFits(b, CARDS[def({ families: [fam], cost: 5 })]); return [['Devotee', 'Galaxian', 'Sample'].map(f), CARDS['CB13-056'].brave.family, CARDS['CB13-056'].brave.costGe];`);
-  assert.deepEqual(r, [[true, true, false], ['MA', 'MS'], 3]);
+  const r = await run(`const b = CARDS['BSC49-067'], f = fam => braveFits(b, CARDS[def({ families: [fam], cost: 5 })]); return [['Devotee', 'Galaxian', 'Sample'].map(f), CARDS['CB13-056'].brave.on[0].fam, CARDS['CB13-056'].brave.on[0].costGe];`);
+  assert.deepEqual(r, [[true, true, false], ['MS', 'MA'], 3]);
 });

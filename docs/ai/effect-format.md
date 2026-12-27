@@ -776,6 +776,47 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - `hasNameAny` list entries that start with "!" are names that do not count (`["Siegwurm", "!Siegwurm-Nova"]`).
   - A name that ends in "［N］" (one or two digits) is the name without it during the game (official Q&A); deck limits keep the full name.
 
+### Schema 699 (v0.284.0, later forms of Advent, Double Drive and more)
+- Card field `contractAdvent`: `over` (Super: also a matching card in the Soul State; the Soul Core of the Life / Reserve goes onto this card), `rev` (Reverse: paid with an opposing counter), `grand` (a core of any Grandwalker Nexus may pay), `sealFree` (during Seal the Soul Core on the Life counts as paid), `once` (once per turn by name), `turn: 'YOUR_ATTACK'`.
+- Conditions: `teamsGe n` (Diva Chain), `doubleDrive <match>` (both sides of this Imagine Brave are combined, each with a matching Spirit), `braveHost {coresGe, name}`, `viaGrandAdvent`, `battleLifeHit` (this Spirit's attack reduced the opposing Life in this battle; `oppLifeReduced` = this turn).
+- STATIC `RELOAD` (a card can be stacked on this Brave in Spirit form, the Brave then combines with it), `CORE_LOCK` (nobody removes the cores on it).
+- Triggers `SOUL_DRIVEN` (after your Soul Drive), `BRAVED` (this Brave was combined; on a Nexus write `nexusBrave: true`).
+- Actions: `ATTACK_AGAIN` (one more attack right after this battle, also while exhausted), `OPP_NO_HAND` (this battle the opponent uses no Hand card; Ultimate Hand stays allowed), `SELF_TO_BURST`, `MILL_SUMMON {match, max}`, `OPP_CORE_SHIFT {n}`, `NEXUS_LOCK {battle, gw}` (every opposing Grandwalker Nexus), `LIFE_TO_SELF {pick}` (to a Spirit you choose), `VOID_TO_LIFE {until}`, `SYMBOL_PLUS {per}`, `EVOLVE {zone: 'trash'}`, `SUMMON_THIS {gw: [colours]}` (Sonic), `ULT_TRIGGER {vs: 'counter'}`, `NO_BLOCK_BY {any}`.
+- `match.notFamily`; `braveSide` and `nexusBrave` also on STATIC flags. An `onceKey` that starts with `kw-` is one limit for all your cards. `tests/unit/data_reaches_engine.test.mjs` fails when a field of the data is dropped or a match key is read by no code.
+
+### Schema 696-698 (v0.284.0, keywords of the older sets)
+
+Engine: `02ze-keywords.js`, `02zf-keywords-2.js`; each keyword is proven on a real card in `tests/unit/keywords_284.test.mjs`; state in `docs/reports/keyword-readiness.md`.
+
+- `EVOLVE {match, from?, pay?}` (Evolution family), `ALIGN {n, match}` (My Unit: cost), `USE_THIS {free?, then}` (Counters), `SUMMON_THIS {payN, reduce, mark}` (Armed Intervention), `SUMMON_KIN {by, match}` (Unsheathe, Summon Bolt), `SELF_SOUL_TO {to}` (Appeal cost), `UT_GUARD`, `ULT_TRIGGER {times}`, `ACTIVATE_SET_BURST {catalyze, colors?}`. Triggers `OPP_UT_HIT`, `OPP_FREE_SUMMON` (zone hand). `UNAFFECTED {fightingOnly, from: {noSoul}}` = A.T. Field. Conditions `utHitsGe`, `viaCatalyze`, `viaMark`, `soulCoreGone`; count `UtHits`.
+- Face-down cards under a card (`inst.fd`): `FACE_DOWN {n, match}` = Load, `{n, opp: true}` = Poison Blade, `upToN` = until n are there; `SHOOT {n, match}` = the cost of Fast Draw; trigger `FAST_DRAWN` = this card was discarded that way. They go to the Trash when the card leaves and stay when it enters the Soul State.
+- `BUNSHIN {n}`: the decktop becomes a face-down Token Spirit.
+- Effect field `share: {match}` = All For One: matching cards (pre-advent source included) have this effect too.
+- Card field `targetSummon: {soul: true}` = Kagemusha. STATIC `ULT_HAND {colors}` = Ultimate Hand. STATIC `DISPERSE {n}` = Dispersion.
+- `SHOWDOWN {oppPicks?}` = Showdown / Bushido; the reward follows with `if: {prev: true}`.
+- `SWAP_IN {match, subject?, self?, oncePer?}` = Equip, Super Transform (from the Hand) and NT-D (`self`).
+- `LIFE_LIMIT {both?}` = "during this turn, your Life can only be reduced by one"; `OPP_SUMMON_LOCK {costLe}`; `CANT_BE_BLOCKED_BY {costSelf: true}`.
+- `zone: 'field'` on a STATIC or triggered effect of a Magic: it works while the Magic lies on the Field. Conditions `fieldMagicGe`, `anyFieldGe` `{n, match}`.
+
+### Schema 700 (v0.284.0)
+Code: `02zi-keywords-4.js`; proof: `tests/unit/keywords_284c.test.mjs`.
+- STATIC `GIVE_FX` `{to:'own', match, fx, lv, if}`: your matching Spirits have the effect `fx` as their own, as long as the giver gives it.
+- STATIC `BLOCK_TAX` `kind`: `life`, `exhaust {n}`, `destroy`, `coresVoid {n}` (also `spiritCore`, `magic`): the price of a block against a matching attacker.
+- Trigger `OPP_EACH_STEP`: at the start of each step of the opponent's turn.
+- `SEAL.from`: `self`, `reserve`, `trash`, `spirit`, `selfOrTrash`, `fieldReserve`.
+- STATIC `SUMMON_SYMBOL.perField <match>`: one reduction symbol is filled for each matching Magic card on your Field (summon and Magic).
+- STATIC `REBIRTH_ZERO`, `REMAIN_DESTROYED {state, oppLife}`, `IGNORE_BRAVE_COND`, `NEXUS_COST_LOCK` (no opposing Magic / Burst effect with the cost of one of your Nexuses).
+- `ATTACK_SPIRIT.noExhaust`, `DESTROY.noBraveBp`, `DISCARD_UNDER.any`, `OPP_NEXUS_ALL_TO {to, life}`, `REVEAL_LIFE_RESERVE.match`, `CANT_BE_BLOCKED_BY.coresSelf`, `SUMMON_TRASH_TOTAL {max, diffName}`; `per` type `AttackerSymbol`.
+- Conditions `atkTarget`, `foeLost`, `blockerTopLv`; `summonIf.hasNameAny`; `discardedMatch` also after `LOOT`.
+- **Trap:** `name` and `family` in one match object mean OR. For AND write `familyAll` (`{name:['Producer'], familyAll:['Grandwalker']}`).
+
+### Schema 694-695 (v0.284.0)
+
+- Card field `brave.on` = the printed combine condition as a list of alternatives `{t: 'S'|'U'|'SU'|'N', fam: [any], symbol: [any], colorAll: [all], ...match keys}` (N = Grandwalker Nexus); `brave.onL` = the Left side of an Imagine Brave; `brave.free: <match>` = not counted on such a card. Generated from the official Japanese texts for every Brave; it replaces `costGe`, `family`, `nexus`, ... (still read when `on` is missing).
+- `VOID_TO_CARD {spread}`: n cores to any matching cards, placed one by one.
+- STATIC `BRAVE_LIMIT {n, match, to}`: up to n Braves on this card / your matching cards. In code: `bravesOf(card)`, `dropBrave`, `moveBraves`; `card.brave` is the first one, `card.xb` holds the others.
+- Leaving the Field is one rule (`soulInstead`, `underLeave`, `shedBrave` in 02aa): pre-advent cards follow the card above them, a Contract card that leaves because of the opponent may enter Soul State, a Brave may stay.
+
 ### Schema 691-693 (v0.283.0)
 
 - PER types `Brave` (your Braves, combined ones too) and `Symbol` (`div`, `max`: "for every two symbols on your Field"), usable in `timesPer`, `nPer`, `per`.
@@ -799,3 +840,32 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - STATIC `FX_PIERCE` `{kind: [destroy|bpDestroy|costDestroy|target|bpMinus|exhaust|return|banish|cores|any], by, to: 'self'|'own', match, lv, oc, if, zone: 'mirage', braved}`: "this Spirit's / your <match>'s <kind> effects can't be prevented (or only by ...)". `by` = the values of the action field `pierce`.
 - Action field `pierce` may be a match object (`{costLe: 5}`, `{color: ['white']}`): "can't be prevented by the effects of opposing <match>".
 - `COUNTER opp: true` raises the opposing counter. `DESTROY_BRAVE loose: true` also takes a Brave that is not combined. `TRASH_CORES_TO withSoul: true` (with toSelf / toReserve): the text does not exclude the Soul Core. `DESTROY_TOTAL` sets the number read by `perDestroyed`.
+
+## Schema 701 (v0.284.0)
+In `packages/engine/src/effects/02zj-keywords-5.js` and `02zk-keywords-6.js`, tested in `tests/unit/keywords_284c`, `_284d` and `_284e`, each with a comment on its shape.
+- Advent: action `ADVENT_CARD`; STATIC `ADVENT_SEAL`, `ADVENT_ANY`, `ADVENT_COST`, `RESUMMON_UNDER`; `DISCARD_UNDER {n, match}`; trigger `ACCEL_USED`.
+- Turns and steps: `EXTRA_TURN`, `OPP_SKIP_TURN`, `EXTRA_ATTACK_STEP`, `OPP_STEP_ORDER`, `OPP_STEP_SKIP`.
+- Cores and costs: STATIC `CORE_CAP`, `OPP_CORES_FROZEN`, `BURST_TAX`, `CORE_ANY_FROM_ALLY {n: 1}`, `NEXUS_CORES_TO_SELF {to: 'spirit'}`, `DEPLETE_THEN`, `DISCARD_SAME_COST`.
+- Other: `MILL_UNTIL_SUMMON`, `ACCEL_FREE`, STATIC `OPP_ACCEL_LOCK`, `NO_DESTROY_OPP {both}`, `UNAFFECTED {from: {lvIn}}`, `OPP_SUMMON_LOCK {thruOpp, hand}`, `EXHAUSTED_FX {cause: 'all'}` (attacks and blocks too), condition `trashSymbols`.
+- Battle: `REVEAL_LIFE_RESERVE {gwCore, miss}` (Bombardment), `FLASH_TAX {n}` (Clock Up), `LIFE_LIMIT {battle}`, `OPP_CORES_DOWN_TO {n, banish}` (Time Vent), `DISCARD_DESTROY_BP {match}` (Card Slash), `CC_BREAK`, `BOUNCE_OPP {perBrave}`.
+- Staying and coming back: STATIC `REMAIN_VOID {then}`, STATIC `IMMORTALITY {match}` (a Nexus too), `SUMMON_ACCEL_SELF`, `SUMMON_THIS {soul}`, `TRASH_CORES_BACK {summon}`.
+- Conditions `selfFighting`, `fieldOnly {n, color, with}`, `blockerIs`, `bouncedGe`, `handSrc`, `lifeBySelf`, `trashCoresGe`; card field `costPer {trash: true}`; `GRANT_FX {to: 'self'}`; `EXHAUST_OWN_AS {match, then}`; STATIC `BRAVE_COST_ZERO`.
+- Quoted names: `nameHas` (02zk) reads "Z", "Steel", "GodKing" and "Nether" by the Japanese names they stand for, not by every English word that contains them.
+- Mirage: STATIC `MIRAGE_TRANCE {colors}` (the set Nexus Mirage has its LV1 and LV2 Nexus effects), STATIC `MIRAGE_SYNCHRO {match}` (zone mirage: a Spirit has its own Attack Step Mirage effects), action `DISCARD_MIRAGE`, `summonIf {mirageOnly}`; STATIC `FREE_REDUCTION {colors: ['ultimate'], zone: 'mirage'}`.
+- Consecutive Blade: `TWIN_BATTLE {life}` (two blockers), `TWIN_TARGET {life}` (up to two targets). A targeted attack skips the Flash Timing before the block and its target counts as blocking.
+- Other: `SUMMON_THIS {soulAll}` (Soul Swift), `SOUL_OR_GW_TO_TRASH` (War Catalyze), `TRASH_ALL_TO_SELF`, `SUMMON_SELF_BY_RETURN {n, mark}` (DNA Digivolution), `SYMBOLS_FIX_ALL`, `DESTROY {coresTrash}`, `DESTROY_EVERY {match}` on both sides, `REVEAL_DEPLOY {seen}`, STATIC `DEPLETE_NO_FX`, `summonIf {anyIf}`.
+- Schema 701, part 7 (`02zl-keywords-7.js`): battles that go on: `STAMPEDE {mill, any, sure}`, `CHAIN_BATTLES {n, lv}`, trigger `OPP_BLOCKER_LOST` (subject = your attacker), `ON_TARGET_LOST {then}`, `BLOCK_MIN {lv, who}` (levels of the blockers added up).
+- Part 7, cards underneath: `PREADVENT_ADD {from, match, onto, n}`, `targetSummon {under, lv}`, `contractAdvent {advented}`, trigger `ADVENT_SOURCE` with `match`, PER types `Added`, `Under`, `BattleKills`, `BraveOnAttacker`.
+- Part 7, STATIC flags: `REMAIN_DRAW {match}`, `NEGATE_USE {cost}`, `RETURN_LIFE {match}`; also `TREAT_HIGHEST_ALL {self}`, `SUMMON_THIS {countKeep}`, `DESTROY {nPer}`, card fields `costLife` (the cost is your Life) and `revealAs` (what a card counts as while an effect of yours reveals it).
+- A `sealed: true` condition is read when the effect resolves, not when it triggers: a [During Seal] effect works after the Seal of the same attack or summon.
+
+## Schema 702 (v0.284.0)
+Built in `02zl-keywords-7.js`, `02zm-keywords-8.js`, `02zn-keywords-9.js`; every form has a comment on its shape there and a test in `tests/unit/keywords_284*.test.mjs`.
+- Contract and Soul State: STATIC in `caSoul` cards, `ACCEL_COST`, `LIFE_FILL`, `SOUL_OWN_DEPLETED`, `NEXUS_SOUL` with zone soul for `OPP_MILLED` / `OPP_BANISHED`, `contractAdvent {ult, final, orNexusName, nexus}`, conditions `contractAdvented`, `ctrlDeep`, `orContract`. `nexus: true` is the Flag Contract Advent; the CPU uses it too, and a Contract Flag Nexus takes its cores from the Field / Reserve.
+- Buddy: card field `buddy: [A, B]`, `ALLY_REBORN`, `rebirthJoin`, `REBIRTH_FLIP {toVoid}`.
+- Braves: `BRAVE_LIMIT {n, match, with}` (`match` = the Spirit, `with` = every Brave on it, "up to four White Braves"), `BRAVE_COST_ZERO {match}`, `bravedWith`, `ctrlBrave`, `brave.free.with`, `BRAVE_SUBJECT`, `nexusBrave` for STATIC bp and `CHARGE`; an Imagine Brave changes sides with the intent `bflip`.
+- Locks: `DRAW_LOCK {n}`, `HAND_USE_TAX`, `G_ASSAULT`, `OPP_NO_MAGIC_ACCEL`, `OPP_NO_REDUCTION`, `TARGET_SHIELD`, `BARRIER`, `OPP_KEEP`.
+- Moves: `HAND_DECK_TO_TRASH`, `HAND_TO_DECKTOP`, `BANISH_OPP_DECK`, `REVEALED_TO_FIELD`, `REVEALED_SUMMON`, `REVEAL_SORT`, `PLUNDER`, `PLUNDER_SPIRIT`, `DISCARD_SELF_FIELD`, `TRASH_SOUL_TO_RESERVE`, `CORES_ANY_TO`, `CORE_ALLY_LIFE_TO_SELF`, `DRAGON_CORES`.
+- Battle and turn: `BATTLE_OVER`, `OPP_KILLED`, `LV_BECOMES`, `SHOOT {any}`, `UP_TO_TIMES`, `SUPREMACY`, `END_TURN`, `SYMBOLS_ZERO_OPP {battle}`, `SYMBOL_ZERO_SELF`, `SYMBOL_PLUS {color}`, `QUANTUM_BURST` / `QUANTUM_SET`, `GENESIS`, `MIRAGE_FLASH`, `OUGI_FREE`, `REUSE_FX`.
+- Other fields: `noSoul: true` (Standard wording "besides the Soul Core"), `RETURN_TRASH {n <= 6}`, `alsoNamed.families`, `CHANGE_REPLACE {costGe, soul}`, `SHOW_UP {stage}`, `COST_UP_SELF`, `MILL_OPP {perDestroyedCost}`, `DESTROY_TOTAL {selfCost}`, `SUMMON_THIS` from the Removed Zone.
+- Rules revision 9 (`G.cpuRev`): the queued "destroyed / left / lost" events of one moment are one pool (`sameMoment`, 08-battle), so the turn player orders all of them; opposing effects reach the Soul Core.

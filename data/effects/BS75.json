@@ -4,6 +4,7 @@
   "mechanics": [
    "Forced block"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ALLY_BLOCKED",
@@ -54,12 +55,12 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     }
    }
-  ],
-  "fxComplete": true
+  ]
  },
  {
   "id": "BS75-002",
@@ -67,6 +68,7 @@
    "Soul State",
    "Summon from Hand"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -114,7 +116,8 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "optional": true,
@@ -125,14 +128,14 @@
      }
     ]
    }
-  ],
-  "fxComplete": true
+  ]
  },
  {
   "id": "BS75-003",
   "mechanics": [
    "Grandwalker Nexus"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ALLY_ATTACKS",
@@ -155,7 +158,8 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "actions": [
@@ -169,9 +173,7 @@
     ],
     "raw": "[LV1][LV2](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can send two cores from any opposing Grandwalker Nexuses to the Void. Or, if your Life is three or less, you can send all cores from an opposing Grandwalker Nexus to the Void."
    }
-  ],
-  "fxComplete": true,
-  "residual": []
+  ]
  },
  {
   "id": "BS75-004",
@@ -422,6 +424,7 @@
    "Awaken",
    "Core move"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -484,6 +487,9 @@
         "Ruby Empty Sky",
         "Crimson Crater",
         "Crimson Flame"
+       ],
+       "notName": [
+        "SacredHorse Execeed-Red"
        ]
       },
       "anyType": true
@@ -495,9 +501,7 @@
      "oppTurn": false
     }
    }
-  ],
-  "fxComplete": true,
-  "residual": []
+  ]
  },
  {
   "id": "BS75-009",
@@ -658,42 +662,7 @@
    "Core move",
    "Start of Attack Step trigger"
   ],
-  "burst": {
-   "when": "LIFE_DECREASE",
-   "actions": [
-    {
-     "do": "SUMMON_SELF"
-    },
-    {
-     "do": "BP_PLUS",
-     "to": "own",
-     "n": 10000,
-     "match": {
-      "name": [
-       "CrimsonDragonStar",
-       "CrimsonS",
-       "CrimsonT",
-       "Crimson Meteor Defense",
-       "Crimson Howling Effect",
-       "Crimson Lavafalls",
-       "Ruby Empty Sky",
-       "Crimson Crater",
-       "Crimson Flame",
-       "Wurm"
-      ],
-      "notName": [
-       "SengokuSuperDragon Siegwurm-Nova"
-      ]
-     }
-    },
-    {
-     "do": "REFRESH_SPIRIT",
-     "if": {
-      "lifeLe": 3
-     }
-    }
-   ]
-  },
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "START_ATTACK",
@@ -720,7 +689,8 @@
         "Wurm"
        ],
        "notName": [
-        "SengokuSuperDragon Siegwurm-Nova"
+        "SengokuSuperDragon Siegwurm-Nova",
+        "SacredHorse Execeed-Red"
        ]
       },
       "onlyCards": true,
@@ -729,7 +699,43 @@
     ]
    }
   ],
-  "fxComplete": true
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BP_PLUS",
+     "to": "own",
+     "n": 10000,
+     "match": {
+      "name": [
+       "CrimsonDragonStar",
+       "CrimsonS",
+       "CrimsonT",
+       "Crimson Meteor Defense",
+       "Crimson Howling Effect",
+       "Crimson Lavafalls",
+       "Ruby Empty Sky",
+       "Crimson Crater",
+       "Crimson Flame",
+       "Wurm"
+      ],
+      "notName": [
+       "SengokuSuperDragon Siegwurm-Nova",
+       "SacredHorse Execeed-Red"
+      ]
+     }
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "if": {
+      "lifeLe": 3
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS75-012",
@@ -1346,6 +1352,13 @@
  },
  {
   "id": "BS75-037",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Awakened Dragon",
+   "counterGe": 4,
+   "turn": "EITHER",
+   "freeGe": 7
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -1365,7 +1378,8 @@
       "to": "anySpirit",
       "if": {
        "prev": false
-      }
+      },
+      "spread": true
      }
     ],
     "alsoAdvent": true,
@@ -1382,19 +1396,13 @@
     "once": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      }
     ],
     "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh."
    }
-  ],
-  "fxComplete": true,
-  "contractAdvent": {
-   "family": "Awakened Dragon",
-   "counterGe": 4,
-   "turn": "EITHER",
-   "freeGe": 7
-  }
+  ]
  },
  {
   "id": "BS75-038",
@@ -2598,10 +2606,60 @@
   "mechanics": [
    "Nether Immortality"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{N Im|Devotee/Concluser}} (Either Attack Step) (Can't Stack: Nether Immortality) When your \"Devotee\"/\"Concluser\" family \"Nether\" is destroyed, you can deploy this card from the Trash.",
-   "[LV1] Flash - (Either Attack Step) By destroying this Nexus, send cores from an opposing Spirit/Ultimate to the Reserve until one core remains."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "match": {
+     "anyOf": [
+      {
+       "familyAll": [
+        "Devotee"
+       ],
+       "name": [
+        "Nether"
+       ]
+      },
+      {
+       "familyAll": [
+        "Concluser"
+       ],
+       "name": [
+        "Nether"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DESTROY_SELF_NEXUS"
+      },
+      "then": [
+       {
+        "do": "OPP_CORES_UNTIL_ONE"
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -2868,7 +2926,8 @@
     }
    ],
    "thenFlash": true
-  }
+  },
+  "fxComplete": true
  },
  {
   "id": "BS75-074",
@@ -2916,7 +2975,11 @@
    "if": {
     "hasName": "Wurm"
    }
-  }
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When using this card, if you control any \"Wurm\", including those in Soul State/pre-advent condition, this card can become Cost 3."
+  ]
  },
  {
   "id": "BS75-075",
@@ -2931,7 +2994,11 @@
    ],
    "effect": null,
    "value": 0
-  }
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your Red-only/White-only effect, you can add it to the Hand. This card in Hand/Removed Zone is unaffected by opposin"
+  ]
  },
  {
   "id": "BS75-076",
@@ -3176,7 +3243,106 @@
   "mechanics": [
    "Silver Awaken"
   ],
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "life3",
+    "if": {
+     "hasContract": {
+      "costIn": [
+       6
+      ]
+     },
+     "lifeLe": 3
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "life3",
+    "if": {
+     "hasContract": {
+      "costIn": [
+       6
+      ]
+     },
+     "not": {
+      "oppLifeGe": 4
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "lifeFx": "any"
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "AWAKEN"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "may": true
+     }
+    ]
+   },
    {
     "trigger": "STATIC",
     "flag": "UNAFFECTED",
@@ -3195,15 +3361,9 @@
      ]
     },
     "if": {
-     "step": "ATTACK"
+     "attackStep": true
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck, you can add it to the Hand.",
-   "(Once per Turn: Same Name) When your Life or the opposing Life is reduced to three or less, if you control any originally Cost 6 Contract Spirit, including those in Soul State/pre-advent condition, you can summon this card from the Hand by paying one cost.",
-   "[LV1][LV2][LV3][LV4] Flash Silver Awaken (Either Attack Step) (Once per Turn: Same Name) Put a core from the Void and any number of cores from your Spirits to this Spirit, and when cores are put, you can return an opposing Spirit/Ultimate to the deckbottom."
   ]
  },
  {
@@ -3323,6 +3483,10 @@
    "Flash on Spirit",
    "Brave",
    "Reveal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Flash) ULTRA MANIFEST \"Contractor Lugh\" & C8 or more (Your Turn). (Once per Turn: Same Name) By putting your Soul Core on top, +1 core to one of the targets, a"
   ]
  },
  {
@@ -3457,24 +3621,173 @@
   },
   "residual": [
    "Other effects: only the Over Count BP is implemented."
-  ]
+  ],
+  "contract": true,
+  "caSoul": true,
+  "fxComplete": false
  },
  {
   "id": "BS75-CX02",
   "mechanics": [
    "Knight Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "CArule",
-   "While you control no Spirits, this card becomes Cost 3.",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - You can exhaust one of your \"Argent\". When you've done so, return an opposing Spirit/Ultimate with a cost equal or inferior to the target exhausted by this effect to the deckbottom, and once per turn, your counters +2.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] {{Armor|Red/White/Yellow|Knight}} All your \"Argent\" Spirits are unaffected by opposing Red/White/Yellow effects, and can block while exhausted."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "costAlt": {
+   "cost": 3,
+   "if": {
+    "not": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit"
+     }
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "zone": "soul",
+    "once": false,
+    "actions": [
+     {
+      "do": "EXHAUST_OWN_AS",
+      "match": {
+       "name": [
+        "Argent"
+       ],
+       "notName": [
+        "Vif-Argent",
+        "Argentoll",
+        "Argent-Vixen"
+       ]
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "spirit",
+        "costLeSubject": true
+       },
+       {
+        "do": "ONCE",
+        "key": "c2",
+        "then": [
+         {
+          "do": "COUNTER",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "once": false,
+    "actions": [
+     {
+      "do": "EXHAUST_OWN_AS",
+      "match": {
+       "name": [
+        "Argent"
+       ],
+       "notName": [
+        "Vif-Argent",
+        "Argentoll",
+        "Argent-Vixen"
+       ]
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "spirit",
+        "costLeSubject": true
+       },
+       {
+        "do": "ONCE",
+        "key": "c2",
+        "then": [
+         {
+          "do": "COUNTER",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "name": [
+      "Argent"
+     ],
+     "notName": [
+      "Vif-Argent",
+      "Argentoll",
+      "Argent-Vixen"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "yellow"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "name": [
+      "Argent"
+     ],
+     "notName": [
+      "Vif-Argent",
+      "Argentoll",
+      "Argent-Vixen"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS75-CX03",
@@ -3613,17 +3926,93 @@
    "Then, (Once per Turn: Same Name) your counter +2.",
    "{{cs|2}} [LV2] Flash- (Either Attack Step)",
    "(Once per turn, send two cores from this Nexus to the Void) Draw a card, then discard a card from your Hand."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS75-RV001",
   "mechanics": [
    "Soul Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}} Summon this card without paying the cost. Then, return a \"Rekka\"/\"Ninja Gale\" family card from your Trash to the Hand.",
-   "[LV1][LV2][LV3] True Infinite Flame (Your Attack Step) When your Red/Green Spirit attacks, you can target and attack an opposing Spirit/Ultimate, and during this battle, the opponent can't activate Burst effects. When the specified target is depleted/destroyed, either refresh the attacking Spirit, or, for each symbol the attacking Spirit has, send an opposing Life to the Reserve."
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "RETURN_TRASH",
+     "n": 1,
+     "match": {
+      "family": [
+       "Rekka",
+       "Ninja Gale"
+      ]
+     },
+     "anyType": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT_ALLY"
+     },
+     {
+      "do": "NO_BURST_BATTLE",
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "ON_TARGET_LOST",
+      "then": [
+       {
+        "do": "CHOOSE_ONE",
+        "options": [
+         [
+          {
+           "do": "REFRESH_SPIRIT",
+           "subject": true
+          }
+         ],
+         [
+          {
+           "do": "LIFE_TO_RESERVE",
+           "n": 1,
+           "timesPer": {
+            "n": 1,
+            "per": {
+             "type": "AttackerSymbol"
+            }
+           }
+          }
+         ]
+        ]
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "red",
+      "green"
+     ]
+    }
+   }
   ]
  },
  {
@@ -3651,7 +4040,8 @@
   },
   "residual": [
    "Other effects: only the Over Count BP is implemented."
-  ]
+  ],
+  "fxComplete": false
  },
  {
   "id": "BS75-X02",
@@ -3774,7 +4164,8 @@
   },
   "residual": [
    "Other effects: only the Over Count BP is implemented."
-  ]
+  ],
+  "fxComplete": false
  },
  {
   "id": "BS75-X06",
@@ -3813,6 +4204,11 @@
  },
  {
   "id": "BS75-X08",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Mitra",
+   "counterGe": 6
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -3828,7 +4224,8 @@
       "do": "VOID_TO_CARD",
       "n": 1,
       "to": "anySpirit",
-      "perDistinctSoul": true
+      "perDistinctSoul": true,
+      "spread": true
      },
      {
       "do": "SOUL_CORE_TO_SELF",
@@ -3878,12 +4275,7 @@
     "alsoBlocks": true,
     "raw": "(Flash) Manifest: \"Contractor Mitra\" & C6 or more (Your Turn) By sending your Soul Core to the Trash, pay one cost from the target to summon this card from the Hand. [LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) For each of your differently-named cards in Soul State, you can put a core from the Void to any of your Spirits. When three or more cores are put via this effect, and it is summoned via an effect, you can send your Soul Core to the Trash. [LV2][LV3] (When Attacks/Blocks) You can +1 core to one of your \"Contractor Mitra\" Grandwalker Nexuses. Then, by returning one of your \"Awakened Dragon\" family cards in Soul State to the Hand, refresh this Spirit."
    }
-  ],
-  "fxComplete": true,
-  "manifest": {
-   "name": "Contractor Mitra",
-   "counterGe": 6
-  }
+  ]
  },
  {
   "id": "BS75-X09",

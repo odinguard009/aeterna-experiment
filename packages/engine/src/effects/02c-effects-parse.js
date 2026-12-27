@@ -1,5 +1,5 @@
 const canPlaceFree = (p, inst) => { const k = CARDS[inst.id]; return (k.type === 'Spirit' || k.type === 'Ultimate' || k.type === 'Nexus') && summonOK(p, k) && minCores(k, p) <= coresAvailable(p); };
-const canPlaceBraveFree = (p, inst) => CARDS[inst.id].type === 'Brave' && minCores(CARDS[inst.id], p) <= coresAvailable(p);        // v0.37: an effect may summon a Brave card as a Spirit (Lv1), without paying its cost
+const canPlaceBraveFree = (p, inst) => CARDS[inst.id].type === 'Brave' && !sumLocked(p, CARDS[inst.id]) && minCores(CARDS[inst.id], p) <= coresAvailable(p);  // v0.37: an effect may summon a Brave card as a Spirit (Lv1), without paying its cost
 function trashSummonLock(p, inst) {      // v422 OPP_TRASH_SUMMON_LOCK (Shimavajdra): the opponent summons from the Trash -> this turn the effects of their Spirits can't activate
   if (!G || !p.trash.includes(inst)) return;
   const foe = G.p[other(p.key)];
@@ -10,26 +10,26 @@ const freeSummonLocked = (p, inst) => !!G && CARDS[inst.id].type === 'Spirit' &&
 async function summonFree(p, inst, opts) {           // summon/deploy without paying the cost (Lv1 cores still come from your cores)
   const card = CARDS[inst.id];
   if (freeSummonLocked(p, inst)) { log(`${card.name}: its original cost must be paid to be summoned.`); return summonPaid(p, inst, { ...opts, costN: card.cost }); }
-  trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;      // v614 "if summoned from the deck" (revealed/discarded decktop summons mark p.deckSum)
-  inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.trash, inst); removeFrom(p.standby, inst); inst.inSoulState = false; inst.fxUsed = {}; if (p.limbo === inst) p.limbo = null;       // a Burst card that is summoned leaves the resolving zone
-  inst.viaFC = !!(opts && opts.formChange); inst.viaHS = false; inst.legacyN = 0; inst.viaFx = true; if (opts && opts.viaShaman) inst.viaShamanTurn = G.turnNo;      // v201 Shamanism summon mark
-  inst.showBy = (opts && opts.showBy) || null; inst.viaKind = opts && opts.manifest ? 'mani' : inst.showBy ? 'show' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : null; inst.soulPaid = false; inst.soulLost = false; inst.mirage = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
+  trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;  // v614 "if summoned from the deck" (revealed/discarded decktop summons mark p.deckSum)
+  inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.trash, inst); removeFrom(p.standby, inst); inst.inSoulState = false; inst.fxUsed = {}; if (p.limbo === inst) p.limbo = null;  // a Burst card that is summoned leaves the resolving zone
+  inst.viaFC = !!(opts && opts.formChange); inst.viaHS = false; inst.legacyN = 0; inst.viaFx = true; if (opts && opts.viaShaman) inst.viaShamanTurn = G.turnNo;  // v201 Shamanism summon mark
+  inst.showBy = (opts && opts.showBy) || null; inst.viaKind = opts && opts.manifest ? 'mani' : inst.showBy ? 'show' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : null; inst.soulPaid = false; inst.soulLost = false; inst.mirage = false; inst.cores = 0; inst.soul = false; inst.exhausted = !!(opts && opts.exhausted); inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   if (card.type === 'Spirit' || card.type === 'Brave' || card.type === 'Ultimate') {
-    if (opts && opts.soul) inst.soul = true;                                   // v0.46 Ultra Manifest: the Soul Core is already on this card
+    if (opts && opts.soul) inst.soul = true;  // v0.46 Ultra Manifest: the Soul Core is already on this card
     const got = takeCores(p, Math.max(0, minCores(card, p) - (inst.soul ? 1 : 0)), inst.uid);
     inst.cores += got.n; if (got.soul) inst.soul = true;
     p.spirits.push(inst);
-    if ((card.type === 'Spirit' && flagActive(p, 'FX_SUMMON_EXHAUSTED', inst)) || ((card.type === 'Spirit' || card.type === 'Ultimate') && flagActive(p, 'SUMMON_EXHAUSTED', inst))) inst.exhausted = true;      // v368 BS35-026: opposing effect summons enter exhausted
+    if ((card.type === 'Spirit' && flagActive(p, 'FX_SUMMON_EXHAUSTED', inst)) || ((card.type === 'Spirit' || card.type === 'Ultimate') && flagActive(p, 'SUMMON_EXHAUSTED', inst))) inst.exhausted = true;  // v368 BS35-026: opposing effect summons enter exhausted
   } else deployNexus(p, inst);
   log(`${who(p)} ${card.type !== 'Nexus' ? (p.cpu ? 'summons' : 'summon') : (p.cpu ? 'deploys' : 'deploy')} ${card.name} without paying the cost.`);
   checkDepletion(p);
-  io.view({ type: 'board' }); await wait(350);
+  io.view({ type: 'board' }); await wait(350); await zeroCounter(p, inst);
   if (!G.over && fieldList(p).includes(inst)) {
-    const evs = [{ owner: p, trigger: 'SUMMONED', src: inst, ctx: opts && opts.noFx ? { noSelfFx: true } : undefined }];      // v0.180 noFx: "any (When Summoned) effects can't activate" for the card summoned by this effect
+    const evs = [{ owner: p, trigger: 'SUMMONED', src: inst, ctx: opts && opts.noFx ? { noSelfFx: true } : undefined }];  // v0.180 noFx: "any (When Summoned) effects can't activate" for the card summoned by this effect
     if (opts && opts.manifest && !isMainStep()) evs.push({ owner: p, trigger: 'MANIFEST', src: inst, ctx: undefined });   // official: When Manifests activates together with the summon effects, not in the Main Step
     await fireFxMulti(evs);
   }
-  return true;                                          // v0.37: callers (REVEAL_DEPLOY) tell a summon that happened from one that did not
+  return true;  // v0.37: false = no summon happened
 }
 const canPlacePaid = (p, inst, noTribute) => { const k = CARDS[inst.id]; return (k.type === 'Spirit' || k.type === 'Ultimate' || k.type === 'Nexus') && canPlayCard(p, inst, noTribute); };
 const canPlaceBy = (p, inst, pay, noTribute) => pay ? canPlacePaid(p, inst, noTribute) : canPlaceFree(p, inst);
@@ -44,10 +44,10 @@ async function summonPaid(p, inst, opts) {                  // official: "summon
   if (!G.over && fieldList(p).includes(inst)) await fireFx(p, 'SUMMONED', inst, opts && opts.noFx ? { noSelfFx: true } : undefined);
   return true;
 }
-async function tributePay(p, inst) {      // v0.182 Tribute: after the cost is paid, send all cores of one of your matching Spirits to the Trash/Void (a Soul Core stays and returns to the Reserve when it depletes)
-  const k = CARDS[inst.id], L = tributeList(p, k).filter(s => s !== inst);
+async function tributePay(p, inst, by) {      // v0.182 Tribute: after the cost is paid, send all cores of one of your matching Spirits to the Trash/Void (a Soul Core stays and returns to the Reserve when it depletes)
+  const k = by ? { tribute: by } : CARDS[inst.id], L = tributeList(p, k).filter(s => s !== inst);
   if (!k.tribute || !L.length) return;
-  const safe = s => !s.exhausted && flagActive(p, 'TRIBUTE_SAFE', s), s = p.cpu ? L.slice().sort((a, b) => (Number(safe(b)) - Number(safe(a))) || totalCores(a) - totalCores(b))[0] : await chooseCard({ p }, L, 'Tribute', `Send all cores from one of your Spirits to the ${k.tribute.to === 'void' ? 'Void' : 'Trash'}.`, false);   // shortcut: the human pick is by card id, so same-name Spirits are not told apart; upgrade with a uid pick if it matters
+  const safe = s => !s.exhausted && flagActive(p, 'TRIBUTE_SAFE', s), s = p.cpu ? L.slice().sort((a, b) => (Number(safe(b)) - Number(safe(a))) || totalCores(a) - totalCores(b))[0] : await chooseCard({ p }, L, 'Tribute', `Send all cores from one of your Spirits to the ${k.tribute.to === 'void' ? 'Void' : 'Trash'}.`, false);
   if (safe(s)) { s.exhausted = true; log(`${CARDS[inst.id].name}: Tribute, ${CARDS[s.id].name} is exhausted instead (its cores count as sent).`); await fireFx(p, 'TRIBUTED', s); return; }      // v0.183 TRIBUTE_SAFE
   const n = s.cores; coreEvN(p, s.uid, k.tribute.to, n, false); s.cores = 0;
   if (k.tribute.to === 'void') p.void += n; else p.trashCores.n += n;
@@ -139,7 +139,7 @@ function parseEffects(arr) {
     const o = { trigger: e.trigger };
     if (e.spiritOnly === true || (Array.isArray(e.spiritOnly) && e.spiritOnly.length && e.spiritOnly.every(Number.isInteger))) o.spiritOnly = e.spiritOnly;      // true, or the action indices it covers      // v0.259 this effect's sentence says "Spirit" only, on a card that also names Ultimates
     if (e.lv != null) { if (!Array.isArray(e.lv) || !e.lv.length || e.lv.some(x => !Number.isInteger(x) || x < 1 || x > 6)) return { error: 'effect "lv" must be a list of levels 1-6' }; o.lv = e.lv.slice(); }
-    if (e.caSrc != null) { if (e.caSrc !== true) return { error: 'effect "caSrc" must be true (Contract Pre-Advent: also an effect of the Spirit that Contract Advented onto this card)' }; o.caSrc = true; }
+    if (e.caSrc != null) { if (e.caSrc !== true) return { error: '"caSrc" must be true' }; o.caSrc = true; } if (e.share) { if (!hasMatch(e.share.match)) return { error: 'bad "share"' }; o.share = e.share; }
     if (e.oc != null) { if (e.oc !== true) return { error: 'effect "oc" must be true ([During OC], needs the card\'s "overCount")' }; o.oc = true; }
     if (e.if != null) {
       if (typeof e.if !== 'object') return { error: 'effect "if" must be an object' };
@@ -147,12 +147,12 @@ function parseEffects(arr) {
       o.if = cr.cond;
     }
     if (e.match != null && e.match.anyOf != null) { const A = e.match.anyOf; if (!Array.isArray(A) || A.length < 2 || A.length > 3 || !A.every(x => x && typeof x === 'object' && !x.anyOf && hasMatch(x)) || Object.keys(e.match).length !== 1) return { error: '"match.anyOf" must be 2-3 match objects and nothing else' }; o.match = { anyOf: JSON.parse(JSON.stringify(A)) }; }      // v420
-    else if (e.match != null) { const m = e.match; if (typeof m !== 'object' || [].concat(m.name || [], m.family || [], m.familyAll || []).some(x => typeof x !== 'string')) return { error: '"match" must look like {"name":["Crimson"],"family":["Lava Fish"]}' }; if (m.costGe != null && !Number.isInteger(m.costGe)) return { error: '"match.costGe" must be a whole number' }; if (m.type != null && !['Spirit', 'Nexus', 'Magic', 'Brave', 'Ultimate'].includes(m.type)) return { error: '"match.type" must be Spirit, Nexus, Magic, Brave or Ultimate' }; if (m.keyword != null && (typeof m.keyword !== 'string' || !m.keyword.trim())) return { error: '"match.keyword" must be a string' }; if (m.notKeyword != null && (typeof m.notKeyword !== "string" || !m.notKeyword.trim())) return { error: "\"match.notKeyword\" must be a keyword name" }; if (m.keywordAny != null && !(Array.isArray(m.keywordAny) && m.keywordAny.length >= 2 && m.keywordAny.length <= 4 && m.keywordAny.every(x => typeof x === 'string' && x.trim()))) return { error: '"match.keywordAny" must be a list of 2-4 keywords' }; o.match = { typeAny: Array.isArray(m.typeAny) ? m.typeAny.map(String) : undefined, name: m.name ? m.name.map(String) : undefined, family: m.family ? m.family.map(String) : undefined, familyAll: m.familyAll ? m.familyAll.map(String) : undefined, keyword: m.keyword ? String(m.keyword) : undefined, notKeyword: typeof m.notKeyword === "string" && m.notKeyword.trim() ? m.notKeyword : undefined, keywordAny: Array.isArray(m.keywordAny) && m.keywordAny.length >= 2 && m.keywordAny.length <= 4 && m.keywordAny.every(x => typeof x === 'string' && x) ? m.keywordAny.slice() : undefined, noText: m.noText === true || undefined, costGe: m.costGe != null ? m.costGe : undefined, costLe: Number.isInteger(m.costLe) ? m.costLe : undefined, costIn: Array.isArray(m.costIn) && m.costIn.length >= 1 && m.costIn.length <= 8 && m.costIn.every(x => Number.isInteger(x) && x >= 0 && x <= 30) ? m.costIn.slice() : undefined, type: m.type || undefined, color: m.color || undefined, notColor: Array.isArray(m.notColor) && m.notColor.length >= 1 && m.notColor.every(x => typeof x === 'string') ? m.notColor.slice() : undefined, notName: Array.isArray(m.notName) && m.notName.length >= 1 && m.notName.every(x => typeof x === 'string') ? m.notName.slice() : undefined, mono: m.mono === true || undefined, advented: typeof m.advented === 'boolean' ? m.advented : undefined, hasSoul: typeof m.hasSoul === 'boolean' ? m.hasSoul : undefined, noUlt: m.noUlt === true || undefined, noBraveCost: m.noBraveCost === true || undefined, symbolsGe: Number.isInteger(m.symbolsGe) && m.symbolsGe >= 1 && m.symbolsGe <= 5 ? m.symbolsGe : undefined, hasBrave: m.hasBrave === true ? true : undefined, noBrave: m.noBrave === true ? true : undefined, hasBurst: m.hasBurst === true ? true : undefined, colorsGe: Number.isInteger(m.colorsGe) && m.colorsGe >= 2 && m.colorsGe <= 6 ? m.colorsGe : undefined, redColorsGe: Number.isInteger(m.redColorsGe) && m.redColorsGe >= 2 && m.redColorsGe <= 5 ? m.redColorsGe : undefined, bpLe: Number.isInteger(m.bpLe) && m.bpLe >= 0 ? m.bpLe : undefined, team: typeof m.team === "string" && m.team ? m.team : undefined, exhausted: typeof m.exhausted === "boolean" ? m.exhausted : undefined, heavy: m.heavy === true || undefined, hasEx: m.hasEx === true || undefined, viaDeckTurn: m.viaDeckTurn === true || undefined, exact: m.exact === true || undefined, cantAB: m.cantAB === true ? true : undefined, bpGe: Number.isInteger(m.bpGe) && m.bpGe >= 0 ? m.bpGe : undefined, bpBoosted: m.bpBoosted === true || undefined, originalNexus: m.originalNexus === true || undefined, coresGe: Number.isInteger(m.coresGe) && m.coresGe >= 1 && m.coresGe <= 9 ? m.coresGe : undefined, coresLe: Number.isInteger(m.coresLe) && m.coresLe >= 0 && m.coresLe <= 9 ? m.coresLe : undefined }; }
+    else if (e.match != null) { const m = e.match; if (typeof m !== 'object' || [].concat(m.name || [], m.family || [], m.familyAll || []).some(x => typeof x !== 'string')) return { error: '"match" must look like {"name":["Crimson"],"family":["Lava Fish"]}' }; if (m.costGe != null && !Number.isInteger(m.costGe)) return { error: '"match.costGe" must be a whole number' }; if (m.type != null && !['Spirit', 'Nexus', 'Magic', 'Brave', 'Ultimate'].includes(m.type)) return { error: '"match.type" must be Spirit, Nexus, Magic, Brave or Ultimate' }; if (m.keyword != null && (typeof m.keyword !== 'string' || !m.keyword.trim())) return { error: '"match.keyword" must be a string' }; if (m.notKeyword != null && (typeof m.notKeyword !== "string" || !m.notKeyword.trim())) return { error: "\"match.notKeyword\" must be a keyword name" }; if (m.keywordAny != null && !(Array.isArray(m.keywordAny) && m.keywordAny.length >= 2 && m.keywordAny.length <= 4 && m.keywordAny.every(x => typeof x === 'string' && x.trim()))) return { error: '"match.keywordAny" must be a list of 2-4 keywords' }; o.match = { typeAny: Array.isArray(m.typeAny) ? m.typeAny.map(String) : undefined, name: m.name ? m.name.map(String) : undefined, family: m.family ? m.family.map(String) : undefined, familyAll: m.familyAll ? m.familyAll.map(String) : undefined, keyword: m.keyword ? String(m.keyword) : undefined, notKeyword: typeof m.notKeyword === "string" && m.notKeyword.trim() ? m.notKeyword : undefined, keywordAny: Array.isArray(m.keywordAny) && m.keywordAny.length >= 2 && m.keywordAny.length <= 4 && m.keywordAny.every(x => typeof x === 'string' && x) ? m.keywordAny.slice() : undefined, noText: m.noText === true || undefined, costGe: m.costGe != null ? m.costGe : undefined, costLe: Number.isInteger(m.costLe) ? m.costLe : undefined, costIn: Array.isArray(m.costIn) && m.costIn.length >= 1 && m.costIn.length <= 8 && m.costIn.every(x => Number.isInteger(x) && x >= 0 && x <= 30) ? m.costIn.slice() : undefined, type: m.type || undefined, color: m.color || undefined, notColor: Array.isArray(m.notColor) && m.notColor.length >= 1 && m.notColor.every(x => typeof x === 'string') ? m.notColor.slice() : undefined, notName: Array.isArray(m.notName) && m.notName.length >= 1 && m.notName.every(x => typeof x === 'string') ? m.notName.slice() : undefined, mono: m.mono === true || undefined, advented: typeof m.advented === 'boolean' ? m.advented : undefined, hasSoul: typeof m.hasSoul === 'boolean' ? m.hasSoul : undefined, noUlt: m.noUlt === true || undefined, noBraveCost: m.noBraveCost === true || undefined, symbolsGe: Number.isInteger(m.symbolsGe) && m.symbolsGe >= 1 && m.symbolsGe <= 5 ? m.symbolsGe : undefined, symbolsLe: m.symbolsLe, hasBrave: m.hasBrave === true ? true : undefined, noBrave: m.noBrave === true ? true : undefined, hasBurst: m.hasBurst === true ? true : undefined, colorsGe: Number.isInteger(m.colorsGe) && m.colorsGe >= 2 && m.colorsGe <= 6 ? m.colorsGe : undefined, redColorsGe: Number.isInteger(m.redColorsGe) && m.redColorsGe >= 2 && m.redColorsGe <= 5 ? m.redColorsGe : undefined, bpLe: Number.isInteger(m.bpLe) && m.bpLe >= 0 ? m.bpLe : undefined, team: typeof m.team === "string" && m.team ? m.team : undefined, exhausted: typeof m.exhausted === "boolean" ? m.exhausted : undefined, heavy: m.heavy === true || undefined, hasEx: m.hasEx === true || undefined, viaDeckTurn: m.viaDeckTurn === true || undefined, exact: m.exact === true || undefined, cantAB: m.cantAB === true ? true : undefined, bpGe: Number.isInteger(m.bpGe) && m.bpGe >= 0 ? m.bpGe : undefined, bpBoosted: m.bpBoosted === true || undefined, originalNexus: m.originalNexus === true || undefined, coresGe: Number.isInteger(m.coresGe) && m.coresGe >= 1 && m.coresGe <= 9 ? m.coresGe : undefined, coresLe: Number.isInteger(m.coresLe) && m.coresLe >= 0 && m.coresLe <= 9 ? m.coresLe : undefined }; }
     if (e.trigger === 'STATIC' && /^REMAIN_(MILL_OPP|DISCARD)$/.test(e.flag)) { if (e.every === true) o.every = true; if (e.battle === true) o.battle = true; }
     if (e.flag === 'REMAIN_MILL_OPP' && Number.isInteger(e.n)) o.n = e.n;
     if (e.trigger === 'STATIC' && e.flag != null) {
       if (!STATIC_FLAGS.includes(e.flag)) return { error: `STATIC "flag" must be one of ${STATIC_FLAGS.join(', ')}` };
-      o.flag = e.flag; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH') return { error: 'STATIC "to":"opp" is only for CANT_ATTACK / CANT_BLOCK / FX_SUMMON_EXHAUSTED / SUMMON_EXHAUSTED / NO_REFRESH' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) o.braved = true;      // v0.60 [When Braved] static effects
+      o.flag = e.flag; if (e.zone === 'mirage' || e.zone === 'field') o.zone = e.zone; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH' && e.flag !== 'CORE_CAP') return { error: 'STATIC "to":"opp" is not read for this flag' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) { o.braved = true; if (e.braveSide) o.braveSide = e.braveSide; } if (e.nexusBrave) o.nexusBrave = true;      // v0.60 [When Braved] static effects
       if (e.flag === 'UNAFFECTED' && e.exceptOwn === true) o.exceptOwn = true;      // v566 unaffected by every effect except its own (own side too)
       if (e.spiritFx === true && e.flag === 'NO_END_ATTACK') o.spiritFx = true;      // v623 "can't end the Attack Step via Spirit effects"
       if (e.flag === 'UNAFFECTED' && e.soulToo === true) o.soulToo = true;      // v460 also while in Soul State
@@ -173,7 +173,7 @@ function parseEffects(arr) {
         o.kind = e.kind; o.n = e.n; if (e.noUlt === true) o.noUlt = true; if (e.perCounter === true) o.perCounter = true;      // v615
       }
       if (e.flag === 'FREE_REDUCTION' && e.noStack === true) o.noStack = true;
-      if (e.flag === 'FREE_REDUCTION' && e.colors != null) { if (!Array.isArray(e.colors) || !e.colors.length || !e.colors.every(x => COLORS.includes(x))) return { error: 'FREE_REDUCTION "colors" must be a list of colors' }; o.colors = e.colors.slice(); }
+      if (e.flag === 'FREE_REDUCTION' && e.colors != null) { if (!Array.isArray(e.colors) || !e.colors.length || !e.colors.every(x => x === 'ultimate' || COLORS.includes(x))) return { error: 'FREE_REDUCTION "colors" must be a list of colors' }; o.colors = e.colors.slice(); }
       if (e.flag === 'FREE_REDUCTION' && e.n != null) { if (!Number.isInteger(e.n) || e.n < 1 || e.n > 9) return { error: 'FREE_REDUCTION "n" must be 1-9' }; o.n = e.n; }
       if (e.flag === 'FREE_REDUCTION' && e.oppAtk != null) { if (!Number.isInteger(e.oppAtk) || e.oppAtk < 1 || e.oppAtk > 5) return { error: 'FREE_REDUCTION "oppAtk" must be 1-5' }; o.oppAtk = e.oppAtk; }      // v582 more symbols in the opposing Attack Step
       if (e.flag === 'TREAT_LV3' && e.n != null) { if (e.n !== 2) return { error: 'TREAT_LV3 "n" must be 2 (default 3)' }; o.n = 2; }      // v0.184 "treated as being at LV2"
@@ -251,12 +251,6 @@ function parseEffects(arr) {
           o.costLe = e.costLe;
         }
       }
-      if (e.flag === 'IMMORTALITY') {                             // v0.183 {{Immortality|Cost N/M}} / {{Immortality|<family>}} (engine immortalCands)
-        const ci = e.costIn, fam = e.family;
-        if (!(ci != null) === !(fam != null)) return { error: 'IMMORTALITY needs "costIn" or "family"' };
-        if (ci != null) { if (!Array.isArray(ci) || !ci.length || ci.length > 8 || ci.some(x => !Number.isInteger(x) || x < 0 || x > 30)) return { error: 'IMMORTALITY "costIn" must be a list of costs 0-30' }; o.costIn = ci.slice(); }
-        else { if (typeof fam !== 'string' || !fam || fam.length > 60) return { error: 'IMMORTALITY "family" must be a family name' }; o.family = fam; }
-      }
       if (e.flag === 'CAMOU') { if (!Number.isInteger(e.n) || e.n < 1 || e.n > 5) return { error: 'CAMOU needs a whole-number "n" (1-5)' }; o.n = e.n; }      // v158
       if (e.flag === 'DRAW_PLUS') {                               // v0.181 extra cards in your Draw Step
         if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3) return { error: 'DRAW_PLUS needs a whole-number "n" (1-3)' };
@@ -290,7 +284,7 @@ function parseEffects(arr) {
       }
       if (e.flag === 'BLOCK_TAX') {                               // v219 "the opponent can't block your X Spirits unless they pay N costs"
         if (!hasMatch(e.match) && e.kind !== 'magic') return { error: 'BLOCK_TAX needs a "match"' };
-        if (e.kind === 'spiritCore' || e.kind === 'magic') { o.match = e.match; o.kind = e.kind; } else {      // 02zb
+        if (e.kind) { o.match = e.match; o.kind = e.kind; } else {      // 02zb
         if (!Number.isInteger(e.pay) || e.pay < 1 || e.pay > 3) return { error: 'BLOCK_TAX needs a whole-number "pay" (1-3)' };
         o.match = e.match; o.pay = e.pay; if (e.cost === true) o.cost = true; }
       }
@@ -323,7 +317,7 @@ function parseEffects(arr) {
         if (typeof f !== 'object' || (f.colors != null && (!Array.isArray(f.colors) || !f.colors.length || f.colors.some(x => !COLORS.includes(x))))
           || (f.types != null && (!Array.isArray(f.types) || !f.types.length || f.types.some(x => !TY.includes(x))))
           || (f.oppField != null && f.oppField !== true) || (f.kind != null && !FROM_KINDS[f.kind]) || (f.costLe != null && !(Number.isInteger(f.costLe) && f.costLe >= 0 && f.costLe <= 20) && f.costLe !== 'self' && f.costLe !== 'counters')) return { error: 'UNAFFECTED "from" must look like {"colors":["purple"],"types":["Spirit","Magic"],"costLe":5|"self"|"counters"}' };
-        o.from = {}; if (f.kind) o.from.kind = f.kind; if (f.colors) o.from.colors = f.colors.slice(); if (f.types) o.from.types = f.types.slice(); if (f.costLe != null) o.from.costLe = f.costLe; if (f.oppField) o.from.oppField = true;
+        o.from = {}; if (f.kind) o.from.kind = f.kind; if (f.colors) o.from.colors = f.colors.slice(); if (f.types) o.from.types = f.types.slice(); if (f.costLe != null) o.from.costLe = f.costLe; if (f.oppField) o.from.oppField = true; if (f.noSoul) o.from.noSoul = true; if (f.lvIn) o.from.lvIn = f.lvIn;
       }
       if (e.flag === 'COST_DESTROY_PLUS') {                       // v0.37: the limit of your "Cost Destruction effects" +n (optionally per Saga Brave you control, optionally only for sources of a family)
         if (!Number.isInteger(e.n) || e.n < 1 || e.n > 10) return { error: 'COST_DESTROY_PLUS needs a whole-number "n" (1-10)' };
@@ -332,7 +326,7 @@ function parseEffects(arr) {
       }
     } else if (e.trigger === 'STATIC') {
       if (!Number.isInteger(e.bp) || e.bp === 0 || Math.abs(e.bp) > 30000) return { error: 'STATIC effect needs a whole-number "bp"' };
-      o.bp = e.bp; o.to = e.to === 'own' ? 'own' : 'self'; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.attackingOnly) o.attackingOnly = true; if (e.blockingOnly) o.blockingOnly = true; if (e.fightingOnly === true) o.fightingOnly = true; if (e.noStack === true) o.noStack = true; if (e.targetRefreshed === true) o.targetRefreshed = true; if (e.other === true && e.to === 'own') o.other = true; if (e.braved === true) o.braved = true; if (e.braveSide) o.braveSide = e.braveSide;
+      o.bp = e.bp; o.to = e.to === 'own' ? 'own' : 'self'; if (e.zone === 'mirage') o.zone = 'mirage'; if (e.attackingOnly) o.attackingOnly = true; if (e.blockingOnly) o.blockingOnly = true; if (e.fightingOnly === true) o.fightingOnly = true; if (e.noStack === true) o.noStack = true; if (e.targetRefreshed === true) o.targetRefreshed = true; if (e.other === true && e.to === 'own') o.other = true; if (e.braved === true) o.braved = true; if (e.nexusBrave === true) o.nexusBrave = true; if (e.braveSide) o.braveSide = e.braveSide;
       if (e.per != null) { if (!perOk(e.per) || (o.to !== 'self' && o.to !== 'own')) return { error: 'STATIC "per" must look like {"type":"Spirit","family":"X"} (to: self or own)' }; o.per = JSON.parse(JSON.stringify(e.per)); }   // v0.72
       if (e.besides === true) { if (!o.per) return { error: 'STATIC "besides" needs per' }; o.besides = true; }      // v0.195 "Besides this Spirit, for each X ..."
       if (e.perCores === true) { if (o.to !== 'self' || o.per) return { error: 'STATIC "perCores" needs to: self and no per' }; o.perCores = true; }
@@ -348,7 +342,7 @@ function parseEffects(arr) {
       if (typeof e.subjBraved === 'string' && e.subjBraved && e.trigger === 'ALLY_ATTACKS') o.subjBraved = e.subjBraved;   // v0.45: "when your <family> Brave Spirit attacks" (Agateram Unleash)                      // [During Brave]: only while a Brave is combined with this Spirit (v0.37)
       if (e.anyLeave === true && e.trigger === 'ALLY_NEXUS_DESTROYED') o.anyLeave = true; if (e.noBurst === true) o.noBurst = true; else if (e.noBurst != null) { const r = parseCond(e.noBurst); if (r.error) return r; o.noBurst = r.cond; }      // v669 "if <cond>, the opposing Burst can't activate via this effect"
       if (e.optional) o.optional = true; if (e.once) o.once = true; if (e.once && e.oncePer === 'step') o.oncePer = 'step'; if (e.sameName) { if (!e.once) return { error: '"sameName" needs "once": true (it only widens Once Per Turn to the card name)' }; o.sameName = true; } if (e.alsoAdvent && (e.trigger === 'SUMMONED' || e.trigger === 'ALLY_SUMMONED' || e.trigger === 'OPP_SUMMONED')) o.alsoAdvent = true; if (e.self && (e.trigger === 'EXHAUSTED_FX' || e.trigger === 'SOUL_PLACED' || e.trigger === 'ALLY_LIFE_HIT' || e.trigger === 'ALLY_BLOCKED' || e.trigger === 'ALLY_UNBLOCKED' || e.trigger === 'ALLY_BATTLE_END' || e.trigger === 'ALLY_DESTROYS')) o.self = true; if (e.nexusBrave === true) o.nexusBrave = true;
-      if (e.other === true && /^(ALLY_|RUMBLE_DISCARD$)/.test(e.trigger)) o.other = true; if (e.exOnly === true && e.trigger === 'RUMBLE_DISCARD') o.exOnly = true; if (e.anyCause === true && e.trigger === 'OWN_DISCARD') o.anyCause = true;      // v0.185 Rumble discard: exOnly = at least one discarded card has an EX Symbol; other = besides the Rumble's own Spirit
+      if (e.other === true && /^(ALLY_|RUMBLE_DISCARD$|EXHAUSTED_FX$)/.test(e.trigger)) o.other = true; if (e.exOnly === true && e.trigger === 'RUMBLE_DISCARD') o.exOnly = true; if (e.anyCause === true && e.trigger === 'OWN_DISCARD') o.anyCause = true;      // v0.185 Rumble discard: exOnly = at least one discarded card has an EX Symbol; other = besides the Rumble's own Spirit
       if (e.diffName === true && /^ALLY_/.test(e.trigger)) o.diffName = true;      // v0.197 "with a different name from this Spirit's"
       if (e.costLeCounters === true) o.costLeCounters = true; if (e.notBurstMani === true && e.trigger === 'OPP_SUMMONED') o.notBurstMani = true;
       if (e.viaHoly === true && e.trigger === 'LIFE_UP') o.viaHoly = true;      // v578 LIFE_UP only via Holy Life
@@ -357,33 +351,33 @@ function parseEffects(arr) {
       if (e.lifeFx != null) { if (e.trigger !== 'ALLY_LIFE_HIT' || !['any', 'by'].includes(e.lifeFx)) return { error: '"lifeFx" (ALLY_LIFE_HIT only) must be "any" or "by"' }; o.lifeFx = e.lifeFx; } if (e.byAttack === true && e.trigger === 'OWN_LIFE_HIT') o.byAttack = true;      // v670
       if (e.blockingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.blockingOnly = true;   // v0.74 (When Blocks) battle result: only as the blocker
       if (e.alsoBlocks && e.trigger === 'ATTACKS') o.alsoBlocks = true; if (e.alsoDepleted === true && (e.trigger === 'DESTROYED' || e.trigger === 'OPP_DESTROYED_FX')) o.alsoDepleted = true;      // v0.177 "(When Depleted/Destroyed by the Opponent)"
-      if (e.trigger === 'EXHAUSTED_FX') { if (['own', 'opp', 'any'].includes(e.exSide)) o.exSide = e.exSide; if (['own', 'opp', 'any'].includes(e.cause)) o.cause = e.cause; }      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect
+      if (e.trigger === 'EXHAUSTED_FX') { if (['own', 'opp', 'any'].includes(e.exSide)) o.exSide = e.exSide; if (['own', 'opp', 'any', 'all'].includes(e.cause)) o.cause = e.cause; }      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect
       if (e.trigger === 'EXHAUSTED_FX' && e.match != null) { if (!hasMatch(e.match)) return { error: 'EXHAUSTED_FX "match" must look like {"family":["Cyantree"]}' }; o.match = e.match; }      // v220
       if (e.trigger === 'OPP_DESTROYED_FX' || e.trigger === 'EXHAUSTED_FX') {      // v0.196 "When opposing Spirits are destroyed by your effect"
         if (e.zeroBp === true) o.zeroBp = true;
         if (e.bySrc != null) { const b = e.bySrc; if (!b || typeof b !== 'object' || (b.type != null && !['Spirit', 'Magic'].includes(b.type)) || (b.family != null && !(Array.isArray(b.family) && b.family.length && b.family.length <= 4 && b.family.every(x => typeof x === 'string'))) || (b.type == null && b.family == null && b.self !== true)) return { error: '"bySrc" must look like {"type":"Spirit","family":["X"]}' }; o.bySrc = { type: b.type, family: b.family, self: b.self === true || undefined }; }
       }
       if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';
-      if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field' && e.trigger === 'ACTIVATE') o.zone = 'field'; if (e.zone === 'mirage') o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
-           // v432 ACTIVATE from the Trash (BS75-028)
+      if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field') o.zone = 'field'; if (e.zone === 'mirage') o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
+ // v432 ACTIVATE from the Trash (BS75-028)
       if (['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")
       if (e.zone && !o.zone) return { error: `"zone": "${e.zone}" is not read for ${e.trigger}` };
       if (e.trigger === 'BP_REACHED') { if (e.rise === true && e.bpGe == null) o.rise = true; else if (e.rise != null || !(Number.isInteger(e.bpGe) && e.bpGe >= 1000 && e.bpGe <= 100000)) return { error: 'BP_REACHED needs bpGe (1000-100000) or rise: true' }; else o.bpGe = e.bpGe; if (e.self === true) o.self = true; if (e.match != null) { if (!hasMatch(e.match)) return { error: 'BP_REACHED "match" must look like {"team":"GAIM"}' }; o.match = e.match; } }      // v217
       if (e.heavyOnly === true && e.trigger === 'EXHAUSTED_FX') o.heavyOnly = true;      // v155 "heavily exhausted"
       if (e.onceGame != null) { if (e.onceGame !== true) return { error: '"onceGame" must be true (Once per game)' }; o.once = true; o.onceGame = true; }      // v636 "Once per game": per player and card name, never reset
       if (e.onceKey != null) { if (!/^[A-Za-z0-9_-]{1,20}$/.test(String(e.onceKey))) return { error: '"onceKey" must be a short name' }; o.onceKey = String(e.onceKey); }
-      if (e.trigger === 'ACCEL') {                       // v0.50 Accel: used from the Hand by paying the Accel cost, then the card goes to the Removed Zone
+      if (e.trigger === 'ACCEL') {  // v0.50
         if (!Number.isInteger(e.cost) || e.cost < 0 || e.cost > 15) return { error: 'ACCEL needs a whole-number "cost" (0-15)' };
         o.cost = e.cost; o.timing = Array.isArray(e.timing) && e.timing.length && e.timing.every(x => ['MAIN', 'FLASH'].includes(x)) ? e.timing.slice() : null;
         if (!o.timing) return { error: 'ACCEL needs "timing": ["MAIN"] or ["FLASH"]' };
         if (e.reduction != null) { if (typeof e.reduction !== 'object' || Object.entries(e.reduction).some(([k, n]) => !(COLORS.includes(k) || k === 'all') || !Number.isInteger(n) || n < 1 || n > 5)) return { error: 'ACCEL "reduction" must look like {"white":2}' }; o.reduction = Object.assign({}, e.reduction); }
-        if (e.cpuSkip) o.cpuSkip = true;
-        if (e.flashOnly === true) o.flashOnly = true;       // v535: "Flash - ..." from the Hand that is not usable in the Main Step (BS35-XX02)
+        if (e.cpuSkip) o.cpuSkip = true; if (e.costIf) { if (!costIfOK(e.costIf)) return { error: 'bad "costIf"' }; o.costIf = e.costIf; }
+        if (e.flashSpeed === true) o.flashSpeed = true; if (e.flashOnly === true) o.flashOnly = true;       // v535: "Flash - ..." from the Hand that is not usable in the Main Step (BS35-XX02)
         if (e.discard === true) o.discard = true;           // v512: "By discarding this card from the Hand" (BS75-X02): the card goes to the Trash instead of the Removed Zone
       }
       if (e.trigger === 'ACTIVATE') {
         if (e.silverWheel === true) o.silverWheel = true;   // v0.50 "Flash - Silver Wheel": fires SILVER_WHEEL after it resolves
-        o.once = e.once !== false; if (e.sameName) o.sameName = true; if (e.cpuSkip) o.cpuSkip = true; if (e.nexusBrave === true) o.nexusBrave = true;
+        o.once = e.once !== false; if (e.sameName) o.sameName = true; if (e.orRemoved === true && e.zone === 'hand') o.orRemoved = true; if (e.cpuSkip) o.cpuSkip = true; if (e.nexusBrave === true) o.nexusBrave = true;
         o.timing = Array.isArray(e.timing) && e.timing.every(x => ['MAIN', 'FLASH', 'ATTACK'].includes(x)) && e.timing.length ? e.timing.slice() : ['MAIN'];
         if (e.invoke === true) {      // v0.68 Invoke (02l-effects-invoke.js): when / oncePer / Invoke costs
           const r = invokeParse(e, o); if (r) return { error: r };

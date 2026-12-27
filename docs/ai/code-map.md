@@ -2,7 +2,7 @@
 
 Top-level names per source part. Find the part here, then `grep -n "<name>" <part path>` and read only that range.
 
-## packages/engine/src/core/00-config.js (258 lines, ~10.4k tokens)
+## packages/engine/src/core/00-config.js (258 lines, ~10.5k tokens)
 SIM, TRAIN_FIXTURES, STEPS, STEPS_STANDARD, FORMAT_KEY, FORMAT, STANDARD_BLOCKS, BAN_LIST_INFO, BANNED, LIMITED1, BAN_UPCOMING, normCardNo, BAN_LISTS, banStatus, COPY_LIMIT, maxCopies, standardLegal, legalityOf, ABORT, other, esc, cap, TC_MINOR, titleCase, TC_ABBR, termCase, RNG_STATE, KEY_WEIGHT, seedRng, rng, newSeed, shuffle, removeFrom, KEYWORD_GLOSSARY, TERM_GLOSSARY, MAGIC_FX, MAGIC_TIMINGS, SYMBOL_KINDS
 
 ## apps/web/src/00b-errors.js (57 lines, ~1.1k tokens) — IN-GAME ERROR CATCHER (v0.59.5, Q1 quality bundle, Aegis idea)
@@ -23,31 +23,31 @@ VERSION, ENGINE_FP, CARDS, plainName, defCard, TRAIN, PRESET_DECK
 ## packages/engine/src/core/01a-card-pack.js (167 lines, ~2.4k tokens) — CARD PACK CODEC (v0.51.0; this part must load before 03-imported-cards.js: its consts are used at load): compact, synchronous format of the built-in card pack
 packBlockOf, packCards, unpackCards, INF_LBASE, INF_LEXT, INF_DBASE, INF_DEXT, INF_ORDER, inflateRaw, packBytes, loadFlavor, loadPack
 
-## packages/engine/src/effects/02a-effects-base.js (417 lines, ~15k tokens) — EFFECT ENGINE
-FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_IDX, fxEntries, nexusDeathHears, fxMatch, oppAttackLock, symZeroLocked, cantAttack, canBlockState, drawLocked, fxIf, fxNoText, ctrlCount, spiritCount, PER_TYPES, perOk, onlyCol, perCount, ownerOf, STATIC_FLAGS, fxImmune, fxImmune0, unaffectedBy, drawPlusOf, attackLifeLocked, deckDiscardLocked, bpCompareLocked, flagActiveField, coreSafeMode, coreTakeCap, costDestroyBonus, coresSent, rumblePlusOf, staticBp, blocksAsAtkOn, activeLowAtk, lowAtkLocked, takeFromVoid, fxPickTarget, SOUL_SRC, hasMatch
+## packages/engine/src/effects/02a-effects-base.js (411 lines, ~14.8k tokens) — EFFECT ENGINE
+FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_IDX, nexusDeathHears, REV_BY, fxMatch, oppAttackLock, symZeroLocked, cantAttack, canBlockState, drawLocked, fxIf, fxNoText, ctrlCount, spiritCount, PER_TYPES, perOk, onlyCol, perCount, ownerOf, STATIC_FLAGS, fxImmune, fxImmune0, unaffectedBy, drawPlusOf, attackLifeLocked, deckDiscardLocked, bpCompareLocked, flagActiveField, coreSafeMode, coreTakeCap, costDestroyBonus, coresSent, rumblePlusOf, staticBp, blocksAsAtkOn, activeLowAtk, lowAtkLocked, takeFromVoid, fxPickTarget, SOUL_SRC, hasMatch
 
-## packages/engine/src/effects/02aa-effects-zones.js (129 lines, ~3.1k tokens)
-toSoulState, chooseCard, bounceCard, deadFx, shedBrave, braveStayOffer, underHas, releaseCores, nexusLeft, removeNexus, WAVE_TRG, newWave, evPush, liveBpAdd, liveBp, symZeroBusy, symZeroOn, symStrip
+## packages/engine/src/effects/02aa-effects-zones.js (176 lines, ~4.5k tokens)
+toSoulState, chooseCard, copyText, whichCopy, soulInstead, underLeave, soulStayOffer, bounceCard, deadFx, shedBrave, stayCores, shedOne, braveStayOffer, underHas, fxCores, takeFx, reserveToTrash, releaseCores, nexusLeft, removeNexus, WAVE_TRG, newWave, evPush, liveBpAdd, liveBp, symZeroBusy, symZeroOn, symStrip
 
-## packages/engine/src/effects/02ab-effects-match-extra.js (29 lines, ~0.6k tokens)
+## packages/engine/src/effects/02ab-effects-match-extra.js (31 lines, ~0.7k tokens)
 HEAD_RE, hasHead, fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 
-## packages/engine/src/effects/02b-effects-actions.js (158 lines, ~7.4k tokens)
+## packages/engine/src/effects/02b-effects-actions.js (161 lines, ~7.5k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (399 lines, ~15k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (393 lines, ~14.8k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (584 lines, ~14.9k tokens)
-fxCan, FX_NOW, actionSpiritOnly, maySkip, runActions, runAct, subAct, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, exhaustHeard, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, maniFree, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, zoneActs, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
+## packages/engine/src/effects/02d-effects-resolve.js (540 lines, ~13.8k tokens)
+fxCan, FX_NOW, actionSpiritOnly, maySkip, runActions, runAct, subAct, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, exhaustHeard, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulFrom, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulCost, soulTake, soulOk, soulToNexus, manifestTargets, maniAlt, maniFree, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, onceWide, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, zoneActs, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/effects/02e-effects-removed.js (220 lines, ~6.2k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
 setHeavy, refreshOne, toRemoved, toBanished, fromHandRemoved, _nm, handSafe, handLocked, fxMore, pickOppSpirits, turnAll, turnAllStamp, turnAllSide, rumbleNOf
 
-## packages/engine/src/effects/02f-effects-mill-discard.js (182 lines, ~5.5k tokens)
+## packages/engine/src/effects/02f-effects-mill-discard.js (180 lines, ~5.4k tokens)
 deckSummonOffer, _pn, dhN
 
-## packages/engine/src/effects/02g-effects-attack-lock.js (96 lines, ~2.4k tokens) — v0.40 YELLOW (Contractor Indra / Thunderive): "can't attack/block" (permanent flag noAB), drawing from the bottom of the Deck, discarding the whole Hand,
+## packages/engine/src/effects/02g-effects-attack-lock.js (96 lines, ~2.5k tokens) — v0.40 YELLOW (Contractor Indra / Thunderive): "can't attack/block" (permanent flag noAB), drawing from the bottom of the Deck, discarding the whole Hand,
 
 
 ## packages/engine/src/effects/02h-effects-magic.js (250 lines, ~6.7k tokens) — v0.41 MAGIC effect types (Dana Draw, Whirling Tide, Magic Bullet, Hades Disaster, Thunder Counter, Lightning Tempest).
@@ -56,7 +56,7 @@ endAttackLocked, _matchTxt, gwCorePlus, trashMirageSet, setMirageFree, sentToTra
 ## packages/engine/src/effects/02i-effects-keywords.js (86 lines, ~2.4k tokens) — v0.49 KEYWORD EFFECTS as engine data (session D, part 1): High Speed, Crush, Holy Life.
 hsFulfil, hsCost, hsCores, highSpeedOK, fsNexus, highSpeedSources, highSpeedSummon, cpuHighSpeed, _nmK
 
-## packages/engine/src/effects/02j-effects-accel.js (121 lines, ~2.2k tokens) — v0.50 KEYWORD EFFECTS part 2 (session D): Accel and Silver Wheel.
+## packages/engine/src/effects/02j-effects-accel.js (121 lines, ~2.3k tokens) — v0.50 KEYWORD EFFECTS part 2 (session D): Accel and Silver Wheel.
 accelList, accelCost, accelMainStep, accelOK, accelSources, accelLabel, useAccel, removedSummonable, summonFromRemoved, immortalCands, immortalOffer, humanAccel, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel
 
 ## packages/engine/src/effects/02k-effects-immunity.js (109 lines, ~3k tokens)
@@ -68,13 +68,13 @@ INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnC
 ## packages/engine/src/effects/02m-effects-destroy-filters.js (103 lines, ~2.5k tokens)
 
 
-## packages/engine/src/effects/02n-effects-void-destinations.js (98 lines, ~2.7k tokens)
+## packages/engine/src/effects/02n-effects-void-destinations.js (91 lines, ~2.5k tokens)
 oppLifeToVoid
 
-## packages/engine/src/effects/02o-effects-battle-end.js (266 lines, ~6.7k tokens)
-endOfBattle, symAllColorsOn, soulTreated, armorOnlyImmune
+## packages/engine/src/effects/02o-effects-battle-end.js (274 lines, ~7.1k tokens)
+endOfBattle, SWAP_KEEP, swapPlaces, swapOut, symAllColorsOn, soulTreated, armorOnlyImmune
 
-## packages/engine/src/effects/02p-effects-shared-shapes.js (588 lines, ~14.6k tokens)
+## packages/engine/src/effects/02p-effects-shared-shapes.js (586 lines, ~14.6k tokens)
 cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtkTax, blockedInferior, unblockableLow, shamanNoBlock, blockedByMark
 
 ## packages/engine/src/effects/02q-effects-actions-own.js (262 lines, ~8.9k tokens)
@@ -83,65 +83,95 @@ voidCore
 ## packages/engine/src/effects/02r-effects-actions-deck.js (150 lines, ~5.8k tokens)
 
 
-## packages/engine/src/effects/02s-effects-actions-soul.js (274 lines, ~8.1k tokens)
+## packages/engine/src/effects/02s-effects-actions-soul.js (258 lines, ~7.8k tokens)
 trashSoulToo, leaveHook, sealHolder
 
-## packages/engine/src/effects/02t-effects-actions-opp.js (341 lines, ~10k tokens)
+## packages/engine/src/effects/02t-effects-actions-opp.js (340 lines, ~10.2k tokens)
 dtBoost, lifeGuardFx
 
 ## packages/engine/src/effects/02u-effects-form-change.js (58 lines, ~2k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
 fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, _hasKw, magicTaxOn, magicTaxHit, magicTaxPay
 
-## packages/engine/src/effects/02v-effects-lane-k.js (596 lines, ~14.8k tokens)
+## packages/engine/src/effects/02v-effects-lane-k.js (584 lines, ~14.5k tokens)
 coresFromSpirits, onlySpirits, canPursuit
 
-## packages/engine/src/effects/02w-effects-indra.js (346 lines, ~8.2k tokens)
+## packages/engine/src/effects/02w-effects-indra.js (347 lines, ~8.3k tokens)
 symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonFits, leaveSummonOffer, mirageNexusOf, mirageShield, mirageCoreSafe, bounceLocked, soulDeployOffer, soulEnterHook, destroyUnpreventable, unprevPred, nexusShielded, nexusVoided, mirageSummonOffer, symReplaced, RB_ATK, rbKey, rebirthUsed, rebirthAfter, fxPickRaw, tenmaRedirect, BURST_TYPES, trashLocked
 
 ## packages/engine/src/effects/02x-effects-soul-magic.js (520 lines, ~13.6k tokens)
-magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, gpShield, gpBattleSafe, drawOneOnly, nyxNexus, LV_ASK, lvRaised, lvCostRaise, lvCostUp, deployNexus, nexusCoresDown, trashCoreGw, muddyDraw, MIR_FROM, coreWatchBegin, coreWatchEnd, ownReturned, bounceCost, magicLike, trashFlashOK, handUpLocked, soulUnaff, mirageEndLock, nsfOK, nsfPay
+magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, gpShield, gpBattleSafe, drawOneOnly, nyxNexus, LV_ASK, lvUpOn, lvRaised, lvCostRaise, lvCostUp, deployNexus, nexusCoresDown, trashCoreGw, muddyDraw, MIR_FROM, coreWatchBegin, coreWatchEnd, ownReturned, bounceCost, magicLike, trashFlashOK, handUpLocked, soulUnaff, mirageEndLock, nsfOK, nsfPay
 
 ## packages/engine/src/effects/02y-effects-khaos.js (457 lines, ~15k tokens)
 burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard, removedDrawLocked, noMagicHit, freeRed, costPerCount, nexusSwapSave, flagActive, ownDiscardCheck, isFungalBed, fungalBeds, useFungalBeds, magicToTrash, bedPay, _sendBedToken, _deployPool
 
-## packages/engine/src/effects/02z-effects-khaos2.js (375 lines, ~11.1k tokens)
+## packages/engine/src/effects/02z-effects-khaos2.js (373 lines, ~11.3k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeDealt, lifeEachLeft, nexusGuarded, magicDiscount, cfam, ccolors, _csym, csymbols, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
-## packages/engine/src/effects/02za-generic-1.js (102 lines, ~3.1k tokens)
-advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, actCan, actRun, heavyBusy, heavyLocked
+## packages/engine/src/effects/02za-generic-1.js (124 lines, ~3.5k tokens)
+advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, actCan, bottomBusy, bottomOrder, actRun, actRun1, heavyBusy, heavyLocked
 
-## packages/engine/src/effects/02zb-generic-2.js (513 lines, ~14.8k tokens)
+## packages/engine/src/effects/02zb-generic-2.js (512 lines, ~14.7k tokens)
 turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, turnGrantAdd, turnGrantsOn, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, bp0Scan, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, taxMagicCands, payTaxMagic, payTaxCore, legacyExFor, EITHER_OPS, eitherOwn, payBlockTax, freeRedSyms, clashGiven, instKeyword, NO_NEXUS, notNexus, alsoNamed, deckGuard
 
-## packages/engine/src/effects/02zc-generic-3.js (413 lines, ~13.7k tokens)
+## packages/engine/src/effects/02zc-generic-3.js (414 lines, ~13.8k tokens)
 zoneHas, zoneHears, banishInstead, banishSummonOffer, FROM_KINDS, KIND_ONLY, fromKind, kindSafe, UNDER_FROM, underZone, lvCompare, crushPlus, magicOnceKey, STATIC_PARSE, showUpStatics, showUpReady, showUpCards, cpuShowUp, lifeSafeCores, FX_NAMED_RE, fxNamed, noBlockSpec, noBlockHit, noBlockLv, nxLockBusy, nexusLocked, withMirage, burstLocked, allyAtkT, costPlusTurn, sumAlso, cardSyms, noColNow, cadvBurst, PIERCE_KIND, pierceFlag, atkCostLocked, destroyedSilent, nexusLeaves, LEFT_TRG, justLeft, returnBy
 
-## packages/engine/src/effects/02zd-generic-4.js (54 lines, ~1.5k tokens)
-lifeFxCap, attackLifeOff
+## packages/engine/src/effects/02zd-generic-4.js (69 lines, ~1.9k tokens)
+lifeFxCap, attackLifeOff, pickBrave, coreChargeOK
 
-## packages/engine/src/core/03-imported-cards.js (280 lines, ~9.9k tokens) — IMPORTED CARD DATA
+## packages/engine/src/effects/02ze-keywords.js (131 lines, ~4.4k tokens)
+kwKeys, asIfReturned, isSoulBurst, reactNow, zeroCounter, atPasses, FX_COND3
+
+## packages/engine/src/effects/02zf-keywords-2.js (160 lines, ~5k tokens)
+fxEntries, SHARE_IDS, shareIds, sharedFx, fieldMagOn, nMatchOk, FX_COND4, lifeLim, lifeLimUse, sumLocked, fdDrop, fdHosts, fdCount, fdMatch, BUNSHIN_ID, ultHandBurst, DISPERSE_N, disperse, kageCards, kageAll, kageOut
+
+## packages/engine/src/effects/02zg-advent.js (152 lines, ~4.7k tokens)
+soulPool, advKey, advUsed, advNamed, oppSoulAt, ownSoulAt, fieldSpare, overTargets, takeOwnSoul, overPay, overCores, reloadJoin, cadvFree, advTiming, soulAdventOK, cadvSources, buddyBase, buddyTops, buddyFits, buddyFree, advGain, nxCpu, soulAdvTargets, contractAdventTargets, advNexus, caEntries, doContractAdvent, soulStateCores, adventFieldCores
+
+## packages/engine/src/effects/02zh-keywords-3.js (100 lines, ~3.2k tokens)
+teamCount, FX_COND5, _clBusy, coreLocked, laterFx, bravedLater, attackAgain, noHand
+
+## packages/engine/src/effects/02zi-keywords-4.js (122 lines, ~4k tokens)
+GIVE_IDS, giveIds, TAX_MORE, voidPool, taxesOn, eachStepFx, fieldMagN, FX_COND6, nexusCostLock
+
+## packages/engine/src/effects/02zj-keywords-5.js (171 lines, ~5.9k tokens)
+ADV_FX, advAny, isAdvented, twinkleSeal, advCardPairs, resummonUnder, nextSeat, extraAttack, coreFrozen, coresFrozen, coreCap, burstTaxN, payBurstTax, stepOff, oddPlan, oddStep, oddBody, exhByBattle, fxSafe, accelHandLock, FX_COND7, accelFree, sameCostSets, advCost
+
+## packages/engine/src/effects/02zk-keywords-6.js (203 lines, ~9k tokens)
+braveCost0, costIfOK, FX_COND8, revealGwCore, taxView, flashTaxN, payRoom, payFlashTax, FX_COND9, remainThen, coreSpots, NAME_SETS, nameHas, FX_COND10, MIR_IDS, inAttackStep, revealSeen, twinLvOK, twinOf, twinLife
+
+## packages/engine/src/effects/02zl-keywords-7.js (337 lines, ~13.7k tokens)
+stampTargets, stampPick, nextRound, negateUse, awakenFrom, takeCoresOf, accelAs, immortalMirage, immortalSet, barrierGuard, contractSpirits, FX_COND11, upTop, deckLeft, handLess, hasFxNamed, handTaxN, flashTaxOpen, flashTaxClose, flashTaxPay, borrowCast
+
+## packages/engine/src/effects/02zm-keywords-8.js (131 lines, ~5.9k tokens)
+lifeWentDown, quantumN, handToBottomAll, shieldOn, shieldHit, flashSpeedSummon, FX_COND12, isAwakenFx
+
+## packages/engine/src/effects/02zn-keywords-9.js (63 lines, ~2.6k tokens)
+rebirthJoin, magAccOut, turnCut, redLock
+
+## packages/engine/src/core/03-imported-cards.js (281 lines, ~10.5k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
 
 ## packages/engine/src/effects/03a-effects-immunity-final.js (3 lines, ~0.1k tokens)
 
 
-## packages/engine/src/core/03b-rebirth.js (57 lines, ~1.2k tokens)
+## packages/engine/src/core/03b-rebirth.js (58 lines, ~1.2k tokens)
 REBIRTH_B_IDS, registerRebirthB, rebirthTarget, rebirthFlip, rebirthUnflip, rebirthLeave, rebirthSweep
 
-## packages/engine/src/core/04-decks.js (230 lines, ~11.2k tokens) — DECK STORAGE AND VALIDATION
-deckTotal, copyRoom, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, switchSlot, loadPrebuilt, randomDeckPool, CPU_DECK_NAME, cpuDeckFor
+## packages/engine/src/core/04-decks.js (235 lines, ~11.3k tokens) — DECK STORAGE AND VALIDATION
+deckTotal, copyRoom, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, deckFmt, switchSlot, loadPrebuilt, randomDeckPool, CPU_DECK_NAME, cpuDeckFor
 
-## packages/engine/src/core/04b-auto-deck.js (239 lines, ~6.6k tokens) — AUTO DECK
+## packages/engine/src/core/04b-auto-deck.js (240 lines, ~6.6k tokens) — AUTO DECK
 AD_ROLES, AD_FLAGS, AD_STYLES, AD_KIND, AD_PREFS, adPrefs, AD_CACHE, adFeat, adHas, adMeets, adLegalIds, adRecipes, adRand, AD_W, autoDeck, AD_WHY, adName
 
 ## packages/engine/src/state/05-state.js (81 lines, ~1.7k tokens) — GAME STATE
 SET_KEY, PAY_DEFAULT, SETTINGS, SPEEDS, saveSettings, G, fnv, recIn, SIM_DECK_B, SIM_DECK_B_KEY, SIM_HUMAN, DELAYS, THINK, CPU_LOOKING, delay, engineIdle, wait, log, mkInst, newPlayer, contractToDeck, redrawHand, cpuWantsRedraw, newGame
 
-## packages/engine/src/state/05b-decide.js (167 lines, ~3.8k tokens) — DECISIONS (v0.83.0, phase F3 = monorepo step M3 part 1; docs/ai/monorepo-plan.md "Design" 1)
+## packages/engine/src/state/05b-decide.js (167 lines, ~3.9k tokens) — DECISIONS (v0.83.0, phase F3 = monorepo step M3 part 1; docs/ai/monorepo-plan.md "Design" 1)
 DECISION_KINDS, cardIds, portAsk, decide, ask, info, pickFromField, portPick, portCpu, askBlock, askLegacy, wantPayChoice, validPayPlan, validPlace, askPayment, uniqById, prepareHumanMagic, prepareHumanMagic0, humanFlashChoice
 
-## packages/engine/src/state/05c-intent.js (305 lines, ~5.2k tokens) — INTENTS (v0.84.0, phase F3 part 2 = monorepo step M3 rest; docs/ai/monorepo-plan.md "Design" 1)
-INTENT_TYPES, CORE_OPS, INTENT_MAX, SEAT_LOOP, seatCan, seatLoopOpen, boardView, endTurnNow, seatTurn, handOf, fieldOf, intentNext, intentSummon, intentCast, intentMirage, intentBraveSummon, intentBraveField, intentCore, intentAttack, applyIntent, cpuPaymentPlan, cpuIntent, cpuAnswer
+## packages/engine/src/state/05c-intent.js (329 lines, ~6k tokens) — INTENTS (v0.84.0, phase F3 part 2 = monorepo step M3 rest; docs/ai/monorepo-plan.md "Design" 1)
+INTENT_TYPES, CORE_OPS, INTENT_MAX, SEAT_LOOP, seatCan, seatLoopOpen, boardView, endTurnNow, seatTurn, handOf, fieldOf, intentNext, intentSummon, intentCast, intentMirage, intentBraveSummon, pickOwnBrave, intentBraveMove, intentBraveField, intentCore, intentAttack, applyIntent, cpuPaymentPlan, cpuIntent, cpuAnswer
 
 ## packages/engine/src/state/05d-odds.js (64 lines, ~1.1k tokens) — DRAW ODDS (2026-11-29, Aegis function E1; docs/ai/aegis-missing-functions.md): the exact chance to have SEEN a key card
 ODDS_HAND0, oddsChoose, oddsMiss, oddsAll, deckOdds
@@ -152,25 +182,25 @@ clockNew, clockSettle, clockStart, clockEndTurn, clockPause, clockResume, clockL
 ## packages/engine/src/state/05f-refusal.js (47 lines, ~0.7k tokens) — C3: why an intent was refused. applyIntent (05c-intent.js) still answers true / false; when it says false, refusalOf names the
 REFUSALS, MAIN_INTENTS, refusalOf
 
-## packages/engine/src/rules/06-rules.js (634 lines, ~14.9k tokens) — RULES HELPERS
-fieldList, isGW, freeCores, freeTotal, totalCores, reserveTotal, minCores, isSpiritForm, isUlt, lvBase, lvNo, summonOK, cardUseLocked, ignoreSumCond, SUM_CARD, alsoTreated, alsoSyms, ultSymbolExtra, spare, coresAvailable, isCountLv, _tl3, treatLv3, TH_IDS, thIds, _th, treatHighest, _lp, lvPlusStatic, lvIndex, bpOf, bpMods, ocActive, TOKEN_SUPPLY, tokenIdsOf, prepareTokens, tokenCoreRoom, canSendToken, sendToken, tokenHome, symTurnCols, symZeroAllOn, symSetOn, attackSymbols, symAttrs, symbolAttrs, extraSymbolsOf, fieldSymbols, symbolsOn, reductionOf, noBlockActive, extraReduction, summonSymbols, hasExSym, handCostSet, summonTaxOf, summonDiscountOf, trashSymsOn, effCost, tributeList, canPlayCard, takeCores, payCost, checkDepletion, leaveEvent, removeSpirit, allyDiedHears, oppDiedHears, lostHeard, leaveStandby, releaseStandby, poss, who, keyDrawActive, drawKeyFirst, draw, handUp, summon, setBurst, fireBurstSet, mirageCost, mirageUsable, magicFx, magicFromTrash, magicFxAt, magicTrashOK, trashUseNexus, payTrashUse, magicSources, magicTargets, soulMagicHolder, soulMagicOK, soulMagicPick, magicUsable, magicText, magicWallNegate, castMagic, coreEv, coreEvN, addCore, removeCore, moveSoulTo, moveCore, swapSoul, returnSoul
+## packages/engine/src/rules/06-rules.js (616 lines, ~14.7k tokens) — RULES HELPERS
+fieldList, isGW, freeCores, freeTotal, totalCores, reserveTotal, minCores, isSpiritForm, isUlt, lvBase, lvNo, summonOK, cardUseLocked, ignoreSumCond, SUM_CARD, alsoTreated, alsoSyms, ultSymbolExtra, spare, coresAvailable, isCountLv, _tl3, treatLv3, TH_IDS, thIds, _th, treatHighest, _lp, lvPlusStatic, lvIndex, bpOf, bpMods, ocActive, TOKEN_SUPPLY, tokenIdsOf, prepareTokens, tokenCoreRoom, canSendToken, sendToken, tokenHome, symTurnCols, symZeroAllOn, symSetOn, attackSymbols, symAttrs, symbolAttrs, extraSymbolsOf, fieldSymbols, symbolsOn, reductionOf, noBlockActive, extraReduction, summonSymbols, hasExSym, handCostSet, summonTaxOf, summonDiscountOf, trashSymsOn, effCost, tributeList, canPlayCard, takeCores, payCost, checkDepletion, leaveEvent, removeSpirit, allyDiedHears, oppDiedHears, lostHeard, leaveStandby, releaseStandby, poss, who, keyDrawActive, drawKeyFirst, draw, handUp, summon, setBurst, fireBurstSet, mirageCost, mirageUsable, magicFx, magicSources, magicTargets, soulMagicHolder, soulMagicOK, soulMagicPick, magicUsable, magicText, magicWallNegate, castMagic, coreEv, coreEvN, addCore, removeCore, moveSoulTo, moveCore, swapSoul, returnSoul
 
-## packages/engine/src/rules/06b-brave.js (73 lines, ~1.9k tokens) — BRAVE (manual p. 34-38): combine, separate, direct summon, the Brave condition re-check and the Imagine Brave (two sides).
-braveBp, isImagine, braveHosts, imagineFree, hasSymbolColor, rightFits, braveFits, braveTargets, combineBrave, braveSideFx, braveAutoSide, askBraveSide, canSeparate, imagineTwo, separateBrave, braveAfford, braveSummon, braveRecheck
+## packages/engine/src/rules/06b-brave.js (136 lines, ~3.6k tokens) — BRAVE (manual p. 34-38): combine, separate, direct summon, the Brave condition re-check and the Imagine Brave (two sides).
+bravesOf, dropBrave, moveBraves, braveFree, braveLimit, braveRoom, braveBp, isImagine, braveHosts, imagineFree, hasSymbolColor, braveOn, sideFits, rightFits, braveFits, braveTargets, combineBrave, braveSideFx, braveAutoSide, askBraveSide, canSeparate, imagineTwo, separateBrave, braveAfford, braveSummon, imagineFlip, braveRecheck, separateToTrash, fitsWithout, exchangeTargets, exchangeOK, exchangeBrave
 
 ## packages/engine/src/rules/06l-legacy.js (34 lines, ~0.7k tokens) — LEGACY (v0.69, moved out of 06-rules.js on 2026-11-08 to keep that part under 60 KB)
 legacyPlan, legacyPay
 
-## packages/engine/src/rules/06m-text-screen.js (28 lines, ~0.7k tokens)
-burstWhenOf, NUM_WORD, textDataScreen
+## packages/engine/src/rules/06m-text-screen.js (42 lines, ~1.1k tokens)
+burstWhenOf, NUM_WORD, textDataScreen, magicFromTrash, magicFxAt, magicTrashOK, trashUseNexus, payTrashUse
 
-## packages/engine/src/rules/07-turn.js (109 lines, ~2.4k tokens) — TURN FLOW
-isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
+## packages/engine/src/rules/07-turn.js (115 lines, ~2.6k tokens) — TURN FLOW
+isMainStep, revertNexusSpirits, setStep, beginTurn, startMain, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (276 lines, ~7.8k tokens) — BATTLE
-successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, flushBursts
+## packages/engine/src/rules/08-battle.js (319 lines, ~9.3k tokens) — BATTLE
+successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, sameMoment, flushBursts
 
-## packages/engine/src/cpu/09-cpu.js (184 lines, ~3.4k tokens) — CPU
+## packages/engine/src/cpu/09-cpu.js (187 lines, ~3.5k tokens) — CPU
 cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMain, cpuMain, cpuBrave, cpuAttack, startAttackFx, cpuTurn
 
 ## packages/engine/src/cpu/09a-cpu-eval.js (167 lines, ~3k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
@@ -188,22 +218,22 @@ CPU_ATTACK_PLAN, CPU_LOOK, lookHost, lookDeal, lookPlayOut, cpuLookAttack
 ## apps/web/src/10-modals.js (286 lines, ~6.4k tokens) — MODALS (promise based)
 modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cbMore, cardOfBtn, uiInfo, modal, PEEK, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, pickIcon, webPick, PAY_LAST, webPayment, webPlace
 
-## apps/web/src/11-human.js (370 lines, ~10k tokens) — HUMAN ACTIONS: the dialogs of the human seat. Board actions are intent records (v0.84.0, F3 = M3 rest):
+## apps/web/src/11-human.js (375 lines, ~10.2k tokens) — HUMAN ACTIONS: the dialogs of the human seat. Board actions are intent records (v0.84.0, F3 = M3 rest):
 humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descVersions, descText, glossText, FX_TERM_RE, familyRowHTML, FX_JUNK, FX_HEAD, fxLevelRuns, effectLines, FX_CORE_RE, fxCoreIcon, fxMark, fxTerms, fxTermLinks, fxMark0, slashBreak, effectTextHTML, cardDetailHTML, residualHTML, ART_HEX, ART_CACHE, artMix, ART_SEQ, artOwnIds, cardArtSVG, phLong, cardFacePlaceholder, cardFaceHTML, cardStripHTML, mullCardHTML, openZoom, handButtons, HAND_INTENTS, runHandAction, humanCast, humanAttack, onNext, REB_SIDES, rebirthSideOf, DB_ART_ID, showCardDetail, openHandModal, openFieldModal
 
-## apps/web/src/12-zones.js (159 lines, ~3.9k tokens) — ZONES, LOG, RULES COVERAGE
+## apps/web/src/12-zones.js (161 lines, ~4.2k tokens) — ZONES, LOG, RULES COVERAGE
 sideWord, openZoneModal, fxPrinted, fxNotNow, fieldFxRows, fxCondText, openFieldFx, openLogModal, showRules
 
-## apps/web/src/13-render.js (470 lines, ~12.4k tokens) — RENDERING
-fitHand, fitNxTags, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, coreTagHTML, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, SLOT_G, fieldSlots, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, SLEEVE_MUL, sleeveMul, CORE_LOOKS, SOUL_GLOW, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, loadCardBack, sleeveSrc, cssUrl, sleeveImgCss, applyLook, hintText, SHOW_SIDE, sideFmtStd, sideHidden, scrollKeep, scrollBack, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, matchOverlaysOff, switchView, renderSettings, renderLobby
+## apps/web/src/13-render.js (473 lines, ~12.9k tokens) — RENDERING
+fitHand, fitNxTags, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, coreTagHTML, fdBadge, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, SLOT_G, fieldSlots, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, SLEEVE_MUL, sleeveMul, CORE_LOOKS, SOUL_GLOW, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, loadCardBack, sleeveSrc, cssUrl, sleeveImgCss, applyLook, hintText, SHOW_SIDE, sideFmtStd, sideHidden, scrollKeep, scrollBack, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, matchOverlaysOff, switchView, renderSettings, renderLobby
 
-## apps/web/src/13a-deckbuilder.js (573 lines, ~14.3k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
-DB_COLORS, DB_TYPES, DB_COSTS, DB_GROUP_ALL, DB_TYPE_GROUPS, DB_GROUPS, RAINBOW, filterPipsHTML, filterTypesHTML, DB_BPS, DB_CORES, DB_FAMS, DB_ICONS, DB_VALS, dbVals, dbFamilies, ddMode, ddList, ddSel, ddSortDef, ddButton, ddMenuEl, ddPick, ddReset, DBF, DB_UNDO, DB_IO, dbArr, dbTypeOf, dbSetOf, dbFilterOK, dbPlusOK, dbGroupOK, DBV, DB_GAP, DB_COLL, dbIndex, dbSets, dbActiveCount, DB_RARITY_ORDER, DB_SORT_VAL, DB_SORT_KEYS, dbSortCmp, dbFilter, fxMarked, FX_MARK_LBL, fxMarkHTML, dbCardHTML, dbWindow, dbScroll, dbSearchInput, dbBar, DB_MIN, dbMinApply, dbMinToggle, dbMenu, dbDd, DB_TAB, dbTab, renderDbLook, dbCover, SLEEVE_BLOB, dbSleeveSet, dbSleeveClear, dbLook, dbToggle, dbResetFilters, DB_SAVE_T, dbSaved, dbNameCommit, dbNameInput, dbSave, dbSnap, dbCanAdd, dbChange, dbReplace, dbClear, dbUndo, dbRedo, dbTestHand, DB_SIZE_KEY, DB_SIZE, dbSize, dbFlyFrom, dbFlyTo, DB_LP, DB_PEEK, dbPeekHide, dbTap, dbKey, dbDetect, dbCsv, dbDeckPng, dbImport, dbExport, dbShareCode, dbShareResolve, dbShare, DB_COLCH, dbRingHTML, dbChips, DB_ODDS, dbOddsPct, dbOddsHTML, dbOddsRefresh, dbOddsKey, dbOddsRedraw, dbStatsHTML, dbRowsHTML, renderDbDeck, dbPlayNow, dbSheet, renderDeckBuilder
+## apps/web/src/13a-deckbuilder.js (590 lines, ~14.7k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
+DB_COLORS, DB_TYPES, DB_COSTS, DB_GROUP_ALL, DB_TYPE_GROUPS, DB_GROUPS, RAINBOW, filterPipsHTML, filterTypesHTML, DB_BPS, DB_CORES, DB_FAMS, DB_ICONS, DB_VALS, dbVals, dbFamilies, ddMode, ddList, ddSel, ddSortDef, ddButton, ddMenuEl, ddPick, ddReset, DBF, DB_UNDO, DB_IO, dbArr, dbTypeOf, dbSetOf, dbFilterOK, dbPlusOK, dbGroupOK, DBV, DB_GAP, DB_COLL, dbIndex, dbSets, dbActiveCount, DB_RARITY_ORDER, DB_SORT_VAL, DB_SORT_KEYS, dbSortCmp, dbFilter, fxMarked, FX_MARK_LBL, fxMarkHTML, dbCardHTML, dbWindow, dbScroll, dbSearchInput, dbBar, DB_MIN, dbMinApply, dbMinToggle, dbMenu, dbDd, DB_TAB, dbTab, renderDbLook, dbCover, SLEEVE_BLOB, dbSleeveSet, dbSleeveClear, dbLook, dbToggle, dbResetFilters, DB_SAVE_T, dbSaved, dbNameCommit, dbNameInput, dbSave, dbSnap, dbCanAdd, dbChange, dbReplace, dbSetFmt, dbClear, dbUndo, dbRedo, dbTestHand, DB_SIZE_KEY, DB_SIZE, dbSize, dbFlyFrom, dbFlyTo, DB_LP, DB_PEEK, dbPeekHide, dbTap, dbKey, dbDetect, dbCsv, dbDeckPng, dbImport, dbExport, dbShareCode, dbShareResolve, dbShare, DB_COLCH, dbRingHTML, dbChips, DB_ODDS, dbOddsPct, dbOddsHTML, dbOddsRefresh, dbOddsKey, dbOddsRedraw, dbStatsHTML, dbRowsHTML, renderDbDeck, dbPlayNow, dbSheet, renderDeckBuilder
 
 ## apps/web/src/13b-nav.js (124 lines, ~3.6k tokens) — APP NAVIGATION + HOME (v0.65.0, UI/UX overhaul U2; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html)
 NAV_HIDDEN, MK_OFF, MK_TITLES, navSync, navTools, themePop, navTheme, navSound, navHistory, fmtTitle, MK_TILES, TILE_SVG, TILE_IC, renderHome, homeMoreReady, homeMore, COTD_MS, cotdLeft, cotdShown, cotdTick, cardOfDay, MK_COL, mkMix, mkArt, mkFace, renderHomeMore
 
-## apps/web/src/13c-play.js (66 lines, ~2.1k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
+## apps/web/src/13c-play.js (66 lines, ~2.3k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
 PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, randOn, randomDeckText, startRandomDeck, PLAY_MODE, playGo, renderPlay, playSet
 
 ## apps/web/src/13d-pages.js (73 lines, ~1.2k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
@@ -218,14 +248,14 @@ rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord,
 ## apps/web/src/13g-anim.js (244 lines, ~5.6k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
 spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, keyCut, turnSlot, keyCutShow, animCues, animPlay
 
-## apps/web/src/13h-decks.js (201 lines, ~5.7k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
+## apps/web/src/13h-decks.js (201 lines, ~5.8k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
 
 ## apps/web/src/13hb-autobuild.js (150 lines, ~5.4k tokens) — AUTO BUILD (owner 2026-12-26): "choose one Key Card, the system builds the best deck for it, say yes or let it build again".
 AB_KEY, AB, AB_OPTS, AB_BARS, abLoad, abStore, openAutoBuild, abFresh, abFind, abIdeas, abTile, abSeg, abChip, abFamilies, abAsk, abChanged, abShow, renderAutoBuild, abPool, abSteps, abBuild, abUse, abSet, abAct
 
-## apps/web/src/13i-online.js (631 lines, ~12.7k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
-ONL_DEF, onlineViewFrame, ONL_NAMES, onlineLine, onlineLines, onlineMe, ON, onlineBoard, ONL_LAG, onlineShow, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFieldArea, onlineInvite, renderOnline, onlineSend, onlineIntent, onlineAnswer, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineZoneMenu, onlineLog, ONL_KEY, onlineSaved, onlineKeep, onlineDropAsk, onlineDisconnect, onlineLeave, onlineLeaveAsk, onlineFail, onlineNextRoom, onlineEnd, onlineMsg, onlineOpen, onlineLost, ONL_SAY, onlineSayPop, onlineSay, onlineMute, onlineSaid, onlineWho, onlineClock, onlineCheck, connectOnline, onlineRejoin, onlineClosedText, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
+## apps/web/src/13i-online.js (641 lines, ~13.2k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
+ONL_DEF, onlineViewFrame, ONL_NAMES, onlineLine, onlineLines, onlineMe, ON, onlineBoard, ONL_LAG, onlineShow, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFM, onlineFieldArea, onlineInvite, renderOnline, onlineSend, onlineIntent, onlineAnswer, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineMoves, onlineMove, onlineZoneMenu, onlineLog, ONL_KEY, onlineSaved, onlineKeep, onlineDropAsk, onlineDisconnect, onlineLeave, onlineLeaveAsk, onlineFail, onlineNextRoom, onlineEnd, onlineMsg, onlineOpen, onlineLost, ONL_SAY, onlineSayPop, onlineSay, onlineMute, onlineSaid, onlineWho, onlineClock, onlineCheck, connectOnline, onlineRejoin, onlineClosedText, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
 
 ## apps/web/src/13ib-online-wait.js (54 lines, ~1.2k tokens) — GATE OPEN (owner 2026-12-25): before an offline match the Aeterna gate builds itself once, the call "Gate Open! Release!" appears and a fact stays below it;
 ONL_FACT_MS, ONL_FACTS, ONL_FACT_I, onlineFact, gateArt, GATE_MS, gateOpen, renderOnlineStatus
@@ -269,8 +299,8 @@ LS_STEPS, LS_RUN, lsCard, lsPick, lsGW, lsStageHTML, lsKit, LEARN_ANIM, learnAni
 ## apps/web/src/13u-fxorder.js (89 lines, ~1.9k tokens) — EFFECT ORDER SHEET AND EFFECT CONFIRM (owner review 2026-11-08, Aegis-style)
 fxParagraph, fxPanelHTML, FXO, webOrder, confirmFxHTML
 
-## apps/web/src/13v-marks.js (101 lines, ~2.2k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
-MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderHTML, actCls, canActGlow, zoneGlow, playerFx, playerFxHTML
+## apps/web/src/13v-marks.js (136 lines, ~3.2k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
+MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveMid, braveCardsHTML, pairHosts, hostJoin, braveStripHTML, MODES, condsOf, modesOf, modeHTML, actCls, canActGlow, zoneGlow, playerFx, playerFxHTML
 
 ## apps/web/src/13va-audio.js (138 lines, ~4.5k tokens) — MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
 SND_VER, SND_BASES, SND_EMPTY, SND_OWN, SND_GAIN, sndVol, sndOn, sndDb, sndStore, sndFetch, sndGet, sndBoot, sndLocked, sndStart, SND_FX, sndLevels, snd, SFX_OF, sfx, CUE_SND, cueSnd, PRESSABLE, musicStop, musicPlay, sndBoard, KEY_LIFE, musicKey, musicKeyOf, keyOnField, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
@@ -293,7 +323,7 @@ LOG_WHY, whyFor, logRowsHTML, whyToggle
 ## apps/web/src/13za-anchor.js (90 lines, ~1.8k tokens) — ANCHORED CARDS (owner review 2026-12-25): a Field card never moves before its turn.
 AE_KEEP, AE_DONE, fieldEls, uidOf, isSlide, aeKeep, aeCarry, inView, aeShow, aeShowOne, aeFocus, aeShowGone, aeSettle, aeGhost
 
-## apps/web/src/14-images.js (352 lines, ~7.9k tokens) — CARD IMAGES
+## apps/web/src/14-images.js (353 lines, ~7.9k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, libCount, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, altBadgeHTML, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction
 
 ## apps/web/src/14a-quiz.js (99 lines, ~4.2k tokens) — v0.228.0 (CrossOver gap plan, D4): RULES QUIZ on the Learn page. 63 multiple-choice questions in three levels, written in our own words from
@@ -356,8 +386,8 @@ reviewNote, reviewFacts, reviewHTML, reviewButtons, reviewDialog, reviewShow
 ## packages/engine/src/match/15-match.js (83 lines, ~2.2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
-## packages/engine/src/match/15b-replay.js (176 lines, ~4.1k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
-newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, retryMatch, replayInto, viewerReplayOf
+## packages/engine/src/match/15b-replay.js (187 lines, ~4.4k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
+newPortRecord, portRecord, zoneMoves, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, retryMatch, replayInto, viewerReplayOf
 
 ## packages/engine/src/match/15c-match-snapshot.js (62 lines, ~1k tokens) — MATCH SNAPSHOT (2026-12-21, CPU plan P2): a faithful copy of the live match state, and an in-place restore of it.
 matchSnapshot, matchRestore
@@ -365,5 +395,5 @@ matchSnapshot, matchRestore
 ## packages/engine/src/match/15d-puzzle.js (71 lines, ~1.6k tokens) — v0.262 DAILY PUZZLE: "win this turn" from a stored board (also the scenario fixtures: 16-events.js loadScenario)
 buildBoard, exportBoard, puzzleSetup, puzzleRun
 
-## apps/web/src/16-events.js (410 lines, ~9k tokens) — EVENTS (delegation)
-hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_MUSIC_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen, scenarioFromHash
+## apps/web/src/16-events.js (414 lines, ~9.2k tokens) — EVENTS (delegation)
+hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_MUSIC_MS, LOADER_TPL, showLoading, hideLoading, BOOT_PICS, toggleFullscreen, scenarioFromHash

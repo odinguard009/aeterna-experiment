@@ -1,5 +1,60 @@
 [
  {
+  "id": "CB14-003",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "VOID_TO_LIFE",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "SELF_TO_BURST"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB14-009",
   "fxComplete": false,
   "residual": [
@@ -23,6 +78,110 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   }
+  ]
+ },
+ {
+  "id": "CB14-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "targets": 3,
+      "zeroDestroy": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "once": true,
+    "sameName": true
+   }
+  ]
+ },
+ {
+  "id": "CB14-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "if": {
+       "controlName": "Nikaidou Yuzu"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "OPP_CORES_TO_RESERVE",
+        "total": 1,
+        "timesPer": {
+         "n": 1,
+         "per": {
+          "type": "Spirit",
+          "keyword": "Star Appeal"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
    }
   ]
  }

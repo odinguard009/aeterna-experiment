@@ -60,13 +60,13 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top;
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
-      await revealedFx(c.p);
+      await revealedFx(c.p); await revealSeen(c, a, top); if (G.over) return;
       let k = 0; const paid = [];      // cards summoned by one effect are paid for at the same time: no symbol of the first reduces the second (official Q31837); summonPaid ends p.simul before the summoned card's own effects run
       try { for (let j = 0; j < (a.maxSummon || 1); j++) {
         c.p.simul = paid;
         const dep = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || nameOf(x) !== nameOf(c.src)) && (a.allowBrave && CARDS[x.id].type === 'Brave' ? canPlaceBraveFree(c.p, x) : a.payN != null ? canPlaceN(c.p, x, a.payN) : canPlaceBy(c.p, x, a.pay))), `✨ ${nm}`, 'Choose a revealed card to summon/deploy' + (a.payN != null ? ` (you pay ${a.payN} cost).` : a.pay ? ' (you pay its cost).' : '.'), true);
         if (!dep) break;
-        removeFrom(c.p.revealed, dep); c.p.hand.push(dep); c.p.deckSum = dep; const put = await summonBy(c.p, dep, a.pay, a.payN != null ? { costN: a.payN } : undefined); c.p.revealed = top;      /* a reveal of the summoned card used the same zone */ if (put) { k++; paid.push(dep); } else { removeFrom(c.p.hand, dep); c.p.revealed.push(dep); break; }
+        removeFrom(c.p.revealed, dep); c.p.hand.push(dep); c.p.deckSum = dep; const put = await summonBy(c.p, dep, a.pay, a.payN != null ? { costN: a.payN } : a.exhausted ? { exhausted: true } : undefined); c.p.revealed = top;      /* a reveal of the summoned card used the same zone */ if (put) { k++; paid.push(dep); } else { removeFrom(c.p.hand, dep); c.p.revealed.push(dep); break; }
       } } finally { c.p.simul = null; }
       if (a.add && fieldList(c.p).concat(c.p.trash).includes(c.src) && lvNo(c.src) >= a.add.lv) {
         const t = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.add.match)), `✨ ${nm}`, 'You can add a revealed matching card to your Hand.', true);
@@ -87,7 +87,7 @@ Object.assign(FX_ACTIONS, {
       const nm = CARDS[c.src.id].name, n = a.draw + (a.drawPlus && fxIf(c.p, c.opp, a.drawPlus.if, c.ctx) ? a.drawPlus.n : 0) + (a.perLegacy ? (c.src.legacyN || 0) : 0);      // v184 perLegacy: +1 draw and +1 discard per EX Symbol banished via Legacy
       const k = draw(c.p, n); log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k);
       let m = a.discard + (a.perLegacy ? (c.src.legacyN || 0) : 0); if (a.discardLessPerName) { const w = a.discardLessPerName.toLowerCase(); m = Math.max(0, m - fieldList(c.p).filter(f => CARDS[f.id].name.toLowerCase().includes(w)).length); }
-      m = Math.min(m, c.p.hand.length); let last = null, hitAny = false; c.ctx.discardedCost = null;
+      m = Math.min(m, c.p.hand.length); let last = null, hitAny = false; c.ctx.discardedCost = null; c.ctx.discarded = [];
       for (let j = 0; j < m && c.p.hand.length; j++) {
         let d;
         if (c.p.cpu) d = c.p.hand.slice().sort((x, y) => (CARDS[x.id].cost - CARDS[y.id].cost) || (+(CARDS[x.id].type === 'Nexus') - +(CARDS[y.id].type === 'Nexus')))[0];
@@ -95,7 +95,7 @@ Object.assign(FX_ACTIONS, {
           const v = await ask({ title: `✨ ${nm}`, peek: true, html: `${a.to === 'deckBottom' ? 'Return a card from your Hand to the deckbottom' : 'Discard a card from your Hand'} (${m - j} left).`, buttons: c.p.hand.map(x => ({ label: `${CARDS[x.id].name} (cost ${CARDS[x.id].cost})`, cls: 'primary', value: x.uid })) }, c.p.key);
           d = c.p.hand.find(x => x.uid === v) || c.p.hand[0];
         }
-        removeFrom(c.p.hand, d); (a.to === 'deckBottom' ? c.p.deck : c.p.trash).push(d); last = d; if (a.famAny && (CARDS[d.id].families || []).includes(a.famAny)) hitAny = true;
+        removeFrom(c.p.hand, d); (a.to === 'deckBottom' ? c.p.deck : c.p.trash).push(d); last = d; if (a.to !== 'deckBottom') c.ctx.discarded.push(d); if (a.famAny && (CARDS[d.id].families || []).includes(a.famAny)) hitAny = true;
         log(a.to === 'deckBottom' ? `${nm}: ${who(c.p)} ${c.p.cpu ? 'returns' : 'return'} a card from the Hand to the deckbottom.` : `${nm}: ${who(c.p)} ${c.p.cpu ? 'discards' : 'discard'} ${CARDS[d.id].name}.`);
       }
       c.ctx.lastDiscarded = last;      // v490 DEPLOY_LAST_DISCARDED

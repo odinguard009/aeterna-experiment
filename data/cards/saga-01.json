@@ -30605,7 +30605,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Eng Version= (Flash Step)(Your Main Phase) Attacking spirits you control without Rage get +1000BP until end of turn and those with Rage get +3000BP until end of turn.",
+  "text": "Flash\nDuring this turn, give all your attacking Spirits +1000 BP. Also, give all your attacking Spirits with Clash +2000 BP.",
   "image": "Lightning Aura.jpg",
   "block": "06",
   "saga": 1,

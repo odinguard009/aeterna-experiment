@@ -95,7 +95,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -108,7 +113,68 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
+ },
+ {
+  "id": "SD39-X01",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "MILL_UNTIL_SUMMON",
+      "type": "Brave"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SELF_UNAFFECTED_TURN",
+      "battle": true
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "ONCE",
+        "key": "rf",
+        "then": [
+         {
+          "do": "REFRESH_SPIRIT",
+          "self": true,
+          "may": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true
+   }
+  ]
  }
 ]

@@ -475,6 +475,31 @@
   }
  },
  {
+  "id": "BSC46-034",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Legendoll]",
+   "[LV1][LV2][LV3]",
+   "[LV1][LV2][LV3] (Your Main Step)",
+   "All Yellow-only \"Exalted Sword\"/\"Thing\" family Brave cards in your Hand become Cost 2 ( (Yellow Core)).",
+   "[LV2][LV3] (When Attacks)",
+   "Return an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's to the deckbottom."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
+ },
+ {
   "id": "BSC46-036",
   "fxComplete": true,
   "effects": [
@@ -502,6 +527,10 @@
        ],
        "familyAll": [
         "Diva"
+       ],
+       "notName": [
+        "Fantasia",
+        "Asian Night"
        ]
       }
      }
@@ -523,6 +552,10 @@
      ],
      "familyAll": [
       "Diva"
+     ],
+     "notName": [
+      "Fantasia",
+      "Asian Night"
      ]
     },
     "if": {
@@ -543,16 +576,105 @@
   "id": "BSC46-042",
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Stage Style"
-   ],
-   "name": [
-    "Diana Fleur",
-    "Rei-Ohba",
-    "Noa Fleur",
-    "Rias Urovorun",
-    "Blackster",
-    "Fongneena"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Stage Style"
+     ],
+     "name": [
+      "Diana Fleur",
+      "Fongneena",
+      "Noa Fleur",
+      "Rei-Ohba",
+      "The ClownPrincess Blackster",
+      "［10th Diva - Prima］Diana Fleur",
+      "［10th Diva - Prima］Rei-Ohba",
+      "［10th Diva］Diana Fleur",
+      "［10th Diva］Fongneena",
+      "［10th Diva］Noa Fleur",
+      "［10th Diva］Rei-Ohba",
+      "［10th Diva］Rias Urovorun",
+      "［Academy Uniform］Diana Fleur",
+      "［Academy Uniform］Fongneena",
+      "［Academy Uniform］Noa Fleur",
+      "［Academy Uniform］Rei-Ohba",
+      "［Academy Uniform］Rias Urovorun",
+      "［Airy Dancer］Fongneena",
+      "［Chocolate Operation］Fongneena",
+      "［Chocolate Operation］Noa Fleur",
+      "［Chocolate Operation］Rei-Ohba",
+      "［Chocolate Operation］Rias Urovorun",
+      "［Christmas Party］Blackster",
+      "［Christmas Party］Diana Fleur",
+      "［Christmas Party］Fongneena",
+      "［Christmas Party］Rei-Ohba",
+      "［Chromatic Shine］Rei-Ohba",
+      "［Cyber Future］Fongneena",
+      "［Cyber Melody］Rias Urovorun",
+      "［Dancing Bee］Fongneena",
+      "［Diva Academy］Rei-Ohba",
+      "［Divine Star Goddess］Noa Fleur",
+      "［Dragon Origin］Rias Urovorun",
+      "［Eternal Idol］Noa Fleur",
+      "［Fleeting Dark Princess］Rias Urovorun",
+      "［Halloween Ghost］Rias Urovorun",
+      "［Halloween Party］Rei-Ohba",
+      "［Halloween Vampire］Diana Fleur",
+      "［Halloween Vampire］Noa Fleur",
+      "［Halloween Zombie］Fongneena",
+      "［Hornet King Origin］Fongneena",
+      "［Mission School］Fongneena",
+      "［Monochrome Fantasia］Diana Fleur",
+      "［Monochrome Fantasia］Fongneena",
+      "［Monochrome Fantasia］Noa Fleur",
+      "［Monochrome Fantasia］Rei-Ohba",
+      "［Monochrome Fantasia］Rias Urovorun",
+      "［Nova Princess］Noa Fleur",
+      "［Off Shot］Diana Fleur",
+      "［Off Shot］Fongneena",
+      "［Off Shot］Noa Fleur",
+      "［Off Shot］Rei-Ohba",
+      "［Off Shot］Rias Urovorun",
+      "［Passionate Dancer］Fongneena",
+      "［Promise After School］Rei-Ohba",
+      "［Raven Goddess］Diana Fleur",
+      "［Sacred Swords］Rei-Ohba",
+      "［School Band］Diana Fleur (Key)",
+      "［School Band］Fongneena (Dr)",
+      "［School Band］Noa Fleur (Vo/Gt)",
+      "［School Band］Rei-Ohba (Vo/Gt)",
+      "［School Band］Rias Urovorun (Ba)",
+      "［School Festival Princess］Diana Fleur",
+      "［School Festival Princess］Fongneena",
+      "［School Festival Princess］Rei-Ohba",
+      "［Sengoku Dancing Princess］Fongneena",
+      "［Sengoku Goddess］Diana Fleur",
+      "［Sengoku Trancing Princess］Blackster",
+      "［Shining Nymph］Rei-Ohba",
+      "［Shining Origin］Rei-Ohba",
+      "［Shining Song］Rei-Ohba",
+      "［Splash Dancer］Fongneena",
+      "［Star Fest］Fongneena",
+      "［Star Fest］Rei-Ohba",
+      "［Star Fest］Rias Urovorun",
+      "［Summer Holiday］Fongneena",
+      "［Summer Holiday］Rei-Ohba",
+      "［Supernova Idol］Noa Fleur",
+      "［Superstar Origin］Noa Fleur",
+      "［Together Forever］Blackster",
+      "［Together Forever］Fongneena",
+      "［Together Forever］Rei-Ohba",
+      "［Together Forever］Rias Urovorun",
+      "［Twilight Diva］Rias Urovorun",
+      "［Winter Attire］Fongneena",
+      "［Winter Attire］Noa Fleur",
+      "［Winter Attire］Rei-Ohba",
+      "［Winter Attire］Rias Urovorun",
+      "［Wonderland］Rias Urovorun"
+     ],
+     "exact": true
+    }
    ]
   },
   "fxComplete": true,
@@ -643,7 +765,6 @@
   "fxComplete": false,
   "residual": [
    "[Team: Twilight Gothic]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Main Step)",
    "Once per turn, by discarding a \"Witch Quartet\", or a Magic card with Song from your Hand, draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -652,14 +773,15 @@
   "overCount": {
    "count": 1,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BSC46-CX02",
   "fxComplete": false,
   "residual": [
    "[Teams: Pretty Animals/Absolutes]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "When your counter increases via this Spirit's effect, you can send a card from the opposing decktop to the Trash. If that card has a cost equal or inferior to this Spirit's, draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -668,14 +790,15 @@
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BSC46-CX03",
   "fxComplete": false,
   "residual": [
    "[Teams: Hyakka Ryouran/Absolutes]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent (Your Turn)",
    "Fulfill one of the Team conditions of your Diva Rush. Also, while you have ten counters or more, all your \"Diva\" family Spirits are unaffected by opposing Spirit effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -684,7 +807,24 @@
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "BSC46-CX04",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Grand Siesta) (This Nexus can only hold up to 6 cores)}}",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "Contract Field [LV1][LV2]",
+   "(Once per Turn: Same Name) When your Grand Siesta Spirit exhausts, you can +1 counter, and you can return from your Trash a Spirit card with Mani but with a different Stage Name to the Spirit that exhausts to the Hand.",
+   "{{cs|4}} [LV2] Flash - (Your Attack Step)",
+   "(Send four cores from this Nexus to the Void) During this battle, one of your Spirits with Mani gains an extra Yellow symbol."
+  ],
+  "contract": true
  },
  {
   "id": "BSC46-RV001",
@@ -761,12 +901,12 @@
     "alsoAdvent": true,
     "match": {
      "type": "Spirit",
-     "family": [
-      "Stage Style"
-     ],
      "costGe": 7,
      "name": [
       "Rose Berry"
+     ],
+     "familyAll": [
+      "Stage Style"
      ]
     },
     "once": true,
@@ -929,6 +1069,105 @@
         "Nei-Lanetail"
        ]
       }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC46-RV008",
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "Rei-Ohba"
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 5,
+     "byCost": true
+    }
+   ],
+   "spiritOnly": true
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rei-Ohba",
+      "Jeanne Doraniece"
+     ]
+    },
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Rei-Ohba"
+       ],
+       "keyword": "Contract Advent"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC46-RV009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "counterGe": 8,
+     "viaFxOf": {
+      "family": "Diva"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_SUMMON",
+      "payN": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "familyAll": [
+        "Diva"
+       ],
+       "name": [
+        "Riolu",
+        "Rias"
+       ]
+      },
+      "maxSummon": 1,
+      "rest": "hand"
      }
     ]
    }

@@ -3,10 +3,15 @@
   "id": "CB07-050",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Ruin Dragon"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ruin Dragon"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -19,7 +24,12 @@
   "id": "CB07-051",
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34,11 +44,16 @@
   "id": "CB07-052",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Champion",
-    "Mega",
-    "Rookie",
-    "Ultimate"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Rookie",
+      "Champion",
+      "Ultimate (Family)",
+      "Mega"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -49,6 +64,62 @@
    "This Spirit can't be blocked by opposing Spirits with a BP equal or inferior to it.",
    "During Brave (Opposing Attack Step)",
    "This Spirit can block opposing Spirits with \"can't be blocked\" effects."
+  ]
+ },
+ {
+  "id": "CB07-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Rookie",
+      "Champion",
+      "Ultimate",
+      "Mega"
+     ]
+    },
+    "alsoAdvent": true,
+    "once": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "DISCARD_DESTROY_BP",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Rookie",
+        "Champion",
+        "Ultimate",
+        "Mega"
+       ]
+      }
+     }
+    ]
+   }
   ]
  }
 ]

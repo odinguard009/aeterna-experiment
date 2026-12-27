@@ -27,7 +27,58 @@
   "id": "CB12-024",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Vulcan Shooting Wolf",
+      "50th Kamen Rider Zero-One Rising Hopper",
+      "Gran-Dolbalkan",
+      "Kamen Rider Jin Burning Falcon",
+      "Kamen Rider Jin Flying Falcon",
+      "Kamen Rider Jin Flying Falcon ［3］",
+      "Kamen Rider Jin Flying Falcon［2］",
+      "Kamen Rider MetsubouJinrai",
+      "Kamen Rider Orthoros Vulcan",
+      "Kamen Rider Rampage Vulcan",
+      "Kamen Rider Rampage Vulcan［2］",
+      "Kamen Rider Vulcan Assault Wolf",
+      "Kamen Rider Vulcan Assault Wolf［2］",
+      "Kamen Rider Vulcan Lone Wolf",
+      "Kamen Rider Vulcan Punching Kong",
+      "Kamen Rider Vulcan Shooting Wolf",
+      "Kamen Rider Vulcan Shooting Wolf ［2］",
+      "Kamen Rider Zero-One",
+      "Kamen Rider Zero-One & Zero-Two (Izu)",
+      "Kamen Rider Zero-One Biting Shark",
+      "Kamen Rider Zero-One Breaking Mammoth",
+      "Kamen Rider Zero-One Flaming Tiger",
+      "Kamen Rider Zero-One Flying Falcon",
+      "Kamen Rider Zero-One Flying Falcon［2］",
+      "Kamen Rider Zero-One Freezing Bear",
+      "Kamen Rider Zero-One Hellrising Hopper",
+      "Kamen Rider Zero-One Hellrising Hopper ［2］",
+      "Kamen Rider Zero-One Metal Cluster Hopper",
+      "Kamen Rider Zero-One Metal Cluster Hopper ［3］",
+      "Kamen Rider Zero-One Metal Cluster Hopper［2］",
+      "Kamen Rider Zero-One Realizing Hopper",
+      "Kamen Rider Zero-One Rising Hopper",
+      "Kamen Rider Zero-One Rising Hopper ［4］",
+      "Kamen Rider Zero-One Rising Hopper［3］",
+      "Kamen Rider Zero-One Shining Assault Hopper",
+      "Kamen Rider Zero-One Shining Assault Hopper ［3］",
+      "Kamen Rider Zero-One Shining Assault Hopper［2］",
+      "Kamen Rider Zero-One Shining Hopper",
+      "Kamen Rider Zero-One Shining Hopper ［2］",
+      "The EngineBeast Vulcan-Tiger",
+      "The MartialArtRider Slei-Vanir",
+      "The QuickSwordLionheart Stichiox",
+      "VulcanBison"
+     ],
+     "costGe": 3,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -42,7 +93,15 @@
   "id": "CB12-025",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -56,7 +115,15 @@
   "id": "CB12-026",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -70,7 +137,15 @@
   "id": "CB12-027",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -112,10 +187,73 @@
   ]
  },
  {
+  "id": "CB12-X02",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kuuga"
+   ],
+   "costGe": 6,
+   "turn": "YOURS",
+   "grand": true
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "notFamily": [
+        "Supreme"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "advented": true
+    }
+   }
+  ]
+ },
+ {
   "id": "CB12-XX01",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

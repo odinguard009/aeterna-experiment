@@ -204,7 +204,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {

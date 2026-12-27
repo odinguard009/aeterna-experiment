@@ -879,7 +879,12 @@
   "id": "BS10-061",
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "effects": [
    {
@@ -914,7 +919,12 @@
   "id": "BS10-062",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "Clash"
@@ -929,7 +939,12 @@
   "id": "BS10-063",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -950,7 +965,12 @@
   "id": "BS10-064",
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "effects": [
    {
@@ -984,7 +1004,12 @@
   "id": "BS10-065",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -995,7 +1020,12 @@
   "id": "BS10-066",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1007,7 +1037,12 @@
   "id": "BS10-067",
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "effects": [
    {
@@ -1040,7 +1075,12 @@
   "id": "BS10-068",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -1061,7 +1101,12 @@
   "id": "BS10-069",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Whirlwind",
@@ -1076,7 +1121,12 @@
   "id": "BS10-070",
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "effects": [
    {
@@ -1103,7 +1153,12 @@
   "id": "BS10-071",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1133,7 +1188,12 @@
   "id": "BS10-072",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -1157,7 +1217,12 @@
   "id": "BS10-073",
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1169,7 +1234,12 @@
   "id": "BS10-074",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1180,7 +1250,12 @@
   "id": "BS10-075",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -1202,7 +1277,12 @@
   "id": "BS10-076",
   "brave": {
    "bp": 2000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "mechanics": [
    "Assault"
@@ -1217,7 +1297,12 @@
   "id": "BS10-077",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1228,7 +1313,12 @@
   "id": "BS10-078",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

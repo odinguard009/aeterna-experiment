@@ -4,8 +4,15 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "nexus": true
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "effects": [
    {
@@ -32,7 +39,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -44,7 +59,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  }
 ]

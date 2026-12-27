@@ -29,7 +29,6 @@
   "id": "PC02-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "(Once per turn: Same Name) When your counter increases via your \"Incarnate\" family effects, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -38,7 +37,9 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PC02-RV001",

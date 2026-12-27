@@ -58,7 +58,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const T = FX_ACTIONS.SOUL_TO_NEXUS_THEN.targets(c, a), again = a.then.some(x => actCan(c, x));
       if (!soulSource(c.p) || !T.length) { c.ctx.did = false; return; }
-      const go = c.p.cpu ? again : await ask({ title: `✨ ${esc(_pn(c))}`, html: `Send your Soul Core to ${esc(CARDS[T[0].id].name)} and activate the effect once more?`,
+      const go = c.p.cpu ? again : await ask({ title: `✨ ${esc(_pn(c))}`, html: `Send your Soul Core to ${esc(CARDS[T[0].id].name)} and activate the effect once more?${soulCost(c.p, soulSource(c.p))}`,
         buttons: [{ label: 'Send the Soul Core', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key);
       if (!go || !(await soulToNexus(c.p, T[0]))) { c.ctx.did = false; return; }
       for (const x of a.then) { if (G.over) return; if (actCan(c, x)) await actRun(c, x); }

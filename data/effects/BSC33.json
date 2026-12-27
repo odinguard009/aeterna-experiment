@@ -1,9 +1,275 @@
 [
  {
+  "id": "BSC33-007",
+  "fxComplete": false,
+  "residual": [
+   "[Teams: Shiny Hearts/CoZ12]",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can summon up to two \"School Item\"/\"Flying Ship\" family Brave cards from your Hand, paying one cost for each.",
+   "[LV1][LV2][LV3]",
+   "During Brave [LV2][LV3] (When Attacks)",
+   "Once per turn, this Spirit can refresh."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
+ },
+ {
+  "id": "BSC33-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Winter Attire"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_REFRESH",
+    "to": "opp",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit"
+      },
+      {
+       "type": "Ultimate"
+      }
+     ]
+    },
+    "if": {
+     "teamsGe": 4
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "spiritOnly": true
+   }
+  ]
+ },
+ {
+  "id": "BSC33-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "grandwalker": true,
+       "coresLe": 3
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "pay": true,
+        "payN": 1,
+        "from": "hand",
+        "match": {
+         "type": "Spirit",
+         "familyAll": [
+          "Grand Style"
+         ],
+         "name": [
+          "Lycia Auth"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC33-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker"
+       ],
+       "name": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker"
+       ],
+       "name": [
+        "Producer"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-prayer-BSC33-039"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC33-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "ownCtrlMatch": {
+      "type": "Nexus",
+      "family": [
+       "Grandwalker"
+      ],
+      "name": [
+       "Producer"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "ADVENT_SOURCE",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "viaGrandAdvent": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC33-049",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -17,7 +283,12 @@
   "id": "BSC33-050",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31,10 +302,15 @@
   "id": "BSC33-051",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Diva"
-   ],
-   "costGe": 1
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ],
+     "costGe": 1
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

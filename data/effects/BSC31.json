@@ -1,10 +1,46 @@
 [
  {
+  "id": "BSC31-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Jakomina Kit"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC31-048",
   "brave": {
    "bp": 1000,
-   "family": [
-    "Private Wear"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Private Wear"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -21,7 +57,12 @@
   "id": "BSC31-049",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36,7 +77,12 @@
   "id": "BSC31-050",
   "brave": {
    "bp": 1000,
-   "costGe": 1
+   "on": [
+    {
+     "t": "S",
+     "costGe": 1
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

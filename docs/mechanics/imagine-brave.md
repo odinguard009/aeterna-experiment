@@ -27,6 +27,8 @@ Brave FAQ A4-A6 (targeted query, see roadmap-open PF). Paraphrased in our own wo
 - Card data: a `braved` triggered effect can carry `braveSide: 'L' | 'R'` (schema v644); it is on the host combined on that side only (`fxEntries`). "Left/Right" (both sides) needs no field.
 - Tests I5, I5n, I6.
 
+- An Imagine Brave can change sides (v0.284.0).
+
 ## Open
 - Promote the 97 Imagine Braves: write their side effects with `braveSide` (91 print Left or Right), then mark complete one by one.
 - Side Brave conditions ("Left Brave Condition: Cost 4", 3 cards) and "Spirits braved to the left and right of this Brave" conditions (about 10 cards) are not built.

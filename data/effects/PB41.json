@@ -171,7 +171,6 @@
   "id": "PB41-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Either Attack Step)",
    "Once per turn, you can pay one cost to summon from your Hand a \"Special Aircraft\" with a cost equal or inferior to your number of counters.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -180,7 +179,9 @@
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB41-RV002",
@@ -192,7 +193,33 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "New Generation Ultraman Zett Alpha Edge",
+      "Ultra's Bond, Ultraman Zett",
+      "Ultraman Zett (Red Damage)",
+      "Ultraman Zett Alpha Edge",
+      "Ultraman Zett Alpha Edge ［2］",
+      "Ultraman Zett Alpha Edge ［3］",
+      "Ultraman Zett Alpha Edge ［4］",
+      "Ultraman Zett Alpha Edge ［5］",
+      "Ultraman Zett Beta Smash",
+      "Ultraman Zett Beta Smash ［2］",
+      "Ultraman Zett Deathcium Rise Claw",
+      "Ultraman Zett Delta Rise Claw",
+      "Ultraman Zett Delta Rise Claw ［2］",
+      "Ultraman Zett Delta Rise Claw ［3］",
+      "Ultraman Zett Delta Rise Claw ［4］",
+      "Ultraman Zett Gamma Future",
+      "Ultraman Zett Gamma Future ［2］",
+      "Ultraman Zett Original",
+      "Ultraman Zett Original［2］"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {

@@ -788,11 +788,68 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Machine Beast & Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "{{Burst|After an opposing Spirit/Ultimate attacks}} Summon this Spirit card without paying the cost. Or, stack it via Advent. When advents, return three opposing Spirits/Ultimates to the deckbottom in any order.",
-   "During Advent [LV2][LV3] Twinkle Fortress Your refreshed During Advent Spirits are unaffected by opposing effects."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Machine Beast",
+   "turn": "EITHER",
+   "costGe": 3
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "SUMMON_SELF"
+       }
+      ],
+      [
+       {
+        "do": "ADVENT_CARD",
+        "who": "self",
+        "onto": "any"
+       },
+       {
+        "do": "BOUNCE_OPP",
+        "n": 3,
+        "to": "deckBottom",
+        "kind": "spirit",
+        "match": {
+         "anyOf": [
+          {
+           "type": "Spirit"
+          },
+          {
+           "type": "Ultimate"
+          }
+         ]
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "advented": true,
+     "exhausted": false
+    },
+    "if": {
+     "advented": true
+    }
+   }
   ]
  },
  {
@@ -1296,11 +1353,65 @@
   "mechanics": [
    "Twinkle Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Twinkle Seal}} (Your Attack Step) When stacking a card onto this Spirit via Advent, instead of sending your (Soul Core) to the Trash, you can send it to your Life.",
-   "[LV1][LV2][LV3] This Spirit can't be destroyed by effects, and when becoming a pre-Advent card, it can ignore the condition.",
-   "[LV1][LV2][LV3] Pyroxene Esoterica - Heaven When your Field is Blue symbols only & Three symbols or more, while your one-symbol Spirits are attacking, the opponent can't use Accel from the Hand."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_SEAL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "both": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_ANY",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_ACCEL_LOCK",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "symbolsGe": 1,
+     "symbolsLe": 1
+    },
+    "if": {
+     "onlySymbols": "blue",
+     "symbolsOnGe": {
+      "color": "blue",
+      "n": 3
+     }
+    }
+   }
   ]
  },
  {
@@ -1308,11 +1419,65 @@
   "mechanics": [
    "Twinkle Clash"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card's cost is the same as your Life.",
-   "[LV1][LV2][LV3] Twinkle Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. When blocked, you can Advent a card from your Hand onto this Spirit, without sending the (Soul Core) to the Trash.",
-   "[LV2][LV3] (Your Attack Step) When you would Advent an \"Astral Dragon\" family Spirit card onto this Spirit, send an opposing Life to the Reserve."
+  "fxComplete": true,
+  "costLife": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "actions": [
+     {
+      "do": "ADVENT_CARD",
+      "who": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "onto": "self",
+      "free": "keep"
+     }
+    ],
+    "self": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ADVENT_SOURCE",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astral Dragon"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -1624,11 +1789,74 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Red & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this card from your Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents) Ignoring the \"BP+\" of Braves, destroy every opposing 10000 BP or less Spirit/Ultimate. Effects of Spirits/Ultimates destroyed by this effect can't activate.",
-   "[LV2] Flash - Consecutive Dominance (When Attacks) By discarding three of this Spirit's Red pre-advent cards, when this turn ends, (Your Turn) occurs one more time."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 5,
+   "color": [
+    "red"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "all": true,
+      "noBraveBp": true,
+      "noFx": true,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "selfAttacking": true
+    },
+    "cpuSkip": false,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_UNDER",
+       "n": 3,
+       "match": {
+        "color": "red"
+       }
+      },
+      "then": [
+       {
+        "do": "EXTRA_TURN"
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -1649,11 +1877,67 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Your Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Great Twinkle Navigation (When Advents) You can add any number of your Nexuses to beneath your Spirits with Advent as pre-advent cards. When you've done so, for each of such Nexuses, destroy an opposing Spirit.",
-   "During Advent [LV2][LV3] (When Attacks) When this Spirit wasn't blocked, for each pre-Advent card it has, it gains an extra Blue symbol."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOUR_ATTACK",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "PREADVENT_ADD",
+      "from": "nexus",
+      "onto": {
+       "keyword": "Advent",
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Added"
+       }
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "per": {
+       "type": "Under"
+      }
+     }
+    ],
+    "self": true,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "advented": true
+    }
+   }
   ]
  }
 ]

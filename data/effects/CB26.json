@@ -992,5 +992,140 @@
     }
    }
   ]
+ },
+ {
+  "id": "CB26-CX01",
+  "fxComplete": false,
+  "residual": [
+   "BCArule",
+   "{{Buddy|\"WILD TIGER\"/\"BARNABY BROOKS Jr.\"}}",
+   "BUDrule",
+   "Contract Pre-Advent (Either Attack Step)",
+   "All this Spirit's effects that target opposing Spirits/Nexuses can only be prevented by Heavy Armor/Ultra Heavy Armor.",
+   "Contract Pre-Advent (When Attacks/Blocks)",
+   "During this battle, this Spirit gains +5000 BP."
+  ],
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "CB26-CX02",
+  "fxComplete": false,
+  "residual": [
+   "BCArule",
+   "{{Buddy|\"BLUE ROSE\"/\"GOLDEN RYAN\"}}",
+   "BUDrule",
+   "Contract Pre-Advent (When Attacks)",
+   "Once per turn, when your effect returns any opposing Spirits to the deck, this Spirit can refresh.",
+   "Contract Pre-Advent (When Attacks)",
+   "When your effect discards any Spirit cards from the opposing deck, during this battle, this Spirit is treated as being on its highest level."
+  ],
+  "contract": true
+ },
+ {
+  "id": "CB26-CX03",
+  "fxComplete": false,
+  "residual": [
+   "BCArule",
+   "{{Buddy|\"FIRE EMBLEM\"/\"SKY HIGH\"}}",
+   "BUDrule",
+   "Contract Pre-Advent (When Attacks/Blocks)",
+   "If this Spirit is \"FIRE EMBLEM\", you can destroy an opposing Spirit with the lowest BP.",
+   "Contract Pre-Advent (When Attacks)",
+   "If this Spirit is \"SKY HIGH\", you can activate a During Advent effect of this Spirit, ignoring LV."
+  ],
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "CB26-CX04",
+  "fxComplete": true,
+  "contract": true,
+  "caSoul": true,
+  "buddy": [
+   "ORIGAMI CYCLONE",
+   "ROCK BISON"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "caSrc": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "NEXT"
+       ]
+      },
+      "costLe": 5,
+      "types": [
+       "Spirit",
+       "Brave",
+       "Ultimate"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB26-CX05",
+  "fxComplete": false,
+  "residual": [
+   "BCArule",
+   "{{Buddy|\"DRAGON KID\"/\"MAGICAL CAT\"}}",
+   "BUDrule",
+   "Contract Pre-Advent",
+   "(Once per turn: Same Name) After your \"BP- effect\" resolves, you can draw a card from the deckbottom for each opposing Spirit with 0 BP.",
+   "Contract Pre-Advent",
+   "(Once per turn: Same Name) After your \"BP- effect\" resolves, you can refresh a Spirit you control."
+  ],
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "CB26-CX06",
+  "fxComplete": true,
+  "contract": true,
+  "caSoul": true,
+  "buddy": [
+   "Mr. BLACK",
+   "HE IS THOMAS"
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_START_ATTACK",
+    "caSrc": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "MUST_ATTACK_OPP"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "caSrc": true,
+    "match": {
+     "type": "Spirit",
+     "advented": true
+    },
+    "if": {
+     "oppTurn": true
+    }
+   }
+  ]
  }
 ]

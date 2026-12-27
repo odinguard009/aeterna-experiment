@@ -10,7 +10,7 @@ Object.assign(FX_ACTIONS, {
      Reserve. (The owner chooses which core to send) If depleted, put a core from the Void to this Spirit." */
   CORES_ANY_TO_RESERVE: { chk: a => Number.isInteger(a.total) && a.total >= 2 && a.total <= 4 && (a.excludeSelf == null || a.excludeSelf === true) && (a.thenVoidCore == null || a.thenVoidCore === true) && Object.keys(a).every(k => ['do', 'if', 'total', 'excludeSelf', 'thenVoidCore'].includes(k)),
     txt: a => `send one core each from ${a.total} Spirits you or the opponent controls to the Reserve`,
-    cands: (c, a) => c.p.spirits.concat(c.opp.spirits).filter(s => s.cores > 0 && !(a.excludeSelf && s === c.src)),
+    cands: (c, a) => c.p.spirits.concat(c.opp.spirits).filter(s => totalCores(s) > 0 && !(a.excludeSelf && s === c.src)),
     can: (c, a) => FX_ACTIONS.CORES_ANY_TO_RESERVE.cands(c, a).length >= a.total,
     run: async (c, a) => {
       const chosen = [];
@@ -23,8 +23,7 @@ Object.assign(FX_ACTIONS, {
       let gone = 0;
       for (const t of chosen) {
         const q = c.p.spirits.includes(t) ? c.p : c.opp;
-        if (!coreTakeCap(q, t, 1)) continue;
-        coreEvN(q, t.uid, 'reserve', 1, false); t.cores -= 1; q.reserve.n += 1;
+        if (!await takeFx(q, t, 1, 'reserve')) continue;
         log(`${_pn(c)}: one core from ${CARDS[t.id].name} goes to ${poss(q)} Reserve.`);
       }
       checkDepletion(c.p); checkDepletion(c.opp);
@@ -50,12 +49,12 @@ Object.assign(FX_ACTIONS, {
     } },
   /* v0.183 (schema 42) "Destroy every N BP / Cost N or less / Cost N Spirit" (opposing:true = "every opposing ..."): otherwise both sides, this Spirit included when it qualifies */
   DESTROY_EVERY: { chk: a => [a.bpLe, a.costLe, a.costIs].filter(x => x != null).length === 1 && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000)) && [a.costLe, a.costIs].every(x => x == null || (Number.isInteger(x) && x >= 0 && x <= 30))
-      && (a.opposing == null || a.opposing === true) && Object.keys(a).every(k => ['do', 'bpLe', 'costLe', 'costIs', 'opposing', 'noBraveCost', 'drawEach', 'if'].includes(k)),
-    txt: a => `destroy every ${a.opposing ? 'opposing ' : ''}${a.bpLe != null ? a.bpLe + ' BP or less' : a.costLe != null ? 'Cost ' + a.costLe + ' or less' : 'Cost ' + a.costIs} Spirit${a.opposing ? '' : ' (both sides)'}`,
+      && (a.opposing == null || a.opposing === true) && Object.keys(a).every(k => ['do', 'bpLe', 'costLe', 'costIs', 'opposing', 'noBraveCost', 'drawEach', 'match', 'if'].includes(k)) && (a.match == null || hasMatch(a.match)),      // match: "every non-X family Spirit/Ultimate" (with costLe 30 = any cost)
+    txt: a => `destroy every ${a.opposing ? 'opposing ' : ''}${a.match ? 'matching ' : ''}${a.bpLe != null ? a.bpLe + ' BP or less' : a.costLe != null ? 'Cost ' + a.costLe + ' or less' : 'Cost ' + a.costIs} Spirit${a.opposing ? '' : ' (both sides)'}`,
     can: () => true,
     run: async (c, a) => {
       const hit = s => a.bpLe != null ? bpOf(s) <= a.bpLe : a.costLe != null ? ccost(CARDS[s.id], s, a.noBraveCost) <= a.costLe : ccost(CARDS[s.id], s, a.noBraveCost) === a.costIs, Q = a.opposing ? [c.opp] : [c.opp, c.p];
-      const had = c.p.spirits.concat(c.opp.spirits); for (const q of Q) for (const s of q.spirits.filter(x => hit(x) && !ultOutOfReach(q, x, c) && !(q === c.p && notForUlt(c.src, x, c.spiritOnly)))) removeSpirit(q, s, 'destroyed', q === c.opp);      // this walks the field itself, so the Spirit-only rule is applied here
+      const had = c.p.spirits.concat(c.opp.spirits); for (const q of Q) for (const s of q.spirits.filter(x => hit(x) && (!a.match || fxMatch(CARDS[x.id], a.match, x)) && !ultOutOfReach(q, x, c) && !(q === c.p && notForUlt(c.src, x, c.spiritOnly)))) removeSpirit(q, s, 'destroyed', q === c.opp);      // this walks the field itself, so the Spirit-only rule is applied here
       if (a.drawEach) { const n = had.filter(x => !c.p.spirits.includes(x) && !c.opp.spirits.includes(x)).length; if (n) await FX_ACTIONS.DRAW.run(c, { do: 'DRAW', n }); }
       for (const q of Q) checkDepletion(q);
     } },
@@ -171,13 +170,13 @@ Object.assign(FX_ACTIONS, {
     count: (c, a) => {
       if (!a.perBraveNames) return a.n;
       const nm = new Set();
-      for (const i of fieldList(c.p)) for (const b of [i.brave, CARDS[i.id].type === 'Brave' ? i : null]) if (b && (CARDS[b.id].families || []).includes(a.perBraveNames)) nm.add(nameOf(b));
+      for (const i of fieldList(c.p)) for (const b of [...bravesOf(i), CARDS[i.id].type === 'Brave' ? i : null]) if (b && (CARDS[b.id].families || []).includes(a.perBraveNames)) nm.add(nameOf(b));
       return nm.size;
     },
     can: c => c.opp.life > 0,
     run: async (c, a) => {
       let m = Math.min(FX_ACTIONS.OPP_LIFE_TO_TRASH.count(c, a), c.opp.life); if (!m) { c.ctx.did = false; return; }
-      m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
+      m = await lifeGuardFx(c.opp, m, FX_ACTIONS.OPP_LIFE_TO_TRASH.count(c, a)); if (!m) { c.ctx.did = false; return; }
       await lifeTakeAsk(c.opp, m, 'trash'); log(`${CARDS[c.src.id].name}: ${m} opposing Life ${m === 1 ? 'is' : 'are'} sent to the opposing Trash.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
@@ -190,7 +189,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => c.opp.life > (a && a.keepOne ? 1 : 0),
     run: async (c, a) => {
       let m = Math.min(a.n, c.opp.life - (a.keepOne ? 1 : 0)); if (m < 1) { c.ctx.did = false; return; }
-      m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
+      m = await lifeGuardFx(c.opp, m, a.keepOne ? 0 : a.n); if (!m) { c.ctx.did = false; return; }
       await lifeTakeAsk(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
@@ -202,11 +201,10 @@ Object.assign(FX_ACTIONS, {
       const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top;
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
       await revealedFx(c.p);
-      const k = c.p.revealed.filter(x => a.names.some(s => CARDS[x.id].name.includes(s))).length;
+      const k = c.p.revealed.filter(x => a.match ? fxMatch(CARDS[x.id], a.match, x) : a.names.some(s => nameHas(CARDS[x.id].name + alsoNamed(CARDS[x.id], x), s))).length;
       const got = c.p.revealed.splice(0); for (const x of got) c.p.hand.push(x); if (got.length) { handUp(c.p, got.length); log(`${nm}: ${got.length} revealed card${got.length === 1 ? '' : 's'} added to the Hand.`); }
-      c.ctx.did = k > 0;
-      let m = Math.min(k, c.opp.life); if (!m) return;
-      m = await lifeGuardFx(c.opp, m); if (!m) return;
+      c.ctx.did = k > 0; if (a.gwCore && k) await revealGwCore(c, a, k);
+      let m = Math.min(k, c.opp.life); if (m) m = await lifeGuardFx(c.opp, m, k); if (!m) { if (a.miss) for (const x of a.miss) await subAct(c, x); return; }
       await lifeTakeAsk(c.opp, m, 'reserve'); log(`${nm}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
@@ -318,10 +316,11 @@ Object.assign(FX_ACTIONS, {
    defined here get the same wrapper; it is idempotent. */
 wrapImmunity(Object.values(FX_ACTIONS));
 /* v413 LIFE_GUARD (zone hand/trash): "When your Life would be reduced by an opposing effect, by <paying the cost to summon this card | banishing this card from the Trash>, <your Life won't be reduced | the effect reduces 1 less Life>" */
-async function lifeGuardFx(D, m) {
-  const sh = D.symShield, k = G.fxSrc && CARDS[G.fxSrc.id];      // v592 LIFE_SYMBOL_SHIELD printed: the effects of opposing Spirits/Ultimates with printed effects don't reduce the Life either
+async function lifeGuardFx(D, m, raw) {      // raw: the printed number, before the remaining Life limits it (Barrier)
+  const m0 = m;
+  const sh = D.symShield, kc = G.fxSrc && CARDS[G.fxSrc.id];      // v592 LIFE_SYMBOL_SHIELD printed: the effects of opposing Spirits/Ultimates with printed effects don't reduce the Life either
   if (sh && sh.all && sh.b === (G.battleNo || 0)) { log(`${poss(D)} Life is not reduced in this battle.`); return 0; }      // v673 LIFE_LOCK_BATTLE
-  if (sh && sh.printed && sh.turn === G.turnNo && (sh.b == null || sh.b === G.battleNo) && k && (k.type === 'Spirit' || k.type === 'Ultimate') && !fxNoText(k)) { log(`${poss(D)} Life is not reduced (${k.name} has printed effects).`); return 0; }
+  if (sh && sh.printed && sh.turn === G.turnNo && (sh.b == null || sh.b === G.battleNo) && kc && (kc.type === 'Spirit' || kc.type === 'Ultimate') && !fxNoText(kc)) { log(`${poss(D)} Life is not reduced (${kc.name} has printed effects).`); return 0; }
   for (const z of ['hand', 'trash']) for (const h of D[z].slice()) {
     if (m <= 0 || G.over || !D[z].includes(h)) continue;
     const g = (CARDS[h.id].effects || []).find(e => e.trigger === 'LIFE_GUARD' && e.zone === z); if (!g) continue;
@@ -334,7 +333,7 @@ async function lifeGuardFx(D, m) {
     else { D[z].splice(D[z].indexOf(h), 1); toBanished(D, h); }
     m = a.mode === 'prevent' ? 0 : m - 1; log(`${who(D)} ${D.cpu ? 'uses' : 'use'} ${nm}: ${a.mode === 'prevent' ? 'the Life reduction is prevented' : 'the effect reduces 1 less Life'}.`); io.view({ type: 'board' });
   }
-  return lifeFxCap(D, m);
+  const k = lifeFxCap(D, m); return barrierGuard(D, k < m ? k : k + Math.max(0, (raw || 0) - m0));
 }
 Object.assign(FX_ACTIONS, {
   LIFE_GUARD: { chk: a => (['prevent', 'minus1'].includes(a.mode) || (a.mode === 'none' && a.pay === 'summon')) && (a.payN == null || (a.pay === 'summon' && Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 5)) && ['summon', 'banish', 'discard'].includes(a.pay) && Object.keys(a).every(k => ['do', 'mode', 'pay', 'payN', 'if'].includes(k)), txt: a => a.mode === 'none' ? 'summon this card before your Life is reduced' : `${a.mode === 'prevent' ? "prevent the Life reduction" : 'reduce 1 less Life'} (guard from the ${a.pay === 'banish' ? 'Trash' : 'Hand'})`, run: async c => { c.ctx.did = false; } },

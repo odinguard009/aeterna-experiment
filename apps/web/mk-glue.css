@@ -650,12 +650,53 @@ html.layout-mobile .fxo-list{max-height:46vh}
 .st-marks .stm-sym{color:#ffd56b;border-color:#ffc35c66}.st-marks .stm-brave{color:#ffb35c}
 html.layout-mobile .st-marks .stm{min-width:15px;height:15px;font-size:8px}html.layout-mobile .st-marks .stm svg{width:9px;height:9px}
 .live-st.marks{color:var(--you-text,#7fe3ff)}
-/* Brave stack: the Brave card behind its Spirit, shifted up and right */
+/* Brave (v0.284.0): cards placed as in the official manual (13v-marks.js). --h = card height, --w = card width, both in % of the square slot; the pile turns as one. Revert: the .brave-under block of v0.283.0 */
 .field-row .fslot.has-brave{position:relative}
-.field-row .fslot.has-brave>*{grid-area:1/1}
-.field-row .fslot .brave-under{height:100%;width:auto;aspect-ratio:var(--card-ar,63/88);transform:translate(16%,-9%) scale(.94);z-index:0;opacity:.95;filter:brightness(.8);pointer-events:none;margin:0}
-.field-row .fslot .brave-under .name{font-size:calc(7px*var(--t,1))}
-.field-row .fslot.has-brave>.tcg-card{position:relative;z-index:1}
+.bv-grp{grid-area:1/1;position:relative;width:100%;height:100%;--h:69%;--w:49.4%;--up:31%;transition:transform .25s ease}
+.field-row .fslot .bv-grp>.tcg-card{position:absolute;height:var(--h);top:var(--up)}
+.bv-grp.n1>.tcg-card{left:33%}.bv-grp.n2>.tcg-card{left:25.3%}
+.bv-card{position:absolute;top:0;left:calc(1% + var(--k)*49.6%);width:var(--w);height:var(--h);z-index:3;padding:0;border:2px solid var(--card-col);border-radius:4px;background:#0b0f16;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 6px #000b;font-size:calc(6px*var(--t,1))}
+.bv-grp.n1>.bv-card{left:17.6%}
+.bv-card .cface{width:100%;height:100%;object-fit:cover}.bv-card .cface.ph{padding:2px;font-size:inherit}.bv-card .cface.ph .ph-txt{display:none}
+.bv-card:focus-visible{outline:2px solid var(--you);outline-offset:1px}
+.bv-grp.turn{transform:rotate(90deg)}.bv-grp.turn.heavy{transform:rotate(180deg)}
+.bv-grp.turn>.tcg-card.exhausted,.bv-grp.turn>.tcg-card.exhausted.heavy{transform:none}
+.bv-grp.turn>.bv-card{opacity:.85;filter:grayscale(20%)}
+.bv-grp.mid{--h:72%;--w:51.5%;--up:28%}
+.bv-grp.mid.sL>.tcg-card{left:1%}.bv-grp.mid.sL>.bv-card{left:47.5%}
+.bv-grp.mid.sR>.tcg-card{left:47.5%}.bv-grp.mid.sR>.bv-card{left:1%}
+.bv-grp.mid.join.sL>.tcg-card{left:27.8%}.bv-grp.mid.join.sL>.bv-card{left:74.25%}
+.bv-grp.mid.join.sR>.tcg-card{left:20.7%}
+/* the strip look of a Brave (Settings > Game > Brave cards) */
+.field-row .fslot.has-strip{position:relative;--bh:clamp(13px,calc(15%*var(--t,1)),24px)}
+.field-row .fslot.has-strip>.tcg-card{grid-area:1/1;align-self:start;height:calc(100% - var(--bn,1)*(var(--bh) + 1px))}
+.field-row .fslot .bv-strip{position:absolute;left:50%;translate:-50% 0;bottom:calc(var(--i,0)*(var(--bh) + 1px));z-index:3;width:96%;height:var(--bh);display:flex;align-items:center;gap:3px;padding:0 5px;border:1px solid var(--bvc,#8fa3bf);border-left-width:4px;background:#0b0f16f2;color:#eef3fa;font-size:clamp(7px,calc(8.5px*var(--t,1)),11px)!important;line-height:1;letter-spacing:0;text-transform:none;font-weight:700;cursor:pointer;overflow:hidden}
+.bv-strip svg{width:10px;height:10px;flex:none;fill:var(--bvc,#ffb35c)}
+.bv-strip b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;text-align:left}
+.bv-strip i{flex:none;font-style:normal;color:#6ff0b0}
+.bv-strip:focus-visible{outline:2px solid var(--you);outline-offset:1px}
+/* modes (13v-marks.js MODES): a lit frame in the mode's colour and a tag; steady, no animation */
+.md-oc{--md:#ffd23f}.md-rush{--md:#ff7a3c}.md-seal{--md:#ff4d6d}.md-adv{--md:#b58cff}.md-dd{--md:#4fd8ff}
+.tcg-card.md{outline:2px solid var(--md);outline-offset:0;filter:drop-shadow(0 0 4px var(--md))}
+.md-tags{position:absolute;left:50%;translate:-50% 0;top:0;z-index:4;display:flex;gap:1px;pointer-events:auto}
+.md-tags span{padding:1px 4px;background:var(--md);color:#10131a;font:800 clamp(7px,calc(8px*var(--t,1)),10px)/1.25 var(--f-num,inherit);letter-spacing:.02em;white-space:nowrap}
+.field-row .fslot:has(>.md-tags){position:relative}
+.fslot.has-brave>.md-tags{left:auto;translate:none;right:0;top:auto;bottom:3%;flex-direction:column;align-items:flex-end}
+.fslot.has-brave>.st-marks{top:auto;bottom:2%;right:calc(100% - 25%)}
+.fslot.has-brave:has(>.bv-grp.mid)>.md-tags{bottom:auto;top:12%}
+.fslot.has-brave:has(>.bv-grp.mid.sL)>.md-tags{right:auto;left:1%;align-items:flex-start}
+.fslot.has-brave:has(>.bv-grp.mid.sL)>.st-marks{right:3%}
+.bv-card .cface.ph .ph-name{font-size:clamp(7px,calc(8px*var(--t,1)),10px);line-height:1.12}
+.bv-grp:not(.mid)>.tcg-card .bp{text-align:left;padding-left:2px}
+#view-playmat .bv-grp:not(.mid)>.tcg-card .lv-dia{right:3px;bottom:23px}
+/* the visible lower half of a card under its Brave holds its name, cores and BP */
+.bv-grp:not(.mid)>.tcg-card{justify-content:flex-end;gap:1px}
+.bv-grp:not(.mid)>.tcg-card .name{order:-1;flex:none;margin:0;max-height:1.1em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;padding-right:12px;font-size:clamp(7px,calc(8px*var(--t,1)),10px)!important;line-height:1.1}
+.bv-grp:not(.mid)>.tcg-card .cost,.bv-grp:not(.mid)>.tcg-card .type-badge,.bv-grp>.tcg-card .mag-btn{display:none}
+.tcg-card .cost.plus{box-shadow:0 0 0 2px #ffb35c}
+#view-playmat .ba-card.set-mirage .cface.ph .ph-name{font-size:clamp(7px,calc(7.5px*var(--t,1)),10px);line-height:1.12;white-space:normal;overflow-wrap:anywhere;max-height:72%;overflow:hidden;padding:0 2px}
+#view-playmat .soul-area .ss-list{position:absolute;inset:3px 3px 18px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+#view-playmat .soul-area .ss-list i{font:700 calc(7.5px*var(--t,1))/1.1 inherit;font-style:normal;font-size:calc(7.5px*var(--t,1));color:#fff;padding:2px;background:#0b0f16b0;border-left:2px solid var(--ae-soulstate);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;flex:none}
 /* "can act" glow: an effect the human player can use now (Field card, Trash, Soul State) */
 @keyframes ae-canact{0%,100%{box-shadow:0 0 0 1px var(--you,#2dd4bf),0 0 6px 1px color-mix(in srgb,var(--you,#2dd4bf) 55%,transparent)}50%{box-shadow:0 0 0 2px var(--you,#2dd4bf),0 0 14px 4px color-mix(in srgb,var(--you,#2dd4bf) 70%,transparent)}}
 .tcg-card.can-act,.soul-area.can-act,.tr-half.can-act{animation:ae-canact 1.8s ease-in-out infinite}
@@ -828,6 +869,7 @@ body:has(#tmr-chip) #mclk-chip{right:76px}
 /* Fixed field slots (2026-11-12): an empty kept slot (13-render.js fieldSlots) shows a faint dashed card outline; the PC hand tag sits at the right edge of the Nexus row so it never covers a slot; the phone row starts at the left so a new card never moves the others. Revert with the "battle field: fixed card slots" commit. */
 #view-playmat .field-row .fgap::before{content:'';height:92%;aspect-ratio:63/88;border:1px dashed var(--ae-line2,#ffffff40);border-radius:6px;opacity:.45}
 html.layout-pc #view-playmat .nx-tag{left:auto;right:12px}
+html.layout-pc #view-playmat .nx-tag.cpu,html.layout-pc #view-playmat .opp-hand-pill:not(.nx-tag){left:12px;right:auto} html.layout-pc #view-playmat .opp-hand-pill:not(.nx-tag){transform:none}   /* owner 2026-12-27: the CPU's hand tag mirrors yours. Revert: delete this line and the .cpu line of fitNxTags */
 /* owner 2026-11-15 (PF8 g): the phone row is centred again while it fits (auto margins, styles.css .field-row); it scrolls from the left once it overflows */
 /* PF9 item 4: columns follow the text size (2 at 360 px or larger text, 3 at 410 px), the label starts at the left edge when it still overflows (safe center). Revert: repeat(3,minmax(0,1fr)) and justify-content:center. */
 /* Owner 2026-11-15 (phone buttons): the filter rows of Deck Builder and Library are an even 3-column grid on a phone instead of a
@@ -1010,3 +1052,7 @@ html.layout-pc #view-playmat .zone-box .zone-label{padding-inline:8px;letter-spa
 .ab-hd>.ab-art{width:74px;flex:none}.ab-bar{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:10px;font-size:.86em}
 .ab-busy{margin:auto;width:min(420px,86%);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}.ab-busy .bar{width:100%;flex:none}
 html.layout-pc .mk .dact .ab-in{grid-column:1/-1}
+/* v0.284.0 the format of the open deck, above its check chips; decks that are not legal in the chosen play format are dimmed (a tap switches the format). Revert: delete these lines and the .dfmt row */
+.dfmt{display:flex;align-items:center;gap:10px;padding:2px 16px 8px}.dfmt .lbl{font-size:.78em;opacity:.8}.dfmt .seg{flex:1}.dfmt .seg button{flex:1}
+.dbox.off:not(.on){opacity:.55}
+@media (max-height:700px){.dfmt{padding:0 16px 2px}.dfmt .seg.mini{padding:1px}.dfmt .seg.mini button{min-height:0!important;height:24px!important}#db-deck .vchips{padding-bottom:4px}}

@@ -725,7 +725,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -733,7 +744,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -770,7 +786,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -778,7 +805,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -814,7 +846,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -858,7 +895,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -876,7 +918,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -884,7 +937,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -930,7 +988,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   }
  },
  {
@@ -938,7 +1007,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -985,7 +1059,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -993,7 +1072,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -1083,6 +1167,53 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS39-065",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "hasBrave": true,
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "PLUNDER_SPIRIT",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true,
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS39-066",
@@ -1631,7 +1762,12 @@
   "id": "BS39-RV024",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1643,7 +1779,18 @@
   "id": "BS39-RV025",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1656,7 +1803,18 @@
   "id": "BS39-RV026",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1669,7 +1827,12 @@
   "id": "BS39-RV027",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "Crush"
@@ -1797,10 +1960,84 @@
   "mechanics": [
    "Super Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3][LV4] {{Seal|Super Seal}} (When Attacks) By sending (Soul Core) from this Spirit to your Life, during this turn, this Spirit is treated as being on its highest level.",
-   "{{Seal|During Seal}} [LV2][LV3][LV4] Pyro Drive (When Attacks) Destroy any number of opposing Spirits/Ultimates with a BP equal or inferior to this Spirit's up to the number of \"God-King\"/\"Ten Crown\" family Spirits you control, and you can target attack an opposing Spirit/Ultimate. When you've done so, at the end of a blocked battle, for each Spirit/Ultimate destroyed in this battle, send an opp …"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SEAL",
+       "from": "self"
+      },
+      "then": [
+       {
+        "do": "TREAT_HIGHEST_ALL",
+        "self": true
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nPer": {
+       "type": "Spirit",
+       "family": [
+        "God-King",
+        "Ten Crown"
+       ]
+      },
+      "bpLeSelf": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     },
+     {
+      "do": "ATTACK_SPIRIT"
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1,
+        "timesPer": {
+         "n": 1,
+         "per": {
+          "type": "BattleKills"
+         }
+        },
+        "if": {
+         "battleBlocked": true
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3,
+     4
+    ],
+    "if": {
+     "sealed": true
+    }
+   }
   ]
  },
  {
@@ -1808,11 +2045,79 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] God Strike (Your Attack Step) While your \"God-King\" family Spirit is attacking, the opponent can't block unless they send a core from their Life to the Void.",
-   "{{Seal|During Seal}} [LV2][LV3] God-Army (When Attacks) You can summon \"God-King\" family Spirit cards from your Hand and Trash, one from each, without paying the cost."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "life",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King"
+     ]
+    },
+    "if": {
+     "sealed": true,
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King"
+       ]
+      },
+      "from": "hand",
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King"
+       ]
+      },
+      "from": "trash",
+      "may": true
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   }
   ]
  },
  {
@@ -1820,11 +2125,84 @@
   "mechanics": [
    "Thunder Swift"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Seal|When Sealed}} Flash Thunder Swift (Either Attack Step) You can summon this Spirit card from the Hand as Cost 4.",
-   "[LV1][LV2] {{Seal|Seal}} (When Attacks/Blocks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|When Sealed}} [LV2] Flash Thundering Soar (When Attacks) By paying one cost, refresh a \"God-King\" family Spirit you control, and this Spirit can't be blocked by opposing Spirits/Ultimates with a number of cores on them equal or inferior to this Spirit's."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "sealed": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 4,
+      "reduce": {
+       "green": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true,
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "God-King"
+         ]
+        }
+       },
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "coresSelf": true
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -1855,11 +2233,83 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
-   "{{Seal|When Sealed}} [LV1][LV2][LV3] Plunder (When Attacks/Blocks) Look at the entire opposing Hand, and discard a Magic card among them. You can immediately activate the discarded Magic card's Main/Flash effect without paying the cost.",
-   "[LV3] (Either Attack Step) Up to three times per turn, when the opposing Hand decreases, refresh one of your \"God-King\"/\"Ten Crown\" family Spirits."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "PLUNDER"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "PLUNDER"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "OPP_HAND_DOWN",
+    "actions": [
+     {
+      "do": "UP_TO_TIMES",
+      "n": 3,
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "family": [
+          "God-King",
+          "Ten Crown"
+         ],
+         "type": "Spirit"
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "if": {
+     "attackStep": true
+    }
+   }
   ]
  },
  {

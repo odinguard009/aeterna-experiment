@@ -941,17 +941,50 @@
   "mechanics": [
    "Sound Speed"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your Green Spirit effect, if your Hand is five or less, you can add it to the Hand.",
-   "Flash - Sound Speed (Either Attack Step) You can summon this card from the Hand by paying the cost from either your Reserve or by paying from your Red/Green Grandwalker Nexuses and sending the cores to the Void."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "7"
   ],
   "rcode": "C",
   "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "handLe": 5,
+     "viaFxOf": {
+      "type": "Spirit",
+      "color": "green"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "gw": [
+       "red",
+       "green"
+      ],
+      "mark": "sonic"
+     }
+    ]
+   },
    {
     "trigger": "STATIC",
     "flag": "ALSO_TREATED",
@@ -4838,16 +4871,55 @@
   "mechanics": [
    "Absolute Sound Speed"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - Absolute Sound Speed (Either Attack Step) You can summon this card from your Hand by including (Soul Core) when paying the cost.",
-   "[LV1][LV2][LV3] (When Attacks/Blocks) Heavy exhaust two opposing Spirits. At the end of battle, send an opposing Life to the Reserve. heb"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "7"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "soul": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true
+   }
+  ]
  },
  {
   "id": "BS52-X04",
@@ -8685,7 +8757,24 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Primal"
+     ],
+     "familyAll": [
+      "Fighting Spirit"
+     ]
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -10100,7 +10189,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Primal"
+     ],
+     "costGe": 3
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Primal"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15523,19 +15627,67 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This brave does not exhaust, and while in Spirit condition, cannot attack nor block.",
-   "During Left/Right Brave (When Attacks)",
-   "Discard an opposing Burst.",
-   "Or, destroy two opposing 10000 BP or less Spirits/20000 BP or less Ultimates, and effects of the destroyed Spirits/Ultimates can't activate.",
-   "Double Drive If there are \"Primal\"/\"God-King\" family Spirits braved to the left and right of this Brave, and you have three counters or more, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DISCARD_OPP_BURST"
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "n": 2,
+         "noFx": true,
+         "match": {
+          "anyOf": [
+           {
+            "type": "Spirit",
+            "bpLe": 10000
+           },
+           {
+            "type": "Ultimate",
+            "bpLe": 20000
+           }
+          ]
+         }
+        }
+       ]
+      ]
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "counterGe": 3,
+       "doubleDrive": {
+        "family": [
+         "Primal",
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS54-X09",
@@ -23602,18 +23754,69 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Spirit is destroyed by the Opponent}}",
-   "Destroy any number of opposing Spirits up to a total of 10000 BP. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] Flash - NT-D",
-   "When any player controls a Spirit with at least two symbols, this Spirit can change places with a \"Destroy Mode\"-named Spirit card from your Hand in refreshed state. When you've done so, you can destroy an opposing Nexus."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "anyFieldGe": {
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "symbolsGe": 2
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "self": true,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Destroy Mode"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 10000
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "types": [
+    "Spirit"
+   ]
+  }
  },
  {
   "id": "CB13-018",
@@ -24598,18 +24801,74 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When the opposing Hand increases via an opposing Brave/Nexus effect, you can summon this card from the Hand by paying one cost. This effect doesn't stack.",
-   "[LV1][LV2][LV3] {{TPa|LV1}}",
-   "This Spirit is unaffected by the effects of opposing LV1 Spirits.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Return two opposing Cost 5 or less Spirit to the Hand. When this effect returns two, discard a random card from the opposing Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "byOppFx": true,
+     "handSrc": [
+      "Brave",
+      "Nexus"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ],
+     "lvIn": [
+      1
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "n": 2,
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 5
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1,
+      "if": {
+       "bouncedGe": 2
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -24789,17 +25048,55 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Arm Int|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} (Opposing Attack Step)",
-   "You can summon this card from the Hand at Cost 4 ( (Blue Core) (Blue Core) (Blue Core)).",
-   "[LV1][LV2] (When Summoned)",
-   "Destroy an opposing Cost 3 or less Spirit. Also, if summoned via Armed Intervention, destroy an opposing Cost 5 or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 4,
+      "reduce": {
+       "blue": 3
+      },
+      "mark": "armed"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 5,
+      "if": {
+       "viaMark": "armed"
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -25494,10 +25791,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Sleeves"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Sleeves"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25541,11 +25843,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25588,10 +25895,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Sleeves"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Sleeves"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25638,11 +25950,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS",
-    "Support Fighter"
-   ],
-   "costLe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "costLe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25687,12 +26004,17 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "MA",
-    "MS",
-    "Support Fighter"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA",
+      "Support Fighter"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25737,7 +26059,23 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Duel Blitz Gundam",
+      "Duel Gundam"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25780,10 +26118,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "ZAFT"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25829,11 +26172,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25878,10 +26226,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25927,11 +26280,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25977,10 +26335,15 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26027,10 +26390,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26076,7 +26444,28 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "S",
+     "name": [
+      "GN Armor Type-E［Gundam Exia］",
+      "Gundam Exia",
+      "Gundam Exia Repair",
+      "Gundam Exia Repair II",
+      "Gundam Exia Repair IV ［Graham Gundam］",
+      "Gundam Exia ［Setsuna F. Seiei］",
+      "Gundam Exia ［Trans-Am］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26121,11 +26510,16 @@
   ],
   "brave": {
    "bp": 7000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -26171,19 +26565,71 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Barrage|Cost 4 or less}}",
-   "This Nexus is unaffected by opposing Cost 4 or less effects.",
-   "[LV1][LV2] Flash - (Either Attack Step)",
-   "By exhausting this Nexus, destroy an opposing 4000 BP or less Spirit.",
-   "[LV2] (Your Main Step)",
-   "Once per turn, when your \"Sleeves\" family Spirit is summoned, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "costLe": 4
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Sleeves"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -27047,19 +27493,62 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Put a core from the Void to your Life. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Return an opposing exhausted Spirit to the deckbottom.",
-   "[LV3] Constellation Appeal (When Attacks)",
-   "By sending (Soul Core) from this Spirit to the Trash, set this Spirit as Burst."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "M",
   "collab": [
    "Aikatsu!"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "VOID_TO_LIFE",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "SELF_TO_BURST"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3
+    ]
+   }
   ]
  },
  {
@@ -27913,17 +28402,53 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "During this turn, give three opposing Spirits -10000 BP, and destroy them when they are brought to 0 BP.",
-   "[LV3] Fever Appeal (When Attacks)",
-   "By sending (Soul Core) from this Spirit to the Trash, draw three cards. This effect can only be used once per turn."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Aikatsu!"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "targets": 3,
+      "zeroDestroy": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "once": true,
+    "sameName": true
+   }
   ]
  },
  {
@@ -28505,17 +29030,65 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Draw a card. Then, if you control any \"Nikaidou Yuzu\", return an opposing Spirit to the Hand.",
-   "[LV2][LV3] Star Appeal (When Attacks)",
-   "By sending (Soul Core) from this Spirit to the Trash, for each Spirit with Star Appeal written on them you control, send one core from any opposing Spirits to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Aikatsu!"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "if": {
+       "controlName": "Nikaidou Yuzu"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "OPP_CORES_TO_RESERVE",
+        "total": 1,
+        "timesPer": {
+         "n": 1,
+         "per": {
+          "type": "Spirit",
+          "keyword": "Star Appeal"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -33499,10 +34072,17 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4,
-   "familyAll": [
-    "Kamen",
-    "Mounted Warrior"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Mounted Warrior"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "fxComplete": false,
@@ -33547,10 +34127,17 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 5,
-   "familyAll": [
-    "Kamen",
-    "Mounted Warrior"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Mounted Warrior"
+     ],
+     "costGe": 5
+    }
    ]
   },
   "fxComplete": false,
@@ -33595,7 +34182,94 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider W CycloneJoker",
+      "DarkSkullpione",
+      "Demon's Skull",
+      "EWAC Jegan",
+      "Flyskull",
+      "Flyskull LT",
+      "Glasscargot",
+      "Godseeker WBS ExclusiveCommentator Vihan",
+      "HERO WILD TIGER",
+      "Kamen Rider Shadowmoon",
+      "Kamen Rider Skull",
+      "Kamen Rider Skull ［3］",
+      "Kamen Rider Skull［2］",
+      "Kamen Rider W CycloneJoker",
+      "Kamen Rider W CycloneJoker ［2］",
+      "Kamen Rider W CycloneJoker ［3］",
+      "Kamen Rider W CycloneJokerGoldXtreme",
+      "Kamen Rider W CycloneJokerGoldXtreme［2］",
+      "Kamen Rider W CycloneJokerGoldXtreme［3］",
+      "Kamen Rider W CycloneJokerXtreme",
+      "Kamen Rider W CycloneJokerXtreme ［2］",
+      "Kamen Rider W CycloneJokerXtreme ［4］",
+      "Kamen Rider W CycloneJokerXtreme［3］",
+      "Kamen Rider W CycloneMetal",
+      "Kamen Rider W FangJoker",
+      "Kamen Rider W FangJoker ［3］",
+      "Kamen Rider W FangJoker［2］",
+      "Kamen Rider W HeatMetal",
+      "Kamen Rider W HeatMetal ［3］",
+      "Kamen Rider W HeatMetal［2］",
+      "Kamen Rider W HeatTrigger",
+      "Kamen Rider W LunaMetal",
+      "Kamen Rider W LunaTrigger",
+      "Kamen Rider W LunaTrigger ［3］",
+      "Kamen Rider W LunaTrigger［2］",
+      "Nu Gundam HWS",
+      "Re-GZ［BWS］",
+      "Skull Dragon",
+      "Skull-Fish",
+      "SkullGreymon",
+      "SkullSatamon",
+      "Skulldemon",
+      "Skulldevil",
+      "Skullgoyle",
+      "Skullzard",
+      "Strike Gundam IWSP",
+      "The Aide Hell-Skull",
+      "The AzureLightning WBS Wrestler Syria",
+      "The BelialFusionMonster Skull Gomora",
+      "The BelialFusionMonster Skull Gomora［2］",
+      "The DarkSkulldemon",
+      "The HeroQuintet WBS Zeophilus",
+      "The ImperialLionGuard Former WBS King, Aditya",
+      "The PegasusGodKing Execeed-Wing",
+      "The RighteousCrusher WILD TIGER",
+      "The SixTwinkleGuard NobleSergeant WG-7",
+      "The SkeletonSnake Skullpione",
+      "The SkeletonSnake Skullpione LT",
+      "The SkeletonSwordMaster Exoskull",
+      "The UnpredictableMagician WBS Wrestler Mask-The-Mysterio",
+      "The WBS Ace FortuneGoddess Lokamata",
+      "The WBS BlueCharisma Anik",
+      "The WBS FirstGenerationChampion The-Beast",
+      "The WBS Legend FlameDeity FireDragon",
+      "The WBS Legend TigerMaster",
+      "The WBS LegendWrestler Orgun",
+      "The WBS MagicStoneWrestler Ishan",
+      "The WBS RookieWrestler Aarush",
+      "The WBS Wrestler Clyde",
+      "The WBS Wrestler Cthulhu-The-Vader",
+      "The WBS Wrestler Dhruv",
+      "The WBS Wrestler Gabiah",
+      "The WBS Wrestler Mask-The-Mysterio",
+      "The WBS Wrestler Syria",
+      "The WhiteSearcher WG-7",
+      "WILD TIGER",
+      "WILD TIGER & BARNABY BROOKS Jr.",
+      "WILD TIGER & BARNABY BROOKS Jr. ［2］",
+      "WILD TIGER ［2］",
+      "WILD TIGER ［3］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33638,7 +34312,30 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Wizard Flame Style",
+      "Decade Wizard",
+      "Kamen Rider Geiz Wizard Armor",
+      "Kamen Rider Wizard & Wizardragon",
+      "Kamen Rider Wizard All-Dragon",
+      "Kamen Rider Wizard Flame Dragon",
+      "Kamen Rider Wizard Flame Style",
+      "Kamen Rider Wizard Hurricane Dragon",
+      "Kamen Rider Wizard Hurricane Style",
+      "Kamen Rider Wizard Infinity Dragon",
+      "Kamen Rider Wizard Infinity Style",
+      "Kamen Rider Wizard Land Dragon",
+      "Kamen Rider Wizard Land Style",
+      "Kamen Rider Wizard Water Dragon",
+      "Kamen Rider Wizard Water Style",
+      "Wizard-Dragon"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36426,17 +37123,62 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{TopG|Cost 1 ( (Blue Core))}}",
-   "If you control no Spirits other than Braves, you can summon this card from the Hand as Cost 1 ( (Blue Core)).",
-   "[LV1][LV2] (When Attacks/Blocks)",
-   "At the end of battle, draw two cards, then discard a card from your Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "not": {
+      "fieldGe": {
+       "n": 1,
+       "match": {
+        "type": "Spirit"
+       }
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1,
+      "reduce": {
+       "blue": 1
+      },
+      "mark": "topgun"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LOOT",
+        "draw": 2,
+        "discard": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "alsoBlocks": true
+   }
   ]
  },
  {
@@ -37034,11 +37776,16 @@
   ],
   "brave": {
    "bp": 1000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 7
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 7
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37085,11 +37832,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37135,10 +37887,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37184,12 +37941,17 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Tekkadan"
-   ],
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "familyAll": [
+      "Tekkadan"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -37234,10 +37996,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37283,12 +38050,17 @@
   ],
   "brave": {
    "bp": 6000,
-   "familyAll": [
-    "Tekkadan"
-   ],
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "familyAll": [
+      "Tekkadan"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -37332,11 +38104,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37382,8 +38159,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "ZAFT"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -37429,7 +38211,21 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Splendor ［Operation"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37475,10 +38271,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "ZAFT"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37524,11 +38325,16 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37572,7 +38378,23 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "blue"
+     ],
+     "familyAll": [
+      "MS"
+     ]
+    },
+    {
+     "t": "S",
+     "fam": [
+      "MA"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37617,10 +38439,15 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37665,11 +38492,16 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -38580,18 +39412,57 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Bushido (Start of Your Attack Step)",
-   "You can compare the BP of this Spirit and an opposing Spirit. Destroy the Spirits with the same or lower BP, and when only the opposing Spirit is destroyed, activate the following effect:",
-   "█ Send an opposing Life to the Reserve.",
-   "[LV2][LV3] (When Attacks)",
-   "If all Spirits you control have Top Gun/Bushido, when your turn ends, an extra pair of Attack Step and End Step occurs once and only once."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "X",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "actions": [
+     {
+      "do": "SHOWDOWN"
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXTRA_ATTACK_STEP"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "not": {
+      "ownCtrlMatch": {
+       "type": "Spirit",
+       "notKeyword": [
+        "Top Gun",
+        "Bushido"
+       ]
+      }
+     }
+    }
+   }
   ]
  },
  {
@@ -41083,17 +41954,55 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks)",
-   "Draw a card, then discard a card from your Hand. When you discarded a \"Medal\"-named card, destroy an opposing Cost 5 or less Spirit.",
-   "[LV2]",
-   "When your \"Core Medal\"-named Nexus would activate 0Rebirth, the number of your counters is treated as zero."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 5,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "discardedMatch": {
+        "name": [
+         "Medal"
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ZERO",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "name": [
+      "Core Medal"
+     ]
+    }
+   }
   ]
  },
  {
@@ -41315,7 +42224,40 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ]
+    },
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Saber Brave Dragon",
+      "Foxsaber",
+      "Kamen Rider Almighty Saber",
+      "Kamen Rider Saber Brave Dragon",
+      "Kamen Rider Saber Brave Dragon［2］",
+      "Kamen Rider Saber Dragonic Knight",
+      "Kamen Rider Saber Elemental Primitive Dragon",
+      "Kamen Rider Xross Saber",
+      "Saber Gurnard",
+      "Saberhornet",
+      "Swift Sabre",
+      "Teranosaber",
+      "The BlackNinthBeast BloodySaber",
+      "The HolyDragonEmperor Ultimate-Saviour",
+      "The SevenGreatHeroBeasts LightSpeedDeityKing Odyssaber",
+      "The SuperHero Lord-Dragon-Saviour",
+      "The SuperHero Lord-Dragon-Saviour X"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41406,7 +42348,14 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Rider Eternal"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41449,10 +42398,17 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "familyAll": [
-    "Kamen",
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "fxComplete": false,
@@ -41500,10 +42456,17 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3,
-   "familyAll": [
-    "Kamen",
-    "Ogre Wizard"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Ogre Wizard"
+     ],
+     "costGe": 3
+    }
    ]
   },
   "fxComplete": false,
@@ -41546,10 +42509,17 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4,
-   "familyAll": [
-    "Kamen",
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "fxComplete": false,
@@ -41599,7 +42569,36 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider OOO Tatoba Combo",
+      "Kamen Rider OOO Burakawani Combo",
+      "Kamen Rider OOO Gatakiriba Combo",
+      "Kamen Rider OOO Gatatoradol",
+      "Kamen Rider OOO Latoratar Combo",
+      "Kamen Rider OOO PuToTyra Combo",
+      "Kamen Rider OOO PuToTyra Combo［2］",
+      "Kamen Rider OOO Sagohzo Combo",
+      "Kamen Rider OOO Seishirogin Combo",
+      "Kamen Rider OOO Shauta Combo",
+      "Kamen Rider OOO Super TaToBa Combo",
+      "Kamen Rider OOO Super TaToBa Combo［2］",
+      "Kamen Rider OOO TaToBa Combo (True OOO)",
+      "Kamen Rider OOO TaToBa Combo［2］",
+      "Kamen Rider OOO TaToBa Combo［3］",
+      "Kamen Rider OOO Tajadol Combo",
+      "Kamen Rider OOO Tajadol Combo (Final Episode Version)",
+      "Kamen Rider OOO Tajadol Combo Eternity",
+      "Kamen Rider OOO Takakiriba",
+      "The GalaxianDeity Zodiac-Piooze",
+      "The PyroclasticDragon Prometeors",
+      "The SnakeMasterDeity Asklepiooze"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -42111,18 +43110,78 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your \"Zero-One\"/\"Vulcan\"/\"Zea\"-named effect, you can put it onto your Field.",
-   "Type: Driver (While on the Field, the following effects are active)",
-   "█ Once per turn, when your Cost 4 or more \"Zero-One\"-named Spirit attacks, put a core from the Void to your Trash.",
-   "Flash",
-   "You can summon/deploy a Cost 4 or less \"Zero-One\"-named card from your Hand, without paying the cost. Then, put this card onto your Field."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "hand",
+     "may": true,
+     "match": {
+      "name": [
+       "Zero-One"
+      ],
+      "costLe": 4
+     },
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Brave",
+      "Nexus"
+     ]
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "name": [
+       "Zero-One",
+       "Vulcan",
+       "Zea"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_FIELD"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "field",
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Zero-One"
+     ],
+     "costGe": 4
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -42217,18 +43276,65 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your \"OOO\"/\"Ankh\"/\"Core Medal\"-named effect, you can put it onto your Field.",
-   "Type: Driver (While on the Field, the following effects are active)",
-   "█ While your Hand has five or less cards, your Hand is unaffected by opposing effects.",
-   "Flash",
-   "You can deploy a \"Core Medal\"-named Nexus card from your Hand/Trash, without paying the cost. Then, put this card onto your Field."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "handOrTrash",
+     "may": true,
+     "match": {
+      "name": [
+       "Core Medal"
+      ]
+     },
+     "types": [
+      "Nexus"
+     ]
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "name": [
+       "OOO",
+       "Ankh",
+       "Core Medal"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_FIELD"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "zone": "field",
+    "to": "self",
+    "if": {
+     "handLe": 5
+    }
+   }
   ]
  },
  {

@@ -971,5 +971,361 @@
     ]
    }
   ]
+ },
+ {
+  "id": "BSC47-RV013B",
+  "name_jp": "氷魔神姫",
+  "image": "BSC47-RV013 b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "name": "Ice Demon-God Princess",
+  "type": "Brave",
+  "color": "white",
+  "cost": 6,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 0,
+    "bp": 10000
+   }
+  ],
+  "families": [
+   "Imagine",
+   "Devotee",
+   "Ice Princess"
+  ],
+  "brave": {
+   "bp": 6000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ice Princess"
+     ]
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Ice Princess"
+     ]
+    }
+   ]
+  },
+  "text": "Count +1\n\nThis Brave is not exhausted, and in Spirit condition it can't attack or block.\n\n[LV1] (When Reborn)\nReturn up to two opposing Spirits/Ultimates to the Hand, and for each target returned, put a core from the Void to your Spirit.\n\n(Left/Right Brave Condition: Ice Princess)\n\nDuring Left/Right Brave (When Attacks)\nThis Spirit can't be blocked.",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "n": 2,
+      "upTo": true,
+      "eachCore": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC47-RV014B",
+  "name_jp": "時冠魔神",
+  "image": "BSC47-RV014 b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "name": "Chrownos Demon-God",
+  "type": "Brave",
+  "color": "blue",
+  "cost": 6,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 0,
+    "bp": 10000
+   }
+  ],
+  "families": [
+   "Imagine",
+   "Devotee",
+   "Chrownos"
+  ],
+  "brave": {
+   "bp": 6000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Chrownos"
+     ],
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Chrownos"
+     ],
+     "costGe": 4
+    }
+   ]
+  },
+  "text": "Count +1\n\nThis Brave is not exhausted, and in Spirit condition it can't attack or block.\n\n[LV1] (When Reborn)\nIgnoring the cost of Braves, destroy any number of opposing Spirits/Ultimates up to a total cost of 8.\n\n(Left/Right Brave Condition: Chrownos & Cost 4 or more)\n\nDuring Left/Right Brave (When Attacks)\nBy returning three \"Chrownos\" family cards from your Trash to the deckbottom, the opponent can't use Magic cards/Accel.",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "byCost": true,
+      "total": 8,
+      "noBraveCost": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_TRASH",
+       "n": 3,
+       "toBottom": true,
+       "anyType": true,
+       "match": {
+        "family": [
+         "Chrownos"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_NO_MAGIC_ACCEL"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB21-050B",
+  "name_jp": "真希波・マリ・イラストリアス -プラグスーツ-",
+  "image": "CB21-050 b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "name": "Makinami Mari Illustrious -Plugsuit-",
+  "type": "Brave",
+  "color": "red",
+  "cost": 4,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 0,
+    "bp": 1000
+   }
+  ],
+  "families": [
+   "Pilot",
+   "NERV"
+  ],
+  "brave": {
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Unit-02",
+      "Unit-05",
+      "Unit-08"
+     ],
+     "costGe": 4
+    }
+   ]
+  },
+  "text": "Count +1\n\nThis Brave in Spirit condition can't attack or block.\n\nDuring Brave (When Attacks)\nAt the end of battle, by sending three cores from this Spirit to the Trash, refresh this Spirit.\n\n(Brave Condition: name includes \"Unit-02\"/\"Unit-05\"/\"Unit-08\" & Cost 4 or more)",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "SELF_CORES_TO_TRASH",
+         "n": 3
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC47-RVTX04B",
+  "name_jp": "ミブロック・バラガン・オリジン",
+  "image": "BSC47-RVTX04 b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "name": "Mibrock-Baragan-Origin",
+  "type": "Spirit",
+  "color": "white",
+  "cost": 7,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 6000
+   },
+   {
+    "cores": 2,
+    "bp": 9000
+   },
+   {
+    "cores": 4,
+    "bp": 12000
+   }
+  ],
+  "families": [
+   "Concluser",
+   "Supreme Hero",
+   "Android"
+  ],
+  "text": "Count +1\n\n[LV1][LV2][LV3] (When Reborn)\nWhen this battle ends, end the Attack Step.\n\n[LV1][LV2][LV3] (When Attacks)\nYou can return an opposing Spirit/Ultimate to the deckbottom.\n\n[LV2][LV3] (Start of Either Attack Step)\nYou can set a Burst card from your Hand. Also, you can return an opposing Spirit/Ultimate to the deckbottom.",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_ATTACK_AFTER_BATTLE"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     }
+    ]
+   }
+  ]
  }
 ]

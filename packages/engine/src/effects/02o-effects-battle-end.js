@@ -92,7 +92,7 @@ Object.assign(FX_ACTIONS, {
   /* v533 "by returning one of your X Spirits to the Hand, summon this card (from the Hand/Trash) without paying the cost" (BS34-XX02). The CPU returns the attacker when it matches, else the first match. */
   SUMMON_SELF_BY_RETURN: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
     txt: () => 'by returning one of your matching Spirits to the Hand, summon this card without paying the cost',
-    cands: (c, a) => c.p.spirits.filter(s => s !== c.src && fxMatch(CARDS[s.id], a.match, s)),
+    cands: (c, a) => c.swapWith ? [c.swapWith] : c.p.spirits.filter(s => s !== c.src && fxMatch(CARDS[s.id], a.match, s)),
     can: (c, a) => (c.p.hand.includes(c.src) || c.p.trash.includes(c.src)) && FX_ACTIONS.SUMMON_SELF_BY_RETURN.cands(c, a).length > 0,
     run: async (c, a) => {
       if (!FX_ACTIONS.SUMMON_SELF_BY_RETURN.can(c, a)) { c.ctx.did = false; return; }
@@ -123,27 +123,35 @@ Object.assign(FX_ACTIONS, {
       checkDepletion(c.opp); c.ctx.did = gone.length > 0;
       io.view({ type: 'board' });
     } } });
+/* A card changes places with your Spirit (Change, Super Transform, Equip, NT-D, God-Sechs). Official Q&A (BS35-XX02, BSC48-X09, BSC48-052, CB34-005, CB34-010, BSC40-011): it is not a summon; the new card takes the cores, the battle role, the Braves,
+   the face-down cards and everything that lasts for the turn or the battle; the old Spirit and its Advent Source cards go where the new card came from (Hand, or Trash when it was used from there), which is not a Hand increase; an effect of the same card already used this turn stays used. */
+const SWAP_KEEP = ['uid', 'id', 'under', 'caSrc', 'brave', 'xb', 'baseId', 'flipTurn', 'mirage', 'inSoulState', 'fxUsed', 'swUsed', 'chg', 'chgZone', 'soulPaid', '_caE'];
+function swapPlaces(p, t, n, zone, ready) {
+  p.spirits[p.spirits.indexOf(t)] = n;
+  for (const k of Object.keys(t)) if (!SWAP_KEEP.includes(k)) n[k] = t[k];
+  n.swUsed = Object.assign({}, t.swUsed, { [t.id]: t.fxUsed || {} }); n.fxUsed = n.swUsed[n.id] || {}; n.under = []; n.caSrc = null; n.mirage = false; n.viaFx = true;
+  for (const e of (G && G.turnAll) || []) if (e.seen[t.uid]) e.seen[n.uid] = 1;
+  if (t.brave) moveBraves(t, n);
+  for (const k of Object.keys(t)) if (!SWAP_KEEP.includes(k)) delete t[k];
+  t.fxUsed = {}; t.swUsed = null; t.caSrc = null; swapOut(p, t, zone);
+  if (G.attacker === t) G.attacker = n; if (G.blocker === t) G.blocker = n;
+  if (ready) { n.exhausted = false; n.heavy = false; }
+  if (n.brave) braveRecheck(p, n);
+  log(`${CARDS[n.id].name} changes places with ${CARDS[t.id].name} (the cores stay).`); checkDepletion(p); io.view({ type: 'board' });
+}
+function swapOut(p, t, zone) { for (const x of [t].concat((t.under || []).filter(u => !p.spirits.some(s => s !== t && s.under.includes(u))))) { x.under = []; x.cores = 0; x.soul = false; x.exhausted = false; x.bpMod = 0; if (x.token) tokenHome(p, x); else p[zone || 'hand'].push(x); } }
 Object.assign(FX_ACTIONS, {
   /* v535 "swap this card from the Hand with a <match> Spirit you control in the same condition" (BS35-XX02): this card takes the Spirit's place with its cores, Soul Core, exhausted/heavy state and battle role; the Spirit returns to the Hand. */
   SWAP_HAND_WITH_FIELD: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
     txt: () => 'swap this card from the Hand with a matching Spirit you control in the same condition',
-    cands: (c, a) => c.p.spirits.filter(s => s !== c.src && fxMatch(CARDS[s.id], a.match, s)),
+    cands: (c, a) => c.p.spirits.filter(s => s !== c.src && fxMatch(CARDS[s.id], a.match, s) && buddyFits(c.p, c.src, s)),
     can: (c, a) => (c.p.hand.includes(c.src) || c.p.limbo === c.src) && CARDS[c.src.id].type === 'Spirit' && FX_ACTIONS.SWAP_HAND_WITH_FIELD.cands(c, a).length > 0,
     run: async (c, a) => {
       if (!FX_ACTIONS.SWAP_HAND_WITH_FIELD.can(c, a)) { c.ctx.did = false; return; }
       const L = FX_ACTIONS.SWAP_HAND_WITH_FIELD.cands(c, a);
-      const t = c.p.cpu ? L.slice().sort((x, y) => y.cores - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit to swap with (glowing).`);
+      const t = c.swapWith ? c.swapWith : c.p.cpu ? L.slice().sort((x, y) => y.cores - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit to swap with (glowing).`);
       if (!t) { c.ctx.did = false; return; }
-      const n = c.src, i = c.p.spirits.indexOf(t);
-      removeFrom(c.p.hand, n); if (c.p.limbo === n) c.p.limbo = null; c.p.spirits[i] = n;
-      n.cores = t.cores; n.soul = t.soul; n.exhausted = t.exhausted; n.heavy = t.heavy; n.viaFx = true;
-      t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; t.viaFC = false; t.viaHS = false; t.legacyN = 0;
-      c.p.hand.push(t); for (const u of t.under) { u.under = []; c.p.hand.push(u); } t.under = []; t.caSrc = null;      // Advent FAQ Q6 (p. 71): the Advent Source cards go to the Hand too (not a Hand increase)
-      if (G.attacker === t) G.attacker = n; if (G.blocker === t) G.blocker = n;
-      if (t.brave) { n.brave = t.brave; t.brave = null; braveRecheck(c.p, n); }      // About Braves Q8 (manual p. 70): the Brave combines with the swapped-in card, or separates
-      log(`${CARDS[n.id].name} swaps places with ${CARDS[t.id].name} (the cores stay).`);
-      checkDepletion(c.p); c.ctx.did = true;
-      io.view({ type: 'board' });
+      const n = c.src; removeFrom(c.p.hand, n); if (c.p.limbo === n) c.p.limbo = null; swapPlaces(c.p, t, n, 'hand'); c.ctx.did = true;
     } } });
 /* v535 SYM_ALL_COLORS (Six Heaven Rush 6, BS35-XX02): the attacker's symbols are fixed as one of each of the six colours (six symbols) */
 const symAllColorsOn = i => !!G && i.symLoseTurn !== G.turnNo && flagActive(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, 'SYM_ALL_COLORS', i);
@@ -181,14 +189,14 @@ Object.assign(FX_ACTIONS, {
 Object.assign(FX_ACTIONS, {
   /* v537 BOUNCE_DECKBOTTOM_PIERCE {pierceName}: "return an opposing Spirit/Nexus to the deckbottom; if you control any LV2 <name>, this effect can only be prevented by Heavy Armor/Ultra Heavy Armor" (BS73-X05). With the LV2 card on the Field a target is skipped only when it is immune AND has Heavy Armor / Ultra Heavy Armor (other immunity is ignored); otherwise a plain immunity check. The CPU returns the highest BP Spirit. */
   /* v542 SUMMON_TRASH_TOTAL {match, totalLe}: "summon any number of <match> Spirit cards from your Trash, up to a total of Cost N, without paying the cost" (BSC48-012). */
-  SUMMON_TRASH_TOTAL: { chk: a => hasMatch(a.match) && Number.isInteger(a.totalLe) && a.totalLe >= 1 && a.totalLe <= 99 && (a.from == null || a.from === 'hand') && Object.keys(a).every(k => ['do', 'if', 'match', 'totalLe', 'from'].includes(k)),      // v639 from:'hand' (totalLe 99 = "any number", BS60-X08)
+  SUMMON_TRASH_TOTAL: { chk: a => hasMatch(a.match) && Number.isInteger(a.totalLe) && a.totalLe >= 1 && a.totalLe <= 99 && (a.from == null || a.from === 'hand') && (a.max == null || (Number.isInteger(a.max) && a.max >= 1 && a.max <= 9)) && (a.diffName == null || a.diffName === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'totalLe', 'from', 'max', 'diffName'].includes(k)),      // max: at most N cards, diffName: all with different names; v639 from:'hand' (totalLe 99 = "any number", BS60-X08)
     txt: a => `summon any number of matching Spirit cards from your ${a.from ? 'Hand' : 'Trash'}${a.totalLe < 99 ? ', up to a total of Cost ' + a.totalLe : ''}, without paying the cost`,
     cands: (c, a, left) => (a.from ? c.p.hand : c.p.trash).filter(h => { const k = CARDS[h.id]; return k.type === 'Spirit' && !k.token && fxMatch(k, a.match) && k.cost <= left && canPlaceBy(c.p, h, false); }),
     can: (c, a) => FX_ACTIONS.SUMMON_TRASH_TOTAL.cands(c, a, a.totalLe).length > 0,
     run: async (c, a) => {
-      let left = a.totalLe; c.ctx.did = false;
-      for (;;) {
-        const L = FX_ACTIONS.SUMMON_TRASH_TOTAL.cands(c, a, left); if (!L.length) break;
+      let left = a.totalLe; c.ctx.did = false; const had = [];
+      while (had.length < (a.max || 99)) {
+        const L = FX_ACTIONS.SUMMON_TRASH_TOTAL.cands(c, a, left).filter(h => !a.diffName || !had.includes(CARDS[h.id].name)); if (!L.length) break;
         let t;
         if (c.p.cpu) t = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
         else {
@@ -196,7 +204,7 @@ Object.assign(FX_ACTIONS, {
           const id = await ask({ title: `✨ ${esc(_pn(c))}`, peek: true, wide: true, html: `Summon a card from the ${a.from ? 'Hand' : 'Trash'}${a.totalLe < 99 ? ` (total cost left: ${left})` : ''}.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, cls: 'primary', value: i })).concat([{ label: 'Stop', cls: 'cancel', value: null }]) }, c.p.key);
           if (!id) break; t = L.find(x => x.id === id) || L[0];
         }
-        left -= CARDS[t.id].cost; await summonBy(c.p, t, false, {}); c.ctx.did = true;
+        left -= CARDS[t.id].cost; had.push(CARDS[t.id].name); await summonBy(c.p, t, false, {}); c.ctx.did = true;
       } } },
   /* v543 VOID_TO_NEXUS_TOTAL {n, match}: "+N cores in total of any of your <match> Nexuses" (cores from the Void, any split; BSC48-013). */
   VOID_TO_NEXUS_TOTAL: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 4 && hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'n', 'match'].includes(k)),
@@ -212,8 +220,8 @@ Object.assign(FX_ACTIONS, {
   /* v541 OPP_RESERVE_CORES_TO_TRASH {n}: "send a core from the opposing Reserve to the Trash" (BSC48-010; OPP_RESERVE_TO_TRASH sends all). */
   OPP_RESERVE_CORES_TO_TRASH: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)),
     txt: a => `send ${a.n} core${a.n === 1 ? '' : 's'} from the opposing Reserve to the Trash`,
-    can: c => c.opp.reserve.n > 0,
-    run: async (c, a) => { const m = Math.min(a.n, c.opp.reserve.n); c.ctx.did = m > 0; if (!m) return; coreEvN(c.opp, 'reserve', 'trash', m, false); c.opp.reserve.n -= m; c.opp.trashCores.n += m; log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} Reserve go to the Trash.`); io.view({ type: 'board' }); } },
+    can: c => c.opp.reserve.n > 0 || !!c.opp.reserve.soul,
+    run: async (c, a) => { const m = reserveToTrash(c.opp, a.n); c.ctx.did = m > 0; if (!m) return; log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} Reserve go to the Trash.`); io.view({ type: 'board' }); } },
   /* v541 DESTROY_ANY_SYMBOLS {symbolsLe}: "destroy an opposing Spirit/Nexus with N symbol(s) or less" (BSC48-009). */
   DESTROY_ANY_SYMBOLS: { chk: a => Number.isInteger(a.symbolsLe) && a.symbolsLe >= 0 && a.symbolsLe <= 5 && (a.symbolsGe == null || (Number.isInteger(a.symbolsGe) && a.symbolsGe >= 1 && a.symbolsGe <= a.symbolsLe)) && (a.noFx == null || a.noFx === true) && Object.keys(a).every(k => ['do', 'if', 'symbolsLe', 'symbolsGe', 'noFx'].includes(k)),
     txt: a => `destroy an opposing Spirit/Nexus with ${a.symbolsGe === a.symbolsLe ? 'exactly ' + a.symbolsLe + ' symbol(s)' : a.symbolsLe + ' symbol(s) or less'}` + (a.noFx ? "; its effects can't activate" : ''),

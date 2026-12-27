@@ -84,7 +84,21 @@
   "id": "BSC47-011",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Hunter Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "AffectionContractor"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -93,6 +107,67 @@
    "During Nexus Brave {{gp|4}} Flash - (Either Attack Step)",
    "(Send four cores from this Nexus to the Void) During this turn, this Nexus is also treated as a \"Hunter Beast\" family Spirit with [LV1][LV2] 5000 BP, and can only be destroyed by Grandwalker Nexuses."
   ]
+ },
+ {
+  "id": "BSC47-CX01",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Spiritual Beast/Plant Spirit/Devotee/Concluser & Cost 3 or more)}}",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "This card/Nexus is also treated as being exactly-named \"Grandwalkers Izanagi & Izanami\".",
+   "Contract Field [LV1][LV2]",
+   "This non-braved Nexus is unaffected by opposing originally Cost 5 or less effect.",
+   "{{cs|4}} [LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send four cores from this Nexus to the Void) Return a \"Yomi\"/\"Kamiumi\" from your Trash to your Hand. Or, summon a \"Yomi\"/\"Kamiumi\" from your Hand/Trash."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC47-CX02",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Ice Princess/Devotee/Concluser & Cost 3 or more) (Rebirth Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Send three cores from this Nexus to the Void) Return an opposing Cost 6 or less Spirit/Ultimate to the Hand. If you have two counters or more, instead, return an opposing Spirit/Ultimate to the Hand.",
+   "Contract Field [LV2]",
+   "Once per step, when the opposing Hand increases via an effect, if your Hand is four or less, you can draw a card."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC47-CX03",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Hunter Beast/Devotee/Concluser & Cost 3 or more) (Yellow & God Arms & Brave) (Rebirth Nexus)}}",
+   "◆When your target Spirit/Brave/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1][LV2] Flash",
+   "(Once per turn, send three cores from this Nexus to the Void) You can set a \"Hunter Beast\" family Mirage card from your Hand/Trash without paying the cost. When you've done so, during this turn, an opposing Spirit can't block.",
+   "Contract Field [LV2] (Your Attack Step)",
+   "Once per turn, when your \"Hunter Beast\" family Spirit attacks, you can draw a card from the deckbottom. Then, you can return a card from your Hand to the decktop."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC47-CX04",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Chrownos/Devotee/Concluser & Cost 3 or more) (Chrownos & Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send three cores from this Nexus to the Void) Your counter +1/-1. Then, draw a card, and then discard a card from your Hand. For any \"Chrownos\" family card to be discarded via this effect, instead of sending it to the Trash, you can summon/Mani/deploy it.",
+   "Contract Field [LV2] (Either Attack Step)",
+   "Once per turn, when your \"Chrownos\" family Spirit/Nexus is summoned/deployed/reborn, you can refresh a Spirit you control."
+  ],
+  "contract": true
  },
  {
   "id": "BSC47-RV001",
@@ -233,36 +308,191 @@
  },
  {
   "id": "BSC47-RV013",
-  "fxComplete": false,
-  "residual": [
-   "GSTrule",
-   "{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Ice Princess\" family Spirit)}}",
-   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
-   "[LV1] Rebirth3",
-   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
-   "Grand Mystery [LV1] (Opposing Attack Step)",
-   "All your \"Ice Princess\" family Spirits gain +5000 BP. Also, when you block for the first time this turn, refresh a Spirit you control."
-  ],
+  "fxComplete": true,
   "rebirthTo": "BSC47-RV013B",
   "mechanics": [
    "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "optional": true,
+    "match": {
+     "family": [
+      "Ice Princess"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 4,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_REBORN",
+    "optional": true,
+    "match": {
+     "family": [
+      "Ice Princess"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 4,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "match": {
+     "family": [
+      "Ice Princess"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1
+     }
+    ],
+    "spiritOnly": true
+   }
   ]
  },
  {
   "id": "BSC47-RV014",
-  "fxComplete": false,
-  "residual": [
-   "GSTrule",
-   "{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Chrownos\" family Spirit)}}",
-   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
-   "[LV1] Rebirth3",
-   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
-   "Grand Mystery [LV1]",
-   "Once per turn, when your \"Chrownos\" family Spirit is summoned, draw a card, then discard a card from your Hand."
-  ],
+  "fxComplete": true,
   "rebirthTo": "BSC47-RV014B",
   "mechanics": [
    "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "optional": true,
+    "match": {
+     "family": [
+      "Chrownos"
+     ],
+     "costGe": 3,
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 6,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_REBORN",
+    "optional": true,
+    "match": {
+     "family": [
+      "Chrownos"
+     ],
+     "costGe": 3,
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 6,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1
+    ],
+    "other": true,
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Chrownos"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -319,19 +549,48 @@
  },
  {
   "id": "BSC47-RVTX04",
-  "fxComplete": false,
-  "residual": [
-   "Supremacy",
-   "(Once per Turn: Supremacy) While this card is in your Hand, when your Life is reduced by the opponent, you can use the following effect, without paying the cost.",
-   "█ Return an opposing Spirit/Ultimate to the Hand, and when returned, after this effect resolves, you can activate this card's Rebirth.",
-   "Rebirth5",
-   "By paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.",
-   "Flash",
-   "During this battle, your Life can't be reduced."
-  ],
+  "fxComplete": true,
   "rebirthTo": "BSC47-RVTX04B",
   "mechanics": [
    "Rebirth"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_LOCK_BATTLE"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "onceKey": "kw-supremacy",
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUPREMACY",
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "kind": "spirit",
+        "to": "hand"
+       }
+      ],
+      "lifeLe": 4,
+      "payN": 2
+     }
+    ]
+   }
   ]
  },
  {

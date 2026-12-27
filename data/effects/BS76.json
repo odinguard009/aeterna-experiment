@@ -8,7 +8,11 @@
   ],
   "mirage": {
    "cost": 2
-  }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[Can't Stack] By adding this card to the Hand, sent to the Trash by your Soul Core, +1 core to one of your \"Zeus\" Grandwalker Nexuses. [LV2] All your \"Contracto"
+  ]
  },
  {
   "id": "BS76-002",
@@ -73,10 +77,21 @@
     ],
     "match": {
      "name": [
-      "Crimson Flame",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
       "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm",
       "Kushina"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "returnBy": [
@@ -93,10 +108,21 @@
     "noStack": true,
     "match": {
      "name": [
-      "Crimson Flame",
+      "CrimsonDragonStar",
+      "CrimsonS",
+      "CrimsonT",
+      "Crimson Meteor Defense",
+      "Crimson Howling Effect",
+      "Crimson Lavafalls",
       "Ruby Empty Sky",
+      "Crimson Crater",
+      "Crimson Flame",
       "Wurm",
       "Kushina"
+     ],
+     "notName": [
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "if": {
@@ -151,6 +177,10 @@
    "Seal",
    "Grandwalker Nexus",
    "Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Flash) MANIFEST \"Contractor Zeus\" & C2 or more (Either Attack Step): by sending your Soul Core to the Trash, pay one cost from the target to summon this card f"
   ]
  },
  {
@@ -328,6 +358,10 @@
    "MANIFEST",
    "Flash on Spirit",
    "Counter condition"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Flash) MANIFEST \"Contractor Zeus\" & C4 or more (Either Attack Step): by sending your Soul Core to the Trash, pay one cost from the target to summon this card f"
   ]
  },
  {
@@ -774,11 +808,31 @@
   "mechanics": [
    "Flag Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Flag Contract Advent|Gale Contract & C6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit/Nexus.",
-   "{{Seal|During Seal}} (Once per Turn: Same Name) You can Flag Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash.",
-   "[LV1-2] (When Advents) You can heavy exhaust three opposing Spirits/Ultimates."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": [
+    "Gale Contract"
+   ],
+   "counterGe": 6,
+   "turn": "EITHER",
+   "nexus": true,
+   "sealFree": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 3
+     }
+    ]
+   }
   ]
  },
  {
@@ -810,6 +864,7 @@
      3
     ],
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": false,
@@ -1496,15 +1551,21 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Ancient Dragon",
-    "Creation"
-   ],
-   "nexus": {
-    "name": [
-     "Brahma"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ancient Dragon",
+      "Creation"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "Brahma"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -1572,10 +1633,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Bannerace"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Bannerace"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1590,7 +1656,25 @@
    "When your \"Bannerace\" family Green Brave Spirit attacks, during this battle, that target can become Cost 6."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Bannerace"
+     ],
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Bannerace"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1606,7 +1690,22 @@
    "When you've done so, until your next Start Step, all your \"Contractor Brigit\" Grandwalker Nexuses can't be destroyed by opposing effects."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Frostling"
+     ],
+     "costGe": 8
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverWheelContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1625,7 +1724,22 @@
    "Also, this Nexus gains the \"Hunter Beast\" family."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Hunter Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Parvati"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1633,16 +1747,88 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "During Left/Right Brave (When Attacks)",
-   "You can return an opposing LV1 Spirit to the deckbottom.",
-   "Double Drive Then, while this Brave is braved to \"Imaginate\", or \"God-King\" family Spirits on the left and right, by sending a core from your Life to this Spirit, during this battle, the effects of every opposing Grandwalker Nexus can't activate."
-  ],
+  "fxComplete": true,
   "brave": {
-   "bp": 3000
-  }
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The ImaginateAngelia Fuwael",
+      "The ImaginateAngelia Melniel",
+      "The ImaginateAngelia Mifael",
+      "The ImaginateAngelia Mikael",
+      "The ImaginateAngelia Moriel",
+      "The ImaginateArcanaBeast KingLion",
+      "The ImaginateArcanaBeast SpadeKoala",
+      "The ImaginateBarista Coffee Pentan",
+      "The ImaginateCat Nyapurin",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "costGe": 5,
+     "exact": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "lv": [
+       1
+      ],
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "LIFE_TO_SELF",
+       "n": 1,
+       "pick": true
+      },
+      "then": [
+       {
+        "do": "NEXUS_LOCK",
+        "battle": true,
+        "gw": true
+       }
+      ],
+      "if": {
+       "doubleDrive": {
+        "anyOf": [
+         {
+          "name": [
+           "The ImaginateAngelia Fuwael",
+           "The ImaginateAngelia Melniel",
+           "The ImaginateAngelia Mifael",
+           "The ImaginateAngelia Mikael",
+           "The ImaginateAngelia Moriel",
+           "The ImaginateArcanaBeast KingLion",
+           "The ImaginateArcanaBeast SpadeKoala",
+           "The ImaginateBarista Coffee Pentan",
+           "The ImaginateCat Nyapurin",
+           "The ImaginateUltraAngelia Avrielle"
+          ],
+          "exact": true
+         },
+         {
+          "family": [
+           "God-King"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS76-066",
@@ -1656,7 +1842,26 @@
    "This Spirit can't be blocked by opposing LV1/LV3 Spirits/Ultimates."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The ImaginateAngelia Fuwael",
+      "The ImaginateAngelia Melniel",
+      "The ImaginateAngelia Mifael",
+      "The ImaginateAngelia Mikael",
+      "The ImaginateAngelia Moriel",
+      "The ImaginateArcanaBeast KingLion",
+      "The ImaginateArcanaBeast SpadeKoala",
+      "The ImaginateBarista Coffee Pentan",
+      "The ImaginateCat Nyapurin",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "costGe": 6,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -1674,7 +1879,21 @@
    "(Once per turn, send five cores from this Nexus to the Void) Destroy an opposing Spirit with a (When Manifests) effect."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ]
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1694,7 +1913,22 @@
    "(Once per turn, send three cores from this Nexus to the Void) Destroy an opposing Cost 7 or less Spirit/Ultimate."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1872,7 +2106,11 @@
    ],
    "effect": null,
    "value": 0
-  }
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your effect, you can add it to the Hand. (Once per Turn: Same Name) When cores are sent to the Void from opposing Gr"
+  ]
  },
  {
   "id": "BS76-080",
@@ -1888,7 +2126,11 @@
    ],
    "effect": null,
    "value": 0
-  }
+  },
+  "fxComplete": false,
+  "residual": [
+   "While you control only \"Zeus\" as Nexuses, this card in Hand is unaffected by opposing effects, and becomes Cost 3 if it's the Attack Step. (Flash) Destroy two o"
+  ]
  },
  {
   "id": "BS76-082",
@@ -2024,11 +2266,59 @@
   "mechanics": [
    "Flag Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Flag Contract Advent|Butler Contract & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit/Nexus.",
-   "[LV1-2-3] {{D Assault|2}} (When Attacks) Up to twice per turn, you can send a total of three cards from your Hand and decktop to the Trash. When you've done so, this Spirit can refresh, and during this battle, you can increase the LV cost of an opposing Spirit/Nexus by +3.",
-   "During Advent [LV2-3] (When Attacks) If there are four or more cards with the same name in your Trash, you can send an opposing Life to the Reserve."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Butler Contract",
+   "turn": "YOURS",
+   "counterGe": 3,
+   "nexus": true
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HAND_DECK_TO_TRASH",
+      "n": 3,
+      "limit": 2,
+      "may": true,
+      "cost": true
+     },
+     {
+      "do": "REFRESH",
+      "may": true
+     },
+     {
+      "do": "OPP_LV_COST_UP",
+      "n": 3,
+      "pick": true,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "advented": true,
+     "trashSameGe": 4
+    }
+   }
   ]
  },
  {
@@ -2065,6 +2355,13 @@
    "Token",
    "Life manipulation"
   ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Brahma",
+   "counterGe": 7,
+   "turn": "YOURS",
+   "ultra": true
+  },
   "effects": [
    {
     "trigger": "MANIFEST",
@@ -2138,20 +2435,75 @@
       "n": 2,
       "ask": true
      }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
     ],
-    "raw": "(Flash) ULTRA MANIFEST \"Contractor Brahma\" & C7 or more (Your Turn). (Once per Turn: Same Name) By putting your Soul Core on top, +1 core to one of the targets, and summon this card from the Hand, treating all summon costs as paid. [LV1-2-3](When Manifests/Attacks) Once per turn, you can return up to two \"Generator\"/\"HermitDragon\" from your Trash to the Hand. Then, you can send out up to two of your \"Rig Avatar Dragon\" Tokens. [LV2-3](Flash)(Your Attack Step) By destroying one of your \"Creation\" family Spirits, send an opposing Life to the Trash."
+    "lv": [
+     2,
+     3
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DESTROY_OWN",
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Creation"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1
+       }
+      ]
+     }
+    ]
    }
-  ],
+  ]
+ },
+ {
+  "id": "BS76-CX01",
   "fxComplete": false,
   "residual": [
-   "[LV2-3](Flash)(Your Attack Step) By destroying one of your \"Creation\" family Spirits, send an opposing Life to the Trash"
+   "FArule",
+   "Contract Pre-Advent/Nexus [LV1] (When Deployed/Attacks) Your counter can +1. Then, you can send two cards from your decktop to the Trash. When you've done so, you can send a core from the opposing Field to the Reserve.",
+   "Contract Pre-Advent/Nexus [LV1] (Once per Turn: Same Name) When any Purple card is sent from your Hand/Deck to the Trash, you can summon from your Trash without paying the cost a Purple \"Bannerace\" family card with a cost equal or inferior to this Spirit/Nexus'."
   ],
-  "manifest": {
-   "name": "Contractor Brahma",
-   "counterGe": 7,
-   "turn": "YOURS",
-   "ultra": true
-  }
+  "contract": true
+ },
+ {
+  "id": "BS76-CX02",
+  "fxComplete": false,
+  "residual": [
+   "FArule",
+   "Soul State Contract Pre-Advent/Nexus [LV1] (Your Attack Step) (Can't Stack) When your \"Bannerace\" family Brave Spirit attacks, you can put a core from the Void to that target. Then, your counter can +1.",
+   "Contract Pre-Advent/Nexus [LV1] (When Advents/Deployed) Your counter can +1. Then, (Once per Turn: Same Name) you can discard any number of cards from your Hand. When this effect discards any Green \"Bannerace\" family card, for each card discarded via this effect, draw a card. The opponent can't activate effects via this effect."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BS76-CX03",
+  "fxComplete": false,
+  "residual": [
+   "FArule",
+   "Contract Pre-Advent/Nexus [LV1] (When Deployed/Attacks) You can send out one of your \"Platinum Bug\" Tokens. When you do, once per turn, you can send the target out putting cores from the Void onto it, equal to its LV1 cost.",
+   "Contract Pre-Advent/Nexus [LV1] When your Flag Contract Advent, or send out \"Platinum Bug\", your counter can +1. (Max. up to 10 counters.) Then, if you have Flag Contract Advented, you can destroy one of your \"Platinum Bug\". When you've done so, return an opposing Burst to the deckbottom."
+  ],
+  "contract": true
  },
  {
   "id": "BS76-X01",
@@ -2165,8 +2517,90 @@
    "count": 4,
    "bp": 5000
   },
-  "residual": [
-   "Other effects: only the Over Count BP is implemented."
+  "contractAdvent": {
+   "family": "Crimson Contract",
+   "turn": "EITHER",
+   "counterGe": 2
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "if": {
+     "advented": true,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "CORE_ALLY_LIFE_TO_SELF"
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 3,
+      "match": {
+       "name": [
+        "CrimsonDragonStar",
+        "CrimsonS",
+        "CrimsonT",
+        "Crimson Meteor Defense",
+        "Crimson Howling Effect",
+        "Crimson Lavafalls",
+        "Ruby Empty Sky",
+        "Crimson Crater",
+        "Crimson Flame"
+       ],
+       "notName": [
+        "SacredHorse Execeed-Red"
+       ]
+      },
+      "onlyCards": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true,
+         "match": {
+          "type": "Nexus"
+         }
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "bpRank": "highest"
+        }
+       ]
+      ]
+     }
+    ],
+    "oc": true,
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   }
   ]
  },
  {
@@ -2184,18 +2618,13 @@
    "turn": "YOURS",
    "seal": true
   },
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "Z"
+  },
   "effects": [
    {
     "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "if": {
-     "sealed": true
-    },
-    "optional": true,
     "actions": [
      {
       "do": "REVEAL_LIFE_RESERVE",
@@ -2207,13 +2636,49 @@
       ]
      }
     ],
-    "raw": "(Flash) SEAL MANIFEST \"Contractor Zeus\" & C6 or more (Your Turn): by sending your Soul Core from the Field/Reserve to the Life, pay one cost from the target to summon this card from the Hand. This card/Spirit is also treated as \"Z\". [During Seal][LV1-2-3] Thunder God Bombardment (When Attacks): you can reveal two cards from your decktop; among them, for each \"Zeus\"/\"Z\"/\"GodKing\", send an opposing Life to the Reserve. Add the revealed cards to the Hand. [LV2-3] Once per turn, when your Thunder God Bombardment doesn't reduce the opposing Life, you can refresh this Spirit."
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "names": [
+       "Zeus",
+       "Z",
+       "GodKing"
+      ],
+      "miss": [
+       {
+        "do": "ONCE",
+        "key": "tgb",
+        "then": [
+         {
+          "do": "REFRESH_SPIRIT",
+          "self": true,
+          "may": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit is also treated as \"Z\".",
-   "[LV2-3] Once per turn, when your Thunder God Bombardment doesn't reduce the opposing Life, you can refresh this Spirit."
   ]
  },
  {
@@ -2221,11 +2686,73 @@
   "mechanics": [
    "Seal Flag Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{SF Advent|Butler Contract & C5 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) to the Life, stack this from the Hand onto your target Spirit/Nexus.",
-   "{{Seal|During Seal}} [LV1-2-3] Banner God-Army (When Advents) You can draw two cards. Then, you can summon a Purple \"Bannerace\"/\"God-King\" family card from your Hand/Trash, without paying the cost.",
-   "{{Seal|During Seal}} [LV2-3] Banner God Strike (Your Attack Step) While your \"Bannerace\"/\"God-King\" family Spirit is attacking, the opponent can't block unless they send a core from their Life to the Void."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Butler Contract",
+   "counterGe": 5,
+   "turn": "YOURS",
+   "seal": true,
+   "nexus": true,
+   "once": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2,
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "color": "purple",
+       "family": [
+        "Bannerace",
+        "God-King"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "life",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Bannerace",
+      "God-King"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "sealed": true
+    }
+   }
   ]
  },
  {
@@ -2258,11 +2785,83 @@
   "mechanics": [
    "Seal Flag Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{SF Advent|Gale Contract & C5 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) to the Life, stack this from the Hand onto your target Spirit/Nexus.",
-   "{{Seal|During Seal}} [LV1-2-3] Grand Twinkle Soar (When Attacks) By paying two costs, refresh this Spirit. When you've done so, during this battle, all your Spirits gain +5000 BP, and the opponent can't move any cores, besides , from their Field/Grandwalker Nexuses/Trash.",
-   "During Brave [LV2-3] (Your Attack Step) Unless the opponent exhausts two non-blocking Spirits they control, they can't block."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Gale Contract",
+   "counterGe": 5,
+   "turn": "YOURS",
+   "seal": true,
+   "nexus": true,
+   "once": true
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       },
+       {
+        "do": "BP_PLUS",
+        "n": 5000,
+        "to": "own",
+        "battle": true,
+        "if": {
+         "prev": true
+        }
+       },
+       {
+        "do": "OPP_CORES_FROZEN",
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "exhaust",
+    "n": 2,
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit"
+      },
+      {
+       "type": "Ultimate"
+      }
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "selfBraved": true
+    }
+   }
   ]
  },
  {
@@ -2282,12 +2881,98 @@
   "mechanics": [
    "Seal Flag Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{SF Advent|Glow Contract & C6 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) to the Life, stack this from the Hand onto your target Spirit/Nexus.",
-   "{{Burst|After your Life is reduced}} Summon this card without paying the cost, or Seal Flag Contract Advent it. Then, you can return up to two opposing Spirits/Ultimates/Nexuses to the deckbottom.",
-   "{{Seal|During Seal}} During Advent [LV1-2-3] (When Advents/Attacks) Once per turn, this Spirit can refresh.",
-   "[LV2-3] True Fortress This refreshed Spirit is unaffected by opposing effects."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Glow Contract",
+   "counterGe": 6,
+   "turn": "YOURS",
+   "seal": true,
+   "nexus": true,
+   "once": true
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "SUMMON_SELF"
+       }
+      ],
+      [
+       {
+        "do": "ADVENT_CARD",
+        "who": "self",
+        "onto": "any"
+       }
+      ]
+     ]
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "n": 2,
+     "upTo": true,
+     "to": "deckBottom",
+     "kind": "any",
+     "may": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "rf",
+    "if": {
+     "sealed": true,
+     "advented": true
+    }
+   },
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "rf",
+    "if": {
+     "sealed": true,
+     "advented": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "selfExhausted": false
+    }
+   }
   ]
  },
  {
@@ -2311,11 +2996,70 @@
   "mechanics": [
    "Imaginate Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit is also treated as \"Imaginate\" with the \"Devotee\" family.",
-   "[LV1-2-3] {{Seal|Imaginate Seal}} (When Summoned) (Once per Turn: Same Name) You can send the (Soul Core) from your Field/Reserve to your Life. When you've done so, you can put a core from the Void to your Trash.",
-   "[LV1-2-3] This Spirit can brave ignoring Brave Conditions. {{Seal|During Seal}} Also, when your \"GodKing\"/\"Imaginate\" are destroyed by opposing effects, by drawing a card from the deckbottom, all those targets remain on the Field, exhausted."
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "Imaginate",
+   "families": [
+    "Devotee"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SEAL",
+       "from": "fieldReserve"
+      },
+      "then": [
+       {
+        "do": "VOID_TO_TRASH",
+        "n": 1,
+        "may": true
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "IGNORE_BRAVE_COND",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DRAW",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "GodKing",
+      "Imaginate"
+     ]
+    },
+    "if": {
+     "sealed": true
+    }
+   }
   ]
  },
  {
@@ -2398,27 +3142,47 @@
   "mechanics": [
    "Seal Manifest"
   ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Huracan",
+   "counterGe": 2,
+   "turn": "YOURS",
+   "seal": true
+  },
   "effects": [
    {
     "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2,
-     3
-    ],
     "actions": [
      {
       "do": "LOOT",
       "draw": 2,
       "discard": 1
      }
+    ],
+    "lv": [
+     1,
+     2,
+     3
     ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "STAMPEDE",
+      "mill": 6,
+      "any": true,
+      "sure": true
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|Seal|\"Contractor Huracan\" & C2 or more|(Your Turn)}} By sending your (Soul Core) from the Field/Reserve to the Life, pay one cost from the target to summon this card from the Hand.",
-   "{{Seal|During Seal}} [LV2-3] Roaring Stampede (When Attacks) Target and attack the opposing Spirit with the lowest cost. Also, when the blocking Spirit is depleted/destroyed, discard six cards from the opposing decktop, and target the next opposing target with lowest cost to make it block. This \"target attack/block\" effect can't be prevented by opposing effects."
   ]
  },
  {
@@ -2438,18 +3202,61 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave does not exhaust, and while in Spirit condition, can't attack or block.",
-   "[LV1] (When Summoned)",
-   "You can banish all cards from the opposing Trash, and when banished, you can send six cores from any opposing Grandwalker Nexuses to the Void.",
-   "During Left/Right Brave (When Attacks)",
-   "The opponent can't activate Burst effects.",
-   "Double Drive While this Brave is braved to \"Gale Contract\"/\"God-King\" family Spirits on the left and right, if your counter is six or more, the opponent can't use cards from their Hand."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 7000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "all": true,
+      "may": true
+     },
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "n": 6,
+      "spread": true,
+      "family": "Grandwalker",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "OPP_NO_HAND",
+      "if": {
+       "counterGe": 6,
+       "doubleDrive": {
+        "family": [
+         "Gale Contract",
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  }
 ]

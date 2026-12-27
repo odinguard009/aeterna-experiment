@@ -1146,7 +1146,12 @@
   "id": "BS19-067",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -1171,7 +1176,12 @@
   "id": "BS19-068",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1192,14 +1202,30 @@
    "Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
   ],
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "costIn": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ]
   }
  },
  {
   "id": "BS19-070",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1210,7 +1236,12 @@
   "id": "BS19-071",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -1244,7 +1275,12 @@
   "id": "BS19-072",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1270,7 +1306,12 @@
   "id": "BS19-073",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -1293,7 +1334,12 @@
   "id": "BS19-074",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1304,7 +1350,12 @@
   "id": "BS19-075",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1327,7 +1378,12 @@
   "id": "BS19-076",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1347,14 +1403,25 @@
    "Discard cards from the opposing decktop equal to this Spirit's level."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "keyword": "Charge"
+    }
+   ]
   }
  },
  {
   "id": "BS19-078",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1857,7 +1924,12 @@
   "id": "BS19-X07",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -1873,7 +1945,12 @@
   "id": "BS19-X08",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Charge",

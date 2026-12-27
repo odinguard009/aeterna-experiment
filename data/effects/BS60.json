@@ -1625,6 +1625,17 @@
    "Contract Advent"
   ],
   "fxComplete": true,
+  "contractAdvent": {
+   "family": [
+    "Thunder Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  },
   "effects": [
    {
     "trigger": "ADVENT",
@@ -1705,25 +1716,15 @@
        {
         "do": "VOID_TO_CARD",
         "n": 2,
-        "to": "anySpirit"
+        "to": "anySpirit",
+        "spread": true
        }
       ]
      }
     ],
     "raw": "During OC & During Advent [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit refreshes, and put two cores from the Void to any of your Spirits."
    }
-  ],
-  "contractAdvent": {
-   "family": [
-    "Thunder Contract"
-   ],
-   "counterGe": 3,
-   "turn": "EITHER"
-  },
-  "overCount": {
-   "count": 4,
-   "bp": 5000
-  }
+  ]
  },
  {
   "id": "BS60-032",
@@ -2238,6 +2239,7 @@
   "mechanics": [
    "Heavy Armor"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -2249,7 +2251,8 @@
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "spread": true
      },
      {
       "do": "REFRESH_SPIRIT",
@@ -2290,8 +2293,7 @@
      ]
     }
    }
-  ],
-  "fxComplete": true
+  ]
  },
  {
   "id": "BS60-042",
@@ -3454,6 +3456,7 @@
  },
  {
   "id": "BS60-067",
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -3480,7 +3483,8 @@
          "blue"
         ]
        }
-      }
+      },
+      "spread": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) If you control any Blue Nexus, you can put two cores from the Void to any of your \"Proximate\" family Spirits."
@@ -3493,8 +3497,7 @@
      3
     ]
    }
-  ],
-  "fxComplete": true
+  ]
  },
  {
   "id": "BS60-068",
@@ -3502,6 +3505,17 @@
    "Contract Advent"
   ],
   "fxComplete": true,
+  "contractAdvent": {
+   "family": [
+    "Azure Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -3526,7 +3540,8 @@
       },
       "if": {
        "prev": true
-      }
+      },
+      "spread": true
      }
     ],
     "raw": "Flash - {{Contract Advent|Azure Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
@@ -3557,7 +3572,8 @@
       },
       "if": {
        "prev": true
-      }
+      },
+      "spread": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned/Advents) Destroy an opposing Cost 8 or less Spirit/Ultimate. This effect can't be prevented by opposing effects. When this effect destroys, put two cores from the Void to any of your \"Azure Wave\" family Spirits.",
@@ -3585,18 +3601,7 @@
     "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can destroy an opposing Spirit with the highest cost.",
     "spiritOnly": true
    }
-  ],
-  "contractAdvent": {
-   "family": [
-    "Azure Contract"
-   ],
-   "counterGe": 3,
-   "turn": "EITHER"
-  },
-  "overCount": {
-   "count": 6,
-   "bp": 5000
-  }
+  ]
  },
  {
   "id": "BS60-069",
@@ -3613,7 +3618,8 @@
       "do": "VOID_TO_CARD",
       "n": 2,
       "to": "anyCard",
-      "may": true
+      "may": true,
+      "spread": true
      },
      {
       "do": "VOID_TO_CARD",
@@ -4931,27 +4937,29 @@
   "id": "BS60-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) All your \"Scarlet Flame\" family Spirit/Nexus/Magic's \"BP destruction effects\" can't be prevented by opposing White effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and you draw a card. The opponent can't activate Nexus effects due to this draw."
   ],
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS60-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When \"Blood Crystal\" family cards are discarded from your deck, your counter +1. Also, your deck is unaffected by opposing \"cards can't be discarded from deck\" effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Summoned/Attacks) You can discard a card from your decktop. Then, if you have four counters or more, you can send a core from any opposing Spirit to the Reserve."
   ],
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS60-CX03",
@@ -5010,7 +5018,8 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-CX04",
@@ -5080,7 +5089,8 @@
   "overCount": {
    "count": 4,
    "bp": 7000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-CX05",
@@ -5150,7 +5160,8 @@
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-CX06",
@@ -5214,7 +5225,8 @@
   "overCount": {
    "count": 3,
    "bp": 6000
-  }
+  },
+  "caSoul": true
  },
  {
   "id": "BS60-X01",

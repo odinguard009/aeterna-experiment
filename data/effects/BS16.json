@@ -676,7 +676,12 @@
   "id": "BS16-055",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -687,9 +692,14 @@
   "id": "BS16-056",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Supreme Hero",
-    "Great General"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -725,7 +735,12 @@
   "id": "BS16-057",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "highSpeed": true,
   "effects": [
@@ -747,7 +762,12 @@
   "id": "BS16-058",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -762,7 +782,12 @@
   "id": "BS16-059",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -782,9 +807,14 @@
   "id": "BS16-060",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Supreme Hero",
-    "Great General"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -993,10 +1023,37 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}} If your Life is at three or less, summon this Spirit card.",
-   "Flash- Violent High Speed (Either Attack Step) When there are five or more cores in your Trash, by putting all cores from your Trash to your Field/Reserve in any way you like, summon this Spirit card from your Hand, without paying the cost."
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "if": {
+    "lifeLe": 3
+   },
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "trashCoresGe": 5
+    },
+    "actions": [
+     {
+      "do": "TRASH_CORES_BACK",
+      "summon": true
+     }
+    ]
+   }
   ]
  },
  {

@@ -1105,7 +1105,8 @@
       "do": "VOID_TO_CARD",
       "n": 2,
       "to": "anySpirit",
-      "may": true
+      "may": true,
+      "spread": true
      },
      {
       "do": "REMOVE_OPP_TRASH",
@@ -1188,7 +1189,8 @@
     },
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You can put two cores from the Void to this Spirit. Then, if you control any \"Contractor Hermes\", the opponent puts a card from their Hand to their Removed Zone. If that's a Cost 3 or less card, your counter +2."
@@ -2577,8 +2579,11 @@
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 15000,
-      "thenDraw": 1
+      "bpLe": 15000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Destroyed) If you control any \"Contractor Gaia\", destroy an opposing 15000 BP or less Spirit/Ultimate, and draw a card. After this effect resolves, if you have eight counters or more, activate this effect once and only once more."
@@ -2595,8 +2600,11 @@
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 15000,
-      "thenDraw": 1
+      "bpLe": 15000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Destroyed) If you control any \"Contractor Gaia\", destroy an opposing 15000 BP or less Spirit/Ultimate, and draw a card. After this effect resolves, if you have eight counters or more, activate this effect once and only once more."
@@ -3398,7 +3406,8 @@
    "Then, destroy an opposing Spirit/Ultimate with a cost equal or inferior to your number of counters.",
    "Contract Field [LV2]",
    "While every card in your Trash is in \"Devotee\"/\"Roaring Azure\"/\"Grandwalker\" families, for both players, instead of exhausting Spirits/Ultimates to attack/block, heavy exhaust them."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS69-NX01",

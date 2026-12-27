@@ -1175,8 +1175,13 @@
   "id": "BS65-061",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "effects": [
@@ -1220,10 +1225,15 @@
   "id": "BS65-062",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Blood Crystal"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1271,8 +1281,13 @@
   "id": "BS65-063",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1285,10 +1300,15 @@
   "id": "BS65-064",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1300,8 +1320,13 @@
   "id": "BS65-065",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Artificial Contract"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Contract"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1314,10 +1339,15 @@
   "id": "BS65-066",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Azure Wave"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1544,14 +1574,70 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision Flash - (It can be activated while on Field)",
-   "█ By discarding this card, during this turn, give an opposing Spirit -5000 BP, and return it to the deckbottom if its BP is brought to 0.",
-   "Flash",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", reveal three cards from your decktop.",
-   "Return them to the decktop or deckbottom one by one.",
-   "Then, put this card onto your Field."
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REVEAL_SORT",
+     "n": 3,
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true
+     }
+    ]
+   }
   ]
  },
  {
@@ -1559,15 +1645,84 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision Flash - (It can be activated while on Field)",
-   "█ (Can't use in Your Turn) By discarding this card, during this battle, an opposing Spirit/Ultimate is fixed as having zero symbols.",
-   "Main",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", reveal four cards from your decktop.",
-   "Among them, add a \"Golden Cloud\" family Spirit card/Brave card to the Hand.",
-   "Return any remaining cards to the deckbottom.",
-   "Then, put this card onto your Field."
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REVEAL_PICK",
+     "n": 4,
+     "match": {
+      "family": [
+       "Golden Cloud"
+      ],
+      "typeAny": [
+       "Spirit",
+       "Brave"
+      ]
+     },
+     "rest": "bottom",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "SYMBOLS_ZERO_OPP",
+      "pick": true,
+      "ult": true,
+      "battle": true
+     }
+    ],
+    "if": {
+     "oppTurn": true
+    }
+   }
   ]
  },
  {
@@ -1692,57 +1847,113 @@
   "id": "BS65-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Opposing Attack Step) While there are two or more \"Blood Crystal\" family cards in your Removed Zone, your Life can't be reduced by opposing effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can put a Cost 7 or less \"Blood Crystal\" family card from your Hand onto the Removed Zone. Activate one of the (When Attacks) effects written on that card you put via this effect as this Spirit's effect, ignoring During Brave and levels."
   ],
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS65-CX02",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] When you're using \"Golden Cloud\" family Magic card, fulfill one of its reduction symbols. After that Magic effect resolves, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks) You can immediately use one of the Main/Flash effects of a Magic card with Vision that has a cost equal or inferior to this Spirit's from your Hand, without paying the cost."
   ],
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS65-CX03",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1. (Max. +6) Also, for every ten cards in the opposing Trash, this Sprit gains an extra Blue symbol.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's, and discard two cards from the opposing decktop."
   ],
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS65-CX04",
-  "fxComplete": false,
-  "residual": [
-   "CArule",
-   "{{Sumcon|You control no Spirits & have 0 Spirit cards in your Trash}}",
-   "Contract Pre-Advent/Ultimate [LV3][LV4]",
-   "Once per turn, when your Ultimate Trigger hits, you can refresh an Ultimate you control, and you can send the  from your Trash to the Reserve.",
-   "Contract Pre-Advent/Ultimate [LV3][LV4] (When Attacks)",
-   "The opponent can't activate Burst effects.",
-   "Also, your counters +2, and put a core from the Void to any of your Ultimates."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true,
+  "summonIf": {
+   "spiritsLe": 0,
+   "trashLe": {
+    "n": 0,
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "UT_HIT",
+    "lv": [
+     3,
+     4
+    ],
+    "caSrc": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "type": "Ultimate"
+      },
+      "may": true
+     },
+     {
+      "do": "TRASH_SOUL_TO_RESERVE",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Ultimate"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS65-X02",
@@ -1765,16 +1976,63 @@
   "mechanics": [
    "Reverse Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Reverse Contract Advent|\"The PartnerBug Gataru\" & C7 or more|(Your Attack Step)}} (Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.",
-   "During OC [LV1][LV2][LV3] (When Advents) You can discard a card from your decktop. You can summon a \"Jade Thunder\" family card from among them, without paying the cost. When summoned via this effect, after this effect resolves, you can activate the same effect again. (Max. 4 times extra)",
-   "During OC [LV1][LV2][LV3] (When Attacks) Once per turn, you can return two opposing exhausted Spirits/Ultimates to the deckbottom."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 7,
    "bp": 13000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "PartnerBug Gataru"
+   ],
+   "counterGe": 7,
+   "turn": "YOUR_ATTACK",
+   "rev": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL_SUMMON",
+      "match": {
+       "family": [
+        "Jade Thunder"
+       ]
+      },
+      "max": 5
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "n": 2
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "once": true,
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS65-X05",
@@ -1829,10 +2087,15 @@
   "id": "BS65-X07",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Blood Crystal"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -1848,8 +2111,13 @@
   "id": "BS65-X08",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -1865,10 +2133,15 @@
   "id": "BS65-X09",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Azure Wave"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -1901,11 +2174,69 @@
   "mechanics": [
    "High Speed - Mystery"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed - Mystery Including being in Soul State/pre-advent condition, while you control any \"The PartnerBug Gataru\", you can summon this card from the Hand by paying costs from your Reserve, or paying costs from your count to your Trash such that your count won't be less than four.",
-   "[LV1][LV2] (When Summoned) Heavy exhaust an opposing Spirit/Ultimate. Then, if you have 6 counters or more, refresh all your “Gataru”/“Grün∴Baum\".",
-   "[LV2] (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "countKeep": 4
+     }
+    ],
+    "zone": "hand",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "hasNameAny": "PartnerBug Gataru"
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "name": [
+        "Gataru",
+        "Grün∴Baum"
+       ]
+      },
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Jade Thunder"
+     ]
+    }
+   }
   ]
  },
  {

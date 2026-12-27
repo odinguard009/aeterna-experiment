@@ -112,8 +112,13 @@
   "fxComplete": true,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Zombie"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Zombie"
+     ]
+    }
    ]
   },
   "effects": [

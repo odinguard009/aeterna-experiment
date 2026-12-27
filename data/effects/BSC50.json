@@ -320,7 +320,12 @@
   "id": "BSC50-019",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -334,7 +339,12 @@
   "id": "BSC50-020",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -348,7 +358,12 @@
   "id": "BSC50-021",
   "brave": {
    "bp": 2000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -361,7 +376,12 @@
   "id": "BSC50-022",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -417,7 +437,12 @@
   "id": "BSC50-023",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -431,7 +456,12 @@
   "id": "BSC50-024",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -446,7 +476,12 @@
   "id": "BSC50-025",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -460,7 +495,12 @@
   "id": "BSC50-026",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -474,7 +514,12 @@
   "id": "BSC50-027",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -487,7 +532,12 @@
   "id": "BSC50-028",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -499,7 +549,12 @@
   "id": "BSC50-029",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -551,7 +606,12 @@
   "id": "BSC50-030",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -601,6 +661,145 @@
     }
    }
   }
+ },
+ {
+  "id": "BSC50-CX01",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Astral Deity/Galaxian & Cost 3 or more, \"LT\") (Brave) (Astral Deity/Devotee & Nexus)}}",
+   "◆When your target Spirit/Brave/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1][LV2] (Your Main Step)",
+   "(Once per turn, send three cores from this Nexus to the Void) Your counters +3. Then, you can summon a Red \"Astral Deity\" family card, or a \"Devotee\" family Brave card from your Hand, treating all reduction symbols as fulfilled.",
+   "Contract Field [LV2] (Start of Your Attack Step)",
+   "(Can't Stack) Besides (Soul Core), send up to one core for every counter you have from your Trash to any of your \"Apollo\"/\"LT\" Spirits/Nexuses. When four or more cores are sent via this effect, you can draw a card."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC50-CX02",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Superstar/Astral Dragon & Cost 3 or more) (\"Bashin Dan\" & Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "This card/Nexus is also treated as \"Viole Mai\".",
+   "Contract Field [LV1]",
+   "(At least three cores on this Nexus) Your \"Astral Dragon\"/\"Superstar\" family effects that target the opposing Field are treated as colorless, and the limit of their \"BP Destruction effects\" increase by +5000.",
+   "{{cs|3}} [LV1] (Your Main Step)",
+   "(Once per turn, send three cores from this Nexus to the Void) Either return a \"Wurm\" from your Trash to your Hand, or deploy a \"Bashin Dan\"/\"Viole Mai\" from your Trash by paying one cost."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC50-CX03",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Astral Deity/Galaxian & Cost 3 or more, \"LT\") (Brave) (Astral Deity/Devotee & Nexus)}}",
+   "◆When your target Spirit/Brave/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|4}} [LV1][LV2] Flash -",
+   "(Once per turn, send four cores from this Nexus to the Void) You can reveal one card from your decktop. If that's a White \"Astral Soul\"/\"Astral Deity\" family card, you can summon it, without paying the cost. Add any remaining card to the Hand. Core Charge doesn't activate via this effect. Then, (Once per Turn: Same Name), your counters +4.",
+   "Contract Field [LV2]",
+   "When the \"Hand/Deck Returning\" effects of your \"Strike\" would activate, by exhausting this Nexus, that effect can't be prevented by opposing effects."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC50-X02",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Barone",
+   "counterGe": 6,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white",
+      "yellow"
+     ]
+    }
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 2,
+       "name": "Barone",
+       "to": "spirit"
+      },
+      "then": [
+       {
+        "do": "OPP_NO_END_ATTACK_TURN"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "exSide": "any",
+    "cause": "all",
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "exSide": "any",
+    "cause": "all",
+    "other": true,
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC50-XV01",

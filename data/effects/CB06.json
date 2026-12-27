@@ -124,7 +124,32 @@
   "id": "CB06-069",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Kiva Kiva Form",
+      "Decade Kiva",
+      "Kamen Rider Dark Kiva",
+      "Kamen Rider Kiva Basshaa Form",
+      "Kamen Rider Kiva Basshaa Form［2］",
+      "Kamen Rider Kiva Dogabaki Form",
+      "Kamen Rider Kiva Dogabaki Form［2］",
+      "Kamen Rider Kiva Dogga Form",
+      "Kamen Rider Kiva Dogga Form［2］",
+      "Kamen Rider Kiva Emperor Form",
+      "Kamen Rider Kiva Emperor Form［2］",
+      "Kamen Rider Kiva Flight Style",
+      "Kamen Rider Kiva Garulu Form",
+      "Kamen Rider Kiva Garulu Form［2］",
+      "Kamen Rider Kiva Kiva Form",
+      "Kamen Rider Kiva Kiva Form［2］",
+      "The StrangeFangShinobi Kurokiba",
+      "The WindFangHeadKnight Ookibateus"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -140,7 +165,12 @@
   "id": "CB06-070",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

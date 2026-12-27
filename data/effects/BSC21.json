@@ -3,7 +3,12 @@
   "id": "BSC21-004",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15,7 +20,12 @@
   "id": "BSC21-005",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -29,7 +39,12 @@
   "id": "BSC21-006",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41,7 +56,12 @@
   "id": "BSC21-007",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -55,7 +75,12 @@
   "id": "BSC21-008",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -67,7 +92,12 @@
   "id": "BSC21-009",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -80,7 +110,12 @@
   "id": "BSC21-010",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -94,7 +129,12 @@
   "id": "BSC21-011",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -107,7 +147,12 @@
   "id": "BSC21-012",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -118,10 +163,38 @@
   ]
  },
  {
+  "id": "BSC21-X02",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Catl|All Color}} (When Attacks)",
+   "By sending (Soul Core)(Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts.",
+   "[LV1][LV2]",
+   "When Braved [LV2] (When Battles)",
+   "At the end of battle, once per turn, if this Spirit is braved with two Braves, refresh this Spirit."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 2
+   }
+  ]
+ },
+ {
   "id": "BSC21-X04",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

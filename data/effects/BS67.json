@@ -319,10 +319,41 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 }} During Set (End of Your Attack Step) Once per turn, you can summon a Cost 5 or less Spirit card with \"Curse\"-named effects from your Trash, without paying the cost.",
-   "{{ii|Cost 3 or less}} (Either Attack Step) You can summon/set this card from the Trash when your Cost 3 or less Spirit is destroyed."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "purple": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "END_ATTACK",
+    "zone": "mirage",
+    "optional": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costLe": 5,
+       "keyword": "~Curse"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "match": {
+     "costLe": 3,
+     "type": "Spirit"
+    },
+    "mirage": true
+   }
   ]
  },
  {
@@ -737,7 +768,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "BLOCKS",
@@ -755,7 +787,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -1429,15 +1462,25 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
   "id": "BS67-064",
   "brave": {
    "bp": 1000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1450,10 +1493,15 @@
   "id": "BS67-065",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Judgment"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Judgment"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -1480,8 +1528,13 @@
   "id": "BS67-066",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "effects": [
@@ -1523,8 +1576,13 @@
   "id": "BS67-067",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -1540,10 +1598,15 @@
   "id": "BS67-068",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1555,7 +1618,12 @@
   "id": "BS67-069",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Burst"
@@ -1794,16 +1862,73 @@
  },
  {
   "id": "BS67-CP04",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Ultra Contract Advent|\"The Zero Partner, Wiz\" & C8 or more|(Your Turn)}} (Once per Turn: Same Name) By stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition, send your (Soul Core) to this Spirit.",
-   "Ultra Excite (Once per Turn: Same Name) At the end of the battle of your \"Zero Contract\" family Spirit, you can return this card from your Trash to the Hand.",
-   "During OC & During Advent [LV1][LV2][LV3] (When Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. When you've done so, this Spirit can refresh. While braved to a Brave, this \"return to deck\" effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 8,
    "bp": 7000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Zero Partner, Wiz"
+   ],
+   "counterGe": 8,
+   "turn": "YOURS",
+   "over": true
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "excite",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "selfBraved": true
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS67-CP05",
@@ -1838,40 +1963,43 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your \"Blood Crystal\" family Spirit attacks, your counter +2 (Max. up to 10 counters). At the end of that Spirit's battle, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
   ],
   "overCount": {
    "count": 10,
    "bp": 10000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS67-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Opposing End Step) (Can't Stack) Your counter +1. Also, during this turn, if your Life wasn't reduced, your counter +2, and if you control this Spirit, draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Opposing Attack Step) This Spirit can block while exhausted. Also, while you have seven counters or more, when the opposing Spirit/Ultimate that this Spirit blocks is depleted/destroyed, send an opposing Life to the Reserve."
   ],
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS67-CX03",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash If the topmost card of your deck is facedown, flip it face-up (If that card is no longer the topmost card, flip it facedown). Then, once per turn, your counter +1, draw a card, then return a card from your Hand to decktop, face-up.",
    "Contract Pre-Advent/Spirit [LV1][LV2] When drawing a face-up \"Golden Cloud\" family card with a cost equal or inferior to your number of counters from your deck, instead of adding it to the Hand, you can summon it by paying one cost."
   ],
   "overCount": {
    "count": 4,
    "bp": 6000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS67-RV001",
@@ -2038,8 +2166,13 @@
   "id": "BS67-X10",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -2056,8 +2189,13 @@
   "id": "BS67-X11",
   "brave": {
    "bp": 7000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -2074,8 +2212,13 @@
   "id": "BS67-X12",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -2146,11 +2289,114 @@
   "mechanics": [
    "Heavenly Light"
   ],
-  "fxComplete": false,
-  "residual": [
-   "The cost of this face-up card in your deck becomes Cost 5.",
-   "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) For every three counters you have, return a \"Golden Cloud\" family Magic card from your Trash to the Hand. Including being in Soul State/pre-advent condition, if you control any \"Petit Feaniel\", change the \"Magic card\" written on this effect to \"card\".",
-   "[LV2][LV3] Heavenly Light (Either Attack Step) (Can't Stack) At the end of the battle which you used any Magic card, return a \"Golden Cloud\" family Spirit card/Magic card from your Trash to the Hand."
+  "fxComplete": true,
+  "deckCost": 5,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ]
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      },
+      "if": {
+       "anyIf": [
+        {
+         "haveSoul": {
+          "name": [
+           "Petit Feaniel"
+          ]
+         }
+        },
+        {
+         "hasNameUnder": "Petit Feaniel"
+        }
+       ]
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ],
+       "type": "Magic"
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      },
+      "if": {
+       "not": {
+        "anyIf": [
+         {
+          "haveSoul": {
+           "name": [
+            "Petit Feaniel"
+           ]
+          }
+         },
+         {
+          "hasNameUnder": "Petit Feaniel"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true
+   },
+   {
+    "trigger": "BATTLE_OVER",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Magic"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "if": {
+     "attackStep": true,
+     "battleMagic": {
+      "type": "Magic"
+     }
+    }
+   }
   ]
  },
  {

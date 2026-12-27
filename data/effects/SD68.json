@@ -130,14 +130,14 @@
       "anyOf": [
        {
         "type": "Nexus",
-        "family": [
-         "Grandwalker"
-        ],
         "name": [
          "Apollon"
         ],
         "notName": [
          "Apollonia"
+        ],
+        "familyAll": [
+         "Grandwalker"
         ]
        },
        {
@@ -229,6 +229,21 @@
     }
    ]
   }
+ },
+ {
+  "id": "SD68-CX01",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Astral Dragon/Devotee/Concluser & Cost 3 or more)}}",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|2}} [LV1][LV2] Flash -",
+   "(Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, if it's the Attack Step, ignoring \"BP+\" and \"give +BP\" effects, destroy an opposing 7000 BP or less Spirit/Ultimate.",
+   "Contract Field [LV2] (Your Attack Step)",
+   "(Can't Stack) When your \"Astral Dragon\" family Spirit attacks, you can reveal a card from your decktop. If it's a \"Devotee\"/\"Concluser\" family card, send an opposing Life to the Reserve. Add the revealed card to the Hand."
+  ],
+  "contract": true
  },
  {
   "id": "SD68-RV001",

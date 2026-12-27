@@ -110,28 +110,29 @@ FX_ACTIONS.MAGIC_RELIEF_EXHAUST = { chk: a => Object.keys(a).every(k => ['do', '
 /* v529 STATIC COST_PLUS {n, match}: "(Either Attack Step) the cost of every <match> Spirit in refreshed state you control gets +n" (BS73-070). ccost(card, inst) is the printed cost plus this bonus; fxMatch costGe/costLe read it (a direct CARDS[].cost check elsewhere does not). */
 STATIC_FLAGS.push('COST_PLUS');
 /* a Nexus combined with a Saga Brave also has the Brave's Family (manual p. 38-39); a braved Spirit does not (p. 35) */
-const cfam = (card, inst) => (card.families || []).concat(inst && inst.brave && card.type === 'Nexus' && CARDS[inst.brave.id] ? CARDS[inst.brave.id].families || [] : []);
+const cfam = (card, inst) => (card.families || []).concat(card.alsoNamed && card.alsoNamed.families || [], inst && inst.brave && card.type === 'Nexus' ? bravesOf(inst).flatMap(b => CARDS[b.id].families || []) : []);
 /* a combined Spirit / Nexus also has its Brave's colours and symbols (official Q&A BS12-X04, BS51-084; manual p. 33-34) */
 function ccolors(card, inst) {
   if (inst && noColNow(inst)) return [];
-  const own = card.colors || [card.symbol], b = inst && inst.brave && CARDS[inst.brave.id];
-  return b ? [...new Set(own.concat(b.colors || [b.symbol]).filter(x => COLORS.includes(x)))] : own;
+  const own = card.colors || [card.symbol], B = bravesOf(inst).map(b => CARDS[b.id]);
+  return B.length ? [...new Set(own.concat(B.flatMap(b => b.colors || [b.symbol])).filter(x => COLORS.includes(x)))] : own;
 }
 let _csym = false;      // re-entrancy guard: attackSymbols reads static effects, whose match may ask for a symbol count again
 function csymbols(card, inst) {
-  const plain = (card.symbols || 0) + (inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].symbols || 0 : 0);
+  const plain = (card.symbols || 0) + bravesOf(inst).reduce((n, b) => n + (CARDS[b.id].symbols || 0), 0);
   if (_csym || !inst || !G || !(G.p.player.spirits.includes(inst) || G.p.opponent.spirits.includes(inst))) return plain;
   _csym = true; try { return attackSymbols(inst); } finally { _csym = false; }
 }
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
-  const bc = !noBrave && inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
+  const own = card.costLife && inst && G && [G.p.player, G.p.opponent].find(q => q && q.spirits.includes(inst)), cost = own ? own.life : card.cost;      // card field costLife: "this card's cost is the same as your Life"
+  const bc = noBrave ? 0 : bravesOf(inst).reduce((n, b) => n + (braveCost0(b, inst) ? 0 : CARDS[b.id].cost || 0), 0);      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
-  if (!inst || !G || G.step !== 5) return card.cost + bc;
-  const turnUp = costPlusTurn(card, inst);
-  if (card.type !== 'Spirit') return card.cost + turnUp + bc;
-  const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
+  if (!inst || !G || G.step !== 5) return cost + bc;
+  const turnUp = costPlusTurn(card, inst) + (inst.costUpT && inst.costUpT.t === G.turnNo ? inst.costUpT.n : 0);      // COST_UP_SELF
+  if (card.type !== 'Spirit') return cost + turnUp + bc;
+  const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return cost + bc;
   let n = turnUp; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && (!e.if || fxIf(p, G.p[other(p.key)], e.if, { selfInst: f })) && (e.to === 'self' ? f === inst : e.match.name ? fxMatch(card, { name: e.match.name, notName: e.match.notName }, inst) : !inst.exhausted && (card.families || []).some(x => (e.match.family || []).includes(x)))) n += e.n;      // to self: exhausted too (BSC49-019)
-  return card.cost + n + bc;
+  return cost + n + bc;
 }
 
 /* v530 Field Flash: a resolved Magic marked inst.toBottom goes to the deckbottom, inst.toField onto the Field (p.fieldMag, activatable via zone:'field' ACTIVATE; cost {discardSelf:true} moves it to the Trash). */
@@ -167,7 +168,7 @@ FX_ACTIONS.BOUNCE_ALL_OTHERS = { chk: a => Object.keys(a).every(k => ['do', 'if'
 
 /* v567 Change (183 cards; BSC48-X09, BSC48-052): a Spirit with magic.change {cost, reduction} is used from the Hand in Flash like a Magic card (alsoMagic) at the Change's own cost/reduction (changeView + effCostM stand in for effCost on every Magic-side cost check).
    CHANGE_SELF {pay}: "pay N cost to use this card's Change from the Hand/Trash" (castMagic with the cost already paid). CHANGE_REPLACE {family, costLe}: "after this effect resolves, either discard this card, or replace one of your <family> Spirits (cost N or less) with this card in refreshed state":
-   chooses the Spirit now (inst.chg), changeRep swaps it in when castMagic puts the card to rest (the replaced Spirit goes to the Trash with its Brave/under cards, its cores stay). A Change Spirit entering this way is not summoned. */
+   chooses the Spirit now (inst.chg), changeRep swaps it in when castMagic puts the card to rest (swapPlaces in 02o: the replaced Spirit goes where this card came from). soul:true: also a card in Soul State. A Change Spirit entering this way is not summoned. */
 const _chgView = new WeakMap();
 function changeView(card) {
   const ch = card.magic && card.magic.change; if (!ch) return card;
@@ -175,18 +176,15 @@ function changeView(card) {
   return v;
 }
 const effCostM = (p, card) => effCost(p, changeView(card));
-const _chgCands = (p, a) => p.spirits.filter(s => !isUlt(s) && (a.match ? fxMatch(CARDS[s.id], a.match) : cfam(CARDS[s.id], s).includes(a.family)) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe));      // match: read on the printed card ("original cost")
+const _chgCands = (p, a) => p.spirits.filter(s => !p.limbo || buddyFits(p, p.limbo, s)).concat(a.soul ? p.soulState.filter(s => CARDS[s.id].type === 'Spirit' && soulPool(p) >= 1) : []).filter(s => !isUlt(s) && (a.costGe == null || (a.soul && p.soulState.includes(s) ? CARDS[s.id].cost : ccost(CARDS[s.id], s)) >= a.costGe) && (a.match ? fxMatch(CARDS[s.id], a.match) : cfam(CARDS[s.id], s).includes(a.family)) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe));      // match: read on the printed card ("original cost")
 function changeRep(p, inst) {
   const t = inst.chg; inst.chg = null;
+  if (t && p.soulState.includes(t)) {      // Super Transform with a card in Soul State: the new Spirit takes its Lv1 cores (then any number) from the Reserve / the Field
+    removeFrom(p.soulState, t); t.inSoulState = false; fdDrop(p, t); swapOut(p, t, inst.chgZone); Object.assign(inst, { cores: 0, soul: false, exhausted: false, heavy: false, bpMod: 0, fxUsed: {}, viaFx: true, summonedTurn: G.turnNo, under: [] });
+    p.spirits.push(inst); overCores(p, inst); inst.soulIn = true; log(`${CARDS[inst.id].name} changes places with ${CARDS[t.id].name} (Soul State).`); checkDepletion(p); io.view({ type: 'board' }); return;
+  }
   if (!t || !p.spirits.includes(t)) return magicToTrash(p, inst);
-  const i = p.spirits.indexOf(t);
-  inst.cores = t.cores; inst.soul = t.soul; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.bpMod = 0; inst.fxUsed = {}; inst.viaFx = true; inst.summonedTurn = t.summonedTurn; inst.under = []; inst.brave = t.brave; t.brave = null;
-  for (const u of t.under) { u.under = []; p.trash.push(u); }
-  t.under = []; t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0;
-  p.spirits[i] = inst; p.trash.push(t);
-  if (G.attacker === t) G.attacker = inst; if (G.blocker === t) G.blocker = inst;
-  if (inst.brave) braveRecheck(p, inst);
-  log(`${CARDS[inst.id].name} replaces ${CARDS[t.id].name} (Change; the cores stay, refreshed).`); checkDepletion(p); io.view({ type: 'board' });
+  swapPlaces(p, t, inst, inst.chgZone, true);
 }
 FX_ACTIONS.CHANGE_SELF = { chk: a => Number.isInteger(a.pay) && a.pay >= 0 && a.pay <= 5 && Object.keys(a).every(k => ['do', 'if', 'pay'].includes(k)),
   txt: a => `pay ${a.pay} cost to use the Change of this card from the Hand/Trash`,
@@ -196,14 +194,14 @@ FX_ACTIONS.CHANGE_SELF = { chk: a => Number.isInteger(a.pay) && a.pay >= 0 && a.
     if (a.pay && !(await payInvokeCost(c.p, c.src, { pay: a.pay }))) return;
     log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'uses' : 'use'} its Change.`);
     c.ctx.did = true; await castMagic(c.p, { inst: c.src, target: null, plan: null, ctx: 'flash', free: true }); io.view({ type: 'board' }); } };
-FX_ACTIONS.CHANGE_REPLACE = { chk: a => (a.match != null ? a.family == null && hasMatch(a.match) : typeof a.family === 'string') && (a.costLe == null ? a.match != null : Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30) && Object.keys(a).every(k => ['do', 'if', 'family', 'match', 'costLe'].includes(k)),
+FX_ACTIONS.CHANGE_REPLACE = { chk: a => (a.match != null ? a.family == null && hasMatch(a.match) : typeof a.family === 'string') && (a.costLe == null ? a.match != null : Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30) && (a.costGe == null || (Number.isInteger(a.costGe) && a.costGe >= 1 && a.costGe <= 30)) && (a.soul == null || a.soul === true) && Object.keys(a).every(k => ['do', 'if', 'family', 'match', 'costLe', 'costGe', 'soul'].includes(k)),
   txt: a => `after this effect resolves, either discard this card, or replace one of your ${a.costLe != null ? `Cost ${a.costLe} or less ` : ''}${a.match ? _matchTxt(a.match) : `"${a.family}" `}Spirits with this card in refreshed state`,
   can: (c, a) => CARDS[c.src.id].type !== 'Magic' && c.p.limbo === c.src && _chgCands(c.p, a).length > 0,
   run: async (c, a) => {
     c.ctx.did = false; if (!FX_ACTIONS.CHANGE_REPLACE.can(c, a)) return;
     const L = _chgCands(c.p, a); let t;
     if (c.p.cpu) t = L.slice().sort((x, y) => bpOf(x) - bpOf(y))[0];
-    else { const uid = await pickFromField({ text: `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Replace one of your Spirits with this card (Change), or discard it.`, uids: L.map(x => x.uid), buttons: [{ label: 'Discard this card', cls: 'cancel', value: 'none' }] }, c.p.key); t = L.find(x => x.uid === uid); }
+    else { const S = L.filter(x => c.p.soulState.includes(x)); const uid = await pickFromField({ text: `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Replace one of your Spirits with this card, or discard it.`, uids: L.filter(x => !S.includes(x)).map(x => x.uid), buttons: S.map(x => ({ label: `${CARDS[x.id].name} (Soul State)`, cls: 'purple', value: x.uid })).concat([{ label: 'Discard this card', cls: 'cancel', value: 'none' }]) }, c.p.key); t = L.find(x => x.uid === uid); }
     if (t) { c.src.chg = t; c.ctx.did = true; } } };
 FX_ACTIONS.CHANGE_BOUNCE_OPP = { chk: a => a.to === 'deckBottom' && (a.noNexus == null || a.noNexus === true) && Object.keys(a).every(k => ['do', 'if', 'to', 'noNexus'].includes(k)),
   txt: () => 'return an opposing Spirit/Nexus/Burst to the deckbottom',

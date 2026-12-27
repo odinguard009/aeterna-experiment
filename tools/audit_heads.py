@@ -72,6 +72,7 @@ def audit(c, r):
     jp = re.sub(r'\[Lv[^\]]*\]', '', ''.join(r['textJp']).translate(str.maketrans('０１２３４５６７８９', '0123456789')))
     fx = json.dumps([effs, c.get('magic'), c.get('burst'), c.get('handCost'), c.get('highSpeedIf')], ensure_ascii=False)      # handCost holds the cost-change condition (v198)
     for m in sorted(set(re.findall(r'\d{4,5}', jp))):
+        if '"BUNSHIN"' in fx and m == '3000': continue      # the Bunshin Spirit's own BP, fixed in the engine
         if '"NEXUS_AS_SPIRIT"' in fx and m in ('5000', '7000'): continue      # v154 NEXUS_AS_SPIRIT: the Nexus' LV1 5000 / LV2 7000 BP are fixed in the engine
         alts = [m, str(int(m) + 1)] + ([str(int(m) // 1000)] if c.get('type') == 'Magic' else [])      # N+1: "BP N or less" stored as selfBpGe N+1 under not
         if not any(re.search(r'(?<![\d.])%s(?![\d])' % x, fx) for x in alts):
@@ -82,6 +83,7 @@ def audit(c, r):
     dos = re.findall(r'"do": "(\w+)"', fx)  # N copies of one action also encode "N spirits"
     have |= {str(dos.count(d)) for d in set(dos)} | {str(dos.count(d) // 2) for d in set(dos)}  # a branch pair (if / else) halves it
     have |= {str(int(n) + 1) for n in re.findall(r'"oppNexusGe": (\d+)', fx)}      # an "opponent controls N Nexus" check that follows a Nexus destroy stores N-1 (BS53-067)
+    if '"BARRIER"' in fx: have.add('3')      # at most three Barrier cards, fixed in the engine
     if '"DESTROY_OPP_DOWN_TO_OWN"' in fx: have.add('2')      # the action itself needs 2+ own Spirits (v321)
     for m in sorted(set(re.findall(r'(\d+)(?=[枚体個点つ])', body)) - {'1'} - have):
         probs.append('count %s in the text is not a number in the compiled effect' % m)

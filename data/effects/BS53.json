@@ -994,7 +994,24 @@
    "When you are summoning a \"Primal\" & \"Fighting Spirit\" family Spirit card, fill three of its  reduction symbols."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Primal"
+     ],
+     "familyAll": [
+      "Fighting Spirit"
+     ]
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1300,7 +1317,22 @@
    "While your Hand is five or less, your Hand is unaffected by opposing effects."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Primal"
+     ],
+     "costGe": 3
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Primal"
+     ]
+    }
+   ]
   }
  },
  {

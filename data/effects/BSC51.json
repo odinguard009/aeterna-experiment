@@ -38,7 +38,6 @@
   "fxComplete": false,
   "residual": [
    "[Team: Legendoll]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2]",
    "Once per turn, when your \"Diva\" family Spirit attacks, you can return from your Trash to the Hand a Cost 7 or more Spirit card with the same team as that target.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -47,6 +46,8 @@
   "overCount": {
    "count": 1,
    "bp": 2000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  }
 ]

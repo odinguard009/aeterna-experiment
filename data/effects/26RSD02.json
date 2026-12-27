@@ -11,7 +11,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (When Destroyed) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
@@ -69,7 +70,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "costLe": 4
+      "costLe": 4,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target an opposing Cost 4 or less Spirit. Send a core, besides (Soul Core) from it to the Reserve."
@@ -119,7 +121,8 @@
         "family": "Bloodrouse",
         "exhausted": true
        }
-      }
+      },
+      "noSoul": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) If you control any exhausted \"Bloodrouse\" family Spirit, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
@@ -148,7 +151,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (When Attacks) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
@@ -227,7 +231,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "noSoul": true
      }
     ],
     "raw": "[LV1][LV2] (When Deployed) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
@@ -412,7 +417,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "drawPerDepleted": true
+      "drawPerDepleted": true,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (When Attacks) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve. If it depletes, draw a card."

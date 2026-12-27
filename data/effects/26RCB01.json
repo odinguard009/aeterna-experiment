@@ -869,7 +869,8 @@
       "upgrade": {
        "when": "viaFC",
        "soul": true
-      }
+      },
+      "noSoul": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve. If summoned via Form Change, send a core from it to the Reserve instead. (The opponent chooses which cores to send)"

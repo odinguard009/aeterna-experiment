@@ -16,6 +16,7 @@ function fitNxTags() {
     const tag = /** @type {HTMLElement | null} */ (w.querySelector('.nx-tag')), cs = w.querySelectorAll('.field-row > :not(.empty-note)'); if (!tag) continue;
     if (cs.length < 2) { tag.style.removeProperty('left'); continue; }
     const wr = w.getBoundingClientRect(), r = cs[cs.length - 1].getBoundingClientRect();
+    if (tag.classList.contains('cpu')) { tag.style.left = Math.max(8, cs[0].getBoundingClientRect().left - wr.left - 24 - tag.offsetWidth) + 'px'; continue; }      // owner 2026-12-27: the CPU's tag mirrors yours (left of its first Nexus slot)
     tag.style.left = Math.max(0, Math.min(r.right - wr.left + 24, wr.width - tag.offsetWidth - 8)) + 'px';
   }
 }
@@ -81,28 +82,30 @@ function coreTagHTML(cores, soul) {
   const total = cores + (soul ? 1 : 0);
   return `<div class="core-tag${soul ? ' soul-active' : ''}${total ? '' : ' none'}" title="${total} core${total === 1 ? '' : 's'}${soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(cores, soul, 6)}</span><span class="sr-only">C:${total}${soul ? ' S' : ''}</span></div>`;
 }
-function fieldCardHTML(key, kind, f) {
+/** face-down cards under a Field card (Load, Fast Draw, Bunshin): only their number is known to both players */
+const fdBadge = (n, up) => n ? `<div class="stack-badge fd${up ? ' two' : ''}" title="${n} face-down card${n > 1 ? 's' : ''} under this card">▾${n}</div>` : '';
+function fieldCardHTML(key, kind, f, join) {
   const card = CARDS[f.id];
-  const stack = f.under.length ? `<div class="stack-badge">STK:${f.under.length}</div>` : '';
-  const bp = isSpiritForm(card) ? bpOf(f) : 'Lv' + lvNo(f);
+  const stack = (f.under.length ? `<div class="stack-badge">STK:${f.under.length}</div>` : '') + fdBadge((f.fd || []).length, f.under.length);
+  const bp = isSpiritForm(card) ? bpOf(f) : kind === 'magic' ? 'Field' : 'Lv' + lvNo(f);
   const sel = PEEK && PEEK.cfg.selected ? PEEK.cfg.selected(f.uid) : 0;
   const pk = PICK ? (PICK.uids.has(f.uid) ? ' pickable' : PICK.mark === f.uid ? ' pick-att' : '') : (PEEK && PEEK.cfg.tappable && PEEK.cfg.tappable(f.uid) ? ' pickable' : '');
   const selB = sel ? `<span class="sel-badge">−${sel}</span>` : '';
   const own = G && G.p[key], glow = canActGlow(key, f) ? actCls() : '';     // 2026-11-08 (b): status markers, Brave stack, "can act" glow (13v-marks.js)
-  const mk = own ? marksHTML(own, f) : '';
-  return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? ' has-brave' : ''}${mk ? ' has-marks' : ''}">${braveUnderHTML(f)}<div class="tcg-card${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
-    ${selB}<div class="cost">${card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id, own ? (isSpiritForm(card) ? attackSymbols(f) : symCount(card) + extraSymbolsOf(own, f).length) : null)}</div>${mk}</div>`;
+  const mk = own ? marksHTML(own, f) : '', strip = f.brave && SETTINGS.braveLook === 'strip', md = own ? modesOf(own, f) : [];
+  return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? strip ? ' has-strip' : ' has-brave' : ''}${mk ? ' has-marks' : ''}"${strip ? ` style="--bn:${bravesOf(f).length}"` : ''}>${strip ? braveStripHTML(f) : f.brave ? `<div class="bv-grp ${braveMid(f) ? 'mid s' + (f.braveSide || 'L') + (join ? ' join' : '') : 'n' + Math.min(2, bravesOf(f).length) + (f.exhausted ? f.heavy ? ' turn heavy' : ' turn' : '')}">` : ''}<div class="tcg-card${md.length ? ' md md-' + md[0].k : ''}${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
+    ${selB}<div class="cost${f.brave ? ' plus' : ''}">${f.brave ? ccost(card, f) : card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
+    <div class="name">${nameHTML(card.name)}</div>${kind === 'magic' ? '' : coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id, own ? (isSpiritForm(card) ? attackSymbols(f) : symCount(card) + extraSymbolsOf(own, f).length) : null)}</div>${f.brave && !strip ? braveCardsHTML(f, key, kind, pk, join) + '</div>' : ''}${modeHTML(md)}${mk}</div>`;
 }
 function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}] or null = a kept empty slot (fieldSlots); tag (v0.155.0): the hand-count tag beside a Nexus
   const any = items.some(o => o);
   return `<div class="field-row-wrapper ${cls || ''}"><div class="row-header-badge"><span>${title}</span></div>${tag || ''}
-    <div class="field-row fixed-slots" data-scroll="${scroll}">${cells && !items.length ? '<div class="slot-ph" aria-hidden="true">Empty</div>' : items.length && (any || cells) ? items.map(o => o ? fieldCardHTML(key, o.kind, o.f) : '<div class="fslot fgap" aria-hidden="true"></div>').join('') + (pad || '') : (pad || `<span class="empty-note">${emptyText}</span>`)}</div></div>`;   // v0.157.0: PC rows show their locked cells (5 Spirits, 1 Nexus) as dashed "Empty" slots, like the mockup
+    <div class="field-row fixed-slots" data-scroll="${scroll}">${cells && !items.length ? '<div class="slot-ph" aria-hidden="true">Empty</div>' : items.length && (any || cells) ? items.map((o, i) => o ? fieldCardHTML(key, o.kind, o.f, hostJoin(items.map(x => x && x.f), i)) : '<div class="fslot fgap" aria-hidden="true"></div>').join('') + (pad || '') : (pad || `<span class="empty-note">${emptyText}</span>`)}</div></div>`;   // v0.157.0: PC rows show their locked cells (5 Spirits, 1 Nexus) as dashed "Empty" slots, like the mockup
 }
 /* Burst / Mirage Area (top-left corner of each field): sleeve = Burst set face down, card face = Mirage set face up */
 function burstAreaHTML(p) {
   const b = p.burst, m = p.mirage; let title = 'BURST·MIR', card = '<div class="ba-card"></div>', lab = '<div class="ba-lab empty">EMPTY</div>';
-  if (m) { const c = CARDS[m.id]; title = b ? 'MIRAGE+BURST' : 'MIRAGE'; card = `<div class="ba-card set-mirage" style="--card-col:${colorVar(c.symbol)}">${cardFaceHTML(c, false)}<span class="btag">MIRAGE SET</span></div>`; lab = `<div class="ba-lab set">${b ? 'SET +B' : 'SET'}</div>`; }
+  if (m) { const c = CARDS[m.id]; title = b ? 'MIRAGE+BURST' : 'MIRAGE'; card = `<div class="ba-card set-mirage" style="--card-col:${colorVar(c.symbol)}" title="Mirage: ${esc(c.name)}">${cardFaceHTML(c, false)}<span class="btag">SET</span></div>`; lab = `<div class="ba-lab set">${b ? 'SET +B' : 'SET'}</div>`; }
   else if (b) { title = 'BURST'; card = '<div class="ba-card set-burst"><span class="sleeve fill" aria-hidden="true"></span><span class="btag">BURST SET</span></div>'; lab = '<div class="ba-lab set">SET</div>'; }
   return `<div class="burst-area" data-a="zone" data-v="${p.key}:burst" title="Burst / Mirage Area"><div class="ba-title">${title.replace(/[·+]/g, '$&<wbr>')}</div>${card}${lab}</div>`;   // <wbr>: the narrow phone title wraps after the dot
 }
@@ -110,9 +113,9 @@ function burstAreaHTML(p) {
 function soulAreaHTML(p) {
   const n = p.soulState.length, last = n ? p.soulState[n - 1] : null, lc = last && CARDS[last.id];
   /* v0.63.0 (U1): the last card that entered is the cover (its image, or its name), the count sits in the corner */
-  const card = n ? `<div class="ba-card has-soul${imgCls(last.id)}" style="${imgSty(last.id).replace(/^;/, '')}">${lc && !imgCls(last.id) ? `<span class="ss-name">${nameHTML(lc.name)}</span>` : ''}<span class="ss-count">${n}</span><span class="ss-sub">CARD${n === 1 ? '' : 'S'}</span></div>` : '<div class="ba-card"></div>';
+  const card = n ? `<div class="ba-card has-soul${imgCls(last.id)}" style="${imgSty(last.id).replace(/^;/, '')}">${lc && (n > 1 || !imgCls(last.id)) ? `<span class="ss-list">${p.soulState.slice(-5).reverse().map(x => `<i>${esc(CARDS[x.id].name)}</i>`).join('')}</span>` : ''}<span class="ss-count">${n}</span><span class="ss-sub">CARD${n === 1 ? '' : 'S'}</span></div>` : '<div class="ba-card"></div>';
   const lab = n ? `<div class="ba-lab set">${n} IN</div>` : '<div class="ba-lab empty">EMPTY</div>';
-  return `<div class="soul-area${zoneGlow(p.key, 'soul') ? actCls() : ''}" data-a="zone" data-v="${p.key}:soulstate" title="Soul State Area (no card limit)"><div class="ba-title">SOUL STATE</div>${card}${lab}</div>`;
+  return `<div class="soul-area${zoneGlow(p.key, 'soul') ? actCls() : ''}" data-a="zone" data-v="${p.key}:soulstate" title="Soul State: ${esc(p.soulState.map(x => CARDS[x.id].name).join(', ') || 'empty')} (no card limit)"><div class="ba-title">SOUL STATE</div>${card}${lab}</div>`;
 }
 const PILL_FULL = {LIFE:'Life',RES:'Reserve',HD:'Hand',DECK:'Deck',TR:'Trash',CNT:'Count',VD:'Void',BAN:'Banished'};   // v0.152.0: the phone stat cells read as full words (CSS shows data-f; the text itself keeps the short label)
 /* Fixed field slots (owner 2026-11-12: "cards change position although no effect moves them"): a card keeps its slot while it stays
@@ -123,7 +126,7 @@ let SLOT_G = null, SLOT_MAP = {};
 function fieldSlots(key, list, min) {
   if (SLOT_G !== G) { SLOT_G = G; SLOT_MAP = {}; }
   /* PF9 item 3 (owner 2026-11-15): optional display-only field order (Settings > Game > Field order), the hand sort's choices; a Brave is drawn inside its host's slot, so it stays with it. Revert: delete this line and the set-fieldsort row */
-  if (SETTINGS.fieldSort && SETTINGS.fieldSort !== 'off') { delete SLOT_MAP[key]; const a = sortedHand(list, SETTINGS.fieldSort), pad = Math.max(0, min - a.length), l = isPC() ? pad >> 1 : 0; return Array(l).fill(null).concat(a, Array(pad - l).fill(null)); }   // PC: centred like the as-played row
+  if (SETTINGS.fieldSort && SETTINGS.fieldSort !== 'off') { delete SLOT_MAP[key]; const a = sortedHand(list, SETTINGS.fieldSort), pad = Math.max(0, min - a.length), l = isPC() ? pad >> 1 : 0; return pairHosts(Array(l).fill(null).concat(a, Array(pad - l).fill(null))); }   // PC: centred like the as-played row
   const s = SLOT_MAP[key] || (SLOT_MAP[key] = []), live = new Set(list.map(f => f.uid));
   for (const f of list) if (!s.includes(f.uid)) { const j = (f.under || []).map(u => s.indexOf(u.uid)).find(i => i >= 0); if (j != null) s[j] = f.uid; }   // Advent first, before the card under it is freed
   for (let i = 0; i < s.length; i++) if (s[i] != null && !live.has(s[i])) s[i] = null;
@@ -133,13 +136,13 @@ function fieldSlots(key, list, min) {
   for (const f of list) if (!s.includes(f.uid)) { const j = free(); if (j >= 0) s[j] = f.uid; else s.push(f.uid); }
   if (isPC()) while (s.length > min && s[s.length - 1] == null) s.pop();
   const by = new Map(list.map(f => [f.uid, f]));
-  return Array.from({ length: Math.max(min, s.length) }, (_, i) => (s[i] != null && by.get(s[i])) || null);
+  return pairHosts(Array.from({ length: Math.max(min, s.length) }, (_, i) => (s[i] != null && by.get(s[i])) || null));
 }
 function fieldAreaHTML(p, isPlayer) {
   const k = p.key, pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="zone" data-v="${k}:${z}"><span class="pl" data-f="${PILL_FULL[label] || label}">${label}:</span> ${pre || ''}<b>${val}</b></div>`;
   const pc = isPC(), slot = kind => f => f && { kind, f };
   // PF3.3 (2026-11-13): the phone row is one slot map for Spirits and Nexus in arrival order, so a new card never pushes another one (was: Spirits, then Nexus)
-  const nxSet = new Set(p.nexus), sp = pc ? fieldSlots(k + ':sp', p.spirits, 6).map(slot('spirit')) : [], nx = pc ? fieldSlots(k + ':nx', p.nexus, 4).map(slot('nexus')) : [];
+  const nxSet = new Set(p.nexus), sp = pc ? fieldSlots(k + ':sp', p.spirits, 6).map(slot('spirit')) : [], fm = new Set(p.fieldMag || []), nx = pc ? fieldSlots(k + ':nx', p.nexus.concat(p.fieldMag || []), 4).map(f => f && { kind: fm.has(f) ? 'magic' : 'nexus', f }) : [];      // a Magic put onto the Field lies in the Nexus row, as at the table (v0.284.0)
   let rows;
   if (pc) {                                      // PC: two rows, Spirits and Nexus
     const handTag = isPlayer ? `<span class="nx-tag you" data-a="zone" data-v="${k}:hand">${sideWord(k, 'Your', 'CPU')} Hand ${p.hand.length}</span>` : `<div class="opp-hand-pill nx-tag cpu" data-a="zone" data-v="${k}:hand" title="Cards in the CPU's Hand">${sideWord(k, 'Your', 'CPU')} Hand <b>${p.hand.length}</b></div>`;   // v0.155.0: the mockup's "CPU Hand 4" / "Your Hand n" tag sits beside the Nexus
@@ -147,13 +150,13 @@ function fieldAreaHTML(p, isPlayer) {
     const spiritRow = rowHTML('SPIRITS', k + '-spirits', k, sp, 'No Spirits', '', '', '', 5);
     rows = isPlayer ? spiritRow + nexusRow : nexusRow + spiritRow;
   } else {                                       // phone: one swipeable row, Spirits and Nexus in the slot each card first took
-    const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus), 0).map(f => f && { kind: nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
+    const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus, p.fieldMag || []), 0).map(f => f && { kind: fm.has(f) ? 'magic' : nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
     rows = rowHTML(sideWord(k, 'YOUR', 'CPU') + ' FIELD ↔', k + '-field', k, all, '', '', ph);
   }
   /* v0.63.0 (U1): the CPU grid is the point mirror of yours (your Life top-left, the CPU's Life bottom-right) */
   const lifeGems = '<span class="gems sm"><i class="g-core" aria-hidden="true"></i></span>';      // v0.149.0: one core icon, so the pill never changes size as Life drops
   const pills = [pill('LIFE', lifeTxt(p), 'life', lifeGems), pill('RES', p.reserve.n + (p.reserve.soul ? '+S' : ''), 'reserve', p.reserve.soul ? '<i class="g-soul" aria-hidden="true"></i>' : ''), pill('HD', p.hand.length, 'hand'), pill('DECK', p.deck.length, 'deck', '<span class="sleeve mini" aria-hidden="true"></span>'),
-    pill('TR', p.trash.length, 'trash'), pill('CNT', p.count, 'count'), pill('VD', p.void, 'void'), pill('BAN', p.removed.length + p.banished.length, 'removed')];
+    pill('TR', p.trash.length, 'trash'), pill('CNT', p.count, 'count'), pill('VD', p.void, 'void'), pill('BAN', p.removed.length + p.barrier.length + p.banished.length, 'removed')];
   const stats = `<div class="mobile-stats-bar ${isPlayer ? 'side-you' : 'side-cpu'}">${(isPlayer ? pills : pills.slice().reverse()).join('')}</div>`;
   /* phone: the CPU panel sits above its field, yours sits below your field (mirrored, next to your hand) */
   /* the two mats face each other: your Burst Area is at the top-left of your field, the CPU's at the bottom-right of its field; the panels span the full width and stay centered */
@@ -281,13 +284,13 @@ function renderBoard() {
       <div class="half-field">
         <div class="side-flank-pc">
           ${trashBox('opponent', O, 'cpu-sleeve')}
-          ${zoneBox('opponent', 'deck', 'Deck', pileHTML(O.deck.length, 'cpu-sleeve'))}
+          ${zoneBox('opponent', 'deck', 'Deck', pileHTML(deckLeft(O), 'cpu-sleeve'))}
           ${zoneBox('opponent', 'count', 'Count', pv(O.count))}
         </div>
         ${fieldAreaHTML(O, false)}
         <div class="side-flank-pc">
           ${zoneChip('opponent', 'void', 'Void', pv(O.void))}
-          ${zoneBox('opponent', 'removed', 'Banished', pv(O.removed.length + O.banished.length))}
+          ${zoneBox('opponent', 'removed', 'Banished', pv(O.removed.length + O.barrier.length + O.banished.length))}
           ${zoneBox('opponent', 'reserve', 'Reserve', resPlate(O))}
           ${zoneBox('opponent', 'life', 'Life', lifePlate(O))}
         </div>
@@ -308,13 +311,13 @@ function renderBoard() {
         <div class="side-flank-pc">
           ${zoneBox('player', 'life', 'Life', lifePlate(P))}
           ${zoneBox('player', 'reserve', 'Reserve', resPlate(P))}
-          ${zoneBox('player', 'removed', 'Banished', pv(P.removed.length + P.banished.length))}
+          ${zoneBox('player', 'removed', 'Banished', pv(P.removed.length + P.barrier.length + P.banished.length))}
           ${zoneChip('player', 'void', 'Void', pv(P.void))}
         </div>
         ${fieldAreaHTML(P, true)}
         <div class="side-flank-pc">
           ${zoneBox('player', 'count', 'Count', pv(P.count))}
-          ${zoneBox('player', 'deck', 'Deck', pileHTML(P.deck.length))}
+          ${zoneBox('player', 'deck', 'Deck', pileHTML(deckLeft(P)))}
           ${trashBox('player', P, '')}
         </div>
       </div>
@@ -453,7 +456,7 @@ function switchView(id) {
   if (id === 'view-recipe') renderRecipe();
   if (id === 'view-autobuild') renderAutoBuild();
 }
-function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; sndSettings(); $('set-anim').value = SETTINGS.anim || 'auto'; $('set-timer').value = String(SETTINGS.turnTimer || 0); $('set-mclock').value = String(SETTINGS.matchClock || 0); $('set-haptics').value = SETTINGS.haptics === 'on' ? 'on' : 'off'; $('set-autoskip').value = SETTINGS.autoSkip === 'on' ? 'on' : 'off'; $('set-dragplay').value = SETTINGS.dragPlay === 'off' ? 'off' : 'on'; $('set-altart').value = SETTINGS.altArt ? 'on' : 'off'; $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-fieldsort').value = SETTINGS.fieldSort || 'off'; $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
+function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; sndSettings(); $('set-anim').value = SETTINGS.anim || 'auto'; $('set-timer').value = String(SETTINGS.turnTimer || 0); $('set-mclock').value = String(SETTINGS.matchClock || 0); $('set-haptics').value = SETTINGS.haptics === 'on' ? 'on' : 'off'; $('set-autoskip').value = SETTINGS.autoSkip === 'on' ? 'on' : 'off'; $('set-dragplay').value = SETTINGS.dragPlay === 'off' ? 'off' : 'on'; $('set-altart').value = SETTINGS.altArt ? 'on' : 'off'; $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-fieldsort').value = SETTINGS.fieldSort || 'off'; $('set-bravelook').value = SETTINGS.braveLook || 'cards'; $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
   renderSetPage(); $('set-back').hidden = !G || !!G.over; }   // v0.122.0 U14b: Options from a running match shows BACK TO MATCH; v0.68.0 U4: colour grid, Dark/Light, playmat and CPU colour rows (13d-pages.js)
 function renderLobby() {
   renderHome();

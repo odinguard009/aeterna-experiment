@@ -114,7 +114,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "U",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -130,20 +135,54 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
   "id": "SD28-013",
-  "fxComplete": false,
-  "residual": [
-   "Trigger Counter When an opposing Ultimate Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
-   "█ If the Hit card is Green, treat it as a Guard.",
-   "Flash Exhaust an opposing Spirit."
-  ],
+  "fxComplete": true,
   "mechanics": [
    "Trigger Counter"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_UT_HIT",
+    "zone": "hand",
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_THIS",
+      "then": [
+       {
+        "do": "UT_GUARD",
+        "match": {
+         "color": "green"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1
+    }
+   ],
+   "spiritOnly": true
+  }
  },
  {
   "id": "SD28-X02",
@@ -158,7 +197,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    }
+   ]
   }
  }
 ]

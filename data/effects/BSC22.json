@@ -1367,7 +1367,8 @@
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "spread": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to your Spirit."

@@ -50,14 +50,61 @@
   "mechanics": [
    "Clash X"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Clash X",
-   "Give all your Spirits: \"(When Attacks) Opposing Spirits/Ultimates must block, if possible.",
-   "Also, when the blocking Spirit/Ultimate is depleted/destroyed, send an opposing Life to the Trash.\"",
-   "[LV2][LV3] (Your Attack Step)",
-   "When you Advent onto this Spirit, you can summon this pre-Advent card, without paying the cost.",
-   "When you've done, during this turn, the Spirit which advented on this Spirit is treated as being During Advent."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "fx": {
+     "trigger": "ALLY_BATTLE_END",
+     "actions": [
+      {
+       "do": "OPP_LIFE_TO_TRASH",
+       "n": 1
+      }
+     ],
+     "self": true,
+     "if": {
+      "battleBlocked": true,
+      "foeLost": true
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "RESUMMON_UNDER",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -692,7 +739,22 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "Apollon's Shooting Stardragon Temple",
+      "Grandwalker Apollon",
+      "The FlameWheelContractor Apollon",
+      "Zodiacwalker Apollon"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -710,7 +772,22 @@
    "This effect doesn't trigger Core Charge."
   ],
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Evil Shadow",
+      "Youkai"
+     ]
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Amahara"
+     ]
+    }
+   ]
   }
  },
  {
@@ -718,20 +795,64 @@
   "mechanics": [
    "Grand Field"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While Braved, this Brave becomes Cost 0.",
-   "During Spirit/Ultimate Brave (When Attacks)",
-   "Exhaust an opposing Spirit/Ultimate.",
-   "This effect can only be prevented by Heavy Armor/Ultra Armor.",
-   "During Nexus Brave Grand Field (Your Attack Step)",
-   "(At least four cores on this Nexus) When your \"Winged Beast\" family Spirit/Ultimate attacks, put one core from the Void to your Reserve.",
-   "This effect doesn't stack."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_COST_ZERO",
+    "to": "self"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "pierce": "ultra"
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "nexusBrave": true,
+    "noStack": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "familyAll": [
+      "Winged Beast"
+     ]
+    },
+    "if": {
+     "oppTurn": false,
+     "selfIs": {
+      "type": "Nexus",
+      "coresGe": 4
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS50-077",
@@ -747,7 +868,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "white"
+     ]
+    }
+   ]
   }
  },
  {
@@ -766,7 +898,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -784,7 +927,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -802,7 +956,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1073,7 +1238,12 @@
   "id": "BS50-RV009",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1175,10 +1345,113 @@
   "mechanics": [
    "Celestial Unleash"
   ],
-  "fxComplete": false,
-  "residual": [
-   "At the end of a battle where your \"Evil Shadow\"/\"Youkai\" family Spirit reduced the opposing Life, you can summon this card from the Hand, without paying the cost. This effect can only be used once per turn.",
-   "{{Unleash|1|Celestial}} [LV1][LV2][LV3] (When Summoned/Attacks) You can put a core from any of your Purple/Yellow Grandwalker Nexus to this Spirit. When you've done so, during this turn, an opposing Spirit can't block. Also, if you control any Purple symbols, during this battle, the opponent can't end the Attack Step via effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "hand",
+    "once": true,
+    "onceKey": "kw-BS50-X05",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Evil Shadow",
+      "Youkai"
+     ]
+    },
+    "if": {
+     "battleLifeHit": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 1,
+       "match": {
+        "family": [
+         "Grandwalker"
+        ],
+        "color": [
+         "purple",
+         "yellow"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "TARGET_OPP",
+        "n": 1,
+        "mark": "noBlockTurn"
+       }
+      ]
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true,
+      "if": {
+       "hasSymbol": "purple"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 1,
+       "match": {
+        "family": [
+         "Grandwalker"
+        ],
+        "color": [
+         "purple",
+         "yellow"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "TARGET_OPP",
+        "n": 1,
+        "mark": "noBlockTurn"
+       }
+      ]
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true,
+      "if": {
+       "hasSymbol": "purple"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -1211,7 +1484,28 @@
    "(At least three cores on this Nexus) Decrease the amount of cores designated on this Nexus' Grand Skill by -1 (It can't become 0)."
   ],
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ancient Dragon"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "S",
+     "fam": [
+      "Creation"
+     ]
+    },
+    {
+     "t": "N",
+     "color": [
+      "red"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1228,7 +1522,18 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1245,7 +1550,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {

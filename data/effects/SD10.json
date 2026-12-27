@@ -142,7 +142,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "keyword": "Charge"
+   "on": [
+    {
+     "t": "S",
+     "keyword": "Charge"
+    }
+   ]
   },
   "effects": [
    {
@@ -259,7 +264,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Charge"

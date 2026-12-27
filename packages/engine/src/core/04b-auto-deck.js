@@ -61,7 +61,8 @@ function adFeat(id) {
   const ca = c.contractAdvent; if (ca) needs.push({ why: 'advent', any: arr(ca.family).concat(arr(ca.name)).filter(x => x !== '*'), costGe: ca.costGe || 0, form: true, least: 6 });
   if (c.manifest) needs.push({ why: 'manifest', any: arr(c.manifest.name), least: 3 });
   if (c.mirageNexus && c.mirageNexus.name) needs.push({ why: 'mirage', any: arr(c.mirageNexus.name), least: 2 });
-  if (c.brave && (c.brave.costGe || c.brave.colors || c.brave.family)) needs.push({ why: 'brave', any: arr(c.brave.family), colors: arr(c.brave.colors), costGe: c.brave.costGe || 0, form: true, least: 9 });
+  const bo = c.brave && c.brave.on ? c.brave.on.filter(m => m.t !== 'N') : c.brave ? [{ fam: arr(c.brave.family), costGe: c.brave.costGe }] : [];
+  if (bo.length && bo.every(m => (m.fam && m.fam.length) || m.costGe || m.name)) needs.push({ why: 'brave', any: bo.flatMap(m => arr(m.fam).concat(arr(m.name))), colors: arr(c.brave.colors), costGe: Math.min(...bo.map(m => m.costGe || 0)), form: true, least: 9 });
   const ctl = c.summonIf && c.summonIf.ctrl; if (ctl) needs.push({ why: 'summon', any: arr(ctl.family), colors: arr(ctl.colors), form: ctl.type !== 'Nexus', least: 9 });
   const cnt = Math.max(ca ? ca.counterGe || 0 : 0, c.manifest ? c.manifest.counterGe || 0 : 0, c.overCount ? c.overCount.count || 0 : 0); if (cnt > 1) needs.push({ why: 'counter', any: [], counter: true, least: 8 });      // Count N or more: cards that raise it
   const bp = c.levels && c.levels.length ? Math.max(...c.levels.map(l => l.bp || 0)) : 0;

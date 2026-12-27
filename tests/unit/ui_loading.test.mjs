@@ -27,7 +27,7 @@ test('LOAD-2 (negative): hideLoading with no loading screen does nothing', async
   await page.close();
 });
 
-test('LOAD-3: at a real start the logo builds from the first picture on, only with movements the browser runs beside the script, and stands before the lobby opens; the Library is not counted at the start', async () => {
+test('LOAD-3: at a real start the logo builds from the first picture on, only with transform and opacity, after the work of the start, and stands before the lobby opens; the Library is not counted at the start', async () => {
   const b = await getBrowser(), page = await b.newPage();
   await page.addInitScript(() => {
     Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
@@ -49,5 +49,21 @@ test('LOAD-3: at a real start the logo builds from the first picture on, only wi
   await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 5000 });
   assert.ok(await page.evaluate(() => { BS.showLoading('x'); return document.getElementById('loader').getAnimations({ subtree: true }).length; }) > 5, 'later waits show the built logo');
   assert.match(await page.evaluate(() => { BS.switchView('view-settings'); return document.getElementById('lib-imgcount').textContent; }), /card\(s\) known/);
+  await page.close();
+});
+
+test('LOAD-4: the opening takes 5 s and no script work lies in it; the first tap ends it, the second opens the lobby (owner 2026-12-27)', async () => {
+  const b = await getBrowser(), page = await b.newPage();
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); window.__long = [];
+    new PerformanceObserver(l => l.getEntries().forEach(e => window.__long.push([e.startTime, e.duration]))).observe({ type: 'longtask', buffered: true });
+    new MutationObserver(() => { const d = document.getElementById('loader'); if (!d) return; if (d.classList.contains('go') && !window.__go) window.__go = performance.now(); if (d.classList.contains('tap') && !window.__tap) window.__tap = performance.now(); }).observe(document, { subtree: true, childList: true, attributes: true });
+  });
+  await page.goto(GAME_URL); await page.waitForFunction(() => window.__tap, null, { timeout: 30000 });
+  const r = await page.evaluate(() => [window.__tap - window.__go, window.__long.filter(([t, d]) => t + d > window.__go + 100 && t < window.__tap && d > 80).length]);
+  assert.ok(r[0] > 4300 && r[0] < 6500, 'length ' + r[0]); assert.equal(r[1], 0, 'long tasks while it plays');
+  await page.reload(); await page.waitForFunction(() => window.__go, null, { timeout: 30000 }); await page.waitForTimeout(400);
+  const tap = () => page.evaluate(() => { document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); const d = document.getElementById('loader'); return [d.classList.contains('tap'), d.classList.contains('done'), d.querySelector('.lbl').textContent]; });
+  assert.deepEqual(await tap(), [true, false, 'Tap to start'], 'first tap: the logo stands'); assert.deepEqual(await tap(), [true, true, 'Tap to start'], 'second tap: the lobby');
   await page.close();
 });

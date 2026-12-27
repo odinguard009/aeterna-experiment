@@ -459,10 +459,10 @@
   "mechanics": [
    "Kagemusha"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Kagemusha When your Spirit with Soul Core on it becomes the target of an opposing effect, you can summon this Spirit card from your Hand. Then, change the target of that effect to this Spirit only."
-  ]
+  "fxComplete": true,
+  "targetSummon": {
+   "soul": true
+  }
  },
  {
   "id": "BS32-032",
@@ -718,7 +718,12 @@
   "id": "BS32-055",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Soul Burst"
@@ -745,7 +750,12 @@
   "id": "BS32-056",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Soul Burst"
@@ -761,20 +771,54 @@
   "mechanics": [
    "Catalyze"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When Braved {{Catl|All Color}} (When Attacks)",
-   "By sending (Soul Core) from this Spirit to your trash, immediately activate one of your Soul Bursts."
-  ],
+  "fxComplete": true,
   "brave": {
-   "bp": 3000
-  }
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "symbol": [
+      "purple",
+      "white",
+      "yellow"
+     ],
+     "costGe": 3
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "catalyze": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS32-058",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -785,7 +829,12 @@
   "id": "BS32-059",
   "brave": {
    "bp": 10000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true
  },
@@ -793,7 +842,12 @@
   "id": "BS32-060",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -804,7 +858,12 @@
   "id": "BS32-061",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

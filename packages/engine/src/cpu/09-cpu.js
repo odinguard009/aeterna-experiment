@@ -95,7 +95,7 @@ function summonableOpts(p) {
 }
 async function cpuCastMain(p) {
   const o = G.p[other(p.key)];
-  for (let g = 0; g < 4 && !G.over; g++) {
+  for (let g = 0; g < 4 && !turnCut(); g++) {
     let best = null;
     for (const h of p.hand) {
       const card = CARDS[h.id], m = magicFx(card, 'main');
@@ -118,17 +118,18 @@ async function cpuCastMain(p) {
 }
 async function cpuMain(p) {
   await cpuCastMain(p);
-  await cpuAccelMain(p);                                                 // v0.50 Accel
+  if (turnCut()) return; await cpuAccelMain(p); if (turnCut()) return;                                                 // v0.50 Accel
   await cpuActivate(p);
-  await cpuRevive(p);
-  await cpuAdvents(p);
+  if (!turnCut()) await cpuRevive(p);
+  if (!turnCut()) await cpuAdvents(p);
+  if (turnCut()) return;
   if (!p.mirageSetThisTurn && !p.mirage) {
     const mh = p.hand.find(h => CARDS[h.id].mirage && (CARDS[h.id].effects || []).some(e => e.trigger === 'MIRAGE_OWN_LIFE' || e.trigger === 'MIRAGE_OPP_LIFE' || e.trigger === 'MIRAGE_SET') && mirageCost(p, CARDS[h.id]) <= reserveTotal(p) && mirageUsable(p, h));
     if (mh) { removeFrom(p.hand, mh); payCost(p, mirageCost(p, CARDS[mh.id]), null); checkDepletion(p); setBurst(p, mh, true); await fireFx(p, 'MIRAGE_SET', mh, {}); io.view({ type: 'board' }); await wait(400); }
   }
   const setBurstCard = async () => { if (!p.burstSetThisTurn && !p.burst) { const b = cpuBurstPick(p); if (b) { setBurst(p, b); io.view({ type: 'board' }); await fireBurstSet(p); await wait(400); } } };
   if (cpuPolicy(p).burstBeforeSummons) await setBurstCard();
-  for (let g = 0; g < 14 && !G.over; g++) {
+  for (let g = 0; g < 14 && !turnCut(); g++) {
     const opts = summonableOpts(p);                                       // v0.105.0 (M6 step 2): shared with the cpuAnswer summon route
     if (!opts.length) break;
     const pick = await portPick(p.key, 'summon', opts);
@@ -137,13 +138,14 @@ async function cpuMain(p) {
     await fireFx(p, 'SUMMONED', pick);
     await cpuActivate(p);
   }
+  if (turnCut()) return;
   await cpuBrave(p);
   if (!cpuPolicy(p).burstBeforeSummons) await setBurstCard();
   cpuLevelUp(p); io.view({ type: 'board' }); await wait(350);
 }
 /* Brave: combine a Brave from the Hand (direct summon) or from the Field with the strongest fitting Spirit (manual p. 34-35) */
 async function cpuBrave(p) {
-  for (let g = 0; g < 6 && !G.over; g++) {
+  for (let g = 0; g < 6 && !turnCut(); g++) {
     const v = await portCpu(p.key, 'brave', []);                        // v0.105.0 (M6 step 4): the host's cpuAnswer re-derives {mode, uid, targetUid}
     if (!v || (v.mode !== 'combine' && v.mode !== 'summon' && v.mode !== 'combine2')) break;
     const ih = v.mode === 'combine2' ? fieldList(p).find(x => x.uid === v.uid && imagineFree(p, x)) : null;
@@ -155,7 +157,7 @@ async function cpuBrave(p) {
   }
 }
 async function cpuAttack(p) {
-  for (let g = 0; g < 14 && !G.over; g++) {
+  for (let g = 0; g < 14 && !turnCut(); g++) {
     for (let s; !G.over && !attackStepOver() && (s = cpuShowUp(p));) if (!(await activateFx(p, s.f, s.idx))) break;
     if (G.over || attackStepOver()) break;
     const plan = cpuPolicy(p).planAttack;
@@ -164,21 +166,22 @@ async function cpuAttack(p) {
     const choice = v ? p.spirits.find(s => s.uid === v) : null;
     if (!choice) break;
     await doBattle(p.key, choice);
+    while (!G.over && attackAgain(choice) && !cantAttack(p, choice) && !attackStepOver()) await doBattle(p.key, choice);      // Double Drive
     await wait(450);
     if (attackStepOver()) break;
   }
 }
-async function startAttackFx(p) { await fireFxBoth([{ owner: p, trigger: 'START_ATTACK', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_START_ATTACK', src: null, ctx: {} }]); await flushBursts(); if (!G.over) await oppAttackHandFx(G.p[other(p.key)]); checkDepletion(p); checkDepletion(G.p[other(p.key)]); io.view({ type: 'board' });
+async function startAttackFx(p) { await eachStepFx(p); if (G.over) return; await fireFxBoth([{ owner: p, trigger: 'START_ATTACK', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_START_ATTACK', src: null, ctx: {} }]); await flushBursts(); if (!G.over) await oppAttackHandFx(G.p[other(p.key)]); checkDepletion(p); checkDepletion(G.p[other(p.key)]); io.view({ type: 'board' });
   for (const s of p.spirits.slice()) if (!G.over && (s.mustAtk === G.turnNo || flagActive(p, 'MUST_ATTACK', s)) && p.spirits.includes(s) && isSpiritForm(CARDS[s.id]) && !s.exhausted && !cantAttack(p, s) && abTaxOK(p, s) && !attackStepOver()) { s.mustAtk = 0; await doBattle(p.key, s); } }      // v162 MUST_ATTACK_OPP
 async function cpuTurn(p) {
   await wait(500);
   await cpuMain(p);
-  if (G.over) return;
-  await endMainFx(p); if (G.over) return;
+  if (turnCut()) return;
+  await endMainFx(p); if (turnCut()) return;
   if (G.turnNo > 1) {
-    setStep(5); await wait(300); await startAttackFx(p); if (G.over) return; await cpuAttack(p);
-    if (G.over) return; await endAttackFx(p); if (G.over) return;
-    if (G.format === 'standard') { setStep(6); await wait(300); await cpuMain(p); }
+    setStep(5); await wait(300); await startAttackFx(p); if (turnCut()) return; await cpuAttack(p);
+    if (turnCut()) return; await endAttackFx(p); if (turnCut()) return;
+    if (G.format === 'standard') { setStep(6); await wait(300); await eachStepFx(p); if (turnCut()) return; await cpuMain(p); }
   }
 }
 

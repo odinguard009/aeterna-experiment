@@ -82,7 +82,12 @@
   "deckSummon",
   "lifeFlash",
   "targetSummon",
-  "banishTo"
+  "banishTo",
+  "costLife",
+  "revealAs",
+  "caSoul",
+  "buddy",
+  "deckCost"
  ],
  "meta": [
   "note",

@@ -122,7 +122,17 @@
    "When blocked, compare the number of symbols on this Spirit with the blocking opposing Spirit/Ultimate, and for each extra symbol this Spirit has, send an opposing Life to their Reserve."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8,
+     "costLe": 8,
+     "fam": [
+      "Astral Guardian"
+     ]
+    }
+   ]
   }
  },
  {
@@ -178,14 +188,64 @@
   "mechanics": [
    "Ultimate Unsheathe"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Sumcon|You control one or more Cost 3 or higher Spirit}}",
-   "Ultimate Unsheathe",
-   "You can summon any number of \"Exalted Sword\" family Brave cards from your Hand, up to a total cost of 7.",
-   "When a Brave is summoned via this effect, draw a card.",
-   "When Braved [LV4][LV5] (When Brave Attacks)",
-   "During this turn, all your Brave Ultimates gain +3000 BP."
+  "fxComplete": true,
+  "summonIf": {
+   "ctrl": {
+    "type": "Spirit",
+    "n": 1,
+    "costGe": 3
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_KIN",
+      "by": "any",
+      "total": 7,
+      "match": {
+       "family": [
+        "Exalted Sword"
+       ]
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "own",
+      "match": {
+       "type": "Ultimate",
+       "hasBrave": true
+      }
+     }
+    ],
+    "lv": [
+     4,
+     5
+    ],
+    "if": {
+     "selfBraved": true
+    }
+   }
   ]
  },
  {
@@ -198,7 +258,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -211,7 +276,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -224,7 +294,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -237,7 +312,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -250,7 +330,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -263,7 +348,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  }
 ]

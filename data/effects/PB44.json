@@ -29,7 +29,6 @@
   "id": "PB44-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "(Once per Turn: Same Name) When your \"Idol\" family Spirit attacks, your counters +2, and draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -38,30 +37,106 @@
   "overCount": {
    "count": 4,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB44-RV001",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) You can draw a card.",
-   "[LV3] Constellation Appeal (When Attacks) Once per turn, by sending (Soul Core) from this Spirit to the Trash, refresh all \"Kiriya Aoi\" you control, and during this turn, all your Cost 3/6 \"Kiriya Aoi\" can't be blocked."
-  ],
+  "fxComplete": true,
   "effects": [
    {
-    "trigger": "STATIC",
-    "flag": "EXTRA_SYMBOL",
-    "to": "self",
-    "color": "yellow",
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
     "lv": [
      1,
      2,
      3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "lv": [
+     3
     ],
     "if": {
-     "step": "MAIN",
-     "oppTurn": false
-    }
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "SELF_CORES_TO_TRASH",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "name": [
+          "Hoshimiya Ichigo"
+         ]
+        }
+       },
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "name": [
+          "Kiriya Aoi"
+         ]
+        }
+       },
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "name": [
+          "Shibuki Ran"
+         ]
+        }
+       },
+       {
+        "do": "UNBLOCKABLE_PICK",
+        "all": true,
+        "match": {
+         "name": [
+          "Hoshimiya Ichigo",
+          "Kiriya Aoi",
+          "Shibuki Ran"
+         ]
+        }
+       }
+      ]
+     }
+    ]
    }
   ]
  },

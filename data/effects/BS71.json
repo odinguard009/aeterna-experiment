@@ -784,7 +784,8 @@
       "may": true,
       "if": {
        "counterGe": 6
-      }
+      },
+      "spread": true
      },
      {
       "do": "VOID_TO_CARD",
@@ -1890,12 +1891,17 @@
     "bySrc": {
      "self": true
     },
-    "once": true,
-    "onceKey": "musk",
     "actions": [
      {
-      "do": "REFRESH_SPIRIT",
-      "self": true
+      "do": "ONCE",
+      "key": "musk",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "self": true,
+        "may": true
+       }
+      ]
      }
     ]
    },
@@ -1925,12 +1931,45 @@
     ],
     "braved": true,
     "self": true,
-    "once": true,
-    "onceKey": "musk",
     "actions": [
      {
-      "do": "REFRESH_SPIRIT",
-      "self": true
+      "do": "ONCE",
+      "key": "musk",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "self": true,
+        "may": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nuadha"
+       ]
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "musk",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true
+       }
+      ]
      }
     ]
    }
@@ -2180,7 +2219,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverWheelContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2193,14 +2243,20 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scalostle"
-   ],
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scalostle"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -2252,12 +2308,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "costGe": 4,
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -2528,14 +2590,79 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision Flash - (It can be activated while on Field)",
-   "█ (Once per Turn: Same Name) By discarding this card, your counter +1.",
-   "Flash",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", for each Nexus the opponent controls, return an opposing Spirit/Ultimate to the Hand.",
-   "Then, put this card onto your Field."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand",
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "Nexus",
+       "side": "opp"
+      }
+     },
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS71-081",
@@ -2667,7 +2794,21 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Reptile Beast"
+     ],
+     "costGe": 8
+    },
+    {
+     "t": "N",
+     "name": [
+      "AstralMaterContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2679,7 +2820,21 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Infernal Lord"
+     ],
+     "costGe": 7
+    },
+    {
+     "t": "N",
+     "name": [
+      "SorcererContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2692,7 +2847,21 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blade Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SwiftContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2706,7 +2875,21 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Android"
+     ],
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "SteelContractor"
+     ]
+    }
+   ]
   },
   "mechanics": [
    "Accel"
@@ -2721,7 +2904,21 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Puppet Beast"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "ToolcraftContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2734,7 +2931,21 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Roaring Azure"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "RagingGaleContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2754,7 +2965,8 @@
    "Revive [Main](Once per Turn: Same Name) You can deploy this card from Soul State.",
    "[LV1][LV2] Contract Skill: 2/3/5 [Flash][Either Attack Step] (Once per Turn) Send two/three/five cores from this Nexus to the Void; your counters +2. Then, if you sent three, draw a card. If you sent five, destroy an opposing Spirit with one symbol.",
    "[LV2] Contract Field (Either Attack Step) (Once per Turn: Same Name) When you would send any \"Z\" if all your Nexuses are \"Zeus\", you can treat it as being sent to the Trash."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS71-CX02",
@@ -2775,7 +2987,8 @@
    "Then, you can reveal three cards from your decktop.",
    "Among them, you can set one \"Weapon Insect\" family Mirage card without paying the cost.",
    "When you do, either summon your originally set Mirage without paying the cost, or return it to the Hand. Return any remaining cards to the deckbottom."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS71-CX03",
@@ -2805,10 +3018,7 @@
         "Concluser"
        ],
        "costGe": 3,
-       "typeAny": [
-        "Spirit",
-        "Brave"
-       ]
+       "type": "Spirit"
       },
       {
        "type": "Brave",
@@ -3028,7 +3238,12 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3109,8 +3324,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Puppet Beast"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Puppet Beast"
+     ]
+    }
    ]
   }
  },

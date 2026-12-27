@@ -1,10 +1,118 @@
 [
  {
+  "id": "BSC23-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Kasane"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC23-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "fieldMagicGe": {
+        "n": 1,
+        "match": {
+         "type": "Magic",
+         "keyword": "Song"
+        }
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC23-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "ALIGN",
+       "n": 1,
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Diva"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC23-041",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Diva"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -17,7 +125,12 @@
   "id": "BSC23-042",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -29,7 +142,12 @@
   "id": "BSC23-043",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -42,12 +160,108 @@
   "id": "BSC23-044",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave (When Attacks)",
    "This Spirit gains +5000 BP. Also, while braved to a \"Diva\" family Spirit, return an opposing Nexus to the deckbottom."
+  ]
+ },
+ {
+  "id": "BSC23-051",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_COST_SHIELD",
+     "costGe": 4
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "may": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BSC23-X01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "match": {
+     "team": "Shiny Hearts",
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "SHOWED_UP",
+    "actions": [
+     {
+      "do": "BRAVE_SUBJECT",
+      "n": 2
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "subjViaStage": {
+      "team": "Shiny Hearts",
+      "type": "Spirit"
+     }
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "BraveOnAttacker"
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "team": "Shiny Hearts",
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  }
 ]

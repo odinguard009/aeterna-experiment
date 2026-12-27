@@ -3011,7 +3011,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Awaken"
@@ -3064,7 +3069,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3099,7 +3109,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3147,7 +3162,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3192,7 +3212,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3227,7 +3252,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -7402,7 +7432,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -7437,7 +7472,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -7491,7 +7531,13 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4,
+     "keyword": "Windstorm"
+    }
+   ]
   }
  },
  {
@@ -7520,7 +7566,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Heavy Armor"
@@ -7575,7 +7626,12 @@
   "saga": 3,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -7616,7 +7672,13 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5,
+     "keyword": "Crush"
+    }
+   ]
   }
  },
  {
@@ -11230,7 +11292,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -11265,9 +11332,14 @@
   "saga": 3,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Supreme Hero",
-    "Great General"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -11329,7 +11401,12 @@
   "saga": 3,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "highSpeed": true,
   "effects": [
@@ -11375,7 +11452,12 @@
   "saga": 3,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -11415,7 +11497,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -11459,9 +11546,14 @@
   "saga": 3,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Supreme Hero",
-    "Great General"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -12386,13 +12478,40 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}} If your Life is at three or less, summon this Spirit card.",
-   "Flash- Violent High Speed (Either Attack Step) When there are five or more cores in your Trash, by putting all cores from your Trash to your Field/Reserve in any way you like, summon this Spirit card from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "if": {
+    "lifeLe": 3
+   },
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "trashCoresGe": 5
+    },
+    "actions": [
+     {
+      "do": "TRASH_CORES_BACK",
+      "summon": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS16-X04",
@@ -15004,10 +15123,15 @@
   "saga": 3,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Dragon Warrior"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Dragon Warrior"
+     ]
+    }
    ]
   },
   "effects": [
@@ -15068,10 +15192,15 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Evil Shadow"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Evil Shadow"
+     ]
+    }
    ]
   },
   "effects": [
@@ -15133,7 +15262,17 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "costIn": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
   }
  },
  {
@@ -15163,7 +15302,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -15216,10 +15360,15 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Dark Artes"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Dark Artes"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -15269,10 +15418,15 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -18724,7 +18878,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -18786,7 +18945,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4,
+     "fam": [
+      "Evil Shadow"
+     ]
+    }
+   ]
   }
  },
  {
@@ -18825,7 +18992,13 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "symbolsGe": 2
+    }
+   ]
   }
  },
  {
@@ -18854,7 +19027,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -18905,7 +19083,12 @@
   "saga": 3,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -18940,7 +19123,12 @@
   "saga": 3,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -19822,14 +20010,75 @@
   "mechanics": [
    "Burst Tribute"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|tribute|After your Life is reduced}} By sending all cores from a \"Supreme Hero\" family Spirit you control to the Void, summon this card without paying the cost. After this effect resolves, put any number of cores from your Field/Reserve to your Life, until you have at most five Lives.",
-   "[LV2][LV3] (When Attacks/Blocks) By sending one of your Lives to this Spirit, during this turn, every Spirit you control gains +5000 BP.",
-   "[LV3] (After Your Burst Activates) Refresh this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "if": {
+    "ownCtrlMatch": {
+     "type": "Spirit",
+     "family": [
+      "Supreme Hero"
+     ]
+    }
+   },
+   "actions": [
+    {
+     "do": "BURST_TRIBUTE",
+     "tribute": {
+      "family": "Supreme Hero",
+      "to": "void"
+     }
+    },
+    {
+     "do": "LIFE_FILL",
+     "to": 5,
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "LIFE_TO_SELF",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "BP_PLUS",
+        "n": 5000,
+        "to": "own"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "BURST_USED",
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ],
+    "lv": [
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS18-X012A",

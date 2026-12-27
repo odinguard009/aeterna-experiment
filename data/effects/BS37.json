@@ -1090,7 +1090,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1098,8 +1109,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "costGeR": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -1150,7 +1171,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1165,7 +1197,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1180,7 +1223,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1196,7 +1250,18 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1237,11 +1302,81 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Bombardment (When Attacks) You can reveal two cards from your decktop. For each \"God-King\"/\"Ten Crown\" family Spirit card among them, send an opposing Life to their Reserve. Add the revealed cards to your Hand.",
-   "{{Seal|During Seal}} [LV2][LV3] When your Bombardment doesn't reduce the opposing life, during this turn, all your Red Spirits gain +10000 BP."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King",
+        "Ten Crown"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King",
+        "Ten Crown"
+       ]
+      },
+      "miss": [
+       {
+        "do": "BP_PLUS",
+        "n": 10000,
+        "to": "own",
+        "match": {
+         "type": "Spirit",
+         "color": "red"
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   }
   ]
  },
  {

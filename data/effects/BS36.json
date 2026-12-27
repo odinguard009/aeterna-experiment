@@ -472,7 +472,18 @@
   "id": "BS36-057",
   "brave": {
    "bp": 4000,
-   "costLe": 3
+   "on": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -506,7 +517,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 2000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -542,7 +564,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 2000,
-   "costLe": 3
+   "on": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -576,7 +609,18 @@
   "id": "BS36-060",
   "brave": {
    "bp": 3000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -610,7 +654,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -625,7 +680,18 @@
   ],
   "brave": {
    "bp": 2000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   }
  },
  {
@@ -633,7 +699,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -674,7 +751,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -711,7 +799,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -793,11 +892,78 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Spellbind (Opposing Turn) At the start of each opposing step, you can send a core from the opposing Reserve/any opposing Spirit to their Trash.",
-   "[LV2][LV3] (Your Turn) When your \"God-King\"/\"Ten Crown\" family Spirits are depleted/destroyed by the opponent, for each depleted/destroyed Spirit, send an opposing Life to the Void."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "reserve"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "OPP_EACH_STEP",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "OPP_CORES_TO_TRASH",
+         "total": 1
+        }
+       ],
+       [
+        {
+         "do": "OPP_RESERVE_CORES_TO_TRASH",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ALLY_LOST",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "if": {
+     "oppTurn": false,
+     "byOpp": true
+    }
+   }
   ]
  },
  {
@@ -850,11 +1016,60 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
-   "{{Seal|When Sealed}} [LV1][LV2] Stampede (When Attacks) Target and attack the opposing Spirit with the lowest cost. When the blocking Spirit is destroyed, target the next opposing Spirit with lowest cost and make it block.",
-   "[LV2] (Your Attack Step) When an opposing Spirit that blocked your \"God-King\"/ \"Ten Crown\" family Spirit is depleted/destroyed, discard eight cards from the opposing decktop."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "STAMPEDE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "OPP_BLOCKER_LOST",
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 8
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  }
 ]

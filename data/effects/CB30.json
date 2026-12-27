@@ -1835,9 +1835,16 @@
   "id": "CB30-057",
   "brave": {
    "bp": 6000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1852,9 +1859,16 @@
   "id": "CB30-058",
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1871,9 +1885,16 @@
   "id": "CB30-059",
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1890,9 +1911,16 @@
   "id": "CB30-060",
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1907,9 +1935,16 @@
   "id": "CB30-061",
   "brave": {
    "bp": 7000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1926,9 +1961,16 @@
   "id": "CB30-062",
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -2046,7 +2088,6 @@
   "id": "CB30-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "When you Contract Advent onto this Spirit, besides the Contract Card, you can return an \"Agito\" pre-advent card of this Spirit to the Hand. Then, (Once per Turn: Same Name) you can send the (Soul Core) from your Trash to any of your Spirits.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -2055,13 +2096,14 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB30-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "(Once per Turn: Same Name) When your counter increases, you can summon an \"Enemy\" family Spirit card with a cost equal or inferior to your number of counters from your Trash, treating all reduction symbols as fulfilled.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -2070,13 +2112,14 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB30-CX03",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "When the opposing Life would be reduced by your \"Kamen\" & \"Imp\" family Spirit, instead of reducing the Life, you can put a core from the Void to one \"DGP\" you control.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -2085,24 +2128,44 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB30-CX04",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "The symbols of all your Spirit-condition \"Chemy\" Braves are fixed as one Blue symbol. Also, while you have five counters or more, the LV1 cost of all those Braves become 0.",
    "Contract Pre-Advent/Spirit [LV1][LV2]",
-   "This Spirit can brave with up to two \"Chemy\" Braves.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counter +2. Then, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's."
   ],
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 2,
+    "caSrc": true,
+    "with": {
+     "name": [
+      "Chemy"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "CB30-X01",

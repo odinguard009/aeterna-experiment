@@ -98,7 +98,7 @@ test('I8 BS36-059: only the Right host\'s unblocked attack sends one more opposi
   assert.deepEqual(r, [['R', 1], ['L', 0], ['R-atk', 0], ['L-atk', 1]]);
 });
 test('I9 BS36-065: the Right host attacking discards three opposing decktop cards; the Left host attacking returns an opposing Cost 4 or less Spirit to the decktop', async () => {
-  const r = await ev(`G.cpuRev = 5; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS36-065', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
+  const r = await ev(`G.cpuRev = 5; BS.CARDS['K-IS1'].cost = BS.CARDS['K-IS2'].cost = 4; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS36-065', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
     O.deck = [1, 2, 3, 4, 5].map(() => BS.mkInst('K-IS2')); const t = sp('K-IS1', O, 1); const out = [];
     for (const x of [a, c]) { const d0 = O.deck.length, t0 = O.trash.length, s0 = O.spirits.length;
       await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: x, ctx: { attacker: x } }]);
@@ -107,7 +107,7 @@ test('I9 BS36-065: the Right host attacking discards three opposing decktop card
   assert.deepEqual(r, { out: [['R', 3, 0, -3], ['L', 0, 1, 1]], top: true });
 });
 test('I10 SD34-X01: the Right host destroys an opposing exhausted Spirit and gains a core; the Left host exhausts an opposing Spirit and draws', async () => {
-  const r = await ev(`G.cpuRev = 5; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('SD34-X01', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
+  const r = await ev(`G.cpuRev = 5; BS.CARDS['K-IS1'].cost = BS.CARDS['K-IS2'].cost = 4; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('SD34-X01', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
     P.deck = [BS.mkInst('K-IS1'), BS.mkInst('K-IS1')]; const e = sp('K-IS1', O, 1); e.exhausted = true; const f = sp('K-IS2', O, 1); const out = [];
     for (const x of [a, c]) { const s0 = O.spirits.length, h0 = P.hand.length, k0 = x.cores, ex0 = O.spirits.filter(s => s.exhausted).length;
       await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: x, ctx: { attacker: x } }]);
@@ -116,7 +116,7 @@ test('I10 SD34-X01: the Right host destroys an opposing exhausted Spirit and gai
   assert.deepEqual(r, [['R', 1, 1, 0, -1], ['L', 0, 0, 1, 1]]);
 });
 test('I11 BS36-063: the Right host destroys an opposing Nexus only after it destroyed a 6000 BP or less Spirit; the Left host destroys no Nexus', async () => {
-  const r = await ev(`G.cpuRev = 5; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS36-063', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
+  const r = await ev(`G.cpuRev = 5; BS.CARDS['K-IS1'].cost = BS.CARDS['K-IS2'].cost = 4; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS36-063', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
     const out = [], run = async (x, withSpirit) => { O.spirits = []; O.nexus = [BS.mkInst('BS01-108')]; if (withSpirit) sp('K-IS1', O, 1);
       await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: x, ctx: { attacker: x } }]); out.push([x.braveSide, withSpirit, O.spirits.length, O.nexus.length]); };
     await run(a, true); await run(a, false); await run(c, false);
@@ -124,7 +124,7 @@ test('I11 BS36-063: the Right host destroys an opposing Nexus only after it dest
   assert.deepEqual(r, [['R', true, 0, 0], ['R', false, 0, 1], ['L', false, 0, 1]]);
 });
 test('I12 BS45-079 (either side, When Attacks): destroys an opposing Spirit with two symbols or more, whatever its BP; a one-symbol Spirit stays', async () => {
-  const r = await ev(`G.cpuRev = 5; const V = (s, hi) => Object.values(BS.CARDS).find(k => k.type === 'Spirit' && !(k.effects || []).length && k.levels && k.levels[0].cores === 1 && k.symbols === s && (hi ? k.levels[0].bp >= 9000 : k.levels[0].bp <= 3000)).id;
+  const r = await ev(`G.cpuRev = 5; BS.CARDS['K-IS1'].cost = BS.CARDS['K-IS2'].cost = 4; const V = (s, hi) => Object.values(BS.CARDS).find(k => k.type === 'Spirit' && !(k.effects || []).length && k.levels && k.levels[0].cores === 1 && k.symbols === s && (hi ? k.levels[0].bp >= 9000 : k.levels[0].bp <= 3000)).id;
     const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS45-079', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c); const out = [];
     for (const x of [a, c]) { O.spirits = []; const two = sp(V(2, true), O), one = sp(V(1, false), O), big = BS.bpOf(two) > BS.bpOf(x);
       await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: x, ctx: { attacker: x } }]); out.push([x.braveSide, big, O.spirits.includes(two), O.spirits.includes(one)]); }
@@ -132,7 +132,7 @@ test('I12 BS45-079 (either side, When Attacks): destroys an opposing Spirit with
   assert.deepEqual(r, [['R', true, false, true], ['L', true, false, true]]);
 });
 test('I13 BS39-055: summoned in Spirit form it returns an opposing Nexus to the deckbottom; either host attacking returns a non-braved opposing Spirit, never a braved one', async () => {
-  const r = await ev(`G.cpuRev = 5; const nx = Object.values(BS.CARDS).find(k => k.type === 'Nexus' && !(k.effects || []).length).id, br = Object.values(BS.CARDS).find(k => k.type === 'Brave' && !(k.families || []).includes('Imagine') && k.brave && k.brave.costGe == null && k.brave.costLe == null).id;
+  const r = await ev(`G.cpuRev = 5; BS.CARDS['K-IS1'].cost = BS.CARDS['K-IS2'].cost = 6; const nx = Object.values(BS.CARDS).find(k => k.type === 'Nexus' && !(k.effects || []).length).id, br = Object.values(BS.CARDS).find(k => k.type === 'Brave' && !(k.families || []).includes('Imagine') && k.brave && k.brave.costGe == null && k.brave.costLe == null).id;
     const b0 = sp('BS39-055', P, 1); const n = BS.mkInst(nx); O.nexus.push(n); O.deck = [BS.mkInst('K-IS1')];
     await BS.fireFxMulti([{ owner: P, trigger: 'SUMMONED', src: b0, ctx: {} }]); const out = [O.nexus.includes(n), O.deck[O.deck.length - 1] === n];
     P.spirits = []; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS39-055', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
@@ -148,7 +148,7 @@ test('I13w BOUNCE_OPP kind nexus is worded "Nexus" (was "Spirit")', async () => 
   assert.match(t, /opposing Nexus/);
 });
 test('I14 BSC25-X04: Right host destroys a Spirit with BP at or below its own, not a bigger one; Left host discards the opposing Burst and all your Spirits get +5000, no Burst = no BP', async () => {
-  const r = await ev(`G.cpuRev = 5; const V = (lo, hi) => Object.values(BS.CARDS).find(k => k.type === 'Spirit' && !(k.effects || []).length && k.levels && k.levels[0].cores === 1 && k.levels[0].bp >= lo && k.levels[0].bp <= hi).id;
+  const r = await ev(`G.cpuRev = 5; BS.CARDS['K-IS1'].cost = BS.CARDS['K-IS2'].cost = 4; const V = (lo, hi) => Object.values(BS.CARDS).find(k => k.type === 'Spirit' && !(k.effects || []).length && k.levels && k.levels[0].cores === 1 && k.levels[0].bp >= lo && k.levels[0].bp <= hi).id;
     const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BSC25-X04', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c); const other = sp('K-IS1'), out = [];
     const small = sp(V(1000, 3000), O), big = sp(V(12000, 20000), O); const lim = BS.bpOf(a);
     await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: a, ctx: { attacker: a } }]); out.push(BS.bpOf(big) > lim, O.spirits.includes(small), O.spirits.includes(big));

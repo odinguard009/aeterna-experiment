@@ -120,7 +120,20 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ancient Dragon"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "GenesisContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -371,7 +384,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "GenesisContractor"
+     ]
+    }
+   ]
   }
  }
 ]

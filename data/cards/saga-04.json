@@ -3269,7 +3269,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3318,7 +3323,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3364,7 +3374,18 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "costIn": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ]
   }
  },
  {
@@ -3393,7 +3414,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3428,7 +3454,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -3486,7 +3517,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
@@ -3536,7 +3572,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3583,7 +3624,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3621,7 +3667,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
@@ -3668,7 +3719,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3713,7 +3769,13 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "keyword": "Charge"
+    }
+   ]
   }
  },
  {
@@ -3742,7 +3804,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -5424,7 +5491,12 @@
   "saga": 4,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -5464,7 +5536,12 @@
   "saga": 4,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Charge",
@@ -5806,20 +5883,55 @@
    "Ruin Dragon",
    "Astral Dragon"
   ],
-  "text": "[LV1]LV2][LV3]\nNeither player can remove the cores on this Spirit.\n\n[LV1][LV2][LV3] Flash - Ultra Awaken\nYou can put any number of cores from your Spirits to this Spirit. When you've done so, refresh this Spirit.",
+  "text": "[LV1][LV2][LV3]\nNeither player can remove the cores on this Spirit.\n\n[LV1][LV2][LV3] Flash - Ultra Awaken\nYou can put any number of cores from your Spirits to this Spirit. When you've done so, refresh this Spirit.",
   "image": "BS20-007.jpg",
   "block": "20",
   "saga": 4,
   "mechanics": [
    "Ultra Awaken"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1]LV2][LV3] Neither player can remove the cores on this Spirit.",
-   "[LV1][LV2][LV3] Flash - Ultra Awaken You can put any number of cores from your Spirits to this Spirit. When you've done so, refresh this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_LOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "AWAKEN"
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS20-008",
@@ -8212,7 +8324,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -8254,7 +8371,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -8312,7 +8434,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -8359,7 +8486,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8397,7 +8529,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8434,7 +8571,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -8478,7 +8620,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8514,7 +8661,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
@@ -8573,7 +8725,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8611,7 +8768,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -8667,7 +8829,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8703,7 +8870,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Rush"
@@ -9647,7 +9819,12 @@
   "saga": 4,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Immortality"
@@ -9686,7 +9863,12 @@
   "saga": 4,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Charge"
@@ -12431,7 +12613,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -12486,7 +12673,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -12537,7 +12729,12 @@
   "saga": 4,
   "brave": {
    "bp": 0,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
@@ -12583,7 +12780,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -12623,7 +12825,15 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "symbol": [
+      "green"
+     ]
+    }
+   ]
   }
  },
  {
@@ -12653,7 +12863,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -12702,7 +12917,14 @@
   "note": " When Braved, When Blocks: +3000 BP.",
   "brave": {
    "bp": 3000,
-   "symbol": "white"
+   "on": [
+    {
+     "t": "S",
+     "symbol": [
+      "white"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -12741,7 +12963,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -12777,7 +13004,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -12812,7 +13044,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "Holy Life"
@@ -12875,7 +13112,15 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "symbol": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -12905,7 +13150,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Clauses authored by hand in Lane K (v0.202.0).",
@@ -13934,7 +14184,12 @@
   "saga": 4,
   "brave": {
    "bp": 7000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Charge"
@@ -13974,7 +14229,12 @@
   "saga": 4,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -16729,7 +16989,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -16765,7 +17030,12 @@
   "saga": 4,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -16801,7 +17071,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -16848,7 +17123,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -16897,7 +17177,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -16934,7 +17219,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Rush"
@@ -16972,7 +17262,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -17012,7 +17307,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -17048,7 +17348,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -17087,7 +17392,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -17134,7 +17444,12 @@
   "saga": 4,
   "brave": {
    "bp": 0,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -17170,7 +17485,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -18141,7 +18461,12 @@
   "saga": 4,
   "brave": {
    "bp": 5000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "mechanics": [
    "Charge"
@@ -18181,7 +18506,12 @@
   "saga": 4,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -18289,13 +18619,55 @@
   "mechanics": [
    "Unsheathe"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Unsheathe (When Attacks) When only the opposing Spirit is destroyed by comparing BP, you can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
-   "When Braved [LV2][LV3] (Your Attack Step) When your \"Fencer\"/\"Terra Dragon\" family Spirit attacks, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_KIN",
+      "by": "brave",
+      "match": {
+       "family": [
+        "Exalted Sword"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer",
+      "Terra Dragon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS23-003",
@@ -19478,12 +19850,25 @@
   "mechanics": [
    "Bunshin"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Bunshin|1}} (When Summoned) By placing one cards from your decktop onto the Field facedown and putting at least one core from the Reserve onto it, until the end of the game, it is treated as \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirits. (Bunshin Spirits can't be braved, and are discarded when sent to the Hand/Deck.)"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BUNSHIN",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS23-026",
@@ -20908,8 +21293,13 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fencer"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -20946,7 +21336,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -20983,7 +21378,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Rush"
@@ -21022,7 +21422,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -21059,7 +21464,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -21098,7 +21508,12 @@
   "saga": 4,
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -21134,8 +21549,13 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "effects": [
@@ -21181,7 +21601,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -21217,7 +21642,12 @@
   "saga": 4,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -21252,7 +21682,12 @@
   "saga": 4,
   "brave": {
    "bp": 8000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -21287,8 +21722,13 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "family": [
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fencer"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -21324,7 +21764,12 @@
   "saga": 4,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -21930,12 +22375,28 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 10000 BP or less Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer"
+     ]
+    }
    }
   ],
   "fxComplete": false,
   "residual": [
    "This card is treated as having Charge.",
-   "[LV1][LV2][LV3] Every \"Fencer\" family Spirit you control can brave with up to two Braves.",
    "[LV1][LV2][LV3] (When Attacks) For each symbol on this Spirit, destroy an opposing 5000 BP or less Spirit.",
    "[LV3] Give every Red Spirit you control the effect: \"Charge Increase the limit of your non-Ultimate \"BP Destruction effects\" by +1000.\""
   ],
@@ -22209,7 +22670,12 @@
   "saga": 4,
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -22246,7 +22712,12 @@
   "saga": 4,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Charge"
@@ -22342,7 +22813,12 @@
   "saga": 4,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Heavy Armor"
@@ -22787,7 +23263,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 10000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ]
   }
  }
 ]

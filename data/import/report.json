@@ -1,38 +1,38 @@
 {
  "stats": {
-  "cards": 5695,
+  "cards": 5564,
   "per_saga": {
    "1": 451,
    "2": 246,
-   "3": 319,
-   "4": 298,
-   "5": 571,
-   "6": 306,
-   "7": 428,
-   "8": 427,
-   "9": 437,
-   "10": 469,
-   "11": 272,
-   "12": 303,
-   "13": 243,
-   "14": 355,
-   "15": 245,
-   "16": 230,
-   "17": 95
+   "3": 317,
+   "4": 295,
+   "5": 562,
+   "6": 296,
+   "7": 410,
+   "8": 408,
+   "9": 430,
+   "10": 462,
+   "11": 269,
+   "12": 294,
+   "13": 239,
+   "14": 336,
+   "15": 242,
+   "16": 221,
+   "17": 86
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 3124,
-  "nexus_levels_added": 615,
+  "skipped_curated": 3255,
+  "nexus_levels_added": 611,
   "nexus_levels_missing": 37,
-  "merged": 99,
-  "image_problems": 376,
-  "brave_unparsed": 150,
-  "ut_lines_added": 106,
-  "odd_reduction": 702,
+  "merged": 85,
+  "image_problems": 363,
+  "brave_unparsed": 138,
+  "ut_lines_added": 105,
+  "odd_reduction": 689,
   "brave_no_data": 2,
   "ut_lines_missing": 1,
-  "without_image": 375
+  "without_image": 362
  },
  "tokens": [
   "BS73-T001",
@@ -862,6 +862,7 @@
   "BS16-078",
   "BS16-081",
   "BS16-084",
+  "BS16-X03",
   "BS17-001",
   "BS17-002",
   "BS17-007",
@@ -916,6 +917,7 @@
   "BS18-065",
   "BS18-076",
   "BS18-083",
+  "BS18-X01",
   "BS18-X03",
   "BS18-X012R",
   "BS18-X012A",
@@ -986,6 +988,7 @@
   "BS20-001",
   "BS20-003",
   "BS20-005",
+  "BS20-007",
   "BS20-008",
   "BS20-010",
   "BS20-011",
@@ -1110,6 +1113,7 @@
   "BS22-X01",
   "X13-09",
   "BS23-001",
+  "BS23-002",
   "BS23-007",
   "BS23-009",
   "BS23-011",
@@ -1119,6 +1123,7 @@
   "BS23-017",
   "BS23-020",
   "BS23-021",
+  "BS23-025",
   "BS23-028",
   "BS23-029",
   "BS23-040",
@@ -1192,11 +1197,13 @@
   "BS27-004",
   "BS27-005",
   "BS27-008",
+  "BS27-010",
   "BS27-021",
   "BS27-024",
   "BS27-029",
   "BS27-033",
   "BS27-034",
+  "BS27-041",
   "BS27-043",
   "BS27-044",
   "BS27-061",
@@ -1205,6 +1212,7 @@
   "BS27-069",
   "BS27-079",
   "BS28-001",
+  "BS28-007",
   "BS28-009",
   "BS28-011",
   "BS28-014",
@@ -1216,7 +1224,9 @@
   "BS28-030",
   "BS28-039",
   "BS28-047",
+  "BS28-058",
   "BS28-063",
+  "BS28-X03",
   "BS29-001",
   "BS29-016",
   "BS29-018",
@@ -1228,6 +1238,8 @@
   "BS29-037",
   "BS29-052",
   "BS29-073",
+  "BS29-X03",
+  "CP14-X14R",
   "BS30-002",
   "BS30-003",
   "BS30-009",
@@ -1240,8 +1252,10 @@
   "BS30-019",
   "BS30-025",
   "BS30-026",
+  "BS30-027",
   "BS30-028",
   "BS30-034",
+  "BS30-046",
   "BS30-051",
   "BS31-001",
   "BS31-002",
@@ -1286,6 +1300,7 @@
   "BS31-108",
   "BS31-109",
   "BS31-112",
+  "BS31-X01",
   "BS31-CP02",
   "BS31-CP05",
   "BS31-CP06",
@@ -1300,16 +1315,20 @@
   "BS32-025",
   "BS32-028",
   "BS32-030",
+  "BS32-031",
   "BS32-037",
   "BS32-042",
   "BS32-050",
+  "BS32-057",
   "BS32-059",
   "BS32-064",
   "BS32-073",
   "BS33-001",
+  "BS33-004",
   "BS33-005",
   "BS33-012",
   "BS33-015",
+  "BS33-021",
   "BS33-022",
   "BS33-027",
   "BS33-032",
@@ -1318,17 +1337,21 @@
   "BS33-039",
   "BS33-042",
   "BS33-044",
+  "BS33-049",
   "BS33-053",
   "BS33-059",
   "BS33-078",
+  "BS33-079",
   "BS33-082",
   "BS33-083",
+  "BS33-X01",
   "BS34-001",
   "BS34-004",
   "BS34-007",
   "BS34-008",
   "BS34-011",
   "BS34-013",
+  "BS34-014",
   "BS34-016",
   "BS34-018",
   "BS34-023",
@@ -1349,6 +1372,7 @@
   "BS34-072",
   "BS34-075",
   "BS34-077",
+  "BS34-X01",
   "BS34-XX02",
   "BS35-001",
   "BS35-002",
@@ -1393,6 +1417,7 @@
   "BS35-093",
   "BS35-096",
   "BS35-100",
+  "BS35-X03",
   "BS35-XX02",
   "BS36-002",
   "BS36-003",
@@ -1417,6 +1442,8 @@
   "BS36-063",
   "BS36-064",
   "BS36-065",
+  "BS36-X02",
+  "BS36-X06",
   "BS37-001",
   "BS37-004",
   "BS37-005",
@@ -1441,6 +1468,7 @@
   "BS37-063",
   "BS37-067",
   "BS37-073",
+  "BS37-X01",
   "BS38-008",
   "BS38-009",
   "BS38-010",
@@ -1455,10 +1483,19 @@
   "BS38-035",
   "BS38-041",
   "BS38-042",
+  "BS38-053",
   "BS38-066",
   "BS38-069",
+  "BS38-X02",
+  "BS38-X04",
+  "BS38-X05",
+  "BS38-CP01",
+  "BS38-CP02",
+  "BS38-CP03",
   "BS38-RV004",
+  "BS38-RV010",
   "BS38-RV013",
+  "BS38-RV025",
   "BS38-RV027",
   "BS38-RV029",
   "BS38-RV030",
@@ -1476,9 +1513,14 @@
   "BS39-057",
   "BS39-059",
   "BS39-060",
+  "BS39-065",
   "BS39-071",
   "BS39-072",
   "BS39-075",
+  "BS39-X01",
+  "BS39-X02",
+  "BS39-X03",
+  "BS39-X06",
   "BS39-RV001",
   "BS39-RV004",
   "BS39-RV007",
@@ -1508,6 +1550,8 @@
   "BS40-080",
   "BS40-084",
   "BS40-086",
+  "BS40-X01",
+  "BS40-CP01",
   "BS40-RV001",
   "BS40-RV003",
   "BS40-RV005",
@@ -1524,12 +1568,17 @@
   "BS41-040",
   "BS41-042",
   "BS41-044",
+  "BS41-045",
   "BS41-049",
   "BS41-050",
   "BS41-052",
   "BS41-064",
   "BS41-083",
   "BS41-085",
+  "BS41-X01",
+  "BS41-X06",
+  "BS41-CP03",
+  "BS41-CP04",
   "BS41-RV001",
   "BS41-RV005",
   "BS42-002",
@@ -1546,22 +1595,34 @@
   "BS42-058",
   "BS42-063",
   "BS42-084",
+  "BS42-X02",
+  "BS42-X05",
+  "BS42-CP05",
   "BS42-RV009",
   "BS42-RV011",
   "BS43-011",
   "BS43-016",
+  "BS43-019",
   "BS43-022",
   "BS43-024",
   "BS43-028",
+  "BS43-033",
+  "BS43-039",
   "BS43-040",
   "BS43-043",
   "BS43-047",
   "BS43-050",
   "BS43-055",
   "BS43-061",
+  "BS43-075",
   "BS43-084",
   "BS43-092",
+  "BS43-X01",
+  "BS43-X02",
+  "BS43-X03",
+  "BS43-X04",
   "BS43-X05",
+  "BS43-CP02",
   "BS43-RV005",
   "BS43-RV007",
   "BS43-RV009",
@@ -1582,11 +1643,14 @@
   "BS44-037",
   "BS44-038",
   "BS44-049",
+  "BS44-053",
   "BS44-054",
   "BS44-058",
   "BS44-072",
   "BS44-091",
+  "BS44-096",
   "BS44-X03",
+  "BS44-X06",
   "BS44-XX02",
   "BS44-CP02",
   "BS44-RV002",
@@ -1601,8 +1665,10 @@
   "BS45-043",
   "BS45-044",
   "BS45-073",
+  "BS45-078",
   "BS45-079",
   "BS45-080",
+  "BS45-X01",
   "BS45-X03",
   "BS45-XX02",
   "BS46-013",
@@ -1634,6 +1700,8 @@
   "BS47-053",
   "BS47-065",
   "BS47-088",
+  "BS47-094",
+  "BS47-X05",
   "BS47-XX02",
   "BS47-XX03",
   "BS48-006",
@@ -1641,7 +1709,9 @@
   "BS48-024",
   "BS48-039",
   "BS48-041",
+  "BS48-084",
   "BS48-090",
+  "BS48-X01",
   "BS48-X08",
   "BS48-X09",
   "BS48-RV007",
@@ -1653,14 +1723,18 @@
   "BS49-027",
   "BS49-033",
   "BS49-037",
+  "BS49-053",
   "BS49-061",
   "BS49-X09",
+  "BS50-010",
   "BS50-014",
   "BS50-035",
   "BS50-038",
   "BS50-040",
   "BS50-042",
   "BS50-050",
+  "BS50-076",
+  "BS50-X05",
   "BS50-X12",
   "BS50-CP01",
   "BS50-RV006",
@@ -1673,14 +1747,17 @@
   "BS51-071",
   "BS51-086",
   "BS51-XX03",
+  "BS51-RV008",
   "BS52-001",
   "BS52-013",
   "BS52-014",
+  "BS52-020",
   "BS52-024",
   "BS52-027",
   "BS52-033",
   "BS52-037",
   "BS52-039",
+  "BS52-X03",
   "BS52-RV001",
   "BS52-RV004",
   "BS53-001",
@@ -1716,6 +1793,7 @@
   "BS54-072",
   "BS54-074",
   "BS54-078",
+  "BS54-X08",
   "BS54-RV001",
   "BS54-RV002",
   "BS54-RV003",
@@ -1744,27 +1822,36 @@
   "BS56-024",
   "BS56-033",
   "BS56-035",
+  "BS56-X06",
+  "BS57-002",
   "BS57-048",
+  "BS57-X01",
+  "BS57-X06",
+  "BS57-X09",
   "BS58-001",
   "BS58-002",
   "BS58-014",
+  "BS58-015",
   "BS58-019",
   "BS58-021",
   "BS58-024",
   "BS58-025",
   "BS58-027",
   "BS58-028",
+  "BS58-035",
   "BS58-036",
   "BS58-037",
   "BS58-044",
   "BS58-054",
   "BS58-079",
   "BS59-001",
+  "BS59-008",
   "BS59-022",
   "BS59-026",
   "BS59-039",
   "BS59-045",
   "BS59-074",
+  "BS59-X07",
   "BS59-RV003",
   "BS60-001",
   "BS60-002",
@@ -1917,9 +2004,13 @@
   "BS63-032",
   "BS63-033",
   "BS63-034",
+  "BS63-042",
+  "BS63-073",
   "BS63-074",
   "BS63-081",
+  "BS63-086",
   "BS63-089",
+  "BS63-X08",
   "BS63-X09",
   "BS64-002",
   "BS64-003",
@@ -1927,6 +2018,7 @@
   "BS64-009",
   "BS64-010",
   "BS64-030",
+  "BS64-033",
   "BS64-034",
   "BS64-039",
   "BS64-041",
@@ -1937,9 +2029,15 @@
   "BS64-061",
   "BS64-063",
   "BS64-068",
+  "BS64-076",
   "BS64-078",
   "BS64-080",
   "BS64-084",
+  "BS64-087",
+  "BS64-X04",
+  "BS64-X06",
+  "BS64-X09",
+  "BS64-XV01",
   "BS65-001",
   "BS65-003",
   "BS65-009",
@@ -1957,8 +2055,14 @@
   "BS65-074",
   "BS65-075",
   "BS65-079",
+  "BS65-082",
+  "BS65-083",
   "BS65-089",
   "BS65-090",
+  "BS65-CX04",
+  "BS65-X04",
+  "BS65-XV03",
+  "BS66-001",
   "BS66-002",
   "BS66-005",
   "BS66-007",
@@ -1978,14 +2082,19 @@
   "BS66-070",
   "BS66-071",
   "BS66-081",
+  "BS66-084",
   "BS66-085",
   "BS66-087",
+  "BS66-CX03",
+  "BS66-X05",
+  "BS66-X07",
   "BS66-XV05",
   "BS66-RV001",
   "BS67-001",
   "BS67-002",
   "BS67-005",
   "BS67-007",
+  "BS67-014",
   "BS67-017",
   "BS67-019",
   "BS67-020",
@@ -2000,6 +2109,7 @@
   "BS67-066",
   "BS67-069",
   "BS67-081",
+  "BS67-XV04",
   "BS67-XV05",
   "BS68-001",
   "BS68-003",
@@ -2034,6 +2144,7 @@
   "BS68-057",
   "BS68-058",
   "BS68-059",
+  "BS68-060",
   "BS68-061",
   "BS68-070",
   "BS68-076",
@@ -2129,6 +2240,7 @@
   "BS70-080",
   "BS70-084",
   "BS70-X03",
+  "BS70-X07",
   "BS71-002",
   "BS71-003",
   "BS71-004",
@@ -2167,6 +2279,7 @@
   "BS71-072",
   "BS71-074",
   "BS71-076",
+  "BS71-080",
   "BS71-083",
   "BS71-084",
   "BS71-X06",
@@ -2194,6 +2307,7 @@
   "BS72-051",
   "BS72-054",
   "BS72-058",
+  "BS72-062",
   "BS72-068",
   "BS72-074",
   "BS72-076",
@@ -2203,10 +2317,13 @@
   "BS72-CX01",
   "BS72-CX02",
   "BS72-X07",
+  "BS72-X09",
+  "BS72-AX03",
   "BS73-001",
   "BS73-003",
   "BS73-005",
   "BS73-006",
+  "BS73-008",
   "BS73-016",
   "BS73-018",
   "BS73-020",
@@ -2254,6 +2371,7 @@
   "BS74-026",
   "BS74-027",
   "BS74-029",
+  "BS74-033",
   "BS74-034",
   "BS74-035",
   "BS74-037",
@@ -2331,6 +2449,7 @@
   "BS75-061",
   "BS75-062",
   "BS75-063",
+  "BS75-064",
   "BS75-067",
   "BS75-068",
   "BS75-069",
@@ -2347,8 +2466,11 @@
   "BS75-X08",
   "BS75-X10",
   "BS75-CX01",
+  "BS75-CX02",
   "BS75-CX03",
+  "BS75-AX01",
   "BS75-AX02",
+  "BS75-RV001",
   "BS76-001",
   "BS76-002",
   "BS76-003",
@@ -2360,6 +2482,7 @@
   "BS76-009",
   "BS76-013",
   "BS76-028",
+  "BS76-031",
   "BS76-036",
   "BS76-040",
   "BS76-044",
@@ -2370,6 +2493,7 @@
   "BS76-053",
   "BS76-058",
   "BS76-060",
+  "BS76-065",
   "BS76-069",
   "BS76-076",
   "BS76-077",
@@ -2379,7 +2503,14 @@
   "BS76-088",
   "BS76-X01",
   "BS76-X02",
+  "BS76-X03",
+  "BS76-X06",
+  "BS76-X08",
+  "BS76-X10",
   "BS76-X11",
+  "BS76-X12",
+  "BS76-X14",
+  "BS76-AX01",
   "BS77-005",
   "BS77-040",
   "26RSD01-001",
@@ -3525,7 +3656,6 @@
   "BS39-062",
   "BS39-063",
   "BS39-064",
-  "BS39-065",
   "BS39-RV028",
   "BS39-RV029",
   "BS39-RV030",
@@ -3616,7 +3746,6 @@
   "BS46-X12",
   "BS46-CP01",
   "BS46-CP02",
-  "BS47-094",
   "BS47-095",
   "BS47-096",
   "BS47-X07",
@@ -3703,7 +3832,6 @@
   "BS63-079",
   "BS63-080",
   "BS64-075",
-  "BS64-076",
   "BS64-077",
   "BS64-079",
   "BS64-081",
@@ -3771,7 +3899,6 @@
   "BS74-070",
   "BS74-073",
   "BS74-075",
-  "BS75-064",
   "BS75-065",
   "BS75-066",
   "BS75-070",
@@ -3833,7 +3960,6 @@
   "BS12-X04",
   "BS13-X005T",
   "BS16-X01",
-  "BS18-X01",
   "BS19-X01",
   "X13-01",
   "BS20-X01",
@@ -3844,21 +3970,12 @@
   "BS25-X06",
   "BS26-X03",
   "BS27-X03",
-  "BS28-X03",
-  "BS29-X03",
   "BS30-X04",
-  "BS31-X01",
   "BS32-X01",
   "BS33-X02",
-  "BS34-X01",
   "BS35-X01",
-  "BS36-X02",
-  "BS37-X01",
-  "BS38-X02",
   "BS38-RVX01",
-  "BS39-X01",
   "BS39-XX02",
-  "BS40-X01",
   "BS40-RV008",
   "BS40-RV012",
   "BS41-X02",
@@ -3866,17 +3983,14 @@
   "BS42-X04",
   "BS42-RV002",
   "BS43-071",
-  "BS43-X04",
   "BS43-RVX06",
   "BS43-RVXX01",
   "BS44-086",
   "BS44-088",
   "BS44-092",
-  "BS44-X06",
   "BS44-X08",
   "BS45-042",
   "BS45-093",
-  "BS45-X01",
   "BS45-X08",
   "BS45-X09",
   "BS46-X09",
@@ -3915,7 +4029,6 @@
   "BS53-XX03",
   "BS54-070",
   "SD56-RV009",
-  "BS67-XV04",
   "BS69-077",
   "BS69-084",
   "BS69-089",
@@ -4149,11 +4262,6 @@
    "problem": "no image (near: The ExplosiveHero Lord-Dragon-Bazzel.png)"
   },
   {
-   "id": "BS16-X03",
-   "name": "The RetsuHero Seiryubi",
-   "problem": "no image (near: The RestuHero Seiryubi.jpg)"
-  },
-  {
    "id": "BS17-051",
    "name": "The PantherMan Alibaba",
    "problem": "no image (near: The PhanterMan Alibaba.jpg)"
@@ -4172,11 +4280,6 @@
    "id": "BS18-084",
    "name": "Dictator Legion",
    "problem": "no image (near: Dictaor Legion.jpg)"
-  },
-  {
-   "id": "BS18-X01",
-   "name": "The SuperHero Lord-Dragon-Saviour",
-   "problem": "no image (near: The SuperHero Lord-Dragon-Savior.jpg)"
   },
   {
    "id": "BS18-X05",
@@ -4289,11 +4392,6 @@
    "problem": "no image"
   },
   {
-   "id": "BS27-041",
-   "name": "The GiantShipDoctor Gordon",
-   "problem": "no image (near: The GiantShip'sDoctor Gordon.jpg)"
-  },
-  {
    "id": "BS27-046",
    "name": "The SeaGuardian Elephandar",
    "problem": "no image"
@@ -4399,11 +4497,6 @@
    "problem": "no image (near: The FallenKnightDeity Saturn.jpg)"
   },
   {
-   "id": "CP14-X14R",
-   "name": "The ShiningSwordDragonEmperor Shining-Ryuuman",
-   "problem": "no image"
-  },
-  {
    "id": "BS30-023",
    "name": "The ArmoredEvilDragon Fafner",
    "problem": "no image (near: The ArmoredEvilDragon Fafne.png)"
@@ -4462,11 +4555,6 @@
    "id": "BS32-063",
    "name": "No. 32 Island Root",
    "problem": "no image (near: No. 32 Island Route.png)"
-  },
-  {
-   "id": "BS33-021",
-   "name": "The Messenger Genet",
-   "problem": "no image (near: The Messenger Jenet.png)"
   },
   {
    "id": "BS33-071",
@@ -4539,19 +4627,9 @@
    "problem": "no image"
   },
   {
-   "id": "BS38-X02",
-   "name": "The Hellsoil FourDemonLord Magnamiser",
-   "problem": "no image (near: BS38-X02.jpg)"
-  },
-  {
    "id": "BS38-RV006",
    "name": "The ChariotEmperor Dirgan",
    "problem": "no image (near: BS38-RV006.jpg)"
-  },
-  {
-   "id": "BS38-RV010",
-   "name": "The StarKnight Hercules Ω",
-   "problem": "no image (near: BS38-RV010.jpg)"
   },
   {
    "id": "BS38-RVX02",
@@ -4647,11 +4725,6 @@
    "id": "BS41-X02",
    "name": "The BlackDragonDeity Geo-Duram",
    "problem": "no image (near: The BlackDragonDeity Zeo-Duram.png)"
-  },
-  {
-   "id": "BS41-CP04",
-   "name": "The ThunderEmperorDragon Siegwurm",
-   "problem": "ambiguous name (2 files, none in set BS41)"
   },
   {
    "id": "BS41-RV008",
@@ -4864,11 +4937,6 @@
    "problem": "no image (near: The TwinkleStarDragonEmperor MoebiusDragon.jpg)"
   },
   {
-   "id": "BS42-X02",
-   "name": "The DarkStones VioletCorpseDragonGod Daimezak",
-   "problem": "no image"
-  },
-  {
    "id": "BS42-X03",
    "name": "The DarkStones HundredSwordsBushin Gogmazan",
    "problem": "no image (near: The DarkStone HundredSwordBushin Gogmazan.png)"
@@ -4939,11 +5007,6 @@
    "problem": "no image (near: The EvilSpearKnight Cavallie-Ele.jpg)"
   },
   {
-   "id": "BS43-019",
-   "name": "The VioletCorpseGodKing Exo-Ourovorius",
-   "problem": "no image (near: The DeathVioletGodKing Exo-Ourovorius.png)"
-  },
-  {
    "id": "BS43-020",
    "name": "The Lorekeeper Schlange",
    "problem": "no image"
@@ -4972,11 +5035,6 @@
    "id": "BS43-032",
    "name": "The HundredSwordsClanHead Stagun-Beetle",
    "problem": "no image (near: The HundredSwordClanHead Stag-Beetle.jpg)"
-  },
-  {
-   "id": "BS43-033",
-   "name": "The SwiftnessGodKing Gale-Phoenix-Voltech",
-   "problem": "no image (near: The LightningSpeedGodKing Gale-Phoenix-Voltech.jpg)"
   },
   {
    "id": "BS43-035",
@@ -5086,16 +5144,6 @@
   {
    "id": "BS43-089",
    "name": "Attack! Roaring Azure Pirate Fleet",
-   "problem": "no image"
-  },
-  {
-   "id": "BS43-X03",
-   "name": "The NinjaTwinkleDragon Siegfried-Jiraiya",
-   "problem": "no image (near: BS43-X03.png)"
-  },
-  {
-   "id": "BS43-X04",
-   "name": "The DarkStones MachineBeastDeity Fenrig",
    "problem": "no image"
   },
   {
@@ -5853,7 +5901,6 @@
   "CP14-X18",
   "CP14-X19",
   "CP14-X20",
-  "BS32-057",
   "BS35-067",
   "BS35-070",
   "BS35-071",
@@ -5865,9 +5912,6 @@
   "BS37-075",
   "BS37-076",
   "BS37-077",
-  "BS38-CP01",
-  "BS38-CP02",
-  "BS38-CP03",
   "BS38-CP08",
   "BS39-048",
   "BS39-050",
@@ -5896,7 +5940,6 @@
   "BS48-081",
   "BS48-082",
   "BS48-083",
-  "BS48-084",
   "BS48-X07",
   "BS49-079",
   "BS49-080",
@@ -5908,7 +5951,6 @@
   "BS49-X07",
   "BS50-074",
   "BS50-075",
-  "BS50-076",
   "BS50-077",
   "BS50-078",
   "BS50-079",
@@ -5926,38 +5968,32 @@
   "BS51-X07",
   "BS53-064",
   "BS53-X08",
-  "BS54-X08",
   "BS58-062",
   "BS64-072",
   "BS64-074",
   "BS66-066",
   "BS67-063",
-  "BS70-X07",
   "BS70-X08",
   "BS71-062",
   "BS72-056",
   "BS72-057",
   "BS72-059",
   "BS72-060",
-  "BS72-062",
   "BS72-063",
   "BS72-064",
   "BS72-065",
   "BS72-066",
   "BS72-067",
   "BS72-X08",
-  "BS72-X09",
   "BS73-X06",
   "BS74-066",
   "BS76-061",
   "BS76-062",
   "BS76-063",
   "BS76-064",
-  "BS76-065",
   "BS76-066",
   "BS76-067",
   "BS76-068",
-  "BS76-X14",
   "BS77-053",
   "BS77-055"
  ],
@@ -6048,7 +6084,6 @@
   "BS30-X06",
   "BS30-X07",
   "BS38-050",
-  "BS38-053",
   "BS38-055",
   "BS38-058",
   "BS38-059",
@@ -6173,12 +6208,6 @@
    ]
   },
   {
-   "id": "BS44-053",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
    "id": "BS44-056",
    "dropped": [
     "god"
@@ -6282,12 +6311,6 @@
   },
   {
    "id": "BS44-094",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
-   "id": "BS44-096",
    "dropped": [
     "god"
    ]
@@ -6504,12 +6527,6 @@
   },
   {
    "id": "BS45-096",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
-   "id": "BS45-X01",
    "dropped": [
     "god"
    ]
@@ -7175,12 +7192,6 @@
    ]
   },
   {
-   "id": "BS47-094",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
    "id": "BS47-097",
    "dropped": [
     "god"
@@ -7224,12 +7235,6 @@
   },
   {
    "id": "BS47-X04",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
-   "id": "BS47-X05",
    "dropped": [
     "god"
    ]
@@ -7631,12 +7636,6 @@
    ]
   },
   {
-   "id": "BS48-X01",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
    "id": "BS48-X02",
    "dropped": [
     "god"
@@ -7931,12 +7930,6 @@
    ]
   },
   {
-   "id": "BS49-053",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
    "id": "BS49-054",
    "dropped": [
     "god"
@@ -8213,12 +8206,6 @@
    ]
   },
   {
-   "id": "BS50-010",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
    "id": "BS50-011",
    "dropped": [
     "god"
@@ -8394,12 +8381,6 @@
   },
   {
    "id": "BS50-074",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
-   "id": "BS50-076",
    "dropped": [
     "god"
    ]
@@ -8970,12 +8951,6 @@
   },
   {
    "id": "BS51-RV007",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
-   "id": "BS51-RV008",
    "dropped": [
     "god"
    ]
@@ -9869,12 +9844,6 @@
    ]
   },
   {
-   "id": "BS72-062",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
    "id": "BS72-063",
    "dropped": [
     "god"
@@ -9923,19 +9892,7 @@
    ]
   },
   {
-   "id": "BS72-AX03",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
    "id": "BS73-002",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
-   "id": "BS73-008",
    "dropped": [
     "god"
    ]

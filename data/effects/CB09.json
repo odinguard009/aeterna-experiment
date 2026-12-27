@@ -1,12 +1,114 @@
 [
  {
+  "id": "CB09-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Kamen Rider TheBee Rider Form"
+       ],
+       "exact": true
+      }
+     },
+     {
+      "do": "DESTROY",
+      "all": true,
+      "bpLe": 5000,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "CB09-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "reserve"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "notKeyword": "~Clock Up"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "self": true,
+      "match": {
+       "name": [
+        "Kamen Rider Kabuto Hyper Form"
+       ],
+       "exact": true
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "lifeLe": 3
+    }
+   }
+  ]
+ },
+ {
   "id": "CB09-065",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Kamen"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -21,94 +123,246 @@
   "id": "CB09-066",
   "brave": {
    "bp": 2000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks/Blocks)",
    "Once per turn, by paying three costs, refresh this Spirit. While braved to an exactly-named \"Radar Module\", the cost to be paid with this effect becomes one."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
   "id": "CB09-067",
   "brave": {
    "bp": 2000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave",
    "Once per turn, when the opposing Hand is increased via an opposing effect, you can draw a card."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
   "id": "CB09-068",
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave {{ha|Red/Purple}}",
    "This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects.",
    "During Brave",
    "While braved to four Braves, this Spirit gains: {{ha|White}}."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
   "id": "CB09-069",
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks)",
    "Return an opposing Spirit to the Hand. While braved to any exactly-named \"Rocket Module\", instead, return an opposing Spirit to the deckbottom."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
   "id": "CB09-070",
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks)",
    "This Spirit can't be blocked by opposing Cost 6 or less Spirits. While braved to any exactly-named \"Drill Module\", instead, this Spirit can't be blocked by opposing Spirits."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
   "id": "CB09-071",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Baron Banana Arms",
+      "50th Kamen Rider Duke Lemon Energy Arms",
+      "50th Kamen Rider Gaim Orange Arms",
+      "50th Kamen Rider Ryugen Budou Arms",
+      "50th Kamen Rider Zangetsu Melon Arms",
+      "AI Heli-Armscopter",
+      "Kamen Rider Baron Banana Arms",
+      "Kamen Rider Baron Banana Arms ［2］",
+      "Kamen Rider Baron Banana Arms ［3］",
+      "Kamen Rider Baron Lemon Energy Arms",
+      "Kamen Rider Baron Mango Arms",
+      "Kamen Rider Baron Ringo Arms",
+      "Kamen Rider Bravo Durian Arms",
+      "Kamen Rider Bravo King Durian Arms",
+      "Kamen Rider Duke Dragon Energy Arms",
+      "Kamen Rider Duke Lemon Energy Arms",
+      "Kamen Rider Gaim Jimber Lemon Arms",
+      "Kamen Rider Gaim Jimber Lemon Arms ［2］",
+      "Kamen Rider Gaim Jinber Cherry Arms",
+      "Kamen Rider Gaim Jinber Peach Arms",
+      "Kamen Rider Gaim Kachidoki Arms",
+      "Kamen Rider Gaim Kachidoki Arms ［3］",
+      "Kamen Rider Gaim Kachidoki Arms［2］",
+      "Kamen Rider Gaim Kiwami Arms",
+      "Kamen Rider Gaim Kiwami Arms ［2］",
+      "Kamen Rider Gaim Orange Arms",
+      "Kamen Rider Gaim Orange Arms ［3］",
+      "Kamen Rider Gaim Orange Arms［2］",
+      "Kamen Rider Gaim Strawberry Arms",
+      "Kamen Rider Gaim Suika Arms",
+      "Kamen Rider Gridon Donguri Arms",
+      "Kamen Rider Gridon Lychee Arms",
+      "Kamen Rider Knuckle Kurumi Arms",
+      "Kamen Rider Kurokage Matsubokkuri Arms",
+      "Kamen Rider Kurokage-Shin Matsubokkuri Energy Arms",
+      "Kamen Rider Marika Peach Energy Arms",
+      "Kamen Rider Ryugen Budou Arms",
+      "Kamen Rider Ryugen Budou Arms ［2］",
+      "Kamen Rider Ryugen-Yomi Yomotsuheguri Arms",
+      "Kamen Rider Sigurd Cherry Energy Arms",
+      "Kamen Rider Zangetsu Kachidoki Arms",
+      "Kamen Rider Zangetsu Melon Arms",
+      "Kamen Rider Zangetsu Melon Arms ［2］",
+      "Kamen Rider Zangetsu-Shin Melon Energy Arms",
+      "The NobleGunner Arms-Organizer"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -122,7 +376,14 @@
   "id": "CB09-072",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Blade King Form"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

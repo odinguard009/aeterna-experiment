@@ -38,7 +38,7 @@ const cardSays = (test, id) => { const k = test.name + id; let v = textMemo.get(
 const clauseNoUlt = (id, re) => { const L = ((CARDS[id] && CARDS[id].desc) || '').split(/[.\n]/).filter(x => re.test(x)); return L.length > 0 && !L.some(x => /Ultimate/i.test(x)); };
 const blockedByNoUlt = id => clauseNoUlt(id, /blocked by [^.\n]*Spirit/i);
 /* "(True) Clash": Clash binds opposing Spirits only, "Spirits/Ultimates must block" and "the opponent must block your first attack" bind both */
-const clashBindsUlt = id => { const t = (CARDS[id] && CARDS[id].desc) || ''; return /Ultimates? must block/i.test(t) || !(/\bClash\b/i.test(t) || clauseNoUlt(id, /Spirits? must block/i)); };
+const clashBindsUlt = id => { const t = (CARDS[id] && CARDS[id].desc) || ''; return /Ultimates? must block|True-Clash|must block with their Spirits\/Ultimates/i.test(t) || !(/\bClash\b/i.test(t) || clauseNoUlt(id, /Spirits? must block/i)); };
 const spiritOnly = (id, flag) => cardSays(oppSpiritText, id) || !!flag;
 /* The same rule on the owner's side ("Even if the effect is beneficial to you"). The source itself is never excluded. */
 function notForUlt(src, t, flag) {
@@ -58,7 +58,7 @@ const ARMOR_CODE = { 'Heavy Armor': 'ha', 'Ultra Armor': 'ua', 'Ultra Heavy Armo
 let PIERCE = null;
 function armorName(e, h) {
   if (!e.from || !h) return null;
-  const has = n => [h].concat(h.brave || [], h.under || []).some(i => CARDS[i.id] && (cardHasKeyword(CARDS[i.id], n) || (CARDS[i.id].desc || '').includes(n) || (ARMOR_CODE[n] && (CARDS[i.id].desc || '').toLowerCase().includes('{{' + ARMOR_CODE[n] + '|')))), n = ARMOR_TYPES[(e.from.types || []).slice().sort().join()];
+  const has = n => [h].concat(bravesOf(h), h.under || []).some(i => CARDS[i.id] && (cardHasKeyword(CARDS[i.id], n) || (CARDS[i.id].desc || '').includes(n) || (ARMOR_CODE[n] && (CARDS[i.id].desc || '').toLowerCase().includes('{{' + ARMOR_CODE[n] + '|')))), n = ARMOR_TYPES[(e.from.types || []).slice().sort().join()];
   return ARMOR_OTHER.find(has) || (n && ((e.from.types && e.from.colors) || has(n)) ? n : null);
 }
 const armorStops = (owner, t, P) => { const by = PIERCE_BY[P.by]; return unaffectedBy(owner, t, P.src, (e, h) => { if (typeof P.by === 'object') return !weakHolder(P.by, h); const n = armorName(e, h); return !!n && (!by || by.includes(n)); }); };

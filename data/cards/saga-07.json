@@ -3355,7 +3355,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -3385,7 +3396,18 @@
   "saga": 7,
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image."
@@ -3420,7 +3442,18 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3508,7 +3541,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -3548,7 +3592,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -3588,7 +3643,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -5136,17 +5202,83 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2] Soar (When Attacks) At the end of battle, by paying one cost, this Spirit refreshes. (The opponent can block with exhausted Spirits/Ultimates).",
-   "[LV2] (When Attacks) For each \"God-King\"/\"Ten Crown\" family Spirit you control, this Spirit gains +5000 BP."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "5"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "PAY_COST",
+         "n": 1
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "God-King",
+          "Ten Crown"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "lv": [
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "BS35-X04",
@@ -5414,9 +5546,17 @@
    {
     "trigger": "STATIC",
     "flag": "SYM_ALL_COLORS",
-    "to": "self",
+    "to": "own",
     "if": {
-     "symColorsGe": 6
+     "symColorsGe": 6,
+     "oppTurn": false
+    },
+    "attackingOnly": true,
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit"
     }
    }
   ]
@@ -7929,7 +8069,18 @@
   "saga": 7,
   "brave": {
    "bp": 4000,
-   "costLe": 3
+   "on": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -7989,7 +8140,18 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 2000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -8050,7 +8212,18 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 2000,
-   "costLe": 3
+   "on": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -8108,7 +8281,18 @@
   "saga": 7,
   "brave": {
    "bp": 3000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -8168,7 +8352,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -8208,7 +8403,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 2000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   }
  },
  {
@@ -8241,7 +8447,18 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -8307,7 +8524,18 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 3000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -8369,7 +8597,18 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -8940,14 +9179,81 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Spellbind (Opposing Turn) At the start of each opposing step, you can send a core from the opposing Reserve/any opposing Spirit to their Trash.",
-   "[LV2][LV3] (Your Turn) When your \"God-King\"/\"Ten Crown\" family Spirits are depleted/destroyed by the opponent, for each depleted/destroyed Spirit, send an opposing Life to the Void."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "reserve"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "OPP_EACH_STEP",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "OPP_CORES_TO_TRASH",
+         "total": 1
+        }
+       ],
+       [
+        {
+         "do": "OPP_RESERVE_CORES_TO_TRASH",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ALLY_LOST",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "if": {
+     "oppTurn": false,
+     "byOpp": true
+    }
+   }
+  ]
  },
  {
   "id": "BS36-X03",
@@ -9136,14 +9442,63 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
-   "{{Seal|When Sealed}} [LV1][LV2] Stampede (When Attacks) Target and attack the opposing Spirit with the lowest cost. When the blocking Spirit is destroyed, target the next opposing Spirit with lowest cost and make it block.",
-   "[LV2] (Your Attack Step) When an opposing Spirit that blocked your \"God-King\"/ \"Ten Crown\" family Spirit is depleted/destroyed, discard eight cards from the opposing decktop."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "STAMPEDE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "OPP_BLOCKER_LOST",
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 8
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS36-XX01",
@@ -12728,7 +13083,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -12761,8 +13127,18 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "costGeR": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -12838,7 +13214,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -12878,7 +13265,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -12918,7 +13316,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -12959,7 +13368,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -13128,14 +13548,84 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Bombardment (When Attacks) You can reveal two cards from your decktop. For each \"God-King\"/\"Ten Crown\" family Spirit card among them, send an opposing Life to their Reserve. Add the revealed cards to your Hand.",
-   "{{Seal|During Seal}} [LV2][LV3] When your Bombardment doesn't reduce the opposing life, during this turn, all your Red Spirits gain +10000 BP."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King",
+        "Ten Crown"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King",
+        "Ten Crown"
+       ]
+      },
+      "miss": [
+       {
+        "do": "BP_PLUS",
+        "n": 10000,
+        "to": "own",
+        "match": {
+         "type": "Spirit",
+         "color": "red"
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   }
+  ]
  },
  {
   "id": "BS37-X02",
@@ -16085,12 +16575,51 @@
     "costGe": 3
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Ultimate Trigger [LV3][LV4] (When Attacks) When Ultimate Trigger hits, exhaust all opposing Spirits. After Ultimate Trigger, if your Life is at three or less, also, proceed to Cross Ultimate Trigger. Cross Ultimate Trigger When Cross Ultimate Trigger hits, for each opposing exhausted Spirit, this Ultimate gains an extra Ultimate symbol. xutb"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "EXHAUST_ALL_OPP",
+      "costLe": 30,
+      "if": {
+       "utHit": true
+      }
+     },
+     {
+      "do": "ULT_TRIGGER",
+      "if": {
+       "lifeLe": 3
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "per": {
+       "type": "Spirit",
+       "side": "opp",
+       "match": {
+        "exhausted": true
+       }
+      },
+      "if": {
+       "utHit": true,
+       "lifeLe": 3
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4
+    ]
+   }
+  ]
  },
  {
   "id": "BS38-054",
@@ -17017,20 +17546,51 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "[LV1] (When Summoned)",
-   "Discard an opposing Burst.",
-   "During Left/Right Brave (When Attacks)",
-   "This Spirit gains +5000 BP.",
-   "Double Drive Also, while there are \"God-King\" family Spirits braved to the Left and Right of this Brave, after the battle ends, this Spirit can continue to attack for once and only once more."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ],
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "self"
+     },
+     {
+      "do": "ATTACK_AGAIN",
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS38-CP02",
@@ -17061,18 +17621,38 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "During Left/Right Brave (When Attacks)",
-   "The opponent can't activate their Bursts.",
-   "Double Drive Also, while there are \"God-King\" family Spirits braved to the Left and Right of this Brave, the opponent can't use cards from their Hand."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "OPP_NO_HAND",
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS38-CP03",
@@ -17103,18 +17683,53 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on the Left/Right (When Attacks)",
-   "Destroy an opposing 5000 BP or less Spirit.",
-   "Double Drive While there are \"God-King\"/\"Ten Crown\" family Spirits braved to the Left and Right of this Brave, also, draw a card, and put a core from the Void to this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King",
+         "Ten Crown"
+        ]
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King",
+         "Ten Crown"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS38-CP04",
@@ -17301,7 +17916,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -17744,13 +18370,46 @@
   "mechanics": [
    "Soul Swift"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - Soul Swift (Either Attack Step) You can summon this Spirit card from your Hand by using (Soul Core) from the Reserve to pay the entire summon cost and cores from the Reserve to put onto it.",
-   "[LV2][LV3] (When Attacks/Blocks) Once per turn, refresh a Spirit with \"High Speed\"/\"Swift\"-named effects you control."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "soulAll": true
+     }
+    ],
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit",
+       "keyword": "~High Speed"
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "alsoBlocks": true
+   }
+  ]
  },
  {
   "id": "BS38-RV011",
@@ -18303,7 +18962,18 @@
   "saga": 7,
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -18345,7 +19015,18 @@
   "saga": 7,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -18385,7 +19066,18 @@
   "saga": 7,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -18425,15 +19117,27 @@
   "saga": 7,
   "brave": {
    "bp": 2000,
-   "costLe": 3
+   "on": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on the Left/Right (When Destroyed) Separate the destroyed Spirit, and only that Spirit returns to your Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS38-RV026",
@@ -19450,7 +20154,7 @@
    "Next Generation",
    "Evil Shadow"
   ],
-  "text": "{{sumcon|You control one or more Cost 3 or higher Spirit/Ultimate}}\n\nTriple Ultimate Trigger\nFor each  Ultimate-Trigger hit, send two cores from any opposing Spirits/Ultimates to the Trash.\n\nDouble Hit When it hits twice or more, send an opposing Life to the Trash.\n\nTriple Hit When it hits thrice, discard two random cards from the opposing Hand.\ntutb",
+  "text": "{{sumcon|You control one or more Cost 3 or higher Spirit/Ultimate}}\n\nTriple Ultimate Trigger [LV3][LV4] (When Attacks)\nFor each  Ultimate-Trigger hit, send two cores from any opposing Spirits/Ultimates to the Trash.\n\nDouble Hit When it hits twice or more, send an opposing Life to the Trash.\n\nTriple Hit When it hits thrice, discard two random cards from the opposing Hand.\ntutb",
   "image": null,
   "block": "38",
   "saga": 7,
@@ -19464,14 +20168,44 @@
     "costGe": 3
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Triple Ultimate Trigger For each Ultimate-Trigger hit, send two cores from any opposing Spirits/Ultimates to the Trash.",
-   "Double Hit When it hits twice or more, send an opposing Life to the Trash.",
-   "Triple Hit When it hits thrice, discard two random cards from the opposing Hand. tutb"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 3
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 2,
+      "if": {
+       "utHitsGe": 3
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS38-X03",
@@ -19557,31 +20291,72 @@
   "mechanics": [
    "Burst Seal"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "rcode": "X",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF",
+     "if": {
+      "lifeLe": 3
+     }
+    },
+    {
+     "do": "SEAL",
+     "from": "spirit"
+    }
+   ]
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
     "actions": [
      {
       "do": "BOUNCE_OPP",
       "to": "deckBottom",
-      "kind": "spirit"
+      "kind": "spirit",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Spirit/Ultimate to the deckbottom."
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ],
+     "exhausted": false
+    },
+    "if": {
+     "sealed": true,
+     "oppTurn": true
+    }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|seal|After your Life is reduced}} If your Life is at three or less, summon this Spirit card without paying the cost. Then, you can send the (Soul Core) from any of your Spirits to your Life.",
-   "{{Seal|When Sealed}} [LV2][LV3] Fortress (Opposing turn) All your \"God-King\"/\"Ten Crown\" family Spirits in refreshed state are unaffected by opposing effects."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  ]
  },
  {
   "id": "BS38-X05",
@@ -19620,17 +20395,59 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life.",
-   "[LV1][LV2][LV3] When braving with this Spirit, you can ignore the brave condition.",
-   "{{Seal|During Seal}} [LV2][LV3] (Either Attack Step) When your \"God-King\"/\"Ten Crown\" family Spirits are destroyed by opposing effects, they can remain on the Field in the same condition."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "6"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "reserve"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "IGNORE_BRAVE_COND",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "if": {
+     "sealed": true,
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS38-X06",
@@ -22210,7 +23027,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22241,7 +23069,12 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -22303,7 +23136,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22334,7 +23178,12 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -22393,7 +23242,12 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -22462,7 +23316,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22505,7 +23364,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22536,7 +23406,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -22607,7 +23482,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   }
  },
  {
@@ -22638,7 +23524,12 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -22710,7 +23601,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22741,7 +23637,12 @@
   "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "effects": [
    {
@@ -23022,13 +23923,52 @@
   "image": "BS39-065.jpg",
   "block": "39",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Opposing Attack Step) When an opposing Brave Spirit attacks, you can draw a card. When you've done so, discard a card from your Hand.",
-   "During Seal [LV2] (Either Attack Step) You can also choose opposing Spirit cards via Plunder. You can activate the Accel of that Spirit card immediately, without paying the cost. However, that card doesn't leave the Trash."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "hasBrave": true,
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "PLUNDER_SPIRIT",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true,
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS39-066",
@@ -24697,7 +25637,12 @@
   "saga": 7,
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24736,7 +25681,18 @@
   "saga": 7,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24779,7 +25735,18 @@
   "saga": 7,
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24818,7 +25785,12 @@
   "saga": 7,
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "Crush"
@@ -25619,13 +26591,87 @@
   "mechanics": [
    "Super Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3][LV4] {{Seal|Super Seal}} (When Attacks) By sending (Soul Core) from this Spirit to your Life, during this turn, this Spirit is treated as being on its highest level.",
-   "{{Seal|During Seal}} [LV2][LV3][LV4] Pyro Drive (When Attacks) Destroy any number of opposing Spirits/Ultimates with a BP equal or inferior to this Spirit's up to the number of \"God-King\"/\"Ten Crown\" family Spirits you control, and you can target attack an opposing Spirit/Ultimate. When you've done so, at the end of a blocked battle, for each Spirit/Ultimate destroyed in this battle, send an opp …"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SEAL",
+       "from": "self"
+      },
+      "then": [
+       {
+        "do": "TREAT_HIGHEST_ALL",
+        "self": true
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nPer": {
+       "type": "Spirit",
+       "family": [
+        "God-King",
+        "Ten Crown"
+       ]
+      },
+      "bpLeSelf": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     },
+     {
+      "do": "ATTACK_SPIRIT"
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1,
+        "timesPer": {
+         "n": 1,
+         "per": {
+          "type": "BattleKills"
+         }
+        },
+        "if": {
+         "battleBlocked": true
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3,
+     4
+    ],
+    "if": {
+     "sealed": true
+    }
+   }
+  ]
  },
  {
   "id": "BS39-X02",
@@ -25664,14 +26710,82 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] God Strike (Your Attack Step) While your \"God-King\" family Spirit is attacking, the opponent can't block unless they send a core from their Life to the Void.",
-   "{{Seal|During Seal}} [LV2][LV3] God-Army (When Attacks) You can summon \"God-King\" family Spirit cards from your Hand and Trash, one from each, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "life",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King"
+     ]
+    },
+    "if": {
+     "sealed": true,
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King"
+       ]
+      },
+      "from": "hand",
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King"
+       ]
+      },
+      "from": "trash",
+      "may": true
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   }
+  ]
  },
  {
   "id": "BS39-X03",
@@ -25705,14 +26819,87 @@
   "mechanics": [
    "Thunder Swift"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Seal|When Sealed}} Flash Thunder Swift (Either Attack Step) You can summon this Spirit card from the Hand as Cost 4.",
-   "[LV1][LV2] {{Seal|Seal}} (When Attacks/Blocks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|When Sealed}} [LV2] Flash Thundering Soar (When Attacks) By paying one cost, refresh a \"God-King\" family Spirit you control, and this Spirit can't be blocked by opposing Spirits/Ultimates with a number of cores on them equal or inferior to this Spirit's."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "sealed": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 4,
+      "reduce": {
+       "green": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true,
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "God-King"
+         ]
+        }
+       },
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "coresSelf": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS39-X04",
@@ -25839,14 +27026,86 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
-   "{{Seal|When Sealed}} [LV1][LV2][LV3] Plunder (When Attacks/Blocks) Look at the entire opposing Hand, and discard a Magic card among them. You can immediately activate the discarded Magic card's Main/Flash effect without paying the cost.",
-   "[LV3] (Either Attack Step) Up to three times per turn, when the opposing Hand decreases, refresh one of your \"God-King\"/\"Ten Crown\" family Spirits."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "PLUNDER"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "PLUNDER"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "OPP_HAND_DOWN",
+    "actions": [
+     {
+      "do": "UP_TO_TIMES",
+      "n": 3,
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "family": [
+          "God-King",
+          "Ten Crown"
+         ],
+         "type": "Spirit"
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS39-XX01",
@@ -27366,7 +28625,18 @@
   "saga": 7,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27407,7 +28677,18 @@
   "saga": 7,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27448,7 +28729,18 @@
   "saga": 7,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27489,7 +28781,18 @@
   "saga": 7,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27530,7 +28833,18 @@
   "saga": 7,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki. Effects written by hand 2026-11-15 (Imagine sweep).",
@@ -27592,7 +28906,18 @@
   "saga": 7,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27633,7 +28958,18 @@
   "saga": 7,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27674,7 +29010,18 @@
   "saga": 7,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27715,7 +29062,18 @@
   "saga": 7,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27756,7 +29114,18 @@
   "saga": 7,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -28185,7 +29554,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
@@ -28253,7 +29633,18 @@
   "saga": 7,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31969,14 +33360,38 @@
   "image": "BSC28-036.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Pretty Animals/Absolutes]",
-   "[LV1][LV2] {{Friend|3/5/7}} (When Attacks)",
-   "You can reveal a card from your decktop. If it's a Cost 3/5/7 \"Diva\" family Spirit card, you can summon it in exhausted state without paying the cost. Discard any remaining cards."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Diva"
+       ],
+       "costIn": [
+        3,
+        5,
+        7
+       ]
+      },
+      "exhausted": true,
+      "rest": "trash"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC28-037",
@@ -32486,8 +33901,13 @@
   "saga": 7,
   "brave": {
    "bp": 2000,
-   "family": [
-    "School Style"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School Style"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -32525,7 +33945,12 @@
   "saga": 7,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -32562,7 +33987,12 @@
   "saga": 7,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33128,16 +34558,61 @@
   "image": "BSC28-X04.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[Team: Twilight Gothic]",
-   "[LV1][LV2][LV3] Spellsong (Opposing Turn)",
-   "While there is any Song Magic card on your Field, at the start of each opposing step, return an opposing Spirit with BP equal or inferior to this Spirit's to the deckbottom.",
-   "[LV2][LV3] (Either Attack Step)",
-   "When your \"Rias Urovorun\" is destroyed by the opponent, send an opposing Life to Void."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "OPP_EACH_STEP",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "bpLeSelf": true,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "fieldMagicGe": {
+      "n": 1,
+      "match": {
+       "type": "Magic",
+       "keyword": "Song"
+      }
+     }
+    }
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rias Urovorun"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "byOpp": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC28-X05",

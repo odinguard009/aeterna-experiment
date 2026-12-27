@@ -1372,7 +1372,8 @@
        "family": [
         "Scalostle",
         "Celtica"
-       ]
+       ],
+       "type": "Nexus"
       },
       "pay": false,
       "rest": "either"
@@ -1397,7 +1398,8 @@
        "family": [
         "Scalostle",
         "Celtica"
-       ]
+       ],
+       "type": "Nexus"
       },
       "pay": false,
       "rest": "either"
@@ -1420,8 +1422,7 @@
     ],
     "raw": "[LV2][LV3] (When Attacks) Ignoring the cost of Braves, destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's."
    }
-  ],
-  "residual": []
+  ]
  },
  {
   "id": "BS72-051",
@@ -1602,7 +1603,21 @@
    "For each counter you have, increase the limit of this \"BP Destruction effect\" by +1000."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1618,7 +1633,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1630,15 +1650,21 @@
   "residual": null,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Darkling"
-   ],
-   "costGe": 5,
-   "nexus": {
-    "name": [
-     "Contractor Nyx"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Darkling"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "NightlyDarknessContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -1707,7 +1733,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 7
+    }
+   ]
   }
  },
  {
@@ -1723,7 +1760,24 @@
    "Then, once per turn, this Spirit can refresh."
   ],
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Flower Contract"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1740,25 +1794,74 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Weapon Insect"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Weapon Insect"
+     ],
+     "costGe": 3
+    }
+   ]
   }
  },
  {
   "id": "BS72-062",
-  "fxComplete": false,
-  "residual": [
-   "This Brave does not exhaust, and while in Spirit condition, cannot attack nor block.",
-   "During Right Brave",
-   "The Spirit is unaffected by opposing Spirit effects.",
-   "During Left Brave (Either Attack Step)",
-   "This Spirit gains +5000 BP."
-  ],
+  "fxComplete": true,
   "brave": {
-   "bp": 3000
-  }
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ],
+     "costLe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "braveSide": "R",
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "braved": true,
+    "braveSide": "L",
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS72-063",
@@ -1775,10 +1878,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Machine Beast"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1793,7 +1901,25 @@
    "Return an opposing Spirit/Ultimate with the lowest LV to the Hand."
   ],
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The ImaginateAngelia Fuwael",
+      "The ImaginateAngelia Melniel",
+      "The ImaginateAngelia Mifael",
+      "The ImaginateAngelia Mikael",
+      "The ImaginateAngelia Moriel",
+      "The ImaginateArcanaBeast KingLion",
+      "The ImaginateArcanaBeast SpadeKoala",
+      "The ImaginateBarista Coffee Pentan",
+      "The ImaginateCat Nyapurin",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -1810,7 +1936,22 @@
   ],
   "brave": {
    "bp": 10000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "name": [
+      "The ArcAngelia Avrielle",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -1821,15 +1962,21 @@
   "fxComplete": false,
   "brave": {
    "bp": 10000,
-   "family": [
-    "Scalostle"
-   ],
-   "costGe": 5,
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scalostle"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -1871,7 +2018,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   }
  },
  {
@@ -1884,12 +2042,18 @@
   "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -2228,15 +2392,96 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash -  {{Mani|\"Contractor Artemis\" & C5 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] {{Seal|Moonlight Seal}} (When Manifests/Attacks)",
-   "(Once per Turn: Same Name) If you control any \"Contractor Artemis\", you can send the  from this Spirit/your Trash to your Life.",
-   "[LV2][LV3] Grand Leap (When Attacks/Blocks)",
-   "You can return an opposing Spirit/Ultimate to the deckbottom.",
-   "{{Seal|During Seal}} Then, +1 core each to every \"Artemis\" Grandwalker Nexus you control, and you can send an opposing Life to the Reserve."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Artemis",
+   "counterGe": 5,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "selfOrTrash"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "seal",
+    "if": {
+     "hasNameAny": "Contractor Artemis"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "selfOrTrash"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "seal",
+    "if": {
+     "hasNameAny": "Contractor Artemis"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "name": [
+        "Artemis"
+       ],
+       "familyAll": [
+        "Grandwalker"
+       ]
+      },
+      "if": {
+       "sealed": true
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "may": true,
+      "if": {
+       "sealed": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true
+   }
   ]
  },
  {
@@ -2255,6 +2500,18 @@
    "Revive [Main](Once per Turn: Same Name) You can deploy this card from Soul State.",
    "[LV1][LV2] Contract Skill: 2 [Your Main Step] (Once per Turn) Send two cores from this Nexus to the Void; your counters +2. Then reveal three cards from your decktop. Among them, you can pay one cost to summon a \"Devotee\"/\"Martial\" family Saga Brave card. Return any remaining cards to either the decktop or deckbottom.",
    "[LV2] Contract Field: This Nexus can brave with up to two Braves. Also, all your \"Martial\" family Spirits are treated as During Brave, and gain all the During Spirit Brave effects of all \"Devotee\"/\"Martial\" family Braves that are braved to this Nexus."
+  ],
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 2
+   }
   ]
  },
  {
@@ -2357,6 +2614,7 @@
      2
     ],
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": true,
@@ -2388,7 +2646,8 @@
    "Then, during this step, all your \"Machine Beast\" family Spirits/Nexuses, and all your \"Artemis\" Grandwalker Nexuses gain an extra White symbol.",
    "Contract Field [LV2] (Either Attack Step)",
    "Once per turn, when your \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirits would leave the Field due to opposing effects, by sending three cores from this Nexus to the Void, return one of those targets to the Hand."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS72-X01",
@@ -2548,7 +2807,23 @@
    "Once per turn, when your Brave Spirits would leave the Field due to opposing effects, one of those targets can remain on the Field, exhausted."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Celtica"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2556,17 +2831,96 @@
   "mechanics": [
    "Contract Field"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and can't attack/block while in Spirit condition.",
-   "During Right Brave with Spirit (When Attacks/Blocks)",
-   "You can return an opposing Spirit/Ultimate to the deckbottom.",
-   "Then, +1 core to one of your Grandwalker Nexuses.",
-   "During Left Brave with Nexus Contract Field (Either Attack Step)",
-   "All your \"Devotee\"/\"Concluser\" family Spirits gain +5000 BP, and are unaffected by opposing Nexus effects."
-  ],
+  "fxComplete": true,
   "brave": {
-   "bp": 5000
-  }
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "N",
+     "contract": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "grandwalker": true
+      }
+     }
+    ],
+    "braved": true,
+    "braveSide": "R",
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "STATIC",
+    "to": "own",
+    "bp": 5000,
+    "nexusBrave": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "nexusBrave": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    },
+    "from": {
+     "types": [
+      "Nexus"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  }
 ]

@@ -114,7 +114,7 @@ const CHG = `const chg = async (id, t, ctx = 'flash') => { const old = put(P, t,
 T('Change (CB24-007, -009, -010, -016, CB30-005, CB34-RV008): replaces only a Cost 6 or less Spirit of the printed families, refreshed and with its cores; else the card is discarded; used at the printed Change cost',
   CHG + `for (const id of ['CB24-007', 'CB24-009', 'CB24-010', 'CB24-016', 'CB30-005', 'CB34-RV008']) for (const [f, c] of [[['Kamen', 'Roaring Azure'], 6], [['Kamen', 'Roaring Azure'], 7], [['Sample'], 3]]) { clr(); const v = await chg(id, fam(f, { cost: c }), id === 'CB24-007' ? 'main' : 'flash'); r.push(v.map(Number).join('')); }
    for (const id of ['CB24-007', 'CB24-009', 'CB24-010', 'CB24-016', 'CB30-005', 'CB34-RV008']) { clr(); r.push(effCostM(P, CARDS[id])); }`,
-  [...Array(6).fill(['11020', '00100', '00100']).flat(), 4, 3, 5, 7, 5, 4]);
+  [...Array(6).fill(['10020', '00100', '00100']).flat(), 4, 3, 5, 7, 5, 4]);
 T('Change effects: CB24-007 returns a Kamen & Roaring Azure Spirit card once a turn; CB24-009 destroys a Brave; CB24-010 a one-symbol Spirit; CB24-016 three Spirits up to 12000 BP; CB30-005 a 20000 BP Spirit and a card; CB34-RV008 a Kamen partner from the top 2',
   `clr(); const k = ${KR}; P.trash = [mkInst(k), mkInst(k), mkInst(plain)]; await cast('CB24-007', 'main'); r.push(P.hand.length); await cast('CB24-007', 'main'); r.push(P.hand.length);
    clr(); const t = put(O, plain), t0 = put(O, plain); t.brave = mkInst(def({ type: 'Brave', brave: { bp: 0, costGe: 0 } })); await cast('CB24-009', 'flash'); r.push(!!t.brave, O.spirits.length, O.trash.length);

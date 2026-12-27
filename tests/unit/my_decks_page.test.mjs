@@ -35,7 +35,7 @@ for (const screen of ['pc', 'phone']) {
       pre: BS.PREBUILT.filter(d => !d.hidden).length, sleeve: true, dots: document.querySelectorAll('#dk-list .dtile[data-v] .dot').length }));
     assert.deepEqual([r.on, r.cur, r.h1, r.count, r.wide, r.starters + r.ready <= r.pre, r.hiddenShown, r.sleeve, r.dots > 0], [true, 'view-decks', 'My decks', '1 / 10', false, true, 0, true, true]);
     const t = await tiles(page);
-    assert.equal(t.length, 1); assert.equal(t[0].act, true); assert.match(t[0].st, /Legal/); assert.equal(t[0].play, true);
+    assert.equal(t.length, 1); assert.equal(t[0].act, true); assert.match(t[0].st, /Legal|✓/); assert.equal(t[0].play, true);
     await page.click('#dk-list [data-a="dk-edit"]');
     assert.equal(await page.evaluate(() => document.getElementById('view-deckbuilder').classList.contains('active')), true);
     assert.deepEqual(errors, []);
@@ -75,7 +75,7 @@ for (const screen of ['pc', 'phone']) {
     const red = await page.evaluate(() => BS.PREBUILT.findIndex(d => d.id === 'std01'));
     await page.click(`#dk-starters [data-a="dk-copy"][data-v="${red}"]`);
     let t = await tiles(page);
-    assert.equal(t.length, 2); assert.match(t[1].name, /^Red/); assert.match(t[1].st, /Legal/);
+    assert.equal(t.length, 2); assert.match(t[1].name, /^Red/); assert.match(t[1].st, /Legal|✓/);
     assert.equal(await page.evaluate(() => document.querySelectorAll('#dk-starters [data-a="dk-del"], #dk-starters [data-a="dk-rename"]').length), 0, 'starters cannot be changed');
     await page.click('#view-decks [data-a="dk-import"]');
     await page.evaluate(() => { const a = document.getElementById('db-io'); a.value = '3 ' + Object.keys(BS.PREBUILT.find(d => !d.hidden).cards)[0]; a.dispatchEvent(new Event('input', { bubbles: true })); return 1; });

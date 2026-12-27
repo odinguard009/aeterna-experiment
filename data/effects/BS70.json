@@ -1578,7 +1578,7 @@
     {
      "do": "BOUNCE_OPP",
      "to": "deckBottom",
-     "kind": "any",
+     "kind": "spirit",
      "lv": [
       2,
       4
@@ -2317,7 +2317,8 @@
      "n": 1
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "spiritOnly": true
   },
   "magic": {
    "timing": [
@@ -2380,7 +2381,8 @@
    "Contract Field [LV2]",
    "All \"Devotee\"/\"Concluser\" & \"Ogre Wizard\" family cards in your Trash are unaffected by opposing effects.",
    "This effect can't be prevented by opposing effects."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS70-CX02",
@@ -2400,7 +2402,8 @@
    "Return the revealed cards to the deckbottom.",
    "{{cs|5}} [LV2] Flash - (Either Attack Step)",
    "(Send five cores from this Nexus to the Void) Return an opposing Spirit/Ultimate to the deckbottom."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS70-CX03",
@@ -2420,7 +2423,8 @@
    "{{cs|3}} [LV2] Flash - (Either Attack Step)",
    "(Send three cores from this Nexus to the Void) You can set a Burst card from your Hand.",
    "When you've done so, once per turn, you can draw a card from deckbottom."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS70-NX01",
@@ -2589,22 +2593,78 @@
   "mechanics": [
    "Brave Engage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "During Spirit Brave (When Attacks)",
-   "During this battle, this Spirit can't be blocked.",
-   "{{B Engage|\"The SilverWheelContractor Brigit\" with five cores or more}}",
-   "(Once per Game: Same Name) When braving with the target, you can activate the following effect:",
-   "█ For every two counters you have, draw a card.",
-   "(Max.",
-   "4)",
-   "During Nexus Brave Contract Field",
-   "This Nexus is unaffected by opposing Red/Purple/Yellow/Blue effects."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 6000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverWheelContractor"
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "BRAVED",
+    "nexusBrave": true,
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-engage-BS70-X07",
+    "if": {
+     "braveHost": {
+      "coresGe": 5,
+      "name": [
+       "SilverWheelContractor Brigit"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Counter",
+        "div": 2,
+        "max": 4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "nexusBrave": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "yellow",
+      "blue"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS70-X08",
@@ -2622,7 +2682,26 @@
    "Once per turn, you can immediately activate one of this Nexus' Contract Skill, treating cores as being sent to the Void."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Primordial"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Gaia's Crust Temple",
+      "The AstralMaterContractor Gaia",
+      "The AstralNightContractor Uranus",
+      "Uranus' Astral Night Temple"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {

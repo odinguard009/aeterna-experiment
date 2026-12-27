@@ -691,10 +691,15 @@
   "id": "BS17-055",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Dragon Warrior"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Dragon Warrior"
+     ]
+    }
    ]
   },
   "effects": [
@@ -730,10 +735,15 @@
   "id": "BS17-056",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Evil Shadow"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Evil Shadow"
+     ]
+    }
    ]
   },
   "effects": [
@@ -768,14 +778,29 @@
    "While this Spirit has two cores on it, the opponent can't activate Bursts."
   ],
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "costIn": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
   }
  },
  {
   "id": "BS17-058",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "effects": [
    {
@@ -802,10 +827,15 @@
   "id": "BS17-059",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Dark Artes"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Dark Artes"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -830,10 +860,15 @@
   "id": "BS17-060",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Supreme Hero",
-    "Great General",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Supreme Hero",
+      "Great General",
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,

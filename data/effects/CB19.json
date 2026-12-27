@@ -1,0 +1,33 @@
+[
+ {
+  "id": "CB19-009",
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Showa"
+       ]
+      },
+      "pay": false,
+      "rest": "bottom"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "kw-gather",
+    "optional": true
+   }
+  ]
+ }
+]

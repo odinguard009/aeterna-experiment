@@ -6,7 +6,7 @@ const E = loadEngine({ format: 'eternal', fixtures: true });
 export const run = async (code, decide) => {
   E.testSetup();
   E.bindHost({ name: 'card-sample', view() {}, log() {}, async decide(seat, d) { const v = d.cpu || !decide ? undefined : decide(d); return v === undefined ? E.cpuAnswer(seat, JSON.parse(JSON.stringify(d))) : v; } });
-  return JSON.parse(await E.__eval(`(async () => { const P = G.p.player, O = G.p.opponent; P.cpu = ${!decide}; O.cpu = true; G.active = 'player'; G.step = STEPS.indexOf('MAIN'); G.turnNo = 5;
+  return JSON.parse(await E.__eval(`(async () => { const P = G.p.player, O = G.p.opponent; P.cpu = ${!decide}; O.cpu = true; G.active = 'player'; G.step = STEPS.indexOf('MAIN'); G.turnNo = 5; G.battleNo = G.battleNo || 1;
     const base = CARDS[Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && !(CARDS[k].effects || []).length && CARDS[k].levels[0].cores === 1)];
     let seq = 0; const def = o => { const id = 'SMP-' + (++seq), c = o.color || 'red'; CARDS[id] = Object.assign({}, base, { id, name: 'Sample ' + seq, type: 'Spirit', symbol: c, colors: [c], cost: 2, symbols: 1, symbolColors: undefined, families: ['Sample'], mechanics: undefined, keywords: undefined, reduction: { [c]: 1 }, levels: [{ lv: 1, cores: 1, bp: o.bp || 2000 }], effects: undefined, burst: undefined, magic: undefined, contract: false, desc: '', text: '' }, o); return id; };
     const plain = def({});

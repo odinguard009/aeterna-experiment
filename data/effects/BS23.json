@@ -34,10 +34,52 @@
   "mechanics": [
    "Unsheathe"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Unsheathe (When Attacks) When only the opposing Spirit is destroyed by comparing BP, you can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
-   "When Braved [LV2][LV3] (Your Attack Step) When your \"Fencer\"/\"Terra Dragon\" family Spirit attacks, draw a card."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_KIN",
+      "by": "brave",
+      "match": {
+       "family": [
+        "Exalted Sword"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer",
+      "Terra Dragon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -433,9 +475,22 @@
   "mechanics": [
    "Bunshin"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Bunshin|1}} (When Summoned) By placing one cards from your decktop onto the Field facedown and putting at least one core from the Reserve onto it, until the end of the game, it is treated as \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirits. (Bunshin Spirits can't be braved, and are discarded when sent to the Hand/Deck.)"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BUNSHIN",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -810,8 +865,13 @@
   "id": "BS23-055",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fencer"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -824,7 +884,12 @@
   "id": "BS23-056",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -836,7 +901,12 @@
   "id": "BS23-057",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Rush"
@@ -850,7 +920,12 @@
   "id": "BS23-058",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -862,7 +937,12 @@
   "id": "BS23-059",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -876,7 +956,12 @@
   "id": "BS23-060",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -888,8 +973,13 @@
   "id": "BS23-061",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "effects": [
@@ -910,7 +1000,12 @@
   "id": "BS23-062",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -922,7 +1017,12 @@
   "id": "BS23-063",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -933,7 +1033,12 @@
   "id": "BS23-064",
   "brave": {
    "bp": 8000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -944,8 +1049,13 @@
   "id": "BS23-065",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fencer"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -957,7 +1067,12 @@
   "id": "BS23-066",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1076,12 +1191,28 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 10000 BP or less Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer"
+     ]
+    }
    }
   ],
   "fxComplete": false,
   "residual": [
    "This card is treated as having Charge.",
-   "[LV1][LV2][LV3] Every \"Fencer\" family Spirit you control can brave with up to two Braves.",
    "[LV1][LV2][LV3] (When Attacks) For each symbol on this Spirit, destroy an opposing 5000 BP or less Spirit.",
    "[LV3] Give every Red Spirit you control the effect: \"Charge Increase the limit of your non-Ultimate \"BP Destruction effects\" by +1000.\""
   ]
@@ -1148,7 +1279,12 @@
   "id": "BS23-X07",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1161,7 +1297,12 @@
   "id": "BS23-X08",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Charge"

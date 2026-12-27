@@ -30,10 +30,59 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set When you're summoning an Ultimate card, fulfill two of its reduction symbols.",
-   "[LV2][LV3] {{mb|Red}} (When Attacks) By discarding one of your Mirage, set a Red card with Mirage effects from your Hand without paying the cost. When you've done so, draw two cards."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "zone": "mirage",
+    "to": "own",
+    "n": 2,
+    "colors": [
+     "ultimate"
+    ],
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_MIRAGE"
+      },
+      "then": [
+       {
+        "do": "MIRAGE_SET_TRASH",
+        "from": "hand",
+        "match": {
+         "color": "red"
+        }
+       },
+       {
+        "do": "DRAW",
+        "n": 2,
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -1166,7 +1215,12 @@
   "id": "BS57-TCP01",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1186,7 +1240,12 @@
   "id": "BS57-TCP02",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1205,7 +1264,12 @@
   "id": "BS57-TCP03",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1369,10 +1433,43 @@
   "mechanics": [
    "Emperor Road"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Red/White \"Proximate\"/\"Astroblazer\" family Spirits you control can't be returned to the Hand/deck by opposing effects. When those Spirits would return to the Hand/deck by opposing effects, send an opposing Life to the Trash.",
-   "[LV2][LV3] Emperor Road (When Attacks) Once per turn, this Spirit can battle up to four times in a row. (Before the end of battle, you can carry out another battle from the before-block Flash Timing (Max. 3 times).)"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "RETURN_LIFE",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Proximate",
+      "Astroblazer"
+     ],
+     "color": [
+      "red",
+      "white"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHAIN_BATTLES",
+      "n": 4,
+      "lv": 2
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -1403,11 +1500,90 @@
   "mechanics": [
    "Mirage Flash"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Flash - {{mflash|Green/Yellow}} (Your Attack Step) Once per turn, by putting a core from the Void to your Life, activate a Flash effect of your Green/Yellow Magic card Mirage, besides any During Set effects, without paying the cost.",
-   "[LV2][LV3] (When Attacks) You can immediately use the flash effect of a Green/Yellow Magic card from your Hand, without paying the cost.",
-   "[LV3] (When Attacks) After a Flash effect, besides During Set effects, of your Green/Yellow Magic resolves, during this battle, this Spirit gains an extra Yellow symbol."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "VOID_TO_LIFE",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "MIRAGE_FLASH",
+        "match": {
+         "color": [
+          "green",
+          "yellow"
+         ],
+         "type": "Magic"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "match": {
+       "color": [
+        "green",
+        "yellow"
+       ],
+       "type": "Magic"
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "FLASH_RESOLVED",
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "self": true,
+      "color": "yellow",
+      "battle": true
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "match": {
+     "color": [
+      "green",
+      "yellow"
+     ],
+     "type": "Magic"
+    },
+    "if": {
+     "selfAttacking": true
+    }
+   }
   ]
  },
  {
@@ -1426,15 +1602,66 @@
   "mechanics": [
    "Quadruple Ultimate Trigger"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You have a Red-only Mirage set}}",
-   "Quadruple Ultimate Trigger",
-   "When Ultimate Trigger hits, destroy an opposing Spirit.",
-   "Double Hit When it hits twice or more, destroy an opposing Grandwalker Nexus.",
-   "Triple Hit When it hits thrice or more, send an opposing Life to the Void.",
-   "Quadruple Hit When it hits four times, destroy every opposing Spirit/Nexus/Grandwalker Nexus.",
-   "qutb"
+  "fxComplete": true,
+  "summonIf": {
+   "mirageOnly": "red"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 4
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 1
+      }
+     },
+     {
+      "do": "DESTROY_OPP_GW_NEXUS",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 1,
+      "if": {
+       "utHitsGe": 3
+      }
+     },
+     {
+      "do": "DESTROY_EVERY",
+      "opposing": true,
+      "costLe": 30,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 4
+      }
+     },
+     {
+      "do": "DESTROY_NEXUS_ALL",
+      "opposing": true,
+      "if": {
+       "utHitsGe": 4
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   }
   ]
  },
  {

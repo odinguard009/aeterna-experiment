@@ -96,6 +96,67 @@
   ]
  },
  {
+  "id": "CB13-017",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "anyFieldGe": {
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "symbolsGe": 2
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "self": true,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Destroy Mode"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 10000
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "types": [
+    "Spirit"
+   ]
+  }
+ },
+ {
   "id": "CB13-027",
   "mechanics": [
    "PS Armor"
@@ -180,6 +241,73 @@
   ]
  },
  {
+  "id": "CB13-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "byOppFx": true,
+     "handSrc": [
+      "Brave",
+      "Nexus"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ],
+     "lvIn": [
+      1
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "n": 2,
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 5
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1,
+      "if": {
+       "bouncedGe": 2
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB13-038",
   "mechanics": [
    "PS Armor"
@@ -208,6 +336,54 @@
    "This Spirit is unaffected by opposing Cost 7 or less effects.",
    "[LV2] Zero Rebirth",
    "By paying one cost during the Flash Timing of either Attack Step, flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB13-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 4,
+      "reduce": {
+       "blue": 3
+      },
+      "mark": "armed"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 5,
+      "if": {
+       "viaMark": "armed"
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -293,10 +469,15 @@
   "id": "CB13-055",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Sleeves"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Sleeves"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -309,11 +490,16 @@
   "id": "CB13-056",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -326,10 +512,15 @@
   "id": "CB13-057",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Sleeves"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Sleeves"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -346,11 +537,16 @@
   "id": "CB13-058",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS",
-    "Support Fighter"
-   ],
-   "costLe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "costLe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -365,12 +561,17 @@
   "id": "CB13-059",
   "brave": {
    "bp": 4000,
-   "family": [
-    "MA",
-    "MS",
-    "Support Fighter"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA",
+      "Support Fighter"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -385,7 +586,23 @@
   "id": "CB13-060",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Duel Blitz Gundam",
+      "Duel Gundam"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -398,10 +615,15 @@
   "id": "CB13-061",
   "brave": {
    "bp": 6000,
-   "family": [
-    "ZAFT"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -417,11 +639,16 @@
   "id": "CB13-062",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -435,10 +662,15 @@
   "id": "CB13-063",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -453,11 +685,16 @@
   "id": "CB13-064",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -472,10 +709,15 @@
   "id": "CB13-065",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -491,10 +733,15 @@
   "id": "CB13-066",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -509,7 +756,28 @@
   "id": "CB13-067",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "S",
+     "name": [
+      "GN Armor Type-E［Gundam Exia］",
+      "Gundam Exia",
+      "Gundam Exia Repair",
+      "Gundam Exia Repair II",
+      "Gundam Exia Repair IV ［Graham Gundam］",
+      "Gundam Exia ［Setsuna F. Seiei］",
+      "Gundam Exia ［Trans-Am］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -524,11 +792,16 @@
   "id": "CB13-068",
   "brave": {
    "bp": 7000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -537,6 +810,70 @@
    "Destroy either an opposing Brave, or an opposing non-\"Primal\" family Grandwalker Nexus.",
    "During Brave (When Attacks)",
    "Once per turn, this Spirit can refresh. When this Spirit reduces the opposing Life, you can activate this Brave's (When Summoned) effect."
+  ]
+ },
+ {
+  "id": "CB13-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "costLe": 4
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Sleeves"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
   ]
  }
 ]

@@ -1775,7 +1775,33 @@
   "mechanics": [
    "Excite"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "bicon": [
+   "10"
+  ],
+  "rcode": "C",
   "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 3
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -1795,24 +1821,11 @@
        "family": [
         "Silver Zero"
        ]
-      },
-      "if": {
-       "prev": true
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any \"Silver Zero\" family Spirit you control."
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "bicon": [
-   "10"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS64-034",
@@ -2363,7 +2376,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Once per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits."
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits.",
+    "spiritOnly": true
    }
   ]
  },
@@ -2802,7 +2816,8 @@
       "n": 1,
       "turn": true
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -2817,7 +2832,8 @@
       "n": 1,
       "turn": true
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ]
  },
@@ -3615,8 +3631,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -3691,10 +3712,15 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -3746,10 +3772,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3788,8 +3819,13 @@
   "saga": 14,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -3830,10 +3866,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Jade Thunder"
-   ],
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -3872,7 +3913,12 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
@@ -3950,7 +3996,12 @@
   "saga": 14,
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -3993,8 +4044,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -4035,7 +4091,12 @@
   "saga": 14,
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4082,7 +4143,8 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": []
   }
  },
  {
@@ -4112,8 +4174,13 @@
   "saga": 14,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -4164,7 +4231,21 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The DragonRider Raon",
+      "The MightyKing King-Raon",
+      "The PartnerLion Raon",
+      "The StrangeBeast Chimai-Raon",
+      "The SupremeEmperor Kaiser-Raon",
+      "［This Is Megidolaon］ Elizabeth"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -4230,16 +4311,66 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set Flash - (Your Attack Step) (Once per Turn: Same Name) By discarding a card from your Hand, activate one of your Dragon Awaken, ignoring the \"once per turn\".",
-   "[LV1] (Either Attack Step) Your \"Scarlet Flame\" family Spirits can't be returned to the Hand/Deck by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "REUSE_FX",
+        "action": "DRAGON_CORES"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS64-077",
@@ -4737,15 +4868,42 @@
   "mechanics": [
    "Excite"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand.",
-   "Flash",
-   "Including being in pre-advent conditions, for each Contract Spirit you control, put a card from your decktop facedown onto the Removed Zone.",
-   "While they are put onto the Removed Zone via this effect, they are treated as “Barrier When your Life would be reduced, by adding this card to the Hand, you reduce one less Life.” (You can only put up to three Barrier.",
-   "Besides Barrier, those cards are unaffected by any other effects, and you can't use them.)"
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 5
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BARRIER"
+    }
+   ]
+  }
  },
  {
   "id": "BS64-088",
@@ -4875,7 +5033,6 @@
   "saga": 14,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1 (Max. +6). Also, when an opposing Spirit/Ultimate attacks, by discarding a \"Scarlet Flame\" family card from your Hand, during this battle, your Life can't be reduced by opposing 15000 BP or less Spirits/Ultimates.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's."
   ],
@@ -4887,7 +5044,9 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS64-CX02",
@@ -4921,7 +5080,6 @@
   "saga": 14,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "When your \"Jade Thunder\" family card is summoned/deployed, you can put this card from your Hand onto the Removed Zone. When you've done so, your counters +2. Also, (Once per Game: Same Name), put two cores from the Void to your Life.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attack/Blocks) Your counters +2. Then, you can summon/deploy a Green-only Spirit card/Nexus card with a cost equal or inferior to this Spirit's from your Hand/Removed Zone, without paying the cost."
   ],
@@ -4933,7 +5091,9 @@
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS64-CX03",
@@ -4967,7 +5127,6 @@
   "saga": 14,
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1. (Max. +6) Also, when you Contract Advent onto this Spirit, put a core from the Void to this Spirit, and discard an opposing Burst.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, this Spirit can't be blocked by opposing Spirits/Ultimates with a cost equal or inferior to this Spirit's."
   ],
@@ -4979,7 +5138,9 @@
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS64-X01",
@@ -5168,12 +5329,7 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Cost 1 or more & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] Draw Lock (When Advents) You can reveal three cards from each player's decktop. Both players return those cards to their decktop, face-up. While there are face-up cards in deck, when drawing via an effect, only one card can be drawn. (Effects that target decktop start below the face-up cards, and cards that return to the decktop return to the deck below the face-up cards.)",
-   "During OC [LV1][LV2] (When Attacks) For each five counters you have, destroy an opposing Spirit/Ultimate that is not during Contract Advent."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
@@ -5182,7 +5338,56 @@
   "overCount": {
    "count": 5,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "counterGe": 3,
+   "costGe": 1
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_LOCK",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "contractAdvented": false
+      },
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Counter",
+        "div": 5
+       }
+      }
+     }
+    ],
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-X05",
@@ -5266,29 +5471,83 @@
    "Hell Contract",
    "Evil God"
   ],
-  "text": "Flash - {{Final Contract Advent|Hell Contract & C10 or more|(Your Turn)}}\nBy banishing the (Soul Core) from your Field/Reserve, stack this from the Hand onto your target Ultimate.\n\n{{SuAdcon| You control one or more “The PartnerDemonLord Javad”, including being in Soul State/pre-advent condition}}\n\nDuring Advent Quadruple Ultimate Trigger\nFor each Ultimate Trigger hit, send two cores from the opposing Field to the Trash. Triple Hit When it hits thrice or more, look at the entire opposing Hand, and discard three Spirit cards among them. Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols.\nqutb",
+  "text": "Flash - {{Final Contract Advent|Hell Contract & C10 or more|(Your Turn)}}\nBy banishing the (Soul Core) from your Field/Reserve, stack this from the Hand onto your target Ultimate.\n\n{{SuAdcon| You control one or more “The PartnerDemonLord Javad”, including being in Soul State/pre-advent condition}}\n\nDuring Advent Quadruple Ultimate Trigger [LV3][LV4] (When Attacks)\nFor each Ultimate Trigger hit, send two cores from the opposing Field to the Trash. Triple Hit When it hits thrice or more, look at the entire opposing Hand, and discard three Spirit cards among them. Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols.\nqutb",
   "image": "BS64-x06.png",
   "block": "64",
   "saga": 14,
   "mechanics": [
    "Final Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Final Contract Advent|Hell Contract & C10 or more|(Your Turn)}}",
-   "By banishing the  from your Field/Reserve, stack this from the Hand onto your target Ultimate.",
-   "{{SuAdcon| You control one or more “The PartnerDemonLord Javad”, including being in Soul State/pre-advent condition}}",
-   "During Advent Quadruple Ultimate Trigger",
-   "For each Ultimate Trigger hit, send two cores from the opposing Field to the Trash.",
-   "Triple Hit When it hits thrice or more, look at the entire opposing Hand, and discard three Spirit cards among them.",
-   "Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols.",
-   "qutb"
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "overCount": {
    "count": 10,
    "bp": 12000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Hell Contract"
+   ],
+   "counterGe": 10,
+   "turn": "YOURS",
+   "ult": true,
+   "final": true
+  },
+  "summonIf": {
+   "ctrlDeep": {
+    "name": [
+     "PartnerDemonLord Javad"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 4
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "nexus": true,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "OPP_HAND_DISCARD_LOOK",
+      "n": 3,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 3
+      }
+     },
+     {
+      "do": "SYMBOLS_FIX_ALL",
+      "self": true,
+      "n": 4,
+      "color": "ultimate",
+      "if": {
+       "utHitsGe": 4
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-X07",
@@ -5324,10 +5583,15 @@
   "saga": 14,
   "brave": {
    "bp": 4000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -5378,10 +5642,15 @@
   "saga": 14,
   "brave": {
    "bp": 6000,
-   "family": [
-    "Jade Thunder"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -5429,24 +5698,116 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
    "Brave Engage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{B Engage|Contract Advent Spirit with \"The ZeroPartner, Wiz\" as pre-advent}} (Once per Game: Same Name) When braving with the target, you can activate the following effect: █ Draw four cards, then discard two cards from your Hand. The opponent can't activate Nexus effects via this draw.",
-   "During Brave {{CoA|Red/Purple}} This Spirit is unaffected by opposing Red/Purple effects. Also, while you have six counters or more, this Spirit gains an extra White symbol.",
-   "During Brave (When Attacks/Blocks) Once per turn, while braved to a \"Zero Contract\" family Spirit, if you have seven counters or more, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "BRAVED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 4,
+      "oppNoNexus": true
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     }
+    ],
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "braved": true,
+    "onceKey": "kw-engage-BS64-X09",
+    "if": {
+     "braveHost": {
+      "caUnder": [
+       "The ZeroPartner, Wiz"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "braved": true,
+    "if": {
+     "counterGe": 6
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "braved": true,
+    "optional": true,
+    "once": true,
+    "onceKey": "rf",
+    "if": {
+     "counterGe": 7,
+     "selfIs": {
+      "family": [
+       "Zero Contract"
+      ],
+      "type": "Spirit"
+     }
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "braved": true,
+    "optional": true,
+    "once": true,
+    "onceKey": "rf",
+    "if": {
+     "counterGe": 7,
+     "selfIs": {
+      "family": [
+       "Zero Contract"
+      ],
+      "type": "Spirit"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS64-XV01",
@@ -5485,12 +5846,7 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Assault Contract/Red Contract Spirit & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Flash - Dragon Awaken Once per turn, you can send two cores from your Counter Area/Spirits to this Spirit. When you've done so, this Spirit can refresh, and you can destroy an opposing Spirit/Ultimate with the highest BP and an opposing Nexus.",
-   "During Advent & During Brave [LV1][LV2][LV3] (Your Attack Step) When opposing Spirits/Ultimates/Nexuses are destroyed, by paying one cost, send an opposing Life to the Trash."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
@@ -5499,7 +5855,78 @@
   "overCount": {
    "count": 7,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "Assault Contract",
+   "turn": "YOURS",
+   "counterGe": 6,
+   "orContract": "red"
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "DRAGON_CORES",
+      "n": 2,
+      "cost": true
+     },
+     {
+      "do": "REFRESH",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "bpRank": "highest",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_KILLED",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "advented": true,
+     "selfBraved": true
+    }
+   }
+  ]
  },
  {
   "id": "BS64-XV02",
@@ -8997,8 +9424,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "effects": [
@@ -9070,10 +9502,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Blood Crystal"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
@@ -9149,8 +9586,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -9191,10 +9633,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -9234,8 +9681,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Artificial Contract"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Contract"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -9276,10 +9728,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Azure Wave"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -9973,16 +10430,72 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision Flash - (It can be activated while on Field)",
-   "█ By discarding this card, during this turn, give an opposing Spirit -5000 BP, and return it to the deckbottom if its BP is brought to 0.",
-   "Flash",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", reveal three cards from your decktop.",
-   "Return them to the decktop or deckbottom one by one.",
-   "Then, put this card onto your Field."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REVEAL_SORT",
+     "n": 3,
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS65-083",
@@ -10006,17 +10519,86 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision Flash - (It can be activated while on Field)",
-   "█ (Can't use in Your Turn) By discarding this card, during this battle, an opposing Spirit/Ultimate is fixed as having zero symbols.",
-   "Main",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", reveal four cards from your decktop.",
-   "Among them, add a \"Golden Cloud\" family Spirit card/Brave card to the Hand.",
-   "Return any remaining cards to the deckbottom.",
-   "Then, put this card onto your Field."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REVEAL_PICK",
+     "n": 4,
+     "match": {
+      "family": [
+       "Golden Cloud"
+      ],
+      "typeAny": [
+       "Spirit",
+       "Brave"
+      ]
+     },
+     "rest": "bottom",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "SYMBOLS_ZERO_OPP",
+      "pick": true,
+      "ult": true,
+      "battle": true
+     }
+    ],
+    "if": {
+     "oppTurn": true
+    }
+   }
+  ]
  },
  {
   "id": "BS65-084",
@@ -10310,7 +10892,6 @@
   "saga": 14,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Opposing Attack Step) While there are two or more \"Blood Crystal\" family cards in your Removed Zone, your Life can't be reduced by opposing effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can put a Cost 7 or less \"Blood Crystal\" family card from your Hand onto the Removed Zone. Activate one of the (When Attacks) effects written on that card you put via this effect as this Spirit's effect, ignoring During Brave and levels."
   ],
@@ -10322,7 +10903,9 @@
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS65-CX02",
@@ -10356,7 +10939,6 @@
   "saga": 14,
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] When you're using \"Golden Cloud\" family Magic card, fulfill one of its reduction symbols. After that Magic effect resolves, your counter +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks) You can immediately use one of the Main/Flash effects of a Magic card with Vision that has a cost equal or inferior to this Spirit's from your Hand, without paying the cost."
   ],
@@ -10368,7 +10950,9 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS65-CX03",
@@ -10402,7 +10986,6 @@
   "saga": 14,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1. (Max. +6) Also, for every ten cards in the opposing Trash, this Sprit gains an extra Blue symbol.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's, and discard two cards from the opposing decktop."
   ],
@@ -10414,7 +10997,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS65-CX04",
@@ -10445,21 +11030,74 @@
   "image": "65-cx04.png",
   "block": "65",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "CArule",
-   "{{Sumcon|You control no Spirits & have 0 Spirit cards in your Trash}}",
-   "Contract Pre-Advent/Ultimate [LV3][LV4]",
-   "Once per turn, when your Ultimate Trigger hits, you can refresh an Ultimate you control, and you can send the  from your Trash to the Reserve.",
-   "Contract Pre-Advent/Ultimate [LV3][LV4] (When Attacks)",
-   "The opponent can't activate Burst effects.",
-   "Also, your counters +2, and put a core from the Void to any of your Ultimates."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true,
+  "summonIf": {
+   "spiritsLe": 0,
+   "trashLe": {
+    "n": 0,
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "UT_HIT",
+    "lv": [
+     3,
+     4
+    ],
+    "caSrc": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "type": "Ultimate"
+      },
+      "may": true
+     },
+     {
+      "do": "TRASH_SOUL_TO_RESERVE",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Ultimate"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS65-X01",
@@ -10640,12 +11278,7 @@
   "mechanics": [
    "Reverse Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Reverse Contract Advent|\"The PartnerBug Gataru\" & C7 or more|(Your Attack Step)}} (Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.",
-   "During OC [LV1][LV2][LV3] (When Advents) You can discard a card from your decktop. You can summon a \"Jade Thunder\" family card from among them, without paying the cost. When summoned via this effect, after this effect resolves, you can activate the same effect again. (Max. 4 times extra)",
-   "During OC [LV1][LV2][LV3] (When Attacks) Once per turn, you can return two opposing exhausted Spirits/Ultimates to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
@@ -10654,7 +11287,59 @@
   "overCount": {
    "count": 7,
    "bp": 13000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "PartnerBug Gataru"
+   ],
+   "counterGe": 7,
+   "turn": "YOUR_ATTACK",
+   "rev": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL_SUMMON",
+      "match": {
+       "family": [
+        "Jade Thunder"
+       ]
+      },
+      "max": 5
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "n": 2
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "once": true,
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS65-X05",
@@ -10803,10 +11488,15 @@
   "saga": 14,
   "brave": {
    "bp": 6000,
-   "family": [
-    "Blood Crystal"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -10854,8 +11544,13 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -10906,10 +11601,15 @@
   "saga": 14,
   "brave": {
    "bp": 6000,
-   "family": [
-    "Azure Wave"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -11057,17 +11757,75 @@
   "mechanics": [
    "High Speed - Mystery"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed - Mystery Including being in Soul State/pre-advent condition, while you control any \"The PartnerBug Gataru\", you can summon this card from the Hand by paying costs from your Reserve, or paying costs from your count to your Trash such that your count won't be less than four.",
-   "[LV1][LV2] (When Summoned) Heavy exhaust an opposing Spirit/Ultimate. Then, if you have 6 counters or more, refresh all your “Gataru”/“Grün∴Baum\".",
-   "[LV2] (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "countKeep": 4
+     }
+    ],
+    "zone": "hand",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "hasNameAny": "PartnerBug Gataru"
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "name": [
+        "Gataru",
+        "Grün∴Baum"
+       ]
+      },
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Jade Thunder"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS65-XV04",
@@ -11204,17 +11962,74 @@
   "image": "66-001.png",
   "block": "66",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Including those that are in pre-advent condition, all your \"Top Buddy, Aibou\" depleted by your effects can enter Soul State.",
-   "[LV1][LV2][LV3] (Either Attack Step) (Once per Turn: Same Name) When your Spirit becomes LV2/LV3 via your effects, you can destroy an opposing 7000 BP or less Spirit.",
-   "[LV2][LV3] (When Attacks) Your counter +1. Then, if you have five counters or less, your counter +1."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SOUL_OWN_DEPLETED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Top Buddy, Aibou"
+     ]
+    }
+   },
+   {
+    "trigger": "LV_BECOMES",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS66-002",
@@ -14807,8 +15622,13 @@
   "saga": 14,
   "brave": {
    "bp": 4000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -14858,10 +15678,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Dark Snake"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Dark Snake"
+     ],
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -14891,7 +15716,12 @@
   "saga": 14,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
@@ -14966,10 +15796,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Armored Beast"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Armored Beast"
+     ],
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -15009,7 +15844,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -15039,8 +15879,13 @@
   "saga": 14,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Azure Wave"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -15862,16 +16707,91 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision (It can be activated while on Field)",
-   "█ When the opposing Life is reduced, by discarding this card, put a core from the Void to your Reserve.",
-   "Flash",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", during this turn, give an opposing Spirit -5000.",
-   "Also, if it's the opposing Attack Step, immediately end the battle.",
-   "Then, put this card onto your Field."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "OPP_LIFE_DOWN",
+    "actions": [
+     {
+      "do": "DISCARD_SELF_FIELD"
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "zone": "field",
+    "optional": true
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 5000,
+     "targets": 1,
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "END_BATTLE_NOW",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ],
+      "attackStep": true,
+      "oppTurn": true
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS66-085",
@@ -16322,7 +17242,6 @@
   "saga": 14,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1. (Max. +6) Also, once per turn, when your counter increases, you can destroy an opposing Nexus/Grandwalker Nexus.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and draw a card. The opponent can't activate Nexus effects via this draw."
   ],
@@ -16334,7 +17253,9 @@
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS66-CX02",
@@ -16367,7 +17288,6 @@
   "saga": 14,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) You can switch a card from Hand with a \"Jade Thunder\" family Spirit card revealed from deck by this Spirit's effect.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can reveal a card from your decktop. For each six counters you have, this effect reveals +1 card. You can pay one cost to summon/deploy one \"Jade Thunder\" family card among them. Discard any remaining cards."
   ],
@@ -16379,7 +17299,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS66-CX03",
@@ -16413,12 +17335,7 @@
   "mechanics": [
    "Wave Crush"
   ],
-  "fxComplete": false,
-  "residual": [
-   "CArule",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effect, your counter +1, draw a card, then discard a card from your Hand.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] Wave Crush (When Attacks) Banish a card from the opposing decktop. For each 4 cost this Spirit has, this effect banishes +1 card. Also, this Spirit's symbol is fixed as zero."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
@@ -16427,7 +17344,133 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "OPP_MILLED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "zone": "soul"
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "zone": "soul"
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "noStack": true,
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BANISH_OPP_DECK",
+      "n": 1,
+      "perCost": 4
+     },
+     {
+      "do": "SYMBOL_ZERO_SELF"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   }
+  ]
  },
  {
   "id": "BS66-RV001",
@@ -16656,7 +17699,19 @@
   "overCount": {
    "count": 7,
    "bp": 10000
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 3
+   }
+  ]
  },
  {
   "id": "BS66-X02",
@@ -16837,12 +17892,7 @@
    "Reverse Contract Advent",
    "Fast Draw"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Reverse Contract Advent|\"The PartnerBurai Vrick\" & C7 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.",
-   "During OC [LV1][LV2][LV3] Steel Load (When Advents) You can put cards from your decktop facedown under one of your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, until there are five cards under it.",
-   "During OC [LV1][LV2][LV3] {{Fast Draw|X}} (When Attacks) Discard any number of facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, and for every three cards discarded, during this turn, all your \"Silver Zero\" family Spirits gain an extra White symbol."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
@@ -16851,7 +17901,80 @@
   "overCount": {
    "count": 7,
    "bp": 13000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "counterGe": 7,
+   "name": [
+    "The PartnerBurai Vrick"
+   ],
+   "rev": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "FACE_DOWN",
+      "n": 5,
+      "upToN": true,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SHOOT",
+      "any": true,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "white",
+      "all": true,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ],
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Shot"
+       }
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "oc": true,
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS66-X06",
@@ -16930,12 +18053,7 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Wave Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks) Draw three cards, then discard three cards from your Hand. Summon any number of Spirit cards with Crush/Wave Crush/XV Crush discarded by this effect, without paying the cost.",
-   "During Advent [LV2] (Your Attack Step) When the opponent would use cards from their Hand/Removed Zone, for each Spirit with \"Crush\"-named effects you control, they can't use it unless they pay one extra cost. This effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
@@ -16944,7 +18062,60 @@
   "overCount": {
    "count": 7,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "Wave Contract",
+   "turn": "YOURS",
+   "counterGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 3
+     },
+     {
+      "do": "SUMMON_DISCARDED",
+      "any": true,
+      "match": {
+       "keywordAny": [
+        "Crush",
+        "Wave Crush",
+        "XV Crush"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_USE_TAX",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "match": {
+     "keyword": "~Crush"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS66-X08",
@@ -17037,10 +18208,15 @@
   "saga": 14,
   "brave": {
    "bp": 7000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -17087,8 +18263,13 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Jade Thunder"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -17136,8 +18317,13 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Azure Wave"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Azure Wave"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -18267,16 +19453,47 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 }} During Set (End of Your Attack Step) Once per turn, you can summon a Cost 5 or less Spirit card with \"Curse\"-named effects from your Trash, without paying the cost.",
-   "{{ii|Cost 3 or less}} (Either Attack Step) You can summon/set this card from the Trash when your Cost 3 or less Spirit is destroyed."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "purple": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "END_ATTACK",
+    "zone": "mirage",
+    "optional": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costLe": 5,
+       "keyword": "~Curse"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "match": {
+     "costLe": 3,
+     "type": "Spirit"
+    },
+    "mirage": true
+   }
+  ]
  },
  {
   "id": "BS67-015",
@@ -19247,7 +20464,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "BLOCKS",
@@ -19265,7 +20483,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -21096,7 +22315,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -21126,8 +22350,13 @@
   "saga": 14,
   "brave": {
    "bp": 1000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -21168,10 +22397,15 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Judgment"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Judgment"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -21226,8 +22460,13 @@
   "saga": 14,
   "brave": {
    "bp": 2000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "effects": [
@@ -21297,8 +22536,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -21342,10 +22586,15 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "family": [
-    "Golden Cloud"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -21385,7 +22634,12 @@
   "saga": 14,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Burst"
@@ -22191,7 +23445,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your \"Blood Crystal\" family Spirit attacks, your counter +2 (Max. up to 10 counters). At the end of that Spirit's battle, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
   ],
@@ -22203,7 +23456,9 @@
   "overCount": {
    "count": 10,
    "bp": 10000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS67-CX02",
@@ -22236,7 +23491,6 @@
   "saga": 14,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Opposing End Step) (Can't Stack) Your counter +1. Also, during this turn, if your Life wasn't reduced, your counter +2, and if you control this Spirit, draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Opposing Attack Step) This Spirit can block while exhausted. Also, while you have seven counters or more, when the opposing Spirit/Ultimate that this Spirit blocks is depleted/destroyed, send an opposing Life to the Reserve."
   ],
@@ -22248,7 +23502,9 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS67-CX03",
@@ -22281,7 +23537,6 @@
   "saga": 14,
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash If the topmost card of your deck is facedown, flip it face-up (If that card is no longer the topmost card, flip it facedown). Then, once per turn, your counter +1, draw a card, then return a card from your Hand to decktop, face-up.",
    "Contract Pre-Advent/Spirit [LV1][LV2] When drawing a face-up \"Golden Cloud\" family card with a cost equal or inferior to your number of counters from your deck, instead of adding it to the Hand, you can summon it by paying one cost."
   ],
@@ -22293,7 +23548,9 @@
   "overCount": {
    "count": 4,
    "bp": 6000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS67-RV001",
@@ -22850,8 +24107,13 @@
   "saga": 14,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -22900,8 +24162,13 @@
   "saga": 14,
   "brave": {
    "bp": 7000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -22950,8 +24217,13 @@
   "saga": 14,
   "brave": {
    "bp": 6000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -23172,17 +24444,120 @@
   "mechanics": [
    "Heavenly Light"
   ],
-  "fxComplete": false,
-  "residual": [
-   "The cost of this face-up card in your deck becomes Cost 5.",
-   "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) For every three counters you have, return a \"Golden Cloud\" family Magic card from your Trash to the Hand. Including being in Soul State/pre-advent condition, if you control any \"Petit Feaniel\", change the \"Magic card\" written on this effect to \"card\".",
-   "[LV2][LV3] Heavenly Light (Either Attack Step) (Can't Stack) At the end of the battle which you used any Magic card, return a \"Golden Cloud\" family Spirit card/Magic card from your Trash to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "10"
   ],
-  "rcode": "XV"
+  "rcode": "XV",
+  "deckCost": 5,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ]
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      },
+      "if": {
+       "anyIf": [
+        {
+         "haveSoul": {
+          "name": [
+           "Petit Feaniel"
+          ]
+         }
+        },
+        {
+         "hasNameUnder": "Petit Feaniel"
+        }
+       ]
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ],
+       "type": "Magic"
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      },
+      "if": {
+       "not": {
+        "anyIf": [
+         {
+          "haveSoul": {
+           "name": [
+            "Petit Feaniel"
+           ]
+          }
+         },
+         {
+          "hasNameUnder": "Petit Feaniel"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true
+   },
+   {
+    "trigger": "BATTLE_OVER",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Magic"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "if": {
+     "attackStep": true,
+     "battleMagic": {
+      "type": "Magic"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS67-XV05",
@@ -30964,7 +32339,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "All the Red symbols on your Field are also treated as Green. Also, while you have ten counters or more, all your Spirits gain an extra Red symbol.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -30978,7 +32352,9 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB28-CX02",
@@ -31013,7 +32389,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "(Can't Stack) When your \"Ghidorah\" refreshes via an effect, you can send up to three cores, besides (Soul Core), from your Trash to any of your \"Ghidorah\".",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -31027,7 +32402,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB28-CX03",
@@ -31085,7 +32462,8 @@
   "rcode": "Contract X",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "CB28-CX04",
@@ -31120,7 +32498,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "Once per turn, when opposing Spirits/Ultimates are returned to the Hand/Deck, you can put a core from the Void to any of your Spirits.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -31134,7 +32511,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB28-RV001",
@@ -32271,7 +33650,16 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Kiryu",
+      "MechaGodzilla"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35072,7 +36460,10 @@
     "Exia"
    ],
    "counterGe": 2,
-   "turn": "YOURS"
+   "turn": "YOURS",
+   "notName": [
+    "Zexia"
+   ]
   },
   "effects": [
    {
@@ -35371,10 +36762,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35419,10 +36815,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35467,10 +36868,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35517,7 +36923,21 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Orb"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Waltfeld"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35563,7 +36983,22 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "fam": [
+      "Support Fighter"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35609,7 +37044,21 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Splendor ［Operation"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35654,11 +37103,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35703,8 +37157,13 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35751,7 +37210,145 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "0 Gundam ［Rollout Color］",
+      "Aegis Gundam",
+      "Aile Strike Gundam",
+      "Arche Gundam",
+      "Blast Impulse Gundam",
+      "Blitz Gundam",
+      "Buster Gundam",
+      "Buster Gundam ［Loaded in Archangel］",
+      "Calamity Gundam",
+      "Destiny Gundam",
+      "Destiny Gundam Spec II",
+      "Destiny Gundam ［Battle of Messiah］",
+      "Destroy Gundam",
+      "Duel Blitz Gundam",
+      "Duel Gundam",
+      "Forbidden Gundam",
+      "Force Impulse Gundam",
+      "Force Impulse Gundam Spec II",
+      "Force Impulse Gundam ［Operation Angel Down］",
+      "Freedom Gundam",
+      "Freedom Gundam［C.E. 73］",
+      "Freedom Gundam［HiMAT Full Burst］",
+      "Full Armor Unicorn Gundam ［Unicorn Mode］",
+      "Full Armor Unicorn Gundam［Destroy Mode］",
+      "GN Armor Type-D［Gundam Dynames］",
+      "GN Armor Type-E［Gundam Exia］",
+      "Gaia Gundam ［Waltfeld Custom］",
+      "Gundam Aerial",
+      "Gundam Aerial (Rebuild)",
+      "Gundam Aerial (Rebuild) ［Permet Score Eight］",
+      "Gundam Aerial (Rebuild) ［Quiet Zero］",
+      "Gundam Aerial ［Battle VS. Michaelis］",
+      "Gundam Aerial［Beam Blade］",
+      "Gundam Aerial［Beam Saber］",
+      "Gundam Aerial［Bit On Form］",
+      "Gundam Aerial［GUND-Bit］",
+      "Gundam Bael",
+      "Gundam Barbatos Lupus",
+      "Gundam Barbatos Lupus Rex",
+      "Gundam Barbatos Lupus Rex［Final Battle］",
+      "Gundam Barbatos Lupus ［Tekkadan］",
+      "Gundam Barbatos ［1st Form］",
+      "Gundam Barbatos ［2nd Form］",
+      "Gundam Barbatos ［3rd Form］",
+      "Gundam Barbatos ［4th Form］",
+      "Gundam Barbatos ［5th Form Ground Type］",
+      "Gundam Calibarn",
+      "Gundam Calibarn ［Final Battle］",
+      "Gundam Dynames",
+      "Gundam Dynames ［Trans-Am］",
+      "Gundam Exia",
+      "Gundam Exia Repair",
+      "Gundam Exia Repair II",
+      "Gundam Exia Repair IV ［Graham Gundam］",
+      "Gundam Exia ［Setsuna F. Seiei］",
+      "Gundam Exia ［Trans-Am］",
+      "Gundam Flauros［Ryusei-Go］",
+      "Gundam Gusion",
+      "Gundam Gusion Rebake",
+      "Gundam Gusion Rebake Full City",
+      "Gundam Harute",
+      "Gundam Kimaris Vidar",
+      "Gundam Kyrios",
+      "Gundam Kyrios ［Trans-Am］",
+      "Gundam Kyrios［Flight Form］",
+      "Gundam Lfrith",
+      "Gundam Lfrith Thorn",
+      "Gundam Lfrith Ur",
+      "Gundam Lfrith ［Bit On Form］",
+      "Gundam Nadleeh",
+      "Gundam Pharact",
+      "Gundam Pharact ［Rumble Ring］",
+      "Gundam Schwarzette",
+      "Gundam Throne Drei",
+      "Gundam Throne Eins",
+      "Gundam Throne Eins ［2］",
+      "Gundam Throne Zwei",
+      "Gundam Throne Zwei ［Saachez Use］",
+      "Gundam Virtue",
+      "Gundam Virtue ［Trans-Am］",
+      "Gundam Zabanya",
+      "Immortal Justice Gundam",
+      "Infinite Justice Gundam",
+      "Infinite Justice Gundam Type II",
+      "Infinite Justice Gundam ［Meteor Equipped］",
+      "Justice Gundam",
+      "Justice Gundam ［Riding on Fatum-00］",
+      "Launcher Strike Gundam",
+      "Legend Gundam",
+      "Lightning Buster Gundam",
+      "Mighty Strike Freedom Gundam",
+      "Nu Gundam",
+      "Nu Gundam HWS",
+      "Nu Gundam［Decisive Battle］",
+      "Nu Gundam［Fall of Axis］",
+      "Nu Gundam［Fin Funnel Barrier］",
+      "Nu Gundam［Long Range Fin Funnel Beam Saber］",
+      "Nu Gundam［Long Range Fin Funnel］",
+      "Odysseus Gundam",
+      "Perfect Strike Gundam［Orb-Defending Battle］",
+      "Providence Gundam",
+      "Raider Gundam",
+      "Raphael Gundam",
+      "Rising Freedom Gundam",
+      "Seraphim Gundam",
+      "Strike Freedom Gundam",
+      "Strike Freedom Gundam Type II",
+      "Strike Freedom Gundam ［Meteor Equipped］",
+      "Strike Gundam",
+      "Strike Gundam IWSP",
+      "Strike Gundam ［Deactive Mode］",
+      "Sword Impulse Gundam",
+      "Sword Impulse Gundam［Lunamaria Use］",
+      "Sword Strike Gundam",
+      "Unicorn Gundam 02 Banshee Norn ［Awakened］",
+      "Unicorn Gundam 02 Banshee Norn ［Destroy Mode Psyco-Field］",
+      "Unicorn Gundam 02 Banshee Norn ［Destroy Mode］",
+      "Unicorn Gundam 02 Banshee Norn ［Unicorn Mode］",
+      "Unicorn Gundam 02 Banshee［Destroy Mode］",
+      "Unicorn Gundam 03 Phenex ［Destroy Mode］",
+      "Unicorn Gundam ［Awakened Shield Funnel Equipment］",
+      "Unicorn Gundam ［Crystal Body］",
+      "Unicorn Gundam ［Destroy Mode Beam Gatling Gun Equipped］",
+      "Unicorn Gundam ［Unicorn Mode］",
+      "Unicorn Gundam［Awakened］",
+      "Unicorn Gundam［Destroy Mode］",
+      "Xi Gundam",
+      "Xi Gundam ［Beam Barrier］",
+      "Xi Gundam ［Funnel Missile］",
+      "Xi Gundam［First Battle］",
+      "Xi Gundam［Flight Form］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35797,10 +37394,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "School"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35845,7 +37447,21 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Lauda"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35892,8 +37508,13 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35941,22 +37562,73 @@
   ],
   "brave": {
    "bp": 1000,
-   "family": [
-    "MS"
-   ]
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ]
+    }
+   ],
+   "free": {
+    "with": {
+     "name": [
+      "Setsuna"
+     ]
+    }
+   }
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave in Spirit condition can't attack/block.",
-   "When your \"Qan［T］\" is summoned/advents, you can summon this card from the Trash, without paying the cost.",
-   "One copy of this card/Brave can brave to a Spirit you control that's braved to \"Setsuna\", ignoring the number of Braves on it.",
-   "During Brave (Your Attack Step)",
-   "Change the \"25 cards\" written on your Quantum Burst to \"20 cards\"."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "zone": "trash",
+    "alsoAdvent": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "Qan"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "QUANTUM_SET",
+    "to": "self",
+    "braved": true,
+    "n": 20,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -35990,10 +37662,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36040,10 +37717,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36090,7 +37772,28 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 6
+    },
+    {
+     "t": "S",
+     "name": [
+      "GN Armor Type-E［Gundam Exia］",
+      "Gundam Exia",
+      "Gundam Exia Repair",
+      "Gundam Exia Repair II",
+      "Gundam Exia Repair IV ［Graham Gundam］",
+      "Gundam Exia ［Setsuna F. Seiei］",
+      "Gundam Exia ［Trans-Am］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36137,10 +37840,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -37078,7 +38786,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "When your \"School\" family Spirit is summoned/attacks, your counter +1. (Max. up to 10 counters) Then, once per turn, during this turn, an opposing Spirit can't attack/block.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2] Flash - (Either Attack Step)",
@@ -37092,7 +38799,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB29-CX02",
@@ -37128,7 +38837,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "Once per turn, when any Cost 5 or more card is returned from your Hand/Trash to the deck via your Blue-only effect, you can draw two cards. When you've done so, discard a card from your Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -37142,7 +38850,9 @@
   "overCount": {
    "count": 7,
    "bp": 8000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB29-X01",
@@ -37481,15 +39191,7 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Exia\"/\"00\" & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "By returning six Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, this Spirit's cost increases by +6. Then, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost.",
-   "During OC & During Advent [LV1][LV2] Quantum Burst (When Attacks)",
-   "You can discard 25 cards from your decktop. When you've done so, return both players' Hand to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "X",
   "collab": [
@@ -37498,7 +39200,72 @@
   "overCount": {
    "count": 9,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "counterGe": 7,
+   "name": [
+    "Exia",
+    "00"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "RETURN_TRASH",
+       "n": 6,
+       "toBottom": true,
+       "anyType": true,
+       "match": {
+        "family": [
+         "CB",
+         "Federation"
+        ],
+        "costGe": 5
+       }
+      },
+      "then": [
+       {
+        "do": "COST_UP_SELF",
+        "n": 6
+       }
+      ]
+     },
+     {
+      "do": "DESTROY_TOTAL",
+      "selfCost": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "QUANTUM_BURST",
+      "n": 25
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "CB29-X08",
@@ -37598,7 +39365,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41964,9 +43736,16 @@
   ],
   "brave": {
    "bp": 6000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42011,9 +43790,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42060,9 +43846,16 @@
   ],
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42109,9 +43902,16 @@
   ],
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42156,9 +43956,16 @@
   ],
   "brave": {
    "bp": 7000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42205,9 +44012,16 @@
   ],
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Creator"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Creator"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -43028,7 +44842,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "When you Contract Advent onto this Spirit, besides the Contract Card, you can return an \"Agito\" pre-advent card of this Spirit to the Hand. Then, (Once per Turn: Same Name) you can send the (Soul Core) from your Trash to any of your Spirits.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -43042,7 +44855,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB30-CX02",
@@ -43078,7 +44893,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "(Once per Turn: Same Name) When your counter increases, you can summon an \"Enemy\" family Spirit card with a cost equal or inferior to your number of counters from your Trash, treating all reduction symbols as fulfilled.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -43092,7 +44906,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB30-CX03",
@@ -43128,7 +44944,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "When the opposing Life would be reduced by your \"Kamen\" & \"Imp\" family Spirit, instead of reducing the Life, you can put a core from the Void to one \"DGP\" you control.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -43142,7 +44957,9 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB30-CX04",
@@ -43178,11 +44995,9 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "The symbols of all your Spirit-condition \"Chemy\" Braves are fixed as one Blue symbol. Also, while you have five counters or more, the LV1 cost of all those Braves become 0.",
    "Contract Pre-Advent/Spirit [LV1][LV2]",
-   "This Spirit can brave with up to two \"Chemy\" Braves.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counter +2. Then, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's."
   ],
@@ -43194,7 +45009,27 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 2,
+    "caSrc": true,
+    "with": {
+     "name": [
+      "Chemy"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "CB30-X01",

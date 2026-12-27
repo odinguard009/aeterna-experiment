@@ -1,5 +1,5 @@
 /* an effect can resolve when at least one action that does not depend on a previous action ({"prev":true}) is possible */
-function fxCan(c, e) { return e.actions.some(a => { const d = FX_ACTIONS[a.do]; if (!d) return fxUnknown('action', a.do); return !(a.if && a.if.prev === true) && actCan(c, a); }); }
+function fxCan(c, e) { const a0 = e.actions[0]; if (a0 && a0.cost === true && !a0.if && FX_ACTIONS[a0.do] && !actCan(c, a0)) return false; return e.actions.some(a => { const d = FX_ACTIONS[a.do]; if (!d) return fxUnknown('action', a.do); return !(a.if && a.if.prev === true) && actCan(c, a); }); }
 /* run the actions of one effect. Each action sets ctx.did = false when it could not do anything; the next action can test {"prev":true/false} */
 let FX_NOW = '';
 /* Manual FAQ "About Burst" Q4 (p. 70): a Burst set by an effect cannot answer a condition that same effect meets; the set actions mark it
@@ -10,7 +10,7 @@ const actionSpiritOnly = (e, a) => (Array.isArray(e.spiritOnly) ? e.spiritOnly.i
 const maySkip = async (c, a) => !!a.may && !c.p.cpu && (!actCan(c, a) || !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key)));
 async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR, wave = G.wave; FX_CUR = c; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; G.wave = wave; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
 /** one action of an effect or a Burst: the count of a timesPer, the "you can" question, whose effect it is, the core and discard watchers; true = it was done */
-async function runAct(c, a) {
+let runAct = async function (c, a) {
   const tp = a.timesPer ? Math.min(10, Math.floor(perCount(c.p, a.timesPer.per, c.opp, c.ctx) / a.timesPer.n)) : 1;      // v592 timesPer: "for every N <per>, <action>" (count read before the first activation)
   if (!tp) return false;
   if (a.may && (await maySkip(c, a))) return false;
@@ -18,13 +18,14 @@ async function runAct(c, a) {
   const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; if (!by) G.rbFx = null; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true || c.ctx.noPrevent === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
   for (const s of G.p[other(c.p.key)].spirits) s.lvWas = lvIndex(s);      // the level before this effect: a card depleted by it leaves from that level (official Q&A of BS57-048)
   const cw = coreWatchBegin(), hs = c.p.hand.slice();
+  a = disperse(c, a); const kg = await kageAll(c, a); if (kg) G.kageOnly = kg;
   try { await actRun(c, a);
     for (let k = 1; k < tp && !G.over; k++) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }
     if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
-  } finally { G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
+  } finally { if (kg) G.kageOnly = null; G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
   await coreWatchEnd(cw); await ownDiscardCheck(c, hs);
   return c.ctx.did !== false;
-}
+};
 /** one action inside a BY / ONCE / CHOOSE_ONE: the "you can" question and timesPer, without the watchers of runAct (the outer action has them) */
 async function subAct(c, x) {
   const n = x.timesPer ? Math.min(10, Math.floor(perCount(c.p, x.timesPer.per, c.opp, c.ctx) / x.timesPer.n)) : 1; if (!n || await maySkip(c, x)) return false;
@@ -75,6 +76,7 @@ function collectFx(ev) {
   else for (const f of fieldList(owner).concat(justLeft(owner, opp, trigger, ctx))) collect(trigger, f);
   if (!/^MIRAGE_|^SUMMONED$|^ADVENT$/.test(trigger) && owner.mirage && owner.mirage.mirage) for (const { e, idx } of fxEntries(owner.mirage)) if (e.trigger === trigger && e.zone === 'mirage') add(trigger, owner.mirage, e, idx);      // v680 every event, not a fixed list
   if (zoneHas('trash', trigger)) for (const t of owner.trash) collect(trigger, t, true);      // v155 zone:'trash'
+  for (const m of owner.fieldMag || []) for (const { e, idx } of fxEntries(m)) if (e.trigger === trigger && e.zone === 'field') add(trigger, m, e, idx);
   if (zoneHas('soul', trigger)) for (const s of owner.soulState) collect(trigger, s, true);
   if (zoneHas('hand', trigger)) for (const h of owner.hand) collect(trigger, h, true);      // zone:'hand' effects (e.g. deploy this from the Hand)
   if (trigger === 'SUMMONED' || trigger === 'ADVENT') for (const f of [...fieldList(owner), ...owner.hand, ...owner.trash, ...(owner.mirage && owner.mirage.mirage ? [owner.mirage] : [])]) collect('ALLY_SUMMONED', f, true);      // v671 the Hand, the Trash and the set Mirage hear a real summon too
@@ -88,11 +90,11 @@ function collectFx(ev) {
 }
 /* v633 OPP_HAND_FLASH_ONLY (BS67-XV05 "(Your Turn) The opponent can't use cards from Hand outside Flash Timing"): true while p is not the
    turn player and the turn player controls that effect at its LV. Read by Hand-zone triggers (fxValid), LIFE_GUARD from the Hand and an effect's Contract Advent from the Hand. */
-function handFlashLocked(p, card) { const a = G && p && G.p[other(p.key)]; return !!a && G.active === a.key && fieldList(a).some(s => fxEntries(s).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'OPP_HAND_FLASH_ONLY' && (!e.lv || e.lv.includes(lvNo(s)))
+function handFlashLocked(p, card) { if (noHand(p)) return true; const a = G && p && G.p[other(p.key)]; return !!a && G.active === a.key && fieldList(a).some(s => fxEntries(s).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'OPP_HAND_FLASH_ONLY' && (!e.lv || e.lv.includes(lvNo(s)))
   && (!e.match || (!!card && card.type === 'Magic' && !!G.attacker && fieldList(a).includes(G.attacker) && fxMatch(CARDS[G.attacker.id], e.match, G.attacker))))); }      // v671 match (BS60-CX03): only Magic cards, only while a matching Spirit attacks
 /* v661 exSide: whose Spirits ('any' = "your or the opposing Spirits", one event per effect); cause: whose effect ('own' unless exSide is 'own'; 'any' = also an attack or block) */
 function exhaustHeard(owner, e, ctx) {
-  const side = e.exSide || 'opp', cause = e.cause || (side === 'own' ? 'any' : 'own');
+  const side = e.exSide || 'opp', cause = e.cause === 'all' ? 'any' : e.cause || (side === 'own' ? 'any' : 'own'); if (ctx.battle && e.cause !== 'all') return false;
   if (side === 'any' ? ctx.again : side !== ctx.side) return false;
   return cause === 'any' || ctx.by === undefined || (cause === 'own' ? ctx.by === owner.key : !!ctx.by && ctx.by !== owner.key);
 }
@@ -101,25 +103,25 @@ function fxValid(it) {
   if (ctx.wv && f.wvUsed && f.wvUsed[idx] === ctx.wv && !e.each && WAVE_TRG.has(trg)) return false;
   const isMir = trg === 'MIRAGE_OWN_LIFE' || trg === 'MIRAGE_OPP_LIFE' || trg === 'MIRAGE_SET' || e.zone === 'mirage';
   const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', fromSoul = e.zone === 'soul', dead = trg === 'DESTROYED' || trg === 'LEAVES'; let gone = false;
-  if (isMir ? !(owner.mirage === f && f.mirage) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f) && !(gone = !e.zone && justLeft(owner, opp, trg, ctx).includes(f))) return false;
+  if (isMir ? !(owner.mirage === f && f.mirage) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f) && !(e.zone === 'field' && (owner.fieldMag || []).includes(f)) && !(trg === 'REBORN' && fieldList(owner).some(h => bravesOf(h).includes(f))) && !(gone = !e.zone && justLeft(owner, opp, trg, ctx).includes(f))) return false;
   if (fromHand && handFlashLocked(owner, CARDS[f.id])) return false;
   if (!isMir && !fromHand && !fromTrash && !fromSoul && e.lv && !e.lv.includes(dead || gone ? f.lostLv + lvBase(CARDS[f.id]) : lvNo(f))) return false;
   if (e.oc && (dead || gone || !ocActive(f))) return false;
   if (ctx.noNexus && CARDS[f.id].type === 'Nexus' && !fromHand && !fromTrash) return false;      // v613 DRAW oppNoNexus
   if (e.braved && !f.brave && !(dead && f.deadBrave)) return false;
-  if ((trg === 'ALLY_ATTACKS' || trg === 'OPP_ATTACKS' || trg === 'ALLY_DESTROYS' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BLOCKS' || trg === 'ALLY_SUMMONED' || trg === 'ALLY_SUMMON_FX' || trg === 'OPP_REFRESHED' || trg === 'OPP_BP0' || trg === 'SPIRIT_DIED' || (trg === 'ALLY_LIFE_HIT' && (ctx.lifeFx !== 'any' || e.match)) || trg === 'ALLY_LOST' || trg === 'ALLY_DIED' || trg === 'SOUL_PLACED' || trg === 'ALLY_BATTLE_WIN' || trg === 'ALLY_BATTLE_END' || trg === 'BP_REACHED' || trg === 'MAGIC_USED' || trg === 'FLASH_RESOLVED' || trg === 'OPP_MAGIC_USED' || trg === 'AMPLIFY' || trg === 'ALLY_LEAVES' || (trg === 'ADVENT' && fromTrash)) && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;
+  if ((trg === 'OPP_BLOCKER_LOST' || (trg === 'ADVENT_SOURCE' && e.match) || trg === 'ALLY_ATTACKS' || trg === 'OPP_ATTACKS' || trg === 'ALLY_DESTROYS' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BLOCKS' || trg === 'ALLY_SUMMONED' || trg === 'ALLY_REBORN' || trg === 'ALLY_SUMMON_FX' || trg === 'OPP_REFRESHED' || trg === 'OPP_BP0' || trg === 'SPIRIT_DIED' || (trg === 'ALLY_LIFE_HIT' && (ctx.lifeFx !== 'any' || e.match)) || trg === 'ALLY_LOST' || trg === 'ALLY_DIED' || trg === 'SOUL_PLACED' || trg === 'ALLY_BATTLE_WIN' || trg === 'ALLY_BATTLE_END' || trg === 'BP_REACHED' || trg === 'MAGIC_USED' || trg === 'FLASH_RESOLVED' || trg === 'OPP_MAGIC_USED' || trg === 'AMPLIFY' || trg === 'ALLY_LEAVES' || (trg === 'ADVENT' && fromTrash)) && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;
   if ((trg === 'BATTLE_WIN' || trg === 'ALLY_BATTLE_WIN') && isUlt(ctx.victimId && { id: ctx.victimId }) && !/Ultimate[^.\n]*destroyed/i.test(CARDS[f.id].desc || '')) return false;      // "only the opposing Spirit is destroyed"
   if (trg === 'OPP_DESTROYED_FX' && isUlt(ctx.victim) && !/destroy[^.\n]*Ultimate|Ultimate[^.\n]*destroy/i.test(CARDS[f.id].desc || '')) return false;
   if (/^ALLY_/.test(trg) && subj && notForUlt(f, subj, e.spiritOnly)) return false;      // v0.264.2 "when your ... Spirit attacks" is not set off by your Ultimate
   if (trg === 'OWN_DISCARD' && ctx.oppFx && !e.anyCause) return false;
-  if ((trg === 'COUNTER_UP' || trg === 'OWN_DISCARD' || trg === 'OPP_MILLED') && e.match && !(ctx.by && fxMatch(CARDS[ctx.by.id], e.match))) return false;      // v485 "via your <X>'s effect"
+  if ((trg === 'COUNTER_UP' || trg === 'OWN_DISCARD' || trg === 'OPP_MILLED' || trg === 'OPP_BANISHED') && e.match && !(ctx.by && fxMatch(CARDS[ctx.by.id], e.match))) return false;      // v485 "via your <X>'s effect"
   if (trg === 'BP_REACHED' && e.match && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;      // v217
   if (trg === 'OPP_DIED' && e.match) {      // v192 the destroyed Spirit's BP when it was destroyed (ctx.bp), not its coreless instance
     const mm = Object.assign({}, e.match); delete mm.bpLe;
     if (!(subj && fxMatch(CARDS[subj.id], mm, subj))) return false;
     if (e.match.bpLe != null && !(ctx.bp != null ? ctx.bp <= e.match.bpLe : (subj && bpOf(subj) <= e.match.bpLe))) return false;
   }
-  if (e.subjBraved && !(subj && subj.brave && [subj, subj.brave].some(x => (CARDS[x.id].families || []).includes(e.subjBraved)))) return false;
+  if (e.subjBraved && !(subj && subj.brave && [subj, ...bravesOf(subj)].some(x => (CARDS[x.id].families || []).includes(e.subjBraved)))) return false;
   if (e.self && subj !== f && (trg === 'BP_REACHED' || trg === 'EXHAUSTED_FX' || trg === 'SOUL_PLACED' || trg === 'ALLY_LIFE_HIT' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BATTLE_END' || trg === 'ALLY_DESTROYS')) return false;
   if (e.other && subj === f) return false;
   if (e.diffName && subj && nameOf(subj) === nameOf(f)) return false;      // v0.197
@@ -202,7 +204,7 @@ async function resolvePool(pending) {
       } else if (Number.isInteger(v) && cands[v]) ord = [cands[v]].concat(cands.filter(x => x !== cands[v]));      // the one-at-a-time answer of the old prompt
       planned = ord; chosen = ord[0];
     }
-    pending = pending.filter(x => x !== chosen && (x.e.oc || cands.includes(x)));      // an OC effect whose Count is reached by an effect resolved before it still activates (official Q&A BS60-054, CB34-037)
+    pending = pending.filter(x => x !== chosen && (x.e.oc || (x.e.if && x.e.if.sealed === true) || cands.includes(x)));      // an OC effect whose Count is reached by an effect resolved before it still activates (official Q&A BS60-054, CB34-037); so does a During Seal effect after the Seal of the same attack or summon
     const { owner, opp, f, idx, e, trg, trigger, ctx } = chosen, card = CARDS[f.id], c = { p: owner, opp, src: f, ctx };
     if (!owner.cpu && answered.has(chosen)) { if (!answered.get(chosen)) continue; }
     else if (e.optional && !owner.cpu) {
@@ -229,14 +231,18 @@ async function resolvePool(pending) {
   }
 }
 /* ---- Contract Advent / Manifest (v0.14): Flash from the Hand, the Soul Core goes to the Trash ---- */
-function soulCoreHolder(p, exceptUid) {                 // where the Soul Core can be taken from without depleting a Spirit
+/* where the Soul Core is when a cost or an Advent sends it to the Trash: Reserve, Field or Life (official manual, Advent and Manifest). A human may deplete the Spirit that holds it (official Q&A BS61-010);
+   the CPU does not, and it keeps a Seal at 2 Life or less. The last Life core is never taken. */
+function soulCoreHolder(p, exceptUid) {
   if (p.reserve.soul) return 'reserve';
-  const f = fieldList(p).find(x => x.soul && x.uid !== exceptUid && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1));
-  return f || null;
+  const f = fieldList(p).find(x => x.soul && x.uid !== exceptUid && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1 || !p.cpu));
+  return f || (p.lifeSoul && p.life > (p.cpu ? 2 : 1) && lifeLim(p) >= 1 ? 'life' : null);
 }
+const soulFrom = p => soulCost(p, soulCoreHolder(p, null));
 function soulToTrash(p, holder) {
+  if (holder === 'life') { const ok = lifeTake(p, 1, 'trash', true) > 0; if (ok && G.burstQ) G.burstQ.push({ key: p.key, when: 'LIFE_DECREASE', selfCost: true }); return ok; }      // manual, Text Changes Q4: the "after your Life is reduced" Burst answers
   if (holder === 'reserve') p.reserve.soul = false; else if (holder) holder.soul = false; else return false;
-  p.trashCores.soul = true; log(`${poss(p)} Soul Core is sent to the Trash.`); return true;
+  p.trashCores.soul = true; log(`${poss(p)} Soul Core is sent to the Trash.`); if (typeof holder === 'object') checkDepletion(p); return true;
 }
 /* v0.48 Seal (Eternal manual p.49): a Seal effect moves your Soul Core to your Life; you are Sealed while it is there ([During Seal]
    effects work). The Soul Core in Life counts as one of the Life cores (p.life includes it, p.lifeSoul marks it). When Life is reduced
@@ -250,10 +256,10 @@ function soulToLife(p, holder) {
   p.life++; p.lifeSoul = true; log(`${poss(p)} Soul Core is sent to the Life: Sealed.`); return true;
 }
 function lifeTake(p, m, dest, soulFirst) {               // m Life cores leave to 'reserve' | 'trash' | a card on the Field; returns how many left
-  m = Math.min(m, p.life); if (m <= 0) return 0;
+  m = Math.min(m, p.life, lifeLim(p)); if (m <= 0) return 0; lifeLimUse(p, m);
   const soul = p.lifeSoul && (soulFirst || m >= p.life), n = m - (soul ? 1 : 0);
   coreEvN(p, 'life', dest === 'reserve' || dest === 'trash' ? dest : dest.uid, n, soul);          // v0.149.0: Life cores fly to where they go
-  p.life -= m; if (soul) p.lifeSoul = false; p.lifeRedTurn = G.turnNo; p.lifeLostN = m;      // v0.88 S1: condition lifeReduced
+  p.life -= m; if (soul) p.lifeSoul = false; lifeWentDown(p); p.lifeLostN = m;      // v0.88 S1: condition lifeReduced
   if (dest === 'reserve') { p.reserve.n += n; if (soul) p.reserve.soul = true; }
   else if (dest === 'trash') { p.trashCores.n += n; if (soul) p.trashCores.soul = true; }
   else { dest.cores += n; if (soul) dest.soul = true; }
@@ -275,86 +281,33 @@ async function lifeTakeAsk(p, m, dest) {
 function soulSource(p) {
   if (p.trashCores.soul) return 'trash';
   if (p.reserve.soul) return 'reserve';
-  return fieldList(p).find(x => x.soul && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1)) || null;
+  const f = fieldList(p).find(x => x.soul && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1)); if (f || p.cpu || G.cpuRev < 9) return f || null;
+  return fieldList(p).find(x => x.soul) || (p.lifeSoul && p.life > 1 && lifeLim(p) >= 1 ? 'life' : null);      // "your Soul Core" is wherever it is: a human may deplete the Spirit that holds it or take it out of the Life
 }
+/* what a human loses when the Soul Core leaves this place ('' = nothing) */
+const soulCost = (p, h) => h === 'life' ? ' It leaves your Life (Life -1, the Seal ends).' : h && typeof h === 'object' && isSpiritForm(CARDS[h.id]) && spare(h) < 1 ? ` It leaves ${esc(CARDS[h.id].name)}, which is depleted.` : '';
+/* the Soul Core leaves its place for the new one the caller marks; false = it could not leave */
+function soulTake(p, h) {
+  if (h === 'life') { if (!soulToTrash(p, 'life')) return false; p.trashCores.soul = false; return true; }
+  if (h === 'trash') p.trashCores.soul = false; else if (h === 'reserve') p.reserve.soul = false; else if (h && h.soul) h.soul = false; else return false;
+  return true;
+}
+/* an effect without its own question asks before it costs a Spirit or a Life */
+const soulOk = async (p, src, h) => { const t = soulCost(p, h); return !t || p.cpu || await ask({ title: `✨ ${CARDS[src.id].name}`, peek: true, html: `Move your Soul Core?${t}`, buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key); };
 async function soulToNexus(p, t) {
   const src = soulSource(p); if (!src || !p.nexus.includes(t) || t.soul || src === t) return false;
-  if (src === 'trash') p.trashCores.soul = false; else if (src === 'reserve') p.reserve.soul = false; else src.soul = false;
-  t.soul = true; log(`${poss(p)} Soul Core is sent to ${CARDS[t.id].name}.`); io.view({ type: 'board' }); await wait(300);
+  if (!soulTake(p, src)) return false;
+  t.soul = true; log(`${poss(p)} Soul Core is sent to ${CARDS[t.id].name}.`); checkDepletion(p); io.view({ type: 'board' }); await wait(300);
   if (!G.over) await fireFx(p, 'SOUL_PLACED', t, { subject: t });
   if (!G.over && p.burst && !p.burst.mirage && CARDS[p.burst.id].burst && CARDS[p.burst.id].burst.also && CARDS[p.burst.id].burst.also.when === 'SOUL_PLACED') { await maybeBurst(p, 'SOUL_PLACED', { subject: t }); await flushBursts(); }      // v469 Archelon BS74-010: "when the Soul Core is sent to your Nexus, you can activate this set Burst"
   return true;
 }
-/* v430 contractAdvent.freeGe: "(Once per Turn: Same Name) with N or more counters, treat the Soul Core as sent to the Trash" = no Soul Core needed */
-const cadvFree = (p, inst) => { const sp = CARDS[inst.id].contractAdvent; return (sp.freeGe ? p.count >= sp.freeGe : !!sp.freeOpp && G.step === 5 && G.active !== p.key) && !(p.onceUsed && p.onceUsed['cadvfree:' + nameOf(inst)] === G.turnNo); };
-const advTiming = (p, spec, where) => where === 'fx' || where === 'fxpay' ? !handFlashLocked(p) : spec.turn === 'MAIN' ? where !== 'flash' && G.active === p.key && isMainStep() : spec.turn === 'EITHER' || spec.turn === 'OPP' ? where === 'flash' && G.step === 5 && (spec.turn !== 'OPP' || G.active !== p.key) : G.active === p.key;      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing; EITHER = printed (Either Attack Step): not in the Main Step
-const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn === G.turnNo && (CARDS[inst.id].families || []).includes('Awakened Dragon');   // Contract Field: this turn only
-const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);
-/* rules audit 2026-11-12, manual 17.0 FAQ "About Advent", question 2: no Advent onto a Brave or a Nexus that is treated as a Spirit (only a card spec with nexus:true targets p.nexus). */
-function contractAdventTargets(p, inst, where) {
-  const spec = CARDS[inst.id].contractAdvent; if (!spec || !(p.hand.includes(inst) || soulAdventOK(p, inst)) || !advTiming(p, spec, where)) return [];
-  if (p.count < (spec.counterGe || 0)) return [];
-  if (!summonOK(p, CARDS[inst.id])) return [];
-  if (spec.soulTo && !p.reserve.soul && !p.trashCores.soul) return [];      // v425 UTadvent: the Soul Core comes from the Reserve/Trash and goes to the target
-  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp)) && (spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && (!spec.name || fxMatch(CARDS[sp.id], { name: spec.name, notName: spec.notName }, sp)) && (!spec.color || fxMatch(CARDS[sp.id], { color: spec.color }, sp)) && ccost(CARDS[sp.id], sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp, true))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
-}
-/* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
-const advNexus = (p, spec) => spec.orNexus ? p.nexus.find(n => n.cores > 0 && isGW(n) && (CARDS[n.id].families || []).includes(spec.orNexus)) || null : null;
-/* v632 caSrc ("Contract Pre-Advent/Spirit", manual 17.0 sections "Contract Advent" and "Soul State"): an effect with caSrc:true also works as an effect of the Spirit that
-   Contract Advented onto this card (f.caSrc = that card, still underneath), at any LV of that Spirit; never under a normal Advent.
-   The clone keeps the partner instance (caInst) so "once per turn" and (Can't Stack) count the partner card, not the adventing Spirit (FAQ Q3). */
-function caEntries(u) {
-  if (!u._caE) u._caE = (CARDS[u.id].effects || []).map((e, j) => { if (!e.caSrc) return null; const x = Object.assign({}, e, { caInst: u, caJ: j }); delete x.lv; return x; });
-  return u._caE;
-}
-async function doContractAdvent(p, adv, src, where) {
-  if (!contractAdventTargets(p, adv, where || 'main').includes(src)) return false;
-  const fxFree = where === 'fx';      // v602 ADVENT_HAND: "treating your Soul Core as being sent to the Trash"
-  const nxc = !fxFree && !src.soul && !CARDS[adv.id].contractAdvent.soulTo && !cadvFree(p, adv) && soulCoreHolder(p, null) === null ? advNexus(p, CARDS[adv.id].contractAdvent) : null;
-  const free = fxFree || (!nxc && !CARDS[adv.id].contractAdvent.soulTo && cadvFree(p, adv)), sh = src.soul ? src : soulCoreHolder(p, null), toTarget = !!CARDS[adv.id].contractAdvent.soulTo;
-  if (nxc) { /* the Nexus core is paid below */ } else if (free) { if (!fxFree) { p.onceUsed = p.onceUsed || {}; p.onceUsed['cadvfree:' + nameOf(adv)] = G.turnNo; } }      // the Soul Core stays where it is
-  else if (toTarget) { if (!src.soul) { if (p.reserve.soul) p.reserve.soul = false; else p.trashCores.soul = false; } }      // v425 the Soul Core ends up on the adventing card
-  else if (CARDS[adv.id].contractAdvent.seal) soulToLife(p, sh); else soulToTrash(p, sh);   // v0.48 Seal Contract Advent: the Soul Core goes to the Life
-  await fireFx(p, 'ADVENT_SOURCE', src, { subject: adv }); if (G.over || !fieldList(p).includes(src)) return true;      // "when a card is stacked on this Spirit via Advent": while the source is still on the Field (BS42-039)
-  const fromSoul = p.soulState.includes(adv);
-  removeFrom(p.hand, adv); removeFrom(p.soulState, adv); adv.inSoulState = false;
-  const nx = p.nexus.indexOf(src), idx = nx >= 0 ? -1 : p.spirits.indexOf(src);
-  adv.cores = src.cores + (nxc ? (nxc.cores--, 1) : 0); adv.soul = toTarget || (free && src.soul); adv.exhausted = src.exhausted; adv.summonedTurn = src.summonedTurn; adv.bpMod = src.bpMod; adv.fxUsed = {};
-  adv.under = src.under.concat([src]); adv.caSrc = /contract advent/i.test(CARDS[adv.id].desc || '') ? src : null;      // v632 only a 《Contract Advent》 inherits [Contract Advent Source] effects, a plain 《Advent》 does not (manual PDF p. 55)
-  src.under = []; src.cores = 0; src.soul = false; src.exhausted = false; src.heavy = false; src.noAB = false; src.bpMod = 0;
-  if (nx >= 0) { p.nexus.splice(nx, 1); p.spirits.push(adv); } else p.spirits[idx] = adv;
-  if (src.brave) { adv.brave = src.brave; src.brave = null; braveRecheck(p, adv); }
-  log(`${who(p)} ${p.cpu ? 'performs' : 'perform'} ${CARDS[adv.id].contractAdvent.seal ? 'Seal ' : ''}Contract Advent${fromSoul ? ' from Soul State' : ''}: ${CARDS[adv.id].name} on ${CARDS[src.id].name}.`);
-  if (fromSoul && p.reserve.n > 0) {                       // Contract Field: put any number of Reserve cores onto the adventing card
-    let k = Math.min(p.reserve.n, 2);
-    if (!p.cpu) {
-      const mx = Math.min(p.reserve.n, 6), opts = [0, 1, 2, 3, mx].filter((v, i, a) => v <= mx && a.indexOf(v) === i);
-      const v = await ask({ title: `✨ ${CARDS[adv.id].name}`, peek: true, html: 'Contract Field: put how many cores from your Reserve onto the adventing card?', buttons: opts.map(n => ({ label: n === mx && mx > 3 ? `All (${n})` : String(n), cls: n ? 'primary' : 'cancel', value: n })) }, p.key);
-      k = Number.isInteger(v) ? Math.min(v, p.reserve.n) : 0;
-    }
-    if (k > 0) { p.reserve.n -= k; adv.cores += k; log(`${CARDS[adv.id].name}: ${k} core${k === 1 ? '' : 's'} from the Reserve.`); }
-  }
-  if (fromSoul && !p.cpu) await adventFieldCores(p, adv);      // v435 "from your Field/Reserve": also cores of your other Field cards (never a Soul Core, never below a Spirit's Lv1)
-  checkDepletion(p);
-  io.view({ type: 'board' }); await wait(450);
-  if (!G.over && adv.caSrc) await cadvBurst(p, adv);
-  if (!G.over && p.spirits.includes(adv)) await fireFx(p, 'ADVENT', adv, { adv: true });
-  return true;
-}
-async function adventFieldCores(p, adv) {
-  const spare = x => Math.min(x.cores, totalCores(x) - (CARDS[x.id].type === 'Nexus' ? 0 : minCores(CARDS[x.id])));      // normal cores only (the Soul Core is not in .cores), never below Lv1
-  const pool = fieldList(p).filter(x => x !== adv && spare(x) > 0), tot = pool.reduce((a, x) => a + spare(x), 0); if (!tot) return;
-  const mx = Math.min(tot, 6), opts = [0, 1, 2, mx].filter((v, i, a) => v <= mx && a.indexOf(v) === i);
-  const v = await ask({ title: `✨ ${CARDS[adv.id].name}`, peek: true, html: 'Contract Field: put how many cores from your other Field cards onto the adventing card?', buttons: opts.map(n => ({ label: n === mx && mx > 2 ? `All (${n})` : String(n), cls: n ? 'primary' : 'cancel', value: n })) }, p.key);
-  let k = Number.isInteger(v) ? Math.min(v, tot) : 0, moved = 0;
-  for (const x of pool.sort((a, b) => spare(b) - spare(a))) while (moved < k && spare(x) > 0) { coreEv(p, 'core', x.uid, adv.uid, moved); x.cores--; adv.cores++; moved++; }
-  if (moved) log(`${CARDS[adv.id].name}: ${moved} core${moved === 1 ? '' : 's'} from the Field.`);
-}
 /* manifest.turn: 'YOURS' = (Your Turn), Main Step and your Flash Timings; 'EITHER_ATTACK' = (Either Attack Step), Flash Timings of either player's Attack Step; 'YOUR_ATTACK' = (Your Attack Step), Flash Timings of your own Attack Step (v0.38) */
 function manifestTargets(p, inst, where) {
-  const spec = CARDS[inst.id].manifest; if (!spec || !G || !p.hand.includes(inst) || p.count < (spec.counterGe || 0)) return [];
+  const spec = CARDS[inst.id].manifest; if (!spec || !G || !p.hand.includes(inst) || noHand(p) || p.count < (spec.counterGe || 0)) return [];
   if (spec.turn === 'YOUR_ATTACK' ? !(where === 'flash' && G.step === 5 && G.active === p.key) : spec.turn === 'EITHER_ATTACK' ? !(where === 'flash' && G.step === 5) : G.active !== p.key) return [];
-  if (!canPlaceFree(p, inst) || (soulCoreHolder(p, null) === null && !maniAlt(p, inst) && !maniFree(p, inst))) return [];
+  const far = spec.ultra && ['life', 'trash'].includes(ownSoulAt(p));      // the Soul Core comes onto the card from outside the Field / Reserve: it pays one Lv1 core
+  if (!(far ? summonOK(p, CARDS[inst.id]) && minCores(CARDS[inst.id], p) - 1 <= coresAvailable(p) : canPlaceFree(p, inst)) || ((spec.ultra ? ownSoulAt(p) : soulCoreHolder(p, null)) === null && !maniAlt(p, inst) && !maniFree(p, inst))) return [];
   if (spec.ultra && p.onceUsed && p.onceUsed['ultra:' + nameOf(inst)] === G.turnNo) return [];      // (Once per Turn: Same Name)
   return p.nexus.filter(n => (spec.nexusFamily ? spec.nexusFamily.every(f => cfam(CARDS[n.id], n).includes(f)) : CARDS[n.id].name.toLowerCase().includes(spec.name.toLowerCase())) && (spec.ultra || n.cores >= 1));
 }
@@ -364,7 +317,7 @@ const maniFree = (p, inst) => { const g = (CARDS[inst.id].manifest || {}).freeGe
 async function doManifest(p, inst, target, where) {
   if (!manifestTargets(p, inst, where || 'main').includes(target)) return false;
   if (CARDS[inst.id].manifest.ultra) {        // v0.46 Ultra Manifest (BS76-CP01 text): Soul Core onto this card, +1 core to the target, summon treating all costs as paid
-    const h = soulCoreHolder(p, null); if (h === 'reserve') p.reserve.soul = false; else h.soul = false;
+    if (!takeOwnSoul(p)) return false;
     p.onceUsed = p.onceUsed || {}; p.onceUsed['ultra:' + nameOf(inst)] = G.turnNo;
     takeFromVoid(p, 1); target.cores++; log(`${who(p)} ${p.cpu ? 'performs' : 'perform'} Ultra Manifest: the Soul Core goes onto ${CARDS[inst.id].name}, +1 core to ${CARDS[target.id].name}.`);
     checkDepletion(p);
@@ -376,7 +329,7 @@ async function doManifest(p, inst, target, where) {
     if (!p.cpu && L.length > 1) { const ids = Array.from(new Set(L.map(x => x.id))); const id = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, wide: true, html: `Choose a "${f}" card from your Trash to return to the Hand.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, p.key); t = L.find(x => x.id === id) || t; }
     removeFrom(p.trash, t); p.hand.push(t); handUp(p, 1); p.onceUsed = p.onceUsed || {}; p.onceUsed['maniAlt:' + nameOf(inst)] = G.turnNo; log(`${who(p)} return${p.cpu ? 's' : ''} ${CARDS[t.id].name} from the Trash to the Hand (the Soul Core is treated as sent to the Trash).`); }
   else if (maniFree(p, inst)) (p.onceUsed = p.onceUsed || {})['maniFree:' + nameOf(inst)] = G.turnNo;      // the Soul Core stays where it is
-  else if (CARDS[inst.id].manifest.seal) soulToLife(p, soulCoreHolder(p, null));        // v0.48 Seal Manifest: Soul Core from the Field/Reserve to the Life
+  else if (CARDS[inst.id].manifest.seal && !p.lifeSoul) soulToLife(p, soulCoreHolder(p, null));        // v0.48 Seal Manifest: Soul Core from the Field/Reserve to the Life
   else soulToTrash(p, soulCoreHolder(p, null));
   target.cores--; p.trashCores.n++; log(`${CARDS[target.id].name}: one core is paid to the Trash for the Manifest.`);
   checkDepletion(p);
@@ -385,14 +338,14 @@ async function doManifest(p, inst, target, where) {
 }
 async function humanContractAdvent(inst, where) {
   const p = G.p.player, T = contractAdventTargets(p, inst, where); if (!T.length) { await info('Contract Advent not possible', 'You need a matching Spirit, enough counters and a Soul Core that can be sent to the Trash.', p.key); return false; }
-  const v = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: 'Contract Advent: your Soul Core goes to the Trash and this card stacks on the target. Choose the target.',
+  const v = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: `Contract Advent: your Soul Core goes to the Trash and this card stacks on the target.${soulFrom(p)} Choose the target.`,
     buttons: T.map(t => ({ label: `${CARDS[t.id].name} (${bpOf(t)} BP)`, cls: 'purple', value: t.uid })).concat([{ label: 'Cancel', cls: 'cancel', value: null }]) });
   const t = T.find(x => x.uid === v); if (!t) return false;
   return doContractAdvent(p, inst, t, where);
 }
 async function humanManifest(inst, where) {
   const p = G.p.player, T = manifestTargets(p, inst, where || 'main'); if (!T.length) { await info('Manifest not possible', 'You need the named Nexus with a core on it, enough counters and a Soul Core that can be sent to the Trash.'); return false; }
-  const v = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: 'Manifest: your Soul Core goes to the Trash, one core is paid from the target Nexus, and this card is summoned.',
+  const v = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: CARDS[inst.id].manifest.ultra ? 'Ultra Manifest: your Soul Core goes onto this card, one core from the Void goes to the target Nexus, and this card is summoned (all costs count as paid).' : 'Manifest: your Soul Core goes to the ' + (CARDS[inst.id].manifest.seal ? 'Life' : 'Trash') + ', one core is paid from the target Nexus, and this card is summoned.' + soulFrom(p),
     buttons: T.map(t => ({ label: `${CARDS[t.id].name} (${t.cores} cores)`, cls: 'purple', value: t.uid })).concat([{ label: 'Cancel', cls: 'cancel', value: null }]) });
   const t = T.find(x => x.uid === v); if (!t) return false;
   return doManifest(p, inst, t, where || 'main');
@@ -404,7 +357,7 @@ async function cpuAdvents(p) {
       const card = CARDS[h.id];
       let Mt = null, Ct = null;
       if (card.manifest) Mt = manifestTargets(p, h);
-      else if (card.contractAdvent) Ct = contractAdventTargets(p, h, 'main').filter(t => CARDS[h.id].levels[0].bp > CARDS[t.id].levels[0].bp);
+      else if (card.contractAdvent) Ct = contractAdventTargets(p, h, 'main').filter(t => advGain(h, t));
       if (Mt && Mt.length) {
         const v = await portCpu(p.key, 'advent', [h.uid]);                // v0.105.0 (M6 step 3): the host's cpuAnswer re-derives {uid, targetUid}
         const tg = v && v.uid === h.uid && v.targetUid != null ? Mt.find(t => t.uid === v.targetUid) : null;
@@ -425,8 +378,9 @@ async function cpuAdvents(p) {
 const onceKey = (f, idx) => /^kw-/.test(idx) ? idx : `${nameOf(f)}#${idx}`;      // v671 a "kw-" key is one limit for the keyword, whatever the card ("you can only use [Song Run] once per turn")
       // v0.135: "the same card name once per turn" is the printed name, so two printings of one card share the limit
 /* e.onceKey (v0.33): effects of one card that share a name share one "once per turn" (e.g. "(When Summoned/Attacks) (Once per Turn)") */
-function usedThisTurn(p, f, idx, e) { if (e.caInst) { f = e.caInst; idx = e.caJ; } const k = (e.onceKey || idx) + (e.oncePer === 'step' ? '@' + G.step : ''); if (e.onceGame) return !!p.onceGame && !!p.onceGame[onceKey(f, k)]; return e.sameName ? !!p.onceUsed && p.onceUsed[onceKey(f, k)] === G.turnNo : !!f.fxUsed && f.fxUsed[k] === G.turnNo; }
-function markUsed(p, f, idx, e) { if (e.caInst) { f = e.caInst; idx = e.caJ; } const k = (e.onceKey || idx) + (e.oncePer === 'step' ? '@' + G.step : ''); if (e.onceGame) { (p.onceGame = p.onceGame || {})[onceKey(f, k)] = true; return; } if (e.sameName) { p.onceUsed = p.onceUsed || {}; p.onceUsed[onceKey(f, k)] = G.turnNo; } else { f.fxUsed = f.fxUsed || {}; f.fxUsed[k] = G.turnNo; } }
+const onceWide = e => e.sameName || /^kw-/.test(e.onceKey || '');      // one limit for all cards of this player: the same card name, or the same keyword
+function usedThisTurn(p, f, idx, e) { if (e.caInst && (e.sameName || !CARDS[e.caInst.id].buddy)) { f = e.caInst; idx = e.caJ; } const k = (e.onceKey || idx) + (e.oncePer === 'step' ? '@' + G.step : ''); if (e.onceGame) return !!p.onceGame && !!p.onceGame[onceKey(f, k)]; return onceWide(e) ? !!p.onceUsed && p.onceUsed[onceKey(f, k)] === G.turnNo : !!f.fxUsed && f.fxUsed[k] === G.turnNo; }
+function markUsed(p, f, idx, e) { if (e.caInst && (e.sameName || !CARDS[e.caInst.id].buddy)) { f = e.caInst; idx = e.caJ; } const k = (e.onceKey || idx) + (e.oncePer === 'step' ? '@' + G.step : ''); if (e.onceGame) { (p.onceGame = p.onceGame || {})[onceKey(f, k)] = true; return; } if (onceWide(e)) { p.onceUsed = p.onceUsed || {}; p.onceUsed[onceKey(f, k)] = G.turnNo; } else { f.fxUsed = f.fxUsed || {}; f.fxUsed[k] = G.turnNo; } }
 /* v0.33 "When this card is revealed from the deck": resolved at once, while the revealing effect resolves, because the card would
    otherwise leave with the rest (the Eternal manual VER.17.0 gives no timing; chosen ruling, see docs/manual-notes.md). Optional for the human, the CPU always uses it. */
 async function revealedFx(p) {
@@ -478,7 +432,7 @@ async function handDiscardedFx(o, d) {
 const NB_IDX = 100;
 function actList(f) {
   const out = fxEntries(f).map(({ e, idx }) => ({ e, idx }));
-  if (f.brave && CARDS[f.id].type === 'Nexus') (CARDS[f.brave.id].effects || []).forEach((e, j) => { if (e.nexusBrave) out.push({ e, idx: NB_IDX + j }); });
+  if (f.brave && CARDS[f.id].type === 'Nexus') bravesOf(f).forEach((b, m) => (CARDS[b.id].effects || []).forEach((e, j) => { if (e.nexusBrave) out.push({ e, idx: NB_IDX + 20 * m + j }); }));
   return out;
 }
 function effAt(f, idx) { const x = actList(f).find(y => y.idx === idx); return x ? x.e : null; }
@@ -487,12 +441,14 @@ function activatable(p, f, timing) {
   const inTrash = !!G && p.trash.includes(f);      // v432 zone:'trash' ACTIVATE (BS75-028): works from the Trash only
   const inMir = !!G && p.mirage === f && !!f.mirage;      // v449 zone:'mirage' ACTIVATE: works only while this card is your set Mirage
   const inFM = !!G && (p.fieldMag || []).includes(f);      // v530 Field Flash: a Magic put onto your Field (zone:'field' ACTIVATE)
-  const inHand = !!G && p.hand.includes(f);      // zone:'hand' ACTIVATE: "you can summon this card from the Hand"
-  if (!G || (!inTrash && !inMir && !inFM && !inHand && !fieldList(p).includes(f))) return out;
-  const opp = G.p[other(p.key)], L = inTrash || inMir || inFM || inHand ? 0 : lvNo(f);
+  const inRem = !!G && p.removed.includes(f) && !removedLocked(p), inHand = !!G && (p.hand.includes(f) || inRem);      // zone:'hand' ACTIVATE: "you can summon this card from the Hand"
+  const inSoul = !!G && p.soulState.includes(f);      // zone:'soul' ACTIVATE: a Contract card in the Soul State
+  if (inHand && noHand(p)) return out;
+  if (!G || (!inTrash && !inMir && !inFM && !inHand && !inSoul && !fieldList(p).includes(f))) return out;
+  const opp = G.p[other(p.key)], L = inTrash || inMir || inFM || inHand || inSoul ? 0 : lvNo(f);
   if (!inTrash && card.type === 'Nexus' && nexusLocked(opp, f)) return out;      // NEXUS_LOCK
   actList(f).forEach(({ e, idx }) => {
-    if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'hand') !== inHand || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
+    if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'hand') !== inHand || (inRem && !e.orRemoved) || (e.zone === 'soul') !== inSoul || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
     if (timing && !e.timing.includes(timing)) return;
     if (e.lv && !e.nexusBrave && !e.lv.includes(L)) return;
     if (e.oc && !ocActive(f)) return;
@@ -541,11 +497,11 @@ async function activateFx(p, f, idx) {
   io.view({ type: 'board' }); await wait(350); await flushBursts();
   return true;
 }
-const zoneActs = p => p.trash.concat(p.hand).filter(x => (CARDS[x.id].effects || []).some(e => e.trigger === 'ACTIVATE' && (e.zone === 'trash' || e.zone === 'hand')));      // cards outside the Field with an effect to activate
+const zoneActs = p => p.trash.concat(p.hand, p.soulState, p.removed.filter(x => (CARDS[x.id].effects || []).some(e => e.orRemoved))).filter(x => (CARDS[x.id].effects || []).some(e => e.trigger === 'ACTIVATE' && ['trash', 'hand', 'soul'].includes(e.zone)));      // cards outside the Field with an effect to activate
 async function cpuActivate(p) {
   for (let g = 0; g < 8 && !G.over; g++) {
     let did = false;
-    for (const f of fieldList(p).concat(zoneActs(p))) {
+    for (const f of fieldList(p).concat(p.mirage ? [p.mirage] : [], p.fieldMag || [], zoneActs(p))) {
       const a = activatable(p, f, 'MAIN').find(x => !x.e.cpuSkip && !x.e.silverWheel && (!x.e.invoke || cpuInvokeOK(p, f, x.e, 'MAIN')));   // v0.50: Silver Wheel waits for the opposing Attack Step (cpuSilverWheel)
       if (!a) continue;
       const v = await portCpu(p.key, 'activate', [f.uid]);                // v0.105.0 (M6 step 3): the host's cpuAnswer re-derives {uid, idx}

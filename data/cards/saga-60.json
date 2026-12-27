@@ -414,7 +414,22 @@
   "rcode": "CP",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian",
+      "Artificial Soldier"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2258,19 +2273,121 @@
   "image": "BS63-CP07.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Ultra Contract Advent|\"The PartnerMachine Stark\" & C6 or more|(Your Turn)}} (Once per Turn: Same Name) By stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition, send your (Soul Core) to this Spirit.",
-   "When this card is revealed from the deck, you can add it to your Hand.",
-   "During OC [LV1][LV2][LV3] (When Advents/Attacks) Your counter +1. Then, you can return an opposing Spirit to the Hand. This effect can't be prevented by opposing effects.",
-   "During OC & During Advent [LV1][LV2][LV3] {{Aua|Purple/White/Yellow/Blue}} This Spirit is unaffected by opposing Purple/White/Yellow/Blue effects. Also, this Spirit gains every effect of a \"Super-Stark\" pre-advent card beneath this Spirit, ignoring levels."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "CP",
   "overCount": {
    "count": 6,
    "bp": 12000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "PartnerMachine Stark"
+   ],
+   "counterGe": 6,
+   "turn": "YOURS",
+   "over": true
+  },
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "pierce": "all"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "pierce": "all"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "from": {
+     "colors": [
+      "purple",
+      "white",
+      "yellow",
+      "blue"
+     ]
+    },
+    "if": {
+     "advented": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GAIN_UNDER",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "match": {
+     "name": [
+      "Super-Stark"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS63-CP08",
@@ -2542,18 +2659,75 @@
   "image": "BS67-CP04.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Ultra Contract Advent|\"The Zero Partner, Wiz\" & C8 or more|(Your Turn)}} (Once per Turn: Same Name) By stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition, send your (Soul Core) to this Spirit.",
-   "Ultra Excite (Once per Turn: Same Name) At the end of the battle of your \"Zero Contract\" family Spirit, you can return this card from your Trash to the Hand.",
-   "During OC & During Advent [LV1][LV2][LV3] (When Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. When you've done so, this Spirit can refresh. While braved to a Brave, this \"return to deck\" effect can't be prevented by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "CP",
   "overCount": {
    "count": 8,
    "bp": 7000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Zero Partner, Wiz"
+   ],
+   "counterGe": 8,
+   "turn": "YOURS",
+   "over": true
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "excite",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "selfBraved": true
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS67-CP05",
@@ -2940,7 +3114,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Reptile Beast"
+     ],
+     "costGe": 8
+    },
+    {
+     "t": "N",
+     "name": [
+      "AstralMaterContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -2979,7 +3167,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Infernal Lord"
+     ],
+     "costGe": 7
+    },
+    {
+     "t": "N",
+     "name": [
+      "SorcererContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3018,7 +3220,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blade Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SwiftContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3059,7 +3275,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Android"
+     ],
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "SteelContractor"
+     ]
+    }
+   ]
   },
   "mechanics": [
    "Accel"
@@ -3100,7 +3330,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Puppet Beast"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "ToolcraftContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3140,7 +3384,21 @@
   "rcode": "CP",
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Roaring Azure"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "RagingGaleContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3304,14 +3562,126 @@
   "image": "BS74-AX02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You control one or more Ultimates/\"Contractor Dionysus\"}}",
-   "Double Count Ultimate Trigger [LV3][LV4][LV5][LV6] (When Summoned/Attacks) For each Count Ultimate Trigger hits, send as many as three cores from the opposing Field to the Reserve. Double Hit When it hits twice, during this turn, the symbols of all your Cost 6 or more Ultimates are fixed as three Purple symbols. dcutb",
-   "[LV4][LV5][LV6] This Ultimate's \"Core Removal Effects\" can't be prevented by opposing effects, and effects of the targets depleted by such effects can't activate."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "AX"
+  "rcode": "AX",
+  "summonIf": {
+   "anyIf": [
+    {
+     "ctrl": {
+      "type": "Ultimate",
+      "n": 1
+     }
+    },
+    {
+     "hasNameAny": "Contractor Dionysus"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 2,
+      "vs": "counter"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "nexus": true,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "SYMBOLS_FIX_ALL",
+      "n": 3,
+      "color": "purple",
+      "match": {
+       "type": "Ultimate",
+       "costGe": 6
+      },
+      "if": {
+       "utHitsGe": 2
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 2,
+      "vs": "counter"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "nexus": true,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "SYMBOLS_FIX_ALL",
+      "n": 3,
+      "color": "purple",
+      "match": {
+       "type": "Ultimate",
+       "costGe": 6
+      },
+      "if": {
+       "utHitsGe": 2
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "to": "self",
+    "kind": [
+     "cores"
+    ],
+    "by": "all",
+    "lv": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DEPLETE_NO_FX",
+    "to": "self",
+    "lv": [
+     4,
+     5,
+     6
+    ]
+   }
+  ]
  },
  {
   "id": "BS74-AX03",
@@ -4225,7 +4595,16 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ],
+     "costGe": 10,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4272,10 +4651,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "Compass"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4321,8 +4705,13 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "Compass"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -4367,8 +4756,13 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Compass"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -4415,8 +4809,13 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Compass"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -4463,10 +4862,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Compass"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4512,10 +4916,15 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -4689,7 +5098,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counters +2. Then, you can return an opposing Spirit with a BP equal or inferior to this Spirit's to the deckbottom.",
    "[LV2] {{VPSa|Cost 5 or less}}",
@@ -4705,7 +5113,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CBX01-X01",
@@ -4840,17 +5250,7 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Compass & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] {{VPSa|Cost 7 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 7 or less effects.",
-   "[LV1][LV2] (When Attacks)",
-   "This Spirit can't be blocked. Also, return up to two opposing Spirits/Ultimates/Nexuses to the deckbottom.",
-   "During OC & During Advent & During Brave [LV2] (When Attacks)",
-   "While braved to \"Kira Yamato\" and \"Lacus Clyne\", the opponent can't use cards from the Hand/Removed Zone."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "X",
   "collab": [
@@ -4859,7 +5259,69 @@
   "overCount": {
    "count": 12,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Compass"
+   ],
+   "counterGe": 7,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "costLe": 7
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any",
+      "n": 2,
+      "upTo": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "oc": true,
+    "braved": true,
+    "if": {
+     "advented": true,
+     "bravedWith": [
+      "Kira Yamato",
+      "Lacus Clyne"
+     ]
+    },
+    "actions": [
+     {
+      "do": "OPP_NO_HAND",
+      "removed": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CP14-01",
@@ -6195,7 +6657,12 @@
   "rcode": "EX",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -6642,7 +7109,12 @@
   "rcode": "EX",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -9063,7 +9535,18 @@
   "rcode": "LM",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "red"
+     ]
+    }
+   ]
   }
  },
  {
@@ -20436,7 +20919,16 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "red"
+     ],
+     "mono": true,
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -21290,15 +21782,72 @@
   "image": "P19-21.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Grand Advent|Diva & Cost 5 or more|(Either Attack Step)}} By either sending your (Soul Core) to the Trash, or putting a core from your Grandwalker Nexus to any Spirit, stack this from your Hand onto your target Spirit.",
-   "[Team: Shiny Hearts]",
-   "[LV1][LV2][LV3] (When Summoned/Advents) Return two opposing Spirits to the deckbottom.",
-   "[LV2][LV3] (Your Attack Step) \"Diva\" family Brave Spirits you control can't be blocked."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "P"
+  "rcode": "P",
+  "contractAdvent": {
+   "family": [
+    "Diva"
+   ],
+   "costGe": 5,
+   "turn": "EITHER",
+   "grand": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "n": 2
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BLOCK_BY",
+    "any": true,
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Diva"
+     ],
+     "hasBrave": true
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "P19-22",
@@ -27033,7 +27582,58 @@
   "rcode": "PB",
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Baltan Seijin",
+      "MaloMyotismon",
+      "Mefilas ［Alien］",
+      "The AntennaAlien Bat Seijin",
+      "The BelialFusionMonster Chimeraberus",
+      "The BelialFusionMonster Pedanium Zetton",
+      "The BelialFusionMonster Skull Gomora",
+      "The BelialFusionMonster Skull Gomora［2］",
+      "The BelialFusionMonster Thunder Killer",
+      "The BelialGalacticEmpire Darklops Zero",
+      "The CloneAlien Guts Seijin",
+      "The CloneAlien Guts Seijin Doppel",
+      "The CloneAlien Guts Seijin［2］",
+      "The CloneAlien Guts Seijin［First Generation Ultra Kaiju］",
+      "The DarkSeijin Shapley Seijin",
+      "The DarkSpaceGreatEmperor Empera Seijin",
+      "The EvilAlien Zarab Seijin",
+      "The EvilAlien Zarab Seijin［First Generation Ultra Kaiju］",
+      "The FallenKnight Beliard",
+      "The GalaxyEmperor Kaiser Belial",
+      "The GreatGalacticEmperor Arch Belial",
+      "The HallucinationAlien Metron Seijin",
+      "The HallucinationAlien Metron Seijin［First Generation Ultra Kaiju］",
+      "The HellAlien Hipporito Seijin",
+      "The HellAlien Hipporito Seijin Callisto",
+      "The MaliciousAlien Mefilas Seijin［First Generation Ultra Kaiju］",
+      "The MaliciousAlien Mephilas Seijin",
+      "The MetronSeijin Marluru",
+      "The OddMachineAlien Gapiya Seijin Sades",
+      "The PegassaSeijin Pega",
+      "The PirateAlien Barossa Seijin (The Fourth)",
+      "The PirateAlien Barossa Seijin (The Second)［Ultra Kaiju 2020］",
+      "The RebornStarTwelveZodiac DemonStar Stein-Goyle",
+      "The SpaceNinja Baltan Seijin",
+      "The SpaceNinja Baltan Seijin Basical Version",
+      "The SpaceNinja Baltan Seijin［2］",
+      "The SpaceNinja Baltan Seijin［First Generation Ultra Kaiju］",
+      "The SuperScientificSeijin Dark Baltan",
+      "The TransformingPhantom Zetton Seijin",
+      "The UltraLifeForm Rayblood Seijin",
+      "The VillainousAlien Temperor Seijin Batista",
+      "Ultraman Belial",
+      "Ultraman Belial Atrocious"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -29655,7 +30255,12 @@
   "rcode": "X",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -29692,7 +30297,12 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -31063,7 +31673,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -31074,7 +31683,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB39-RV001",
@@ -31879,8 +32490,13 @@
   "rcode": "X",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Pen Contract"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Pen Contract"
+     ]
+    }
    ]
   }
  },
@@ -32549,7 +33165,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Either Attack Step)",
    "Once per turn, you can pay one cost to summon from your Hand a \"Special Aircraft\" with a cost equal or inferior to your number of counters.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -32560,7 +33175,9 @@
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB41-RV001",
@@ -32648,7 +33265,33 @@
   "rcode": "PB",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "New Generation Ultraman Zett Alpha Edge",
+      "Ultra's Bond, Ultraman Zett",
+      "Ultraman Zett (Red Damage)",
+      "Ultraman Zett Alpha Edge",
+      "Ultraman Zett Alpha Edge ［2］",
+      "Ultraman Zett Alpha Edge ［3］",
+      "Ultraman Zett Alpha Edge ［4］",
+      "Ultraman Zett Alpha Edge ［5］",
+      "Ultraman Zett Beta Smash",
+      "Ultraman Zett Beta Smash ［2］",
+      "Ultraman Zett Deathcium Rise Claw",
+      "Ultraman Zett Delta Rise Claw",
+      "Ultraman Zett Delta Rise Claw ［2］",
+      "Ultraman Zett Delta Rise Claw ［3］",
+      "Ultraman Zett Delta Rise Claw ［4］",
+      "Ultraman Zett Gamma Future",
+      "Ultraman Zett Gamma Future ［2］",
+      "Ultraman Zett Original",
+      "Ultraman Zett Original［2］"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -33824,7 +34467,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "(Can't Stack) When your counter is reduced, if your Hand is six or less, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] Flash -",
@@ -33835,7 +34477,9 @@
   "overCount": {
    "count": 4,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB42-X01",
@@ -34478,7 +35122,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "(Once per Turn: Same Name) When your \"Idol\" family Spirit attacks, your counters +2, and draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -34489,7 +35132,9 @@
   "overCount": {
    "count": 4,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB44-RV001",
@@ -34521,32 +35166,106 @@
    "Diva",
    "Stage Style"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can draw a card.\n\n[LV1][LV2][LV3] (Your Main Step)\nThis Spirit gains an extra Yellow symbol.\n\n[LV3] Constellation Appeal (When Attacks)\nOnce per turn, by sending (Soul Core) from this Spirit to the Trash, refresh all \"Kiriya Aoi\" you control, and during this turn, all your Cost 3/6 \"Kiriya Aoi\" can't be blocked.",
+  "text": "[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can draw a card.\n\n[LV3] Flash - Starlight Appeal (Either Attack Step)\nOnce per turn, you can send a core from this Spirit to the Trash. When you've done so, refresh one each of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\", and during this turn, all your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" can't be blocked.",
   "image": "PB44-RV001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) You can draw a card.",
-   "[LV3] Constellation Appeal (When Attacks) Once per turn, by sending (Soul Core) from this Spirit to the Trash, refresh all \"Kiriya Aoi\" you control, and during this turn, all your Cost 3/6 \"Kiriya Aoi\" can't be blocked."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PB",
   "effects": [
    {
-    "trigger": "STATIC",
-    "flag": "EXTRA_SYMBOL",
-    "to": "self",
-    "color": "yellow",
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
     "lv": [
      1,
      2,
      3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "lv": [
+     3
     ],
     "if": {
-     "step": "MAIN",
-     "oppTurn": false
-    }
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "SELF_CORES_TO_TRASH",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "name": [
+          "Hoshimiya Ichigo"
+         ]
+        }
+       },
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "name": [
+          "Kiriya Aoi"
+         ]
+        }
+       },
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "name": [
+          "Shibuki Ran"
+         ]
+        }
+       },
+       {
+        "do": "UNBLOCKABLE_PICK",
+        "all": true,
+        "match": {
+         "name": [
+          "Hoshimiya Ichigo",
+          "Kiriya Aoi",
+          "Shibuki Ran"
+         ]
+        }
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -35372,7 +36091,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Start of Your Attack Step)",
    "(Can't Stack) You can return a \"Den-O\" with Contract Advent from your Trash to the Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Summoned/Attacks)",
@@ -35383,7 +36101,9 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB46-RV001",
@@ -35419,7 +36139,15 @@
   "rcode": "PB",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -35457,7 +36185,15 @@
   "rcode": "PB",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -35495,7 +36231,15 @@
   "rcode": "PB",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -35533,7 +36277,14 @@
   "rcode": "PB",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ]
+    }
+   ]
   }
  },
  {
@@ -35748,7 +36499,15 @@
   "rcode": "XX",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -35789,7 +36548,23 @@
    "During Brave [LV2][LV3] (When Attacks) For each Brave this Spirit has, return an opposing Spirit/Ultimate/Nexus to the deckbottom."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 4,
+    "with": {
+     "color": "white"
+    }
+   }
+  ]
  },
  {
   "id": "PB46-X02",
@@ -35960,14 +36735,15 @@
   "fxComplete": false,
   "residual": [
    "[Teams: Twilight Gothic/Shiny Hearts]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "Once per turn, when your Hand or the opposing Hand increases via this Spirit's effect, you can immediately use one of the Flash effects of a Magic card with Song from your Hand, without paying the cost.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counter +2. Then, you can reveal two cards from your decktop. Among them, add either a \"Fleur\", or a Magic card with Song to the Hand. Return any remaining cards to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB48-CP04",
@@ -36053,14 +36829,15 @@
   "fxComplete": false,
   "residual": [
    "[Teams: Shiny Hearts/Twilight Gothic]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "Once per turn, when opposing Spirits would leave the Field due to this Spirit, you can pay one cost to summon from your Hand a \"Fleur\"/\"Spitz Dracony\" with a cost equal or inferior to this Spirit's.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counter +2. Then, destroy an opposing Spirit with a BP equal or inferior to this Spirit's, and draw a card from the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PB48-RV001",
@@ -36408,7 +37185,8 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
    }
-  ]
+  ],
+  "caSoul": true
  },
  {
   "id": "PC01-RV001",
@@ -36767,7 +37545,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "(Once per turn: Same Name) When your counter increases via your \"Incarnate\" family effects, you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -36778,7 +37555,9 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "PC02-RV001",
@@ -37502,17 +38281,58 @@
   "image": "PC04-004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "This card/Mirage's reduction symbols are also treated as Red/White.",
-   "{{Mirage|Cost 2 ((Blue Core))}} During Set (Opposing Turn) When the opposing Hand increases via an opposing effect, +1 core to one of your \"Ultraman\" Grandwalker Nexuses.",
-   "[LV1][LV2] (When Summoned) Put one core from the Void each to two \"Ultraman\" Spirits you control."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PC",
   "reductionAlso": [
    "red",
    "white"
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "blue": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "zone": "mirage",
+    "if": {
+     "oppTurn": true,
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Ultraman"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 2,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Ultraman"
+       ]
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -39961,14 +40781,68 @@
   "image": "PC11-X03.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit is also treated as \"Godzilla\", and this set card can't be discarded by the opponent.",
-   "{{Burst|After your Life is reduced}} Summon this card without paying the cost. Then, send cores from every opposing Spirit/Ultimate to the Reserve so that one core remains on each of them.",
-   "[LV1][LV2][LV3] G.A.T. Field (Either Attack Step) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it. Also, when an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's attacks, destroy that Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "alsoNamed": {
+   "name": "Godzilla"
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "allTargets": true,
+     "each": 1,
+     "untilOne": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_NO_DISCARD",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "noSoul": true
+    },
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "n": 1,
+      "attacking": true,
+      "then": {
+       "do": "DESTROY",
+       "bpLeSelf": true
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "PC12-001",
@@ -40014,7 +40888,76 @@
   "rcode": "PC",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -40060,7 +41003,75 @@
   "rcode": "PC",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -40106,7 +41117,76 @@
   "rcode": "PC",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -49406,7 +50486,12 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -49456,7 +50541,12 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "effects": [
    {
@@ -49519,7 +50609,12 @@
   "rcode": "U",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -51592,7 +52687,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "keyword": "Charge"
+   "on": [
+    {
+     "t": "S",
+     "keyword": "Charge"
+    }
+   ]
   },
   "effects": [
    {
@@ -51888,7 +52988,12 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Charge"
@@ -52358,7 +53463,12 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -52938,8 +54048,13 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Zombie"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Zombie"
+     ]
+    }
    ]
   },
   "effects": [
@@ -53350,8 +54465,13 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Parasite"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Parasite"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -53730,8 +54850,13 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Divine Spirit"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Divine Spirit"
+     ]
+    }
    ]
   }
  },
@@ -54107,8 +55232,13 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Fighting Spirit"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fighting Spirit"
+     ]
+    }
    ]
   }
  },
@@ -54751,8 +55881,13 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Terra Dragon"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Terra Dragon"
+     ]
+    }
    ]
   }
  },
@@ -55026,7 +56161,12 @@
   "saga": 60,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -56627,14 +57767,92 @@
   "image": "SD19-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Sumcon|You control one or more Red Spirits}}",
-   "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, the opponent must block if possible. However, Ultimates don't have to block. If blocked by an opposing Spirit, send an opposing Life to their Reserve. utb",
-   "[LV4][LV5] Flash - True-Awaken (When Attacks) By sending a core from Spirits you control to this Ultimate, this Ultimate gains +3000 BP."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "red"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "GRANT_FLAG",
+      "flag": "MUST_BLOCK",
+      "if": {
+       "utHit": true
+      }
+     },
+     {
+      "do": "GRANT_FX",
+      "to": "self",
+      "until": "battle",
+      "fx": {
+       "trigger": "ALLY_BLOCKED",
+       "actions": [
+        {
+         "do": "LIFE_TO_RESERVE",
+         "n": 1
+        }
+       ],
+       "self": true,
+       "if": {
+        "blockerIs": "Spirit"
+       }
+      },
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     4,
+     5
+    ],
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "CORE_ANY_FROM_ALLY",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "BP_TARGET",
+        "to": "self",
+        "n": 3000
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "SD20-001",
@@ -60337,7 +61555,12 @@
   "rcode": "C",
   "brave": {
    "bp": 1000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "U",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -60375,7 +61598,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -60628,7 +61856,12 @@
   "rcode": "X",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -60907,7 +62140,18 @@
   "rcode": "M",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ]
+    },
+    {
+     "t": "U",
+     "costGe": 6
+    }
+   ]
   }
  },
  {
@@ -61502,7 +62746,12 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "U",
+     "costGe": 3
+    }
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -61543,7 +62792,12 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -61595,17 +62849,46 @@
   "image": "SD28-013.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Trigger Counter When an opposing Ultimate Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
-   "█ If the Hit card is Green, treat it as a Guard.",
-   "Flash Exhaust an opposing Spirit."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "mechanics": [
    "Trigger Counter"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_UT_HIT",
+    "zone": "hand",
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_THIS",
+      "then": [
+       {
+        "do": "UT_GUARD",
+        "match": {
+         "color": "green"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1
+    }
+   ],
+   "spiritOnly": true
+  }
  },
  {
   "id": "SD28-014",
@@ -61736,7 +63019,12 @@
   "note": "Reprint of BS45-RV006 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -63238,7 +64526,12 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -63715,7 +65008,12 @@
   "rcode": "U",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -64724,14 +66022,113 @@
   "image": "SD33-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3][LV4] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3][LV4] Give all your \"God-King\"/\"Ten Crown\" family Spirits: \"Furious Charge (When Attacks) You can target and attack an opposing Spirit/Ultimate. When you've done so, at the end of a blocked battle, for each symbol on this Spirit, send an opposing Life to the Reserve.\"",
-   "[LV2][LV3][LV4] (When Attacks) You can destroy an opposing 15000 BP or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "fx": {
+     "trigger": "ATTACKS",
+     "actions": [
+      {
+       "do": "ATTACK_SPIRIT"
+      }
+     ],
+     "optional": true
+    },
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "fx": {
+     "trigger": "ALLY_BATTLE_END",
+     "actions": [
+      {
+       "do": "LIFE_TO_RESERVE",
+       "n": 1,
+       "timesPer": {
+        "n": 1,
+        "per": {
+         "type": "AttackerSymbol"
+        }
+       }
+      }
+     ],
+     "self": true,
+     "if": {
+      "battleBlocked": true
+     }
+    },
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "may": true
+     }
+    ],
+    "lv": [
+     2,
+     3,
+     4
+    ],
+    "spiritOnly": true
+   }
+  ]
  },
  {
   "id": "SD34-001",
@@ -65350,7 +66747,18 @@
   "rcode": "X",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -65838,7 +67246,18 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -66010,13 +67429,68 @@
   "image": "SD35-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Seal|High Speed Seal}} This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve. Then, you can send the (Soul Core) from any of your Spirits to your Life.",
-   "{{Seal|During Seal}} [LV2][LV3] Leap (When Attacks/Blocks) By returning an opposing exhausted Spirit to the Hand, send an opposing Life to their Reserve, and put a core from the Void each to every \"God-King\"/\"Ten Crown\" family Spirit you control."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "spirit"
+     }
+    ],
+    "optional": true,
+    "if": {
+     "viaHS": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "BOUNCE_OPP",
+       "to": "hand",
+       "kind": "spirit",
+       "exhaustedOnly": true,
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       },
+       {
+        "do": "VOID_TO_MATCHING",
+        "all": true,
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "God-King",
+          "Ten Crown"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "if": {
+     "sealed": true
+    }
+   }
+  ]
  },
  {
   "id": "SD36-001",
@@ -66819,13 +68293,64 @@
   "image": "SD37-008.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 13000 BP or less Spirit/Ultimate.",
-   "[LV2][LV3] Twinkle Bombardment (When Attacks) If you control any During Advent Spirit, you can reveal two cards from your decktop. For each \"Emperor Beast\" family Spirit card among them, send an opposing Life to their Reserve. Add the revealed cards to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 13000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Emperor Beast"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "advented": true
+      }
+     }
+    }
+   }
+  ]
  },
  {
   "id": "SD37-009",
@@ -67028,13 +68553,108 @@
   "image": "SD37-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Emperor Beast & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
-   "During Advent [LV1][LV2][LV3] Bombardment-Zero (When Advents/Attacks) You can reveal a card from your decktop. If that card is an \"Emperor Beast\" family Spirit card, send an opposing Life to their Reserve. When it is a Spirit card with Advent, instead, send two opposing Lives to their Reserve. Add the revealed card to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": [
+    "Emperor Beast"
+   ],
+   "turn": "EITHER",
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 2,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "keyword": "Advent"
+       }
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "family": [
+         "Emperor Beast"
+        ],
+        "notKeyword": "Advent"
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 2,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "keyword": "Advent"
+       }
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "family": [
+         "Emperor Beast"
+        ],
+        "notKeyword": "Advent"
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "SD38-001",
@@ -68050,7 +69670,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -68088,7 +69713,12 @@
   "rcode": "R",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -68206,14 +69836,61 @@
   "image": "SD39-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Twinkle Equip (When Advents) Target a family, and you can discard cards from your decktop until a Brave card with the targeted family is discarded. When you've done so, summon that card without paying the cost.",
-   "During Brave [LV2][LV3] (When Attacks) This Spirit is unaffected by opposing effects. At the end of the battle, once per turn, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "MILL_UNTIL_SUMMON",
+      "type": "Brave"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SELF_UNAFFECTED_TURN",
+      "battle": true
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "ONCE",
+        "key": "rf",
+        "then": [
+         {
+          "do": "REFRESH_SPIRIT",
+          "self": true,
+          "may": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "SD40-001",
@@ -68592,7 +70269,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Accel"
@@ -68639,18 +70321,73 @@
   "image": "SD40-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Infinite Flame (When Attacks)",
-   "You can target and attack an opposing Spirit. When that battling Spirit is depleted/destroyed, for each of this Spirit's symbols, send an opposing Life to the opposing Reserve, and refresh this Spirit.",
-   "[LV2][LV3] (When Attacks)",
-   "Draw a card, and the opponent can't activate Bursts."
-  ],
+  "fxComplete": true,
   "note": "Reprint of BS75-RV001 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "bicon": [
    "12"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "AttackerSymbol"
+       }
+      }
+     },
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "self": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "atkTarget": true,
+     "foeLost": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "SD40-X02",
@@ -69090,7 +70827,12 @@
   "rcode": "M",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -69179,14 +70921,103 @@
   "image": "SD41-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Twinkle Necromancy (When Advents) You can summon Cost 0/1/3/6/9 Spirit cards, one of each, from your Trash, without paying the cost.",
-   "[LV2][LV3] (Your Attack Step) When your \"Ancient Dragon\"/\"Astral Dragon\"/\"Ogre Wizard\" family Spirit attacks, the opponent can't block unless they destroy one of their Spirits."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costIn": [
+        0
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costIn": [
+        1
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costIn": [
+        3
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costIn": [
+        6
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costIn": [
+        9
+       ]
+      },
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "destroy",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ancient Dragon",
+      "Astral Dragon",
+      "Ogre Wizard"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "SD41-X02",
@@ -69806,7 +71637,12 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "collab": [
    "Kamen Rider"
@@ -70786,7 +72622,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -70824,7 +72665,12 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -70860,7 +72706,12 @@
   "rcode": "C",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -71185,7 +73036,12 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -71941,7 +73797,12 @@
   "rcode": "M",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Accel"
@@ -71974,7 +73835,12 @@
   "saga": 60,
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -72030,12 +73896,30 @@
   "fxComplete": false,
   "residual": [
    "While your Life is three or less, this card becomes Cost 6.",
-   "[LV1][LV2][LV3] Every \"Fencer\" family Spirit you control can brave with up to two Braves.",
    "[LV1][LV2][LV3] (Your Turn) When any opposing Spirit is destroyed, this Spirit refreshes.",
    "[LV2][LV3] (When Attacks) Destroy an opposing 15000 BP or less Spirit. Also, while you control any Red Grandwalker Nexus, this Spirit gains an extra Red symbol."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "SD44-X02",
@@ -73500,14 +75384,77 @@
   "image": "SD46-X02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned/Attacks) You can send this Spirit's (Soul Core) to the Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Grand Bombardment (When Attacks) You can reveal two cards from your decktop. For each \"Z\"/\"Steel\" among them, +1 core to any Red Grandwalker Nexus you control, and send an opposing Life to the Reserve. Add the revealed cards to the Hand.",
-   "[LV2][LV3] (When Attacks) Destroy an opposing 15000 BP or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "names": [
+       "Z",
+       "Steel"
+      ],
+      "gwCore": "red"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "SD46-X03",
@@ -73593,15 +75540,36 @@
   "image": "SD47-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. During Seal Also, return an opposing exhausted Spirit to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "mechanics": [
    "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "if": {
+       "sealed": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
   ]
  },
  {
@@ -73633,14 +75601,53 @@
   "image": "SD47-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit gains the \"Ten Crown\"/\"Winged Beast\" families.",
-   "[LV1][LV2] {{Seal|Mystery Seal}} (When Summoned) You can exchange one of your Life cores for (Soul Core) on your Reserve.",
-   "{{Seal|During Seal}} [LV1][LV2] The number of cores on your \"Winged Beast\" family Spirits/Ultimates can't be brought to 0 by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "alsoNamed": {
+   "families": [
+    "Ten Crown",
+    "Winged Beast"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "swap"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "to": "own",
+    "mode": "floor",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Winged Beast"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "sealed": true
+    }
+   }
+  ]
  },
  {
   "id": "SD47-003",
@@ -74011,20 +76018,119 @@
    "God-King",
    "Winged Beast"
   ],
-  "text": "[LV1][LV2] {{Seal|Seal}} (When Summoned/Attacks)\nYou can send (Soul Core) from this Spirit to your Life.\n\n{{Seal|During Seal}} [LV1][LV2][LV3] Grand Soar (When Attacks)\nAt the end of battle, by either paying one cost, or putting a core from any Green Grandwalker Nexus you control to this Spirit, this Spirit refreshes.\n\n{{Seal|During Seal}} [LV2][LV3] {{ww|2}} (When Attacks)\nHeavy exhaust two opposing Spirits/Ultimates.\nheb",
+  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned/Attacks)\nYou can send (Soul Core) from this Spirit to your Life.\n\n{{Seal|During Seal}} [LV1][LV2][LV3] Grand Soar (When Attacks)\nAt the end of battle, by either paying one cost, or putting a core from any Green Grandwalker Nexus you control to this Spirit, this Spirit refreshes.\n\n{{Seal|During Seal}} [LV2][LV3] {{ww|2}} (When Attacks)\nHeavy exhaust two opposing Spirits/Ultimates.\nheb",
   "image": "SD47-X03.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Seal|Seal}} (When Summoned/Attacks) You can send (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Grand Soar (When Attacks) At the end of battle, by either paying one cost, or putting a core from any Green Grandwalker Nexus you control to this Spirit, this Spirit refreshes.",
-   "{{Seal|During Seal}} [LV2][LV3] {{ww|2}} (When Attacks) Heavy exhaust two opposing Spirits/Ultimates. heb"
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "X",
   "mechanics": [
    "Whirlwind"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "NEXUS_CORES_TO_SELF",
+         "n": 1,
+         "match": {
+          "family": [
+           "Grandwalker"
+          ],
+          "color": [
+           "green"
+          ]
+         }
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ]
+       },
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "PAY_COST",
+         "n": 1
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ],
+        "if": {
+         "prev": false
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   }
   ]
  },
  {
@@ -74442,8 +76548,15 @@
   "rcode": "C",
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "nexus": true
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "effects": [
    {
@@ -74496,7 +76609,15 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -74638,7 +76759,15 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -74714,14 +76843,56 @@
   "image": "SD49-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow/Blue.",
-   "[LV1][LV2] Horoscoping (When Attacks) You can reveal a card from your decktop. If it's a \"Galaxian\" family card, add it to your Hand. Otherwise, return it to your deckbottom. When you added it to the Hand, draw a card.",
-   "[LV1][LV2] (Your Attack Step) For each other Spirit you control, this Spirit gains +2000 BP."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAllColors": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "Galaxian"
+       ]
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "per": {
+     "type": "Spirit"
+    },
+    "besides": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "SD49-002",
@@ -74894,7 +77065,21 @@
   "rcode": "M",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Galaxian"
+     ]
+    }
+   ]
   }
  },
  {
@@ -75382,15 +77567,48 @@
   "image": "SD50-005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] This Spirit is unaffected by opposing Spirit effects.",
-   "[LV2] Aikatsu On Stage (When Attacks) You can put a \"Stage Style\" family \"Kitaouji Sakura\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "collab": [
    "Aikatsu!"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Kitaouji Sakura"
+       ],
+       "familyAll": [
+        "Stage Style"
+       ]
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -75603,15 +77821,51 @@
   "image": "SD50-010.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks) During this turn, give an opposing Spirit -12000 BP, and destroy it if it is brought to 0 BP.",
-   "[LV2][LV3] Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "M",
   "collab": [
    "Aikatsu!"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 12000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -75779,15 +78033,70 @@
   "image": "SD50-014.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 7000 BP or less Spirit.",
-   "[LV3] Moon On The Stage (When Attacks) You can Advent a \"Kanzaki Mizuki\" from your Hand onto this Spirit. Or, you can put a \"Stage Style\" family \"Kanzaki Mizuki\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "collab": [
    "Aikatsu!"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "ADVENT_CARD",
+         "who": {
+          "type": "Spirit",
+          "name": [
+           "Kanzaki Mizuki"
+          ]
+         },
+         "onto": "self"
+        }
+       ],
+       [
+        {
+         "do": "EVOLVE",
+         "match": {
+          "type": "Spirit",
+          "name": [
+           "Kanzaki Mizuki"
+          ],
+          "familyAll": [
+           "Stage Style"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -76933,26 +79242,93 @@
    "MS",
    "OMNI"
   ],
-  "text": "Striker Pack\nWhen your \"Strike Gundam\"-named Spirit attacks/blocks, this card in your Hand can change places with it in refreshed condition. Exchange can only be used once per turn. \n\n[LV2] Cost 4 or less\nThis Spirit is unaffected by opposing Cost 4 or less effects.\n\n[LV2] Zero Rebirth\nBy paying one cost during the Flash Timing of either Attack Step, flip this Spirit.",
+  "text": "Striker Pack\nWhen your \"Strike Gundam\"-named Spirit attacks/blocks, this card in your Hand can change places with it in refreshed condition. Exchange can only be used once per turn.\n\n[LV2][LV3] PS Armor: Cost 4 or less\nThis Spirit is unaffected by opposing Cost 4 or less effects.\n\n[LV3] (Your Attack Step)\nThis Spirit can't be blocked by opposing Spirits whose Cost is equal or inferior to this Spirit's.",
   "image": "SD52-006.png",
   "block": "P",
   "saga": 60,
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Striker Pack",
-   "When your \"Strike Gundam\"-named Spirit attacks/blocks, this card in your Hand can change places with it in refreshed condition. Exchange can only be used once per turn.",
-   "[LV2] Cost 4 or less",
-   "This Spirit is unaffected by opposing Cost 4 or less effects.",
-   "[LV2] Zero Rebirth",
-   "By paying one cost during the Flash Timing of either Attack Step, flip this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Strike Gundam"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "subject": true,
+      "oncePer": "equip",
+      "match": {
+       "name": [
+        "Strike Gundam"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Strike Gundam"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "subject": true,
+      "oncePer": "equip",
+      "match": {
+       "name": [
+        "Strike Gundam"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 4
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "costSelf": true,
+      "duringLv": [
+       3
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -77177,10 +79553,15 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77221,10 +79602,15 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77489,16 +79875,86 @@
   "image": "SD53-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Arm Int|Cost 4 ((Blue Core)(Blue Core))}} (Opposing Attack Step) You can summon this card from your Hand at Cost 4 ((Blue Core)(Blue Core)).",
-   "[LV1][LV2] (When Summoned/Attacks) Once per turn, put a core from the Void to this Spirit.",
-   "[LV1][LV2] Trans-Am (When Attacks) By returning this Spirit to your Hand, summon an exactly-named \"Gundam Kyrios (Trans-Am)\" from your Trash, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 4,
+      "reduce": {
+       "blue": 2
+      },
+      "mark": "armed"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "core"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "core"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "zone": "trash",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Gundam Kyrios ［Trans-Am］"
+       ],
+       "exact": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   }
   ]
  },
  {
@@ -77789,10 +80245,15 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77833,10 +80294,15 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77877,10 +80343,15 @@
   "rcode": "C",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77921,10 +80392,15 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -77965,7 +80441,12 @@
   "rcode": "C",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -78624,10 +81105,15 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -78668,10 +81154,15 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "collab": [
    "Gundam"
@@ -80401,6 +82892,9 @@
   "note": "Hand-authored (Lane K priority list). High Speed Flash summon from Hand; summon effect once per turn.",
   "rcode": "C",
   "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ],
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -80435,7 +82929,8 @@
            "Grandwalker"
           ],
           "colorsGe": 2
-         }
+         },
+         "spread": true
         }
        ]
       ]
@@ -80457,9 +82952,6 @@
     "symbol": true,
     "color": true
    }
-  ],
-  "mechanics": [
-   "High Speed"
   ]
  },
  {
@@ -80726,10 +83218,15 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "costGe": 4,
-   "family": [
-    "Heavenly Demon King",
-    "Evil Shadow"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Heavenly Demon King",
+      "Evil Shadow"
+     ],
+     "costGe": 4
+    }
    ]
   },
   "effects": [
@@ -81787,14 +84284,52 @@
   "image": "SD58-007.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Absolutes/Sacred Swords]",
-   "[LV1][LV2] (When Summoned) Return an opposing Cost 4 or less Spirit to the decktop.",
-   "[LV1][LV2] {{Resn|Gt/Key/Ba}} (When Attacks) You can reveal a card from the decktop. If that card is \"Gt\"/\"Key\"/\"Ba\"-named, you can summon/deploy it without paying the cost. Remaining card is discarded."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckTop",
+      "kind": "spirit",
+      "costLe": 4
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "name": [
+        "Gt",
+        "(Key",
+        "/Key",
+        "Ba)",
+        "(Ba"
+       ]
+      },
+      "pay": false,
+      "rest": "trash",
+      "allowBrave": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "SD58-008",
@@ -81952,14 +84487,59 @@
   "image": "SD58-011.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Pretty Animals/Shiny Hearts]",
-   "[LV1][LV2][LV3] {{Resn Blast|Key/Ba/Dr}} (When Attacks) You can reveal two cards from your decktop. Among them, you can summon/deploy a \"Key\"/\"Ba\"/\"Dr\"-named card, without paying the cost. Discard any remaining cards.",
-   "[LV2][LV3] (When Attacks) When this Spirit's Resonance Blast reveals a \"Rias Urovorun\" or a Cost 6 or more \"Diva\" family card, immediately send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "name": [
+        "Key",
+        "Ba",
+        "Dr"
+       ]
+      },
+      "rest": "trash",
+      "allowBrave": true,
+      "seen": {
+       "lvGe": 2,
+       "match": {
+        "anyOf": [
+         {
+          "name": [
+           "Rias Urovorun"
+          ]
+         },
+         {
+          "family": [
+           "Diva"
+          ],
+          "costGe": 6
+         }
+        ]
+       },
+       "then": [
+        {
+         "do": "LIFE_TO_RESERVE",
+         "n": 1
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "SD58-012",
@@ -83077,7 +85657,12 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Rush"
@@ -84026,15 +86611,45 @@
   "image": "SD62-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] A.T. Field (When Attacks/Blocks) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it.",
-   "[LV3] (Either Attack Step) At the end of your \"Evangelion\"-named Spirit's battle, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "collab": [
    "Evangelion"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    }
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Evangelion"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -84490,7 +87105,75 @@
   "rcode": "R",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   },
   "collab": [
    "Evangelion"
@@ -84532,7 +87215,75 @@
   "rcode": "R",
   "brave": {
    "bp": 5000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   },
   "collab": [
    "Evangelion"
@@ -84574,7 +87325,37 @@
   "rcode": "R",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -",
+      "Unit-13's Arm Unit"
+     ],
+     "exact": true
+    }
+   ]
   },
   "collab": [
    "Evangelion"
@@ -84619,7 +87400,75 @@
   "rcode": "R",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "exact": true
+    }
+   ]
   },
   "collab": [
    "Evangelion"
@@ -85462,7 +88311,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "(Once per turn: Same Name) When your counter increases via your \"Incarnate\" family effects, you can send the (Soul Core) from the Trash to any of your Spirits/Ultimates.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -85473,7 +88321,9 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD64-RV001",
@@ -86397,7 +89247,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "{{Sumcon|Your Life is at two or more}}",
    "Soul StateContract Pre-Advent/Ultimate [LV3][LV4]",
    "(Can't Stack) When your cores or the opposing cores are sent to the Void/Trash from the Life/Field/Reserve/Trash by your \"Evil God\" family effects, your counters +2. Also, if that's a \"DemonLord\" effect, you can draw a card.",
@@ -86409,7 +89258,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD65-RV001",
@@ -86703,14 +89554,80 @@
   "image": "SD65-X02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You control one or more \"The PartnerDemonLord Javad\", including being in Soul State/pre-advent condition}}",
-   "(Once per Turn: Same Name) When your \"Evil God\" family Ultimates would leave the Field due to the opponent, you can summon this card from the Hand, without paying the cost.",
-   "Count Ultimate Trigger [LV3][LV4][LV5] (When Summoned/Attacks) When Count Ultimate Trigger hits, once per turn, send two cores from the opposing Field to the Trash. cutb"
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "summonIf": {
+   "hasNameAny": "The PartnerDemonLord Javad"
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "zone": "hand",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "type": "Ultimate",
+     "family": [
+      "Evil God"
+     ]
+    },
+    "if": {
+     "byOpp": true
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "vs": "counter"
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "nexus": true,
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "vs": "counter"
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "nexus": true,
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   }
+  ]
  },
  {
   "id": "SD65-X03",
@@ -87343,8 +90260,13 @@
   "rcode": "X",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   }
  },
@@ -87380,20 +90302,131 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "CArule",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - Toppa Awaken",
-   "You can put any number of cores from your Reserve/Field to a \"Scarlet Flame\" family Spirit/Nexus you control. (Once per Turn: Same Name) When cores are put via this effect, your counter +1. Also, if it's your Attack Step, your counter +1.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
-   "Once per turn, when your Spirits become LV2/LV3 via your \"Awaken\"-named effects, you can draw a card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Contract X",
   "overCount": {
    "count": 1,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "CORES_ANY_TO",
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "toppa",
+      "sameName": true,
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       },
+       {
+        "do": "COUNTER",
+        "n": 1,
+        "if": {
+         "step": "ATTACK",
+         "oppTurn": false
+        }
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "zone": "soul"
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "CORES_ANY_TO",
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "toppa",
+      "sameName": true,
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       },
+       {
+        "do": "COUNTER",
+        "n": 1,
+        "if": {
+         "step": "ATTACK",
+         "oppTurn": false
+        }
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true
+   },
+   {
+    "trigger": "LV_BECOMES",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "optional": true,
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "viaAwaken": true
+    }
+   }
+  ]
  },
  {
   "id": "SD66-RV001",
@@ -88164,7 +91197,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2]",
    "(Can't Stack) After your Ultimate Trigger resolves, you can draw a card. Also, if the hit card is Cost 7 or more, during this battle, that Ultimate gains an extra Red symbol.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -88175,7 +91207,9 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD67-RV001",
@@ -88885,14 +91919,14 @@
       "anyOf": [
        {
         "type": "Nexus",
-        "family": [
-         "Grandwalker"
-        ],
         "name": [
          "Apollon"
         ],
         "notName": [
          "Apollonia"
+        ],
+        "familyAll": [
+         "Grandwalker"
         ]
        },
        {
@@ -89083,7 +92117,8 @@
    "(Can't Stack) When your \"Astral Dragon\" family Spirit attacks, you can reveal a card from your decktop. If it's a \"Devotee\"/\"Concluser\" family card, send an opposing Life to the Reserve. Add the revealed card to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "SD68-RV001",
@@ -89731,7 +92766,20 @@
   "rcode": "C",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ancient Dragon"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "GenesisContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -90113,7 +93161,18 @@
   "rcode": "X",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "GenesisContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -90933,7 +93992,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
    "(Once per Turn: Same Name) When your other \"S.E.E.S.\"/\"Persona\" family card is summoned/deployed/Contract Advents, or when this Spirit attacks, your counters +2, and draw two cards, then discard two cards from your Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -90944,7 +94002,9 @@
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD70-X01",

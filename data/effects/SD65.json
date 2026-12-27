@@ -17,7 +17,6 @@
   "id": "SD65-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "{{Sumcon|Your Life is at two or more}}",
    "Soul StateContract Pre-Advent/Ultimate [LV3][LV4]",
    "(Can't Stack) When your cores or the opposing cores are sent to the Void/Trash from the Life/Field/Reserve/Trash by your \"Evil God\" family effects, your counters +2. Also, if that's a \"DemonLord\" effect, you can draw a card.",
@@ -27,7 +26,9 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD65-RV001",
@@ -109,6 +110,81 @@
   },
   "residual": [
    "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
+ },
+ {
+  "id": "SD65-X02",
+  "fxComplete": true,
+  "summonIf": {
+   "hasNameAny": "The PartnerDemonLord Javad"
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "zone": "hand",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "type": "Ultimate",
+     "family": [
+      "Evil God"
+     ]
+    },
+    "if": {
+     "byOpp": true
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "vs": "counter"
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "nexus": true,
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "vs": "counter"
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "nexus": true,
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   }
   ]
  }
 ]

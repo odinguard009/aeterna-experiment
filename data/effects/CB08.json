@@ -1,9 +1,135 @@
 [
  {
+  "id": "CB08-045",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "color": [
+    "purple",
+    "white"
+   ],
+   "costGe": 5,
+   "turn": "EITHER",
+   "orNexusName": [
+    "Dan Kuroto"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "color": "purple",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "color": "purple",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Spirit"
+      ],
+      "match": {
+       "name": [
+        "Gamer"
+       ]
+      },
+      "pay": true,
+      "payN": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB08-069",
   "brave": {
    "bp": 5000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Kiva Kiva Form",
+      "Decade Kiva",
+      "Kamen Rider Dark Kiva",
+      "Kamen Rider Kiva Basshaa Form",
+      "Kamen Rider Kiva Basshaa Form［2］",
+      "Kamen Rider Kiva Dogabaki Form",
+      "Kamen Rider Kiva Dogabaki Form［2］",
+      "Kamen Rider Kiva Dogga Form",
+      "Kamen Rider Kiva Dogga Form［2］",
+      "Kamen Rider Kiva Emperor Form",
+      "Kamen Rider Kiva Emperor Form［2］",
+      "Kamen Rider Kiva Flight Style",
+      "Kamen Rider Kiva Garulu Form",
+      "Kamen Rider Kiva Garulu Form［2］",
+      "Kamen Rider Kiva Kiva Form",
+      "Kamen Rider Kiva Kiva Form［2］",
+      "The StrangeFangShinobi Kurokiba",
+      "The WindFangHeadKnight Ookibateus"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -18,9 +144,16 @@
   "id": "CB08-070",
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Kamen",
-    "Magician"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Magician"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35,7 +168,42 @@
   "id": "CB08-071",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider OOO Tatoba Combo",
+      "Ankh (Lost)",
+      "Ankh Greeed Form",
+      "Ankh Snake",
+      "Ankh［2］",
+      "Gino-Ankh",
+      "Kamen Rider OOO Burakawani Combo",
+      "Kamen Rider OOO Gatakiriba Combo",
+      "Kamen Rider OOO Gatatoradol",
+      "Kamen Rider OOO Latoratar Combo",
+      "Kamen Rider OOO PuToTyra Combo",
+      "Kamen Rider OOO PuToTyra Combo［2］",
+      "Kamen Rider OOO Sagohzo Combo",
+      "Kamen Rider OOO Seishirogin Combo",
+      "Kamen Rider OOO Shauta Combo",
+      "Kamen Rider OOO Super TaToBa Combo",
+      "Kamen Rider OOO Super TaToBa Combo［2］",
+      "Kamen Rider OOO TaToBa Combo (True OOO)",
+      "Kamen Rider OOO TaToBa Combo［2］",
+      "Kamen Rider OOO TaToBa Combo［3］",
+      "Kamen Rider OOO Tajadol Combo",
+      "Kamen Rider OOO Tajadol Combo (Final Episode Version)",
+      "Kamen Rider OOO Tajadol Combo Eternity",
+      "Kamen Rider OOO Takakiriba",
+      "The GalaxianDeity Zodiac-Piooze",
+      "The PyroclasticDragon Prometeors",
+      "The SnakeMasterDeity Asklepiooze",
+      "Ultimate-AnkhSnake"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

@@ -42,9 +42,29 @@
   "mechanics": [
    "Showdown"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Showdown (Opposing Start Step) The opponent chooses a Spirit they control and compares BP with this Spirit. Destroy the Spirit(s) with equal or lower BP. When only the opposing Spirit is destroyed, activate the following effect: █ During this turn, the opponent can't summon Cost 4 or less Spirits/Ultimates/Braves."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_START_STEP",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "SHOWDOWN",
+      "oppPicks": true
+     },
+     {
+      "do": "OPP_SUMMON_LOCK",
+      "costLe": 4,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -153,13 +173,37 @@
  },
  {
   "id": "BS33-021",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Spirit Soul: Green - When you are summoning an Ultimate card, this Spirit gains an extra (Green Symbol).",
-   "[LV2] After your Soul Drive effect resolves, put three cores from the void to your Reserve."
-  ],
+  "fxComplete": true,
   "mechanics": [
    "Spirit Soul"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "green",
+    "n": 1,
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "SOUL_DRIVEN",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 3
+     }
+    ]
+   }
   ]
  },
  {
@@ -427,9 +471,48 @@
   "summonIf": {
    "lifeLe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV3][LV4][LV5] (When Attacks) You can summon a Cost 6 or less Yellow Spirit card/Ultimate card from your Hand, without paying the cost. Soul Drive If you banish the (Soul Core) on this Ultimate from the game, also, put cores from the Void to your Life until your Life is six."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "color": "yellow",
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "costLe": 6,
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "gone"
+      },
+      "then": [
+       {
+        "do": "VOID_TO_LIFE",
+        "until": 6
+       }
+      ]
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   }
   ]
  },
  {
@@ -635,6 +718,30 @@
   }
  },
  {
+  "id": "BS33-079",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit"
+    },
+    {
+     "do": "LIFE_LIMIT",
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "BS33-082",
   "fxComplete": true,
   "magic": {
@@ -743,10 +850,59 @@
   "mechanics": [
    "Infinite Blade"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Infinite Blade (Your Attack Step) While there is (Soul Core) on this Spirit, this Spirit can target and attack an opposing Spirit/Ultimate. When you do, this Spirit doesn't exhaust.",
-   "[LV2][LV3] Give all your \"Lord\"/\"Vassal\" family Spirits: \"[Flash] Awaken You can move any number of cores from Spirits you control to this Spirit.\""
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "noExhaust": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true,
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Lord",
+      "Vassal"
+     ]
+    },
+    "fx": {
+     "trigger": "ACTIVATE",
+     "timing": [
+      "MAIN",
+      "FLASH"
+     ],
+     "once": false,
+     "cpuSkip": true,
+     "optional": true,
+     "actions": [
+      {
+       "do": "AWAKEN"
+      }
+     ]
+    }
+   }
   ]
  },
  {

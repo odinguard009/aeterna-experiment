@@ -1036,17 +1036,27 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
   "id": "BS47-088",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Ogre Wizard"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ogre Wizard"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -1078,7 +1088,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1097,7 +1112,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1114,7 +1134,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1128,7 +1153,21 @@
    "Once per turn each, by discarding five cards from your decktop, this Spirit can't be blocked by opposing LV1/LV2 Spirits."
   ],
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Imaginary Beast"
+     ],
+     "costIn": [
+      2,
+      4,
+      6,
+      8
+     ]
+    }
+   ]
   }
  },
  {
@@ -1143,8 +1182,13 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "Fusion Beast"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fusion Beast"
+     ]
+    }
    ]
   }
  },
@@ -1153,14 +1197,64 @@
   "mechanics": [
    "Sky Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When revealed from the deck by your Green effect, this card is also treated as a \"Worldswalker\" family Brave card.",
-   "[LV1][LV2] (When Deployed)",
-   "Put two cores from the Void to any of your \"Sky\"-named Spirits/Ultimates.",
-   "[LV2] {{Seal|Sky Seal}} (Your Turn)",
-   "When your \"Sky\"-named Spirit/Ultimate is summoned, you can send the  from your Reserve to your Life.",
-   "This effect can only be used once per turn."
+  "fxComplete": true,
+  "revealAs": {
+   "color": "green",
+   "type": "Brave",
+   "families": [
+    "Worldswalker"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "match": {
+       "name": [
+        "Sky"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "reserve"
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "match": {
+     "name": [
+      "Sky"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -1414,14 +1508,84 @@
   "mechanics": [
    "Dark Esoterica - Hell"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3]",
-   "When this Spirit is depleted/destroyed by opposing effects, by putting a core from the Void to this Spirit, it remains on the Field, exhausted.",
-   "Then, you can summon an \"Imaginary Beast\" family card from your Hand.",
-   "[LV2][LV3] deh (When Attacks)",
-   "Draw a card.",
-   "Or, if your Field and Trash are Yellow cards only & 5 cards or more, draw until you have five cards in Hand."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_VOID",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "then": [
+     {
+      "do": "SUMMON_HAND",
+      "pay": true,
+      "match": {
+       "family": [
+        "Imaginary Beast"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "not": {
+      "fieldOnly": {
+       "n": 5,
+       "color": "yellow",
+       "with": "trash"
+      }
+     }
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DRAW_UNTIL",
+         "n": 5
+        }
+       ],
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "fieldOnly": {
+      "n": 5,
+      "color": "yellow",
+      "with": "trash"
+     }
+    }
+   }
   ]
  },
  {

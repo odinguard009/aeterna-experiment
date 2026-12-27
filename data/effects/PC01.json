@@ -90,7 +90,8 @@
     ],
     "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate."
    }
-  ]
+  ],
+  "caSoul": true
  },
  {
   "id": "PC01-RV001",

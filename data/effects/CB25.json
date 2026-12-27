@@ -152,6 +152,77 @@
   ]
  },
  {
+  "id": "CB25-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "anyOf": [
+        {
+         "typeAny": [
+          "Brave",
+          "Nexus"
+         ],
+         "name": [
+          "Char Aznable"
+         ]
+        },
+        {
+         "type": "Spirit",
+         "keyword": "Funnel",
+         "costGe": 5
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 5000
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB25-010",
   "fxComplete": false,
   "residual": [
@@ -402,6 +473,66 @@
   }
  },
  {
+  "id": "CB25-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "TARGET_SHIELD",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus",
+      "if": {
+       "oppBurstSet": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "lv": [
+     3
+    ],
+    "if": {
+     "selfBlocks": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE_NOW"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB25-037",
   "fxComplete": true,
   "effects": [
@@ -536,9 +667,14 @@
   "id": "CB25-043",
   "brave": {
    "bp": 1000,
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -554,8 +690,13 @@
   "id": "CB25-044",
   "brave": {
    "bp": 4000,
-   "family": [
-    "MS"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -571,11 +712,16 @@
   "id": "CB25-045",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -589,7 +735,22 @@
   "id": "CB25-046",
   "brave": {
    "bp": 7000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Re-GZ"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -604,11 +765,16 @@
   "id": "CB25-047",
   "brave": {
    "bp": 7000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -623,12 +789,17 @@
   "id": "CB25-048",
   "brave": {
    "bp": 2000,
-   "familyAll": [
-    "Tekkadan"
-   ],
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "familyAll": [
+      "Tekkadan"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -645,12 +816,17 @@
   "id": "CB25-049",
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Tekkadan"
-   ],
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "familyAll": [
+      "Tekkadan"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -665,9 +841,14 @@
   "id": "CB25-050",
   "brave": {
    "bp": 1000,
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -682,10 +863,15 @@
   "id": "CB25-051",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -700,10 +886,15 @@
   "id": "CB25-052",
   "brave": {
    "bp": 5000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -716,10 +907,15 @@
   "id": "CB25-053",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -734,8 +930,13 @@
   "id": "CB25-054",
   "brave": {
    "bp": 2000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -751,8 +952,13 @@
   "id": "CB25-055",
   "brave": {
    "bp": 3000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -805,8 +1011,13 @@
   "id": "CB25-056",
   "brave": {
    "bp": 4000,
-   "family": [
-    "School"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -822,10 +1033,15 @@
   "id": "CB25-057",
   "brave": {
    "bp": 3000,
-   "family": [
-    "School"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -840,10 +1056,15 @@
   "id": "CB25-058",
   "brave": {
    "bp": 3000,
-   "family": [
-    "School"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -901,7 +1122,6 @@
   "id": "CB25-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "Besides this Spirit, when your \"LB\" family card is summoned/deployed/used, your counters +2 (Max. up to 10 counters). Then, (Once per Turn: Same Name), you can draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -910,13 +1130,14 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB25-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counters +2, and put a core from the Void each to two \"Flash\" family Spirits/Nexuses you control.",
    "Contract Pre-Advent/Spirit [LV2] (When Attacks)",
@@ -925,13 +1146,14 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB25-CX03",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "For each \"School\" family Spirit/Brave/Nexus/Mirage you have, this card/Spirit's cost increases by +1.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
@@ -940,7 +1162,9 @@
   "overCount": {
    "count": 1,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB25-X02",

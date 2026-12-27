@@ -55,7 +55,7 @@ FX_ACTIONS.SUMMON_SELF_TRASH = { chk: a => Number.isInteger(a.pay) && a.pay >= 0
     if (await summonFree(c.p, c.src)) c.ctx.did = true; else { removeFrom(c.p.hand, c.src); c.p.trash.push(c.src); } } };
 /* v478 OPP_REMOVED_LOCK {}: "by sending a core from any of your Green Grandwalker Nexus to this Spirit, until your next Start Step, cards in the opposing Removed Zone can't be used by the opponent" (BS45-X03 Unleash; optional, the CPU pays).
    G.removedLock = {by, turn}; removedLocked(p) is read by the Accel summon from the Removed Zone (02j removedSummonable) and SUMMON_HAND_REMOVED (02x); other uses of Removed cards do not exist in the engine. It ends when the source's controller's next turn begins (turnNo + 2). */
-const removedLocked = p => { if (!G) return false; if (G.removedLock && G.removedLock.by !== p.key && G.turnNo < G.removedLock.turn + 2) return true;
+const removedLocked = p => { if (!G) return false; if (p.noRemB && p.noRemB === G.battleNo && G.attacker) return true; if (G.removedLock && G.removedLock.by !== p.key && G.turnNo < G.removedLock.turn + 2) return true;
   const o = G.p[other(p.key)];      // v480 STATIC REMOVED_LOCK {gwColor}: while its controller has a Nexus of that colour among the Grandwalkers
   return fieldList(o).some(src => fxEntries(src).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'REMOVED_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && o.nexus.some(n => isGwNexus(n) && onlyCol(CARDS[n.id], e.gwColor)))); };
 FX_ACTIONS.OPP_REMOVED_LOCK = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
@@ -130,7 +130,7 @@ FX_ACTIONS.REFRESH_ATTACKER_ONCE = { chk: a => Object.keys(a).every(k => ['do', 
     t.crushRefT = G.turnNo; refreshOne(t); c.ctx.did = true; log(`${CARDS[t.id].name} is refreshed.`); await fireFx(ownerOf(t) || c.p, 'REFRESHED', t, {}); } };
 
 /* v485 OPP_NO_HAND_MAGIC: "during this battle the opponent can't use Magic cards from the Hand during Flash Timing" (noMagicB.all); noMagicHit also carries the v421 colour lock out of magicUsable */
-const noMagicHit = (p, card) => magicTaxHit(p, card) || !!p.noMagicB && p.noMagicB.no === G.battleNo && !!G.attacker && (!!p.noMagicB.all || (card.colors || [card.color]).some(x => String(x).toLowerCase() === String(p.noMagicB.color).toLowerCase()));   // multi-colour cards list lowercase colours, the ban stores "White"
+let noMagicHit = (p, card) => magicTaxHit(p, card) || !!p.noMagicB && p.noMagicB.no === G.battleNo && !!G.attacker && (!!p.noMagicB.all || (card.colors || [card.color]).some(x => String(x).toLowerCase() === String(p.noMagicB.color).toLowerCase()));   // multi-colour cards list lowercase colours, the ban stores "White"
 FX_ACTIONS.OPP_NO_HAND_MAGIC = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "during this battle, the opponent can't use Magic cards from the Hand during Flash Timing",
   run: async c => { c.opp.noMagicB = { no: G.battleNo, all: true }; c.ctx.did = true; log(`${_nm(c)}: ${poss(c.opp)} can't use Magic from the Hand this battle.`); } };
 /* v486 ATTACK_SPIRIT_ALLY: "your <X> Spirits can target and attack an opposing Spirit" (BS69-002): same targeting as ATTACK_SPIRIT but for the attacker of an ALLY_ATTACKS effect (G.attacker), not the effect's own card */
@@ -223,11 +223,11 @@ function costPerCount(p, t) {
   if (t.if && !fxIf(p, o, t.if, {})) return 0;      // v691 "while ..., for each counter you have"
   if (t.counter) return p.count;
   if (t.soulState) return p.soulState.length;
-  if (t.match) return p[t.nexus ? 'nexus' : 'spirits'].filter(x => fxMatch(CARDS[x.id], t.match, x)).length;
+  if (t.match) return p[t.trash ? 'trash' : t.nexus ? 'nexus' : 'spirits'].filter(x => fxMatch(CARDS[x.id], t.match, x)).length;
   if (t.nexusTrash) return p.nexus.length + p.trash.concat(o.trash).filter(x => CARDS[x.id].type === 'Nexus').length;
   return p.spirits.filter(s => (CARDS[s.id].families || []).includes(t.family)).length;
 }
-/* v498 DESTROY_NEXUS_FOR_OPP {unpreventableIf?}: "You can destroy any number of Nexuses you control. For each Nexus destroyed via this effect, destroy an opposing Spirit/Ultimate. If you have N counters or more, this effect can't be prevented by opposing effects." House reading: every own Nexus is destroyed while an opposing target remains (the CPU and a human both take the maximum); immune targets are skipped unless the counter clause holds. */
+/* v498 DESTROY_NEXUS_FOR_OPP {unpreventableIf?}: "You can destroy any number of Nexuses you control. For each Nexus destroyed via this effect, destroy an opposing Spirit/Ultimate. If you have N counters or more, this effect can't be prevented by opposing effects." The maximum is always taken; immune targets are skipped unless the counter clause holds. */
 FX_ACTIONS.DESTROY_NEXUS_FOR_OPP = { chk: a => Object.keys(a).every(k => ['do', 'if', 'unpreventableCounterGe'].includes(k)) && (a.unpreventableCounterGe == null || (Number.isInteger(a.unpreventableCounterGe) && a.unpreventableCounterGe >= 1 && a.unpreventableCounterGe <= 10)),
   txt: a => `destroy any number of your Nexuses; for each, destroy an opposing Spirit/Ultimate${a.unpreventableCounterGe ? ` (can't be prevented with ${a.unpreventableCounterGe} counters or more)` : ''}`,
   can: c => c.p.nexus.some(n => !n.noFx) && c.opp.spirits.length > 0,
@@ -310,9 +310,9 @@ FX_ACTIONS.SOUL_DRIVE_VOID = { chk: a => hasMatch(a.match) && Number.isInteger(a
   can: c => soulSource(c.p) !== null,
   run: async (c, a) => { c.ctx.did = false; const src = soulSource(c.p); if (!src) return; const nm = CARDS[c.src.id].name;
     const L = c.p.nexus.filter(n => !n.soul && fxMatch(CARDS[n.id], a.match));
-    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: L.length ? `Soul Drive: send your Soul Core to ${esc(CARDS[L[0].id].name)}?` : 'Soul Drive: banish your Soul Core from the game?', buttons: [{ label: 'Soul Drive', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) return;
+    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: (L.length ? `Soul Drive: send your Soul Core to ${esc(CARDS[L[0].id].name)}?` : 'Soul Drive: banish your Soul Core from the game?') + soulCost(c.p, src), buttons: [{ label: 'Soul Drive', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) return;
     if (L.length) { if (!(await soulToNexus(c.p, L[0]))) return; }
-    else { if (src === 'trash') c.p.trashCores.soul = false; else if (src === 'reserve') c.p.reserve.soul = false; else src.soul = false; c.p.soulGone = true; log(`${poss(c.p)} Soul Core is banished from the game.`); io.view({ type: 'board' }); }
+    else { if (!soulTake(c.p, src)) return; c.p.soulGone = true; checkDepletion(c.p); log(`${poss(c.p)} Soul Core is banished from the game.`); io.view({ type: 'board' }); }
     c.ctx.did = true; await oppLifeToVoid(c, a.n, nm);
   } };
 

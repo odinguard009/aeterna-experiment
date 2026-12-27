@@ -74,6 +74,65 @@
   ]
  },
  {
+  "id": "SD37-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 13000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Emperor Beast"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "advented": true
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
   "id": "SD37-012",
   "mechanics": [
    "Burst"
@@ -109,5 +168,108 @@
     }
    ]
   }
+ },
+ {
+  "id": "SD37-X01",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": [
+    "Emperor Beast"
+   ],
+   "turn": "EITHER",
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 2,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "keyword": "Advent"
+       }
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "family": [
+         "Emperor Beast"
+        ],
+        "notKeyword": "Advent"
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 2,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "keyword": "Advent"
+       }
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "family": [
+         "Emperor Beast"
+        ],
+        "notKeyword": "Advent"
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  }
 ]

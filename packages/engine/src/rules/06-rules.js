@@ -8,7 +8,7 @@ const isGW = f => { const k = CARDS[f.id]; return !!k && k.type === 'Nexus' && (
 const freeCores = f => isGW(f) ? 0 : f.cores;                   // normal cores of a card that the player may use or move
 const freeTotal = f => freeCores(f) + (f.soul && !isGW(f) ? 1 : 0);      // GW Nexus cores, Soul Core included, never pay (manual p. 25)
 const totalCores = i => i.cores + (i.soul ? 1 : 0);
-const reserveTotal = p => p.reserve.n + (p.reserve.soul ? 1 : 0);
+const reserveTotal = p => p.reserve.n + (p.reserve.soul ? 1 : 0) - taxView(p);
 const minCores = (card, p) => (isSpiritForm(card) ? card.levels[0].cores : 0) + (p ? lvCostRaise(p, card) : 0);      // p = who puts it on the Field: an LV cost raised this turn counts while summoning/deploying (official Q&A Q28907/Q28908)
 /* a card that stands on the Field as a Spirit: Spirits, and Braves that are not combined (Spirit form, manual p. 34). A Brave without level data can only be combined directly. */
 const isSpiritForm = card => !!card && (card.type === 'Spirit' || card.type === 'Ultimate' || (card.type === 'Brave' && card.levels.length > 0));
@@ -18,7 +18,7 @@ const isUlt = i => !!i && !!CARDS[i.id] && CARDS[i.id].type === 'Ultimate';
 const lvBase = card => (card && card.lvBase) || 1;
 const lvNo = i => lvIndex(i) + lvBase(CARDS[i.id]);
 /* Summon condition (Ultimates, {{sumcon|...}}): checked for every summon or Advent of the card; house reading v0.46 (manual page not read this session) */
-const summonOK = (p, card) => !card || (!cardUseLocked(p, card) && (!card.summonIf || (!!G && (fxIf(p, G.p[other(p.key)], card.summonIf, null) || ignoreSumCond(p, card)))));
+const summonOK = (p, card) => !card || (!sumLocked(p, card) && !cardUseLocked(p, card) && (!card.summonIf || (!!G && (fxIf(p, G.p[other(p.key)], card.summonIf, null) || ignoreSumCond(p, card)))));
 /* v584 OPP_CARD_LOCK_TURN: p.useLock = { t, color | notColor }: this turn the player can't use cards of that colour (or of any other colour) from the Hand: summon, deploy, Magic, Accel */
 function cardUseLocked(p, card) {
   const u = p && p.useLock; if (!u || !G || u.t !== G.turnNo || !card) return false;
@@ -48,7 +48,7 @@ function ultSymbolExtra(p, card) {
     for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'ULT_SYMBOL_AS' && (!e.lv || e.lv.includes(L)) && (!e.match || fxMatch(card, e.match)) && fxIf(p, opp, e.if, { selfInst: src })) for (const c of e.colors) if (!out.includes(c)) out.push(c); }
   return out;
 }
-const spare = f => totalCores(f) - minCores(CARDS[f.id]) - lvCostUp(f);
+const spare = f => coreLocked(f) ? 0 : totalCores(f) - minCores(CARDS[f.id]) - lvCostUp(f);
 const coresAvailable = p => reserveTotal(p) + fieldList(p).reduce((s, i) => s + freeTotal(i), 0);
 /* Official rule (Eternal manual): the Lv of a Contract Grandwalker Nexus ("...Contractor ...") is decided by your Count, not by the cores on it. levels[].cores is then the Count needed. */
 function isCountLv(card) { return card.type === 'Nexus' && (card.families || []).includes('Grandwalker') && /Contractor/i.test(card.name); }
@@ -65,7 +65,7 @@ let _th = false;  // v322 re-entrancy guard
 function treatHighest(i) {      // STATIC TREAT_HIGHEST: "all your <match> Spirits are treated as being on their highest level"
   if (_th || !G) return false;
   const o = ownerOf(i); if (!o || !o.spirits.includes(i)) return false;
-  if (!fieldList(o).some(f => thIds().has(f.id) || (f.brave && thIds().has(f.brave.id)))) return false;      // cheap exit: only a source on the Field with the flag can matter
+  if (!fieldList(o).some(f => thIds().has(f.id) || bravesOf(f).some(b => thIds().has(b.id)))) return false;      // cheap exit: only a source on the Field with the flag can matter
   _th = true; try { return flagActive(o, 'TREAT_HIGHEST', i); } finally { _th = false; }
 }
 let _lp = false;  // v341 re-entrancy guard
@@ -118,15 +118,15 @@ function sendToken(p, id) {
   checkDepletion(p);
   return t;
 }
-function tokenHome(p, t) { t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; p.tokens = p.tokens || {}; p.tokens[t.id] = (p.tokens[t.id] || 0) + 1; }
+function tokenHome(p, t) { if (t.id === BUNSHIN_ID) return; t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; p.tokens = p.tokens || {}; p.tokens[t.id] = (p.tokens[t.id] || 0) + 1; }
 /* symbols an attacker takes from the Life: its own, a combined Brave's (manual p. 34) and "+N symbol during this battle" effects */
 const symTurnCols = i => (turnAllStamp(i), i.symTurn) && G && i.symTurn.turn === G.turnNo ? i.symTurn.cols.filter(x => !x.c || (G.attacker && x.b === G.battleNo)).map(x => x.c || x) : [];   // v0.44 "during this turn, an extra Red symbol"
 const symZeroAllOn = (q, i) => q.symZeroAll === G.turnNo && !fxImmune(q, i, q.symZeroBy);    // v0.58: an unaffected later arrival keeps its symbols
 const symSetOn = i => !!i.symSet && i.symSet.turn === G.turnNo && (!i.symSet.battle || i.symSet.battle === G.battleNo);   // v160 SYMBOLS_SET
 const attackSymbols = i => { if (symAllColorsOn(i)) return 6;
   const z = i.symZeroColor && i.symZeroColor.turn === G.turnNo ? i.symZeroColor.color : null;
-  const base = symZeroOn(i) ? 0 : symSetOn(i) ? i.symSet.n : (Math.max(0, (CARDS[i.id].symbols || 0) + (i.brave ? CARDS[i.brave.id].symbols || 0 : 0)) + extraSymbolsOf(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i).length) + (i.symLockBattle != null && i.symLockBattle === G.battleNo ? (i.symLockN || 0) : (i.symBattle || 0) + symTurnCols(i).length);
-  const lost = i.symLoseTurn === G.turnNo ? 1 : 0;      // v0.205 SYMBOL_LOSE_OPP: "it loses one of its symbols" (the owner's choice of symbol does not change the count)
+  const base = symZeroOn(i) ? 0 : symSetOn(i) ? i.symSet.n : (Math.max(0, (CARDS[i.id].symbols || 0) + bravesOf(i).reduce((n, b) => n + (CARDS[b.id].symbols || 0), 0)) + extraSymbolsOf(G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent, i).length) + (i.symLockBattle != null && i.symLockBattle === G.battleNo ? (i.symLockN || 0) : (i.symBattle || 0) + symTurnCols(i).length);
+  const lost = i.symLoseTurn === G.turnNo ? 1 : 0;      // v0.205 SYMBOL_LOSE_OPP: "it loses one of its symbols" (whichever symbol the owner picks)
   return Math.max(0, (z && symbolAttrs(CARDS[i.id]).some(a => [].concat(a).includes(z)) ? Math.max(0, base - 1) : base) - lost); };
 /* Symbols (Eternal rule manual VER.17.0): each printed symbol has one or more attributes.
    colour; "ultimate" (Ultimates, p. 39: reduces only Ultimate reduction symbols); "god" (Grandwalker Nexuses, p. 42: never reduces the six colours);
@@ -163,7 +163,7 @@ function extraSymbolsOf(owner, i) {
 /* symbols usable for cost reduction: Field cards only (not Soul State, p. 55, unless the card being paid says so; not the Burst Area, p. 49) */
 function fieldSymbols(p, withSoulState, withStandby) {     // withStandby: cost reduction also counts cards waiting in Standby (v0.57.0)
   const out = [];
-  for (const i of fieldList(p).concat(withSoulState ? p.soulState : [], withStandby ? (p.standby || []) : [])) if (!(SUM_CARD && p.simul && p.simul.includes(i))) for (const a of symStrip(i, alsoSyms(i, (symReplaced(p, i) ? [] : CARDS[i.id].type === 'Ultimate' && G ? symbolAttrs(CARDS[i.id]).map(a => a.concat(ultSymbolExtra(p, CARDS[i.id]).filter(c => !a.includes(c)))) : symbolAttrs(CARDS[i.id])).concat(i.brave ? symbolAttrs(CARDS[i.brave.id]) : [], symTurnCols(i).map(k => [k]), fieldList(p).includes(i) ? extraSymbolsOf(p, i) : [])))) out.push(a);
+  for (const i of fieldList(p).concat(withSoulState ? p.soulState : [], withStandby ? (p.standby || []) : [])) if (!(SUM_CARD && p.simul && p.simul.includes(i))) for (const a of symStrip(i, alsoSyms(i, (symReplaced(p, i) ? [] : CARDS[i.id].type === 'Ultimate' && G ? symbolAttrs(CARDS[i.id]).map(a => a.concat(ultSymbolExtra(p, CARDS[i.id]).filter(c => !a.includes(c)))) : symbolAttrs(CARDS[i.id])).concat(bravesOf(i).flatMap(b => symbolAttrs(CARDS[b.id])), symTurnCols(i).map(k => [k]), fieldList(p).includes(i) ? extraSymbolsOf(p, i) : [])))) out.push(a);
   return out;
 }
 function symbolsOn(p, withSoulState) {        // count per attribute (a two-attribute symbol counts in both)
@@ -216,7 +216,7 @@ function summonSymbols(p, card) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
       if (e.trigger !== 'STATIC' || e.flag !== 'SUMMON_SYMBOL' || (e.lv && !e.lv.includes(L)) || !fxMatch(card, e.match) || !fxIf(p, opp, e.if, { selfInst: src })) continue;
-      const k = e.perSpirit ? p.spirits.filter(s => fxMatch(CARDS[s.id], e.perSpirit)).length : e.n || 1;
+      const k = e.perSpirit ? p.spirits.filter(s => fxMatch(CARDS[s.id], e.perSpirit)).length : e.perField ? fieldMagN(p, e.perField) : e.n || 1;
       for (let i = 0; i < k; i++) out.push(...alsoSyms(src, [[e.color]]));
     }
   }
@@ -230,7 +230,7 @@ function summonSymbols(p, card) {
 const hasExSym = t => !!CARDS[t.id] && (CARDS[t.id].exSymbols > 0 || (!!t.exMark && !!G && t.exMark.turn === G.turnNo && t.exMark.step === G.step));
 /* v0.186 STATIC HAND_COST {n, match} ("The cost of all <family> Spirit cards in your Hand becomes N"): the base cost of a matching card the owner pays for */
 function handCostSet(p, card) {
-  if (!G) return null; const opp = G.p[other(p.key)];
+  if (!G) return null; if (card.costLife) return p.life; const opp = G.p[other(p.key)];
   for (const src of fieldList(p)) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'HAND_COST' && !(e.lv && !e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, opp, e.if, { selfInst: src })) return e.n;
@@ -255,7 +255,7 @@ function effCost(p, card) {                       // cost reduction is mandatory
   let syms; SUM_CARD = card; try { syms = fieldSymbols(p, card.soulReduce, true); } finally { SUM_CARD = null; }
   if (trashSymsOn(p, card)) for (const t of p.trash) for (const x of cardSyms(CARDS[t.id])) syms.push(x);   // v0.47 Lightning Tempest: "you can also use symbols from your Trash to reduce the cost; v192 trashSymbolsIf {attacksGe} ("if you've made N or more attacks this turn")
   for (const x of summonSymbols(p, card)) syms.push(x);
-  symFixedOnSummon(p, card, syms); syms.push(...freeRedSyms(p, card));
+  symFixedOnSummon(p, card, syms); syms.push(...freeRedSyms(p, card)); if (redLock(p, card)) syms = [];
   const extra = extraReduction(p, card), lp = legacyPlan(p, card, syms, extra);
   const r = lp ? lp.total : reductionOf(card, syms, extra);
   const hc = handCostSet(p, card), base = hc == null ? card.cost : hc;
@@ -301,7 +301,7 @@ function payCost(p, c, plan) {      // v0.176: returns true when the Soul Core w
   return soul;
 }
 
-function checkDepletion(p) {                       // Depletion is not Destruction
+function checkDepletion(p) { coreCap(p); // Depletion is not Destruction
   let again = true;
   while (again) {
     again = false;
@@ -321,13 +321,13 @@ function leaveEvent(p, s, byOpp, byOppFx) {
 }
 function removeSpirit(p, s, why, byOpponent) {
   if (why === 'destroyed' && p.spirits.includes(s) && !(G && G.fxUnprev && G.fxBy !== p.key) && (flagActive(p, 'NO_DESTROY', s) || gpShield(p, s, byOpponent))) { log(`${CARDS[s.id].name} cannot be destroyed.`); return 'safe'; }      // v353 STATIC NO_DESTROY (any cause, battle included)
-  if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key && p.spirits.includes(s) && (flagActive(p, 'NO_DESTROY_OPP', s, unprevPred) || kindSafe(p, s, 'destroy'))) { log(`${CARDS[s.id].name} cannot be destroyed by opposing effects.`); return 'safe'; }      // v252 STATIC NO_DESTROY_OPP
+  if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && (G.fxBy !== p.key || fxSafe(p, s)) && p.spirits.includes(s) && (flagActive(p, 'NO_DESTROY_OPP', s, unprevPred) || kindSafe(p, s, 'destroy'))) { log(`${CARDS[s.id].name} cannot be destroyed by opposing effects.`); return 'safe'; }      // v252 STATIC NO_DESTROY_OPP
   if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key && !s.noRemain && p.spirits.includes(s) && flagActive(p, 'REMAIN_DESTROY', s)) { s.exhausted = true; log(`${CARDS[s.id].name} remains on the Field, exhausted.`); return; }      // v404 "can remain on the Field, exhausted"
   if ((why === 'destroyed' || why === 'depleted') && leaveHook(p, s, why, byOpponent === 'battle')) return;      // v422
   const lv = p.spirits.includes(s) ? lvIndex(s) : -1;
   const kill = (why === 'destroyed' || why === 'depleted') && byOpponent !== 'battle' && !!G && !!G.evQ && !!G.fxBy && G.fxBy !== p.key && zoneHears(G.p[G.fxBy], 'OPP_DESTROYED_FX'),      // v0.196 someone can react to "opposing Spirits destroyed by your effect"
     bp0 = kill ? bpOf(s) : 0, bpAt = why === 'destroyed' ? bpOf(s) : 0;      // v192 OPP_DIED carries the BP it had when it was destroyed
-  if (!removeFrom(p.spirits, s)) return;
+  if (!removeFrom(p.spirits, s)) return; s.lostEx = s.exhausted;
   if (why === 'destroyed' && CARDS[s.id].type === 'Nexus' && nexusDeathHears(p)) evPush({ type: 'NEXUS_DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle' });      // v223      // v189 "your Spirits that are originally Nexuses are destroyed"
   if ((why === 'destroyed' || why === 'depleted') && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key) { G.p[G.fxBy].oppFxLossTurn = G.turnNo; if (why === 'depleted') G.p[G.fxBy].oppDepletedTurn = G.turnNo; }      // v0.196 condition oppLostByFx; v0.199 oppDepleted
   if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy === p.key) {      // v0.200 condition ownDestroyedTurn; v206 remembers what was destroyed (colour + a When Destroyed effect) for the filtered form
@@ -337,9 +337,9 @@ function removeSpirit(p, s, why, byOpponent) {
   }
   s.killedBy = G && G.fxSrc ? G.fxSrc.id : null; s.lostFxSrc = G && G.fxBy === p.key && G.fxSrc ? G.fxSrc : null;      // v0.197 condition byOwnFx (the card of the own effect that removed it)
   if (why === 'destroyed' && G) { p.lostSpiritTurn = G.turnNo; turnNote(p, 'lost', s); }
-  if (why === 'depleted') fxLeft(p, 'depleted');
+  if (G) G.leaveWhy = why; if (why === 'depleted') fxLeft(p, 'depleted');
   if (why === 'destroyed' && G && G.evQ && !s.token && allyDiedHears(p, s)) evPush({ type: 'DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle', byOpp: byOpponent === 'battle' || (!!G.fxBy && G.fxBy !== p.key) });      // v155 ALLY_DIED; v191 byBattle ("destroyed via BP comparison")
-  if (why === 'destroyed' && G && G.evQ && oppDiedHears(p)) evPush({ type: 'OPP_DIED', key: p.key, inst: s, bp: bpAt });      // v192 OPP_DIED ("When opposing Spirits are destroyed", any cause)
+  if (why === 'destroyed' && G && G.evQ && oppDiedHears(p)) evPush({ type: 'OPP_DIED', key: p.key, inst: s, bp: bpAt });      // v192
   if (kill) evPush({ type: 'FXKILL', key: G.fxBy, bp: bp0, src: G.fxSrc || null, depl: why === 'depleted', inst: s });
   s.lostLv = lv < 0 && why === 'depleted' && s.lvWas != null && G && G.fxBy && G.fxBy !== p.key ? s.lvWas : lv; s.soulLost = s.soul;      // v0.176: the Soul Core it held when it left ("If (Soul Core) is on this Spirit" in a Destroyed trigger)
   const oppFx = byOpponent === true || (byOpponent !== 'battle' && !!G && !!G.fxBy && G.fxBy !== p.key);   // v0.73: by an opposing effect (byOpponent 'battle' = BP comparison)
@@ -348,22 +348,18 @@ function removeSpirit(p, s, why, byOpponent) {
   leaveEvent(p, s, !!byOpponent || oppFx, oppFx);   // (When Destroyed), manual p. 31; noFx = "the effects of the destroyed target can't activate"
   delete s.noFx;
   s.lostCores = s.cores;      // v279 "the number of cores that were on this Spirit when it was destroyed"
-  coreEvN(p, s.uid, 'reserve', s.cores, s.soul);          // v0.149.0: the cores of a destroyed / depleted Spirit fly to the Reserve
-  p.reserve.n += s.cores; if (s.soul) p.reserve.soul = true;
+  if (!isGW(s)) coreEvN(p, s.uid, 'reserve', s.cores, s.soul);          // v0.149.0: the cores of a destroyed / depleted Spirit fly to the Reserve
+  releaseCores(p, s);      // a Grandwalker Nexus treated as a Spirit: to the Void
   s.cores = 0; s.soul = false; s.exhausted = false; s.heavy = false; s.noAB = false; s.bpMod = 0; s.lv2Turn = false; s.lvHighTurn = false; s.lv1Turn = false; s.lvPlusTurn = false; s.lv2Battle = null; s.bpB = null; s.fxBattle = null; s.symBattle = 0; s.symLockBattle = null; s.symLockN = 0;      // v0.68: battle BP / Once Per Battle end when it leaves; v189 battle symbol marks
-  const under = s.under; s.under = [];
-  for (const u of under) { u.under = []; p.trash.push(u); }
+  s.lostB = G && why !== 'returned' ? G.battleNo : 0; const foe = !!byOpponent || oppFx; underLeave(p, s, p.trash, foe);      // Contract cards under it: Soul State
   shedBrave(p, s, p.trash);
   if (s.token) {                                 // Token rule 3: back to the Token supply, never the Trash, so "after destroyed" Bursts cannot activate
     tokenHome(p, s); log(`${poss(p)} ${CARDS[s.id].name} Token is ${why} and returns to the Token supply.`);
     if (G && G.evQ && ((why === 'destroyed' && byOpponent) || why === 'depleted')) evPush({ type: 'LOST', key: p.key, inst: s, depl: why === 'depleted', byOpp: !!(byOpponent || oppFx) });      // v212 depleted/byOpp
     return;
   }
-  if (why === 'destroyed' && byOpponent && CARDS[s.id].contract) {     // Contract card: Soul State instead of Trash
-    s.inSoulState = true; p.soulState.push(s);
-    log(`${poss(p)} ${CARDS[s.id].name} enters Soul State.`);
-    if (G && G.burstQ) G.burstQ.push({ key: p.key, inst: s });
-    if (G && G.evQ) evPush({ type: 'LOST', key: p.key, inst: s });
+  if (soulInstead(p, s, p.trash, foe)) {      // it is not in the Trash, so an "after your Spirit is destroyed" Burst can't activate (official manual)
+    if (G && G.evQ && (why === 'destroyed' || why === 'depleted')) evPush({ type: 'LOST', key: p.key, inst: s, depl: why === 'depleted', byOpp: true });
     return;
   }
   log(`${poss(p)} ${CARDS[s.id].name} is ${why}.`);
@@ -411,14 +407,14 @@ function drawKeyFirst(p) {   // the pick moves to the front; later natural draws
 }
 function draw(p, n) {
   let k = 0;
-  if (typeof drawLocked === 'function' && drawLocked()) return 0;      // v351 NO_DRAW_OUTSIDE
-  if (n > 1 && G && G.step !== 2 && typeof drawOneOnly === 'function' && drawOneOnly()) n = 1;      // v441 STATIC DRAW_ONE
-  for (; k < n && p.deck.length; k++) { if (p.keySpirit && keyDrawActive(p)) drawKeyFirst(p); p.hand.push(p.deck.shift()); }
-  if (k && G && !G.over && G.evQ) G.evQ.push({ type: 'DRAWS', key: p.key, n: k });      // v236 "when the opponent draws"
+  if (typeof drawLocked === 'function' && drawLocked()) return 0;
+  if (n > 1 && G && G.step !== 2 && typeof drawOneOnly === 'function' && drawOneOnly()) n = 1;
+  for (; k < n && (upTop(p) || p.deck.length); k++) { if (upTop(p)) { p.hand.push(p.deckUp.shift()); continue; } if (p.keySpirit && keyDrawActive(p)) drawKeyFirst(p); p.hand.push(p.deck.shift()); }
+  if (k && G && !G.over && G.evQ) G.evQ.push({ type: 'DRAWS', key: p.key, n: k });
   return k;
 }
 /* the owner's Hand grew by k through an own effect: the opponent sees an "opposing Hand increase" */
-function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key) }); }
+function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key), src: G.fxSrc }); }
 function summon(p, inst, plan, opts) {
   if (CARDS[inst.id].type === 'Magic') return;      // PF1: a Magic is never summoned/deployed
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);
@@ -465,20 +461,6 @@ function magicFx(card, ctx) {                       // a Magic card can have a d
   if (m.by) { const b = m.by[String(ctx || 'main').toUpperCase()]; return b ? Object.assign({ timing: m.timing }, b) : null; }
   return m;
 }
-/* v0.47 "you can use this card from the Trash" (magic.trashUse): usable from the Trash while its condition holds; trashUse.actions replace the effect ("when used from the Trash, instead ...") */
-const magicFromTrash = (p, inst) => !!p && p.trash.includes(inst);
-function magicFxAt(p, inst, ctx) {
-  const card = CARDS[inst.id], m = magicFx(card, ctx), tu = card.magic && card.magic.trashUse;
-  return m && tu && tu.actions && magicFromTrash(p, inst) ? Object.assign({}, m, { effect: 'ACTIONS', actions: tu.actions }) : m;
-}
-function magicTrashOK(p, inst) { const tu = CARDS[inst.id].magic && CARDS[inst.id].magic.trashUse; return !!tu && (!tu.if || fxIf(p, G.p[other(p.key)], tu.if)) && (!tu.gwToVoid || !!trashUseNexus(p, tu)) && !(tu.onceGame && p.onceGame && p.onceGame['trashuse:' + nameOf(inst)]); }
-const trashUseNexus = (p, tu) => p.nexus.find(n => isGW(n) && n.cores >= tu.gwToVoid && fxMatch(CARDS[n.id], tu.match));
-function payTrashUse(p, card) {      // v671 the printed price of a use from the Trash
-  const tu = card.magic.trashUse; if (!tu) return;
-  if (tu.onceGame) (p.onceGame = p.onceGame || {})['trashuse:' + plainName(card)] = true;
-  const n = tu.gwToVoid && trashUseNexus(p, tu); if (!n) return;
-  n.cores -= tu.gwToVoid; p.void += tu.gwToVoid; nexusVoided(p, n.uid); log(`${who(p)} ${p.cpu ? 'sends' : 'send'} ${tu.gwToVoid} core${tu.gwToVoid === 1 ? '' : 's'} from ${CARDS[n.id].name} to the Void.`);
-}
 const magicSources = (p, ctx) => p.hand.concat(p.trash.filter(t => CARDS[t.id].type === 'Magic' && magicTrashOK(p, t) && magicUsable(p, t, ctx))).concat(magicSoulSrc(p, ctx));
 function magicTargets(p, inst, ctx) {                    // null = no target needed, [] = needed but none available
   const m = magicFx(CARDS[inst.id], ctx); if (!m || !m.effect) return null;
@@ -512,7 +494,7 @@ function soulMagicPick(p, card, ch) {
 function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" (USE_FLASH)
   const card = CARDS[inst.id]; if (!card || (card.type !== 'Magic' && !(card.magic && card.magic.alsoMagic && ctx === 'flash' && p.hand.includes(inst)))) return false;      // v371 alsoMagic: a Spirit "also treated as a Magic card" can be used from the Hand only
   if (noMagicHit(p, card)) return false;      // v421 OPP_NO_MAGIC
-  if (cardUseLocked(p, card)) return false;      // v584 OPP_CARD_LOCK_TURN
+  if (cardUseLocked(p, card) || (noHand(p) && p.hand.includes(inst))) return false;      // v584 OPP_CARD_LOCK_TURN
   const timing = card.magic ? card.magic.timing : ['MAIN'];
   if (ctx === 'flash' && !timing.includes('FLASH')) return false;
   if (ctx !== 'flash' && card.magic && card.magic.noMain) return false;   // v0.44 (Can't Use in Main)
@@ -555,7 +537,7 @@ async function magicWallNegate(p, opp, inst) {
 }
 async function castMagic(p, ch) {                         // ch = { inst, target, plan }
   if (!ch.free) magicTaxPay(p);      // v550 MAGIC_SOUL_TAX_TURN
-  const inst = ch.inst, fromTrash = magicFromTrash(p, inst), card = CARDS[inst.id], m = magicFxAt(p, inst, ch.ctx), free = !!ch.free, sm = !free && soulMagicPick(p, card, ch), alt = !sm && !free && costAltActive(p, card), c = free ? 0 : effCostM(p, card), opp = G.p[other(p.key)];
+  const inst = ch.inst, fromTrash = magicFromTrash(p, inst), card = (inst.chgZone = p.trash.includes(inst) ? 'trash' : p.removed.includes(inst) ? 'removed' : 'hand', CARDS[inst.id]), m = magicFxAt(p, inst, ch.ctx), free = !!ch.free, sm = !free && soulMagicPick(p, card, ch), alt = !sm && !free && costAltActive(p, card), c = free ? 0 : effCostM(p, card), opp = G.p[other(p.key)];
   if (!sm && !free) legacyPay(p, inst);
   if (alt) { p.onceUsed = p.onceUsed || {}; p.onceUsed['costalt:' + plainName(card)] = G.turnNo; if (card.costAlt.bed) bedPay(p); if (card.costAlt.exhaust) { const x = costAltExhaustPick(p, card.costAlt); if (x) { x.exhausted = true; log(`${CARDS[x.id].name} is exhausted to pay for the Magic.`); } } }
   if (card.magic && card.magic.once && !(card.magic.once === 'MAIN' && ch.ctx === 'flash')) { p.onceUsed = p.onceUsed || {}; p.onceUsed[magicOnceKey(card, ch.ctx)] = G.turnNo; }      // v303
@@ -574,7 +556,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   await bpReachedCheck(p, 'base');
   const prevLimbo = p.limbo; if (!fromBurst) p.limbo = inst;   // the card being resolved is in no zone: count it while its effect runs (SIM invariants)
   try {
-    if (!fromBurst && await magicWallNegate(p, opp, inst)) { /* v392 negated */ }
+    if (!fromBurst && (await magicWallNegate(p, opp, inst) || await negateUse(p, opp, inst))) { /* negated */ }
     else if (m && m.effect) {
       const fx = MAGIC_FX[m.effect], t = ch.target;
       if (!fx.side) await fx.apply(p, opp, null, m.value, m, inst);
@@ -588,7 +570,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
     if (sa && (p.cpu || await ask({ title: '✨ ' + esc(card.name), html: 'Summon this card without paying the cost?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }, p.key))) {
       if (card.magic.summonOnce) { p.onceUsed = p.onceUsed || {}; p.onceUsed['sumafter:' + plainName(card)] = G.turnNo; }
       await summonFree(p, inst);
-    } else if (inst.toBottom || inst.toField || inst.chg || inst.toBanish) magicRest(p, inst); else magicToTrash(p, inst);
+    } else if (inst.toBottom || inst.toField || inst.chg || inst.toBanish) { magicRest(p, inst); if (inst.soulIn) { inst.soulIn = false; await soulStateCores(p, inst); } } else magicToTrash(p, inst);
   }
   if (G && G.attacker && G.battleMagic) G.battleMagic.push({ key: p.key, inst });      // v0.78 Brilliance: Magic used during this battle
   /* v0.116 "When you use a <family>/<colour> Magic card": the Magic is in the Trash by now; a Burst is not a use of a Magic card */

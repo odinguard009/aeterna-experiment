@@ -18,13 +18,13 @@ test('BRAVE-RV combine data differs from the original where the card prints it d
     return { sab: br('BS39-RV026'), sabOld: br('BS10-072'), kac: br('BS38-RV024'), ret: br('BS39-RV027'), pop: br('BS38-RV025'), burn: br('BS38-RV023'), beo: br('BS39-RV025'),
       fitLo: BS.braveFits({ id: 'BS38-RV025' }, lo), fitHi: BS.braveFits({ id: 'BS38-RV025' }, hi) };
   });
-  assert.deepEqual(r.sab, { bp: 6000, costGe: 3 });
-  assert.deepEqual(r.sabOld, { bp: 3000, costGe: 5 });
-  assert.deepEqual(r.kac, { bp: 5000, costGe: 4 });
-  assert.deepEqual(r.ret, { bp: 3000, costGe: 3 });
-  assert.deepEqual(r.pop, { bp: 2000, costLe: 3 });
-  assert.deepEqual(r.burn, { bp: 4000, costGe: 5 });
-  assert.deepEqual(r.beo, { bp: 5000, costGe: 5 });
+  assert.deepEqual([r.sab.bp, r.sab.on[0].costGe], [6000, 3]);
+  assert.deepEqual([r.sabOld.bp, r.sabOld.on[0].costGe], [3000, 5]);
+  assert.deepEqual([r.kac.bp, r.kac.on[0].costGe], [5000, 4]);
+  assert.deepEqual([r.ret.bp, r.ret.on[0].costGe], [3000, 3]);
+  assert.deepEqual([r.pop.bp, r.pop.on[0].costLe], [2000, 3]);
+  assert.deepEqual([r.burn.bp, r.burn.on[0].costGe], [4000, 5]);
+  assert.deepEqual([r.beo.bp, r.beo.on[0].costGe], [5000, 5]);
   assert.equal(r.fitLo, true);
   assert.equal(r.fitHi, false);
 });

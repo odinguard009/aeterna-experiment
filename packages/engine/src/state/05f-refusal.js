@@ -18,7 +18,7 @@ const REFUSALS = {
   NO_BURST: 'That card has no Burst.',
   NOT_ALLOWED: 'That action is not allowed now.'
 };
-const MAIN_INTENTS = ['summon', 'cast', 'burst', 'mirage', 'brave', 'manifest', 'cadvent', 'accel', 'summonRemoved', 'act', 'bcombine', 'bseparate', 'core'];
+const MAIN_INTENTS = ['summon', 'cast', 'burst', 'mirage', 'brave', 'manifest', 'cadvent', 'accel', 'summonRemoved', 'act', 'bcombine', 'bseparate', 'bmove', 'bflip', 'core'];
 /** The code of the most likely reason the intent `it` of seat `key` was refused (a key of REFUSALS). Read-only. */
 function refusalOf(key, it) {
   if (!it || typeof it !== 'object' || !INTENT_TYPES.includes(it.type)) return 'BAD_INTENT';

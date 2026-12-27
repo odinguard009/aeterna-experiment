@@ -17,25 +17,19 @@ const FX_TRIGGER_TEXT = { REBORN: 'When Reborn', BURST_SET: 'When you set a Burs
 /* v0.60.0 Brave completion: a Spirit combined with a Brave gains the Brave's [When Braved] / During (Spirit) Brave effects (braved:true; JP 合体時);
    braved:true is off while not combined; braveSide L/R: that Imagine side only. Indexed from BR_IDX. */
 const BR_IDX = 200, GRANT_IDX = 300, CA_IDX = 400;
-function fxEntries(f) {
-  const card = CARDS[f.id], out = [];
-  if (f.asSpirit && !f.gpBp) return out;      // v154 NEXUS_AS_SPIRIT: a Nexus treated as a Spirit activates no Nexus effects
-  (card.effects || []).forEach((e, idx) => { if (!e.nexusBrave && (!e.braved || f.brave)) out.push({ e, idx }); });
-  if (f.brave && card.type !== 'Nexus' && CARDS[f.brave.id]) (CARDS[f.brave.id].effects || []).forEach((e, j) => { if (e.braved && !e.nexusBrave && (!e.braveSide || e.braveSide === f.braveSide)) out.push({ e, idx: BR_IDX + j, fromBrave: true }); });
-  if (f.brave && card.type === 'Nexus' && CARDS[f.brave.id]) (CARDS[f.brave.id].effects || []).forEach((e, j) => { if (e.nexusBrave && e.trigger !== 'STATIC' && e.trigger !== 'ACTIVATE') out.push({ e, idx: BR_IDX + j, fromBrave: true }); });      // v669 triggered effects of a Nexus Brave (BS72-058)
-  if (f.caSrc && (f.under || []).includes(f.caSrc)) caEntries(f.caSrc).forEach((e, j) => { if (e) out.push({ e, idx: CA_IDX + j }); });
-  if (f.grantFx) f.grantFx.forEach((g, j) => { if (G && (g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo)) out.push({ e: g.e, idx: GRANT_IDX + j }); });      // v0.205 GRANT_FX: a temporarily granted effect (this turn / this battle)
-  return G && (trashLocked(f) || heavyLocked(f)) ? [] : G && !fxLockBusy && (card.type === 'Spirit' || card.type === 'Ultimate') && fxLocked(f) ? out.filter(({ e }) => e.trigger === 'STATIC') : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && nexusLocked(G.p[other(p.key)], f)) ? [] : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && G.p[other(p.key)].nexusLockLv1) ? out.filter(({ e }) => !(e.lv && e.lv.includes(1))) : out;      // v617 NEXUS_LOCK lv1
-}
+/* fxEntries(f): the live effects of a card: 02zf */
 /* v189 "When your Nexuses, or your Spirits that are originally Nexuses are destroyed": only queue the event while a card on the Field hears it */
-const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED'));
+const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED')) || zoneHears(G.p[other(p.key)], 'OPP_KILLED');
+let REV_BY = null;      // the colours of the effect that is revealing cards from the deck: card field revealAs (02zl)
 function fxMatch(card, m, inst) {
+  if (REV_BY && card && card.revealAs && REV_BY.includes(card.revealAs.color)) { const was = REV_BY; REV_BY = null; try { return fxMatch(card, m, inst) || fxMatch(Object.assign({}, card, { type: card.revealAs.type, families: card.revealAs.families }), m, inst); } finally { REV_BY = was; } }
+  if (REV_BY && card && card.deckCost != null && card.cost !== card.deckCost) return fxMatch(Object.assign({}, card, { cost: card.deckCost }), m);      // "the cost of this face-up card in your deck"
   if (m && m.anyOf) return m.anyOf.some(x => fxMatch(card, x, inst));      // v420 OR of match objects
-  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.typeAny && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
-  if (m.notName && [].concat(m.notName).some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
+  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.notFamily && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.typeAny && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.contractAdvented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
+  if (m.notName && [].concat(m.notName).some(n => n[0] === '=' ? card.name === n.slice(1) : card.name.toLowerCase().includes(n.toLowerCase()))) return false;      // "=Name": that exact name ([Name])
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
-  if ((m.grandwalker || m.heavy || m.hasEx || m.viaDeckTurn || m.exact || m.contract || m.notExact || m.lvIn || m.manifest) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
+  if ((m.notFamily || m.grandwalker || m.heavy || m.hasEx || m.viaDeckTurn || m.exact || m.contract || m.notExact || m.lvIn || m.manifest || m.contractAdvented != null) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
   if (m.notColor && [].concat(m.notColor).some(x => ccolors(card, inst).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
   if (m.mono === true && ccolors(card, inst).length !== 1) return false;
   if (m.color && ![].concat(m.color).some(x => ccolors(card, inst).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
@@ -52,7 +46,7 @@ function fxMatch(card, m, inst) {
   if (m.coresLe != null && !(inst && totalCores(inst) <= m.coresLe)) return false;
   if (m.hasSoul != null && !(inst && !!inst.soul === m.hasSoul)) return false;
   if (m.underName && !underHas(inst, m.underName)) return false;
-  if (m.advented != null && !(inst && !!(inst.under || []).length === m.advented)) return false;      // v609 "During Advent": the Spirit has pre-advent cards
+  if (m.advented != null && !(inst && isAdvented(inst) === m.advented)) return false;      // v609 "During Advent": the Spirit has pre-advent cards
   if (m.exhausted != null && !(inst && !!inst.exhausted === m.exhausted)) return false;
   if (m.cantAB && !(inst && inst.noAB)) return false;      // v422 "under can't attack/block effects"
   if (m.bpLe != null && !(inst && bpOf(inst) <= m.bpLe)) return false;
@@ -66,11 +60,11 @@ function fxMatch(card, m, inst) {
   if (m.symbolsLe != null && !(csymbols(card, inst) <= m.symbolsLe)) return false;      // v595
   if (m.familyAll && !m.familyAll.every(n => cfam(card, inst).includes(n))) return false;
   if (m.keyword && !instKeyword(card, inst, m.keyword)) return false;
-  if (m.notKeyword && cardHasKeyword(card, m.notKeyword)) return false;
+  if (m.notKeyword && [].concat(m.notKeyword).some(k => cardHasKeyword(card, k))) return false;
   if (m.keywordAny && !m.keywordAny.some(k => cardHasKeyword(card, k))) return false;
   if (m.noText) { const t = String(card.desc || card.text || '').trim(); if (t && t !== 'Vanilla card (no effect text).') return false; }      // v0.90 S1 'with no printed effects'
   if (!m.name && !m.family) return true;
-  return [].concat(m.name || []).some(n => (card.name + alsoNamed(card, inst)).toLowerCase().includes(n.toLowerCase())) || [].concat(m.family || []).some(n => cfam(card, inst).includes(n));
+  return [].concat(m.name || []).some(n => nameHas(card.name + alsoNamed(card, inst), n)) || [].concat(m.family || []).some(n => cfam(card, inst).includes(n));
 }
 /* v0.70 STATIC BLOCK_EXHAUSTED ("This Spirit can block while exhausted", usually inside a step window): an exhausted Spirit may still block */
 function oppAttackLock(p, s) {     
@@ -153,7 +147,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.milledFamily != null && !((ctx && ctx.milled) || []).some(x => (CARDS[x.id].families || []).includes(c.milledFamily))) return false;      // v589 "When this effect discards any <family> card" (after MILL)
   if (c.hasNameAny != null) { const F = fieldList(owner); if (!F.concat(owner.soulState, ...F.map(f => f.under || [])).some(f => { const nm = CARDS[f.id].name.toLowerCase(), h = n => nm.includes(n.toLowerCase()), L = [].concat(c.hasNameAny); return L.some(n => n[0] !== '!' && h(n)) && !L.some(n => n[0] === '!' && h(n.slice(1))); })) return false; }      // v589 "if you control any <name>, including being in Soul State/pre-advent"
   if (c.hasNameUnder != null) { const nm = c.hasNameUnder.toLowerCase(), F = fieldList(owner); if (!F.concat(...F.map(f => f.under || [])).some(f => CARDS[f.id].name.toLowerCase().includes(nm))) return false; }      // v610 "... including being pre-advent" (not Soul State)
-  if (c.advented != null && !!(ctx && ctx.selfInst && ctx.selfInst.under && ctx.selfInst.under.length) !== c.advented) return false;      // v588 "During Advent": this Spirit has pre-advent cards
+  if (c.advented != null && !!(ctx && ctx.selfInst && isAdvented(ctx.selfInst)) !== c.advented) return false;      // v588 "During Advent": this Spirit has pre-advent cards
   if (c.underName && !(ctx && ctx.selfInst && (ctx.selfInst.under || []).some(u => nameOf(u) === c.underName))) return false;      // v597 "if there is any <name> among this Spirit's pre-advent cards"
   if (c.underFamily && !(ctx && ctx.selfInst && ctx.selfInst.under.some(u => (CARDS[u.id].families || []).includes(c.underFamily)))) return false;      // v474
   if (c.underCostGe != null && !(ctx && ctx.selfInst && ctx.selfInst.under.some(u => CARDS[u.id].cost >= c.underCostGe))) return false;      // v425 "a Cost N or more card among the pre-Advent cards"
@@ -253,12 +247,12 @@ const STATIC_FLAGS = ['NO_TARGET', 'DECK_LOCK_ON_MILL', 'LV_COST_FIXED', 'OPP_HE
    NO_END_ATTACK (v0.43: while the matching Spirit of the owner attacks, the opponent can't end the Attack Step via effects; Sunya Lv3, Crimson Crater Lv2) */
 /* v0.58 STATIC UNAFFECTED {to:self|own, match, from:{colors,types}}: unaffected by OPPOSING effects of that source (no "from" = all); c = {p: owner of the effect, src}. Priority: "cannot be prevented" > "unaffected" > "cannot activate". */
 const fxImmune = (owner, t, c) => fxImmuneWhy(!!t && (ultOutOfReach(owner, t, c || FX_CUR) || (PIERCE && PIERCE.key !== owner.key ? armorStops(owner, t, PIERCE) : fxImmune0(owner, t, c))), t, c);
-const fxImmune0 = (owner, t, c) => !!t && ((!!t.soul && flagActive(owner, 'UNAFFECTED_SOUL', t)) || (!!c && !!c.p && !!c.src && c.p !== owner && (unaffectedBy(owner, t, c.src) || (!!G && t.unaffTurn === G.turnNo) || (!!G && G.blocker === t && owner.blockUnaffTurn === G.turnNo)))) || (!!c && !!c.p && c.p !== owner && soulUnaff(owner, t));      // v310 BLOCKER_UNAFFECTED
+const fxImmune0 = (owner, t, c) => !!t && (kageOut(owner, t) || (!!t.soul && flagActive(owner, 'UNAFFECTED_SOUL', t)) || (!!c && !!c.p && !!c.src && c.p !== owner && (unaffectedBy(owner, t, c.src) || (!!G && t.unaffTurn === G.turnNo) || (!!G && G.blocker === t && owner.blockUnaffTurn === G.turnNo)))) || (!!c && !!c.p && c.p !== owner && soulUnaff(owner, t));      // v310 BLOCKER_UNAFFECTED
 function unaffectedBy(owner, t, src, only) {
   const k = CARDS[src.id]; if (!k) return false;
   const cols = k.colorlessIf && G && fxIf(G.p[other(owner.key)], owner, k.colorlessIf, {}) ? [] : ccolors(k, src).concat(alsoTreated(src, 'color'));      // v384 ALSO_TREATED; v618 colorlessIf
   const lim = e => e.costLe == null ? Infinity : e.costLe === 'self' ? (CARDS[t.id] ? ccost(CARDS[t.id], t) : undefined) : e.costLe === 'counters' ? owner.count : e.costLe;     
-  return flagActive(owner, 'UNAFFECTED', t, (e, h) => (only ? only(e, h) : !(FX_DESTROY && destroyUnpreventable(other(owner.key), h))) && (!e.from || (fromKind(e.from) && fromCols(e.from, cols, owner) && (!e.from.types || e.from.types.includes(k.type)) && ccost(k, src) <= lim(e.from))));
+  return flagActive(owner, 'UNAFFECTED', t, (e, h) => (only ? only(e, h) : !(FX_DESTROY && destroyUnpreventable(other(owner.key), h))) && !atPasses(e, src, t) && (!e.from || (fromKind(e.from) && fromCols(e.from, cols, owner) && (!e.from.types || e.from.types.includes(k.type)) && ccost(k, src) <= lim(e.from))));
 }
 /* v0.181 STATIC DRAW_PLUS {n} ("(Your Draw Step) You draw +N card(s)" / "increase the number of cards you draw by +N", optionally "If <cond>,"): extra cards in the owner's Draw Step */
 function drawPlusOf(p) {
@@ -285,10 +279,10 @@ function flagActiveField(owner, flag, subject, pred) {
   if (!G || !owner || !subject) return false;
   if ((turnAllStamp(subject), subject.grantFlag) === flag && subject.grantFlagTurn === G.turnNo && !(pred && !pred({ flag, granted: true }))) return true;      // v209 GRANT_FLAG: "during this turn, give it: <keyword>"
   const opp = G.p[other(owner.key)];
-  for (const side of [owner, opp]) for (const src of fieldList(side)) {      // v0.183 to:'all' reaches the Spirits of both players ("Cost 0/3 Spirits can't attack/block")
+  for (const side of [owner, opp]) for (const src of fieldMagOn(side)) {      // v0.183 to:'all' reaches the Spirits of both players ("Cost 0/3 Spirits can't attack/block")
     const L = lvNo(src), sideOpp = side === owner ? opp : owner;
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== flag || e.zone === 'mirage' || (pred && !pred(e, src))) continue;      // zone mirage: only while set as Mirage (flagActive)
+      if (e.trigger !== 'STATIC' || e.flag !== flag || e.zone === 'mirage' || (e.zone === 'field') !== !!(side.fieldMag || []).includes(src) || (pred && !pred(e, src))) continue;      // zone mirage: only while set as Mirage (flagActive)
       if (side !== owner ? e.to !== 'all' && e.to !== 'opp' : e.to === 'opp') continue;     
       if ((e.lv && !e.lv.includes(L)) || (e.returnBy && !returnBy(e))) continue;
       if ((e.oc && !ocActive(src)) || (e.attackingOnly && subject !== G.attacker)) continue;
@@ -306,7 +300,7 @@ function flagActiveField(owner, flag, subject, pred) {
    to 'oppBlockers' (+match on your attacker) protects the opposing Spirit that blocks your matching Spirit for this battle. */
 function coreSafeMode(owner, target) {
   if (!G || !target || !owner) return null;
-  if ((!pierced(owner, owner.mirage) && mirageCoreSafe(owner, target)) || coreSafeEvery(target)) return 'move';
+  if ((!pierced(owner, owner.mirage) && mirageCoreSafe(owner, target)) || coreSafeEvery(target) || coreLocked(target)) return 'move';
   const opp = G.p[other(owner.key)];
   for (const side of [owner, opp]) for (const src of fieldList(side)) {
     const L = lvNo(src), sideOpp = side === owner ? opp : owner;
@@ -324,12 +318,12 @@ function coreSafeMode(owner, target) {
   }
   return !pierced(owner) && coreFloorMark(owner, target) ? 'floor3' : null;
 }
-const coreTakeCap = (owner, target, n) => { const mode = coreSafeMode(owner, target); return !mode ? n : mode === 'move' ? 0 : Math.max(0, Math.min(n, (target.cores || 0) - (+mode.slice(5) || 1))); };
+const coreTakeCap = (owner, target, n) => { const mode = coreSafeMode(owner, target); return !mode ? n : mode === 'move' ? 0 : Math.max(0, Math.min(n, totalCores(target) - (+mode.slice(5) || 1))); };
 /* v0.37 "Cost Destruction effects" (destroy a Spirit/Ultimate with cost N or less): the limit grows with STATIC COST_DESTROY_PLUS effects of the owner's Field cards and of a Brave combined with a Nexus
    (Bulwark Temple: +1 per Saga Brave for Celtica/Scalostle sources; Railgun on a Nexus: +1). src = the card whose effect destroys. */
 function costDestroyBonus(p, src) {
   if (!G) return 0;
-  const sagaBraves = () => fieldList(p).reduce((n, f) => n + (CARDS[f.id].type === 'Brave' && (CARDS[f.id].families || []).includes('Saga') ? 1 : 0) + (f.brave && (CARDS[f.brave.id].families || []).includes('Saga') ? 1 : 0), 0);
+  const sagaBraves = () => fieldList(p).reduce((n, f) => n + (CARDS[f.id].type === 'Brave' && (CARDS[f.id].families || []).includes('Saga') ? 1 : 0) + bravesOf(f).filter(b => (CARDS[b.id].families || []).includes('Saga')).length, 0);
   let n = 0;
   const one = (e, f, L, braveSrc) => {
     if (e.trigger !== 'STATIC' || e.flag !== 'COST_DESTROY_PLUS') return;
@@ -340,7 +334,7 @@ function costDestroyBonus(p, src) {
   for (const f of fieldList(p)) {
     const card = CARDS[f.id], L = lvNo(f);
     for (const e of card.effects || []) if (!e.nexusBrave) one(e, f, L);
-    if (f.brave && card.type === 'Nexus') for (const e of CARDS[f.brave.id].effects || []) if (e.nexusBrave) one(e, f, 0);
+    if (f.brave && card.type === 'Nexus') for (const b of bravesOf(f)) for (const e of CARDS[b.id].effects || []) if (e.nexusBrave) one(e, f, 0);
   }
   return n;
 }
@@ -414,4 +408,4 @@ async function fxPickTarget(c, cands, text) {      // v574: fxPickRaw (02w) is t
   return t && c.src && c.ctx && !c.ctx.tenmaDone ? tenmaRedirect(c, t) : t;
 }
 const SOUL_SRC = ['self', 'hand', 'trash', 'handOrTrash', 'reveal', 'trashOrUnder'];
-const hasMatch = m => !!m && (m.anyOf || m.noUlt || m.name || m.underName || m.notName || m.bpBoosted || m.family || m.costGe != null || m.costLe != null || m.costIn || m.type || m.typeAny || m.color || m.notColor || m.familyAll || m.keyword || m.keywordAny || m.notKeyword || m.noText || m.hasTrigger || m.team || m.coresGe != null || m.coresLe != null || m.originalNexus || m.symbolsGe != null || m.symbolsLe != null || m.bpGe != null || m.hasBrave || m.noBrave || m.hasBurst || m.noBurst || m.cantAB || m.grandwalker);      // v300 symbolsGe counts as a match key
+const hasMatch = m => !!m && (m.anyOf || m.noUlt || m.name || m.underName || m.notName || m.bpBoosted || m.family || m.costGe != null || m.costLe != null || m.costIn || m.type || m.typeAny || m.color || m.notColor || m.familyAll || m.notFamily || m.keyword || m.keywordAny || m.notKeyword || m.noText || m.hasTrigger || m.team || m.coresGe != null || m.coresLe != null || m.originalNexus || m.symbolsGe != null || m.symbolsLe != null || m.bpGe != null || m.hasBrave || m.noBrave || m.hasBurst || m.noBurst || m.cantAB || m.grandwalker);      // v300 symbolsGe counts as a match key

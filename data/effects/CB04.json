@@ -62,7 +62,12 @@
   "id": "CB04-056",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -76,7 +81,12 @@
   "id": "CB04-057",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -88,7 +98,12 @@
   "id": "CB04-058",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -103,7 +118,12 @@
   "id": "CB04-059",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -118,7 +138,12 @@
   "id": "CB04-060",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -131,7 +156,12 @@
   "id": "CB04-061",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -146,7 +176,12 @@
   "id": "CB04-062",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -161,7 +196,12 @@
   "id": "CB04-063",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -175,7 +215,12 @@
   "id": "CB04-064",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -190,7 +235,12 @@
   "id": "CB04-065",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -198,6 +248,132 @@
    "When switching via your Change, this Brave becomes Cost 0.",
    "When Braved (When Attacks)",
    "When braved to a \"Build\"-named Spirit, destroy an opposing Spirit with the same color as this Spirit."
+  ]
+ },
+ {
+  "id": "CB04-X06",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|White & Cost 5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents/Attacks)",
+   "You can summon a Brave card from your Hand/Removed Zone, without paying the cost. When you've done so, refresh this Spirit.",
+   "[LV1][LV2][LV3]",
+   "During Brave [LV2][LV3] (When Attacks)",
+   "Return an opposing Spirit/Ultimate to the deckbottom."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 4,
+    "with": {
+     "color": "white"
+    }
+   }
+  ]
+ },
+ {
+  "id": "CB04-XX01",
+  "fxComplete": true,
+  "summonIf": {
+   "lifeLe": 3
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOUR_ATTACK",
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 30,
+      "match": {
+       "notFamily": [
+        "Supreme"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 30,
+      "match": {
+       "notFamily": [
+        "Supreme"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DESTROY",
+       "bpLe": 20000,
+       "match": {
+        "notFamily": [
+         "Supreme"
+        ],
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     4,
+     5
+    ],
+    "if": {
+     "selfAttacking": true,
+     "selfExhausted": true,
+     "advented": true
+    }
+   }
   ]
  }
 ]

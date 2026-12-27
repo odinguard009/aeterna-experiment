@@ -379,7 +379,6 @@
   "id": "SD70-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
    "(Once per Turn: Same Name) When your other \"S.E.E.S.\"/\"Persona\" family card is summoned/deployed/Contract Advents, or when this Spirit attacks, your counters +2, and draw two cards, then discard two cards from your Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -388,7 +387,9 @@
   "overCount": {
    "count": 5,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "SD70-X01",

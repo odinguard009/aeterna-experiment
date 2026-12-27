@@ -16,10 +16,10 @@ FX_ACTIONS.DESTROY_OPP_OWN = {
 FX_ACTIONS.OWN_LIFE_TO_VOID = {
   chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 2 && (a.noBurst == null || a.noBurst === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'noBurst'].includes(k)),      // v595 noBurst: "you can't activate Burst effects via this Life reducing"
   txt: a => `send ${a.n} core${a.n === 1 ? '' : 's'} from your Life to the Void`,
-  can: (c, a) => c.p.life - (c.p.lifeSoul ? 1 : 0) >= a.n,
+  can: (c, a) => Math.min(c.p.life - (c.p.lifeSoul ? 1 : 0), lifeLim(c.p)) >= a.n,
   run: async (c, a) => {
-    if (c.p.life - (c.p.lifeSoul ? 1 : 0) < a.n) { c.ctx.did = false; return; }
-    coreEvN(c.p, 'life', 'void', a.n, false); c.p.life -= a.n; c.p.void += a.n; c.p.lifeRedTurn = G.turnNo;
+    if (!FX_ACTIONS.OWN_LIFE_TO_VOID.can(c, a)) { c.ctx.did = false; return; }
+    coreEvN(c.p, 'life', 'void', a.n, false); c.p.life -= a.n; lifeLimUse(c.p, a.n); c.p.void += a.n; lifeWentDown(c.p);
     log(`${CARDS[c.src.id].name}: ${a.n} core${a.n === 1 ? '' : 's'} move from ${poss(c.p)} Life to the Void.`); io.view({ type: 'board' });
     if (c.p.life <= 0) { win(c.opp.key, `${poss(c.p)} Life reached 0`); return; }
     if (!a.noBurst) await maybeBurst(c.p, 'LIFE_DECREASE', { selfCost: true }); else await lifeFxHit(c.p, true);
@@ -95,15 +95,14 @@ FX_ACTIONS.DRAW_BOTH = {
 /* v277 OWN_CORES_TO_TRASH {total} / OPP_SELF_CORES_TO_TRASH {total}: "By sending N cores from your Spirits to the Trash, ..." (cost; ctx.did = false when your Spirits hold fewer than N)
    and "The opponent sends N cores from their Spirits to their Trash" (the opponent chooses; the CPU gives up cores from its lowest-BP Spirit first). */
 async function coresFromSpirits(c, q, total, exact) {
-  const nm = CARDS[c.src.id].name, held = () => q.spirits.reduce((n, x) => n + (spiritReach(q, x, c) ? Math.max(0, x.cores) : 0), 0);
+  const nm = CARDS[c.src.id].name, held = () => q.spirits.reduce((n, x) => n + (spiritReach(q, x, c) ? totalCores(x) : 0), 0);
   if (exact && held() < total) return 0;
   let moved = 0;
   for (let j = 0; j < total; j++) {
-    const L = q.spirits.filter(x => x.cores > 0 && spiritReach(q, x, c)); if (!L.length) break;
+    const L = q.spirits.filter(x => totalCores(x) > 0 && spiritReach(q, x, c)); if (!L.length) break;
     const t = q.cpu ? L.slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : await fxPickTarget({ p: q, opp: q === c.p ? c.opp : c.p, src: c.src, ctx: c.ctx }, L, `✨ <b>${esc(nm)}</b><br>Tap a Spirit of yours to send a core to the Trash (${j + 1}/${total}).`);
     if (!t) break;
-    const m = Math.min(1, t.cores, coreTakeCap(q, t, 1)); if (!m) continue;
-    coreEvN(q, t.uid, 'trash', m, false); t.cores -= m; q.trashCores.n += m; moved += m;
+    const m = await takeFx(q, t, 1, 'trash'); if (!m) continue; moved += m;
     log(`${nm}: 1 core from ${poss(q)} ${CARDS[t.id].name} goes to the Trash.`);
   }
   checkDepletion(q); io.view({ type: 'board' }); return moved;
@@ -378,7 +377,7 @@ FX_ACTIONS.DISCARD_ANY_CORES = {
     const t = c.p.cpu ? L.slice().sort((x, y) => y.cores - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a single opposing Spirit to take cores from.`);
     if (!t) { c.ctx.did = false; return; }
     const out = [];
-    while (out.length < t.cores) {
+    while (out.length < totalCores(t)) {
       const H = c.p.hand.filter(h => h !== c.src); if (!H.length || (c.p.cpu && (out.length >= 2 || H.length < 2))) break;
       const d = c.p.cpu ? H.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, H, `✨ ${_pn(c)}`, `Choose a card to discard (${out.length} so far; each sends a core to the Trash). Skip to finish.`, true);
       if (!d) break;
@@ -387,8 +386,8 @@ FX_ACTIONS.DISCARD_ANY_CORES = {
     }
     c.ctx.did = out.length > 0; if (!out.length) return;
     await sentToTrashFx(c, out, 'hand');
-    const m = Math.min(out.length, t.cores, coreTakeCap(c.opp, t, out.length));
-    if (m > 0) { coreEvN(c.opp, t.uid, 'trash', m, false); t.cores -= m; c.opp.trashCores.n += m; log(`${_pn(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Trash.`); }
+    const m = await takeFx(c.opp, t, out.length, 'trash');
+    if (m > 0) { log(`${_pn(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Trash.`); }
     checkDepletion(c.opp); io.view({ type: 'board' });
   } };
 
@@ -419,15 +418,14 @@ FX_ACTIONS.SPIRIT_TO_DECKTOP = {
 FX_ACTIONS.SPIRIT_BUT_ONE_TO_RESERVE = {
   chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => "move all but 1 core from a Spirit to its owner's Reserve",
-  cands: c => [...c.p.spirits, ...c.opp.spirits.filter(t => !fxImmune(c.opp, t))].filter(t => t.cores > 1),
+  cands: c => [...c.p.spirits, ...c.opp.spirits.filter(t => !fxImmune(c.opp, t))].filter(t => totalCores(t) > 1),
   can: c => FX_ACTIONS.SPIRIT_BUT_ONE_TO_RESERVE.cands(c).length > 0,
   run: async c => {
     const L = FX_ACTIONS.SPIRIT_BUT_ONE_TO_RESERVE.cands(c); if (!L.length) { c.ctx.did = false; return; }
     const t = c.p.cpu ? (L.filter(s => c.opp.spirits.includes(s)).sort((x, y) => y.cores - x.cores)[0] || L[0]) : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a Spirit to leave with one core (glowing).`);
     if (!t) { c.ctx.did = false; return; }
     const own = c.p.spirits.includes(t) ? c.p : c.opp;
-    const m = Math.min(t.cores - 1, coreTakeCap(own, t, t.cores - 1)); if (m <= 0) { c.ctx.did = false; return; }
-    coreEvN(own, t.uid, 'reserve', m, false); t.cores -= m; own.reserve.n += m;
+    const m = await takeFx(own, t, totalCores(t) - 1, 'reserve'); if (!m) { c.ctx.did = false; return; }
     log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(own)} ${CARDS[t.id].name} go to the Reserve.`); checkDepletion(own); io.view({ type: 'board' });
   } };
 
@@ -442,7 +440,7 @@ FX_ACTIONS.RESERVE_TRASH_MIRROR = {
     else { const btn = []; for (let j = 0; j <= cap; j++) btn.push({ label: String(j), cls: j ? 'primary' : 'blue', value: j }); n = await ask({ title: `✨ ${esc(_nm(c))}`, html: 'How many cores from your Reserve to your Trash?', buttons: btn }, c.p.key) || 0; }
     if (n <= 0) { c.ctx.did = false; return; }
     c.p.reserve.n -= n; c.p.trashCores.n += n;
-    const m = Math.min(n, c.opp.reserve.n); c.opp.reserve.n -= m; c.opp.trashCores.n += m;
+    const m = reserveToTrash(c.opp, n);
     c.ctx.did = true; log(`${_nm(c)}: ${n} core${n === 1 ? '' : 's'} from ${poss(c.p)} Reserve and ${m} from ${poss(c.opp)} Reserve go to the Trash.`); io.view({ type: 'board' });
   } };
 
@@ -493,15 +491,6 @@ FX_ACTIONS.SELF_CORE_REFRESH = {
   M.txt = a => a.perMatchSpirit ? 'send cards from the top of the opposing Deck to the Trash, one for each matching Spirit you control' : mTxt(a);
   M.run = async (c, a) => { if (a.perMatchSpirit == null) return mRun(c, a); const n = cnt(c, a); if (!n) { c.ctx.did = false; return; } return mRun(c, { do: 'MILL_OPP', n }); };
 })();
-/* v350 DESTROY_EVERY match: "Destroy every opposing Cost 11 or less Brave Spirit" (match {hasBrave:true}) */
-(() => {
-  const D = FX_ACTIONS.DESTROY_EVERY, dChk = D.chk, dRun = D.run;
-  D.chk = a => a.match != null ? (a.opposing === true && hasMatch(a.match) && dChk((({ match, ...r }) => r)(a)) && Object.keys(a).every(k => ['do', 'bpLe', 'costLe', 'costIs', 'opposing', 'noBraveCost', 'match', 'if'].includes(k))) : dChk(a);
-  D.run = async (c, a) => { if (a.match == null) return dRun(c, a);
-    const hit = s => (a.bpLe != null ? bpOf(s) <= a.bpLe : a.costLe != null ? ccost(CARDS[s.id], s, a.noBraveCost) <= a.costLe : ccost(CARDS[s.id], s, a.noBraveCost) === a.costIs) && fxMatch(CARDS[s.id], a.match, s);
-    for (const s of c.opp.spirits.filter(hit)) removeSpirit(c.opp, s, 'destroyed', true);
-    checkDepletion(c.opp); };
-})();
 /* v352 DESTROY_BRAVE: "Destroy a Brave on an opposing Brave Spirit." The chosen opposing Spirit keeps its cores; its combined Brave card goes to its owner's Trash. Protected Spirits (fxImmune) cannot be chosen; ctx.did = false when there is none. */
 Object.assign(FX_ACTIONS, {
   DESTROY_BRAVE: { chk: a => Object.keys(a).every(k => ['do', 'if', 'bpLeSelf', 'loose'].includes(k)) && (a.bpLeSelf == null || a.bpLeSelf === true) && (a.loose == null || a.loose === true), txt: a => `destroy a Brave on an opposing Brave Spirit${a && a.bpLeSelf ? " with BP equal or inferior to this Spirit's" : ''}`,
@@ -511,7 +500,7 @@ Object.assign(FX_ACTIONS, {
       const t = c.p.cpu ? L.slice().sort((a, b) => bpOf(b) - bpOf(a))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Brave Spirit whose Brave is destroyed (glowing).`);
       if (t && a.loose && !t.brave) { t.noRemain = true; removeSpirit(c.opp, t, 'destroyed', true); delete t.noRemain; checkDepletion(c.opp); return; }      // v686 loose: "an opposing Brave", a Brave in Spirit state too
       if (!t || !t.brave) { c.ctx.did = false; return; }
-      const b = t.brave; t.brave = null; for (const h of braveHosts(c.opp, b)) h.brave = null; c.opp.trash.push(b); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} is destroyed.`); checkDepletion(c.opp); } },
+      const b = await pickBrave(c, t); for (const h of braveHosts(c.opp, b)) dropBrave(h, b); c.opp.trash.push(b); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} is destroyed.`); checkDepletion(c.opp); } },
 });
 wrapImmunity(Object.values(FX_ACTIONS));   // the actions above are defined after 02k: LO01
 // v385/v386: attack an opposing Spirit instead of the Life (moved here from 02p, size cap)
@@ -542,10 +531,10 @@ FX_ACTIONS.OWN_NEXUS_CORE_TO_VOID = {
 
 /* v330+ NEXUS_LOCK {costLe}: "until your next Start Step, the effects of every opposing Cost N or less Nexus can't activate" (flag on the locking player, cleared in beginTurn of that player; read by `activatable` and `fxEntries`). */
 FX_ACTIONS.NEXUS_LOCK = {
-  chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'lv1', 'battle'].includes(k)) && (a.battle == null || (a.battle === true && a.lv1 === true)) && (a.lv1 === true ? a.costLe == null : Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20),      // v617 lv1: only the [LV1] effects
-  txt: a => a.battle ? 'during this battle, the effects of every opposing LV1 Nexus can\'t activate' : `until your next Start Step, the ${a.lv1 ? 'LV1 effects of every opposing' : `effects of every opposing Cost ${a.costLe} or less`} Nexus can't activate`,
+  chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'lv1', 'battle', 'gw'].includes(k)) && (a.battle == null || (a.battle === true && (a.lv1 === true) !== (a.gw === true))) && (a.gw == null || a.battle === true) && (a.lv1 === true || a.gw === true ? a.costLe == null : Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20),      // v617 lv1: only the [LV1] effects
+  txt: a => a.battle ? 'during this battle, the effects of every opposing ' + (a.gw ? 'Grandwalker' : 'LV1') + ' Nexus can\'t activate' : `until your next Start Step, the ${a.lv1 ? 'LV1 effects of every opposing' : `effects of every opposing Cost ${a.costLe} or less`} Nexus can't activate`,
   can: () => true,
-  run: async (c, a) => { if (a.battle) { c.p.nexusLockB = { b: G.battleNo, not: c.opp.nexus.filter(n => fxImmune(c.opp, n, c)).map(n => n.uid) }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: the effects of every opposing LV1 Nexus can't activate during this battle.`); return; } if (a.lv1) { c.p.nexusLockLv1 = true; c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Nexus LV1 effects can't activate until ${poss(c.p)} next Start Step.`); return; } c.p.nexusLockLe = Math.max(c.p.nexusLockLe == null ? -1 : c.p.nexusLockLe, a.costLe); c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Cost ${a.costLe} or less Nexus effects can't activate until ${poss(c.p)} next Start Step.`); } };
+  run: async (c, a) => { if (a.battle) { c.p.nexusLockB = { b: G.battleNo, gw: !!a.gw, not: c.opp.nexus.filter(n => fxImmune(c.opp, n, c)).map(n => n.uid) }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: the effects of every opposing ${a.gw ? 'Grandwalker' : 'LV1'} Nexus can't activate during this battle.`); return; } if (a.lv1) { c.p.nexusLockLv1 = true; c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Nexus LV1 effects can't activate until ${poss(c.p)} next Start Step.`); return; } c.p.nexusLockLe = Math.max(c.p.nexusLockLe == null ? -1 : c.p.nexusLockLe, a.costLe); c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Cost ${a.costLe} or less Nexus effects can't activate until ${poss(c.p)} next Start Step.`); } };
 
 /* v398 LIFE_SYMBOL_SHIELD {symbolsGe, battle?}: "during this battle/turn, your Life can't be reduced by the attacks of opposing Spirits/Ultimates with N symbols or more" (BS75-069 Charged Crystal Cave) */
 FX_ACTIONS.LIFE_SYMBOL_SHIELD = { chk: a => ((Number.isInteger(a.symbolsGe) && a.symbolsGe >= 1 && a.symbolsGe <= 5) || (a.printed === true && a.symbolsGe == null)) && (a.battle == null || a.battle === true),      // v592 printed: "... by opposing Spirits/Ultimates with printed effects"
@@ -557,19 +546,18 @@ FX_ACTIONS.LIFE_SYMBOL_SHIELD = { chk: a => ((Number.isInteger(a.symbolsGe) && a
 FX_ACTIONS.CANT_AB_UNPREVENTABLE = { chk: () => true, txt: () => "during this turn, your Can't Attack/Block effects can't be prevented by opposing effects", can: () => true,
   run: async c => { c.p.cantAbFree = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.p)} Can't Attack/Block effects can't be prevented this turn.`); } };
 
-const canPursuit = (p, s) => !s.heavy && flagActive(p, 'PURSUIT', s);      // v408 "This exhausted Spirit can heavy exhaust to attack"
+const canPursuit = (p, s) => attackAgain(s) || !s.heavy && flagActive(p, 'PURSUIT', s);      // v408 "This exhausted Spirit can heavy exhaust to attack"
 /* v410 OPP_CORES_DOWN_TO_SELF: "Send cores from an opposing Spirit to the Reserve until the number of cores on that Spirit is the same as this Spirit's" (BS53-020). */
 FX_ACTIONS.OPP_CORES_DOWN_TO_SELF = {
   chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => "send cores from an opposing Spirit to the Reserve until it has as many cores as this Spirit",
-  cands: c => c.opp.spirits.filter(t => t.cores > c.src.cores && !fxImmune(c.opp, t)),
+  cands: c => c.opp.spirits.filter(t => totalCores(t) > totalCores(c.src) && !fxImmune(c.opp, t)),
   can: c => FX_ACTIONS.OPP_CORES_DOWN_TO_SELF.cands(c).length > 0,
   run: async c => {
     const L = FX_ACTIONS.OPP_CORES_DOWN_TO_SELF.cands(c); if (!L.length) { c.ctx.did = false; return; }
-    const t = c.p.cpu ? L.slice().sort((x, y) => (y.cores - c.src.cores) - (x.cores - c.src.cores))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap the opposing Spirit to lower to ${c.src.cores} core(s) (glowing).`);
+    const t = c.p.cpu ? L.slice().sort((x, y) => totalCores(y) - totalCores(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap the opposing Spirit to lower to ${totalCores(c.src)} core(s) (glowing).`);
     if (!t) { c.ctx.did = false; return; }
-    const m = Math.min(t.cores - c.src.cores, coreTakeCap(c.opp, t, t.cores - c.src.cores)); if (m <= 0) { c.ctx.did = false; return; }
-    coreEvN(c.opp, t.uid, 'reserve', m, false); t.cores -= m; c.opp.reserve.n += m;
+    const m = await takeFx(c.opp, t, totalCores(t) - totalCores(c.src), 'reserve'); if (!m) { c.ctx.did = false; return; }
     log(`${_pn(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`);
     checkDepletion(c.opp); io.view({ type: 'board' });
   } };

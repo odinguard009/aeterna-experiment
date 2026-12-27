@@ -112,5 +112,68 @@
     "raw": "[LV3] (When Attacks) By discarding two \"MechaGodzilla\"/\"Type-3 Kiryu\" from your Hand, destroy an opposing Spirit/Ultimate."
    }
   ]
+ },
+ {
+  "id": "PC11-X03",
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "Godzilla"
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "allTargets": true,
+     "each": 1,
+     "untilOne": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_NO_DISCARD",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "noSoul": true
+    },
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "n": 1,
+      "attacking": true,
+      "then": {
+       "do": "DESTROY",
+       "bpLeSelf": true
+      }
+     }
+    ]
+   }
+  ]
  }
 ]

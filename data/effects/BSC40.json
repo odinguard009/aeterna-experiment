@@ -1329,14 +1329,14 @@
      }
     ]
    }
-  ]
+  ],
+  "caSoul": true
  },
  {
   "id": "BSC40-CX02",
   "fxComplete": false,
   "residual": [
    "[Teams: Pretty Animals/Twilight Gothic]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
    "When your Yellow-only \"Deck-revealing effect\" activates, your counter +1. Also, once per turn, if your \"［Together Forever］Rias Urovorun\" isn't sent to the Trash this turn, you can put a core from the Void to this Spirit.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -1345,7 +1345,63 @@
   "overCount": {
    "count": 6,
    "bp": 6000
-  }
+  },
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "BSC40-X02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROYED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "state": "refreshed",
+    "oppLife": true
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "actions": [
+     {
+      "do": "OPP_DISCARD",
+      "n": 1
+     }
+    ],
+    "self": true,
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "team": "Absolutes"
+    },
+    "fx": {
+     "trigger": "STATIC",
+     "flag": "REMAIN_DESTROYED",
+     "to": "self",
+     "state": "refreshed",
+     "oppLife": true
+    },
+    "if": {
+     "oppTurn": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC40-X03",

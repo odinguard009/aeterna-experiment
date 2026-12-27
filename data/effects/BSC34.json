@@ -27,7 +27,22 @@
   "id": "BSC34-019",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "Apollon's Shooting Stardragon Temple",
+      "Grandwalker Apollon",
+      "The FlameWheelContractor Apollon",
+      "Zodiacwalker Apollon"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -41,7 +56,18 @@
   "id": "BSC34-020",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Osiris"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -55,7 +81,15 @@
   "id": "BSC34-021",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -70,7 +104,15 @@
   "id": "BSC34-022",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -85,7 +127,15 @@
   "id": "BSC34-023",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -99,7 +149,15 @@
   "id": "BSC34-024",
   "brave": {
    "bp": 4000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

@@ -1,10 +1,125 @@
 [
  {
+  "id": "BSC16-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Ran Blasear"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "to": "own",
+    "bp": 2000,
+    "match": {
+     "name": [
+      "Seina Ryumin",
+      "Noa Fleur"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC16-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Hilda Margaret"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC16-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "ATTACK"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SHOW_UP",
+      "stage": true,
+      "match": {
+       "familyAll": [
+        "Stage Style"
+       ],
+       "name": [
+        "Delis Pertio"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC16-030",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Diva"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -26,7 +141,12 @@
   "id": "BSC16-031",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -38,7 +158,12 @@
   "id": "BSC16-032",
   "brave": {
    "bp": 2000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

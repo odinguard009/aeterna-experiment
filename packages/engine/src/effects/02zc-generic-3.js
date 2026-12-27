@@ -1,13 +1,13 @@
 /* Generic triggers, conditions and actions added for the BS60+ card input of v0.278.0 (schema 672). */
 /* Which triggers an effect with zone 'hand' / 'trash' may have: read by the parser (02c) and by collectFx (02d). A function, so that it works while the parts load. */
 function zoneHas(zone, trigger) {
-  if (zone === 'soul') return trigger === 'SHOWED_UP' || trigger === 'COUNTER_UP';      // v673 a Contract card that works in the Soul State
+  if (zone === 'soul') return trigger === 'SHOWED_UP' || ['COUNTER_UP', 'ACTIVATE', 'OPP_MILLED', 'OPP_BANISHED'].includes(trigger);      // v673 a Contract card that works in the Soul State
   const both = ['ALLY_BLOCKED', 'ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
-  return both.includes(trigger) || (zone === 'hand' ? ['SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE']).includes(trigger);
+  return both.includes(trigger) || (zone === 'hand' ? ['ACCEL_USED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS', 'OPP_UT_HIT', 'OPP_FREE_SUMMON'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE', 'OPP_UT_HIT']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
-const zoneHears = (p, trigger, s) => fieldList(p).concat(s || []).some(f => fxEntries(f).some(({ e }) => e.trigger === trigger && !e.zone))
-  || [['hand', p.hand], ['trash', p.trash], ['mirage', p.mirage && p.mirage.mirage ? [p.mirage] : []]].some(([z, L]) => L.some(h => (CARDS[h.id].effects || []).some(e => e.trigger === trigger && e.zone === z)));
+const zoneHears = (p, trigger, s) => fieldList(p).concat(s || []).some(f => fxEntries(f).some(({ e }) => (e.trigger === trigger || (trigger === 'OPP_DIED' && e.trigger === 'OPP_KILLED')) && !e.zone))
+  || [['hand', p.hand], ['trash', p.trash], ['soul', p.soulState], ['mirage', p.mirage && p.mirage.mirage ? [p.mirage] : []]].some(([z, L]) => L.some(h => (CARDS[h.id].effects || []).some(e => e.trigger === trigger && e.zone === z)));
 
 FX_TRIGGERS.push('OPP_MILLED');
 /* ALLY_UNBLOCKED {self|match|other}: "when it isn't blocked": no block was declared against your attack; before the Life is reduced, so symbols gained here count (also when the Life can't be reduced). */
@@ -31,13 +31,13 @@ async function banishSummonOffer(p, inst) {
 }
 
 /* SUMMON_THIS {payN?}: "you can summon this card": from the Hand or the Trash, paying its cost (payN = paying N cost instead) */
-FX_ACTIONS.SUMMON_THIS = { chk: a => (a.payN == null || (Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 9)) && (a.free == null || (a.free === true && a.payN == null)) && (a.reduceAll == null || (a.reduceAll === true && a.payN == null && !a.free)) && Object.keys(a).every(k => ['do', 'if', 'payN', 'free', 'reduceAll'].includes(k)),
+FX_ACTIONS.SUMMON_THIS = { chk: a => (a.payN == null || (Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 9)) && (a.free == null || (a.free === true && a.payN == null)) && (a.soul == null || (a.soul === true && !a.free)) && (a.reduceAll == null || (a.reduceAll === true && a.payN == null && !a.free)) && Object.keys(a).every(k => ['do', 'if', 'payN', 'free', 'reduceAll', 'soul'].includes(k)),
   costN: (c, a) => a.payN != null ? a.payN : a.reduceAll ? reducedCost(CARDS[c.src.id]) : effCost(c.p, CARDS[c.src.id]),      // reduceAll: "fulfilling all its reduction symbols"
-  txt: a => a.free ? 'summon this card without paying the cost' : `summon this card (paying ${a.payN != null ? a.payN + ' cost' : 'its cost'})`, zone: c => [c.p.hand, c.p.trash].find(z => z.includes(c.src)),
+  txt: a => a.free ? 'summon this card without paying the cost' : `summon this card (paying ${a.payN != null ? a.payN + ' cost' : 'its cost'}${a.soul ? ', the Soul Core included' : ''})`, zone: c => [c.p.hand, c.p.trash].find(z => z.includes(c.src)),
   can: (c, a) => !!FX_ACTIONS.SUMMON_THIS.zone(c) && (a.free ? canPlaceFree(c.p, c.src) : canPlaceN(c.p, c.src, FX_ACTIONS.SUMMON_THIS.costN(c, a))),
   run: async (c, a) => {
     c.ctx.did = false; if (!FX_ACTIONS.SUMMON_THIS.can(c, a)) return;
-    const z = FX_ACTIONS.SUMMON_THIS.zone(c), t = z === c.p.trash; if (t) { removeFrom(z, c.src); c.p.hand.push(c.src); }
+    const z = FX_ACTIONS.SUMMON_THIS.zone(c), t = z !== c.p.hand; if (t) { removeFrom(z, c.src); c.p.hand.push(c.src); }
     if (a.free ? await summonFree(c.p, c.src) : await summonPaid(c.p, c.src, { costN: FX_ACTIONS.SUMMON_THIS.costN(c, a) })) c.ctx.did = true; else if (t) { removeFrom(c.p.hand, c.src); z.push(c.src); }
   } };
 /* SELF_TO_REMOVED: "put this card (from the Hand, or as it leaves the Field) onto the Removed Zone" */
@@ -105,7 +105,7 @@ FX_ACTIONS.BOUNCE_BRAVE = { chk: a => Object.keys(a).every(k => ['do', 'if', 'ma
     const L = FX_ACTIONS.BOUNCE_BRAVE.cands(c); c.ctx.did = false; if (!L.length) return;
     const t = c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Brave Spirit whose Brave returns to the Hand (glowing).`);
     if (!t || !t.brave) return;
-    const b = t.brave; t.brave = null; for (const h of braveHosts(c.opp, b)) h.brave = null;
+    const b = await pickBrave(c, t); for (const h of braveHosts(c.opp, b)) dropBrave(h, b);
     c.opp.hand.push(b); handUp(c.opp, 1); c.ctx.did = true; log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} returns to the Hand.`); checkDepletion(c.opp); io.view({ type: 'board' });
   } };
 /* OPP_HAND_DISCARD_LOOK match: "look at the entire opposing Hand and discard a <match> card from among them" */
@@ -158,7 +158,7 @@ const STATIC_PARSE = {
   NO_RETURN: (e, o) => { if (e.returnBy == null) return null; if (!Array.isArray(e.returnBy) || !e.returnBy.length || !e.returnBy.every(x => ['Spirit', 'Ultimate', 'Brave', 'Nexus', 'Magic'].includes(x))) return '"returnBy" is a list of card types'; o.returnBy = e.returnBy; return null; },
   FX_PIERCE: (e, o) => { if (!Array.isArray(e.kind) || !e.kind.length || !e.kind.every(x => x in PIERCE_KIND)) return '"kind" is a list of ' + Object.keys(PIERCE_KIND).join(', '); if (!pierceBy(e.by)) return '"by" is heavy, ultra, armor, all or a match'; if (e.to === 'own' && !hasMatch(e.match)) return '"to":"own" needs a "match"';
     o.kind = e.kind; o.by = e.by; o.to = e.to === 'own' ? 'own' : 'self'; if (e.match) o.match = e.match; },
-  NO_BLOCK_BY: (e, o) => { const r = noBlockSpec(e); if (r) return r; if (!hasMatch(e.match)) return 'needs a "match"'; o.match = e.match; if (e.lvIn) o.lvIn = e.lvIn; if (e.onlyLv) o.onlyLv = e.onlyLv; },
+  NO_BLOCK_BY: (e, o) => { const r = noBlockSpec(e); if (r) return r; if (!hasMatch(e.match)) return 'needs a "match"'; o.match = e.match; if (e.any === true) o.any = true; if (e.lvIn) o.lvIn = e.lvIn; if (e.onlyLv) o.onlyLv = e.onlyLv; },
   LIFE_SAFE_CORES: (e, o) => { if (e.costLe != null) { if (!Number.isInteger(e.costLe) || e.costLe < 0 || e.costLe > 20) return '"costLe" must be 0-20'; o.costLe = e.costLe; if (e.both === true) o.both = true; return; } if (!Number.isInteger(e.coresGe) || e.coresGe < 1 || e.coresGe > 9) return '"coresGe" must be 1-9'; o.coresGe = e.coresGe; },
   SHOW_UP_ALSO: (e, o) => {
     if (!hasMatch(e.match)) return 'needs a "match"';
@@ -257,9 +257,9 @@ const fxNamed = (card, w) => cardHasKeyword(card, w) || (w === 'High Speed' && c
   || (FX_NAMED_RE[w] || (FX_NAMED_RE[w] = new RegExp("(?:^|\\n|[\\])}-] ?|\\{\\{)(?:[A-Z][\\w'-]* )*(?:[A-Z]\\w*-)?" + (w === 'High Speed' ? '(?:High Speed|Swift)' : w.replace(/[^A-Za-z ]/g, '')) + '(?:(?: -)? [A-Z]\\w*)*\\s*(?:\\(|\\||\\}\\}|\\n|$|:)'))).test(card.desc || card.text || '');
 /* "your <match> Spirits can't be blocked by opposing LV<lvIn> Spirits" / "can only be blocked by opposing LV<onlyLv> Spirits" (then an Ultimate can't block either):
    action NO_BLOCK_TURN {match, lvIn | onlyLv, all?}: during this turn, one Spirit you choose or (all) every one, also those summoned later; STATIC NO_BLOCK_BY {match, lvIn | onlyLv}: while the card is on the Field. */
-const noBlockSpec = a => { const L = a.lvIn || a.onlyLv; return !!a.lvIn === !!a.onlyLv || !Array.isArray(L) || !L.length || !L.every(n => Number.isInteger(n) && n >= 1 && n <= 5) ? 'needs "lvIn" or "onlyLv": a list of levels' : ''; };
+const noBlockSpec = a => { if (a.any === true) return a.lvIn || a.onlyLv ? '"any" goes without levels' : ''; const L = a.lvIn || a.onlyLv; return !!a.lvIn === !!a.onlyLv || !Array.isArray(L) || !L.length || !L.every(n => Number.isInteger(n) && n >= 1 && n <= 5) ? 'needs "lvIn" or "onlyLv": a list of levels' : ''; };
 STATIC_FLAGS.push('NO_BLOCK_BY');
-const noBlockHit = (q, s) => q.onlyLv ? isUlt(s) || !q.onlyLv.includes(lvNo(s)) : !isUlt(s) && q.lvIn.includes(lvNo(s));
+const noBlockHit = (q, s) => q.any ? true : q.onlyLv ? isUlt(s) || !q.onlyLv.includes(lvNo(s)) : !isUlt(s) && q.lvIn.includes(lvNo(s));
 const noBlockLv = (A, att, s) => (A.noBlockTurn || []).some(q => q.turn === G.turnNo && (q.uid != null ? q.uid === att.uid : !isUlt(att) && (!q.match || fxMatch(CARDS[att.id], q.match, att))) && noBlockHit(q, s))
   || fieldList(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NO_BLOCK_BY' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f)) && !isUlt(att) && fxMatch(CARDS[att.id], e.match, att) && fxIf(A, G.p[other(A.key)], e.if || {}, { selfInst: f }) && noBlockHit(e, s)));
 Object.assign(FX_ACTIONS, {
@@ -281,6 +281,7 @@ function nexusLocked(q, f) {
   if (q.nexusOff && q.nexusOff.t === G.turnNo && q.nexusOff.uids.includes(f.uid)) return true;      // NEXUS_OFF
   if (q.fxLockTurn === G.turnNo || (q.nexusLockLe != null && CARDS[f.id].cost <= q.nexusLockLe)) return true;
   const L = q.nexusLockB; if (!L || nxLockBusy || L.b !== G.battleNo || !G.attacker || L.not.includes(f.uid)) return false;
+  if (L.gw) return isGW(f);
   nxLockBusy = true; try { return lvNo(f) === 1; } finally { nxLockBusy = false; }
 }
 

@@ -33,10 +33,10 @@
         "name": [
          "Kaiser Belial"
         ],
-        "family": [
+        "type": "Nexus",
+        "familyAll": [
          "Grandwalker"
-        ],
-        "type": "Nexus"
+        ]
        }
       },
       "then": [
@@ -1112,7 +1112,21 @@
   "id": "CB32-046",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "New Generation Ultraman Arc",
+      "The Giant of Light who Protects the Future, Ultraman Arc",
+      "Ultraman Arc -Arc Eye Sword Equipped-",
+      "Ultraman Arc Galaxy Armor",
+      "Ultraman Arc Luna Armor",
+      "Ultraman Arc Satur Armor",
+      "Ultraman Arc Solis Armor"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1127,7 +1141,17 @@
   "id": "CB32-047",
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "blue"
+     ],
+     "name": [
+      "Ultraman Zero"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1229,7 +1253,6 @@
   "id": "CB32-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "For each counter you have, this Spirit gains +1000 BP. Also, while this Spirit is at 30000 BP or more, it's unaffected by opposing Spirit/Ultimate/Nexus effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -1238,13 +1261,14 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB32-CX02",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
    "(Once per Turn: Same Name) When the \"Core Removal effects\" of your \"Ultraman\" activates, send three cores from an opposing Grandwalker Nexus to the Void, and you draw a card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -1253,13 +1277,14 @@
   "overCount": {
    "count": 2,
    "bp": 2000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CB32-CX03",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
    "When your \"Ultraman\" attacks, you can destroy an opposing Spirit/Ultimate with a cost equal or inferior to that Spirit's.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -1268,7 +1293,24 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "CB32-CX04",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(\"Kaiju\"/\"Seijin\"/\"Belial\"/\"Zetton\" & Cost 3 or more, Enemy & Cost 6 or more)}}",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send three cores from this Nexus to the Void) Your counters +2, and return a Cost 3 or more \"Kaiju\"/\"Belial\"/\"Zetton\"/\"Giga Battle Nizer\" from your Trash to the Hand.",
+   "Contract Field [LV2] (Your Attack Step)",
+   "At the end of the battle of your Cost 5 or more \"Kaiju\"/\"Belial\"/\"Zetton\", you can send a core, besides (Soul Core), from your Trash to any Spirit. Then, (Can't Stack) you can send an opposing Life to the Reserve."
+  ],
+  "contract": true
  },
  {
   "id": "CB32-X01",

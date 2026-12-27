@@ -309,13 +309,48 @@
   "mechanics": [
    "Mirage Drain"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Mirage Drain: Purple/Blue (When Summoned)",
-   "You can set a Purple/Blue card with Mirage effects from your Trash, without paying the cost.",
-   "When you've done so, send a core from any opposing Spirit/Ultimate to the Trash.",
-   "[LV2][LV3] Mirage Trance: Purple/Blue",
-   "Besides (When Deployed) effects, your Purple/Blue Mirage also activates its [LV1]/[LV2] Nexus effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "MIRAGE_SET_TRASH",
+      "match": {
+       "color": [
+        "purple",
+        "blue"
+       ]
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MIRAGE_TRANCE",
+    "to": "self",
+    "colors": [
+     "purple",
+     "blue"
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -829,11 +864,79 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 5 ()}} During Set {{msyn|Machine Beast}} (Your Attack Step) Every \"Machine Beast\" family Spirit you control also activates its (Your/Opposing/Either Attack Step) Mirage effects.",
-   "During Set (Your Attack Step) Every \"Astroblazer\" & \"Machine Beast\" family Spirit you control gains an extra White symbol.",
-   "[LV1][LV2] (When Summoned/Blocks) You can return an opposing Nexus to the deckbottom."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 5,
+   "reduction": {
+    "white": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MIRAGE_SYNCHRO",
+    "zone": "mirage",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Machine Beast"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "zone": "mirage",
+    "to": "own",
+    "color": "white",
+    "n": 1,
+    "match": {
+     "type": "Spirit",
+     "familyAll": [
+      "Astroblazer",
+      "Machine Beast"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "deckBottom"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "deckBottom"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   }
   ]
  },
  {
@@ -1264,7 +1367,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Parvati"
+     ]
+    }
+   ]
   }
  },
  {
@@ -1595,7 +1709,12 @@
   "id": "BS58-TCP01",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1615,7 +1734,12 @@
   "id": "BS58-TCP02",
   "brave": {
    "bp": 7000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

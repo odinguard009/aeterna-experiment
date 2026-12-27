@@ -1,5 +1,153 @@
 [
  {
+  "id": "SD50-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Kitaouji Sakura"
+       ],
+       "familyAll": [
+        "Stage Style"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD50-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 12000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD50-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "ADVENT_CARD",
+         "who": {
+          "type": "Spirit",
+          "name": [
+           "Kanzaki Mizuki"
+          ]
+         },
+         "onto": "self"
+        }
+       ],
+       [
+        {
+         "do": "EVOLVE",
+         "match": {
+          "type": "Spirit",
+          "name": [
+           "Kanzaki Mizuki"
+          ],
+          "familyAll": [
+           "Stage Style"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD50-CP05",
   "fxComplete": true,
   "magic": {

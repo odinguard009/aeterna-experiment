@@ -49,7 +49,7 @@ test('V04 parse: overCount needs a count 1-30 and a Spirit; oc:true needs to be 
   assert.match(await g.page.evaluate(() => BS.parseEffects([{ trigger: 'ATTACKS', oc: 'yes', actions: [{ do: 'DRAW', n: 1 }] }]).error), /oc/);
 });
 test('V05 the built-in Yaj-Veda (BS76-060) is now registered as a Brave (complete since v0.35)', async () => {
-  const r = await g.page.evaluate(() => { const c = BS.CARDS['BS76-060']; return c && [c.type, c.brave.bp, c.brave.family, c.levels, c.partial]; });
+  const r = await g.page.evaluate(() => { const c = BS.CARDS['BS76-060']; return c && [c.type, c.brave.bp, c.brave.on[0].fam, c.levels, c.partial]; });
   assert.deepEqual(r, ['Brave', 5000, ['Ancient Dragon', 'Creation'], [{ cores: 1, bp: 2000 }], false]);
 });
 test('V06 the Over Count Spirits of BS75/BS76 carry their OC condition', async () => {
@@ -126,7 +126,7 @@ test('V21 Hand buttons: a Brave with no level data offers only the combined summ
 });
 test('V22 Hand buttons: the combined summon is disabled when no Spirit meets the condition', async () => {
   const r = await ev(`P.cpu = false; sp('B-OTH'); const b = hd('B-SW0'); const x = BS.handButtons(P, b).find(y => y.value === 'brave'); return [x.dis, x.label];`);
-  assert.equal(r[0], true); assert.match(r[1], /Brave condition/);
+  assert.equal(r[0], true); assert.match(r[1], /combine condition/);
 });
 test('V23 CPU: combines a Brave from the Hand with its strongest fitting Spirit', async () => {
   const r = await ev(`sp('B-LOW'); const d = sp('B-DRG', P, 3), b = hd('B-SW0'); await BS.cpuBrave(P); return [d.brave === b, P.hand.includes(b)];`);

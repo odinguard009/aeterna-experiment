@@ -29,12 +29,12 @@ const FX_COND2 = {
   onlyOwn: { ok: v => !!v && ['Spirit', 'Nexus'].includes(v.type) && hasMatch(v.match), is: (o, v) => {
     const L = v.type === 'Nexus' ? o.nexus : o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit'), o.spirits.flatMap(s => s.under || []));
     return L.length > 0 && L.every(s => fxMatch(CARDS[s.id], v.match, s)); } },
-  haveAny: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).flatMap(s => s.brave ? [s, s.brave] : [s]).concat(o.mirage ? [o.mirage] : []).some(s => fxMatch(CARDS[s.id], v, s)) },
+  haveAny: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).flatMap(s => [s, ...bravesOf(s)]).concat(o.mirage ? [o.mirage] : []).some(s => fxMatch(CARDS[s.id], v, s)) },
   /* v673 haveSoul: like haveAny, Spirits only, with the Soul State; nameTotal {n, match}: matching cards on the Field, in the Trash and under Spirits together; selfIs / selfBraved: the card with the effect */
   haveSoul: { ok: v => hasMatch(v), is: (o, v) => o.spirits.concat(o.soulState.filter(s => CARDS[s.id].type === 'Spirit')).some(s => fxMatch(CARDS[s.id], v, s)) },
   nameTotal: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v) => fieldList(o).flatMap(s => [s].concat(s.under || [])).concat(o.trash).filter(s => fxMatch(CARDS[s.id], v.match)).length >= v.n },
   selfIs: { ok: v => hasMatch(v), is: (o, v, x) => !!(x && x.selfInst && CARDS[x.selfInst.id]) && fxMatch(CARDS[x.selfInst.id], v, x.selfInst) },
-  selfBraved: { ok: v => typeof v === 'boolean' || hasMatch(v), is: (o, v, x) => { const f = x && x.selfInst; return typeof v === 'boolean' ? !!(f && f.brave) === v : !!f && [f.brave, f.braveL, f.braveR].some(b => b && fxMatch(CARDS[b.id], v, b)); } },      // v691 a match: "while combined with <name>"
+  selfBraved: { ok: v => typeof v === 'boolean' || hasMatch(v), is: (o, v, x) => { const f = x && x.selfInst; return typeof v === 'boolean' ? !!(f && f.brave) === v : !!f && bravesOf(f).some(b => fxMatch(CARDS[b.id], v, b)); } },      // v691 a match: "while combined with <name>"
   /* v691 soulNexus <match>: a Nexus of yours on the Field or in the Soul State */
   soulNexus: { ok: v => hasMatch(v), is: (o, v) => o.nexus.concat(o.soulState.filter(s => CARDS[s.id].type === 'Nexus')).some(s => fxMatch(CARDS[s.id], v, s)) },
   viaFxOf: { ok: v => hasMatch(v), is: (o, v, x) => { const s = x && 'fxSrc' in x ? x.fxSrc : FX_CUR && FX_CUR.p === o ? FX_CUR.src : null; return !!s && !!CARDS[s.id] && fxMatch(CARDS[s.id], v, s); } },      // "when an effect of your <match> sets a Burst"
@@ -55,10 +55,10 @@ const FX_COND2 = {
   legacyMatchGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v, x) => !!x && !!x.selfInst && (x.selfInst.legacyN || 0) >= v.n && (x.selfInst.legacyCards || []).filter(id => fxMatch(CARDS[id], v.match)).length >= v.n },      // v671 "if you banished N or more <X> cards via this Legacy"
   legacyFam: { ok: v => typeof v === 'string' && !!v, is: (o, v, x) => !!x && !!x.selfInst && (x.selfInst.legacyN || 0) > 0 && (x.selfInst.legacyCards || []).some(id => (CARDS[id].families || []).includes(v)) },
   pickedMatch: { ok: v => hasMatch(v), is: (o, v, x) => !!x && !!x.picked && fxMatch(CARDS[x.picked.id], v, x.picked) },
-  ownBraveColor: { ok: v => COLORS.includes(v), is: (o, v) => fieldList(o).some(s => [s, s.brave].some(b => b && CARDS[b.id].type === 'Brave' && ccolors(CARDS[b.id], b).includes(v))) },      // v671 "if you have a <color> Brave": combined or in Spirit state
+  ownBraveColor: { ok: v => COLORS.includes(v), is: (o, v) => fieldList(o).some(s => [s, ...bravesOf(s)].some(b => b && CARDS[b.id].type === 'Brave' && ccolors(CARDS[b.id], b).includes(v))) },      // v671 "if you have a <color> Brave": combined or in Spirit state
   battleBlocked: { ok: v => typeof v === 'boolean', is: (o, v) => (!!G && G.blockedNo === G.battleNo) === v },      // v671 "at the end of a blocked battle"
   setGe: { ok: v => Number.isInteger(v) && v >= 1 && v <= 3, is: (o, v) => (o.burst ? 1 : 0) + (o.mirage && o.mirage !== o.burst ? 1 : 0) >= v },      // v671 "if you have N or more cards set": the Burst and the Mirage
-  fieldGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v) => [...new Set(fieldList(o).flatMap(s => [s, s.brave]))].filter(b => b && fxMatch(CARDS[b.id], v.match, b)).length >= v.n },      // v672 "if you have N or more <X> cards in total": combined Braves count
+  fieldGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && hasMatch(v.match), is: (o, v) => [...new Set(fieldList(o).flatMap(s => [s, ...bravesOf(s)]))].filter(b => b && fxMatch(CARDS[b.id], v.match, b)).length >= v.n },      // v672 "if you have N or more <X> cards in total": combined Braves count
   symbolAny: { ok: v => Array.isArray(v) && v.length >= 1 && v.every(k => COLORS.includes(k)), is: (o, v) => v.some(k => (symbolsOn(o)[k] || 0) >= 1) },      // v671 "if you have a Red/Purple/Yellow symbol"
   destroyedBpLe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && x.destroyedBp != null && x.destroyedBp <= v },      // v673 "if this effect destroyed a target with BP N or less"
   pickedBpGe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && !!x.picked && o.spirits.includes(x.picked) && bpOf(x.picked) >= v },
@@ -229,13 +229,13 @@ FX_ACTIONS.EXHAUST_OWN_NEXUS = { chk: a => Object.keys(a).every(k => ['do', 'if'
     const L = FX_ACTIONS.EXHAUST_OWN_NEXUS.cands(c, a), t = !L.length ? null : c.p.cpu ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap one of your Nexuses to exhaust (glowing).`);
     if (!t) { c.ctx.did = false; return; } t.exhausted = true; log(`${_nm(c)}: ${CARDS[t.id].name} is exhausted.`); io.view({ type: 'board' });
   } };
-/* OPP_CORES_TO_RESERVE soulToo: true = "(The opponent chooses which core to send)" without "besides (Soul Core)": the Soul Core goes when no normal core is left, so a
+/* OPP_CORES_TO_RESERVE soulToo: true (the default since 2026-12-27, kept for older data) = "(The opponent chooses which core to send)" without "besides (Soul Core)": the Soul Core goes when no normal core is left, so a
    Spirit that holds only the Soul Core can be targeted and depleted. The opponent is assumed to keep the Soul Core as long as possible.
    v669 pool: N (instead of each) = "a total of N cores from up to <targets> Spirits"; drawOne: "if any is depleted, draw a card" (one card, not one per target). */
 (() => {
-  const O = FX_ACTIONS.OPP_CORES_TO_RESERVE, chk = O.chk, cands = O.cands, can = O.can, run = O.run, txt = O.txt, KEYS = ['do', 'if', 'may', 'cost', 'soulToo', 'pool', 'drawOne', 'targets', 'each', 'costLe', 'coresLe', 'exhaustedOnly', 'blockerOnly', 'fighting', 'keepOne', 'untilOne', 'eachPer', 'eachLegacy'];
+  const O = FX_ACTIONS.OPP_CORES_TO_RESERVE, chk = O.chk, cands = O.cands, can = O.can, run = O.run, txt = O.txt, KEYS = ['do', 'if', 'may', 'cost', 'soulToo', 'noSoul', 'pool', 'drawOne', 'targets', 'each', 'costLe', 'coresLe', 'exhaustedOnly', 'blockerOnly', 'fighting', 'keepOne', 'untilOne', 'eachPer', 'eachLegacy'];
   const own = a => !!a && (!!a.soulToo || a.pool != null || !!a.drawOne), strip = a => { const o = Object.assign({ each: 1 }, a); delete o.soulToo; delete o.pool; delete o.drawOne; return o; };
-  const has = (t, a) => a.soulToo ? totalCores(t) : t.cores, floor = a => a.untilOne || a.keepOne ? 1 : 0;
+  const has = (t, a) => fxCores(t, a), floor = a => a.untilOne || a.keepOne ? 1 : 0;
   O.chk = a => !own(a) ? chk(a) : [a.soulToo, a.drawOne].every(v => v == null || v === true) && (a.pool == null || (Number.isInteger(a.pool) && a.pool >= 1 && a.pool <= 7 && a.each == null && !a.untilOne)) && Object.keys(a).every(k => KEYS.includes(k)) && Number.isInteger(a.targets) && a.targets >= 1 && a.targets <= 4 && chk(Object.assign(strip(a), a.untilOne ? { targets: 1 } : {}));
   O.txt = a => !own(a) ? txt(a) : a.pool != null ? `send a total of ${a.pool} cores from up to ${a.targets} opposing ${a.costLe != null ? 'Cost ' + a.costLe + ' or less ' : ''}Spirits to the Reserve${a.drawOne ? '; if any is depleted, draw a card' : ''}` : txt(strip(a)) + (a.drawOne ? '; if any is depleted, draw a card' : '');
   O.cands = (c, a) => !own(a) ? cands(c, a) : c.opp.spirits.filter(t => has(t, a) > 0 && totalCores(t) > floor(a) && !fxImmune(c.opp, t) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (a.coresLe == null || totalCores(t) <= a.coresLe)
@@ -253,9 +253,8 @@ FX_ACTIONS.EXHAUST_OWN_NEXUS = { chk: a => Object.keys(a).every(k => ['do', 'if'
     }
     for (const [t, n] of amount) {
       if (n < 1) continue;
-      const m = Math.min(n, t.cores), soul = n > m && !!t.soul;
-      coreEvN(c.opp, t.uid, 'reserve', m, soul); t.cores -= m; c.opp.reserve.n += m; if (soul) { t.soul = false; c.opp.reserve.soul = true; }
-      moved += n; log(`${_nm(c)}: ${n} core${n === 1 ? '' : 's'}${soul ? ' (with the Soul Core)' : ''} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`);
+      if (!await takeFx(c.opp, t, n, 'reserve', a)) continue;
+      moved += n; log(`${_nm(c)}: ${n} core${n === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`);
     }
     if (!moved) { c.ctx.did = false; return; }
     checkDepletion(c.opp);
@@ -402,7 +401,7 @@ FX_ACTIONS.EITHER_SIDE = {
     if (done.length) c.ctx.did = true; io.view({ type: 'board' });
   } };
 /* moved from 02p (part size limit) */
-async function payBlockTax(D, att, s) {                // true = the Spirit may block (tax paid or none)
+let payBlockTax = async function (D, att, s) {                // true = the Spirit may block (tax paid or none)
   if ((blockTaxStatic(att, 'spiritCore') && !(await payTaxCore(D, att, s))) || (blockTaxStatic(att, 'magic') && !(await payTaxMagic(D, att)))) return false;      // 02zb
   let q = att.blockTax; if (!q || q.battleNo !== G.battleNo) q = null;
   if (!q) {      // v219 STATIC BLOCK_TAX on the attacker's owner ("they can't block unless they pay N costs")
@@ -416,14 +415,14 @@ async function payBlockTax(D, att, s) {                // true = the Spirit may 
   if (!go) return false;
   if (q.kind === 'cost') { if (!(await payInvokeCost(D, s, { pay: q.pay }))) return false; }
   else if (q.kind === 'reserve') { const n = q.pay || 1; D.reserve.n -= n; D.trashCores.n += n; }
-  else D.spirits.filter(x => x !== s && !x.exhausted).sort((x, y) => bpOf(x) - bpOf(y))[0].exhausted = true;      // shortcut: the weakest other Spirit is exhausted automatically, offer a pick if a card needs it
+  else { const L = D.spirits.filter(x => x !== s && !x.exhausted).sort((x, y) => bpOf(x) - bpOf(y)); (D.cpu ? L[0] : await chooseCard({ p: D }, L, '🛡 Block cost', 'Choose the Spirit to exhaust.', false)).exhausted = true; }
   log(`${who(D)} ${D.cpu ? 'pays' : 'pay'} to block: ${verb}.`); io.view({ type: 'board' }); return true;
 }
 
 /* v671 FREE_REDUCTION colors: "fulfill one of its red/yellow reduction symbols" = one more symbol that counts as any of these colours */
 function freeRedSyms(p, card) {
   const out = []; if (!G) return out;
-  for (const src of fieldList(p)) for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && e.colors && (!e.lv || e.lv.includes(lvNo(src))) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) for (let i = 0; i < (e.n || 1); i++) out.push(e.colors);
+  for (const src of fieldList(p).concat(p.mirage || [])) for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && e.colors && (e.zone === 'mirage') === (src === p.mirage) && (!e.lv || e.lv.includes(lvNo(src))) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) for (let i = 0; i < (e.n || 1); i++) out.push(e.colors);
   return out;
 }
 /* v671 a Spirit that is given Clash ("Give all your <X> Spirits Clash": STATIC MUST_BLOCK to:'own' on a card that prints Clash, or GRANT_FLAG) is a Spirit with Clash */

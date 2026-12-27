@@ -1053,7 +1053,8 @@
       "to": "anySpirit",
       "match": {
        "type": "Spirit"
-      }
+      },
+      "spread": true
      }
     ]
    },
@@ -1264,6 +1265,7 @@
   "mechanics": [
    "Accel"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ACCEL",
@@ -1298,7 +1300,8 @@
        "family": [
         "Concluser"
        ]
-      }
+      },
+      "spread": true
      }
     ],
     "raw": "Flash - {{Accel|Cost 8 ( (White Core) (White Core) (White Core) (White Core))}} Return three opposing Spirits/Ultimates to the deckbottom, and put two cores from the Void to any \"Concluser\" family Spirits you control. After this effect resolves, put this card onto your Removed Zone.",
@@ -1321,8 +1324,7 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to your Trash."
    }
-  ],
-  "fxComplete": true
+  ]
  },
  {
   "id": "BS68-038",
@@ -1998,6 +2000,66 @@
   ]
  },
  {
+  "id": "BS68-060",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MIRAGE_TRANCE",
+    "to": "self",
+    "colors": [
+     "purple",
+     "blue"
+    ],
+    "lv": [
+     2
+    ],
+    "if": {
+     "oppTurn": false,
+     "fieldGe": {
+      "n": 2,
+      "match": {
+       "name": [
+        "SpacePirate"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
   "id": "BS68-061",
   "mechanics": [
    "Crush"
@@ -2436,7 +2498,8 @@
    "Then, you can immediately activate one of the Main/Flash Accel effects of a \"Steel\" card in your Hand that has an Accel cost equal or inferior to your number of counters, without paying the cost.",
    "Contract Field [LV2] Flash - (Either Attack Step)",
    "Once per turn, by returning a \"Steel\" card from your Removed Zone to the Hand, refresh 1~3 \"Android\" family Spirit you control."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS68-CX03",
@@ -2565,7 +2628,8 @@
     }
    }
   ],
-  "revive": true
+  "revive": true,
+  "contract": true
  },
  {
   "id": "BS68-NX01",

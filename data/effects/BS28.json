@@ -89,26 +89,58 @@
   "mechanics": [
    "Ultra Awaken"
   ],
+  "fxComplete": true,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
+    "flag": "CORE_LOCK",
+    "to": "self",
     "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "lv": [
+     1,
      2,
      3
     ],
+    "actions": [
+     {
+      "do": "AWAKEN"
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
     "actions": [
      {
       "do": "DESTROY",
       "bpLe": 4000
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit."
+    "lv": [
+     2,
+     3
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Neither player can remove cores from this Spirit.",
-   "[LV1][LV2][LV3] Flash - Ultra Awaken You can put any number of cores from your Spirits to this Spirit. When cores are put via this effect, refresh this Spirit."
   ]
  },
  {
@@ -871,6 +903,7 @@
     "costGe": 1
    }
   },
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -883,13 +916,20 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ULT_HAND",
+    "to": "self",
+    "lv": [
+     3,
+     4
     ],
-    "raw": "[LV3][LV4] (When Summoned) Put two cores from the Void to your Reserve."
+    "colors": [
+     "green"
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "uhand"
   ]
  },
  {
@@ -1245,10 +1285,70 @@
     "type": "Ultimate"
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Double Ultimate Trigger For each Ultimate Trigger hit, this Ultimate gains an extra Red symbol. Double Hit Also, when it hits twice, destroy every opposing 5000 BP or less Spirit. wutb",
-   "[LV4][LV5][LV6] Ultimate Energy (Your Attack Step) Besides \"Ultimate-Mugendragon\", every \"Incarnate\"/\"Next Generation\" family Ultimate you control gains an extra Red symbol."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 2
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "per": {
+       "type": "UtHits"
+      },
+      "if": {
+       "utHit": true
+      }
+     },
+     {
+      "do": "DESTROY",
+      "all": true,
+      "bpLe": 5000,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 2
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "color": "red",
+    "n": 1,
+    "lv": [
+     4,
+     5,
+     6
+    ],
+    "match": {
+     "type": "Ultimate",
+     "family": [
+      "Incarnate",
+      "Next Generation"
+     ],
+     "notName": [
+      "=Ultimate-Mugendragon"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {

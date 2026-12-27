@@ -1071,10 +1071,73 @@
   "mechanics": [
    "Count Break"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{cb|4}} (When Attacks) (Once per Game: Count Break) You can -4 counters. When you've done so, return every opposing Nexus to the decktop, and for each Nexus returned, send an opposing Life to the Reserve.",
-   "[LV2][LV3] (When Attacks) Return two opposing Spirits/Ultimates to the deckbottom. Or, discard an opposing Burst."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "COUNTER_PAY",
+       "n": 4
+      },
+      "then": [
+       {
+        "do": "OPP_NEXUS_ALL_TO",
+        "to": "deckTop",
+        "life": true
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-cbreak"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "to": "deckBottom",
+         "kind": "spirit",
+         "n": 2,
+         "match": {
+          "anyOf": [
+           {
+            "type": "Spirit"
+           },
+           {
+            "type": "Ultimate"
+           }
+          ]
+         }
+        }
+       ],
+       [
+        {
+         "do": "DISCARD_OPP_BURST"
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {

@@ -21,7 +21,7 @@ Object.assign(FX_ACTIONS, {
   DRAW_BOTTOM: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7, txt: a => `draw ${a.n} card${a.n === 1 ? '' : 's'} from the bottom of the Deck`,
     can: c => c.p.deck.length > 0,
     run: async (c, a) => {
-      let k = 0; for (; k < a.n && c.p.deck.length; k++) c.p.hand.push(c.p.deck.pop());
+      let k = 0; for (; k < (drawOneOnly() ? 1 : a.n) && c.p.deck.length; k++) c.p.hand.push(c.p.deck.pop());
       if (!k) { c.ctx.did = false; return; }
       log(`${_pn(c)}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'} from the bottom of the Deck.`); handUp(c.p, k);
     } },
@@ -30,7 +30,7 @@ Object.assign(FX_ACTIONS, {
     can: c => c.p.hand.length > 0,
     run: async c => {
       if (!c.p.hand.length) { c.ctx.did = false; return; }
-      const k = c.p.hand.length, out = c.p.hand.splice(0); for (const h of out) c.p.trash.push(h); c.ctx.discarded = out;      // v613 "when this effect discards any <match>"
+      const k = c.p.hand.length, out = c.p.hand.splice(0); if (k) handLess(c.p.hand); for (const h of out) c.p.trash.push(h); c.ctx.discarded = out;      // v613 "when this effect discards any <match>"
       log(`${_pn(c)}: ${who(c.p)} ${c.p.cpu ? 'discards' : 'discard'} the entire Hand (${k} card${k === 1 ? '' : 's'}).`); io.view({ type: 'board' });
     } },
   /* reveal n cards from the top of your Deck and add up to `add` matching cards to the Hand, discarding the rest (Manevajra: three cards, one "Contractor Indra" or "Thunderive" card;
@@ -62,7 +62,7 @@ Object.assign(FX_ACTIONS, {
       if (a.lifeLe != null && c.p.life > a.lifeLe) { c.ctx.did = false; return; }
       const m = takeFromVoid(c.p, a.n); if (!m) { c.ctx.did = false; return; }
       c.p.life += m; log(`${_pn(c)}: ${m} core${m === 1 ? '' : 's'} move from the Void to ${who(c.p)}${c.p.cpu ? "'s" : 'r'} Life.`); io.view({ type: 'board' });
-      await fireFx(c.p, 'LIFE_UP', null, c.trg === 'ALLY_LIFE_HIT' || (c.trg === 'ALLY_UNBLOCKED' && cardHasKeyword(CARDS[c.src.id], '~Holy Life')) ? { holyLife: true } : {});      // v191 "When your Life increases"
+      await fireFx(c.p, 'LIFE_UP', null, c.trg === 'ALLY_LIFE_HIT' || (c.trg === 'ALLY_UNBLOCKED' && cardHasKeyword(CARDS[c.src.id], '~Holy Life')) ? { holyLife: true, lifeBy: c.src } : { lifeBy: c.src });      // v191 "When your Life increases"
     } },
   /* v191 "send a core (not the Soul Core) from your Reserve to your Life" */
   RESERVE_TO_LIFE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7, txt: a => `send ${a.n} core${a.n === 1 ? '' : 's'} from your Reserve to your Life`,

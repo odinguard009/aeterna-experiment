@@ -98,7 +98,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -109,6 +120,69 @@
   ],
   "mechanics": [
    "Rush"
+  ]
+ },
+ {
+  "id": "SD35-X01",
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "spirit"
+     }
+    ],
+    "optional": true,
+    "if": {
+     "viaHS": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "BOUNCE_OPP",
+       "to": "hand",
+       "kind": "spirit",
+       "exhaustedOnly": true,
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       },
+       {
+        "do": "VOID_TO_MATCHING",
+        "all": true,
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "God-King",
+          "Ten Crown"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "if": {
+     "sealed": true
+    }
+   }
   ]
  }
 ]

@@ -324,14 +324,45 @@
   "mechanics": [
    "Rekka Showdown"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can destroy an opposing Nexus.",
-   "[LV1][LV2][LV3] Rekka Showdown (When Attacks)",
-   "You can compare the BP of this Spirit with an opposing Spirit.",
-   "Destroy the targets with the same or lower BP, and when only the opposing target is destroyed, activate the following effect.",
-   "█ Until the next opposing End Step,  the opponent can't summon Cost 4 or less cards."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SHOWDOWN"
+     },
+     {
+      "do": "OPP_SUMMON_LOCK",
+      "costLe": 4,
+      "thruOpp": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
   ]
  },
  {
@@ -2541,7 +2572,22 @@
    "This Nexus can't be destroyed, nor has its core brought to less than three by opposing effects."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3115,12 +3161,22 @@
     {
      "do": "END_BATTLE_NOW",
      "if": {
-      "controlName": [
-       "Contractor Morrigan",
-       "Contractor Indra"
-      ],
       "oppTurn": true,
-      "attackStep": true
+      "attackStep": true,
+      "fieldGe": {
+       "n": 1,
+       "match": {
+        "type": "Nexus",
+        "familyAll": [
+         "Grandwalker"
+        ],
+        "name": [
+         "Contractor"
+        ],
+        "color": "yellow",
+        "mono": true
+       }
+      }
      }
     }
    ]
@@ -3241,6 +3297,7 @@
    "Neo-Core Charge"
   ],
   "fxComplete": true,
+  "revive": true,
   "effects": [
    {
     "trigger": "ALLY_SUMMONED",
@@ -3258,10 +3315,7 @@
         "Concluser"
        ],
        "costGe": 3,
-       "typeAny": [
-        "Spirit",
-        "Nexus"
-       ]
+       "type": "Spirit"
       },
       {
        "type": "Nexus",
@@ -3383,7 +3437,7 @@
     "alsoAdvent": true
    }
   ],
-  "revive": true
+  "contract": true
  },
  {
   "id": "BS73-CX02",
@@ -3410,10 +3464,7 @@
         "Concluser"
        ],
        "costGe": 3,
-       "typeAny": [
-        "Spirit",
-        "Nexus"
-       ]
+       "type": "Spirit"
       },
       {
        "type": "Nexus",
@@ -3540,7 +3591,8 @@
    "{{cs|2}} [LV1] Flash",
    "(Once per turn, send two cores from this Nexus to the Void) Return every Cost 3 or less card in the opposing Trash to the deckbottom.",
    "After this effect resolves, return to the deckbottom an opposing Spirit with a cost equal or inferior to your number of counters, or destroy it."
-  ]
+  ],
+  "contract": true
  },
  {
   "id": "BS73-TCP01",
@@ -3908,7 +3960,22 @@
    "When your \"Rekka\" family Spirits are depleted/destroyed by the opponent and sent to the Trash, by sending four cores from this Nexus to the Void, summon one of those targets, without paying the cost."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Rekka"
+     ],
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "Rekka"
+     ]
+    }
+   ]
   }
  }
 ]

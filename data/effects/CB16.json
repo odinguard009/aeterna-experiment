@@ -82,6 +82,61 @@
   ]
  },
  {
+  "id": "CB16-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "not": {
+      "fieldGe": {
+       "n": 1,
+       "match": {
+        "type": "Spirit"
+       }
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1,
+      "reduce": {
+       "blue": 1
+      },
+      "mark": "topgun"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LOOT",
+        "draw": 2,
+        "discard": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "alsoBlocks": true
+   }
+  ]
+ },
+ {
   "id": "CB16-040",
   "mechanics": [
    "Zero Rebirth"
@@ -117,11 +172,16 @@
   "id": "CB16-051",
   "brave": {
    "bp": 1000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 7
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 7
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -137,11 +197,16 @@
   "id": "CB16-052",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -156,10 +221,15 @@
   "id": "CB16-053",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -174,12 +244,17 @@
   "id": "CB16-054",
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Tekkadan"
-   ],
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "familyAll": [
+      "Tekkadan"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -193,10 +268,15 @@
   "id": "CB16-055",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -211,12 +291,17 @@
   "id": "CB16-056",
   "brave": {
    "bp": 6000,
-   "familyAll": [
-    "Tekkadan"
-   ],
-   "family": [
-    "MS",
-    "Support Fighter"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "Support Fighter"
+     ],
+     "familyAll": [
+      "Tekkadan"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -230,11 +315,16 @@
   "id": "CB16-057",
   "brave": {
    "bp": 3000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -249,8 +339,13 @@
   "id": "CB16-058",
   "brave": {
    "bp": 3000,
-   "family": [
-    "ZAFT"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -265,7 +360,21 @@
   "id": "CB16-059",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Splendor ［Operation"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -280,10 +389,15 @@
   "id": "CB16-060",
   "brave": {
    "bp": 4000,
-   "family": [
-    "ZAFT"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "ZAFT"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -298,11 +412,16 @@
   "id": "CB16-061",
   "brave": {
    "bp": 6000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -316,7 +435,23 @@
   "id": "CB16-062",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "blue"
+     ],
+     "familyAll": [
+      "MS"
+     ]
+    },
+    {
+     "t": "S",
+     "fam": [
+      "MA"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -331,10 +466,15 @@
   "id": "CB16-063",
   "brave": {
    "bp": 2000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 2
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 2
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -349,11 +489,16 @@
   "id": "CB16-064",
   "brave": {
    "bp": 4000,
-   "family": [
-    "MA",
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS",
+      "MA"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -378,6 +523,56 @@
    "When you do, this Brave becomes Spirit condition.",
    "During Brave (When Attacks)",
    "Once per turn, you can refresh a \"Flag\"-named Spirit you control."
+  ]
+ },
+ {
+  "id": "CB16-X06",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "actions": [
+     {
+      "do": "SHOWDOWN"
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXTRA_ATTACK_STEP"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "not": {
+      "ownCtrlMatch": {
+       "type": "Spirit",
+       "notKeyword": [
+        "Top Gun",
+        "Bushido"
+       ]
+      }
+     }
+    }
+   }
   ]
  }
 ]

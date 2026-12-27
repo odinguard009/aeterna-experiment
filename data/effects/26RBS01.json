@@ -658,7 +658,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (When Destroyed) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
@@ -744,7 +745,8 @@
       "eachPer": {
        "type": "Spirit",
        "keyword": "Shamanism"
-      }
+      },
+      "noSoul": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve. For each Spirit with Shamanism you control, send +1 core."
@@ -3150,7 +3152,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "costLe": 3
+      "costLe": 3,
+      "noSoul": true
      }
     ],
     "raw": "[LV1-2] {{Invoke|Main}} (Once Per Turn) Destroy one of your Purple Spirits ▶ Target an opposing Cost 3 or less Spirit. Send a core, besides (Soul Core), from it to the Reserve."

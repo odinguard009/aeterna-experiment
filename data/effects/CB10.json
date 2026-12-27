@@ -1,10 +1,72 @@
 [
  {
+  "id": "CB10-009",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "also": {
+    "when": "ALLY_ATTACK",
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Hyper Form"
+     ]
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     },
+     {
+      "do": "FLASH_TAX",
+      "n": 3
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "FLASH_TAX",
+      "n": 3
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB10-066",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Kamen"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -18,9 +80,16 @@
   "id": "CB10-067",
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Evil Shadow"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Evil Shadow"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -36,51 +105,165 @@
   "id": "CB10-068",
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Blocks)",
    "When only the opposing Spirit is destroyed by BP comparison, send an opposing Life to their Reserve."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
   "id": "CB10-069",
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "[LV1] (When Summoned)",
    "Return an opposing Spirit to the Hand, and put a core from the Void to your Reserve.",
-   "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves."
+   "During Brave"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
   "id": "CB10-070",
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks/Blocks)",
    "At the end of battle, once per turn, this Spirit refreshes."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "CB10-XX01",
+  "fxComplete": true,
+  "costPer": {
+   "match": {
+    "familyAll": [
+     "Kamen",
+     "Mounted Warrior"
+    ]
+   },
+   "trash": true,
+   "n": 1,
+   "max": 13
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckTop",
+      "kind": "spirit"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_CORES_DOWN_TO",
+      "n": 4,
+      "banish": {
+       "n": 11,
+       "match": {
+        "family": [
+         "Kamen"
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   }
   ]
  }
 ]

@@ -292,7 +292,16 @@
   "id": "CBX01-012",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ],
+     "costGe": 10,
+     "noBraveCost": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -308,10 +317,15 @@
   "id": "CBX01-013",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Compass"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -326,8 +340,13 @@
   "id": "CBX01-014",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Compass"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -341,8 +360,13 @@
   "id": "CBX01-015",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Compass"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -358,8 +382,13 @@
   "id": "CBX01-016",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Compass"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -374,10 +403,15 @@
   "id": "CBX01-017",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Compass"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Compass"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -392,10 +426,15 @@
   "id": "CBX01-018",
   "brave": {
    "bp": 6000,
-   "family": [
-    "MS"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "MS"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -410,7 +449,6 @@
   "id": "CBX01-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counters +2. Then, you can return an opposing Spirit with a BP equal or inferior to this Spirit's to the deckbottom.",
    "[LV2] {{VPSa|Cost 5 or less}}",
@@ -421,24 +459,78 @@
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "CBX01-X03",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Compass & C7 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] {{VPSa|Cost 7 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 7 or less effects.",
-   "[LV1][LV2] (When Attacks)",
-   "This Spirit can't be blocked. Also, return up to two opposing Spirits/Ultimates/Nexuses to the deckbottom.",
-   "During OC & During Advent & During Brave [LV2] (When Attacks)",
-   "While braved to \"Kira Yamato\" and \"Lacus Clyne\", the opponent can't use cards from the Hand/Removed Zone."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 12,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Compass"
+   ],
+   "counterGe": 7,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "costLe": 7
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any",
+      "n": 2,
+      "upTo": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "oc": true,
+    "braved": true,
+    "if": {
+     "advented": true,
+     "bravedWith": [
+      "Kira Yamato",
+      "Lacus Clyne"
+     ]
+    },
+    "actions": [
+     {
+      "do": "OPP_NO_HAND",
+      "removed": true
+     }
+    ]
+   }
+  ]
  }
 ]

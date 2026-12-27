@@ -74,7 +74,7 @@ with sync_playwright() as p:
     chk('Balmung LV1: no effect', ev(pg, "P.trashCores.n===5"))
     # ---- Tartargar ----
     pg, errs = fresh("window.tt=mk('player','BS76-003',2);window.cr=mk('player','BS75-001',1);window.ot=mk('player','TRAIN-01',1);window.pp=mk('opponent','TRAIN-01',1);P.reserve.n-=2;P.trashCores.n+=2;")
-    chk('Tartargar: Crimson Spirits cannot be returned by opposing effects, others can', ev(pg, "(()=>{const c=BS.FX_ACTIONS.BOUNCE_OPP.cands({opp:P,ctx:{}},{kind:'spirit',to:'hand'});return !c.includes(tt)&&!c.includes(cr)&&c.includes(ot)})()"))
+    chk('Tartargar: Crimson Spirits cannot be returned by opposing effects, others can', ev(pg, "(()=>{BS.G.fxSrc=pp;const c=BS.FX_ACTIONS.BOUNCE_OPP.cands({opp:P,src:pp,ctx:{}},{kind:'spirit',to:'hand'});BS.G.fxSrc=null;return !c.includes(tt)&&!c.includes(cr)&&c.includes(ot)})()"))
     ev(pg, "window.k0=cr.cores")
     run(pg, "await BS.fireFx(P,'ALLY_ATTACKS',null,{attacker:cr});", 600)
     chk('Tartargar LV2: two Trash cores go to the attacker', ev(pg, "cr.cores===k0+2&&P.trashCores.n===0&&inv()==='ok'"), ev(pg, "[cr.cores,k0,inv()]"))

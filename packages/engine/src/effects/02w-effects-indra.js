@@ -25,7 +25,7 @@ FX_ACTIONS.LIFE_TO_RESERVE_PER_CAB = { chk: a => Object.keys(a).every(k => ['do'
   can: c => c.opp.life > 0 && c.opp.spirits.some(t => t.noAB),
   run: async c => {
     let m = Math.min(c.opp.spirits.filter(t => t.noAB).length, c.opp.life); if (!m) { c.ctx.did = false; return; }
-    m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
+    m = await lifeGuardFx(c.opp, m, c.opp.spirits.filter(t => t.noAB).length); if (!m) { c.ctx.did = false; return; }
     await lifeTakeAsk(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
     if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
     await maybeBurst(c.opp, 'LIFE_DECREASE', {});
@@ -135,22 +135,21 @@ Object.assign(FX_ACTIONS, {
 Object.assign(FX_ACTIONS, {
   OPP_SPIRITS_CORES_TRASH: { chk: a => Number.isInteger(a.spirits) && a.spirits >= 1 && a.spirits <= 3 && Number.isInteger(a.cores) && a.cores >= 1 && a.cores <= 3 && Object.keys(a).every(k => ['do', 'if', 'spirits', 'cores', 'lifeIf'].includes(k)),
     txt: a => `put ${a.cores} cores each from ${a.spirits} opposing Spirits to the opposing Trash`,
-    can: c => c.opp.spirits.some(t => t.cores > 0 && !fxImmune(c.opp, t)),
+    can: c => c.opp.spirits.some(t => totalCores(t) > 0 && !fxImmune(c.opp, t)),
     run: async (c, a) => {
       const hit = [];
       for (let j = 0; j < a.spirits; j++) {
-        const L = c.opp.spirits.filter(t => t.cores > 0 && !hit.includes(t) && !fxImmune(c.opp, t)); if (!L.length) break;
+        const L = c.opp.spirits.filter(t => totalCores(t) > 0 && !hit.includes(t) && !fxImmune(c.opp, t)); if (!L.length) break;
         const t = c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit (${j + 1}/${a.spirits}).`);
         if (!t) break;
-        const m = Math.min(a.cores, t.cores, coreTakeCap(c.opp, t, a.cores)); hit.push(t); if (m <= 0) continue;
-        coreEvN(c.opp, t.uid, 'trash', m, false); t.cores -= m; c.opp.trashCores.n += m;
+        hit.push(t); const m = await takeFx(c.opp, t, a.cores, 'trash'); if (!m) continue;
         log(`${_pn(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Trash.`);
       }
       if (!hit.length) { c.ctx.did = false; return; }
       checkDepletion(c.opp);
       const gone = hit.filter(t => !c.opp.spirits.includes(t)).length;
       if (gone && a.lifeIf && fxIf(c.p, c.opp, a.lifeIf, { selfInst: c.src })) {
-        const m = await lifeGuardFx(c.opp, Math.min(gone, c.opp.life));
+        const m = await lifeGuardFx(c.opp, Math.min(gone, c.opp.life), gone);
         if (m) { await lifeTakeAsk(c.opp, m, 'reserve'); log(`${_pn(c)}: ${m} opposing Life moves to the opposing Reserve.`); }
         if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
         if (m) await maybeBurst(c.opp, 'LIFE_DECREASE', {});
@@ -208,16 +207,17 @@ Object.assign(FX_ACTIONS, {
 /* v562 SUMMON_DISCARDED {match}: "when a <X> card in your Hand would be discarded by your effect, you can summon it instead" (P25-01). Fired from OWN_DISCARD (the discard already happened):
    the first matching card of ctx.discarded still in the Trash is summoned (Braves as a Spirit, Lv1) without paying the cost. A human may decline. */
 Object.assign(FX_ACTIONS, {
-  SUMMON_DISCARDED: { chk: a => !!a.match && typeof a.match === 'object' && Object.keys(a).every(k => ['do', 'match', 'if'].includes(k)),
+  SUMMON_DISCARDED: { chk: a => !!a.match && typeof a.match === 'object' && Object.keys(a).every(k => ['do', 'match', 'if', 'any'].includes(k)) && (a.any == null || a.any === true),      // any: "summon any number of ..."
     txt: () => 'summon a matching card that your effect discarded from the Hand instead of leaving it in the Trash', can: c => (c.ctx.discarded || []).length > 0,
     run: async (c, a) => {
       c.ctx.did = false;
-      const L = (c.ctx.discarded || []).filter(x => c.p.trash.includes(x) && fxMatch(CARDS[x.id], a.match) && (CARDS[x.id].type === 'Brave' ? canPlaceBraveFree(c.p, x) : canPlaceFree(c.p, x)));
+      const L = (c.ctx.discarded || []).filter(x => c.p.trash.includes(x) && !(c.ctx.sumDone || []).includes(x) && fxMatch(CARDS[x.id], a.match) && (CARDS[x.id].type === 'Brave' ? canPlaceBraveFree(c.p, x) : canPlaceFree(c.p, x)));
       if (!L.length) return;
       const t = c.p.cpu || L.length === 1 ? L[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, 'Choose the discarded card to summon instead.', false);
       if (!t) return;
       if (!c.p.cpu && !(await ask({ title: `✨ ${_pn(c)}`, peek: true, html: `Summon ${esc(CARDS[t.id].name)} instead of leaving it in the Trash?`, buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) return;
-      if (await summonFree(c.p, t)) c.ctx.did = true;
+      c.ctx.sumDone = (c.ctx.sumDone || []).concat(t);      // each card once, also when it is depleted at once
+      if (await summonFree(c.p, t)) { if (a.any && !G.over) await FX_ACTIONS.SUMMON_DISCARDED.run(c, a); c.ctx.did = true; }
     } } });
 
 /* v563 BURST_SPIRIT_PUNISH {}: "look at the contents of an opposing Burst, and if it's a Spirit card, discard it, and send an opposing Life to the Reserve" (BS71-059). A Burst that is safe from this effect is neither looked at nor discarded. */
@@ -242,7 +242,7 @@ Object.assign(FX_ACTIONS, {
 const RB_ATK = new Set(['ATTACKS', 'ALLY_ATTACKS']);
 const rbKey = p => `${G.turnNo}:${G.battleNo}:${p.key}`;
 const rebirthUsed = c => (c.ctx && c.ctx.rbDone === c.p.key) || (RB_ATK.has(c.trg) && G.battleNo > 0 && G.rbAtk === rbKey(c.p));
-FX_ACTIONS.REBIRTH_FLIP = { chk: a => (a.ask == null || a.ask === true) && (a.lifeTrashSym == null || (Number.isInteger(a.lifeTrashSym) && a.lifeTrashSym >= 2 && a.lifeTrashSym <= 6)) && (a.countLe == null || (Number.isInteger(a.countLe) && a.countLe >= 0 && a.countLe <= 30)) && (a.coresGe == null || (Number.isInteger(a.coresGe) && a.coresGe >= 1 && a.coresGe <= 9)) && (a.trimLv1 == null || a.trimLv1 === true) && Object.keys(a).every(k => ['do', 'if', 'cost', 'ask', 'lifeTrashSym', 'countLe', 'coresGe', 'trimLv1'].includes(k)),
+FX_ACTIONS.REBIRTH_FLIP = { chk: a => (a.ask == null || a.ask === true) && (a.lifeTrashSym == null || (Number.isInteger(a.lifeTrashSym) && a.lifeTrashSym >= 2 && a.lifeTrashSym <= 6)) && (a.countLe == null || (Number.isInteger(a.countLe) && a.countLe >= 0 && a.countLe <= 30)) && (a.coresGe == null || (Number.isInteger(a.coresGe) && a.coresGe >= 1 && a.coresGe <= 9)) && (a.trimLv1 == null || a.trimLv1 === true) && (a.toVoid == null || a.toVoid === true) && Object.keys(a).every(k => ['do', 'if', 'cost', 'ask', 'lifeTrashSym', 'countLe', 'coresGe', 'trimLv1', 'toVoid'].includes(k)),
   txt: a => `${a.ask ? 'you can ' : ''}flip this card (Rebirth${a.coresGe != null ? ' with ' + a.coresGe + '+ cores' : ''}${a.countLe != null ? ': ' + a.countLe + ' or fewer counters' : ''})${a.lifeTrashSym ? `; with ${a.lifeTrashSym} or more symbol colours, also send an opposing Life to the Trash` : ''}`,
   can: (c, a) => !!c.src && !!rebirthTarget(c.src) && !(a && a.ask && rebirthUsed(c)) && (a == null || a.countLe == null || c.p.count <= a.countLe) && (a == null || a.coresGe == null || c.src.cores >= a.coresGe) && (c.p.spirits.includes(c.src) || c.p.nexus.includes(c.src)),
   run: async (c, a) => {
@@ -252,16 +252,17 @@ FX_ACTIONS.REBIRTH_FLIP = { chk: a => (a.ask == null || a.ask === true) && (a.li
       if (!yes) { c.ctx.did = false; return; }
     }
     const src = c.src; if (!rebirthFlip(c.p, src)) { c.ctx.did = false; return; }
+    if (a.toVoid && src.cores) { c.p.void += src.cores; src.cores = 0; }
     if (a.trimLv1) { const k = CARDS[src.id].levels[0].cores, x = src.cores - k; if (x > 0) { src.cores = k; c.p.void += x; log(`${CARDS[src.id].name}: ${x} cores on it are sent to the Void (Rebirth).`); } }      // v582 "send the cores on it to the Void so the number equals the Reborn Spirit's LV1 cost"
     if (a.lifeTrashSym && fxIf(c.p, c.opp, { symColorsGe: a.lifeTrashSym }, { selfInst: src }) && FX_ACTIONS.OPP_LIFE_TO_TRASH) await FX_ACTIONS.OPP_LIFE_TO_TRASH.run({ p: c.p, opp: c.opp, src, ctx: { did: true } }, { do: 'OPP_LIFE_TO_TRASH', n: 1 });
     if (a.ask) { if (c.ctx) c.ctx.rbDone = c.p.key; if (RB_ATK.has(c.trg)) G.rbAtk = rbKey(c.p); }
-    c.ctx.did = true; await rebirthAfter(c.p, src);
+    await rebirthJoin(c.p, src); c.ctx.did = true; await rebirthAfter(c.p, src);
   } };
 STATIC_FLAGS.push('REBIRTH_ON_LEAVE');      // v573 "when it would leave the Field due to an opposing effect, you can flip (and deploy) it": Nexus -> Spirit and Return to Prime (rebirthLeave, 03b)
 /** after a flip: Count +1 (one core from the Void becomes a counter) and the back face's (When Reborn) effects */
 async function rebirthAfter(p, src) {
   { takeFromVoid(p, 1); p.count += 1; log(`${CARDS[src.id].name}: counter +1 (Count +1).`); await fireFx(p, 'COUNTER_UP', null, { by: src }); }
-  if (!G.over) await fireFx(p, 'REBORN', src, {});
+  if (!G.over) await fireFx(p, 'REBORN', src, {}); if (!G.over && fieldList(p).includes(src)) await fireFx(p, 'ALLY_REBORN', null, { subject: src });
 }
 /* v573 DESTROY_OPP_GW_NEXUS {n, notFamily}: "destroy N opposing non-<family> Grandwalker Nexuses" (Six Heaven Rush 5, SD57-006B). Not a target: the strongest (most cores) go first when there are more than N. */
 FX_ACTIONS.DESTROY_OPP_GW_NEXUS = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && (a.notFamily == null || (typeof a.notFamily === 'string' && !!a.notFamily)) && Object.keys(a).every(k => ['do', 'if', 'n', 'notFamily'].includes(k)),
@@ -282,18 +283,18 @@ async function fxPickRaw(c, cands, text) {
   const uid = await pickFromField({ text, uids: cands.map(t => t.uid) }, c.p.key);
   return cands.find(t => t.uid === uid) || cands[0];
 }
-async function tenmaRedirect(c, t) {
+let tenmaRedirect = async function (c, t) {
   const owner = G.p[other(c.p.key)];
   if (G.over || c.opp !== owner || !owner.spirits.includes(t)) return t;
   const fams = CARDS[t.id].families || [];
   for (const h of owner.hand.slice()) {
-    const k = CARDS[h.id]; if (!k.targetSummon || !fams.includes(k.targetSummon.family) || !summonOK(owner, k) || !canPlacePaid(owner, h)) continue;
+    const k = CARDS[h.id]; if (!k.targetSummon || (k.targetSummon.any ? false : k.targetSummon.soul ? !t.soul : !fams.includes(k.targetSummon.family)) || !summonOK(owner, k) || !canPlacePaid(owner, h)) continue;
     if (!owner.cpu && !await ask({ title: `✨ ${k.name}`, peek: true, html: `${esc(CARDS[t.id].name)} is targeted by an opposing effect. Summon ${esc(k.name)} from your Hand (paying its cost)?`, cards: cardIds([h]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, owner.key)) continue;
     c.ctx.tenmaDone = true;
     log(`${k.name}: summoned from the Hand as ${CARDS[t.id].name} is targeted.`);
     await summonPaid(owner, h);
     if (!owner.spirits.includes(h)) return t;
-    const mode = owner.cpu ? 'target' : await ask({ title: `✨ ${k.name}`, html: 'Choose how the effect changes.', buttons: [{ label: 'Target this Spirit only', cls: 'primary', value: 'target' }, { label: 'Opposing becomes yours (you choose)', value: 'you' }] }, owner.key);
+    const mode = owner.cpu || k.targetSummon.soul || k.targetSummon.any ? 'target' : await ask({ title: `✨ ${k.name}`, html: 'Choose how the effect changes.', buttons: [{ label: 'Target this Spirit only', cls: 'primary', value: 'target' }, { label: 'Opposing becomes yours (you choose)', value: 'you' }] }, owner.key);
     if (mode !== 'you' || !c.p.spirits.length) { log(`${k.name}: the effect now targets ${k.name} only.`); return h; }
     c.opp = c.p; const own = c.p.spirits.slice();
     log(`${k.name}: the effect now affects ${poss(c.p)} own Spirits, ${poss(owner)} chooses.`);

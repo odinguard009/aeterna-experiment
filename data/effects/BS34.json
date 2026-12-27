@@ -187,6 +187,7 @@
   "mechanics": [
    "Catalyze"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -199,13 +200,33 @@
       "do": "DRAW",
       "n": 1
      }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card."
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "catalyze": true,
+        "colors": [
+         "purple"
+        ]
+       }
+      ]
+     }
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2] {{catl|Purple}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Purple Soul Bursts."
   ]
  },
  {
@@ -685,7 +706,12 @@
   "id": "BS34-058",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "mechanics": [
    "Soul Burst"
@@ -717,7 +743,12 @@
   "id": "BS34-059",
   "brave": {
    "bp": 6000,
-   "noText": true
+   "on": [
+    {
+     "t": "S",
+     "noText": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1089,10 +1120,46 @@
   "mechanics": [
    "Soul Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After your Life is reduced}} If your Life is three or less, summon this card without paying the cost. Then, send all cores from your Trash to this Spirit.",
-   "[LV2][LV3][LV4] True-Consecutive Blade (When Attacks) By sending (Soul Core) from this Spirit to your Trash, target up to two opposing Spirits/Ultimates and battle them at once. When you've done so, for each battling opposing target that is depleted/destroyed during this battle, send an opposing Life to the Reserve."
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF",
+     "if": {
+      "lifeLe": 3
+     }
+    },
+    {
+     "do": "TRASH_ALL_TO_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "TWIN_TARGET",
+        "life": 2
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3,
+     4
+    ]
+   }
   ]
  },
  {

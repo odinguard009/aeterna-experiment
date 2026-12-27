@@ -5,4 +5,4 @@
 - **Decision (v0.14):** one data-driven form; Contract Field from Soul State uses Reserve cores only (Field cores are not offered).
 - **Engine:** `cadvSources`, `contractAdventTargets`, `doContractAdvent`, `humanContractAdvent`, `cpuAdvents`, `advTiming`, `soulAdventOK` (`packages/engine/src/effects/02d-effects-resolve.js`).
 - **Tests:** `tests/suites/advent_tests.py`, `tests/suites/mitra_tests.py`, `tests/suites/contract_field_tests.py`, `tests/unit/ultimate.test.mjs` (Ultimates are not Contract Advent targets).
-- **Open:** Flag Contract Advent onto a Nexus (BS76-BS77, 18+ staged cards) needs the Flag Nexus levels, missing from the Fandom export: heavy session of its own (`docs/ai/roadmap-open.md`, Session C). Coverage rows: `docs/rules-coverage.md` "Advent", "Flag Nexus + F-Contract Advent".
+- **Flag Contract Advent:** built in v0.284.0 (Flag Nexus, `nexus: true`), the CPU uses it too. Open: the 22 BS76 Flag cards still wait for card input.

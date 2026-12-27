@@ -834,9 +834,48 @@
     "costGe": 3
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Ultimate Trigger [LV3][LV4] (When Attacks) When Ultimate Trigger hits, exhaust all opposing Spirits. After Ultimate Trigger, if your Life is at three or less, also, proceed to Cross Ultimate Trigger. Cross Ultimate Trigger When Cross Ultimate Trigger hits, for each opposing exhausted Spirit, this Ultimate gains an extra Ultimate symbol. xutb"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "EXHAUST_ALL_OPP",
+      "costLe": 30,
+      "if": {
+       "utHit": true
+      }
+     },
+     {
+      "do": "ULT_TRIGGER",
+      "if": {
+       "lifeLe": 3
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "per": {
+       "type": "Spirit",
+       "side": "opp",
+       "match": {
+        "exhausted": true
+       }
+      },
+      "if": {
+       "utHit": true,
+       "lifeLe": 3
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4
+    ]
+   }
   ]
  },
  {
@@ -1091,53 +1130,139 @@
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "[LV1] (When Summoned)",
-   "Discard an opposing Burst.",
-   "During Left/Right Brave (When Attacks)",
-   "This Spirit gains +5000 BP.",
-   "Double Drive Also, while there are \"God-King\" family Spirits braved to the Left and Right of this Brave, after the battle ends, this Spirit can continue to attack for once and only once more."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 5000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ],
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "self"
+     },
+     {
+      "do": "ATTACK_AGAIN",
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS38-CP02",
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "During Left/Right Brave (When Attacks)",
-   "The opponent can't activate their Bursts.",
-   "Double Drive Also, while there are \"God-King\" family Spirits braved to the Left and Right of this Brave, the opponent can't use cards from their Hand."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 5000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "OPP_NO_HAND",
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS38-CP03",
   "mechanics": [
    "Double Drive"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on the Left/Right (When Attacks)",
-   "Destroy an opposing 5000 BP or less Spirit.",
-   "Double Drive While there are \"God-King\"/\"Ten Crown\" family Spirits braved to the Left and Right of this Brave, also, draw a card, and put a core from the Void to this Spirit."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 4000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King",
+         "Ten Crown"
+        ]
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "doubleDrive": {
+        "family": [
+         "God-King",
+         "Ten Crown"
+        ]
+       }
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS38-CP04",
@@ -1186,7 +1311,18 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1282,10 +1418,43 @@
   "mechanics": [
    "Soul Swift"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - Soul Swift (Either Attack Step) You can summon this Spirit card from your Hand by using (Soul Core) from the Reserve to pay the entire summon cost and cores from the Reserve to put onto it.",
-   "[LV2][LV3] (When Attacks/Blocks) Once per turn, refresh a Spirit with \"High Speed\"/\"Swift\"-named effects you control."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "soulAll": true
+     }
+    ],
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit",
+       "keyword": "~High Speed"
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "alsoBlocks": true
+   }
   ]
  },
  {
@@ -1440,7 +1609,18 @@
   "id": "BS38-RV022",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1452,7 +1632,18 @@
   "id": "BS38-RV023",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1465,7 +1656,18 @@
   "id": "BS38-RV024",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1478,12 +1680,24 @@
   "id": "BS38-RV025",
   "brave": {
    "bp": 2000,
-   "costLe": 3
+   "on": [
+    {
+     "t": "S",
+     "costLe": 3
+    }
+   ]
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on the Left/Right (When Destroyed) Separate the destroyed Spirit, and only that Spirit returns to your Hand."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ],
+    "braved": true
+   }
   ]
  },
  {
@@ -1809,11 +2023,41 @@
     "costGe": 3
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Triple Ultimate Trigger For each Ultimate-Trigger hit, send two cores from any opposing Spirits/Ultimates to the Trash.",
-   "Double Hit When it hits twice or more, send an opposing Life to the Trash.",
-   "Triple Hit When it hits thrice, discard two random cards from the opposing Hand. tutb"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 3
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 2,
+      "if": {
+       "utHitsGe": 3
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -1832,28 +2076,69 @@
   "mechanics": [
    "Burst Seal"
   ],
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF",
+     "if": {
+      "lifeLe": 3
+     }
+    },
+    {
+     "do": "SEAL",
+     "from": "spirit"
+    }
+   ]
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
     "actions": [
      {
       "do": "BOUNCE_OPP",
       "to": "deckBottom",
-      "kind": "spirit"
+      "kind": "spirit",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Spirit/Ultimate to the deckbottom."
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ],
+     "exhausted": false
+    },
+    "if": {
+     "sealed": true,
+     "oppTurn": true
+    }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|seal|After your Life is reduced}} If your Life is at three or less, summon this Spirit card without paying the cost. Then, you can send the (Soul Core) from any of your Spirits to your Life.",
-   "{{Seal|When Sealed}} [LV2][LV3] Fortress (Opposing turn) All your \"God-King\"/\"Ten Crown\" family Spirits in refreshed state are unaffected by opposing effects."
   ]
  },
  {
@@ -1861,11 +2146,53 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life.",
-   "[LV1][LV2][LV3] When braving with this Spirit, you can ignore the brave condition.",
-   "{{Seal|During Seal}} [LV2][LV3] (Either Attack Step) When your \"God-King\"/\"Ten Crown\" family Spirits are destroyed by opposing effects, they can remain on the Field in the same condition."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "reserve"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "IGNORE_BRAVE_COND",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "if": {
+     "sealed": true,
+     "attackStep": true
+    }
+   }
   ]
  },
  {

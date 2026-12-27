@@ -1280,7 +1280,31 @@
   "mechanics": [
    "Load"
   ],
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "FACE_DOWN",
+      "n": 1,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "may": true
+     }
+    ]
+   },
    {
     "trigger": "ATTACKS",
     "lv": [
@@ -1293,13 +1317,8 @@
       "kind": "spirit",
       "costLe": 3
      }
-    ],
-    "raw": "[LV2] (When Attacks) Return an opposing Cost 3 or less Spirit to the Hand."
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Load|1}} (When Summoned) Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition."
   ]
  },
  {
@@ -1580,10 +1599,63 @@
   "mechanics": [
    "AFO"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] AFO Give this Spirit and every \"The PartnerLion Raon\" you control, including those that are in pre-advent condition, the effect: \"Contract Pre-Advent/Spirit (Opposing Attack Step) This Spirit can block while exhausted.\"",
-   "[LV1][LV2][LV3] Flash - (Your Turn) By exhausting this Spirit, summon one of your \"The PartnerLion Raon\" that is in Soul State/pre-advent condition, without paying the cost."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "share": {
+     "match": {
+      "name": [
+       "The PartnerLion Raon"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "EXHAUST_SELF"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "soulOrUnder",
+        "match": {
+         "name": [
+          "The PartnerLion Raon"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -1786,13 +1858,50 @@
   "mechanics": [
    "Fast Draw"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is discarded by your Fast Draw, you can add it to your Hand.",
-   "Flash {{Fast Draw|1}}",
-   "Return an opposing Spirit to the deckbottom.",
-   "Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, during this turn, your Life can only be reduced by one."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "FAST_DRAWN",
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit"
+    },
+    {
+     "do": "BY",
+     "ask": true,
+     "cost": {
+      "do": "SHOOT",
+      "n": 1,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      }
+     },
+     "then": [
+      {
+       "do": "LIFE_LIMIT"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "BS63-088",
@@ -1869,7 +1978,6 @@
   "id": "BS63-CP01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn)",
    "Once per turn, by using one or more cores on this Spirit to put cores onto a Red-only Spirit during its summon, your counter +1. When you do, if this Spirit is depleted, it can enter Soul State.",
    "Contract Pre-Advent (When Attacks)",
@@ -1878,7 +1986,9 @@
   "overCount": {
    "count": 4,
    "bp": 3000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS63-CP02",
@@ -1947,17 +2057,119 @@
  },
  {
   "id": "BS63-CP07",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Ultra Contract Advent|\"The PartnerMachine Stark\" & C6 or more|(Your Turn)}} (Once per Turn: Same Name) By stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition, send your (Soul Core) to this Spirit.",
-   "When this card is revealed from the deck, you can add it to your Hand.",
-   "During OC [LV1][LV2][LV3] (When Advents/Attacks) Your counter +1. Then, you can return an opposing Spirit to the Hand. This effect can't be prevented by opposing effects.",
-   "During OC & During Advent [LV1][LV2][LV3] {{Aua|Purple/White/Yellow/Blue}} This Spirit is unaffected by opposing Purple/White/Yellow/Blue effects. Also, this Spirit gains every effect of a \"Super-Stark\" pre-advent card beneath this Spirit, ignoring levels."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 12000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "PartnerMachine Stark"
+   ],
+   "counterGe": 6,
+   "turn": "YOURS",
+   "over": true
+  },
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "pierce": "all"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true,
+      "pierce": "all"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "from": {
+     "colors": [
+      "purple",
+      "white",
+      "yellow",
+      "blue"
+     ]
+    },
+    "if": {
+     "advented": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GAIN_UNDER",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "oc": true,
+    "match": {
+     "name": [
+      "Super-Stark"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS63-CP08",
@@ -2128,27 +2340,29 @@
   ],
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] You can add a card with Load/Fast Draw discarded by your Fast Draw to your Hand. Also, this Spirit is unaffected by opposing Mirage effects.",
    "Contract Pre-Advent/Spirit [LV1][LV2] {{Load|2}} (When Attacks/Blocks) Your counters +2. Then, you can put up to two cards from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. (The cards beneath are discarded when that card/Spirit has left the Field.)"
   ],
   "overCount": {
    "count": 2,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS63-CX02",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your other Cost 3 or more \"Golden Cloud\" family Spirit is summoned, you can draw a card from the deckbottom.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, if you've summoned for three times or more during this turn, you can return an opposing LV2 Spirit to the deckbottom."
   ],
   "overCount": {
    "count": 2,
    "bp": 6000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS63-X01",
@@ -2229,10 +2443,44 @@
   "mechanics": [
    "Enchain"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Enchain (When Attacks) The opponent chooses one among the following: Core Step/Draw Step/Main Step/Attack Step. On the next turn, the chosen step doesn't occur for the opponent. Each step of your Enchain can only be chosen once per game.",
-   "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Blue-only \"Astroblazer\"/\"Azure Contract\"/\"King Contract\" family Spirit attacks, activate this Spirit's Enchain."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_STEP_SKIP"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_STEP_SKIP"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astroblazer",
+      "Azure Contract",
+      "King Contract"
+     ],
+     "color": "blue",
+     "mono": true
+    }
+   }
   ]
  },
  {

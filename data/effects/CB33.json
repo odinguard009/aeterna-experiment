@@ -766,7 +766,6 @@
   "id": "CB33-CX01",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "When this card in Soul State/pre-advent condition would be returned to the Hand by your effect, if you have three counters or more, you can summon it instead of returning it to the Hand.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)",
    "Your counters +2. Then, by paying one cost, Contract Advent a \"Persona\"/\"Chariot Arcana\" family card from your Hand, treating (Soul Core) as being sent to the Trash, onto this Spirit, or any \"S.E.E.S.\" family Spirit you control."
@@ -774,7 +773,24 @@
   "overCount": {
    "count": 8,
    "bp": 8000
-  }
+  },
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "CB33-CX02",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Strega/Shadow/Dark Hour) (Dark Hour & Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|3}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Send three cores from this Nexus to the Void) You can destroy a Spirit that you or the opponent controls with two cores or less on it. Then, once per turn, your counter +1/+2.",
+   "Contract Field [LV2]",
+   "(Can't Stack) When your \"Shadow\" family Spirits are destroyed, your counter +1/+2. Also, when destroyed by the opponent, instead of sending them to the Trash, you can put them onto the Removed Zone."
+  ],
+  "contract": true
  },
  {
   "id": "CB33-X01",

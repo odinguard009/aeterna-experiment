@@ -30,18 +30,29 @@ function portRecord() {
  *  a CPU seat's Hand and Burst are a count / "set", the human's own are shown. M6 server (v0.105.0): pass the room seat
  *  key ('player' / 'opponent') to stream that seat its full Hand and Burst only, or null for a spectator who is shown
  *  every Hand as a count and every Burst as "set" - hidden-card ids never leave the server through this filter. */
+/** what the seat may start now in its Main Step from a place other than the Hand and the Field: [{z: zone box, t: intent, uid, id, idx}] (the offline zone dialogs offer the same) */
+function zoneMoves(p) {
+  if (G.over || G.active !== p.key || !isMainStep()) return [];
+  const out = [], add = (z, t, x, idx) => out.push({ z, t, uid: x.uid, id: x.id, idx });
+  for (const x of zoneActs(p).concat(p.mirage ? [p.mirage] : [])) { const z = p.trash.includes(x) ? 'trash' : p.soulState.includes(x) ? 'soulstate' : p.hand.includes(x) ? 'hand' : p.mirage === x ? 'burst' : 'removed'; for (const a of activatable(p, x, 'MAIN')) add(z, 'act', x, a.idx); }
+  for (const x of reviveTargets(p)) add('soulstate', 'revive', x);
+  for (const x of cadvSources(p)) if (p.soulState.includes(x) && contractAdventTargets(p, x, 'main').length) add('soulstate', 'cadvent', x);
+  for (const x of p.soulState) { const c = CARDS[x.id]; if (c.mirage && c.mirageNexus && c.mirageNexus.soul && mirageUsable(p, x)) add('soulstate', 'mirage', x); }
+  for (const x of removedSummonable(p)) add('removed', 'summonRemoved', x);
+  return out;
+}
 function boardSnapshot(viewerKey) {
   // h / bp (v0.108.0, M8 online client): the online board reads a frame without the engine, so a field card carries its
   // heavy flag and its current BP as the engine computes them (buffs, Brave and Over Count included) - display only.
-  const fc = f => ({ id: f.id, uid: f.uid, c: f.cores, s: f.soul ? 1 : 0, x: f.exhausted ? 1 : 0, h: f.heavy ? 1 : 0, lv: lvNo(f), bp: bpOf(f), u: f.under.length ? f.under.map(x => x.id) : undefined, b: f.brave ? f.brave.id : undefined });
+  const fc = f => ({ id: f.id, uid: f.uid, c: f.cores, s: f.soul ? 1 : 0, x: f.exhausted ? 1 : 0, h: f.heavy ? 1 : 0, lv: lvNo(f), bp: bpOf(f), u: f.under.length ? f.under.map(x => x.id) : undefined, fd: f.fd && f.fd.length ? f.fd.length : undefined, b: f.brave ? f.brave.id : undefined, xb: f.xb && f.xb.length ? f.xb.map(x => x.id) : undefined });
   const local = viewerKey === undefined;         // the same call as every viewer replay up to v0.104
   const side = p => ({
-    name: p.name, life: p.life, ls: p.lifeSoul ? 1 : 0, res: p.reserve.n, rs: p.reserve.soul ? 1 : 0, tc: p.trashCores.n, ts: p.trashCores.soul ? 1 : 0, count: p.count, void: p.void, deck: p.deck.length,
+    name: p.name, life: p.life, ls: p.lifeSoul ? 1 : 0, res: p.reserve.n, rs: p.reserve.soul ? 1 : 0, tc: p.trashCores.n, ts: p.trashCores.soul ? 1 : 0, count: p.count, void: p.void, deck: deckLeft(p),
     hand: local ? (p.cpu ? p.hand.length : p.hand.map(h => h.id)) : (p.key === viewerKey ? p.hand.map(h => h.id) : p.hand.length),
     hu: !local && p.key === viewerKey ? p.hand.map(h => h.uid) : undefined,   // v0.108.0 (M8): the seat's hand uids, same order as `hand`, so the online client can send intents by uid
     ks: !local && p.keySpirit && fieldList(p).some(f => f.id === p.keySpirit) ? p.keySpirit : undefined,      // v0.275.0: the Key Card, told only while it is on the Field (everybody sees it there)
     spirits: p.spirits.map(fc), nexus: p.nexus.map(fc), trash: p.trash.map(x => x.id), soulState: p.soulState.map(x => x.id),
-    removed: p.removed.map(x => x.faceDown && !local && p.key !== viewerKey ? 'set' : x.id), banished: p.banished.map(x => x.id), burst: p.burst ? (local ? (p.cpu ? 'set' : p.burst.id) : (p.key === viewerKey ? p.burst.id : 'set')) : null, mirage: p.mirage ? p.mirage.id : null, fieldMag: (p.fieldMag || []).map(x => x.id)
+    removed: p.removed.map(x => x.faceDown && !local && p.key !== viewerKey ? 'set' : x.id).concat((p.barrier || []).map(x => !local && p.key !== viewerKey ? 'set' : x.id)), banished: p.banished.map(x => x.id), burst: p.burst ? (local ? (p.cpu ? 'set' : p.burst.id) : (p.key === viewerKey ? p.burst.id : 'set')) : null, mirage: p.mirage ? p.mirage.id : null, fieldMag: (p.fieldMag || []).map(x => x.id), fmu: (p.fieldMag || []).length ? p.fieldMag.map(x => x.uid) : undefined, za: !local && p.key === viewerKey ? zoneMoves(p) : undefined
   });
   // v0.110.0 (M8 part 3): log = the recent game log for the online client's log panel. Only for a seat view
   // (local viewer replays keep their own record and need no log); capped so the frame stays bounded. The log

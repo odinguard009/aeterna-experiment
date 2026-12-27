@@ -3348,7 +3348,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3391,7 +3402,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -3433,7 +3452,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3471,7 +3501,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -3515,7 +3553,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Horus"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3558,7 +3607,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -3602,7 +3659,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Thoth"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3642,7 +3710,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -3684,7 +3760,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3728,7 +3815,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -3770,7 +3865,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Fusion Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Poseidon"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3802,19 +3912,72 @@
   "mechanics": [
    "Grand Skill"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While Braved, this Brave becomes Cost 0.",
-   "During Ultimate Brave (When Attacks)",
-   "When the opponent would activate their Burst, unless they pay three costs, they can't activate it.",
-   "During Nexus Brave {{gs|1}} Flash - (Either Attack Step)",
-   "(Send one core from this Nexus to the Void) Destroy an opposing Cost 3 or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_COST_ZERO",
+    "to": "self"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BURST_TAX",
+      "n": 3
+     }
+    ],
+    "braved": true,
+    "if": {
+     "selfIs": {
+      "type": "Ultimate"
+     }
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "nexusBrave": true,
+    "once": false,
+    "cost": {
+     "nexusToVoid": 1
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS48-085",
@@ -4972,17 +5135,57 @@
   "mechanics": [
    "Genesis"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Return up to three \"Creation\" family cards from your Hand/Removed Zone to the decktop.",
-   "When this effect returned at least one card, destroy an opposing 15000 BP or less Spirit/Ultimate.",
-   "[LV1][LV2][LV3] Genesis (When Attacks)",
-   "You can reveal cards from your decktop until you reveal a \"Creation\" family card (You can repeat this up to three times).",
-   "Put one core from your Field/Red Grandwalker Nexuses to each of those cards to summon them.",
-   "Discard any remaining cards."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HAND_TO_DECKTOP",
+      "n": 3,
+      "match": {
+       "family": [
+        "Creation"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "GENESIS",
+      "n": 3,
+      "match": {
+       "family": [
+        "Creation"
+       ]
+      },
+      "color": "red"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS48-X02",
@@ -5291,7 +5494,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -8368,14 +8579,54 @@
   "image": "The GrandflowerFairy Sunflower.png",
   "block": "49",
   "saga": 10,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "When you're summoning/using a \"Fairy\" family Spirit card/Magic card, fill one of its  reduction symbols for each Flower Magic card on your Field.",
-   "[LV2] (Your Main Step)",
-   "When you use a Flower Magic card, return an opposing Nexus to the Hand."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "yellow",
+    "n": 1,
+    "match": {
+     "family": [
+      "Fairy"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Magic"
+     ]
+    },
+    "perField": {
+     "type": "Magic",
+     "keyword": "Flower"
+    }
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "hand"
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "match": {
+     "keyword": "Flower"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS49-054",
@@ -9601,7 +9852,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -9643,7 +9902,26 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "color": [
+      "purple"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "purple"
+     ],
+     "mono": true,
+     "familyAll": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -9687,7 +9965,19 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "green"
+     ],
+     "mono": true
+    }
+   ]
   }
  },
  {
@@ -9730,7 +10020,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Ares"
+     ]
+    }
+   ]
   }
  },
  {
@@ -9774,7 +10075,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -9818,7 +10130,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Egyt"
+     ]
+    }
+   ]
   }
  },
  {
@@ -9859,7 +10182,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -11214,7 +11545,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Galaxian"
+     ]
+    }
+   ]
   }
  },
  {
@@ -12026,16 +12368,63 @@
   "mechanics": [
    "Clash X"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Clash X",
-   "Give all your Spirits: \"(When Attacks) Opposing Spirits/Ultimates must block, if possible.",
-   "Also, when the blocking Spirit/Ultimate is depleted/destroyed, send an opposing Life to the Trash.\"",
-   "[LV2][LV3] (Your Attack Step)",
-   "When you Advent onto this Spirit, you can summon this pre-Advent card, without paying the cost.",
-   "When you've done, during this turn, the Spirit which advented on this Spirit is treated as being During Advent."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "fx": {
+     "trigger": "ALLY_BATTLE_END",
+     "actions": [
+      {
+       "do": "OPP_LIFE_TO_TRASH",
+       "n": 1
+      }
+     ],
+     "self": true,
+     "if": {
+      "battleBlocked": true,
+      "foeLost": true
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "RESUMMON_UNDER",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS50-011",
@@ -15051,7 +15440,22 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "Apollon's Shooting Stardragon Temple",
+      "Grandwalker Apollon",
+      "The FlameWheelContractor Apollon",
+      "Zodiacwalker Apollon"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -15095,7 +15499,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Evil Shadow",
+      "Youkai"
+     ]
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Amahara"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15128,21 +15547,65 @@
   "mechanics": [
    "Grand Field"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While Braved, this Brave becomes Cost 0.",
-   "During Spirit/Ultimate Brave (When Attacks)",
-   "Exhaust an opposing Spirit/Ultimate.",
-   "This effect can only be prevented by Heavy Armor/Ultra Armor.",
-   "During Nexus Brave Grand Field (Your Attack Step)",
-   "(At least four cores on this Nexus) When your \"Winged Beast\" family Spirit/Ultimate attacks, put one core from the Void to your Reserve.",
-   "This effect doesn't stack."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
-  }
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_COST_ZERO",
+    "to": "self"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "pierce": "ultra"
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "nexusBrave": true,
+    "noStack": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "familyAll": [
+      "Winged Beast"
+     ]
+    },
+    "if": {
+     "oppTurn": false,
+     "selfIs": {
+      "type": "Nexus",
+      "coresGe": 4
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS50-077",
@@ -15183,7 +15646,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "white"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15227,7 +15701,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15270,7 +15755,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15314,7 +15810,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   }
  },
  {
@@ -16474,7 +16981,12 @@
   "saga": 10,
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -16859,16 +17371,119 @@
   "mechanics": [
    "Celestial Unleash"
   ],
-  "fxComplete": false,
-  "residual": [
-   "At the end of a battle where your \"Evil Shadow\"/\"Youkai\" family Spirit reduced the opposing Life, you can summon this card from the Hand, without paying the cost. This effect can only be used once per turn.",
-   "{{Unleash|1|Celestial}} [LV1][LV2][LV3] (When Summoned/Attacks) You can put a core from any of your Purple/Yellow Grandwalker Nexus to this Spirit. When you've done so, during this turn, an opposing Spirit can't block. Also, if you control any Purple symbols, during this battle, the opponent can't end the Attack Step via effects."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "6"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "hand",
+    "once": true,
+    "onceKey": "kw-BS50-X05",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Evil Shadow",
+      "Youkai"
+     ]
+    },
+    "if": {
+     "battleLifeHit": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 1,
+       "match": {
+        "family": [
+         "Grandwalker"
+        ],
+        "color": [
+         "purple",
+         "yellow"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "TARGET_OPP",
+        "n": 1,
+        "mark": "noBlockTurn"
+       }
+      ]
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true,
+      "if": {
+       "hasSymbol": "purple"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 1,
+       "match": {
+        "family": [
+         "Grandwalker"
+        ],
+        "color": [
+         "purple",
+         "yellow"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "TARGET_OPP",
+        "n": 1,
+        "mark": "noBlockTurn"
+       }
+      ]
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN",
+      "battle": true,
+      "if": {
+       "hasSymbol": "purple"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS50-X06",
@@ -16959,7 +17574,28 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Ancient Dragon"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "S",
+     "fam": [
+      "Creation"
+     ]
+    },
+    {
+     "t": "N",
+     "color": [
+      "red"
+     ]
+    }
+   ]
   }
  },
  {
@@ -17002,7 +17638,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Hindida"
+     ]
+    }
+   ]
   }
  },
  {
@@ -17045,7 +17692,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -21268,7 +21923,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -21311,7 +21974,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "purple"
+     ]
+    }
+   ]
   }
  },
  {
@@ -21354,7 +22028,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 1000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Saraswati"
+     ]
+    }
+   ]
   }
  },
  {
@@ -21395,7 +22080,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -21438,7 +22131,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Hephaestus"
+     ]
+    }
+   ]
   }
  },
  {
@@ -21481,7 +22189,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -21533,7 +22249,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 8000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "reductionAlso": [
    "red",
@@ -22171,7 +22895,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 10000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ]
   }
  },
  {
@@ -22215,7 +22944,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -22259,7 +22993,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -22303,7 +23042,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 7000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -22346,7 +23090,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -22389,7 +23138,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -22613,7 +23367,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "red"
+     ]
+    }
+   ]
   }
  },
  {
@@ -22657,7 +23422,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "purple"
+     ]
+    }
+   ]
   }
  },
  {
@@ -22702,7 +23478,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "green"
+     ]
+    }
+   ]
   }
  },
  {
@@ -22735,20 +23522,61 @@
   "mechanics": [
    "Grand Field"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While braved to an Ultimate, this Brave becomes Cost 0.",
-   "During Spirit/Ultimate Brave (When Attacks)",
-   "During this turn, give an opposing Spirit -5000 BP, and, once per turn, refresh this Spirit/Ultimate.",
-   "When this effect brings it to 0 BP, return it to the Hand.",
-   "During Nexus Brave Grand Field",
-   "Your “BP- effect” decreases 3000 further."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
-  }
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "yellow"
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_COST_ZERO",
+    "to": "self",
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroHand": true
+     },
+     {
+      "do": "ONCE",
+      "key": "rf",
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "nexusBrave": true,
+    "kind": "bpMinus",
+    "n": 3000
+   }
+  ]
  },
  {
   "id": "BS51-RV009",
@@ -22790,7 +23618,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   }
  },
  {
@@ -23339,7 +24178,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N"
+    }
+   ]
   }
  },
  {
@@ -24614,7 +25461,22 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "Apollon's Shooting Stardragon Temple",
+      "Grandwalker Apollon",
+      "The FlameWheelContractor Apollon",
+      "Zodiacwalker Apollon"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24657,7 +25519,18 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Osiris"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24700,7 +25573,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24745,7 +25626,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24789,7 +25678,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -24832,7 +25729,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    },
+    {
+     "t": "N"
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -25568,16 +26473,58 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Pretty Animals/Twilight Gothic]",
-   "[LV1][LV2][LV3] Duet Part",
-   "While (Soul Core) is on this Spirit, your \"Riolu Tida\" and \"Rias Urovorun\" can't be destroyed by opposing effects.",
-   "[LV3]",
-   "(Can't Stack) When your Pretty Animals or \"Idol\" family Spirit is summoned, send one core from any opposing Spirit to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Riolu Tida",
+      "Rias Urovorun"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "team": "Pretty Animals"
+      },
+      {
+       "type": "Spirit",
+       "family": [
+        "Idol"
+       ]
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BSC35-010",
@@ -26689,8 +27636,13 @@
   ],
   "brave": {
    "bp": 1000,
-   "family": [
-    "Idol"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Idol"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -26733,8 +27685,13 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Diva"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Diva"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -27674,16 +28631,93 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Love Me Tear]",
-   "{{Burst|After an opposing Spirit attacks}}",
-   "During this battle, your Life can only be reduced by one. After this effect resolves, summon this card without paying the cost, and you can set a card with Burst effects from your Hand.",
-   "[LV2][LV3] Love Me Zone (When Attacks/Blocks)",
-   "All your \"Kamishiro Karen\"/\"Asuka Mirai\" are unaffected by opposing effects. Also, once per turn, you can refresh a \"Kamishiro Karen\" you control."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "LIFE_LIMIT",
+     "battle": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "SET_BURST",
+     "may": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Kamishiro Karen",
+      "Asuka Mirai"
+     ]
+    },
+    "if": {
+     "selfFighting": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "lmz",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "may": true,
+        "match": {
+         "name": [
+          "Kamishiro Karen"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "lmz",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "may": true,
+        "match": {
+         "name": [
+          "Kamishiro Karen"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC35-A017",
@@ -27715,10 +28749,15 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "School Style"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "School Style"
+     ],
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27837,16 +28876,78 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Shiny Hearts]",
-   "[LV1][LV2][LV3] Solo Stage",
-   "While (Soul Core) is on this Spirit, every \"Rei-Ohba\" you control can't be destroyed, nor be returned to the Hand/Deck from the Field by opposing effects.",
-   "[LV2][LV3] (When Attacks)",
-   "The opponent can't end the Attack Step via effects. At the end of battle, by sending (Soul Core) from this Spirit to the Trash, send up to two opposing Lives to the Trash."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rei-Ohba"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rei-Ohba"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "SELF_SOUL_TO",
+         "to": "trash"
+        },
+        "then": [
+         {
+          "do": "OPP_LIFE_TO_TRASH",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC35-X02",
@@ -28076,16 +29177,65 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Pure Palette]",
-   "[LV1][LV2][LV3]",
-   "All your \"Yuuki Aine\"/\"Minato Mio\" are unaffected by opposing Spirit/Magic effects.",
-   "[LV2][LV3] Friendshipower (When Attacks)",
-   "For every two \"Idol\" family Spirits you control, this Spirit gains an extra Yellow symbol. Also, if you control any \"Minato Mio\", discard an opposing Burst."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Yuuki Aine",
+      "Minato Mio"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "family": "Idol"
+       }
+      }
+     },
+     {
+      "do": "DISCARD_OPP_BURST",
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "name": [
+         "Minato Mio"
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC35-XA03",
@@ -28439,17 +29589,53 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Destroy an opposing Nexus.",
-   "[LV2] Cast Off (When Attacks)",
-   "By returning this Spirit to the Hand, summon an exactly-named \"Kamen Rider TheBee Rider Form\" from your Hand, without paying the cost. When you've done so, destroy every opposing 5000 BP or less Spirit"
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Kamen Rider TheBee Rider Form"
+       ],
+       "exact": true
+      }
+     },
+     {
+      "do": "DESTROY",
+      "all": true,
+      "bpLe": 5000,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true
+   }
   ]
  },
  {
@@ -28624,17 +29810,58 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Clock Up (When Attacks)",
-   "By sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects.",
-   "[LV2] Hyper Cast Off (When Attacks)",
-   "When your Life is at three or less, this Spirit can change places with an exactly-named \"Kamen Rider Kabuto Hyper Form\" from your Hand in refreshed condition."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "reserve"
+      },
+      "then": [
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "notKeyword": "~Clock Up"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "self": true,
+      "match": {
+       "name": [
+        "Kamen Rider Kabuto Hyper Form"
+       ],
+       "exact": true
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "lifeLe": 3
+    }
+   }
   ]
  },
  {
@@ -31298,10 +32525,15 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Kamen"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31346,15 +32578,21 @@
   ],
   "brave": {
    "bp": 2000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks/Blocks)",
    "Once per turn, by paying three costs, refresh this Spirit. While braved to an exactly-named \"Radar Module\", the cost to be paid with this effect becomes one."
   ],
@@ -31362,6 +32600,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -31393,15 +32645,21 @@
   ],
   "brave": {
    "bp": 2000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave",
    "Once per turn, when the opposing Hand is increased via an opposing effect, you can draw a card."
   ],
@@ -31409,6 +32667,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -31440,15 +32712,21 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave {{ha|Red/Purple}}",
    "This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects.",
    "During Brave",
@@ -31458,6 +32736,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -31489,15 +32781,21 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks)",
    "Return an opposing Spirit to the Hand. While braved to any exactly-named \"Rocket Module\", instead, return an opposing Spirit to the deckbottom."
   ],
@@ -31505,6 +32803,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -31536,15 +32848,21 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks)",
    "This Spirit can't be blocked by opposing Cost 6 or less Spirits. While braved to any exactly-named \"Drill Module\", instead, this Spirit can't be blocked by opposing Spirits."
   ],
@@ -31552,6 +32870,20 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -31583,7 +32915,59 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Baron Banana Arms",
+      "50th Kamen Rider Duke Lemon Energy Arms",
+      "50th Kamen Rider Gaim Orange Arms",
+      "50th Kamen Rider Ryugen Budou Arms",
+      "50th Kamen Rider Zangetsu Melon Arms",
+      "AI Heli-Armscopter",
+      "Kamen Rider Baron Banana Arms",
+      "Kamen Rider Baron Banana Arms ［2］",
+      "Kamen Rider Baron Banana Arms ［3］",
+      "Kamen Rider Baron Lemon Energy Arms",
+      "Kamen Rider Baron Mango Arms",
+      "Kamen Rider Baron Ringo Arms",
+      "Kamen Rider Bravo Durian Arms",
+      "Kamen Rider Bravo King Durian Arms",
+      "Kamen Rider Duke Dragon Energy Arms",
+      "Kamen Rider Duke Lemon Energy Arms",
+      "Kamen Rider Gaim Jimber Lemon Arms",
+      "Kamen Rider Gaim Jimber Lemon Arms ［2］",
+      "Kamen Rider Gaim Jinber Cherry Arms",
+      "Kamen Rider Gaim Jinber Peach Arms",
+      "Kamen Rider Gaim Kachidoki Arms",
+      "Kamen Rider Gaim Kachidoki Arms ［3］",
+      "Kamen Rider Gaim Kachidoki Arms［2］",
+      "Kamen Rider Gaim Kiwami Arms",
+      "Kamen Rider Gaim Kiwami Arms ［2］",
+      "Kamen Rider Gaim Orange Arms",
+      "Kamen Rider Gaim Orange Arms ［3］",
+      "Kamen Rider Gaim Orange Arms［2］",
+      "Kamen Rider Gaim Strawberry Arms",
+      "Kamen Rider Gaim Suika Arms",
+      "Kamen Rider Gridon Donguri Arms",
+      "Kamen Rider Gridon Lychee Arms",
+      "Kamen Rider Knuckle Kurumi Arms",
+      "Kamen Rider Kurokage Matsubokkuri Arms",
+      "Kamen Rider Kurokage-Shin Matsubokkuri Energy Arms",
+      "Kamen Rider Marika Peach Energy Arms",
+      "Kamen Rider Ryugen Budou Arms",
+      "Kamen Rider Ryugen Budou Arms ［2］",
+      "Kamen Rider Ryugen-Yomi Yomotsuheguri Arms",
+      "Kamen Rider Sigurd Cherry Energy Arms",
+      "Kamen Rider Zangetsu Kachidoki Arms",
+      "Kamen Rider Zangetsu Melon Arms",
+      "Kamen Rider Zangetsu Melon Arms ［2］",
+      "Kamen Rider Zangetsu-Shin Melon Energy Arms",
+      "The NobleGunner Arms-Organizer"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -31628,7 +33012,14 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Blade King Form"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -32880,18 +34271,64 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your \"Hyper Form\"-named Spirit attacks, you can activate this set card, ignoring the Burst condition.",
-   "{{Burst|After your Spirit is destroyed by the Opponent}}",
-   "Draw two cards. After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] Hyper Clock Up (When Attacks/Blocks)",
-   "This Spirit can't be blocked. Also, when the opponent would use a Flash effect, unless they pay three extra costs, it can't be used."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "also": {
+    "when": "ALLY_ATTACK",
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Hyper Form"
+     ]
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     },
+     {
+      "do": "FLASH_TAX",
+      "n": 3
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "FLASH_TAX",
+      "n": 3
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -35578,8 +37015,13 @@
   "saga": 10,
   "brave": {
    "bp": 3000,
-   "family": [
-    "Kamen"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35623,9 +37065,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Evil Shadow"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Evil Shadow"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -35671,15 +37120,21 @@
   ],
   "brave": {
    "bp": 4000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Blocks)",
    "When only the opposing Spirit is destroyed by BP comparison, send an opposing Life to their Reserve."
   ],
@@ -35687,6 +37142,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -35718,22 +37187,42 @@
   ],
   "brave": {
    "bp": 5000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "[LV1] (When Summoned)",
    "Return an opposing Spirit to the Hand, and put a core from the Void to your Reserve.",
-   "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves."
+   "During Brave"
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -35765,15 +37254,21 @@
   ],
   "brave": {
    "bp": 3000,
-   "familyAll": [
-    "Kamen",
-    "Armed Machine"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Armed Machine"
+     ]
+    }
    ]
   },
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks/Blocks)",
    "At the end of battle, once per turn, this Spirit refreshes."
   ],
@@ -35781,6 +37276,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -36471,18 +37980,61 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, for each \"Kamen\" & \"Mounted Warrior\" family card in your Trash, this card's cost gets -1.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Return an opposing Spirit to the decktop.",
-   "[LV2][LV3] Time Vent (When Attacks)",
-   "By banishing 11 \"Kamen\" family cards from your Trash, the opponent sends their own cores to the Void until they have a total of four cores left on their Grandwalker Nexuses/Field/Reserve/Trash. Neither player's effects can prevent this effect."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "XX",
   "collab": [
    "Kamen Rider"
+  ],
+  "costPer": {
+   "match": {
+    "familyAll": [
+     "Kamen",
+     "Mounted Warrior"
+    ]
+   },
+   "trash": true,
+   "n": 1,
+   "max": 13
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckTop",
+      "kind": "spirit"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_CORES_DOWN_TO",
+      "n": 4,
+      "banish": {
+       "n": 11,
+       "match": {
+        "family": [
+         "Kamen"
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   }
   ]
  },
  {
@@ -38980,7 +40532,58 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Vulcan Shooting Wolf",
+      "50th Kamen Rider Zero-One Rising Hopper",
+      "Gran-Dolbalkan",
+      "Kamen Rider Jin Burning Falcon",
+      "Kamen Rider Jin Flying Falcon",
+      "Kamen Rider Jin Flying Falcon ［3］",
+      "Kamen Rider Jin Flying Falcon［2］",
+      "Kamen Rider MetsubouJinrai",
+      "Kamen Rider Orthoros Vulcan",
+      "Kamen Rider Rampage Vulcan",
+      "Kamen Rider Rampage Vulcan［2］",
+      "Kamen Rider Vulcan Assault Wolf",
+      "Kamen Rider Vulcan Assault Wolf［2］",
+      "Kamen Rider Vulcan Lone Wolf",
+      "Kamen Rider Vulcan Punching Kong",
+      "Kamen Rider Vulcan Shooting Wolf",
+      "Kamen Rider Vulcan Shooting Wolf ［2］",
+      "Kamen Rider Zero-One",
+      "Kamen Rider Zero-One & Zero-Two (Izu)",
+      "Kamen Rider Zero-One Biting Shark",
+      "Kamen Rider Zero-One Breaking Mammoth",
+      "Kamen Rider Zero-One Flaming Tiger",
+      "Kamen Rider Zero-One Flying Falcon",
+      "Kamen Rider Zero-One Flying Falcon［2］",
+      "Kamen Rider Zero-One Freezing Bear",
+      "Kamen Rider Zero-One Hellrising Hopper",
+      "Kamen Rider Zero-One Hellrising Hopper ［2］",
+      "Kamen Rider Zero-One Metal Cluster Hopper",
+      "Kamen Rider Zero-One Metal Cluster Hopper ［3］",
+      "Kamen Rider Zero-One Metal Cluster Hopper［2］",
+      "Kamen Rider Zero-One Realizing Hopper",
+      "Kamen Rider Zero-One Rising Hopper",
+      "Kamen Rider Zero-One Rising Hopper ［4］",
+      "Kamen Rider Zero-One Rising Hopper［3］",
+      "Kamen Rider Zero-One Shining Assault Hopper",
+      "Kamen Rider Zero-One Shining Assault Hopper ［3］",
+      "Kamen Rider Zero-One Shining Assault Hopper［2］",
+      "Kamen Rider Zero-One Shining Hopper",
+      "Kamen Rider Zero-One Shining Hopper ［2］",
+      "The EngineBeast Vulcan-Tiger",
+      "The MartialArtRider Slei-Vanir",
+      "The QuickSwordLionheart Stichiox",
+      "VulcanBison"
+     ],
+     "costGe": 3,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39026,7 +40629,15 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39071,7 +40682,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39116,7 +40735,15 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39541,19 +41168,63 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Grand Advent|\"Kuuga\" & Cost 6 or more|(Your Turn)}}",
-   "By either sending your (Soul Core) to the Trash, or putting a core from your Grandwalker Nexus to a Spirit you control, stack this from your Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Destroy an opposing non-\"Supreme\" family Spirit/Ultimate.",
-   "During Advent [LV2][LV3] (When Attacks)",
-   "Send an opposing Life to the Reserve. Also, during this turn, the opponent can't end the Attack Step via effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "X",
   "collab": [
    "Kamen Rider"
+  ],
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Kuuga"
+   ],
+   "costGe": 6,
+   "turn": "YOURS",
+   "grand": true
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "notFamily": [
+        "Supreme"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "advented": true
+    }
+   }
   ]
  },
  {
@@ -39691,7 +41362,14 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Den-O"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

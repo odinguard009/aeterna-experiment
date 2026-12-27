@@ -4290,16 +4290,79 @@
   "mechanics": [
    "Count Break"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{cb|4}} (When Attacks) (Once per Game: Count Break) You can -4 counters. When you've done so, return every opposing Nexus to the decktop, and for each Nexus returned, send an opposing Life to the Reserve.",
-   "[LV2][LV3] (When Attacks) Return two opposing Spirits/Ultimates to the deckbottom. Or, discard an opposing Burst."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "COUNTER_PAY",
+       "n": 4
+      },
+      "then": [
+       {
+        "do": "OPP_NEXUS_ALL_TO",
+        "to": "deckTop",
+        "life": true
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-cbreak"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "to": "deckBottom",
+         "kind": "spirit",
+         "n": 2,
+         "match": {
+          "anyOf": [
+           {
+            "type": "Spirit"
+           },
+           {
+            "type": "Ultimate"
+           }
+          ]
+         }
+        }
+       ],
+       [
+        {
+         "do": "DISCARD_OPP_BURST"
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS56-X07",
@@ -4646,16 +4709,65 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set When you're summoning an Ultimate card, fulfill two of its reduction symbols.",
-   "[LV2][LV3] {{mb|Red}} (When Attacks) By discarding one of your Mirage, set a Red card with Mirage effects from your Hand without paying the cost. When you've done so, draw two cards."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "8"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "zone": "mirage",
+    "to": "own",
+    "n": 2,
+    "colors": [
+     "ultimate"
+    ],
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_MIRAGE"
+      },
+      "then": [
+       {
+        "do": "MIRAGE_SET_TRASH",
+        "from": "hand",
+        "match": {
+         "color": "red"
+        }
+       },
+       {
+        "do": "DRAW",
+        "n": 2,
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-003",
@@ -8389,7 +8501,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8437,7 +8554,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8484,7 +8606,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -8893,16 +9020,49 @@
   "mechanics": [
    "Emperor Road"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Red/White \"Proximate\"/\"Astroblazer\" family Spirits you control can't be returned to the Hand/deck by opposing effects. When those Spirits would return to the Hand/deck by opposing effects, send an opposing Life to the Trash.",
-   "[LV2][LV3] Emperor Road (When Attacks) Once per turn, this Spirit can battle up to four times in a row. (Before the end of battle, you can carry out another battle from the before-block Flash Timing (Max. 3 times).)"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "8"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "RETURN_LIFE",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Proximate",
+      "Astroblazer"
+     ],
+     "color": [
+      "red",
+      "white"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHAIN_BATTLES",
+      "n": 4,
+      "lv": 2
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-X02",
@@ -9124,17 +9284,96 @@
   "mechanics": [
    "Mirage Flash"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Flash - {{mflash|Green/Yellow}} (Your Attack Step) Once per turn, by putting a core from the Void to your Life, activate a Flash effect of your Green/Yellow Magic card Mirage, besides any During Set effects, without paying the cost.",
-   "[LV2][LV3] (When Attacks) You can immediately use the flash effect of a Green/Yellow Magic card from your Hand, without paying the cost.",
-   "[LV3] (When Attacks) After a Flash effect, besides During Set effects, of your Green/Yellow Magic resolves, during this battle, this Spirit gains an extra Yellow symbol."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "8"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "VOID_TO_LIFE",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "MIRAGE_FLASH",
+        "match": {
+         "color": [
+          "green",
+          "yellow"
+         ],
+         "type": "Magic"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "match": {
+       "color": [
+        "green",
+        "yellow"
+       ],
+       "type": "Magic"
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "FLASH_RESOLVED",
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "self": true,
+      "color": "yellow",
+      "battle": true
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "match": {
+     "color": [
+      "green",
+      "yellow"
+     ],
+     "type": "Magic"
+    },
+    "if": {
+     "selfAttacking": true
+    }
+   }
+  ]
  },
  {
   "id": "BS57-X07",
@@ -9259,24 +9498,75 @@
    "Astroblazer",
    "Vanity Deity"
   ],
-  "text": "{{sumcon|You have a Red-only Mirage set}}\n\nQuadruple Ultimate Trigger\nWhen Ultimate Trigger hits, destroy an opposing Spirit. Double Hit When it hits twice or more, destroy an opposing Grandwalker Nexus. Triple Hit When it hits thrice or more, send an opposing Life to the Void. Quadruple Hit When it hits four times, destroy every opposing Spirit/Nexus/Grandwalker Nexus.\nqutb",
+  "text": "{{sumcon|You have a Red-only Mirage set}}\n\nQuadruple Ultimate Trigger [LV3][LV4][LV5] (When Attacks)\nWhen Ultimate Trigger hits, destroy an opposing Spirit. Double Hit When it hits twice or more, destroy an opposing Grandwalker Nexus. Triple Hit When it hits thrice or more, send an opposing Life to the Void. Quadruple Hit When it hits four times, destroy every opposing Spirit/Nexus/Grandwalker Nexus.\nqutb",
   "image": "BS57 X09.png",
   "block": "57",
   "saga": 12,
   "mechanics": [
    "Quadruple Ultimate Trigger"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You have a Red-only Mirage set}}",
-   "Quadruple Ultimate Trigger",
-   "When Ultimate Trigger hits, destroy an opposing Spirit.",
-   "Double Hit When it hits twice or more, destroy an opposing Grandwalker Nexus.",
-   "Triple Hit When it hits thrice or more, send an opposing Life to the Void.",
-   "Quadruple Hit When it hits four times, destroy every opposing Spirit/Nexus/Grandwalker Nexus.",
-   "qutb"
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "summonIf": {
+   "mirageOnly": "red"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 4
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 1
+      }
+     },
+     {
+      "do": "DESTROY_OPP_GW_NEXUS",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 1,
+      "if": {
+       "utHitsGe": 3
+      }
+     },
+     {
+      "do": "DESTROY_EVERY",
+      "opposing": true,
+      "costLe": 30,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 4
+      }
+     },
+     {
+      "do": "DESTROY_NEXUS_ALL",
+      "opposing": true,
+      "if": {
+       "utHitsGe": 4
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-XX01",
@@ -10198,15 +10488,50 @@
   "mechanics": [
    "Mirage Drain"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Mirage Drain: Purple/Blue (When Summoned)",
-   "You can set a Purple/Blue card with Mirage effects from your Trash, without paying the cost.",
-   "When you've done so, send a core from any opposing Spirit/Ultimate to the Trash.",
-   "[LV2][LV3] Mirage Trance: Purple/Blue",
-   "Besides (When Deployed) effects, your Purple/Blue Mirage also activates its [LV1]/[LV2] Nexus effects."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "MIRAGE_SET_TRASH",
+      "match": {
+       "color": [
+        "purple",
+        "blue"
+       ]
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MIRAGE_TRANCE",
+    "to": "self",
+    "colors": [
+     "purple",
+     "blue"
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS58-016",
@@ -11390,17 +11715,85 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 5 ()}} During Set {{msyn|Machine Beast}} (Your Attack Step) Every \"Machine Beast\" family Spirit you control also activates its (Your/Opposing/Either Attack Step) Mirage effects.",
-   "During Set (Your Attack Step) Every \"Astroblazer\" & \"Machine Beast\" family Spirit you control gains an extra White symbol.",
-   "[LV1][LV2] (When Summoned/Blocks) You can return an opposing Nexus to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "8"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "mirage": {
+   "cost": 5,
+   "reduction": {
+    "white": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MIRAGE_SYNCHRO",
+    "zone": "mirage",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Machine Beast"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "zone": "mirage",
+    "to": "own",
+    "color": "white",
+    "n": 1,
+    "match": {
+     "type": "Spirit",
+     "familyAll": [
+      "Astroblazer",
+      "Machine Beast"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "deckBottom"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "deckBottom"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS58-036",
@@ -12829,7 +13222,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "Grandwalker Parvati"
+     ]
+    }
+   ]
   }
  },
  {
@@ -13730,7 +14134,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -13778,7 +14187,12 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -15139,16 +15553,57 @@
   "mechanics": [
    "Great Pursuit"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks) Ignoring the \"BP+\" of Braves, destroy an opposing 10000 BP or less Spirit, and draw a card.",
-   "[LV2][LV3] Great Pursuit This exhausted Spirit is unaffected by opposing effects, and can heavy exhaust to attack. heb"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "8"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "match": {
+       "type": "Spirit"
+      },
+      "noBraveBp": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "PURSUIT",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "selfExhausted": true
+    }
+   }
+  ]
  },
  {
   "id": "BS59-009",
@@ -18613,7 +19068,6 @@
    "Main - {{Accel|Cost 5 ( (Red Core) (Red Core) (Red Core) (Red Core))}}",
    "Summon any number of \"Exalted Sword\" family Rebirth Brave cards from your Hand, without paying the cost. After this effect resolves, put this card face-up beside your Hand.",
    "[LV1][LV2][LV3]",
-   "All your \"Fencer\" family Spirits can be braved with up to two Braves.",
    "[LV2][LV3] (When Attacks)",
    "You can destroy an opposing 15000 BP or less Spirit/Ultimate, and when you've done so, refresh this Spirit."
   ],
@@ -18621,6 +19075,25 @@
   "rcode": "CP",
   "mechanics": [
    "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer"
+     ]
+    }
+   }
   ]
  },
  {
@@ -18656,18 +19129,52 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}}",
-   "Return an opposing exhausted Spirit to the deckbottom. After this effect resolves, put this card face-up beside your Hand.",
-   "Flash Speed: Then, if you paid the whole cost from your Reserve during either Attack Step, you can summon this card without paying the cost.",
-   "[LV2] (Your Attack Step)",
-   "When the attack of your Spirit with an effect whose name includes \"High Speed\" reduces the opposing Life, send an opposing Life to the Trash."
-  ],
   "mechanics": [
    "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "green": 2
+    },
+    "flashSpeed": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "match": {
+     "keyword": "~High Speed",
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -18756,19 +19263,95 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Yellow Core))}}",
-   "Return a Yellow-only Spirit/Brave card from your Trash to the Hand. When you've done so, immediately end the battle. After this effect resolves, put this card face-up beside your Hand.",
-   "[LV1][LV2][LV3] Chaos Holy Life (When Attacks)",
-   "When blocked, and at the end of the battle, put a core from the Void to your Life.",
-   "[LV3] (Your Attack Step)",
-   "When this Spirit's effect increases your Life, you can send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
   "mechanics": [
    "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 5,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "yellow": 3
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ],
+       "color": "yellow",
+       "mono": true
+      }
+     },
+     {
+      "do": "END_BATTLE_NOW",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "VOID_TO_LIFE",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "LIFE_UP",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "lifeBySelf": true
+    }
+   }
   ]
  },
  {
@@ -19141,7 +19724,12 @@
   "saga": 12,
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Accel"
@@ -19187,7 +19775,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -19235,7 +19828,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -19283,7 +19881,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -19764,16 +20367,72 @@
   "mechanics": [
    "Chrono-Count Break"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks) Once per turn, destroy an opposing Cost 8 or less Spirit. Then, return up to six \"Chrownos\" family cards from the Trash to your deckbottom, and for every three cards returned, increase your counters by +1. (Put a core from the Void to your Counter Area)",
-   "[LV2][LV3] {{C Count Break|3/6}} (When Attacks) By -3/-6 counters (send three/six cores from your Counter Area to the Void), when three cores are sent, return three cards from the opposing Trash to the opposing decktop; when six cores are sent, next turn doesn't occur for the opponent. This counter -6 can only be used once per game."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "8"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 8
+     },
+     {
+      "do": "TRASH_TO_BOTTOM",
+      "n": 6,
+      "match": {
+       "family": [
+        "Chrownos"
+       ]
+      },
+      "per": 3,
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "d"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CC_BREAK",
+      "a": 3,
+      "b": 6,
+      "small": [
+       {
+        "do": "OPP_TRASH_TO_DECKTOP",
+        "n": 3
+       }
+      ],
+      "big": [
+       {
+        "do": "OPP_SKIP_TURN"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS59-X08",
@@ -22383,8 +23042,13 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "Private Wear"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Private Wear"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -25761,7 +26425,61 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "New Generation Ultraman Zett Alpha Edge",
+      "Re-Special Aircraft No.1 Space Sevenger",
+      "Shadowjuggler",
+      "Shadowjuggler LT",
+      "Special Aircraft No. 1 Sevenger",
+      "Special Aircraft No. 1 Sevenger ~Sevenger Fight~",
+      "Special Aircraft No. 1 Sevenger ［2］",
+      "The BelialFusionMonster Pedanium Zetton",
+      "The DragonKnight Hexette",
+      "The Evil God of Destruction Hyper Zetton (Imago)",
+      "The GourmetFairy Rosette",
+      "The GourmetFairy Suzette",
+      "The KingDemonBeast of Light Maga-Zetton",
+      "The MakaiKnight Beelzett",
+      "The PhantomDemon Jugglus Juggler (Majin Form)",
+      "The PhantomDemon Jugglus Juggler［Ultra Kaiju 2020］",
+      "The PirateAlien Barossa Seijin (The Fourth)",
+      "The PirateAlien Barossa Seijin (The Second)［Ultra Kaiju 2020］",
+      "The RoseLady Barossa",
+      "The SpaceDinosaur Hyper Zetton (Cocoon)",
+      "The SpaceDinosaur Hyper Zetton (Imago)",
+      "The SpaceDinosaur Hyper-Zetton (Gigant)",
+      "The SpaceDinosaur Zetton",
+      "The SpaceDinosaur Zetton［2］",
+      "The SpaceDinosaur Zetton［First Generation Ultra Kaiju］",
+      "The SpaceDinosaur Zetton［First Generation Ultra Kaiju］［2］",
+      "The SwordEmperorWarDragon Zettou-Dragon",
+      "The TransformingPhantom Zetton Seijin",
+      "Ultra's Bond, Ultraman Zett",
+      "Ultraman Zett (Red Damage)",
+      "Ultraman Zett Alpha Edge",
+      "Ultraman Zett Alpha Edge ［2］",
+      "Ultraman Zett Alpha Edge ［3］",
+      "Ultraman Zett Alpha Edge ［4］",
+      "Ultraman Zett Alpha Edge ［5］",
+      "Ultraman Zett Beta Smash",
+      "Ultraman Zett Beta Smash ［2］",
+      "Ultraman Zett Deathcium Rise Claw",
+      "Ultraman Zett Delta Rise Claw",
+      "Ultraman Zett Delta Rise Claw ［2］",
+      "Ultraman Zett Delta Rise Claw ［3］",
+      "Ultraman Zett Delta Rise Claw ［4］",
+      "Ultraman Zett Gamma Future",
+      "Ultraman Zett Gamma Future ［2］",
+      "Ultraman Zett Original",
+      "Ultraman Zett Original［2］",
+      "Zetton ［Shin Ultraman］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -27023,17 +27741,38 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV1][LV2] {{Assemble|1}} (When Summoned)",
-   "You can reveal one card from your decktop. Among them, summon any number of \"Showa\" family cards without paying the cost. Return any remaining cards to the deckbottom. Assemble can only be used once per turn."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Showa"
+       ]
+      },
+      "pay": false,
+      "rest": "bottom"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "kw-gather",
+    "optional": true
+   }
   ]
  },
  {
@@ -32171,10 +32910,17 @@
   ],
   "brave": {
    "bp": 8000,
-   "costGe": 5,
-   "familyAll": [
-    "Kamen",
-    "Fencer"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ],
+     "costGe": 5
+    }
    ]
   },
   "fxComplete": false,
@@ -32219,7 +32965,32 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Kiva Kiva Form",
+      "Decade Kiva",
+      "Kamen Rider Dark Kiva",
+      "Kamen Rider Kiva Basshaa Form",
+      "Kamen Rider Kiva Basshaa Form［2］",
+      "Kamen Rider Kiva Dogabaki Form",
+      "Kamen Rider Kiva Dogabaki Form［2］",
+      "Kamen Rider Kiva Dogga Form",
+      "Kamen Rider Kiva Dogga Form［2］",
+      "Kamen Rider Kiva Emperor Form",
+      "Kamen Rider Kiva Emperor Form［2］",
+      "Kamen Rider Kiva Flight Style",
+      "Kamen Rider Kiva Garulu Form",
+      "Kamen Rider Kiva Garulu Form［2］",
+      "Kamen Rider Kiva Kiva Form",
+      "Kamen Rider Kiva Kiva Form［2］",
+      "The StrangeFangShinobi Kurokiba",
+      "The WindFangHeadKnight Ookibateus"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -32264,7 +33035,32 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Kamen"
+     ],
+     "familyAll": [
+      "Fencer"
+     ]
+    },
+    {
+     "t": "S",
+     "name": [
+      "50th Kamen Rider Blades Lion Senki",
+      "Binarater, Blaze Glow",
+      "Blaze Zaku Phantom ［Rey Use］",
+      "Kamen Rider Blades King Lion Daisenki (Lion Mode)",
+      "Kamen Rider Blades Lion Senki",
+      "Kamen Rider Blades Lion Senki［2］",
+      "Kamen Rider Blades Tategami Hyoujuusenki",
+      "The BraveShineHero BlueBlaze",
+      "The FlameEmperorTigerDeity Blaze-Tiger"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -32592,7 +33388,6 @@
    "[LV1][LV2][LV3] (When Advents)",
    "You can summon up to ten Cost 5 or less \"Exalted Sword\" family Brave cards from your Hand/Trash, without paying the cost.",
    "[LV1][LV2][LV3]",
-   "This Spirit can brave with up to two \"Exalted Sword\" family Braves.",
    "[LV2][LV3] Flash - (Your Attack Step)",
    "Once per turn, you can refresh every Brave Spirit you control."
   ],
@@ -32600,6 +33395,24 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "with": {
+     "family": [
+      "Exalted Sword"
+     ]
+    }
+   }
   ]
  },
  {
@@ -33985,7 +34798,6 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3]",
-   "This Spirit can brave with up to two Braves.",
    "[LV1][LV2][LV3] (When Attacks/Blocks)",
    "By discarding a card from your Hand, during this battle, this Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it.",
    "[LV2][LV3] (When Attacks)",
@@ -33995,6 +34807,19 @@
   "rcode": "C",
   "collab": [
    "Evangelion"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
   ]
  },
  {
@@ -34753,7 +35578,37 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Unicorn Gundam 02 Banshee Norn ［Awakened］",
+      "Unicorn Gundam 02 Banshee Norn ［Destroy Mode Psyco-Field］",
+      "Unicorn Gundam 02 Banshee Norn ［Destroy Mode］",
+      "Unicorn Gundam 02 Banshee Norn ［Unicorn Mode］",
+      "Unicorn Gundam 02 Banshee［Destroy Mode］"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34800,7 +35655,19 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "EVANGELION Mark. 09 -Wunder Raiding-",
+      "EVANGELION Mark.09",
+      "EVANGELION Mark.09 -Descending In Central Dogma-",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "The First Adams' Vessel"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34848,7 +35715,38 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -",
+      "Unit-13's Arm Unit"
+     ],
+     "costGe": 4,
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34893,7 +35791,79 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "Evangelion Local Specifications Provisional Unit-05",
+      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
+      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
+      "Evangelion Production Model New Unit-02 Alpha",
+      "Evangelion Production Model New Unit-02 Alpha -Backdoor Code 999-",
+      "Evangelion Production Model New Unit-02 Alpha -Operation Yamato-",
+      "Evangelion Production Model New Unit-02 Alpha -Signal Termination Plug-",
+      "Evangelion Production Model Unit-02",
+      "Evangelion Production Model Unit-02 -S-Type Equipment-",
+      "Evangelion Production Model Unit-02 -Situation Resolved-",
+      "Evangelion Production Model Unit-02 -To Work a Miracle-",
+      "Evangelion Production Model Unit-02 Revised Beta",
+      "Evangelion Production Model Unit-02 Revised Beta -Wire Anchor-",
+      "Evangelion Production Model Unit-02 Revised Gamma",
+      "Evangelion Production Model Unit-02 Revised Gamma -Machine Gun-",
+      "Evangelion Production Model Unit-02 Revised Gamma -Underwater Use-",
+      "Evangelion Production Model Unit-03",
+      "Evangelion Prototype Unit-00 (Revised)",
+      "Evangelion Prototype Unit-00 (Revised) -N2 Warhead Bomb-",
+      "Evangelion Prototype Unit-00 (Revised) -To Work A Miracle-",
+      "Evangelion Prototype Unit-00 -Frozen-",
+      "Evangelion Prototype Unit-00 -I Will Protect You-",
+      "Evangelion Prototype Unit-00 -Operation Yashima-",
+      "Evangelion Provisional Unit-05 -Apostle Tracking-",
+      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
+      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
+      "Evangelion Test Type Unit-01",
+      "Evangelion Test Type Unit-01 -Dummy System-",
+      "Evangelion Test Type Unit-01 -Gatling Gun-",
+      "Evangelion Test Type Unit-01 -Positron Cannon-",
+      "Evangelion Test Type Unit-01 -Progressive Knife-",
+      "Evangelion Test Type Unit-01 -Spear of Cassius-",
+      "Evangelion Test Type Unit-01 -The Dialogue with Father-",
+      "Evangelion Test Type Unit-01 -The Memory World-",
+      "Evangelion Test Type Unit-01 -The Spear of Gaius-",
+      "Evangelion Test Type Unit-01 -To Work a Miracle-",
+      "Evangelion Test Type Unit-01 Pseudo-Synthesis 2nd Form",
+      "Evangelion Test Type Unit-01 –Lift Off-",
+      "Evangelion Unit 02",
+      "Evangelion Unit-00 & Unit-01",
+      "Evangelion Unit-00 (Revised) & Unit-02 Beast Form 2nd Phase (Type 1)",
+      "Evangelion Unit-00 Kai",
+      "Evangelion Unit-01",
+      "Evangelion Unit-01 \"G\" Awakening Form",
+      "Evangelion Unit-01 & Unit-13",
+      "Evangelion Unit-02 Beast \"G\" Mode",
+      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
+      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-",
+      "Evangelion Unit-13",
+      "Evangelion Unit-13 -Defense Unit-",
+      "Evangelion Unit-13 -The Memory World-",
+      "Evangelion Unit-13 -The Spear of Longinus-",
+      "Evangelion Unit-13 Pseudo-Synthesis 3+ Form (Estimated)",
+      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
+      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+     ],
+     "costIn": [
+      4,
+      5
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34936,7 +35906,12 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35283,13 +36258,7 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Deployed)",
-   "You can put a core from the Void to your Reserve. If you control any “Ikari Shinji”-named Brave, increase the number of cores to be put to your Reserve by +1.",
-   "[LV1] {{rb|Sortie Rebirth|5 Counters or less}}",
-   "When your \"Unit-02\"/\"Unit-05\"/\"Unit-08\"-named Spirit is summoned, you can flip this Nexus. When you do, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Awaken R",
   "rebirthTo": "CB21-050B",
@@ -35298,6 +36267,53 @@
   ],
   "collab": [
    "Evangelion"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "ctrlBrave": {
+        "name": [
+         "Ikari Shinji"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Unit-02",
+      "Unit-05",
+      "Unit-08"
+     ]
+    },
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "countLe": 5
+     }
+    ]
+   }
   ]
  },
  {
@@ -35933,7 +36949,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35979,7 +37000,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -36032,7 +37058,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -38572,7 +39603,37 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "colorAll": [
+      "red",
+      "blue"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "S",
+     "name": [
+      "Evil Trigger",
+      "Glitter Trigger Eternity",
+      "Kamen Rider W HeatTrigger",
+      "Kamen Rider W LunaTrigger",
+      "Kamen Rider W LunaTrigger ［3］",
+      "Kamen Rider W LunaTrigger［2］",
+      "New Generation Ultraman Trigger Multi Type",
+      "Trigger Dark",
+      "Trigger Dopant",
+      "Trigger Truth",
+      "Trigger Truth ［2］",
+      "Ultraman Trigger Multi Type",
+      "Ultraman Trigger Multi Type［2］",
+      "Ultraman Trigger Power Type",
+      "Ultraman Trigger Sky Type"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -38614,7 +39675,139 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Soldier"
+     ],
+     "name": [
+      "New Generation Ultraman Arc",
+      "New Generation Ultraman Blazar",
+      "New Generation Ultraman Blu Aqua",
+      "New Generation Ultraman Decker Flash Type",
+      "New Generation Ultraman Exceed X Beta Spark Armor",
+      "New Generation Ultraman Fuma",
+      "New Generation Ultraman Ginga",
+      "New Generation Ultraman Ginga Victory",
+      "New Generation Ultraman Gruebe",
+      "New Generation Ultraman Orb Orb Origin",
+      "New Generation Ultraman Orb Orb Trinity",
+      "New Generation Ultraman Reiga",
+      "New Generation Ultraman Rosso Flame",
+      "New Generation Ultraman Taiga Photon-Earth",
+      "New Generation Ultraman Titas",
+      "New Generation Ultraman Trigger Multi Type",
+      "New Generation Ultraman Victory",
+      "New Generation Ultraman X",
+      "New Generation Ultraman Zett Alpha Edge",
+      "Shining Ultraman Zero",
+      "Taiga's Father Ultraman Tarou",
+      "The BelatedProtagonist Ultraman Zero Beyond",
+      "The Fated Hero, Ultraman Geed Primitive",
+      "The First Ultraman",
+      "The Giant of Light who Protects the Future, Ultraman Arc",
+      "The New Ultra Brothers, Ultraman Mebius",
+      "The SuperAncientGiantOfLight Ultraman Tiga",
+      "The Superhuman who Watches Over the Space, Ultraman King",
+      "The Young Ultra Hero, Ultraman Zero",
+      "The YoungUltraWarrior Ultraman Zero",
+      "Ultra Brothers First Generation Ultraman",
+      "Ultra Brothers First Generation Ultraman ［2］",
+      "Ultra Brothers Ultraman 80",
+      "Ultra Brothers Ultraman Ace",
+      "Ultra Brothers Ultraman Ace ［2］",
+      "Ultra Brothers Ultraman Hikari",
+      "Ultra Brothers Ultraman Jack",
+      "Ultra Brothers Ultraman Leo",
+      "Ultra Brothers Ultraman Mebius",
+      "Ultra Brothers Ultraman Taro",
+      "Ultra Brothers Ultraman Taro ［2］",
+      "Ultra Hero, Ultraman Zero",
+      "Ultra's Bond, Ultraman Zett",
+      "Ultraman Ace",
+      "Ultraman Arc -Arc Eye Sword Equipped-",
+      "Ultraman Arc Galaxy Armor",
+      "Ultraman Arc Luna Armor",
+      "Ultraman Arc Satur Armor",
+      "Ultraman Arc Solis Armor",
+      "Ultraman Belial",
+      "Ultraman Belial Atrocious",
+      "Ultraman Blazar",
+      "Ultraman Blazar ［2］",
+      "Ultraman Blu Aqua",
+      "Ultraman Decker Dynamic Type",
+      "Ultraman Dyna",
+      "Ultraman Dyna Miracle Type",
+      "Ultraman Dyna Strong Type",
+      "Ultraman Fuma",
+      "Ultraman Gaia (SV)",
+      "Ultraman Gaia (V2)",
+      "Ultraman Geed Acro Smasher",
+      "Ultraman Geed Galaxy Rising",
+      "Ultraman Geed Magnificent",
+      "Ultraman Geed Primitive",
+      "Ultraman Geed Primitive ［2］",
+      "Ultraman Geed Royal Megamaster",
+      "Ultraman Geed Solid Burning",
+      "Ultraman Geed Ultimate Final",
+      "Ultraman Ginga",
+      "Ultraman Jack",
+      "Ultraman Mebius",
+      "Ultraman Nexus Anphans",
+      "Ultraman Nexus Junis Blue",
+      "Ultraman Noa",
+      "Ultraman Orb Dark Noir Black Schwarz",
+      "Ultraman Orb Emerium Slugger",
+      "Ultraman Orb Lightning Attacker",
+      "Ultraman Orb Orb Origin",
+      "Ultraman Orb Orb Trinity",
+      "Ultraman Orb Spacium Zeperion",
+      "Ultraman Orb Thunder Breaster",
+      "Ultraman Ribut",
+      "Ultraman Rosso Flame",
+      "Ultraman Ruebe",
+      "Ultraman Taiga",
+      "Ultraman Tarou",
+      "Ultraman Tiga",
+      "Ultraman Tiga Multi Type",
+      "Ultraman Tiga Power Type",
+      "Ultraman Tiga Sky Type",
+      "Ultraman Titas",
+      "Ultraman Tregear",
+      "Ultraman Trigger Multi Type",
+      "Ultraman Trigger Multi Type［2］",
+      "Ultraman Trigger Power Type",
+      "Ultraman Trigger Sky Type",
+      "Ultraman Victory",
+      "Ultraman X",
+      "Ultraman Zero",
+      "Ultraman Zero Beyond",
+      "Ultraman Zett (Red Damage)",
+      "Ultraman Zett Alpha Edge",
+      "Ultraman Zett Alpha Edge ［2］",
+      "Ultraman Zett Alpha Edge ［3］",
+      "Ultraman Zett Alpha Edge ［4］",
+      "Ultraman Zett Alpha Edge ［5］",
+      "Ultraman Zett Beta Smash",
+      "Ultraman Zett Beta Smash ［2］",
+      "Ultraman Zett Deathcium Rise Claw",
+      "Ultraman Zett Delta Rise Claw",
+      "Ultraman Zett Delta Rise Claw ［2］",
+      "Ultraman Zett Delta Rise Claw ［3］",
+      "Ultraman Zett Delta Rise Claw ［4］",
+      "Ultraman Zett Gamma Future",
+      "Ultraman Zett Gamma Future ［2］",
+      "Ultraman Zett Original",
+      "Ultraman Zett Original［2］",
+      "Ultraman ［Shin Ultraman］",
+      "Ultraman ［Ultraman: Rising］",
+      "Zetton ［Shin Ultraman］",
+      "Zoffy ［Shin Ultraman］"
+     ],
+     "exact": true
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

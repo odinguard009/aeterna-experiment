@@ -52,8 +52,13 @@
   ],
   "brave": {
    "bp": 2000,
-   "family": [
-    "Divine Spirit"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Divine Spirit"
+     ]
+    }
    ]
   }
  }

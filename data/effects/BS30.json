@@ -476,10 +476,34 @@
   "mechanics": [
    "Dispersion"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Cards can't be discarded from either player's deck, and this Spirit can't be destroyed by opposing effects.",
-   "[LV2] {{Disp|2}} (When Battles) When you use a Magic card that targets one opposing Spirit/Ultimate, change the number of targets to two."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DISPERSE",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 2
+   }
   ]
  },
  {
@@ -747,9 +771,38 @@
     "costGe": 1
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Double Ultimate Trigger For each Ultimate Trigger hit, this Ultimate gains +5000 BP. Double Hit: If it hits twice, also, refresh this Ultimate. wutb"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 2
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "battle": true,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "utHitsGe": 2
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -1006,7 +1059,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -1020,7 +1078,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1034,7 +1097,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -1048,7 +1116,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1062,7 +1135,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1076,7 +1154,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1091,7 +1174,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "U",
+     "costGe": 5
+    }
+   ]
   }
  },
  {
@@ -1108,7 +1196,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -1122,7 +1215,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1139,7 +1237,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -1159,7 +1262,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "SU",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -1359,7 +1467,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "U",
+     "costGe": 4
+    }
+   ]
   }
  }
 ]

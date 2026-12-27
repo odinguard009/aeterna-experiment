@@ -9,7 +9,7 @@
                                         (cadvent: also Soul State while Contract Advent from there is allowed)
      {type: 'accel', uid, idx}          an [Accel] effect of a card in the Hand (Main Step)
      {type: 'act', uid, idx}            an activated [Main] effect of a field card
-     {type: 'bcombine'|'bseparate', uid}   Brave on the field: combine with a Spirit (asked by a pick) / separate
+     {type: 'bcombine'|'bseparate'|'bmove'|'bflip', uid}   Brave on the field: combine (asked by a pick) / separate / move to another card or exchange / an Imagine Brave changes sides
      {type: 'core', op, uid}            op: add | remove | move | soul | unsoul | swaphere | swapsoul (move / swapsoul ask a pick)
      {type: 'attack', uid}              Attack Step: attack with this Spirit
      {type: 'revive', uid}              [Revive] a card in Soul State
@@ -19,7 +19,7 @@
    decision (packages/engine/headless.mjs); cpuAnswer() below is a port answerer for any seat (the CPU through the port).
    Without a running seat loop (test boards) applyIntent() runs the intent at once.
    --------------------------------------------------------------------- */
-const INTENT_TYPES = ['next', 'end', 'summon', 'cast', 'burst', 'mirage', 'brave', 'cadvent', 'manifest', 'accel', 'act', 'bcombine', 'bseparate', 'core', 'attack', 'revive', 'summonRemoved'];
+const INTENT_TYPES = ['next', 'end', 'summon', 'cast', 'burst', 'mirage', 'brave', 'cadvent', 'manifest', 'accel', 'act', 'bcombine', 'bseparate', 'bmove', 'bflip', 'core', 'attack', 'revive', 'summonRemoved'];
 const CORE_OPS = ['add', 'remove', 'move', 'soul', 'unsoul', 'swaphere', 'swapsoul'];
 const INTENT_MAX = 400;                               // a seat that sends this many intents in one turn has its turn ended (scripts that loop)
 let SEAT_LOOP = null;                                 // {key, s: SESSION} while seatTurn() waits for that seat's intents
@@ -35,7 +35,7 @@ async function seatTurn(key) {
   SEAT_LOOP = { key, s: my };
   G.busy = false; boardView();
   try {
-    while (!ended && !G.over && SESSION === my) {
+    while (!ended && !turnCut() && SESSION === my) {
       const it = await decide(key, { kind: 'action', step: G.step, turn: G.turnNo });
       if (ended || G.over) break;
       const ok = await applyIntent(key, it);
@@ -49,6 +49,7 @@ const handOf = (p, uid) => p.hand.find(h => h.uid === uid) || null;
 const fieldOf = (p, uid) => fieldList(p).find(x => x.uid === uid) || null;
 async function intentNext(key) {
   if (!seatCan(key)) return false;
+  if (oddTurn(G.p[key]) && !G.xAtk) { G.busy = true; if (await oddStep(G.p[key], G.step) == null) { if (G && !G.over) endTurnNow(); } else { G.busy = false; boardView(); } return true; }
   if (G.step === 4) {
     if (endMainHas(G.p[key])) { await endMainFx(G.p[key]); if (!G || G.over) return true; }
     if (G.turnNo === 1) { log(G.format === 'standard' ? 'First turn: the Attack and Second Main Steps are skipped.' : 'First turn: the Attack Step is skipped.'); endTurnNow(); }
@@ -59,7 +60,8 @@ async function intentNext(key) {
     }
   } else if (G.step === 5) {
     await endAttackFx(G.p[key]); if (!G || G.over) return true;
-    if (G.format === 'standard') { setStep(6); log('Second Main Step.'); }
+    if (G.xAtk) { endTurnNow(); return true; }      // the extra Attack Step after the turn (02zj)
+    if (G.format === 'standard') { setStep(6); log('Second Main Step.'); await eachStepFx(G.p[key]); }
     else endTurnNow();
   } else if (G.step === 6 && G.format === 'standard') endTurnNow();
   else return false;
@@ -115,8 +117,26 @@ async function intentBraveSummon(p, inst) {
   braveSummon(p, inst, t, plan, side); boardView(); await braveSummonedFx(p, inst);
   return true;
 }
+/** one of these own Braves (asked only when there are two or more) */
+async function pickOwnBrave(p, f, L, text) {
+  if (L.length < 2) return L[0];
+  const v = await ask({ title: `🗡 ${CARDS[f.id].name}`, html: text, cards: cardIds(L), buttons: [...L.map(b => ({ label: CARDS[b.id].name, value: b.uid })), { label: 'Cancel', cls: 'cancel', value: null }] }, p.key);
+  return L.find(b => b.uid === v);
+}
+/** Main Step exchange: the Brave moves to another card at once; a card with no room gives one of its Braves back */
+async function intentBraveMove(p, f) {
+  const b = await pickOwnBrave(p, f, bravesOf(f).filter(x => exchangeTargets(p, f, x).length), 'Which Brave moves?'); if (!b) { boardView(); return false; }
+  const L = exchangeTargets(p, f, b), uid = await pickFromField({ text: `🗡 <b>${esc(CARDS[b.id].name)}</b><br>Tap the card it moves to (a card with a Brave exchanges).`, uids: L.map(s => s.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] }, p.key);
+  const t = L.find(s => s.uid === uid); if (!t || !seatCan(p.key) || !isMainStep() || !bravesOf(f).includes(b) || !fieldList(p).includes(t)) { boardView(); return false; }
+  const x = braveFits(b, t) ? null : await pickOwnBrave(p, t, bravesOf(t).filter(y => exchangeOK(p, f, b, t, y)), 'Which Brave comes back in exchange?');
+  const ok = (x !== undefined) && exchangeBrave(p, f, b, t, x); boardView(); return ok;
+}
 async function intentBraveField(p, f, sep) {
-  if (sep) { if (!f.brave || !canSeparate(p, f)) return false; separateBrave(p, f); boardView(); return true; }
+  if (sep) {
+    const b = await pickOwnBrave(p, f, bravesOf(f), 'Which Brave separates?'); if (!b || !seatCan(p.key) || !bravesOf(f).includes(b)) { boardView(); return false; }
+    if (!canSeparate(p, f, b)) { if (!await ask({ title: `🗡 ${CARDS[b.id].name}`, html: 'There are no cores for its Lv1: the Brave goes to the Trash (it is not destroyed). Separate it?', cards: cardIds([b]), buttons: [{ label: 'Separate', cls: 'primary', value: true }, { label: 'Cancel', cls: 'cancel', value: false }] }, p.key)) { boardView(); return false; } separateToTrash(p, f, b); boardView(); return true; }
+    separateBrave(p, f, b); boardView(); return true;
+  }
   const host = imagineFree(p, f) ? f : null; if (host) f = host.brave;      // an Imagine Brave's free side: tap its host Spirit, then the Spirit for the other side
   const card = CARDS[f.id];
   if (card.type !== 'Brave' || !card.brave || !(host || p.spirits.includes(f))) return false;
@@ -184,7 +204,7 @@ async function applyIntent(key, it) {
     case 'revive': { const t = reviveTargets(p).find(x => x.uid === uid); if (!t) return false; const ok = await doRevive(p, t); boardView(); return !!ok; }
   }
   if (it.type === 'act' && G.step === 5) {             // v673 "instead of attacking" effects (Show Up)
-    const f = fieldOf(p, uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'ATTACK').some(x => x.idx === idx)) return false;
+    const f = fieldOf(p, uid) || (p.fieldMag || []).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'ATTACK').some(x => x.idx === idx)) return false;
     G.busy = true; boardView(); const ok = await activateFx(p, f, idx); if (G.over) return true; G.busy = false;
     if (attackStepOver()) await intentNext(key); else boardView(); return !!ok;
   }
@@ -212,9 +232,11 @@ async function applyIntent(key, it) {
     }
     case 'summonRemoved': { const t = removedSummonable(p).find(x => x.uid === uid); if (!t) return false; const ok = await summonFromRemoved(p, t); boardView(); return !!ok; }
     case 'act': {
-      const f = fieldOf(p, uid) || zoneActs(p).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
+      const f = fieldOf(p, uid) || (p.fieldMag || []).concat(p.mirage ? [p.mirage] : []).find(x => x.uid === uid) || zoneActs(p).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
       await activateFx(p, f, idx); boardView(); return true;
     }
+    case 'bflip': { const f = fieldOf(p, uid), ok = !!f && imagineFlip(p, f, true); if (ok) { checkDepletion(p); boardView(); } return ok; }
+    case 'bmove': { const f = fieldOf(p, uid); return !!f && intentBraveMove(p, f); }
     case 'bcombine': case 'bseparate': { const f = fieldOf(p, uid); return !!f && intentBraveField(p, f, it.type === 'bseparate'); }
     case 'core': { const f = fieldOf(p, uid); return !!f && CORE_OPS.includes(it.op) && intentCore(p, f, it.op); }
   }
@@ -231,7 +253,9 @@ function cpuPaymentPlan(p, cost, keep) {
     const k = Math.max(0, Math.min(need, freeCores(f), isSpiritForm(CARDS[f.id]) ? spare(f) : f.cores));
     if (k > 0) { by[f.uid] = k; need -= k; }
   }
-  return need > 0 ? null : { reserve: r, by };
+  const q = { reserve: r, by }; if (need !== 1 || !p.reserve.soul) return need > 0 ? null : q;      // one core short: the Soul Core of the Reserve helps, on the new card if it can, else as payment
+  if (keep > 0 && r < p.reserve.n) q.reserve = r + 1; else q.rsoul = true;
+  return q;
 }
 /** The CPU's answer to an action decision: summon what cpuPlayChoice likes, set a Burst, attack by cpuAttackChoice, else NEXT. */
 function cpuIntent(key) {
@@ -282,7 +306,7 @@ function cpuAnswer(seat, d) {
           const card = CARDS[h.id];
           if (card.manifest) { const T = manifestTargets(p, h); if (T.length) return { uid: h.uid, targetUid: T[0].uid }; }
           else if (card.contractAdvent) {
-            const T = contractAdventTargets(p, h, 'main').filter(t => CARDS[h.id].levels[0].bp > CARDS[t.id].levels[0].bp);
+            const T = contractAdventTargets(p, h, 'main').filter(t => advGain(h, t));
             if (T.length) return { uid: h.uid, targetUid: T.sort((a, b) => bpOf(b) - bpOf(a))[0].uid };
           }
         }

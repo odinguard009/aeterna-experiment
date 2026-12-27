@@ -30,7 +30,12 @@
   "id": "BSC20-020",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -42,7 +47,12 @@
   "id": "BSC20-021",
   "brave": {
    "bp": 3000,
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

@@ -1266,7 +1266,12 @@
   "id": "BSC49-051",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1280,7 +1285,12 @@
   "id": "BSC49-052",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1295,25 +1305,55 @@
   "id": "BSC49-053",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, if there is any Magic card with Field on the opposing Field, this card becomes Cost 3.",
-   "[LV1] (When Summoned)",
-   "Destroy an opposing 10000 BP or less Spirit. Then, you can discard a Magic card on the opposing Field."
+  "fxComplete": true,
+  "costAlt": {
+   "cost": 3,
+   "if": {
+    "oppFieldType": "Field"
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     },
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 30,
+      "may": true
+     }
+    ],
+    "lv": [
+     1
+    ]
+   }
   ]
  },
  {
   "id": "BSC49-054",
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1326,7 +1366,12 @@
   "id": "BSC49-055",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1339,7 +1384,12 @@
   "id": "BSC49-056",
   "brave": {
    "bp": 2000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1374,7 +1424,12 @@
   "id": "BSC49-057",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1388,11 +1443,16 @@
   "id": "BSC49-058",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Concluser",
-    "Astral Soul",
-    "Astral Deity",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -1438,7 +1498,12 @@
   "id": "BSC49-059",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1501,7 +1566,12 @@
   "id": "BSC49-060",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1516,7 +1586,12 @@
   "id": "BSC49-061",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": true,
   "highSpeed": true,
@@ -1537,7 +1612,12 @@
   "id": "BSC49-062",
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1591,7 +1671,12 @@
   "id": "BSC49-063",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1615,12 +1700,17 @@
   "id": "BSC49-064",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Devotee",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1635,7 +1725,12 @@
   "id": "BSC49-065",
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1651,7 +1746,12 @@
   "id": "BSC49-066",
   "brave": {
    "bp": 3000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1699,12 +1799,17 @@
   "id": "BSC49-067",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Devotee",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -1749,21 +1854,85 @@
   "id": "BSC49-068",
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1]",
-   "All your Spirits/Braves can't be destroyed by opposing effects.",
-   "During Brave",
-   "This \"Concluser\"/\"Galaxian\" family Spirit gains: \"{{ia|Red/Blue}} This Spirit can't be blocked, and is unaffected by opposing Red/Blue Spirit/Brave/Nexus/Magic effects.\""
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Brave"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "braved": true,
+    "if": {
+     "selfIs": {
+      "family": [
+       "Concluser",
+       "Galaxian"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "selfIs": {
+      "family": [
+       "Concluser",
+       "Galaxian"
+      ]
+     }
+    }
+   }
   ]
  },
  {
   "id": "BSC49-069",
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1777,7 +1946,12 @@
   "id": "BSC49-070",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1791,7 +1965,12 @@
   "id": "BSC49-071",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1804,7 +1983,12 @@
   "id": "BSC49-072",
   "brave": {
    "bp": 4000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1818,11 +2002,16 @@
   "id": "BSC49-073",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1837,8 +2026,13 @@
   "id": "BSC49-074",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -2087,5 +2281,30 @@
     }
    }
   }
+ },
+ {
+  "id": "BSC49-XV02",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3]",
+   "This Spirit can brave with up to two Braves. Also, while braved to two Braves, this Spirit's life reduction can't be prevented by opposing White effects.",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Destroy any number of opposing Spirits/Ultimates up to a total of 15000 BP. For each Brave on this Spirit, increase the limit of this \"BP Destruction Effect\" by +5000.",
+   "During Brave [LV2][LV3] (When Attacks)",
+   "You can destroy any number of opposing Spirits/ Ultimates/ Nexuses/ Grandwalker Nexuses up to the number of Braves on this Spirit."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
  }
 ]

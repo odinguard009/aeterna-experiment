@@ -1,0 +1,28 @@
+[
+ {
+  "id": "PB48-CP03",
+  "fxComplete": false,
+  "residual": [
+   "[Teams: Twilight Gothic/Shiny Hearts]",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
+   "Once per turn, when your Hand or the opposing Hand increases via this Spirit's effect, you can immediately use one of the Flash effects of a Magic card with Song from your Hand, without paying the cost.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, you can reveal two cards from your decktop. Among them, add either a \"Fleur\", or a Magic card with Song to the Hand. Return any remaining cards to the deckbottom."
+  ],
+  "contract": true,
+  "caSoul": true
+ },
+ {
+  "id": "PB48-CX01",
+  "fxComplete": false,
+  "residual": [
+   "[Teams: Shiny Hearts/Twilight Gothic]",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step)",
+   "Once per turn, when opposing Spirits would leave the Field due to this Spirit, you can pay one cost to summon from your Hand a \"Fleur\"/\"Spitz Dracony\" with a cost equal or inferior to this Spirit's.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
+   "Your counter +2. Then, destroy an opposing Spirit with a BP equal or inferior to this Spirit's, and draw a card from the deckbottom."
+  ],
+  "contract": true,
+  "caSoul": true
+ }
+]

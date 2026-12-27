@@ -167,10 +167,96 @@
   ]
  },
  {
+  "id": "BSC44-CX01",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Dark Snake/Devotee/Concluser & Cost 3 or more)}}",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|2}} [LV1][LV2] Flash",
+   "(Once per turn, send two cores from this Nexus to the Void) This effect gains the \"Dark Snake\" family, and your counters +2. Then, send a core from the opposing Field to the Reserve.",
+   "Contract Field [LV2] Flash - (Either Attack Step)",
+   "Once per turn, while you only control \"Kukulkan\" as Nexuses, you can pay one cost from your Life to summon a Cost 7 \"Dark Snake\" family Spirit card from your Hand."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC44-CX02",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Parasite/Shellman/Devotee/Concluser & Cost 3 or more)}}",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|2}} [LV1][LV2] Flash - (Your Turn)",
+   "(Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, put a core from the Void to your Trash.",
+   "Contract Field [LV2] (Your Attack Step)",
+   "You can attack simultaneously with two \"Shellman\" family Spirits. The opponent can block one of them, but the other can't be blocked (Both battles conclude at the same time)."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC44-CX03",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Armored Beast/Devotee/Concluser & Cost 3 or more)}}",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|2}} [LV1][LV2] Flash",
+   "(Once per turn, send two cores from this Nexus to the Void) This effect gains the \"Armored Beast\" family, and your counters +2. Then, you can switch a card from your Hand with an \"Armored Beast\" family card from your Removed Zone.",
+   "Contract Field [LV2]",
+   "While you control only \"Tezcatlipoca\" as Nexuses, your Life can only be reduced by one per turn by opposing effects."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC44-CX04",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Fairy/Devotee/Concluser & Cost 3 or more) (Fairy & Magic)}}",
+   "◆When your target Spirit is summoned, or target Magic is used, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|2}} [LV1][LV2] (Your Main Step)",
+   "(Once per Turn, send two cores from this Nexus to the Void) Your counters +2. Then, return a Flower Magic card from your Trash to the Hand.",
+   "Contract Field [LV2] Flash - (Either Attack Step)",
+   "Once per turn, you can use the Flash effect of a Flower Magic card from your Hand, without paying the cost. This effect doesn't trigger Core Charge."
+  ],
+  "contract": true
+ },
+ {
+  "id": "BSC44-CX05",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Artificial Soldier/Devotee/Concluser & Cost 3 or more) (Saga Brave)}}",
+   "◆When your target Spirit/Brave is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|2}} [LV1][LV2] Flash",
+   "(Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, if it's the Attack Step, you can destroy an opposing Cost 4 or less Spirit/Ultimate. For each Saga Brave you control, increase the limit of this \"Cost Destruction effect\" by +1.",
+   "Contract Field [LV2]",
+   "The (When Reborn) effects of Spirits/Braves/Nexuses can't activate."
+  ],
+  "contract": true
+ },
+ {
   "id": "BSC44-RV005",
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "color": [
+      "blue"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -184,7 +270,21 @@
   "id": "BSC44-RV006",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Artificial Soldier"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -199,7 +299,18 @@
   "id": "BSC44-RV007",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Olym"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [

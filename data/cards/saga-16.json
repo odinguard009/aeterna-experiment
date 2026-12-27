@@ -3164,6 +3164,10 @@
    "counterGe": 1,
    "turn": "YOURS"
   },
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "MANIFEST",
@@ -3183,7 +3187,8 @@
        "family": [
         "Scalostle",
         "Celtica"
-       ]
+       ],
+       "type": "Nexus"
       },
       "pay": false,
       "rest": "either"
@@ -3208,7 +3213,8 @@
        "family": [
         "Scalostle",
         "Celtica"
-       ]
+       ],
+       "type": "Nexus"
       },
       "pay": false,
       "rest": "either"
@@ -3231,12 +3237,7 @@
     ],
     "raw": "[LV2][LV3] (When Attacks) Ignoring the cost of Braves, destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's."
    }
-  ],
-  "residual": [],
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS72-051",
@@ -3619,7 +3620,21 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ]
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3661,7 +3676,12 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -3698,15 +3718,21 @@
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Darkling"
-   ],
-   "costGe": 5,
-   "nexus": {
-    "name": [
-     "Contractor Nyx"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Darkling"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "NightlyDarknessContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -3800,7 +3826,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 7
+    }
+   ]
   }
  },
  {
@@ -3841,7 +3878,24 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 6000
+   "bp": 6000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 5
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Flower Contract"
+     ]
+    }
+   ]
   }
  },
  {
@@ -3882,10 +3936,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Weapon Insect"
-   ],
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Weapon Insect"
+     ],
+     "costGe": 3
+    }
+   ]
   }
  },
  {
@@ -3914,18 +3973,62 @@
   "image": "BS72-062.png",
   "block": "72",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "This Brave does not exhaust, and while in Spirit condition, cannot attack nor block.",
-   "During Right Brave",
-   "The Spirit is unaffected by opposing Spirit effects.",
-   "During Left Brave (Either Attack Step)",
-   "This Spirit gains +5000 BP."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
-  }
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ],
+     "costLe": 3
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "braveSide": "R",
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "braved": true,
+    "braveSide": "L",
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS72-063",
@@ -3968,10 +4071,15 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Machine Beast"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Machine Beast"
+     ],
+     "costGe": 4
+    }
+   ]
   }
  },
  {
@@ -4010,7 +4118,25 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 2000
+   "bp": 2000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The ImaginateAngelia Fuwael",
+      "The ImaginateAngelia Melniel",
+      "The ImaginateAngelia Mifael",
+      "The ImaginateAngelia Mikael",
+      "The ImaginateAngelia Moriel",
+      "The ImaginateArcanaBeast KingLion",
+      "The ImaginateArcanaBeast SpadeKoala",
+      "The ImaginateBarista Coffee Pentan",
+      "The ImaginateCat Nyapurin",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -4051,7 +4177,22 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 10000,
-   "costGe": 8
+   "on": [
+    {
+     "t": "S",
+     "costGe": 8
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "name": [
+      "The ArcAngelia Avrielle",
+      "The ImaginateUltraAngelia Avrielle"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -4088,15 +4229,21 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 10000,
-   "family": [
-    "Scalostle"
-   ],
-   "costGe": 5,
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scalostle"
+     ],
+     "costGe": 5
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -4162,7 +4309,18 @@
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "S",
+     "costGe": 6
+    }
+   ]
   }
  },
  {
@@ -4201,12 +4359,18 @@
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); gaps the export lacks (Neo-Core Charge target, Brave BP+ and combine condition, Nexus levels) filled from cardrush-bs.jp; not yet checked against the card image. God reduction icon from Fandom (official list did not load BS71/BS72), v0.44.7.",
   "brave": {
    "bp": 4000,
-   "costGe": 4,
-   "nexus": {
-    "name": [
-     "Contractor Nuadha"
-    ]
-   }
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
+   ]
   },
   "effects": [
    {
@@ -5096,17 +5260,98 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash -  {{Mani|\"Contractor Artemis\" & C5 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] {{Seal|Moonlight Seal}} (When Manifests/Attacks)",
-   "(Once per Turn: Same Name) If you control any \"Contractor Artemis\", you can send the  from this Spirit/your Trash to your Life.",
-   "[LV2][LV3] Grand Leap (When Attacks/Blocks)",
-   "You can return an opposing Spirit/Ultimate to the deckbottom.",
-   "{{Seal|During Seal}} Then, +1 core each to every \"Artemis\" Grandwalker Nexus you control, and you can send an opposing Life to the Reserve."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "manifest": {
+   "name": "Contractor Artemis",
+   "counterGe": 5,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "selfOrTrash"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "seal",
+    "if": {
+     "hasNameAny": "Contractor Artemis"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "selfOrTrash"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "seal",
+    "if": {
+     "hasNameAny": "Contractor Artemis"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "may": true
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "name": [
+        "Artemis"
+       ],
+       "familyAll": [
+        "Grandwalker"
+       ]
+      },
+      "if": {
+       "sealed": true
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "may": true,
+      "if": {
+       "sealed": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true
+   }
+  ]
  },
  {
   "id": "BS72-CX01",
@@ -5156,7 +5401,19 @@
   "bicon": [
    "12"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 2
+   }
+  ]
  },
  {
   "id": "BS72-CX02",
@@ -5284,6 +5541,7 @@
      2
     ],
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": true,
@@ -5341,7 +5599,8 @@
    "Contract Field [LV2] (Either Attack Step)",
    "Once per turn, when your \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirits would leave the Field due to opposing effects, by sending three cores from this Nexus to the Void, return one of those targets to the Hand."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "contract": true
  },
  {
   "id": "BS72-X01",
@@ -5792,7 +6051,23 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "fam": [
+      "Celtica"
+     ]
+    }
+   ]
   }
  },
  {
@@ -5835,19 +6110,98 @@
   "mechanics": [
    "Contract Field"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and can't attack/block while in Spirit condition.",
-   "During Right Brave with Spirit (When Attacks/Blocks)",
-   "You can return an opposing Spirit/Ultimate to the deckbottom.",
-   "Then, +1 core to one of your Grandwalker Nexuses.",
-   "During Left Brave with Nexus Contract Field (Either Attack Step)",
-   "All your \"Devotee\"/\"Concluser\" family Spirits gain +5000 BP, and are unaffected by opposing Nexus effects."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
-  }
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 4
+    }
+   ],
+   "onL": [
+    {
+     "t": "N",
+     "contract": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "grandwalker": true
+      }
+     }
+    ],
+    "braved": true,
+    "braveSide": "R",
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "STATIC",
+    "to": "own",
+    "bp": 5000,
+    "nexusBrave": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "nexusBrave": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    },
+    "from": {
+     "types": [
+      "Nexus"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BS73-001",
@@ -6426,16 +6780,47 @@
   "mechanics": [
    "Rekka Showdown"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can destroy an opposing Nexus.",
-   "[LV1][LV2][LV3] Rekka Showdown (When Attacks)",
-   "You can compare the BP of this Spirit with an opposing Spirit.",
-   "Destroy the targets with the same or lower BP, and when only the opposing target is destroyed, activate the following effect.",
-   "█ Until the next opposing End Step,  the opponent can't summon Cost 4 or less cards."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SHOWDOWN"
+     },
+     {
+      "do": "OPP_SUMMON_LOCK",
+      "costLe": 4,
+      "thruOpp": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS73-009",
@@ -10506,7 +10891,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -11683,12 +12083,22 @@
     {
      "do": "END_BATTLE_NOW",
      "if": {
-      "controlName": [
-       "Contractor Morrigan",
-       "Contractor Indra"
-      ],
       "oppTurn": true,
-      "attackStep": true
+      "attackStep": true,
+      "fieldGe": {
+       "n": 1,
+       "match": {
+        "type": "Nexus",
+        "familyAll": [
+         "Grandwalker"
+        ],
+        "name": [
+         "Contractor"
+        ],
+        "color": "yellow",
+        "mono": true
+       }
+      }
      }
     }
    ]
@@ -11961,6 +12371,7 @@
    "Neo-Core Charge"
   ],
   "fxComplete": true,
+  "revive": true,
   "effects": [
    {
     "trigger": "ALLY_SUMMONED",
@@ -11978,10 +12389,7 @@
         "Concluser"
        ],
        "costGe": 3,
-       "typeAny": [
-        "Spirit",
-        "Nexus"
-       ]
+       "type": "Spirit"
       },
       {
        "type": "Nexus",
@@ -12103,7 +12511,7 @@
     "alsoAdvent": true
    }
   ],
-  "revive": true
+  "contract": true
  },
  {
   "id": "BS73-CX02",
@@ -12156,10 +12564,7 @@
         "Concluser"
        ],
        "costGe": 3,
-       "typeAny": [
-        "Spirit",
-        "Nexus"
-       ]
+       "type": "Spirit"
       },
       {
        "type": "Nexus",
@@ -12318,7 +12723,8 @@
    "(Once per turn, send two cores from this Nexus to the Void) Return every Cost 3 or less card in the opposing Trash to the deckbottom.",
    "After this effect resolves, return to the deckbottom an opposing Spirit with a cost equal or inferior to your number of counters, or destroy it."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "contract": true
  },
  {
   "id": "BS73-TCP01",
@@ -13221,7 +13627,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Rekka"
+     ],
+     "costGe": 6
+    },
+    {
+     "t": "N",
+     "name": [
+      "Rekka"
+     ]
+    }
+   ]
   }
  },
  {
@@ -15563,16 +15984,93 @@
   "mechanics": [
    "War Catalyze"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) You can exhaust an opposing Spirit. Then, you can put a core from the Void to this Spirit. Then, when summoned from the deck, you can activate this Spirit's War Catalyze.",
-   "[LV2][LV3] {{W Catl|All Color}} (When Attacks) By sending your , or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Soul Bursts."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_OR_GW_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "soulBurst": true
+       }
+      ],
+      "if": {
+       "viaDeck": true,
+       "selfLvGe": 2
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_OR_GW_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "soulBurst": true
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS74-034",
@@ -15709,6 +16207,11 @@
    "12"
   ],
   "rcode": "M",
+  "manifest": {
+   "name": "Contractor Yum-Kaax",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -15790,7 +16293,8 @@
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "spread": true
      }
     ],
     "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits.",
@@ -15811,12 +16315,7 @@
     "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits.",
     "spiritOnly": true
    }
-  ],
-  "manifest": {
-   "name": "Contractor Yum-Kaax",
-   "counterGe": 3,
-   "turn": "EITHER_ATTACK"
-  }
+  ]
  },
  {
   "id": "BS74-036",
@@ -16315,6 +16814,12 @@
   "image": "BS74-043.png",
   "block": "74",
   "saga": 16,
+  "fxComplete": true,
+  "note": "Reduction: two white and one blue icon read from the card image.",
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -16367,15 +16872,10 @@
       "to": "hand",
       "costLeSubject": true
      }
-    ]
+    ],
+    "spiritOnly": true
    }
-  ],
-  "fxComplete": true,
-  "note": "Reduction: two white and one blue icon read from the card image.",
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS74-044",
@@ -16807,14 +17307,10 @@
   "saga": 16,
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
-  "burst": {
-   "when": "OPP_HAND_UP",
-   "actions": [
-    {
-     "do": "SUMMON_SELF"
-    }
-   ]
-  },
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -16833,7 +17329,8 @@
       "do": "VOID_TO_CARD",
       "n": 5,
       "to": "anySpirit",
-      "perOppHandPairs": true
+      "perOppHandPairs": true,
+      "spread": true
      },
      {
       "do": "BOUNCE_OPP",
@@ -16846,10 +17343,14 @@
     ]
    }
   ],
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS74-050",
@@ -18092,7 +18593,22 @@
   ],
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
-   "bp": 3000
+   "bp": 3000,
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Martial"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "MartialArtsContractor"
+     ]
+    }
+   ]
   }
  },
  {
@@ -18130,13 +18646,28 @@
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); gaps the export lacks (Neo-Core Charge target, Brave BP+ and combine condition, Nexus levels) filled from cardrush-bs.jp; not yet checked against the card image.",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Scalostle"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scalostle"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "SilverArmContractor"
+     ]
+    }
    ],
-   "costGe": 4,
-   "nexus": {
+   "free": {
     "name": [
      "Contractor Nuadha"
+    ],
+    "mono": true,
+    "color": [
+     "blue"
     ]
    }
   },
@@ -19618,7 +20149,8 @@
    "(Once per turn, send one core from this Nexus to the Void) Your counter +1.",
    "Then, by destroying a \"Nether\" Spirit/Ultimate you control, your counter +1."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "contract": true
  },
  {
   "id": "BS74-CX03",
@@ -19647,6 +20179,13 @@
   "block": "74",
   "saga": 16,
   "text": "[Neo-Core Charge: Awakened Dragon/Devotee/Concluser & Cost 3 or more / Devotee/Concluser & Ultimate] When your target Spirit/Ultimate is summoned, you can +1 core to this Nexus. (Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your Deck to the Trash. For each target card among them, +1 core to this Nexus. Revive [Main] (Once per Turn: Same Name) You can deploy this card from Soul State. [LV1][LV2] Contract Field [Flash] (Once per Turn: Same Name) You can let a \"Contractor Mitra\", or an \"Awakened Dragon\" family card, from your Hand/Trash, enter Soul State. When you have done so, your counter +2 (max 10 counters). Then, during this turn, you can Contract Advent onto your \"Awakened Dragon\" family cards in Soul State. When you do, put any number of cores from your Field/Reserve onto the adventing card. [LV2] Contract Skill: 3 [Flash][Either Attack Step] (Send three cores from this Nexus to the Void) Either summon/deploy one of your \"Awakened Dragon\" family cards from Soul State, or return it to the Hand.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
+  "revive": true,
+  "bicon": [
+   "12"
+  ],
+  "rcode": "Contract X",
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -19700,15 +20239,6 @@
        ],
        "costGe": 3,
        "type": "Spirit"
-      },
-      {
-       "family": [
-        "Awakened Dragon",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
       },
       {
        "family": [
@@ -19792,14 +20322,7 @@
      "attackStep": true
     }
    }
-  ],
-  "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
-  "revive": true,
-  "bicon": [
-   "12"
-  ],
-  "rcode": "Contract X"
+  ]
  },
  {
   "id": "BS74-RV001",
@@ -21120,6 +21643,13 @@
   ],
   "image": "BS75-001.png",
   "block": "75",
+  "fxComplete": true,
+  "saga": 16,
+  "note": "Wired: draw two when a Wurm is blocked; LV2 opposing Spirits must block a Crimson/Wurm attacker (Red-only limit on the draw is not checked). Issue #5 (2026-10-16): set to Fandom export (owner priority). Clauses authored by hand in Lane K (v0.202.0).",
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "ALLY_BLOCKED",
@@ -21170,18 +21700,12 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     }
    }
-  ],
-  "fxComplete": true,
-  "saga": 16,
-  "note": "Wired: draw two when a Wurm is blocked; LV2 opposing Spirits must block a Crimson/Wurm attacker (Red-only limit on the draw is not checked). Issue #5 (2026-10-16): set to Fandom export (owner priority). Clauses authored by hand in Lane K (v0.202.0).",
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS75-002",
@@ -21215,6 +21739,13 @@
   ],
   "image": "BS75-002.png",
   "block": "75",
+  "fxComplete": true,
+  "saga": 16,
+  "note": "Fully wired (summon a Wurm from Hand/Soul State once per turn; destroy a Spirit with BP equal or inferior to the attacker).",
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -21262,7 +21793,8 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "optional": true,
@@ -21273,14 +21805,7 @@
      }
     ]
    }
-  ],
-  "fxComplete": true,
-  "saga": 16,
-  "note": "Fully wired (summon a Wurm from Hand/Soul State once per turn; destroy a Spirit with BP equal or inferior to the attacker).",
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS75-003",
@@ -21313,6 +21838,11 @@
   "image": "BS75-003.png",
   "block": "75",
   "saga": 16,
+  "fxComplete": true,
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "ALLY_ATTACKS",
@@ -21335,7 +21865,8 @@
       "Wurm"
      ],
      "notName": [
-      "SengokuSuperDragon Siegwurm-Nova"
+      "SengokuSuperDragon Siegwurm-Nova",
+      "SacredHorse Execeed-Red"
      ]
     },
     "actions": [
@@ -21349,13 +21880,7 @@
     ],
     "raw": "[LV1][LV2](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can send two cores from any opposing Grandwalker Nexuses to the Void. Or, if your Life is three or less, you can send all cores from an opposing Grandwalker Nexus to the Void."
    }
-  ],
-  "fxComplete": true,
-  "residual": [],
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS75-004",
@@ -21765,6 +22290,12 @@
   "image": "BS75-008.png",
   "block": "75",
   "saga": 16,
+  "note": "Wired: Awaken (Flash, human only; the CPU does not use it), draw once per turn when your effects send cores to it, LV2-3 return a Crimson from the Trash. Flash with no step restriction can also be used in the Main Step (official rule).",
+  "fxComplete": true,
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -21827,6 +22358,9 @@
         "Ruby Empty Sky",
         "Crimson Crater",
         "Crimson Flame"
+       ],
+       "notName": [
+        "SacredHorse Execeed-Red"
        ]
       },
       "anyType": true
@@ -21838,14 +22372,7 @@
      "oppTurn": false
     }
    }
-  ],
-  "note": "Wired: Awaken (Flash, human only; the CPU does not use it), draw once per turn when your effects send cores to it, LV2-3 return a Crimson from the Trash. Flash with no step restriction can also be used in the Main Step (official rule).",
-  "fxComplete": true,
-  "residual": [],
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS75-009",
@@ -22100,43 +22627,12 @@
   "image": "BS75-011.png",
   "block": "75",
   "saga": 16,
-  "burst": {
-   "when": "LIFE_DECREASE",
-   "actions": [
-    {
-     "do": "SUMMON_SELF"
-    },
-    {
-     "do": "BP_PLUS",
-     "to": "own",
-     "n": 10000,
-     "match": {
-      "name": [
-       "CrimsonDragonStar",
-       "CrimsonS",
-       "CrimsonT",
-       "Crimson Meteor Defense",
-       "Crimson Howling Effect",
-       "Crimson Lavafalls",
-       "Ruby Empty Sky",
-       "Crimson Crater",
-       "Crimson Flame",
-       "Wurm"
-      ],
-      "notName": [
-       "SengokuSuperDragon Siegwurm-Nova"
-      ]
-     }
-    },
-    {
-     "do": "REFRESH_SPIRIT",
-     "if": {
-      "lifeLe": 3
-     }
-    }
-   ]
-  },
   "note": "Fully wired (Burst + LV2-3 Start of Attack Step core move and Nexus destroy).",
+  "fxComplete": true,
+  "bicon": [
+   "12"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "START_ATTACK",
@@ -22163,7 +22659,8 @@
         "Wurm"
        ],
        "notName": [
-        "SengokuSuperDragon Siegwurm-Nova"
+        "SengokuSuperDragon Siegwurm-Nova",
+        "SacredHorse Execeed-Red"
        ]
       },
       "onlyCards": true,
@@ -22172,11 +22669,43 @@
     ]
    }
   ],
-  "fxComplete": true,
-  "bicon": [
-   "12"
-  ],
-  "rcode": "C"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BP_PLUS",
+     "to": "own",
+     "n": 10000,
+     "match": {
+      "name": [
+       "CrimsonDragonStar",
+       "CrimsonS",
+       "CrimsonT",
+       "Crimson Meteor Defense",
+       "Crimson Howling Effect",
+       "Crimson Lavafalls",
+       "Ruby Empty Sky",
+       "Crimson Crater",
+       "Crimson Flame",
+       "Wurm"
+      ],
+      "notName": [
+       "SengokuSuperDragon Siegwurm-Nova",
+       "SacredHorse Execeed-Red"
+      ]
+     }
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "if": {
+      "lifeLe": 3
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS75-012",
@@ -23692,6 +24221,18 @@
   "image": "BS75-037.png",
   "block": "75",
   "saga": 16,
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
+  "contractAdvent": {
+   "family": "Awakened Dragon",
+   "counterGe": 4,
+   "turn": "EITHER",
+   "freeGe": 7
+  },
+  "bicon": [
+   "12"
+  ],
+  "rcode": "R",
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -23711,7 +24252,8 @@
       "to": "anySpirit",
       "if": {
        "prev": false
-      }
+      },
+      "spread": true
      }
     ],
     "alsoAdvent": true,
@@ -23728,24 +24270,13 @@
     "once": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      }
     ],
     "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh."
    }
-  ],
-  "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
-  "contractAdvent": {
-   "family": "Awakened Dragon",
-   "counterGe": 4,
-   "turn": "EITHER",
-   "freeGe": 7
-  },
-  "bicon": [
-   "12"
-  ],
-  "rcode": "R"
+  ]
  },
  {
   "id": "BS75-038",
@@ -25839,16 +26370,66 @@
   "mechanics": [
    "Nether Immortality"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{N Im|Devotee/Concluser}} (Either Attack Step) (Can't Stack: Nether Immortality) When your \"Devotee\"/\"Concluser\" family \"Nether\" is destroyed, you can deploy this card from the Trash.",
-   "[LV1] Flash - (Either Attack Step) By destroying this Nexus, send cores from an opposing Spirit/Ultimate to the Reserve until one core remains."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "match": {
+     "anyOf": [
+      {
+       "familyAll": [
+        "Devotee"
+       ],
+       "name": [
+        "Nether"
+       ]
+      },
+      {
+       "familyAll": [
+        "Concluser"
+       ],
+       "name": [
+        "Nether"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DESTROY_SELF_NEXUS"
+      },
+      "then": [
+       {
+        "do": "OPP_CORES_UNTIL_ONE"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS75-065",
@@ -26369,7 +26950,8 @@
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "fxComplete": true
  },
  {
   "id": "BS75-074",
@@ -26438,7 +27020,11 @@
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When using this card, if you control any \"Wurm\", including those in Soul State/pre-advent condition, this card can become Cost 3."
+  ]
  },
  {
   "id": "BS75-075",
@@ -26481,7 +27067,11 @@
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your Red-only/White-only effect, you can add it to the Hand. This card in Hand/Removed Zone is unaffected by opposin"
+  ]
  },
  {
   "id": "BS75-076",
@@ -27024,7 +27614,111 @@
   "mechanics": [
    "Silver Awaken"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "bicon": [
+   "12"
+  ],
+  "rcode": "AX",
   "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "life3",
+    "if": {
+     "hasContract": {
+      "costIn": [
+       6
+      ]
+     },
+     "lifeLe": 3
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "life3",
+    "if": {
+     "hasContract": {
+      "costIn": [
+       6
+      ]
+     },
+     "not": {
+      "oppLifeGe": 4
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "lifeFx": "any"
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "AWAKEN"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "may": true
+     }
+    ]
+   },
    {
     "trigger": "STATIC",
     "flag": "UNAFFECTED",
@@ -27043,21 +27737,10 @@
      ]
     },
     "if": {
-     "step": "ATTACK"
+     "attackStep": true
     }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck, you can add it to the Hand.",
-   "(Once per Turn: Same Name) When your Life or the opposing Life is reduced to three or less, if you control any originally Cost 6 Contract Spirit, including those in Soul State/pre-advent condition, you can summon this card from the Hand by paying one cost.",
-   "[LV1][LV2][LV3][LV4] Flash Silver Awaken (Either Attack Step) (Once per Turn: Same Name) Put a core from the Void and any number of cores from your Spirits to this Spirit, and when cores are put, you can return an opposing Spirit/Ultimate to the deckbottom."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "bicon": [
-   "12"
-  ],
-  "rcode": "AX"
+  ]
  },
  {
   "id": "BS75-AX02",
@@ -27282,7 +27965,11 @@
   "bicon": [
    "12"
   ],
-  "rcode": "CP"
+  "rcode": "CP",
+  "fxComplete": false,
+  "residual": [
+   "(Flash) ULTRA MANIFEST \"Contractor Lugh\" & C8 or more (Your Turn). (Once per Turn: Same Name) By putting your Soul Core on top, +1 core to one of the targets, a"
+  ]
  },
  {
   "id": "BS75-CP02",
@@ -27668,7 +28355,10 @@
   "bicon": [
    "12"
   ],
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true,
+  "caSoul": true,
+  "fxComplete": false
  },
  {
   "id": "BS75-CX02",
@@ -27703,13 +28393,7 @@
   "mechanics": [
    "Knight Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "CArule",
-   "While you control no Spirits, this card becomes Cost 3.",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - You can exhaust one of your \"Argent\". When you've done so, return an opposing Spirit/Ultimate with a cost equal or inferior to the target exhausted by this effect to the deckbottom, and once per turn, your counters +2.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] {{Armor|Red/White/Yellow|Knight}} All your \"Argent\" Spirits are unaffected by opposing Red/White/Yellow effects, and can block while exhausted."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
@@ -27718,7 +28402,159 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "costAlt": {
+   "cost": 3,
+   "if": {
+    "not": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit"
+     }
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "zone": "soul",
+    "once": false,
+    "actions": [
+     {
+      "do": "EXHAUST_OWN_AS",
+      "match": {
+       "name": [
+        "Argent"
+       ],
+       "notName": [
+        "Vif-Argent",
+        "Argentoll",
+        "Argent-Vixen"
+       ]
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "spirit",
+        "costLeSubject": true
+       },
+       {
+        "do": "ONCE",
+        "key": "c2",
+        "then": [
+         {
+          "do": "COUNTER",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "once": false,
+    "actions": [
+     {
+      "do": "EXHAUST_OWN_AS",
+      "match": {
+       "name": [
+        "Argent"
+       ],
+       "notName": [
+        "Vif-Argent",
+        "Argentoll",
+        "Argent-Vixen"
+       ]
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "spirit",
+        "costLeSubject": true
+       },
+       {
+        "do": "ONCE",
+        "key": "c2",
+        "then": [
+         {
+          "do": "COUNTER",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "name": [
+      "Argent"
+     ],
+     "notName": [
+      "Vif-Argent",
+      "Argentoll",
+      "Argent-Vixen"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "yellow"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "name": [
+      "Argent"
+     ],
+     "notName": [
+      "Vif-Argent",
+      "Argentoll",
+      "Argent-Vixen"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ],
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS75-CX03",
@@ -27913,7 +28749,8 @@
    "{{cs|2}} [LV2] Flash- (Either Attack Step)",
    "(Once per turn, send two cores from this Nexus to the Void) Draw a card, then discard a card from your Hand."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "contract": true
  },
  {
   "id": "BS75-RV001",
@@ -27960,16 +28797,91 @@
   "mechanics": [
    "Soul Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}} Summon this card without paying the cost. Then, return a \"Rekka\"/\"Ninja Gale\" family card from your Trash to the Hand.",
-   "[LV1][LV2][LV3] True Infinite Flame (Your Attack Step) When your Red/Green Spirit attacks, you can target and attack an opposing Spirit/Ultimate, and during this battle, the opponent can't activate Burst effects. When the specified target is depleted/destroyed, either refresh the attacking Spirit, or, for each symbol the attacking Spirit has, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "RETURN_TRASH",
+     "n": 1,
+     "match": {
+      "family": [
+       "Rekka",
+       "Ninja Gale"
+      ]
+     },
+     "anyType": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT_ALLY"
+     },
+     {
+      "do": "NO_BURST_BATTLE",
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "ON_TARGET_LOST",
+      "then": [
+       {
+        "do": "CHOOSE_ONE",
+        "options": [
+         [
+          {
+           "do": "REFRESH_SPIRIT",
+           "subject": true
+          }
+         ],
+         [
+          {
+           "do": "LIFE_TO_RESERVE",
+           "n": 1,
+           "timesPer": {
+            "n": 1,
+            "per": {
+             "type": "AttackerSymbol"
+            }
+           }
+          }
+         ]
+        ]
+       }
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "red",
+      "green"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS75-RV002",
@@ -28151,7 +29063,8 @@
   "bicon": [
    "12"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "fxComplete": false
  },
  {
   "id": "BS75-X02",
@@ -28343,7 +29256,8 @@
   "bicon": [
    "12"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "fxComplete": false
  },
  {
   "id": "BS75-X04",
@@ -28580,6 +29494,16 @@
   "image": "BS75-X08.png",
   "block": "75",
   "saga": 16,
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
+  "manifest": {
+   "name": "Contractor Mitra",
+   "counterGe": 6
+  },
+  "bicon": [
+   "12"
+  ],
+  "rcode": "X",
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -28595,7 +29519,8 @@
       "do": "VOID_TO_CARD",
       "n": 1,
       "to": "anySpirit",
-      "perDistinctSoul": true
+      "perDistinctSoul": true,
+      "spread": true
      },
      {
       "do": "SOUL_CORE_TO_SELF",
@@ -28645,17 +29570,7 @@
     "alsoBlocks": true,
     "raw": "(Flash) Manifest: \"Contractor Mitra\" & C6 or more (Your Turn) By sending your Soul Core to the Trash, pay one cost from the target to summon this card from the Hand. [LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) For each of your differently-named cards in Soul State, you can put a core from the Void to any of your Spirits. When three or more cores are put via this effect, and it is summoned via an effect, you can send your Soul Core to the Trash. [LV2][LV3] (When Attacks/Blocks) You can +1 core to one of your \"Contractor Mitra\" Grandwalker Nexuses. Then, by returning one of your \"Awakened Dragon\" family cards in Soul State to the Hand, refresh this Spirit."
    }
-  ],
-  "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
-  "manifest": {
-   "name": "Contractor Mitra",
-   "counterGe": 6
-  },
-  "bicon": [
-   "12"
-  ],
-  "rcode": "X"
+  ]
  },
  {
   "id": "BS75-X09",
@@ -29570,7 +30485,21 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Hunter Beast"
+     ],
+     "costGe": 4
+    },
+    {
+     "t": "N",
+     "name": [
+      "AffectionContractor"
+     ]
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -29635,7 +30564,8 @@
    "(Once per turn, send four cores from this Nexus to the Void) Return a \"Yomi\"/\"Kamiumi\" from your Trash to your Hand. Or, summon a \"Yomi\"/\"Kamiumi\" from your Hand/Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC47-CX02",
@@ -29680,7 +30610,8 @@
    "Once per step, when the opposing Hand increases via an effect, if your Hand is four or less, you can draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC47-CX03",
@@ -29725,7 +30656,8 @@
    "Once per turn, when your \"Hunter Beast\" family Spirit attacks, you can draw a card from the deckbottom. Then, you can return a card from your Hand to the decktop."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC47-CX04",
@@ -29769,7 +30701,8 @@
    "Once per turn, when your \"Chrownos\" family Spirit/Nexus is summoned/deployed/reborn, you can refresh a Spirit you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC47-RV001",
@@ -30385,30 +31318,105 @@
   ],
   "families": [
    "Grandstone",
-   "Primal"
+   "Ice Princess"
   ],
-  "text": "GSTrule\n\n{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Ice Princess\" family Spirit)}}\n◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.\n\n[LV1] Rebirth3\nWhen the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.\n\nGrand Mystery [LV1] (Opposing Attack Step)\nAll your \"Ice Princess\" family Spirits gain +5000 BP. Also, when you block for the first time this turn, refresh a Spirit you control.",
+  "text": "{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Ice Princess\" family Spirit)}}\n◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.\n\n[LV1] {{rb|Rebirth|3 Counters or less}}\nWhen the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.\n\nGrand Mystery [LV1] (Opposing Turn)\nAll your \"Ice Princess\" family Spirits gain +5000 BP. Also, once per turn, when an opposing Spirit/Ultimate attacks, you can refresh a Spirit you control.",
   "image": "BSC47-RV013.png",
   "block": "12",
   "saga": 16,
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "GSTrule",
-   "{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Ice Princess\" family Spirit)}}",
-   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
-   "[LV1] Rebirth3",
-   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
-   "Grand Mystery [LV1] (Opposing Attack Step)",
-   "All your \"Ice Princess\" family Spirits gain +5000 BP. Also, when you block for the first time this turn, refresh a Spirit you control."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Awaken R",
   "rebirthTo": "BSC47-RV013B",
   "mechanics": [
    "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "optional": true,
+    "match": {
+     "family": [
+      "Ice Princess"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 4,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_REBORN",
+    "optional": true,
+    "match": {
+     "family": [
+      "Ice Princess"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 4,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "match": {
+     "family": [
+      "Ice Princess"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1
+     }
+    ],
+    "spiritOnly": true
+   }
   ]
  },
  {
@@ -30431,28 +31439,108 @@
    "Grandstone",
    "Chrownos"
   ],
-  "text": "GSTrule\n\n{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Chrownos\" family Spirit)}}\n◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.\n\n[LV1] Rebirth3\nWhen the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this Reborn Brave either brave to your Spirit, or stay in Spirit condition.\n\nGrand Mystery [LV1]\nOnce per turn, when your \"Chrownos\" family Spirit is summoned, draw a card, then discard a card from your Hand.",
+  "text": "{{tk|Release:|(Summon/Deployment/Rebirth of your Cost 3 or more \"Chrownos\" family Spirit/Nexus)}}\n◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.\n\n[LV1] {{rb|Rebirth|3 Counters or less}}\nWhen the number of cores on this Nexus becomes six or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.\n\nGrand Mystery [LV1]\nOnce per turn, when your \"Chrownos\" family Spirit/Nexus other than this Nexus is summoned/deployed, you can draw two cards. When you do, discard two cards from your Hand.",
   "image": "BSC47-RV014.png",
   "block": "12",
   "saga": 16,
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "GSTrule",
-   "{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Chrownos\" family Spirit)}}",
-   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
-   "[LV1] Rebirth3",
-   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
-   "Grand Mystery [LV1]",
-   "Once per turn, when your \"Chrownos\" family Spirit is summoned, draw a card, then discard a card from your Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Awaken R",
   "rebirthTo": "BSC47-RV014B",
   "mechanics": [
    "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "optional": true,
+    "match": {
+     "family": [
+      "Chrownos"
+     ],
+     "costGe": 3,
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 6,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_REBORN",
+    "optional": true,
+    "match": {
+     "family": [
+      "Chrownos"
+     ],
+     "costGe": 3,
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 6,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1
+    ],
+    "other": true,
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Chrownos"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -30626,31 +31714,61 @@
   "symbols": 0,
   "levels": [],
   "families": [
-   "Primal",
+   "Devotee",
+   "Concluser",
    "Supreme Hero"
   ],
-  "text": "Supremacy\n(Once per Turn: Supremacy) While this card is in your Hand, when your Life is reduced by the opponent, you can use the following effect, without paying the cost.\n█ Return an opposing Spirit/Ultimate to the Hand, and when returned, after this effect resolves, you can activate this card's Rebirth.\n\nRebirth5\nBy paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.\n\nFlash\nDuring this battle, your Life can't be reduced.",
+  "text": "Supremacy\n(Once per Turn: Supremacy) While this card is in your Hand, when your Life is reduced by the opponent, you can use the following effect, without paying the cost.\n█ Return an opposing Spirit/Ultimate to the Hand, and when returned, after this effect resolves, you can activate this card's Rebirth.\n\n{{rb|Rebirth|Your Life is 4 or less}}\nBy paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.\n\nFlash\nDuring this battle, your Life can't be reduced.",
   "image": "BSC47-RVTX04.png",
   "block": "12",
   "saga": 16,
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Supremacy",
-   "(Once per Turn: Supremacy) While this card is in your Hand, when your Life is reduced by the opponent, you can use the following effect, without paying the cost.",
-   "█ Return an opposing Spirit/Ultimate to the Hand, and when returned, after this effect resolves, you can activate this card's Rebirth.",
-   "Rebirth5",
-   "By paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.",
-   "Flash",
-   "During this battle, your Life can't be reduced."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Awaken X",
   "rebirthTo": "BSC47-RVTX04B",
   "mechanics": [
    "Rebirth"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_LOCK_BATTLE"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "onceKey": "kw-supremacy",
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUPREMACY",
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "kind": "spirit",
+        "to": "hand"
+       }
+      ],
+      "lifeLe": 4,
+      "payN": 2
+     }
+    ]
+   }
   ]
  },
  {
@@ -32981,15 +34099,52 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] True Catalyze (When Attacks)",
-   "If (Soul Core) is on this Spirit, you can immediately activate one of your Soul Bursts. When you've done so, you can put a core from the Void to any of your Nexus.",
-   "[LV2][LV3] (Your Attack Step)",
-   "The opponent can't use Magic cards with the same cost as your Nexuses, nor activate Burst effects with the same cost as your Nexuses."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ACTIVATE_SET_BURST"
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NEXUS_COST_LOCK",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC48-027",
@@ -33195,7 +34350,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33237,7 +34397,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33280,7 +34445,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33325,7 +34495,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33369,7 +34544,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33412,7 +34592,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33457,7 +34642,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33502,7 +34692,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -33546,7 +34741,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -34974,7 +36174,8 @@
    "(Once per Turn: Same Name) When your Cost 6 or more \"Tiger\"/\"LeonLancer\"'s \"Destruction effect\" activates, if the opponent controls no Spirits/Ultimates, by sending six cores from this Nexus to the Void, send up to two opposing Lives to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC48-CX02",
@@ -35153,7 +36354,8 @@
     ]
    }
   ],
-  "revive": true
+  "revive": true,
+  "contract": true
  },
  {
   "id": "BSC48-CX03",
@@ -35194,7 +36396,8 @@
    "(Once per Turn: Same Name, four or more cores on this Nexus) When your \"LotusMonarch\"/\"WisdomKing\" with (Soul Core) on it attacks, you can send 1-2 cores from this Nexus to that target. When you've done so, you can destroy every opposing Spirit/Ultimate with the lowest cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC48-X01",
@@ -35328,18 +36531,94 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit gains the \"Devotee\"/\"Concluser\"/\"Vassal\"/\"Lord\" families.",
-   "Flash - Soul Swift - Love (Either Attack Step)",
-   "You can summon this card from the Hand/Removed Zone by using one (Soul Core) to pay for the entire summon cost, and putting cores from your Reserve onto it.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "You can exhaust two opposing Spirits/Nexuses/Grandwalker Nexuses.",
-   "[LV2][LV3] True Catalyze (When Attacks)",
-   "If (Soul Core) is on this Spirit, you can immediately activate one of your Soul Bursts. After that Burst activates, you can heavy exhaust two opposing Spirits/Nexuses/Grandwalker Nexuses."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "alsoNamed": {
+   "families": [
+    "Devotee",
+    "Concluser",
+    "Vassal",
+    "Lord"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "orRemoved": true,
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "soulAll": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ACTIVATE_SET_BURST",
+      "soulBurst": true
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "nexus": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC48-X04",
@@ -35859,7 +37138,19 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "SU",
+     "fam": [
+      "Vassal",
+      "Lord"
+     ],
+     "familyAll": [
+      "Emperor Beast"
+     ],
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -35982,16 +37273,25 @@
     },
     "if": {
      "oppTurn": false,
-     "underFamily": "Heavenly Demon King"
+     "advented": true
     },
     "spiritOnly": true
    },
    {
     "trigger": "STATIC",
     "flag": "SYM_ALL_COLORS",
-    "to": "self",
+    "to": "own",
     "if": {
-     "symColorsGe": 6
+     "symColorsGe": 6,
+     "oppTurn": false,
+     "advented": true
+    },
+    "attackingOnly": true,
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit"
     }
    }
   ]
@@ -39391,7 +40691,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39435,7 +40740,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39479,21 +40789,46 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, if there is any Magic card with Field on the opposing Field, this card becomes Cost 3.",
-   "[LV1] (When Summoned)",
-   "Destroy an opposing 10000 BP or less Spirit. Then, you can discard a Magic card on the opposing Field."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "costAlt": {
+   "cost": 3,
+   "if": {
+    "oppFieldType": "Field"
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     },
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 30,
+      "may": true
+     }
+    ],
+    "lv": [
+     1
+    ]
+   }
+  ]
  },
  {
   "id": "BSC49-054",
@@ -39527,7 +40862,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39571,7 +40911,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39612,7 +40957,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
@@ -39676,7 +41026,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39719,11 +41074,16 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Concluser",
-    "Astral Soul",
-    "Astral Deity",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -39798,7 +41158,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -39892,7 +41257,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -39937,7 +41307,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -39986,7 +41361,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -40069,7 +41449,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
@@ -40124,12 +41509,17 @@
   ],
   "brave": {
    "bp": 3000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Devotee",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -40173,7 +41563,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40218,7 +41613,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -40296,12 +41696,17 @@
   ],
   "brave": {
    "bp": 4000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Devotee",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Devotee",
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -40376,17 +41781,76 @@
   ],
   "brave": {
    "bp": 7000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1]",
-   "All your Spirits/Braves can't be destroyed by opposing effects.",
-   "During Brave",
-   "This \"Concluser\"/\"Galaxian\" family Spirit gains: \"{{ia|Red/Blue}} This Spirit can't be blocked, and is unaffected by opposing Red/Blue Spirit/Brave/Nexus/Magic effects.\""
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Brave"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "braved": true,
+    "if": {
+     "selfIs": {
+      "family": [
+       "Concluser",
+       "Galaxian"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "selfIs": {
+      "family": [
+       "Concluser",
+       "Galaxian"
+      ]
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BSC49-069",
@@ -40419,7 +41883,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40464,7 +41933,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40508,7 +41982,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40550,7 +42029,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costLe": 4
+   "on": [
+    {
+     "t": "S",
+     "costLe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -40594,11 +42078,16 @@
   ],
   "brave": {
    "bp": 5000,
-   "family": [
-    "Astral Deity",
-    "Astral Soul",
-    "Concluser",
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Concluser",
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -40642,8 +42131,13 @@
   ],
   "brave": {
    "bp": 6000,
-   "family": [
-    "Galaxian"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Galaxian"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -42118,7 +43612,20 @@
    "You can destroy any number of opposing Spirits/ Ultimates/ Nexuses/ Grandwalker Nexuses up to the number of Braves on this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XV"
+  "rcode": "XV",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
  },
  {
   "id": "BSC49-XV03",
@@ -43743,7 +45250,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -43787,7 +45299,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -43832,7 +45349,12 @@
   ],
   "brave": {
    "bp": 2000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -43875,7 +45397,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -43962,7 +45489,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44006,7 +45538,12 @@
   ],
   "brave": {
    "bp": 4000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44051,7 +45588,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44096,7 +45638,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 3
+   "on": [
+    {
+     "t": "S",
+     "costGe": 3
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44140,7 +45687,12 @@
   ],
   "brave": {
    "bp": 6000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44183,7 +45735,12 @@
   ],
   "brave": {
    "bp": 3000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -44226,7 +45783,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
@@ -44308,7 +45870,12 @@
   ],
   "brave": {
    "bp": 5000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -45028,7 +46595,8 @@
    "(Can't Stack) Besides (Soul Core), send up to one core for every counter you have from your Trash to any of your \"Apollo\"/\"LT\" Spirits/Nexuses. When four or more cores are sent via this effect, you can draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC50-CX02",
@@ -45071,7 +46639,8 @@
    "(Once per turn, send three cores from this Nexus to the Void) Either return a \"Wurm\" from your Trash to your Hand, or deploy a \"Bashin Dan\"/\"Viole Mai\" from your Trash by paying one cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC50-CX03",
@@ -45116,7 +46685,8 @@
    "When the \"Hand/Deck Returning\" effects of your \"Strike\" would activate, by exhausting this Nexus, that effect can't be prevented by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "contract": true
  },
  {
   "id": "BSC50-X01",
@@ -45208,17 +46778,98 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Barone\" & C6 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] {{Armor|Red/Purple/White/Yellow|Illusive Ultra Heavy}}",
-   "This Spirit can't be blocked, and is unaffected by opposing Red/Purple/White/Yellow effects.",
-   "{{Unleash|2|Moon}} [LV1][LV2][LV3] (Either Attack Step)",
-   "When any Spirit/Ultimate exhausts, by sending two cores from any of your \"Barone\" Grandwalker Nexuses to any Spirit, during this turn, the opponent can't end the Turn/Attack Step via effects. Then, if it's not this Spirit which exhausts, you can refresh this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "manifest": {
+   "name": "Contractor Barone",
+   "counterGe": 6,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white",
+      "yellow"
+     ]
+    }
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 2,
+       "name": "Barone",
+       "to": "spirit"
+      },
+      "then": [
+       {
+        "do": "OPP_NO_END_ATTACK_TURN"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "exSide": "any",
+    "cause": "all",
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "exSide": "any",
+    "cause": "all",
+    "other": true,
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC50-XV01",
@@ -45810,7 +47461,6 @@
   "fxComplete": false,
   "residual": [
    "[Team: Legendoll]",
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2]",
    "Once per turn, when your \"Diva\" family Spirit attacks, you can return from your Trash to the Hand a Cost 7 or more Spirit card with the same team as that target.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
@@ -45821,6 +47471,8 @@
   "overCount": {
    "count": 1,
    "bp": 2000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  }
 ]

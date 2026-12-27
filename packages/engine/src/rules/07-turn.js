@@ -8,22 +8,27 @@ async function beginTurn(key) {
   const p = G.p[key];
   G.active = key; G.turnNo++; p.burstSetThisTurn = false; p.nexusLockLe = null; p.nexusLockLv1 = false; p.symShield = null; p.mirageSetThisTurn = false; p.attacksThisTurn = 0; G.p.player.blocksThisTurn = G.p.opponent.blocksThisTurn = 0; G.burstQ.length = 0; releaseStandby(true); G.evQ.length = 0;
   log(`— Turn ${G.turnNo}: ${p.name} —`);
+  if (p.skipNext) { p.skipNow = p.skipNext; p.skipNext = null; } else if (p.skipNow) p.skipNow = null;      // 02zj Shackles
   setStep(0); await wait(300);
-  if (p.deck.length === 0) { win(other(key), `${poss(p)} deck is empty at the start step`); return; }
-  setStep(1);
+  if (deckLeft(p) === 0) { win(other(key), `${poss(p)} deck is empty at the start step`); return; }
+  await eachStepFx(p); if (G.over) return; const noCore = stepOff(p, 1); if (!noCore) setStep(1); if (G.turnNo > 1 && !noCore) await eachStepFx(p);
   if (!G.over) { await fireFxBoth([{ owner: p, trigger: 'START_STEP', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_START_STEP', src: null, ctx: {} }], true); await flushBursts(); }      // v238 "(Your Start Step)"
   if (G.turnNo === 1) log('First turn: the Core Step is skipped.');
-  else {
+  else if (!noCore) {
     io.view({ type: 'core', side: key, kind: 'core', from: 'void', to: 'reserve' });   // v0.138.0: display cue, the old board still shows the core in the Void
     takeFromVoid(p, 1); p.reserve.n++; log(`${who(p)} ${p.cpu ? 'adds' : 'add'} 1 core from the Void to the Reserve.`);   // Comprehensive Rules 7-3-2
     io.view({ type: 'board' });
   }
   await wait(450);
-  await drawStep(p, key);
+  if (!stepOff(p, 2)) { await eachStepFx(p, 2); if (G.over) return; await drawStep(p, key); }
   await wait(450);
-  refreshStep(p, key);
+  if (G.over || oddTurn(p)) return;      // oddBody goes on (02zj)
+  await eachStepFx(p, 3); if (G.over) return; refreshStep(p, key);
   await wait(450);
-  setStep(4);
+  await startMain(p);
+}
+async function startMain(p) {
+  setStep(4); await eachStepFx(p);
   if (!G.over) { await fireFx(p, 'START_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v0.197 "(Start of Your Main Step)" effects
 }
 function refreshStep(p, key) {
@@ -48,8 +53,8 @@ async function endAttackFx(p) {      // v621 "(End of Your Attack Step)" effects
 const endMainHas = p => fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'END_MAIN'));      // lets the human NEXT stay synchronous when nothing fires
 async function endMainFx(p) { if (G.over || !endMainHas(p)) return; await fireFx(p, 'END_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v513 "(End of Your Main Step)" effects: the first Main Step only, before the Attack Step
 async function endStep(key) {
-  setStep(G.steps.length - 1);
-  if (!G.over) { await fireFxBoth([{ owner: G.p[key], trigger: 'END_STEP', src: null, ctx: {} }, { owner: G.p[other(key)], trigger: 'OPP_END_STEP', src: null, ctx: {} }], true); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); }      // v0.169 + v579 "(Opposing End Step)" fires right after "(Your End Step)" effects, before the "during this turn" effects end
+  const cut = !G.over && turnCut(); setStep(G.steps.length - 1); if (!cut) await eachStepFx(G.p[key]);      // a turn ended by an effect has no End Step effects (Q&A BS44-X06)
+  if (!G.over && !cut) { await fireFxBoth([{ owner: G.p[key], trigger: 'END_STEP', src: null, ctx: {} }, { owner: G.p[other(key)], trigger: 'OPP_END_STEP', src: null, ctx: {} }], true); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); }      // v0.169 + v579 "(Opposing End Step)" fires right after "(Your End Step)" effects, before the "during this turn" effects end
   if (G.over) return;
   G.turnAll = [];      // "all Spirits this turn" records end with the turn (02e turnAll)
   for (const k of ['player', 'opponent']) for (const f of fieldList(G.p[k])) { f.bpMod = 0; f.lv2Turn = false; f.lvHighTurn = false; f.lv1Turn = false; f.lvPlusTurn = false; if (f.noABTurn != null) { f.noAB = false; f.noABTurn = null; } }   // v0.88 S1: "during this turn, can't attack/block" ends
@@ -74,11 +79,12 @@ async function matchLoop() {
       const key = G.next, p = G.p[key];
       await beginTurn(key);
       if (G.over) break;
-      if (p.cpu) { G.busy = true; io.view({ type: 'board' }); await cpuTurn(p); }
+      if (oddTurn(p)) await oddBody(p);
+      else if (p.cpu) { G.busy = true; io.view({ type: 'board' }); await cpuTurn(p); }
       else { await seatTurn(key); G.busy = true; }       // v0.84.0: the seat's board actions are intents through io.decide (05c-intent.js)
       if (G.over || SESSION !== my) break;
-      await endStep(key);
-      G.next = other(key);
+      await endStep(key); if (p.extraAtk === G.turnNo) await extraAttack(p); if (G.over || SESSION !== my) break;
+      G.next = nextSeat(key);
     }
   } catch (e) { if (e !== ABORT) throw e; }
 }
@@ -90,7 +96,7 @@ function checkInvariants() {
     if (normal !== p.made) throw new Error(`Core mismatch for ${p.name}: ${normal}`);
     const soul = (p.reserve.soul ? 1 : 0) + (p.lifeSoul ? 1 : 0) + (p.trashCores.soul ? 1 : 0) + fieldList(p).filter(i => i.soul).length;
     if (soul !== (p.soulGone ? 0 : 1)) throw new Error(`Soul Core count for ${p.name}: ${soul}`);
-    const cards = p.deck.length + p.hand.length + p.spirits.filter(i => !i.token).length + p.nexus.filter(i => !i.token).length + p.soulState.length + p.standby.length + p.trash.length + p.removed.length + p.banished.length + (p.burst ? 1 : 0) + (p.mirage ? 1 : 0) + (p.fieldMag ? p.fieldMag.length : 0) + (p.limbo ? 1 : 0) + p.revealed.length + fieldList(p).reduce((s, i) => s + i.under.length, 0) + new Set(fieldList(p).filter(i => i.brave).map(i => i.brave)).size;      // an Imagine Brave combined on both sides is one card held by two hosts (06b-brave.js)
+    const cards = deckLeft(p) + p.hand.length + p.spirits.filter(i => !i.token).length + p.nexus.filter(i => !i.token).length + p.soulState.length + p.standby.length + p.trash.length + p.removed.length + p.banished.length + (p.barrier || []).length + (p.burst ? 1 : 0) + (p.mirage ? 1 : 0) + (p.fieldMag ? p.fieldMag.length : 0) + (p.limbo ? 1 : 0) + p.revealed.length + fdCount(p) + new Set(fieldList(p).flatMap(i => i.under)).size + new Set(fieldList(p).flatMap(bravesOf)).size;      // an Imagine Brave combined on both sides is one card held by two hosts (06b-brave.js)
     if (cards !== p.deckSize) throw new Error(`Card mismatch for ${p.name}: ${cards} vs ${p.deckSize}`);
     for (const s of p.spirits) if (totalCores(s) < CARDS[s.id].levels[0].cores) throw new Error(`Undepleted spirit ${CARDS[s.id].name}`);
     if (p.void < 0 || p.count < 0 || p.reserve.n < 0) throw new Error(`Negative core zone for ${p.name}`);
@@ -98,7 +104,7 @@ function checkInvariants() {
     /* referee (task E): every card instance sits in exactly one zone, and a Field Spirit's level follows from its cores */
     for (const x of [...p.hand, ...p.deck, ...p.trash]) if (x.cores > 0) throw new Error(`Cores left on a ${p.hand.includes(x) ? 'Hand' : p.deck.includes(x) ? 'Deck' : 'Trash'} card for ${p.name}: ${CARDS[x.id].name}`);      // cores must go to the Reserve when a card leaves the Field
     const seen = new Set();
-    for (const x of [...p.deck, ...p.hand, ...p.spirits, ...p.nexus, ...p.soulState, ...p.standby, ...p.trash, ...p.removed, ...p.banished, ...p.revealed, ...fieldList(p).flatMap(i => i.under)]) {
+    for (const x of [...p.deck, ...p.hand, ...p.spirits, ...p.nexus, ...p.soulState, ...p.standby, ...p.trash, ...p.removed, ...(p.barrier || []), ...(p.deckUp || []), ...p.banished, ...p.revealed, ...new Set(fieldList(p).flatMap(i => i.under)), ...[...new Set(fdHosts(p))].flatMap(i => i.fd || [])]) {
       if (!x || x.token) continue;
       if (seen.has(x.uid)) throw new Error(`Card in two zones for ${p.name}: ${CARDS[x.id].name}`);
       seen.add(x.uid);

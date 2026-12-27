@@ -153,7 +153,8 @@ with sync_playwright() as p:
     chk('Do: only 2 cores in the Trash -> both move', ev(pg, "P.trashCores.n===0&&inv()==='ok'"))
     pg, errs, _ = new_page(b); ev(pg, DS % (5,5))
     run(pg, "removeSpirit(BS.G.p.player,do_,'destroyed',true);await BS.flushBursts();")
-    chk('Do: Do itself being destroyed does not trigger (it left the field)', ev(pg, "P.trashCores.n===5"))
+    # official Q&A of BS29-011 (v0.283.0): a Spirit counts itself for "when your X is destroyed"
+    chk('Do: Do itself being destroyed by the opponent counts too, three cores move', ev(pg, "P.trashCores.n===2"), ev(pg, "P.trashCores.n"))
     pg, errs, _ = new_page(b); ev(pg, DS % (5,5) + "P.trashCores.soul=true;P.reserve.soul=false;")
     run(pg, "removeSpirit(BS.G.p.player,ad,'destroyed',true);await BS.flushBursts();")
     chk('Do: the Soul Core in the Trash is never moved', ev(pg, "P.trashCores.soul===true&&inv()==='ok'"))

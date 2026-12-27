@@ -592,7 +592,28 @@
   "mechanics": [
    "Excite"
   ],
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 3
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -612,18 +633,10 @@
        "family": [
         "Silver Zero"
        ]
-      },
-      "if": {
-       "prev": true
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any \"Silver Zero\" family Spirit you control."
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand."
   ]
  },
  {
@@ -912,7 +925,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Once per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits."
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits.",
+    "spiritOnly": true
    }
   ]
  },
@@ -1070,7 +1084,8 @@
       "n": 1,
       "turn": true
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -1085,7 +1100,8 @@
       "n": 1,
       "turn": true
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ]
  },
@@ -1420,8 +1436,13 @@
   "id": "BS64-063",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ]
+    }
    ]
   },
   "fxComplete": true,
@@ -1468,10 +1489,15 @@
   "id": "BS64-064",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "effects": [
    {
@@ -1495,10 +1521,15 @@
   "id": "BS64-065",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1509,8 +1540,13 @@
   "id": "BS64-066",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Blood Crystal"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Blood Crystal"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1523,10 +1559,15 @@
   "id": "BS64-067",
   "brave": {
    "bp": 5000,
-   "family": [
-    "Jade Thunder"
-   ],
-   "costGe": 6
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 6
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1537,7 +1578,12 @@
   "id": "BS64-068",
   "brave": {
    "bp": 5000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "fxComplete": true,
   "effects": [
@@ -1587,7 +1633,12 @@
   "id": "BS64-069",
   "brave": {
    "bp": 2000,
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "High Speed"
@@ -1602,8 +1653,13 @@
   "id": "BS64-070",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "fxComplete": false,
@@ -1616,7 +1672,12 @@
   "id": "BS64-071",
   "brave": {
    "bp": 4000,
-   "costGe": 5
+   "on": [
+    {
+     "t": "S",
+     "costGe": 5
+    }
+   ]
   },
   "fxComplete": false,
   "residual": [
@@ -1634,15 +1695,21 @@
    "Or, by showing to the opponent a facedown “Judgment”/“Silver Zero” family card under any of your “The PartnerBurai Vrick”, including those that are in Soul State/pre-advent condition, add the card to the Hand."
   ],
   "brave": {
-   "bp": 4000
+   "bp": 4000,
+   "on": []
   }
  },
  {
   "id": "BS64-073",
   "brave": {
    "bp": 2000,
-   "family": [
-    "Golden Cloud"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Golden Cloud"
+     ]
+    }
    ]
   },
   "mechanics": [
@@ -1664,7 +1731,21 @@
    "Also, while you have seven counters or more, all your \"Judgment\"/\"Azure Wave\" family Spirits are treated as being on their highest levels."
   ],
   "brave": {
-   "bp": 5000
+   "bp": 5000,
+   "on": [
+    {
+     "t": "S",
+     "name": [
+      "The DragonRider Raon",
+      "The MightyKing King-Raon",
+      "The PartnerLion Raon",
+      "The StrangeBeast Chimai-Raon",
+      "The SupremeEmperor Kaiser-Raon",
+      "［This Is Megidolaon］ Elizabeth"
+     ],
+     "exact": true
+    }
+   ]
   }
  },
  {
@@ -1672,10 +1753,60 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set Flash - (Your Attack Step) (Once per Turn: Same Name) By discarding a card from your Hand, activate one of your Dragon Awaken, ignoring the \"once per turn\".",
-   "[LV1] (Either Attack Step) Your \"Scarlet Flame\" family Spirits can't be returned to the Hand/Deck by opposing effects."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "REUSE_FX",
+        "action": "DRAGON_CORES"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    }
+   }
   ]
  },
  {
@@ -1866,14 +1997,41 @@
   "mechanics": [
    "Excite"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand.",
-   "Flash",
-   "Including being in pre-advent conditions, for each Contract Spirit you control, put a card from your decktop facedown onto the Removed Zone.",
-   "While they are put onto the Removed Zone via this effect, they are treated as “Barrier When your Life would be reduced, by adding this card to the Hand, you reduce one less Life.” (You can only put up to three Barrier.",
-   "Besides Barrier, those cards are unaffected by any other effects, and you can't use them.)"
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 5
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BARRIER"
+    }
+   ]
+  }
  },
  {
   "id": "BS64-089",
@@ -1909,40 +2067,43 @@
   "id": "BS64-CX01",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "Soul State Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1 (Max. +6). Also, when an opposing Spirit/Ultimate attacks, by discarding a \"Scarlet Flame\" family card from your Hand, during this battle, your Life can't be reduced by opposing 15000 BP or less Spirits/Ultimates.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's."
   ],
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS64-CX02",
   "fxComplete": false,
   "residual": [
-   "CArule",
    "When your \"Jade Thunder\" family card is summoned/deployed, you can put this card from your Hand onto the Removed Zone. When you've done so, your counters +2. Also, (Once per Game: Same Name), put two cores from the Void to your Life.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attack/Blocks) Your counters +2. Then, you can summon/deploy a Green-only Spirit card/Nexus card with a cost equal or inferior to this Spirit's from your Hand/Removed Zone, without paying the cost."
   ],
   "overCount": {
    "count": 4,
    "bp": 4000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS64-CX03",
   "fxComplete": false,
   "residual": [
-   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
    "Contract Pre-Advent/Spirit [LV1][LV2] For each counter you have, this Spirit's cost +1. (Max. +6) Also, when you Contract Advent onto this Spirit, put a core from the Void to this Spirit, and discard an opposing Burst.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, this Spirit can't be blocked by opposing Spirits/Ultimates with a cost equal or inferior to this Spirit's."
   ],
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "contract": true,
+  "caSoul": true
  },
  {
   "id": "BS64-X01",
@@ -1998,16 +2159,60 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Cost 1 or more & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] Draw Lock (When Advents) You can reveal three cards from each player's decktop. Both players return those cards to their decktop, face-up. While there are face-up cards in deck, when drawing via an effect, only one card can be drawn. (Effects that target decktop start below the face-up cards, and cards that return to the decktop return to the deck below the face-up cards.)",
-   "During OC [LV1][LV2] (When Attacks) For each five counters you have, destroy an opposing Spirit/Ultimate that is not during Contract Advent."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "turn": "YOURS",
+   "counterGe": 3,
+   "costGe": 1
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_LOCK",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ],
+       "contractAdvented": false
+      },
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Counter",
+        "div": 5
+       }
+      }
+     }
+    ],
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-X05",
@@ -2026,30 +2231,89 @@
   "mechanics": [
    "Final Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Final Contract Advent|Hell Contract & C10 or more|(Your Turn)}}",
-   "By banishing the  from your Field/Reserve, stack this from the Hand onto your target Ultimate.",
-   "{{SuAdcon| You control one or more “The PartnerDemonLord Javad”, including being in Soul State/pre-advent condition}}",
-   "During Advent Quadruple Ultimate Trigger",
-   "For each Ultimate Trigger hit, send two cores from the opposing Field to the Trash.",
-   "Triple Hit When it hits thrice or more, look at the entire opposing Hand, and discard three Spirit cards among them.",
-   "Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols.",
-   "qutb"
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 10,
    "bp": 12000
-  }
+  },
+  "contractAdvent": {
+   "family": [
+    "Hell Contract"
+   ],
+   "counterGe": 10,
+   "turn": "YOURS",
+   "ult": true,
+   "final": true
+  },
+  "summonIf": {
+   "ctrlDeep": {
+    "name": [
+     "PartnerDemonLord Javad"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 4
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "nexus": true,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "OPP_HAND_DISCARD_LOOK",
+      "n": 3,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 3
+      }
+     },
+     {
+      "do": "SYMBOLS_FIX_ALL",
+      "self": true,
+      "n": 4,
+      "color": "ultimate",
+      "if": {
+       "utHitsGe": 4
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS64-X07",
   "brave": {
    "bp": 4000,
-   "family": [
-    "Scarlet Flame"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Scarlet Flame"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -2065,10 +2329,15 @@
   "id": "BS64-X08",
   "brave": {
    "bp": 6000,
-   "family": [
-    "Jade Thunder"
-   ],
-   "costGe": 4
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Jade Thunder"
+     ],
+     "costGe": 4
+    }
+   ]
   },
   "mechanics": [
    "Brave Engage"
@@ -2084,18 +2353,110 @@
   "id": "BS64-X09",
   "brave": {
    "bp": 3000,
-   "family": [
-    "Silver Zero"
+   "on": [
+    {
+     "t": "S",
+     "fam": [
+      "Silver Zero"
+     ]
+    }
    ]
   },
   "mechanics": [
    "Brave Engage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{B Engage|Contract Advent Spirit with \"The ZeroPartner, Wiz\" as pre-advent}} (Once per Game: Same Name) When braving with the target, you can activate the following effect: █ Draw four cards, then discard two cards from your Hand. The opponent can't activate Nexus effects via this draw.",
-   "During Brave {{CoA|Red/Purple}} This Spirit is unaffected by opposing Red/Purple effects. Also, while you have six counters or more, this Spirit gains an extra White symbol.",
-   "During Brave (When Attacks/Blocks) Once per turn, while braved to a \"Zero Contract\" family Spirit, if you have seven counters or more, this Spirit can refresh."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BRAVED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 4,
+      "oppNoNexus": true
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     }
+    ],
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "braved": true,
+    "onceKey": "kw-engage-BS64-X09",
+    "if": {
+     "braveHost": {
+      "caUnder": [
+       "The ZeroPartner, Wiz"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "braved": true,
+    "if": {
+     "counterGe": 6
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "braved": true,
+    "optional": true,
+    "once": true,
+    "onceKey": "rf",
+    "if": {
+     "counterGe": 7,
+     "selfIs": {
+      "family": [
+       "Zero Contract"
+      ],
+      "type": "Spirit"
+     }
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "braved": true,
+    "optional": true,
+    "once": true,
+    "onceKey": "rf",
+    "if": {
+     "counterGe": 7,
+     "selfIs": {
+      "family": [
+       "Zero Contract"
+      ],
+      "type": "Spirit"
+     }
+    }
+   }
   ]
  },
  {
@@ -2103,16 +2464,82 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Assault Contract/Red Contract Spirit & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Flash - Dragon Awaken Once per turn, you can send two cores from your Counter Area/Spirits to this Spirit. When you've done so, this Spirit can refresh, and you can destroy an opposing Spirit/Ultimate with the highest BP and an opposing Nexus.",
-   "During Advent & During Brave [LV1][LV2][LV3] (Your Attack Step) When opposing Spirits/Ultimates/Nexuses are destroyed, by paying one cost, send an opposing Life to the Trash."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 7,
    "bp": 10000
-  }
+  },
+  "contractAdvent": {
+   "family": "Assault Contract",
+   "turn": "YOURS",
+   "counterGe": 6,
+   "orContract": "red"
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "DRAGON_CORES",
+      "n": 2,
+      "cost": true
+     },
+     {
+      "do": "REFRESH",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "bpRank": "highest",
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_KILLED",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "advented": true,
+     "selfBraved": true
+    }
+   }
+  ]
  },
  {
   "id": "BS64-XV03",
