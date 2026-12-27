@@ -198,7 +198,7 @@ Object.assign(FX_ACTIONS, {
     txt: a => `reveal ${a.n} cards from the top of your Deck; for each ${a.names.map(x => `"${x}"`).join('/')}, send an opposing Life to the Reserve; add the revealed cards to the Hand`,
     can: c => c.p.deck.length > 0,
     run: async (c, a) => {
-      const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top;
+      const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(bombardN(c, a.n), c.p.deck.length)); c.p.revealed = top;
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
       await revealedFx(c.p);
       const k = c.p.revealed.filter(x => a.match ? fxMatch(CARDS[x.id], a.match, x) : a.names.some(s => nameHas(CARDS[x.id].name + alsoNamed(CARDS[x.id], x), s))).length;

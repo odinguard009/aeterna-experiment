@@ -1538,21 +1538,46 @@
   },
   "effects": [
    {
+    "trigger": "OWN_DISCARD",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "discardedSelf": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When this card is discarded from the Hand via your “Scarlet Flame” family effect, you can summon it. When you've done so, your counter +1."
+   },
+   {
     "trigger": "ATTACKS",
+    "braved": true,
     "actions": [
      {
       "do": "DESTROY",
       "bpLe": 10000
      }
     ],
-    "braved": true,
-    "raw": "During Brave (When Attacks) Destroy an opposing 10000 BP or less Spirit/Ultimate."
+    "raw": "Destroy an opposing 10000 BP or less Spirit/Ultimate."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When this card is discarded from the Hand via your “Scarlet Flame” family effect, you can summon it. When you've done so, your counter +1."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS64-065",

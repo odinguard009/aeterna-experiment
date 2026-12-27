@@ -133,7 +133,7 @@ function removeNexus(p, n, why) {
   if (why === 'destroyed' && nexusShielded(p, n)) return;
   if (why === 'destroyed' && rebirthLeave(p, n)) return;
   if (!removeFrom(p.nexus, n)) return; n.lostEx = n.exhausted; n.leftWhy = { w: why, t: G ? G.turnNo : 0 };
-  if (why === 'destroyed') nexusLeaves(p, n); n.killedBy = G && G.fxSrc ? G.fxSrc.id : null;      // OPP_DESTROY_NO_FX bySrc
+  if (why === 'destroyed') nexusLeaves(p, n); killMark(p, n);
   if (why === 'destroyed') { n.lostLv = lvIndex(n); const o = !!G.fxBy && G.fxBy !== p.key; if (!n.noFx && G.evQ && (CARDS[n.id].effects || []).some(e => e.trigger === 'DESTROYED')) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: n, byOpp: o, byOppFx: o }); }      // v608 a Nexus's own (When Destroyed)
   delete n.noFx; if (why !== 'destroyed') nexusLeft(p, n);
   if (why === 'destroyed' && nexusDeathHears(p)) evPush({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });

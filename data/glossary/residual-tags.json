@@ -55890,12 +55890,6 @@
   "K_ULTIMATE",
   "T_SUMMONED"
  ],
- "BS64-064": [
-  "A_COUNTER",
-  "C_ONCE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL"
- ],
  "BS64-065": [
   "A_TRASH_TO_RESERVE",
   "K_BRAVE",
@@ -57156,7 +57150,6 @@
   "M_OPTIONAL",
   "T_REVEALED"
  ],
- "BS66-023": [],
  "BS66-024": [
   "A_EXHAUST",
   "A_NO_BURST",
@@ -60830,24 +60823,10 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BS68-014": [
-  "A_DISCARD_OPP",
-  "A_SOUL_STATE",
-  "T_ATTACKS"
- ],
- "BS68-015": [
-  "A_BANISH",
-  "A_SOUL_STATE"
- ],
  "BS68-017": [
   "K_MIRAGE"
  ],
- "BS68-018": [],
- "BS68-019": [],
  "BS68-020": [],
- "BS68-021": [
-  "M_UP_TO"
- ],
  "BS68-023": [],
  "BS68-027": [
   "A_EXHAUST",
@@ -61118,7 +61097,6 @@
   "K_GRANDWALKER",
   "M_OPTIONAL"
  ],
- "BS68-070": [],
  "BS68-071": [
   "A_COUNTER",
   "A_VOID",
@@ -61648,9 +61626,6 @@
   "K_ULTIMATE",
   "M_OPTIONAL",
   "M_THEN"
- ],
- "BS69-071": [
-  "K_GRANDWALKER"
  ],
  "BS69-073": [
   "A_BRAVE_AS_SPIRIT",
@@ -68607,9 +68582,6 @@
   "S_UNAFFECTED",
   "T_ATTACKS"
  ],
- "BS72-066": [
-  "K_BRAVE"
- ],
  "BS72-067": [
   "A_CORE_TO_SELF",
   "A_EXHAUST",
@@ -69809,9 +69781,6 @@
   "M_OPTIONAL",
   "T_ATTACKS"
  ],
- "BS74-067": [
-  "K_BRAVE"
- ],
  "BS74-069": [
   "A_COUNTER",
   "A_DRAW",
@@ -70084,14 +70053,6 @@
   "K_ULTIMATE",
   "K_UNLEASH",
   "T_SUMMONED"
- ],
- "BS75-005": [
-  "A_SOUL_STATE",
-  "C_CONTROL",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "M_OPTIONAL",
-  "M_UNSTACKABLE"
  ],
  "BS75-006": [
   "A_COUNTER",
@@ -70423,11 +70384,6 @@
   "T_MANIFESTS",
   "T_SUMMONED"
  ],
- "BS75-061": [
-  "A_SOUL_STATE",
-  "C_LEVEL",
-  "M_OPTIONAL"
- ],
  "BS75-063": [
   "C_LEVEL",
   "K_ULTIMATE",
@@ -70484,11 +70440,6 @@
   "K_MIRAGE",
   "S_UNAFFECTED",
   "T_MIRAGE_LIFE"
- ],
- "BS75-074": [
-  "A_SOUL_STATE",
-  "C_CONTROL",
-  "C_ONCE"
  ],
  "BS75-075": [
   "A_REMOVED_ZONE",
@@ -71897,10 +71848,6 @@
   "T_ATTACKS",
   "T_DURING_BRAVE"
  ],
- "BSC49-045": [
-  "C_LEVEL",
-  "S_UNAFFECTED"
- ],
  "BSC49-046": [
   "A_EXHAUST",
   "A_REFRESH",
@@ -72538,9 +72485,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BSC50-016": [
-  "K_ACCEL"
- ],
  "BSC50-017": [
   "A_DRAW_BOTTOM",
   "A_SYMBOL",
@@ -73049,11 +72993,6 @@
   "T_ALLY_ATTACKS",
   "T_ATTACKS"
  ],
- "BS76-005": [
-  "C_COUNTER",
-  "K_MANIFEST",
-  "T_ACTIVATE"
- ],
  "BS76-007": [
   "A_COUNTER",
   "A_DESTROY_COST",
@@ -73069,11 +73008,6 @@
   "M_THEN",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "BS76-008": [
-  "C_COUNTER",
-  "K_MANIFEST",
-  "T_ACTIVATE"
  ],
  "BS76-010": [
   "A_COUNTER",

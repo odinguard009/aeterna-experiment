@@ -184,8 +184,8 @@ function parseEffects(arr) {
         o.costLe = e.costLe;
       }
       if (e.flag === 'TRASH_LOCK') {                               // v577 "cards without <family> in either Trash are unaffected by other effects and their effects can't be used"
-        if (!Array.isArray(e.exceptFamily) || !e.exceptFamily.length || e.exceptFamily.some(x => typeof x !== 'string')) return { error: 'TRASH_LOCK needs "exceptFamily" (a list of family names)' };
-        o.exceptFamily = e.exceptFamily.slice();
+        if (e.exceptFamily != null && (!Array.isArray(e.exceptFamily) || e.exceptFamily.some(x => typeof x !== 'string'))) return { error: 'TRASH_LOCK "exceptFamily" is a list of family names' };
+        o.exceptFamily = (e.exceptFamily || []).slice();
       }
       if (e.flag === 'LIFE_CAP_EACH') { if (e.symbolsGe != null) { if (!Number.isInteger(e.symbolsGe) || e.symbolsGe < 1 || e.symbolsGe > 9) return { error: 'LIFE_CAP_EACH "symbolsGe" must be 1-9' }; o.symbolsGe = e.symbolsGe; } if (e.fx === true) o.fx = true; }
       if (e.flag === 'DESTROY_UNPREVENTABLE') {                    // v576 "your Destruction Effects can't be prevented by opposing Cost N or less Spirit/Ultimate effects"

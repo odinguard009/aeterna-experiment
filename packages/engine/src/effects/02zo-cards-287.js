@@ -99,3 +99,37 @@ function trashSummonLock(p, inst) {      // v422 OPP_TRASH_SUMMON_LOCK (Shimavaj
   const more = p.spirits.filter(t => t !== inst && !isUlt(t) && !fxOffNow(t)).sort((x, y) => bpOf(y) - bpOf(x));
   for (const t of (CARDS[inst.id].type === 'Spirit' ? [inst] : []).concat(more).slice(0, n)) { t.fxOffT = G.turnNo; log(`The effects of ${poss(p)} ${CARDS[t.id].name} can't activate during this turn.`); }
 }
+/* ---- fifth batch (schema 707) ---- */
+/* what destroyed a card: killedBy = the card whose effect did it, killedOn = that card was on the Field, killedFoe = the Spirit / Ultimate that beat it in battle (OPP_DESTROY_NO_FX: bySrc, byField) */
+function killMark(p, s, how) {
+  const src = G && G.fxSrc, foe = how === 'battle' && G ? (s === G.attacker ? G.blocker : G.attacker) : null;
+  s.killedFoe = foe ? foe.id : null; s.killedBy = !foe && src ? src.id : null; s.killedOn = !!s.killedBy && !!ownerOf(src);
+}
+/* MILL upTo: how many cards; the CPU keeps 10 in its Deck */
+async function millN(c, n) {
+  const m = Math.min(n, c.p.deck.length); if (m < 2) return m; if (c.p.cpu) return Math.max(1, Math.min(m, c.p.deck.length - 10));
+  const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: 'Discard how many cards from your decktop?', buttons: Array.from({ length: m }, (_, i) => ({ label: String(m - i), cls: i ? 'blue' : 'primary', value: m - i })) }, c.p.key); return Number.isInteger(v) ? v : m; }
+/* STATIC BOMBARD_N {n}: "the number of cards revealed by the "Bombardment"-named effects of your "Z" becomes n" (BS76-005): REVEAL_LIFE_RESERVE of a card named "Z" that prints that effect name */
+STATIC_FLAGS.push('BOMBARD_N'); STATIC_PARSE.BOMBARD_N = (e, o) => { if (e.to !== 'own' || !hasMatch(e.match) || !Number.isInteger(e.n) || e.n < 1 || e.n > 5) return 'needs to:"own", "match" and "n" 1-5'; o.match = e.match; o.n = e.n; return null; };
+function bombardN(c, n) {
+  const k = CARDS[c.src.id]; if (!/Bombardment/.test(k.text || k.desc || '')) return n;
+  for (const f of fieldList(c.p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'BOMBARD_N' && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(k, e.match, c.src) && fxIf(c.p, c.opp, e.if || {}, { selfInst: f })) return e.n;
+  return n; }
+/* SHOW_HAND {match}: "by showing a <X> from your Hand to the opponent" (it stays in the Hand) */
+FX_ACTIONS.SHOW_HAND = { chk: a => kwKeys(a, ['match']) && hasMatch(a.match), txt: () => 'show a matching card from your Hand', cands: (c, a) => c.p.hand.filter(h => h !== c.src && fxMatch(CARDS[h.id], a.match)), can: (c, a) => FX_ACTIONS.SHOW_HAND.cands(c, a).length > 0,
+  run: async (c, a) => { const h = FX_ACTIONS.SHOW_HAND.cands(c, a)[0]; c.ctx.did = !!h; if (h) log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'shows' : 'show'} ${CARDS[h.id].name} from the Hand.`); } };
+/* DISCARD_THIS_HAND: "by discarding this card from your Hand" */
+FX_ACTIONS.DISCARD_THIS_HAND = { chk: a => kwKeys(a, []), txt: () => 'discard this card from your Hand', can: c => c.p.hand.includes(c.src),
+  run: async c => { c.ctx.did = removeFrom(c.p.hand, c.src); if (!c.ctx.did) return; c.p.trash.push(c.src); log(`${CARDS[c.src.id].name} is discarded from the Hand.`); io.view({ type: 'board' }); } };
+/* BANISH_SELF also from the Trash: "by banishing this card from the Trash" */
+{ const X = FX_ACTIONS.BANISH_SELF, { can, run } = X; X.can = c => c.p.trash.includes(c.src) || can(c);
+  X.run = async c => { if (!c.p.trash.includes(c.src)) return run(c); removeFrom(c.p.trash, c.src); toBanished(c.p, c.src); c.ctx.did = true; log(`${CARDS[c.src.id].name} is banished from the Trash.`); io.view({ type: 'board' }); }; }
+/* conditions: discardedSelf = this very card is among the discarded ones; ctrlOrSoul {match} = such a card on your Field or in your Soul State */
+const FX_COND15 = {
+  discardedSelf: { ok: v => v === true, is: (o, v, x) => !!x && !!x.selfInst && (x.discarded || []).includes(x.selfInst) },
+  ctrlOrSoul: { ok: hasMatch, is: (o, v) => fieldList(o).concat(o.soulState).some(f => fxMatch(CARDS[f.id], v, f)) } };
+Object.assign(FX_COND2, FX_COND15); for (const k of Object.keys(FX_COND15)) FX_COND_KEYS.add(k);
+/* STAGE_GUARD_PICK plain: only "can't be blocked during this battle" */
+{ const X = FX_ACTIONS.STAGE_GUARD_PICK, { chk, txt, run } = X, bare = a => { const q = Object.assign({}, a); delete q.plain; return q; };
+  X.chk = a => [undefined, true].includes(a.plain) && chk(bare(a)); X.txt = a => a.plain ? "one of your matching Spirits can't be blocked in this battle" : txt(a);
+  X.run = async (c, a) => { const was = new Map(c.p.spirits.map(s => [s, (s.grantFx || []).length])); await run(c, bare(a)); if (a.plain) for (const [s, n] of was) if (s.grantFx && s.grantFx.length > n) s.grantFx.length = n; }; }

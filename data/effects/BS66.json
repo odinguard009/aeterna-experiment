@@ -636,6 +636,34 @@
   "id": "BS66-023",
   "effects": [
    {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SHOW_HAND",
+       "match": {
+        "name": [
+         "The Flower Partner, Frau"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS",
+        "reduceAll": true
+       }
+      ]
+     }
+    ],
+    "raw": "During your Main Step, by showing a \"The Flower Partner, Frau\" from your Hand to the opponent, summon this card from the Hand, treating all reduction symbols as filled."
+   },
+   {
     "trigger": "SUMMONED",
     "lv": [
      1,
@@ -648,13 +676,10 @@
      },
      {
       "do": "EXHAUST_OPP",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
-    "raw": "During your Main Step, by showing a \"The Flower Partner, Frau\" from your Hand to the opponent, summon this card from the Hand, treating all reduction symbols as filled."
+    "raw": "Your counter +1. Then, exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -669,19 +694,13 @@
      },
      {
       "do": "EXHAUST_OPP",
-      "n": 1,
-      "if": {
-       "prev": true
-      }
+      "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) Your counter +1. Then, exhaust an opposing Spirit."
+    "raw": "Your counter +1. Then, exhaust an opposing Spirit."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "During your Main Step, by showing a \"The Flower Partner, Frau\" from your Hand to the opponent, summon this card from the Hand, treating all reduction symbols as filled."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS66-024",

@@ -3,7 +3,7 @@
 function zoneHas(zone, trigger) {
   if (zone === 'soul') return trigger === 'SHOWED_UP' || ['COUNTER_UP', 'ACTIVATE', 'OPP_MILLED', 'OPP_BANISHED', 'ALLY_SUMMONED'].includes(trigger);      // v673 a Contract card that works in the Soul State
   const both = ['ALLY_BLOCKED', 'ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
-  return both.includes(trigger) || (zone === 'hand' ? ['ACCEL_USED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS', 'OPP_UT_HIT', 'OPP_FREE_SUMMON'] : ['ADVENT', 'NEXUS_DOWN', 'OPP_ORACLE', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE', 'OPP_UT_HIT']).includes(trigger);
+  return both.includes(trigger) || (zone === 'hand' ? ['ACCEL_USED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS', 'OPP_UT_HIT', 'OPP_FREE_SUMMON'] : ['ADVENT', 'NEXUS_DOWN', 'OPP_ORACLE', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE', 'OPP_UT_HIT', 'OWN_DISCARD']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
 const zoneHears = (p, trigger, s) => fieldList(p).concat(s || []).some(f => fxEntries(f).some(({ e }) => (e.trigger === trigger || (trigger === 'OPP_DIED' && e.trigger === 'OPP_KILLED')) && !e.zone))
@@ -154,7 +154,7 @@ const magicOnceKey = (card, ctx) => 'magic:' + card.name + (card.magic.once === 
 for (const [t, x] of Object.entries({ LIFE_GUARD: 'When your Life would go down', FLASH_RESOLVED: 'When a Flash effect resolved', NEXUS_SOUL: 'When the Soul Core is on this Nexus', NEXUS_DOWN: 'When a Nexus is deployed', STATIC: 'Always', END_MAIN: 'End of the Main Step', OWN_RETURNED: 'When your card returned' })) if (!FX_TRIGGER_TEXT[t]) FX_TRIGGER_TEXT[t] = x;      // the log and the prompts said [undefined]
 FX_TRIGGERS.push('SHOWED_UP'); FX_TRIGGER_TEXT.SHOWED_UP = 'When you use Show Up'; STATIC_FLAGS.push('SHOW_UP_ALSO', 'SHOW_UP_STAY', 'SHOW_UP_TWO');
 const STATIC_PARSE = {
-  OPP_DESTROY_NO_FX: (e, o) => { if (e.bySrc == null) return null; if (!hasMatch(e.bySrc)) return '"bySrc" must be a match'; o.bySrc = e.bySrc; return null; },
+  OPP_DESTROY_NO_FX: (e, o) => { if (e.bySrc == null) return null; if (!hasMatch(e.bySrc) || (e.byField != null && e.byField !== true)) return '"bySrc" must be a match, "byField" true'; o.bySrc = e.bySrc; if (e.byField) o.byField = true; return null; },
   NO_RETURN: (e, o) => { if (e.returnBy == null) return null; if (!Array.isArray(e.returnBy) || !e.returnBy.length || !e.returnBy.every(x => ['Spirit', 'Ultimate', 'Brave', 'Nexus', 'Magic'].includes(x))) return '"returnBy" is a list of card types'; o.returnBy = e.returnBy; return null; },
   FX_PIERCE: (e, o) => { if (!Array.isArray(e.kind) || !e.kind.length || !e.kind.every(x => x in PIERCE_KIND)) return '"kind" is a list of ' + Object.keys(PIERCE_KIND).join(', '); if (!pierceBy(e.by)) return '"by" is heavy, ultra, armor, all or a match'; if (e.to === 'own' && !hasMatch(e.match)) return '"to":"own" needs a "match"';
     o.kind = e.kind; o.by = e.by; o.to = e.to === 'own' ? 'own' : 'self'; if (e.match) o.match = e.match; },
@@ -395,7 +395,7 @@ Object.assign(FX_ACTIONS, {
 const atkCostLocked = (p, s) => !!p.noAtkCost && p.noAtkCost.t === G.turnNo && ccost(CARDS[s.id], s) >= p.noAtkCost.ge && !fxImmune(p, s, { p: G.p[other(p.key)], src: p.noAtkCost.src });
 /** v689 OPP_DESTROY_NO_FX, also from a set Mirage (zone:'mirage') and only for the effects of the cards in `bySrc` ("destroyed by your X family effects"): f = the destroyed card of owner */
 const destroyedSilent = (owner, opp, f) => {
-  const by = e => !e.bySrc || (!!f.killedBy && fxMatch(CARDS[f.killedBy], e.bySrc));
+  const by = e => f.killedFoe ? !!e.byField && fxMatch(CARDS[f.killedFoe], e.bySrc) : !e.bySrc || (!!f.killedBy && (!e.byField || f.killedOn) && fxMatch(CARDS[f.killedBy], e.bySrc));
   if (flagActive(owner, 'OPP_DESTROY_NO_FX', f, by)) return true;
   const m = opp.mirage; return !!m && !!m.mirage && fxEntries(m).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'OPP_DESTROY_NO_FX' && e.zone === 'mirage' && by(e) && fxMatch(CARDS[f.id], e.match, f) && fxIf(opp, owner, e.if, { selfInst: m }));
 };
@@ -408,7 +408,7 @@ function nexusLeaves(p, n) {
 const LEFT_TRG = new Set(['ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'SPIRIT_DIED']);
 const justLeft = (owner, opp, trigger, ctx) => {
   if (!LEFT_TRG.has(trigger) || !ctx) return [];
-  return [owner.standby, owner.trash, owner.hand, owner.deck, owner.removed, owner.soulState].flatMap(z => z.filter(x => (x === ctx.subject || (ctx.wv && x.leftWv === ctx.wv)) && !x.hushed && !(ctx.byOppFx && destroyedSilent(owner, opp, x))));
+  return [owner.standby, owner.trash, owner.hand, owner.deck, owner.removed, owner.soulState].flatMap(z => z.filter(x => (x === ctx.subject || (ctx.wv && x.leftWv === ctx.wv)) && !x.hushed && !((ctx.byOppFx || x.killedFoe) && destroyedSilent(owner, opp, x))));
 };
 /** v689 NO_RETURN returnBy: "is not returned by the effects of opposing Spirits/Nexuses/Magics": only those card types are stopped */
 const returnBy = e => { const s = (FX_CUR && FX_CUR.src) || (G && G.fxSrc); return !!s && e.returnBy.includes(CARDS[s.id].type); };

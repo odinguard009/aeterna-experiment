@@ -1,6 +1,6 @@
 {
  "stats": {
-  "cards": 5529,
+  "cards": 5526,
   "per_saga": {
    "1": 451,
    "2": 246,
@@ -15,21 +15,21 @@
    "11": 269,
    "12": 294,
    "13": 230,
-   "14": 321,
+   "14": 319,
    "15": 237,
-   "16": 216,
+   "16": 215,
    "17": 85
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 3290,
+  "skipped_curated": 3293,
   "nexus_levels_added": 609,
   "nexus_levels_missing": 37,
   "merged": 85,
   "image_problems": 362,
-  "brave_unparsed": 136,
+  "brave_unparsed": 135,
   "ut_lines_added": 104,
-  "odd_reduction": 684,
+  "odd_reduction": 683,
   "brave_no_data": 2,
   "ut_lines_missing": 1,
   "without_image": 362
@@ -2038,6 +2038,7 @@
   "BS64-055",
   "BS64-061",
   "BS64-063",
+  "BS64-064",
   "BS64-068",
   "BS64-076",
   "BS64-078",
@@ -2089,6 +2090,7 @@
   "BS66-009",
   "BS66-010",
   "BS66-021",
+  "BS66-023",
   "BS66-025",
   "BS66-026",
   "BS66-027",
@@ -2339,6 +2341,7 @@
   "BS72-058",
   "BS72-062",
   "BS72-063",
+  "BS72-066",
   "BS72-068",
   "BS72-074",
   "BS72-076",
@@ -6008,7 +6011,6 @@
   "BS72-060",
   "BS72-064",
   "BS72-065",
-  "BS72-066",
   "BS72-067",
   "BS72-X08",
   "BS73-X06",
@@ -9846,12 +9848,6 @@
   },
   {
    "id": "BS72-061",
-   "dropped": [
-    "god"
-   ]
-  },
-  {
-   "id": "BS72-066",
    "dropped": [
     "god"
    ]

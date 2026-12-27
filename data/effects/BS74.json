@@ -2807,7 +2807,7 @@
    "Contract Field",
    "Grandwalker Nexus"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "brave": {
    "bp": 2000,
    "on": [
@@ -2855,17 +2855,15 @@
       "rest": "either"
      }
     ],
-    "raw": "[LV1] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Scalostle\"/\"Celtica\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom."
+    "raw": "You can reveal three cards from your decktop. Among them, add a \"Scalostle\"/\"Celtica\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom."
    },
    {
     "trigger": "STATIC",
     "flag": "COST_DESTROY_PLUS",
     "n": 1,
-    "nexusBrave": true
+    "nexusBrave": true,
+    "raw": "Increase the limit of your \"Cost Destruction Effects\" by +1."
    }
-  ],
-  "residual": [
-   "This card/Brave is not counted in the number of Braves your mono-blue \"Contractor Nuadha\" can be combined with."
   ]
  },
  {

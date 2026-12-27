@@ -2054,7 +2054,7 @@
   "mechanics": [
    "Contract Field"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "brave": {
    "bp": 10000,
    "on": [
@@ -2071,7 +2071,16 @@
       "SilverArmContractor"
      ]
     }
-   ]
+   ],
+   "free": {
+    "name": [
+     "Contractor Nuadha"
+    ],
+    "mono": true,
+    "color": [
+     "blue"
+    ]
+   }
   },
   "effects": [
    {
@@ -2081,7 +2090,8 @@
     "braved": true,
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "The opponent can't end the Attack Step via effects."
    },
    {
     "trigger": "STATIC",
@@ -2094,11 +2104,9 @@
      "step": "ATTACK",
      "oppTurn": true
     },
-    "noStack": true
+    "noStack": true,
+    "raw": "During Nexus Brave Contract Field (Opposing Attack Step) (Can't Stack) Unless the opponent sends a core from their Reserve to the Trash, they can't attack."
    }
-  ],
-  "residual": [
-   "This card/Brave is not counted in the number of Braves your mono-blue \"Contractor Nuadha\" can be combined with."
   ]
  },
  {

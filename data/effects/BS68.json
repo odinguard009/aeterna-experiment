@@ -511,7 +511,7 @@
  },
  {
   "id": "BS68-014",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -521,29 +521,70 @@
     ],
     "optional": true,
     "if": {
-     "controlName": "Contractor Hades"
+     "hasName": "Contractor Hades"
     },
     "actions": [
      {
       "do": "MILL",
       "n": 2,
+      "put": true,
       "family": "Infernal Lord",
       "counter": 1,
       "draw": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Hades\", you can send two cards from your decktop to the Trash. If there is any \"Infernal Lord\" family card among them, your counter +1, and draw a card."
+    "raw": "Including being in Soul State, if you control any \"Contractor Hades\", you can send two cards from your decktop to the Trash. If there is any \"Infernal Lord\" family card among them, your counter +1, and draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "hasName": "Contractor Hades"
+    },
+    "actions": [
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 4
+     }
+    ],
+    "raw": "Including being in Soul State, if you control any \"Contractor Hades\", you can discard an opposing Cost 4 or less Magic card on the opposing Field."
    }
-  ],
-  "residual": [
-   "LV2 (When Attacks): discarding an opposing Cost 4 or less Magic card on the Field is not built",
-   "The Soul State clause (this card in Soul State) is not built"
   ]
  },
  {
   "id": "BS68-015",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "BANISH_SELF"
+      },
+      "then": [
+       {
+        "do": "DEPLOY_NAMED_TRASH_SOUL",
+        "name": "Contractor Hades",
+        "soulOnly": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -564,7 +605,7 @@
       }
      }
     ],
-    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
+    "raw": "Draw a card. Then, if you have six counters or more, destroy an opposing Spirit/Ultimate with three cores or less on it."
    },
    {
     "trigger": "DESTROYED",
@@ -586,12 +627,10 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Destroyed) Draw a card. Then, if you have six counters or more, destroy an opposing Spirit/Ultimate with three cores or less on it."
+    "raw": "Draw a card. Then, if you have six counters or more, destroy an opposing Spirit/Ultimate with three cores or less on it."
    }
   ],
-  "residual": [
-   "Flash from the Trash (banish this card, deploy Contractor Hades from Soul State) and the Trash protection are not built"
-  ]
+  "trashOpp": true
  },
  {
   "id": "BS68-016",
@@ -607,7 +646,8 @@
      {
       "do": "MILL",
       "n": 2,
-      "may": true
+      "may": true,
+      "put": true
      },
      {
       "do": "RETURN_TRASH",
@@ -715,7 +755,7 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -726,18 +766,43 @@
     ],
     "once": true,
     "sameName": true,
-    "optional": true,
     "actions": [
      {
       "do": "DRAW",
-      "n": 2
+      "n": 2,
+      "may": true
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SUMMON_HAND",
+       "from": "trash",
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Devotee"
+        ],
+        "color": "purple",
+        "notName": [
+         "The SorcererDuchess Phenlese"
+        ]
+       },
+       "costLe": 0,
+       "costPerCounter": 1,
+       "pay": true,
+       "payN": 1
+      },
+      "then": [
+       {
+        "do": "DISCARD_HAND",
+        "n": 1
+       }
+      ]
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) You can draw two cards. Then, by paying one cost to summon from your Trash a Purple \"Devotee\" family Spirit card, besides any \"The SorcererDuchess Phenlese\", with a cost equal or inferior to your number of counters, discard a card from your Hand."
+    "raw": "(Once per Turn: Same Name) You can draw two cards. Then, by paying one cost to summon from your Trash a Purple \"Devotee\" family Spirit card, besides any \"The SorcererDuchess Phenlese\", with a cost equal or inferior to your number of counters, discard a card from your Hand."
    }
-  ],
-  "residual": [
-   "The follow-up (summon a Purple Devotee Spirit from the Trash by paying its cost, discarding a card) is not built"
   ],
   "manifest": {
    "name": "Contractor Hades",
@@ -747,8 +812,35 @@
  },
  {
   "id": "BS68-019",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "trashGe": {
+      "n": 3,
+      "match": {
+       "name": [
+        "Sorcerer"
+       ],
+       "color": "purple"
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 2
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your Main Step, if there are three or more Purple \"Sorcerer\" in your Trash, you can summon this card from the Trash by paying two costs."
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -763,7 +855,7 @@
       "thenDraw": 2
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) By destroying an opposing Spirit/Ultimate with three cores or less on it, draw two cards."
+    "raw": "By destroying an opposing Spirit/Ultimate with three cores or less on it, draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -779,17 +871,47 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (When Attacks) If the opponent doesn't control any Spirit, during this battle, this Spirit gains an extra Purple symbol."
+    "raw": "If the opponent doesn't control any Spirit, during this battle, this Spirit gains an extra Purple symbol."
    }
-  ],
-  "residual": [
-   "Summoning this card from the Trash in the Main Step (three Purple Sorcerer cards in the Trash, pay two costs) is not built"
   ]
  },
  {
   "id": "BS68-021",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "ctrlOrSoul": {
+      "type": "Spirit",
+      "keyword": "True-Curse"
+     }
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_THIS_HAND"
+      },
+      "then": [
+       {
+        "do": "MILL",
+        "n": 3,
+        "upTo": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Your Attack Step) (Once per Turn : Same Name) Including being in Soul State, if you control any Spirit with True-Curse, by discarding this card from your Hand, discard up to three cards from your decktop."
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -803,11 +925,8 @@
       "each": 3
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Send three cores from an opposing Spirit to the Reserve."
+    "raw": "Send three cores from an opposing Spirit to the Reserve."
    }
-  ],
-  "residual": [
-   "The Flash from the Hand (discard up to three cards from your decktop while you control a True-Curse Spirit) is not built"
   ]
  },
  {
@@ -2269,7 +2388,7 @@
  },
  {
   "id": "BS68-070",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -2283,7 +2402,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, (Once per Turn: Same Name) you can reveal three cards from your decktop. Add a Purple \"Sorcerer\" among them to your Hand. Discard any remaining cards."
+    "raw": "Your counter +1."
    },
    {
     "trigger": "SUMMONED",
@@ -2307,11 +2426,38 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, (Once per Turn: Same Name) you can reveal three cards from your decktop. Add a Purple \"Sorcerer\" among them to your Hand. Discard any remaining cards."
+    "raw": "Then, (Once per Turn: Same Name) you can reveal three cards from your decktop. Add a Purple \"Sorcerer\" among them to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "costLe": 4,
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    },
+    "if": {
+     "hasName": "Contractor Hades"
+    },
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "n": 1,
+      "attacking": true,
+      "then": {
+       "do": "OPP_CORES_TO_TRASH",
+       "total": 1
+      }
+     }
+    ],
+    "raw": "(Can't Stack) When an opposing Cost 4 or less Spirit/Ultimate attacks, including being in Soul State, if you control any \"Contractor Hades\", you can send a core from the attacking target to the Trash."
    }
-  ],
-  "residual": [
-   "LV2 (Opposing Attack Step): trashing a core from an attacking Cost 4 or less Spirit while you control Contractor Hades is not built"
   ],
   "mechanics": [
    "Nexus"

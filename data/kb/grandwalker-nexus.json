@@ -2376,8 +2376,6 @@
     "BS74-X12",
     "BS76-001",
     "BS76-004",
-    "BS76-005",
-    "BS76-008",
     "BS76-080",
     "BS77-003",
     "BS77-006",
@@ -2459,8 +2457,6 @@
     "BS74-X12",
     "BS76-001",
     "BS76-004",
-    "BS76-005",
-    "BS76-008",
     "BS76-080",
     "BS77-003",
     "BS77-006",
@@ -2712,14 +2708,8 @@
     "P25-01"
    ],
    "revival_open": [],
-   "deck_incomplete": [
-    "BS72-066",
-    "BS74-067"
-   ],
-   "order_cards": [
-    "BS72-066",
-    "BS74-067"
-   ]
+   "deck_incomplete": [],
+   "order_cards": []
   },
   {
    "id": "BS70-CX01",
@@ -4236,13 +4226,11 @@
     "BS64-028",
     "BS64-058",
     "BS65-020",
-    "BS66-023",
     "BS66-024",
     "BS66-X04",
     "BS66-XV03",
     "BS67-023",
     "BS67-059",
-    "BS69-071",
     "BS69-084",
     "BS69-NX02",
     "BS69-X04",
@@ -4321,13 +4309,11 @@
     "BS64-021",
     "BS64-028",
     "BS65-020",
-    "BS66-023",
     "BS66-024",
     "BS66-X04",
     "BS66-XV03",
     "BS67-023",
     "BS67-059",
-    "BS69-071",
     "BS69-084",
     "BS69-NX02",
     "BS69-X04",
@@ -4633,14 +4619,9 @@
     "SD67-001",
     "SD67-RV001",
     "BS68-012",
-    "BS68-014",
-    "BS68-015",
     "BS68-017",
-    "BS68-018",
-    "BS68-019",
     "BS68-020",
     "BS68-023",
-    "BS68-070",
     "BS68-NX01",
     "BS68-X03",
     "BS69-015",
@@ -4680,14 +4661,9 @@
     "SD67-001",
     "SD67-RV001",
     "BS68-012",
-    "BS68-014",
-    "BS68-015",
     "BS68-017",
-    "BS68-018",
-    "BS68-019",
     "BS68-020",
     "BS68-023",
-    "BS68-070",
     "BS68-NX01",
     "BS68-X03",
     "BS69-015",
@@ -11539,7 +11515,6 @@
     "SD66-RV003",
     "BS67-006",
     "SD69-RVX02",
-    "BS75-005",
     "BS75-007",
     "BS77-RV007",
     "P046"
@@ -11574,7 +11549,6 @@
     "SD66-004",
     "SD66-RV003",
     "BS67-006",
-    "BS75-005",
     "BS75-007"
    ]
   },
@@ -16030,7 +16004,6 @@
     "BS68-X08",
     "BS69-065",
     "SD69-RVX02",
-    "BS75-005",
     "BS75-007",
     "BS77-RV007",
     "P046",
@@ -17082,9 +17055,7 @@
     "BS70-X09",
     "BS70-XV01",
     "BS75-006",
-    "BS75-061",
     "BS75-063",
-    "BS75-074",
     "BS75-075",
     "BS75-AX03",
     "BS75-CX01",
@@ -17204,9 +17175,7 @@
     "BS69-CP01",
     "BS69-CP02",
     "BS75-006",
-    "BS75-061",
     "BS75-063",
-    "BS75-074",
     "BS75-075",
     "BS75-CX01",
     "BS75-X01",
@@ -20264,12 +20233,9 @@
     "BS73-002",
     "BS73-TCP01",
     "BS74-X01",
-    "BS75-005",
     "BS75-006",
     "BS75-007",
-    "BS75-061",
     "BS75-063",
-    "BS75-074",
     "BS75-075",
     "BS75-AX03",
     "BS75-CX01",
@@ -21805,8 +21771,6 @@
     "BS74-X12",
     "BS76-001",
     "BS76-004",
-    "BS76-005",
-    "BS76-008",
     "BS76-080",
     "BS77-003",
     "BS77-006",
@@ -23302,13 +23266,11 @@
     "BS64-028",
     "BS64-058",
     "BS65-020",
-    "BS66-023",
     "BS66-024",
     "BS66-X04",
     "BS66-XV03",
     "BS67-023",
     "BS67-059",
-    "BS69-071",
     "BS69-084",
     "BS69-NX02",
     "BS69-X04",
@@ -24300,9 +24262,7 @@
     "BS69-CP02",
     "BS70-XV01",
     "BS75-006",
-    "BS75-061",
     "BS75-063",
-    "BS75-074",
     "BS75-075",
     "BS75-AX03",
     "BS75-CX01",
@@ -27210,7 +27170,7 @@
     "name": "The SorcererWatchdog Hound-Beros",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-017",
@@ -27224,14 +27184,14 @@
     "name": "The SorcererDuchess Phenlese",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-019",
     "name": "The SorcererSwordsman Javir",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-020",
@@ -29317,7 +29277,7 @@
     "name": "Thunder-Z-Vulture",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-006",
@@ -29338,7 +29298,7 @@
     "name": "Thunder-Z-Walrus",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-009",
@@ -35024,14 +34984,14 @@
     "name": "Thunder-Z-Vulture",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-008",
     "name": "Thunder-Z-Walrus",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-080",
@@ -35492,7 +35452,7 @@
     "name": "Nuadha's Sword",
     "type": "Brave",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-068",
@@ -35534,7 +35494,7 @@
     "name": "Dana Standard Railgun",
     "type": "Brave",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "P25-01",
@@ -38145,7 +38105,7 @@
     "name": "Conifer-Hedgehog",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-024",
@@ -38271,7 +38231,7 @@
     "name": "The Whirlwind Spiral Way",
     "type": "Nexus",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-083",
@@ -38919,14 +38879,14 @@
     "name": "The SorcererWatchdog Hound-Beros",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-015",
     "name": "The SorcererDragonWarrior Galatiark",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-016",
@@ -38947,14 +38907,14 @@
     "name": "The SorcererDuchess Phenlese",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-019",
     "name": "The SorcererSwordsman Javir",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-020",
@@ -38982,7 +38942,7 @@
     "name": "Hades' Nether Temple",
     "type": "Nexus",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-076",
@@ -48274,7 +48234,7 @@
     "name": "Savage Axe",
     "type": "Brave",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-065",
@@ -48703,7 +48663,7 @@
     "name": "Nuadha's Sword",
     "type": "Brave",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-X08",
@@ -49519,7 +49479,7 @@
     "name": "The CrimsonDragonStar Rokceratops",
     "type": "Spirit",
     "cost": 2,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-007",
@@ -55211,7 +55171,7 @@
     "name": "Nuadha's Sword",
     "type": "Brave",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-068",
@@ -55260,7 +55220,7 @@
     "name": "Dana Standard Railgun",
     "type": "Brave",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS76-060",
@@ -55941,7 +55901,7 @@
     "name": "The Sunstone Air Fortress",
     "type": "Nexus",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-063",
@@ -55962,7 +55922,7 @@
     "name": "Wurm Draw",
     "type": "Magic",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-075",

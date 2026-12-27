@@ -882,7 +882,9 @@ Also in `02zo-cards-287.js`; tests in `tests/unit/k_cards_287b.test.mjs`.
 - `zone: "soul"` also for `ALLY_SUMMONED`. `DESTROY_OWN_NEXUS {match}`. Condition `ctrlTwo [match, match]`: two different cards of yours. `NO_BURST_BY_THIS` after a draw or reveal: that Hand increase sets off no opposing Burst.
 - Load / Fast Draw printed only on a "During Set" effect does not count for a card on the Field (official Q&A of BS63-041).
 
-## Schema 705-706 (v0.287.0)
+## Schema 705-707 (v0.287.0)
+- A match with `name` AND `family` means "one of them"; for "a <name> Grandwalker Nexus" use `name` + `grandwalker: true`, for other families `name` + `familyAll`.
+- `MILL {put}` ("send" to the Trash: no discard, a Deck-discard lock does not stop it), `MILL {upTo}` (number declared first); `REVEAL_ADD {match3}`; `REVEALED_SUMMON` without `payN` pays the cost; `SHOW_HAND {match}`, `DISCARD_THIS_HAND`, `BANISH_SELF` from the Trash as BY costs; `STAGE_GUARD_PICK {plain}` (only "can't be blocked"); conditions `discardedSelf`, `ctrlOrSoul {match}`; STATIC `BOMBARD_N {n, match}`, `OPP_DESTROY_NO_FX {bySrc, byField}` (cards on the Field only, battle included); `TRASH_LOCK` without `exceptFamily`; `OWN_DISCARD` works with `zone:"trash"`.
 - `REVEAL_PICK {pay: n}` ("by paying N costs, add ..."; paid after the reveal). A Burst may hold `PUT_SELF_ONTO_FIELD`; then `thenFlash` is not offered ("or, by paying the cost").
 - match `millsOpp: true` (a card with opposing Deck discarding / banishing effects). Condition `subjMark` (the subject was summoned by e.g. Armed Intervention). Action `REMAIN_BATTLE_TURN {match}`.
 - `SUMMON_TAX` with `anyType` and an empty match = "use cards from the Hand / Removed Zone": nothing extra for a Hand that is unaffected by opposing effects (official Q&A of BS65-058).

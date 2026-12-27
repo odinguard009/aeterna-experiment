@@ -28477,12 +28477,10 @@
     "if": {
      "ownCtrlMatch": {
       "type": "Nexus",
-      "family": [
-       "Grandwalker"
-      ],
       "name": [
        "Producer"
-      ]
+      ],
+      "grandwalker": true
      }
     }
    },
