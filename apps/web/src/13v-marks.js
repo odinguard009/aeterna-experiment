@@ -50,11 +50,45 @@ function marksHTML(p, f) {
   return `<div class="st-marks">${m.slice(0, 6).map(x => `<span class="stm stm-${x.k}" title="${esc(x.tip)}" aria-label="${esc(x.tip)}">${x.ico}${x.txt ? `<b>${esc(x.txt)}</b>` : ''}</span>`).join('')}</div>`;
 }
 function marksText(p, f) { const m = statusMarks(p, f); return m.length ? `<div class="live-st marks">${m.map(x => esc(x.tip)).join(' · ')}</div>` : ''; }
-/** the Braves combined with a card: one readable strip each below it (name, BP+, cost, symbols); a tap opens the Brave's card info */
-function braveStripHTML(f) {
-  return bravesOf(f).map((x, i, L) => { const b = CARDS[x.id], side = isImagine(x) ? (f.braveSide === 'R' ? 'Right · ' : 'Left · ') : '', sy = b.symbols || 0;
-    return `<button class="bv-strip" style="--bvc:${colorVar(b.symbol)};--i:${L.length - 1 - i}" data-a="zoom" data-v="${b.id}" title="${esc(`Brave: ${b.name} · Cost +${b.cost}${b.brave ? ` · BP +${b.brave.bp}` : ''}${sy ? ` · ${sy} symbol${sy === 1 ? '' : 's'}` : ''}`)}">${markSvg(SWORD_D)}<b>${side}${esc(b.name.replace(/^The /, ''))}</b>${b.brave && CARDS[f.id].type !== 'Nexus' ? `<i>+${kBP(b.brave.bp)}</i>` : ''}</button>`; }).join('');
+/* Braves on the table as in the paper game (official manual, "Brave"): the Brave lies ON its host, shifted up: one at the top left, two at the top left and right, more fan out in between;
+   the pile turns together when it is exhausted. An Imagine Brave stands upright between its hosts and never turns. */
+const braveMid = f => { const L = bravesOf(f); return L.length === 1 && isImagine(L[0]); };
+function braveCardsHTML(f, key, kind, pk, join) {
+  if (join === 'R') return '';      // the shared Imagine Brave is drawn once, by the host on its left
+  return bravesOf(f).map((x, i, L) => { const b = CARDS[x.id], side = isImagine(x) ? (f.braveSide === 'R' ? 'Right side of ' : 'Left side of ') : '', sy = b.symbols || 0;
+    return `<button class="bv-card${imgCls(x.id)}" style="--k:${L.length > 1 ? i / (L.length - 1) : 0};--card-col:${colorVar(b.symbol)}" ${pk ? `data-a="field" data-v="${key}:${kind}:${f.uid}"` : `data-a="zoom" data-v="${b.id}"`} title="${esc(`${side}Brave: ${b.name} · Cost +${b.cost}${b.brave ? ` · BP +${b.brave.bp}` : ''}${sy ? ` · ${sy} symbol${sy === 1 ? '' : 's'}` : ''}`)}">${cardFaceHTML(b, false)}</button>`; }).join('');
 }
+/** the two hosts of one Imagine Brave stand next to each other, left host first (display only) */
+function pairHosts(a) {
+  const r = a.slice();
+  for (const l of a) if (l && l.brave && l.braveSide === 'L' && braveMid(l)) {
+    const m = a.find(x => x && x !== l && x.brave === l.brave && braveMid(x)); if (!m) continue;
+    let i = r.indexOf(l); if (i === r.length - 1) { [r[i - 1], r[i]] = [r[i], r[i - 1]]; i--; }
+    const j = r.indexOf(m); if (j !== i + 1) [r[i + 1], r[j]] = [r[j], r[i + 1]];
+  }
+  return r;
+}
+const hostJoin = (r, i) => { const f = r[i], q = f && f.brave && braveMid(f) ? r[f.braveSide === 'R' ? i - 1 : i + 1] : null; return q && q.brave === f.brave && q.braveSide !== f.braveSide ? (f.braveSide === 'R' ? 'R' : 'L') : ''; };
+/** the other Brave look (Settings > Game > Brave cards: Strip): one readable line per Brave below its card */
+function braveStripHTML(f) {
+  return bravesOf(f).map((x, i, L) => { const b = CARDS[x.id], side = isImagine(x) ? (f.braveSide === 'R' ? 'Right · ' : 'Left · ') : '';
+    return `<button class="bv-strip" style="--bvc:${colorVar(b.symbol)};--i:${L.length - 1 - i}" data-a="zoom" data-v="${b.id}" title="${esc(`Brave: ${b.name} · Cost +${b.cost}${b.brave ? ` · BP +${b.brave.bp}` : ''}`)}">${markSvg(SWORD_D)}<b>${side}${esc(b.name.replace(/^The /, ''))}</b>${b.brave && CARDS[f.id].type !== 'Nexus' ? `<i>+${kBP(b.brave.bp)}</i>` : ''}</button>`; }).join('');
+}
+/* Modes (owner 2026-12-27): a card whose printed mode is on now gets a lit frame in the colour of that mode and a small tag. A mode shows only while the card has an effect (or OC) that uses it and its condition holds. */
+const MODES = [
+  ['oc', 'OC', 'Over Counter: your counter is high enough', null],
+  ['rush', 'RUSH', 'Rush: its symbol condition is met', ['hasSymbol', 'symColorsGe', 'onlySymbols', 'symbolsOnGe', 'teamsGe']],
+  ['seal', 'SEAL', 'During Seal: your Soul Core is on your Life', ['sealed']],
+  ['adv', 'ADVENT', 'During Advent: it lies on a pre-advent card', ['advented']],
+  ['dd', 'DOUBLE', 'Double Drive: both sides of the Brave are combined with matching Spirits', ['doubleDrive']]
+];
+const condsOf = o => !o || typeof o !== 'object' ? [] : (o.if && typeof o.if === 'object' ? [o.if] : []).concat(...Object.values(o).map(v => (v && typeof v === 'object' ? condsOf(v) : [])));
+function modesOf(p, f) {
+  if (!G || !p || !CARDS[f.id]) return [];
+  const L = lvNo(f), E = fxEntries(f).map(x => x.e).filter(e => (e.braved || !e.lv || e.lv.includes(L)) && (!e.oc || ocActive(f))), Q = condsOf({ E }), foe = G.p[other(p.key)];
+  return MODES.filter(([k, , , keys]) => keys ? Q.some(q => { const s = {}; for (const x of keys) if (q[x] != null && q[x] !== false) s[x] = q[x]; return Object.keys(s).length > 0 && fxIf(p, foe, s, { selfInst: f }); }) : ocActive(f)).map(([k, tag, tip]) => ({ k, tag, tip }));
+}
+const modeHTML = M => (M.length ? `<div class="md-tags">${M.map(m => `<span class="md-${m.k}" title="${esc(m.tip)}">${m.tag}</span>`).join('')}</div>` : '');
 const actCls = () => ' can-act' + (animMode() === 'full' ? '' : ' still');      // Reduced / Off: a steady outline, no pulse
 /** does the human player have an effect of this Field card to use now? (Main Step [Main] effects; the Flash window has its own dialog) */
 function canActGlow(key, f) {
