@@ -58,7 +58,7 @@
   },
   {
    "match": "Triggered effects order (turn player chooses)",
-   "verdict": "ok",
+   "verdict": "confirmed",
    "source": "JP 17.0 revision notice item 6 (Bursts resolve last, declaration order)",
    "note": "Since v0.284.0 (cpuRev 9) the queued destroyed / left / lost events of one moment are one pool (sameMoment, 08-battle.js, test AU-08); Start/End Step, Start of the Attack Step and a set Burst pool both players since cpuRev 6."
   },
@@ -76,7 +76,7 @@
   },
   {
    "match": "Flag Nexus",
-   "verdict": "ok",
+   "verdict": "confirmed",
    "source": "JP 17.0 revision notice item 2 (Flag Nexus, F Contract Advent)",
    "note": "Built: contractAdvent nexus:true stacks onto a Nexus on the Field or a Contract Nexus in Soul State, with cores of the Field / Reserve; the CPU too (test AU-09). The 22 BS76 cards themselves are card input."
   },

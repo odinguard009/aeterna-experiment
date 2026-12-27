@@ -6,13 +6,13 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| ASSAULT | 105 | n |  |
+| ASSAULT | 107 | n |  |
 | BOUNCE_OPP | 3 | all, attackingOnly, blockedOnly, both, bpLe, bpLeOwnLv1, bpLeSelf, bpOrGe (+28) | 02j-effects-accel.js, 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02p-effects-shared-shapes.js (+3) |
 | DESTROY | 38 | all, banishOpt, blockingSelf, bpCounter, bpEqSelf, bpLe, bpLeAttacker, bpLeReturned (+40) | 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02t-effects-actions-opp.js, 02v-effects-lane-k.js (+4) |
-| EXHAUST_SELF | 103 |  |  |
-| REFRESH | 100 | battle, oncePerTurn, to, zeroDestroy, zeroRefresh | 02o-effects-battle-end.js, 02zd-generic-4.js |
-| SUMMON_HAND | 115 | allowBrave, costLe, costPerCounter, from, match, noFx, noTribute, pay (+3) | 02p-effects-shared-shapes.js |
-| VOID_TO_CARD | 134 | match, n, orReserve, perCrushed, perDistinctSoul, perLegacy, perLv, perMatchSpirit (+5) | 02n-effects-void-destinations.js, 02y-effects-khaos.js, 02zd-generic-4.js |
+| EXHAUST_SELF | 105 |  |  |
+| REFRESH | 102 | battle, oncePerTurn, to, zeroDestroy, zeroRefresh | 02o-effects-battle-end.js, 02zd-generic-4.js |
+| SUMMON_HAND | 117 | allowBrave, costLe, costPerCounter, from, match, noFx, noTribute, pay (+3) | 02p-effects-shared-shapes.js |
+| VOID_TO_CARD | 136 | match, n, orReserve, perCrushed, perDistinctSoul, perLegacy, perLv, perMatchSpirit (+5) | 02n-effects-void-destinations.js, 02y-effects-khaos.js, 02zd-generic-4.js |
 
 ## effects/02e-effects-removed.js (12)
 

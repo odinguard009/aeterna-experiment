@@ -73,9 +73,10 @@ const FX_ACTIONS = {
       if (a.all) {      // v0.75 "Destroy every / all opposing <bound> Spirits": every candidate at once
         const L = FX_ACTIONS.DESTROY.cands(c, a).slice(); if (!L.length) { c.ctx.did = false; return; }
         const noFx = a.noFx || (!!a.noFxIf && fxIf(c.p, c.opp, a.noFxIf, {}));
-        for (const t of L) { if (noFx) t.noFx = true; removeSpirit(c.opp, t, 'destroyed', true); }
+        let hit = 0; for (const t of L) { if (noFx) t.noFx = true; if (removeSpirit(c.opp, t, 'destroyed', true) !== 'safe') hit++; }
+        if (!hit && G.cpuRev >= 9) c.ctx.did = false;
         checkDepletion(c.opp); c.ctx.destroyedN = L.length;
-        if (a.thenDraw) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
+        if (a.thenDraw && (c.ctx.did !== false || G.cpuRev < 9)) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
         return;
       }
       if (a.n) {      // v0.195 "Target two opposing ... Spirits. Destroy them": up to n distinct targets (fewer when fewer qualify)
@@ -84,9 +85,10 @@ const FX_ACTIONS = {
         if (!got.length) { c.ctx.did = false; return; }
         c.ctx.destroyedN = got.length;
         const noFxG = a.noFx || (!!a.noFxIf && fxIf(c.p, c.opp, a.noFxIf, {}));
-        for (const t of got) { if (noFxG) t.noFx = true; c.ctx.destroyedCost = CARDS[t.id].cost; removeSpirit(c.opp, t, 'destroyed', true); }
+        let hit = 0; for (const t of got) { if (noFxG) t.noFx = true; c.ctx.destroyedCost = CARDS[t.id].cost; if (removeSpirit(c.opp, t, 'destroyed', true) !== 'safe') hit++; }
+        if (!hit && G.cpuRev >= 9) c.ctx.did = false;
         checkDepletion(c.opp);
-        if (a.thenDraw) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
+        if (a.thenDraw && (c.ctx.did !== false || G.cpuRev < 9)) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
         return;
       }
       const t = await fxPickTarget(c, FX_ACTIONS.DESTROY.cands(c, a), c.burst ? `💥 <b>Choose a target</b><br>Tap the opposing ${a.nexus ? 'Nexus' : 'Spirit'} to destroy (glowing).` : `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing ${a.nexus ? 'Nexus' : 'Spirit'} to destroy (glowing).`);
@@ -95,7 +97,7 @@ const FX_ACTIONS = {
       if (!a.nexus) c.ctx.destroyedCost = ccost(CARDS[t.id], t);
       const dBp = a.nexus ? null : bpOf(t); c.ctx.destroyedBp = null;
       if (a.nexus) { removeNexus(c.opp, t, 'destroyed'); if (c.opp.nexus.includes(t)) c.ctx.did = false; } else { if (removeSpirit(c.opp, t, 'destroyed', true) === 'safe') c.ctx.did = false; if (!c.opp.spirits.includes(t)) c.ctx.destroyedBp = dBp; checkDepletion(c.opp); }
-      if (a.thenDraw) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
+      if (a.thenDraw && (c.ctx.did !== false || G.cpuRev < 9)) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
     } },
   REFRESH: { chk: a => !a || a.oncePerTurn == null || a.oncePerTurn === true, txt: a => 'refresh this card' + (a && a.oncePerTurn ? ' (once per turn)' : ''), can: (c, a) => c.src.exhausted && !(a && a.oncePerTurn && c.src.refOnce === G.turnNo),      // v669 oncePerTurn: the refresh alone is limited, the rest of the effect is not
     run: async (c, a) => { if (a && a.oncePerTurn) { if (c.src.refOnce === G.turnNo) { c.ctx.did = false; return; } c.src.refOnce = G.turnNo; } refreshOne(c.src); log(`${CARDS[c.src.id].name} is refreshed.`); await fireFx(ownerOf(c.src) || c.p, 'REFRESHED', c.src, {}); } },      // v211

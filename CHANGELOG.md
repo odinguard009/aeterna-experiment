@@ -4,6 +4,26 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.284.0
+- **The platform knows every keyword: 325 of 325 keywords of the glossary run in the engine, in Standard and Eternal.** Each one is proven on a real card, sentence by sentence; 241 more cards are complete that way (4,241 in all). Among the new ones: Double Drive, Super / Reverse / Flag / Grand / Final Contract Advent, Barrier, Draw Lock, On Stage, Quantum Burst, Vision, Buddy, Driver, Spell Blight, extra turns and skipped steps, face-down cards.
+- **Brave, Soul State and leaving the Field follow the official manual (17.1).** 824 Brave combine conditions were rebuilt from the official Japanese texts. A Brave lies on its Spirit as in the paper game, or as a strip below it: choose in Settings > Game. An Imagine Brave lies between its two hosts and can change sides. Lit frames and tags show Over Counter, Rush, Seal, Advent and Double Drive.
+- **Rules corrected for all cards:**
+  - opposing effects can reach the Soul Core, and its owner chooses which core goes;
+  - every Grandwalker and Grandstone Nexus loses its cores to the Void when it leaves;
+  - effects of one moment wait in one pool, and the turn player orders them;
+  - the Flash Timing goes on after a fighter left the battle;
+  - your Soul Core can pay from any place, with a warning when that costs a Spirit or a Life;
+  - cards go to the deckbottom in the order you choose, two copies of one card can be told apart, and you choose the Spirit that pays for a block;
+  - a deck may hold one kind of Contract card (113 cards were not marked as Contract cards), so an old deck with two kinds is now illegal;
+  - "destroy; when destroyed, draw" gives no card when the target stays on the Field.
+- **Every complete card was read against its official Japanese text.** 22 English texts and the data of about 50 cards were corrected, for example cards that hit an Ultimate where the text says Spirit, or returned a Nexus they should not.
+- **Decks keep their own format.** The Deck Builder shows Standard or Eternal and only cards of that format; Play follows the deck. A Key Card that is not a Spirit survives a reload.
+- **Board:** Magic on the Field, face-down cards, Barrier and Draw Lock cards are drawn; the CPU's hand label mirrors yours (upper left).
+- **Opening screen:** five seconds, without the stutter; a tap ends it, the next tap opens the lobby.
+- **Sample of the release gate** (also the one owed since v0.283.0): 100 random complete cards read against the Japanese text, two mistakes (the draw rule above, BS69-067), corrected; the same patterns were searched over all complete cards.
+- **Limits raised with a dated note:** game file 2,830 KB, engine 805 KB. The share of shipped actions with a generated test is 55 % (59 % before), because the new keywords have hand-written tests instead.
+- Known gaps, all rare: last section of `docs/ai/roadmap-open.md`; keyword list: `docs/reports/keyword-readiness.md`. Not checked: a real phone; the new board marks on the online board.
+
 ## v0.283.0
 - **40 more complete BS60+ cards: 4,000 in all.** Each new card's printed sentences are tested both ways, as in v0.282.0. This release went out without the 100-card random sample of the release gate (the owner chose to release now); the sample is the next step.
   - Engine: own Braves and field symbols counted by "for every" effects; a Life cap per turn from opposing effects; a used Burst set again; returning your own cards as a cost; Mirage reductions, Life guards and no-attack-Life work from a set Mirage; "combined with" and "Soul State Nexus" conditions; "with Manifest" and Level match keys.

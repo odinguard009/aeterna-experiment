@@ -32,7 +32,7 @@ toSoulState, chooseCard, copyText, whichCopy, soulInstead, underLeave, soulStayO
 ## packages/engine/src/effects/02ab-effects-match-extra.js (31 lines, ~0.7k tokens)
 HEAD_RE, hasHead, fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 
-## packages/engine/src/effects/02b-effects-actions.js (159 lines, ~7.4k tokens)
+## packages/engine/src/effects/02b-effects-actions.js (161 lines, ~7.5k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
 ## packages/engine/src/effects/02c-effects-parse.js (393 lines, ~14.8k tokens)

@@ -80,3 +80,10 @@ test('AU-14 Spell Blight: destroyed by the opponent it stays refreshed and an op
     G.fxBy = '${by}'; removeSpirit(P, s, 'destroyed', false); G.fxBy = null; return [P.spirits.includes(s), !!s.exhausted, O.life - l, O.trashCores.n - t, O.reserve.n - r];`;
   await is(go('opponent'), [true, false, -1, 1, 0]); await is(go('player'), [false, false, 0, 0, 0]);
 });
+
+test('AU-15 "destroy; when destroyed, draw": a target that cannot be destroyed gives no card; "destroy, and draw" (BS69-067) draws without a target too', async () => {
+  const go = safe => `G.cpuRev = 9; const s = put(P, def({}), 3), foe = put(O, def({ effects: ${safe ? "[{ trigger: 'STATIC', flag: 'NO_DESTROY_OPP', to: 'self' }]" : '[]'} }), 1); const h = P.hand.length;
+    G.fxBy = P.key; await runAct({ p: P, opp: O, src: s, ctx: {} }, { do: 'DESTROY', bpLe: 90000, thenDraw: 1 }); G.fxBy = null; return [O.spirits.includes(foe), P.hand.length - h];`;
+  await is(go(false), [false, 1]); await is(go(true), [true, 0]);
+  await is(`return CARDS['BS69-067'].effects.filter(e => e.trigger === 'DESTROYED').every(e => e.actions[1].do === 'DRAW' && !e.actions[1].if)`, true);
+});

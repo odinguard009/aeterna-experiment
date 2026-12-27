@@ -2579,8 +2579,11 @@
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 15000,
-      "thenDraw": 1
+      "bpLe": 15000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Destroyed) If you control any \"Contractor Gaia\", destroy an opposing 15000 BP or less Spirit/Ultimate, and draw a card. After this effect resolves, if you have eight counters or more, activate this effect once and only once more."
@@ -2597,8 +2600,11 @@
     "actions": [
      {
       "do": "DESTROY",
-      "bpLe": 15000,
-      "thenDraw": 1
+      "bpLe": 15000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
      }
     ],
     "raw": "[LV2] (When Destroyed) If you control any \"Contractor Gaia\", destroy an opposing 15000 BP or less Spirit/Ultimate, and draw a card. After this effect resolves, if you have eight counters or more, activate this effect once and only once more."

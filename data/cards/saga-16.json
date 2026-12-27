@@ -37273,7 +37273,7 @@
     },
     "if": {
      "oppTurn": false,
-     "underFamily": "Heavenly Demon King"
+     "advented": true
     },
     "spiritOnly": true
    },
