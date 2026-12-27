@@ -108,7 +108,8 @@ test('M6-24 frames on the wire: the seat sees its own side only, the spectator o
 });
 
 test('ON22 cues: both sides and a watcher get the same list of what happened, only cards the public log names, and the attacks', async () => {
-  const seen = { attack: 0, effect: 0, played: 0 }, shape = { attack: ['blk', 'side', 'type', 'uid'], effect: ['id', 'magic', 'side', 'text', 'trg', 'type'], played: ['id', 'side', 'type'], burst: ['id', 'side', 'type'], reveal: ['ids', 'side', 'src', 'type'] };
+  const seen = { attack: 0, effect: 0, played: 0, strike: 0, exit: 0 }, shape = { attack: ['blk', 'side', 'type', 'uid'], effect: ['id', 'magic', 'side', 'text', 'trg', 'type'], played: ['id', 'side', 'type'], burst: ['id', 'side', 'type'], reveal: ['ids', 'side', 'src', 'type'],
+    strike: ['bp', 'direct', 'down', 'fall', 'foes', 'guard', 'last', 'life', 'side', 'type', 'uid'], guard: ['side', 'type', 'uid'], trigger: ['cost', 'guard', 'hit', 'id', 'need', 'side', 'type'], exit: ['side', 'type', 'uid', 'way'], enter: ['by', 'how', 'side', 'type', 'uid'] };
   for (const [seed, deck, deckB] of [[4, 'std01', 'std03'], [9, 'std05', 'std02'], [12, 'std04', 'std06']]) {
     const E = roomEngine(), views = [];
     const H = newRoomHost(E, { send: (msg, key) => { if (msg.t === 'view') views.push({ key, m: msg }); } });
@@ -125,6 +126,7 @@ test('ON22 cues: both sides and a watcher get the same list of what happened, on
         assert.ok(shape[c.type], 'unknown cue ' + c.type); assert.deepEqual(Object.keys(c).filter(k => !shape[c.type].includes(k)), [], c.type);
         if (c.type in seen) seen[c.type]++;
         if (c.type === 'attack') { if (!c.blk) attacks++; continue; }
+        if (['strike', 'guard', 'exit', 'enter'].includes(c.type)) continue;      // v0.285.0: these name cards of the Field by uid only
         for (const id of c.ids || [c.id]) assert.ok([...log].some(l => l.includes(E.CARDS[id].name)), `${c.type} shows ${id}, which the log does not name`);
       }
     }

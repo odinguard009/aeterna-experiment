@@ -18,8 +18,8 @@ test('FX-02 every style, material, entrance and tier draws at every moment witho
   const { cx, page, errors } = await open();
   const n = await page.evaluate(() => { const x = document.createElement('canvas').getContext('2d'); let n = 0; const T = [0, .01, .3, .5, .77, .99, 1], g = { x: 90, y: 90, w: 60, h: 84, s: 84, c1: '#ff5533', c2: '#ffddaa', fx: 5, fy: 9, side: 'opponent' };
     const s = { ax: 20, ay: 200, bx: 200, by: 30, s: 80, c1: '#ff5533', c2: '#ffddaa', d1: '#88aaff', d: 250, an: -.75 };
-    for (const k in DRAW) for (const t of T) { DRAW[k](x, s, t * 700); n++; } for (const k in HITS) for (const t of T) { HITS[k](x, s, t); n++; }
-    for (const k in ENTER) if (ENTER[k][1]) for (const t of T) { ENTER[k][1](x, g, t); n++; } for (let i = 1; i < 7; i++) for (const t of T) { tierDraw(i, x, g, t); n++; } for (const k in MAGIC_LIGHT) for (const t of T) for (let i = 0; i < 26; i++) MAGIC_LIGHT[k](x, g, t, i); return [n, Object.keys(STRIKES).filter(k => !DRAW[k]), Object.values(STRIKES).filter(v => !HITS[v[0]])]; });
+    for (const k in STRIKE_DRAW) for (const t of T) { STRIKE_DRAW[k](x, s, t * 700); n++; } for (const k in HITS) for (const t of T) { HITS[k](x, s, t); n++; }
+    for (const k in ENTER) if (ENTER[k][1]) for (const t of T) { ENTER[k][1](x, g, t); n++; } for (let i = 1; i < 7; i++) for (const t of T) { tierDraw(i, x, g, t); n++; } for (const k in MAGIC_LIGHT) for (const t of T) for (let i = 0; i < 26; i++) MAGIC_LIGHT[k](x, g, t, i); return [n, Object.keys(STRIKES).filter(k => !STRIKE_DRAW[k]), Object.values(STRIKES).filter(v => !HITS[v[0]])]; });
   assert.ok(n[0] > 300); assert.deepEqual(n.slice(1), [[], []]); assert.deepEqual(errors, []); await cx.close();
 });
 test('FX-03 the attacker keeps its place: a strike moves the hit card only', async () => {

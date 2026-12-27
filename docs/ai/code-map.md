@@ -254,11 +254,11 @@ spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_EN
 ## apps/web/src/13gb-styles.js (31 lines, ~1.3k tokens) — ATTACK STYLES (v0.285.0, docs/ai/battle-fx-plan.md section 3): style -> [what the hit sounds and looks like, the families that attack this way].
 STRIKES, STRIKE_GENERAL, STRIKE_OF, strikeStyle, strikeHit
 
-## apps/web/src/13gc-strike.js (155 lines, ~8.7k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
-FXC, fxCol, TAU, rnd, CV, cvFrame, cvPlay, glow, ring, line, poly, star, crescent, at, out, HITS, jag, DRAW, shieldPath, shieldDraw, shieldAct, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, blow, fxMove, strikeView, shieldOpen, WAY_TO, exitShow, STRIKE_ALT, strikeSnd, strikeSkip
+## apps/web/src/13gc-strike.js (155 lines, ~8.8k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
+FXC, fxCol, TAU, fxRnd, CV, cvFrame, cvPlay, glow, ring, fxLine, poly, star, crescent, fxAt, fxOut, HITS, jag, STRIKE_DRAW, shieldPath, shieldDraw, shieldAct, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, blow, fxMove, strikeView, shieldOpen, WAY_TO, exitShow, STRIKE_ALT, strikeSnd, strikeSkip
 
-## apps/web/src/13gd-enter.js (155 lines, ~7.6k tokens) — ENTRANCES (v0.285.0, docs/ai/battle-fx-plan.md F4, F5, F7): how a card comes onto the Field. Two layers in one step of the queue: the way it came (record `how` of
-TIERS, tierOf, TIER_MS, BIG, bigEnter, zoneRect, zoneOf, mix, smoke, sparks, oval, column, box, tierDraw, DROP, FALL, RISE, COME, SHAPE, adventDraw, ENTER, srcRect, cardGeo, cardDraw, flyIn, enterShow, fxShake, flipShow, dockShow, MAGIC_LIGHT, windowFx, GUARDED, guardShow, refreshWave, dropShow, triggerView, countShow, fxSnd, pileOf, pilesPlay
+## apps/web/src/13gd-enter.js (155 lines, ~7.7k tokens) — ENTRANCES (v0.285.0, docs/ai/battle-fx-plan.md F4, F5, F7): how a card comes onto the Field. Two layers in one step of the queue: the way it came (record `how` of
+TIERS, tierOf, TIER_MS, BIG, bigEnter, zoneRect, zoneOf, fxMix, smoke, sparks, oval, column, box, tierDraw, DROP, FALL, RISE, COME, SHAPE, adventDraw, ENTER, srcRect, cardGeo, cardDraw, flyIn, enterShow, fxShake, flipShow, dockShow, MAGIC_LIGHT, windowFx, GUARDED, guardShow, refreshWave, dropShow, triggerView, countShow, fxSnd, pileOf, pilesPlay
 
 ## apps/web/src/13h-decks.js (201 lines, ~5.8k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
