@@ -5,7 +5,7 @@ Paraphrased notes from the official PDFs, so a session does not have to fetch th
 ## Sources and versions (Rules audit R1, checked 2026-10-16; `tools/rules_audit.py` -> `docs/reports/rules-audit.md`)
 | Source | Version / date | URL | Read |
 |---|---|---|---|
-| Eternal Rule Manual, Japanese (newest) | Ver.17.1, published 2026-05-29 (news tag gamerule) | https://www.battlespirits.com/rule/official-rule-manual-eternal/ | game setup page read 2026-10-17 via WebFetch (`page03.html`; `page02/04/05/09.html` are intro, basic play, turn flow, Braves); 17.1 change list not found |
+| Eternal Rule Manual, Japanese (newest) | Ver.17.1, published 2026-05-29 (news tag gamerule) | https://www.battlespirits.com/rule/official-rule-manual-eternal/ | game setup page read 2026-10-17 via WebFetch (`page03.html`; `page02/04/05/09.html` are intro, basic play, turn flow, Braves); 17.1 change list not found. The full Japanese manual was read page by page on 2026-12-27; what differed is tested in `tests/unit/manual_171.test.mjs` |
 | Eternal Rule Manual, English PDF | VER.17.0 (no date in the text) | https://asia-en.battlespirits.com/pdf/official-rule-manual_eternal.pdf | yes (WebFetch); page 1 lists "Ruling Changes (Eternal)" and "Past Rule Revisions (Eternal)" without URLs; asia-en /rule/ still says Ver.16.0 |
 | JP rule revision notice for Eternal 17.0 | 2026-04-03, effective 2026-04-11 | https://www.battlespirits.com/news/2026/rule-manual-eternal17-revised.php | yes, 2026-10-16 (changes below) |
 | JP Ruling Changes page | newest entry 2022-07-22 (CB23 name spelling); no 2025-2026 entries | https://www.battlespirits.com/rule/revised_rule.html | yes |

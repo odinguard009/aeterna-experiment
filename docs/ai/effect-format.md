@@ -858,3 +858,14 @@ In `packages/engine/src/effects/02zj-keywords-5.js` and `02zk-keywords-6.js`, te
 - Part 7, cards underneath: `PREADVENT_ADD {from, match, onto, n}`, `targetSummon {under, lv}`, `contractAdvent {advented}`, trigger `ADVENT_SOURCE` with `match`, PER types `Added`, `Under`, `BattleKills`, `BraveOnAttacker`.
 - Part 7, STATIC flags: `REMAIN_DRAW {match}`, `NEGATE_USE {cost}`, `RETURN_LIFE {match}`; also `TREAT_HIGHEST_ALL {self}`, `SUMMON_THIS {countKeep}`, `DESTROY {nPer}`, card fields `costLife` (the cost is your Life) and `revealAs` (what a card counts as while an effect of yours reveals it).
 - A `sealed: true` condition is read when the effect resolves, not when it triggers: a [During Seal] effect works after the Seal of the same attack or summon.
+
+## Schema 702 (v0.284.0)
+Built in `02zl-keywords-7.js`, `02zm-keywords-8.js`, `02zn-keywords-9.js`; every form has a comment on its shape there and a test in `tests/unit/keywords_284*.test.mjs`.
+- Contract and Soul State: STATIC in `caSoul` cards, `ACCEL_COST`, `LIFE_FILL`, `SOUL_OWN_DEPLETED`, `NEXUS_SOUL` with zone soul for `OPP_MILLED` / `OPP_BANISHED`, `contractAdvent {ult, final, orNexusName, nexus}`, conditions `contractAdvented`, `ctrlDeep`, `orContract`. `nexus: true` is the Flag Contract Advent; the CPU uses it too, and a Contract Flag Nexus takes its cores from the Field / Reserve.
+- Buddy: card field `buddy: [A, B]`, `ALLY_REBORN`, `rebirthJoin`, `REBIRTH_FLIP {toVoid}`.
+- Braves: `BRAVE_LIMIT {n, match, with}` (`match` = the Spirit, `with` = every Brave on it, "up to four White Braves"), `BRAVE_COST_ZERO {match}`, `bravedWith`, `ctrlBrave`, `brave.free.with`, `BRAVE_SUBJECT`, `nexusBrave` for STATIC bp and `CHARGE`; an Imagine Brave changes sides with the intent `bflip`.
+- Locks: `DRAW_LOCK {n}`, `HAND_USE_TAX`, `G_ASSAULT`, `OPP_NO_MAGIC_ACCEL`, `OPP_NO_REDUCTION`, `TARGET_SHIELD`, `BARRIER`, `OPP_KEEP`.
+- Moves: `HAND_DECK_TO_TRASH`, `HAND_TO_DECKTOP`, `BANISH_OPP_DECK`, `REVEALED_TO_FIELD`, `REVEALED_SUMMON`, `REVEAL_SORT`, `PLUNDER`, `PLUNDER_SPIRIT`, `DISCARD_SELF_FIELD`, `TRASH_SOUL_TO_RESERVE`, `CORES_ANY_TO`, `CORE_ALLY_LIFE_TO_SELF`, `DRAGON_CORES`.
+- Battle and turn: `BATTLE_OVER`, `OPP_KILLED`, `LV_BECOMES`, `SHOOT {any}`, `UP_TO_TIMES`, `SUPREMACY`, `END_TURN`, `SYMBOLS_ZERO_OPP {battle}`, `SYMBOL_ZERO_SELF`, `SYMBOL_PLUS {color}`, `QUANTUM_BURST` / `QUANTUM_SET`, `GENESIS`, `MIRAGE_FLASH`, `OUGI_FREE`, `REUSE_FX`.
+- Other fields: `noSoul: true` (Standard wording "besides the Soul Core"), `RETURN_TRASH {n <= 6}`, `alsoNamed.families`, `CHANGE_REPLACE {costGe, soul}`, `SHOW_UP {stage}`, `COST_UP_SELF`, `MILL_OPP {perDestroyedCost}`, `DESTROY_TOTAL {selfCost}`, `SUMMON_THIS` from the Removed Zone.
+- Rules revision 9 (`G.cpuRev`): the queued "destroyed / left / lost" events of one moment are one pool (`sameMoment`, 08-battle), so the turn player orders all of them; opposing effects reach the Soul Core.
