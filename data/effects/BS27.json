@@ -536,9 +536,42 @@
   "mechanics": [
    "Summon Bolt"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{sb|Cost 3/4}} (When Battles) At the end of the battle, by destroying this Spirit, summon a Cost 3/4 Spirit card in the same family as this Spirit from your Hand, without paying the cost."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "DESTROY_SELF"
+        },
+        "then": [
+         {
+          "do": "SUMMON_KIN",
+          "by": "family",
+          "match": {
+           "costIn": [
+            3,
+            4
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {

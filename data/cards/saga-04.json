@@ -18584,13 +18584,55 @@
   "mechanics": [
    "Unsheathe"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Unsheathe (When Attacks) When only the opposing Spirit is destroyed by comparing BP, you can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
-   "When Braved [LV2][LV3] (Your Attack Step) When your \"Fencer\"/\"Terra Dragon\" family Spirit attacks, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_KIN",
+      "by": "brave",
+      "match": {
+       "family": [
+        "Exalted Sword"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer",
+      "Terra Dragon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS23-003",

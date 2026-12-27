@@ -784,7 +784,8 @@
       "may": true,
       "if": {
        "counterGe": 6
-      }
+      },
+      "spread": true
      },
      {
       "do": "VOID_TO_CARD",
@@ -1890,12 +1891,17 @@
     "bySrc": {
      "self": true
     },
-    "once": true,
-    "onceKey": "musk",
     "actions": [
      {
-      "do": "REFRESH_SPIRIT",
-      "self": true
+      "do": "ONCE",
+      "key": "musk",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "self": true,
+        "may": true
+       }
+      ]
      }
     ]
    },
@@ -1925,12 +1931,45 @@
     ],
     "braved": true,
     "self": true,
-    "once": true,
-    "onceKey": "musk",
     "actions": [
      {
-      "do": "REFRESH_SPIRIT",
-      "self": true
+      "do": "ONCE",
+      "key": "musk",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "self": true,
+        "may": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nuadha"
+       ]
+      }
+     },
+     {
+      "do": "ONCE",
+      "key": "musk",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true
+       }
+      ]
      }
     ]
    }
@@ -2912,10 +2951,7 @@
         "Concluser"
        ],
        "costGe": 3,
-       "typeAny": [
-        "Spirit",
-        "Brave"
-       ]
+       "type": "Spirit"
       },
       {
        "type": "Brave",

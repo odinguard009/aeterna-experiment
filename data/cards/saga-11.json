@@ -24826,17 +24826,55 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Arm Int|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} (Opposing Attack Step)",
-   "You can summon this card from the Hand at Cost 4 ( (Blue Core) (Blue Core) (Blue Core)).",
-   "[LV1][LV2] (When Summoned)",
-   "Destroy an opposing Cost 3 or less Spirit. Also, if summoned via Armed Intervention, destroy an opposing Cost 5 or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 4,
+      "reduce": {
+       "blue": 3
+      },
+      "mark": "armed"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 5,
+      "if": {
+       "viaMark": "armed"
+      }
+     }
+    ]
+   }
   ]
  },
  {

@@ -1,5 +1,49 @@
 [
  {
+  "id": "SD50-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 12000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD50-CP05",
   "fxComplete": true,
   "magic": {

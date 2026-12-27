@@ -1019,3 +1019,4 @@ html.layout-pc .mk .dact .ab-in{grid-column:1/-1}
 /* v0.284.0 the format of the open deck, above its check chips; decks that are not legal in the chosen play format are dimmed (a tap switches the format). Revert: delete these lines and the .dfmt row */
 .dfmt{display:flex;align-items:center;gap:10px;padding:2px 16px 8px}.dfmt .lbl{font-size:.78em;opacity:.8}.dfmt .seg{flex:1}.dfmt .seg button{flex:1}
 .dbox.off:not(.on){opacity:.55}
+@media (max-height:700px){.dfmt{padding:0 16px 2px}.dfmt .seg.mini{padding:1px}.dfmt .seg.mini button{min-height:0!important;height:24px!important}#db-deck .vchips{padding-bottom:4px}}

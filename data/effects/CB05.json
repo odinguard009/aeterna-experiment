@@ -1,0 +1,63 @@
+[
+ {
+  "id": "CB05-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "from": "hand",
+      "pay": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Rookie"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ultimate",
+      "Mega",
+      "Armor"
+     ]
+    },
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ]
+   }
+  ]
+ }
+]

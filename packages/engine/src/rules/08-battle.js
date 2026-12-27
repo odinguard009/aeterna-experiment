@@ -153,7 +153,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   const when = def && ((def.when === 'OPP_SUMMON_ADV_FX' && (trigger === 'OPP_SUMMON_FX' || trigger === 'OPP_ADVENT_FX')) || (def.when === 'ALLY_LOST' && (trigger === 'ALLY_DESTROYED' || trigger === 'ALLY_LOST'))) ? def.when : trigger;   // v0.71 "(When Summoned/Advents)" Burst condition
   const also = !!def && !!def.also && def.also.when === trigger && (!ctx || !(ctx.subject || ctx.lost) || fxMatch(CARDS[(ctx.subject || ctx.lost).id], def.also.match)) && (!def.also.if || fxIf(owner, opp, def.also.if));   // v0.47 Dana Draw
   if (!def || (def.when !== when && !also && !(ctx && ctx.force))) return false;
-  const c = { p: owner, opp, src: b, ctx: Object.assign({}, ctx), burst: true, summoned: false };
+  const c = { p: owner, opp, src: b, ctx: Object.assign(owner.catalyzing ? { catalyze: true } : {}, ctx), burst: true, summoned: false };
   if (!fxIf(owner, opp, def.if)) return false;
   const cause = !also && ctx && (ctx.lost || ctx.summoned || (when === 'OPP_ATTACK' && ctx.attacker));      // the card the Burst condition names
   if (cause && (def.types ? !def.types.includes(CARDS[cause.id].type.replace('Token ', '')) : CARDS[cause.id].type === 'Nexus')) return false;

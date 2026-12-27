@@ -32460,17 +32460,45 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Destroy an opposing Nexus.",
-   "[LV2] {{digiv|Red}} (Start of Your Attack Step)",
-   "By returning this Spirit to the Hand, summon a Red \"Champion\" family Spirit card from the Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Digimon"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Champion"
+       ],
+       "color": "red"
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -33031,15 +33059,34 @@
   "bicon": [
    "4"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{spdigiv|Purple}} (When Attacks)",
-   "By returning this Spirit to the Hand, summon a Purple \"Ultimate\" family Spirit card from the Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Digimon"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EVOLVE",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Ultimate"
+       ],
+       "color": "purple"
+      }
+     }
+    ]
+   }
   ]
  },
  {

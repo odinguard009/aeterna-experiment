@@ -75,7 +75,7 @@ test('U8A-5 the deck builder count without filters = the Home count plus the Tra
   const { page } = await open();
   await page.evaluate(() => { BS.switchView('view-lobby'); return 1; });
   const home = await page.evaluate(() => +document.querySelector('#home-tiles [data-a="go-lib"] span span').textContent.match(/[\d,]+/)[0].replace(/,/g, ''));
-  await page.evaluate(() => { BS.switchView('view-deckbuilder'); return 1; });
+  await page.evaluate(() => { BS.switchView('view-deckbuilder'); BS.DBF.fmt = 'any'; BS.renderDeckBuilder(); return 1; });
   const db = await page.evaluate(() => document.getElementById('db-count').textContent);
   assert.equal(db, `${home.toLocaleString('en-US')} card(s) shown`);   // v0.148.0: the Training test cards are no longer listed in the builder
 });

@@ -1121,25 +1121,10 @@
     {
      "t": "S",
      "name": [
-      "Anti-Godzilla Super Heavy Mass Nanometal Decisive Battle Weapon: MechaGodzilla",
-      "G-Force MechaGodzilla",
-      "Godzilla (x Mechagodzilla)",
-      "MFS-3 Anti-G Special Weapon Type-3 Kiryu (Modified)",
-      "MFS-3 Type-3 Kiryu",
-      "MechaGodzilla［1974］",
-      "MechaGodzilla［1993］",
-      "Modified Type-3 Kiryu",
-      "Super MechaGodzilla (1993)",
-      "The Anti-G Special Weapon Type-3 Kiryu (Berserk)",
-      "The Anti-G Special Weapon Type-3 Kiryu (Modified)",
-      "The Anti-G Weapon Super MechaGodzilla",
-      "The CyborgKaiju MechaGodzilla",
-      "Type-3 Kiryu",
-      "Type-3 Kiryu (Modified) High Mobility Type - Evangelion Unit-02 Spec -",
-      "Type-3 Kiryu - Evangelion Test Type Unit-01 Specification -"
+      "Kiryu",
+      "MechaGodzilla"
      ],
-     "costGe": 4,
-     "exact": true
+     "costGe": 4
     }
    ]
   },

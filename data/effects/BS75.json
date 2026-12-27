@@ -1352,6 +1352,13 @@
  },
  {
   "id": "BS75-037",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Awakened Dragon",
+   "counterGe": 4,
+   "turn": "EITHER",
+   "freeGe": 7
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -1371,7 +1378,8 @@
       "to": "anySpirit",
       "if": {
        "prev": false
-      }
+      },
+      "spread": true
      }
     ],
     "alsoAdvent": true,
@@ -1393,14 +1401,7 @@
     ],
     "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh."
    }
-  ],
-  "fxComplete": true,
-  "contractAdvent": {
-   "family": "Awakened Dragon",
-   "counterGe": 4,
-   "turn": "EITHER",
-   "freeGe": 7
-  }
+  ]
  },
  {
   "id": "BS75-038",
@@ -3819,6 +3820,11 @@
  },
  {
   "id": "BS75-X08",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Mitra",
+   "counterGe": 6
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -3834,7 +3840,8 @@
       "do": "VOID_TO_CARD",
       "n": 1,
       "to": "anySpirit",
-      "perDistinctSoul": true
+      "perDistinctSoul": true,
+      "spread": true
      },
      {
       "do": "SOUL_CORE_TO_SELF",
@@ -3884,12 +3891,7 @@
     "alsoBlocks": true,
     "raw": "(Flash) Manifest: \"Contractor Mitra\" & C6 or more (Your Turn) By sending your Soul Core to the Trash, pay one cost from the target to summon this card from the Hand. [LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) For each of your differently-named cards in Soul State, you can put a core from the Void to any of your Spirits. When three or more cores are put via this effect, and it is summoned via an effect, you can send your Soul Core to the Trash. [LV2][LV3] (When Attacks/Blocks) You can +1 core to one of your \"Contractor Mitra\" Grandwalker Nexuses. Then, by returning one of your \"Awakened Dragon\" family cards in Soul State to the Hand, refresh this Spirit."
    }
-  ],
-  "fxComplete": true,
-  "manifest": {
-   "name": "Contractor Mitra",
-   "counterGe": 6
-  }
+  ]
  },
  {
   "id": "BS75-X09",

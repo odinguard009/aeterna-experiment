@@ -8315,11 +8315,7 @@
   "mechanics": [
    "Catalyze"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When Braved {{Catl|All Color}} (When Attacks)",
-   "By sending (Soul Core) from this Spirit to your trash, immediately activate one of your Soul Bursts."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 3000,
@@ -8334,7 +8330,29 @@
      "costGe": 3
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "catalyze": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS32-058",
@@ -14218,6 +14236,9 @@
   "mechanics": [
    "Catalyze"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "rcode": "C",
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -14230,16 +14251,34 @@
       "do": "DRAW",
       "n": 1
      }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card."
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "catalyze": true,
+        "colors": [
+         "purple"
+        ]
+       }
+      ]
+     }
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2] {{catl|Purple}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Purple Soul Bursts."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS34-015",
@@ -28003,14 +28042,40 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Pretty Animals]",
-   "[LV1][LV2] {{myu|1}} (When Attacks)",
-   "By arranging one of your refreshed \"Diva\" family Spirits to the right side of this Spirit, once per turn, refresh this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "ALIGN",
+       "n": 1,
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Diva"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC23-032",

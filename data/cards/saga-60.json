@@ -62196,17 +62196,45 @@
   "image": "SD28-013.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Trigger Counter When an opposing Ultimate Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
-   "█ If the Hit card is Green, treat it as a Guard.",
-   "Flash Exhaust an opposing Spirit."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "mechanics": [
    "Trigger Counter"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_UT_HIT",
+    "zone": "hand",
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_THIS",
+      "then": [
+       {
+        "do": "UT_GUARD",
+        "match": {
+         "color": "green"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1
+    }
+   ]
+  }
  },
  {
   "id": "SD28-014",
@@ -76333,15 +76361,51 @@
   "image": "SD50-010.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks) During this turn, give an opposing Spirit -12000 BP, and destroy it if it is brought to 0 BP.",
-   "[LV2][LV3] Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "M",
   "collab": [
    "Aikatsu!"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 12000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -84812,15 +84876,45 @@
   "image": "SD62-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] A.T. Field (When Attacks/Blocks) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it.",
-   "[LV3] (Either Attack Step) At the end of your \"Evangelion\"-named Spirit's battle, draw a card."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "collab": [
    "Evangelion"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    }
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Evangelion"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {

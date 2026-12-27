@@ -1775,7 +1775,33 @@
   "mechanics": [
    "Excite"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "bicon": [
+   "10"
+  ],
+  "rcode": "C",
   "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 3
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -1795,24 +1821,11 @@
        "family": [
         "Silver Zero"
        ]
-      },
-      "if": {
-       "prev": true
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any \"Silver Zero\" family Spirit you control."
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "bicon": [
-   "10"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS64-034",

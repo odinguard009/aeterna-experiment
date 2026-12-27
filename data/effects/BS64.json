@@ -592,7 +592,28 @@
   "mechanics": [
    "Excite"
   ],
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 3
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -612,18 +633,10 @@
        "family": [
         "Silver Zero"
        ]
-      },
-      "if": {
-       "prev": true
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any \"Silver Zero\" family Spirit you control."
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand."
   ]
  },
  {

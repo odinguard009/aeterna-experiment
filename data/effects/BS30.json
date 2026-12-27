@@ -747,9 +747,38 @@
     "costGe": 1
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Double Ultimate Trigger For each Ultimate Trigger hit, this Ultimate gains +5000 BP. Double Hit: If it hits twice, also, refresh this Ultimate. wutb"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 2
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "battle": true,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "utHitsGe": 2
+      }
+     }
+    ]
+   }
   ]
  },
  {

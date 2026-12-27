@@ -2164,7 +2164,8 @@
         {
          "do": "VOID_TO_CARD",
          "n": 3,
-         "to": "anyNexus"
+         "to": "anyNexus",
+         "spread": true
         }
        ]
       ]
@@ -2193,7 +2194,8 @@
         {
          "do": "VOID_TO_CARD",
          "n": 3,
-         "to": "anyNexus"
+         "to": "anyNexus",
+         "spread": true
         }
        ]
       ]

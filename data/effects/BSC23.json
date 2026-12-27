@@ -1,5 +1,40 @@
 [
  {
+  "id": "BSC23-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "ALIGN",
+       "n": 1,
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Diva"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC23-041",
   "brave": {
    "bp": 3000,

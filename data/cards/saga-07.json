@@ -32511,14 +32511,38 @@
   "image": "BSC28-036.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Pretty Animals/Absolutes]",
-   "[LV1][LV2] {{Friend|3/5/7}} (When Attacks)",
-   "You can reveal a card from your decktop. If it's a Cost 3/5/7 \"Diva\" family Spirit card, you can summon it in exhausted state without paying the cost. Discard any remaining cards."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Diva"
+       ],
+       "costIn": [
+        3,
+        5,
+        7
+       ]
+      },
+      "exhausted": true,
+      "rest": "trash"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC28-037",

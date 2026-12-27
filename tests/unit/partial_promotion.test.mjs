@@ -68,7 +68,7 @@ for (const [name, vp] of [['PC', { width: 1366, height: 768 }], ['phone', { widt
   test(`PA04 deck builder (${name}): "!" on partial cards only, legend shown, "Complete only" hides them`, async () => {
     const { page, errors } = await open(vp);
     const r = await page.evaluate(async () => {
-      BS.switchView('view-deckbuilder'); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));
+      BS.switchView('view-deckbuilder'); BS.DBF.fmt = 'any'; BS.renderDeckBuilder(); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));
       const faces = [...document.querySelectorAll('#db-card-list [data-a="dbcard"]')];
       const bad = faces.filter(f => !!f.querySelector('.fx-mark') !== (BS.CARDS[f.dataset.v].implemented === false)).map(f => f.dataset.v);
       const s = document.getElementById('db-search'); s.value = ''; const all = parseInt(document.getElementById('db-count').textContent.replace(/,/g, ''), 10);

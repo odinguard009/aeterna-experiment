@@ -1,7 +1,7 @@
 // v0.284.0 (owner): the format belongs to the deck; cards outside it can't be added; the Play page follows the deck.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getBrowser, closeBrowser, GAME_URL } from './lib/game.mjs';
+import { getBrowser, closeBrowser, PRODUCT_URL as GAME_URL } from './lib/game.mjs';
 test('a deck keeps its own format: Standard refuses Eternal cards, switching asks, Play follows the deck, a reload keeps it', async () => {
   const ctx = await (await getBrowser()).newContext({ viewport: { width: 1366, height: 768 } }), page = await ctx.newPage(); await page.goto(GAME_URL); await page.waitForFunction("window.BS && BS.CARDS && BS.CARDS['BS71-CX03']");
   try {

@@ -1298,6 +1298,11 @@
    "Manifest"
   ],
   "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Yum-Kaax",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -1379,7 +1384,8 @@
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "spread": true
      }
     ],
     "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits.",
@@ -1400,12 +1406,7 @@
     "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits.",
     "spiritOnly": true
    }
-  ],
-  "manifest": {
-   "name": "Contractor Yum-Kaax",
-   "counterGe": 3,
-   "turn": "EITHER_ATTACK"
-  }
+  ]
  },
  {
   "id": "BS74-036",
@@ -1653,6 +1654,7 @@
  },
  {
   "id": "BS74-043",
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -1705,10 +1707,10 @@
       "to": "hand",
       "costLeSubject": true
      }
-    ]
+    ],
+    "spiritOnly": true
    }
-  ],
-  "fxComplete": true
+  ]
  },
  {
   "id": "BS74-044",
@@ -1949,14 +1951,6 @@
  {
   "id": "BS74-049",
   "fxComplete": true,
-  "burst": {
-   "when": "OPP_HAND_UP",
-   "actions": [
-    {
-     "do": "SUMMON_SELF"
-    }
-   ]
-  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -1975,7 +1969,8 @@
       "do": "VOID_TO_CARD",
       "n": 5,
       "to": "anySpirit",
-      "perOppHandPairs": true
+      "perOppHandPairs": true,
+      "spread": true
      },
      {
       "do": "BOUNCE_OPP",
@@ -1987,7 +1982,15 @@
      }
     ]
    }
-  ]
+  ],
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS74-050",
@@ -3711,6 +3714,8 @@
  {
   "id": "BS74-CX03",
   "contract": true,
+  "fxComplete": true,
+  "revive": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -3764,15 +3769,6 @@
        ],
        "costGe": 3,
        "type": "Spirit"
-      },
-      {
-       "family": [
-        "Awakened Dragon",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
       },
       {
        "family": [
@@ -3856,9 +3852,7 @@
      "attackStep": true
     }
    }
-  ],
-  "fxComplete": true,
-  "revive": true
+  ]
  },
  {
   "id": "BS74-RV001",

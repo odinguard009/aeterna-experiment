@@ -576,7 +576,8 @@
       "to": "anySpirit",
       "if": {
        "viaDeck": true
-      }
+      },
+      "spread": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any of your Spirits. When summoned from the deck, this effect puts +1 core to Spirits."

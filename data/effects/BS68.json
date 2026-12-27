@@ -1053,7 +1053,8 @@
       "to": "anySpirit",
       "match": {
        "type": "Spirit"
-      }
+      },
+      "spread": true
      }
     ]
    },
@@ -1264,6 +1265,7 @@
   "mechanics": [
    "Accel"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ACCEL",
@@ -1298,7 +1300,8 @@
        "family": [
         "Concluser"
        ]
-      }
+      },
+      "spread": true
      }
     ],
     "raw": "Flash - {{Accel|Cost 8 ( (White Core) (White Core) (White Core) (White Core))}} Return three opposing Spirits/Ultimates to the deckbottom, and put two cores from the Void to any \"Concluser\" family Spirits you control. After this effect resolves, put this card onto your Removed Zone.",
@@ -1321,8 +1324,7 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to your Trash."
    }
-  ],
-  "fxComplete": true
+  ]
  },
  {
   "id": "BS68-038",

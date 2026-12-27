@@ -119,6 +119,9 @@ zoneHas, zoneHears, banishInstead, banishSummonOffer, FROM_KINDS, KIND_ONLY, fro
 ## packages/engine/src/effects/02zd-generic-4.js (68 lines, ~1.9k tokens)
 lifeFxCap, attackLifeOff, pickBrave, coreChargeOK
 
+## packages/engine/src/effects/02ze-keywords.js (127 lines, ~4.1k tokens)
+kwKeys, asIfReturned, isSoulBurst, reactNow, zeroCounter, atPasses, FX_COND3
+
 ## packages/engine/src/core/03-imported-cards.js (280 lines, ~10k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
 

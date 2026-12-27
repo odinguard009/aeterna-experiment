@@ -3256,6 +3256,7 @@
    "Neo-Core Charge"
   ],
   "fxComplete": true,
+  "revive": true,
   "effects": [
    {
     "trigger": "ALLY_SUMMONED",
@@ -3273,10 +3274,7 @@
         "Concluser"
        ],
        "costGe": 3,
-       "typeAny": [
-        "Spirit",
-        "Nexus"
-       ]
+       "type": "Spirit"
       },
       {
        "type": "Nexus",
@@ -3397,8 +3395,7 @@
     "notBurstMani": true,
     "alsoAdvent": true
    }
-  ],
-  "revive": true
+  ]
  },
  {
   "id": "BS73-CX02",
@@ -3425,10 +3422,7 @@
         "Concluser"
        ],
        "costGe": 3,
-       "typeAny": [
-        "Spirit",
-        "Nexus"
-       ]
+       "type": "Spirit"
       },
       {
        "type": "Nexus",

@@ -1,5 +1,38 @@
 [
  {
+  "id": "BSC28-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Diva"
+       ],
+       "costIn": [
+        3,
+        5,
+        7
+       ]
+      },
+      "exhausted": true,
+      "rest": "trash"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC28-048",
   "brave": {
    "bp": 2000,

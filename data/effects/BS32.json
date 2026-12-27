@@ -771,11 +771,7 @@
   "mechanics": [
    "Catalyze"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When Braved {{Catl|All Color}} (When Attacks)",
-   "By sending (Soul Core) from this Spirit to your trash, immediately activate one of your Soul Bursts."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 3000,
    "on": [
@@ -789,7 +785,29 @@
      "costGe": 3
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "catalyze": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS32-058",

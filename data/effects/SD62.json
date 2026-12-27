@@ -1,5 +1,43 @@
 [
  {
+  "id": "SD62-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    }
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Evangelion"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD62-006",
   "fxComplete": false,
   "residual": [

@@ -84,7 +84,7 @@ test('PL-05 the emoticon picker and the turn ribbon do not stay over a dialog or
 test('PL-06 a refused "+" in the Deck Builder opens the card, instead of doing nothing', async () => {
   const { ctx, page } = await board(360, 740);
   const r = await page.evaluate(async () => {
-    BS.closeModal(null); BS.setFormat('standard'); BS.switchView('view-deckbuilder'); await new Promise(res => setTimeout(res, 300));
+    BS.closeModal(null); BS.switchView('view-deckbuilder'); document.querySelector('#db-dfmt [data-v="standard"]').click(); BS.DBF.fmt = 'any'; BS.renderDeckBuilder(); await new Promise(res => setTimeout(res, 300));
     const b = [...document.querySelectorAll('[data-a="db-row"]')].find(e => /:1$/.test(e.dataset.v) && BS.legalityOf(e.dataset.v.slice(0, -2), BS.FORMAT));
     if (!b) return 'no illegal card listed';
     b.click(); await new Promise(res => setTimeout(res, 300));

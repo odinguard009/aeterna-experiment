@@ -1092,13 +1092,44 @@
   "mechanics": [
    "Zero Counter"
   ],
-  "fxComplete": false,
-  "residual": [
-   "zc Destroy an opposing Spirit.",
-   "After this effect resolves, by paying one cost, return this card to the Hand.",
-   "Flash",
-   "Ignoring the costs of Braves, destroy three opposing Cost 7 or less Spirits."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_FREE_SUMMON",
+    "zone": "hand",
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_THIS",
+      "free": true,
+      "back": 1,
+      "then": [
+       {
+        "do": "DESTROY",
+        "match": {
+         "type": "Spirit"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 7,
+     "noBraveCost": true,
+     "n": 3
+    }
+   ]
+  }
  },
  {
   "id": "BS44-10THX02",

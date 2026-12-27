@@ -1372,7 +1372,8 @@
        "family": [
         "Scalostle",
         "Celtica"
-       ]
+       ],
+       "type": "Nexus"
       },
       "pay": false,
       "rest": "either"
@@ -1397,7 +1398,8 @@
        "family": [
         "Scalostle",
         "Celtica"
-       ]
+       ],
+       "type": "Nexus"
       },
       "pay": false,
       "rest": "either"
@@ -1420,8 +1422,7 @@
     ],
     "raw": "[LV2][LV3] (When Attacks) Ignoring the cost of Braves, destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's."
    }
-  ],
-  "residual": []
+  ]
  },
  {
   "id": "BS72-051",

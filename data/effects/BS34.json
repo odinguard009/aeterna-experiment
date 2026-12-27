@@ -187,6 +187,7 @@
   "mechanics": [
    "Catalyze"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -199,13 +200,33 @@
       "do": "DRAW",
       "n": 1
      }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card."
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_SOUL_TO",
+       "to": "trash"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "catalyze": true,
+        "colors": [
+         "purple"
+        ]
+       }
+      ]
+     }
+    ]
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2] {{catl|Purple}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Purple Soul Bursts."
   ]
  },
  {

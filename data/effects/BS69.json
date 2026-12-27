@@ -1105,7 +1105,8 @@
       "do": "VOID_TO_CARD",
       "n": 2,
       "to": "anySpirit",
-      "may": true
+      "may": true,
+      "spread": true
      },
      {
       "do": "REMOVE_OPP_TRASH",
