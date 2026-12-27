@@ -50,7 +50,7 @@ function aeFocus(prev, now, far) {
   const L = []; for (const [u, c] of now.cards) if (!prev.cards.has(u) && far(c.k)) L.push(u);
   if (now.att && now.att !== prev.att) L.push(now.att);
   if (now.blk && now.blk !== prev.blk) L.push(now.att, now.blk);
-  let moved = aeShow(L.filter(Boolean));
+  let moved = aeShow(L.filter(Boolean)); const own = [...now.cards].filter(([u, c]) => !prev.cards.has(u) && !far(c.k)).map(x => x[0]); if (own.length) moved = aeShowOne(own) || moved;      // v0.285.0: the own new card too, when it would land out of view
   for (const k of ['player', 'opponent']) {
     if (L.some(u => { const c = now.cards.get(u); return c && c.k === k; })) continue;
     moved = aeShowOne([...now.cards].filter(([u, c]) => { const o = c.k === k && prev.cards.get(u); return o && (o.ex !== c.ex || o.lv !== c.lv || o.bp !== c.bp); }).map(x => x[0])) || moved;

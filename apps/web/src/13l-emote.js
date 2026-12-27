@@ -42,9 +42,9 @@ function playedReveal(ev, kind) {
   aeGroup('played' + (++AE_SEQ)); const q = aeSlot(ms);
   const go = () => {
     const i = PLAYED_Q.indexOf(it); if (i >= 0) PLAYED_Q.splice(i, 1);
-    const c = CARDS[ev.id], d = document.createElement('div'); d.className = 'ae-magic' + (ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm'); d.dataset.kind = kind;
+    const c = CARDS[ev.id], big = kind === 'SUMMON' && bigEnter(c, ON.sock ? false : !!G && G.p[ev.side] && G.p[ev.side].keySpirit === ev.id), d = document.createElement('div'); if (big) BIG.seen.add(c.name); d.className = 'ae-magic' + (big ? ' big' + tierOf(c) : '') + (ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm'); d.dataset.kind = kind; d.dataset.col = (c.colors || [c.symbol])[0];
     d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h"><small>${playedHead(ev.side, kind, ev.who)}</small><b>${esc(c.name)}</b></div>`;
-    L.appendChild(d); setTimeout(() => d.remove(), ms);
+    L.appendChild(d); setTimeout(() => d.remove(), ms); windowFx(d, c, kind, ms, big);
     if (f !== 1 && d.getAnimations) d.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });
   };
   if (q > 4) setTimeout(go, q); else go();

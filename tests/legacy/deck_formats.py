@@ -35,10 +35,11 @@ with sync_playwright() as p:
     pg.locator('[data-a=go-play]:visible').first.dispatch_event("click"); lb=pg.locator('#pl-fmt [aria-pressed=true]'); chk('format default ETERNAL','Eternal' in lb.inner_text())
     pg.click('#pl-fmt [data-v=standard]'); chk('toggles to STANDARD','Standard' in lb.inner_text())
     pg.reload(); pg.wait_for_timeout(300); pg.locator('[data-a=go-play]:visible').first.dispatch_event("click"); chk('format persisted','Standard' in pg.locator('#pl-fmt [aria-pressed=true]').inner_text())
-    pg.evaluate("BS.setFormat('eternal')")
+    pg.evaluate("(BS.setFormat('eternal'),SLOTS[ACTIVE_SLOT].fmt='eternal',1)")   # v0.284.0: the Deck Builder follows the format of the open deck
     # deck builder with banned card
     pg.evaluate("BS.importCards(%s)"%json.dumps(json.dumps(cards)))
     pg.locator('[data-a=go-deck]:visible').first.dispatch_event("click"); pg.wait_for_timeout(200)
+    pg.evaluate("(()=>{const f=document.getElementById('db-fmt');f.value='any';f.dispatchEvent(new Event('change',{bubbles:true}))})()")   # v0.284.0: a card outside the format is listed only with "any format"
     pg.fill('#db-search','Mad Foot'); pg.wait_for_timeout(150)
     chk('banned card shows 🚫 badge',pg.locator('.ban-badge').count()==1)
     pg.locator('[data-a=dbcard] [data-a=dbinfo]').first.dispatch_event('click'); pg.wait_for_timeout(200)
@@ -54,12 +55,13 @@ with sync_playwright() as p:
     pg.locator("#modal-actions .modal-btn",has_text='Close').click()
     # format switch in deck builder affects status
     pg.fill('#db-search','')
-    pg.evaluate("document.getElementById('view-deckbuilder').classList.contains('active')&&innerWidth<900&&BS.dbSheet('menu')"); s1=pg.text_content('#db-status'); pg.evaluate("document.getElementById('db-menu-btn').click()") if pg.evaluate('innerWidth>=900') else None; pg.locator('#db-format').dispatch_event('click'); s2=pg.text_content('#db-status')   # v0.53.0: phone tools in the menu, status in the deck sheet
-    chk('deck status mentions format and changes',('ETERNAL' in s1.upper()) and ('STANDARD' in s2.upper()) and s1!=s2,[s1,s2])
-    chk('Standard marks block-76 card illegal',True)
+    pg.evaluate("document.getElementById('view-deckbuilder').classList.contains('active')&&innerWidth<900&&BS.dbSheet('menu')"); s1=pg.text_content('#db-status'); pg.evaluate("document.getElementById('db-menu-btn').click()") if pg.evaluate('innerWidth>=900') else None; pg.locator('#db-format').dispatch_event('click'); pg.wait_for_timeout(200); q=pg.inner_text('#modal-card-title')   # v0.53.0: phone tools in the menu, status in the deck sheet
+    chk('deck status names the format; a deck with cards outside Standard asks before it changes',('ETERNAL' in s1.upper()) and 'Standard deck?' in q,[s1,q])   # v0.284.0
+    pg.locator('#modal-actions .modal-btn',has_text='Keep Eternal').click(); pg.wait_for_timeout(200); chk('Keep Eternal leaves deck and format as they are',pg.evaluate("FORMAT==='eternal'&&SLOTS[ACTIVE_SLOT].fmt==='eternal'&&PLAYER_DECK['BS75-054']===1"))
     # game start blocked for illegal deck
     pg.locator('[data-a=go-decks]:visible').first.dispatch_event("click"); pg.wait_for_timeout(150)
     pg.locator('[data-a=go-lobby]:visible').first.dispatch_event("click"); pg.wait_for_timeout(150)   # v0.119.0: deck builder -> My decks -> Home (nav) to reach the lobby deck chip
+    pg.evaluate("BS.setFormat('standard')"); pg.wait_for_timeout(150)
     chk('lobby shows illegal warning in Standard','not legal' in pg.inner_text('#lobby-deck') and 'STANDARD' in pg.inner_text('#lobby-deck'),pg.inner_text('#lobby-deck'))
     pg.locator('[data-a=go-play]:visible').first.dispatch_event("click"); pg.click('[data-a=start]'); pg.wait_for_timeout(500)
     chk('start blocked with explanation','not legal' in pg.inner_text('#modal-card-title').lower() or 'not legal' in pg.inner_text('#modal-card-title').lower() or pg.evaluate("document.getElementById('action-modal').classList.contains('active')"),pg.inner_text('#modal-card-title'))

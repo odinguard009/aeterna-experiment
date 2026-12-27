@@ -277,8 +277,8 @@ Decision kinds the engine asks a host: 'choice', 'pick', 'payment', 'info', 'act
 
 ## packages/engine/src/rules/06-rules.js
 
-- 531: 🧊
-- 570: ✨
+- 532: 🧊
+- 571: ✨
 
 ## packages/engine/src/rules/06b-brave.js
 
@@ -286,8 +286,8 @@ Decision kinds the engine asks a host: 'choice', 'pick', 'payment', 'info', 'act
 
 ## packages/engine/src/rules/08-battle.js
 
-- 147: 💥
-- 222: 💥 Burst: …
+- 148: 💥
+- 223: 💥 Burst: …
 
 ## packages/engine/src/state/05b-decide.js
 

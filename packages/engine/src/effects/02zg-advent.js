@@ -114,7 +114,7 @@ async function doContractAdvent(p, adv, src, where) {
   const nx = p.nexus.indexOf(src), idx = nx >= 0 ? -1 : p.spirits.indexOf(src);
   adv.cores = src.cores + (nxc ? (nxc.cores--, 1) : 0); adv.soul = S.over ? alt === 'soul' : toTarget || (free && src.soul); adv.exhausted = src.exhausted; adv.summonedTurn = src.summonedTurn; adv.bpMod = src.bpMod; adv.fxUsed = {};
   adv.under = src.under.concat([src]); adv.caSrc = S.over || S.rev ? (advNamed(S, src) ? src : adv.under.find(u => advNamed(S, u))) : /contract advent/i.test(CARDS[adv.id].desc || '') ? src : null;      // v632 only a 《Contract Advent》 inherits [Contract Advent Source] effects, a plain 《Advent》 does not (manual PDF p. 55)
-  src.underLv = onSoul ? 0 : lvNo(src); src.under = []; src.cores = 0; src.soul = false; src.exhausted = false; src.heavy = false; src.noAB = false; src.bpMod = 0;
+  adv.how = /contract advent/i.test(CARDS[adv.id].desc || '') ? 'contractAdvent' : 'advent'; src.underLv = onSoul ? 0 : lvNo(src); src.under = []; src.cores = 0; src.soul = false; src.exhausted = false; src.heavy = false; src.noAB = false; src.bpMod = 0;
   if (onSoul) { removeFrom(p.soulState, src); src.inSoulState = false; adv.exhausted = false; adv.summonedTurn = G.turnNo; adv.bpMod = 0; if (second) p.spirits.splice(p.spirits.findIndex(x => x.under.includes(src)) + 1, 0, adv); else p.spirits.push(adv); overCores(p, adv); }
   else if (nx >= 0) { p.nexus.splice(nx, 1); p.spirits.push(adv); if (CARDS[src.id].contract) overCores(p, adv); } else p.spirits[idx] = adv;
   if (src.brave) { moveBraves(src, adv); braveRecheck(p, adv); }

@@ -129,7 +129,7 @@ const SWAP_KEEP = ['uid', 'id', 'under', 'caSrc', 'brave', 'xb', 'baseId', 'flip
 function swapPlaces(p, t, n, zone, ready) {
   p.spirits[p.spirits.indexOf(t)] = n;
   for (const k of Object.keys(t)) if (!SWAP_KEEP.includes(k)) n[k] = t[k];
-  n.swUsed = Object.assign({}, t.swUsed, { [t.id]: t.fxUsed || {} }); n.fxUsed = n.swUsed[n.id] || {}; n.under = []; n.caSrc = null; n.mirage = false; n.viaFx = true;
+  n.swUsed = Object.assign({}, t.swUsed, { [t.id]: t.fxUsed || {} }); n.fxUsed = n.swUsed[n.id] || {}; n.under = []; n.caSrc = null; n.mirage = false; n.viaFx = true; n.how = 'change';
   for (const e of (G && G.turnAll) || []) if (e.seen[t.uid]) e.seen[n.uid] = 1;
   if (t.brave) moveBraves(t, n);
   for (const k of Object.keys(t)) if (!SWAP_KEEP.includes(k)) delete t[k];

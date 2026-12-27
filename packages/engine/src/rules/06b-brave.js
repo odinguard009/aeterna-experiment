@@ -88,7 +88,7 @@ const imagineTwo = (p, s) => isImagine(s.brave) && braveHosts(p, s.brave).length
 function separateBrave(p, s, b = s.brave) {               // Main Step: the Brave becomes a Spirit again and needs cores for Lv1 (from the Reserve / Field as when summoning)
   if (!b) return false;
   if (imagineTwo(p, s)) { s.brave = null; log(`${CARDS[b.id].name} separates from ${poss(p)} ${CARDS[s.id].name} and stays combined with the other side.`); return true; }
-  dropBrave(s, b); p.spirits.push(b); b.exhausted = s.exhausted; b.heavy = s.heavy;      // both keep the state of the combined card (Q&A BS10-086)
+  dropBrave(s, b); b.how = 'apart'; p.spirits.push(b); b.exhausted = s.exhausted; b.heavy = s.heavy;      // both keep the state of the combined card (Q&A BS10-086)
   const got = takeCores(p, minCores(CARDS[b.id], p), b.uid); b.cores = got.n; b.soul = got.soul;
   log(`${CARDS[b.id].name} separates from ${poss(p)} ${CARDS[s.id].name}.`);
   checkDepletion(p);

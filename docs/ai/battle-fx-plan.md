@@ -1,6 +1,6 @@
 # Battle effects plan: attack, block, summon animations and sound (owner request 2026-12-27)
 
-The Brave look is a setting with both layouts (cards at the upper corners / strip below), owner 2026-12-27. Plan only; nothing of it is built. It starts after v0.284.0. Times are base values in ms; the speed setting multiplies them (`spdF`). Judged from the code, the credits and the file lengths; nobody has listened to the sounds for this plan.
+The Brave look is a setting with both layouts (cards at the upper corners / strip below), owner 2026-12-27. Status: F1 to F7 are built (v0.285.0), F8 and F9 are open. Times are base values in ms; the speed setting multiplies them (`spdF`). Judged from the code, the credits and the file lengths; nobody has listened to the sounds for this plan.
 
 ## 1. What is there now and what is wrong with it
 
@@ -54,8 +54,8 @@ The rule: a step starts only when the one before it has ended; sound starts with
 |---|---|---|---|---|---|---|
 | `fire` | Fire breath | a cone of flame grows from the attacker, embers | roar of a flame jet | burning | 967 | Astral Dragon, Dragon, Ancient Dragon, Dragon Emperor, Ultimate Dragon, Origin Dragon, Awakened Dragon, Soaring Dragon, Tri-Dragon Deity, Armored Dragon, War Dragon, Rouse Emperor, Scarlet Flame, Flame Contract, Crimson Contract, Vermillion Contract, Heat Contract, Rekka, Lava Fish, Bloodrouse, Showa, Jade Emperor Dragon, Gekiha |
 | `slash` | Blade slash | one bright arc crosses the target, second thin arc after it | steel swing | metal | 1,206 | Android, Fencer, Dragon Warrior, Dragon Knight, Dragon Rider, Mounted Warrior, Soldier, Lord, Vassal, Great General, Guardian General, Deified General, Sword Eye, Exalted Sword, Blade Contract, Knight Contract, War Princess, Supreme Hero, Sengoku God, King Contract, Concluser, Gaudy Trooper, Persona, S.E.E.S., Strega, Chariot Arcana, Magician Arcana, Emperor Arcana, Empress Arcana, Justice Arcana, Lovers Arcana, Hierophant Arcana, Strength Arcana, Death Arcana, Fortune Arcana, Hermit Arcana, Hanged Man Arcana, Fool Arcana, Aeon Arcana, Master, Butler Contract |
-| `claw` | Claw strike | three parallel claw marks, short lunge | short growl and tear | body | 1,232 | Blade Beast, Fusion Beast, Emperor Beast, Hunter Beast, Fighting Beast, Giant Beast, Beast Head, Reptile Beast, Armored Beast, Wild, Ferobeast, Beastleptic, Venabeast, Spiritual Beast, Rampaleg, Primal, Imaginary Beast, Benevoclaw, Dinoscale, Mega, Champion, Rookie, Ultimate, Fresh, Baby, Tri-Disaster Beast, Armor |
-| `kick` | Flying kick | the attacker leaps, a ring opens at the point of contact | whoosh and heavy kick | body | 1,380 | Kamen, Fighting Spirit, Martial, Force Fighter, GAIM, EX-AID, ZEZTZ, RYUKI, Accel Hero, Bike, Investigator, Negotiator, Mutant, Terminal, Deity, Supreme, Extreme, Next Generation, NEXT, Mirror Monster, Number Contract, Extreme Contract, Assault Contract, Mystery Contract, Phantom Contract, Supreme Contract |
+| `claw` | Claw strike | three parallel claw marks | short growl and tear | body | 1,232 | Blade Beast, Fusion Beast, Emperor Beast, Hunter Beast, Fighting Beast, Giant Beast, Beast Head, Reptile Beast, Armored Beast, Wild, Ferobeast, Beastleptic, Venabeast, Spiritual Beast, Rampaleg, Primal, Imaginary Beast, Benevoclaw, Dinoscale, Mega, Champion, Rookie, Ultimate, Fresh, Baby, Tri-Disaster Beast, Armor |
+| `kick` | Flying kick | streaks fly, a ring opens at the point of contact | whoosh and heavy kick | body | 1,380 | Kamen, Fighting Spirit, Martial, Force Fighter, GAIM, EX-AID, ZEZTZ, RYUKI, Accel Hero, Bike, Investigator, Negotiator, Mutant, Terminal, Deity, Supreme, Extreme, Next Generation, NEXT, Mirror Monster, Number Contract, Extreme Contract, Assault Contract, Mystery Contract, Phantom Contract, Supreme Contract |
 | `ice` | Ice shards | five shards fly and freeze the target, frost breaks off | ice crack | glass | 239 | Ice Princess, Frostling, Silver Zero, Crystalline Deity, Glaciesnow, Vitaglass, Primeval Floodragon, Leucomyst, Silver Contract, Zero Contract, Pen Contract |
 | `bolt` | Lightning | a jagged bolt in two flashes (at most 3 per second) | close thunder crack | electric | 272 | Jade Thunder, Golden Cloud, Thunderive, Thunder Dragon, Thunder Contract, Topaz, Flash, Jade Contract, Tri-Heaven Deity |
 | `wind` | Feather gale | curved wind lines and feathers | strong wing beat and gust | body | 489 | Winged Beast, Song Bird, Winged Dragon, Flying Fang, Windfang, Windflame, Gale Contract, Cloudbuilt, Red Cloud, Cloud Contract, Sky Contract, Prismwing, Heavensoar, Divewind, Wollaguard, Stormland |
@@ -70,7 +70,7 @@ The rule: a step starts only when the one before it has ended; sound starts with
 | `swarm` | Insect rush | a cloud of small wings passes, two sickle cuts | buzz and chitin click | metal | 235 | Shellman, Blade Insect, Shell Insect, Weapon Insect, Glow Insect |
 | `arcane` | Magic circle | a circle opens before the attacker, three orbs fly | rune hum and three shots | magic | 218 | Magician, Ogre Wizard, Magi Deity, Alchemy, Hexcraft, Phantasion, Grandwalker |
 | `song` | Sound wave | rings of sound with notes, the target shakes | one short chord and bass pulse | magic | 1,068 | Diva, Idol, Stage Style, School Style, Private Wear, Grand Style, School, Echochant, Devotee |
-| `ninja` | Shuriken | three spinning stars, the attacker flickers | three quick throws | metal | 98 | Ninja Gale |
+| `ninja` | Shuriken | three spinning stars | three quick throws | metal | 98 | Ninja Gale |
 | `toy` | Trick box | a box springs open, stars and confetti hit | spring and slapstick pop | body | 215 | Clown, Clown Deity, Puppet Beast, Toy Beast, Confection, Imp, Minion |
 Hit sounds are shared: body, metal, stone, glass, water, burning, electric, magic (8 files).
 
@@ -186,6 +186,8 @@ Rules for every new file: CC0 or made by ourselves, line in `CREDITS.md`, MP3 mo
 | Deck Builder | untouched (frozen look) |
 
 ## 9. Order of work
+
+Built in v0.285.0 (one release instead of five): F1 `rules/08c-pictures.js`; F2 and F3 `13gc-strike.js` with the family table in `13gb-styles.js` (not a JSON file); F4, F5 and F7 `13gd-enter.js`; F6 `apps/web/audio`. Tests: `pictures.test.mjs`, `strike_fx.test.mjs`, `sound.test.mjs`. Changed on the way: the attacking card keeps its place (owner, 2026-12-27), so no style moves it; section 6 item 16 (weather) is not built.
 
 | Phase | Content | Files | Proof before the next phase | Release |
 |---|---|---|---|---|

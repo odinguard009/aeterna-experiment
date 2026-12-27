@@ -72,6 +72,24 @@
       "web": "revealView",
       "server": "schedule",
       "engineWaits": true
+    },
+    "strike": {
+      "policy": "cue",
+      "web": "strikeView",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "guard": {
+      "policy": "cue",
+      "web": "guardShow",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "trigger": {
+      "policy": "cue",
+      "web": "triggerView",
+      "server": "schedule",
+      "engineWaits": false
     }
   },
   "holds": {

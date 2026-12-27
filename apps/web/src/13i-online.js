@@ -41,9 +41,10 @@ function onlineBoard(f) {
   const cards = new Map(), zn = {}, life = {};
   for (const k of ['player', 'opponent']) {
     const p = f.p[k]; life[k] = p.life; zn[k] = { reserve: p.res + p.rs, trash: p.tc + p.ts, void: p.void, count: p.count, life: p.life };
-    for (const x of p.spirits.concat(p.nexus)) { const sp = CARDS[x.id] && isSpiritForm(CARDS[x.id]); cards.set(x.uid, { k, id: x.id, ex: x.h ? 180 : x.x ? 90 : 0, co: x.c + x.s, bp: sp ? x.bp : null, lv: sp ? x.lv : null, r: rectOf(fieldEl(x.uid)) }); }
+    for (const x of p.spirits.concat(p.nexus)) { const sp = CARDS[x.id] && isSpiritForm(CARDS[x.id]); cards.set(x.uid, { k, id: x.id, br: (x.b ? 1 : 0) + (x.xb ? x.xb.length : 0), ex: x.h ? 180 : x.x ? 90 : 0, co: x.c + x.s, bp: sp ? x.bp : null, lv: sp ? x.lv : null, r: rectOf(fieldEl(x.uid)) }); }
   }
-  return { cards, zn, life, hand: new Set(), att: null, blk: null, key: { player: f.p.player.ks, opponent: f.p.opponent.ks } };
+  const pl = {}; for (const k of ['player', 'opponent']) { const p = f.p[k]; pl[k] = { tr: p.trash, deck: p.deck, hand: typeof p.hand === 'number' ? p.hand : p.hand.length }; }
+  return { cards, zn, life, pl, net: true, hand: new Set(), att: null, blk: null, key: { player: f.p.player.ks, opponent: f.p.opponent.ks } };
 }
 const ONL_LAG = 2500;      // ms: when the cues are this far behind the board, only attacks and effect cards are added
 /** The next frame: draw it at once, then show what happened since the last one (m.cues in the order of the engine, then the difference of the two boards). The first
@@ -55,14 +56,18 @@ function onlineShow(m) {
   if (!old) return;
   const f = ON.frame, far = k => ON.look || k === 'opponent';
   const hit = (m.cues || []).filter(c => c.type === 'attack').pop() || {}, first = on && aeFocus(prev, Object.assign(onlineBoard(f), { att: hit.uid || null, blk: hit.blk || null }), far);
-  const now = on ? onlineBoard(f) : null, late = () => AE_END - performance.now() > ONL_LAG, at = u => { const c = now.cards.get(u) || prev.cards.get(u); return () => rectOf(fieldEl(u)) || (c && c.r); };
+  const ways = new Map((m.cues || []).filter(c => c.type === 'exit').map(c => [c.uid, c.way])), now = on ? Object.assign(onlineBoard(f), { way: u => { const w = ways.get(u); return w === 'stay' ? null : w || 'destroyed'; } }) : null, late = () => AE_END - performance.now() > ONL_LAG, at = u => { const c = now.cards.get(u) || prev.cards.get(u); return () => rectOf(fieldEl(u)) || (c && c.r); };
+  if (now) for (const c of m.cues || []) if (c.type === 'enter') { const x = now.cards.get(c.uid); if (x) Object.assign(x, { how: c.how, by: c.by }); }
   if (first) aeSettle();      // the row slides to the card first (owner 2026-12-26)
   for (const c of m.cues || []) {
     const side = ON.seat === 'opponent' && !ON.look ? (c.side === 'player' ? 'opponent' : 'player') : c.side, ev = Object.assign({}, c, { side, who: ON.look ? onlineWho(side) : side === 'player' ? 'You' : 'Opponent' });
     if (c.type === 'effect') { effectPanel(ev); if (c.magic && !late()) playedReveal(ev, 'MAGIC'); }
     else if (c.type === 'reveal') { if (ON.look || side === 'opponent') revealView(ev); }      // your own cards come with the question about them
     else if (!on) continue;
-    else if (c.type === 'attack') { const def = side === 'player' ? 'opponent' : 'player'; aeGroup('att' + c.uid + '|' + c.blk); aeBeam(at(c.uid), c.blk ? at(c.blk) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)), side === 'opponent', animMode() !== 'full', !!c.blk); }
+    else if (c.type === 'attack') { const def = side === 'player' ? 'opponent' : 'player'; aeGroup('att' + c.uid + '|' + c.blk); aeBeam(at(c.uid), c.blk ? at(c.blk) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)), side === 'opponent', animMode() !== 'full', !!c.blk); if (c.blk && animMode() === 'full') { const b = now.cards.get(c.blk) || prev.cards.get(c.blk); if (b) shieldOpen(CARDS[b.id], at(c.blk)); } }
+    else if (c.type === 'trigger') { if (!late()) triggerView({ ...c, side }); }
+    else if (c.type === 'guard') { if (!late()) guardShow(c.uid); }
+    else if (c.type === 'strike') { if (!late()) strikeView(ev, u => at(u)(), u => { const x = prev.cards.get(u) || now.cards.get(u); return x && CARDS[x.id]; }, f.turn); }
     else if (c.type === 'burst') burstFlip(ev, set[side]);
     else if (c.type === 'played' && !late()) playedReveal(ev, 'SUMMON');
   }
@@ -85,7 +90,7 @@ function onlineAvailable() { return !!onlineWsBase(); }
 
 /* ---------- board rendering (frame -> HTML; same CSS classes as the offline board) ---------- */
 const onlineLifeTxt = p => p.ls ? `${p.life - 1}+S` : String(p.life);
-const onlineLifePlate = p => `<span class="gems">${gemsHTML(p.life - (p.ls ? 1 : 0), !!p.ls, 10)}</span>${pv(onlineLifeTxt(p))}`;
+const onlineLifePlate = p => `<span class="gems${p.life <= 2 ? ' life-low' : ''}">${gemsHTML(p.life - (p.ls ? 1 : 0), !!p.ls, 10)}</span>${pv(onlineLifeTxt(p))}`;
 const onlineResPlate = p => `<span class="gems">${gemsHTML(p.res, !!p.rs, 10)}</span>${pv(p.res + (p.rs ? '+S' : ''))}`;
 
 function onlineFieldCard(key, kind, f) {
@@ -123,7 +128,7 @@ function onlineFieldArea(p, isPlayer) {
     rows = onlineRow(ON.look ? `${esc(onlineWho(k).slice(0, 16))} ↔` : isPlayer ? 'YOUR FIELD ↔' : ON.pvp ? 'OPPONENT FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, sp.concat(nx), 'Empty field');
   }
   const pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="ozone" data-v="${k}:${z}">${label}: ${pre || ''}<b>${val}</b></div>`;
-  const lifeGems = `<span class="gems sm">${gemsHTML(p.life - (p.ls ? 1 : 0), !!p.ls, 10)}</span>`;
+  const lifeGems = `<span class="gems sm${p.life <= 2 ? ' life-low' : ''}">${gemsHTML(p.life - (p.ls ? 1 : 0), !!p.ls, 10)}</span>`;
   const pills = [pill('LIFE', onlineLifeTxt(p), 'life', lifeGems), pill('RES', p.res + (p.rs ? '+S' : ''), 'reserve', p.rs ? '<i class="g-soul" aria-hidden="true"></i>' : ''), pill('HD', typeof p.hand === 'number' ? p.hand : p.hand.length, 'hand'), pill('DECK', p.deck, 'deck', '<span class="sleeve mini" aria-hidden="true"></span>'),
     pill('TR', p.trash.length, 'trash'), pill('CNT', p.count, 'count'), pill('VD', p.void, 'void'), pill('BAN', p.removed.length + p.banished.length, 'removed')];
   const stats = `<div class="mobile-stats-bar ${isPlayer ? 'side-you' : 'side-cpu'}">${(isPlayer ? pills : pills.slice().reverse()).join('')}</div>`;

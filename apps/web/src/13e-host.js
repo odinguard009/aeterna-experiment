@@ -43,6 +43,9 @@ function webView(ev) {
     case 'draw': drawFly(ev); break;
     case 'burst': burstFlip(ev); break;
     case 'reveal': revealView(ev); break;
+    case 'trigger': triggerView(ev); break;
+    case 'guard': guardShow(ev.uid); break;
+    case 'strike': strikeView(ev, u => rectOf(fieldEl(u)), u => { const f = fieldList(G.p.player).concat(fieldList(G.p.opponent)).find(x => x.uid === u); return f && CARDS[f.id]; }, G.turnNo); break;
     case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); if (!ev.ok && ev.why && ev.why !== 'NOT_ALLOWED' && !SIM && humanCan()) stepWarn(REFUSALS[ev.why] || '', G.step); resumeSave(); break; }
     default: throw new Error('unknown view record: ' + JSON.stringify(ev));
   }

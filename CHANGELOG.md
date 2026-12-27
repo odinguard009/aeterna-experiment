@@ -4,6 +4,18 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.285.0
+- **Battles tell what happens.** The order is fixed: attack, shield of the blocker, strike, result, exit. A blocked attack that does not get through stops at the shield; one that does breaks it. No card changed.
+- **20 attack styles by family:** fire for dragons, claws for beasts, blades for warriors, ice, lightning, water, swarms, songs and more; every family of a Spirit or an Ultimate has one, in the colour of the card. The attacking card keeps its place, only the effect travels (this replaces the short dash of older versions).
+- **Cards leave by their reason:** destroyed, out of cores, returned to the Hand or the Deck, removed, to Soul State or to the Trash. Before, a card that returned to the Hand looked destroyed. Cards destroyed together break together.
+- **Entrances by rarity, in six steps.** X-Rares and above get a large picture once per card name and match, then the card dives to its place. A Key Card keeps its own banner.
+- **17 ways of coming have their own picture:** Advent, Contract Advent, Manifest, Rebirth, Burst, High Speed, Accel, Mirage, from the Trash, the Deck, Soul State or the removed cards, Evolution, by an effect, change, a Brave that separates, and the golden frame of an Ultimate.
+- **Also new:** Magic by colour, a guard sign when an effect does nothing to an unaffected card, a Brave that locks on, a refresh wave, cards from the Deck and the Hand fan out to the Trash, the counter shows its change, Ultimate Trigger with "Hit", "No hit" or "Guarded", a target locks when chosen, a red edge at 2 Life or less, slow motion for the last Life.
+- **69 new sounds** (CC0, sources in `apps/web/audio/CREDITS.md`) for the styles, hits, entrances, exits and Magic colours; Level, up and down got new ones. They were chosen by name and measured (length, loudness, start), not judged by ear.
+- **Settings > Battle effects:** Full or Short. Short halves the times and leaves out the large pictures. A tap skips; Reduced, Off and Instant work as before. The online board shows the same pictures.
+- A card you summon scrolls into view when it would land outside the row.
+- Not built: weather by the active Nexus (costs battery, little gain). Not checked on a real phone yet.
+
 ## v0.284.0
 - **The platform knows every keyword: 325 of 325 keywords of the glossary run in the engine, in Standard and Eternal.** Each one is proven on a real card, sentence by sentence; 241 more cards are complete that way (4,241 in all). Among the new ones: Double Drive, Super / Reverse / Flag / Grand / Final Contract Advent, Barrier, Draw Lock, On Stage, Quantum Burst, Vision, Buddy, Driver, Spell Blight, extra turns and skipped steps, face-down cards.
 - **Brave, Soul State and leaving the Field follow the official manual (17.1).** 824 Brave combine conditions were rebuilt from the official Japanese texts. A Brave lies on its Spirit as in the paper game, or as a strip below it: choose in Settings > Game. An Imagine Brave lies between its two hosts and can change sides. Lit frames and tags show Over Counter, Rush, Seal, Advent and Double Drive.

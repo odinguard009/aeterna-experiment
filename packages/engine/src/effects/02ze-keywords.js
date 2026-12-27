@@ -73,8 +73,8 @@ FX_ACTIONS.ULT_TRIGGER = { chk: a => kwKeys(a, ['times', 'vs']) && (a.vs == null
       const x = c.opp.deck.shift(); if (!x) { log(`${_nmK(c)}: Ultimate Trigger - the opposing deck is empty, no hit.`); break; }
       c.opp.trash.push(x); turnNote(c.p, 'milled', c.src);
       const k = CARDS[x.id], g = { utCard: x, utSrc: c.src, guard: { on: false } }; let hit = k.cost < cost; c.ctx.utCost = k.cost;
-      log(`${_nmK(c)}: Ultimate Trigger sends ${k.name} (cost ${k.cost}) from ${poss(c.opp)} Deck to the Trash - ${hit ? 'hit!' : 'no hit.'}`); io.view({ type: 'board' });
-      if (hit) { await reactNow(c.opp, 'OPP_UT_HIT', g); if (g.guard.on) { hit = false; log(`${k.name} is guarded: no hit.`); } }
+      log(`${_nmK(c)}: Ultimate Trigger sends ${k.name} (cost ${k.cost}) from ${poss(c.opp)} Deck to the Trash - ${hit ? 'hit!' : 'no hit.'}`); await triggerShow(c.p, x.id, cost, hit); io.view({ type: 'board' });
+      if (hit) { await reactNow(c.opp, 'OPP_UT_HIT', g); if (g.guard.on) { hit = false; log(`${k.name} is guarded: no hit.`); await triggerShow(c.p, x.id, cost, false, true); } }
       if (hit) { c.ctx.utHits++; c.ctx.utHit = c.ctx.did = true; }
     }
     if (c.ctx.utHits) await fireFx(c.p, 'UT_HIT', null, { subject: c.src });

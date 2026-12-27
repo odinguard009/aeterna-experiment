@@ -34,7 +34,7 @@ async function highSpeedSummon(p, inst) {
   const fromN = Math.min(c, p.reserve.n), plan = { reserve: fromN, by: {}, rsoul: c > fromN, fsoul: null };
   removeFrom(p.hand, inst); inst.mirage = false;
   const soulPaid = payCost(p, c, plan);
-  inst.viaFC = false; inst.viaHS = true; inst.viaFx = false; inst.viaKind = null; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = !!fromN0; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
+  inst.how = 'highSpeed'; inst.viaFC = false; inst.viaHS = true; inst.viaFx = false; inst.viaKind = null; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = !!fromN0; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   let need = hsCores(card) - (fromN0 ? 1 : 0);                       // Lv1 cores also come from the Reserve only
   while (need > 0 && p.reserve.n > 0) { p.reserve.n--; inst.cores++; need--; }
   if (need > 0 && p.reserve.soul) { p.reserve.soul = false; inst.soul = true; need--; }
@@ -80,7 +80,7 @@ Object.assign(FX_ACTIONS, {
       const k = CARDS[x.id], hit = k.cost < CARDS[c.src.id].cost;
       c.ctx.utHit = hit; c.ctx.utCost = k.cost; c.ctx.did = hit;
       log(`${_nmK(c)}: Ultimate Trigger sends ${k.name} (cost ${k.cost}) from ${poss(c.opp)} Deck to the Trash - ${hit ? 'hit!' : 'no hit.'}`);
-      io.view({ type: 'board' });
+      await triggerShow(c.p, x.id, CARDS[c.src.id].cost, hit); io.view({ type: 'board' });
     } },
 });
 const _nmK = c => CARDS[c.src.id].name;
