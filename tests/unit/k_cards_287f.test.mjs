@@ -101,3 +101,6 @@ W('Fixed: "your Bombardment did not reduce the opposing Life" hears another copy
     const e = CARDS[by].effects.flatMap(x => x.actions || []).find(a => a.do === 'REVEAL_LIFE_RESERVE'); await actRun({ p: P, opp: O, src: s, ctx: {} }, e); r.push(f.exhausted); P.lifeSoul = false; }
   for (const n of [1, 2]) { clr(); P.lifeSoul = true; const L = Array.from({ length: n }, () => at(P, 'BS37-X01', 2)), t = put(P, def({ color: 'red' })), b0 = bpOf(t); P.deck = cards(5); const e = CARDS['BS37-X01'].effects.flatMap(x => x.actions || []).find(a => a.miss); await actRun({ p: P, opp: O, src: L[0], ctx: {} }, e); r.push(bpOf(t) - b0); P.lifeSoul = false; }`,
   [false, true, true, true, true, 10000, 20000]);
+W('BS75-074: a card that is both "Crimson" and "Wurm" does not take the place of the other', `
+  for (const L of [['Crimson', 'Crimson Wurm', 'A'], ['Crimson Wurm', 'Crimson Wurm', 'Crimson Wurm'], ['Crimson Wurm', 'A', 'A']]) { clr(); put(P, nm('Siegwurm', { contract: true })); top(...L.map((n, i) => def({ name: n, cost: n.includes(' ') ? 9 : 1 }))); await cast('BS75-074', 'main'); r.push([P.hand.length, P.trash.length].join()); }`,
+  ['2,2', '2,2', '1,3']);

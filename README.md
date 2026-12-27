@@ -90,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.239.0 | 2026-11-15 | PF9 UI fixes from the owner's phone screenshots: one animation at a time, cues that stay on their card, Field order, readable effect text, family and... |
 | v0.238.0 | 2026-11-15 | Rules audit rows, one trigger pool for both players, 21 Imagine Braves complete. Complete 3,213 -> 3,234 (+21), playable 15,548 / 15,550. |
 | v0.237.4 | 2026-11-15 | Owner fixes before PF8 S5 continues, plus Imagine Brave slice 1 and the last chip notes. No card marked complete: complete 3,213, playable 15,548 / 15... |
-| v0.237.3 | 2026-11-15 | Owner UI revision (before PF8 S5 continues). No card change: complete 3,213, playable 15,548 / 15,550. |
 
 ## Architecture
 ```mermaid

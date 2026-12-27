@@ -47,7 +47,7 @@ setHeavy, refreshOne, toRemoved, toBanished, fromHandRemoved, _nm, handSafe, han
 ## packages/engine/src/effects/02f-effects-mill-discard.js (181 lines, ~5.5k tokens)
 deckSummonOffer, _pn, dhN
 
-## packages/engine/src/effects/02g-effects-attack-lock.js (96 lines, ~2.5k tokens) — v0.40 YELLOW (Contractor Indra / Thunderive): "can't attack/block" (permanent flag noAB), drawing from the bottom of the Deck, discarding the whole Hand,
+## packages/engine/src/effects/02g-effects-attack-lock.js (98 lines, ~2.6k tokens) — v0.40 YELLOW (Contractor Indra / Thunderive): "can't attack/block" (permanent flag noAB), drawing from the bottom of the Deck, discarding the whole Hand,
 
 
 ## packages/engine/src/effects/02h-effects-magic.js (253 lines, ~6.8k tokens) — v0.41 MAGIC effect types (Dana Draw, Whirling Tide, Magic Bullet, Hades Disaster, Thunder Counter, Lightning Tempest).

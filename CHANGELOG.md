@@ -18,6 +18,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
   - BSC33-040 needs a "Producer" Grandwalker Nexus, not any Grandwalker Nexus;
   - "if the opponent has no Spirit" no longer counts Ultimates (BS41-025, BS68-022);
   - drawing from the bottom of the deck respects "cannot draw" and is heard as a draw;
+  - "add one X and one Y": a card that is both no longer uses up the place of the other when the CPU chooses;
   - cards protected in the Removed Zone are protected there against more effects.
 - **Glossary:** Curse, True-Curse, A.T. Field, Starlight Appeal and AFO have an explanation you can tap.
 - Correction to v0.286.0: the Library opens with a much shorter stop, not without one (260 to 360 ms were still measured).

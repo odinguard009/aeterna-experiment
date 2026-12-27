@@ -44,10 +44,12 @@ Object.assign(FX_ACTIONS, {
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
       await revealedFx(c.p);
       let got = 0;
-      for (const m of a.match2 ? [a.match, a.match2].concat(a.match3 || []) : Array(want).fill(a.match)) {      // v446 match2: one card of each kind
+      const kinds = a.match2 ? [a.match, a.match2].concat(a.match3 || []) : Array(want).fill(a.match), left = m => c.p.revealed.filter(x => fxMatch(CARDS[x.id], m)).length;
+      while (kinds.length) {      // v446 match2: one card of each kind; v0.287 the kind with the fewest cards first, so a card of two kinds does not take the place of another
+        if (a.match2) kinds.sort((x, y) => left(x) - left(y)); const m = kinds.shift();
         const L = c.p.revealed.filter(x => fxMatch(CARDS[x.id], m)); if (!L.length) { if (a.match2) continue; break; }
         const t = await chooseCard(c, L, `✨ ${nm}`, 'Choose a revealed card to add to your Hand.', true);
-        if (!t) break; removeFrom(c.p.revealed, t); c.p.hand.push(t); got++; log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`);
+        if (!t) { if (a.match2) continue; break; } removeFrom(c.p.revealed, t); c.p.hand.push(t); got++; log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`);
       }
       if (got) handUp(c.p, got);
       const rest = c.p.revealed.splice(0); for (const x of rest) (a.rest === 'bottom' || deckDiscardLocked() ? c.p.deck : c.p.trash).push(x);      // v421 rest:'bottom' returns them to the Deck bottom

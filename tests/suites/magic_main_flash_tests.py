@@ -10,8 +10,8 @@ with sync_playwright() as p:
     def fresh(extra=''):
         pg, errs, _ = new_page(b); ev(pg, S + extra); return pg, errs
     pg, errs = fresh()
-    chk('data: Wurm Draw has Main and Flash effects plus an alternative cost', ev(pg, "(()=>{const c=BS.CARDS['BS75-074'];return c.magic.by.MAIN.effect==='REVEAL_ADD'&&c.magic.by.FLASH.effect==='BP_PLUS_MATCH'&&c.costAlt.cost===3})()"))
-    chk('magicFx returns the right effect per timing', ev(pg, "BS.magicFx(BS.CARDS['BS75-074'],'main').effect==='REVEAL_ADD'&&BS.magicFx(BS.CARDS['BS75-074'],'flash').effect==='BP_PLUS_MATCH'"))
+    chk('data: Wurm Draw has Main and Flash effects plus an alternative cost', ev(pg, "(()=>{const c=BS.CARDS['BS75-074'];return c.magic.by.MAIN.actions[0].do==='REVEAL_ADD'&&c.magic.by.FLASH.effect==='BP_PLUS_MATCH'&&c.costAlt.cost===3})()"))
+    chk('magicFx returns the right effect per timing', ev(pg, "BS.magicFx(BS.CARDS['BS75-074'],'main').actions[0].do==='REVEAL_ADD'&&BS.magicFx(BS.CARDS['BS75-074'],'flash').effect==='BP_PLUS_MATCH'"))
     base = "{id:'X-1',name:'X',type:'Magic',color:'red',cost:2,levels:[],magic:%s}"
     def bad(js, exp, label):
         r = pg.evaluate("BS.parseCard(" + js + ")"); chk('reject: ' + label, bool(r.get('errors')) and exp in ' '.join(r['errors']), r.get('errors'))
@@ -72,6 +72,8 @@ with sync_playwright() as p:
     # human UI
     pg, errs = fresh("window.sg=put('player','soulState','BS75-CX01');for(let i=0;i<5;i++)put('player','deck','BS75-001');P.cpu=false;BS.G.busy=false;BS.render();")
     run(pg, "await humanCast(wd);", 900)
-    chk('human Main cast works end to end (no prompt needed), 1 Crimson added', ev(pg, "P.hand.length===1&&P.trash.includes(wd)&&inv()==='ok'"), ev(pg, "[P.hand.length,P.trash.length,inv()]"))
+    # v0.287.0: the player chooses the card (one Goradon button)
+    pg.locator('.modal-btn:visible', has_text='Goradon').first.click(); settle(pg)
+    chk('human Main cast works end to end with the card choice, 1 Crimson added', ev(pg, "P.hand.length===1&&P.trash.includes(wd)&&inv()==='ok'"), ev(pg, "[P.hand.length,P.trash.length,inv()]"))
     chk('V1: no page errors', not errs, errs)
 print('TOTAL %d/%d' % (sum(res), len(res)))

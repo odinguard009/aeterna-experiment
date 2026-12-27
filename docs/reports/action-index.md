@@ -51,12 +51,12 @@
 |---|---|---|---|
 | CANT_ATTACK_BLOCK | 9 | costLe, n, turn | 02p-effects-shared-shapes.js |
 | DRAW_BOTTOM | 21 | n |  |
-| LIFE_TO_SELF | 76 | n, pick | 02zh-keywords-3.js, 02zm-keywords-8.js |
-| NEXUS_CORES_TO_SELF | 83 | match, n, name, to | 02zj-keywords-5.js |
-| RESERVE_TO_LIFE | 68 | n |  |
+| LIFE_TO_SELF | 78 | n, pick | 02zh-keywords-3.js, 02zm-keywords-8.js |
+| NEXUS_CORES_TO_SELF | 85 | match, n, name, to | 02zj-keywords-5.js |
+| RESERVE_TO_LIFE | 70 | n |  |
 | REVEAL_ADD | 38 | add, match, match2, match3, moreIf, moreRevealOnly, n, perMatch (+1) |  |
-| SELF_TO_HAND | 92 |  |  |
-| VOID_TO_LIFE | 59 | lifeLe, n, until | 02zh-keywords-3.js, 02zo-cards-287.js |
+| SELF_TO_HAND | 94 |  |  |
+| VOID_TO_LIFE | 61 | lifeLe, n, until | 02zh-keywords-3.js, 02zo-cards-287.js |
 
 ## effects/02h-effects-magic.js (10)
 
