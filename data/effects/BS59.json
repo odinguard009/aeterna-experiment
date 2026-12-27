@@ -130,10 +130,51 @@
   "mechanics": [
    "Great Pursuit"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks) Ignoring the \"BP+\" of Braves, destroy an opposing 10000 BP or less Spirit, and draw a card.",
-   "[LV2][LV3] Great Pursuit This exhausted Spirit is unaffected by opposing effects, and can heavy exhaust to attack. heb"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "match": {
+       "type": "Spirit"
+      },
+      "noBraveBp": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "PURSUIT",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "selfExhausted": true
+    }
+   }
   ]
  },
  {

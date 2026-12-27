@@ -1032,6 +1032,55 @@
   ]
  },
  {
+  "id": "BSC46-RV008",
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "Rei-Ohba"
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 5,
+     "byCost": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rei-Ohba",
+      "Jeanne Doraniece"
+     ]
+    },
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Rei-Ohba"
+       ],
+       "keyword": "Contract Advent"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC46-RV010",
   "fxComplete": true,
   "mechanics": [

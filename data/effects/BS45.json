@@ -728,9 +728,45 @@
     "family": "Beast Head"
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Triple Ultimate Trigger When Ultimate-Trigger hits, destroy an opposing Cost 10 or less Spirit. Double Hit When it hits twice or more, send an opposing Life to their Reserve. Triple Hit When it hits thrice, send three cores from any opposing Grandwalker Nexuses to the Void. tutb"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 3
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 10,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 1
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_GW_CORES_TO_VOID",
+      "n": 3,
+      "if": {
+       "utHitsGe": 3
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4
+    ]
+   }
   ]
  },
  {
@@ -1077,15 +1113,115 @@
   "mechanics": [
    "Super Boost"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Super Boost (When Summoned)",
-   "(Once per Game: Same Name) You can +3 cores each to every Red-only Grandwalker Nexus you control.",
-   "[LV1][LV2][LV3] Dragonshot (When Summoned)",
-   "Destroy an opposing 20000 BP or less Spirit/Ultimate.",
-   "This \"BP Destruction effect\" can't be prevented by any effect.",
-   "[LV3] (When Attacks)",
-   "Activate this Spirit's Dragonshot."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "color": [
+        "red"
+       ],
+       "mono": true
+      }
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "color": [
+        "red"
+       ],
+       "mono": true
+      }
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "color": [
+        "red"
+       ],
+       "mono": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-prayer-BS45-X01"
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "pierce": "all"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "pierce": "all"
+     }
+    ],
+    "lv": [
+     3
+    ]
+   }
   ]
  },
  {

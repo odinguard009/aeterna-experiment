@@ -86,5 +86,61 @@
    "When Braved (When Attacks)",
    "You can return an opposing Spirit with a BP equal or inferior to this Spirit's to the Hand. If this Spirit has \"Diva\" family, also, you can return a card from your Hand to the decktop."
   ]
+ },
+ {
+  "id": "BSC28-X04",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_EACH_STEP",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "bpLeSelf": true,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "fieldMagicGe": {
+      "n": 1,
+      "match": {
+       "type": "Magic",
+       "keyword": "Song"
+      }
+     }
+    }
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rias Urovorun"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "byOpp": true
+    }
+   }
+  ]
  }
 ]

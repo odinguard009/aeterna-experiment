@@ -1554,11 +1554,84 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this card from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] (When Attacks) By discarding a pre-Advent card beneath this Spirit, this Spirit gains +10000 BP, and target and attacks an opposing Spirit.",
-   "During Advent [LV2][LV3] Flash - Twinkle Awaken (Your Attack Step) You can send the (Soul Core) from your Trash to this Spirit. When you've done so, destroy an opposing 20000 BP or less Spirit/Ultimate, and refresh this Spirit."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_UNDER",
+       "any": true
+      },
+      "then": [
+       {
+        "do": "BP_PLUS",
+        "n": 10000
+       },
+       {
+        "do": "ATTACK_SPIRIT",
+        "kind": "spirit"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "advented": true,
+     "soulInTrash": true
+    },
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "self": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
   ]
  },
  {

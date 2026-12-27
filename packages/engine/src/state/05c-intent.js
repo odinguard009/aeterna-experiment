@@ -59,7 +59,7 @@ async function intentNext(key) {
     }
   } else if (G.step === 5) {
     await endAttackFx(G.p[key]); if (!G || G.over) return true;
-    if (G.format === 'standard') { setStep(6); log('Second Main Step.'); }
+    if (G.format === 'standard') { setStep(6); log('Second Main Step.'); await eachStepFx(G.p[key]); }
     else endTurnNow();
   } else if (G.step === 6 && G.format === 'standard') endTurnNow();
   else return false;

@@ -1993,6 +1993,75 @@
   ]
  },
  {
+  "id": "BSC45-072",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Vanity Deity",
+        "Deified General",
+        "Imaginary Beast"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     },
+     {
+      "do": "REFRESH",
+      "oncePerTurn": true,
+      "if": {
+       "lifeLe": 3
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "self": true,
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "if": {
+     "blockerTopLv": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-073",
   "fxComplete": true,
   "effects": [
@@ -2496,5 +2565,171 @@
     }
    ]
   }
+ },
+ {
+  "id": "BSC45-XV01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "actions": [
+     {
+      "do": "SUMMON_SELF_PAY",
+      "pay": 1
+     }
+    ],
+    "zone": "hand",
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "color": "red",
+     "family": [
+      "Gekiha",
+      "Devotee",
+      "Concluser"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpRank": "highest",
+      "may": true
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT"
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 2
+       }
+      ],
+      "if": {
+       "atkTarget": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "BSC45-XV02",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_TRASH_TOTAL",
+      "totalLe": 99,
+      "max": 3,
+      "diffName": true,
+      "match": {
+       "type": "Spirit",
+       "anyOf": [
+        {
+         "name": [
+          "Makai"
+         ]
+        },
+        {
+         "color": "purple",
+         "mono": true,
+         "costLe": 4
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "oppTurn": false,
+     "byOpp": true
+    }
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "oppTurn": false,
+     "byOpp": true
+    }
+   }
+  ]
  }
 ]

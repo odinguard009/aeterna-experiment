@@ -1,6 +1,6 @@
 /* Keywords of the older sets, part 2 (v0.284.0): face-down cards under a card (Load, Fast Draw, Poison Blade, Bunshin), All For One, Ultimate Hand, Kagemusha, Showdown,
    Dispersion, swap keywords (Equip, NT-D), Reload, Field-type Magic. Rules: docs/ai/effect-format.md, "Schema 698". */
-function fxEntries(f) {
+let fxEntries = function (f) {
   const card = CARDS[f.id], out = [];
   if (f.asSpirit && !f.gpBp) return out;      // v154 NEXUS_AS_SPIRIT: a Nexus treated as a Spirit activates no Nexus effects
   (card.effects || []).forEach((e, idx) => { if (!e.nexusBrave && (!e.braved || f.brave)) out.push({ e, idx }); });

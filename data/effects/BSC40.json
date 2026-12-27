@@ -1348,6 +1348,60 @@
   }
  },
  {
+  "id": "BSC40-X02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROYED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "state": "refreshed",
+    "oppLife": true
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "actions": [
+     {
+      "do": "OPP_DISCARD",
+      "n": 1
+     }
+    ],
+    "self": true,
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "team": "Absolutes"
+    },
+    "fx": {
+     "trigger": "STATIC",
+     "flag": "REMAIN_DESTROYED",
+     "to": "self",
+     "state": "refreshed",
+     "oppLife": true
+    },
+    "if": {
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC40-X03",
   "fxComplete": true,
   "effects": [

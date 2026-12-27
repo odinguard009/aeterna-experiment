@@ -87,7 +87,7 @@ Object.assign(FX_ACTIONS, {
       const nm = CARDS[c.src.id].name, n = a.draw + (a.drawPlus && fxIf(c.p, c.opp, a.drawPlus.if, c.ctx) ? a.drawPlus.n : 0) + (a.perLegacy ? (c.src.legacyN || 0) : 0);      // v184 perLegacy: +1 draw and +1 discard per EX Symbol banished via Legacy
       const k = draw(c.p, n); log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k);
       let m = a.discard + (a.perLegacy ? (c.src.legacyN || 0) : 0); if (a.discardLessPerName) { const w = a.discardLessPerName.toLowerCase(); m = Math.max(0, m - fieldList(c.p).filter(f => CARDS[f.id].name.toLowerCase().includes(w)).length); }
-      m = Math.min(m, c.p.hand.length); let last = null, hitAny = false; c.ctx.discardedCost = null;
+      m = Math.min(m, c.p.hand.length); let last = null, hitAny = false; c.ctx.discardedCost = null; c.ctx.discarded = [];
       for (let j = 0; j < m && c.p.hand.length; j++) {
         let d;
         if (c.p.cpu) d = c.p.hand.slice().sort((x, y) => (CARDS[x.id].cost - CARDS[y.id].cost) || (+(CARDS[x.id].type === 'Nexus') - +(CARDS[y.id].type === 'Nexus')))[0];
@@ -95,7 +95,7 @@ Object.assign(FX_ACTIONS, {
           const v = await ask({ title: `✨ ${nm}`, peek: true, html: `${a.to === 'deckBottom' ? 'Return a card from your Hand to the deckbottom' : 'Discard a card from your Hand'} (${m - j} left).`, buttons: c.p.hand.map(x => ({ label: `${CARDS[x.id].name} (cost ${CARDS[x.id].cost})`, cls: 'primary', value: x.uid })) }, c.p.key);
           d = c.p.hand.find(x => x.uid === v) || c.p.hand[0];
         }
-        removeFrom(c.p.hand, d); (a.to === 'deckBottom' ? c.p.deck : c.p.trash).push(d); last = d; if (a.famAny && (CARDS[d.id].families || []).includes(a.famAny)) hitAny = true;
+        removeFrom(c.p.hand, d); (a.to === 'deckBottom' ? c.p.deck : c.p.trash).push(d); last = d; if (a.to !== 'deckBottom') c.ctx.discarded.push(d); if (a.famAny && (CARDS[d.id].families || []).includes(a.famAny)) hitAny = true;
         log(a.to === 'deckBottom' ? `${nm}: ${who(c.p)} ${c.p.cpu ? 'returns' : 'return'} a card from the Hand to the deckbottom.` : `${nm}: ${who(c.p)} ${c.p.cpu ? 'discards' : 'discard'} ${CARDS[d.id].name}.`);
       }
       c.ctx.lastDiscarded = last;      // v490 DEPLOY_LAST_DISCARDED

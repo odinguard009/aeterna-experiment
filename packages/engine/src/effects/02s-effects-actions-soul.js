@@ -231,7 +231,7 @@ async function trashSoulToo(c, a) {
 /* v422 leaveHook(p, s, why, battle): "when your Spirits would leave the Field due to the opponent" for the Spirit s of p. Called before it leaves; true = it stays.
    STATIC REMAIN_LIFE (to own, match): send 1 Life core to it and it remains unchanged (opposing effects only; Life >= 2). LEAVE_VOID_LIFE (once per turn, match): a Void core to your Life.
    OPP_LEAVE_DRAW {n} (to the source's owner, if): when an opposing Spirit under can't attack/block leaves due to your effect, draw n from the deckbottom (once per turn). */
-function leaveHook(p, s, why, battle) {
+let leaveHook = function (p, s, why, battle) {
   if (!G || !p.spirits.includes(s)) return false;
   const q = G.p[other(p.key)], oppFx = !battle && !!G.fxBy && G.fxBy !== p.key;
   if ((!oppFx && !battle) || s.noRemain) return false;
@@ -267,7 +267,7 @@ FX_ACTIONS.TRASH_SAFE_TURN = { chk: a => typeof a.family === 'string' && !!a.fam
    defined here get the same wrapper; it is idempotent. */
 wrapImmunity(Object.values(FX_ACTIONS));
 /* the card the Seal takes the Soul Core from: this Spirit, a Spirit of a family, or wherever it is (null = none) */
-function sealHolder(c, a) {
+let sealHolder = function (c, a) {
   if (a && a.from === 'self') return c.src.soul && c.p.spirits.includes(c.src) && spare(c.src) >= 1 ? c.src : null;
   if (a && a.family) return c.p.spirits.find(x => x.soul && spare(x) >= 1 && cfam(CARDS[x.id], x).some(y => a.family.includes(y))) || null;
   return soulSource(c.p);

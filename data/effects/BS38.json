@@ -2006,28 +2006,69 @@
   "mechanics": [
    "Burst Seal"
   ],
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF",
+     "if": {
+      "lifeLe": 3
+     }
+    },
+    {
+     "do": "SEAL",
+     "from": "spirit"
+    }
+   ]
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
     "actions": [
      {
       "do": "BOUNCE_OPP",
       "to": "deckBottom",
-      "kind": "spirit"
+      "kind": "any",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Spirit/Ultimate to the deckbottom."
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ],
+     "exhausted": false
+    },
+    "if": {
+     "sealed": true,
+     "oppTurn": true
+    }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|seal|After your Life is reduced}} If your Life is at three or less, summon this Spirit card without paying the cost. Then, you can send the (Soul Core) from any of your Spirits to your Life.",
-   "{{Seal|When Sealed}} [LV2][LV3] Fortress (Opposing turn) All your \"God-King\"/\"Ten Crown\" family Spirits in refreshed state are unaffected by opposing effects."
   ]
  },
  {
@@ -2035,11 +2076,53 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life.",
-   "[LV1][LV2][LV3] When braving with this Spirit, you can ignore the brave condition.",
-   "{{Seal|During Seal}} [LV2][LV3] (Either Attack Step) When your \"God-King\"/\"Ten Crown\" family Spirits are destroyed by opposing effects, they can remain on the Field in the same condition."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "reserve"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "IGNORE_BRAVE_COND",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "if": {
+     "sealed": true,
+     "attackStep": true
+    }
+   }
   ]
  },
  {

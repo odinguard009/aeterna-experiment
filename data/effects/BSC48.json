@@ -842,6 +842,53 @@
   ]
  },
  {
+  "id": "BSC48-026",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ACTIVATE_SET_BURST"
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NEXUS_COST_LOCK",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC48-029",
   "fxComplete": false,
   "residual": [

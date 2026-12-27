@@ -1682,11 +1682,77 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2] Soar (When Attacks) At the end of battle, by paying one cost, this Spirit refreshes. (The opponent can block with exhausted Spirits/Ultimates).",
-   "[LV2] (When Attacks) For each \"God-King\"/\"Ten Crown\" family Spirit you control, this Spirit gains +5000 BP."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "PAY_COST",
+         "n": 1
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "God-King",
+          "Ten Crown"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "lv": [
+     2
+    ]
+   }
   ]
  },
  {

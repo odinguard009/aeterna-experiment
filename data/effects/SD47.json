@@ -57,14 +57,113 @@
  },
  {
   "id": "SD47-X03",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Seal|Seal}} (When Summoned/Attacks) You can send (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Grand Soar (When Attacks) At the end of battle, by either paying one cost, or putting a core from any Green Grandwalker Nexus you control to this Spirit, this Spirit refreshes.",
-   "{{Seal|During Seal}} [LV2][LV3] {{ww|2}} (When Attacks) Heavy exhaust two opposing Spirits/Ultimates. heb"
-  ],
+  "fxComplete": true,
   "mechanics": [
    "Whirlwind"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "NEXUS_CORES_TO_SELF",
+         "n": 1,
+         "match": {
+          "family": [
+           "Grandwalker"
+          ],
+          "color": [
+           "green"
+          ]
+         }
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ]
+       },
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "PAY_COST",
+         "n": 1
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ],
+        "if": {
+         "prev": false
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   }
   ]
  }
 ]

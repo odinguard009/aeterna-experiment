@@ -181,14 +181,14 @@ Object.assign(FX_ACTIONS, {
 Object.assign(FX_ACTIONS, {
   /* v537 BOUNCE_DECKBOTTOM_PIERCE {pierceName}: "return an opposing Spirit/Nexus to the deckbottom; if you control any LV2 <name>, this effect can only be prevented by Heavy Armor/Ultra Heavy Armor" (BS73-X05). With the LV2 card on the Field a target is skipped only when it is immune AND has Heavy Armor / Ultra Heavy Armor (other immunity is ignored); otherwise a plain immunity check. The CPU returns the highest BP Spirit. */
   /* v542 SUMMON_TRASH_TOTAL {match, totalLe}: "summon any number of <match> Spirit cards from your Trash, up to a total of Cost N, without paying the cost" (BSC48-012). */
-  SUMMON_TRASH_TOTAL: { chk: a => hasMatch(a.match) && Number.isInteger(a.totalLe) && a.totalLe >= 1 && a.totalLe <= 99 && (a.from == null || a.from === 'hand') && Object.keys(a).every(k => ['do', 'if', 'match', 'totalLe', 'from'].includes(k)),      // v639 from:'hand' (totalLe 99 = "any number", BS60-X08)
+  SUMMON_TRASH_TOTAL: { chk: a => hasMatch(a.match) && Number.isInteger(a.totalLe) && a.totalLe >= 1 && a.totalLe <= 99 && (a.from == null || a.from === 'hand') && (a.max == null || (Number.isInteger(a.max) && a.max >= 1 && a.max <= 9)) && (a.diffName == null || a.diffName === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'totalLe', 'from', 'max', 'diffName'].includes(k)),      // max: at most N cards, diffName: all with different names; v639 from:'hand' (totalLe 99 = "any number", BS60-X08)
     txt: a => `summon any number of matching Spirit cards from your ${a.from ? 'Hand' : 'Trash'}${a.totalLe < 99 ? ', up to a total of Cost ' + a.totalLe : ''}, without paying the cost`,
     cands: (c, a, left) => (a.from ? c.p.hand : c.p.trash).filter(h => { const k = CARDS[h.id]; return k.type === 'Spirit' && !k.token && fxMatch(k, a.match) && k.cost <= left && canPlaceBy(c.p, h, false); }),
     can: (c, a) => FX_ACTIONS.SUMMON_TRASH_TOTAL.cands(c, a, a.totalLe).length > 0,
     run: async (c, a) => {
-      let left = a.totalLe; c.ctx.did = false;
-      for (;;) {
-        const L = FX_ACTIONS.SUMMON_TRASH_TOTAL.cands(c, a, left); if (!L.length) break;
+      let left = a.totalLe; c.ctx.did = false; const had = [];
+      while (had.length < (a.max || 99)) {
+        const L = FX_ACTIONS.SUMMON_TRASH_TOTAL.cands(c, a, left).filter(h => !a.diffName || !had.includes(CARDS[h.id].name)); if (!L.length) break;
         let t;
         if (c.p.cpu) t = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
         else {
@@ -196,7 +196,7 @@ Object.assign(FX_ACTIONS, {
           const id = await ask({ title: `✨ ${esc(_pn(c))}`, peek: true, wide: true, html: `Summon a card from the ${a.from ? 'Hand' : 'Trash'}${a.totalLe < 99 ? ` (total cost left: ${left})` : ''}.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, cls: 'primary', value: i })).concat([{ label: 'Stop', cls: 'cancel', value: null }]) }, c.p.key);
           if (!id) break; t = L.find(x => x.id === id) || L[0];
         }
-        left -= CARDS[t.id].cost; await summonBy(c.p, t, false, {}); c.ctx.did = true;
+        left -= CARDS[t.id].cost; had.push(CARDS[t.id].name); await summonBy(c.p, t, false, {}); c.ctx.did = true;
       } } },
   /* v543 VOID_TO_NEXUS_TOTAL {n, match}: "+N cores in total of any of your <match> Nexuses" (cores from the Void, any split; BSC48-013). */
   VOID_TO_NEXUS_TOTAL: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 4 && hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'n', 'match'].includes(k)),

@@ -65556,14 +65556,112 @@
   "image": "SD33-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3][LV4] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3][LV4] Give all your \"God-King\"/\"Ten Crown\" family Spirits: \"Furious Charge (When Attacks) You can target and attack an opposing Spirit/Ultimate. When you've done so, at the end of a blocked battle, for each symbol on this Spirit, send an opposing Life to the Reserve.\"",
-   "[LV2][LV3][LV4] (When Attacks) You can destroy an opposing 15000 BP or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "fx": {
+     "trigger": "ATTACKS",
+     "actions": [
+      {
+       "do": "ATTACK_SPIRIT"
+      }
+     ],
+     "optional": true
+    },
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "fx": {
+     "trigger": "ALLY_BATTLE_END",
+     "actions": [
+      {
+       "do": "LIFE_TO_RESERVE",
+       "n": 1,
+       "timesPer": {
+        "n": 1,
+        "per": {
+         "type": "AttackerSymbol"
+        }
+       }
+      }
+     ],
+     "self": true,
+     "if": {
+      "battleBlocked": true
+     }
+    },
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "may": true
+     }
+    ],
+    "lv": [
+     2,
+     3,
+     4
+    ]
+   }
+  ]
  },
  {
   "id": "SD34-001",
@@ -66864,13 +66962,68 @@
   "image": "SD35-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Seal|High Speed Seal}} This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve. Then, you can send the (Soul Core) from any of your Spirits to your Life.",
-   "{{Seal|During Seal}} [LV2][LV3] Leap (When Attacks/Blocks) By returning an opposing exhausted Spirit to the Hand, send an opposing Life to their Reserve, and put a core from the Void each to every \"God-King\"/\"Ten Crown\" family Spirit you control."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "spirit"
+     }
+    ],
+    "optional": true,
+    "if": {
+     "viaHS": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "BOUNCE_OPP",
+       "to": "hand",
+       "kind": "spirit",
+       "exhaustedOnly": true,
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       },
+       {
+        "do": "VOID_TO_MATCHING",
+        "all": true,
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "God-King",
+          "Ten Crown"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "if": {
+     "sealed": true
+    }
+   }
+  ]
  },
  {
   "id": "SD36-001",
@@ -67673,13 +67826,64 @@
   "image": "SD37-008.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 13000 BP or less Spirit/Ultimate.",
-   "[LV2][LV3] Twinkle Bombardment (When Attacks) If you control any During Advent Spirit, you can reveal two cards from your decktop. For each \"Emperor Beast\" family Spirit card among them, send an opposing Life to their Reserve. Add the revealed cards to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 13000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Emperor Beast"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "advented": true
+      }
+     }
+    }
+   }
+  ]
  },
  {
   "id": "SD37-009",
@@ -67882,13 +68086,108 @@
   "image": "SD37-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Emperor Beast & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
-   "During Advent [LV1][LV2][LV3] Bombardment-Zero (When Advents/Attacks) You can reveal a card from your decktop. If that card is an \"Emperor Beast\" family Spirit card, send an opposing Life to their Reserve. When it is a Spirit card with Advent, instead, send two opposing Lives to their Reserve. Add the revealed card to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": [
+    "Emperor Beast"
+   ],
+   "turn": "EITHER",
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 2,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "keyword": "Advent"
+       }
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "family": [
+         "Emperor Beast"
+        ],
+        "notKeyword": "Advent"
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 2,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "keyword": "Advent"
+       }
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "pickedMatch": {
+        "type": "Spirit",
+        "family": [
+         "Emperor Beast"
+        ],
+        "notKeyword": "Advent"
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "SD38-001",
@@ -69508,18 +69807,73 @@
   "image": "SD40-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Infinite Flame (When Attacks)",
-   "You can target and attack an opposing Spirit. When that battling Spirit is depleted/destroyed, for each of this Spirit's symbols, send an opposing Life to the opposing Reserve, and refresh this Spirit.",
-   "[LV2][LV3] (When Attacks)",
-   "Draw a card, and the opponent can't activate Bursts."
-  ],
+  "fxComplete": true,
   "note": "Reprint of BS75-RV001 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "bicon": [
    "12"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "kind": "spirit"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "AttackerSymbol"
+       }
+      }
+     },
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "self": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "atkTarget": true,
+     "foeLost": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "SD40-X02",
@@ -70053,14 +70407,103 @@
   "image": "SD41-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Twinkle Necromancy (When Advents) You can summon Cost 0/1/3/6/9 Spirit cards, one of each, from your Trash, without paying the cost.",
-   "[LV2][LV3] (Your Attack Step) When your \"Ancient Dragon\"/\"Astral Dragon\"/\"Ogre Wizard\" family Spirit attacks, the opponent can't block unless they destroy one of their Spirits."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costIn": [
+        0
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costIn": [
+        1
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costIn": [
+        3
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costIn": [
+        6
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "costIn": [
+        9
+       ]
+      },
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "destroy",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ancient Dragon",
+      "Astral Dragon",
+      "Ogre Wizard"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "SD41-X02",
@@ -74945,16 +75388,115 @@
   "image": "SD47-X03.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Seal|Seal}} (When Summoned/Attacks) You can send (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Grand Soar (When Attacks) At the end of battle, by either paying one cost, or putting a core from any Green Grandwalker Nexus you control to this Spirit, this Spirit refreshes.",
-   "{{Seal|During Seal}} [LV2][LV3] {{ww|2}} (When Attacks) Heavy exhaust two opposing Spirits/Ultimates. heb"
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "X",
   "mechanics": [
    "Whirlwind"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "NEXUS_CORES_TO_SELF",
+         "n": 1,
+         "match": {
+          "family": [
+           "Grandwalker"
+          ],
+          "color": [
+           "green"
+          ]
+         }
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ]
+       },
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "PAY_COST",
+         "n": 1
+        },
+        "then": [
+         {
+          "do": "REFRESH"
+         }
+        ],
+        "if": {
+         "prev": false
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   }
   ]
  },
  {
@@ -88276,14 +88818,80 @@
   "image": "SD65-X02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|You control one or more \"The PartnerDemonLord Javad\", including being in Soul State/pre-advent condition}}",
-   "(Once per Turn: Same Name) When your \"Evil God\" family Ultimates would leave the Field due to the opponent, you can summon this card from the Hand, without paying the cost.",
-   "Count Ultimate Trigger [LV3][LV4][LV5] (When Summoned/Attacks) When Count Ultimate Trigger hits, once per turn, send two cores from the opposing Field to the Trash. cutb"
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "summonIf": {
+   "hasNameAny": "The PartnerDemonLord Javad"
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "zone": "hand",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "type": "Ultimate",
+     "family": [
+      "Evil God"
+     ]
+    },
+    "if": {
+     "byOpp": true
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "vs": "counter"
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "nexus": true,
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "vs": "counter"
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "nexus": true,
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   }
+  ]
  },
  {
   "id": "SD65-X03",

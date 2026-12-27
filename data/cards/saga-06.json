@@ -13329,13 +13329,62 @@
   "mechanics": [
    "Infinite Blade"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Infinite Blade (Your Attack Step) While there is (Soul Core) on this Spirit, this Spirit can target and attack an opposing Spirit/Ultimate. When you do, this Spirit doesn't exhaust.",
-   "[LV2][LV3] Give all your \"Lord\"/\"Vassal\" family Spirits: \"[Flash] Awaken You can move any number of cores from Spirits you control to this Spirit.\""
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "noExhaust": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true,
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Lord",
+      "Vassal"
+     ]
+    },
+    "fx": {
+     "trigger": "ACTIVATE",
+     "timing": [
+      "MAIN",
+      "FLASH"
+     ],
+     "once": false,
+     "cpuSkip": true,
+     "optional": true,
+     "actions": [
+      {
+       "do": "AWAKEN"
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS33-X02",
@@ -27636,14 +27685,41 @@
   "image": "BSC23-019.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": false,
-  "residual": [
-   "[Team: Twilight Gothic]",
-   "[LV1][LV2] (When Summoned)",
-   "Return an opposing Spirit to the Hand. If you have any Song Magic card on your Field, also, put a core from the Void to this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "U"
+  "rcode": "U",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "fieldMagicGe": {
+        "n": 1,
+        "match": {
+         "type": "Magic",
+         "keyword": "Song"
+        }
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "BSC23-020",

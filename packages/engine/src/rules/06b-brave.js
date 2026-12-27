@@ -44,6 +44,7 @@ function braveFits(b, s) {
   const bc = CARDS[b.id].brave, k = CARDS[s.id];
   if (!bc || b === s || !braveRoom(b, s)) return false;
   if (k.type === 'Nexus' && (!isGW(s) || (G && [G.p.player, G.p.opponent].some(q => q.spirits.includes(s))))) return false;      // About Braves Q1 (p. 69): not while treated as a Spirit
+  if (k.type !== 'Nexus' && G && ownerOf(s) && flagActive(ownerOf(s), 'IGNORE_BRAVE_COND', s)) return true;
   if (bc.on) {
     if (k.type !== 'Nexus' && (k.effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'CANT_BRAVE' && (!e.lv || e.lv.includes(lvNo(s))))) return false;
     if (!isImagine(b)) return sideFits(b, s, 'R');

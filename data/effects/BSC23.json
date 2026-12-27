@@ -1,5 +1,41 @@
 [
  {
+  "id": "BSC23-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "fieldMagicGe": {
+        "n": 1,
+        "match": {
+         "type": "Magic",
+         "keyword": "Song"
+        }
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC23-031",
   "fxComplete": true,
   "effects": [

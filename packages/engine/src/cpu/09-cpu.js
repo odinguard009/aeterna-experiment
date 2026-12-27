@@ -169,7 +169,7 @@ async function cpuAttack(p) {
     if (attackStepOver()) break;
   }
 }
-async function startAttackFx(p) { await fireFxBoth([{ owner: p, trigger: 'START_ATTACK', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_START_ATTACK', src: null, ctx: {} }]); await flushBursts(); if (!G.over) await oppAttackHandFx(G.p[other(p.key)]); checkDepletion(p); checkDepletion(G.p[other(p.key)]); io.view({ type: 'board' });
+async function startAttackFx(p) { await eachStepFx(p); if (G.over) return; await fireFxBoth([{ owner: p, trigger: 'START_ATTACK', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_START_ATTACK', src: null, ctx: {} }]); await flushBursts(); if (!G.over) await oppAttackHandFx(G.p[other(p.key)]); checkDepletion(p); checkDepletion(G.p[other(p.key)]); io.view({ type: 'board' });
   for (const s of p.spirits.slice()) if (!G.over && (s.mustAtk === G.turnNo || flagActive(p, 'MUST_ATTACK', s)) && p.spirits.includes(s) && isSpiritForm(CARDS[s.id]) && !s.exhausted && !cantAttack(p, s) && abTaxOK(p, s) && !attackStepOver()) { s.mustAtk = 0; await doBattle(p.key, s); } }      // v162 MUST_ATTACK_OPP
 async function cpuTurn(p) {
   await wait(500);
@@ -179,7 +179,7 @@ async function cpuTurn(p) {
   if (G.turnNo > 1) {
     setStep(5); await wait(300); await startAttackFx(p); if (G.over) return; await cpuAttack(p);
     if (G.over) return; await endAttackFx(p); if (G.over) return;
-    if (G.format === 'standard') { setStep(6); await wait(300); await cpuMain(p); }
+    if (G.format === 'standard') { setStep(6); await wait(300); await eachStepFx(p); if (G.over) return; await cpuMain(p); }
   }
 }
 

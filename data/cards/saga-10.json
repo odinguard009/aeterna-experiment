@@ -8494,14 +8494,54 @@
   "image": "The GrandflowerFairy Sunflower.png",
   "block": "49",
   "saga": 10,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "When you're summoning/using a \"Fairy\" family Spirit card/Magic card, fill one of its  reduction symbols for each Flower Magic card on your Field.",
-   "[LV2] (Your Main Step)",
-   "When you use a Flower Magic card, return an opposing Nexus to the Hand."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "yellow",
+    "n": 1,
+    "match": {
+     "family": [
+      "Fairy"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Magic"
+     ]
+    },
+    "perField": {
+     "type": "Magic",
+     "keyword": "Flower"
+    }
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "hand"
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "match": {
+     "keyword": "Flower"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS49-054",
@@ -26235,16 +26275,58 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Pretty Animals/Twilight Gothic]",
-   "[LV1][LV2][LV3] Duet Part",
-   "While (Soul Core) is on this Spirit, your \"Riolu Tida\" and \"Rias Urovorun\" can't be destroyed by opposing effects.",
-   "[LV3]",
-   "(Can't Stack) When your Pretty Animals or \"Idol\" family Spirit is summoned, send one core from any opposing Spirit to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Riolu Tida",
+      "Rias Urovorun"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "team": "Pretty Animals"
+      },
+      {
+       "type": "Spirit",
+       "family": [
+        "Idol"
+       ]
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BSC35-010",

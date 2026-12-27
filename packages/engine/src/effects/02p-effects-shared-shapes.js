@@ -475,7 +475,7 @@ FX_ACTIONS.CANT_BE_BLOCKED_BY = { chk: a => (a.costSelf == null || a.costSelf ==
 FX_ACTIONS.BLOCK_TAX = { chk: a => (a.kind === 'reserve' || a.kind === 'exhaust') && Object.keys(a).every(k => ['do', 'kind', 'toSubject'].includes(k)) && (a.toSubject == null || a.toSubject === true),
   txt: a => `when the opponent would block, unless they ${a.kind === 'reserve' ? 'send a core from their Reserve to the Trash' : 'exhaust another Spirit they control'}, they can't block`, can: () => true,
   run: async (c, a) => { const t = a.toSubject ? c.ctx.attacker : c.src; if (!t) return; t.blockTax = { battleNo: G.battleNo, kind: a.kind }; } };
-const blockTaxOK = (D, att, s) => { const q = att.blockTax; if ((blockTaxStatic(att, 'spiritCore') && !taxCoreCands(D, s).length) || (blockTaxStatic(att, 'magic') && !taxMagicCands(D).length)) return false; return !q || q.battleNo !== G.battleNo || (q.kind === 'reserve' ? D.reserve.n >= 1 : D.spirits.some(x => x !== s && !x.exhausted)); };
+let blockTaxOK = (D, att, s) => { const q = att.blockTax; if ((blockTaxStatic(att, 'spiritCore') && !taxCoreCands(D, s).length) || (blockTaxStatic(att, 'magic') && !taxMagicCands(D).length)) return false; return !q || q.battleNo !== G.battleNo || (q.kind === 'reserve' ? D.reserve.n >= 1 : D.spirits.some(x => x !== s && !x.exhausted)); };
 /* v223 STATIC ATK_TAX on the defender's field: the attacker's owner sends N Reserve cores to the Trash or the attack is cancelled. */
 async function payAtkTax(A, D, att) {
   const seen = new Set();                              // every tax is its own effect and is paid on its own; (Can't Stack) copies count once

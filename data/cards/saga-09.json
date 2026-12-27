@@ -9702,15 +9702,51 @@
     "family": "Beast Head"
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Triple Ultimate Trigger When Ultimate-Trigger hits, destroy an opposing Cost 10 or less Spirit. Double Hit When it hits twice or more, send an opposing Life to their Reserve. Triple Hit When it hits thrice, send three cores from any opposing Grandwalker Nexuses to the Void. tutb"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "5"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 3
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 10,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "utHitsGe": 1
+      }
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_GW_CORES_TO_VOID",
+      "n": 3,
+      "if": {
+       "utHitsGe": 3
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4
+    ]
+   }
+  ]
  },
  {
   "id": "BS45-079",
@@ -11138,17 +11174,117 @@
   "mechanics": [
    "Super Boost"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Super Boost (When Summoned)",
-   "(Once per Game: Same Name) You can +3 cores each to every Red-only Grandwalker Nexus you control.",
-   "[LV1][LV2][LV3] Dragonshot (When Summoned)",
-   "Destroy an opposing 20000 BP or less Spirit/Ultimate.",
-   "This \"BP Destruction effect\" can't be prevented by any effect.",
-   "[LV3] (When Attacks)",
-   "Activate this Spirit's Dragonshot."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "color": [
+        "red"
+       ],
+       "mono": true
+      }
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "color": [
+        "red"
+       ],
+       "mono": true
+      }
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "color": [
+        "red"
+       ],
+       "mono": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-prayer-BS45-X01"
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "pierce": "all"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "pierce": "all"
+     }
+    ],
+    "lv": [
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS45-X02",
@@ -27946,16 +28082,67 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Grand Siesta]",
-   "[LV1][LV2][LV3] Charge Song (When Summoned)",
-   "You can put two cores each from the Void to every \"Producer\"-named Grandwalker Nexus you control. This effect can only be used once per game.",
-   "[LV2][LV3] (When Attacks)",
-   "During this turn, give an opposing Spirit -10000 BP, and destroy it when its BP is brought to 0."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker"
+       ],
+       "name": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker"
+       ],
+       "name": [
+        "Producer"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-prayer-BSC33-039"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC33-040",

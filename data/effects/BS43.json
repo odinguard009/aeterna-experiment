@@ -536,11 +536,52 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|White|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] {{Tw Catl|White}} (When Advents) Immediately activate one of your White Soul Bursts. After that Burst activates, you can set a card with Burst effects from your Hand.",
-   "During Advent [LV2] (When Attacks) Return an opposing Spirit without Advent to the Hand."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "color": [
+    "white"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "ACTIVATE_SET_BURST",
+      "match": {
+       "color": "white"
+      },
+      "thenSet": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit",
+       "notKeyword": "Advent"
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "if": {
+     "advented": true
+    }
+   }
   ]
  },
  {

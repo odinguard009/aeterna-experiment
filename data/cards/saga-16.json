@@ -33247,15 +33247,52 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] True Catalyze (When Attacks)",
-   "If (Soul Core) is on this Spirit, you can immediately activate one of your Soul Bursts. When you've done so, you can put a core from the Void to any of your Nexus.",
-   "[LV2][LV3] (Your Attack Step)",
-   "The opponent can't use Magic cards with the same cost as your Nexuses, nor activate Burst effects with the same cost as your Nexuses."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ACTIVATE_SET_BURST"
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NEXUS_COST_LOCK",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC48-027",

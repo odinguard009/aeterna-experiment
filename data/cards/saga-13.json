@@ -29906,18 +29906,59 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV1][LV2][LV3] Chaos Stage (When Destroyed by the Opponent)",
-   "By sending an opposing Life to the Reserve, this Spirit remains on the Field, refreshed.",
-   "[LV2][LV3] (When Attacks)",
-   "When it's not blocked, the opponent discards a card from their Hand.",
-   "[LV3] (Opposing Turn)",
-   "Give all your Absolutes Spirits: Chaos Stage."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROYED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "state": "refreshed",
+    "oppLife": true
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "actions": [
+     {
+      "do": "OPP_DISCARD",
+      "n": 1
+     }
+    ],
+    "self": true,
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "team": "Absolutes"
+    },
+    "fx": {
+     "trigger": "STATIC",
+     "flag": "REMAIN_DESTROYED",
+     "to": "self",
+     "state": "refreshed",
+     "oppLife": true
+    },
+    "if": {
+     "oppTurn": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC40-X03",

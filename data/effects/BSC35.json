@@ -1,5 +1,58 @@
 [
  {
+  "id": "BSC35-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Riolu Tida",
+      "Rias Urovorun"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "team": "Pretty Animals"
+      },
+      {
+       "type": "Spirit",
+       "family": [
+        "Idol"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC35-033",
   "brave": {
    "bp": 1000,

@@ -5529,17 +5529,90 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this card from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] (When Attacks) By discarding a pre-Advent card beneath this Spirit, this Spirit gains +10000 BP, and target and attacks an opposing Spirit.",
-   "During Advent [LV2][LV3] Flash - Twinkle Awaken (Your Attack Step) You can send the (Soul Core) from your Trash to this Spirit. When you've done so, destroy an opposing 20000 BP or less Spirit/Ultimate, and refresh this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "6"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_UNDER",
+       "any": true
+      },
+      "then": [
+       {
+        "do": "BP_PLUS",
+        "n": 10000
+       },
+       {
+        "do": "ATTACK_SPIRIT",
+        "kind": "spirit"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "advented": true,
+     "soulInTrash": true
+    },
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "self": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS40-X02",
@@ -19721,17 +19794,58 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|White|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] {{Tw Catl|White}} (When Advents) Immediately activate one of your White Soul Bursts. After that Burst activates, you can set a card with Burst effects from your Hand.",
-   "During Advent [LV2] (When Attacks) Return an opposing Spirit without Advent to the Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "color": [
+    "white"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "ACTIVATE_SET_BURST",
+      "match": {
+       "color": "white"
+      },
+      "thenSet": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit",
+       "notKeyword": "Advent"
+      }
+     }
+    ],
+    "lv": [
+     2
+    ],
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS43-040",

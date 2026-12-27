@@ -131,6 +131,9 @@ advKey, advUsed, advNamed, oppSoulAt, ownSoulAt, fieldSpare, overTargets, overPa
 ## packages/engine/src/effects/02zh-keywords-3.js (100 lines, ~3.1k tokens)
 teamCount, FX_COND5, _clBusy, coreLocked, laterFx, bravedLater, attackAgain, noHand
 
+## packages/engine/src/effects/02zi-keywords-4.js (122 lines, ~3.9k tokens)
+GIVE_IDS, giveIds, TAX_MORE, voidPool, taxesOn, eachStepFx, fieldMagN, FX_COND6, nexusCostLock
+
 ## packages/engine/src/core/03-imported-cards.js (280 lines, ~10.1k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
 
@@ -167,7 +170,7 @@ REFUSALS, MAIN_INTENTS, refusalOf
 ## packages/engine/src/rules/06-rules.js (630 lines, ~15k tokens) — RULES HELPERS
 fieldList, isGW, freeCores, freeTotal, totalCores, reserveTotal, minCores, isSpiritForm, isUlt, lvBase, lvNo, summonOK, cardUseLocked, ignoreSumCond, SUM_CARD, alsoTreated, alsoSyms, ultSymbolExtra, spare, coresAvailable, isCountLv, _tl3, treatLv3, TH_IDS, thIds, _th, treatHighest, _lp, lvPlusStatic, lvIndex, bpOf, bpMods, ocActive, TOKEN_SUPPLY, tokenIdsOf, prepareTokens, tokenCoreRoom, canSendToken, sendToken, tokenHome, symTurnCols, symZeroAllOn, symSetOn, attackSymbols, symAttrs, symbolAttrs, extraSymbolsOf, fieldSymbols, symbolsOn, reductionOf, noBlockActive, extraReduction, summonSymbols, hasExSym, handCostSet, summonTaxOf, summonDiscountOf, trashSymsOn, effCost, tributeList, canPlayCard, takeCores, payCost, checkDepletion, leaveEvent, removeSpirit, allyDiedHears, oppDiedHears, lostHeard, leaveStandby, releaseStandby, poss, who, keyDrawActive, drawKeyFirst, draw, handUp, summon, setBurst, fireBurstSet, mirageCost, mirageUsable, magicFx, magicFromTrash, magicFxAt, magicTrashOK, trashUseNexus, payTrashUse, magicSources, magicTargets, soulMagicHolder, soulMagicOK, soulMagicPick, magicUsable, magicText, magicWallNegate, castMagic, coreEv, coreEvN, addCore, removeCore, moveSoulTo, moveCore, swapSoul, returnSoul
 
-## packages/engine/src/rules/06b-brave.js (125 lines, ~3.2k tokens) — BRAVE (manual p. 34-38): combine, separate, direct summon, the Brave condition re-check and the Imagine Brave (two sides).
+## packages/engine/src/rules/06b-brave.js (126 lines, ~3.3k tokens) — BRAVE (manual p. 34-38): combine, separate, direct summon, the Brave condition re-check and the Imagine Brave (two sides).
 bravesOf, dropBrave, moveBraves, braveFree, braveLimit, braveRoom, braveBp, isImagine, braveHosts, imagineFree, hasSymbolColor, braveOn, sideFits, rightFits, braveFits, braveTargets, combineBrave, braveSideFx, braveAutoSide, askBraveSide, canSeparate, imagineTwo, separateBrave, braveAfford, braveSummon, braveRecheck, separateToTrash, fitsWithout, exchangeTargets, exchangeOK, exchangeBrave
 
 ## packages/engine/src/rules/06l-legacy.js (34 lines, ~0.7k tokens) — LEGACY (v0.69, moved out of 06-rules.js on 2026-11-08 to keep that part under 60 KB)
@@ -176,13 +179,13 @@ legacyPlan, legacyPay
 ## packages/engine/src/rules/06m-text-screen.js (28 lines, ~0.7k tokens)
 burstWhenOf, NUM_WORD, textDataScreen
 
-## packages/engine/src/rules/07-turn.js (109 lines, ~2.4k tokens) — TURN FLOW
+## packages/engine/src/rules/07-turn.js (109 lines, ~2.5k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
 ## packages/engine/src/rules/08-battle.js (279 lines, ~7.9k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, flushBursts
 
-## packages/engine/src/cpu/09-cpu.js (185 lines, ~3.4k tokens) — CPU
+## packages/engine/src/cpu/09-cpu.js (185 lines, ~3.5k tokens) — CPU
 cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMain, cpuMain, cpuBrave, cpuAttack, startAttackFx, cpuTurn
 
 ## packages/engine/src/cpu/09a-cpu-eval.js (167 lines, ~3k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)

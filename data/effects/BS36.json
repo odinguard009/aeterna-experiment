@@ -892,11 +892,78 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Spellbind (Opposing Turn) At the start of each opposing step, you can send a core from the opposing Reserve/any opposing Spirit to their Trash.",
-   "[LV2][LV3] (Your Turn) When your \"God-King\"/\"Ten Crown\" family Spirits are depleted/destroyed by the opponent, for each depleted/destroyed Spirit, send an opposing Life to the Void."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "reserve"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "OPP_EACH_STEP",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "OPP_CORES_TO_TRASH",
+         "total": 1
+        }
+       ],
+       [
+        {
+         "do": "OPP_RESERVE_CORES_TO_TRASH",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ALLY_LOST",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "if": {
+     "oppTurn": false,
+     "byOpp": true
+    }
+   }
   ]
  },
  {

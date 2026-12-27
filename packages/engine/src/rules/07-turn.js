@@ -10,7 +10,7 @@ async function beginTurn(key) {
   log(`— Turn ${G.turnNo}: ${p.name} —`);
   setStep(0); await wait(300);
   if (p.deck.length === 0) { win(other(key), `${poss(p)} deck is empty at the start step`); return; }
-  setStep(1);
+  await eachStepFx(p); if (G.over) return; setStep(1); if (G.turnNo > 1) await eachStepFx(p);
   if (!G.over) { await fireFxBoth([{ owner: p, trigger: 'START_STEP', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_START_STEP', src: null, ctx: {} }], true); await flushBursts(); }      // v238 "(Your Start Step)"
   if (G.turnNo === 1) log('First turn: the Core Step is skipped.');
   else {
@@ -19,11 +19,11 @@ async function beginTurn(key) {
     io.view({ type: 'board' });
   }
   await wait(450);
-  await drawStep(p, key);
+  await eachStepFx(p, 2); if (G.over) return; await drawStep(p, key);
   await wait(450);
-  refreshStep(p, key);
+  await eachStepFx(p, 3); if (G.over) return; refreshStep(p, key);
   await wait(450);
-  setStep(4);
+  setStep(4); await eachStepFx(p);
   if (!G.over) { await fireFx(p, 'START_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v0.197 "(Start of Your Main Step)" effects
 }
 function refreshStep(p, key) {
@@ -48,7 +48,7 @@ async function endAttackFx(p) {      // v621 "(End of Your Attack Step)" effects
 const endMainHas = p => fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'END_MAIN'));      // lets the human NEXT stay synchronous when nothing fires
 async function endMainFx(p) { if (G.over || !endMainHas(p)) return; await fireFx(p, 'END_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v513 "(End of Your Main Step)" effects: the first Main Step only, before the Attack Step
 async function endStep(key) {
-  setStep(G.steps.length - 1);
+  setStep(G.steps.length - 1); await eachStepFx(G.p[key]);
   if (!G.over) { await fireFxBoth([{ owner: G.p[key], trigger: 'END_STEP', src: null, ctx: {} }, { owner: G.p[other(key)], trigger: 'OPP_END_STEP', src: null, ctx: {} }], true); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); }      // v0.169 + v579 "(Opposing End Step)" fires right after "(Your End Step)" effects, before the "during this turn" effects end
   if (G.over) return;
   G.turnAll = [];      // "all Spirits this turn" records end with the turn (02e turnAll)

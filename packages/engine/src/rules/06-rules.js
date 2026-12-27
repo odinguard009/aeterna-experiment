@@ -216,7 +216,7 @@ function summonSymbols(p, card) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
       if (e.trigger !== 'STATIC' || e.flag !== 'SUMMON_SYMBOL' || (e.lv && !e.lv.includes(L)) || !fxMatch(card, e.match) || !fxIf(p, opp, e.if, { selfInst: src })) continue;
-      const k = e.perSpirit ? p.spirits.filter(s => fxMatch(CARDS[s.id], e.perSpirit)).length : e.n || 1;
+      const k = e.perSpirit ? p.spirits.filter(s => fxMatch(CARDS[s.id], e.perSpirit)).length : e.perField ? fieldMagN(p, e.perField) : e.n || 1;
       for (let i = 0; i < k; i++) out.push(...alsoSyms(src, [[e.color]]));
     }
   }
@@ -351,7 +351,7 @@ function removeSpirit(p, s, why, byOpponent) {
   coreEvN(p, s.uid, 'reserve', s.cores, s.soul);          // v0.149.0: the cores of a destroyed / depleted Spirit fly to the Reserve
   p.reserve.n += s.cores; if (s.soul) p.reserve.soul = true;
   s.cores = 0; s.soul = false; s.exhausted = false; s.heavy = false; s.noAB = false; s.bpMod = 0; s.lv2Turn = false; s.lvHighTurn = false; s.lv1Turn = false; s.lvPlusTurn = false; s.lv2Battle = null; s.bpB = null; s.fxBattle = null; s.symBattle = 0; s.symLockBattle = null; s.symLockN = 0;      // v0.68: battle BP / Once Per Battle end when it leaves; v189 battle symbol marks
-  const foe = !!byOpponent || oppFx; underLeave(p, s, p.trash, foe);      // Contract cards under it: Soul State
+  s.lostB = G && why !== 'returned' ? G.battleNo : 0; const foe = !!byOpponent || oppFx; underLeave(p, s, p.trash, foe);      // Contract cards under it: Soul State
   shedBrave(p, s, p.trash);
   if (s.token) {                                 // Token rule 3: back to the Token supply, never the Trash, so "after destroyed" Bursts cannot activate
     tokenHome(p, s); log(`${poss(p)} ${CARDS[s.id].name} Token is ${why} and returns to the Token supply.`);

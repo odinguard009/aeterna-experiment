@@ -65,6 +65,68 @@
   ]
  },
  {
+  "id": "BSC33-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker"
+       ],
+       "name": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "incNexus": true,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker"
+       ],
+       "name": [
+        "Producer"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceGame": true,
+    "onceKey": "kw-prayer-BSC33-039"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC33-040",
   "fxComplete": true,
   "effects": [

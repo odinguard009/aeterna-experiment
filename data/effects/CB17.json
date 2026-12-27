@@ -30,6 +30,54 @@
   ]
  },
  {
+  "id": "CB17-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 5,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "discardedMatch": {
+        "name": [
+         "Medal"
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ZERO",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "name": [
+      "Core Medal"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "CB17-056",
   "brave": {
    "bp": 4000,

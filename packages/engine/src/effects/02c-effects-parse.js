@@ -290,7 +290,7 @@ function parseEffects(arr) {
       }
       if (e.flag === 'BLOCK_TAX') {                               // v219 "the opponent can't block your X Spirits unless they pay N costs"
         if (!hasMatch(e.match) && e.kind !== 'magic') return { error: 'BLOCK_TAX needs a "match"' };
-        if (e.kind === 'spiritCore' || e.kind === 'magic') { o.match = e.match; o.kind = e.kind; } else {      // 02zb
+        if (e.kind) { o.match = e.match; o.kind = e.kind; } else {      // 02zb
         if (!Number.isInteger(e.pay) || e.pay < 1 || e.pay > 3) return { error: 'BLOCK_TAX needs a whole-number "pay" (1-3)' };
         o.match = e.match; o.pay = e.pay; if (e.cost === true) o.cost = true; }
       }

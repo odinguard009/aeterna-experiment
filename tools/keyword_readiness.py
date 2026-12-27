@@ -13,7 +13,8 @@ N = lambda s: unicodedata.normalize('NFKC', s or '')
 NAMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'glossary', 'keyword-names-jp-en.json')
 
 def norm(t):
-    t = re.sub(r'[::].*', '', N(t).strip()); return re.sub(r'\d+', 'N', t).strip()
+    t = re.sub(r'[::].*', '', N(t).strip()); t = re.sub(r'^.*界放$', '界放 (all kinds)', t)      # one rule: move n cores of the named Grandwalker Nexus, then the rest happens
+    return re.sub(r'\d+', 'N', t).strip()
 
 def scan():
     D = collections.defaultdict(lambda: [0, [], []])      # cards, complete ids, open ids
@@ -30,7 +31,7 @@ def teams():
     return T
 if __name__ == '__main__':
     D, T, NM = scan(), teams(), json.load(open(NAMES, encoding='utf8')) if os.path.exists(NAMES) else {}
-    skip = lambda s: s in T or s == 'チーム' or re.search(r'シンボル|体》|枚以上|つ以上|チーム以上|コストN|エラッタ', s)
+    skip = lambda s: s in T or s == 'チーム' or re.search(r'シンボル|体》|枚以上|つ以上|チーム以上|コストN|エラッタ|^《(「.*|星竜|紫|系統|煌臨中)》$|^自分のライフ減少後$', s)      # targets of an Advent and Burst timings are no keywords
     kw = {s: d for s, d in D.items() if not skip(s)}; op = sorted(((s, d) for s, d in kw.items() if not d[1]), key=lambda x: (-x[1][0], x[0])); ok = sorted(((s, d) for s, d in kw.items() if d[1]), key=lambda x: (-x[1][0], x[0]))
     print(f'keywords {len(kw)}: ready {len(ok)}, open {len(op)}; cards with an open keyword {len({k for _, d in op for k in d[2]})}')
     if '--write' in sys.argv:

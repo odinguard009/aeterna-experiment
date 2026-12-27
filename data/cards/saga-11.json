@@ -41818,17 +41818,55 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks)",
-   "Draw a card, then discard a card from your Hand. When you discarded a \"Medal\"-named card, destroy an opposing Cost 5 or less Spirit.",
-   "[LV2]",
-   "When your \"Core Medal\"-named Nexus would activate 0Rebirth, the number of your counters is treated as zero."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 5,
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "discardedMatch": {
+        "name": [
+         "Medal"
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ZERO",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "name": [
+      "Core Medal"
+     ]
+    }
+   }
   ]
  },
  {

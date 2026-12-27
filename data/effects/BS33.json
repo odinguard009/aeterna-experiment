@@ -850,10 +850,59 @@
   "mechanics": [
    "Infinite Blade"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Infinite Blade (Your Attack Step) While there is (Soul Core) on this Spirit, this Spirit can target and attack an opposing Spirit/Ultimate. When you do, this Spirit doesn't exhaust.",
-   "[LV2][LV3] Give all your \"Lord\"/\"Vassal\" family Spirits: \"[Flash] Awaken You can move any number of cores from Spirits you control to this Spirit.\""
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "noExhaust": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true,
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Lord",
+      "Vassal"
+     ]
+    },
+    "fx": {
+     "trigger": "ACTIVATE",
+     "timing": [
+      "MAIN",
+      "FLASH"
+     ],
+     "once": false,
+     "cpuSkip": true,
+     "optional": true,
+     "actions": [
+      {
+       "do": "AWAKEN"
+      }
+     ]
+    }
+   }
   ]
  },
  {

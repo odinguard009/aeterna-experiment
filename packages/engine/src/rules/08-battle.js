@@ -62,7 +62,7 @@ async function doBattleInner(attKey, att) {
   if (blk && !atkT && !(await payAbTax(D, blk, 'block'))) blk = null;
   if (blk && !atkT && !(await payBlockTax(D, att, blk))) blk = null;
   if (blk) {
-    G.blocker = blk; G.blockedNo = G.battleNo; const tired = exhaustedEvs(null, null, [blk].concat(team).filter((x, i, L) => !x.exhausted && L.indexOf(x) === i));      // v661 the block declaration exhausts them
+    G.blocker = blk; G.blockedNo = G.battleNo; G.foe = { s: blk, no: G.battleNo }; const tired = exhaustedEvs(null, null, [blk].concat(team).filter((x, i, L) => !x.exhausted && L.indexOf(x) === i));      // v661 the block declaration exhausts them
     if (atkT) { blk.exhausted = true; log(`${CARDS[att.id].name} attacks ${CARDS[blk.id].name} (${bpOf(blk)} BP) directly.`); }      // official Q&A BS59-011 / Q31705: the targeted Spirit is treated as declaring a block, so a refreshed one is exhausted (it cannot block again this turn)
     else { blk.exhausted = true; for (const x of team) x.exhausted = true; D.blocksThisTurn = (D.blocksThisTurn || 0) + 1;
     log(`${who(D)} ${D.cpu ? 'blocks' : 'block'} with ${CARDS[blk.id].name} (${bpOf(blk)} BP).`);
@@ -142,7 +142,7 @@ async function lifeFlashDiscard(owner) {
   return true;
 }
 /* v575 per-type lock (BS71-CX03); v661 per-colour lock (NO_BURST_BATTLE color, BS19-060) */
-const burstKindLocked = (p, b) => { const k = G.noBurstType, c = CARDS[b.id]; return !!k && k.key === p.key && (k.color ? (c.colors || [c.color || c.symbol]).includes(k.color) : c.type === k.type); };
+const burstKindLocked = (p, b) => { const k = G.noBurstType, c = CARDS[b.id]; return !!k && k.key === p.key && (k.color ? (c.colors || [c.color || c.symbol]).includes(k.color) : c.type === k.type) || nexusCostLock(p, c); };
 async function maybeBurst1(owner, trigger, ctx) {
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeHandFx(owner);      // v411 magic.lifeHand
   const uh = !!(ctx && ctx.fromHand), b = (ctx && (ctx.fromSoul || ctx.fromHand)) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)

@@ -798,6 +798,18 @@ Engine: `02ze-keywords.js`, `02zf-keywords-2.js`; each keyword is proven on a re
 - `LIFE_LIMIT {both?}` = "during this turn, your Life can only be reduced by one"; `OPP_SUMMON_LOCK {costLe}`; `CANT_BE_BLOCKED_BY {costSelf: true}`.
 - `zone: 'field'` on a STATIC or triggered effect of a Magic: it works while the Magic lies on the Field. Conditions `fieldMagicGe`, `anyFieldGe` `{n, match}`.
 
+### Schema 700 (v0.284.0)
+Code: `02zi-keywords-4.js`; proof: `tests/unit/keywords_284c.test.mjs`.
+- STATIC `GIVE_FX` `{to:'own', match, fx, lv, if}`: your matching Spirits have the effect `fx` as their own, as long as the giver gives it.
+- STATIC `BLOCK_TAX` `kind`: `life`, `exhaust {n}`, `destroy`, `coresVoid {n}` (also `spiritCore`, `magic`): the price of a block against a matching attacker.
+- Trigger `OPP_EACH_STEP`: at the start of each step of the opponent's turn.
+- `SEAL.from`: `self`, `reserve`, `trash`, `spirit`, `selfOrTrash`, `fieldReserve`.
+- STATIC `SUMMON_SYMBOL.perField <match>`: one reduction symbol is filled for each matching Magic card on your Field (summon and Magic).
+- STATIC `REBIRTH_ZERO`, `REMAIN_DESTROYED {state, oppLife}`, `IGNORE_BRAVE_COND`, `NEXUS_COST_LOCK` (no opposing Magic / Burst effect with the cost of one of your Nexuses).
+- `ATTACK_SPIRIT.noExhaust`, `DESTROY.noBraveBp`, `DISCARD_UNDER.any`, `OPP_NEXUS_ALL_TO {to, life}`, `REVEAL_LIFE_RESERVE.match`, `CANT_BE_BLOCKED_BY.coresSelf`, `SUMMON_TRASH_TOTAL {max, diffName}`; `per` type `AttackerSymbol`.
+- Conditions `atkTarget`, `foeLost`, `blockerTopLv`; `summonIf.hasNameAny`; `discardedMatch` also after `LOOT`.
+- **Trap:** `name` and `family` in one match object mean OR. For AND write `familyAll` (`{name:['Producer'], familyAll:['Grandwalker']}`).
+
 ### Schema 694-695 (v0.284.0)
 
 - Card field `brave.on` = the printed combine condition as a list of alternatives `{t: 'S'|'U'|'SU'|'N', fam: [any], symbol: [any], colorAll: [all], ...match keys}` (N = Grandwalker Nexus); `brave.onL` = the Left side of an Imagine Brave; `brave.free: <match>` = not counted on such a card. Generated from the official Japanese texts for every Brave; it replaces `costGe`, `family`, `nexus`, ... (still read when `on` is missing).

@@ -402,7 +402,7 @@ FX_ACTIONS.EITHER_SIDE = {
     if (done.length) c.ctx.did = true; io.view({ type: 'board' });
   } };
 /* moved from 02p (part size limit) */
-async function payBlockTax(D, att, s) {                // true = the Spirit may block (tax paid or none)
+let payBlockTax = async function (D, att, s) {                // true = the Spirit may block (tax paid or none)
   if ((blockTaxStatic(att, 'spiritCore') && !(await payTaxCore(D, att, s))) || (blockTaxStatic(att, 'magic') && !(await payTaxMagic(D, att)))) return false;      // 02zb
   let q = att.blockTax; if (!q || q.battleNo !== G.battleNo) q = null;
   if (!q) {      // v219 STATIC BLOCK_TAX on the attacker's owner ("they can't block unless they pay N costs")

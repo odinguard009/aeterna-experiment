@@ -195,5 +195,112 @@
   "residual": [
    "Burst (after your Life is reduced): destroy an opposing 10000 BP or less Spirit/Ultimate, then pay the cost to activate the Main effect"
   ]
+ },
+ {
+  "id": "SD33-X01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "fx": {
+     "trigger": "ATTACKS",
+     "actions": [
+      {
+       "do": "ATTACK_SPIRIT"
+      }
+     ],
+     "optional": true
+    },
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "fx": {
+     "trigger": "ALLY_BATTLE_END",
+     "actions": [
+      {
+       "do": "LIFE_TO_RESERVE",
+       "n": 1,
+       "timesPer": {
+        "n": 1,
+        "per": {
+         "type": "AttackerSymbol"
+        }
+       }
+      }
+     ],
+     "self": true,
+     "if": {
+      "battleBlocked": true
+     }
+    },
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "may": true
+     }
+    ],
+    "lv": [
+     2,
+     3,
+     4
+    ]
+   }
+  ]
  }
 ]

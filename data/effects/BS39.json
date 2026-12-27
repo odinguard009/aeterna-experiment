@@ -1924,11 +1924,79 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] God Strike (Your Attack Step) While your \"God-King\" family Spirit is attacking, the opponent can't block unless they send a core from their Life to the Void.",
-   "{{Seal|During Seal}} [LV2][LV3] God-Army (When Attacks) You can summon \"God-King\" family Spirit cards from your Hand and Trash, one from each, without paying the cost."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "life",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "God-King"
+     ]
+    },
+    "if": {
+     "sealed": true,
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King"
+       ]
+      },
+      "from": "hand",
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King"
+       ]
+      },
+      "from": "trash",
+      "may": true
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   }
   ]
  },
  {
@@ -1936,11 +2004,84 @@
   "mechanics": [
    "Thunder Swift"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Seal|When Sealed}} Flash Thunder Swift (Either Attack Step) You can summon this Spirit card from the Hand as Cost 4.",
-   "[LV1][LV2] {{Seal|Seal}} (When Attacks/Blocks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|When Sealed}} [LV2] Flash Thundering Soar (When Attacks) By paying one cost, refresh a \"God-King\" family Spirit you control, and this Spirit can't be blocked by opposing Spirits/Ultimates with a number of cores on them equal or inferior to this Spirit's."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "sealed": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 4,
+      "reduce": {
+       "green": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true,
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "n": 1,
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "God-King"
+         ]
+        }
+       },
+       {
+        "do": "CANT_BE_BLOCKED_BY",
+        "coresSelf": true
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {

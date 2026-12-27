@@ -39211,17 +39211,74 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can summon a \"Vanity Deity\"/\"Deified General\"/\"Imaginary Beast\" family Spirit card from your Hand, without paying the cost.",
-   "[LV2][LV3] Divine Holy Life (When Attacks)",
-   "Put a core from the Void to your Life. Then, if your Life is at three or less, once per turn, refresh this Spirit.",
-   "[LV3] (When Attacks)",
-   "When this Spirit is blocked by an opposing Spirit/Ultimate that is not on its highest level, you can refresh this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Vanity Deity",
+        "Deified General",
+        "Imaginary Beast"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     },
+     {
+      "do": "REFRESH",
+      "oncePerTurn": true,
+      "if": {
+       "lifeLe": 3
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "self": true,
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "if": {
+     "blockerTopLv": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC45-073",
@@ -40757,16 +40814,78 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Can't Stack) When your Red \"Gekiha\"/\"Devotee\"/\"Concluser\" family Spirits would leave the Field by opposing effects, you can summon this card from Hand by paying one cost.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can destroy an opposing Spirit/Ultimate with the highest BP. Also, during this turn, the opponent can't end the Attack Step via effects.",
-   "[LV2][LV3] Supreme Clash (When Attacks)",
-   "You can target and attack an opposing Spirit/Ultimate. When you've done so, at the end of battle, send two opposing Lives to the Reserve."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XV"
+  "rcode": "XV",
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "actions": [
+     {
+      "do": "SUMMON_SELF_PAY",
+      "pay": 1
+     }
+    ],
+    "zone": "hand",
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "color": "red",
+     "family": [
+      "Gekiha",
+      "Devotee",
+      "Concluser"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpRank": "highest",
+      "may": true
+     },
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT"
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 2
+       }
+      ],
+      "if": {
+       "atkTarget": true
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BSC45-XV02",
@@ -40806,17 +40925,98 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "(Once per Turn: Same Name) Summon up to a total of three differently-named \"Makai\" or Cost 4 or less Purple-only Spirit cards from your Trash, without paying the cost.",
-   "[LV1][LV2][LV3] Grudging Curse (Your Turn)",
-   "When your Spirits would leave the Field due to the opponent, you can draw a card. Then, (Once per Turn: Same Name) you can send an opposing Life to the Trash."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XV"
+  "rcode": "XV",
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SUMMON_TRASH_TOTAL",
+      "totalLe": 99,
+      "max": 3,
+      "diffName": true,
+      "match": {
+       "type": "Spirit",
+       "anyOf": [
+        {
+         "name": [
+          "Makai"
+         ]
+        },
+        {
+         "color": "purple",
+         "mono": true,
+         "costLe": 4
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "oppTurn": false,
+     "byOpp": true
+    }
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "oppTurn": false,
+     "byOpp": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC45-XV03",
@@ -44605,16 +44805,54 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Twilight Gothic]",
-   "{{Burst|After the Opposing Hand increases via an Opposing effect}}",
-   "If there are five or more cards in the opposing Hand, for each card in the opposing Hand, send a core from an opposing Spirit to the Trash. After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] Duet Part",
-   "While (Soul Core) is on this Spirit, your \"Rei-Ohba\"/\"Jeanne Doraniece\" can't be destroyed by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "alsoNamed": {
+   "name": "Rei-Ohba"
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 5,
+     "byCost": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rei-Ohba",
+      "Jeanne Doraniece"
+     ]
+    },
+    "if": {
+     "fieldGe": {
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Rei-Ohba"
+       ],
+       "keyword": "Contract Advent"
+      }
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BSC46-RV009",

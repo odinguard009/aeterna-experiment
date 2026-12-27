@@ -186,7 +186,7 @@ function parseCard(o) {
     && (x.colors == null || (Array.isArray(x.colors) && x.colors.length && x.colors.every(y => COLORS.includes(y)))) && (x.costGe == null || int(x.costGe, 0, 20)) && (x.family == null || (typeof x.family === 'string' && x.family))
     && Object.keys(x).every(k => ['n', 'type', 'colors', 'costGe', 'family'].includes(k)));   // v0.56
   let summonIf = null;
-  if (o.summonIf != null) { const a = o.summonIf, ok = ['controlName', 'counterGe', 'lifeLe', 'lifeGe', 'soulGe', 'ctrl', 'nexusGe']; if (!a || typeof a !== 'object' || !Object.keys(a).length || Object.keys(a).some(k => !ok.includes(k)) || (a.ctrl != null && !ctrlOK(a.ctrl))) return { errors: ['invalid "summonIf" (keys: ' + ok.join(', ') + ')'] }; summonIf = Object.assign({}, a); }
+  if (o.summonIf != null) { const a = o.summonIf, ok = ['controlName', 'hasNameAny', 'counterGe', 'lifeLe', 'lifeGe', 'soulGe', 'ctrl', 'nexusGe']; if (!a || typeof a !== 'object' || !Object.keys(a).length || Object.keys(a).some(k => !ok.includes(k)) || (a.ctrl != null && !ctrlOK(a.ctrl))) return { errors: ['invalid "summonIf" (keys: ' + ok.join(', ') + ')'] }; summonIf = Object.assign({}, a); }
   const fx = parseEffects(o.effects); if (fx.error) return { errors: [fx.error] };
   let burst = null;
   if (o.burst != null) { const r = parseBurst(o.burst); if (r.error) return { errors: [r.error] }; burst = r.burst; }
