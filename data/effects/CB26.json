@@ -625,6 +625,59 @@
   ]
  },
  {
+  "id": "CB26-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "DRAGON KID",
+        "MAGICAL CAT",
+        "Kid's Amulet"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Add a \"DRAGON KID\"/\"MAGICAL CAT\"/\"Kid's Amulet\" among them to your Hand. Return the remaining cards to only the decktop or the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Klara",
+      "Lara Tchaikoskaya",
+      "Vikaralamon",
+      "MAGICAL CAT"
+     ]
+    },
+    "if": {
+     "oppCtrlMatch": {
+      "type": "Spirit",
+      "bpLe": 0
+     }
+    },
+    "raw": "While the opponent controls any 0 BP Spirit, all your \"Lara\"/MAGICAL CAT\" can't be returned to the Hand/Deck by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "CB26-045",
   "fxComplete": true,
   "effects": [

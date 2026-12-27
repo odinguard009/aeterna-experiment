@@ -70,7 +70,8 @@ async function counterBurst(p) { if (!G.over && p.burst && !p.burst.mirage && ((
 /* LIFE_ON_USE_TURN {n}: "during this turn, when the opponent uses a Magic card / Accel, after that effect resolves, send an opposing Life to the Trash" */
 FX_ACTIONS.LIFE_ON_USE_TURN = { chk: a => kwKeys(a, ['n']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 3, can: () => true, txt: a => `this turn, after each Magic card / Accel the opponent uses, send ${a.n} opposing Life to the Trash`,
   run: async (c, a) => { if (!c.p.useTax || c.p.useTax.t !== G.turnNo) c.p.useTax = { t: G.turnNo, L: [] }; c.p.useTax.L.push({ n: a.n, src: c.src }); c.ctx.did = true; log(`${CARDS[c.src.id].name}: this turn, each Magic card / Accel of ${who(c.opp)} costs a Life.`); } };
-async function useTaxed(user) { const h = G.p[other(user.key)], q = h.useTax; if (!q || q.t !== G.turnNo) return; for (const x of q.L) if (!G.over) await asResolving(() => FX_ACTIONS.OPP_LIFE_TO_TRASH.run({ p: h, opp: user, src: x.src, ctx: {} }, { do: 'OPP_LIFE_TO_TRASH', n: x.n })); }
+async function useTaxed(user) { G.lasting = true; try { await useTaxed0(user); } finally { G.lasting = false; } }
+async function useTaxed0(user) { const h = G.p[other(user.key)], q = h.useTax; if (!q || q.t !== G.turnNo) return; for (const x of q.L) if (!G.over) await asResolving(() => FX_ACTIONS.OPP_LIFE_TO_TRASH.run({ p: h, opp: user, src: x.src, ctx: {} }, { do: 'OPP_LIFE_TO_TRASH', n: x.n })); }
 /* REVEAL_PICK orAll {match}: "add either one <match>, or every <orAll> among them": asked after the reveal; the CPU takes the larger number */
 /* "you can add every matching card among them" (REVEAL_PICK all + addMay): the player may decline the whole add */
 async function mayAll(c, a, nm) { const L = c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match)); return !a.addMay || c.p.cpu || !L.length || (await ask({ title: `✨ ${nm}`, peek: true, wide: true, html: `Add ${L.length === 1 ? 'this card' : `these ${L.length} cards`} to your Hand?`, cards: cardIds(L), buttons: [{ label: 'Add', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key)) === true; }
@@ -150,7 +151,7 @@ FX_ACTIONS.REFRESH_ALL_SAFE = { chk: a => kwKeys(a, ['match']) && hasMatch(a.mat
     c.ctx.did = n > 0; io.view({ type: 'board' }); } };
 /* Removed Zone cards an opposing effect can't touch: the card says so itself ("in Hand/Removed Zone"), or a STATIC UNAFFECTED {zone:'removed', cards:true, match} among them covers it (BS69-043) */
 function remSafe(x, o, c) {
-  if (!c || !c.p || c.p === o || x.faceDown) return false; const k = CARDS[x.id];
+  if (!c || !c.p || c.p === o) return false; if (zoneStatic(o, 'REMOVED_SAFE')) return true; if (x.faceDown) return false; const k = CARDS[x.id];
   return (k.handUnaffected === true && /Removed Zone is unaffected/.test(k.text || k.desc || '')) || o.removed.some(r => !r.faceDown && (CARDS[r.id].effects || []).some(e => e.zone === 'removed' && e.cards && fxMatch(k, e.match)));
 }
 /* conditions of OPP_MILLED / OPP_BANISHED: milled [types] = such a card is among them; byCrush = they were discarded by Crush. selfRemoved: this card is in your Removed Zone */

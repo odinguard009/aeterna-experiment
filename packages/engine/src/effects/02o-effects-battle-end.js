@@ -55,10 +55,11 @@ async function endOfBattle() {
     if (q.curse) {
       const b = G.blocker;
       if (!G.battleResolved || !b || !q.opp.spirits.includes(b)) continue;
+      curseUsed(q.p, q.src);
       if (isUlt(b) || fxImmune(q.opp, b, { p: q.p, src: q.src })) { log(`${name}: Curse does not affect ${CARDS[b.id].name}.`); continue; }
       log(`${name}: Curse destroys ${CARDS[b.id].name}.`);
-      const by = G.fxBy; G.fxBy = q.p.key;
-      try { removeSpirit(q.opp, b, 'destroyed', true); } finally { G.fxBy = by; }
+      const by = G.fxBy, fs = G.fxSrc; G.fxBy = q.p.key; G.fxSrc = q.src;
+      try { removeSpirit(q.opp, b, 'destroyed', true); } finally { G.fxBy = by; G.fxSrc = fs; }
       checkDepletion(q.opp); io.view({ type: 'board' }); continue;
     }
     if (CARDS[q.src.id].type !== 'Magic' && !fieldList(q.p).includes(q.src)) continue;      // the source left the Field: the end-of-battle effect does not resolve (v0.89: a Magic card's delayed effect resolves from the Trash)

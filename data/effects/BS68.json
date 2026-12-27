@@ -1756,13 +1756,78 @@
   "mechanics": [
    "Accel"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 3 ()}}",
-   "Put a core from the Void to your Trash.",
-   "After this effect resolves, put this card onto your Removed Zone.",
-   "[LV1][LV2] (When Summoned)",
-   "(Once per Turn: Same Name) Either +2 cores in total to any of your \"Contractor Athena\" Grandwalker Nexuses, or put a core from the Void each to three White \"Devotee\"/\"Concluser\" family Spirits you control."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 3,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "white": 1
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 3 ( (White Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card onto your Removed Zone."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "CORE_TO_NEXUS",
+         "n": 1,
+         "match": {
+          "name": [
+           "Contractor Athena"
+          ],
+          "grandwalker": true
+         }
+        },
+        {
+         "do": "CORE_TO_NEXUS",
+         "n": 1,
+         "match": {
+          "name": [
+           "Contractor Athena"
+          ],
+          "grandwalker": true
+         }
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_MATCHING",
+         "targets": 3,
+         "match": {
+          "type": "Spirit",
+          "color": "white",
+          "family": [
+           "Devotee",
+           "Concluser"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Either +2 cores in total to any of your \"Contractor Athena\" Grandwalker Nexuses, or put a core from the Void each to three White \"Devotee\"/\"Concluser\" family Spirits you control."
+   }
   ]
  },
  {

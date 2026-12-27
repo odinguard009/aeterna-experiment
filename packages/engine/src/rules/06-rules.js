@@ -340,6 +340,7 @@ function removeSpirit(p, s, why, byOpponent) {
   if (G) G.leaveWhy = why; if (why === 'depleted') fxLeft(p, 'depleted');
   if (why === 'destroyed' && G && G.evQ && !s.token && allyDiedHears(p, s)) evPush({ type: 'DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle', byOpp: byOpponent === 'battle' || (!!G.fxBy && G.fxBy !== p.key) });      // v155 ALLY_DIED; v191 byBattle ("destroyed via BP comparison")
   if (why === 'destroyed' && G && G.evQ && oppDiedHears(p)) evPush({ type: 'OPP_DIED', key: p.key, inst: s, bp: bpAt });      // v192
+  if (why === 'destroyed' && byOpponent !== 'battle' && G && G.evQ && G.fxBy === p.key && zoneHears(p, 'OPP_DESTROYED_FX')) evPush({ type: 'FXKILL', own: true, key: p.key, bp: bpAt, src: G.fxSrc || null, inst: s });      // v710 anySide: "destroys Spirits you or the opponent controls"
   if (kill) evPush({ type: 'FXKILL', key: G.fxBy, bp: bp0, src: G.fxSrc || null, depl: why === 'depleted', inst: s });
   s.lostLv = lv < 0 && why === 'depleted' && s.lvWas != null && G && G.fxBy && G.fxBy !== p.key ? s.lvWas : lv; s.soulLost = s.soul;      // v0.176: the Soul Core it held when it left ("If (Soul Core) is on this Spirit" in a Destroyed trigger)
   const oppFx = byOpponent === true || (byOpponent !== 'battle' && !!G && !!G.fxBy && G.fxBy !== p.key);   // v0.73: by an opposing effect (byOpponent 'battle' = BP comparison)

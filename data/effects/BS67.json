@@ -245,10 +245,46 @@
   "mechanics": [
    "True-Curse"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] While there is any cards with \"Curse\"-named effects in your Trash, every \"Blood Crystal\" family card in your Trash is unaffected by opposing effects.",
-   "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TRASH_SAFE",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Blood Crystal"
+     ]
+    },
+    "if": {
+     "trashGe": {
+      "n": 1,
+      "match": {
+       "keyword": "~Curse"
+      }
+     }
+    },
+    "raw": "While there is any cards with \"Curse\"-named effects in your Trash, every \"Blood Crystal\" family card in your Trash is unaffected by opposing effects."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+   }
   ]
  },
  {
@@ -257,6 +293,26 @@
    "True-Curse"
   ],
   "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "keyword": "~Curse",
+     "type": "Spirit"
+    },
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "(Can't Stack) When your Spirits with \"Curse\"-named effects are destroyed by the opponent, you can summon this card from the Hand by paying one cost."
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -269,14 +325,26 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card."
+    "raw": "Draw a card."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Can't Stack) When your Spirits with \"Curse\"-named effects are destroyed by the opponent, you can summon this card from the Hand by paying one cost.",
-   "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS67-010",
@@ -288,6 +356,84 @@
    "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Spectral Contract\"/\"Engage\" family card from your Trash to the Hand.",
    "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
    "[LV2] (Opposing Turn) All your True-Curse also activate at (Opposing Turn)."
+  ]
+ },
+ {
+  "id": "BS67-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "mer",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Camus"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "Once per turn, your counter +1. Then, you can reveal three cards from your decktop. Add a \"Camus\" among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "mer",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Camus"
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "Once per turn, your counter +1. Then, you can reveal three cards from your decktop. Add a \"Camus\" among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DECK_SAFE",
+    "lv": [
+     1,
+     2
+    ],
+    "raw": "Cards can't be discarded from your deck via opposing effects, and cards in your Removed Zone are unaffected by opposing effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMOVED_SAFE",
+    "lv": [
+     1,
+     2
+    ],
+    "raw": "Cards can't be discarded from your deck via opposing effects, and cards in your Removed Zone are unaffected by opposing effects."
+   }
   ]
  },
  {

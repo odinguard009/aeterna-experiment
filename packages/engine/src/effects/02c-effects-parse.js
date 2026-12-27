@@ -352,7 +352,7 @@ function parseEffects(arr) {
       if (e.trigger === 'EXHAUSTED_FX') { if (['own', 'opp', 'any'].includes(e.exSide)) o.exSide = e.exSide; if (['own', 'opp', 'any', 'all'].includes(e.cause)) o.cause = e.cause; }      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect
       if (e.trigger === 'EXHAUSTED_FX' && e.match != null) { if (!hasMatch(e.match)) return { error: 'EXHAUSTED_FX "match" must look like {"family":["Cyantree"]}' }; o.match = e.match; }      // v220
       if (e.trigger === 'OPP_DESTROYED_FX' || e.trigger === 'EXHAUSTED_FX') {      // v0.196 "When opposing Spirits are destroyed by your effect"
-        if (e.zeroBp === true) o.zeroBp = true;
+        if (e.zeroBp === true) o.zeroBp = true; if (e.anySide === true) o.anySide = true;
         if (e.bySrc != null) { const b = e.bySrc; if (!b || typeof b !== 'object' || (b.type != null && !['Spirit', 'Magic'].includes(b.type)) || (b.family != null && !(Array.isArray(b.family) && b.family.length && b.family.length <= 4 && b.family.every(x => typeof x === 'string'))) || (b.type == null && b.family == null && b.self !== true)) return { error: '"bySrc" must look like {"type":"Spirit","family":["X"]}' }; o.bySrc = { type: b.type, family: b.family, self: b.self === true || undefined }; }
       }
       if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';

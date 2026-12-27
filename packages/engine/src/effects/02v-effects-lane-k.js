@@ -36,8 +36,7 @@ FX_ACTIONS.HAND_TO_REMOVED = {
     if (!d || (!c.p.hand.includes(d) && !c.p.trash.includes(d))) { c.ctx.did = false; return; }
     removeFrom(c.p.hand.includes(d) ? c.p.hand : c.p.trash, d);
     if (a.banish) { toBanished(c.p, d); log(`${CARDS[c.src.id].name}: ${CARDS[d.id].name} is banished.`); io.view({ type: 'board' }); return; }
-    if (a.any) d.faceDown = true; c.p.removed.push(d);
-    if (G && G.evQ && !G.over) evPush({ type: 'REMOVED', key: c.p.key });
+    if (a.any) d.faceDown = true; toRemoved(c.p, d);
     log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'puts' : 'put'} ${a.any ? 'a card face-down' : CARDS[d.id].name + ' face-up'} onto the Removed Zone.`); io.view({ type: 'board' });
   } };
 /* v0.208 REMOVE_ANY_DRAW {match}: "By putting any number of <X> cards from your Hand onto the Removed Zone, for each card you put, draw a card" (the CPU puts every matching card). */
@@ -52,8 +51,7 @@ FX_ACTIONS.REMOVE_ANY_DRAW = {
       const L = FX_ACTIONS.REMOVE_ANY_DRAW.cands(c, a); if (!L.length) break;
       const d = c.p.cpu ? L[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Choose a card to put onto the Removed Zone (${n} so far; each draws a card). Skip to finish.`, true);
       if (!d) break;
-      removeFrom(c.p.hand, d); c.p.removed.push(d); n++;
-      if (G && G.evQ && !G.over) evPush({ type: 'REMOVED', key: c.p.key });
+      removeFrom(c.p.hand, d); toRemoved(c.p, d); n++;
       log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'puts' : 'put'} ${CARDS[d.id].name} onto the Removed Zone.`);
     }
     c.ctx.did = n > 0;

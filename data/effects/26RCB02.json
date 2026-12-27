@@ -491,7 +491,8 @@
        ]
       },
       "rest": "bottom",
-      "discard": true
+      "discard": true,
+      "addMay": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) You can reveal two cards from your decktop. You can discard a Purple \"Idol\" family card among them. Return any remaining cards to the deckbottom in any order."

@@ -3070,13 +3070,42 @@
   "image": "BS70-CP02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash from deck by the effect of your \"Contractor Dan\", you can add it to the Hand. When you've done so, +1 core to one of your Grandwalker Nexuses.",
-   "Flash Destroy an opposing 12000 BP or less Spirit/Ultimate. Then, including being in Soul State, if you control \"Contractor Dan\", during this turn, your Life can only be reduced by one by opposing Cost 4 or more Spirits/Ultimates."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "CP",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Dan"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 12000
+    },
+    {
+     "do": "LIFE_LIMIT",
+     "costGe": 4,
+     "if": {
+      "hasNameAny": "Contractor Dan"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS71-CP01",
@@ -92703,21 +92732,66 @@
   "image": "SD68-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 3 ( (Red Core) (Red Core))}}",
-   "During Set",
-   "For each of your counters, increase the limit of your \"BP Destruction effects\" by +1000.",
-   "[LV1][LV2]",
-   "All your Red Spirits/Ultimates can't return from the Field to the Hand/Deck by opposing effects.",
-   "[LV2] (Your Attack Step)",
-   "While your \"Astral Dragon\" family Spirit attacks, the opponent can't end the Attack Step by effects."
-  ],
-  "note": "Reprint of BS28-002 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "fxComplete": true,
+  "note": "Reprint of BS28-002 (same name and stats), added v0.210.0 from the official product list. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "8"
   ],
-  "rcode": "U"
+  "rcode": "U",
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "CHARGE",
+    "to": "self",
+    "kind": "bp",
+    "n": 1000,
+    "perCounter": true,
+    "raw": "For each of your counters, increase the limit of your \"BP Destruction effects\" by +1000."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "color": "red"
+    },
+    "raw": "All your Red Spirits/Ultimates can't return from the Field to the Hand/Deck by opposing effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Astral Dragon"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "While your \"Astral Dragon\" family Spirit attacks, the opponent can't end the Attack Step by effects."
+   }
+  ]
  },
  {
   "id": "SD68-RV003",

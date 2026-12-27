@@ -242,6 +242,114 @@
   ]
  },
  {
+  "id": "CB29-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "gaia",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Eternal",
+        "Waltfeld",
+        "Lacus",
+        "Korax",
+        "Paradrax"
+       ],
+       "notName": [
+        "Eternal Deity",
+        "EternalHero",
+        "Eternal Snow",
+        "Eternal Glacier",
+        "Eternal Bonds"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Add an \"Eternal\"/\"Waltfeld“/”Lacus\" among them to the Hand. Return any remaining cards to only the decktop or deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "gaia",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Eternal",
+        "Waltfeld",
+        "Lacus",
+        "Korax",
+        "Paradrax"
+       ],
+       "notName": [
+        "Eternal Deity",
+        "EternalHero",
+        "Eternal Snow",
+        "Eternal Glacier",
+        "Eternal Bonds"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Add an \"Eternal\"/\"Waltfeld“/”Lacus\" among them to the Hand. Return any remaining cards to only the decktop or deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "costLe": 5
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 5 or less effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "name": [
+      "Eternal"
+     ],
+     "notName": [
+      "Eternal Deity",
+      "EternalHero",
+      "Eternal Snow",
+      "Eternal Glacier",
+      "Eternal Bonds"
+     ]
+    },
+    "raw": "Your \"Eternal\" Nexuses are unaffected by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "CB29-019",
   "fxComplete": true,
   "effects": [

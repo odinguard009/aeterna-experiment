@@ -285,6 +285,61 @@
   ]
  },
  {
+  "id": "CB23-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "oppHand",
+      "one": true,
+      "noSoul": true
+     }
+    ],
+    "raw": "For each card in the opposing Hand, besides (Soul Core), send a core from a single opposing Spirit to the Reserve."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "oppHand",
+      "one": true,
+      "noSoul": true
+     }
+    ],
+    "raw": "For each card in the opposing Hand, besides (Soul Core), send a core from a single opposing Spirit to the Reserve."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   }
+  ]
+ },
+ {
   "id": "CB23-017",
   "fxComplete": true,
   "effects": [

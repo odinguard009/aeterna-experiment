@@ -403,7 +403,7 @@ function activeLowAtk() {
   return lim;
 }
 function lowAtkLocked(p, s) { const lim = activeLowAtk(); return !!lim && !!G && CARDS[s.id].cost <= lim && G.lowAtkTurn === G.turnNo; }
-function takeFromVoid(p, n) { if (n <= 0) return 0; if (p.void < n) { p.made += n - p.void; p.void = n; } p.void -= n; return n; }
+function takeFromVoid(p, n) { if (n <= 0) return 0; if (p.void < n) { p.made += n - p.void; p.void = n; } p.void -= n; voidCoreHeard(); return n; }
 async function fxPickTarget(c, cands, text) {      // v574: fxPickRaw (02w) is the plain pick; tenmaRedirect (02w) is SD57-X02
   const t = await fxPickRaw(c, cands, text);
   return t && c.src && c.ctx && !c.ctx.tenmaDone ? tenmaRedirect(c, t) : t;

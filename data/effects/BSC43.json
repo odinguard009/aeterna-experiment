@@ -447,7 +447,8 @@
        "name": [
         "Rias"
        ]
-      }
+      },
+      "addMay": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can reveal two cards from your decktop. Among them, you can add every \"Diva\" family \"Rias\" to the Hand. Return any remaining cards to the decktop or the deckbottom only."

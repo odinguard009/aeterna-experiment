@@ -300,6 +300,64 @@
   ]
  },
  {
+  "id": "SD68-RV002",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "CHARGE",
+    "to": "self",
+    "kind": "bp",
+    "n": 1000,
+    "perCounter": true,
+    "raw": "For each of your counters, increase the limit of your \"BP Destruction effects\" by +1000."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "color": "red"
+    },
+    "raw": "All your Red Spirits/Ultimates can't return from the Field to the Hand/Deck by opposing effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Astral Dragon"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "While your \"Astral Dragon\" family Spirit attacks, the opponent can't end the Attack Step by effects."
+   }
+  ]
+ },
+ {
   "id": "SD68-RV004",
   "fxComplete": true,
   "burst": {

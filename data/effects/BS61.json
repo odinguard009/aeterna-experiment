@@ -1904,18 +1904,116 @@
   }
  },
  {
+  "id": "BS61-CP04",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "OPP_VOID_CORE",
+    "zone": "mirage",
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "anyType": true,
+      "match": {
+       "color": "red",
+       "mono": true
+      }
+     }
+    ],
+    "raw": "When the opponent increases cores from the Void by an effect, you can return a Red-only card from your Trash to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_PLUS",
+    "to": "self",
+    "n": 1,
+    "lv": [
+     1
+    ],
+    "if": {
+     "step": "DRAW",
+     "oppTurn": false
+    },
+    "raw": "Draw one more card."
+   },
+   {
+    "trigger": "DRAW_STEP",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ],
+    "raw": "After drawing, discard a card from your Hand."
+   }
+  ]
+ },
+ {
   "id": "BS61-CX01",
-  "fxComplete": false,
-  "residual": [
-   "Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your \"Blood Crystal\" family effect destroys Spirits/Ultimates you or the opponent controls, you can draw a card.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can destroy a Spirit/Ultimate you or the opponent controls with one core or less on it."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 4000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "anySide": true,
+    "noStack": true,
+    "optional": true,
+    "bySrc": {
+     "family": [
+      "Blood Crystal"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "(Can't Stack) When your \"Blood Crystal\" family effect destroys Spirits/Ultimates you or the opponent controls, you can draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DESTROY_ANY",
+      "kind": "spirit",
+      "coresLe": 1,
+      "may": true
+     }
+    ],
+    "raw": "Your counters +2. Then, you can destroy a Spirit/Ultimate you or the opponent controls with one core or less on it."
+   }
+  ]
  },
  {
   "id": "BS61-CX02",

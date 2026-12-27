@@ -929,7 +929,8 @@
         "Imagine",
         "Olym"
        ]
-      }
+      },
+      "alsoMay": true
      },
      {
       "do": "COUNTER",
@@ -996,7 +997,8 @@
         "Imagine",
         "Olym"
        ]
-      }
+      },
+      "alsoMay": true
      },
      {
       "do": "COUNTER",

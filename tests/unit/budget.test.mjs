@@ -116,7 +116,8 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // 2026-12-26 (v0.281.0): raised B01 2440 -> 2500 KB on purpose (Auto Build: engine 26 KB, page 22 KB; 37 KB over; the parked card batch follows).
 // 2026-12-26 (v0.283.0): raised B01 2500 -> 2560 KB on purpose (new effect rules for the card input; 11 KB over).
 // v0.286.0 (owner 2026-12-28): B01 2900 -> 3080 KB, B02 825 -> 935 KB on purpose: the shape and explosion pictures of the battle effects (13ga-fxart.js, 100 KB of webp that does not compress), the shields and the page transitions.
-test('B01 index.html without the card pack stays under 3080 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 3080e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
+// 2026-12-28 (card input 0.288): raised B01 3080 -> 3120 KB on purpose (engine rules of the new cards, 02zp; 5.8 KB over).
+test('B01 index.html without the card pack stays under 3120 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 3120e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.
 // v0.195.0 (Lane K): raised B02 294 -> 296 KB on purpose: viaLegacy and BOUNCE_OPP n/bpLe put the engine 0.01 KB over the limit.
