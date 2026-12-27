@@ -11550,16 +11550,61 @@
   "image": "BS61 036.png",
   "block": "61",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop.",
-   "Put a “Grandwalker Tezcatlipoca”, and a non-“Godseeker” “Armored Beast” family card from among them to your Removed Zone.",
-   "Return the remaining cards to the deckbottom.",
-   "[LV2] Flash -",
-   "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_REMOVE",
+      "n": 3,
+      "match": {
+       "name": [
+        "Grandwalker Tezcatlipoca"
+       ]
+      },
+      "also": {
+       "family": [
+        "Armored Beast"
+       ],
+       "notName": [
+        "Godseeker"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Put a “Grandwalker Tezcatlipoca”, and a non-“Godseeker” “Armored Beast” family card from among them to your Removed Zone. Return the remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "SWAP_HAND_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      }
+     }
+    ],
+    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone."
+   }
+  ]
  },
  {
   "id": "BS61-037",
@@ -11589,16 +11634,70 @@
   "image": "BS61 037.png",
   "block": "61",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Put a \"Grandwalker Tezcatlipoca\" among them to the Removed Zone. Return the remaining cards to the deckbottom.",
-   "[LV2] Flash - Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, during this turn, every “Armored Beast” family Spirit you control gains +3000 BP."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_REMOVE",
+      "n": 5,
+      "match": {
+       "name": [
+        "Grandwalker Tezcatlipoca"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal five cards from your decktop. Put a \"Grandwalker Tezcatlipoca\" among them to the Removed Zone. Return the remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "SWAP_HAND_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      }
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "own",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, during this turn, every  “Armored Beast” family Spirit you control gains +3000 BP."
+   }
+  ]
  },
  {
   "id": "BS61-038",
@@ -11632,17 +11731,82 @@
   "image": "BS61 038.png",
   "block": "61",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can return an opposing Spirit to the Hand.",
-   "[LV1][LV2][LV3] (When Attacks) You can reveal a card from your decktop. If that's an \"Armored Beast\" family card, put it onto the Removed Zone. Discard any remaining card.",
-   "[LV2][LV3] (When Attacks) Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can return an opposing Spirit to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_REMOVE",
+      "n": 1,
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "raw": "You can reveal a card from your decktop. If that's an \"Armored Beast\" family card, put it onto the Removed Zone. Discard any remaining card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SWAP_HAND_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      }
+     }
+    ],
+    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone."
+   }
+  ]
  },
  {
   "id": "BS61-039",
@@ -11813,18 +11977,91 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can immediately activate the following Burst.",
-   "{{Burst|After an opposing Spirit's (When Summoned)/(When Advents) effect resolves}}",
-   "Return two opposing 12000 BP or less Spirits to the deckbottom.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2] {{Uha|Red/Purple}}",
-   "This Spirit is unaffected by opposing Red/Purple effects.",
-   "[LV2] (When Attacks)",
-   "This Spirit can't be blocked."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REMOVED_BURST"
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can immediately activate the following Burst."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "raw": "This Spirit is unaffected by opposing Red/Purple effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "raw": "This Spirit can't be blocked."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "bpLe": 12000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "bpLe": 12000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS61-043",
@@ -11978,17 +12215,73 @@
   "image": "BS61 044.png",
   "block": "61",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, refresh an \"Armored Beast\" family Spirit you control.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Return an opposing Spirit/Ultimate to the Hand.",
-   "[LV2][LV3] (When Attacks)",
-   "You can reveal a card from your decktop.",
-   "If that's an \"Armored Beast\" family card, put it onto the Removed Zone.",
-   "Discard any remaining card."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, refresh an \"Armored Beast\" family Spirit you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "Return an opposing Spirit/Ultimate to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_REMOVE",
+      "n": 1,
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "raw": "You can reveal a card from your decktop. If that's an \"Armored Beast\" family card, put it onto the Removed Zone. Discard any remaining card."
+   }
+  ]
  },
  {
   "id": "BS61-045",
@@ -12177,17 +12470,110 @@
   "image": "BS61 047.png",
   "block": "61",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve.",
-   "Flash - (Opposing Attack Step)",
-   "You can summon this card from the Removed Zone as Cost 5.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Return an opposing Spirit/Nexus to the Hand.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "Once per turn, this Spirit can refresh."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "orRemoved": true,
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfRemovedZone": true,
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 5,
+      "reduce": {
+       "white": 2,
+       "god": 2
+      }
+     }
+    ],
+    "raw": "Flash - (Opposing Attack Step) You can summon this card from the Removed Zone as Cost 5."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "any",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     }
+    ],
+    "raw": "Return an opposing Spirit/Nexus to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "rf",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "Once per turn, this Spirit can refresh."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "rf",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "Once per turn, this Spirit can refresh."
+   }
+  ]
  },
  {
   "id": "BS61-048",
@@ -17491,17 +17877,84 @@
   "image": "BS62 041.png",
   "block": "62",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve.",
-   "[LV1][LV2] (When Summoned)",
-   "(Once per Turn: Same Name) You can reveal two cards from your decktop.",
-   "Put every \"Armored Beast\" family card among them to your Removed Zone.",
-   "Discard any remaining cards.",
-   "[LV2] Flash - (Either Attack Step)",
-   "Once per turn, you can summon an \"Armored Beast\" family Spirit card from your Removed Zone."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_REMOVE",
+      "n": 2,
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "all": true,
+      "rest": "trash"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can reveal two cards from your decktop. Put every \"Armored Beast\" family card among them to your Removed Zone. Discard any remaining cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "removed",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "types": [
+       "Spirit"
+      ],
+      "pay": true
+     }
+    ],
+    "raw": "Once per turn, you can summon an \"Armored Beast\" family Spirit card from your Removed Zone."
+   }
+  ]
  },
  {
   "id": "BS62-042",
@@ -17689,17 +18142,73 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When the opposing counter increases to six or more, you can immediately activate this set card.",
-   "{{Burst|After your Life is reduced}}",
-   "Return two opposing Cost 6 or less Spirits to the deckbottom.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] Flash - (Either Attack Step)",
-   "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone.",
-   "When you've done so, this Spirit refreshes."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SWAP_HAND_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, this Spirit refreshes."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "also": {
+    "when": "OPP_COUNTER_UP",
+    "if": {
+     "oppCounterGe": 6
+    }
+   },
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "costLe": 6,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "costLe": 6,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS62-045",
@@ -19982,17 +20491,112 @@
   "image": "BS62 X06.png",
   "block": "62",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, you can summon a Cost 4 or less Spirit card from your Removed Zone, without paying the cost.",
-   "Flash -",
-   "You can summon this card from the Removed Zone at Cost 5.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "Return an opposing Spirit/Ultimate/Nexus to the deckbottom.",
-   "[LV2][LV3]",
-   "When this Spirit would leave the Field due to opposing effects, you can put it onto your Removed Zone."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal",
+      "field"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "removed",
+      "match": {
+       "costLe": 4
+      },
+      "types": [
+       "Spirit"
+      ]
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, you can summon a Cost 4 or less Spirit card from your Removed Zone, without paying the cost."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "orRemoved": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfRemovedZone": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 5,
+      "reduce": {
+       "white": 3,
+       "god": 1
+      }
+     }
+    ],
+    "raw": "Flash - You can summon this card from the Removed Zone at Cost 5."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any"
+     }
+    ],
+    "raw": "Return an opposing Spirit/Ultimate/Nexus to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any"
+     }
+    ],
+    "raw": "Return an opposing Spirit/Ultimate/Nexus to the deckbottom."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_REMOVED"
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to opposing effects, you can put it onto your Removed Zone."
+   }
+  ]
  },
  {
   "id": "BS62-X07",
@@ -31291,18 +31895,66 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) During either Attack Step, when this card is discarded from the Hand by your \"WILLE\" family effect, you can draw a card.",
-   "[LV1][LV2] A.T. Field (When Attacks/Blocks)",
-   "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it.",
-   "[LV2]",
-   "When this Spirit would leave the Field due to opposing effects, you can return it to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Evangelion"
+  ],
+  "effects": [
+   {
+    "trigger": "OWN_DISCARD",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "WILLE"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "discardedSelf": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During either Attack Step, when this card is discarded from the Hand by your \"WILLE\" family effect, you can draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to opposing effects, you can return it to the Hand."
+   }
   ]
  },
  {

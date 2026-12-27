@@ -45,6 +45,7 @@ Object.assign(FX_ACTIONS, {
         if (u) { removeFrom(c.p.revealed, u); c.p.hand.push(u); handUp(c.p, 1); t = t || u; log(`${nm}: ${CARDS[u.id].name} is added to the Hand (Soul Core bonus).`); }
       }
       if (a.also) { const u = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.also) && (!a.diffName || nameOf(x) !== nameOf(c.src))), `✨ ${nm}`, a.alsoMay ? 'You can add one more matching revealed card to your Hand.' : 'Choose one more matching revealed card to add to your Hand.', !!a.alsoMay); if (u) { removeFrom(c.p.revealed, u); c.p.hand.push(u); handUp(c.p, 1); log(`${nm}: ${CARDS[u.id].name} is added to the Hand.`); } }      // v145 "add a X card, and a Y card"
+      if (a.toTrash) await revealTrash(c, a, nm);
       const rest = c.p.revealed.splice(0);
       if (a.rest === 'trash') { for (const x of rest) c.p.trash.push(x); if (rest.length) log(`${nm}: ${rest.length} card${rest.length === 1 ? '' : 's'} discarded.`); }
       else {

@@ -1085,6 +1085,199 @@
   ]
  },
  {
+  "id": "BS61-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_REMOVE",
+      "n": 3,
+      "match": {
+       "name": [
+        "Grandwalker Tezcatlipoca"
+       ]
+      },
+      "also": {
+       "family": [
+        "Armored Beast"
+       ],
+       "notName": [
+        "Godseeker"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Put a “Grandwalker Tezcatlipoca”, and a non-“Godseeker” “Armored Beast” family card from among them to your Removed Zone. Return the remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "SWAP_HAND_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      }
+     }
+    ],
+    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone."
+   }
+  ]
+ },
+ {
+  "id": "BS61-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_REMOVE",
+      "n": 5,
+      "match": {
+       "name": [
+        "Grandwalker Tezcatlipoca"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal five cards from your decktop. Put a \"Grandwalker Tezcatlipoca\" among them to the Removed Zone. Return the remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "SWAP_HAND_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      }
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "own",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, during this turn, every  “Armored Beast” family Spirit you control gains +3000 BP."
+   }
+  ]
+ },
+ {
+  "id": "BS61-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can return an opposing Spirit to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_REMOVE",
+      "n": 1,
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "raw": "You can reveal a card from your decktop. If that's an \"Armored Beast\" family card, put it onto the Removed Zone. Discard any remaining card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SWAP_HAND_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      }
+     }
+    ],
+    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone."
+   }
+  ]
+ },
+ {
   "id": "BS61-039",
   "mechanics": [
    "Mirage"
@@ -1116,17 +1309,90 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can immediately activate the following Burst.",
-   "{{Burst|After an opposing Spirit's (When Summoned)/(When Advents) effect resolves}}",
-   "Return two opposing 12000 BP or less Spirits to the deckbottom.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2] {{Uha|Red/Purple}}",
-   "This Spirit is unaffected by opposing Red/Purple effects.",
-   "[LV2] (When Attacks)",
-   "This Spirit can't be blocked."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REMOVED_BURST"
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can immediately activate the following Burst."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "raw": "This Spirit is unaffected by opposing Red/Purple effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "raw": "This Spirit can't be blocked."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "bpLe": 12000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "bpLe": 12000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS61-043",
@@ -1212,6 +1478,75 @@
   ]
  },
  {
+  "id": "BS61-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, refresh an \"Armored Beast\" family Spirit you control."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "Return an opposing Spirit/Ultimate to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_REMOVE",
+      "n": 1,
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "raw": "You can reveal a card from your decktop. If that's an \"Armored Beast\" family card, put it onto the Removed Zone. Discard any remaining card."
+   }
+  ]
+ },
+ {
   "id": "BS61-045",
   "mechanics": [
    "Burst",
@@ -1282,6 +1617,112 @@
      "step": "ATTACK",
      "oppTurn": true
     }
+   }
+  ]
+ },
+ {
+  "id": "BS61-047",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "orRemoved": true,
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfRemovedZone": true,
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 5,
+      "reduce": {
+       "white": 2,
+       "god": 2
+      }
+     }
+    ],
+    "raw": "Flash - (Opposing Attack Step) You can summon this card from the Removed Zone as Cost 5."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "any",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     }
+    ],
+    "raw": "Return an opposing Spirit/Nexus to the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "rf",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "Once per turn, this Spirit can refresh."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "rf",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "Once per turn, this Spirit can refresh."
    }
   ]
  },

@@ -32,13 +32,13 @@ toSoulState, chooseCard, copyText, whichCopy, soulInstead, underLeave, soulStayO
 ## packages/engine/src/effects/02ab-effects-match-extra.js (32 lines, ~0.7k tokens)
 HEAD_RE, hasHead, fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 
-## packages/engine/src/effects/02b-effects-actions.js (161 lines, ~7.5k tokens)
+## packages/engine/src/effects/02b-effects-actions.js (161 lines, ~7.6k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
 ## packages/engine/src/effects/02c-effects-parse.js (391 lines, ~14.9k tokens)
 canPlaceFree, canPlaceBraveFree, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (544 lines, ~14k tokens)
+## packages/engine/src/effects/02d-effects-resolve.js (545 lines, ~14k tokens)
 fxCan, FX_NOW, actionSpiritOnly, maySkip, runActions, runAct, subAct, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, exhaustHeard, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulFrom, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulCost, soulTake, soulOk, soulToNexus, manifestTargets, maniAlt, maniFree, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, onceWide, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, zoneActs, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/effects/02e-effects-removed.js (223 lines, ~6.3k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
@@ -56,7 +56,7 @@ endAttackLocked, _matchTxt, gwCorePlus, trashMirageSet, setMirageFree, sentToTra
 ## packages/engine/src/effects/02i-effects-keywords.js (86 lines, ~2.5k tokens) — v0.49 KEYWORD EFFECTS as engine data (session D, part 1): High Speed, Crush, Holy Life.
 hsFulfil, hsCost, hsCores, highSpeedOK, fsNexus, highSpeedSources, highSpeedSummon, cpuHighSpeed, _nmK
 
-## packages/engine/src/effects/02j-effects-accel.js (121 lines, ~2.3k tokens) — v0.50 KEYWORD EFFECTS part 2 (session D): Accel and Silver Wheel.
+## packages/engine/src/effects/02j-effects-accel.js (123 lines, ~2.5k tokens) — v0.50 KEYWORD EFFECTS part 2 (session D): Accel and Silver Wheel.
 accelList, accelCost, accelMainStep, accelOK, accelSources, accelLabel, useAccel, removedSummonable, summonFromRemoved, immortalCands, immortalOffer, humanAccel, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel
 
 ## packages/engine/src/effects/02k-effects-immunity.js (109 lines, ~3k tokens)
@@ -80,7 +80,7 @@ cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtk
 ## packages/engine/src/effects/02q-effects-actions-own.js (262 lines, ~8.9k tokens)
 voidCore
 
-## packages/engine/src/effects/02r-effects-actions-deck.js (152 lines, ~6.2k tokens)
+## packages/engine/src/effects/02r-effects-actions-deck.js (153 lines, ~6.2k tokens)
 
 
 ## packages/engine/src/effects/02s-effects-actions-soul.js (258 lines, ~7.8k tokens)
@@ -122,7 +122,7 @@ lifeFxCap, attackLifeOff, pickBrave, coreChargeOK
 ## packages/engine/src/effects/02ze-keywords.js (131 lines, ~4.5k tokens)
 kwKeys, asIfReturned, isSoulBurst, reactNow, zeroCounter, atPasses, FX_COND3
 
-## packages/engine/src/effects/02zf-keywords-2.js (160 lines, ~5k tokens)
+## packages/engine/src/effects/02zf-keywords-2.js (160 lines, ~5.1k tokens)
 fxEntries, SHARE_IDS, shareIds, sharedFx, fieldMagOn, nMatchOk, FX_COND4, lifeLim, lifeLimUse, sumLocked, fdDrop, fdHosts, fdCount, fdMatch, BUNSHIN_ID, ultHandBurst, DISPERSE_N, disperse, kageCards, kageAll, kageOut
 
 ## packages/engine/src/effects/02zg-advent.js (152 lines, ~4.8k tokens)
@@ -149,11 +149,11 @@ lifeWentDown, quantumN, handToBottomAll, shieldOn, shieldHit, flashSpeedSummon, 
 ## packages/engine/src/effects/02zn-keywords-9.js (63 lines, ~2.6k tokens)
 rebirthJoin, magAccOut, turnCut, redLock
 
-## packages/engine/src/effects/02zo-cards-287.js (213 lines, ~7.1k tokens)
+## packages/engine/src/effects/02zo-cards-287.js (214 lines, ~7.1k tokens)
 lifeBack, REM_IDS, removedGuard, setOnlyKw, FX_COND13, MILLS, millsOpp, FX_COND14, fxOffNow, counterBurst, useTaxed, useTaxed0, mayAll, wantsAll, givenName, condName, trashSummonLock, killMark, millN, bombardN, FX_COND15, remSafe, FX_COND16, braveFx, kindDrawLocked, drawnEv, drawnUp, addOrSet, mirageStatic, mirageFloor, missHeard
 
-## packages/engine/src/effects/02zp-cards-288.js (111 lines, ~3.8k tokens)
-voidCoreHeard, selfRemovedEv, curseUsed, zoneStatic, lifeCostLeft, lifeCostUse, FX_COND17, cantBeBlocked, placeMany, selfReduction
+## packages/engine/src/effects/02zp-cards-288.js (196 lines, ~7.2k tokens)
+voidCoreHeard, selfRemovedEv, curseUsed, zoneStatic, lifeCostLeft, lifeCostUse, FX_COND17, cantBeBlocked, placeMany, selfReduction, viaRemoved, FX_COND18, lifeFxOneLeft, stageName, revealTrash, immortalFree
 
 ## packages/engine/src/core/03-imported-cards.js (281 lines, ~10.5k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
@@ -203,7 +203,7 @@ burstWhenOf, NUM_WORD, textDataScreen, magicFromTrash, magicFxAt, magicTrashOK, 
 ## packages/engine/src/rules/07-turn.js (115 lines, ~2.6k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, startMain, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (324 lines, ~9.6k tokens) — BATTLE
+## packages/engine/src/rules/08-battle.js (324 lines, ~9.7k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, sameMoment, flushBursts
 
 ## packages/engine/src/rules/08c-pictures.js (30 lines, ~0.7k tokens) — WHAT THE PICTURE NEEDS TO KNOW (v0.285.0, docs/ai/battle-fx-plan.md F1). Nothing here changes a rule, the log or the rng.

@@ -5368,21 +5368,12 @@
     "BS44-042",
     "BS52-029",
     "BS53-042",
-    "BS61-036",
-    "BS61-037",
-    "BS61-038",
     "BS61-041",
-    "BS61-042",
-    "BS61-044",
     "BS61-046",
-    "BS61-047",
     "BS61-072",
     "BS61-X05",
     "BS61-X09",
     "BS62-039",
-    "BS62-041",
-    "BS62-044",
-    "BS62-X06",
     "BS63-044",
     "BS63-054",
     "BS64-031",
@@ -5390,7 +5381,6 @@
     "BS66-037",
     "BS66-065",
     "BS67-035",
-    "BS70-046",
     "BS71-038",
     "BS75-RV003"
    ],
@@ -5398,20 +5388,11 @@
     "BS61-X09",
     "BS52-029",
     "BS53-042",
-    "BS61-036",
-    "BS61-037",
-    "BS61-038",
     "BS61-041",
-    "BS61-042",
-    "BS61-044",
     "BS61-046",
-    "BS61-047",
     "BS61-072",
     "BS61-X05",
     "BS62-039",
-    "BS62-041",
-    "BS62-044",
-    "BS62-X06",
     "BS63-044",
     "BS63-054",
     "BS64-031",
@@ -5419,7 +5400,6 @@
     "BS66-037",
     "BS66-065",
     "BS67-035",
-    "BS70-046",
     "BS71-038",
     "BS75-RV003"
    ]
@@ -27686,7 +27666,7 @@
     "name": "The WaterArmorBeast Huixtocihuatl",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-047",
@@ -40938,21 +40918,21 @@
     "name": "Godseeker ArmoredPriest Upatl",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-037",
     "name": "The ArmoredBeast Gray Wolf",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-038",
     "name": "The ArmoredFighter Warrior Jaguar",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-041",
@@ -40966,14 +40946,14 @@
     "name": "The ArmoredBird Obsidian Eagle",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-044",
     "name": "The ArmoredRite Toxcatl-Turtle",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-046",
@@ -40987,7 +40967,7 @@
     "name": "The ArmoredDragon Obsidian Iguana",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-064",
@@ -41029,21 +41009,21 @@
     "name": "The MoonShellArmoredSacredBeast Tecciztecatl",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-044",
     "name": "The ObsidianBladeArmoredBeast Itztli",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-X06",
     "name": "The TwilightAxeBeast Youalte-Puztli",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-044",
@@ -41106,7 +41086,7 @@
     "name": "The WaterArmorBeast Huixtocihuatl",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-038",

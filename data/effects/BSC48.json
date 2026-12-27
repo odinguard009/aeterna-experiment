@@ -842,6 +842,111 @@
   ]
  },
  {
+  "id": "BSC48-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "rv",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Gunjou Souun"
+       ]
+      },
+      "also": {
+       "anyOf": [
+        {
+         "name": [
+          "LotusMonarch",
+          "WisdomKing",
+          "Douji"
+         ],
+         "notName": [
+          "The BlueSeas Douji"
+         ]
+        },
+        {
+         "color": "blue",
+         "soulBurst": true
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "rv",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Gunjou Souun"
+       ]
+      },
+      "also": {
+       "anyOf": [
+        {
+         "name": [
+          "LotusMonarch",
+          "WisdomKing",
+          "Douji"
+         ],
+         "notName": [
+          "The BlueSeas Douji"
+         ]
+        },
+        {
+         "color": "blue",
+         "soulBurst": true
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
+   }
+  ]
+ },
+ {
   "id": "BSC48-026",
   "fxComplete": true,
   "effects": [

@@ -1309,6 +1309,86 @@
   }
  },
  {
+  "id": "BS62-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_REMOVE",
+      "n": 2,
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "all": true,
+      "rest": "trash"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can reveal two cards from your decktop. Put every \"Armored Beast\" family card among them to your Removed Zone. Discard any remaining cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "removed",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "types": [
+       "Spirit"
+      ],
+      "pay": true
+     }
+    ],
+    "raw": "Once per turn, you can summon an \"Armored Beast\" family Spirit card from your Removed Zone."
+   }
+  ]
+ },
+ {
   "id": "BS62-042",
   "mechanics": [
    "Contract Advent"
@@ -1398,16 +1478,72 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When the opposing counter increases to six or more, you can immediately activate this set card.",
-   "{{Burst|After your Life is reduced}}",
-   "Return two opposing Cost 6 or less Spirits to the deckbottom.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] Flash - (Either Attack Step)",
-   "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone.",
-   "When you've done so, this Spirit refreshes."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SWAP_HAND_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, this Spirit refreshes."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "also": {
+    "when": "OPP_COUNTER_UP",
+    "if": {
+     "oppCounterGe": 6
+    }
+   },
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "costLe": 6,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "costLe": 6,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS62-045",
@@ -2261,6 +2397,114 @@
   "residual": [
    "[LV1][LV2][LV3] (Your Attack Step) (Can't Stack) While your (Soul Core) is in the Counter Area, when your \"Dark Snake\" family effect depletes opposing Spirits/Ultimates, you can send an opposing Life to the Reserve.",
    "{{Unleash|2}} [LV2][LV3] (When Attacks) Send up to two cores from the opposing Field to the Reserve. After this effect resolves, you can put two cores from your Purple Grandwalker Nexuses to this Spirit. When you've done so, send up to two cores from the opposing Field to the Reserve, and once per turn, refresh a \"Dark Snake\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BS62-X06",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal",
+      "field"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "removed",
+      "match": {
+       "costLe": 4
+      },
+      "types": [
+       "Spirit"
+      ]
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, you can summon a Cost 4 or less Spirit card from your Removed Zone, without paying the cost."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "orRemoved": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfRemovedZone": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 5,
+      "reduce": {
+       "white": 3,
+       "god": 1
+      }
+     }
+    ],
+    "raw": "Flash - You can summon this card from the Removed Zone at Cost 5."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any"
+     }
+    ],
+    "raw": "Return an opposing Spirit/Ultimate/Nexus to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any"
+     }
+    ],
+    "raw": "Return an opposing Spirit/Ultimate/Nexus to the deckbottom."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_REMOVED"
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to opposing effects, you can put it onto your Removed Zone."
+   }
   ]
  },
  {

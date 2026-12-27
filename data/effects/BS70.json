@@ -1731,14 +1731,76 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Tezcatlipoca\" & C5 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve.",
-   "[LV1][LV2][LV3] (When Manifests)",
-   "You can put an \"Armored Beast\" family Spirit you control to the Removed Zone.",
-   "After this effect resolves, you can pay one cost to summon an \"Armored Beast\" family Spirit card/Brave card from your Removed Zone."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Tezcatlipoca",
+   "counterGe": 5,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal",
+      "field"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OWN_FIELD_TO_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "removed",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave"
+      ],
+      "pay": true,
+      "payN": 1,
+      "may": true,
+      "if": {
+       "not": {
+        "selfRemovedZone": true
+       }
+      }
+     }
+    ],
+    "raw": "You can put an \"Armored Beast\" family Spirit you control to the Removed Zone. After this effect resolves, you can pay one cost to summon an \"Armored Beast\" family Spirit card/Brave card from your Removed Zone."
+   }
   ]
  },
  {

@@ -131,6 +131,7 @@
   "burstSet",
   "byBattle",
   "byCrush",
+  "byDepletion",
   "byOpp",
   "byOppFx",
   "byOwnFx",
@@ -140,6 +141,7 @@
   "counterGe",
   "counterGeOpp",
   "counterIn",
+  "crushNamed",
   "crushedSpiritGe",
   "ctrl",
   "ctrlBrave",
@@ -192,6 +194,7 @@
   "mirageOnly",
   "mirageSet",
   "nameTotal",
+  "nexusAll",
   "nexusBraved",
   "nexusGe",
   "not",
@@ -200,6 +203,7 @@
   "oppAllCantAB",
   "oppBanishedGe",
   "oppBurstSet",
+  "oppCounterGe",
   "oppCounterLe",
   "oppCtrlMatch",
   "oppDepleted",
@@ -233,6 +237,8 @@
   "pickedMatch",
   "prev",
   "putGe",
+  "remBy",
+  "remVia",
   "removedGe",
   "removedMatchGe",
   "reserveGe",
@@ -251,6 +257,7 @@
   "selfNameHas",
   "selfReductionGe",
   "selfRemoved",
+  "selfRemovedZone",
   "selfSoul",
   "setGe",
   "soulCoreGone",
@@ -465,7 +472,9 @@
   "REMOVED_SAFE",
   "DECK_SAFE",
   "REMAIN_SWAP",
-  "SELF_REDUCTION"
+  "SELF_REDUCTION",
+  "LIFE_FX_ONE",
+  "IMMORTAL_FREE"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -2684,6 +2693,11 @@
   "OWN_CORE_TO_VOID": {
    "fields": []
   },
+  "OWN_FIELD_TO_REMOVED": {
+   "fields": [
+    "match"
+   ]
+  },
   "OWN_LIFE_TO_VOID": {
    "fields": [
     "n",
@@ -2807,6 +2821,9 @@
    "fields": [
     "match"
    ]
+  },
+  "REMOVED_BURST": {
+   "fields": []
   },
   "REMOVE_ANY_DRAW": {
    "fields": [
@@ -3012,7 +3029,17 @@
     "peek",
     "rest",
     "seen",
-    "soulBonus"
+    "soulBonus",
+    "toTrash"
+   ]
+  },
+  "REVEAL_REMOVE": {
+   "fields": [
+    "all",
+    "also",
+    "match",
+    "n",
+    "rest"
    ]
   },
   "REVEAL_SET_MIRAGE": {
@@ -3232,6 +3259,9 @@
     "with"
    ]
   },
+  "SOUL_TO_COUNT": {
+   "fields": []
+  },
   "SOUL_TO_DECKBOTTOM": {
    "fields": [
     "match",
@@ -3316,10 +3346,12 @@
     "allowBrave",
     "costLe",
     "costPerCounter",
+    "diffStage",
     "from",
     "fullCost",
     "many",
     "match",
+    "max",
     "noFx",
     "noTribute",
     "pay",
@@ -3405,6 +3437,15 @@
     "pierce",
     "pierceIf",
     "then"
+   ]
+  },
+  "SWAP_HAND_DECK": {
+   "fields": []
+  },
+  "SWAP_HAND_REMOVED": {
+   "fields": [
+    "asFamily",
+    "match"
    ]
   },
   "SWAP_HAND_WITH_FIELD": {

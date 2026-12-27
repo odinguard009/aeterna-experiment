@@ -59,12 +59,14 @@ async function summonFromRemoved(p, inst) {
   return ok;
 }
 /* v0.183 Immortality: when your Spirit is destroyed in an Attack Step, an Immortality Spirit card in your Trash whose printed Cost / family matches can be summoned by paying its cost */
-const immortalCands = (p, dead) => { const k = CARDS[dead.id]; return p.trash.filter(x => (isSpiritForm(CARDS[x.id]) || CARDS[x.id].type === 'Nexus') && (CARDS[x.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'IMMORTALITY' && (e.match ? fxMatch(k, e.match, dead) : e.costIn ? e.costIn.includes(k.cost) : (k.families || []).includes(e.family))) && (canPlacePaid(p, x) || immortalMirage(p, x))); };
+const immortalCands = (p, dead) => { const k = CARDS[dead.id]; return p.trash.filter(x => (isSpiritForm(CARDS[x.id]) || CARDS[x.id].type === 'Nexus') && (CARDS[x.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'IMMORTALITY' && (e.match ? fxMatch(k, e.match, dead) : e.costIn ? e.costIn.includes(k.cost) : (k.families || []).includes(e.family))) && (canPlacePaid(p, x) || immortalMirage(p, x) || (!!immortalFree(p) && canPlaceFree(p, x)))); };
 async function immortalOffer(p, dead) {
   const L = immortalCands(p, dead); if (!L.length) return;
   const pick = await chooseCard({ p }, L, 'Immortality', `Pay the cost to summon an Immortality Spirit card from your Trash (${CARDS[dead.id].name} was destroyed).`, true);
   if (!pick || await immortalSet(p, pick)) return;
   log(`${who(p)} ${p.cpu ? 'summons' : 'summon'} ${CARDS[pick.id].name} from the Trash (Immortality).`);
+  const f = immortalFree(p); if (f && canPlaceFree(p, pick) && (p.cpu || !canPlacePaid(p, pick) || await ask({ title: `✨ ${esc(CARDS[f.id].name)}`, peek: true, html: 'Summon it without paying the cost? (Once per turn)', buttons: [{ label: 'Do not pay', cls: 'primary', value: true }, { label: 'Pay the cost', cls: 'blue', value: false }] }, p.key) !== false)) {
+    (p.onceUsed = p.onceUsed || {})['immortalfree:' + plainName(CARDS[f.id])] = G.turnNo; await summonFree(p, pick); return; }
   await summonPaid(p, pick);
 }
 /* human */

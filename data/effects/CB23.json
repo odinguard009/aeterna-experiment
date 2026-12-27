@@ -43,6 +43,65 @@
   ]
  },
  {
+  "id": "CB23-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OWN_DISCARD",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "WILLE"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "discardedSelf": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During either Attack Step, when this card is discarded from the Hand by your \"WILLE\" family effect, you can draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to opposing effects, you can return it to the Hand."
+   }
+  ]
+ },
+ {
   "id": "CB23-003",
   "fxComplete": true,
   "effects": [

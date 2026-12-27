@@ -112,7 +112,7 @@ FX_ACTIONS.SUMMON_KIN = { chk: a => kwKeys(a, ['by', 'match', 'n', 'total']) && 
     c.ctx.did = any; } };
 /* SUMMON_THIS {payN, reduce, mark}: "you can summon this card at Cost 4 (blue blue blue)": payN with its own reduction symbols; mark: how it came (condition viaMark), e.g. "armed" for Armed Intervention */
 { const X = FX_ACTIONS.SUMMON_THIS, { chk, costN, run } = X, rest = a => { const q = Object.assign({}, a); delete q.reduce; delete q.mark; return q; };
-  X.chk = a => (a.reduce == null || (a.payN != null && Object.entries(a.reduce).every(([k, n]) => COLORS.includes(k) && Number.isInteger(n) && n > 0))) && (a.mark == null || (typeof a.mark === 'string' && !!a.mark)) && chk(rest(a));
+  X.chk = a => (a.reduce == null || (a.payN != null && Object.entries(a.reduce).every(([k, n]) => (COLORS.includes(k) || k === 'god' || k === 'all') && Number.isInteger(n) && n > 0))) && (a.mark == null || (typeof a.mark === 'string' && !!a.mark)) && chk(rest(a));
   X.costN = (c, a) => a.reduce ? Math.max(0, a.payN - reductionOf({ reduction: a.reduce }, fieldSymbols(c.p), [])) : costN(c, a);
   X.run = async (c, a) => { c.src.mark = a.mark ? { m: a.mark, t: G.turnNo } : null; await run(c, a); if (!c.ctx.did) c.src.mark = null; }; }
 { const X = FX_ACTIONS.SELF_SOUL_TO, { chk, can, run, txt } = X;      // to:'gone' = "remove the Soul Core on this Ultimate from the game" (Soul Drive); not when it is the last core that keeps the card on the Field

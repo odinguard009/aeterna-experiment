@@ -8,7 +8,11 @@ function voidCoreHeard() {
 }
 /* SELF_REMOVED: "when this card is put onto your Removed Zone via your effect" */
 FX_TRIGGERS.push('SELF_REMOVED'); FX_TRIGGER_TEXT.SELF_REMOVED = 'When put onto the Removed Zone by your effect';
-function selfRemovedEv(owner, card) { if (G.fxBy === owner.key && !card.faceDown && (CARDS[card.id].effects || []).some(e => e.trigger === 'SELF_REMOVED')) G.evQ.push({ type: 'FX', key: owner.key, trig: 'SELF_REMOVED', src: card, ctx: { subject: card } }); }
+function selfRemovedEv(owner, card) {
+  if (G.fxBy !== owner.key || card.faceDown || !(CARDS[card.id].effects || []).some(e => e.trigger === 'SELF_REMOVED')) return;
+  const ev = { type: 'FX', key: owner.key, trig: 'SELF_REMOVED', src: card, ctx: { subject: card, by: G.fxSrc, via: G.remVia || null, fam: G.remFam || null } };
+  if ((CARDS[card.id].effects || []).some(e => e.trigger === 'SELF_REMOVED' && (e.actions || []).some(a => a.do === 'REMOVED_BURST'))) G.evQ.unshift(ev); else G.evQ.push(ev);
+}
 /* CURSE_USED: "when you activate "Curse"-named effects": Curse at the battle resolution (official Q&A BS71-013), True-Curse when it answers */
 FX_TRIGGERS.push('CURSE_USED'); FX_TRIGGER_TEXT.CURSE_USED = 'When you activate a "Curse"-named effect';
 const curseUsed = (p, src) => { if (fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'CURSE_USED'))) G.evQ.push({ type: 'FX', key: p.key, trig: 'CURSE_USED', src: null, ctx: { subject: src } }); };
@@ -109,3 +113,84 @@ async function placeMany(c, pool, ok, place, ask1) {
 /* STATIC SELF_REDUCTION {color, if}: "while ..., this card gains a <color> reduction symbol" (color 'all' = the six-colour one), read for the card itself wherever it is paid from */
 STATIC_FLAGS.push('SELF_REDUCTION'); STATIC_PARSE.SELF_REDUCTION = (e, o) => { if (e.color !== 'all' && !COLORS.includes(e.color)) return 'needs a "color"'; o.color = e.color; return null; };
 const selfReduction = (p, card) => (card.effects || []).filter(e => e.trigger === 'STATIC' && e.flag === 'SELF_REDUCTION' && fxIf(p, G.p[other(p.key)], e.if || {}, {})).map(e => e.color);
+
+/* ---- batch 3 ---- */
+/* how a card came onto the Removed Zone: G.remVia 'swap' | 'reveal' | 'field', read by the conditions remVia [..] and remBy {match} of SELF_REMOVED. A card whose Burst answers goes first (official Q&A BS61-042).
+   remBy family: a Contract Skill that says "this effect gains the X family" gives it with asFamily */
+async function viaRemoved(c, via, a, run) { const was = [G.remVia, G.remFam]; G.remVia = via; G.remFam = (a && a.asFamily) || null; try { return await run(); } finally { [G.remVia, G.remFam] = was; } }
+/* conditions: remVia, remBy; selfRemovedZone = this card is on your Removed Zone; byDepletion = the opposing Spirit of this event was depleted, not destroyed; nexusAll {match} = every Nexus you control matches (one at least);
+   crushNamed = the cards were discarded / banished by an effect with "Crush" in its name (Crush, Great Crush, Wave Crush, XV Crush) */
+const FX_COND18 = {
+  remVia: { ok: v => Array.isArray(v) && v.length > 0 && v.every(x => ['swap', 'reveal', 'field'].includes(x)), is: (o, v, x) => !!x && v.includes(x.via) },
+  remBy: { ok: v => !!v && Array.isArray(v.family) && kwKeys(Object.assign({}, v), ['family']), is: (o, v, x) => !!x && (v.family.includes(x.fam) || (!!x.by && fxMatch(CARDS[x.by.id], v))) },
+  selfRemovedZone: { ok: v => v === true, is: (o, v, x) => !!(x && x.selfInst && o.removed.includes(x.selfInst)) },
+  oppCounterGe: { ok: v => Number.isInteger(v) && v > 0, is: (o, v) => G.p[other(o.key)].count >= v },
+  byDepletion: { ok: v => v === true, is: (o, v, x) => !!(x && x.depl) },
+  nexusAll: { ok: hasMatch, is: (o, v) => o.nexus.length > 0 && o.nexus.every(n => fxMatch(CARDS[n.id], v, n)) },
+  crushNamed: { ok: v => v === true, is: (o, v, x) => !!x && (!!x.crush || (!!x.by && fxMatch(CARDS[x.by.id], { keywordAny: ['Great Crush', 'Wave Crush', 'XV Crush'] }))) },
+};
+for (const k of Object.keys(FX_COND18)) { if (FX_COND_KEYS.has(k)) throw new Error('condition ' + k + ' exists already'); FX_COND_KEYS.add(k); } Object.assign(FX_COND2, FX_COND18);
+/* REVEAL_REMOVE {n, match, also?, all?, rest}: "reveal n cards from your decktop, put a <match> (and an <also>) card / every <match> card among them onto your Removed Zone, the rest to the deckbottom / Trash" */
+FX_ACTIONS.REVEAL_REMOVE = { chk: a => kwKeys(a, ['n', 'match', 'also', 'all', 'rest', 'asFamily']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && hasMatch(a.match) && (a.also == null || (hasMatch(a.also) && a.all == null)) && (a.all == null || a.all === true) && ['trash', 'bottom'].includes(a.rest),
+  txt: a => `reveal ${a.n} card${a.n === 1 ? '' : 's'} from the top of your Deck, put ${a.all ? 'every' : 'a'} matching card${a.also ? ' of each kind' : ''} among them onto your Removed Zone, ${a.rest === 'trash' ? 'discard' : 'return to the bottom of the Deck'} the rest`, can: c => c.p.deck.length > 0,
+  run: async (c, a) => {
+    const p = c.p, nm = _pn(c), out = []; p.revealed = p.deck.splice(0, a.n); log(`${nm}: ${who(p)} ${p.cpu ? 'reveals' : 'reveal'} ${p.revealed.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' }); await revealedFx(p);
+    if (a.all) out.push(...p.revealed.filter(x => fxMatch(CARDS[x.id], a.match)));
+    else for (const m of [a.match, a.also]) { const t = m && await chooseCard(c, p.revealed.filter(x => !out.includes(x) && fxMatch(CARDS[x.id], m)), `✨ ${nm}`, 'Choose a revealed card to put onto your Removed Zone.'); if (t) out.push(t); }
+    await viaRemoved(c, 'reveal', a, () => { for (const t of out) { removeFrom(p.revealed, t); toRemoved(p, t); log(`${nm}: ${CARDS[t.id].name} is put onto the Removed Zone.`); } });
+    for (const x of p.revealed.splice(0)) (a.rest === 'trash' ? p.trash : p.deck).push(x);
+    c.ctx.did = out.length > 0; io.view({ type: 'board' }); } };
+/* SWAP_HAND_REMOVED {match}: "swap a card from your Hand with a <match> card on your Removed Zone" (a swap is no Hand increase) */
+FX_ACTIONS.SWAP_HAND_REMOVED = { chk: a => kwKeys(a, ['match', 'asFamily']) && hasMatch(a.match) && (a.asFamily == null || typeof a.asFamily === 'string'), txt: () => 'swap a card from your Hand with a matching card on your Removed Zone',
+  cands: (c, a) => removedLocked(c.p) ? [] : c.p.removed.filter(x => !x.faceDown && fxMatch(CARDS[x.id], a.match)), can: (c, a) => c.p.hand.some(h => h !== c.src) && FX_ACTIONS.SWAP_HAND_REMOVED.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const p = c.p, nm = _pn(c), L = FX_ACTIONS.SWAP_HAND_REMOVED.cands(c, a), H = p.hand.filter(h => h !== c.src); c.ctx.did = false; if (!L.length || !H.length) return;
+    const wants = h => (CARDS[h.id].effects || []).some(e => e.trigger === 'SELF_REMOVED') ? 0 : 1;
+    const h = p.cpu ? H.slice().sort((x, y) => wants(x) - wants(y) || CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, H, `✨ ${nm}`, 'Choose the card from your Hand that goes onto the Removed Zone.'); if (!h) return;
+    const t = p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await chooseCard(c, L, `✨ ${nm}`, 'Choose the card on your Removed Zone that comes into your Hand.'); if (!t) return;
+    removeFrom(p.removed, t); p.hand.push(t); removeFrom(p.hand, h); await viaRemoved(c, 'swap', a, () => toRemoved(p, h)); c.ctx.did = true;
+    log(`${nm}: ${CARDS[h.id].name} (Hand) and ${CARDS[t.id].name} (Removed Zone) change places.`); io.view({ type: 'board' }); } };
+/* SELF_TO_REMOVED from the Field (a LEAVES effect) and OWN_FIELD_TO_REMOVED {match}: "put a <match> Spirit you control onto the Removed Zone" */
+{ const X = FX_ACTIONS.SELF_TO_REMOVED, run = X.run; X.run = async (c, a) => viaRemoved(c, c.trg === 'LEAVES' ? 'field' : null, a, () => run(c, a)); }
+FX_ACTIONS.OWN_FIELD_TO_REMOVED = { chk: a => kwKeys(a, ['match']) && hasMatch(a.match), txt: () => 'put a matching Spirit you control onto your Removed Zone',
+  cands: (c, a) => c.p.spirits.filter(t => !t.token && CARDS[t.id].type === 'Spirit' && fxMatch(CARDS[t.id], a.match, t)), can: (c, a) => FX_ACTIONS.OWN_FIELD_TO_REMOVED.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const L = FX_ACTIONS.OWN_FIELD_TO_REMOVED.cands(c, a); c.ctx.did = false; if (!L.length) return;
+    const wants = t => (CARDS[t.id].effects || []).some(e => e.trigger === 'SELF_REMOVED') ? 0 : 1, t = c.p.cpu ? L.slice().sort((x, y) => +(x === c.src) - +(y === c.src) || wants(x) - wants(y) || bpOf(x) - bpOf(y))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap the Spirit to put onto your Removed Zone (glowing).`); if (!t) return;
+    await viaRemoved(c, 'field', a, () => { removeSpirit(c.p, t, 'banished', false); const z = [c.p.trash, c.p.standby].find(q => q.includes(t)); if (z) { removeFrom(z, t); delete t.standbyTo; toRemoved(c.p, t); } }); c.ctx.did = c.p.removed.includes(t); if (!c.ctx.did) return; log(`${_pn(c)}: ${CARDS[t.id].name} is put onto the Removed Zone.`); io.view({ type: 'board' }); } };
+/* REMOVED_BURST: "you can immediately activate the following Burst" for this card on the Removed Zone; the locks on Burst activation hold for it too */
+FX_ACTIONS.REMOVED_BURST = { chk: a => kwKeys(a, []), txt: () => "activate this card's Burst at once", can: c => c.p.removed.includes(c.src) && !!CARDS[c.src.id].burst && !removedLocked(c.p) && G.noBurst !== c.p.key && G.noBurst !== 'both' && !burstLocked(c.p) && c.p.noBurstTurn !== G.turnNo && !burstKindLocked(c.p, c.src),
+  run: async c => { c.ctx.did = false; if (!FX_ACTIONS.REMOVED_BURST.can(c)) return; const p = c.p, i = p.removed.indexOf(c.src); p.removed.splice(i, 1); p.hand.push(c.src);
+    c.ctx.did = await maybeBurst1(p, CARDS[c.src.id].burst.when, { fromHand: c.src, force: true }); if (!c.ctx.did && p.hand.includes(c.src)) { removeFrom(p.hand, c.src); p.removed.splice(i, 0, c.src); } } };
+/* STATIC LIFE_FX_ONE {to:'self', if}: "your Life can only be reduced by one per turn by opposing effects", counted from the moment it is active (official Q&A BSC44-CX03); read by lifeLim (02zf) */
+STATIC_FLAGS.push('LIFE_FX_ONE');
+const lifeFxOneLeft = p => !G || !G.fxBy || G.fxBy === p.key || !fieldList(p).some(f => flagActive(p, 'LIFE_FX_ONE', f)) ? 99 : p.lifeFxOne === G.turnNo ? 0 : 1;
+/* SOUL_TO_COUNT: "put the Soul Core from your Reserve/Trash into the Count Area": Counters +1. shortcut: nothing takes it out of the Count Area again, when a card does */
+FX_ACTIONS.SOUL_TO_COUNT = { chk: a => kwKeys(a, []), txt: () => 'put the Soul Core from your Reserve/Trash into the Count Area', can: c => c.p.reserve.soul || c.p.trashCores.soul,
+  run: async c => { const p = c.p, z = p.reserve.soul ? 'reserve' : p.trashCores.soul ? 'trashCores' : null; c.ctx.did = false; if (!z) return; p[z].soul = false; p.soulCount = true; p.made++; p.void++; log(`${_pn(c)}: the Soul Core goes into the Count Area.`); await FX_ACTIONS.COUNTER.run(c, { do: 'COUNTER', n: 1 }); c.ctx.did = true; } };
+/* SUMMON_HAND max + diffStage: "summon up to N <match> cards with different Stage Names": the name without its ［...］ head */
+const stageName = i => CARDS[i.id].name.replace(/^\s*[\[［][^\]］]*[\]］]\s*/, '').toLowerCase();
+{ const X = FX_ACTIONS.SUMMON_HAND, { chk, run, txt } = X, rest = a => (({ max, diffStage, ...r }) => r)(a);
+  X.chk = a => ((a.max == null && a.diffStage == null) || (Number.isInteger(a.max) && a.max >= 2 && a.max <= 5 && a.diffStage === true && !a.pay && !a.many && (a.from == null || a.from === 'hand'))) && chk(rest(a));
+  X.txt = a => txt(rest(a)) + (a.max ? `, up to ${a.max} with different Stage Names` : '');
+  X.run = async (c, a) => { if (!a.max) return run(c, a); const p = c.p, used = new Set(), ok = t => p.hand.includes(t) && used.size < a.max && !used.has(stageName(t)) && (CARDS[t.id].type === 'Brave' ? canPlaceBraveFree : canPlaceFree)(p, t);
+    await placeMany(c, p.hand.filter(t => fxMatch(CARDS[t.id], a.match)), ok, async t => { const r = await summonFree(p, t); if (r) used.add(stageName(t)); return r; }, 'Choose a card to summon without paying the cost'); }; }
+/* REVEAL_PICK toTrash {match, n}: "and put up to n <match> cards among them into the Trash" */
+{ const X = FX_ACTIONS.REVEAL_PICK, { chk, txt } = X, rest = a => (({ toTrash, ...r }) => r)(a);
+  X.chk = a => (a.toTrash == null || (hasMatch(a.toTrash.match) && Number.isInteger(a.toTrash.n) && a.toTrash.n >= 1 && a.toTrash.n <= 5)) && chk(rest(a)); X.txt = a => txt(rest(a)) + (a.toTrash ? `, after up to ${a.toTrash.n} matching cards go to the Trash` : ''); }
+async function revealTrash(c, a, nm) {
+  for (let j = 0; j < a.toTrash.n; j++) { const u = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.toTrash.match)), `✨ ${nm}`, `Choose a revealed card to put into your Trash (${j + 1}/${a.toTrash.n}). Skip to stop.`, true); if (!u) return; removeFrom(c.p.revealed, u); c.p.trash.push(u); log(`${nm}: ${CARDS[u.id].name} goes to the Trash.`); } }
+/* STATIC IMMORTAL_FREE (once per turn, same name): "when you summon a card via your "Immortality"-named effect, you can summon it without paying the cost" (read by immortalOffer, 02j) */
+STATIC_FLAGS.push('IMMORTAL_FREE');
+function immortalFree(p) { for (const f of fieldList(p)) if (flagActive(p, 'IMMORTAL_FREE', f) && !(p.onceUsed && p.onceUsed['immortalfree:' + plainName(CARDS[f.id])] === G.turnNo)) return f; return null; }
+/* SWAP_HAND_DECK: "swap a card from your Hand with a card from your decktop or deckbottom": the Deck card is not seen before, and the Hand does not increase (official Q&A BSC50-010) */
+FX_ACTIONS.SWAP_HAND_DECK = { chk: a => kwKeys(a, []), txt: () => 'swap a card from your Hand with the card on the top or the bottom of your Deck', can: c => c.p.hand.length > 0 && c.p.deck.length > 0,
+  run: async c => { const p = c.p, nm = _pn(c); c.ctx.did = false; if (!p.hand.length || !p.deck.length) return;
+    const h = p.cpu ? p.hand.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, p.hand, `✨ ${nm}`, 'Choose the card from your Hand that goes into the Deck.'); if (!h) return;
+    const top = p.cpu || p.deck.length === 1 || (await ask({ title: `✨ ${esc(nm)}`, peek: true, html: 'Swap it with the card on the top or on the bottom of your Deck?', buttons: [{ label: 'Decktop', cls: 'primary', value: true }, { label: 'Deckbottom', cls: 'blue', value: false }] }, p.key)) !== false;
+    const t = top ? p.deck.shift() : p.deck.pop(); removeFrom(p.hand, h); p.hand.push(t); if (top) p.deck.unshift(h); else p.deck.push(h); c.ctx.did = true; log(`${nm}: a card from the Hand and the card on the deck${top ? 'top' : 'bottom'} change places.`); io.view({ type: 'board' }); } };
+/* UNBLOCKABLE_PICK all + match {type:'Brave'}: "all your Braves in Spirit condition can't be blocked during this turn" */
+{ const X = FX_ACTIONS.UNBLOCKABLE_PICK, { chk, can, run, txt } = X, br = a => !!a && a.all === true && !!a.match && a.match.type === 'Brave', L = c => c.p.spirits.filter(t => CARDS[t.id].type === 'Brave');
+  X.chk = a => br(a) ? kwKeys(a, ['all', 'match']) && kwKeys(a.match, ['type']) : chk(a); X.txt = a => br(a) ? "all your Braves in Spirit condition can't be blocked during this turn" : txt(a);
+  X.can = (c, a) => br(a) ? L(c).length > 0 : can(c, a);
+  X.run = async (c, a) => { if (!br(a)) return run(c, a); const T = L(c); turnAll(c, c.p.key, { sets: { noBlockTurn: 'turn' } }, { match: a.match }); for (const t of T) t.noBlockTurn = G.turnNo; c.ctx.did = T.length > 0; if (T.length) log(`${_pn(c)}: ${T.map(t => CARDS[t.id].name).join(', ')} can't be blocked during this turn.`); }; }

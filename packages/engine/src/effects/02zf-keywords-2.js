@@ -38,8 +38,8 @@ const FX_COND4 = {
 };
 Object.assign(FX_COND2, FX_COND4); for (const k of Object.keys(FX_COND4)) FX_COND_KEYS.add(k);
 /* LIFE_LIMIT {both?}: "during this turn, your Life can only be reduced by one": counted from now on, attacks, effects and own payments together (official Q&A BS49-017, BS63-086) */
-const lifeLim = p => p.lifeLim && G && p.lifeLim.t === G.turnNo && (p.lifeLim.b == null || p.lifeLim.b === G.battleNo) ? p.lifeLim.left : 99;
-const lifeLimUse = (p, m) => { if (m > 0 && lifeLim(p) < 99) p.lifeLim.left = Math.max(0, p.lifeLim.left - m); };
+const lifeLim = p => Math.min(lifeFxOneLeft(p), lifeLim0(p)), lifeLim0 = p => p.lifeLim && G && p.lifeLim.t === G.turnNo && (p.lifeLim.b == null || p.lifeLim.b === G.battleNo) ? p.lifeLim.left : 99;
+const lifeLimUse = (p, m) => { if (m > 0 && lifeFxOneLeft(p) < 99) p.lifeFxOne = G.turnNo; if (m > 0 && lifeLim0(p) < 99) p.lifeLim.left = Math.max(0, p.lifeLim.left - m); };
 FX_ACTIONS.LIFE_LIMIT = { chk: a => (a.both == null || a.both === true) && (a.battle == null || a.battle === true) && kwKeys(a, ["both", "battle"]), txt: a => `during this turn, ${a.both ? 'both players\' Life' : 'your Life'} can only be reduced by one`, can: () => true,
   run: async (c, a) => { for (const p of a.both ? [c.p, c.opp] : [c.p]) p.lifeLim = { t: G.turnNo, b: a.battle && lifeLim(p) > 1 ? G.battleNo : p.lifeLim && lifeLim(p) <= 1 ? p.lifeLim.b : null, left: Math.min(1, lifeLim(p)) }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${a.both ? 'both players\' Life' : poss(c.p) + ' Life'} can only be reduced by one this turn.`); io.view({ type: 'board' }); } };
 /* OPP_SUMMON_LOCK {costLe}: during this turn the opponent can't summon Spirits/Ultimates/Braves of that cost or less (BS33-004) */

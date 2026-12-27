@@ -81,6 +81,67 @@
   ]
  },
  {
+  "id": "BSC47-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Chronos"
+         ]
+        },
+        {
+         "family": [
+          "Chrownos"
+         ],
+         "keywordAny": [
+          "Rebirth",
+          "Zero Rebirth",
+          "Sortie Rebirth"
+         ]
+        }
+       ]
+      },
+      "toTrash": {
+       "match": {
+        "family": [
+         "Chrownos"
+        ]
+       },
+       "n": 2
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal five cards from your decktop. Among them, add a \"Chronos\", or a \"Chrownos\" family Rebirth card to the Hand, and send up to two \"Chrownos\" family cards to the Trash. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "handLe": 5
+    },
+    "raw": "While your Hand is five or less, your Hand is unaffected by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "BSC47-011",
   "brave": {
    "bp": 5000,
