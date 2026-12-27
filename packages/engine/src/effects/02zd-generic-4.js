@@ -55,3 +55,14 @@ const attackLifeOff = att => !!G && ['player', 'opponent'].some(k => { const o =
 /* a card with two or more Braves: which one the effect takes (the CPU takes the highest cost) */
 async function pickBrave(c, t) { const L = bravesOf(t); return L.length < 2 ? L[0] : c.p.cpu ? L.slice().sort((a, b) => CARDS[b.id].cost - CARDS[a.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Choose the Brave.'); }
 STATIC_FLAGS.push('BRAVE_LIMIT'); STATIC_PARSE.BRAVE_LIMIT = (e, o) => { if (!Number.isInteger(e.n) || e.n < 2 || e.n > 9) return '"n" is 2-9'; o.n = e.n; if (e.match) o.match = e.match; return null; };
+/* (Neo-)Core Charge condition: only Spirits count unless the condition names a Brave, Ultimate or Nexus (official Eternal manual, "Grandwalker Nexuses") */
+const coreChargeOK = (card, m) => (m.anyOf || [m]).some(x => (x.type || x.typeAny || card.type === 'Spirit') && fxMatch(card, x));
+/* VOID_TO_CARD spread: "put N cores from the Void to your Spirits" (not "to one of your Spirits"): a human places them one by one; the CPU puts all on one */
+{ const X = FX_ACTIONS.VOID_TO_CARD, chk = X.chk, run = X.run, rest = a => { const q = Object.assign({}, a); delete q.spread; return q; };
+  X.chk = a => (a.spread == null || (a.spread === true && /^any/.test(a.to || ''))) && chk(rest(a));
+  X.run = async (c, a) => {
+    if (!a.spread || c.p.cpu) return run(c, rest(a));
+    const n = a.perOppHandPairs ? Math.floor(c.opp.hand.length / 2) : a.perDistinctSoul ? new Set(c.p.soulState.map(x => x.id)).size : a.n, one = rest(a); delete one.perOppHandPairs; delete one.perDistinctSoul; one.n = 1; let m = 0;
+    for (let i = 0; i < n; i++) { c.ctx.put = 0; await run(c, one); if (!c.ctx.put) break; m += c.ctx.put; }
+    c.ctx.put = m; c.ctx.did = m > 0;
+  }; }

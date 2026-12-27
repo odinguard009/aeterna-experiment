@@ -81176,6 +81176,9 @@
   "note": "Hand-authored (Lane K priority list). High Speed Flash summon from Hand; summon effect once per turn.",
   "rcode": "C",
   "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ],
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -81210,7 +81213,8 @@
            "Grandwalker"
           ],
           "colorsGe": 2
-         }
+         },
+         "spread": true
         }
        ]
       ]
@@ -81232,9 +81236,6 @@
     "symbol": true,
     "color": true
    }
-  ],
-  "mechanics": [
-   "High Speed"
   ]
  },
  {

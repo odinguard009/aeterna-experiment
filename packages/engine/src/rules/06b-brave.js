@@ -63,7 +63,8 @@ function combineBrave(p, b, s, side) {             // from the Field (Spirit for
   removeFrom(p.hand, b); removeFrom(p.soulState, b);
   b.cores = 0; b.soul = false; b.exhausted = false; b.heavy = false; b.noAB = false; b.bpMod = 0; b.inSoulState = false; b.mirage = false;
   const two = isImagine(b) ? braveHosts(p, b) : [];
-  if (s.brave) (s.xb = s.xb || []).push(b); else s.brave = b; if (isImagine(b)) s.braveSide = two.length ? (two[0].braveSide === 'L' ? 'R' : 'L') : !rightFits(b, s) ? 'L' : !sideFits(b, s, 'L') ? 'R' : side || (G.cpuRev >= 5 ? braveAutoSide(b) : 'L');      // the second host takes the other side
+  if (isImagine(b)) s.braveSide = two.length ? (two[0].braveSide === 'L' ? 'R' : 'L') : !rightFits(b, s) ? 'L' : !sideFits(b, s, 'L') ? 'R' : side || (G.cpuRev >= 5 ? braveAutoSide(b) : 'L');      // the second host takes the other side; read before the Brave adds its cost
+  if (s.brave) (s.xb = s.xb || []).push(b); else s.brave = b;
   log(`${CARDS[b.id].name} combines with ${poss(p)} ${CARDS[s.id].name} (${nx ? 'Nexus Brave' : 'Brave +' + CARDS[b.id].brave.bp + ' BP'}).`);
 }
 /* Imagine slice 2 (cpuRev 5): the first host picks its side; a side effect (braveSide 'L' / 'R') runs only on the host on that side.
@@ -116,7 +117,7 @@ function exchangeTargets(p, f, b = f.brave) {
 const exchangeOK = (p, f, b, t, x) => !imagineTwo(p, t) && fitsWithout(b, t, x) && fitsWithout(x, f, b);
 function exchangeBrave(p, f, b, t, x) {
   if (x ? !exchangeOK(p, f, b, t, x) : !braveFits(b, t)) return false;
-  const put = (s, y) => { if (s.brave) (s.xb = s.xb || []).push(y); else s.brave = y; if (isImagine(y)) s.braveSide = rightFits(y, s) ? s.braveSide || 'L' : 'L'; }, ex = [f.exhausted, t.exhausted];
+  const put = (s, y) => { if (isImagine(y)) s.braveSide = !rightFits(y, s) ? 'L' : !sideFits(y, s, 'L') ? 'R' : braveAutoSide(y); if (s.brave) (s.xb = s.xb || []).push(y); else s.brave = y; }, ex = [f.exhausted, t.exhausted];
   dropBrave(f, b); if (x) { dropBrave(t, x); put(f, x); f.exhausted = ex[0] || ex[1]; } put(t, b); t.exhausted = ex[0] || ex[1];
   log(x ? `${CARDS[b.id].name} and ${CARDS[x.id].name} change places (${CARDS[f.id].name} / ${CARDS[t.id].name}).` : `${CARDS[b.id].name} moves from ${CARDS[f.id].name} to ${CARDS[t.id].name}.`);
   checkDepletion(p); return true;

@@ -29,13 +29,14 @@ test('B02 Contractor Nuadha: Contract Grandwalker Nexus (cost 2, one symbol), Re
   const r = await g.page.evaluate(i => { const c = BS.CARDS[i]; return [c.type, c.cost, c.symbols, c.contract, c.revive, c.levels.map(l => l.cores), c.families.includes('Grandwalker'), c.reduction]; }, NUA);
   assert.deepEqual(r, ['Nexus', 2, 1, true, true, [0, 4], true, { blue: 1 }]);
 });
+const NUA_ON = { t: 'N', name: ['SilverArmContractor'] };
 test('B03 the four Saga Braves carry the BP+ and the combine conditions read from cardrush-bs.jp', async () => {
   const r = await g.page.evaluate(L => L.map(i => BS.CARDS[i].brave), [SPEAR, RIFLE, SWORD, RAIL]);
   assert.deepEqual(r, [
-    { bp: 3000, family: ['Scalostle'], nexus: { name: ['Contractor Nuadha'] } },
-    { bp: 3000, costGe: 4, nexus: { name: ['Contractor Nuadha'] } },
-    { bp: 4000, costGe: 4, nexus: { name: ['Contractor Nuadha'] } },
-    { bp: 2000, family: ['Scalostle'], costGe: 4, nexus: { name: ['Contractor Nuadha'] } }]);
+    { bp: 3000, on: [{ t: 'S', fam: ['Scalostle'] }, NUA_ON] },
+    { bp: 3000, on: [{ t: 'S', costGe: 4 }, NUA_ON] },
+    { bp: 4000, on: [{ t: 'S', costGe: 4 }, NUA_ON] },
+    { bp: 2000, on: [{ t: 'S', fam: ['Scalostle'], costGe: 4 }, NUA_ON], free: { name: ['Contractor Nuadha'], mono: true, color: ['blue'] } }]);
 });
 test('B04 the prebuilt blue deck has 40 cards, is legal in Eternal and uses only pack cards', async () => {
   const r = await g.page.evaluate(() => { const d = BS.PREBUILT.find(x => x.id === 'blue'); const v = BS.validateDeck(d.cards, 'eternal'); return [v.total, v.errors, Object.keys(d.cards).every(i => !!BS.CARDS[i]), Object.keys(d.cards).length]; });
@@ -173,9 +174,9 @@ test('B33 Dian reveals but cannot summon when no Saga Brave is among the four ca
   const r = await ev(`const d = sp('${DIAN}', P, 1); for (const i of ['${T0}', '${T1}', '${T3}', '${T4}']) dk(i); await BS.fireFx(P, 'SUMMONED', d); return [ids(P.spirits), P.deck.length];`);
   assert.deepEqual(r, [[DIAN], 4]);
 });
-test('B34 Madea reveals four cards and deploys a Scalostle Spirit from them', async () => {
+test('B34 Madea reveals four cards and deploys a Nexus from them, never a Spirit (official text)', async () => {
   const r = await ev(`const m = sp('${MADEA}', P, 1); for (const i of ['${T0}', '${SCOUT}', '${T1}', '${T3}']) dk(i); await BS.fireFx(P, 'ATTACKS', m); return [ids(P.spirits), P.deck.length];`);
-  assert.deepEqual(r, [[MADEA, SCOUT], 3]);
+  assert.deepEqual(r, [[MADEA], 4]);
 });
 test('B35 Neo-Core Charge: a Cost 3+ Scalostle Spirit summoned -> Nuadha gives +1 counter (CPU builds the Count first)', async () => {
   const r = await ev(`const n = nx('${NUA}', P, 2); const s = sp('${SOLDIER}', P, 1); await BS.fireFx(P, 'SUMMONED', s); return [P.count, n.cores];`);

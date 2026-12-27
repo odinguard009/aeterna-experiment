@@ -136,7 +136,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       if (a.fresh && c.p.nexus.concat(c.p.spirits.filter(x => x.gpBp)).some(x => x !== c.src && nameOf(x) === nameOf(c.src))) { c.ctx.did = false; return; }      // v420 Oracle Core Charge: only when no same-named Grandwalker Nexus is controlled
       const top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); let k = 0;
-      for (const x of top) { c.p.trash.push(x); if (fxMatch(CARDS[x.id], a.match)) k++; }
+      for (const x of top) { c.p.trash.push(x); if (coreChargeOK(CARDS[x.id], a.match)) k++; }
       log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the Deck go to the Trash.`);
       for (const x of top.filter(y => CARDS[y.id].trashSoul && CARDS[c.src.id].name.includes('Contractor Mitra') && c.p.trash.includes(y)).slice(0, 1)) {      // e.g. Do: "when sent to the Trash from the Deck by Contractor Mitra, you can let it enter Soul State"
         const yes = c.p.cpu ? true : (await ask({ title: `✨ ${CARDS[x.id].name}`, peek: true, wide: true, html: 'It was sent to the Trash from your Deck. Let it enter Soul State?', cards: cardIds([x]), buttons: [{ label: 'Enter Soul State', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] }, c.p.key));

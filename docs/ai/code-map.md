@@ -116,8 +116,8 @@ turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, turnGrantAdd, turnGrant
 ## packages/engine/src/effects/02zc-generic-3.js (413 lines, ~13.7k tokens)
 zoneHas, zoneHears, banishInstead, banishSummonOffer, FROM_KINDS, KIND_ONLY, fromKind, kindSafe, UNDER_FROM, underZone, lvCompare, crushPlus, magicOnceKey, STATIC_PARSE, showUpStatics, showUpReady, showUpCards, cpuShowUp, lifeSafeCores, FX_NAMED_RE, fxNamed, noBlockSpec, noBlockHit, noBlockLv, nxLockBusy, nexusLocked, withMirage, burstLocked, allyAtkT, costPlusTurn, sumAlso, cardSyms, noColNow, cadvBurst, PIERCE_KIND, pierceFlag, atkCostLocked, destroyedSilent, nexusLeaves, LEFT_TRG, justLeft, returnBy
 
-## packages/engine/src/effects/02zd-generic-4.js (57 lines, ~1.6k tokens)
-lifeFxCap, attackLifeOff, pickBrave
+## packages/engine/src/effects/02zd-generic-4.js (68 lines, ~1.9k tokens)
+lifeFxCap, attackLifeOff, pickBrave, coreChargeOK
 
 ## packages/engine/src/core/03-imported-cards.js (280 lines, ~10k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
@@ -155,7 +155,7 @@ REFUSALS, MAIN_INTENTS, refusalOf
 ## packages/engine/src/rules/06-rules.js (630 lines, ~14.9k tokens) — RULES HELPERS
 fieldList, isGW, freeCores, freeTotal, totalCores, reserveTotal, minCores, isSpiritForm, isUlt, lvBase, lvNo, summonOK, cardUseLocked, ignoreSumCond, SUM_CARD, alsoTreated, alsoSyms, ultSymbolExtra, spare, coresAvailable, isCountLv, _tl3, treatLv3, TH_IDS, thIds, _th, treatHighest, _lp, lvPlusStatic, lvIndex, bpOf, bpMods, ocActive, TOKEN_SUPPLY, tokenIdsOf, prepareTokens, tokenCoreRoom, canSendToken, sendToken, tokenHome, symTurnCols, symZeroAllOn, symSetOn, attackSymbols, symAttrs, symbolAttrs, extraSymbolsOf, fieldSymbols, symbolsOn, reductionOf, noBlockActive, extraReduction, summonSymbols, hasExSym, handCostSet, summonTaxOf, summonDiscountOf, trashSymsOn, effCost, tributeList, canPlayCard, takeCores, payCost, checkDepletion, leaveEvent, removeSpirit, allyDiedHears, oppDiedHears, lostHeard, leaveStandby, releaseStandby, poss, who, keyDrawActive, drawKeyFirst, draw, handUp, summon, setBurst, fireBurstSet, mirageCost, mirageUsable, magicFx, magicFromTrash, magicFxAt, magicTrashOK, trashUseNexus, payTrashUse, magicSources, magicTargets, soulMagicHolder, soulMagicOK, soulMagicPick, magicUsable, magicText, magicWallNegate, castMagic, coreEv, coreEvN, addCore, removeCore, moveSoulTo, moveCore, swapSoul, returnSoul
 
-## packages/engine/src/rules/06b-brave.js (123 lines, ~3.2k tokens) — BRAVE (manual p. 34-38): combine, separate, direct summon, the Brave condition re-check and the Imagine Brave (two sides).
+## packages/engine/src/rules/06b-brave.js (124 lines, ~3.2k tokens) — BRAVE (manual p. 34-38): combine, separate, direct summon, the Brave condition re-check and the Imagine Brave (two sides).
 bravesOf, dropBrave, moveBraves, braveFree, braveLimit, braveRoom, braveBp, isImagine, braveHosts, imagineFree, hasSymbolColor, braveOn, sideFits, rightFits, braveFits, braveTargets, combineBrave, braveSideFx, braveAutoSide, askBraveSide, canSeparate, imagineTwo, separateBrave, braveAfford, braveSummon, braveRecheck, separateToTrash, fitsWithout, exchangeTargets, exchangeOK, exchangeBrave
 
 ## packages/engine/src/rules/06l-legacy.js (34 lines, ~0.7k tokens) — LEGACY (v0.69, moved out of 06-rules.js on 2026-11-08 to keep that part under 60 KB)

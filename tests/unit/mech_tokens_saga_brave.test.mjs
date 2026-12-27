@@ -207,9 +207,9 @@ test('K34 Yaj-Veda\'s Nexus Brave effect is not usable while it stands alone as 
   const r = await ev(`G.step = 5; const y = sp('BS76-060', P, 1); return BS.activatable(P, y, 'FLASH').length;`);
   assert.equal(r, 0);
 });
-test('K35 a destroyed braved Nexus takes its Brave to the Trash; separating gives Yaj-Veda Lv1 cores', async () => {
+test('K35 the Brave of a destroyed Nexus stays when its Lv1 cores are there, else it goes to the Trash too; separating gives Yaj-Veda Lv1 cores', async () => {
   const r = await ev(`const br = nx('SD69-CX01'), y = sp('BS76-060'); BS.combineBrave(P, y, br); const ok = BS.canSeparate(P, br); BS.separateBrave(P, br); const sep = [P.spirits.includes(y), y.cores, br.brave];
-    BS.combineBrave(P, y, br); BS.removeNexus(P, br, 'destroyed'); return [ok, sep, P.trash.map(x => x.id).sort()];`);
+    BS.combineBrave(P, y, br); P.reserve.n = 0; BS.removeNexus(P, br, 'destroyed'); return [ok, sep, P.trash.map(x => x.id).sort()];`);
   assert.deepEqual(r, [true, [true, 1, null], ['BS76-060', 'SD69-CX01']]);
 });
 

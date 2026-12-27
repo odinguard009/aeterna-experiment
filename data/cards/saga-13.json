@@ -2712,6 +2712,17 @@
    "9"
   ],
   "rcode": "R",
+  "contractAdvent": {
+   "family": [
+    "Thunder Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  },
   "effects": [
    {
     "trigger": "ADVENT",
@@ -2792,25 +2803,15 @@
        {
         "do": "VOID_TO_CARD",
         "n": 2,
-        "to": "anySpirit"
+        "to": "anySpirit",
+        "spread": true
        }
       ]
      }
     ],
     "raw": "During OC & During Advent [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit refreshes, and put two cores from the Void to any of your Spirits."
    }
-  ],
-  "contractAdvent": {
-   "family": [
-    "Thunder Contract"
-   ],
-   "counterGe": 3,
-   "turn": "EITHER"
-  },
-  "overCount": {
-   "count": 4,
-   "bp": 5000
-  }
+  ]
  },
  {
   "id": "BS60-032",
@@ -3664,6 +3665,12 @@
   "mechanics": [
    "Heavy Armor"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "bicon": [
+   "9"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -3675,7 +3682,8 @@
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "anySpirit"
+      "to": "anySpirit",
+      "spread": true
      },
      {
       "do": "REFRESH_SPIRIT",
@@ -3716,13 +3724,7 @@
      ]
     }
    }
-  ],
-  "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
-  "bicon": [
-   "9"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS60-042",
@@ -5787,6 +5789,12 @@
   "image": "BS60 067.png",
   "block": "60",
   "saga": 13,
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "bicon": [
+   "9"
+  ],
+  "rcode": "C",
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -5813,7 +5821,8 @@
          "blue"
         ]
        }
-      }
+      },
+      "spread": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) If you control any Blue Nexus, you can put two cores from the Void to any of your \"Proximate\" family Spirits."
@@ -5826,13 +5835,7 @@
      3
     ]
    }
-  ],
-  "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
-  "bicon": [
-   "9"
-  ],
-  "rcode": "C"
+  ]
  },
  {
   "id": "BS60-068",
@@ -5873,6 +5876,17 @@
    "9"
   ],
   "rcode": "R",
+  "contractAdvent": {
+   "family": [
+    "Azure Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 6,
+   "bp": 5000
+  },
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -5897,7 +5911,8 @@
       },
       "if": {
        "prev": true
-      }
+      },
+      "spread": true
      }
     ],
     "raw": "Flash - {{Contract Advent|Azure Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
@@ -5928,7 +5943,8 @@
       },
       "if": {
        "prev": true
-      }
+      },
+      "spread": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned/Advents) Destroy an opposing Cost 8 or less Spirit/Ultimate. This effect can't be prevented by opposing effects. When this effect destroys, put two cores from the Void to any of your \"Azure Wave\" family Spirits.",
@@ -5956,18 +5972,7 @@
     "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can destroy an opposing Spirit with the highest cost.",
     "spiritOnly": true
    }
-  ],
-  "contractAdvent": {
-   "family": [
-    "Azure Contract"
-   ],
-   "counterGe": 3,
-   "turn": "EITHER"
-  },
-  "overCount": {
-   "count": 6,
-   "bp": 5000
-  }
+  ]
  },
  {
   "id": "BS60-069",
@@ -6016,7 +6021,8 @@
       "do": "VOID_TO_CARD",
       "n": 2,
       "to": "anyCard",
-      "may": true
+      "may": true,
+      "spread": true
      },
      {
       "do": "VOID_TO_CARD",
@@ -19917,7 +19923,8 @@
         {
          "do": "VOID_TO_CARD",
          "n": 3,
-         "to": "anyNexus"
+         "to": "anyNexus",
+         "spread": true
         }
        ]
       ]
@@ -19946,7 +19953,8 @@
         {
          "do": "VOID_TO_CARD",
          "n": 3,
-         "to": "anyNexus"
+         "to": "anyNexus",
+         "spread": true
         }
        ]
       ]
@@ -31798,23 +31806,10 @@
     {
      "t": "S",
      "name": [
-      "Evangelion Local Specifications Provisional Unit-05",
-      "Evangelion New Unit-02 Alpha & Unit-08 Revised Gamma",
-      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha",
-      "Evangelion Production Model (WILLE Custom) Unit-08 Alpha -Sniper Rifle-",
-      "Evangelion Production Model (WILLE Custom) Unit-08 Beta",
-      "Evangelion Production Model (WILLE Custom) Unit-08 Beta -Sniper Rifle-",
-      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form",
-      "Evangelion Production Model (WILLE Custom) Unit-08 Beta Temporary Combat Form -Eiffel Tower-",
-      "Evangelion Provisional Unit-05 -Apostle Tracking-",
-      "Evangelion Provisional Unit-05 -The Spear of Longinus Basic Type (Pseudo-Restoration)-",
-      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Operation Yamato-",
-      "Evangelion Special Equipment for Extreme Space Adaption Supplementable Unit-08 Revised Gamma Temporary Two-Arm Reinforcement Specification -Weapons Container-",
-      "Evangelion Unit-08 Revised Gamma -Mark.09-A Devoured-",
-      "Evangelion Unit-08 Revised Gamma -Plus-Four-In-One-"
+      "Unit-05",
+      "Unit-08"
      ],
-     "costGe": 4,
-     "exact": true
+     "costGe": 4
     }
    ]
   },

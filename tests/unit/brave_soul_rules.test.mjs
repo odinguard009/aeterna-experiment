@@ -37,3 +37,13 @@ T('own effects do not give Soul State; a normal card never enters it; the "after
    for (const id of [con(), plain]) { clr(); P.burst = mkInst(def({ burst: { when: 'ALLY_DESTROYED', actions: [{ do: 'DRAW', n: 2 }] } })); put(P, id); await foe({ do: 'DESTROY' }); r.push(P.hand.length); }`, ['trash', 'trash', 0, 2]);
 T('pre-advent cards go to the same place as the card above them; a Contract card among them may enter Soul State',
   `for (const [u, a] of [[plain, { do: 'BOUNCE_OPP', kind: 'spirit', to: 'hand' }], [plain, { do: 'BOUNCE_OPP', kind: 'spirit', to: 'deckBottom' }], [con(), { do: 'BOUNCE_OPP', kind: 'spirit', to: 'hand' }], [con(), { do: 'DESTROY' }]]) { clr(); const x = put(P, plain), y = mkInst(u); x.under = [y]; await foe(a); r.push(where(x) + ',' + where(y)); }`, ['hand,hand', 'deck,deck', 'hand,soulState', 'trash,soulState']);
+
+T('Nuadha and Mitra decks: Core Charge counts Spirits only unless a type is named; Madea deploys a Nexus only; Musketeer also answers a battle; Paanch does not return an Ultimate; two cores may go to two Spirits',
+  `const top = (...i) => { P.deck = i.map(x => mkInst(x)).concat(cards(5)); }; clr(); top('BS74-072', fam('Awakened Dragon', { cost: 3 }), fam('Awakened Dragon', { cost: 2 })); const n = put(P, 'BS74-CX03', 0); await fire('SUMMONED', n); r.push(n.cores);
+   for (const t of ['Spirit', 'Nexus']) { clr(); P.reserve.n = 5; top(fam('Scalostle', { type: t, levels: [{ lv: 1, cores: 0, bp: 1000 }] })); await atk('BS72-050', 1); r.push(P.nexus.length + P.spirits.length - 1); }
+   for (const b of [1, 0]) { clr(); const x = put(P, 'BS71-CX03', 2), m = at(P, 'BS71-057', 2); if (b) m.brave = mkInst('BS71-063'); m.exhausted = true; await fireFx(P, 'BATTLE_WIN', m, { subject: m, attacking: true }); await flushBursts(); r.push(x.cores, m.exhausted); m.exhausted = true; await fireFx(P, 'BATTLE_WIN', m, { subject: m, attacking: true }); r.push(x.cores, m.exhausted); }
+   for (const o of [ult({ cost: 1 }), def({ cost: 1 })]) { clr(); put(O, o); await atk('BS74-043', 2); r.push(O.spirits.length); }`, [1, 0, 1, 3, false, 4, true, 2, true, 2, true, 1, 0]);
+test('VOID_TO_CARD spread: the player places the cores one by one', async () => {
+  let k = 0; const got = await run(PRE + X + "clr(); const a = put(P, plain), b = put(P, plain); await actRun({ p: P, opp: O, src: a, ctx: {} }, { do: 'VOID_TO_CARD', n: 2, to: 'anySpirit', spread: true }); return [a.cores, b.cores];", d => (d.uids && d.uids.length ? d.uids[k++ % d.uids.length] : undefined));
+  assert.equal(got[0] + got[1], 4); assert.equal(k, 2, 'two choices');
+});

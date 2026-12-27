@@ -776,9 +776,10 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
   - `hasNameAny` list entries that start with "!" are names that do not count (`["Siegwurm", "!Siegwurm-Nova"]`).
   - A name that ends in "［N］" (one or two digits) is the name without it during the game (official Q&A); deck limits keep the full name.
 
-### Schema 694 (v0.284.0)
+### Schema 694-695 (v0.284.0)
 
 - Card field `brave.on` = the printed combine condition as a list of alternatives `{t: 'S'|'U'|'SU'|'N', fam: [any], symbol: [any], colorAll: [all], ...match keys}` (N = Grandwalker Nexus); `brave.onL` = the Left side of an Imagine Brave; `brave.free: <match>` = not counted on such a card. Generated from the official Japanese texts for every Brave; it replaces `costGe`, `family`, `nexus`, ... (still read when `on` is missing).
+- `VOID_TO_CARD {spread}`: n cores to any matching cards, placed one by one.
 - STATIC `BRAVE_LIMIT {n, match, to}`: up to n Braves on this card / your matching cards. In code: `bravesOf(card)`, `dropBrave`, `moveBraves`; `card.brave` is the first one, `card.xb` holds the others.
 - Leaving the Field is one rule (`soulInstead`, `underLeave`, `shedBrave` in 02aa): pre-advent cards follow the card above them, a Contract card that leaves because of the opponent may enter Soul State, a Brave may stay.
 
