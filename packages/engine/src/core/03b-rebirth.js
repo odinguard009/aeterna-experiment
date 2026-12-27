@@ -23,7 +23,7 @@ function rebirthFlip(p, s) {
   const nm = CARDS[s.id].name; s.baseId = s.id; s.id = bid; s.flipTurn = G.turnNo; s.lv2Turn = false; s.lvHighTurn = false; s.lv1Turn = false;
   if (toSp) {
     removeFrom(p.nexus, s); p.spirits.push(s);
-    if (totalCores(s) < 1) { const src = soulSource(p); if (src === 'trash') p.trashCores.soul = false; else if (src === 'reserve') p.reserve.soul = false; else src.soul = false; s.soul = true; log(`${poss(p)} Soul Core is put onto ${CARDS[bid].name}.`); }
+    if (totalCores(s) < 1) { const src = soulSource(p); soulTake(p, src); s.soul = true; checkDepletion(p); log(`${poss(p)} Soul Core is put onto ${CARDS[bid].name}.`); }
   }
   if (CARDS[bid].type === 'Brave' && removeFrom(p.nexus, s)) p.spirits.push(s);      // stays in Spirit form (Lv1 costs no core) until rebirthJoin combines it
   G.rbN = (G.rbN || 0) + 1; log(`${poss(p)} ${nm} flips to ${CARDS[bid].name} (Rebirth).`); return true;

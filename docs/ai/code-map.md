@@ -38,8 +38,8 @@ DESTROY_LIMITS, FX_ACTIONS
 ## packages/engine/src/effects/02c-effects-parse.js (393 lines, ~14.8k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (529 lines, ~13.5k tokens)
-fxCan, FX_NOW, actionSpiritOnly, maySkip, runActions, runAct, subAct, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, exhaustHeard, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulFrom, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, manifestTargets, maniAlt, maniFree, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, onceWide, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, zoneActs, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
+## packages/engine/src/effects/02d-effects-resolve.js (540 lines, ~13.8k tokens)
+fxCan, FX_NOW, actionSpiritOnly, maySkip, runActions, runAct, subAct, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, exhaustHeard, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulFrom, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulCost, soulTake, soulOk, soulToNexus, manifestTargets, maniAlt, maniFree, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, onceWide, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, zoneActs, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/effects/02e-effects-removed.js (220 lines, ~6.2k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
 setHeavy, refreshOne, toRemoved, toBanished, fromHandRemoved, _nm, handSafe, handLocked, fxMore, pickOppSpirits, turnAll, turnAllStamp, turnAllSide, rumbleNOf
@@ -83,7 +83,7 @@ voidCore
 ## packages/engine/src/effects/02r-effects-actions-deck.js (150 lines, ~5.8k tokens)
 
 
-## packages/engine/src/effects/02s-effects-actions-soul.js (257 lines, ~7.8k tokens)
+## packages/engine/src/effects/02s-effects-actions-soul.js (258 lines, ~7.8k tokens)
 trashSoulToo, leaveHook, sealHolder
 
 ## packages/engine/src/effects/02t-effects-actions-opp.js (340 lines, ~10.2k tokens)
@@ -107,8 +107,8 @@ burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard,
 ## packages/engine/src/effects/02z-effects-khaos2.js (373 lines, ~11.3k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeDealt, lifeEachLeft, nexusGuarded, magicDiscount, cfam, ccolors, _csym, csymbols, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
-## packages/engine/src/effects/02za-generic-1.js (102 lines, ~3.1k tokens)
-advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, actCan, actRun, heavyBusy, heavyLocked
+## packages/engine/src/effects/02za-generic-1.js (124 lines, ~3.5k tokens)
+advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, actCan, bottomBusy, bottomOrder, actRun, actRun1, heavyBusy, heavyLocked
 
 ## packages/engine/src/effects/02zb-generic-2.js (512 lines, ~14.7k tokens)
 turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, turnGrantAdd, turnGrantsOn, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, bp0Scan, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, taxMagicCands, payTaxMagic, payTaxCore, legacyExFor, EITHER_OPS, eitherOwn, payBlockTax, freeRedSyms, clashGiven, instKeyword, NO_NEXUS, notNexus, alsoNamed, deckGuard

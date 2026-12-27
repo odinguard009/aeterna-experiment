@@ -201,18 +201,18 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| CONTRACT_FIELD_ADVENT | 114 |  |  |
-| CORE_ANY_FROM_ALLY | 96 | n | 02zj-keywords-5.js |
-| DECK_TO_TRASH_CORES | 117 | fresh, match, max, n, orCounter, pickToHand, void |  |
-| SEAL | 89 | family, from | 02zi-keywords-4.js, 02zm-keywords-8.js |
+| CONTRACT_FIELD_ADVENT | 115 |  |  |
+| CORE_ANY_FROM_ALLY | 97 | n | 02zj-keywords-5.js |
+| DECK_TO_TRASH_CORES | 118 | fresh, match, max, n, orCounter, pickToHand, void |  |
+| SEAL | 90 | family, from | 02zi-keywords-4.js, 02zm-keywords-8.js |
 | SOUL_AWAKEN | 61 |  |  |
 | SOUL_ENTER | 8 | extra, match, n, rest, src, upTo |  |
 | SOUL_RETURN | 38 | match |  |
 | SOUL_SUMMON | 46 | match, once, orReturn, pay, payN, reduceAll |  |
 | SOUL_TO_NEXUS | 78 | ask, match | 02zb-generic-2.js |
-| SOUL_TRASH_TO | 197 | match, self |  |
-| TRASH_CORES_TO | 151 | all, match, n, notAttacker, one, onlyCards, perDestroyed, thenDestroyNexus (+6) |  |
-| TRASH_SAFE_TURN | 244 | family |  |
+| SOUL_TRASH_TO | 198 | match, self |  |
+| TRASH_CORES_TO | 152 | all, match, n, notAttacker, one, onlyCards, perDestroyed, thenDestroyNexus (+6) |  |
+| TRASH_SAFE_TURN | 245 | family |  |
 
 ## effects/02t-effects-actions-opp.js (23)
 
@@ -446,12 +446,12 @@
 |---|---|---|---|
 | ADVENT_HAND | 33 | match, pay |  |
 | BP_SET | 8 | n |  |
-| EXTRA_DRAW_STEP | 78 |  |  |
-| EXTRA_REFRESH_STEP | 81 |  |  |
+| EXTRA_DRAW_STEP | 100 |  |  |
+| EXTRA_REFRESH_STEP | 103 |  |  |
 | OPP_CARD_LOCK_TURN | 4 | color, notColor |  |
 | OPP_HAND_DOWN_TO | 28 | n |  |
 | REVEAL_OPP_TOP_COUNTER | 17 | per |  |
-| SET_BURST_HAND | 95 |  |  |
+| SET_BURST_HAND | 117 |  |  |
 
 ## effects/02zb-generic-2.js (14)
 

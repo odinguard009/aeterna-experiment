@@ -415,7 +415,7 @@ let payBlockTax = async function (D, att, s) {                // true = the Spir
   if (!go) return false;
   if (q.kind === 'cost') { if (!(await payInvokeCost(D, s, { pay: q.pay }))) return false; }
   else if (q.kind === 'reserve') { const n = q.pay || 1; D.reserve.n -= n; D.trashCores.n += n; }
-  else D.spirits.filter(x => x !== s && !x.exhausted).sort((x, y) => bpOf(x) - bpOf(y))[0].exhausted = true;      // shortcut: the weakest other Spirit is exhausted automatically, offer a pick if a card needs it
+  else { const L = D.spirits.filter(x => x !== s && !x.exhausted).sort((x, y) => bpOf(x) - bpOf(y)); (D.cpu ? L[0] : await chooseCard({ p: D }, L, '🛡 Block cost', 'Choose the Spirit to exhaust.', false)).exhausted = true; }
   log(`${who(D)} ${D.cpu ? 'pays' : 'pay'} to block: ${verb}.`); io.view({ type: 'board' }); return true;
 }
 

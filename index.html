@@ -3561,7 +3561,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.283.0';
-const ENGINE_FP = '171871ee4a0d';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = '2b12258da605';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 /* official Q&A (CB24-053 and 174 more): during the game "X［2］" has the card name "X" (only deck building keeps them apart); a year such as ［1954］ belongs to the name */
 const plainName = card => card.name.replace(/\s*［\d{1,2}］\s*$/, ''), nameOf = i => plainName(CARDS[i.id]);
@@ -5163,7 +5163,7 @@ function soulCoreHolder(p, exceptUid) {
   const f = fieldList(p).find(x => x.soul && x.uid !== exceptUid && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1 || !p.cpu));
   return f || (p.lifeSoul && p.life > (p.cpu ? 2 : 1) && lifeLim(p) >= 1 ? 'life' : null);
 }
-const soulFrom = p => { const h = soulCoreHolder(p, null); return h === 'life' ? ' It leaves your Life (Life -1, the Seal ends).' : h && h !== 'reserve' && isSpiritForm(CARDS[h.id]) && spare(h) < 1 ? ` It leaves ${esc(CARDS[h.id].name)}, which is depleted.` : ''; };
+const soulFrom = p => soulCost(p, soulCoreHolder(p, null));
 function soulToTrash(p, holder) {
   if (holder === 'life') { const ok = lifeTake(p, 1, 'trash', true) > 0; if (ok && G.burstQ) G.burstQ.push({ key: p.key, when: 'LIFE_DECREASE', selfCost: true }); return ok; }      // manual, Text Changes Q4: the "after your Life is reduced" Burst answers
   if (holder === 'reserve') p.reserve.soul = false; else if (holder) holder.soul = false; else return false;
@@ -5206,12 +5206,23 @@ async function lifeTakeAsk(p, m, dest) {
 function soulSource(p) {
   if (p.trashCores.soul) return 'trash';
   if (p.reserve.soul) return 'reserve';
-  return fieldList(p).find(x => x.soul && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1)) || null;
+  const f = fieldList(p).find(x => x.soul && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1)); if (f || p.cpu || G.cpuRev < 9) return f || null;
+  return fieldList(p).find(x => x.soul) || (p.lifeSoul && p.life > 1 && lifeLim(p) >= 1 ? 'life' : null);      // "your Soul Core" is wherever it is: a human may deplete the Spirit that holds it or take it out of the Life
 }
+/* what a human loses when the Soul Core leaves this place ('' = nothing) */
+const soulCost = (p, h) => h === 'life' ? ' It leaves your Life (Life -1, the Seal ends).' : h && typeof h === 'object' && isSpiritForm(CARDS[h.id]) && spare(h) < 1 ? ` It leaves ${esc(CARDS[h.id].name)}, which is depleted.` : '';
+/* the Soul Core leaves its place for the new one the caller marks; false = it could not leave */
+function soulTake(p, h) {
+  if (h === 'life') { if (!soulToTrash(p, 'life')) return false; p.trashCores.soul = false; return true; }
+  if (h === 'trash') p.trashCores.soul = false; else if (h === 'reserve') p.reserve.soul = false; else if (h && h.soul) h.soul = false; else return false;
+  return true;
+}
+/* an effect without its own question asks before it costs a Spirit or a Life */
+const soulOk = async (p, src, h) => { const t = soulCost(p, h); return !t || p.cpu || await ask({ title: `✨ ${CARDS[src.id].name}`, peek: true, html: `Move your Soul Core?${t}`, buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key); };
 async function soulToNexus(p, t) {
   const src = soulSource(p); if (!src || !p.nexus.includes(t) || t.soul || src === t) return false;
-  if (src === 'trash') p.trashCores.soul = false; else if (src === 'reserve') p.reserve.soul = false; else src.soul = false;
-  t.soul = true; log(`${poss(p)} Soul Core is sent to ${CARDS[t.id].name}.`); io.view({ type: 'board' }); await wait(300);
+  if (!soulTake(p, src)) return false;
+  t.soul = true; log(`${poss(p)} Soul Core is sent to ${CARDS[t.id].name}.`); checkDepletion(p); io.view({ type: 'board' }); await wait(300);
   if (!G.over) await fireFx(p, 'SOUL_PLACED', t, { subject: t });
   if (!G.over && p.burst && !p.burst.mirage && CARDS[p.burst.id].burst && CARDS[p.burst.id].burst.also && CARDS[p.burst.id].burst.also.when === 'SOUL_PLACED') { await maybeBurst(p, 'SOUL_PLACED', { subject: t }); await flushBursts(); }      // v469 Archelon BS74-010: "when the Soul Core is sent to your Nexus, you can activate this set Burst"
   return true;
@@ -6006,7 +6017,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const T = FX_ACTIONS.SOUL_TO_NEXUS_THEN.targets(c, a), again = a.then.some(x => actCan(c, x));
       if (!soulSource(c.p) || !T.length) { c.ctx.did = false; return; }
-      const go = c.p.cpu ? again : await ask({ title: `✨ ${esc(_pn(c))}`, html: `Send your Soul Core to ${esc(CARDS[T[0].id].name)} and activate the effect once more?`,
+      const go = c.p.cpu ? again : await ask({ title: `✨ ${esc(_pn(c))}`, html: `Send your Soul Core to ${esc(CARDS[T[0].id].name)} and activate the effect once more?${soulCost(c.p, soulSource(c.p))}`,
         buttons: [{ label: 'Send the Soul Core', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key);
       if (!go || !(await soulToNexus(c.p, T[0]))) { c.ctx.did = false; return; }
       for (const x of a.then) { if (G.over) return; if (actCan(c, x)) await actRun(c, x); }
@@ -6216,7 +6227,7 @@ function highSpeedOK(p, inst) {
 }
 /* v465 card field flashSummon {counterGe?, nexus: match}: "Flash: (Once per Turn: Same Name) [if N counters,] by sending your Soul Core to a matching Nexus, summon this card from the Hand, treating all summon costs as paid". Returns the Nexus that receives the Soul Core. */
 function fsNexus(p, card) {
-  const f = card.flashSummon; if (f && f.voidCores) return p.nexus.find(n => n.cores >= f.voidCores && fxMatch(CARDS[n.id], f.nexus)) || null;      // v635 voidCores: "by sending N cores from any of your <Nexus> to the Void" (no once per turn); shortcut: the N cores come from one Nexus, the Soul Core is not counted
+  const f = card.flashSummon; if (f && f.voidCores) { const L = p.nexus.filter(n => n.cores > 0 && fxMatch(CARDS[n.id], f.nexus)); return L.reduce((n, x) => n + x.cores, 0) >= f.voidCores ? L.sort((x, y) => y.cores - x.cores)[0] : null; }      // v635 voidCores: "by sending N cores from any of your <Nexus> to the Void" (no once per turn), from the Nexus with the most cores on; the Soul Core stays
   if (f && f.fromNexus) return (f.counterGe && p.count < f.counterGe) || (p.fsOnce && p.fsOnce[card.name] === G.turnNo) ? null : p.nexus.find(n => n.soul && fxMatch(CARDS[n.id], f.nexus)) || null;      // fromNexus: the Soul Core moves from the Nexus onto this card
   if (!f || !soulSource(p) || (f.counterGe && p.count < f.counterGe) || (p.fsOnce && p.fsOnce[card.name] === G.turnNo)) return null;
   return p.nexus.find(n => !n.soul && fxMatch(CARDS[n.id], f.nexus)) || null;
@@ -6226,7 +6237,7 @@ async function highSpeedSummon(p, inst) {
   if (!highSpeedOK(p, inst)) return false;
   const card = CARDS[inst.id], fs = card.flashSummon ? fsNexus(p, card) : null, c0 = fs ? 0 : hsCost(p, card), bu = !fs && card.highSpeedBeds ? Math.min(c0, Math.max(0, c0 + hsCores(card) - reserveTotal(p))) : 0, c = c0 - bu; if (bu) useFungalBeds(p, card, bu); if (!fs) legacyPay(p, inst);
   if (card.highSpeedAny && !fs) { if (!(await summonPaid(p, inst, { costN: c0, hs: true }))) return false; if (card.highSpeedOnce) (p.hsOnce = p.hsOnce || {})[card.name] = G.turnNo; return true; }      // v675 "you can summon this card from the Hand" without High Speed: cores from anywhere
-  const fromN0 = fs && card.flashSummon.fromNexus, vc = fs && card.flashSummon.voidCores; if (vc) { fs.cores -= vc; log(`${poss(p)} ${CARDS[fs.id].name}: ${vc} cores are sent to the Void.`); } else if (fs) { (p.fsOnce = p.fsOnce || {})[card.name] = G.turnNo; if (fromN0) { fs.soul = false; log(`${poss(p)} Soul Core moves from ${CARDS[fs.id].name} to ${card.name}.`); } else await soulToNexus(p, fs); }
+  const fromN0 = fs && card.flashSummon.fromNexus, vc = fs && card.flashSummon.voidCores; if (vc) { let k = vc; for (const n of p.nexus.filter(n => n.cores > 0 && fxMatch(CARDS[n.id], card.flashSummon.nexus)).sort((x, y) => y.cores - x.cores)) { const m = Math.min(k, n.cores); if (m) log(`${poss(p)} ${CARDS[n.id].name}: ${m} core${m === 1 ? ' is' : 's are'} sent to the Void.`); n.cores -= m; k -= m; } } else if (fs) { (p.fsOnce = p.fsOnce || {})[card.name] = G.turnNo; if (fromN0) { fs.soul = false; log(`${poss(p)} Soul Core moves from ${CARDS[fs.id].name} to ${card.name}.`); } else await soulToNexus(p, fs); }
   if (card.highSpeedOnce) (p.hsOnce = p.hsOnce || {})[card.name] = G.turnNo;
   const fromN = Math.min(c, p.reserve.n), plan = { reserve: fromN, by: {}, rsoul: c > fromN, fsoul: null };
   removeFrom(p.hand, inst); inst.mirage = false;
@@ -8357,7 +8368,8 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const L = FX_ACTIONS.SOUL_TO_NEXUS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const nm = CARDS[c.src.id].name;
-      if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Send your Soul Core to your ' + esc(CARDS[L[0].id].name) + '?', buttons: [{ label: 'Send the Soul Core', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) { c.ctx.did = false; return; }
+      if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Send your Soul Core to your ' + esc(CARDS[L[0].id].name) + '?' + soulCost(c.p, soulSource(c.p)), buttons: [{ label: 'Send the Soul Core', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) { c.ctx.did = false; return; }
+      if (!a.ask && !(await soulOk(c.p, c.src, soulSource(c.p)))) { c.ctx.did = false; return; }
       const t = await fxPickTarget(c, L, `✨ <b>${esc(nm)}</b><br>Tap the Nexus that receives your Soul Core (glowing).`);
       if (!t || !(await soulToNexus(c.p, t))) { c.ctx.did = false; return; }
     } },
@@ -8365,7 +8377,7 @@ Object.assign(FX_ACTIONS, {
   SEAL: { chk: a => Object.keys(a).every(k => ['do', 'if', 'from', 'family'].includes(k)) && (a.from == null || a.from === 'self') && (a.family == null || (Array.isArray(a.family) && a.family.length > 0 && a.family.every(x => typeof x === 'string'))),
     txt: a => a && a.from === 'self' ? 'Seal: send the Soul Core from this Spirit to your Life' : a && a.family ? `Seal: send the Soul Core from your ${a.family.join('/')} family Spirit to your Life` : 'Seal: send your Soul Core to your Life',
     can: (c, a) => !isSealed(c.p) && sealHolder(c, a) !== null,      // v535 from:'self'; v0.254 family (Constellation Seal)
-    run: async (c, a) => { c.ctx.did = soulToLife(c.p, sealHolder(c, a)); io.view({ type: 'board' }); } },
+    run: async (c, a) => { const h = sealHolder(c, a); c.ctx.did = await soulOk(c.p, c.src, h) && soulToLife(c.p, h); checkDepletion(c.p); io.view({ type: 'board' }); } },
   /* v0.48 "Thunder God Bombardment" (BS76-X02): reveal n from the decktop; per card whose name contains one of names (case-sensitive,
      so "Z" is the capital letter of "Z"-named cards), send an opposing Life to the Reserve; the revealed cards go to the Hand */
   /* v196 "Target one of your Spirits. Put any number of cores from it to this Spirit" (Re Awaken); any number = every spare core of that one Spirit */
@@ -9931,9 +9943,9 @@ FX_ACTIONS.SOUL_CORE_TO_SELF = { chk: a => Object.keys(a).every(k => ['do', 'if'
   can: c => !!soulSource(c.p) && !c.src.soul && c.p.spirits.includes(c.src),
   run: async c => {
     c.ctx.did = false; if (!FX_ACTIONS.SOUL_CORE_TO_SELF.can(c)) return; const nm = CARDS[c.src.id].name, h = soulSource(c.p);
-    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Put your Soul Core on this Spirit?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) return;
-    if (h === 'trash') c.p.trashCores.soul = false; else if (h === 'reserve') c.p.reserve.soul = false; else h.soul = false;
-    c.src.soul = true; c.ctx.did = true; log(`${nm}: ${poss(c.p)} Soul Core is put on this Spirit.`); io.view({ type: 'board' });
+    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Put your Soul Core on this Spirit?' + soulCost(c.p, h), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) return;
+    if (!soulTake(c.p, h)) return;
+    c.src.soul = true; c.ctx.did = true; log(`${nm}: ${poss(c.p)} Soul Core is put on this Spirit.`); checkDepletion(c.p); io.view({ type: 'board' });
     await fireFx(c.p, 'SOUL_PLACED', c.src, { subject: c.src });
   } };
 
@@ -10690,9 +10702,9 @@ FX_ACTIONS.SOUL_DRIVE_VOID = { chk: a => hasMatch(a.match) && Number.isInteger(a
   can: c => soulSource(c.p) !== null,
   run: async (c, a) => { c.ctx.did = false; const src = soulSource(c.p); if (!src) return; const nm = CARDS[c.src.id].name;
     const L = c.p.nexus.filter(n => !n.soul && fxMatch(CARDS[n.id], a.match));
-    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: L.length ? `Soul Drive: send your Soul Core to ${esc(CARDS[L[0].id].name)}?` : 'Soul Drive: banish your Soul Core from the game?', buttons: [{ label: 'Soul Drive', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) return;
+    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: (L.length ? `Soul Drive: send your Soul Core to ${esc(CARDS[L[0].id].name)}?` : 'Soul Drive: banish your Soul Core from the game?') + soulCost(c.p, src), buttons: [{ label: 'Soul Drive', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) return;
     if (L.length) { if (!(await soulToNexus(c.p, L[0]))) return; }
-    else { if (src === 'trash') c.p.trashCores.soul = false; else if (src === 'reserve') c.p.reserve.soul = false; else src.soul = false; c.p.soulGone = true; log(`${poss(c.p)} Soul Core is banished from the game.`); io.view({ type: 'board' }); }
+    else { if (!soulTake(c.p, src)) return; c.p.soulGone = true; checkDepletion(c.p); log(`${poss(c.p)} Soul Core is banished from the game.`); io.view({ type: 'board' }); }
     c.ctx.did = true; await oppLifeToVoid(c, a.n, nm);
   } };
 
@@ -11281,7 +11293,29 @@ function chargeAction(c, a) {
 }
 /* has this action a target: checked with the same raised numbers as it runs with */
 function actCan(c, a) { const d = FX_ACTIONS[a.do], was = PIERCE; PIERCE = pierceOf(c, a); try { return !d.can || d.can(c, chargeAction(c, a)); } finally { PIERCE = was; } }
-async function actRun(c, a) { const was = PIERCE, un = G.fxUnprev; PIERCE = pierceOf(c, a); if (PIERCE && typeof PIERCE.by === 'string') G.fxUnprev = true; try { return await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { PIERCE = was; if (!was) G.fxUnprev = un; } }
+/* "return them to the deckbottom in any order": the player who uses the effect puts the cards that went there in order (one question, "Keep this order" first). The CPU keeps them as they are.
+   Opposing cards only when they lay open on the Field. Only the outermost action asks. */
+let bottomBusy = false;
+async function bottomOrder(c, run) {
+  if (bottomBusy || c.p.cpu || G.cpuRev < 9 || !c.src || !/any order/i.test(CARDS[c.src.id].text || '')) return run();
+  const at = [c.p, c.opp].map(q => ({ q, last: q.deck[q.deck.length - 1], open: q === c.p ? null : new Set(fieldList(q).flatMap(f => [f, ...bravesOf(f), ...(f.under || [])]).map(x => x.uid)) }));
+  bottomBusy = true; let r; try { r = await run(); } finally { bottomBusy = false; }
+  for (const { q, last, open } of at) {
+    if (G.over) break; const i = last ? q.deck.indexOf(last) : -1; if (i < 0) continue;
+    let L = q.deck.slice(i + 1); if (new Set(L.map(x => x.id)).size < 2 || (open && L.some(x => !open.has(x.uid)))) continue;
+    const out = [];
+    while (new Set(L.map(x => x.id)).size > 1) {
+      const ids = [...new Set(L.map(x => x.id))];
+      const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: `Order on the deckbottom: which card lies ${out.length ? 'next' : 'highest'}?`, cards: cardIds(ids), buttons: [{ label: 'Keep this order', cls: 'cancel', value: 'keep' }].concat(ids.map(x => ({ label: CARDS[x].name, cls: 'primary', value: x }))) }, c.p.key);
+      const t = L.find(x => x.id === v); if (!t) break;
+      out.push(t); L = L.filter(x => x !== t);
+    }
+    q.deck.splice(i + 1, q.deck.length, ...out, ...L);
+  }
+  return r;
+}
+async function actRun(c, a) { return bottomOrder(c, () => actRun1(c, a)); }
+async function actRun1(c, a) { const was = PIERCE, un = G.fxUnprev; PIERCE = pierceOf(c, a); if (PIERCE && typeof PIERCE.by === 'string') G.fxUnprev = true; try { return await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { PIERCE = was; if (!was) G.fxUnprev = un; } }
 /* v621 EXTRA_DRAW_STEP: "after the step ends, an extra Draw Step can occur (once)" — read by endAttackFx (07-turn) when your Attack Step ends this turn */
 FX_TRIGGER_TEXT.END_ATTACK = 'End of Your Attack Step';
 FX_ACTIONS.EXTRA_DRAW_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'after the Attack Step ends, an extra Draw Step occurs once', can: () => true,
@@ -11726,7 +11760,7 @@ let payBlockTax = async function (D, att, s) {                // true = the Spir
   if (!go) return false;
   if (q.kind === 'cost') { if (!(await payInvokeCost(D, s, { pay: q.pay }))) return false; }
   else if (q.kind === 'reserve') { const n = q.pay || 1; D.reserve.n -= n; D.trashCores.n += n; }
-  else D.spirits.filter(x => x !== s && !x.exhausted).sort((x, y) => bpOf(x) - bpOf(y))[0].exhausted = true;      // shortcut: the weakest other Spirit is exhausted automatically, offer a pick if a card needs it
+  else { const L = D.spirits.filter(x => x !== s && !x.exhausted).sort((x, y) => bpOf(x) - bpOf(y)); (D.cpu ? L[0] : await chooseCard({ p: D }, L, '🛡 Block cost', 'Choose the Spirit to exhaust.', false)).exhausted = true; }
   log(`${who(D)} ${D.cpu ? 'pays' : 'pay'} to block: ${verb}.`); io.view({ type: 'board' }); return true;
 }
 
@@ -14182,7 +14216,7 @@ function rebirthFlip(p, s) {
   const nm = CARDS[s.id].name; s.baseId = s.id; s.id = bid; s.flipTurn = G.turnNo; s.lv2Turn = false; s.lvHighTurn = false; s.lv1Turn = false;
   if (toSp) {
     removeFrom(p.nexus, s); p.spirits.push(s);
-    if (totalCores(s) < 1) { const src = soulSource(p); if (src === 'trash') p.trashCores.soul = false; else if (src === 'reserve') p.reserve.soul = false; else src.soul = false; s.soul = true; log(`${poss(p)} Soul Core is put onto ${CARDS[bid].name}.`); }
+    if (totalCores(s) < 1) { const src = soulSource(p); soulTake(p, src); s.soul = true; checkDepletion(p); log(`${poss(p)} Soul Core is put onto ${CARDS[bid].name}.`); }
   }
   if (CARDS[bid].type === 'Brave' && removeFrom(p.nexus, s)) p.spirits.push(s);      // stays in Spirit form (Lv1 costs no core) until rebirthJoin combines it
   G.rbN = (G.rbN || 0) + 1; log(`${poss(p)} ${nm} flips to ${CARDS[bid].name} (Rebirth).`); return true;
@@ -16379,7 +16413,7 @@ function battleEndAttack() {                          // v0.43 "when this battle
   G.attackEnded = G.turnNo; log('The battle ends, and with it the Attack Step.');
 }
 const attackStepOver = () => !!G && G.attackEnded === G.turnNo;
-async function doBattle(attKey, att) { try { G.eob = []; G.battleMagic = []; G.battleResolved = false; await doBattleInner(attKey, att); if (G && !G.over && G.eob && G.eob.length) await endOfBattle(); const a2 = G && G.attacker; if (a2 && !G.over && G.p[attKey].spirits.includes(a2)) await fireFx(G.p[attKey], 'ALLY_BATTLE_END', null, { subject: a2, attacker: a2 }); if (G && !G.over && G.battleMagic && G.battleMagic.length) await fireFxBoth([G.p[attKey], G.p[other(attKey)]].map(q => ({ owner: q, trigger: 'BATTLE_OVER', src: null, ctx: {} }))); } finally { if (G) { for (const q of [G.p.player, G.p.opponent]) for (const s of q.spirits) if (s.unaffB) { s.unaffB = false; s.unaffTurn = null; } G.eob = null; G.battleMagic = null; G.battleResolved = false; revertNexusSpirits(true); battleEndAttack(); G.attacker = null; G.blocker = null; G.noBurst = null; G.noBurstType = null; G.noFlash = null; for (const k of ['player', 'opponent']) for (const f of fieldList(G.p[k])) { f.symBattle = 0; f.symLockBattle = null; f.symLockN = 0; } } }
+async function doBattle(attKey, att) { try { G.eob = []; G.battleMagic = []; G.battleResolved = false; await doBattleInner(attKey, att); if (G && !G.over && G.eob && G.eob.length) await endOfBattle(); const a2 = G && G.attacker; if (a2 && !G.over && G.p[attKey].spirits.includes(a2)) await fireFx(G.p[attKey], 'ALLY_BATTLE_END', null, { subject: a2, attacker: a2 }); if (G && !G.over && G.battleMagic) await fireFxBoth([G.p[attKey], G.p[other(attKey)]].map(q => ({ owner: q, trigger: 'BATTLE_OVER', src: null, ctx: {} }))); } finally { if (G) { for (const q of [G.p.player, G.p.opponent]) for (const s of q.spirits) if (s.unaffB) { s.unaffB = false; s.unaffTurn = null; } G.eob = null; G.battleMagic = null; G.battleResolved = false; revertNexusSpirits(true); battleEndAttack(); G.attacker = null; G.blocker = null; G.noBurst = null; G.noBurstType = null; G.noFlash = null; for (const k of ['player', 'opponent']) for (const f of fieldList(G.p[k])) { f.symBattle = 0; f.symLockBattle = null; f.symLockN = 0; } } }
   if (G && !G.over && G.braveLater && G.braveLater.length) for (const e of G.braveLater.splice(0)) await braveStayOffer(G.p[e.key], e.inst, e.zone);      // BRAVE-LEAVE: a Brave that stayed and kept fighting is asked after the battle
 }
 async function doBattleInner(attKey, att) {

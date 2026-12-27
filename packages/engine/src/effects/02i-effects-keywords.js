@@ -19,7 +19,7 @@ function highSpeedOK(p, inst) {
 }
 /* v465 card field flashSummon {counterGe?, nexus: match}: "Flash: (Once per Turn: Same Name) [if N counters,] by sending your Soul Core to a matching Nexus, summon this card from the Hand, treating all summon costs as paid". Returns the Nexus that receives the Soul Core. */
 function fsNexus(p, card) {
-  const f = card.flashSummon; if (f && f.voidCores) return p.nexus.find(n => n.cores >= f.voidCores && fxMatch(CARDS[n.id], f.nexus)) || null;      // v635 voidCores: "by sending N cores from any of your <Nexus> to the Void" (no once per turn); shortcut: the N cores come from one Nexus, the Soul Core is not counted
+  const f = card.flashSummon; if (f && f.voidCores) { const L = p.nexus.filter(n => n.cores > 0 && fxMatch(CARDS[n.id], f.nexus)); return L.reduce((n, x) => n + x.cores, 0) >= f.voidCores ? L.sort((x, y) => y.cores - x.cores)[0] : null; }      // v635 voidCores: "by sending N cores from any of your <Nexus> to the Void" (no once per turn), from the Nexus with the most cores on; the Soul Core stays
   if (f && f.fromNexus) return (f.counterGe && p.count < f.counterGe) || (p.fsOnce && p.fsOnce[card.name] === G.turnNo) ? null : p.nexus.find(n => n.soul && fxMatch(CARDS[n.id], f.nexus)) || null;      // fromNexus: the Soul Core moves from the Nexus onto this card
   if (!f || !soulSource(p) || (f.counterGe && p.count < f.counterGe) || (p.fsOnce && p.fsOnce[card.name] === G.turnNo)) return null;
   return p.nexus.find(n => !n.soul && fxMatch(CARDS[n.id], f.nexus)) || null;
@@ -29,7 +29,7 @@ async function highSpeedSummon(p, inst) {
   if (!highSpeedOK(p, inst)) return false;
   const card = CARDS[inst.id], fs = card.flashSummon ? fsNexus(p, card) : null, c0 = fs ? 0 : hsCost(p, card), bu = !fs && card.highSpeedBeds ? Math.min(c0, Math.max(0, c0 + hsCores(card) - reserveTotal(p))) : 0, c = c0 - bu; if (bu) useFungalBeds(p, card, bu); if (!fs) legacyPay(p, inst);
   if (card.highSpeedAny && !fs) { if (!(await summonPaid(p, inst, { costN: c0, hs: true }))) return false; if (card.highSpeedOnce) (p.hsOnce = p.hsOnce || {})[card.name] = G.turnNo; return true; }      // v675 "you can summon this card from the Hand" without High Speed: cores from anywhere
-  const fromN0 = fs && card.flashSummon.fromNexus, vc = fs && card.flashSummon.voidCores; if (vc) { fs.cores -= vc; log(`${poss(p)} ${CARDS[fs.id].name}: ${vc} cores are sent to the Void.`); } else if (fs) { (p.fsOnce = p.fsOnce || {})[card.name] = G.turnNo; if (fromN0) { fs.soul = false; log(`${poss(p)} Soul Core moves from ${CARDS[fs.id].name} to ${card.name}.`); } else await soulToNexus(p, fs); }
+  const fromN0 = fs && card.flashSummon.fromNexus, vc = fs && card.flashSummon.voidCores; if (vc) { let k = vc; for (const n of p.nexus.filter(n => n.cores > 0 && fxMatch(CARDS[n.id], card.flashSummon.nexus)).sort((x, y) => y.cores - x.cores)) { const m = Math.min(k, n.cores); if (m) log(`${poss(p)} ${CARDS[n.id].name}: ${m} core${m === 1 ? ' is' : 's are'} sent to the Void.`); n.cores -= m; k -= m; } } else if (fs) { (p.fsOnce = p.fsOnce || {})[card.name] = G.turnNo; if (fromN0) { fs.soul = false; log(`${poss(p)} Soul Core moves from ${CARDS[fs.id].name} to ${card.name}.`); } else await soulToNexus(p, fs); }
   if (card.highSpeedOnce) (p.hsOnce = p.hsOnce || {})[card.name] = G.turnNo;
   const fromN = Math.min(c, p.reserve.n), plan = { reserve: fromN, by: {}, rsoul: c > fromN, fsoul: null };
   removeFrom(p.hand, inst); inst.mirage = false;

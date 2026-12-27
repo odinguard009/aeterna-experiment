@@ -81,7 +81,8 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const L = FX_ACTIONS.SOUL_TO_NEXUS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const nm = CARDS[c.src.id].name;
-      if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Send your Soul Core to your ' + esc(CARDS[L[0].id].name) + '?', buttons: [{ label: 'Send the Soul Core', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) { c.ctx.did = false; return; }
+      if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Send your Soul Core to your ' + esc(CARDS[L[0].id].name) + '?' + soulCost(c.p, soulSource(c.p)), buttons: [{ label: 'Send the Soul Core', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) { c.ctx.did = false; return; }
+      if (!a.ask && !(await soulOk(c.p, c.src, soulSource(c.p)))) { c.ctx.did = false; return; }
       const t = await fxPickTarget(c, L, `✨ <b>${esc(nm)}</b><br>Tap the Nexus that receives your Soul Core (glowing).`);
       if (!t || !(await soulToNexus(c.p, t))) { c.ctx.did = false; return; }
     } },
@@ -89,7 +90,7 @@ Object.assign(FX_ACTIONS, {
   SEAL: { chk: a => Object.keys(a).every(k => ['do', 'if', 'from', 'family'].includes(k)) && (a.from == null || a.from === 'self') && (a.family == null || (Array.isArray(a.family) && a.family.length > 0 && a.family.every(x => typeof x === 'string'))),
     txt: a => a && a.from === 'self' ? 'Seal: send the Soul Core from this Spirit to your Life' : a && a.family ? `Seal: send the Soul Core from your ${a.family.join('/')} family Spirit to your Life` : 'Seal: send your Soul Core to your Life',
     can: (c, a) => !isSealed(c.p) && sealHolder(c, a) !== null,      // v535 from:'self'; v0.254 family (Constellation Seal)
-    run: async (c, a) => { c.ctx.did = soulToLife(c.p, sealHolder(c, a)); io.view({ type: 'board' }); } },
+    run: async (c, a) => { const h = sealHolder(c, a); c.ctx.did = await soulOk(c.p, c.src, h) && soulToLife(c.p, h); checkDepletion(c.p); io.view({ type: 'board' }); } },
   /* v0.48 "Thunder God Bombardment" (BS76-X02): reveal n from the decktop; per card whose name contains one of names (case-sensitive,
      so "Z" is the capital letter of "Z"-named cards), send an opposing Life to the Reserve; the revealed cards go to the Hand */
   /* v196 "Target one of your Spirits. Put any number of cores from it to this Spirit" (Re Awaken); any number = every spare core of that one Spirit */

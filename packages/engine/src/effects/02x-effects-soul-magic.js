@@ -71,9 +71,9 @@ FX_ACTIONS.SOUL_CORE_TO_SELF = { chk: a => Object.keys(a).every(k => ['do', 'if'
   can: c => !!soulSource(c.p) && !c.src.soul && c.p.spirits.includes(c.src),
   run: async c => {
     c.ctx.did = false; if (!FX_ACTIONS.SOUL_CORE_TO_SELF.can(c)) return; const nm = CARDS[c.src.id].name, h = soulSource(c.p);
-    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Put your Soul Core on this Spirit?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) return;
-    if (h === 'trash') c.p.trashCores.soul = false; else if (h === 'reserve') c.p.reserve.soul = false; else h.soul = false;
-    c.src.soul = true; c.ctx.did = true; log(`${nm}: ${poss(c.p)} Soul Core is put on this Spirit.`); io.view({ type: 'board' });
+    if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Put your Soul Core on this Spirit?' + soulCost(c.p, h), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) return;
+    if (!soulTake(c.p, h)) return;
+    c.src.soul = true; c.ctx.did = true; log(`${nm}: ${poss(c.p)} Soul Core is put on this Spirit.`); checkDepletion(c.p); io.view({ type: 'board' });
     await fireFx(c.p, 'SOUL_PLACED', c.src, { subject: c.src });
   } };
 

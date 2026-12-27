@@ -238,7 +238,7 @@ function soulCoreHolder(p, exceptUid) {
   const f = fieldList(p).find(x => x.soul && x.uid !== exceptUid && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1 || !p.cpu));
   return f || (p.lifeSoul && p.life > (p.cpu ? 2 : 1) && lifeLim(p) >= 1 ? 'life' : null);
 }
-const soulFrom = p => { const h = soulCoreHolder(p, null); return h === 'life' ? ' It leaves your Life (Life -1, the Seal ends).' : h && h !== 'reserve' && isSpiritForm(CARDS[h.id]) && spare(h) < 1 ? ` It leaves ${esc(CARDS[h.id].name)}, which is depleted.` : ''; };
+const soulFrom = p => soulCost(p, soulCoreHolder(p, null));
 function soulToTrash(p, holder) {
   if (holder === 'life') { const ok = lifeTake(p, 1, 'trash', true) > 0; if (ok && G.burstQ) G.burstQ.push({ key: p.key, when: 'LIFE_DECREASE', selfCost: true }); return ok; }      // manual, Text Changes Q4: the "after your Life is reduced" Burst answers
   if (holder === 'reserve') p.reserve.soul = false; else if (holder) holder.soul = false; else return false;
@@ -281,12 +281,23 @@ async function lifeTakeAsk(p, m, dest) {
 function soulSource(p) {
   if (p.trashCores.soul) return 'trash';
   if (p.reserve.soul) return 'reserve';
-  return fieldList(p).find(x => x.soul && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1)) || null;
+  const f = fieldList(p).find(x => x.soul && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1)); if (f || p.cpu || G.cpuRev < 9) return f || null;
+  return fieldList(p).find(x => x.soul) || (p.lifeSoul && p.life > 1 && lifeLim(p) >= 1 ? 'life' : null);      // "your Soul Core" is wherever it is: a human may deplete the Spirit that holds it or take it out of the Life
 }
+/* what a human loses when the Soul Core leaves this place ('' = nothing) */
+const soulCost = (p, h) => h === 'life' ? ' It leaves your Life (Life -1, the Seal ends).' : h && typeof h === 'object' && isSpiritForm(CARDS[h.id]) && spare(h) < 1 ? ` It leaves ${esc(CARDS[h.id].name)}, which is depleted.` : '';
+/* the Soul Core leaves its place for the new one the caller marks; false = it could not leave */
+function soulTake(p, h) {
+  if (h === 'life') { if (!soulToTrash(p, 'life')) return false; p.trashCores.soul = false; return true; }
+  if (h === 'trash') p.trashCores.soul = false; else if (h === 'reserve') p.reserve.soul = false; else if (h && h.soul) h.soul = false; else return false;
+  return true;
+}
+/* an effect without its own question asks before it costs a Spirit or a Life */
+const soulOk = async (p, src, h) => { const t = soulCost(p, h); return !t || p.cpu || await ask({ title: `✨ ${CARDS[src.id].name}`, peek: true, html: `Move your Soul Core?${t}`, buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key); };
 async function soulToNexus(p, t) {
   const src = soulSource(p); if (!src || !p.nexus.includes(t) || t.soul || src === t) return false;
-  if (src === 'trash') p.trashCores.soul = false; else if (src === 'reserve') p.reserve.soul = false; else src.soul = false;
-  t.soul = true; log(`${poss(p)} Soul Core is sent to ${CARDS[t.id].name}.`); io.view({ type: 'board' }); await wait(300);
+  if (!soulTake(p, src)) return false;
+  t.soul = true; log(`${poss(p)} Soul Core is sent to ${CARDS[t.id].name}.`); checkDepletion(p); io.view({ type: 'board' }); await wait(300);
   if (!G.over) await fireFx(p, 'SOUL_PLACED', t, { subject: t });
   if (!G.over && p.burst && !p.burst.mirage && CARDS[p.burst.id].burst && CARDS[p.burst.id].burst.also && CARDS[p.burst.id].burst.also.when === 'SOUL_PLACED') { await maybeBurst(p, 'SOUL_PLACED', { subject: t }); await flushBursts(); }      // v469 Archelon BS74-010: "when the Soul Core is sent to your Nexus, you can activate this set Burst"
   return true;

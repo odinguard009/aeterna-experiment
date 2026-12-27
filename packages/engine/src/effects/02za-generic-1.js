@@ -72,7 +72,29 @@ function chargeAction(c, a) {
 }
 /* has this action a target: checked with the same raised numbers as it runs with */
 function actCan(c, a) { const d = FX_ACTIONS[a.do], was = PIERCE; PIERCE = pierceOf(c, a); try { return !d.can || d.can(c, chargeAction(c, a)); } finally { PIERCE = was; } }
-async function actRun(c, a) { const was = PIERCE, un = G.fxUnprev; PIERCE = pierceOf(c, a); if (PIERCE && typeof PIERCE.by === 'string') G.fxUnprev = true; try { return await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { PIERCE = was; if (!was) G.fxUnprev = un; } }
+/* "return them to the deckbottom in any order": the player who uses the effect puts the cards that went there in order (one question, "Keep this order" first). The CPU keeps them as they are.
+   Opposing cards only when they lay open on the Field. Only the outermost action asks. */
+let bottomBusy = false;
+async function bottomOrder(c, run) {
+  if (bottomBusy || c.p.cpu || G.cpuRev < 9 || !c.src || !/any order/i.test(CARDS[c.src.id].text || '')) return run();
+  const at = [c.p, c.opp].map(q => ({ q, last: q.deck[q.deck.length - 1], open: q === c.p ? null : new Set(fieldList(q).flatMap(f => [f, ...bravesOf(f), ...(f.under || [])]).map(x => x.uid)) }));
+  bottomBusy = true; let r; try { r = await run(); } finally { bottomBusy = false; }
+  for (const { q, last, open } of at) {
+    if (G.over) break; const i = last ? q.deck.indexOf(last) : -1; if (i < 0) continue;
+    let L = q.deck.slice(i + 1); if (new Set(L.map(x => x.id)).size < 2 || (open && L.some(x => !open.has(x.uid)))) continue;
+    const out = [];
+    while (new Set(L.map(x => x.id)).size > 1) {
+      const ids = [...new Set(L.map(x => x.id))];
+      const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: `Order on the deckbottom: which card lies ${out.length ? 'next' : 'highest'}?`, cards: cardIds(ids), buttons: [{ label: 'Keep this order', cls: 'cancel', value: 'keep' }].concat(ids.map(x => ({ label: CARDS[x].name, cls: 'primary', value: x }))) }, c.p.key);
+      const t = L.find(x => x.id === v); if (!t) break;
+      out.push(t); L = L.filter(x => x !== t);
+    }
+    q.deck.splice(i + 1, q.deck.length, ...out, ...L);
+  }
+  return r;
+}
+async function actRun(c, a) { return bottomOrder(c, () => actRun1(c, a)); }
+async function actRun1(c, a) { const was = PIERCE, un = G.fxUnprev; PIERCE = pierceOf(c, a); if (PIERCE && typeof PIERCE.by === 'string') G.fxUnprev = true; try { return await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { PIERCE = was; if (!was) G.fxUnprev = un; } }
 /* v621 EXTRA_DRAW_STEP: "after the step ends, an extra Draw Step can occur (once)" — read by endAttackFx (07-turn) when your Attack Step ends this turn */
 FX_TRIGGER_TEXT.END_ATTACK = 'End of Your Attack Step';
 FX_ACTIONS.EXTRA_DRAW_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'after the Attack Step ends, an extra Draw Step occurs once', can: () => true,

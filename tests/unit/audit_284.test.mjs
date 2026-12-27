@@ -52,3 +52,26 @@ test('AU-09 the CPU stacks by Flag Contract Advent onto its Contract Flag Nexus 
 test('AU-10 two copies of one card on the Field are told apart when an effect asks for one', async () => {
   await is(`const id = def({}); const a = put(P, id, 1), b = put(P, id, 4); b.exhausted = true; return (await chooseCard({ p: P }, [a, b], 'T', 'x', false)) === b;`, true, d => { const L = d.buttons || (d.cfg && d.cfg.buttons) || []; const x = L.find(y => /exhausted/.test(y.label)); return x ? x.value : L.length ? L[0].value : undefined; });
 });
+test('AU-11 "your Soul Core" is found on a Spirit it depletes and in the Life; a human is told and can refuse; the CPU keeps both', async () => {
+  const go = (where, yes, cpu) => [`G.cpuRev = 9; P.cpu = ${!!cpu}; P.reserve.soul = false; P.trashCores.soul = false; P.life = 4; P.lifeSoul = ${where === 'life'};
+    const nx = put(P, def({ type: 'Nexus', families: ['Grandwalker'], levels: [{ cores: 0 }] })); const s = put(P, def({ bp: 1000 }), 3), h = put(P, def({}), 1); if (${where === 'spirit'}) { h.soul = true; h.cores = 0; }
+    await FX_ACTIONS.SOUL_TO_NEXUS.run({ p: P, opp: O, src: s, ctx: {} }, { do: 'SOUL_TO_NEXUS', match: { type: 'Nexus' } }); return [!!nx.soul, P.life, P.spirits.includes(h), !!P.trashCores.soul];`,
+    d => { const L = d.buttons || (d.cfg && d.cfg.buttons) || []; const b = L.find(x => x.value === yes); return b ? b.value : undefined; }];
+  const c = async (a, want) => { const [code, dec] = a; await is(code, want, dec); };
+  await c(go('spirit', true), [true, 4, false, false]); await c(go('spirit', false), [false, 4, true, false]);
+  await c(go('life', true), [true, 3, true, false]); await c(go('life', false), [false, 4, true, false]);
+  await c(go('spirit', true, true), [false, 4, true, false]);
+});
+test('AU-12 "at the end of a battle" is heard after a battle without any Magic too', async () => {
+  await is(`const s = put(P, def({ bp: 5000, effects: [{ trigger: 'BATTLE_OVER', actions: [{ do: 'DRAW', n: 1 }] }] }), 1), n = P.hand.length; G.active = 'player'; G.step = 'attack'; O.spirits.length = 0; await doBattle('player', s); return P.hand.length - n;`, 1);
+});
+test('AU-13 "to the deckbottom in any order": the player orders the cards, may keep the order, and is not asked when the text names no order', async () => {
+  const go = (text, pick) => [`G.cpuRev = 9; const s = put(P, def({ text: '${text}' }), 1), a = def({ name: 'Aa' }), b = def({ name: 'Bb' }), c = def({ name: 'Cc' }); P.deck.unshift(...[a, b, c].map(mkInst)); const n = P.deck.length;
+    const old = FX_ACTIONS.DRAW.run; FX_ACTIONS.DRAW.run = async x => { for (let i = 0; i < 3; i++) x.p.deck.push(x.p.deck.shift()); }; try { await actRun({ p: P, opp: O, src: s, ctx: {} }, { do: 'DRAW', n: 1 }); } finally { FX_ACTIONS.DRAW.run = old; }
+    return [P.deck.length === n, P.deck.slice(-3).map(x => CARDS[x.id].name).join('')];`,
+    d => { const L = d.buttons || (d.cfg && d.cfg.buttons) || []; const x = pick.map(p => L.find(y => y.label === p)).find(Boolean); return x ? x.value : undefined; }];
+  const c = async (a, want) => { const [code, dec] = a; await is(code, want, dec); };
+  await c(go('Return them to the deckbottom in any order.', ['Cc', 'Bb']), [true, 'CcBbAa']);
+  await c(go('Return them to the deckbottom in any order.', ['Keep this order']), [true, 'AaBbCc']);
+  await c(go('Return them to the deckbottom.', ['Cc', 'Bb']), [true, 'AaBbCc']);
+});
