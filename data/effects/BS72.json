@@ -2501,7 +2501,18 @@
    "[LV1][LV2] Contract Skill: 2 [Your Main Step] (Once per Turn) Send two cores from this Nexus to the Void; your counters +2. Then reveal three cards from your decktop. Among them, you can pay one cost to summon a \"Devotee\"/\"Martial\" family Saga Brave card. Return any remaining cards to either the decktop or deckbottom.",
    "[LV2] Contract Field: This Nexus can brave with up to two Braves. Also, all your \"Martial\" family Spirits are treated as During Brave, and gain all the During Spirit Brave effects of all \"Devotee\"/\"Martial\" family Braves that are braved to this Nexus."
   ],
-  "contract": true
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 2
+   }
+  ]
  },
  {
   "id": "BS72-CX02",

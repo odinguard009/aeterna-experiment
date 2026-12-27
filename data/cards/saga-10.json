@@ -32593,7 +32593,6 @@
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks/Blocks)",
    "Once per turn, by paying three costs, refresh this Spirit. While braved to an exactly-named \"Radar Module\", the cost to be paid with this effect becomes one."
   ],
@@ -32601,6 +32600,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -32647,7 +32660,6 @@
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave",
    "Once per turn, when the opposing Hand is increased via an opposing effect, you can draw a card."
   ],
@@ -32655,6 +32667,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -32701,7 +32727,6 @@
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave {{ha|Red/Purple}}",
    "This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects.",
    "During Brave",
@@ -32711,6 +32736,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -32757,7 +32796,6 @@
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks)",
    "Return an opposing Spirit to the Hand. While braved to any exactly-named \"Rocket Module\", instead, return an opposing Spirit to the deckbottom."
   ],
@@ -32765,6 +32803,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -32811,7 +32863,6 @@
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks)",
    "This Spirit can't be blocked by opposing Cost 6 or less Spirits. While braved to any exactly-named \"Drill Module\", instead, this Spirit can't be blocked by opposing Spirits."
   ],
@@ -32819,6 +32870,20 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -37070,7 +37135,6 @@
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Blocks)",
    "When only the opposing Spirit is destroyed by BP comparison, send an opposing Life to their Reserve."
   ],
@@ -37078,6 +37142,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -37125,13 +37203,26 @@
   "residual": [
    "[LV1] (When Summoned)",
    "Return an opposing Spirit to the Hand, and put a core from the Void to your Reserve.",
-   "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves."
+   "During Brave"
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -37178,7 +37269,6 @@
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks/Blocks)",
    "At the end of battle, once per turn, this Spirit refreshes."
   ],
@@ -37186,6 +37276,20 @@
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {

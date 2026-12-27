@@ -19943,12 +19943,23 @@
    "[LV1][LV2] {{Catl|All Color}} (When Attacks)",
    "By sending (Soul Core)(Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts.",
    "[LV1][LV2]",
-   "This Spirit can brave with up to two Braves.",
    "When Braved [LV2] (When Battles)",
    "At the end of battle, once per turn, if this Spirit is braved with two Braves, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 2
+   }
+  ]
  },
  {
   "id": "BSC21-X03",

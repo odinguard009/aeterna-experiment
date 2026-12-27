@@ -5402,7 +5402,18 @@
    "12"
   ],
   "rcode": "Contract X",
-  "contract": true
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 2
+   }
+  ]
  },
  {
   "id": "BS72-CX02",
@@ -43600,7 +43611,20 @@
    "You can destroy any number of opposing Spirits/ Ultimates/ Nexuses/ Grandwalker Nexuses up to the number of Braves on this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XV"
+  "rcode": "XV",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
  },
  {
   "id": "BSC49-XV03",

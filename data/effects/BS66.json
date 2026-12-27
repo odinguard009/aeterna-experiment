@@ -2540,7 +2540,19 @@
   "overCount": {
    "count": 7,
    "bp": 10000
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 3
+   }
+  ]
  },
  {
   "id": "BS66-X02",

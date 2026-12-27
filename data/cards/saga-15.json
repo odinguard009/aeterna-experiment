@@ -29604,12 +29604,24 @@
    "[LV1][LV2][LV3] (When Summoned)",
    "You can summon a Yellow-only Brave card from your Hand, without paying the cost.",
    "[LV1][LV2][LV3]",
-   "This Spirit can brave with up to two Braves.",
    "[LV2][LV3] (Your Attack Step)",
    "When your CoZ12 Spirit attacks, during this turn, give an opposing Spirit -7000 BP, and destroy it when it is brought to 0 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
  },
  {
   "id": "BSC43-053",
@@ -43432,14 +43444,26 @@
   "residual": [
    "[Team: Legendoll]",
    "[LV1][LV2][LV3]",
-   "This Spirit can brave with up to two Braves.",
    "[LV1][LV2][LV3] (Your Main Step)",
    "All Yellow-only \"Exalted Sword\"/\"Thing\" family Brave cards in your Hand become Cost 2 ( (Yellow Core)).",
    "[LV2][LV3] (When Attacks)",
    "Return an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
  },
  {
   "id": "BSC46-035",
@@ -62234,7 +62258,6 @@
    "{{Burst|After your Life is reduced}}",
    "Draw two cards, then discard one card from your Hand. When this effect discards any \"Chemy\", destroy an opposing Cost 6 or less Spirit. After this effect resolves, summon this card without paying the cost.",
    "[LV1][LV2][LV3]",
-   "This Spirit can brave with up to two \"Chemy\" Braves.",
    "[LV2][LV3] (When Attacks)",
    "You can summon/deploy a \"Chemy\" from your Trash."
   ],
@@ -62242,6 +62265,24 @@
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "with": {
+     "name": [
+      "Chemy"
+     ]
+    }
+   }
   ]
  },
  {

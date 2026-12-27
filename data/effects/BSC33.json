@@ -1,5 +1,30 @@
 [
  {
+  "id": "BSC33-007",
+  "fxComplete": false,
+  "residual": [
+   "[Teams: Shiny Hearts/CoZ12]",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can summon up to two \"School Item\"/\"Flying Ship\" family Brave cards from your Hand, paying one cost for each.",
+   "[LV1][LV2][LV3]",
+   "During Brave [LV2][LV3] (When Attacks)",
+   "Once per turn, this Spirit can refresh."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
+ },
+ {
   "id": "BSC33-009",
   "fxComplete": true,
   "effects": [

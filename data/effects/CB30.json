@@ -2139,7 +2139,6 @@
    "Soul StateContract Pre-Advent/Spirit [LV1][LV2]",
    "The symbols of all your Spirit-condition \"Chemy\" Braves are fixed as one Blue symbol. Also, while you have five counters or more, the LV1 cost of all those Braves become 0.",
    "Contract Pre-Advent/Spirit [LV1][LV2]",
-   "This Spirit can brave with up to two \"Chemy\" Braves.",
    "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
    "Your counter +2. Then, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's."
   ],
@@ -2148,7 +2147,25 @@
    "bp": 3000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 2,
+    "caSrc": true,
+    "with": {
+     "name": [
+      "Chemy"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "CB30-X01",

@@ -19068,7 +19068,6 @@
    "Main - {{Accel|Cost 5 ( (Red Core) (Red Core) (Red Core) (Red Core))}}",
    "Summon any number of \"Exalted Sword\" family Rebirth Brave cards from your Hand, without paying the cost. After this effect resolves, put this card face-up beside your Hand.",
    "[LV1][LV2][LV3]",
-   "All your \"Fencer\" family Spirits can be braved with up to two Braves.",
    "[LV2][LV3] (When Attacks)",
    "You can destroy an opposing 15000 BP or less Spirit/Ultimate, and when you've done so, refresh this Spirit."
   ],
@@ -19076,6 +19075,25 @@
   "rcode": "CP",
   "mechanics": [
    "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer"
+     ]
+    }
+   }
   ]
  },
  {
@@ -33370,7 +33388,6 @@
    "[LV1][LV2][LV3] (When Advents)",
    "You can summon up to ten Cost 5 or less \"Exalted Sword\" family Brave cards from your Hand/Trash, without paying the cost.",
    "[LV1][LV2][LV3]",
-   "This Spirit can brave with up to two \"Exalted Sword\" family Braves.",
    "[LV2][LV3] Flash - (Your Attack Step)",
    "Once per turn, you can refresh every Brave Spirit you control."
   ],
@@ -33378,6 +33395,24 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "with": {
+     "family": [
+      "Exalted Sword"
+     ]
+    }
+   }
   ]
  },
  {
@@ -34763,7 +34798,6 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3]",
-   "This Spirit can brave with up to two Braves.",
    "[LV1][LV2][LV3] (When Attacks/Blocks)",
    "By discarding a card from your Hand, during this battle, this Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it.",
    "[LV2][LV3] (When Attacks)",
@@ -34773,6 +34807,19 @@
   "rcode": "C",
   "collab": [
    "Evangelion"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
   ]
  },
  {

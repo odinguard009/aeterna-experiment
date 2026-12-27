@@ -1251,6 +1251,36 @@
   ]
  },
  {
+  "id": "CB34-052",
+  "fxComplete": false,
+  "residual": [
+   "When your \"Gotchard\" attacks, if you have five counters or more, you can immediately activate this set card.",
+   "{{Burst|After your Life is reduced}}",
+   "Draw two cards, then discard one card from your Hand. When this effect discards any \"Chemy\", destroy an opposing Cost 6 or less Spirit. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2][LV3]",
+   "[LV2][LV3] (When Attacks)",
+   "You can summon/deploy a \"Chemy\" from your Trash."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "with": {
+     "name": [
+      "Chemy"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "CB34-053",
   "fxComplete": true,
   "burst": {

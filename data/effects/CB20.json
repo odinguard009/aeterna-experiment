@@ -102,5 +102,36 @@
    "During Brave (When Attacks)",
    "While braved to an originally Cost 6 or more Spirit, this Spirit gains an extra Red symbol."
   ]
+ },
+ {
+  "id": "CB20-X01",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Red & Fencer & Cost 6 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents)",
+   "You can summon up to ten Cost 5 or less \"Exalted Sword\" family Brave cards from your Hand/Trash, without paying the cost.",
+   "[LV1][LV2][LV3]",
+   "[LV2][LV3] Flash - (Your Attack Step)",
+   "Once per turn, you can refresh every Brave Spirit you control."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "with": {
+     "family": [
+      "Exalted Sword"
+     ]
+    }
+   }
+  ]
  }
 ]

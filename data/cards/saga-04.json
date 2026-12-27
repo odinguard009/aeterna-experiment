@@ -22375,12 +22375,28 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 10000 BP or less Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer"
+     ]
+    }
    }
   ],
   "fxComplete": false,
   "residual": [
    "This card is treated as having Charge.",
-   "[LV1][LV2][LV3] Every \"Fencer\" family Spirit you control can brave with up to two Braves.",
    "[LV1][LV2][LV3] (When Attacks) For each symbol on this Spirit, destroy an opposing 5000 BP or less Spirit.",
    "[LV3] Give every Red Spirit you control the effect: \"Charge Increase the limit of your non-Ultimate \"BP Destruction effects\" by +1000.\""
   ],

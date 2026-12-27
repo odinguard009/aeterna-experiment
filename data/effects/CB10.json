@@ -120,9 +120,22 @@
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Blocks)",
    "When only the opposing Spirit is destroyed by BP comparison, send an opposing Life to their Reserve."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -145,8 +158,21 @@
   "residual": [
    "[LV1] (When Summoned)",
    "Return an opposing Spirit to the Hand, and put a core from the Void to your Reserve.",
-   "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves."
+   "During Brave"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {
@@ -168,9 +194,22 @@
   "fxComplete": false,
   "residual": [
    "During Brave",
-   "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks/Blocks)",
    "At the end of battle, once per turn, this Spirit refreshes."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 4,
+    "braved": true,
+    "with": {
+     "name": [
+      "Module"
+     ]
+    }
+   }
   ]
  },
  {

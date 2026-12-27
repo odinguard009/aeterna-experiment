@@ -69,8 +69,10 @@ function buddyFits(p, card, t) {
   return [0, 1].some(i => is(card, i) && (!o || is(o, 1 - i)));
 }
 const buddyFree = p => [...new Set(p.spirits.flatMap(s => s.under || []))].filter(u => CARDS[u.id].buddy && buddyTops(p, u).length === 1);
+const advGain = (h, t) => CARDS[h.id].levels[0].bp > (CARDS[t.id].levels[0].bp || 0);      // the CPU's reason to stack: more BP (a Nexus has none)
+const nxCpu = p => !p.cpu || G.cpuRev >= 9;      // the CPU stacks onto a Nexus too since rules revision 9
 function soulAdvTargets(p, inst, spec, where, fits) {
-  const L = buddyFree(p).filter(b => !spec.advented && !spec.ult && fits(b) && buddyFits(p, inst, b)).concat(p.soulState.filter(x => x !== inst && (CARDS[x.id].caSoul || (spec.nexus && !p.cpu && CARDS[x.id].contract && CARDS[x.id].type === 'Nexus')) && !spec.advented && (CARDS[x.id].type === 'Ultimate') === !!spec.ult && fits(x)));
+  const L = buddyFree(p).filter(b => !spec.advented && !spec.ult && fits(b) && buddyFits(p, inst, b)).concat(p.soulState.filter(x => x !== inst && (CARDS[x.id].caSoul || (spec.nexus && nxCpu(p) && CARDS[x.id].contract && CARDS[x.id].type === 'Nexus')) && !spec.advented && (CARDS[x.id].type === 'Ultimate') === !!spec.ult && fits(x)));
   if (!L.length || !(where === 'fx' || spec.soulTo || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || advNexus(p, spec))) return [];
   const pool = p.reserve.n + fieldList(p).filter(x => !isGW(x)).reduce((n, x) => n + fieldSpare(x), 0) + (spec.soulTo ? 1 : 0);
   return pool >= minCores(CARDS[inst.id]) ? L : [];
@@ -82,7 +84,8 @@ function contractAdventTargets(p, inst, where) {
   if (spec.over || spec.rev) return overTargets(p, inst, spec);
   if (spec.soulTo && !p.reserve.soul && !p.trashCores.soul) return [];      // v425 UTadvent: the Soul Core comes from the Reserve/Trash and goes to the target
   const fits = sp => (spec.orContract && p.spirits.includes(sp) && !!CARDS[sp.id].contract && fxMatch(CARDS[sp.id], { type: 'Spirit', color: spec.orContract }, sp)) || ((spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && (!spec.name || fxMatch(CARDS[sp.id], { name: spec.name, notName: spec.notName }, sp)) && (!spec.color || fxMatch(CARDS[sp.id], { color: spec.color }, sp)) && advCost(p, sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp, true))));
-  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => isUlt(sp) === !!spec.ult && buddyFits(p, inst, sp) && (['Spirit', 'Ultimate'].includes(CARDS[sp.id].type) || !p.spirits.includes(sp) || flagActive(p, 'RELOAD', sp)) && (!spec.advented || (sp.under || []).length > 0) && (advAny(p, inst, sp) || fits(sp)) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec)))).concat(soulAdvTargets(p, inst, spec, where, fits));
+  const pool = p.reserve.n + fieldList(p).filter(x => !isGW(x)).reduce((n, x) => n + fieldSpare(x), 0), need = minCores(CARDS[inst.id]);
+  return p.spirits.concat(spec.nexus && nxCpu(p) ? p.nexus : []).filter(sp => (p.spirits.includes(sp) || totalCores(sp) >= need || (!!CARDS[sp.id].contract && pool >= need)) && isUlt(sp) === !!spec.ult && buddyFits(p, inst, sp) && (['Spirit', 'Ultimate'].includes(CARDS[sp.id].type) || !p.spirits.includes(sp) || flagActive(p, 'RELOAD', sp)) && (!spec.advented || (sp.under || []).length > 0) && (advAny(p, inst, sp) || fits(sp)) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec)))).concat(soulAdvTargets(p, inst, spec, where, fits));
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus || spec.orNexusName || spec.grand ? p.nexus.find(n => n.cores > 0 && isGW(n) && (spec.grand || (!!spec.orNexusName && fxMatch(CARDS[n.id], { name: spec.orNexusName }, n)) || (CARDS[n.id].families || []).includes(spec.orNexus))) || null : null;
@@ -113,10 +116,10 @@ async function doContractAdvent(p, adv, src, where) {
   adv.under = src.under.concat([src]); adv.caSrc = S.over || S.rev ? (advNamed(S, src) ? src : adv.under.find(u => advNamed(S, u))) : /contract advent/i.test(CARDS[adv.id].desc || '') ? src : null;      // v632 only a 《Contract Advent》 inherits [Contract Advent Source] effects, a plain 《Advent》 does not (manual PDF p. 55)
   src.underLv = onSoul ? 0 : lvNo(src); src.under = []; src.cores = 0; src.soul = false; src.exhausted = false; src.heavy = false; src.noAB = false; src.bpMod = 0;
   if (onSoul) { removeFrom(p.soulState, src); src.inSoulState = false; adv.exhausted = false; adv.summonedTurn = G.turnNo; adv.bpMod = 0; if (second) p.spirits.splice(p.spirits.findIndex(x => x.under.includes(src)) + 1, 0, adv); else p.spirits.push(adv); overCores(p, adv); }
-  else if (nx >= 0) { p.nexus.splice(nx, 1); p.spirits.push(adv); } else p.spirits[idx] = adv;
+  else if (nx >= 0) { p.nexus.splice(nx, 1); p.spirits.push(adv); if (CARDS[src.id].contract) overCores(p, adv); } else p.spirits[idx] = adv;
   if (src.brave) { moveBraves(src, adv); braveRecheck(p, adv); }
   log(`${who(p)} ${p.cpu ? 'performs' : 'perform'} ${CARDS[adv.id].contractAdvent.seal ? 'Seal ' : ''}Contract Advent${fromSoul ? ' from Soul State' : ''}: ${CARDS[adv.id].name} on ${CARDS[src.id].name}.`);
-  if (fromSoul || onSoul) await soulStateCores(p, adv);
+  if (fromSoul || onSoul || (nx >= 0 && CARDS[src.id].contract)) await soulStateCores(p, adv);      // a Contract Flag Nexus: any number of cores from the Field / Reserve, also while it is on the Field
   checkDepletion(p);
   io.view({ type: 'board' }); await wait(450);
   if (reload) await reloadJoin(p, adv, src);

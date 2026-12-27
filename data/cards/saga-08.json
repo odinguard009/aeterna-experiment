@@ -41450,7 +41450,6 @@
    "[LV1][LV2][LV3] (When Advents/Attacks)",
    "You can summon a Brave card from your Hand/Removed Zone, without paying the cost. When you've done so, refresh this Spirit.",
    "[LV1][LV2][LV3]",
-   "This Spirit can brave with up to four White Braves.",
    "During Brave [LV2][LV3] (When Attacks)",
    "Return an opposing Spirit/Ultimate to the deckbottom."
   ],
@@ -41458,6 +41457,22 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 4,
+    "with": {
+     "color": "white"
+    }
+   }
   ]
  },
  {

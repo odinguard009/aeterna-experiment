@@ -790,6 +790,27 @@
   ]
  },
  {
+  "id": "BS13-X01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] All your \"Galaxian\"/\"Astral Soul\" family Spirits can target and attack an opposing Spirit.",
+   "During Brave [LV3] (When Attacks) For each Brave on this Spirit, destroy an opposing 10000 BP or less Spirit."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
+ },
+ {
   "id": "BS13-X04",
   "mechanics": [
    "Heavy Armor"

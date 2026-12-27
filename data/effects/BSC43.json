@@ -629,6 +629,31 @@
   ]
  },
  {
+  "id": "BSC43-052",
+  "fxComplete": false,
+  "residual": [
+   "[Teams: CoZ12/Shiny Hearts]",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can summon a Yellow-only Brave card from your Hand, without paying the cost.",
+   "[LV1][LV2][LV3]",
+   "[LV2][LV3] (Your Attack Step)",
+   "When your CoZ12 Spirit attacks, during this turn, give an opposing Spirit -7000 BP, and destroy it when it is brought to 0 BP."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
+ },
+ {
   "id": "BSC43-053",
   "fxComplete": true,
   "effects": [

@@ -475,6 +475,31 @@
   }
  },
  {
+  "id": "BSC46-034",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Legendoll]",
+   "[LV1][LV2][LV3]",
+   "[LV1][LV2][LV3] (Your Main Step)",
+   "All Yellow-only \"Exalted Sword\"/\"Thing\" family Brave cards in your Hand become Cost 2 ( (Yellow Core)).",
+   "[LV2][LV3] (When Attacks)",
+   "Return an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's to the deckbottom."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
+ },
+ {
   "id": "BSC46-036",
   "fxComplete": true,
   "effects": [

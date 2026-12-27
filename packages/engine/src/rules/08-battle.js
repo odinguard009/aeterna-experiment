@@ -228,6 +228,23 @@ async function burstFlash(p, inst, ctx) {            // v0.47: ctx 'main' = "act
   await castMagic(p, ch); io.view({ type: 'board' });
   return true;
 }
+/** the effects a queued "destroyed / left / lost" event sets off, or null when the event needs its own step */
+function sameMoment(ev) {
+  const me = G.p[ev.key], foe = G.p[other(ev.key)], i = ev.inst, f = (owner, trigger, src, ctx) => ({ owner, trigger, src, ctx }), fx = !!(i && i.leftByFx);
+  switch (ev.type) {
+    case 'DESTROYED': return [f(me, 'DESTROYED', i, { subject: i, byOpp: !!ev.byOpp, byOppFx: !!ev.byOppFx, depl: !!ev.depl })];
+    case 'LEAVES': return [f(me, 'LEAVES', i, { subject: i, byOpp: true, byOppFx: !!ev.byOppFx })];
+    case 'ALLY_LEAVES': return [f(me, 'ALLY_LEAVES', i, { wv: ev.wv, subject: i, byOpp: true, byOppFx: ev.byOppFx })];
+    case 'DIED': return [f(me, 'ALLY_DIED', null, { wv: ev.wv, subject: i, byBattle: !!ev.byBattle, byOpp: !!ev.byOpp, byOppFx: fx })].concat([G.p.player, G.p.opponent].map(q => f(q, 'SPIRIT_DIED', null, { wv: ev.wv, subject: i, byBattle: !!ev.byBattle })));
+    case 'LOST': return [f(me, 'ALLY_LOST', null, { wv: ev.wv, subject: i, depl: !!ev.depl, byOpp: !!ev.byOpp, byOppFx: fx })];
+    case 'OPP_DIED': return [f(foe, 'OPP_DIED', i, { wv: ev.wv, subject: i, bp: ev.bp })];
+    case 'FXKILL': return [f(me, 'OPP_DESTROYED_FX', null, { wv: ev.wv, bp: ev.bp, fxSrc: ev.src, depl: !!ev.depl, victim: i })];
+    case 'NEXUS_DIED': return [f(me, 'ALLY_NEXUS_DESTROYED', i, { wv: ev.wv, subject: i, left: !!ev.left, byBattle: !!ev.byBattle, byOppFx: !!ev.byOppFx })];
+    case 'BATTLE_WIN': { const c = () => ({ subject: i, attacking: !!ev.att, victimId: ev.vic }); return [f(me, 'BATTLE_WIN', i, c()), f(me, 'ALLY_BATTLE_WIN', null, c())]; }
+    case 'DESTROYS': return [f(me, 'ALLY_DESTROYS', null, { attacker: i, subject: i })];
+    default: return null;
+  }
+}
 async function flushBursts() {                         // queued Bursts and events: "your Spirit was destroyed", "the opposing Hand increased", "an ally was lost"
   // v0.55.2 JP 17.0 revision notice item 6: a declared Burst resolves after every non-Burst triggered effect of the event,
   // so all queued events (When Destroyed, ally lost, opposing Hand increased, ...) run first; then the declared Bursts,
@@ -237,6 +254,11 @@ async function flushBursts() {                         // queued Bursts and even
     if (!G.evQ.length) {
       const k = G.burstQ.findIndex(q => q.key !== G.active), q = G.burstQ.splice(k < 0 ? 0 : k, 1)[0];
       await maybeBurst(G.p[q.key], q.when || 'ALLY_DESTROYED', { lost: q.inst, handN: q.handN, selfCost: q.selfCost }); continue;
+    }
+    if (G.cpuRev >= 9 && G.evQ.length > 1 && sameMoment(G.evQ[0])) {      // one moment = one pool: the turn player orders everything that waits (official manual: simultaneous effects)
+      const L = []; while (G.evQ.length && sameMoment(G.evQ[0])) L.push(G.evQ.shift());
+      await fireFxMulti(L.flatMap(sameMoment)); for (const e of L) { if (e.type === 'LOST') await muddyDraw(e); if (e.type === 'BATTLE_WIN') await winRiderRun(e); }
+      releaseStandby(false); continue;
     }
     const ev = G.evQ.shift();
     if (ev.type === 'FX') await fireFx(G.p[ev.key], ev.trig, ev.src, ev.ctx);      // 02zh

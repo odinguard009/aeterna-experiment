@@ -26725,12 +26725,24 @@
    "[LV1][LV2][LV3] (When Summoned)",
    "You can summon up to two \"School Item\"/\"Flying Ship\" family Brave cards from your Hand, paying one cost for each.",
    "[LV1][LV2][LV3]",
-   "This Spirit can Brave with up to two Braves.",
    "During Brave [LV2][LV3] (When Attacks)",
    "Once per turn, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
  },
  {
   "id": "BSC33-008",

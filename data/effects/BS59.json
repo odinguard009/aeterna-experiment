@@ -1260,12 +1260,30 @@
    "Main - {{Accel|Cost 5 ( (Red Core) (Red Core) (Red Core) (Red Core))}}",
    "Summon any number of \"Exalted Sword\" family Rebirth Brave cards from your Hand, without paying the cost. After this effect resolves, put this card face-up beside your Hand.",
    "[LV1][LV2][LV3]",
-   "All your \"Fencer\" family Spirits can be braved with up to two Braves.",
    "[LV2][LV3] (When Attacks)",
    "You can destroy an opposing 15000 BP or less Spirit/Ultimate, and when you've done so, refresh this Spirit."
   ],
   "mechanics": [
    "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer"
+     ]
+    }
+   }
   ]
  },
  {

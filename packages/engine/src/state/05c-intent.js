@@ -306,7 +306,7 @@ function cpuAnswer(seat, d) {
           const card = CARDS[h.id];
           if (card.manifest) { const T = manifestTargets(p, h); if (T.length) return { uid: h.uid, targetUid: T[0].uid }; }
           else if (card.contractAdvent) {
-            const T = contractAdventTargets(p, h, 'main').filter(t => CARDS[h.id].levels[0].bp > CARDS[t.id].levels[0].bp);
+            const T = contractAdventTargets(p, h, 'main').filter(t => advGain(h, t));
             if (T.length) return { uid: h.uid, targetUid: T.sort((a, b) => bpOf(b) - bpOf(a))[0].uid };
           }
         }

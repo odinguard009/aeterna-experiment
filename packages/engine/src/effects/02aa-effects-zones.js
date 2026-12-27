@@ -21,7 +21,15 @@ async function chooseCard(c, L, title, text, optional) {
   if (optional) buttons.push({ label: 'Skip', cls: 'cancel', value: null });
   const id = await ask({ title, peek: true, wide: true, html: text, cards: cardIds(ids), buttons }, c.p.key);
   if (id == null) return optional ? null : L[0];
-  return L.find(x => x.id === id) || L[0];
+  return whichCopy(c.p, L.filter(x => x.id === id), title) || L[0];
+}
+/* copies of one card on the Field that differ (cores, exhausted, Braves, ...): the player says which one */
+const copyText = x => `Lv${lvNo(x)}${isSpiritForm(CARDS[x.id]) ? ' · ' + bpOf(x) + ' BP' : ''} · ${totalCores(x)} core${totalCores(x) === 1 ? '' : 's'}${x.soul ? ' with the Soul Core' : ''}${x.exhausted ? ' · exhausted' : ''}${x.brave ? ' · braved with ' + bravesOf(x).map(b => CARDS[b.id].name).join(', ') : ''}${x === G.attacker ? ' · attacking' : ''}`;
+async function whichCopy(p, L, title) {
+  const F = L.filter(x => fieldList(G.p.player).includes(x) || fieldList(G.p.opponent).includes(x)), T = [...new Set(F.map(copyText))];
+  if (F.length < 2 || T.length < 2) return L[0];
+  const v = await ask({ title, peek: true, html: `Which ${esc(CARDS[L[0].id].name)}?`, buttons: T.map((t, i) => ({ label: t, cls: 'primary', value: i })) }, p.key);
+  return F.find(x => copyText(x) === T[v]) || L[0];
 }
 /* Leaving the Field (official Eternal manual, "Advent" and "Contract Cards"): the pre-advent cards go to the same place as the card above them; a Contract card that leaves
    because of the opponent (destroyed, depleted, returned, banished; Spirit, Ultimate or Nexus; also one under an Advent) may enter Soul State instead.

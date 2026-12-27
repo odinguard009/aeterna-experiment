@@ -270,6 +270,32 @@
   }
  },
  {
+  "id": "PB46-X01",
+  "fxComplete": false,
+  "residual": [
+   "While you have ten counters or more, for each \"Taros\" in your Removed Zone, this card in Hand/Removed Zone gets -1 cost.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks) You can summon up to two \"Taros\" from your Hand/Removed Zone, without paying the cost.",
+   "[LV1][LV2][LV3] This Spirit can brave with up to four White Braves, and while braved to four Braves, this Spirit is unaffected by opposing effects.",
+   "During Brave [LV2][LV3] (When Attacks) For each Brave this Spirit has, return an opposing Spirit/Ultimate/Nexus to the deckbottom."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 4,
+    "with": {
+     "color": "white"
+    }
+   }
+  ]
+ },
+ {
   "id": "PB46-X02",
   "fxComplete": false,
   "residual": [

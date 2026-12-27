@@ -53,6 +53,30 @@
   ]
  },
  {
+  "id": "CB21-022",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3]",
+   "[LV1][LV2][LV3] (When Attacks/Blocks)",
+   "By discarding a card from your Hand, during this battle, this Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it.",
+   "[LV2][LV3] (When Attacks)",
+   "Send a core from any opposing Spirit to the Reserve. For each Brave on this Spirit, this effect sends +1 core to the Reserve."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
+ },
+ {
   "id": "CB21-038",
   "brave": {
    "bp": 5000,

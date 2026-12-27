@@ -346,7 +346,7 @@ async function cpuAdvents(p) {
       const card = CARDS[h.id];
       let Mt = null, Ct = null;
       if (card.manifest) Mt = manifestTargets(p, h);
-      else if (card.contractAdvent) Ct = contractAdventTargets(p, h, 'main').filter(t => CARDS[h.id].levels[0].bp > CARDS[t.id].levels[0].bp);
+      else if (card.contractAdvent) Ct = contractAdventTargets(p, h, 'main').filter(t => advGain(h, t));
       if (Mt && Mt.length) {
         const v = await portCpu(p.key, 'advent', [h.uid]);                // v0.105.0 (M6 step 3): the host's cpuAnswer re-derives {uid, targetUid}
         const tg = v && v.uid === h.uid && v.targetUid != null ? Mt.find(t => t.uid === v.targetUid) : null;

@@ -2281,5 +2281,30 @@
     }
    }
   }
+ },
+ {
+  "id": "BSC49-XV02",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3]",
+   "This Spirit can brave with up to two Braves. Also, while braved to two Braves, this Spirit's life reduction can't be prevented by opposing White effects.",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Destroy any number of opposing Spirits/Ultimates up to a total of 15000 BP. For each Brave on this Spirit, increase the limit of this \"BP Destruction Effect\" by +5000.",
+   "During Brave [LV2][LV3] (When Attacks)",
+   "You can destroy any number of opposing Spirits/ Ultimates/ Nexuses/ Grandwalker Nexuses up to the number of Braves on this Spirit."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   }
+  ]
  }
 ]

@@ -163,6 +163,29 @@
   ]
  },
  {
+  "id": "BSC21-X02",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Catl|All Color}} (When Attacks)",
+   "By sending (Soul Core)(Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts.",
+   "[LV1][LV2]",
+   "When Braved [LV2] (When Battles)",
+   "At the end of battle, once per turn, if this Spirit is braved with two Braves, refresh this Spirit."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 2
+   }
+  ]
+ },
+ {
   "id": "BSC21-X04",
   "brave": {
    "bp": 6000,

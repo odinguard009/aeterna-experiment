@@ -31,3 +31,24 @@ test('AU-06 BS75-073 Burst: the returned card\'s Lv1 BP is the limit; without a 
   for (const [name, want] of [['Wurm Two', true], ['Other', false]])
     await is(`const s = put(O, def({})); G.active = 'opponent'; G.step = STEPS.indexOf('ATTACK'); G.attacker = s; P.hand = [mkInst(def({ name: '${name}' }))]; await cast('BS75-073', {}); return !!G.endAttackAfter;`, want);
 });
+const ask = pick => d => (d.kind === 'ask' || d.buttons ? pick(d) : undefined);
+test('AU-07 "up to four White Braves": a White Brave joins, another colour does not; without the effect one Brave only', async () => {
+  for (const [id, col, want] of [['CB04-X06', 'white', true], ['CB04-X06', 'red', false], ['BS13-X01', 'red', true], [null, 'white', false]])
+    await is(`const br = c => mkInst(def({ type: 'Brave', color: c, brave: { bp: 1000, on: [{ t: 'S' }] } })); const s = ${id ? `at(P, '${id}', 1)` : 'put(P, def({}), 3)'}; s.brave = br('white'); return braveRoom(br('${col}'), s);`, want);
+});
+test('AU-08 effects of one moment wait together: the turn player\'s own effects come first, whichever event was queued first', async () => {
+  const fx = t => `effects: [{ trigger: '${t}', actions: [{ do: 'DRAW', n: 1 }] }]`;
+  await is(`G.cpuRev = 9; const log = []; const o = def({ ${fx('DESTROYED')} }), m = def({ ${fx('OPP_DIED')} }); const v = put(O, o, 1); put(P, m, 1);
+    G.active = 'player'; const n = () => [P.hand.length, O.hand.length]; const L = []; const old = FX_ACTIONS.DRAW.run; FX_ACTIONS.DRAW.run = async (c, a) => { L.push(c.p.key); return old(c, a); };
+    try { removeSpirit(O, v, 'destroyed', true); await flushBursts(); } finally { FX_ACTIONS.DRAW.run = old; } return [L, n()];`, [['player', 'opponent'], [1, 1]]);
+});
+test('AU-09 the CPU stacks by Flag Contract Advent onto its Contract Flag Nexus with cores of the Reserve', async () => {
+  await is(`G.cpuRev = 9; O.reserve.soul = true; O.reserve.n = 3; P.reserve.n = 0; const nx = mkInst(def({ type: 'Nexus', contract: true, families: ['Flag Test'], levels: [{ cores: 0 }] })); O.nexus.push(nx);
+    const a = mkInst(def({ bp: 5000, contractAdvent: { family: 'Flag Test', turn: 'YOURS', nexus: true } })); O.hand.push(a); G.active = 'opponent'; O.cpu = true; await cpuAdvents(O);
+    return [O.spirits.includes(a), O.nexus.length, a.under.includes(nx), a.cores > 0];`, [true, 0, true, true]);
+  await is(`G.cpuRev = 9; O.reserve.soul = true; O.reserve.n = 0; const nx = mkInst(def({ type: 'Nexus', contract: true, families: ['Flag Test'], levels: [{ cores: 0 }] })); O.nexus.push(nx);
+    const a = mkInst(def({ bp: 5000, contractAdvent: { family: 'Flag Test', turn: 'YOURS', nexus: true } })); O.hand.push(a); G.active = 'opponent'; return contractAdventTargets(O, a, 'main').length;`, 0);
+});
+test('AU-10 two copies of one card on the Field are told apart when an effect asks for one', async () => {
+  await is(`const id = def({}); const a = put(P, id, 1), b = put(P, id, 4); b.exhausted = true; return (await chooseCard({ p: P }, [a, b], 'T', 'x', false)) === b;`, true, d => { const L = d.buttons || (d.cfg && d.cfg.buttons) || []; const x = L.find(y => /exhausted/.test(y.label)); return x ? x.value : L.length ? L[0].value : undefined; });
+});

@@ -166,6 +166,34 @@
   ]
  },
  {
+  "id": "SD44-X01",
+  "fxComplete": false,
+  "residual": [
+   "While your Life is three or less, this card becomes Cost 6.",
+   "[LV1][LV2][LV3] (Your Turn) When any opposing Spirit is destroyed, this Spirit refreshes.",
+   "[LV2][LV3] (When Attacks) Destroy an opposing 15000 BP or less Spirit. Also, while you control any Red Grandwalker Nexus, this Spirit gains an extra Red symbol."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Fencer"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "SD44-X02",
   "fxComplete": false,
   "residual": [

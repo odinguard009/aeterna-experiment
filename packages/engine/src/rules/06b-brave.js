@@ -9,15 +9,16 @@ function dropBrave(s, b) { if (s.brave === b || b == null) s.brave = (s.xb && s.
 function moveBraves(from, to) { to.brave = from.brave; to.xb = from.xb; to.braveSide = from.braveSide; from.brave = null; from.xb = undefined; }
 const braveFree = (b, s) => { const f = CARDS[b.id].brave && CARDS[b.id].brave.free; if (!f) return false; if (!f.with) return fxMatch(CARDS[s.id], f, s);
   const L = bravesOf(s).filter(x => x !== b); return L.some(x => fxMatch(CARDS[x.id], f.with, x)) && !L.some(x => CARDS[x.id].name === CARDS[b.id].name); };      // with: one copy, on a Spirit braved with that card (CB29-056)
-function braveLimit(s) {
+/* the most Braves the card takes; b (the Brave about to join): an effect with `with` counts only while every Brave on it matches ("up to four White Braves") */
+function braveLimit(s, b) {
   const o = ownerOf(s); let n = 1; if (!o) return n;
-  for (const f of fieldList(o)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'BRAVE_LIMIT' && (e.to === 'own' || f === s) && (!e.lv || e.lv.includes(lvNo(f))) && (!e.match || fxMatch(CARDS[s.id], e.match, s)) && fxIf(o, G.p[other(o.key)], e.if || {}, { selfInst: f })) n = Math.max(n, e.n);
+  for (const f of fieldList(o)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'BRAVE_LIMIT' && (e.to === 'own' || f === s) && (!e.lv || e.lv.includes(lvNo(f))) && (!e.match || fxMatch(CARDS[s.id], e.match, s)) && fxIf(o, G.p[other(o.key)], e.if || {}, { selfInst: f }) && (!e.with || !b || bravesOf(s).filter(x => !braveFree(x, s)).concat(b).every(x => fxMatch(CARDS[x.id], e.with, x)))) n = Math.max(n, e.n);
   return n;
 }
 function braveRoom(b, s) {
   const L = bravesOf(s); if (!L.length) return true;
   if (isImagine(b) || L.some(isImagine)) return false;
-  return braveFree(b, s) || L.filter(x => !braveFree(x, s)).length < braveLimit(s);
+  return braveFree(b, s) || L.filter(x => !braveFree(x, s)).length < braveLimit(s, b);
 }
 const braveBp = i => bravesOf(i).reduce((n, b) => n + CARDS[b.id].brave.bp, 0);
 /* Imagine Brave (rules revision G.cpuRev 4; docs/mechanics/imagine-brave.md): one Brave instance combined with up to two Spirits, a Left and a Right host

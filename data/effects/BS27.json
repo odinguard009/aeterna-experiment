@@ -1472,6 +1472,20 @@
   "residual": [
    "During Brave This Spirit can brave with up to two \"Galaxian\" family Braves.",
    "During Brave (When Attacks) You can target and attack an opposing Ultimate."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_LIMIT",
+    "to": "self",
+    "n": 2,
+    "braved": true,
+    "with": {
+     "family": [
+      "Galaxian"
+     ]
+    }
+   }
   ]
  },
  {
