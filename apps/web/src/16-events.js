@@ -329,7 +329,7 @@ function hideLoading() {
   const ld = $('loader'); if (!ld || ld.classList.contains('done')) return;
   ld.classList.add('done'); musicTick();
   if (!BOOT_MS) BOOT_MS = Math.round(performance.now());
-  pageEnter('view-lobby', null); setTimeout(() => homeMore(), 650);      // the work of Home waits for the end of the fade
+  pageEnter('view-lobby', null); setTimeout(() => homeMore(), 650); setTimeout(warmCards, 1500);      // the work of Home waits for the end of the fade
   setTimeout(() => { if (ld.classList.contains('done')) ld.remove(); }, 700);
 }
 navSync(); avatarSync();

@@ -341,8 +341,8 @@ LOG_WHY, whyFor, logRowsHTML, whyToggle
 ## apps/web/src/13za-anchor.js (111 lines, ~2.5k tokens) — ANCHORED CARDS (owner review 2026-12-25): a Field card never moves before its turn.
 AE_KEEP, AE_DONE, fieldEls, uidOf, isSlide, slotOf, bodyOf, turnOf, OWN_MOVE, RUNS, runsOf, restOf, aeKeep, aeCarry, inView, aeShow, aeShowOne, aeFocus, aeShowGone, aeSettle, aeGhost
 
-## apps/web/src/13zb-pages.js (26 lines, ~1k tokens) — PAGES (v0.286.0, owner 2026-12-28): the movement and sound between pages and of the windows. The old page leaves in 170 ms while the new one comes from the side it lies on (further in the menu, or deeper: from the
-PAGE_FX, PAGE_FLAT, pageFxOn, pageSnd, pageEnter
+## apps/web/src/13zb-pages.js (31 lines, ~1.3k tokens) — PAGES (v0.286.0, owner 2026-12-28): the movement and sound between pages and of the windows. The old page fades over 140 ms, lying over the new one, while the new one comes from the side it lies on (further in the menu, or deeper: from the
+PAGE_FX, PAGE_FLAT, pageFxOn, pageSnd, pageEnter, warmCards
 
 ## apps/web/src/14-images.js (355 lines, ~8k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, libCount, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, altBadgeHTML, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction

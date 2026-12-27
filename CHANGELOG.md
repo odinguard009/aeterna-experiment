@@ -12,8 +12,9 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - **A Brave moves together with its Spirit** when the row slides, when the camera follows and when the card is exhausted.
 - **The opening is smooth.** Something moves from the first picture on, the gate builds in long overlapping movements, the six gems swing to their places, and a tap opens the lobby through the gate. Still 5 seconds.
 - **Pages move.** A new page comes in from the side it lies on, its parts follow one after the other, tabs and folds fade in. Pages and windows have soft sounds; Settings > Animation And Sound > Page sounds turns them off. The Deck Builder keeps its look and only fades.
+- **The Library opens without a stop.** The first visit read all 15,666 cards at once (about half a second on a laptop); they are now read in small slices while the lobby rests.
 - A phone that cannot keep up now gets fewer pixels first and short pictures only until the page is opened again; before, it stayed on short pictures for good.
-- No card changed, so no 100-card sample for this version. Not checked on a real phone; the sounds were measured, not judged by ear. With the processor slowed down four times a strike runs at about 46 pictures per second (v0.285.1: 54).
+- No card changed, so no 100-card sample for this version. Not checked on a real phone; the sounds were measured, not judged by ear. With the processor slowed down four times a strike runs at about 46 pictures per second (v0.285.1: 54) and an entrance at about 31 (v0.285.1: 40): the new pictures cost some speed.
 
 ## v0.285.1
 - **Weather** (Settings, off by default): a few faint particles over the board in the colour of the active Nexus, the turn player's newest one first. It uses more battery.

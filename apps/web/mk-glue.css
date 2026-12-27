@@ -2,6 +2,8 @@
 body.mk{display:flex;flex-direction:column;height:100vh;height:100dvh;margin:0;padding:0}
 body.mk .app-view{display:none}
 body.mk.has-nav .app-view,html.layout-pc body.mk.has-nav .app-view{position:relative;inset:auto;top:auto;bottom:auto;width:100%;height:auto;min-height:0}
+/* v0.286.0: the old page lies over the new one while it fades (in the flow it pushed the new one to height 0) */
+body.mk.has-nav .app-view.leaving:not(.active),html.layout-pc body.mk.has-nav .app-view.leaving:not(.active),body.mk .app-view.leaving:not(.active){display:flex;flex-direction:column;overflow:hidden;position:absolute!important;inset:auto;left:var(--lx);top:var(--ly);width:var(--lw);height:var(--lh);z-index:1;pointer-events:none}
 body.mk .app-view.active{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto}
 body.mk:not(.has-nav) .nav,body.mk:not(.has-nav) .phonebar,body.mk:not(.has-nav) .tabbar,body.mk:not(.has-nav) .foot,body.mk:not(.has-nav) .bugfab{display:none}
 body:not(.mk) .nav,body:not(.mk) .phonebar,body:not(.mk) .tabbar,body:not(.mk) .foot,body:not(.mk) .bugfab{display:none}

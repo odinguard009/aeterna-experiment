@@ -48,8 +48,21 @@ test('SN-01 the sound of a moved card or core keeps a pause of 150 ms, a large e
 });
 test('PG-01 pages: the new page moves in from its side and is complete at once, the old one leaves; the Deck Builder only fades; Reduced and Off: nothing moves', async () => {
   const { cx, page, errors } = await open({ width: 1200, height: 800 }, false);
-  const r = await page.evaluate(async () => { BS.SETTINGS.anim = 'full'; PAGE_FX.test = true; const A = id => document.getElementById(id).getAnimations().filter(a => a.id === 'page').map(a => a.effect.getKeyframes()[0].translate); const o = [];
+  const r = await page.evaluate(async () => { BS.SETTINGS.anim = 'full'; PAGE_FX.test = true; const A = id => document.getElementById(id).getAnimations().filter(a => a.id === 'page').map(a => a.effect.getKeyframes()[0].translate).filter(Boolean); const o = [];
     PAGE_FX.test = false; switchView('view-lobby'); PAGE_FX.test = true; switchView('view-library'); o.push(A('view-library')[0], document.getElementById('view-library').classList.contains('active'), document.getElementById('view-lobby').classList.contains('leaving')); await w(500); o.push(document.querySelectorAll('.leaving').length, document.getElementById('view-lobby').offsetParent === null);
-    switchView('view-lobby'); o.push(A('view-lobby')[0]); switchView('view-deckbuilder'); o.push(String(A('view-deckbuilder')[0])); await w(500); BS.SETTINGS.anim = 'reduced'; switchView('view-decks'); o.push(A('view-decks').length); switchView('view-decks'); return o; });
+    switchView('view-lobby'); o.push(A('view-lobby')[0]); switchView('view-deckbuilder'); o.push(String(A('view-deckbuilder')[0])); await w(500); BS.SETTINGS.anim = 'reduced'; switchView('view-decks'); o.push(document.getElementById('view-decks').getAnimations().filter(a => a.id === 'page').length); switchView('view-decks'); return o; });
   assert.deepEqual(r, ['22px', true, true, 0, true, '-22px', 'undefined', 0]); assert.deepEqual(errors, []); await cx.close();
+});
+
+test('PG-02 between two pages the screen is never empty, and the cards are read in small slices before the Library is opened', async () => {
+  const p = await (await getBrowser()).newPage({ viewport: { width: 390, height: 780 } }); await p.goto(GAME_URL); await p.waitForFunction(() => !!window.BS);
+  const r = await p.evaluate(async () => {
+    BS.closeModal(null); BS.SETTINGS.anim = 'full'; PAGE_FX.test = true; const w = ms => new Promise(q => setTimeout(q, ms)); switchView('view-lobby'); await w(700); switchView('view-play'); let low = 1;
+    const A = document.getAnimations().filter(a => a.id === 'page'); A.forEach(a => a.pause()); const o = document.getElementById('view-lobby'), v = document.getElementById('view-play'), op = e => Number(getComputedStyle(e).opacity);
+    for (let t = 0; t <= 200; t += 20) { A.forEach(a => { a.currentTime = t; }); low = Math.min(low, 1 - (1 - op(o)) * (1 - op(v))); }
+    const R = e => [e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight].join(), both = [R(v), R(o)];
+    A.forEach(a => a.finish()); await w(50); both.push(R(v)); let worst = 0; const ob = new PerformanceObserver(l => l.getEntries().forEach(e => { worst = Math.max(worst, e.duration); })); ob.observe({ type: 'longtask' }); warmCards(); for (let i = 0; i < 200 && !PAGE_FX.warm; i++) await w(100);
+    const left = Object.keys(CARDS).filter(k => { const d = Object.getOwnPropertyDescriptor(CARDS, k); return d && d.get; }).length; return { low, both, worst, warm: PAGE_FX.warm, left };
+  });
+  assert.ok(r.low > .45, JSON.stringify(r)); assert.ok(r.both.every(q => q === r.both[2]) && !/,0$/.test(r.both[0]), JSON.stringify(r)); assert.ok(r.warm && r.left === 0 && r.worst < 120, JSON.stringify(r)); await p.close();
 });
