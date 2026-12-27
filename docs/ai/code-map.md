@@ -248,8 +248,8 @@ ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTM
 ## apps/web/src/13f-replay.js (62 lines, ~1.5k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
 
-## apps/web/src/13g-anim.js (254 lines, ~6.1k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
-spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, AE_WAIT, aeCut, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, keyCut, turnSlot, keyCutShow, animCues, animPlay
+## apps/web/src/13g-anim.js (255 lines, ~6.2k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
+spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, AE_WAIT, aeCut, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, isUid, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, keyCut, turnSlot, keyCutShow, animCues, animPlay
 
 ## apps/web/src/13gb-styles.js (31 lines, ~1.3k tokens) — ATTACK STYLES (v0.285.0, docs/ai/battle-fx-plan.md section 3): style -> [what the hit sounds and looks like, the families that attack this way].
 STRIKES, STRIKE_GENERAL, STRIKE_OF, strikeStyle, strikeHit
@@ -257,8 +257,8 @@ STRIKES, STRIKE_GENERAL, STRIKE_OF, strikeStyle, strikeHit
 ## apps/web/src/13gc-strike.js (155 lines, ~8.8k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
 FXC, fxCol, TAU, fxRnd, CV, cvFrame, cvPlay, glow, ring, fxLine, poly, star, crescent, fxAt, fxOut, HITS, jag, STRIKE_DRAW, shieldPath, shieldDraw, shieldAct, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, blow, fxMove, strikeView, shieldOpen, WAY_TO, exitShow, STRIKE_ALT, strikeSnd, strikeSkip
 
-## apps/web/src/13gd-enter.js (155 lines, ~7.7k tokens) — ENTRANCES (v0.285.0, docs/ai/battle-fx-plan.md F4, F5, F7): how a card comes onto the Field. Two layers in one step of the queue: the way it came (record `how` of
-TIERS, tierOf, TIER_MS, BIG, bigEnter, zoneRect, zoneOf, fxMix, smoke, sparks, oval, column, box, tierDraw, DROP, FALL, RISE, COME, SHAPE, adventDraw, ENTER, srcRect, cardGeo, cardDraw, flyIn, enterShow, fxShake, flipShow, dockShow, MAGIC_LIGHT, windowFx, GUARDED, guardShow, refreshWave, dropShow, triggerView, countShow, fxSnd, pileOf, pilesPlay
+## apps/web/src/13gd-enter.js (163 lines, ~7.9k tokens) — ENTRANCES (v0.285.0, docs/ai/battle-fx-plan.md F4, F5, F7): how a card comes onto the Field. Two layers in one step of the queue: the way it came (record `how` of
+TIERS, tierOf, TIER_MS, BIG, bigEnter, zoneRect, zoneOf, fxMix, smoke, sparks, oval, column, box, tierDraw, DROP, FALL, RISE, COME, SHAPE, adventDraw, ENTER, srcRect, cardGeo, cardDraw, flyIn, enterShow, fxShake, flipShow, dockShow, MAGIC_LIGHT, windowFx, GUARDED, guardShow, refreshWave, dropShow, triggerView, countShow, fxSnd, pileOf, pilesPlay, gemCrack
 
 ## apps/web/src/13h-decks.js (201 lines, ~5.8k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
@@ -326,8 +326,8 @@ sideIds, deckTileHTML, resultData, resultHTML, randOf, sameDeck, deckOfMatchHTML
 ## apps/web/src/13xa-result-online.js (50 lines, ~1.3k tokens) — ONLINE RESULT (owner review 2026-12-25): the same result screen as against the CPU (13x-result.js), filled from the last board, and from the match record
 deckNameOf, onlineNote, onlineResultData, onlineLeft, onlineOver, onlineReport
 
-## apps/web/src/13y-alive.js (53 lines, ~1k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
-ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, animAlive, aliveIdle
+## apps/web/src/13y-alive.js (60 lines, ~1.3k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
+ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, animAlive, weather, aliveIdle
 
 ## apps/web/src/13z-why.js (42 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D3/D6): "why did that happen?" for the game log.
 LOG_WHY, whyFor, logRowsHTML, whyToggle
@@ -335,7 +335,7 @@ LOG_WHY, whyFor, logRowsHTML, whyToggle
 ## apps/web/src/13za-anchor.js (90 lines, ~1.8k tokens) — ANCHORED CARDS (owner review 2026-12-25): a Field card never moves before its turn.
 AE_KEEP, AE_DONE, fieldEls, uidOf, isSlide, aeKeep, aeCarry, inView, aeShow, aeShowOne, aeFocus, aeShowGone, aeSettle, aeGhost
 
-## apps/web/src/14-images.js (354 lines, ~7.9k tokens) — CARD IMAGES
+## apps/web/src/14-images.js (355 lines, ~8k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, libCount, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, altBadgeHTML, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction
 
 ## apps/web/src/14a-quiz.js (99 lines, ~4.2k tokens) — v0.228.0 (CrossOver gap plan, D4): RULES QUIZ on the Learn page. 63 multiple-choice questions in three levels, written in our own words from

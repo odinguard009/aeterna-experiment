@@ -49,3 +49,17 @@ test('FX-06 small signs: guard once in two seconds, the trigger window with its 
     BS.aeQueueReset(); for (let i = 0; i < 7; i++) G.p.player.trash.push(BS.mkInst(B.id)); G.p.player.deck.splice(0, 7); BS.render(); let m = 0, t = ''; for (let i = 0; i < 25; i++) { await w(30); const L = document.querySelectorAll('.ae-a-drop'); m = Math.max(m, L.length); t = t || (document.querySelector('.ae-a-drop b') || {}).textContent; } o.fan = m; o.more = t; return o; });
   assert.deepEqual(r, { once: true, word: 'Hit', note: 'Cost 3, below 6', gone: true, groups: ['dall'], fan: 5, more: '+2' }); assert.deepEqual(errors, []); await cx.close();
 });
+test('FX-07 weather: off by default; on: the colour of the newest Nexus of the turn player, gone with Off, without a Nexus and with Reduced', async () => {
+  const { cx, page, errors } = await open();
+  const r = await page.evaluate(() => { const o = [], see = () => { BS.render(); const e = document.getElementById('ae-wx'); o.push(e ? e.dataset.c + e.children.length : ''); }, nx = c => Object.values(CARDS).find(x => x.type === 'Nexus' && (x.colors || [x.symbol]).join() === c).id, add = (k, c) => G.p[k].nexus.push(BS.mkInst(nx(c)));
+    add('opponent', 'green'); see(); SETTINGS.weather = 'on'; see(); add('player', 'red'); see(); G.active = 'opponent'; see(); SETTINGS.anim = 'reduced'; see(); SETTINGS.anim = 'full'; G.p.player.nexus = []; G.p.opponent.nexus = []; see(); return o; });
+  assert.deepEqual(r, ['', 'green14', 'red14', 'green14', '', '']); assert.deepEqual(errors, []); await cx.close();
+});
+test('FX-08 a core an effect takes off a card cracks; a core its owner moves or a card gives to another card does not', async () => {
+  const { cx, page, errors } = await open();
+  const r = await page.evaluate(async () => { const run = async f => { BS.aeQueueReset(); f(); BS.render(); let n = 0; for (let i = 0; i < 20; i++) { await w(30); n = Math.max(n, document.querySelectorAll('.ae-a-chip').length); } await w(700); return n; }, o = [];
+    A.cores = 4; B.cores = 4; const C = put('player', 2); BS.render(); await w(1500);
+    o.push(await run(() => { coreFly({ side: 'opponent', kind: 'core', from: B.uid, to: 'void', nth: 0 }); B.cores--; G.p.opponent.void++; }));
+    o.push(await run(() => { B.cores--; G.p.opponent.reserve.n++; })); o.push(await run(() => { A.cores--; G.p.player.reserve.n++; })); o.push(await run(() => { coreFly({ side: 'player', kind: 'core', from: A.uid, to: C.uid, nth: 0 }); A.cores--; C.cores++; })); o.push(document.querySelectorAll('.ae-a-chip,.ae-a-fly').length); return o; });
+  assert.deepEqual(r, [6, 6, 0, 0, 0]); assert.deepEqual(errors, []); await cx.close();
+});

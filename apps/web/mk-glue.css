@@ -767,6 +767,10 @@ html:not(.layout-pc) #view-lobby .hero.scroll{padding-bottom:calc(88px + env(saf
 #ae-idle{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 #ae-idle i{position:absolute;left:var(--x);top:50%;width:4px;height:4px;border-radius:50%;background:var(--s);box-shadow:0 0 8px 2px color-mix(in srgb,var(--s) 60%,transparent);opacity:0;animation:aeDrift var(--d) linear var(--w) infinite}
 @keyframes aeDrift{0%{opacity:0;transform:translateY(calc(var(--y) * 40vh)) scale(.6)}15%{opacity:.45}85%{opacity:.3}100%{opacity:0;transform:translateY(calc(var(--y) * -10vh)) scale(1)}}
+#ae-wx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#ae-wx i{position:absolute;left:var(--x);top:0;width:var(--z);height:var(--z);border-radius:50%;background:var(--c);opacity:0;animation:aeWx var(--d) linear var(--w) infinite}
+#ae-wx[data-c=red] i,#ae-wx[data-c=yellow] i{animation-direction:reverse}#ae-wx[data-c=green] i{border-radius:0 90%}
+@keyframes aeWx{0%{transform:translate(0,-2vh);opacity:0}12%,80%{opacity:.34}100%{transform:translate(var(--k),102vh) rotate(200deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){#ae-idle{display:none}#ae-fx .ae-rib::after{animation:none;display:none}}
 html.anim-off #view-playmat .step-chip.active,html.anim-off #ae-idle i{animation:none!important}
 .fxo-row:focus-visible,.ae-reveal .rv-card:focus-visible{outline:2px solid var(--you);outline-offset:2px}
