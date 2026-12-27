@@ -768,7 +768,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "BLOCKS",
@@ -786,7 +787,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

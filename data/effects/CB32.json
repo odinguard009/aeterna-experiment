@@ -33,10 +33,10 @@
         "name": [
          "Kaiser Belial"
         ],
-        "family": [
+        "type": "Nexus",
+        "familyAll": [
          "Grandwalker"
-        ],
-        "type": "Nexus"
+        ]
        }
       },
       "then": [

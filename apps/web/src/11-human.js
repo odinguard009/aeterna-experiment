@@ -314,7 +314,7 @@ async function openFieldModal(key, kind, uid) {
   const card = CARDS[f.id], mine = key === 'player' && humanCan(), onField = (p.fieldMag || []).includes(f);      // onField: a Magic lying on the Field
   if (key === 'opponent' || G.watch) { showCardDetail(f.id); return; }   // v0.216 UI: an opponent card (both sides in CPU vs CPU) opens its card info at once, no choice dialog; nothing to act on
   const k = lvIndex(f);
-  const stack = f.under.length ? cardStripHTML(f.under, 'Under this card') : '';
+  const stack = cardStripHTML(f.under, 'Under this card') + cardStripHTML(f.fd, 'Face down under this card (only you see them)');
   const html = onField ? 'Magic on your Field' : `${esc(card.token ? 'Token Spirit' : card.type)} · Lv${k + lvBase(card)}${isSpiritForm(card) ? ' · ' + bpOf(f) + ' BP' : ''} · Cores ${f.cores}${f.soul ? ' + Soul Core' : ''}${f.exhausted ? ' · Exhausted' : ''}${f.brave ? ' · Brave: ' + esc(CARDS[f.brave.id].name) + ' (+' + CARDS[f.brave.id].brave.bp + ' BP)' : ''}${ocActive(f) ? ' · Over Count active' : ''}${stack}`;
   /** the empty-cell + info buttons: cls is optional (plain disabled info buttons have none). */
   const buttons = /** @type {{label: string, cls?: string, value: string | null, dis?: boolean, hidden?: boolean}[]} */ ([{ label: '🔎 Card Info', cls: 'blue', value: 'detail' }]);

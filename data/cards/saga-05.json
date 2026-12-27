@@ -22584,7 +22584,7 @@
    "Incarnate",
    "Ultimate Dragon"
   ],
-  "text": "{{sumcon|You control one or more Ultimates}}\n\nDouble Ultimate Trigger\nFor each Ultimate Trigger hit, this Ultimate gains an extra Red symbol. Double Hit Also, when it hits twice, destroy every opposing 5000 BP or less Spirit.\nwutb\n\n[LV4][LV5][LV6] Ultimate Energy (Your Attack Step)\nBesides \"Ultimate-Mugendragon\", every \"Incarnate\"/\"Next Generation\" family Ultimate you control gains an extra Red symbol.",
+  "text": "{{sumcon|You control one or more Ultimates}}\n\nDouble Ultimate Trigger [LV3][LV4][LV5][LV6] (When Attacks)\nFor each Ultimate Trigger hit, this Ultimate gains an extra Red symbol. Double Hit Also, when it hits twice, destroy every opposing 5000 BP or less Spirit.\nwutb\n\n[LV4][LV5][LV6] Ultimate Energy (Your Attack Step)\nBesides \"Ultimate-Mugendragon\", every \"Incarnate\"/\"Next Generation\" family Ultimate you control gains an extra Red symbol.",
   "image": "BS28-X03.png",
   "block": "28",
   "saga": 5,
@@ -26889,7 +26889,7 @@
    "Fencer",
    "Astral Dragon"
   ],
-  "text": "{{Sumcon|You control one or more Red Spirits}}\n\n[LV3][LV4][LV5] Great Unsheathe (When Summoned)\nYou can summon up to two \"Exalted Sword\" family Brave cards that can brave with this Ultimate from your Hand, without paying the cost.\n\n[LV3][LV4][LV5]\nThis Ultimate can brave with up to two Braves.\n\nDuring Brave Ultimate Trigger\nWhen Ultimate Trigger hits, for each Brave on this Ultimate, destroy an opposing Spirit.\nutb",
+  "text": "{{Sumcon|You control one or more Red Spirits}}\n\n[LV3][LV4][LV5] Great Unsheathe (When Summoned)\nYou can summon up to two \"Exalted Sword\" family Brave cards that can brave with this Ultimate from your Hand, without paying the cost.\n\n[LV3][LV4][LV5]\nThis Ultimate can brave with up to two Braves.\n\nDuring Brave Ultimate Trigger [LV4][LV5] (When Brave Attacks)\nWhen Ultimate Trigger hits, for each Brave on this Ultimate, destroy an opposing Spirit.\nutb",
   "image": "The UltimateShineDeity Ultimate-Overray.jpg",
   "block": "29",
   "saga": 5,
@@ -29603,7 +29603,7 @@
    "Next Generation",
    "Armored Beast"
   ],
-  "text": "{{sumcon|You control one or more Cost 1 or higher Spirits}}\n\nDouble Ultimate Trigger\nFor each Ultimate Trigger hit, this Ultimate gains +5000 BP. Double Hit: If it hits twice, also, refresh this Ultimate.\nwutb",
+  "text": "{{sumcon|You control one or more Cost 1 or higher Spirits}}\n\nDouble Ultimate Trigger [LV3][LV4] (When Blocks)\nFor each Ultimate Trigger hit, this Ultimate gains +5000 BP. Double Hit: If it hits twice, also, refresh this Ultimate.\nwutb",
   "image": "The ArmoredFortress Taimait.png",
   "block": "30",
   "saga": 5,
@@ -39927,7 +39927,7 @@
    "Fencer",
    "Dragon"
   ],
-  "text": "{{Sumcon|You control one or more Cost 3 or higher Spirit}}\n\nUltimate Unsheathe\nYou can summon any number of \"Exalted Sword\" family Brave cards from your Hand, up to a total cost of 7. When a Brave is summoned via this effect, draw a card.\n\nWhen Braved [LV4][LV5] (When Brave Attacks)\nDuring this turn, all your Brave Ultimates gain +3000 BP.",
+  "text": "{{Sumcon|You control one or more Cost 3 or higher Spirit}}\n\nUltimate Unsheathe [LV3][LV4][LV5] (When Summoned)\nYou can summon any number of \"Exalted Sword\" family Brave cards from your Hand, up to a total cost of 7. When a Brave is summoned via this effect, draw a card.\n\nWhen Braved [LV4][LV5] (When Brave Attacks)\nDuring this turn, all your Brave Ultimates gain +3000 BP.",
   "image": null,
   "block": "29",
   "saga": 5,

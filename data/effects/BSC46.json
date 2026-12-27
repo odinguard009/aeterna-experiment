@@ -876,12 +876,12 @@
     "alsoAdvent": true,
     "match": {
      "type": "Spirit",
-     "family": [
-      "Stage Style"
-     ],
      "costGe": 7,
      "name": [
       "Rose Berry"
+     ],
+     "familyAll": [
+      "Stage Style"
      ]
     },
     "once": true,
@@ -1066,7 +1066,8 @@
      "total": 5,
      "byCost": true
     }
-   ]
+   ],
+   "spiritOnly": true
   },
   "effects": [
    {

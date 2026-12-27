@@ -2317,7 +2317,8 @@
      "n": 1
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "spiritOnly": true
   },
   "magic": {
    "timing": [

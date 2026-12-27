@@ -236,7 +236,7 @@ async function flushBursts() {                         // queued Bursts and even
   while (G && !G.over && (bp0Scan(), G.burstQ.length || G.evQ.length) && guard++ < 60) {
     if (!G.evQ.length) {
       const k = G.burstQ.findIndex(q => q.key !== G.active), q = G.burstQ.splice(k < 0 ? 0 : k, 1)[0];
-      await maybeBurst(G.p[q.key], q.when || 'ALLY_DESTROYED', { lost: q.inst, handN: q.handN }); continue;
+      await maybeBurst(G.p[q.key], q.when || 'ALLY_DESTROYED', { lost: q.inst, handN: q.handN, selfCost: q.selfCost }); continue;
     }
     const ev = G.evQ.shift();
     if (ev.type === 'FX') await fireFx(G.p[ev.key], ev.trig, ev.src, ev.ctx);      // 02zh

@@ -227,7 +227,7 @@ function costPerCount(p, t) {
   if (t.nexusTrash) return p.nexus.length + p.trash.concat(o.trash).filter(x => CARDS[x.id].type === 'Nexus').length;
   return p.spirits.filter(s => (CARDS[s.id].families || []).includes(t.family)).length;
 }
-/* v498 DESTROY_NEXUS_FOR_OPP {unpreventableIf?}: "You can destroy any number of Nexuses you control. For each Nexus destroyed via this effect, destroy an opposing Spirit/Ultimate. If you have N counters or more, this effect can't be prevented by opposing effects." House reading: every own Nexus is destroyed while an opposing target remains (the CPU and a human both take the maximum); immune targets are skipped unless the counter clause holds. */
+/* v498 DESTROY_NEXUS_FOR_OPP {unpreventableIf?}: "You can destroy any number of Nexuses you control. For each Nexus destroyed via this effect, destroy an opposing Spirit/Ultimate. If you have N counters or more, this effect can't be prevented by opposing effects." The maximum is always taken; immune targets are skipped unless the counter clause holds. */
 FX_ACTIONS.DESTROY_NEXUS_FOR_OPP = { chk: a => Object.keys(a).every(k => ['do', 'if', 'unpreventableCounterGe'].includes(k)) && (a.unpreventableCounterGe == null || (Number.isInteger(a.unpreventableCounterGe) && a.unpreventableCounterGe >= 1 && a.unpreventableCounterGe <= 10)),
   txt: a => `destroy any number of your Nexuses; for each, destroy an opposing Spirit/Ultimate${a.unpreventableCounterGe ? ` (can't be prevented with ${a.unpreventableCounterGe} counters or more)` : ''}`,
   can: c => c.p.nexus.some(n => !n.noFx) && c.opp.spirits.length > 0,

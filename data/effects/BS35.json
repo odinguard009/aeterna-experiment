@@ -1823,9 +1823,17 @@
    {
     "trigger": "STATIC",
     "flag": "SYM_ALL_COLORS",
-    "to": "self",
+    "to": "own",
     "if": {
-     "symColorsGe": 6
+     "symColorsGe": 6,
+     "oppTurn": false
+    },
+    "attackingOnly": true,
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit"
     }
    }
   ]

@@ -5546,9 +5546,17 @@
    {
     "trigger": "STATIC",
     "flag": "SYM_ALL_COLORS",
-    "to": "self",
+    "to": "own",
     "if": {
-     "symColorsGe": 6
+     "symColorsGe": 6,
+     "oppTurn": false
+    },
+    "attackingOnly": true,
+    "lv": [
+     3
+    ],
+    "match": {
+     "type": "Spirit"
     }
    }
   ]
@@ -20146,7 +20154,7 @@
    "Next Generation",
    "Evil Shadow"
   ],
-  "text": "{{sumcon|You control one or more Cost 3 or higher Spirit/Ultimate}}\n\nTriple Ultimate Trigger\nFor each  Ultimate-Trigger hit, send two cores from any opposing Spirits/Ultimates to the Trash.\n\nDouble Hit When it hits twice or more, send an opposing Life to the Trash.\n\nTriple Hit When it hits thrice, discard two random cards from the opposing Hand.\ntutb",
+  "text": "{{sumcon|You control one or more Cost 3 or higher Spirit/Ultimate}}\n\nTriple Ultimate Trigger [LV3][LV4] (When Attacks)\nFor each  Ultimate-Trigger hit, send two cores from any opposing Spirits/Ultimates to the Trash.\n\nDouble Hit When it hits twice or more, send an opposing Life to the Trash.\n\nTriple Hit When it hits thrice, discard two random cards from the opposing Hand.\ntutb",
   "image": null,
   "block": "38",
   "saga": 7,

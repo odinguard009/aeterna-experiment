@@ -1235,7 +1235,8 @@
       "to": "self"
      },
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (Either Attack Step) When only the opposing Spirit/Ultimate is destroyed via BP comparison, put a core from the Void to this Spirit. Then, this Spirit can refresh.",
@@ -2257,7 +2258,8 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ]
+    ],
+    "optional": true
    }
   ]
  },

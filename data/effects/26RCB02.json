@@ -30,7 +30,8 @@
       "if": {
        "prev": true,
        "selfLvGe": 2
-      }
+      },
+      "noSoul": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Discard an \"Idol\" family card with EX Symbol among them. Return any remaining cards to the deckbottom in any order."
@@ -2562,7 +2563,8 @@
         "do": "OPP_CORES_TO_RESERVE",
         "targets": 1,
         "each": 1,
-        "fighting": true
+        "fighting": true,
+        "noSoul": true
        }
       ],
       [

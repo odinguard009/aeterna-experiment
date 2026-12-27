@@ -60,7 +60,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "spiritOnly": true
    }
   ]
  },

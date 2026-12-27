@@ -180,7 +180,8 @@
      "do": "EXHAUST_OPP",
      "n": 1
     }
-   ]
+   ],
+   "spiritOnly": true
   }
  },
  {

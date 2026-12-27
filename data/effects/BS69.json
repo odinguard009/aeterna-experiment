@@ -1189,7 +1189,8 @@
     },
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You can put two cores from the Void to this Spirit. Then, if you control any \"Contractor Hermes\", the opponent puts a card from their Hand to their Removed Zone. If that's a Cost 3 or less card, your counter +2."

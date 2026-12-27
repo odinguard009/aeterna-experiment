@@ -130,14 +130,14 @@
       "anyOf": [
        {
         "type": "Nexus",
-        "family": [
-         "Grandwalker"
-        ],
         "name": [
          "Apollon"
         ],
         "notName": [
          "Apollonia"
+        ],
+        "familyAll": [
+         "Grandwalker"
         ]
        },
        {

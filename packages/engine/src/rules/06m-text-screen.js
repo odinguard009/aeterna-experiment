@@ -26,3 +26,17 @@ function textDataScreen() {
   }
   return out;
 }
+/* v0.47 "you can use this card from the Trash" (magic.trashUse): usable from the Trash while its condition holds; trashUse.actions replace the effect ("when used from the Trash, instead ...") */
+const magicFromTrash = (p, inst) => !!p && p.trash.includes(inst);
+function magicFxAt(p, inst, ctx) {
+  const card = CARDS[inst.id], m = magicFx(card, ctx), tu = card.magic && card.magic.trashUse;
+  return m && tu && tu.actions && magicFromTrash(p, inst) ? Object.assign({}, m, { effect: 'ACTIONS', actions: tu.actions }) : m;
+}
+function magicTrashOK(p, inst) { const tu = CARDS[inst.id].magic && CARDS[inst.id].magic.trashUse; return !!tu && (!tu.if || fxIf(p, G.p[other(p.key)], tu.if)) && (!tu.gwToVoid || !!trashUseNexus(p, tu)) && !(tu.onceGame && p.onceGame && p.onceGame['trashuse:' + nameOf(inst)]); }
+const trashUseNexus = (p, tu) => p.nexus.find(n => isGW(n) && n.cores >= tu.gwToVoid && fxMatch(CARDS[n.id], tu.match));
+function payTrashUse(p, card) {      // v671 the printed price of a use from the Trash
+  const tu = card.magic.trashUse; if (!tu) return;
+  if (tu.onceGame) (p.onceGame = p.onceGame || {})['trashuse:' + plainName(card)] = true;
+  const n = tu.gwToVoid && trashUseNexus(p, tu); if (!n) return;
+  n.cores -= tu.gwToVoid; p.void += tu.gwToVoid; nexusVoided(p, n.uid); log(`${who(p)} ${p.cpu ? 'sends' : 'send'} ${tu.gwToVoid} core${tu.gwToVoid === 1 ? '' : 's'} from ${CARDS[n.id].name} to the Void.`);
+}

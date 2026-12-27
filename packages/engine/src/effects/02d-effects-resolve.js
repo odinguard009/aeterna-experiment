@@ -231,14 +231,18 @@ async function resolvePool(pending) {
   }
 }
 /* ---- Contract Advent / Manifest (v0.14): Flash from the Hand, the Soul Core goes to the Trash ---- */
-function soulCoreHolder(p, exceptUid) {                 // where the Soul Core can be taken from without depleting a Spirit
+/* where the Soul Core is when a cost or an Advent sends it to the Trash: Reserve, Field or Life (official manual, Advent and Manifest). A human may deplete the Spirit that holds it (official Q&A BS61-010);
+   the CPU does not, and it keeps a Seal at 2 Life or less. The last Life core is never taken. */
+function soulCoreHolder(p, exceptUid) {
   if (p.reserve.soul) return 'reserve';
-  const f = fieldList(p).find(x => x.soul && x.uid !== exceptUid && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1));
-  return f || null;
+  const f = fieldList(p).find(x => x.soul && x.uid !== exceptUid && (!isSpiritForm(CARDS[x.id]) || spare(x) >= 1 || !p.cpu));
+  return f || (p.lifeSoul && p.life > (p.cpu ? 2 : 1) && lifeLim(p) >= 1 ? 'life' : null);
 }
+const soulFrom = p => { const h = soulCoreHolder(p, null); return h === 'life' ? ' It leaves your Life (Life -1, the Seal ends).' : h && h !== 'reserve' && isSpiritForm(CARDS[h.id]) && spare(h) < 1 ? ` It leaves ${esc(CARDS[h.id].name)}, which is depleted.` : ''; };
 function soulToTrash(p, holder) {
+  if (holder === 'life') { const ok = lifeTake(p, 1, 'trash', true) > 0; if (ok && G.burstQ) G.burstQ.push({ key: p.key, when: 'LIFE_DECREASE', selfCost: true }); return ok; }      // manual, Text Changes Q4: the "after your Life is reduced" Burst answers
   if (holder === 'reserve') p.reserve.soul = false; else if (holder) holder.soul = false; else return false;
-  p.trashCores.soul = true; log(`${poss(p)} Soul Core is sent to the Trash.`); return true;
+  p.trashCores.soul = true; log(`${poss(p)} Soul Core is sent to the Trash.`); if (typeof holder === 'object') checkDepletion(p); return true;
 }
 /* v0.48 Seal (Eternal manual p.49): a Seal effect moves your Soul Core to your Life; you are Sealed while it is there ([During Seal]
    effects work). The Soul Core in Life counts as one of the Life cores (p.life includes it, p.lifeSoul marks it). When Life is reduced
@@ -314,7 +318,7 @@ async function doManifest(p, inst, target, where) {
     if (!p.cpu && L.length > 1) { const ids = Array.from(new Set(L.map(x => x.id))); const id = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, wide: true, html: `Choose a "${f}" card from your Trash to return to the Hand.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, p.key); t = L.find(x => x.id === id) || t; }
     removeFrom(p.trash, t); p.hand.push(t); handUp(p, 1); p.onceUsed = p.onceUsed || {}; p.onceUsed['maniAlt:' + nameOf(inst)] = G.turnNo; log(`${who(p)} return${p.cpu ? 's' : ''} ${CARDS[t.id].name} from the Trash to the Hand (the Soul Core is treated as sent to the Trash).`); }
   else if (maniFree(p, inst)) (p.onceUsed = p.onceUsed || {})['maniFree:' + nameOf(inst)] = G.turnNo;      // the Soul Core stays where it is
-  else if (CARDS[inst.id].manifest.seal) soulToLife(p, soulCoreHolder(p, null));        // v0.48 Seal Manifest: Soul Core from the Field/Reserve to the Life
+  else if (CARDS[inst.id].manifest.seal && !p.lifeSoul) soulToLife(p, soulCoreHolder(p, null));        // v0.48 Seal Manifest: Soul Core from the Field/Reserve to the Life
   else soulToTrash(p, soulCoreHolder(p, null));
   target.cores--; p.trashCores.n++; log(`${CARDS[target.id].name}: one core is paid to the Trash for the Manifest.`);
   checkDepletion(p);
@@ -323,14 +327,14 @@ async function doManifest(p, inst, target, where) {
 }
 async function humanContractAdvent(inst, where) {
   const p = G.p.player, T = contractAdventTargets(p, inst, where); if (!T.length) { await info('Contract Advent not possible', 'You need a matching Spirit, enough counters and a Soul Core that can be sent to the Trash.', p.key); return false; }
-  const v = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: 'Contract Advent: your Soul Core goes to the Trash and this card stacks on the target. Choose the target.',
+  const v = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: `Contract Advent: your Soul Core goes to the Trash and this card stacks on the target.${soulFrom(p)} Choose the target.`,
     buttons: T.map(t => ({ label: `${CARDS[t.id].name} (${bpOf(t)} BP)`, cls: 'purple', value: t.uid })).concat([{ label: 'Cancel', cls: 'cancel', value: null }]) });
   const t = T.find(x => x.uid === v); if (!t) return false;
   return doContractAdvent(p, inst, t, where);
 }
 async function humanManifest(inst, where) {
   const p = G.p.player, T = manifestTargets(p, inst, where || 'main'); if (!T.length) { await info('Manifest not possible', 'You need the named Nexus with a core on it, enough counters and a Soul Core that can be sent to the Trash.'); return false; }
-  const v = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: 'Manifest: your Soul Core goes to the Trash, one core is paid from the target Nexus, and this card is summoned.',
+  const v = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: CARDS[inst.id].manifest.ultra ? 'Ultra Manifest: your Soul Core goes onto this card, one core from the Void goes to the target Nexus, and this card is summoned (all costs count as paid).' : 'Manifest: your Soul Core goes to the ' + (CARDS[inst.id].manifest.seal ? 'Life' : 'Trash') + ', one core is paid from the target Nexus, and this card is summoned.' + soulFrom(p),
     buttons: T.map(t => ({ label: `${CARDS[t.id].name} (${t.cores} cores)`, cls: 'purple', value: t.uid })).concat([{ label: 'Cancel', cls: 'cancel', value: null }]) });
   const t = T.find(x => x.uid === v); if (!t) return false;
   return doManifest(p, inst, t, where || 'main');

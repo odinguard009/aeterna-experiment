@@ -8,7 +8,11 @@
   ],
   "mirage": {
    "cost": 2
-  }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[Can't Stack] By adding this card to the Hand, sent to the Trash by your Soul Core, +1 core to one of your \"Zeus\" Grandwalker Nexuses. [LV2] All your \"Contracto"
+  ]
  },
  {
   "id": "BS76-002",
@@ -173,6 +177,10 @@
    "Seal",
    "Grandwalker Nexus",
    "Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Flash) MANIFEST \"Contractor Zeus\" & C2 or more (Either Attack Step): by sending your Soul Core to the Trash, pay one cost from the target to summon this card f"
   ]
  },
  {
@@ -350,6 +358,10 @@
    "MANIFEST",
    "Flash on Spirit",
    "Counter condition"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Flash) MANIFEST \"Contractor Zeus\" & C4 or more (Either Attack Step): by sending your Soul Core to the Trash, pay one cost from the target to summon this card f"
   ]
  },
  {
@@ -2094,7 +2106,11 @@
    ],
    "effect": null,
    "value": 0
-  }
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your effect, you can add it to the Hand. (Once per Turn: Same Name) When cores are sent to the Void from opposing Gr"
+  ]
  },
  {
   "id": "BS76-080",
@@ -2110,7 +2126,11 @@
    ],
    "effect": null,
    "value": 0
-  }
+  },
+  "fxComplete": false,
+  "residual": [
+   "While you control only \"Zeus\" as Nexuses, this card in Hand is unaffected by opposing effects, and becomes Cost 3 if it's the Attack Step. (Flash) Destroy two o"
+  ]
  },
  {
   "id": "BS76-082",

@@ -1396,7 +1396,8 @@
     "once": true,
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      }
     ],
     "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh."
@@ -2925,7 +2926,8 @@
     }
    ],
    "thenFlash": true
-  }
+  },
+  "fxComplete": true
  },
  {
   "id": "BS75-074",
@@ -2973,7 +2975,11 @@
    "if": {
     "hasName": "Wurm"
    }
-  }
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When using this card, if you control any \"Wurm\", including those in Soul State/pre-advent condition, this card can become Cost 3."
+  ]
  },
  {
   "id": "BS75-075",
@@ -2988,7 +2994,11 @@
    ],
    "effect": null,
    "value": 0
-  }
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your Red-only/White-only effect, you can add it to the Hand. This card in Hand/Removed Zone is unaffected by opposin"
+  ]
  },
  {
   "id": "BS75-076",
@@ -3473,6 +3483,10 @@
    "Flash on Spirit",
    "Brave",
    "Reveal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Flash) ULTRA MANIFEST \"Contractor Lugh\" & C8 or more (Your Turn). (Once per Turn: Same Name) By putting your Soul Core on top, +1 core to one of the targets, a"
   ]
  },
  {
@@ -3609,7 +3623,8 @@
    "Other effects: only the Over Count BP is implemented."
   ],
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "fxComplete": false
  },
  {
   "id": "BS75-CX02",
@@ -4025,7 +4040,8 @@
   },
   "residual": [
    "Other effects: only the Over Count BP is implemented."
-  ]
+  ],
+  "fxComplete": false
  },
  {
   "id": "BS75-X02",
@@ -4148,7 +4164,8 @@
   },
   "residual": [
    "Other effects: only the Over Count BP is implemented."
-  ]
+  ],
+  "fxComplete": false
  },
  {
   "id": "BS75-X06",

@@ -1270,7 +1270,8 @@
     {
      "do": "SUMMON_SELF"
     }
-   ]
+   ],
+   "spiritOnly": true
   },
   "effects": [
    {

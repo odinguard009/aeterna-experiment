@@ -53,3 +53,13 @@ test('M171-07 the owner of the Spirit chooses whether the Soul Core or a normal 
   d => { if (/You choose which/.test(d.html || '')) { asked++; return 's'; } return undefined; });
   assert.deepEqual([r, asked], [[1, 2, false, true], 1]);
 });
+const ADV = `const adv = def({ families: ['Sample'], desc: 'contract advent', contractAdvent: { family: 'Sample', counterGe: 0, costGe: 0 } }), h = mkInst(adv); P.hand = [h]; P.reserve.soul = false;`;
+test('M171-08 an Advent takes the Soul Core out of the Life of a Sealed player: Life -1, the Seal ends, the "after your Life is reduced" Burst answers; never the last Life core', async () => {
+  const r = await run(`${ADV} const b = def({ type: 'Magic', levels: [], burst: { when: 'LIFE_DECREASE', actions: [{ do: 'DRAW', n: 1 }] } }); const s = put(P, plain, 2); P.lifeSoul = true; P.life = 1; const no = contractAdventTargets(P, h, 'main').length;
+    P.life = 4; P.burst = mkInst(b); const T = contractAdventTargets(P, h, 'main'); await doContractAdvent(P, h, T[0], 'main'); await flushBursts(); return [no, T.length, P.life, P.lifeSoul, P.trashCores.soul, P.burst == null, P.hand.length, P.spirits[0].id === adv];`, d => undefined);
+  assert.deepEqual(r, [0, 1, 3, false, true, true, 1, true]);
+});
+test('M171-09 the Soul Core for an Advent may leave another own Spirit, which is depleted (official Q&A BS61-010); the CPU does not do that', async () => {
+  const code = cpu => `P.cpu = ${cpu}; ${ADV} const s = put(P, plain, 2), z = put(P, def({ families: [] }), 0); z.soul = true; const T = contractAdventTargets(P, h, 'main').filter(x => x === s); if (T.length) await doContractAdvent(P, h, s, 'main'); return [T.length, P.spirits.length, P.trashCores.soul];`;
+  assert.deepEqual(await run(code(false), d => undefined), [1, 1, true]); assert.deepEqual(await run(code(true)), [0, 2, false]);
+});

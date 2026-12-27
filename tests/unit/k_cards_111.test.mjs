@@ -87,7 +87,7 @@ test('K-1153 BS35-XX02 Type The End: Flash swap keeps cores/state and returns th
     const sy0 = BS.attackSymbols(me);
     const byColor = {}; for (const k of Object.keys(BS.CARDS)) { const c = BS.CARDS[k]; if (c.type === 'Spirit' && !c.token && (c.colors || [c.symbol]).length === 1 && c.symbols >= 1 && !byColor[c.symbol]) byColor[c.symbol] = k; }
     P.spirits = [me].concat(Object.values(byColor).map(k => { const q = BS.mkInst(k); q.cores = 5; return q; }));
-    const sy6 = BS.attackSymbols(me);
+    G.active = P.key; G.step = 5; G.attacker = me; const sy6 = BS.attackSymbols(me); G.attacker = null;
     return { mainOk, flashOk, out, unaff, sy0, sy6, partial: K.partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.mainOk, false, JSON.stringify(r)); assert.equal(r.flashOk, true, JSON.stringify(r));
   assert.deepEqual(r.out, { onField: true, cores: 3, exh: true, back: true, removed: false, atk: true, gsCores: 0 }, JSON.stringify(r));

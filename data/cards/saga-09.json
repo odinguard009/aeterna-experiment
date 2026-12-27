@@ -5990,7 +5990,7 @@
    "Grandwalker",
    "Uru"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n{{gs|3}} (Your Main Step)\n(Once per turn, send three cores from this Nexus to the Void) Draw a card. Or, put a core from the Void to your Reserve.\n\nGrand Field [LV2] (Your Main Step)\nThis Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.",
+  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n{{gs|3}} [LV1][LV2] (Your Main Step)\n(Once per turn, send three cores from this Nexus to the Void) Draw a card. Or, put a core from the Void to your Reserve.\n\nGrand Field [LV2] (Your Main Step)\nThis Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.",
   "image": null,
   "block": "44",
   "saga": 9,
@@ -9780,7 +9780,7 @@
    "Worldswalker",
    "Beast Head"
   ],
-  "text": "{{sumcon|You control one or more Beast Head Spirit/Ultimate}}\n\nTriple Ultimate Trigger\nWhen Ultimate-Trigger hits, destroy an opposing Cost 10 or less Spirit.\nDouble Hit When it hits twice or more, send an opposing Life to their Reserve.\nTriple Hit When it hits thrice, send three cores from any opposing Grandwalker Nexuses to the Void.\ntutb",
+  "text": "{{sumcon|You control one or more Beast Head Spirit/Ultimate}}\n\nTriple Ultimate Trigger [LV3][LV4] (When Attacks)\nWhen Ultimate-Trigger hits, destroy an opposing Cost 10 or less Spirit.\nDouble Hit When it hits twice or more, send an opposing Life to their Reserve.\nTriple Hit When it hits thrice, send three cores from any opposing Grandwalker Nexuses to the Void.\ntutb",
   "image": "The SunSandseaKing Ramsets II.jpg",
   "block": "45",
   "saga": 9,
@@ -26876,7 +26876,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "spiritOnly": true
    }
   ]
  },
@@ -30910,7 +30911,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_ATTACKS",

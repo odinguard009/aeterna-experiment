@@ -2376,7 +2376,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Once per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits."
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits.",
+    "spiritOnly": true
    }
   ]
  },
@@ -2815,7 +2816,8 @@
       "n": 1,
       "turn": true
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -2830,7 +2832,8 @@
       "n": 1,
       "turn": true
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ]
  },
@@ -5468,7 +5471,7 @@
    "Hell Contract",
    "Evil God"
   ],
-  "text": "Flash - {{Final Contract Advent|Hell Contract & C10 or more|(Your Turn)}}\nBy banishing the (Soul Core) from your Field/Reserve, stack this from the Hand onto your target Ultimate.\n\n{{SuAdcon| You control one or more “The PartnerDemonLord Javad”, including being in Soul State/pre-advent condition}}\n\nDuring Advent Quadruple Ultimate Trigger\nFor each Ultimate Trigger hit, send two cores from the opposing Field to the Trash. Triple Hit When it hits thrice or more, look at the entire opposing Hand, and discard three Spirit cards among them. Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols.\nqutb",
+  "text": "Flash - {{Final Contract Advent|Hell Contract & C10 or more|(Your Turn)}}\nBy banishing the (Soul Core) from your Field/Reserve, stack this from the Hand onto your target Ultimate.\n\n{{SuAdcon| You control one or more “The PartnerDemonLord Javad”, including being in Soul State/pre-advent condition}}\n\nDuring Advent Quadruple Ultimate Trigger [LV3][LV4] (When Attacks)\nFor each Ultimate Trigger hit, send two cores from the opposing Field to the Trash. Triple Hit When it hits thrice or more, look at the entire opposing Hand, and discard three Spirit cards among them. Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols.\nqutb",
   "image": "BS64-x06.png",
   "block": "64",
   "saga": 14,
@@ -20449,7 +20452,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "BLOCKS",
@@ -20467,7 +20471,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

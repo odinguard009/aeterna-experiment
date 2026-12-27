@@ -107,7 +107,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_ATTACKS",

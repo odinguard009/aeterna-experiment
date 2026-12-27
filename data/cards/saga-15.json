@@ -8403,7 +8403,8 @@
     },
     "actions": [
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) You can put two cores from the Void to this Spirit. Then, if you control any \"Contractor Hermes\", the opponent puts a card from their Hand to their Removed Zone. If that's a Cost 3 or less card, your counter +2."
@@ -13863,7 +13864,7 @@
    "Gekiha",
    "Astral Dragon"
   ],
-  "text": "[LV1][LV2][LV3] Ultra Clash (When Attacks)\nOpposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects.\n\n[LV1][LV2][LV3 (When Attacks)\nThis Spirit is unaffected by opposing Spirit/Nexus effects.\n\n[LV2][LV3 (Your Attack Step)\n(Can't Stack) When your \"Gekiha\" family Spirit attacks, you can draw a card.",
+  "text": "[LV1][LV2][LV3] Ultra Clash (When Attacks)\nOpposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects.\n\n[LV1][LV2][LV3] (When Attacks)\nThis Spirit is unaffected by opposing Spirit/Nexus effects.\n\n[LV2][LV3] (Your Attack Step)\n(Can't Stack) When your \"Gekiha\" family Spirit attacks, you can draw a card.",
   "image": "BS70-006.png",
   "block": "70",
   "saga": 15,
@@ -18543,7 +18544,8 @@
      "n": 1
     }
    ],
-   "thenFlash": true
+   "thenFlash": true,
+   "spiritOnly": true
   },
   "magic": {
    "timing": [
@@ -22696,7 +22698,7 @@
    "Primordial",
    "Cloudbuilt"
   ],
-  "text": "{{burst|After an opposing Spirit/Ultimate attacks}}\nReveal three cards from your decktop. Among them, add a \"Primordial\" family card to the Hand. Discard any remaining cards. After this effect resolves, summon this card without paying the cost.\n\n[LV1][LV2]\nWhen this Spirit would leave the Field due to the opponent, by +1 core to one of your \"Contractor Uranus\" Grandwalker Nexuses, your counter +1.",
+  "text": "{{burst|After an opposing Spirit/Ultimate attacks}}\nReveal three cards from your decktop. Among them, add a \"Cloudbuilt\" family card to the Hand. Discard any remaining cards. After this effect resolves, summon this card without paying the cost.\n\n[LV1][LV2]\nWhen this Spirit would leave the Field due to the opponent, by +1 core to one of your \"Contractor Uranus\" Grandwalker Nexuses, your counter +1.",
   "image": "BS71-044.png",
   "block": "71",
   "saga": 15,
@@ -37512,7 +37514,8 @@
       "to": "self"
      },
      {
-      "do": "REFRESH"
+      "do": "REFRESH",
+      "may": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (Either Attack Step) When only the opposing Spirit/Ultimate is destroyed via BP comparison, put a core from the Void to this Spirit. Then, this Spirit can refresh.",
@@ -39850,7 +39853,8 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ]
+    ],
+    "optional": true
    }
   ]
  },
@@ -44794,12 +44798,12 @@
     "alsoAdvent": true,
     "match": {
      "type": "Spirit",
-     "family": [
-      "Stage Style"
-     ],
      "costGe": 7,
      "name": [
       "Rose Berry"
+     ],
+     "familyAll": [
+      "Stage Style"
      ]
     },
     "once": true,
@@ -45112,7 +45116,7 @@
    "Diva",
    "Stage Style"
   ],
-  "text": "[Team: Twilight Gothic]\n\n{{Burst|After the Opposing Hand increases via an Opposing effect}}\nIf there are five or more cards in the opposing Hand, for each card in the opposing Hand, send a core from an opposing Spirit to the Trash. After this effect resolves, summon this card without paying the cost.\n\n[LV2][LV3] Duet Part\nWhile (Soul Core) is on this Spirit, your \"Rei-Ohba\"/\"Jeanne Doraniece\" can't be destroyed by opposing effects.",
+  "text": "[Teams: Twilight Gothic/Shiny Hearts]\n\nThis card/Spirit is also treated as \"Rei-Ohba\".\n\n{{Burst|After an opposing Spirit/Ultimate attacks}}\nSummon this card without paying the cost. Then, destroy any number of opposing Spirits up to a total cost of 5.\n\n[LV2][LV3] Contract Duet Part\nWhile you control any \"Rei-Ohba\" with Contract Advent, all your \"Rei-Ohba\"/\"Jeanne Doraniece\" can't be destroyed by opposing effects.",
   "image": "BSC46-RV008.png",
   "block": "11",
   "saga": 15,
@@ -45136,7 +45140,8 @@
      "total": 5,
      "byCost": true
     }
-   ]
+   ],
+   "spiritOnly": true
   },
   "effects": [
    {
@@ -45198,7 +45203,7 @@
    "School Style",
    "Stage Style"
   ],
-  "text": "[Teams: Pretty Animals/Shiny Hearts]\n\n[LV1][LV2][LV3] {{Resn Blast|Key/Ba/Dr}} (When Attacks)\nYou can reveal two cards from your decktop. Among them, you can summon/deploy a \"Key\"/\"Ba\"/\"Dr\"-named card, without paying the cost. Discard any remaining cards.\n\n[LV2][LV3] (When Attacks)\nWhen this Spirit's Resonance Blast reveals a \"Rias Urovorun\" or a Cost 6 or more \"Diva\" family card, immediately send an opposing Life to the Reserve.",
+  "text": "[Teams: Pretty Animals/Shiny Hearts]\n\nWhen this card is revealed from the deck by your \"Diva\" family effect, if you have eight counters or more, you can pay one cost to summon it.\n\n[LV1][LV2][LV3] Riolu-Rias Blast (When Attacks)\nYou can reveal two cards from your decktop. Among them, you can summon a \"Diva\" family \"Riolu\"/\"Rias\", without paying the cost. Add any remaining cards to the Hand.",
   "image": "BSC46-RV009.png",
   "block": "11",
   "saga": 15,
@@ -49409,10 +49414,10 @@
         "name": [
          "Kaiser Belial"
         ],
-        "family": [
+        "type": "Nexus",
+        "familyAll": [
          "Grandwalker"
-        ],
-        "type": "Nexus"
+        ]
        }
       },
       "then": [
@@ -50142,7 +50147,7 @@
    "Fighting Spirit",
    "Fencer"
   ],
-  "text": "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}}\nDestroy an opposing Brave. After this effect resolves, destroy an opposing 12000 BP or less Spirit. After this effect resolves, summon this card without paying the cost.\n\n[LV1][LV2] (When Attacks)\nDestroy an opposing Nexus, and draw a card.",
+  "text": "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}}\nDestroy an opposing Brave. After this effect resolves, destroy an opposing 12000 BP or less Spirit. After this effect resolves, summon this card without paying the cost.\n\n[LV2][LV3] (When Attacks)\nDestroy an opposing Nexus, and draw a card.",
   "image": "CB32-009.png",
   "block": "11",
   "saga": 15,
@@ -62304,7 +62309,8 @@
     {
      "do": "SUMMON_SELF"
     }
-   ]
+   ],
+   "spiritOnly": true
   },
   "effects": [
    {
@@ -63767,7 +63773,7 @@
   "families": [
    "Kamen"
   ],
-  "text": "Flash - {{Change|Cost 3}}\nReveal two cards from your decktop. Summon a Cost 5 or less \"Kamen\" family Spirit card among them, without paying the cost. Remaining cards are discarded. After that effect resolves, either discard this card or replace one of your Cost 6 or less \"Kamen\" family Spirits with this card in refreshed condition.\n\n[LV2][LV3] (When Attacks)\nThe opposing Burst can't activate.",
+  "text": "Flash - {{Change|Cost 4 ( (Green Core) (Green Core))}}\nReveal two cards from your decktop. Summon/deploy a Cost 7 or less \"Kamen\" family \"Zero-One\"/\"Vulcan\"/\"Valkyrie\"/\"Horobi\"/\"Naki\"/\"Jin\"/\"Ikazuchi\" among them, without paying the cost. Discard any remaining cards. After this effect resolves, either discard this card or replace one of your Cost 6 or less \"Kamen\" family Spirits with this card in refreshed condition.\n\n[LV2][LV3] (When Attacks)\nThe opposing Burst can't activate.",
   "image": "CB34-RV008.png",
   "block": "11",
   "saga": 15,

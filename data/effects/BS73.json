@@ -3161,12 +3161,22 @@
     {
      "do": "END_BATTLE_NOW",
      "if": {
-      "controlName": [
-       "Contractor Morrigan",
-       "Contractor Indra"
-      ],
       "oppTurn": true,
-      "attackStep": true
+      "attackStep": true,
+      "fieldGe": {
+       "n": 1,
+       "match": {
+        "type": "Nexus",
+        "familyAll": [
+         "Grandwalker"
+        ],
+        "name": [
+         "Contractor"
+        ],
+        "color": "yellow",
+        "mono": true
+       }
+      }
      }
     }
    ]

@@ -925,7 +925,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Once per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits."
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits.",
+    "spiritOnly": true
    }
   ]
  },
@@ -1083,7 +1084,8 @@
       "n": 1,
       "turn": true
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -1098,7 +1100,8 @@
       "n": 1,
       "turn": true
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ]
  },

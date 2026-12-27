@@ -35166,7 +35166,7 @@
    "Diva",
    "Stage Style"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can draw a card.\n\n[LV1][LV2][LV3] (Your Main Step)\nThis Spirit gains an extra Yellow symbol.\n\n[LV3] Constellation Appeal (When Attacks)\nOnce per turn, by sending (Soul Core) from this Spirit to the Trash, refresh all \"Kiriya Aoi\" you control, and during this turn, all your Cost 3/6 \"Kiriya Aoi\" can't be blocked.",
+  "text": "[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can draw a card.\n\n[LV3] Flash - Starlight Appeal (Either Attack Step)\nOnce per turn, you can send a core from this Spirit to the Trash. When you've done so, refresh one each of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\", and during this turn, all your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" can't be blocked.",
   "image": "PB44-RV001.png",
   "block": "P",
   "saga": 60,
@@ -62870,7 +62870,8 @@
      "do": "EXHAUST_OPP",
      "n": 1
     }
-   ]
+   ],
+   "spiritOnly": true
   }
  },
  {
@@ -66108,7 +66109,8 @@
      2,
      3,
      4
-    ]
+    ],
+    "spiritOnly": true
    }
   ]
  },
@@ -75982,7 +75984,7 @@
    "God-King",
    "Winged Beast"
   ],
-  "text": "[LV1][LV2] {{Seal|Seal}} (When Summoned/Attacks)\nYou can send (Soul Core) from this Spirit to your Life.\n\n{{Seal|During Seal}} [LV1][LV2][LV3] Grand Soar (When Attacks)\nAt the end of battle, by either paying one cost, or putting a core from any Green Grandwalker Nexus you control to this Spirit, this Spirit refreshes.\n\n{{Seal|During Seal}} [LV2][LV3] {{ww|2}} (When Attacks)\nHeavy exhaust two opposing Spirits/Ultimates.\nheb",
+  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned/Attacks)\nYou can send (Soul Core) from this Spirit to your Life.\n\n{{Seal|During Seal}} [LV1][LV2][LV3] Grand Soar (When Attacks)\nAt the end of battle, by either paying one cost, or putting a core from any Green Grandwalker Nexus you control to this Spirit, this Spirit refreshes.\n\n{{Seal|During Seal}} [LV2][LV3] {{ww|2}} (When Attacks)\nHeavy exhaust two opposing Spirits/Ultimates.\nheb",
   "image": "SD47-X03.png",
   "block": "P",
   "saga": 60,
@@ -79206,7 +79208,7 @@
    "MS",
    "OMNI"
   ],
-  "text": "Striker Pack\nWhen your \"Strike Gundam\"-named Spirit attacks/blocks, this card in your Hand can change places with it in refreshed condition. Exchange can only be used once per turn. \n\n[LV2] Cost 4 or less\nThis Spirit is unaffected by opposing Cost 4 or less effects.\n\n[LV2] Zero Rebirth\nBy paying one cost during the Flash Timing of either Attack Step, flip this Spirit.",
+  "text": "Striker Pack\nWhen your \"Strike Gundam\"-named Spirit attacks/blocks, this card in your Hand can change places with it in refreshed condition. Exchange can only be used once per turn.\n\n[LV2][LV3] PS Armor: Cost 4 or less\nThis Spirit is unaffected by opposing Cost 4 or less effects.\n\n[LV3] (Your Attack Step)\nThis Spirit can't be blocked by opposing Spirits whose Cost is equal or inferior to this Spirit's.",
   "image": "SD52-006.png",
   "block": "P",
   "saga": 60,
@@ -91883,14 +91885,14 @@
       "anyOf": [
        {
         "type": "Nexus",
-        "family": [
-         "Grandwalker"
-        ],
         "name": [
          "Apollon"
         ],
         "notName": [
          "Apollonia"
+        ],
+        "familyAll": [
+         "Grandwalker"
         ]
        },
        {
