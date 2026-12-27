@@ -1,6 +1,6 @@
 # Battle effects plan: attack, block, summon animations and sound (owner request 2026-12-27)
 
-The Brave look is a setting with both layouts (cards at the upper corners / strip below), owner 2026-12-27. Status: F1 to F7 are built (v0.285.0 and v0.285.1), F8 and F9 are open. Times are base values in ms; the speed setting multiplies them (`spdF`). Judged from the code, the credits and the file lengths; nobody has listened to the sounds for this plan.
+The Brave look is a setting with both layouts (cards at the upper corners / strip below), owner 2026-12-27. Status: F1 to F7 are built (v0.285.0 and v0.285.1), F8 for the most part (v0.286.0), F9 is open. Times are base values in ms; the speed setting multiplies them (`spdF`). Judged from the code, the credits and the file lengths; nobody has listened to the sounds for this plan.
 
 ## 1. What is there now and what is wrong with it
 
@@ -204,6 +204,8 @@ Built in v0.285.0 (one release instead of five): F1 `rules/08c-pictures.js`; F2 
 | F9 | what makes the game feel alive (section 12) | small own files | as F8 | with F7 |
 
 Card input goes on between the phases. Each phase is its own backup branch and can be taken back alone.
+
+Rebuilt in v0.286.0 (owner review 2026-12-28): the brushes of `13gc-strike.js` use the pictures of `13ga-fxart.js` (built by `tools/make_fx_atlas.py`), the shields moved to `13ge-shield.js` (7 designs, 14 with the Ultimates), 43 sounds come from `tools/make_sfx.py`, and every picture reads the place of its card in each frame (`anc`, `ancLast`, `restOf`). F8 is in `13zb-pages.js`: page to page, parts one after the other, tabs, folds, windows and their sounds. Still open from section 11: the tapped picture that grows into the card page, pulling a sheet down to close it, the counting result screen. Tests: `anchor_shield_pages.test.mjs`.
 
 ## 10. Risks
 

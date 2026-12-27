@@ -60,7 +60,9 @@ function aeCut() { AE_END = 0; AE_GRP = null; AE_TICK = null; for (const r of AE
    (cues wait in the queue while rows re-centre or scroll) and again on every frame while it shows, so a moving card never leaves its cue behind. */
 /* PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropped instead of playing on the empty spot (was: the old rect). Revert: `|| fb` for a missing element */
 /* online play (2026-12-25): the online board marks its cards and zones with ofield / ozone, so every selector here ends with $= and serves both boards */
-const anc = (uid, fb) => () => { const e = document.querySelector(`[data-a$="field"][data-v$=":${uid}"]`); return e ? rectOf(e) || fb : null; };
+const anc = (uid, fb) => () => { const e = document.querySelector(`[data-a$="field"][data-v$=":${uid}"]`); return e ? restOf(e) || fb : null; };
+/** the same getter for a picture that must end where it was aimed, also when the card has left: the last place it was seen */
+const ancLast = (uid, r0) => { const f = anc(uid, r0); let q = r0; return () => (q = f() || q); };
 const aeAt = (r, f) => typeof r === 'function' ? () => { const q = r(); return q && (f ? f(q) : q); } : f && r ? f(r) : r;   // a rect or a live getter, mapped by f
 const placeR = (d, r) => { d.style.left = r.x + 'px'; d.style.top = r.y + 'px'; d.style.width = r.w + 'px'; d.style.height = r.h + 'px'; };
 function aeFx(cls, r, html, ms, place) {
@@ -84,6 +86,7 @@ function aeBeam(a, b, cpu, still, blk) {               // a, b: rect getters (an
   const place = d => { const A = a(), B = b(); if (!A || !B) return false;
     const x1 = A.x + A.w / 2, y1 = A.y + A.h / 2, dx = B.x + B.w / 2 - x1, dy = B.y + B.h / 2 - y1;
     placeR(d, { x: x1, y: y1 - 11, w: Math.hypot(dx, dy), h: 22 }); d.style.setProperty('--r', `rotate(${Math.atan2(dy, dx)}rad)`); return true; };
+  if (!still) aimShow(a, b, cpu, 850);
   aeFx(`ae-a-beam${blk ? ' snd-block' : ''}${cpu ? ' cpu' : ''}${still ? ' still' : ' arrow'}`, a, '', 850, place);
 }
 /* v0.126.0 U14d3: engine records 'core' and 'burst' (06-rules.js, 08-battle.js) arrive just before the board is redrawn, so the old DOM still
@@ -94,17 +97,18 @@ function flyGem(a, b, side, soul, nth, torn = false) {            // a, b: rects
   const d = document.createElement('div'); d.className = 'ae-a-fly' + (soul ? ' soul' : '') + (side === 'opponent' ? ' cpu' : '');
   const f = spdF(), q = aeSlot((480 + (nth || 0) * 110 + 350) * f), lag = (nth || 0) * 110 * f;
   const go = () => {                               // 2026-11-09: the gem appears only when its turn comes (it used to wait, visible, at its start)
-    if (typeof a === 'function') a = a(); if (typeof b === 'function') b = b(); if (!a || !b) return;   // PF9 item 2: ends read when the gem starts, not when it was queued
+    const live = typeof b === 'function' ? b : null; if (typeof a === 'function') a = a(); if (live) b = live(); if (!a || !b) return;   // PF9 item 2: ends read when the gem starts, not when it was queued
     const dx = b.x + b.w / 2 - a.x - a.w / 2, dy = b.y + b.h / 2 - a.y - a.h / 2;
     d.style.cssText = `left:${a.x + a.w / 2 - 10}px;top:${a.y + a.h / 2 - 10}px;width:20px;height:20px`;
     L.appendChild(d); if (torn) gemCrack(a);
     const run = d.animate([...(torn ? [{ transform: 'translate(0,0) scale(1.7) rotate(0)', opacity: 1 }, { transform: 'translate(-3px,-5px) scale(1.7) rotate(-16deg)', opacity: 1, offset: .14 }] : []), { transform: 'translate(0,0) scale(1.35)', opacity: 1, offset: torn ? .28 : 0 }, { transform: `translate(${dx}px,${dy}px) scale(.9)`, opacity: .95 }], { duration: 480 * f, delay: lag, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)' });
     run.onfinish = () => { d.remove(); const g = 'land' + (++AE_SEQ); aeGroup(g); AE_TICK.set(g, performance.now()); aeFx('ae-a-land' + (side === 'opponent' ? ' cpu' : ''), { x: b.x, y: b.y, w: b.w, h: b.h }, '', 350); };
+    if (live) { const t0 = performance.now() + lag, to = b, t = () => { if (!d.isConnected) return; const q = live(), k = Math.min(1, Math.max(0, (performance.now() - t0) / (480 * f))); if (q) { d.style.translate = `${(q.x + q.w / 2 - to.x - to.w / 2) * k}px ${(q.y + q.h / 2 - to.y - to.h / 2) * k}px`; if (k === 1) b = q; } requestAnimationFrame(t); }; requestAnimationFrame(t); }      // the target may still slide
     setTimeout(() => d.remove(), 900 * f + lag);
   };
   if (q > 4) setTimeout(go, q); else go();
 }
-const coreEnd = (x, side) => ['reserve', 'void', 'trash', 'life', 'count'].includes(x) ? rectOf(visEl(`[data-a$="zone"][data-v="${side}:${x}"]`)) : rectOf(document.querySelector(`[data-a$="field"][data-v$=":${x}"]`));
+const coreEnd = (x, side) => ['reserve', 'void', 'trash', 'life', 'count'].includes(x) ? rectOf(visEl(`[data-a$="zone"][data-v="${side}:${x}"]`)) : anc(x, null)();
 /* 2026-11-09 owner: engine core cues wait for the board update that follows them, so they play in the order of the update
    (the attack, a destruction, the Life break first; then the cores travel), not before it. Ends are read again after the redraw,
    so a gem lands where its card now stands; with no redraw within 250 ms they play anyway. */
@@ -223,8 +227,8 @@ function animPlay(prev, now, full, net) {
     if (way !== 'destroyed') { if (full && o.r) exitShow(o, kg, way); else aeFx('ae-a-gone', o.r, '', 300); continue; }
     aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;
-    aeGhost(o, kg);              // v0.124.0 U14d: flash, shards and dust where the card stood
-    aeFx('ae-a-flash', o.r, '', 350);
+    aeGhost(o, kg);
+    aeFx('ae-a-flash', o.r, '', 350); fallShow(o, kg);
     for (let i = 0; i < 6; i++) {
       const d = aeFx('ae-a-card-shard', { x: o.r.x + o.r.w / 2 - 6, y: o.r.y + o.r.h / 2 - 6, w: 12, h: 12 }, '', 700), a = i * Math.PI / 3 + 0.3;
       if (d) { d.style.setProperty('--dx', Math.round(Math.cos(a) * 54) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(a) * 54 + 10) + 'px'); }
@@ -235,6 +239,7 @@ function animPlay(prev, now, full, net) {
     if (!(now.life[k] < prev.life[k]) || lifeSeen(k)) continue;
     const r = () => rectOf(visEl(`[data-a$="zone"][data-v="${k}:life"]`)); if (!r()) continue; aeGroup('l' + k);      // PF9 item 2: follows the Life box
     if (!full) { aeFx('ae-a-hit', r, '', 450); continue; }
+    lifeShow(r, prev.life[k] - now.life[k]);
     for (let i = 0; i < 6; i++) {
       const d = aeFx('ae-a-shard', aeAt(r, q => ({ x: q.x + q.w / 2 - 5, y: q.y + q.h / 2 - 5, w: 10, h: 10 })), '', 650);
       if (d) { const a = i * Math.PI / 3 + 0.4; d.style.setProperty('--dx', Math.round(Math.cos(a) * 42) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(a) * 42) + 'px'); }
@@ -246,7 +251,7 @@ function animPlay(prev, now, full, net) {
   for (const [uid, c] of cards) {
     const o = prev.cards.get(uid); if (!o) continue; aeGroup(c.ex === 0 && o.ex > 0 && wave.length > 1 ? 'refresh' + c.k : 'c' + uid);
     if (full && o.id !== c.id) flipShow(uid, c); if (full && c.br > o.br) dockShow(uid, c);
-    if (full && c.ex !== o.ex) { const e = document.querySelector(`[data-a$="field"][data-v$=":${uid}"]`), run = e && e.getAnimations().find(a => a.id === 'turn'), from = run ? /** @type {KeyframeEffect} */ (run.effect).getKeyframes()[0].transform : `rotate(${o.ex}deg)`; if (run) run.cancel();      /* a second turn before the first was shown: one turn */ if (e && e.animate) e.animate([{ transform: from }, { transform: `rotate(${c.ex}deg)` }], { id: 'turn', duration: 280 * spdF(), delay: turnSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
+    if (full && c.ex !== o.ex) { const e0 = fieldEl(uid), e = e0 && turnOf(e0), run = e && e.getAnimations().find(a => a.id === 'turn'), from = run ? /** @type {KeyframeEffect} */ (run.effect).getKeyframes()[0].transform : `rotate(${o.ex}deg)`; if (run) run.cancel();      /* a second turn before the first was shown: one turn */ if (e && e.animate) e.animate([{ transform: from }, { transform: `rotate(${c.ex}deg)` }], { id: 'turn', duration: 280 * spdF(), delay: turnSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
     if (c.lv != null && o.lv != null && c.lv !== o.lv) aeFx('ae-a-lv' + (c.lv < o.lv ? ' down' : ''), anc(uid, c.r), '', c.lv < o.lv ? 420 : 600);
     if (c.bp != null && o.bp != null && c.bp !== o.bp) aeFx('ae-a-bp' + (c.bp < o.bp ? ' down' : ''), anc(uid, c.r), `${c.bp > o.bp ? '+' : '−'}${Math.abs(c.bp - o.bp)}`, 650);
   }

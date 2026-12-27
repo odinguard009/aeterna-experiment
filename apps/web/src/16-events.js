@@ -144,7 +144,7 @@ document.addEventListener('click', e => {
       refreshViews(); renderSetPage();
     });
   }
-  else if (a === 'set-reset') { SETTINGS.speed = 'normal'; SETTINGS.music = true; delete SETTINGS.musicVol; delete SETTINGS.sfxVol; sndSet('sound', true); delete SETTINGS.anim; delete SETTINGS.effPop; delete SETTINGS.payPick; delete SETTINGS.payMode; delete SETTINGS.handSort; delete SETTINGS.fieldSort; delete SETTINGS.braveLook; delete SETTINGS.textSize; delete SETTINGS.cbShapes; delete SETTINGS.hiContrast; applyTextSize(); applyAccess(); SETTINGS.cpuDeck = 'std03'; SETTINGS.cpuProfile = 'balanced'; delete SETTINGS.cpuRandom; delete SETTINGS.cpuLevel; delete SETTINGS.firstTurn; delete SETTINGS.hints; saveSettings(); renderSettings(); $('set-msg').textContent = 'Settings reset.'; }
+  else if (a === 'set-reset') { SETTINGS.speed = 'normal'; SETTINGS.music = true; delete SETTINGS.musicVol; delete SETTINGS.sfxVol; delete SETTINGS.pageSound; sndSet('sound', true); delete SETTINGS.anim; delete SETTINGS.effPop; delete SETTINGS.payPick; delete SETTINGS.payMode; delete SETTINGS.handSort; delete SETTINGS.fieldSort; delete SETTINGS.braveLook; delete SETTINGS.textSize; delete SETTINGS.cbShapes; delete SETTINGS.hiContrast; applyTextSize(); applyAccess(); SETTINGS.cpuDeck = 'std03'; SETTINGS.cpuProfile = 'balanced'; delete SETTINGS.cpuRandom; delete SETTINGS.cpuLevel; delete SETTINGS.firstTurn; delete SETTINGS.hints; saveSettings(); renderSettings(); $('set-msg').textContent = 'Settings reset.'; }
   else if (a === 'go-lib') switchView('view-library');
   else if (a === 'set-sec') setSection(v);
   else if (a === 'set-mat-clear') matClear();
@@ -329,7 +329,7 @@ function hideLoading() {
   const ld = $('loader'); if (!ld || ld.classList.contains('done')) return;
   ld.classList.add('done'); musicTick();
   if (!BOOT_MS) BOOT_MS = Math.round(performance.now());
-  setTimeout(() => homeMore(), 0);
+  pageEnter('view-lobby', null); setTimeout(() => homeMore(), 650); setTimeout(warmCards, 1500);      // the work of Home waits for the end of the fade
   setTimeout(() => { if (ld.classList.contains('done')) ld.remove(); }, 700);
 }
 navSync(); avatarSync();
@@ -342,10 +342,10 @@ if (SIM) startNewGame();
   const ld = $('loader');
   if (ld) {
     LOADER_TPL = /** @type {HTMLElement} */ (ld.cloneNode(true));
-    if (SIM || navigator.webdriver || animMode() !== 'full') { ld.remove(); requestAnimationFrame(() => setTimeout(homeMore)); }
+    if (SIM || navigator.webdriver || animMode() !== 'full') { ld.remove(); requestAnimationFrame(() => setTimeout(homeMore)); if (!SIM && !navigator.webdriver) setTimeout(warmCards, 2500); }
     else {
       const wait = ms => new Promise(r => setTimeout(r, ms));
-      const parts = () => ld.getAnimations({ subtree: true }).filter(a => a.effect instanceof KeyframeEffect && a.effect.target instanceof SVGElement && a.effect.getTiming().iterations !== Infinity);
+      const parts = () => ld.getAnimations({ subtree: true }).filter(a => a.effect instanceof KeyframeEffect && a.effect.target instanceof Element && a.effect.getTiming().iterations !== Infinity);
       let state = 0, early = false;      // 0 loading, 1 playing, 2 logo stands
       const stands = () => { if (state === 2) return; state = 2; ld.classList.add('tap'); const l = /** @type {HTMLElement} */ (ld.querySelector('.lbl')); l.textContent = 'Tap to start'; ld.setAttribute('aria-label', 'Tap to start'); l.setAttribute('role', 'button'); l.tabIndex = 0; l.focus({ preventScroll: true }); };
       const skip = () => { for (const a of parts()) a.finish(); stands(); };

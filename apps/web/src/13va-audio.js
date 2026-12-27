@@ -6,7 +6,7 @@
    Effects belong to the picture: a cue makes its sound in the moment its element appears in the overlay (CUE_SND), never when the engine is already further.
    Browsers allow sound only after the first tap or key; a hidden page is silent. Settings: music / effects on or off, two volumes, own files.
    --------------------------------------------------------------------- */
-const SND_VER = 4;                                     // raise it when a file in apps/web/audio changes: stored sounds of another version are thrown away
+const SND_VER = 5;                                     // raise it when a file in apps/web/audio changes: stored sounds of another version are thrown away
 const SND_BASES = (/^https?:/.test(location.protocol) ? ['audio/'] : []).concat('https://raw.githubusercontent.com/odinguard009/aeterna-experiment/main/apps/web/audio/');      // the site's own copy, else the repo (the downloaded game file)
 const SND_EMPTY = ['battle', 'climax', 'rival'];        // owner 2026-12-25: no built-in track for these; the timing rules stay and a player's own file plays. To fill one: put NAME.mp3 into apps/web/audio, take it off this list, raise SND_VER
 const SND_OWN = ['lobby', 'battle', 'climax'];         // the tracks a player can replace with a file (climax also stands for rival)
@@ -44,22 +44,23 @@ function sndStart() {
   if (SND.ac || !sndOn()) { if (SND.ac && SND.ac.state === 'suspended' && !document.hidden) SND.ac.resume(); return !!SND.ac; }
   const AC = window.AudioContext || /** @type {any} */ (window).webkitAudioContext; if (!AC) return false;
   try { SND.ac = new AC(); } catch (e) { return false; }
-  SND.mus = SND.ac.createGain(); SND.fx = SND.ac.createGain(); SND.mus.connect(SND.ac.destination); SND.fx.connect(SND.ac.destination); sndLevels();
+  SND.mus = SND.ac.createGain(); SND.fx = SND.ac.createGain(); SND.mus.connect(SND.ac.destination); const lim = SND.ac.createDynamicsCompressor(); lim.threshold.value = -12; lim.ratio.value = 14; lim.attack.value = .003; lim.release.value = .18; SND.fx.connect(lim); lim.connect(SND.ac.destination); sndLevels();      // several effects at one moment never overload the speaker
   for (const n of SND_FX) if (SETTINGS.sound) sndGet(n);
   sndStore('readonly', s => s.getAllKeys()).then(k => (k || []).filter(x => /^own:/.test(x)).forEach(x => sndStore('readonly', s => s.get(x)).then(f => f && sndOwn(x.slice(4), f.blob, f.name))));
   musicTick(); return true;
 }
 const SND_FX = ['tap', 'gate', 'coin', 'card', 'draw', 'core', 'soul', 'summon', 'attack', 'block', 'hit', 'destroy', 'turn', 'turncard', 'key', 'effect', 'magic', 'nexus', 'brave', 'burst', 'reveal', 'level', 'up', 'down', 'step', 'warn', 'heart', 'emote'].concat(      // v0.285.0: go-/hit- the attack styles (13gb-styles.js), tier/in- how a card enters, magic- by colour, out- how it leaves (13gc-strike.js, 13gd-enter.js)
-  'go-fire go-slash go-claw go-kick go-ice go-bolt go-wind go-wave go-rock go-curse go-venom go-holy go-star go-beam go-bloom go-swarm go-arcane go-song go-ninja go-toy go-plain hit-burning hit-metal hit-stone hit-glass hit-electric hit-water hit-magic hit-body hit-shield hit-guard hit-break tier1 tier2 tier3 tier4 tier5 tier6 in-advent in-contractAdvent in-manifest in-rebirth in-burst in-highSpeed in-accel in-mirage in-trash in-deck in-soulState in-evolution in-removed in-free in-change in-apart in-ultimate magic-red magic-purple magic-green magic-white magic-yellow magic-blue out-depleted out-trash out-hand out-deck out-removed out-soulState lock drop'.split(' '));
+  'shield-red shield-purple shield-green shield-white shield-yellow shield-blue shield-none page pageback open close go-fire go-slash go-claw go-kick go-ice go-bolt go-wind go-wave go-rock go-curse go-venom go-holy go-star go-beam go-bloom go-swarm go-arcane go-song go-ninja go-toy go-plain hit-burning hit-metal hit-stone hit-glass hit-electric hit-water hit-magic hit-body hit-shield hit-guard hit-break tier1 tier2 tier3 tier4 tier5 tier6 in-advent in-contractAdvent in-manifest in-rebirth in-burst in-highSpeed in-accel in-mirage in-trash in-deck in-soulState in-evolution in-removed in-free in-change in-apart in-ultimate magic-red magic-purple magic-green magic-white magic-yellow magic-blue out-depleted out-trash out-hand out-deck out-removed out-soulState lock drop'.split(' '));
 function sndLevels() { if (!SND.ac) return; const t = SND.ac.currentTime; SND.mus.gain.setTargetAtTime(SETTINGS.music ? sndVol('musicVol') ** 1.6 * .9 : 0, t, .05); SND.fx.gain.setTargetAtTime(SETTINGS.sound ? sndVol('sfxVol') ** 1.6 : 0, t, .02); }
 
 /* ---- effects ---- */
+const SND_OFTEN = ['core', 'turncard', 'card', 'draw', 'step', 'soul'];      // owner 2026-12-28: the sounds of every moved card and core stay in the background, a row of them fades
 /** play one effect now; the same one at most every 90 ms, six shards or gems of one moment are one sound */
 function snd(n, vol = 1) {
-  if (SIM || !SETTINGS.sound) return; const t = performance.now(); if (t - (SND.last[n] || -999) < 90) return; SND.last[n] = t;
+  if (SIM || !SETTINGS.sound) return; const t = performance.now(), gap = t - (SND.last[n] || -9999), often = SND_OFTEN.includes(n); if (gap < (often ? 150 : 90)) return; SND.last[n] = t; if (often && gap < 700) vol *= .6;
   if (!SND.ac || !SND.buf[n]) { if (SND.log) SND.log.push('(' + n + ')'); return; }      // the test log: in brackets = asked for, not ready
   if (SND.ac.state === 'suspended') SND.ac.resume();
-  const s = SND.ac.createBufferSource(), g = SND.ac.createGain(); s.buffer = SND.buf[n]; g.gain.value = vol; s.connect(g); g.connect(SND.fx); s.start(); if (SND.log) SND.log.push(n);
+  const s = SND.ac.createBufferSource(), g = SND.ac.createGain(); s.buffer = SND.buf[n]; g.gain.value = vol; if (!/^(tap|win|lose|gate|key|turn|heart)$/.test(n)) s.playbackRate.value = .97 + (SND.ac.currentTime * 7.3 % 1) * .06;      /* never twice exactly the same */ s.connect(g); g.connect(SND.fx); s.start(); if (SND.log) SND.log.push(n);
   const c = SND.cur; if (c && /^(hit.*|destroy|burst|summon|turn|tier[56])$/.test(n)) { const a = SND.ac.currentTime, p = c.g.gain; p.cancelScheduledValues(a); p.setTargetAtTime((c.vol || 1) / 2, a, .02); p.setTargetAtTime(c.vol || 1, a + .3, .25); }      // the music steps back for a big hit
 }
 const SFX_OF = { card: 'draw', win: 'win', lose: 'lose' };
@@ -126,7 +127,7 @@ document.addEventListener('visibilitychange', () => { if (!SND.ac) return; if (d
 /* ---- settings ---- */
 function sndSettings() {
   const v = (id, x) => { const e = /** @type {HTMLInputElement} */ ($(id)); if (e) e.value = String(x); }; if (!$('set-music')) return;
-  v('set-music', SETTINGS.music ? 'on' : 'off'); v('set-sound', SETTINGS.sound ? 'on' : 'off'); v('set-musicvol', Math.round(sndVol('musicVol') * 100)); v('set-sfxvol', Math.round(sndVol('sfxVol') * 100));
+  v('set-music', SETTINGS.music ? 'on' : 'off'); v('set-sound', SETTINGS.sound ? 'on' : 'off'); v('set-pagesnd', SETTINGS.pageSound === false ? 'off' : 'on'); v('set-musicvol', Math.round(sndVol('musicVol') * 100)); v('set-sfxvol', Math.round(sndVol('sfxVol') * 100));
   $('set-own').innerHTML = SND_OWN.map(n => `<div class="own-r"><span><b>${cap(n)}</b> <small>${SND.own[n] ? esc(SND.own[n].name) : SND_EMPTY.includes(n) ? 'No track yet' : 'Built-in track'}</small></span>${SND.own[n] ? `<button class="btn sm" data-a="own-del" data-v="${n}">Remove</button>` : `<label class="btn sm">Choose File<input type="file" class="own-in" data-v="${n}" accept="audio/*" hidden></label>`}</div>`).join('');
 }
 async function sndOwn(n, blob, name) { try { SND.own[n] = { b: await SND.ac.decodeAudioData(await blob.arrayBuffer()), name: String(name || 'Your file').slice(0, 60) }; } catch (e) { return false; } if (SND.cur && (SND.cur.n === n || (n === 'climax' && SND.cur.n === 'rival'))) { musicStop(.4); musicTick(); } sndSettings(); return true; }
@@ -135,6 +136,7 @@ function sndSet(k, v) { SETTINGS[k] = v; saveSettings(); sndStart(); sndLevels()
 document.addEventListener('input', e => { const t = /** @type {HTMLInputElement} */ (e.target), k = { 'set-musicvol': 'musicVol', 'set-sfxvol': 'sfxVol' }[t.id]; if (!k) return; SETTINGS[k] = Number(t.value); saveSettings(); sndStart(); sndLevels(); if (k === 'sfxVol') snd('core'); });
 document.addEventListener('change', async e => {
   const t = /** @type {HTMLInputElement} */ (e.target); if (t.id === 'set-music') return sndSet('music', t.value === 'on');
+  if (t.id === 'set-pagesnd') { SETTINGS.pageSound = t.value === 'on'; saveSettings(); return; }
   if (!t.classList.contains('own-in') || !t.files[0]) return; const f = t.files[0], n = t.dataset.v; sndStart();
   if (!SND.ac || !(await sndOwn(n, f, f.name))) return info('Music file', 'This file could not be played. Try an MP3, OGG or WAV file.');
   sndStore('readwrite', s => s.put({ blob: f, name: f.name }, 'own:' + n));
