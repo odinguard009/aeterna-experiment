@@ -97,7 +97,8 @@
   "OPP_HAND_DOWN",
   "OPP_BANISHED",
   "OPP_LIFE_DOWN",
-  "TARGET_SHIELD"
+  "TARGET_SHIELD",
+  "ALLY_REBORN"
  ],
  "conditions": [
   "advented",
@@ -136,6 +137,7 @@
   "counterIn",
   "crushedSpiritGe",
   "ctrl",
+  "ctrlBrave",
   "ctrlDeep",
   "ctrlFamily",
   "depleted",
@@ -440,7 +442,8 @@
   "HAND_USE_TAX",
   "PLUNDER_SPIRIT",
   "QUANTUM_SET",
-  "GAIN_UNDER"
+  "GAIN_UNDER",
+  "OPP_NO_REDUCTION"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -698,6 +701,7 @@
   "bicon",
   "block",
   "brave",
+  "buddy",
   "burst",
   "caSoul",
   "collab",
@@ -1780,6 +1784,9 @@
   "END_BATTLE_NOW": {
    "fields": []
   },
+  "END_TURN": {
+   "fields": []
+  },
   "EVOLVE": {
    "fields": [
     "from",
@@ -2470,6 +2477,13 @@
     "top"
    ]
   },
+  "OPP_KEEP": {
+   "fields": [
+    "handGe",
+    "n",
+    "upGe"
+   ]
+  },
   "OPP_LIFE_TO_TRASH": {
    "fields": [
     "n",
@@ -2520,6 +2534,9 @@
    "fields": [
     "color"
    ]
+  },
+  "OPP_NO_MAGIC_ACCEL": {
+   "fields": []
   },
   "OPP_REACT_LOCK": {
    "fields": [
@@ -2651,6 +2668,7 @@
     "coresGe",
     "countLe",
     "lifeTrashSym",
+    "toVoid",
     "trimLv1"
    ]
   },
@@ -2810,6 +2828,9 @@
     "payN"
    ]
   },
+  "REVEALED_TO_FIELD": {
+   "fields": []
+  },
   "REVEALED_TO_HAND": {
    "fields": []
   },
@@ -2911,6 +2932,11 @@
     "orHand",
     "rest",
     "swap"
+   ]
+  },
+  "REVEAL_SORT": {
+   "fields": [
+    "n"
    ]
   },
   "REVEAL_SUMMON": {
@@ -3263,6 +3289,16 @@
     "totalLe"
    ]
   },
+  "SUPREMACY": {
+   "fields": [
+    "bpLe",
+    "lifeLe",
+    "payN",
+    "pierce",
+    "pierceIf",
+    "then"
+   ]
+  },
   "SWAP_HAND_WITH_FIELD": {
    "fields": [
     "match"
@@ -3295,6 +3331,7 @@
   },
   "SYMBOLS_ZERO_OPP": {
    "fields": [
+    "battle",
     "bpLe",
     "color",
     "force",

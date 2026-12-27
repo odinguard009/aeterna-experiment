@@ -1039,16 +1039,44 @@
  },
  {
   "id": "CB26-CX04",
-  "fxComplete": false,
-  "residual": [
-   "BCArule",
-   "{{Buddy|\"ORIGAMI CYCLONE\"/\"ROCK BISON\"}}",
-   "BUDrule",
-   "Contract Pre-Advent (When Attacks)",
-   "(Once per turn: Same Name) When this Spirit reduces the opposing Life, you can summon a Cost 5 or less \"NEXT\" family card from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "buddy": [
+   "ORIGAMI CYCLONE",
+   "ROCK BISON"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "caSrc": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "NEXT"
+       ]
+      },
+      "costLe": 5,
+      "types": [
+       "Spirit",
+       "Brave",
+       "Ultimate"
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "CB26-CX05",
@@ -1067,17 +1095,37 @@
  },
  {
   "id": "CB26-CX06",
-  "fxComplete": false,
-  "residual": [
-   "BCArule",
-   "{{Buddy|\"Mr. BLACK\"/\"HE IS THOMAS\"}}",
-   "BUDrule",
-   "Contract Pre-Advent (Start of Opposing Attack Step)",
-   "You can target an opposing Spirit. That Spirit must attack at the start of the step if possible.",
-   "Contract Pre-Advent (Opposing Turn)",
-   "Every During Advent Spirit you control gains +5000 BP."
-  ],
+  "fxComplete": true,
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "buddy": [
+   "Mr. BLACK",
+   "HE IS THOMAS"
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_START_ATTACK",
+    "caSrc": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "MUST_ATTACK_OPP"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "caSrc": true,
+    "match": {
+     "type": "Spirit",
+     "advented": true
+    },
+    "if": {
+     "oppTurn": true
+    }
+   }
+  ]
  }
 ]

@@ -31279,30 +31279,104 @@
   ],
   "families": [
    "Grandstone",
-   "Primal"
+   "Ice Princess"
   ],
-  "text": "GSTrule\n\n{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Ice Princess\" family Spirit)}}\n◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.\n\n[LV1] Rebirth3\nWhen the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.\n\nGrand Mystery [LV1] (Opposing Attack Step)\nAll your \"Ice Princess\" family Spirits gain +5000 BP. Also, when you block for the first time this turn, refresh a Spirit you control.",
+  "text": "{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Ice Princess\" family Spirit)}}\n◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.\n\n[LV1] {{rb|Rebirth|3 Counters or less}}\nWhen the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.\n\nGrand Mystery [LV1] (Opposing Turn)\nAll your \"Ice Princess\" family Spirits gain +5000 BP. Also, once per turn, when an opposing Spirit/Ultimate attacks, you can refresh a Spirit you control.",
   "image": "BSC47-RV013.png",
   "block": "12",
   "saga": 16,
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "GSTrule",
-   "{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Ice Princess\" family Spirit)}}",
-   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
-   "[LV1] Rebirth3",
-   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
-   "Grand Mystery [LV1] (Opposing Attack Step)",
-   "All your \"Ice Princess\" family Spirits gain +5000 BP. Also, when you block for the first time this turn, refresh a Spirit you control."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Awaken R",
   "rebirthTo": "BSC47-RV013B",
   "mechanics": [
    "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "optional": true,
+    "match": {
+     "family": [
+      "Ice Princess"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 4,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_REBORN",
+    "optional": true,
+    "match": {
+     "family": [
+      "Ice Princess"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 4,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "match": {
+     "family": [
+      "Ice Princess"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1
+     }
+    ]
+   }
   ]
  },
  {
@@ -31325,28 +31399,108 @@
    "Grandstone",
    "Chrownos"
   ],
-  "text": "GSTrule\n\n{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Chrownos\" family Spirit)}}\n◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.\n\n[LV1] Rebirth3\nWhen the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this Reborn Brave either brave to your Spirit, or stay in Spirit condition.\n\nGrand Mystery [LV1]\nOnce per turn, when your \"Chrownos\" family Spirit is summoned, draw a card, then discard a card from your Hand.",
+  "text": "{{tk|Release:|(Summon/Deployment/Rebirth of your Cost 3 or more \"Chrownos\" family Spirit/Nexus)}}\n◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.\n\n[LV1] {{rb|Rebirth|3 Counters or less}}\nWhen the number of cores on this Nexus becomes six or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.\n\nGrand Mystery [LV1]\nOnce per turn, when your \"Chrownos\" family Spirit/Nexus other than this Nexus is summoned/deployed, you can draw two cards. When you do, discard two cards from your Hand.",
   "image": "BSC47-RV014.png",
   "block": "12",
   "saga": 16,
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "GSTrule",
-   "{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Chrownos\" family Spirit)}}",
-   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
-   "[LV1] Rebirth3",
-   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
-   "Grand Mystery [LV1]",
-   "Once per turn, when your \"Chrownos\" family Spirit is summoned, draw a card, then discard a card from your Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Awaken R",
   "rebirthTo": "BSC47-RV014B",
   "mechanics": [
    "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "optional": true,
+    "match": {
+     "family": [
+      "Chrownos"
+     ],
+     "costGe": 3,
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 6,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_REBORN",
+    "optional": true,
+    "match": {
+     "family": [
+      "Chrownos"
+     ],
+     "costGe": 3,
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 6,
+      "countLe": 3,
+      "toVoid": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1
+    ],
+    "other": true,
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Chrownos"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -31520,31 +31674,61 @@
   "symbols": 0,
   "levels": [],
   "families": [
-   "Primal",
+   "Devotee",
+   "Concluser",
    "Supreme Hero"
   ],
-  "text": "Supremacy\n(Once per Turn: Supremacy) While this card is in your Hand, when your Life is reduced by the opponent, you can use the following effect, without paying the cost.\n█ Return an opposing Spirit/Ultimate to the Hand, and when returned, after this effect resolves, you can activate this card's Rebirth.\n\nRebirth5\nBy paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.\n\nFlash\nDuring this battle, your Life can't be reduced.",
+  "text": "Supremacy\n(Once per Turn: Supremacy) While this card is in your Hand, when your Life is reduced by the opponent, you can use the following effect, without paying the cost.\n█ Return an opposing Spirit/Ultimate to the Hand, and when returned, after this effect resolves, you can activate this card's Rebirth.\n\n{{rb|Rebirth|Your Life is 4 or less}}\nBy paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.\n\nFlash\nDuring this battle, your Life can't be reduced.",
   "image": "BSC47-RVTX04.png",
   "block": "12",
   "saga": 16,
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Supremacy",
-   "(Once per Turn: Supremacy) While this card is in your Hand, when your Life is reduced by the opponent, you can use the following effect, without paying the cost.",
-   "█ Return an opposing Spirit/Ultimate to the Hand, and when returned, after this effect resolves, you can activate this card's Rebirth.",
-   "Rebirth5",
-   "By paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.",
-   "Flash",
-   "During this battle, your Life can't be reduced."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "Awaken X",
   "rebirthTo": "BSC47-RVTX04B",
   "mechanics": [
    "Rebirth"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_LOCK_BATTLE"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "onceKey": "kw-supremacy",
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUPREMACY",
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "kind": "spirit",
+        "to": "hand"
+       }
+      ],
+      "lifeLe": 4,
+      "payN": 2
+     }
+    ]
+   }
   ]
  },
  {

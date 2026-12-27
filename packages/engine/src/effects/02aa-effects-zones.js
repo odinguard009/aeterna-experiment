@@ -33,7 +33,7 @@ function soulInstead(p, i, zone, foe) {
   const zn = ['trash', 'hand', 'deck'].find(n => p[n] === zone); if (!p.cpu && G.evQ && zn) G.evQ.push({ type: 'SOUL_STAY', key: p.key, inst: i, zone: zn });
   return true;
 }
-function underLeave(p, i, zone, foe, top) { if (!(foe && !i.token && CARDS[i.id].contract)) fdDrop(p, i); for (const u of i.under || []) { u.under = []; if (soulInstead(p, u, zone, foe)) continue; fdDrop(p, u); if (top) zone.unshift(u); else zone.push(u); } i.under = []; }
+function underLeave(p, i, zone, foe, top) { if (!(foe && !i.token && CARDS[i.id].contract)) fdDrop(p, i); for (const u of i.under || []) { if (p.spirits.some(s => s !== i && s.under.includes(u))) continue; u.under = []; if (soulInstead(p, u, zone, foe)) continue; fdDrop(p, u); if (top) zone.unshift(u); else zone.push(u); } i.under = []; }
 async function soulStayOffer(p, i, zn) {
   if (!G || G.over || !p.soulState.includes(i)) return;
   const k = CARDS[i.id], where = zn[0].toUpperCase() + zn.slice(1);
@@ -143,7 +143,7 @@ function liveBp(i) {
 let symZeroBusy = false;
 function symZeroOn(i) {
   if (!G || symZeroBusy) return false;
-  if (i.symZeroTurn === G.turnNo) return true;
+  if (i.symZeroTurn === G.turnNo || (i.symZeroB && i.symZeroB === G.battleNo && G.attacker)) return true;
   const o = G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent.spirits.includes(i) ? G.p.opponent : null; if (!o) return false;
   symZeroBusy = true; try { return symZeroAllOn(o, i) || symZeroLocked(o, i); } finally { symZeroBusy = false; }
 }

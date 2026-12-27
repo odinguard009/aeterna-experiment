@@ -176,7 +176,7 @@ function changeView(card) {
   return v;
 }
 const effCostM = (p, card) => effCost(p, changeView(card));
-const _chgCands = (p, a) => p.spirits.concat(a.soul ? p.soulState.filter(s => CARDS[s.id].type === 'Spirit' && soulPool(p) >= 1) : []).filter(s => !isUlt(s) && (a.costGe == null || (a.soul && p.soulState.includes(s) ? CARDS[s.id].cost : ccost(CARDS[s.id], s)) >= a.costGe) && (a.match ? fxMatch(CARDS[s.id], a.match) : cfam(CARDS[s.id], s).includes(a.family)) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe));      // match: read on the printed card ("original cost")
+const _chgCands = (p, a) => p.spirits.filter(s => !p.limbo || buddyFits(p, p.limbo, s)).concat(a.soul ? p.soulState.filter(s => CARDS[s.id].type === 'Spirit' && soulPool(p) >= 1) : []).filter(s => !isUlt(s) && (a.costGe == null || (a.soul && p.soulState.includes(s) ? CARDS[s.id].cost : ccost(CARDS[s.id], s)) >= a.costGe) && (a.match ? fxMatch(CARDS[s.id], a.match) : cfam(CARDS[s.id], s).includes(a.family)) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe));      // match: read on the printed card ("original cost")
 function changeRep(p, inst) {
   const t = inst.chg; inst.chg = null;
   if (t && p.soulState.includes(t)) {      // Super Transform with a card in Soul State: the new Spirit takes its Lv1 cores (then any number) from the Reserve / the Field

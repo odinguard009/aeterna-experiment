@@ -11,13 +11,13 @@
    trigger SILVER_WHEEL ("when you activate Silver Wheel") fires on your field cards and on zone:"hand" cards.
    --------------------------------------------------------------------- */
 const accelList = card => (card && card.effects || []).map((e, idx) => ({ e, idx })).filter(x => x.e.trigger === 'ACCEL');
-const accelCost = (p, e, i) => (e = accelAs(p, e, i), Math.max(0, (e.costIf && fxIf(p, G.p[other(p.key)], e.costIf.if, {}) ? e.costIf.cost : e.cost) - (e.reduction ? reductionOf({ reduction: e.reduction }, fieldSymbols(p, false, true)) : 0)));
+const accelCost = (p, e, i) => (e = accelAs(p, e, i), Math.max(0, (e.costIf && fxIf(p, G.p[other(p.key)], e.costIf.if, {}) ? e.costIf.cost : e.cost) - (e.reduction ? reductionOf({ reduction: e.reduction }, redLock(p, CARDS[i.id]) ? [] : fieldSymbols(p, false, true)) : 0)));
 const accelMainStep = p => !!G && !G.over && G.active === p.key && (G.step === 4 || (G.format === 'standard' && G.step === 6));
 /* timing 'MAIN' = your Main Step (Main and Flash Accel), 'FLASH' = a Flash Timing (Flash Accel only) */
 function accelOK(p, inst, idx, timing) {
   if (!G || G.over || !p.hand.includes(inst)) return false;
   const e = (CARDS[inst.id].effects || [])[idx]; if (!e || e.trigger !== 'ACCEL') return false;
-  if (p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) return false;      // v498 BS69-NX01
+  if ((p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) || magAccOut(p, inst)) return false;      // v498 BS69-NX01
   if (cardUseLocked(p, CARDS[inst.id]) || (noHand(p) && p.hand.includes(inst)) || (timing === 'FLASH' && flashCostLocked(CARDS[inst.id]))) return false;      // v584 OPP_CARD_LOCK_TURN, v580 FLASH_COST_LOCK
   if (timing === 'FLASH' ? !e.timing.includes('FLASH') : (e.flashOnly || !accelMainStep(p))) return false;
   if (accelHandLock(p) || (e.once && usedThisTurn(p, inst, idx, e))) return false;

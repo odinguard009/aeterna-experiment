@@ -35,7 +35,7 @@ async function seatTurn(key) {
   SEAT_LOOP = { key, s: my };
   G.busy = false; boardView();
   try {
-    while (!ended && !G.over && SESSION === my) {
+    while (!ended && !turnCut() && SESSION === my) {
       const it = await decide(key, { kind: 'action', step: G.step, turn: G.turnNo });
       if (ended || G.over) break;
       const ok = await applyIntent(key, it);

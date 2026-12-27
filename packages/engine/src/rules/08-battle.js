@@ -7,7 +7,7 @@ const FLASH_PLAY_CAP = 60;
 async function flashTiming(attKey, att, blk) {
   const order = [other(attKey), attKey];
   let passes = 0, turn = 0, plays = 0;      // rules: the window ends only after two passes in a row; FLASH_PLAY_CAP is a loop guard, not a rule (was 8 until 2026-11-09)
-  while (passes < 2 && plays < FLASH_PLAY_CAP && !G.over) {
+  while (passes < 2 && plays < FLASH_PLAY_CAP && !turnCut()) {
     const p = G.p[order[turn % 2]];
     const tx = flashTaxOpen(p);
     const ch = G.noFlash === p.key || tx.out ? null : p.cpu ? cpuFlashChoice(p, attKey, att, blk) : await humanFlashChoice(p, attKey, att, blk); flashTaxClose(); if (ch) await flashTaxPay(p, ch, tx);

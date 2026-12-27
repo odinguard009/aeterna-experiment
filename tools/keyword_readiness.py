@@ -20,7 +20,7 @@ def scan():
     D = collections.defaultdict(lambda: [0, [], []])      # cards, complete ids, open ids
     for k, c in E.C.items():
         t = N(''.join(E.R.get(k, {}).get('textJp') or [])); team = {norm(x) for g in re.findall(r'【チーム[::]([^】]*)】', t) for x in g.split('/')}
-        for s in {norm(x) for x in re.findall(r'【([^】]*)】', t)} | {'《' + norm(x) + '》' for x in re.findall(r'《([^》]*)》', t)}:
+        for s in {norm(x) for x in re.findall(r'【([^】]*)】', re.sub('【タイプ[::]', '【', t))} | {'《' + norm(x) + '》' for x in re.findall(r'《([^》]*)》', t)}:
             d = D[s]; d[0] += 1; d[1 if c.get('fxComplete') is True else 2].append(k)
     return D
 

@@ -1,6 +1,6 @@
 # Battle effects plan: attack, block, summon animations and sound (owner request 2026-12-27)
 
-Plan only; nothing of it is built. It starts after v0.284.0. Times are base values in ms; the speed setting multiplies them (`spdF`). Judged from the code, the credits and the file lengths; nobody has listened to the sounds for this plan.
+The Brave look is a setting with both layouts (cards at the upper corners / strip below), owner 2026-12-27. Plan only; nothing of it is built. It starts after v0.284.0. Times are base values in ms; the speed setting multiplies them (`spdF`). Judged from the code, the credits and the file lengths; nobody has listened to the sounds for this plan.
 
 ## 1. What is there now and what is wrong with it
 
@@ -198,6 +198,9 @@ Rules for every new file: CC0 or made by ourselves, line in `CREDITS.md`, MP3 mo
 | F6 | replaced sounds, compare page for the owner | `apps/web/audio`, `13va-audio.js` | length rule, credits, loudness test; the owner listens | runs beside F2-F5 |
 | F7 | rest of section 6 by worth, fine tuning after the owner's phone check | - | full Regression, 20 watched matches without a cue out of order | v0.289.0 |
 
+| F8 | pages: transitions, windows, lists and lobby (section 11) | `styles.css`, new `13gc-pages.js`, `13va-audio.js` | every page opened and closed on PC and phone without a stuck state; frame times | with F7 |
+| F9 | what makes the game feel alive (section 12) | small own files | as F8 | with F7 |
+
 Card input goes on between the phases. Each phase is its own backup branch and can be taken back alone.
 
 ## 10. Risks
@@ -209,3 +212,37 @@ Card input goes on between the phases. Each phase is its own backup branch and c
 | A style does not fit one card | an entry by card name wins over the family |
 | Free sounds of good quality are missing for a style (song, toy) | made from layers of CC0 files; silence is better than a wrong sound |
 | The look is a matter of taste | F2 and F3 first go to the owner as a short preview page with all styles |
+
+## 11. Pages and windows (owner, 2026-12-27)
+
+| Where | Picture | Sound | ms |
+|---|---|---|---|
+| Start screen | **5 seconds** in total, only transform and opacity, no work of the page while it runs; first tap ends the animation, second tap enters the lobby (part of v0.284.0) | gate as now | 5,000 |
+| Page to page | the old page steps back and fades, the new one slides in from the side of its menu entry; back = the other way round | soft paper / air slide, two pitches (forward, back) | 260 |
+| Lobby | tiles come in one after the other, the chosen tile lifts and grows into its page; slow light over the background | tile tick, page slide | 60 per tile, 400 in total |
+| Play page | format, deck and opponent cards slide to their place; "Start" closes two gate halves before the board appears | lock, gate | 500 |
+| Library, Glossary, History | the rows on screen rise once (no more than 24), filters fold open | none for rows, light fold | 200 |
+| Card page | the tapped picture grows into the large one | card slide | 240 |
+| Deck Builder | frozen look: page transition and window motion only | page slide, card in / out | 260 |
+| Windows and sheets | PC: grow from 96 % with fade; phone: slide up from the bottom, a pull down closes | open / close tick | 200 |
+| Tabs, switches, select | the marker slides to its new place | click as now | 150 |
+| Messages (toast) | slide in, a line shows the time left | soft drop | 200 |
+| Match end | result counts up: turns, damage, cards; own Key Card in the light | win / lose music | 1,200 |
+
+Rules: one transition at a time, a tap during it goes through at once, "reduce motion" and Instant = none, page sounds have their own switch ("Menu sounds"), nothing blocks the first tap.
+
+## 12. More life
+
+| # | Idea | Worth |
+|---|---|---|
+| 1 | Lobby greeting: the Key Card of the last used deck stands in the lobby, breathes slowly and turns to the light with the pointer / the phone's tilt | high |
+| 2 | Foil on the rare cards in Library and card page: light runs with pointer or tilt by rarity tier | high |
+| 3 | Match intro: both Key Cards slide in from the two sides, names, "VS", then the coin | high |
+| 4 | Small goals: win streak, first win with a colour, 10 cores on one Spirit; a badge drops in at match end, a page with all badges | high |
+| 5 | Play mat and card sleeve choice, each with one quiet motion | medium |
+| 6 | CPU opponent reacts with emotes at a big hit, a Burst, the last Life (exists for players online) | medium |
+| 7 | "Best moment": the strongest strike of the match can be played again at match end | medium |
+| 8 | Combo counter for several effects in one chain | medium |
+| 9 | Time of day in the lobby light, seasonal particles | low |
+
+Badges and counters live only on the device; no account needed.

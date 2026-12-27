@@ -243,7 +243,7 @@ Object.assign(FX_ACTIONS, {
 const RB_ATK = new Set(['ATTACKS', 'ALLY_ATTACKS']);
 const rbKey = p => `${G.turnNo}:${G.battleNo}:${p.key}`;
 const rebirthUsed = c => (c.ctx && c.ctx.rbDone === c.p.key) || (RB_ATK.has(c.trg) && G.battleNo > 0 && G.rbAtk === rbKey(c.p));
-FX_ACTIONS.REBIRTH_FLIP = { chk: a => (a.ask == null || a.ask === true) && (a.lifeTrashSym == null || (Number.isInteger(a.lifeTrashSym) && a.lifeTrashSym >= 2 && a.lifeTrashSym <= 6)) && (a.countLe == null || (Number.isInteger(a.countLe) && a.countLe >= 0 && a.countLe <= 30)) && (a.coresGe == null || (Number.isInteger(a.coresGe) && a.coresGe >= 1 && a.coresGe <= 9)) && (a.trimLv1 == null || a.trimLv1 === true) && Object.keys(a).every(k => ['do', 'if', 'cost', 'ask', 'lifeTrashSym', 'countLe', 'coresGe', 'trimLv1'].includes(k)),
+FX_ACTIONS.REBIRTH_FLIP = { chk: a => (a.ask == null || a.ask === true) && (a.lifeTrashSym == null || (Number.isInteger(a.lifeTrashSym) && a.lifeTrashSym >= 2 && a.lifeTrashSym <= 6)) && (a.countLe == null || (Number.isInteger(a.countLe) && a.countLe >= 0 && a.countLe <= 30)) && (a.coresGe == null || (Number.isInteger(a.coresGe) && a.coresGe >= 1 && a.coresGe <= 9)) && (a.trimLv1 == null || a.trimLv1 === true) && (a.toVoid == null || a.toVoid === true) && Object.keys(a).every(k => ['do', 'if', 'cost', 'ask', 'lifeTrashSym', 'countLe', 'coresGe', 'trimLv1', 'toVoid'].includes(k)),
   txt: a => `${a.ask ? 'you can ' : ''}flip this card (Rebirth${a.coresGe != null ? ' with ' + a.coresGe + '+ cores' : ''}${a.countLe != null ? ': ' + a.countLe + ' or fewer counters' : ''})${a.lifeTrashSym ? `; with ${a.lifeTrashSym} or more symbol colours, also send an opposing Life to the Trash` : ''}`,
   can: (c, a) => !!c.src && !!rebirthTarget(c.src) && !(a && a.ask && rebirthUsed(c)) && (a == null || a.countLe == null || c.p.count <= a.countLe) && (a == null || a.coresGe == null || c.src.cores >= a.coresGe) && (c.p.spirits.includes(c.src) || c.p.nexus.includes(c.src)),
   run: async (c, a) => {
@@ -253,16 +253,17 @@ FX_ACTIONS.REBIRTH_FLIP = { chk: a => (a.ask == null || a.ask === true) && (a.li
       if (!yes) { c.ctx.did = false; return; }
     }
     const src = c.src; if (!rebirthFlip(c.p, src)) { c.ctx.did = false; return; }
+    if (a.toVoid && src.cores) { c.p.void += src.cores; src.cores = 0; }
     if (a.trimLv1) { const k = CARDS[src.id].levels[0].cores, x = src.cores - k; if (x > 0) { src.cores = k; c.p.void += x; log(`${CARDS[src.id].name}: ${x} cores on it are sent to the Void (Rebirth).`); } }      // v582 "send the cores on it to the Void so the number equals the Reborn Spirit's LV1 cost"
     if (a.lifeTrashSym && fxIf(c.p, c.opp, { symColorsGe: a.lifeTrashSym }, { selfInst: src }) && FX_ACTIONS.OPP_LIFE_TO_TRASH) await FX_ACTIONS.OPP_LIFE_TO_TRASH.run({ p: c.p, opp: c.opp, src, ctx: { did: true } }, { do: 'OPP_LIFE_TO_TRASH', n: 1 });
     if (a.ask) { if (c.ctx) c.ctx.rbDone = c.p.key; if (RB_ATK.has(c.trg)) G.rbAtk = rbKey(c.p); }
-    c.ctx.did = true; await rebirthAfter(c.p, src);
+    await rebirthJoin(c.p, src); c.ctx.did = true; await rebirthAfter(c.p, src);
   } };
 STATIC_FLAGS.push('REBIRTH_ON_LEAVE');      // v573 "when it would leave the Field due to an opposing effect, you can flip (and deploy) it": Nexus -> Spirit and Return to Prime (rebirthLeave, 03b)
 /** after a flip: Count +1 (one core from the Void becomes a counter) and the back face's (When Reborn) effects */
 async function rebirthAfter(p, src) {
   { takeFromVoid(p, 1); p.count += 1; log(`${CARDS[src.id].name}: counter +1 (Count +1).`); await fireFx(p, 'COUNTER_UP', null, { by: src }); }
-  if (!G.over) await fireFx(p, 'REBORN', src, {});
+  if (!G.over) await fireFx(p, 'REBORN', src, {}); if (!G.over && fieldList(p).includes(src)) await fireFx(p, 'ALLY_REBORN', null, { subject: src });
 }
 /* v573 DESTROY_OPP_GW_NEXUS {n, notFamily}: "destroy N opposing non-<family> Grandwalker Nexuses" (Six Heaven Rush 5, SD57-006B). Not a target: the strongest (most cores) go first when there are more than N. */
 FX_ACTIONS.DESTROY_OPP_GW_NEXUS = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && (a.notFamily == null || (typeof a.notFamily === 'string' && !!a.notFamily)) && Object.keys(a).every(k => ['do', 'if', 'n', 'notFamily'].includes(k)),

@@ -179,7 +179,7 @@ async function barrierGuard(D, hit) {
   for (let i = 0; i < k; i++) D.hand.push(L.shift()); log(`Barrier: ${who(D)} ${D.cpu ? 'adds' : 'add'} ${k} card${k === 1 ? '' : 's'} to the Hand, ${k} less Life reduced.`); io.view({ type: 'board' });
   return Math.min(hit - k, D.life);
 }
-const contractSpirits = p => fieldList(p).flatMap(x => [x].concat(x.under || [])).filter(x => CARDS[x.id].contract && CARDS[x.id].type === 'Spirit');
+const contractSpirits = p => [...new Set(fieldList(p).flatMap(x => [x].concat(x.under || [])))].filter(x => CARDS[x.id].contract && CARDS[x.id].type === 'Spirit');
 FX_ACTIONS.BARRIER = { chk: a => kwKeys(a, []), txt: () => 'for each Contract Spirit you control (pre-advent cards included), put a card from your decktop face-down as a Barrier (up to three)',
   can: c => c.p.deck.length > 0 && (c.p.barrier || []).length < 3 && contractSpirits(c.p).length > 0,
   run: async c => { const L = c.p.barrier = c.p.barrier || [], k = Math.min(contractSpirits(c.p).length, 3 - L.length, c.p.deck.length); c.ctx.did = k > 0; if (k < 1) return; L.push(...c.p.deck.splice(0, k)); log(`${CARDS[c.src.id].name}: ${k} Barrier card${k === 1 ? '' : 's'} (${L.length} in all).`); io.view({ type: 'board' }); } };

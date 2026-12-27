@@ -355,5 +355,134 @@
    "Then, discard a card from your Hand.",
    "This effect can only be used once per turn."
   ]
+ },
+ {
+  "id": "CB17-075",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "hand",
+     "may": true,
+     "match": {
+      "name": [
+       "Zero-One"
+      ],
+      "costLe": 4
+     },
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Brave",
+      "Nexus"
+     ]
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "name": [
+       "Zero-One",
+       "Vulcan",
+       "Zea"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_FIELD"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "field",
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Zero-One"
+     ],
+     "costGe": 4
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB17-078",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "handOrTrash",
+     "may": true,
+     "match": {
+      "name": [
+       "Core Medal"
+      ]
+     },
+     "types": [
+      "Nexus"
+     ]
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "name": [
+       "OOO",
+       "Ankh",
+       "Core Medal"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_FIELD"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "zone": "field",
+    "to": "self",
+    "if": {
+     "handLe": 5
+    }
+   }
+  ]
  }
 ]

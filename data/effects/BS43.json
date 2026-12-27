@@ -2368,10 +2368,67 @@
   "mechanics": [
    "Soul Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After the opposing Hand increases via an opposing effect}} Summon this card without paying the cost. Then, if the opposing Hand has increased by two or more at once, or there are six or more cards in their Hand, target four cards in their Hand/Removed Zone/Field, and return every card other than those to the deckbottom in any order.",
-   "[LV2][LV3] deh (When Attacks) When your Field and Removed Zone are White cards only & 4 cards or more, you can return an opposing Spirit/Nexus to the Hand. When you've done so, refresh this Spirit."
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "OPP_KEEP",
+     "n": 4,
+     "upGe": 2,
+     "handGe": 6
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "fieldOnly": {
+      "n": 4,
+      "color": "white",
+      "with": "removed"
+     }
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "hand",
+         "match": {
+          "type": "Spirit"
+         }
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "nexus",
+         "to": "hand"
+        }
+       ]
+      ]
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
   ]
  },
  {

@@ -5703,16 +5703,64 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}} Summon this card without paying the cost. Then, destroy an opposing Spirit with a (When Summoned/Advents) effect, and if it's the Opposing Turn, end the turn.",
-   "[LV2][LV3] Dark Esoterica - Heaven (Your Attack Step) When your Field & Removed Zone is Blue cards only & 5 cards or more, while your Blue Spirit is attacking, the opponent can't use reduction symbols to reduce costs."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "11"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Spirit",
+      "anyOf": [
+       {
+        "hasTrigger": "SUMMONED"
+       },
+       {
+        "hasTrigger": "ADVENT"
+       }
+      ]
+     }
+    },
+    {
+     "do": "END_TURN",
+     "if": {
+      "oppTurn": true
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_NO_REDUCTION",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "color": "blue"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "fieldOnly": {
+      "n": 5,
+      "color": "blue",
+      "with": "removed"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS44-X07",

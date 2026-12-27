@@ -20308,7 +20308,7 @@
      {
       "do": "BOUNCE_OPP",
       "to": "deckBottom",
-      "kind": "any",
+      "kind": "spirit",
       "match": {
        "anyOf": [
         {

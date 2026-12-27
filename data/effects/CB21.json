@@ -322,16 +322,57 @@
  },
  {
   "id": "CB21-050",
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Deployed)",
-   "You can put a core from the Void to your Reserve. If you control any “Ikari Shinji”-named Brave, increase the number of cores to be put to your Reserve by +1.",
-   "[LV1] {{rb|Sortie Rebirth|5 Counters or less}}",
-   "When your \"Unit-02\"/\"Unit-05\"/\"Unit-08\"-named Spirit is summoned, you can flip this Nexus. When you do, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition."
-  ],
+  "fxComplete": true,
   "rebirthTo": "CB21-050B",
   "mechanics": [
    "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "ctrlBrave": {
+        "name": [
+         "Ikari Shinji"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1
+    ],
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Unit-02",
+      "Unit-05",
+      "Unit-08"
+     ]
+    },
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "countLe": 5
+     }
+    ]
+   }
   ]
  },
  {

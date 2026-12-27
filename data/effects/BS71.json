@@ -2620,7 +2620,7 @@
    "actions": [
     {
      "do": "BOUNCE_OPP",
-     "kind": "any",
+     "kind": "spirit",
      "to": "hand",
      "timesPer": {
       "n": 1,

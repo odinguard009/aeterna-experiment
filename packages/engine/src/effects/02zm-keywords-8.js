@@ -100,7 +100,8 @@ async function flashSpeedSummon(p, inst, full) {
 const FX_COND12 = { oppFieldType: { ok: v => typeof v === 'string' && !!v, is: (o, v) => (G.p[other(o.key)].fieldMag || []).some(x => new RegExp('Type: ' + v + '\\s*(?:\\(|\\n|$)').test(CARDS[x.id].desc || CARDS[x.id].text || '')) },
   selfBlocks: { ok: v => v === true, is: (o, v, x) => !!(x && x.selfInst && G.blocker === x.selfInst) }, viaAwaken: { ok: v => v === true, is: (o, v, x) => !!(x && x.awaken) },
   subjViaStage: { ok: v => hasMatch(v), is: (o, v, x) => !!(x && x.subject && x.subject.viaStage === G.turnNo && fxMatch(CARDS[x.subject.id], v, x.subject)) },
-   ctrlDeep: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).concat(o.soulState).some(x => [x].concat(x.under || []).some(y => fxMatch(CARDS[y.id], v, y))) },
+   ctrlBrave: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).some(f => [f, ...bravesOf(f)].some(b => CARDS[b.id].type === 'Brave' && fxMatch(CARDS[b.id], v, b))) },      // a Brave of yours, combined or in Spirit form
+  ctrlDeep: { ok: v => hasMatch(v), is: (o, v) => fieldList(o).concat(o.soulState).some(x => [x].concat(x.under || []).some(y => fxMatch(CARDS[y.id], v, y))) },
   bravedWith: { ok: v => Array.isArray(v) && v.length > 0 && v.every(x => typeof x === 'string' && !!x), is: (o, v, x) => !!(x && x.selfInst) && v.every(nm => bravesOf(x.selfInst).some(b => fxMatch(CARDS[b.id], { name: [nm] }, b))) },
   spiritsLe: { ok: v => Number.isInteger(v) && v >= 0 && v <= 20, is: (o, v) => o.spirits.filter(s => CARDS[s.id].type !== 'Ultimate').length <= v },
   trashLe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 0 && hasMatch(v.match), is: (o, v) => o.trash.filter(t => fxMatch(CARDS[t.id], v.match)).length <= v.n } };

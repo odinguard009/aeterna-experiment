@@ -2,24 +2,18 @@
 
 Ready = at least one card with this keyword is complete: every sentence of it runs and is tested. Open = no card with it runs yet.
 
-**325 keyword heads on the official cards: 319 ready, 6 open.**
+**325 keyword heads on the official cards: 325 ready, 0 open.**
 
 ## Open
 
 | Keyword | English | Cards |
 |---|---|---|
-| 幻魂 |  | 12 |
-| バディ |  | 6 |
-| 覇導 |  | 6 |
-| 《解封》 |  | 3 |
-| 神秘 |  | 3 |
-| 《出撃転醒》 |  | 2 |
 
 ## Ready
 
 | Keyword | English | Cards | Complete | For example |
 |---|---|---|---|---|
-| 《契約煌臨》 |  | 635 | 127 | BS60-005 |
+| 《契約煌臨》 |  | 635 | 129 | BS60-005 |
 | 《煌臨》 |  | 610 | 52 | BS40-017 |
 | セット中 |  | 516 | 71 | BS57-002 |
 | アクセル |  | 431 | 61 | BS37-004 |
@@ -33,7 +27,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 重装甲 |  | 244 | 64 | BS12-025 |
 | OC中 |  | 240 | 71 | BS60-005 |
 | チェンジ |  | 224 | 9 | BSC48-052 |
-| 煌臨中 |  | 222 | 28 | BS40-X01 |
+| 煌臨中 |  | 222 | 29 | BS40-X01 |
 | 神技 |  | 216 | 13 | BS44-CP02 |
 | 神域 |  | 209 | 13 | BS44-CP02 |
 | 神速 |  | 207 | 93 | BS01-015 |
@@ -44,17 +38,17 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 《継召》 |  | 137 | 137 | 26RBS01-012 |
 | OC中&煌臨中 |  | 110 | 21 | BS60-031 |
 | 転召 |  | 110 | 27 | BS04-010 |
+| 歌 |  | 109 | 8 | BSC23-019 |
 | 起動 |  | 108 | 108 | 26RBS01-012 |
 | 《封印時》 |  | 107 | 32 | BS35-001 |
-| タイプ |  | 107 | 10 | BS66-084 |
-| 契約煌臨元 |  | 105 | 13 | BS60-CX03 |
+| 契約煌臨元 |  | 105 | 15 | BS60-CX03 |
 | 合体時 |  | 101 | 10 | BS20-032 |
 | 粉砕 |  | 97 | 32 | BS03-076 |
 | スピリット |  | 94 | 12 | BS60-CX03 |
 | 界放 (all kinds) |  | 93 | 9 | BS45-X03 |
 | ネクサス合体中 |  | 89 | 9 | BS48-084 |
 | 強化 |  | 85 | 30 | BS19-017 |
-| 《転醒》 |  | 81 | 2 | BS60-086 |
+| 《転醒》 |  | 81 | 5 | BS60-086 |
 | 強襲 |  | 80 | 16 | BS07-051 |
 | A.T.フィールド |  | 79 | 1 | SD62-001 |
 | ショーアップ |  | 77 | 32 | BSC40-001 |
@@ -69,7 +63,6 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | スピリットソウル |  | 61 | 12 | BS24-001 |
 | 不死 |  | 61 | 11 | BS09-014 |
 | フレンド |  | 59 | 1 | BSC28-036 |
-| 歌 |  | 59 | 2 | BSC23-019 |
 | 聖命 |  | 58 | 21 | BS07-038 |
 | 呪撃 |  | 57 | 24 | BS02-015 |
 | 装甲 |  | 55 | 27 | BS02-040 |
@@ -92,9 +85,11 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 真・激突 |  | 30 | 1 | BSC19-009 |
 | 《封印》 |  | 29 | 11 | BS35-X03 |
 | 招雷 |  | 27 | 1 | BS27-041 |
+| 華 |  | 27 | 1 | BS49-053 |
 | 氷壁 |  | 26 | 5 | BS08-036 |
 | アイカツオンステージ |  | 24 | 1 | SD50-005 |
 | 分身 |  | 24 | 1 | BS23-025 |
+| 幻魂 |  | 24 | 4 | BS65-082 |
 | 早撃 |  | 24 | 2 | BS63-086 |
 | 超・激突 |  | 24 | 13 | BS58-025 |
 | VPS装甲 |  | 23 | 3 | CB27-X03 |
@@ -104,6 +99,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | PS装甲 |  | 21 | 2 | SD52-002 |
 | WUトリガー |  | 21 | 2 | BS28-X03 |
 | 《F契約煌臨》 |  | 21 | 2 | BS76-031 |
+| フィールド |  | 21 | 3 | BS73-080 |
 | 六天連鎖 |  | 18 | 17 | BS34-016 |
 | 増幅 |  | 18 | 18 | 26RBS01-048 |
 | ソロパート |  | 17 | 1 | BSC46-RV004 |
@@ -131,7 +127,6 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 星座アピール |  | 13 | 1 | CB14-003 |
 | 星札 |  | 13 | 2 | BS60-004 |
 | 水流 |  | 13 | 13 | 26RBS01-034 |
-| 華 |  | 13 | 1 | BS49-053 |
 | Uハンド |  | 12 | 1 | BS28-058 |
 | 《煌封印》 |  | 12 | 3 | BS40-CP01 |
 | アーマー進化 |  | 12 | 1 | CB05-025 |
@@ -164,8 +159,11 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 《星座封印》 |  | 6 | 3 | BS38-RV027 |
 | 《裏契約煌臨》 |  | 6 | 2 | BS65-X04 |
 | ダブルドライブ |  | 6 | 6 | BS38-CP01 |
+| ドライバー |  | 6 | 2 | CB17-075 |
+| バディ |  | 6 | 2 | CB26-CX04 |
 | 星読 |  | 6 | 1 | SD49-001 |
 | 真・起導 |  | 6 | 2 | BSC48-026 |
+| 覇導 |  | 6 | 1 | BSC47-RVTX04 |
 | 輝石奥義・地 |  | 6 | 1 | BS43-CP02 |
 | 輝石奥義・天 |  | 6 | 2 | BS40-CP01 |
 | 輝跡 |  | 6 | 1 | BS42-CP05 |
@@ -191,6 +189,7 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | TUトリガー |  | 3 | 2 | BS38-X02 |
 | XV粉砕 |  | 3 | 2 | BS66-X07 |
 | 《封印F契約煌臨》 |  | 3 | 3 | BS76-X03 |
+| 《解封》 |  | 3 | 2 | BSC47-RV013 |
 | スピリット/アルティメット合体中 |  | 3 | 2 | BS50-076 |
 | ハイパークロックアップ |  | 3 | 1 | CB10-009 |
 | 冥不死 |  | 3 | 1 | BS75-064 |
@@ -201,11 +200,13 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | 無限刃 |  | 3 | 1 | BS33-X01 |
 | 煌砲撃 |  | 3 | 1 | SD37-008 |
 | 煌起導 |  | 3 | 1 | BS43-039 |
+| 神秘 |  | 3 | 2 | BSC47-RV013 |
 | 絶対音速 |  | 3 | 1 | BS52-X03 |
-| 闇奥義・天獄 |  | 3 | 1 | BS42-X02 |
+| 闇奥義・天獄 |  | 3 | 3 | BS42-X02 |
 | QUトリガー |  | 2 | 2 | BS57-X09 |
 | WCUトリガー |  | 2 | 1 | BS74-AX02 |
 | 《六天転醒》 |  | 2 | 2 | BSC48-CP03 |
+| 《出撃転醒》 |  | 2 | 1 | CB21-050 |
 | 《封印顕現》 |  | 2 | 2 | BS76-X02 |
 | 《超顕現》 |  | 2 | 1 | BS76-CP01 |
 | アルティメット |  | 2 | 1 | BS65-CX04 |
@@ -260,7 +261,6 @@ Ready = at least one card with this keyword is complete: every sentence of it ru
 | ハイパーキャストオフ |  | 1 | 1 | CB09-009 |
 | バリア |  | 1 | 1 | BS64-087 |
 | バースト転召 |  | 1 | 1 | BS18-X01 |
-| フィールド |  | 1 | 1 | BSC49-053 |
 | ミラージュ |  | 1 | 1 | PC04-004 |
 | ミラージュフラッシュ |  | 1 | 1 | BS57-X06 |
 | ムーンオンザステージ |  | 1 | 1 | SD50-014 |

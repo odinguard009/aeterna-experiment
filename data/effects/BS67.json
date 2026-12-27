@@ -1900,7 +1900,7 @@
      {
       "do": "BOUNCE_OPP",
       "to": "deckBottom",
-      "kind": "any",
+      "kind": "spirit",
       "may": true,
       "pierce": "all",
       "pierceIf": {

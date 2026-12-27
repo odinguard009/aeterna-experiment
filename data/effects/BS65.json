@@ -1574,14 +1574,70 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision Flash - (It can be activated while on Field)",
-   "█ By discarding this card, during this turn, give an opposing Spirit -5000 BP, and return it to the deckbottom if its BP is brought to 0.",
-   "Flash",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", reveal three cards from your decktop.",
-   "Return them to the decktop or deckbottom one by one.",
-   "Then, put this card onto your Field."
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REVEAL_SORT",
+     "n": 3,
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true
+     }
+    ]
+   }
   ]
  },
  {
@@ -1589,15 +1645,84 @@
   "mechanics": [
    "Type: Vision"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Type: Vision Flash - (It can be activated while on Field)",
-   "█ (Can't use in Your Turn) By discarding this card, during this battle, an opposing Spirit/Ultimate is fixed as having zero symbols.",
-   "Main",
-   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", reveal four cards from your decktop.",
-   "Among them, add a \"Golden Cloud\" family Spirit card/Brave card to the Hand.",
-   "Return any remaining cards to the deckbottom.",
-   "Then, put this card onto your Field."
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REVEAL_PICK",
+     "n": 4,
+     "match": {
+      "family": [
+       "Golden Cloud"
+      ],
+      "typeAny": [
+       "Spirit",
+       "Brave"
+      ]
+     },
+     "rest": "bottom",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD",
+     "if": {
+      "anyIf": [
+       {
+        "haveSoul": {
+         "name": [
+          "The Phantom Partner, Palm"
+         ]
+        }
+       },
+       {
+        "hasNameUnder": "The Phantom Partner, Palm"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "SYMBOLS_ZERO_OPP",
+      "pick": true,
+      "ult": true,
+      "battle": true
+     }
+    ],
+    "if": {
+     "oppTurn": true
+    }
+   }
   ]
  },
  {
@@ -1893,7 +2018,7 @@
      {
       "do": "BOUNCE_OPP",
       "to": "deckBottom",
-      "kind": "any",
+      "kind": "spirit",
       "exhaustedOnly": true,
       "n": 2
      }

@@ -139,12 +139,12 @@ function swapPlaces(p, t, n, zone, ready) {
   if (n.brave) braveRecheck(p, n);
   log(`${CARDS[n.id].name} changes places with ${CARDS[t.id].name} (the cores stay).`); checkDepletion(p); io.view({ type: 'board' });
 }
-function swapOut(p, t, zone) { for (const x of [t].concat(t.under || [])) { x.under = []; x.cores = 0; x.soul = false; x.exhausted = false; x.bpMod = 0; if (x.token) tokenHome(p, x); else p[zone || 'hand'].push(x); } }
+function swapOut(p, t, zone) { for (const x of [t].concat((t.under || []).filter(u => !p.spirits.some(s => s !== t && s.under.includes(u))))) { x.under = []; x.cores = 0; x.soul = false; x.exhausted = false; x.bpMod = 0; if (x.token) tokenHome(p, x); else p[zone || 'hand'].push(x); } }
 Object.assign(FX_ACTIONS, {
   /* v535 "swap this card from the Hand with a <match> Spirit you control in the same condition" (BS35-XX02): this card takes the Spirit's place with its cores, Soul Core, exhausted/heavy state and battle role; the Spirit returns to the Hand. */
   SWAP_HAND_WITH_FIELD: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
     txt: () => 'swap this card from the Hand with a matching Spirit you control in the same condition',
-    cands: (c, a) => c.p.spirits.filter(s => s !== c.src && fxMatch(CARDS[s.id], a.match, s)),
+    cands: (c, a) => c.p.spirits.filter(s => s !== c.src && fxMatch(CARDS[s.id], a.match, s) && buddyFits(c.p, c.src, s)),
     can: (c, a) => (c.p.hand.includes(c.src) || c.p.limbo === c.src) && CARDS[c.src.id].type === 'Spirit' && FX_ACTIONS.SWAP_HAND_WITH_FIELD.cands(c, a).length > 0,
     run: async (c, a) => {
       if (!FX_ACTIONS.SWAP_HAND_WITH_FIELD.can(c, a)) { c.ctx.did = false; return; }
