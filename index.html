@@ -879,20 +879,22 @@ html.layout-mobile .bug-ov{align-items:flex-end;padding:0;}html.layout-mobile .b
 #loader.done{opacity:0;visibility:hidden;pointer-events:none}
 :is(#loader,.ld-art) .lg-art{position:relative;width:min(70vw,52vh,420px);aspect-ratio:520/440}
 .lg-art svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
-.lg-art .l-back{animation:fade .7s ease both}
-.lg-art .l-ring{animation:lg-ring .8s cubic-bezier(.2,.8,.2,1) .1s both}
-.lg-art .l-sun{transform-origin:50% 53%;animation:fade .8s ease 1s backwards,breathe 3.6s ease-in-out 1.8s infinite}
-.lg-art .l-pil{transform-origin:50% 71%;animation:rise .6s cubic-bezier(.2,.8,.2,1) .5s both}
-.lg-art .l-nuki{animation:grow .45s ease-out .95s both}
-.lg-art .l-kasa{animation:drop .6s cubic-bezier(.2,.9,.25,1.1) 1.15s both}
-.lg-art .l-tip{animation:fade .4s ease 1.6s both}
-.lg-art .l-pop{inset:auto;width:9.62%;height:11.36%;animation:pop .5s cubic-bezier(.2,1.5,.4,1) calc(1.35s + var(--i)*.1s) both}
+#loader{--k:1}#loader.quick,.ld-art{--k:.42}
+#loader:not(.go) .lg-art svg:not(.l-back){animation-play-state:paused!important}
+.lg-art .l-back{animation:fade calc(var(--k)*1.2s) ease both}
+.lg-art .l-ring{animation:lg-ring calc(var(--k)*1.6s) cubic-bezier(.2,.8,.2,1) calc(var(--k)*.3s) both}
+.lg-art .l-pil{transform-origin:50% 71%;animation:rise calc(var(--k)*1.1s) cubic-bezier(.2,.8,.2,1) calc(var(--k)*1.2s) both}
+.lg-art .l-nuki{animation:grow calc(var(--k)*.8s) ease-out calc(var(--k)*2.1s) both}
+.lg-art .l-kasa{animation:drop calc(var(--k)*1s) cubic-bezier(.2,.9,.25,1.1) calc(var(--k)*2.5s) both}
+.lg-art .l-pop{inset:auto;width:9.62%;height:11.36%;animation:pop calc(var(--k)*.7s) cubic-bezier(.2,1.5,.4,1) calc(var(--k)*(2.9s + var(--i)*.2s)) both}
+.lg-art .l-tip{animation:fade calc(var(--k)*.8s) ease calc(var(--k)*3.6s) both}
+.lg-art .l-sun{transform-origin:50% 53%;animation:fade calc(var(--k)*1.2s) ease calc(var(--k)*3.8s) backwards,breathe 3.6s ease-in-out calc(var(--k)*5s) infinite}
 :is(#loader,.ld-art) .bar{width:min(60vw,240px);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;opacity:0;animation:fade .6s ease .5s forwards}
 :is(#loader,.ld-art) .bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--mint));transition:transform .35s ease}
 :is(#loader,.ld-art) .bar.indet i{width:38%;transform:none;animation:slide 1.4s ease-in-out infinite}
 #loader .lbl{font-size:calc(11px*var(--t));letter-spacing:.42em;text-indent:.42em;font-weight:600;color:#9fb3ad;text-transform:uppercase;opacity:0;animation:fade .6s ease .5s forwards}
 #loader .bar i{will-change:transform}
-#loader.tap{cursor:pointer}#loader.tap .bar{visibility:hidden}#loader.tap .lbl{font-size:calc(15px*var(--t));color:#fff;animation:tap 1.6s ease-in-out infinite}@keyframes tap{50%{opacity:.45}from,to{opacity:1}}
+#loader{cursor:pointer}#loader.quick{cursor:default}#loader.tap .bar{visibility:hidden}#loader.tap .lbl{font-size:calc(15px*var(--t));color:#fff;animation:tap 1.6s ease-in-out infinite}@keyframes tap{50%{opacity:.45}from,to{opacity:1}}
 #loader.quick .bar,#loader.quick .lbl{animation-delay:.15s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes lg-ring{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
@@ -24512,7 +24514,7 @@ function showLoading(label = 'Loading') {
   if (!LOADER_TPL) return;
   clearTimeout(LOADER_T);
   let ld = /** @type {HTMLElement|null} */ ($('loader'));
-  if (!ld) { ld = /** @type {HTMLElement} */ (LOADER_TPL.cloneNode(true)); ld.classList.add('quick'); document.body.appendChild(ld); }
+  if (!ld) { ld = /** @type {HTMLElement} */ (LOADER_TPL.cloneNode(true)); ld.classList.add('quick', 'go'); document.body.appendChild(ld); }
   ld.classList.remove('done');
   const l = ld.querySelector('.lbl'); if (l) l.textContent = label;
   ld.setAttribute('aria-label', label);
@@ -24528,7 +24530,7 @@ function hideLoading() {
 }
 navSync(); avatarSync();
 renderLobby();
-loadImages();
+const BOOT_PICS = loadImages();
 if (SIM) startNewGame();
 {   // U16: the loading screen (first element of the page); removed at once in sims, tests and reduced / off animation.
   const ld = $('loader');
@@ -24537,13 +24539,17 @@ if (SIM) startNewGame();
     if (SIM || navigator.webdriver || animMode() !== 'full') { ld.remove(); requestAnimationFrame(() => setTimeout(homeMore)); }
     else {
       const wait = ms => new Promise(r => setTimeout(r, ms));
-      const built = Promise.race([wait(4000), Promise.all(ld.getAnimations({ subtree: true }).filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => 0)))]);      // never trap the page
+      const parts = () => ld.getAnimations({ subtree: true }).filter(a => a.effect instanceof KeyframeEffect && a.effect.target instanceof SVGElement && a.effect.getTiming().iterations !== Infinity);
+      let state = 0, early = false;      // 0 loading, 1 playing, 2 logo stands
+      const stands = () => { if (state === 2) return; state = 2; ld.classList.add('tap'); const l = /** @type {HTMLElement} */ (ld.querySelector('.lbl')); l.textContent = 'Tap to start'; ld.setAttribute('aria-label', 'Tap to start'); l.setAttribute('role', 'button'); l.tabIndex = 0; l.focus({ preventScroll: true }); };
+      const skip = () => { for (const a of parts()) a.finish(); stands(); };
+      const press = () => { if (state === 0) { early = true; return; } if (state === 1) return skip(); removeEventListener('pointerup', press, true); removeEventListener('keydown', press, true); hideLoading(); };      // sndStart hears the same touch and starts the music
+      addEventListener('pointerup', press, true); addEventListener('keydown', press, true);
       const music = sndBoot();
-      wait(30).then(homeMore).catch(() => 0).then(() => Promise.all([built, Promise.race([music, wait(BOOT_MUSIC_MS)])])).then(() => {
-        if (!sndLocked()) return hideLoading();
-        ld.classList.add('tap'); const l = /** @type {HTMLElement} */ (ld.querySelector('.lbl')); l.textContent = 'Tap to start'; ld.setAttribute('aria-label', 'Tap to start'); l.setAttribute('role', 'button'); l.tabIndex = 0; l.focus({ preventScroll: true });
-        const go = () => { removeEventListener('pointerup', go, true); removeEventListener('keydown', go, true); hideLoading(); };      // sndStart hears the same touch and starts the music
-        addEventListener('pointerup', go, true); addEventListener('keydown', go, true);
+      const quiet = async () => { for (let ok = 0, end = performance.now() + 3000; ok < 11 && performance.now() < end;) { const t = performance.now(); await wait(50); ok = performance.now() - t < 75 ? ok + 1 : 0; } };      // the page script is idle for 0.55 s
+      wait(30).then(homeMore).catch(() => 0).then(() => Promise.all([Promise.race([BOOT_PICS, wait(BOOT_MUSIC_MS)]).catch(() => 0), Promise.race([music, wait(BOOT_MUSIC_MS)])])).then(quiet).then(() => {
+        state = 1; ld.classList.add('go'); if (early) return skip();
+        Promise.race([wait(7000), Promise.all(parts().map(a => a.finished.catch(() => 0)))]).then(stands);      // never trap the page
       });
     }
   } else requestAnimationFrame(() => setTimeout(homeMore));

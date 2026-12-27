@@ -395,5 +395,5 @@ matchSnapshot, matchRestore
 ## packages/engine/src/match/15d-puzzle.js (71 lines, ~1.6k tokens) — v0.262 DAILY PUZZLE: "win this turn" from a stored board (also the scenario fixtures: 16-events.js loadScenario)
 buildBoard, exportBoard, puzzleSetup, puzzleRun
 
-## apps/web/src/16-events.js (411 lines, ~9k tokens) — EVENTS (delegation)
-hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_MUSIC_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen, scenarioFromHash
+## apps/web/src/16-events.js (414 lines, ~9.2k tokens) — EVENTS (delegation)
+hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_MUSIC_MS, LOADER_TPL, showLoading, hideLoading, BOOT_PICS, toggleFullscreen, scenarioFromHash

@@ -318,7 +318,7 @@ function showLoading(label = 'Loading') {
   if (!LOADER_TPL) return;
   clearTimeout(LOADER_T);
   let ld = /** @type {HTMLElement|null} */ ($('loader'));
-  if (!ld) { ld = /** @type {HTMLElement} */ (LOADER_TPL.cloneNode(true)); ld.classList.add('quick'); document.body.appendChild(ld); }
+  if (!ld) { ld = /** @type {HTMLElement} */ (LOADER_TPL.cloneNode(true)); ld.classList.add('quick', 'go'); document.body.appendChild(ld); }
   ld.classList.remove('done');
   const l = ld.querySelector('.lbl'); if (l) l.textContent = label;
   ld.setAttribute('aria-label', label);
@@ -334,25 +334,28 @@ function hideLoading() {
 }
 navSync(); avatarSync();
 renderLobby();
-loadImages();
+const BOOT_PICS = loadImages();
 if (SIM) startNewGame();
 {   // U16: the loading screen (first element of the page); removed at once in sims, tests and reduced / off animation.
-    // Owner 2026-12-26: the logo builds from the first picture on (its parts move beside the script, styles.css .lg-art), while the cards are unpacked, the Home page is filled
-    // and the lobby music is fetched; the lobby opens when the logo stands and all that is done. A browser that keeps sound locked until a touch gets "Tap to start", so the
-    // music begins with the lobby (13va-audio.js sndBoot).
+    // Owner 2026-12-27: first all work of the start (cards unpacked, own pictures read, Home filled, lobby music fetched), then the 5 s opening with nothing beside it (.go in styles.css),
+    // so it cannot stutter. A tap before its end shows the finished logo; the next tap (or the tap after the end) opens the lobby, and with it the music starts (13va-audio.js sndBoot).
   const ld = $('loader');
   if (ld) {
     LOADER_TPL = /** @type {HTMLElement} */ (ld.cloneNode(true));
     if (SIM || navigator.webdriver || animMode() !== 'full') { ld.remove(); requestAnimationFrame(() => setTimeout(homeMore)); }
     else {
       const wait = ms => new Promise(r => setTimeout(r, ms));
-      const built = Promise.race([wait(4000), Promise.all(ld.getAnimations({ subtree: true }).filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => 0)))]);      // never trap the page
+      const parts = () => ld.getAnimations({ subtree: true }).filter(a => a.effect instanceof KeyframeEffect && a.effect.target instanceof SVGElement && a.effect.getTiming().iterations !== Infinity);
+      let state = 0, early = false;      // 0 loading, 1 playing, 2 logo stands
+      const stands = () => { if (state === 2) return; state = 2; ld.classList.add('tap'); const l = /** @type {HTMLElement} */ (ld.querySelector('.lbl')); l.textContent = 'Tap to start'; ld.setAttribute('aria-label', 'Tap to start'); l.setAttribute('role', 'button'); l.tabIndex = 0; l.focus({ preventScroll: true }); };
+      const skip = () => { for (const a of parts()) a.finish(); stands(); };
+      const press = () => { if (state === 0) { early = true; return; } if (state === 1) return skip(); removeEventListener('pointerup', press, true); removeEventListener('keydown', press, true); hideLoading(); };      // sndStart hears the same touch and starts the music
+      addEventListener('pointerup', press, true); addEventListener('keydown', press, true);
       const music = sndBoot();
-      wait(30).then(homeMore).catch(() => 0).then(() => Promise.all([built, Promise.race([music, wait(BOOT_MUSIC_MS)])])).then(() => {
-        if (!sndLocked()) return hideLoading();
-        ld.classList.add('tap'); const l = /** @type {HTMLElement} */ (ld.querySelector('.lbl')); l.textContent = 'Tap to start'; ld.setAttribute('aria-label', 'Tap to start'); l.setAttribute('role', 'button'); l.tabIndex = 0; l.focus({ preventScroll: true });
-        const go = () => { removeEventListener('pointerup', go, true); removeEventListener('keydown', go, true); hideLoading(); };      // sndStart hears the same touch and starts the music
-        addEventListener('pointerup', go, true); addEventListener('keydown', go, true);
+      const quiet = async () => { for (let ok = 0, end = performance.now() + 3000; ok < 11 && performance.now() < end;) { const t = performance.now(); await wait(50); ok = performance.now() - t < 75 ? ok + 1 : 0; } };      // the page script is idle for 0.55 s
+      wait(30).then(homeMore).catch(() => 0).then(() => Promise.all([Promise.race([BOOT_PICS, wait(BOOT_MUSIC_MS)]).catch(() => 0), Promise.race([music, wait(BOOT_MUSIC_MS)])])).then(quiet).then(() => {
+        state = 1; ld.classList.add('go'); if (early) return skip();
+        Promise.race([wait(7000), Promise.all(parts().map(a => a.finished.catch(() => 0)))]).then(stands);      // never trap the page
       });
     }
   } else requestAnimationFrame(() => setTimeout(homeMore));

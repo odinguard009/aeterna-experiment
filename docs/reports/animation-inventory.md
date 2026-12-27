@@ -87,17 +87,17 @@ CSS keyframes: 93
 | aeFade2 | styles.css | 1053 |
 | ae-land | styles.css | 1066 |
 | aeFlip | styles.css | 1069 |
-| tap | styles.css | 1178 |
-| fade | styles.css | 1180 |
-| lg-ring | styles.css | 1181 |
-| rise | styles.css | 1182 |
-| grow | styles.css | 1183 |
-| drop | styles.css | 1184 |
-| pop | styles.css | 1185 |
-| breathe | styles.css | 1186 |
-| slide | styles.css | 1187 |
-| coin-spin | styles.css | 1224 |
-| aeMagic | styles.css | 1247 |
+| tap | styles.css | 1181 |
+| fade | styles.css | 1183 |
+| lg-ring | styles.css | 1184 |
+| rise | styles.css | 1185 |
+| grow | styles.css | 1186 |
+| drop | styles.css | 1187 |
+| pop | styles.css | 1188 |
+| breathe | styles.css | 1189 |
+| slide | styles.css | 1190 |
+| coin-spin | styles.css | 1227 |
+| aeMagic | styles.css | 1250 |
 
 Functions in 13g-anim.js: 33
 
