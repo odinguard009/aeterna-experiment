@@ -135,15 +135,14 @@ Object.assign(FX_ACTIONS, {
 Object.assign(FX_ACTIONS, {
   OPP_SPIRITS_CORES_TRASH: { chk: a => Number.isInteger(a.spirits) && a.spirits >= 1 && a.spirits <= 3 && Number.isInteger(a.cores) && a.cores >= 1 && a.cores <= 3 && Object.keys(a).every(k => ['do', 'if', 'spirits', 'cores', 'lifeIf'].includes(k)),
     txt: a => `put ${a.cores} cores each from ${a.spirits} opposing Spirits to the opposing Trash`,
-    can: c => c.opp.spirits.some(t => t.cores > 0 && !fxImmune(c.opp, t)),
+    can: c => c.opp.spirits.some(t => totalCores(t) > 0 && !fxImmune(c.opp, t)),
     run: async (c, a) => {
       const hit = [];
       for (let j = 0; j < a.spirits; j++) {
-        const L = c.opp.spirits.filter(t => t.cores > 0 && !hit.includes(t) && !fxImmune(c.opp, t)); if (!L.length) break;
+        const L = c.opp.spirits.filter(t => totalCores(t) > 0 && !hit.includes(t) && !fxImmune(c.opp, t)); if (!L.length) break;
         const t = c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap an opposing Spirit (${j + 1}/${a.spirits}).`);
         if (!t) break;
-        const m = Math.min(a.cores, t.cores, coreTakeCap(c.opp, t, a.cores)); hit.push(t); if (m <= 0) continue;
-        coreEvN(c.opp, t.uid, 'trash', m, false); t.cores -= m; c.opp.trashCores.n += m;
+        hit.push(t); const m = await takeFx(c.opp, t, a.cores, 'trash'); if (!m) continue;
         log(`${_pn(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Trash.`);
       }
       if (!hit.length) { c.ctx.did = false; return; }

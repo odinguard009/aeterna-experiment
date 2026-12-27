@@ -102,6 +102,7 @@
    {
     "trigger": "ACTIVATE",
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": false,

@@ -35,14 +35,14 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| COUNTER_ONCE | 166 | n |  |
-| DISCARD_ALL_HAND | 175 |  | 02y-effects-khaos.js, 02z-effects-khaos2.js |
-| DISCARD_ANY_DRAW | 98 | match |  |
-| DISCARD_HAND | 80 | match, n |  |
-| HAND_TO_BOTTOM | 116 | forced, n |  |
-| MILL | 59 | after, cores, counter, draw, family, n, toRemoved | 02zh-keywords-3.js, 02zj-keywords-5.js, 02zm-keywords-8.js |
+| COUNTER_ONCE | 164 | n |  |
+| DISCARD_ALL_HAND | 173 |  | 02y-effects-khaos.js, 02z-effects-khaos2.js |
+| DISCARD_ANY_DRAW | 96 | match |  |
+| DISCARD_HAND | 78 | match, n |  |
+| HAND_TO_BOTTOM | 114 | forced, n |  |
+| MILL | 57 | after, cores, counter, draw, family, n, toRemoved | 02zh-keywords-3.js, 02zj-keywords-5.js, 02zm-keywords-8.js |
 | MILL_OPP | 17 | each, n, perCounterMax, perDestroyedCost, perLostCores, perMatchSpirit, perOppHand, perOppMatch (+1) | 02v-effects-lane-k.js, 02z-effects-khaos2.js, 02zc-generic-3.js, 02zm-keywords-8.js |
-| OPP_CORES_TO_RESERVE | 133 | allTargets, blockerOnly, both, coresLe, costLe, drawOne, drawPerDepleted, each (+18) | 02n-effects-void-destinations.js, 02zb-generic-2.js, 02zc-generic-3.js |
+| OPP_CORES_TO_RESERVE | 131 | allTargets, blockerOnly, both, coresLe, costLe, drawOne, drawPerDepleted, each (+19) | 02n-effects-void-destinations.js, 02zb-generic-2.js, 02zc-generic-3.js |
 | OPP_CORES_TO_TRASH | 30 | costLe, ignoreImmune, match, nexus, one, perSubjCost, toVoid, total (+1) |  |
 
 ## effects/02g-effects-attack-lock.js (8)
@@ -92,7 +92,7 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| OPP_LIFE_TO_VOID | 96 | n |  |
+| OPP_LIFE_TO_VOID | 89 | n |  |
 
 ## effects/02o-effects-battle-end.js (18)
 
@@ -121,40 +121,40 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| ACTIVATE_SUMMONED | 361 | match, self | 02zb-generic-2.js |
-| BLOCK_EXHAUSTED_OPP | 413 |  |  |
-| BLOCK_TAX | 475 | kind, toSubject |  |
+| ACTIVATE_SUMMONED | 360 | match, self | 02zb-generic-2.js |
+| BLOCK_EXHAUSTED_OPP | 411 |  |  |
+| BLOCK_TAX | 473 | kind, toSubject |  |
 | BOTH_CORES_TO_TRASH | 216 | total |  |
-| CANT_BE_BLOCKED_BY | 471 | all, bpGe, bpLe, color, coresLe, coresSelf, costCount, costGe (+11) | 02za-generic-1.js, 02zi-keywords-4.js |
-| CANT_BLOCK_OPP | 456 | costLe, lv, n |  |
+| CANT_BE_BLOCKED_BY | 469 | all, bpGe, bpLe, color, coresLe, coresSelf, costCount, costGe (+11) | 02za-generic-1.js, 02zi-keywords-4.js |
+| CANT_BLOCK_OPP | 454 | costLe, lv, n |  |
 | CORE_GIVE_ANY | 175 | match, n |  |
-| DESTROY_OWN | 344 | drawLv, match, other, voidByCost |  |
-| DESTROY_OWN_NEXUS | 295 | noFx | 02za-generic-1.js |
-| DESTROY_PICKED | 375 |  |  |
-| DRAW_TO | 334 | n |  |
-| EXHAUST_ALL_OPP | 319 | both, bpLe, costLe, sameCostAttacker | 02zc-generic-3.js |
-| EXHAUST_NEXUS_DESTROY | 262 | costLe |  |
-| EX_SYMBOL_TRASH | 578 | match |  |
-| GRANT_BLOCKS_AS_ATTACKS | 284 | match |  |
+| DESTROY_OWN | 343 | drawLv, match, other, voidByCost |  |
+| DESTROY_OWN_NEXUS | 294 | noFx | 02za-generic-1.js |
+| DESTROY_PICKED | 374 |  |  |
+| DRAW_TO | 333 | n |  |
+| EXHAUST_ALL_OPP | 318 | both, bpLe, costLe, sameCostAttacker | 02zc-generic-3.js |
+| EXHAUST_NEXUS_DESTROY | 261 | costLe |  |
+| EX_SYMBOL_TRASH | 576 | match |  |
+| GRANT_BLOCKS_AS_ATTACKS | 283 | match |  |
 | GRANT_FLAG | 161 | all, flag, match |  |
-| GRANT_FX | 563 | fx, later, match, to, until | 02zk-keywords-6.js |
-| GRANT_WIN_BOUNCE | 308 | bpLe, costIs |  |
-| LIFE_CORE_SHIELD | 408 | battle, brave, cores |  |
-| LIFE_SHIELD | 396 | n |  |
-| MAGIC_SHIELD | 538 | match |  |
-| MUST_ATTACK_OPP | 448 | costLe |  |
-| MUST_BLOCK_OPP | 426 | bpLe, state |  |
-| NO_BLOCK_INFERIOR_BATTLE | 509 |  |  |
-| NO_BP_DESTROY | 445 |  |  |
-| NO_REFRESH_OPP | 444 |  |  |
+| GRANT_FX | 561 | fx, later, match, to, until | 02zk-keywords-6.js |
+| GRANT_WIN_BOUNCE | 307 | bpLe, costIs |  |
+| LIFE_CORE_SHIELD | 406 | battle, brave, cores |  |
+| LIFE_SHIELD | 394 | n |  |
+| MAGIC_SHIELD | 536 | match |  |
+| MUST_ATTACK_OPP | 446 | costLe |  |
+| MUST_BLOCK_OPP | 424 | bpLe, state |  |
+| NO_BLOCK_INFERIOR_BATTLE | 507 |  |  |
+| NO_BP_DESTROY | 443 |  |  |
+| NO_REFRESH_OPP | 442 |  |  |
 | OPP_CORE_TO_TRASH_NR | 201 |  |  |
-| OPP_HAND_TO_BOTTOM | 246 | n, top | 02y-effects-khaos.js |
-| OWN_CORE_TO_LIFE | 523 | match |  |
+| OPP_HAND_TO_BOTTOM | 245 | n, top | 02y-effects-khaos.js |
+| OWN_CORE_TO_LIFE | 521 | match |  |
 | RESERVE_TO_SPIRIT | 188 | n |  |
-| SOUL_HOLDER_CORE | 383 |  |  |
-| SYMBOL_LOSE_OPP | 550 |  |  |
-| ULTRA_CLASH | 424 |  |  |
-| VOID_TO_NEXUS_LV | 234 | lv |  |
+| SOUL_HOLDER_CORE | 382 |  |  |
+| SYMBOL_LOSE_OPP | 548 |  |  |
+| ULTRA_CLASH | 422 |  |  |
+| VOID_TO_NEXUS_LV | 233 | lv |  |
 | WIN_RIDER | 138 | battle, draw, lifeCore, match |  |
 
 ## effects/02q-effects-actions-own.js (21)
@@ -218,29 +218,29 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| BANISH_DESTROYED | 266 |  |  |
-| BY | 295 | ask, bpLe, cost, costOnly, pierce, pierceIf, then |  |
-| CHOOSE_ONE | 284 | bpLe, onceOpt, options, pierce, pierceIf |  |
+| BANISH_DESTROYED | 265 |  |  |
+| BY | 294 | ask, bpLe, cost, costOnly, pierce, pierceIf, then |  |
+| CHOOSE_ONE | 283 | bpLe, onceOpt, options, pierce, pierceIf |  |
 | CORES_ANY_TO_RESERVE | 11 | excludeSelf, thenVoidCore, total |  |
-| DESTROY_ANY | 41 | bpLe, braveOnly, coresLe, costLe, costLeSymbol, drawIfDone, drawIfOpp, exhaustedOnly (+3) |  |
-| DESTROY_EITHER | 72 | one, two |  |
-| DESTROY_EVERY | 52 | bpLe, costIs, costLe, drawEach, match, noBraveCost, opposing |  |
-| DESTROY_NEXUS_ALL | 63 | drawEach, lv, noFx, opposing, withCore |  |
-| DESTROY_TOTAL | 243 | boost, byCost, max, noBraveCost, selfCost, total | 02zm-keywords-8.js |
-| DISCARD_OPP_BURST | 126 | toBottom, toHand |  |
-| LIFE_CAP_ONE | 107 | match, symbols |  |
-| LIFE_GUARD | 340 | mode, pay, payN |  |
-| LIFE_TO_RESERVE | 189 | keepOne, n | 02w-effects-indra.js, 02zi-keywords-4.js |
-| NEXUS_CORES_TO_VOID | 213 | family, ignoreImmune, n, orAllIfLifeLe, perCounter, perRemovedColors, perSymColor, spread |  |
-| OPP_DISCARD | 150 | downTo, n |  |
-| OPP_DISCARD_MAGIC_OR | 132 | needExhausted |  |
-| OPP_LIFE_TO_TRASH | 169 | n, perBraveNames | 02w-effects-indra.js |
-| OPP_NO_BLOCK | 186 | minLv |  |
-| PAY_COST | 277 | n, withSelf |  |
-| REVEAL_LIFE_RESERVE | 198 | gwCore, match, miss, n, names | 02zi-keywords-4.js |
-| SET_BURST | 118 |  |  |
-| TREAT_LV1 | 95 | all, attacking, match, turn |  |
-| TREAT_LV2 | 83 | all, battle, highest, match, self |  |
+| DESTROY_ANY | 40 | bpLe, braveOnly, coresLe, costLe, costLeSymbol, drawIfDone, drawIfOpp, exhaustedOnly (+3) |  |
+| DESTROY_EITHER | 71 | one, two |  |
+| DESTROY_EVERY | 51 | bpLe, costIs, costLe, drawEach, match, noBraveCost, opposing |  |
+| DESTROY_NEXUS_ALL | 62 | drawEach, lv, noFx, opposing, withCore |  |
+| DESTROY_TOTAL | 242 | boost, byCost, max, noBraveCost, selfCost, total | 02zm-keywords-8.js |
+| DISCARD_OPP_BURST | 125 | toBottom, toHand |  |
+| LIFE_CAP_ONE | 106 | match, symbols |  |
+| LIFE_GUARD | 339 | mode, pay, payN |  |
+| LIFE_TO_RESERVE | 188 | keepOne, n | 02w-effects-indra.js, 02zi-keywords-4.js |
+| NEXUS_CORES_TO_VOID | 212 | family, ignoreImmune, n, orAllIfLifeLe, perCounter, perRemovedColors, perSymColor, spread |  |
+| OPP_DISCARD | 149 | downTo, n |  |
+| OPP_DISCARD_MAGIC_OR | 131 | needExhausted |  |
+| OPP_LIFE_TO_TRASH | 168 | n, perBraveNames | 02w-effects-indra.js |
+| OPP_NO_BLOCK | 185 | minLv |  |
+| PAY_COST | 276 | n, withSelf |  |
+| REVEAL_LIFE_RESERVE | 197 | gwCore, match, miss, n, names | 02zi-keywords-4.js |
+| SET_BURST | 117 |  |  |
+| TREAT_LV1 | 94 | all, attacking, match, turn |  |
+| TREAT_LV2 | 82 | all, battle, highest, match, self |  |
 
 ## effects/02u-effects-form-change.js (2)
 
@@ -253,113 +253,113 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| ATTACK_SPIRIT | 509 | bpLe, coresGe, coresLe, highest, kind, noExhaust, state | 02zi-keywords-4.js |
-| BLOCKER_UNAFFECTED | 231 |  |  |
-| BLOCK_EXHAUSTED_TURN | 237 | battle, match, to |  |
-| BOTH_DESTROY_NEXUS | 158 |  |  |
+| ATTACK_SPIRIT | 507 | bpLe, coresGe, coresLe, highest, kind, noExhaust, state | 02zi-keywords-4.js |
+| BLOCKER_UNAFFECTED | 230 |  |  |
+| BLOCK_EXHAUSTED_TURN | 236 | battle, match, to |  |
+| BOTH_DESTROY_NEXUS | 157 |  |  |
 | BOTH_RESET_HAND | 64 | n |  |
-| CANT_AB_UNPREVENTABLE | 548 |  |  |
-| CANT_BLOCK_PER | 146 | per |  |
-| CORE_TO_OTHER | 202 | n |  |
-| DESTROY_BRAVE | 498 | bpLeSelf, loose |  |
-| DESTROY_FAMILY_THEN_ALL | 450 | family, n |  |
-| DESTROY_OPP_DOWN_TO_OWN | 303 |  |  |
+| CANT_AB_UNPREVENTABLE | 546 |  |  |
+| CANT_BLOCK_PER | 145 | per |  |
+| CORE_TO_OTHER | 201 | n |  |
+| DESTROY_BRAVE | 496 | bpLeSelf, loose |  |
+| DESTROY_FAMILY_THEN_ALL | 448 | family, n |  |
+| DESTROY_OPP_DOWN_TO_OWN | 302 |  |  |
 | DESTROY_OPP_OWN | 3 | ultimate |  |
-| DESTROY_SAME_FAMILY | 268 |  |  |
-| DISCARD_ANY_CORES | 371 |  |  |
-| DISCARD_OPP_REMOVED | 333 | all, banish, exact, match, n, orFaceDown, perSpirit |  |
+| DESTROY_SAME_FAMILY | 267 |  |  |
+| DISCARD_ANY_CORES | 370 |  |  |
+| DISCARD_OPP_REMOVED | 332 | all, banish, exact, match, n, orFaceDown, perSpirit |  |
 | DRAW_BOTH | 90 | n |  |
-| EXHAUST_OPP_MATCH | 187 |  |  |
+| EXHAUST_OPP_MATCH | 186 |  |  |
 | HAND_TO_REMOVED | 28 | any, banish, from, match |  |
-| LIFE_CAP_ALL | 141 |  |  |
-| LIFE_HIT_DESTROY_TURN | 396 |  |  |
-| LIFE_SYMBOL_SHIELD | 542 | battle, printed, symbolsGe |  |
-| LV_UP_TURN | 357 | self |  |
-| MUST_ATTACK_ALL_OPP | 291 | costLe |  |
-| NEXUS_ALL_TO_HAND | 280 |  |  |
-| NEXUS_CORES_ALL_TO_TRASH | 251 | oppOnly |  |
-| NEXUS_DESTROY_FOR_SPIRITS | 461 |  |  |
-| NEXUS_LOCK | 535 | battle, costLe, gw, lv1 |  |
-| OPP_CORES_DOWN_TO_SELF | 553 |  |  |
+| LIFE_CAP_ALL | 140 |  |  |
+| LIFE_HIT_DESTROY_TURN | 395 |  |  |
+| LIFE_SYMBOL_SHIELD | 540 | battle, printed, symbolsGe |  |
+| LV_UP_TURN | 356 | self |  |
+| MUST_ATTACK_ALL_OPP | 290 | costLe |  |
+| NEXUS_ALL_TO_HAND | 279 |  |  |
+| NEXUS_CORES_ALL_TO_TRASH | 250 | oppOnly |  |
+| NEXUS_DESTROY_FOR_SPIRITS | 459 |  |  |
+| NEXUS_LOCK | 533 | battle, costLe, gw, lv1 |  |
+| OPP_CORES_DOWN_TO_SELF | 551 |  |  |
 | OPP_DISCARD_RANDOM | 80 | n | 02za-generic-1.js |
-| OPP_NO_MAGIC | 584 | color |  |
-| OPP_RESERVE_TO_TRASH | 214 |  |  |
-| OPP_SELF_CORES_TO_TRASH | 116 | exact, total |  |
-| ORACLE_CORE | 569 | max, n |  |
-| OWN_CORES_TO_TRASH | 112 | total |  |
-| OWN_CORE_TO_VOID | 122 |  |  |
+| OPP_NO_MAGIC | 581 | color |  |
+| OPP_RESERVE_TO_TRASH | 213 |  |  |
+| OPP_SELF_CORES_TO_TRASH | 115 | exact, total |  |
+| ORACLE_CORE | 566 | max, n |  |
+| OWN_CORES_TO_TRASH | 111 | total |  |
+| OWN_CORE_TO_VOID | 121 |  |  |
 | OWN_LIFE_TO_VOID | 16 | n, noBurst | 02zi-keywords-4.js |
-| OWN_NEXUS_CORE_TO_VOID | 520 | gw, gwColor, n, name |  |
-| OWN_SPIRIT_CORES_TO_VOID | 171 | bpGe |  |
-| REFRESH_PUT_CORE | 573 | match |  |
+| OWN_NEXUS_CORE_TO_VOID | 518 | gw, gwColor, n, name |  |
+| OWN_SPIRIT_CORES_TO_VOID | 170 | bpGe |  |
+| REFRESH_PUT_CORE | 570 | match |  |
 | REMOVE_ANY_DRAW | 44 | match |  |
-| RESERVE_TRASH_MIRROR | 435 |  |  |
-| SELF_CORE_REFRESH | 476 |  |  |
-| SPIRITS_ALL_TO_HAND | 346 | costLe |  |
-| SPIRIT_BUT_ONE_TO_RESERVE | 419 |  |  |
-| SPIRIT_TO_DECKTOP | 403 |  |  |
-| TRASH_TO_RESERVE | 219 | n |  |
-| TREAT_HIGHEST_ALL | 319 | self | 02zl-keywords-7.js |
-| VOID_TO_RESERVE_LOST | 135 |  |  |
-| VOID_TO_SELF | 224 | n | 02y-effects-khaos.js |
+| RESERVE_TRASH_MIRROR | 433 |  |  |
+| SELF_CORE_REFRESH | 474 |  |  |
+| SPIRITS_ALL_TO_HAND | 345 | costLe |  |
+| SPIRIT_BUT_ONE_TO_RESERVE | 418 |  |  |
+| SPIRIT_TO_DECKTOP | 402 |  |  |
+| TRASH_TO_RESERVE | 218 | n |  |
+| TREAT_HIGHEST_ALL | 318 | self | 02zl-keywords-7.js |
+| VOID_TO_RESERVE_LOST | 134 |  |  |
+| VOID_TO_SELF | 223 | n | 02y-effects-khaos.js |
 
 ## effects/02w-effects-indra.js (13)
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
 | BOUNCE_PER_SYMCOLOR | 118 | trashCoresIf |  |
-| BURST_SPIRIT_PUNISH | 226 |  |  |
-| DESTROY_OPP_GW_NEXUS | 269 | n, notFamily |  |
+| BURST_SPIRIT_PUNISH | 225 |  |  |
+| DESTROY_OPP_GW_NEXUS | 268 | n, notFamily |  |
 | DESTROY_OWN_ALL | 101 | besides, nexus |  |
-| DISCARD_DOWN_TO | 178 | n |  |
+| DISCARD_DOWN_TO | 177 | n |  |
 | LIFE_TO_RESERVE_PER_CAB | 24 |  |  |
-| NO_BURST_TYPE_BATTLE | 323 | type |  |
-| OPP_HAND_DISCARD_LOOK | 194 | match, n | 02zc-generic-3.js |
+| NO_BURST_TYPE_BATTLE | 322 | type |  |
+| OPP_HAND_DISCARD_LOOK | 193 | match, n | 02zc-generic-3.js |
 | OPP_SPIRITS_CORES_TRASH | 136 | cores, lifeIf, spirits |  |
-| REBIRTH_FLIP | 246 | ask, coresGe, countLe, lifeTrashSym, toVoid, trimLv1 | 02zi-keywords-4.js |
-| REFRESH_PER_SYMCOLOR | 163 |  |  |
-| SUMMON_DISCARDED | 211 | any, match |  |
-| VOID_TO_BRAVE_SPIRIT | 313 | family |  |
+| REBIRTH_FLIP | 245 | ask, coresGe, countLe, lifeTrashSym, toVoid, trimLv1 | 02zi-keywords-4.js |
+| REFRESH_PER_SYMCOLOR | 162 |  |  |
+| SUMMON_DISCARDED | 210 | any, match |  |
+| VOID_TO_BRAVE_SPIRIT | 312 | family |  |
 
 ## effects/02x-effects-soul-magic.js (35)
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| ACTIVATE_MIRAGE_FX | 278 |  |  |
+| ACTIVATE_MIRAGE_FX | 277 |  |  |
 | ACTIVATE_SET_BURST | 119 | catalyze, colors, match, soulBurst, thenSet | 02ze-keywords.js |
-| BANISH_POOL | 480 |  |  |
-| DEPLOY_SELF_TRASH | 309 | costN |  |
-| DESTROY_CORES_GE | 254 | n, pierceArmor |  |
-| DESTROY_SYMBOLS | 497 | n, symbols |  |
-| DRAW_ON_OPP_DEPLETE | 274 | handLe |  |
-| FIRE_MANIFEST | 438 |  |  |
+| BANISH_POOL | 479 |  |  |
+| DEPLOY_SELF_TRASH | 308 | costN |  |
+| DESTROY_CORES_GE | 253 | n, pierceArmor |  |
+| DESTROY_SYMBOLS | 496 | n, symbols |  |
+| DRAW_ON_OPP_DEPLETE | 273 | handLe |  |
+| FIRE_MANIFEST | 437 |  |  |
 | GRANDPHOSIS | 130 | bp, noRefresh |  |
 | LIFE_COST_SHIELD | 55 | costGe |  |
 | MAGIC_BOTTOM | 58 | oppTurn |  |
-| MIRAGE_SET_TRASH | 287 | from, match |  |
-| MORRIGAN_BOUNCE_SUMMON | 325 | match |  |
+| MIRAGE_SET_TRASH | 286 | from, match |  |
+| MORRIGAN_BOUNCE_SUMMON | 324 | match |  |
 | NEXUS_CORE_TO_RESERVE | 108 | family |  |
-| NYX_CORES_TO_VOID | 244 | n |  |
+| NYX_CORES_TO_VOID | 243 | n |  |
 | OPP_CORES_UNTIL_ONE | 232 |  |  |
 | OPP_FX_LOCK_TURN | 61 |  |  |
 | OPP_LV_COST_UP | 227 | match, n, nexus, pick | 02zl-keywords-7.js |
-| OPP_REACT_LOCK | 467 | color |  |
+| OPP_REACT_LOCK | 466 | color |  |
 | PREADVENT_REFRESH | 165 |  |  |
 | REFRESH_GP_NEXUS | 156 | exceptSelfName |  |
 | REFRESH_SELF_OR | 147 | match |  |
 | RETURN_OPP_SNB | 178 | to, unleash |  |
-| REVEAL_FLASH | 409 | free, match, max, n, pay1, rest |  |
+| REVEAL_FLASH | 408 | free, match, max, n, pay1, rest |  |
 | REVEAL_SUMMON_PAY | 45 | match, n |  |
 | SOUL_CORE_TO_SELF | 70 |  |  |
 | SOUL_CORE_TO_TRASH | 66 |  |  |
-| SOUL_NO_PREVENT | 490 |  |  |
+| SOUL_NO_PREVENT | 489 |  |  |
 | SOUL_SWAP | 9 | match, n, with |  |
 | SOUL_TO_DECKBOTTOM | 31 | match, n |  |
 | SUMMON_HAND_REMOVED | 138 | free, match |  |
-| SUMMON_MIRAGE_SELF | 514 |  |  |
-| TRASH_SUMMON_PAY | 340 | costN, match |  |
-| USE_SELF_FLASH | 367 |  |  |
-| USE_TRASH_FLASH | 350 | match |  |
+| SUMMON_MIRAGE_SELF | 513 |  |  |
+| TRASH_SUMMON_PAY | 339 | costN, match |  |
+| USE_SELF_FLASH | 366 |  |  |
+| USE_TRASH_FLASH | 349 | match |  |
 
 ## effects/02y-effects-khaos.js (46)
 
@@ -457,17 +457,17 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| CANT_ATTACK_BLOCK_ALL | 352 | costIn, costLe, opp |  |
-| CANT_ATTACK_PICK | 364 | match |  |
-| DESTROY_BOTH | 433 | bpLe, draw, n |  |
-| EITHER_SIDE | 386 | bpLe, n, pierce, pierceIf, then, upTo |  |
+| CANT_ATTACK_BLOCK_ALL | 351 | costIn, costLe, opp |  |
+| CANT_ATTACK_PICK | 363 | match |  |
+| DESTROY_BOTH | 432 | bpLe, draw, n |  |
+| EITHER_SIDE | 385 | bpLe, n, pierce, pierceIf, then, upTo |  |
 | EXHAUST_OWN_NEXUS | 226 | match |  |
-| FIELD_CORE_TO_VOID | 466 |  |  |
+| FIELD_CORE_TO_VOID | 465 |  |  |
 | HAND_DOWN_TO_OPP | 176 |  |  |
 | REVEAL_DISCARD | 165 | match |  |
 | RUMBLE_BONUS | 88 | n |  |
-| SELF_CORES_EXHAUST | 501 | per |  |
-| SELF_SOUL_TO | 454 | to | 02ze-keywords.js |
+| SELF_CORES_EXHAUST | 500 | per |  |
+| SELF_SOUL_TO | 453 | to | 02ze-keywords.js |
 | SUMMON_SELF_TRASH_PAID | 188 |  |  |
 | TARGET_OPP | 107 | attacking, bpLe, by, coresGe, coresLe, costLe, exhausted, fighting (+13) |  |
 | TARGET_OWN | 136 | bp, fx, match, n, names, noAttackLe, op, step |  |

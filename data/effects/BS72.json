@@ -2603,6 +2603,7 @@
      2
     ],
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": true,

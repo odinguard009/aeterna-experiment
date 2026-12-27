@@ -486,7 +486,7 @@ const zoneActs = p => p.trash.concat(p.hand, p.soulState, p.removed.filter(x => 
 async function cpuActivate(p) {
   for (let g = 0; g < 8 && !G.over; g++) {
     let did = false;
-    for (const f of fieldList(p).concat(zoneActs(p))) {
+    for (const f of fieldList(p).concat(p.mirage ? [p.mirage] : [], p.fieldMag || [], zoneActs(p))) {
       const a = activatable(p, f, 'MAIN').find(x => !x.e.cpuSkip && !x.e.silverWheel && (!x.e.invoke || cpuInvokeOK(p, f, x.e, 'MAIN')));   // v0.50: Silver Wheel waits for the opposing Attack Step (cpuSilverWheel)
       if (!a) continue;
       const v = await portCpu(p.key, 'activate', [f.uid]);                // v0.105.0 (M6 step 3): the host's cpuAnswer re-derives {uid, idx}

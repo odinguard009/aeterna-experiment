@@ -2186,6 +2186,7 @@
     ],
     "zone": "hand",
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": false,

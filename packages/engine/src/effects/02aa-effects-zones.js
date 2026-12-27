@@ -103,8 +103,21 @@ async function braveStayOffer(p, b, zn) {
 }
 /* PF5 match underName (02a fxMatch): the card has a card with one of these names under it (pre-advent / Advent Source) */
 const underHas = (inst, names) => !!inst && (inst.under || []).some(u => [].concat(names).some(n => CARDS[u.id].name.toLowerCase().includes(n.toLowerCase())));
+/* The Soul Core counts like any other core when an effect sends cores to the Reserve or the Trash, and the owner of the card names which cores go (official FAQ "Soul Core" Q3; never to the Void, Q2).
+   a.noSoul: "a core, besides (Soul Core)" (Standard cards). fxCores = the cores the effect can reach; takeFx sends up to n of them and gives the number back. */
+const fxCores = (t, a, dest) => (a && (a.noSoul || a.toVoid)) || dest === 'void' ? t.cores : totalCores(t);
+async function takeFx(q, t, n, dest, a) {
+  const m = Math.min(n, fxCores(t, a, dest), coreTakeCap(q, t, Infinity)); if (!(m > 0)) return 0;
+  let soul = m > t.cores;
+  if (!soul && !q.cpu && t.soul && fxCores(t, a, dest) > m) soul = await ask({ title: `💎 ${esc(CARDS[t.id].name)}`, peek: true, html: `${m} core${m === 1 ? '' : 's'} of this card go${m === 1 ? 'es' : ''} to the ${dest === 'trash' ? 'Trash' : 'Reserve'}. You choose which.`, cards: cardIds([t]),
+    buttons: [{ label: 'Keep the Soul Core on it', cls: 'primary', value: 'n' }, { label: `Send the Soul Core${m > 1 ? ' and ' + (m - 1) + ' more' : ''}`, cls: 'blue', value: 's' }] }, q.key) === 's';
+  const k = m - (soul ? 1 : 0), to = dest === 'trash' ? q.trashCores : q.reserve; coreEvN(q, t.uid, dest, k, soul); t.cores -= k;
+  if (dest === 'void') q.void += k; else { to.n += k; if (soul) { t.soul = false; to.soul = true; } }
+  return m;
+}
+const reserveToTrash = (q, n) => { const m = Math.min(n, q.reserve.n), soul = n > m && !!q.reserve.soul; coreEvN(q, 'reserve', 'trash', m, soul); q.reserve.n -= m; q.trashCores.n += m; if (soul) { q.reserve.soul = false; q.trashCores.soul = true; } return m + (soul ? 1 : 0); };      // the Soul Core goes last
 function releaseCores(p, i) {                          // official: a Grandwalker Nexus' cores go to the Void, other cards' cores to the Reserve
-  if (isCountLv(CARDS[i.id])) { p.void += i.cores; if (i.cores) nexusVoided(p, i.uid); } else p.reserve.n += i.cores;
+  if (isGW(i)) { p.void += i.cores; if (i.cores) nexusVoided(p, i.uid); } else p.reserve.n += i.cores;
   if (i.soul) p.reserve.soul = true;
 }
 const nexusLeft = (p, n) => { nexusLeaves(p, n); if (nexusDeathHears(p)) evPush({ type: 'NEXUS_DIED', key: p.key, inst: n, left: true, byOppFx: !!G.fxBy && G.fxBy !== p.key }); };      // v671 heard by ALLY_NEXUS_DESTROYED entries with anyLeave

@@ -388,7 +388,8 @@
       "targets": 1,
       "each": 2,
       "keepOne": true,
-      "costLe": 5
+      "costLe": 5,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (When Attacks) Target an opposing Cost 5 or less Spirit. Send two cores, besides (Soul Core), from it to the Reserve. Its number of cores can't be brought to less than one."
@@ -538,7 +539,8 @@
       "upgrade": {
        "when": "oppReserveGe3",
        "anyTarget": true
-      }
+      },
+      "noSoul": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Target an opposing exhausted Spirit. Send a core, besides (Soul Core), from it to the Reserve. If there are three or more cores in the opposing Reserve, the target becomes any opposing Spirit instead."
@@ -633,7 +635,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "costLe": 5
+      "costLe": 5,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (During Attack/Block) {{Invoke|Flash}} (Once Per Turn) Destroy one of your \"Beastleptic\" family Spirits ▶ Target an opposing Cost 5 or less Spirit. Send a core, besides (Soul Core), from it to the Reserve."
@@ -686,7 +689,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "noSoul": true
      }
     ],
     "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your \"Dark Puce\" family Spirit is destroyed, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve.",
@@ -704,7 +708,8 @@
       "targets": 2,
       "costLe": 4,
       "pool": 2,
-      "drawOne": true
+      "drawOne": true,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target up to two opposing Cost 4 or less Spirits. Send a total of two cores, besides (Soul Core), from them to the Reserve. If it depletes, draw a card."
@@ -733,7 +738,8 @@
       "upgrade": {
        "when": "oppReserveGe3",
        "soul": true
-      }
+      },
+      "noSoul": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve. If there are three or more cores in the opposing Reserve, send one core from it to the Reserve instead. (The opponent chooses which core to send)"
@@ -788,7 +794,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 2
+      "each": 2,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (True Release) (During Attack) When only the opposing Spirit is destroyed by BP comparison, target an opposing Spirit. Send two cores, besides (Soul Core), from it to the Reserve."
@@ -2674,7 +2681,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "costLe": 6
+      "costLe": 6,
+      "noSoul": true
      }
     ],
     "lifeFx": "any",
@@ -3820,7 +3828,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "fighting": true
+      "fighting": true,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (True Release) (When Blocks) Target an opposing attacking Spirit. Send a core, besides (Soul Core), from it to the Reserve."
@@ -3862,7 +3871,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "untilOne": true,
-      "costLe": 5
+      "costLe": 5,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target an opposing Cost 5 or less Spirit. Send cores from it to the Reserve until one core, besides (Soul Core), remains."

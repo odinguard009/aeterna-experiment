@@ -144,7 +144,7 @@ async function humanFlashChoice(p, attKey, att, blk) {
     const hsp = highSpeedSources(p);                                   // v0.49 High Speed
     const acc = accelSources(p, 'FLASH');                              // v0.50 Accel
     if (!usable.length && !acts.length && !cadv.length && !mani.length && !hsp.length && !acc.length) return null;
-    const ctx = `${esc(CARDS[att.id].name)} (${bpOf(att)} BP) is attacking` + (blk ? `, blocked by ${esc(CARDS[blk.id].name)} (${bpOf(blk)} BP)` : '') + '.';
+    const ctx = !G.p[attKey].spirits.includes(att) ? `${esc(CARDS[att.id].name)} left the Field; the Flash Timing goes on` : `${esc(CARDS[att.id].name)} (${bpOf(att)} BP) is attacking` + (blk ? `, blocked by ${esc(CARDS[blk.id].name)} (${bpOf(blk)} BP)` : '') + '.';
     const v = await ask({ title: '⚡ Flash Timing', peek: true, wide: true, html: `${ctx}<br>Cast a [Flash] Magic card or use a Flash effect?`, cards: cardIds(uniqById(usable.concat(cadv, mani, hsp, acc.map(x => x.inst)))), cardsHead: 'Cards you can use',
       buttons: usable.map(h => ({ label: `${CARDS[h.id].name}${p.trash.includes(h) ? ' [from the Trash]' : magicFromSoul(p, h) ? ' [from Soul State]' : ''} (Pay ${effCostM(p, CARDS[h.id])}) — ${magicText(CARDS[h.id]).replace(/^(\[[^\]]*\])+ /, '')}`, cls: 'purple', value: h.uid, card: h.id, zone: p.trash.includes(h) ? 'Trash' : magicFromSoul(p, h) ? 'Soul State' : 'Hand', trg: 'Flash', pay: `Pay ${effCostM(p, CARDS[h.id])}` }))
         .concat(cadv.map(h => ({ label: `✨ Contract Advent: ${CARDS[h.id].name}`, cls: 'purple', value: 'c:' + h.uid, card: h.id, zone: 'Hand' })))

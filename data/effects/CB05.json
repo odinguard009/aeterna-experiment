@@ -76,6 +76,7 @@
     "trigger": "ACTIVATE",
     "zone": "hand",
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": false,

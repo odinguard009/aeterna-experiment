@@ -483,7 +483,8 @@
       "each": 1,
       "if": {
        "ownLostSpirit": true
-      }
+      },
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) If your Spirit is destroyed this turn, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
@@ -505,7 +506,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "exhaustedOnly": true
+      "exhaustedOnly": true,
+      "noSoul": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Target an opposing exhausted Spirit. Send a core, besides (Soul Core), from it to the Reserve."
@@ -669,7 +671,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 2,
-      "fighting": true
+      "fighting": true,
+      "noSoul": true
      }
     ],
     "raw": "[LV1-2] (During Attack/Block) {{Invoke|Flash}} Destroy this Spirit ▶ Target an opposing attacking/blocking Spirit. Send two cores, besides (Soul Core), from it to the Reserve."
@@ -689,7 +692,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 2,
       "each": 1,
-      "exhaustedOnly": true
+      "exhaustedOnly": true,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (When Destroyed) Target two opposing exhausted Spirits. Send a core, besides (Soul Core), from each of them to the Reserve."
@@ -2665,7 +2669,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "exhaustedOnly": true
+      "exhaustedOnly": true,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (Your End Step) (Can't Stack) If you destroyed any Spirit with When Destroyed effects you control via your effects this turn, target an opposing exhausted Spirit. Send a core, besides (Soul Core), from it to the Reserve."

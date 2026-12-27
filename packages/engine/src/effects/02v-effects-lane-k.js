@@ -95,15 +95,14 @@ FX_ACTIONS.DRAW_BOTH = {
 /* v277 OWN_CORES_TO_TRASH {total} / OPP_SELF_CORES_TO_TRASH {total}: "By sending N cores from your Spirits to the Trash, ..." (cost; ctx.did = false when your Spirits hold fewer than N)
    and "The opponent sends N cores from their Spirits to their Trash" (the opponent chooses; the CPU gives up cores from its lowest-BP Spirit first). */
 async function coresFromSpirits(c, q, total, exact) {
-  const nm = CARDS[c.src.id].name, held = () => q.spirits.reduce((n, x) => n + (spiritReach(q, x, c) ? Math.max(0, x.cores) : 0), 0);
+  const nm = CARDS[c.src.id].name, held = () => q.spirits.reduce((n, x) => n + (spiritReach(q, x, c) ? totalCores(x) : 0), 0);
   if (exact && held() < total) return 0;
   let moved = 0;
   for (let j = 0; j < total; j++) {
-    const L = q.spirits.filter(x => x.cores > 0 && spiritReach(q, x, c)); if (!L.length) break;
+    const L = q.spirits.filter(x => totalCores(x) > 0 && spiritReach(q, x, c)); if (!L.length) break;
     const t = q.cpu ? L.slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : await fxPickTarget({ p: q, opp: q === c.p ? c.opp : c.p, src: c.src, ctx: c.ctx }, L, `✨ <b>${esc(nm)}</b><br>Tap a Spirit of yours to send a core to the Trash (${j + 1}/${total}).`);
     if (!t) break;
-    const m = Math.min(1, t.cores, coreTakeCap(q, t, 1)); if (!m) continue;
-    coreEvN(q, t.uid, 'trash', m, false); t.cores -= m; q.trashCores.n += m; moved += m;
+    const m = await takeFx(q, t, 1, 'trash'); if (!m) continue; moved += m;
     log(`${nm}: 1 core from ${poss(q)} ${CARDS[t.id].name} goes to the Trash.`);
   }
   checkDepletion(q); io.view({ type: 'board' }); return moved;
@@ -378,7 +377,7 @@ FX_ACTIONS.DISCARD_ANY_CORES = {
     const t = c.p.cpu ? L.slice().sort((x, y) => y.cores - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a single opposing Spirit to take cores from.`);
     if (!t) { c.ctx.did = false; return; }
     const out = [];
-    while (out.length < t.cores) {
+    while (out.length < totalCores(t)) {
       const H = c.p.hand.filter(h => h !== c.src); if (!H.length || (c.p.cpu && (out.length >= 2 || H.length < 2))) break;
       const d = c.p.cpu ? H.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, H, `✨ ${_pn(c)}`, `Choose a card to discard (${out.length} so far; each sends a core to the Trash). Skip to finish.`, true);
       if (!d) break;
@@ -387,8 +386,8 @@ FX_ACTIONS.DISCARD_ANY_CORES = {
     }
     c.ctx.did = out.length > 0; if (!out.length) return;
     await sentToTrashFx(c, out, 'hand');
-    const m = Math.min(out.length, t.cores, coreTakeCap(c.opp, t, out.length));
-    if (m > 0) { coreEvN(c.opp, t.uid, 'trash', m, false); t.cores -= m; c.opp.trashCores.n += m; log(`${_pn(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Trash.`); }
+    const m = await takeFx(c.opp, t, out.length, 'trash');
+    if (m > 0) { log(`${_pn(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Trash.`); }
     checkDepletion(c.opp); io.view({ type: 'board' });
   } };
 
@@ -419,15 +418,14 @@ FX_ACTIONS.SPIRIT_TO_DECKTOP = {
 FX_ACTIONS.SPIRIT_BUT_ONE_TO_RESERVE = {
   chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => "move all but 1 core from a Spirit to its owner's Reserve",
-  cands: c => [...c.p.spirits, ...c.opp.spirits.filter(t => !fxImmune(c.opp, t))].filter(t => t.cores > 1),
+  cands: c => [...c.p.spirits, ...c.opp.spirits.filter(t => !fxImmune(c.opp, t))].filter(t => totalCores(t) > 1),
   can: c => FX_ACTIONS.SPIRIT_BUT_ONE_TO_RESERVE.cands(c).length > 0,
   run: async c => {
     const L = FX_ACTIONS.SPIRIT_BUT_ONE_TO_RESERVE.cands(c); if (!L.length) { c.ctx.did = false; return; }
     const t = c.p.cpu ? (L.filter(s => c.opp.spirits.includes(s)).sort((x, y) => y.cores - x.cores)[0] || L[0]) : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a Spirit to leave with one core (glowing).`);
     if (!t) { c.ctx.did = false; return; }
     const own = c.p.spirits.includes(t) ? c.p : c.opp;
-    const m = Math.min(t.cores - 1, coreTakeCap(own, t, t.cores - 1)); if (m <= 0) { c.ctx.did = false; return; }
-    coreEvN(own, t.uid, 'reserve', m, false); t.cores -= m; own.reserve.n += m;
+    const m = await takeFx(own, t, totalCores(t) - 1, 'reserve'); if (!m) { c.ctx.did = false; return; }
     log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(own)} ${CARDS[t.id].name} go to the Reserve.`); checkDepletion(own); io.view({ type: 'board' });
   } };
 
@@ -442,7 +440,7 @@ FX_ACTIONS.RESERVE_TRASH_MIRROR = {
     else { const btn = []; for (let j = 0; j <= cap; j++) btn.push({ label: String(j), cls: j ? 'primary' : 'blue', value: j }); n = await ask({ title: `✨ ${esc(_nm(c))}`, html: 'How many cores from your Reserve to your Trash?', buttons: btn }, c.p.key) || 0; }
     if (n <= 0) { c.ctx.did = false; return; }
     c.p.reserve.n -= n; c.p.trashCores.n += n;
-    const m = Math.min(n, c.opp.reserve.n); c.opp.reserve.n -= m; c.opp.trashCores.n += m;
+    const m = reserveToTrash(c.opp, n);
     c.ctx.did = true; log(`${_nm(c)}: ${n} core${n === 1 ? '' : 's'} from ${poss(c.p)} Reserve and ${m} from ${poss(c.opp)} Reserve go to the Trash.`); io.view({ type: 'board' });
   } };
 
@@ -553,14 +551,13 @@ const canPursuit = (p, s) => attackAgain(s) || !s.heavy && flagActive(p, 'PURSUI
 FX_ACTIONS.OPP_CORES_DOWN_TO_SELF = {
   chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => "send cores from an opposing Spirit to the Reserve until it has as many cores as this Spirit",
-  cands: c => c.opp.spirits.filter(t => t.cores > c.src.cores && !fxImmune(c.opp, t)),
+  cands: c => c.opp.spirits.filter(t => totalCores(t) > totalCores(c.src) && !fxImmune(c.opp, t)),
   can: c => FX_ACTIONS.OPP_CORES_DOWN_TO_SELF.cands(c).length > 0,
   run: async c => {
     const L = FX_ACTIONS.OPP_CORES_DOWN_TO_SELF.cands(c); if (!L.length) { c.ctx.did = false; return; }
-    const t = c.p.cpu ? L.slice().sort((x, y) => (y.cores - c.src.cores) - (x.cores - c.src.cores))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap the opposing Spirit to lower to ${c.src.cores} core(s) (glowing).`);
+    const t = c.p.cpu ? L.slice().sort((x, y) => totalCores(y) - totalCores(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_pn(c))}</b><br>Tap the opposing Spirit to lower to ${totalCores(c.src)} core(s) (glowing).`);
     if (!t) { c.ctx.did = false; return; }
-    const m = Math.min(t.cores - c.src.cores, coreTakeCap(c.opp, t, t.cores - c.src.cores)); if (m <= 0) { c.ctx.did = false; return; }
-    coreEvN(c.opp, t.uid, 'reserve', m, false); t.cores -= m; c.opp.reserve.n += m;
+    const m = await takeFx(c.opp, t, totalCores(t) - totalCores(c.src), 'reserve'); if (!m) { c.ctx.did = false; return; }
     log(`${_pn(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`);
     checkDepletion(c.opp); io.view({ type: 'board' });
   } };

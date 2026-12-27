@@ -101,6 +101,7 @@
      2
     ],
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": false,

@@ -188,7 +188,8 @@
       "each": 1,
       "if": {
        "viaFormChange": true
-      }
+      },
+      "noSoul": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) If summoned via Form Change, target two opposing Spirits. Send a core, besides (Soul Core), from each of them to the Reserve."
@@ -280,7 +281,8 @@
       "costLe": 5,
       "if": {
        "prev": true
-      }
+      },
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (When Attacks) You can show a \"ZEZTZ\" family card from the Hand to the opponent and return it to the deckbottom. If returned, target an opposing Cost 5 or less Spirit. Send a core, besides (Soul Core), from it to the Reserve."
@@ -330,7 +332,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "noSoul": true
      }
     ],
     "once": true,
@@ -548,7 +551,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "noSoul": true
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."

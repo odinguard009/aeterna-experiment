@@ -101,6 +101,13 @@ function braveSummon(p, b, s, plan, side) {        // Summon a Brave directly co
   log(`${who(p)} ${p.cpu ? 'summons' : 'summon'} ${CARDS[b.id].name} (paid ${c}).`);
   combineBrave(p, b, s, side); checkDepletion(p);
 }
+/* About Braves Q6 (official manual 17.1): in the Main Step an Imagine Brave changes sides without becoming a Spirit; two hosts change theirs with each other */
+function imagineFlip(p, f, run) {
+  const b = f.brave; if (!isImagine(b) || !fieldList(p).includes(f)) return false;
+  const H = braveHosts(p, b), to = s => (s.braveSide === 'L' ? 'R' : 'L'); if (H.length > 2 || !H.every(s => sideFits(b, s, to(s)))) return false;
+  if (run) { const T = H.map(to); H.forEach((s, i) => { s.braveSide = T[i]; }); log(`${CARDS[b.id].name} changes sides (${H.map((s, i) => `${CARDS[s.id].name}: ${T[i] === 'L' ? 'Left' : 'Right'}`).join(', ')}).`); }
+  return true;
+}
 /* no longer fits, or more Braves than the limit allows: it separates at once (official manual); a Brave that cannot keep Lv1 goes to the Trash (not destroyed) */
 function braveRecheck(p, s) {
   for (const b of bravesOf(s)) {

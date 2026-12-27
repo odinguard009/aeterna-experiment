@@ -9,7 +9,7 @@
                                         (cadvent: also Soul State while Contract Advent from there is allowed)
      {type: 'accel', uid, idx}          an [Accel] effect of a card in the Hand (Main Step)
      {type: 'act', uid, idx}            an activated [Main] effect of a field card
-     {type: 'bcombine'|'bseparate'|'bmove', uid}   Brave on the field: combine (asked by a pick) / separate / move to another card or exchange
+     {type: 'bcombine'|'bseparate'|'bmove'|'bflip', uid}   Brave on the field: combine (asked by a pick) / separate / move to another card or exchange / an Imagine Brave changes sides
      {type: 'core', op, uid}            op: add | remove | move | soul | unsoul | swaphere | swapsoul (move / swapsoul ask a pick)
      {type: 'attack', uid}              Attack Step: attack with this Spirit
      {type: 'revive', uid}              [Revive] a card in Soul State
@@ -19,7 +19,7 @@
    decision (packages/engine/headless.mjs); cpuAnswer() below is a port answerer for any seat (the CPU through the port).
    Without a running seat loop (test boards) applyIntent() runs the intent at once.
    --------------------------------------------------------------------- */
-const INTENT_TYPES = ['next', 'end', 'summon', 'cast', 'burst', 'mirage', 'brave', 'cadvent', 'manifest', 'accel', 'act', 'bcombine', 'bseparate', 'bmove', 'core', 'attack', 'revive', 'summonRemoved'];
+const INTENT_TYPES = ['next', 'end', 'summon', 'cast', 'burst', 'mirage', 'brave', 'cadvent', 'manifest', 'accel', 'act', 'bcombine', 'bseparate', 'bmove', 'bflip', 'core', 'attack', 'revive', 'summonRemoved'];
 const CORE_OPS = ['add', 'remove', 'move', 'soul', 'unsoul', 'swaphere', 'swapsoul'];
 const INTENT_MAX = 400;                               // a seat that sends this many intents in one turn has its turn ended (scripts that loop)
 let SEAT_LOOP = null;                                 // {key, s: SESSION} while seatTurn() waits for that seat's intents
@@ -232,9 +232,10 @@ async function applyIntent(key, it) {
     }
     case 'summonRemoved': { const t = removedSummonable(p).find(x => x.uid === uid); if (!t) return false; const ok = await summonFromRemoved(p, t); boardView(); return !!ok; }
     case 'act': {
-      const f = fieldOf(p, uid) || (p.fieldMag || []).find(x => x.uid === uid) || zoneActs(p).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
+      const f = fieldOf(p, uid) || (p.fieldMag || []).concat(p.mirage ? [p.mirage] : []).find(x => x.uid === uid) || zoneActs(p).find(x => x.uid === uid), idx = Number(it.idx); if (!f || !activatable(p, f, 'MAIN').some(x => x.idx === idx)) return false;
       await activateFx(p, f, idx); boardView(); return true;
     }
+    case 'bflip': { const f = fieldOf(p, uid), ok = !!f && imagineFlip(p, f, true); if (ok) { checkDepletion(p); boardView(); } return ok; }
     case 'bmove': { const f = fieldOf(p, uid); return !!f && intentBraveMove(p, f); }
     case 'bcombine': case 'bseparate': { const f = fieldOf(p, uid); return !!f && intentBraveField(p, f, it.type === 'bseparate'); }
     case 'core': { const f = fieldOf(p, uid); return !!f && CORE_OPS.includes(it.op) && intentCore(p, f, it.op); }

@@ -230,14 +230,13 @@ Object.assign(FX_ACTIONS, {
       c.opp.lvCostUp = (c.opp.lvCostUp || []).filter(t => t.turn === G.turnNo).concat({ turn: G.turnNo, n: a.n || 1, match: a.match || null, nexus: !!a.nexus, src: { id: c.src.id, uid: c.src.uid } });
       c.ctx.did = true; log(`${_pn(c)}: ${FX_ACTIONS.OPP_LV_COST_UP.txt(a)}.`); checkDepletion(c.opp); io.view({ type: 'board' }); } },
   OPP_CORES_UNTIL_ONE: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'send cores from an opposing Spirit/Ultimate/Nexus to the Reserve until one core remains on it',
-    cands: c => c.opp.spirits.concat(c.opp.nexus.filter(x => !isGW(x))).filter(t => totalCores(t) > 1 && t.cores > 0 && !fxImmune(c.opp, t)),
+    cands: c => c.opp.spirits.concat(c.opp.nexus.filter(x => !isGW(x))).filter(t => totalCores(t) > 1 && !fxImmune(c.opp, t)),
     can: c => FX_ACTIONS.OPP_CORES_UNTIL_ONE.cands(c).length > 0,
     run: async c => {
       const L = FX_ACTIONS.OPP_CORES_UNTIL_ONE.cands(c); if (!L.length) { c.ctx.did = false; return; }
       const t = c.p.cpu ? L.slice().sort((x, y) => totalCores(y) - totalCores(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit/Ultimate/Nexus to send cores from (glowing).`);
       if (!t) { c.ctx.did = false; return; }
-      const m = Math.max(0, Math.min(t.cores, totalCores(t) - 1, coreTakeCap(c.opp, t, Infinity))); if (!m) { c.ctx.did = false; return; }
-      coreEvN(c.opp, t.uid, 'reserve', m, false); t.cores -= m; c.opp.reserve.n += m; c.ctx.did = true;
+      const m = await takeFx(c.opp, t, totalCores(t) - 1, 'reserve'); if (!m) { c.ctx.did = false; return; } c.ctx.did = true;
       log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`); checkDepletion(c.opp); io.view({ type: 'board' });
     } },
   /* NYX_CORES_TO_VOID {n}: "you can send n cores from any of your Contractor Nyx Grandwalker Nexuses to the Void" (optional; c.ctx.did tells the next "when you've done so" action) */

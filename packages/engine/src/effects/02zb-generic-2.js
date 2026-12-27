@@ -229,13 +229,13 @@ FX_ACTIONS.EXHAUST_OWN_NEXUS = { chk: a => Object.keys(a).every(k => ['do', 'if'
     const L = FX_ACTIONS.EXHAUST_OWN_NEXUS.cands(c, a), t = !L.length ? null : c.p.cpu ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap one of your Nexuses to exhaust (glowing).`);
     if (!t) { c.ctx.did = false; return; } t.exhausted = true; log(`${_nm(c)}: ${CARDS[t.id].name} is exhausted.`); io.view({ type: 'board' });
   } };
-/* OPP_CORES_TO_RESERVE soulToo: true = "(The opponent chooses which core to send)" without "besides (Soul Core)": the Soul Core goes when no normal core is left, so a
+/* OPP_CORES_TO_RESERVE soulToo: true (the default since 2026-12-27, kept for older data) = "(The opponent chooses which core to send)" without "besides (Soul Core)": the Soul Core goes when no normal core is left, so a
    Spirit that holds only the Soul Core can be targeted and depleted. The opponent is assumed to keep the Soul Core as long as possible.
    v669 pool: N (instead of each) = "a total of N cores from up to <targets> Spirits"; drawOne: "if any is depleted, draw a card" (one card, not one per target). */
 (() => {
-  const O = FX_ACTIONS.OPP_CORES_TO_RESERVE, chk = O.chk, cands = O.cands, can = O.can, run = O.run, txt = O.txt, KEYS = ['do', 'if', 'may', 'cost', 'soulToo', 'pool', 'drawOne', 'targets', 'each', 'costLe', 'coresLe', 'exhaustedOnly', 'blockerOnly', 'fighting', 'keepOne', 'untilOne', 'eachPer', 'eachLegacy'];
+  const O = FX_ACTIONS.OPP_CORES_TO_RESERVE, chk = O.chk, cands = O.cands, can = O.can, run = O.run, txt = O.txt, KEYS = ['do', 'if', 'may', 'cost', 'soulToo', 'noSoul', 'pool', 'drawOne', 'targets', 'each', 'costLe', 'coresLe', 'exhaustedOnly', 'blockerOnly', 'fighting', 'keepOne', 'untilOne', 'eachPer', 'eachLegacy'];
   const own = a => !!a && (!!a.soulToo || a.pool != null || !!a.drawOne), strip = a => { const o = Object.assign({ each: 1 }, a); delete o.soulToo; delete o.pool; delete o.drawOne; return o; };
-  const has = (t, a) => a.soulToo ? totalCores(t) : t.cores, floor = a => a.untilOne || a.keepOne ? 1 : 0;
+  const has = (t, a) => fxCores(t, a), floor = a => a.untilOne || a.keepOne ? 1 : 0;
   O.chk = a => !own(a) ? chk(a) : [a.soulToo, a.drawOne].every(v => v == null || v === true) && (a.pool == null || (Number.isInteger(a.pool) && a.pool >= 1 && a.pool <= 7 && a.each == null && !a.untilOne)) && Object.keys(a).every(k => KEYS.includes(k)) && Number.isInteger(a.targets) && a.targets >= 1 && a.targets <= 4 && chk(Object.assign(strip(a), a.untilOne ? { targets: 1 } : {}));
   O.txt = a => !own(a) ? txt(a) : a.pool != null ? `send a total of ${a.pool} cores from up to ${a.targets} opposing ${a.costLe != null ? 'Cost ' + a.costLe + ' or less ' : ''}Spirits to the Reserve${a.drawOne ? '; if any is depleted, draw a card' : ''}` : txt(strip(a)) + (a.drawOne ? '; if any is depleted, draw a card' : '');
   O.cands = (c, a) => !own(a) ? cands(c, a) : c.opp.spirits.filter(t => has(t, a) > 0 && totalCores(t) > floor(a) && !fxImmune(c.opp, t) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (a.coresLe == null || totalCores(t) <= a.coresLe)
@@ -253,9 +253,8 @@ FX_ACTIONS.EXHAUST_OWN_NEXUS = { chk: a => Object.keys(a).every(k => ['do', 'if'
     }
     for (const [t, n] of amount) {
       if (n < 1) continue;
-      const m = Math.min(n, t.cores), soul = n > m && !!t.soul;
-      coreEvN(c.opp, t.uid, 'reserve', m, soul); t.cores -= m; c.opp.reserve.n += m; if (soul) { t.soul = false; c.opp.reserve.soul = true; }
-      moved += n; log(`${_nm(c)}: ${n} core${n === 1 ? '' : 's'}${soul ? ' (with the Soul Core)' : ''} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`);
+      if (!await takeFx(c.opp, t, n, 'reserve', a)) continue;
+      moved += n; log(`${_nm(c)}: ${n} core${n === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`);
     }
     if (!moved) { c.ctx.did = false; return; }
     checkDepletion(c.opp);

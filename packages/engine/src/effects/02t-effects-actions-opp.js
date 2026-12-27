@@ -10,7 +10,7 @@ Object.assign(FX_ACTIONS, {
      Reserve. (The owner chooses which core to send) If depleted, put a core from the Void to this Spirit." */
   CORES_ANY_TO_RESERVE: { chk: a => Number.isInteger(a.total) && a.total >= 2 && a.total <= 4 && (a.excludeSelf == null || a.excludeSelf === true) && (a.thenVoidCore == null || a.thenVoidCore === true) && Object.keys(a).every(k => ['do', 'if', 'total', 'excludeSelf', 'thenVoidCore'].includes(k)),
     txt: a => `send one core each from ${a.total} Spirits you or the opponent controls to the Reserve`,
-    cands: (c, a) => c.p.spirits.concat(c.opp.spirits).filter(s => s.cores > 0 && !(a.excludeSelf && s === c.src)),
+    cands: (c, a) => c.p.spirits.concat(c.opp.spirits).filter(s => totalCores(s) > 0 && !(a.excludeSelf && s === c.src)),
     can: (c, a) => FX_ACTIONS.CORES_ANY_TO_RESERVE.cands(c, a).length >= a.total,
     run: async (c, a) => {
       const chosen = [];
@@ -23,8 +23,7 @@ Object.assign(FX_ACTIONS, {
       let gone = 0;
       for (const t of chosen) {
         const q = c.p.spirits.includes(t) ? c.p : c.opp;
-        if (!coreTakeCap(q, t, 1)) continue;
-        coreEvN(q, t.uid, 'reserve', 1, false); t.cores -= 1; q.reserve.n += 1;
+        if (!await takeFx(q, t, 1, 'reserve')) continue;
         log(`${_pn(c)}: one core from ${CARDS[t.id].name} goes to ${poss(q)} Reserve.`);
       }
       checkDepletion(c.p); checkDepletion(c.opp);

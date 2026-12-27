@@ -270,6 +270,7 @@
     "trigger": "ACTIVATE",
     "zone": "mirage",
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "actions": [

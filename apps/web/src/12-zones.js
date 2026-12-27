@@ -23,9 +23,9 @@ function openZoneModal(key, zone) {
     case 'deck': desc = `Deck: ${deckLeft(p)} cards${(p.deckUp || []).length ? `, ${p.deckUp.length} face-up on top` : ''}`; list = (p.deckUp || []).slice(); break;
     case 'hand': desc = `Hand: ${p.hand.length} cards`; if (mine) list = p.hand.slice(); break;
     case 'burst': {
-      const b = p.mirage || p.burst, vis = b && (b.mirage || mine);
+      const b = p.mirage || p.burst, vis = b && (b.mirage || mine), ma = mine && p.mirage && humanCan() && isMainStep() ? activatable(p, p.mirage, 'MAIN') : [];
       desc = !b ? 'The Burst / Mirage Area is empty.' : [p.mirage ? `Mirage set face up: ${CARDS[p.mirage.id].name}` : '', p.burst ? (mine ? `Burst set face down: ${CARDS[p.burst.id].name}` : 'A Burst is set (face down).') : ''].filter(Boolean).join(' · ');
-      if (vis) { modal({ uiOnly: true, title: `${label} BURST / MIRAGE AREA`, wide: true, html: esc(desc) + cardStripHTML([p.mirage, mine ? p.burst : null].filter(Boolean)), buttons: [{ label: '🔎 Full Card Details', cls: 'blue', value: 'detail' }, { label: 'Close', cls: 'cancel', value: null }] }).then(v => { if (v === 'detail') showCardDetail(b.id); }); return; }
+      if (vis) { modal({ uiOnly: true, title: `${label} BURST / MIRAGE AREA`, wide: true, html: esc(desc) + cardStripHTML([p.mirage, mine ? p.burst : null].filter(Boolean)), buttons: /** @type {any[]} */ (ma.map(x => ({ label: `⚡ ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: 'x' + x.idx }))).concat([{ label: '🔎 Full Card Details', cls: 'blue', value: 'detail' }, { label: 'Close', cls: 'cancel', value: null }]) }).then(v => { if (v === 'detail') showCardDetail(b.id); else if (typeof v === 'string' && v[0] === 'x' && p.mirage && humanCan()) sendIntent({ type: 'act', uid: p.mirage.uid, idx: Number(v.slice(1)) }); }); return; }
       break; }
     case 'void': desc = `Void: ${p.void} core${p.void === 1 ? '' : 's'}`; break;
     case 'soulstate': {

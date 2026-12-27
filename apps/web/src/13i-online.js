@@ -332,6 +332,7 @@ function onlineHandMenu(uidStr, drag) {
       if (card.manifest) buttons.push({ label: '✨ Manifest (Soul Core to Trash)', cls: 'purple', value: 'manifest' });
     }
     for (const { e, idx } of accelList(card)) buttons.push({ label: `⚡ Accel: ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'accel:' + idx });
+    buttons.push(...onlineMoves(p, 'hand').filter(b => p.za[Number(b.value.slice(3))].uid === uid));
     if (card.burst) buttons.push({ label: '🂠 Set as Burst', cls: 'blue', value: 'burst' });
     if (card.mirage) buttons.push({ label: `🌀 Set as Mirage (Cost ${card.mirage.cost})`, cls: 'purple', value: 'mirage' });
   }
@@ -340,6 +341,7 @@ function onlineHandMenu(uidStr, drag) {
   buttons.push({ label: '✖ Cancel', cls: 'cancel', value: null });
   (drag && plays.length === 1 ? Promise.resolve(plays[0].value) : modal({ title: card.name, wide: true, html: cardStripHTML([id]) + effectTextHTML(card, true), buttons })).then(v => {
     if (v === 'detail') { openZoom(id); return; }
+    if (typeof v === 'string' && v.startsWith('za:')) { onlineMove(p, v); return; }
     if (!ON.frame || !ON.myTurn) return;
     const intent = typeof v === 'string' && v.startsWith('accel:')
       ? { type: 'accel', uid, idx: Number(v.slice(6)) }
@@ -371,6 +373,7 @@ function onlineFieldMenu(key, uid) {
       }
       if (card.type === 'Brave' && card.brave && !f.b) buttons.push({ label: '🗡 Combine with a Spirit (Brave)…', cls: 'primary', value: 'bcombine' });
       if (f.b) buttons.push({ label: '🗡 Move the Brave to another card, or exchange…', cls: 'primary', value: 'bmove' });
+      if (f.b && (CARDS[f.b].families || []).includes('Imagine')) buttons.push({ label: '🗡 Change the Imagine Brave to its other side', cls: 'primary', value: 'bflip' });
       if (f.b) buttons.push({ label: `🗡 Separate ${esc(CARDS[f.b] ? CARDS[f.b].name : f.b)}`, cls: 'blue', value: 'bseparate' });
       if (!f.fm) buttons.push({ label: '💎 + Core (from Reserve)', cls: 'primary', value: 'add' });
       if (f.c > 0) buttons.push({ label: '📤 − Core (to Reserve)', cls: 'blue', value: 'remove' });
@@ -383,9 +386,13 @@ function onlineFieldMenu(key, uid) {
     else if (v === 'attack') onlineIntent({ type: 'attack', uid });
     else if (v === 'add') onlineIntent({ type: 'core', op: 'add', uid });
     else if (v === 'remove') onlineIntent({ type: 'core', op: 'remove', uid });
-    else if (v === 'bcombine' || v === 'bseparate' || v === 'bmove') onlineIntent({ type: v, uid });
+    else if (v === 'bcombine' || v === 'bseparate' || v === 'bmove' || v === 'bflip') onlineIntent({ type: v, uid });
   });
 }
+/** the frame's zone moves as buttons; the value is the place in the list */
+const onlineMoves = (p, z) => (!ON.myTurn || ON.look ? [] : (p.za || []).map((m, i) => ({ m, i })).filter(x => x.m.z === z)).map(({ m, i }) => { const c = CARDS[m.id], e = m.t === 'act' && (c.effects || [])[m.idx];
+  return { label: `${m.t === 'act' ? '⚡' : '✨'} ${esc(c.name)}: ${e ? fxDescribe(e) : { act: 'activate', revive: 'Revive (deploy)', cadvent: 'Contract Advent', mirage: 'Set as Mirage', summonRemoved: 'Summon' }[m.t]}`.slice(0, 140), cls: 'primary', value: 'za:' + i }; });
+const onlineMove = (p, v) => { const m = (p.za || [])[Number(v.slice(3))]; if (m) onlineIntent(m.idx == null ? { type: m.t, uid: m.uid } : { type: m.t, uid: m.uid, idx: m.idx }); };
 function onlineZoneMenu(vStr) {
   if (!ON.frame) return;
   const i = vStr.indexOf(':'), key = vStr.slice(0, i), zone = vStr.slice(i + 1);
@@ -397,9 +404,9 @@ function onlineZoneMenu(vStr) {
   else if (zone === 'soulstate') html = ids(side.soulState).map(n => `<div>${esc(n)}</div>`).join('') || '<div class="empty-note">Empty.</div>';
   else if (zone === 'hand') html = `<div>${typeof side.hand === 'number' ? side.hand : side.hand.length} card${(typeof side.hand === 'number' ? side.hand : side.hand.length) === 1 ? '' : 's'}</div>`;
   else if (zone === 'deck') html = `<div>${side.deck} card${side.deck === 1 ? '' : 's'} in the deck.</div>`;
-  else if (zone === 'burst') html = `<div>${side.burst === 'set' ? 'A Burst is set face down.' : side.mirage ? 'Mirage set.' : 'Empty.'}</div>`;
+  else if (zone === 'burst') html = `<div>${side.burst === 'set' ? 'A Burst is set face down.' : side.mirage ? `Mirage set: ${esc(CARDS[side.mirage] ? CARDS[side.mirage].name : '')}.` : 'Empty.'}</div>`;
   else html = `<div>${esc(zone)}: ${side[zone] != null ? esc(String(side[zone])) : ''}</div>`;
-  modal({ uiOnly: true, title: `${key === 'player' ? 'Your' : ON.pvp ? "Opponent's" : "CPU's"} ${zone}`, html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });
+  modal({ uiOnly: true, title: `${key === 'player' ? 'Your' : ON.pvp ? "Opponent's" : "CPU's"} ${zone}`, html, buttons: /** @type {any[]} */ (key === 'player' ? onlineMoves(side, zone) : []).concat([{ label: 'Close', cls: 'cancel', value: null }]) }).then(v => { if (typeof v === 'string' && v.startsWith('za:')) onlineMove(side, v); });
 }
 /** v0.110.0 (M8 part 3): the game log — the recent entries the frame carries (15b-replay.js boardSnapshot `log`), newest first. */
 function onlineLog() {

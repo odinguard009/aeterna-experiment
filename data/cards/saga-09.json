@@ -30879,6 +30879,7 @@
     "trigger": "ACTIVATE",
     "zone": "hand",
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": false,
@@ -40274,6 +40275,7 @@
      2
     ],
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": false,

@@ -90279,6 +90279,7 @@
    {
     "trigger": "ACTIVATE",
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": false,
@@ -90323,6 +90324,7 @@
    {
     "trigger": "ACTIVATE",
     "timing": [
+     "MAIN",
      "FLASH"
     ],
     "once": false,

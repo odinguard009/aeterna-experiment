@@ -324,6 +324,7 @@ async function openFieldModal(key, kind, uid) {
     if (imagineFree(p, f)) buttons.push({ label: `🗡 Combine ${CARDS[f.brave.id].name}'s other side…`, cls: 'primary', value: 'bcombine', dis: !braveTargets(p, f.brave).length });
     if (f.brave) { const L = bravesOf(f), nm = L.length > 1 ? 'a Brave' : CARDS[f.brave.id].name;
       buttons.push({ label: `🗡 Move ${nm} to another card, or exchange…`, cls: 'primary', value: 'bmove', dis: !L.some(b => exchangeTargets(p, f, b).length) });
+      if (imagineFlip(p, f)) buttons.push({ label: `🗡 Change ${CARDS[f.brave.id].name} to the ${f.braveSide === 'L' ? 'Right' : 'Left'} side`, cls: 'primary', value: 'bflip' });
       buttons.push({ label: `🗡 Separate ${nm}${L.some(b => canSeparate(p, f, b)) ? '' : ' (no cores for Lv1: to the Trash)'}`, cls: 'blue', value: 'bseparate' }); }
     if (onField) { /* no cores, no Lv */ }
     else if (isGW(f)) buttons.push({ label: 'ℹ Grandwalker cores cannot be moved or used to pay costs', cls: 'blue', value: 'x', dis: true });
@@ -365,7 +366,7 @@ async function openFieldModal(key, kind, uid) {
   if (v === 'detail') { showCardDetail(f.id); return; }
   if (!mine) return;
   if (typeof v === 'string' && v.startsWith('act:')) { await sendIntent({ type: 'act', uid: f.uid, idx: Number(v.slice(4)) }); return; }
-  if (v === 'bcombine' || v === 'bseparate' || v === 'bmove') { await sendIntent({ type: v, uid: f.uid }); return; }
+  if (v === 'bcombine' || v === 'bseparate' || v === 'bmove' || v === 'bflip') { await sendIntent({ type: v, uid: f.uid }); return; }
   const op = { add: 'add', remove: 'remove', soul: 'soul', unsoul: 'unsoul', swaphere: 'swaphere', movecore: 'move', swapsoul: 'swapsoul' }[v];
   if (op) { await sendIntent({ type: 'core', op, uid: f.uid }); return; }
   if (v === 'attack') { sendIntent({ type: 'attack', uid: f.uid }); return; }
