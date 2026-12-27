@@ -4293,18 +4293,101 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When this card is revealed from deck by your \"Compass\" family effect, you can pay one cost to summon it.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "Discard an opposing Burst, and when you couldn't discard, once per turn, this Spirit can refresh.",
-   "[LV1][LV2][LV3] {{VPSa|Cost 5 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 5 or less effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "viaFxOf": {
+      "family": [
+       "Compass"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_SUMMON",
+      "payN": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When this card is revealed from deck by your \"Compass\" family effect, you can pay one cost to summon it."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "ONCE",
+      "key": "rf",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true
+       }
+      ],
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "Discard an opposing Burst, and when you couldn't discard, once per turn, this Spirit can refresh."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "ONCE",
+      "key": "rf",
+      "then": [
+       {
+        "do": "REFRESH",
+        "may": true
+       }
+      ],
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "Discard an opposing Burst, and when you couldn't discard, once per turn, this Spirit can refresh."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 5
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 5 or less effects."
+   }
   ]
  },
  {
@@ -4342,18 +4425,81 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When this card is revealed from deck by your \"Compass\" family effect, you can pay one cost to summon it.",
-   "[LV1][LV2][LV3] (When Summoned/Blocks)",
-   "You can return an opposing Nexus to the deckbottom.",
-   "[LV1][LV2][LV3] {{VPSa|Cost 5 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 5 or less effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "viaFxOf": {
+      "family": [
+       "Compass"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_SUMMON",
+      "payN": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When this card is revealed from deck by your \"Compass\" family effect, you can pay one cost to summon it."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus"
+     }
+    ],
+    "raw": "You can return an opposing Nexus to the deckbottom."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus"
+     }
+    ],
+    "raw": "You can return an opposing Nexus to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 5
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 5 or less effects."
+   }
   ]
  },
  {
@@ -4491,18 +4637,8 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Compass & C4 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks)",
-   "During this turn, the effects of an opposing Spirit can't activate. Then, return an opposing Spirit to the deckbottom.",
-   "[LV1][LV2] {{VPSa|Cost 7 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 7 or less effects.",
-   "During OC [LV1][LV2] (Opposing Attack Step)",
-   "When this Spirit would leave the Field due to the opponent, immediately end the Attack Step."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "M",
   "collab": [
    "Gundam"
@@ -4510,6 +4646,85 @@
   "overCount": {
    "count": 6,
    "bp": 6000
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "FX_OFF_PICK",
+      "until": "turn"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "During this turn, the effects of an opposing Spirit can't activate. Then, return an opposing Spirit to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "FX_OFF_PICK",
+      "until": "turn"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "During this turn, the effects of an opposing Spirit can't activate. Then, return an opposing Spirit to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "costLe": 7
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 7 or less effects."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true,
+     "counterGe": 6
+    },
+    "actions": [
+     {
+      "do": "END_ATTACK_NOW",
+      "cut": true
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, immediately end the Attack Step."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Compass"
+   ],
+   "counterGe": 4,
+   "turn": "EITHER"
   }
  },
  {
@@ -34994,13 +35209,97 @@
   "image": "PB44-009.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) Put a core from the Void to your other \"Idol\" family Spirit. If you have four counters or more, this effect puts +1 core.",
-   "[LV3] Starlight Appeal (When Attacks) You can send a core from this Spirit to the Trash. When you've done so, besides any \"Arisugawa Otome\", you can summon/deploy an \"Idol\" family card from your Hand, without paying the cost."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "PB",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "other": true,
+      "match": {
+       "noUlt": true,
+       "family": [
+        "Idol"
+       ]
+      },
+      "if": {
+       "counterGe": 4
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "other": true,
+      "match": {
+       "noUlt": true,
+       "family": [
+        "Idol"
+       ]
+      },
+      "if": {
+       "not": {
+        "counterGe": 4
+       }
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Put a core from the Void to your other \"Idol\" family Spirit. If you have four counters or more, this effect puts +1 core."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_CORES_TO_TRASH",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "hand",
+        "match": {
+         "family": [
+          "Idol"
+         ],
+         "notName": [
+          "Arisugawa Otome"
+         ]
+        },
+        "types": [
+         "Spirit",
+         "Ultimate",
+         "Brave",
+         "Nexus"
+        ],
+        "may": true,
+        "if": {
+         "selfLvGe": 3
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "You can send a core from this Spirit to the Trash. When you've done so, besides any \"Arisugawa Otome\", you can summon/deploy an \"Idol\" family card from your Hand, without paying the cost."
+   }
+  ]
  },
  {
   "id": "PB44-010",
@@ -35036,14 +35335,83 @@
   "image": "PB44-010.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "When your Spirit advents, you can summon this card from the Hand by paying one cost.",
-   "[LV1][LV2][LV3] (When Summoned) You can reveal four cards from your decktop. Among them, add an \"Idol\" family card to your Hand. Return any remaining cards to either the decktop or deckbottom.",
-   "[LV2][LV3] Starlight Appeal (When Attacks) Draw a card. Then, you can send a core from this Spirit to the Trash. When you've done so, your counter +2."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "PB",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "alsoAdvent": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "viaAdvent": "any"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "When your Spirit advents, you can summon this card from the Hand by paying one cost."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "You can reveal four cards from your decktop. Among them, add an \"Idol\" family card to your Hand. Return any remaining cards to either the decktop or deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_CORES_TO_TRASH",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 2,
+        "if": {
+         "selfLvGe": 2
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "Draw a card. Then, you can send a core from this Spirit to the Trash. When you've done so, your counter +2."
+   }
+  ]
  },
  {
   "id": "PB44-011",
@@ -39015,13 +39383,50 @@
   "image": "PC07-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Including being in Soul State/pre-advent condition, while you control any \"Mugen\", this card in Hand is unaffected by opposing effects, and if it's the opposing Attack Step, it becomes Cost 4.",
-   "Flash During this turn, every opposing Cost 4 or more Spirit/Ultimate can't attack. Also, if you control any Ultimate, and your Life is at five or less, put a core from the Void to your Life. Then, banish this card."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "PC",
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CANT_ATTACK_ALL",
+     "costGe": 4
+    },
+    {
+     "do": "VOID_TO_LIFE",
+     "n": 1,
+     "if": {
+      "lifeLe": 5,
+      "ctrl": {
+       "n": 1,
+       "type": "Ultimate"
+      }
+     }
+    },
+    {
+     "do": "MAGIC_BANISH"
+    }
+   ]
+  },
+  "handUnaffected": {
+   "if": {
+    "hasNameAny": "Mugen"
+   }
+  },
+  "handCost": {
+   "n": 4,
+   "if": {
+    "hasNameAny": "Mugen",
+    "attackStep": true,
+    "oppTurn": true
+   }
+  }
  },
  {
   "id": "PC08-001",
@@ -39779,14 +40184,75 @@
   "image": "PC09-X02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[Team: Luminas]",
-   "Flash - (Your Turn) (Once per Turn: Same Name) You can switch this card from the Hand with a Cost 4/7 \"Oozora Akari\" you control in the same condition. When you've done so, put a core from the Void each to every Luminas Spirit you control.",
-   "[LV2][LV3] (Your Attack Step) (Can't Stack) At the end of the battle of your Luminas Spirits, send an opposing Life to the Reserve."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 0,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SWAP_HAND_WITH_FIELD",
+      "match": {
+       "name": [
+        "Oozora Akari"
+       ],
+       "type": "Spirit",
+       "costIn": [
+        4,
+        7
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "eachSpirit",
+      "match": {
+       "type": "Spirit",
+       "team": "Luminas"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Your Turn) (Once per Turn: Same Name) You can switch this card from the Hand with a Cost 4/7 \"Oozora Akari\" you control in the same condition. When you've done so, put a core from the Void each to every Luminas Spirit you control."
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "team": "Luminas"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "(Can't Stack) At the end of the battle of your Luminas Spirits, send an opposing Life to the Reserve."
+   }
+  ]
  },
  {
   "id": "PC09-X03",

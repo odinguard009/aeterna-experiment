@@ -1,5 +1,198 @@
 [
  {
+  "id": "CB23-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "AAA Wunder"
+       ]
+      },
+      "from": "handOrTrash"
+     }
+    ],
+    "raw": "You can deploy an \"AAA Wunder\" from your Hand/Trash, without paying the cost."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   }
+  ]
+ },
+ {
+  "id": "CB23-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "WILLE"
+       ]
+      },
+      "rest": "trash"
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can reveal a card from your decktop. If that's a \"WILLE\" family card, add it to your Hand. Discard any remaining card. When a card is added to Hand by this effect, destroy an opposing 5000 BP or less Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "WILLE"
+       ]
+      },
+      "rest": "trash"
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can reveal a card from your decktop. If that's a \"WILLE\" family card, add it to your Hand. Discard any remaining card. When a card is added to Hand by this effect, destroy an opposing 5000 BP or less Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "kind": "bp",
+    "n": 3000,
+    "match": {
+     "family": [
+      "WILLE"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "raw": "Increase the limit of your \"WILLE\" family \"BP Destruction effects\" by +3000."
+   }
+  ]
+ },
+ {
+  "id": "CB23-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 5
+     },
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "Discard five cards from the opposing decktop, and you draw two cards."
+   }
+  ],
+  "burst": {
+   "when": "ALLY_LOST",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY",
+     "costRank": "highest",
+     "may": true
+    }
+   ]
+  }
+ },
+ {
   "id": "CB23-010",
   "fxComplete": true,
   "effects": [
@@ -46,6 +239,48 @@
      "attackStep": true,
      "oppTurn": true
     }
+   }
+  ]
+ },
+ {
+  "id": "CB23-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "44B",
+        "4444C"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Add a \"44B\"/\"4444C\" among them to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
    }
   ]
  },
@@ -113,6 +348,171 @@
      }
     ],
     "raw": "[LV2][LV3] Flash - (Your Attack Step) By exhausting this Spirit, destroy an opposing 7000 BP or less Spirit."
+   }
+  ]
+ },
+ {
+  "id": "CB23-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "if": {
+       "selfBraved": {
+        "name": [
+         "Makinami"
+        ]
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "if": {
+       "not": {
+        "selfBraved": {
+         "name": [
+          "Makinami"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "raw": "Return an opposing exhausted Spirit to the Hand. While braved to \"Makinami\", instead, return an opposing exhausted Spirit to the deckbottom."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "ONCE",
+      "key": "refresh",
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "raw": "When this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve. Then, once per turn, this Spirit refreshes."
+   }
+  ]
+ },
+ {
+  "id": "CB23-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DESTROY_OWN_NEXUS",
+       "match": {
+        "name": [
+         "AAA Wunder"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS",
+        "free": true
+       },
+       {
+        "do": "SUMMON_HAND",
+        "match": {
+         "name": [
+          "The Spear of Gaius"
+         ],
+         "exact": true
+        },
+        "allowBrave": true,
+        "may": true,
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "By destroying an \"AAA Wunder\" you control, summon this card from your Hand without paying the cost. When you've done so, you can summon an exactly-named \"The Spear of Gaius\" from your Hand, without paying the cost."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "mode": "attacking",
+    "match": {
+     "name": [
+      "Unit-01"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "While your \"Unit-01\" is attacking, the opponent can't activate Burst effects."
    }
   ]
  },

@@ -53,7 +53,7 @@ async function reloadJoin(p, adv, b) {
   else adv.under.push(b);
 }
 /* v430 contractAdvent.freeGe: "(Once per Turn: Same Name) with N or more counters, treat the Soul Core as sent to the Trash" = no Soul Core needed */
-const cadvFree = (p, inst) => { const sp = CARDS[inst.id].contractAdvent; return (sp.freeGe ? p.count >= sp.freeGe : sp.freeOpp ? G.step === 5 && G.active !== p.key : !!sp.sealFree && isSealed(p)) && !(p.onceUsed && p.onceUsed['cadvfree:' + nameOf(inst)] === G.turnNo); };
+const cadvFree = (p, inst) => { const sp = CARDS[inst.id].contractAdvent; return (sp.freeGe ? p.count >= sp.freeGe : sp.freeTrashGe ? G.p[other(p.key)].trash.length >= sp.freeTrashGe : sp.freeOpp ? G.step === 5 && G.active !== p.key : !!sp.sealFree && isSealed(p)) && !(p.onceUsed && p.onceUsed['cadvfree:' + nameOf(inst)] === G.turnNo); };
 const advTiming = (p, spec, where) => where === 'fx' || where === 'fxpay' ? !handFlashLocked(p) : spec.turn === 'MAIN' ? where !== 'flash' && G.active === p.key && isMainStep() : spec.turn === 'YOUR_ATTACK' ? where === 'flash' && G.step === 5 && G.active === p.key : spec.turn === 'EITHER' || spec.turn === 'OPP' ? where === 'flash' && G.step === 5 && (spec.turn !== 'OPP' || G.active !== p.key) : G.active === p.key;      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing; EITHER = printed (Either Attack Step): not in the Main Step
 const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn === G.turnNo && (CARDS[inst.id].families || []).includes('Awakened Dragon');   // Contract Field: this turn only
 const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);

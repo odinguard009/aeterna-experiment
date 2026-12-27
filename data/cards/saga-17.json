@@ -29,19 +29,63 @@
   ],
   "image": "BS76-001.png",
   "block": "76",
-  "note": "Mirage COST 2, \"During Set\" effect",
+  "note": "Mirage COST 2, \"During Set\" effect Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
   },
   "saga": 17,
   "bicon": [
    "13"
   ],
   "rcode": "C",
-  "fxComplete": false,
-  "residual": [
-   "[Can't Stack] By adding this card to the Hand, sent to the Trash by your Soul Core, +1 core to one of your \"Zeus\" Grandwalker Nexuses. [LV2] All your \"Contracto"
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NEXUS_SAFE_OPP",
+    "to": "own",
+    "zone": "mirage",
+    "match": {
+     "name": [
+      "Contractor Zeus"
+     ],
+     "grandwalker": true,
+     "type": "Nexus"
+    },
+    "raw": "[LV2] All your \"Contractor Zeus\" Grandwalker Nexuses can't be destroyed, nor have their cores brought to less than two by opposing effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "mode": "floor2",
+    "to": "own",
+    "zone": "mirage",
+    "match": {
+     "name": [
+      "Contractor Zeus"
+     ],
+     "grandwalker": true,
+     "type": "Nexus"
+    },
+    "raw": "[LV2] All your \"Contractor Zeus\" Grandwalker Nexuses can't be destroyed, nor have their cores brought to less than two by opposing effects."
+   }
+  ],
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "grandwalker": true
+   },
+   "oracle": true,
+   "orSet": true,
+   "gwCore": 1,
+   "gwName": "Zeus",
+   "noStack": true
+  }
  },
  {
   "id": "BS76-002",
@@ -334,10 +378,78 @@
    "13"
   ],
   "rcode": "M",
-  "fxComplete": false,
-  "residual": [
-   "(Flash) MANIFEST \"Contractor Zeus\" & C2 or more (Either Attack Step): by sending your Soul Core to the Trash, pay one cost from the target to summon this card f"
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "may": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "[LV1-2-3](When Manifests/Attacks) You can send three cores from an opposing Grandwalker Nexus to the Void. Then, your counter can +1."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "may": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "[LV1-2-3](When Manifests/Attacks) You can send three cores from an opposing Grandwalker Nexus to the Void. Then, your counter can +1."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BOMBARD_N",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "n": 3,
+    "match": {
+     "name": [
+      "Z"
+     ]
+    },
+    "if": {
+     "sealed": true
+    },
+    "raw": "[LV2-3] During Seal: the number of cards revealed by the \"Bombardment\"-named effects of your \"Z\" becomes three."
+   }
+  ],
+  "manifest": {
+   "name": "Contractor Zeus",
+   "counterGe": 2,
+   "turn": "EITHER_ATTACK"
+  },
+  "note": " Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON."
  },
  {
   "id": "BS76-006",
@@ -618,10 +730,83 @@
    "13"
   ],
   "rcode": "R",
-  "fxComplete": false,
-  "residual": [
-   "(Flash) MANIFEST \"Contractor Zeus\" & C4 or more (Either Attack Step): by sending your Soul Core to the Trash, pay one cost from the target to summon this card f"
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "n": 2,
+      "upTo": true,
+      "bpLe": 10000,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2](When Manifests/Attacks) You can destroy up to two opposing 10000 BP or less Spirits/Ultimates."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "n": 2,
+      "upTo": true,
+      "bpLe": 10000,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2](When Manifests/Attacks) You can destroy up to two opposing 10000 BP or less Spirits/Ultimates."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_DESTROY_NO_FX",
+    "to": "opp",
+    "lv": [
+     2
+    ],
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "bySrc": {
+     "name": [
+      "Zeus",
+      "Z"
+     ]
+    },
+    "byField": true,
+    "raw": "[LV2] The effects of opposing Spirits/Nexuses destroyed by your \"Zeus\"/\"Z\" can't activate."
+   }
+  ],
+  "manifest": {
+   "name": "Contractor Zeus",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  },
+  "note": " Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON."
  },
  {
   "id": "BS76-009",
@@ -3199,16 +3384,89 @@
   "image": "BS76-052.png",
   "block": "76",
   "saga": 17,
-  "fxComplete": false,
-  "residual": [
-   "[LV1-2] (When Summoned/Attacks) If you control any \"Contractor Huracan\", draw a card, then discard a card from your Hand. When this effect discards any \"Roaring Azure\" family card, your counter +1.",
-   "{{Seal|During Seal}} [LV2] (Your Attack Step) When your \"Roaring Azure\" family Spirit attacks, you can discard five cards from the opposing decktop."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "13"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Huracan"
+    },
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1,
+      "famAny": "Roaring Azure"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "If you control any \"Contractor Huracan\", draw a card, then discard a card from your Hand. When this effect discards any \"Roaring Azure\" family card, your counter +1."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Huracan"
+    },
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1,
+      "famAny": "Roaring Azure"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "If you control any \"Contractor Huracan\", draw a card, then discard a card from your Hand. When this effect discards any \"Roaring Azure\" family card, your counter +1."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Roaring Azure"
+     ]
+    },
+    "if": {
+     "sealed": true
+    },
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 5
+     }
+    ],
+    "raw": "{{Seal|During Seal}} [LV2] (Your Attack Step) When your \"Roaring Azure\" family Spirit attacks, you can discard five cards from the opposing decktop."
+   }
+  ]
  },
  {
   "id": "BS76-053",

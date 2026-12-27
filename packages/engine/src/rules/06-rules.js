@@ -241,7 +241,7 @@ function handCostSet(p, card) {
 function summonTaxOf(p, card) {                  // v180 STATIC SUMMON_TAX on the opposing field: extra cost to summon a matching card
   if (!G) return 0; const opp = G.p[other(p.key)]; let n = 0;
   for (const src of fieldList(opp)) { const L = lvNo(src);      // v640 anyType: every card type; perCounter
-    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'SUMMON_TAX' && !(p.canSummon === G.turnNo && cardSays(/can't summon/i, src.id)) && (card.type === 'Spirit' || e.anyType) && !(e.lv && !e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(opp, p, e.if, { selfInst: src })) n += e.perCounter ? Math.floor(opp.count / e.perCounter) : e.n; }
+    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'SUMMON_TAX' && !(p.canSummon === G.turnNo && cardSays(/can't summon/i, src.id)) && (card.type === 'Spirit' || e.anyType) && !(e.lv && !e.lv.includes(L)) && !(e.anyType && !hasMatch(e.match) && !p.removed.some(r => CARDS[r.id] === card) && handLocked(p, { p: opp }, null)) && fxMatch(card, e.match) && fxIf(opp, p, e.if, { selfInst: src })) n += e.perCounter ? Math.floor(opp.count / e.perCounter) : e.n; }
   return n;
 }
 function summonDiscountOf(p, card) {             // v391 STATIC SUMMON_DISCOUNT: "when summoning <match>, cost -N"
@@ -316,7 +316,7 @@ function checkDepletion(p) { coreCap(p); // Depletion is not Destruction
    resolves from its new zone (Hand / Deck), as (When Destroyed) does (house reading: the effect resolves just after it left). */
 function leaveEvent(p, s, byOpp, byOppFx) {
   s.hushed = !!s.noFx; s.leftByFx = !!byOppFx; s.leftWv = (G && G.wave) || null; allyLeaves(p, s, byOpp, byOppFx);
-  if (!byOpp || s.noFx || !G || !G.evQ || !(CARDS[s.id].effects || []).concat(deadFx(s)).some(e => e.trigger === 'LEAVES')) return;
+  if (!byOpp || s.noFx || !G || !G.evQ || !(CARDS[s.id].effects || []).concat((s.grantFx || []).filter(g => g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo).map(g => g.e), deadFx(s)).some(e => e.trigger === 'LEAVES')) return;
   G.evQ.push({ type: 'LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
 }
 function removeSpirit(p, s, why, byOpponent) {
@@ -335,7 +335,7 @@ function removeSpirit(p, s, why, byOpponent) {
     const k = CARDS[s.id];
     p.ownFxDestroyCards.push({ color: (k.colors && k.colors.length ? k.colors : [k.symbol])[0] || 'none', triggers: (k.effects || []).map(e => e.trigger) });
   }
-  s.killedBy = G && G.fxSrc ? G.fxSrc.id : null; s.lostFxSrc = G && G.fxBy === p.key && G.fxSrc ? G.fxSrc : null;      // v0.197 condition byOwnFx (the card of the own effect that removed it)
+  killMark(p, s, byOpponent); s.lostFxSrc = G && G.fxBy === p.key && G.fxSrc ? G.fxSrc : null;      // v0.197 condition byOwnFx (the card of the own effect that removed it)
   if (why === 'destroyed' && G) { p.lostSpiritTurn = G.turnNo; turnNote(p, 'lost', s); }
   if (G) G.leaveWhy = why; if (why === 'depleted') fxLeft(p, 'depleted');
   if (why === 'destroyed' && G && G.evQ && !s.token && allyDiedHears(p, s)) evPush({ type: 'DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle', byOpp: byOpponent === 'battle' || (!!G.fxBy && G.fxBy !== p.key) });      // v155 ALLY_DIED; v191 byBattle ("destroyed via BP comparison")
@@ -344,13 +344,14 @@ function removeSpirit(p, s, why, byOpponent) {
   s.lostLv = lv < 0 && why === 'depleted' && s.lvWas != null && G && G.fxBy && G.fxBy !== p.key ? s.lvWas : lv; s.soulLost = s.soul;      // v0.176: the Soul Core it held when it left ("If (Soul Core) is on this Spirit" in a Destroyed trigger)
   const oppFx = byOpponent === true || (byOpponent !== 'battle' && !!G && !!G.fxBy && G.fxBy !== p.key);   // v0.73: by an opposing effect (byOpponent 'battle' = BP comparison)
   const depl = why === 'depleted' && oppFx;      // v0.177: depleted by an opposing effect wakes only the "(When Depleted/Destroyed by the Opponent)" effects (alsoDepleted)
+  if (fxOffNow(s) || (G && G.p[other(p.key)].fxLockTurn === G.turnNo)) s.noFx = true;      // v706 its effects can't activate now, the ones for leaving included
   if ((why === 'destroyed' || depl) && !s.noFx && G && G.evQ && (CARDS[s.id].effects || []).concat((s.grantFx || []).filter(g => g.turnNo === G.turnNo).map(g => g.e), deadFx(s)).some(e => e.trigger === 'DESTROYED' && (!depl || e.alsoDepleted))) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: s, byOpp: !!byOpponent || depl, byOppFx: oppFx, depl });
   leaveEvent(p, s, !!byOpponent || oppFx, oppFx);   // (When Destroyed), manual p. 31; noFx = "the effects of the destroyed target can't activate"
   delete s.noFx;
   s.lostCores = s.cores;      // v279 "the number of cores that were on this Spirit when it was destroyed"
   if (!isGW(s)) coreEvN(p, s.uid, 'reserve', s.cores, s.soul);          // v0.149.0: the cores of a destroyed / depleted Spirit fly to the Reserve
   releaseCores(p, s);      // a Grandwalker Nexus treated as a Spirit: to the Void
-  s.cores = 0; s.soul = false; s.exhausted = false; s.heavy = false; s.noAB = false; s.bpMod = 0; s.lv2Turn = false; s.lvHighTurn = false; s.lv1Turn = false; s.lvPlusTurn = false; s.lv2Battle = null; s.bpB = null; s.fxBattle = null; s.symBattle = 0; s.symLockBattle = null; s.symLockN = 0;      // v0.68: battle BP / Once Per Battle end when it leaves; v189 battle symbol marks
+  s.cores = 0; s.soul = false; s.exhausted = false; s.heavy = false; s.noAB = false; s.bpMod = 0; s.lv2Turn = false; s.lvHighTurn = false; s.lv1Turn = false; s.lvPlusTurn = false; s.lv2Battle = null; s.fxOffT = null; s.fxOffB = null; s.noBlockBtl = null; s.bpB = null; s.fxBattle = null; s.symBattle = 0; s.symLockBattle = null; s.symLockN = 0;      // v0.68: battle BP / Once Per Battle end when it leaves; v189 battle symbol marks
   s.lostB = G && why !== 'returned' ? G.battleNo : 0; const foe = !!byOpponent || oppFx; underLeave(p, s, p.trash, foe);      // Contract cards under it: Soul State
   shedBrave(p, s, p.trash);
   if (s.token) {                                 // Token rule 3: back to the Token supply, never the Trash, so "after destroyed" Bursts cannot activate
@@ -407,14 +408,14 @@ function drawKeyFirst(p) {   // the pick moves to the front; later natural draws
 }
 function draw(p, n) {
   let k = 0;
-  if (typeof drawLocked === 'function' && drawLocked()) return 0;
+  if (typeof drawLocked === 'function' && drawLocked(p)) return 0;
   if (n > 1 && G && G.step !== 2 && typeof drawOneOnly === 'function' && drawOneOnly()) n = 1;
   for (; k < n && (upTop(p) || p.deck.length); k++) { if (upTop(p)) { p.hand.push(p.deckUp.shift()); continue; } if (p.keySpirit && keyDrawActive(p)) drawKeyFirst(p); p.hand.push(p.deck.shift()); }
-  if (k && G && !G.over && G.evQ) G.evQ.push({ type: 'DRAWS', key: p.key, n: k });
+  drawnEv(p, k);
   return k;
 }
 /* the owner's Hand grew by k through an own effect: the opponent sees an "opposing Hand increase" */
-function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key), src: G.fxSrc }); }
+function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key), src: G.fxSrc, mute: drawnUp(p) }); }
 function summon(p, inst, plan, opts) {
   if (CARDS[inst.id].type === 'Magic') return;      // PF1: a Magic is never summoned/deployed
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);
@@ -555,9 +556,9 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   checkDepletion(p);
   const fromBurst = p.limbo === inst;                       // v0.44: cast from the Burst (burstFlash); maybeBurst moves it to the Trash afterwards
   await bpReachedCheck(p, 'base');
-  const prevLimbo = p.limbo; if (!fromBurst) p.limbo = inst;   // the card being resolved is in no zone: count it while its effect runs (SIM invariants)
+  let neg = false; const prevLimbo = p.limbo; if (!fromBurst) p.limbo = inst;   // the card being resolved is in no zone: count it while its effect runs (SIM invariants)
   try {
-    if (!fromBurst && (await magicWallNegate(p, opp, inst) || await negateUse(p, opp, inst))) { /* negated */ }
+    if (!fromBurst && (neg = await magicWallNegate(p, opp, inst) || await negateUse(p, opp, inst))) { /* negated */ }
     else if (m && m.effect) {
       const fx = MAGIC_FX[m.effect], t = ch.target;
       if (!fx.side) await fx.apply(p, opp, null, m.value, m, inst);
@@ -581,7 +582,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
     await fireFx(p, 'MAGIC_USED', null, { subject: inst });
     if (ch.ctx === 'flash') await fireFx(p, 'FLASH_RESOLVED', null, { subject: inst });      // v582 "after your Flash effect resolves" (Release)
     if (!G.over) await bpReachedCheck(p, 'fire', ch.ctx === 'flash');
-    await fireFx(opp, 'OPP_MAGIC_USED', null, { subject: inst });      // v284 "when the opponent uses a Magic card"
+    if (!neg) await useTaxed(p); await fireFx(opp, 'OPP_MAGIC_USED', null, { subject: inst });      // v284 "when the opponent uses a Magic card"
   }
   checkDepletion(p); checkDepletion(opp);
 }

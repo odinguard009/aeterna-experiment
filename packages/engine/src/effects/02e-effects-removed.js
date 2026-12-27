@@ -135,6 +135,7 @@ Object.assign(FX_ACTIONS, {
       const T = await pickOppSpirits(c, L, a.n, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit to send to the Removed Zone (glowing).`);
       let k = 0;
       for (const t of T) {
+        if (flagActive(c.opp, 'REMAIN_RETURN', t) && flagActive(c.opp, 'REMAIN_DESTROY', t)) { t.exhausted = true; log(`${CARDS[t.id].name} remains on the Field, exhausted.`); continue; }
         removeSpirit(c.opp, t, 'banished', false);
         const i = c.opp.trash.lastIndexOf(t); if (i >= 0) { c.opp.trash.splice(i, 1); toRemoved(c.opp, t); k++; }
         log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} is sent to the Removed Zone.`);
@@ -214,7 +215,7 @@ FX_ACTIONS.SACRIFICE_RUMBLE = {
     const n = rumbleNOf(c.p, t);
     log(`${CARDS[c.src.id].name}: ${poss(c.p)} ${CARDS[t.id].name} is destroyed.`);
     removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p);
-    if (!await deckGuard(c.opp)) { const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); for (const x of top) c.opp.trash.push(x); if (top.length) turnNote(c.p, 'milled', c.src); log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`); }
+    if (!await deckGuard(c.opp)) { const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); for (const x of top) c.opp.trash.push(x); if (top.length) turnNote(c.p, 'milled', c.src, top); log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`); }
     io.view({ type: 'board' });
   } };
 

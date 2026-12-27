@@ -736,6 +736,46 @@
   ]
  },
  {
+  "id": "CB24-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "zone": "removed",
+    "to": "own",
+    "match": {
+     "name": [
+      "Armed Hibiki"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    },
+    "raw": "While this card is in your Removed Zone, all your \"Armed Hibiki\" are unaffected by opposing Spirit effects."
+   },
+   {
+    "trigger": "ACCEL",
+    "cost": 5,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "purple": 3
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 5 ( (Purple Core) (Purple Core) (Purple Core))}} Destroy an opposing exhausted Spirit. After this effect resolves, put this card face-up onto the Removed Zone."
+   }
+  ]
+ },
+ {
   "id": "CB24-028",
   "fxComplete": false,
   "residual": [
@@ -864,6 +904,132 @@
    "count": 8,
    "bp": 4000
   }
+ },
+ {
+  "id": "CB24-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "Evil Draw",
+      "Closed Gemini",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "purple"
+    ],
+    "symbol": true,
+    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Purple."
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "name": [
+      "Build"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "free": true
+     }
+    ],
+    "raw": "(Can't Stack) When your “Build” Spirit would leave the Field due to the opponent, you can summon this card from the Hand, without paying the cost."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "col",
+      "then": [
+       {
+        "do": "TREAT_COLORLESS"
+       }
+      ]
+     },
+     {
+      "do": "DESTROY",
+      "coresLe": 3,
+      "noFx": true
+     }
+    ],
+    "raw": "Once per turn, treat this Spirit's color as colorless. Also, destroy an opposing Spirit with three cores or less on it, and the effects of the destroyed Spirit can't activate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "col",
+      "then": [
+       {
+        "do": "TREAT_COLORLESS"
+       }
+      ]
+     },
+     {
+      "do": "DESTROY",
+      "coresLe": 3,
+      "noFx": true
+     }
+    ],
+    "raw": "Once per turn, treat this Spirit's color as colorless. Also, destroy an opposing Spirit with three cores or less on it, and the effects of the destroyed Spirit can't activate."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "raw": "This Spirit is unaffected by opposing Spirit/Nexus effects."
+   }
+  ]
  },
  {
   "id": "CB24-039",
@@ -1776,6 +1942,108 @@
      }
     }
    ]
+  }
+ },
+ {
+  "id": "CB24-077",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "TREAT_COLORLESS"
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 1,
+     "each": 2
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 1,
+     "each": 2,
+     "if": {
+      "ctrlTwo": [
+       {
+        "anyOf": [
+         {
+          "name": [
+           "Revi",
+           "Golden Noose"
+          ],
+          "notName": [
+           "Revised",
+           "Revived Eleking"
+          ]
+         },
+         {
+          "name": [
+           "Henshin!! Kamen Rider Geats"
+          ]
+         }
+        ]
+       },
+       {
+        "anyOf": [
+         {
+          "name": [
+           "Vice"
+          ],
+          "notName": [
+           "Vice-Captain",
+           "ViceCaptain",
+           "Vicerave",
+           "Digivice",
+           "Peace Service"
+          ]
+         },
+         {
+          "name": [
+           "Henshin!! Kamen Rider Geats"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "handCost": {
+   "n": 4,
+   "if": {
+    "ownAttacker": {
+     "anyOf": [
+      {
+       "name": [
+        "Revi",
+        "Golden Noose"
+       ],
+       "notName": [
+        "Revised",
+        "Revived Eleking"
+       ]
+      },
+      {
+       "name": [
+        "Vice"
+       ],
+       "notName": [
+        "Vice-Captain",
+        "ViceCaptain",
+        "Vicerave",
+        "Digivice",
+        "Peace Service"
+       ]
+      }
+     ]
+    }
+   }
   }
  },
  {

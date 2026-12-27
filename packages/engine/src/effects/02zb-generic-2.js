@@ -2,11 +2,11 @@
 /* What an effect of a player did this turn: G.p[x].turnNotes = {t, L: [{k, fam}]}.
    k 'milled' (own effects discarded from the opposing Deck), 'depleted' / 'returned' (an opposing card left through an own effect; fam = the families of
    the card whose effect it was), 'lost' (an own Spirit was destroyed, any cause; fam = its own families). Read by the conditions below. */
-function turnNote(p, k, inst) {
+function turnNote(p, k, inst, cards, crush) {
   if (!p || !G) return;
   if (!p.turnNotes || p.turnNotes.t !== G.turnNo) p.turnNotes = { t: G.turnNo, L: [] };
   p.turnNotes.L.push({ k, fam: inst && CARDS[inst.id] ? (CARDS[inst.id].families || []).slice() : [] });
-  if (k === 'milled' && inst && G.evQ && zoneHears(p, 'OPP_MILLED')) G.evQ.push({ type: 'OPP_MILLED', key: p.key, src: inst });
+  if (k === 'milled' && inst && G.evQ && zoneHears(p, 'OPP_MILLED')) G.evQ.push({ type: 'OPP_MILLED', key: p.key, src: inst, cards, crush });
 }
 const turnNoted = (p, k, fam) => !!G && !!p.turnNotes && p.turnNotes.t === G.turnNo && p.turnNotes.L.some(x => x.k === k && (!fam || x.fam.includes(fam)));
 const fxLeft = (owner, k) => { if (G && G.fxBy && G.fxBy !== owner.key) turnNote(G.p[G.fxBy], k, G.fxSrc); };
@@ -18,7 +18,7 @@ const FX_COND2 = {
   /* twoOf [match, match]: "a red and a purple Spirit": two different Spirits of yours (Q&A BS09-072: one Spirit of both colours is not enough) */
   twoOf: { ok: v => Array.isArray(v) && v.length === 2 && v.every(hasMatch), is: (o, v) => o.spirits.some(a => fxMatch(CARDS[a.id], v[0], a) && o.spirits.some(b => b !== a && fxMatch(CARDS[b.id], v[1], b))) },
   /* v682 hasContract "<name>": a Contract Spirit with that name on your Field, in your Soul State or under a Spirit; ownColorsGe {n, match}: your <match> cards have N or more colours together (one card of six colours is enough, official Q&A CB31-004) */
-  hasContract: { ok: v => (typeof v === 'string' && !!v) || (hasMatch(v) && (v.noSoul == null || v.noSoul === true)), is: (o, v) => { const F = fieldList(o), { noSoul, ...m } = typeof v === 'string' ? { name: [v] } : v; return F.concat(noSoul ? [] : o.soulState, ...F.map(f => f.under || [])).some(f => fxMatch(CARDS[f.id], { ...m, type: 'Spirit', contract: true })); } },      // v689 a match; noSoul: pre-advent cards count, the Soul State does not
+  hasContract: { ok: v => (typeof v === 'string' && !!v) || (hasMatch(v) && (v.noSoul == null || v.noSoul === true)), is: (o, v) => { const F = fieldList(o), { noSoul, ...m } = typeof v === 'string' ? { name: [v] } : v; return F.concat(noSoul ? [] : o.soulState, ...F.map(f => f.under || [])).some(f => fxMatch(CARDS[f.id], { type: 'Spirit', ...m, contract: true })); } },      // v689 a match; noSoul: pre-advent cards count, the Soul State does not
   viaTrash: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.fromTrash) === v },      // v689 (When Summoned) "if it was summoned from the Trash"
   ownColorsGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 2 && hasMatch(v.match), is: (o, v) => new Set(fieldList(o).filter(f => fxMatch(CARDS[f.id], v.match, f)).flatMap(f => ccolors(CARDS[f.id], f).filter(c => COLORS.includes(c)))).size >= v.n },
   viaManifest: { ok: v => typeof v === 'boolean', is: (o, v, x) => !!(x && x.selfInst && x.selfInst.viaKind === 'mani') === v },
@@ -427,7 +427,7 @@ function freeRedSyms(p, card) {
 }
 /* v671 a Spirit that is given Clash ("Give all your <X> Spirits Clash": STATIC MUST_BLOCK to:'own' on a card that prints Clash, or GRANT_FLAG) is a Spirit with Clash */
 const clashGiven = i => { const o = ownerOf(i); return !!o && flagActive(o, 'MUST_BLOCK', i, (e, h) => e.granted === true || (e.to === 'own' && !!h && cardHasKeyword(CARDS[h.id], 'Clash'))); };
-const instKeyword = (card, i, kw) => cardHasKeyword(card, kw) || (!!i && !!G && /^(clash|rage)$/i.test(kw) && clashGiven(i));
+const instKeyword = (card, i, kw) => (cardHasKeyword(card, kw) && !setOnlyKw(card, i, kw)) || (!!i && !!G && /^(clash|rage)$/i.test(kw) && clashGiven(i));
 /* v671 DESTROY_BOTH {n, bpLe, draw}: "Target a total of n <bpLe> BP or less Spirits you or the opponent controls. Destroy them. For each Spirit destroyed, draw a card" (own Spirits count and must be named, Q31889) */
 FX_ACTIONS.DESTROY_BOTH = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000 && (a.draw == null || a.draw === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'bpLe', 'draw'].includes(k)),
   txt: a => `destroy a total of ${a.n} ${a.bpLe} BP or less Spirits on both sides${a.draw ? ' and draw a card for each one destroyed' : ''}`, can: () => true,
@@ -472,7 +472,8 @@ FX_ACTIONS.FIELD_CORE_TO_VOID = { chk: a => Object.keys(a).every(k => ['do', 'if
   } };
 /* v671 card field alsoNamed {name, trashGe} (CB34-RV011): "while there are N or more <name> Spirit cards in your Trash, this card/Nexus is also treated as <name>"; also in the Hand and the Trash.
    v673 without trashGe: always; counterGe: with N or more counters; field: only on the Field */
-function alsoNamed(card, inst) {
+const alsoNamed = (card, inst) => alsoNamed1(card, inst) + givenName(card, inst);
+function alsoNamed1(card, inst) {
   const q = card.alsoNamed; if (q && q.trashGe == null && q.counterGe == null && !q.field) return ' ' + q.name;      // "this card/Spirit is also treated as <name>": in every zone
   if (!q || !G || !inst) return '';
   const o = ownerOf(inst) || ['player', 'opponent'].map(k => G.p[k]).find(p => p.hand.includes(inst) || p.trash.includes(inst)), nm = q.name.toLowerCase();

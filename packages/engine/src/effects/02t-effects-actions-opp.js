@@ -198,13 +198,13 @@ Object.assign(FX_ACTIONS, {
     txt: a => `reveal ${a.n} cards from the top of your Deck; for each ${a.names.map(x => `"${x}"`).join('/')}, send an opposing Life to the Reserve; add the revealed cards to the Hand`,
     can: c => c.p.deck.length > 0,
     run: async (c, a) => {
-      const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top;
+      const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(bombardN(c, a.n), c.p.deck.length)); c.p.revealed = top;
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
       await revealedFx(c.p);
       const k = c.p.revealed.filter(x => a.match ? fxMatch(CARDS[x.id], a.match, x) : a.names.some(s => nameHas(CARDS[x.id].name + alsoNamed(CARDS[x.id], x), s))).length;
       const got = c.p.revealed.splice(0); for (const x of got) c.p.hand.push(x); if (got.length) { handUp(c.p, got.length); log(`${nm}: ${got.length} revealed card${got.length === 1 ? '' : 's'} added to the Hand.`); }
       c.ctx.did = k > 0; if (a.gwCore && k) await revealGwCore(c, a, k);
-      let m = Math.min(k, c.opp.life); if (m) m = await lifeGuardFx(c.opp, m, k); if (!m) { if (a.miss) for (const x of a.miss) await subAct(c, x); return; }
+      let m = Math.min(k, c.opp.life); if (m) m = await lifeGuardFx(c.opp, m, k); if (!m) { if (a.miss) for (const x of a.miss) await subAct(c, x); await missHeard(c); return; }
       await lifeTakeAsk(c.opp, m, 'reserve'); log(`${nm}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
@@ -304,7 +304,7 @@ Object.assign(FX_ACTIONS, {
       for (const x of a.then) {
         if (G.over) return;
         c.ctx.prev = last;
-        if (x.if && !fxIf(c.p, c.opp, x.if, c.ctx)) { last = false; continue; }
+        if (x.if && !fxIf(c.p, c.opp, x.if, Object.assign({}, c.ctx, { selfUid: c.src.uid, selfInst: c.src }))) { last = false; continue; }      // v706 the source card, for "if this Spirit is still LV3"
         last = await subAct(c, x);
       }
       c.ctx.did = true;
@@ -326,9 +326,9 @@ async function lifeGuardFx(D, m, raw) {      // raw: the printed number, before 
     const g = (CARDS[h.id].effects || []).find(e => e.trigger === 'LIFE_GUARD' && e.zone === z); if (!g) continue;
     if (z === 'hand' && handFlashLocked(D, CARDS[h.id])) continue;      // v633 OPP_HAND_FLASH_ONLY
     const a = g.actions[0], nm = CARDS[h.id].name;
-    if (!fxIf(D, G.p[other(D.key)], g.if || {}, { selfInst: h }) || (a.pay === 'summon' && !(a.payN != null ? canPlaceN(D, h, a.payN) : canPlacePaid(D, h)))) continue;
+    if (!fxIf(D, G.p[other(D.key)], g.if || {}, { selfInst: h }) || (a.pay === 'summon' && !(a.payN != null || a.reduceAll ? canPlaceN(D, h, a.reduceAll ? reducedCost(CARDS[h.id]) : a.payN) : canPlacePaid(D, h)))) continue;
     if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : a.pay === 'discard' ? 'Discard' : 'Banish'} ${esc(nm)}${a.pay === 'banish' ? ' from the Trash' : ''} ${a.mode === 'none' ? 'now' : a.mode === 'prevent' ? 'to stop the reduction' : 'to reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, D.key))) continue;
-    if (a.pay === 'summon') { if (!(await summonPaid(D, h, a.payN != null ? { costN: a.payN } : undefined))) continue; if (a.mode === 'none') continue; }
+    if (a.pay === 'summon') { if (!(await summonPaid(D, h, a.payN != null || a.reduceAll ? { costN: a.reduceAll ? reducedCost(CARDS[h.id]) : a.payN } : undefined))) continue; if (a.mode === 'none') continue; }
     else if (a.pay === 'discard') { removeFrom(D.hand, h); D.trash.push(h); }      // v673
     else { D[z].splice(D[z].indexOf(h), 1); toBanished(D, h); }
     m = a.mode === 'prevent' ? 0 : m - 1; log(`${who(D)} ${D.cpu ? 'uses' : 'use'} ${nm}: ${a.mode === 'prevent' ? 'the Life reduction is prevented' : 'the effect reduces 1 less Life'}.`); io.view({ type: 'board' });
@@ -336,5 +336,5 @@ async function lifeGuardFx(D, m, raw) {      // raw: the printed number, before 
   const k = lifeFxCap(D, m); return barrierGuard(D, k < m ? k : k + Math.max(0, (raw || 0) - m0));
 }
 Object.assign(FX_ACTIONS, {
-  LIFE_GUARD: { chk: a => (['prevent', 'minus1'].includes(a.mode) || (a.mode === 'none' && a.pay === 'summon')) && (a.payN == null || (a.pay === 'summon' && Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 5)) && ['summon', 'banish', 'discard'].includes(a.pay) && Object.keys(a).every(k => ['do', 'mode', 'pay', 'payN', 'if'].includes(k)), txt: a => a.mode === 'none' ? 'summon this card before your Life is reduced' : `${a.mode === 'prevent' ? "prevent the Life reduction" : 'reduce 1 less Life'} (guard from the ${a.pay === 'banish' ? 'Trash' : 'Hand'})`, run: async c => { c.ctx.did = false; } },
+  LIFE_GUARD: { chk: a => (['prevent', 'minus1'].includes(a.mode) || (a.mode === 'none' && a.pay === 'summon')) && (a.payN == null || (a.pay === 'summon' && Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 5)) && ['summon', 'banish', 'discard'].includes(a.pay) && (a.reduceAll == null || (a.reduceAll === true && a.pay === 'summon' && a.payN == null)) && Object.keys(a).every(k => ['do', 'mode', 'pay', 'payN', 'reduceAll', 'if'].includes(k)), txt: a => a.mode === 'none' ? 'summon this card before your Life is reduced' : `${a.mode === 'prevent' ? "prevent the Life reduction" : 'reduce 1 less Life'} (guard from the ${a.pay === 'banish' ? 'Trash' : 'Hand'})`, run: async c => { c.ctx.did = false; } },
 });

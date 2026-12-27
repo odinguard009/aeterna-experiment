@@ -63,7 +63,7 @@ Object.assign(FX_ACTIONS, {
       const n = a.n === 'lv' ? (fieldList(c.p).includes(c.src) ? lvNo(c.src) : 0) : a.perKeyword ? a.n * c.p.spirits.filter(x => cardHasKeyword(CARDS[x.id], a.perKeyword)).length : a.n;
       const top = c.opp.deck.splice(0, Math.min(n > 0 ? n + crushPlus(c.p) + millOppPlus(c.p, c.src) : n, c.opp.deck.length)); if (!top.length) { c.ctx.did = false; return; }
       for (const x of top) c.opp.trash.push(x);
-      c.ctx.crushed = top; turnNote(c.p, 'milled', c.src);
+      c.ctx.crushed = top; turnNote(c.p, 'milled', c.src, top, !a.perKeyword);
       log(`${_nmK(c)}: Crush discards ${top.length} card${top.length === 1 ? '' : 's'} from ${poss(c.opp)} Deck (${top.map(x => CARDS[x.id].name).join(', ')}).`);
       io.view({ type: 'board' });
     } },

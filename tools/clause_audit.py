@@ -67,7 +67,7 @@ def audit_card(c):
         if bp_acts and re.search(r'During this battle', body) and not any(x.get('battle') for x in bp_acts):      # only the BP actions have a `battle` option; CANT_BLOCK_OPP is battle-scoped by its own mark (noBlockB / G.battleNo); other actions were not checked
             out.append(('BATTLE', e.get('trigger')))
         if (e.get('trigger') not in ('STATIC', 'ACTIVATE') and not e.get('invoke') and not e.get('optional')
-                and not any(x.get('may') for x in e.get('actions') or [] if isinstance(x, dict))
+                and not any(x.get('may') or x.get('ask') for x in e.get('actions') or [] if isinstance(x, dict))
                 and re.match(r'(?:If [^.]*?, )?[Yy]ou can\b', body)):
             out.append(('OPTIONAL', e.get('trigger')))
     out += once_missing(c) + level_unheaded(c) + ultimate_reach(c)
@@ -84,7 +84,7 @@ def once_missing(c):
     blob = json.dumps([data, {k: v for k, v in c.items() if k not in ('text', 'effects', 'note')}])      # card keys such as highSpeedOnce count
     by_name = len(re.findall(r'once per turn\s*:\s*same name|same card name once per turn', text, re.I))
     if by_name == n and any(e.get('once') and not e.get('sameName') for e in data): return [('SAMENAME', 'once')]
-    return [] if re.search(r'once"|"once|Once"', blob) or '"ONCE"' in blob or any(e.get('trigger') == 'ACTIVATE' for e in data) else [('ONCE', 'card')]
+    return [] if re.search(r'once"|"once|Once"|"freeTrashGe"', blob) or '"ONCE"' in blob or any(e.get('trigger') == 'ACTIVATE' for e in data) else [('ONCE', 'card')]
 
 def level_set(s):
     out = set()
@@ -123,6 +123,8 @@ def ultimate_reach(c):
     mg = c.get('magic') or {}
     for e in (c.get('effects') or []) + [c.get('burst') or {}] + (list(mg['by'].values()) if mg.get('by') else [mg]):
         if not isinstance(e, dict) or e.get('spiritOnly') or (e.get('match') or {}).get('noUlt'): continue
+        raw = TEMPL.sub(' ', e.get('raw') or '')      # an effect whose own sentence names Ultimates and no lone Spirit reaches both
+        if re.search(r'\bUltimates?\b', raw) and not any(r.search(x) for x in re.split(r'\. |, |\[LV|\]|: ', raw) if 'Ultimate' not in x for r in (U_OPP, U_OWN)): continue
         if own and (e.get('trigger') == 'STATIC' and e.get('to') in ('own', 'all') or str(e.get('trigger')).startswith('ALLY_') and not e.get('self') and e.get('trigger') != 'ALLY_LIFE_HIT') and not U_SAFE.search(json.dumps(e.get('match') or {})): out.append(('ULTIMATE', e['trigger']))
         for a in flat({k: v for k, v in e.items() if k != 'raw'}):
             if not U_SAFE.search(json.dumps(a)) and (opp and A_OPP.match(a['do']) or own and A_OWN.match(a['do'])): out.append(('ULTIMATE', a['do']))

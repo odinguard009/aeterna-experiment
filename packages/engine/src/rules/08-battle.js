@@ -8,7 +8,7 @@ async function flashTiming(attKey, att, blk) {
   const order = [other(attKey), attKey];
   let passes = 0, turn = 0, plays = 0;      // rules: the window ends only after two passes in a row; FLASH_PLAY_CAP is a loop guard, not a rule (was 8 until 2026-11-09)
   let gone = false;      // cpuRev 9: a fighting Spirit left the Field: the Flash Timing still goes on until both players pass (official manual 17.1, battle steps 1 and 2); the CPU passes
-  while (passes < 2 && plays < FLASH_PLAY_CAP && !turnCut()) {
+  while (passes < 2 && plays < FLASH_PLAY_CAP && !turnCut() && !(attackStepOver() && G.battleCut === G.battleNo)) {
     const p = G.p[order[turn % 2]]; if (!gone && G.cpuRev >= 9) gone = !G.p[attKey].spirits.includes(att);
     const tx = flashTaxOpen(p);
     const ch = G.noFlash === p.key || tx.out ? null : p.cpu ? gone ? null : cpuFlashChoice(p, attKey, att, blk) : await humanFlashChoice(p, attKey, att, blk); flashTaxClose(); if (ch) await flashTaxPay(p, ch, tx);
@@ -116,7 +116,7 @@ async function doBattleInner(attKey, att) {
   if (D.life <= 0) { win(attKey, `${poss(D)} Life reached 0`); return; }
   if (dmg > 0) att.lifeB = G.battleNo;
   if (dmg > 0 && att.lifeHitNexus && att.lifeHitNexus.turn === G.turnNo) await runActions({ p: A, opp: D, src: att, ctx: {} }, { actions: [{ do: 'DESTROY', nexus: true, costLe: att.lifeHitNexus.costLe }] });      // v167 LIFE_HIT_NEXUS
-  if (dmg > 0) { await fireFxMulti([{ owner: A, trigger: 'ALLY_LIFE_HIT', src: null, ctx: { attacker: att } }, { owner: A, trigger: 'MIRAGE_OPP_LIFE', src: null, ctx: {} }, { owner: D, trigger: 'OWN_LIFE_HIT', src: null, ctx: { attacker: att, byOpp: true, lifeN: dmg } }, { owner: D, trigger: 'MIRAGE_OWN_LIFE', src: null, ctx: {} }]); if (G.over) return; }
+  if (dmg > 0) { await fireFxMulti([{ owner: A, trigger: 'ALLY_LIFE_HIT', src: null, ctx: { attacker: att } }, { owner: A, trigger: 'MIRAGE_OPP_LIFE', src: null, ctx: {} }, { owner: D, trigger: 'OWN_LIFE_HIT', src: null, ctx: { attacker: att, byOpp: true, lifeN: dmg } }, { owner: D, trigger: 'MIRAGE_OWN_LIFE', src: null, ctx: {} }]); if (!G.over) await lifeBack(D, dmg); if (G.over) return; }
   if (dmg > 0 && D.lifeHitDestroy === G.turnNo && !CARDS[att.id].tribute && A.spirits.includes(att) && !fxImmune(A, att)) { log(`${CARDS[att.id].name} is destroyed by ${poss(D)} trap.`); removeSpirit(A, att, 'destroyed', true); checkDepletion(A); if (G.over) return; }      // v329 LIFE_HIT_DESTROY_TURN
   await maybeBurst(D, 'LIFE_DECREASE', { attacker: att });
   await flushBursts();
@@ -130,7 +130,7 @@ async function doBattleInner(attKey, att) {
 async function lifeFxHit(D, own) {
   const A = G.p[other(D.key)], src = !own && FX_CUR && FX_CUR.src, sp = src && ['Spirit', 'Ultimate'].includes(CARDS[src.id].type) ? src : null, ev = (owner, trigger, ctx) => ({ owner, trigger, src: null, ctx });
   await fireFxMulti([ev(A, 'ALLY_LIFE_HIT', { attacker: G.attacker, lifeFx: 'any' }), ...(sp ? [ev(A, 'ALLY_LIFE_HIT', { attacker: sp, lifeFx: 'by' })] : []), ev(A, 'MIRAGE_OPP_LIFE', {}),
-    ev(D, 'OWN_LIFE_HIT', { attacker: sp, byOpp: !own, lifeFx: 'any', lifeN: D.lifeLostN || 0 }), ev(D, 'MIRAGE_OWN_LIFE', {})]);
+    ev(D, 'OWN_LIFE_HIT', { attacker: sp, byOpp: !own, lifeFx: 'any', lifeN: D.lifeLostN || 0 }), ev(D, 'MIRAGE_OWN_LIFE', {})]); if (!own && !G.over) await lifeBack(D, D.lifeLostN || 0);
 }
 async function maybeBurst(owner, trigger, ctx) {      // v435 LIFE_ANY: a Life reduction also lets the other player's "your Life or the opposing Life" Burst answer
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.attacker) && G && !G.over) { await lifeFxHit(owner, !!(ctx && ctx.selfCost)); if (G.over) return; }
@@ -174,10 +174,13 @@ async function maybeBurst1(owner, trigger, ctx) {
   const cause = !also && ctx && (ctx.lost || ctx.summoned || (when === 'OPP_ATTACK' && ctx.attacker));      // the card the Burst condition names
   if (cause && (def.types ? !def.types.includes(CARDS[cause.id].type.replace('Token ', '')) : CARDS[cause.id].type === 'Nexus')) return false;
   if (def.noUlt && ctx && ctx.attacker && CARDS[ctx.attacker.id].type === 'Ultimate') return false;   // v0.71 "After an opposing Spirit attacks" (not "Spirit/Ultimate")
-  if (!def.actions.some(a => { c.spiritOnly = actionSpiritOnly(def, a); return actCan(c, a); })) return false;
+  /* with nothing to destroy, refresh or draw the Burst can still be activated for its "then, by paying the cost" Flash / Main effect (official Q&A BS14-092, BS14-096, BS15-074 and 9 more) */
+  const next = def.thenFlash ? 'flash' : def.thenMain ? 'main' : null;
+  if (!def.actions.some(a => { c.spiritOnly = actionSpiritOnly(def, a); return actCan(c, a); }) && !(next && magicUsable(owner, b, next) && (!owner.cpu || cpuBurstFlash(owner, b, next)))) return false;
   if (!burstTaxOK(owner)) return false;
-  const use = owner.cpu ? true : (await ask({
-    title: '💥 Burst', peek: true, wide: true, html: `${esc(CARDS[b.id].name)} can be activated (${esc(BURST_WHEN[def.when])}): ${esc(fxDescribe(def))}.`, cards: cardIds([b]),
+  const mute = G.burstMute === owner.key;      // SUMMON_FX_MUTE: it can be activated, but its effect does nothing
+  const use = owner.cpu ? !mute : (await ask({
+    title: '💥 Burst', peek: true, wide: true, html: `${mute ? '<b>Its effect does nothing now (an opposing effect stops it); the card goes to the Trash.</b><br>' : ''}${esc(CARDS[b.id].name)} can be activated (${esc(BURST_WHEN[def.when])}): ${esc(fxDescribe(def))}.`, cards: cardIds([b]),
     buttons: [{ label: 'Activate Burst', cls: 'primary', value: true }, { label: 'Keep it set', cls: 'cancel', value: false }]
   }, owner.key));
   if (!use || (owner.burst !== b && !(ctx && ctx.fromSoul === b && owner.soulState.includes(b)) && !(uh && owner.hand.includes(b)))) return false;
@@ -189,8 +192,9 @@ async function maybeBurst1(owner, trigger, ctx) {
   G.resolving = (G.resolving || 0) + 1;
   let last = c.ctx.did !== false; const outerFx = FX_CUR, wave = G.wave; FX_CUR = c;      // actions that walk the field read the resolving block's Spirit-only flag from here
   const oppBefore = opp.spirits.filter(x => CARDS[x.id].type !== 'Nexus');      // v440 OPP_LEFT_BY_BURST
+  if (mute) log(`The Burst effect of ${CARDS[b.id].name} does nothing.`);
   try {
-    for (const a of def.actions) {
+    for (const a of mute ? [] : def.actions) {
       if (G.over) break;
       c.ctx.prev = last; last = false;      // v435 {prev:true} between Burst actions
       c.spiritOnly = actionSpiritOnly(def, a);
@@ -199,12 +203,12 @@ async function maybeBurst1(owner, trigger, ctx) {
       io.view({ type: 'board' });
     }
     const leftN = oppBefore.filter(x => !opp.spirits.includes(x)).length; if (leftN && !G.over) await fireFx(owner, 'OPP_LEFT_BY_BURST', null, { n: leftN });
-    if (def.thenFlash && !G.over) await burstFlash(owner, b);
-    if (def.thenMain && !G.over) await burstFlash(owner, b, 'main');
+    if (def.thenFlash && !mute && !G.over && !b.toField) await burstFlash(owner, b);
+    if (def.thenMain && !mute && !G.over) await burstFlash(owner, b, 'main');
   } finally {
     G.resolving--; FX_CUR = outerFx; G.wave = wave;
-    owner.limbo = null;
-    if (!fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b) && owner.burst !== b) owner.trash.push(b);   // a used Magic / Spirit that was not summoned goes to the Trash
+    owner.limbo = null; if (b.toField) magicRest(owner, b);      // v704 "you can put this card onto your Field" as a Burst effect
+    if (!(owner.fieldMag || []).includes(b) && !fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b) && owner.burst !== b) owner.trash.push(b);   // a used Magic / Spirit that was not summoned goes to the Trash
   }
   checkDepletion(owner); checkDepletion(opp);
   io.view({ type: 'board' });
@@ -264,12 +268,12 @@ async function flushBursts() {                         // queued Bursts and even
     const ev = G.evQ.shift();
     if (ev.type === 'FX') await fireFx(G.p[ev.key], ev.trig, ev.src, ev.ctx);      // 02zh
     else if (ev.type === 'DRAWS') {
-      await fireFx(G.p[other(ev.key)], 'OPP_DRAWS', null, { drawN: ev.n, noColor: ev.noColor, noNexus: ev.noNexus });
+      if (!ev.mute) await fireFx(G.p[other(ev.key)], 'OPP_DRAWS', null, { drawN: ev.n, noColor: ev.noColor, noNexus: ev.noNexus });
     } else if (ev.type === 'HAND_UP') {
       const q = G.p[other(ev.key)];
       if (handUpLocked(ev.key)) continue;      // v456 NO_OPP_HANDUP (Yellodianna)
-      if (ev.byOppFx && !(ev.noColor && q.burst && CARDS[q.burst.id].color === ev.noColor)) G.burstQ.push({ key: q.key, when: 'OPP_HAND_UP', handN: ev.k });
-      await fireFx(q, 'OPP_HAND_UP', null, { noColor: ev.noColor, handN: ev.k, handSrc: ev.src, byOppFx: ev.byOppFx, noNexus: ev.noNexus });
+      if (ev.byOppFx && !ev.noBurst && !(ev.noColor && q.burst && CARDS[q.burst.id].color === ev.noColor)) G.burstQ.push({ key: q.key, when: 'OPP_HAND_UP', handN: ev.k });
+      if (!ev.mute) await fireFx(q, 'OPP_HAND_UP', null, { noColor: ev.noColor, handN: ev.k, handSrc: ev.src, byOppFx: ev.byOppFx, noNexus: ev.noNexus });
     } else if (ev.type === 'REMOVED') {
       { const q = G.p[other(ev.key)]; if (q.burst && CARDS[q.burst.id].burst && CARDS[q.burst.id].burst.also && CARDS[q.burst.id].burst.also.when === 'OPP_REMOVED') G.burstQ.push({ key: q.key, when: 'OPP_REMOVED' }); }      // v497 "When cards are put onto the opposing Removed Zone, you can immediately activate this set card"
       await fireFx(G.p[other(ev.key)], 'OPP_REMOVED', null, { wv: ev.wv });
@@ -285,7 +289,7 @@ async function flushBursts() {                         // queued Bursts and even
     } else if (ev.type === 'LOST') {
       await fireFx(G.p[ev.key], 'ALLY_LOST', null, { wv: ev.wv, subject: ev.inst, depl: !!ev.depl, byOpp: !!ev.byOpp, byOppFx: !!ev.inst.leftByFx }); await muddyDraw(ev);      // v212
     } else if (ev.type === 'OPP_MILLED') {
-      await fireFx(G.p[ev.key], 'OPP_MILLED', ev.src, { by: ev.src });      // 02zc
+      await fireFx(G.p[ev.key], 'OPP_MILLED', ev.src, { by: ev.src, milled: ev.cards, crush: !!ev.crush });      // 02zc
     } else if (ev.type === 'BANISH_SUMMON') {
       await banishSummonOffer(G.p[ev.key], ev.src);      // 02zc
     } else if (ev.type === 'NEXUS_SOUL') {

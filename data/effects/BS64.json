@@ -491,9 +491,23 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] When you're summoning \"The Flower Partner, Frau\" from the Hand/Removed Zone, fulfill two of its reduction symbols."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 2,
+    "match": {
+     "name": [
+      "The Flower Partner, Frau"
+     ]
+    },
+    "raw": "When you're summoning \"The Flower Partner, Frau\" from the Hand/Removed Zone, fulfill two of its reduction symbols."
+   }
   ]
  },
  {
@@ -501,16 +515,52 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Flower Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "(Once per Turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.",
-   "[LV1][LV2] (When Advents) (Once per Turn: Same Name) During this turn, when your Life is reduced by the opponent, for each Life reduced, put a core from the Void to your Life.",
-   "During OC [LV1][LV2] (When Attacks/Blocks) You can heavy exhaust an opposing Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 5,
    "bp": 5000
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "LIFE_BACK_TURN"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During this turn, when your Life is reduced by the opponent, for each Life reduced, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Flower Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER",
+   "freeGe": 4
   }
  },
  {
@@ -612,7 +662,8 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "lifeFx": "by"
    },
    {
     "trigger": "SUMMONED",
@@ -1501,21 +1552,46 @@
   },
   "effects": [
    {
+    "trigger": "OWN_DISCARD",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "discardedSelf": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When this card is discarded from the Hand via your “Scarlet Flame” family effect, you can summon it. When you've done so, your counter +1."
+   },
+   {
     "trigger": "ATTACKS",
+    "braved": true,
     "actions": [
      {
       "do": "DESTROY",
       "bpLe": 10000
      }
     ],
-    "braved": true,
-    "raw": "During Brave (When Attacks) Destroy an opposing 10000 BP or less Spirit/Ultimate."
+    "raw": "Destroy an opposing 10000 BP or less Spirit/Ultimate."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When this card is discarded from the Hand via your “Scarlet Flame” family effect, you can summon it. When you've done so, your counter +1."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS64-065",
@@ -1644,9 +1720,27 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "[LV1] Flash - (Either Attack Step) You can brave this Spirit-condition Brave to any Spirit you control in the same state as that Spirit."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "COMBINE_THIS"
+     }
+    ],
+    "raw": "You can brave this Spirit-condition Brave to any Spirit you control in the same state as that Spirit."
+   }
   ]
  },
  {
@@ -1928,6 +2022,72 @@
   ]
  },
  {
+  "id": "BS64-083",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "keyword": "AFO"
+      },
+      {
+       "type": "Spirit",
+       "family": [
+        "King Contract"
+       ]
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2
+     }
+    ],
+    "raw": "When your Spirit with AFO/“King Contract” family attacks, send two cores from an opposing Grandwalker Nexus to the Void."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "once": true,
+    "sameName": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true,
+     "hasContract": {
+      "color": [
+       "blue"
+      ],
+      "type": "Spirit",
+      "noSoul": true
+     }
+    },
+    "actions": [
+     {
+      "do": "LIFE_LOCK_BATTLE"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Including being in pre-advent condition, if you control any Blue Contract Spirit, by exhausting this Nexus, during this battle, your Life won't be reduced."
+   }
+  ]
+ },
+ {
   "id": "BS64-084",
   "fxComplete": true,
   "magic": {
@@ -2017,7 +2177,8 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "lifeFx": "by"
    }
   ],
   "magic": {
@@ -2054,14 +2215,41 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After the opposing Hand increases via an opposing effect}}",
-   "For each opposing card increased when this Burst activates, the opponent discards a card from their Hand.",
-   "Then, by paying the cost, activate this card's Flash effect.",
-   "Flash",
-   "Summon a Cost 5 or less Spirit card with AFO from your Hand, without paying the cost."
-  ]
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "match": {
+      "type": "Spirit",
+      "keyword": "AFO"
+     },
+     "costLe": 5
+    }
+   ]
+  },
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "OPP_DISCARD",
+     "n": 1,
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "EventN"
+      }
+     }
+    }
+   ],
+   "thenFlash": true
+  }
  },
  {
   "id": "BS64-CX01",

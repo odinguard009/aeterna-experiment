@@ -808,16 +808,59 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ()}}",
-   "During Set (When Set)",
-   "(Once per Turn: Same Name) You can reveal four cards from your decktop.",
-   "Among them, add either a \"Contractor Ra-Harakhti\", or a \"Concluser\" & \"Weapon Insect\" family card to the Hand.",
-   "Return any remaining cards to the deckbottom.",
-   "[LV1][LV2] (When Attacks)",
-   "Banish three cards from the opposing Trash."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Contractor Ra-Harakhti"
+         ]
+        },
+        {
+         "type": "Spirit",
+         "familyAll": [
+          "Concluser",
+          "Weapon Insect"
+         ]
+        }
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can reveal four cards from your decktop. Among them, add either a \"Contractor Ra-Harakhti\", or a \"Concluser\" & \"Weapon Insect\" family card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "n": 3
+     }
+    ],
+    "raw": "Banish three cards from the opposing Trash."
+   }
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "green": 2
+   }
+  }
  },
  {
   "id": "BS71-027",
@@ -2210,13 +2253,7 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "During Spirit Brave {{ua|Red/Purple/White}}",
-   "This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects.",
-   "During Nexus Brave Contract Field",
-   "While your Hand is five or less, your Hand is unaffected by opposing effects."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 4000,
    "on": [
@@ -2231,7 +2268,39 @@
      ]
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "raw": "This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "nexusBrave": true,
+    "if": {
+     "handLe": 5
+    },
+    "raw": "While your Hand is five or less, your Hand is unaffected by opposing effects."
+   }
+  ]
  },
  {
   "id": "BS71-063",
@@ -3208,7 +3277,7 @@
   "mechanics": [
    "Accel"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ACCEL",
@@ -3227,10 +3296,23 @@
      "blue": 3
     },
     "raw": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_FX_MUTE",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Roaring Azure"
+     ]
+    },
+    "raw": "When you draw via your \"Roaring Azure\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects."
    }
-  ],
-  "residual": [
-   "LV1-3: when you draw via your \"Roaring Azure\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects"
   ]
  },
  {

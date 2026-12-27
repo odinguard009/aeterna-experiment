@@ -95,7 +95,7 @@ function lifeEachLeft(D, s, fx) {
 }
 /* v528 STATIC NEXUS_SAFE_OPP {match}: "your <match> Nexuses can't be destroyed by opposing effects" (read by nexusShielded, 02w). */
 STATIC_FLAGS.push('NEXUS_SAFE_OPP');
-const nexusGuarded = (p, n) => !!G && !!G.fxBy && G.fxBy !== p.key && p.nexus.includes(n) && fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NEXUS_SAFE_OPP' && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(CARDS[n.id], e.match)));
+const nexusGuarded = (p, n) => !!G && !!G.fxBy && G.fxBy !== p.key && p.nexus.includes(n) && (!!mirageStatic(p, 'NEXUS_SAFE_OPP', n) || fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NEXUS_SAFE_OPP' && !e.zone && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(CARDS[n.id], e.match))));
 /* v528 STATIC MAGIC_COST_EXHAUST {n, match}: "(Your Turn) when you would use a <match> Magic card, by exhausting this Nexus, treat as up to n costs being paid" (BS74-074 LV2). House reading: while the Nexus is refreshed on your turn the matching Magic costs n less (read by summonDiscountOf, 06); MAGIC_RELIEF_EXHAUST on MAGIC_USED then exhausts it. */
 STATIC_FLAGS.push('MAGIC_COST_EXHAUST');
 function magicDiscount(p, card) {
@@ -245,7 +245,7 @@ FX_ACTIONS.DISCARD_OPP_HAND_REMOVED = {
     const nm = CARDS[c.src.id].name, o = c.opp; let k = 0;
     if (o.hand.length + o.removed.length < a.geTotal) { c.ctx.did = false; return; }
     while (o.hand.length + o.removed.length > a.leaveTotal) {
-      const L = o.hand.filter(x => !handSafe(x, o, c)).map(x => ({ x, z: 'hand' })).concat(o.removed.map(x => ({ x, z: 'removed' })));
+      const L = o.hand.filter(x => !handSafe(x, o, c)).map(x => ({ x, z: 'hand' })).concat(o.removed.filter(x => !remSafe(x, o, c)).map(x => ({ x, z: 'removed' })));
       if (!L.length) break;
       let d;
       if (o.cpu) d = L.slice().sort((u, v) => CARDS[u.x.id].cost - CARDS[v.x.id].cost)[0];

@@ -64,10 +64,12 @@ Object.assign(FX_ACTIONS, {
       for (const x of a.then) { if (G.over) return; if (actCan(c, x)) await actRun(c, x); }
     } },
   /* v540 END_ATTACK_NOW: "immediately end the Attack Step" (BSC32-038 Flash). Same lock as END_ATTACK_AFTER_BATTLE; the battle in progress still resolves, then the loops stop. */
-  END_ATTACK_NOW: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'immediately end the Attack Step',
-    can: c => !!G.attacker && !endAttackLocked(c.p, c.src),
-    run: async c => {
-      if (!G.attacker || endAttackLocked(c.p, c.src)) { c.ctx.did = false; log(`${_pn(c)}: the Attack Step can't be ended via effects now.`); return; }
+  /* v706 cut ("when this Spirit would leave the Field due to the opponent"): resolves first; the battle in progress and every effect or Burst still waiting end with the step (official Q&A CBX01-010) */
+  END_ATTACK_NOW: { chk: a => [undefined, true].includes(a.cut) && Object.keys(a).every(k => ['do', 'if', 'cut'].includes(k)), txt: () => 'immediately end the Attack Step',
+    can: (c, a) => (a && a.cut ? G.step === 5 : !!G.attacker) && !endAttackLocked(c.p, c.src),
+    run: async (c, a) => {
+      if (!FX_ACTIONS.END_ATTACK_NOW.can(c, a) || endAttackLocked(c.p, c.src)) { c.ctx.did = false; log(`${_pn(c)}: the Attack Step can't be ended via effects now.`); return; }
+      if (a.cut) { if (G.attacker) G.battleCut = G.battleNo; G.evQ = []; G.burstQ = []; G.derivedQ = []; G.poolCut = (G.poolCut || 0) + 1; }
       G.attackEnded = G.turnNo; log(`${_pn(c)}: the Attack Step ends.`);
     } },
   END_ATTACK_AFTER_BATTLE: { chk: () => true, txt: () => 'when this battle ends, end the Attack Step',
@@ -130,8 +132,8 @@ Object.assign(FX_ACTIONS, {
      and pay the cost to use the card from the Hand (its Flash effect).
    - burst.also BRAVE_SUMMONED + burst.thenMain (Dana Draw): braveSummonedFx / maybeBurst / burstFlash(..., 'main').
    --------------------------------------------------------------------- */
-async function gwCorePlus(c, n, nm, color) {
-  const L = c.p.nexus.filter(x => isGW(x) && (!color || ccolors(CARDS[x.id], x).includes(color))); if (!L.length || n <= 0) return 0;
+async function gwCorePlus(c, n, nm, color, name) {
+  const L = c.p.nexus.filter(x => isGW(x) && (!color || ccolors(CARDS[x.id], x).includes(color)) && (!name || fxMatch(CARDS[x.id], { name: [name] }, x))); if (!L.length || n <= 0) return 0;
   const t = L.length === 1 || c.p.cpu ? L[0] : await chooseCard(c, L, `✨ ${nm}`, `Choose the Grandwalker Nexus that gets +${n} core.`, false);
   const m = takeFromVoid(c.p, n); t.cores += m;
   log(`${nm}: +${m} core to ${CARDS[t.id].name}.`); io.view({ type: 'board' }); return m;
@@ -145,12 +147,12 @@ async function trashMirageSet(c, x) {
   await setMirageFree(p, x);
 }
 /** set x (Hand, Trash or a revealed card) as the Mirage without paying; the Mirage set before changes places with it: to the Trash when x comes from there, else to the Hand (official Q&A of BS73-046) */
-async function setMirageFree(p, x) {
+async function setMirageFree(p, x, paid) {
   const trash = p.trash.includes(x); for (const z of [p.hand, p.trash, p.revealed]) removeFrom(z, x);
   if (p.mirage && trash) { const o = p.mirage; o.mirage = false; p.trash.push(o); log(`${CARDS[o.id].name} goes to the Trash (${who(p)}).`); }
   else if (p.mirage) { const o = p.mirage; o.mirage = false; p.hand.push(o); log(`${CARDS[o.id].name} returns to the Hand (${who(p)}).`); handUp(p, 1); }
   x.mirage = true; p.mirage = x;
-  log(`${who(p)} ${p.cpu ? 'sets' : 'set'} a Mirage face up without paying the cost: ${CARDS[x.id].name}.`);
+  log(`${who(p)} ${p.cpu ? 'sets' : 'set'} a Mirage face up${paid ? '' : ' without paying the cost'}: ${CARDS[x.id].name}.`);
   await fireFx(p, 'MIRAGE_SET', x, {}); io.view({ type: 'board' });
 }
 async function sentToTrashFx(c, cards, from) {
@@ -158,16 +160,17 @@ async function sentToTrashFx(c, cards, from) {
   const seen = new Set();
   for (const x of cards) {
     const card = CARDS[x.id], tt = card.trashTrigger;
-    if (!tt || !tt.from.includes(from) || !c.p.trash.includes(x) || !fxMatch(CARDS[c.src.id], (tt.byFrom && tt.byFrom[from]) || tt.by) || (tt.byFrom && !tt.byFrom[from]) || G.over) continue;
+    if (!tt || !tt.from.includes(from) || !c.p.trash.includes(x) || !fxMatch(CARDS[c.src.id], (tt.byFrom && tt.byFrom[from]) || tt.by) || (tt.byFrom && !tt.byFrom[from]) || (tt.oracle && !c.oracle) || G.over) continue;
     if (tt.noStack) { if (seen.has(plainName(card))) continue; seen.add(plainName(card)); }      // (Can't Stack): one copy per event
     if (tt.mirageSet) { await trashMirageSet(c, x); continue; }      // v576 BS74-064
-    if (tt.add) {
+    if (tt.orSet) { if (!await addOrSet(c, x)) continue; }
+    else if (tt.add) {
       const yes = c.p.cpu ? true : await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash from your ${from === 'deck' ? 'Deck' : 'Hand'}. Add it to your Hand${tt.gwCore ? ' (then +' + tt.gwCore + ' core to a Grandwalker Nexus)' : ''}?`, cards: cardIds([x]),
         buttons: [{ label: 'Add to Hand', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] }, c.p.key);
       if (!yes) continue;
       removeFrom(c.p.trash, x); c.p.hand.push(x); log(`${card.name} is added to the Hand (${who(c.p)}).`); handUp(c.p, 1);
     }
-    if (tt.gwCore) await gwCorePlus(c, tt.gwCore, card.name, tt.gwColor);
+    if (tt.gwCore) await gwCorePlus(c, tt.gwCore, card.name, tt.gwColor, tt.gwName);
     if (tt.token && FX_ACTIONS.SEND_TOKEN) await FX_ACTIONS.SEND_TOKEN.run(c, { do: 'SEND_TOKEN', token: tt.token, n: 1, ask: true });      // v518 BS73-077: "when you've done so, you can send out one of your Fungal Bed Tokens"
   }
 }

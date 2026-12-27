@@ -1259,17 +1259,76 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This set card can't be discarded by the opponent.",
-   "{{Burst|After an opposing Sprit/Ultimate attacks}}",
-   "During this turn, all your \"Machine Beast\" family Spirits are unaffected by opposing effects.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (Opposing Attack Step)",
-   "This Spirit gains +5000 BP, and can block while exhausted.",
-   "[LV2][LV3] (When Blocks)",
-   "You can put a core from the Void to this Spirit."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_NO_DISCARD",
+    "raw": "This set card can't be discarded by the opponent."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "raw": "This Spirit gains +5000 BP, and can block while exhausted."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "raw": "This Spirit gains +5000 BP, and can block while exhausted."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "You can put a core from the Void to this Spirit."
+   }
+  ],
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "UNAFFECTED_ALL_TURN",
+     "match": {
+      "family": [
+       "Machine Beast"
+      ]
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS72-045",
@@ -1865,17 +1924,7 @@
  },
  {
   "id": "BS72-063",
-  "fxComplete": false,
-  "residual": [
-   "This Brave does not exhaust, and while in Spirit condition, cannot attack nor block.",
-   "[LV1] (When Summoned)",
-   "You can reveal three cards from your decktop.",
-   "Among them, you can pay one cost to summon a \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirit card.",
-   "Return any remaining cards to the deckbottom.",
-   "During Left/Right Brave (When Attacks/Blocks)",
-   "Your counter +1.",
-   "Then, put a core from the Void to any of your Spirit."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 5000,
    "on": [
@@ -1887,7 +1936,53 @@
      "costGe": 4
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 3,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "familyAll": [
+        "Machine Beast"
+       ]
+      },
+      "pay": true,
+      "payN": 1,
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Among them, you can pay one cost to summon a \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirit card. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ],
+    "raw": "Your counter +1. Then, put a core from the Void to any of your Spirit."
+   }
+  ]
  },
  {
   "id": "BS72-064",
@@ -1959,7 +2054,7 @@
   "mechanics": [
    "Contract Field"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "brave": {
    "bp": 10000,
    "on": [
@@ -1976,7 +2071,16 @@
       "SilverArmContractor"
      ]
     }
-   ]
+   ],
+   "free": {
+    "name": [
+     "Contractor Nuadha"
+    ],
+    "mono": true,
+    "color": [
+     "blue"
+    ]
+   }
   },
   "effects": [
    {
@@ -1986,7 +2090,8 @@
     "braved": true,
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "The opponent can't end the Attack Step via effects."
    },
    {
     "trigger": "STATIC",
@@ -1999,11 +2104,9 @@
      "step": "ATTACK",
      "oppTurn": true
     },
-    "noStack": true
+    "noStack": true,
+    "raw": "During Nexus Brave Contract Field (Opposing Attack Step) (Can't Stack) Unless the opponent sends a core from their Reserve to the Trash, they can't attack."
    }
-  ],
-  "residual": [
-   "This card/Brave is not counted in the number of Braves your mono-blue \"Contractor Nuadha\" can be combined with."
   ]
  },
  {

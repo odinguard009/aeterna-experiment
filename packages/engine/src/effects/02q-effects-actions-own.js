@@ -16,7 +16,7 @@ Object.assign(FX_ACTIONS, {
       const n0 = a.perVoidSent ? a.n * Math.floor((c.ctx.voidSent || 0) / a.perVoidSent) : a.n; if (!n0) { c.ctx.did = false; return; }
       const q = a.opp ? c.opp : c.p, n = a.max != null ? Math.max(0, Math.min(n0, a.max - q.count)) : n0;      // v686 opp: "the opponent's counter +n"
       if (!n) { c.ctx.did = false; log(`${CARDS[c.src.id].name}: the counter is already at its maximum.`); return; }
-      takeFromVoid(q, n); q.count += n; log(`${CARDS[c.src.id].name}: ${a.opp ? poss(q) + ' ' : ''}counter +${n}.`); await fireFx(q, 'COUNTER_UP', null, { by: c.src });      // official: Count Area cores come from the Void
+      takeFromVoid(q, n); q.count += n; log(`${CARDS[c.src.id].name}: ${a.opp ? poss(q) + ' ' : ''}counter +${n}.`); await counterBurst(q); await fireFx(q, 'COUNTER_UP', null, { by: c.src });      // official: Count Area cores come from the Void
     } },
   /* v0.35 Tokens: "send out (up to) N of your <Token>" — no cost, cores for Lv1 from the Field/Reserve, not a summon; ask:true = "you can" inside the effect */
   SEND_TOKEN: { chk: a => typeof a.token === 'string' && /^[A-Z0-9-]{3,30}$/.test(a.token) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.ask == null || typeof a.ask === 'boolean'),

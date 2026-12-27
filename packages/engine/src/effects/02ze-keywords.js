@@ -93,7 +93,7 @@ FX_ACTIONS.USE_THIS = { chk: a => kwKeys(a, ['free', 'then', 'back']) && (a.free
     c.ctx.did = true; if (G.over) return;
     if (a.back != null && coresAvailable(p) >= a.back && (p.cpu || await ask({ title: `✨ ${k.name}`, html: `Pay ${a.back} to return this card to your Hand?`, buttons: [{ label: `Pay ${a.back}`, cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key))) {
       payCost(p, a.back, null); checkDepletion(p); removeFrom(p.trash, src); p.hand.push(src); log(`${k.name} returns to the Hand.`); }
-    await fireFx(p, 'MAGIC_USED', null, { subject: src }); await fireFx(c.opp, 'OPP_MAGIC_USED', null, { subject: src }); io.view({ type: 'board' });
+    await fireFx(p, 'MAGIC_USED', null, { subject: src }); await useTaxed(p); await fireFx(c.opp, 'OPP_MAGIC_USED', null, { subject: src }); io.view({ type: 'board' });
   } };
 /* Zero Counter: the opponent of the player whose effect (not a Burst) summoned a Spirit/Brave free answers before its When Summoned effects (official Q&A BS39-037, BS54-X09) */
 async function zeroCounter(p, inst) {

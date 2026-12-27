@@ -21,9 +21,9 @@ Object.assign(FX_ACTIONS, {
   DRAW_BOTTOM: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7, txt: a => `draw ${a.n} card${a.n === 1 ? '' : 's'} from the bottom of the Deck`,
     can: c => c.p.deck.length > 0,
     run: async (c, a) => {
-      let k = 0; for (; k < (drawOneOnly() ? 1 : a.n) && c.p.deck.length; k++) c.p.hand.push(c.p.deck.pop());
+      let k = 0; if (!drawLocked(c.p)) for (; k < (drawOneOnly() ? 1 : a.n) && c.p.deck.length; k++) c.p.hand.push(c.p.deck.pop());
       if (!k) { c.ctx.did = false; return; }
-      log(`${_pn(c)}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'} from the bottom of the Deck.`); handUp(c.p, k);
+      log(`${_pn(c)}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'} from the bottom of the Deck.`); drawnEv(c.p, k); handUp(c.p, k);
     } },
   /* discard the entire Hand (at least one card); cost of BY (Airavajdra) */
   DISCARD_ALL_HAND: { chk: () => true, txt: () => 'discard your entire Hand (at least one card)',
@@ -35,7 +35,7 @@ Object.assign(FX_ACTIONS, {
     } },
   /* reveal n cards from the top of your Deck and add up to `add` matching cards to the Hand, discarding the rest (Manevajra: three cards, one "Contractor Indra" or "Thunderive" card;
      with moreIf true (eight counters or more) reveal +1 and add +1) */
-  REVEAL_ADD: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 6 && Number.isInteger(a.add) && a.add >= 1 && a.add <= 3 && hasMatch(a.match) && (a.match2 == null || hasMatch(a.match2)) && (a.perMatch == null || hasMatch(a.perMatch)) && (a.moreIf == null || (typeof a.moreIf === 'object' && !parseCond(a.moreIf).error)) && (a.moreRevealOnly == null || (a.moreRevealOnly === true && a.moreIf != null)),
+  REVEAL_ADD: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 6 && Number.isInteger(a.add) && a.add >= 1 && a.add <= 3 && hasMatch(a.match) && (a.match2 == null || hasMatch(a.match2)) && (a.match3 == null || (hasMatch(a.match3) && !!a.match2)) && (a.perMatch == null || hasMatch(a.perMatch)) && (a.moreIf == null || (typeof a.moreIf === 'object' && !parseCond(a.moreIf).error)) && (a.moreRevealOnly == null || (a.moreRevealOnly === true && a.moreIf != null)),
     txt: a => `reveal ${a.n} cards from the top of your Deck, add ${a.add === 1 ? 'one matching card' : a.add + ' matching cards'} to the Hand, discard the rest${a.moreIf ? '; if the bonus condition holds reveal +1 and add +1 card' : ''}`,
     can: c => c.p.deck.length > 0,
     run: async (c, a) => {
@@ -44,10 +44,12 @@ Object.assign(FX_ACTIONS, {
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
       await revealedFx(c.p);
       let got = 0;
-      for (const m of a.match2 ? [a.match, a.match2] : Array(want).fill(a.match)) {      // v446 match2: one card of each kind
+      const kinds = a.match2 ? [a.match, a.match2].concat(a.match3 || []) : Array(want).fill(a.match), left = m => c.p.revealed.filter(x => fxMatch(CARDS[x.id], m)).length;
+      while (kinds.length) {      // v446 match2: one card of each kind; v0.287 the kind with the fewest cards first, so a card of two kinds does not take the place of another
+        if (a.match2) kinds.sort((x, y) => left(x) - left(y)); const m = kinds.shift();
         const L = c.p.revealed.filter(x => fxMatch(CARDS[x.id], m)); if (!L.length) { if (a.match2) continue; break; }
         const t = await chooseCard(c, L, `✨ ${nm}`, 'Choose a revealed card to add to your Hand.', true);
-        if (!t) break; removeFrom(c.p.revealed, t); c.p.hand.push(t); got++; log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`);
+        if (!t) { if (a.match2) continue; break; } removeFrom(c.p.revealed, t); c.p.hand.push(t); got++; log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`);
       }
       if (got) handUp(c.p, got);
       const rest = c.p.revealed.splice(0); for (const x of rest) (a.rest === 'bottom' || deckDiscardLocked() ? c.p.deck : c.p.trash).push(x);      // v421 rest:'bottom' returns them to the Deck bottom

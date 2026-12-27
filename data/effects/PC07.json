@@ -1,0 +1,47 @@
+[
+ {
+  "id": "PC07-002",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CANT_ATTACK_ALL",
+     "costGe": 4
+    },
+    {
+     "do": "VOID_TO_LIFE",
+     "n": 1,
+     "if": {
+      "lifeLe": 5,
+      "ctrl": {
+       "n": 1,
+       "type": "Ultimate"
+      }
+     }
+    },
+    {
+     "do": "MAGIC_BANISH"
+    }
+   ]
+  },
+  "handUnaffected": {
+   "if": {
+    "hasNameAny": "Mugen"
+   }
+  },
+  "handCost": {
+   "n": 4,
+   "if": {
+    "hasNameAny": "Mugen",
+    "attackStep": true,
+    "oppTurn": true
+   }
+  }
+ }
+]

@@ -1496,7 +1496,7 @@
    "Burst",
    "Silver Wheel"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -1520,12 +1520,27 @@
       "to": "self"
      }
     ],
-    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, put a core from the Void to this Spirit."
+    "raw": "You can exhaust this Spirit. When you've done so, put a core from the Void to this Spirit."
    }
   ],
-  "residual": [
-   "Burst (after an opposing attack): refresh your Silver Wheel Spirits/Nexuses, they are unaffected this turn, then summon this card for free"
-  ]
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit",
+    "Ultimate"
+   ],
+   "actions": [
+    {
+     "do": "REFRESH_ALL_SAFE",
+     "match": {
+      "keyword": "Silver Wheel"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS70-046",
@@ -1987,11 +2002,63 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}} During this turn, every opposing Cost 4 or more Spirit/Ultimate can't attack. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2] (When Summoned/Attacks) Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE"
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "costBoost": {
+       "counterGe": 5,
+       "n": 3
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE"
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "costBoost": {
+       "counterGe": 5,
+       "n": 3
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "CANT_ATTACK_ALL",
+     "costGe": 4
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS70-068",

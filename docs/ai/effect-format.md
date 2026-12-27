@@ -869,3 +869,29 @@ Built in `02zl-keywords-7.js`, `02zm-keywords-8.js`, `02zn-keywords-9.js`; every
 - Battle and turn: `BATTLE_OVER`, `OPP_KILLED`, `LV_BECOMES`, `SHOOT {any}`, `UP_TO_TIMES`, `SUPREMACY`, `END_TURN`, `SYMBOLS_ZERO_OPP {battle}`, `SYMBOL_ZERO_SELF`, `SYMBOL_PLUS {color}`, `QUANTUM_BURST` / `QUANTUM_SET`, `GENESIS`, `MIRAGE_FLASH`, `OUGI_FREE`, `REUSE_FX`.
 - Other fields: `noSoul: true` (Standard wording "besides the Soul Core"), `RETURN_TRASH {n <= 6}`, `alsoNamed.families`, `CHANGE_REPLACE {costGe, soul}`, `SHOW_UP {stage}`, `COST_UP_SELF`, `MILL_OPP {perDestroyedCost}`, `DESTROY_TOTAL {selfCost}`, `SUMMON_THIS` from the Removed Zone.
 - Rules revision 9 (`G.cpuRev`): the queued "destroyed / left / lost" events of one moment are one pool (`sameMoment`, 08-battle), so the turn player orders all of them; opposing effects reach the Soul Core.
+
+## Schema 703 (v0.287.0)
+Built in `02zo-cards-287.js`; tests in `tests/unit/k_cards_287.test.mjs`.
+- Trigger `OPP_ORACLE` (Field or `zone: "trash"`): the opponent Core Charges, also when no card matched. Actions `LIFE_BACK_TURN` (each Life the opponent takes this turn comes back), `UNAFFECTED_ALL_TURN {match}` (all your matching Spirits, later ones too).
+- `contractAdvent.freeTrashGe`: no Soul Core needed (once per turn, same name) while the opposing Trash holds that many cards. `DESTROY_TOTAL {selfCost, noBraveCost}`. `nexusBrave` also for STATIC `HAND_UNAFFECTED`.
+- "When your X Spirit reduces the opposing Life" without "by its attack" also hears the effects of that Spirit: `lifeFx: "by"` (Excite, official Q&A of BS49-X08).
+
+## Schema 704 (v0.287.0)
+Also in `02zo-cards-287.js`; tests in `tests/unit/k_cards_287b.test.mjs`.
+- STATIC `CHARGE {match}`: only the effects of your matching cards reach further. STATIC `UNAFFECTED {to: "own", zone: "removed"}`: works while the card lies on your Removed Zone.
+- `zone: "soul"` also for `ALLY_SUMMONED`. `DESTROY_OWN_NEXUS {match}`. Condition `ctrlTwo [match, match]`: two different cards of yours. `NO_BURST_BY_THIS` after a draw or reveal: that Hand increase sets off no opposing Burst.
+- Load / Fast Draw printed only on a "During Set" effect does not count for a card on the Field (official Q&A of BS63-041).
+
+## Schema 705-708 (v0.287.0)
+- A match with `name` AND `family` means "one of them"; for "a <name> Grandwalker Nexus" use `name` + `grandwalker: true`, for other families `name` + `familyAll`.
+- `MILL {put}` ("send" to the Trash: no discard, a Deck-discard lock does not stop it), `MILL {upTo}` (number declared first); `REVEAL_ADD {match3}`; `REVEALED_SUMMON` without `payN` pays the cost; `SHOW_HAND {match}`, `DISCARD_THIS_HAND`, `BANISH_SELF` from the Trash as BY costs; `STAGE_GUARD_PICK {plain}` (only "can't be blocked"); conditions `discardedSelf`, `ctrlOrSoul {match}`; STATIC `BOMBARD_N {n, match}`, `OPP_DESTROY_NO_FX {bySrc, byField}` (cards on the Field only, battle included); `TRASH_LOCK` without `exceptFamily`; `OWN_DISCARD` works with `zone:"trash"`.
+- `REVEAL_PICK {pay: n}` ("by paying N costs, add ..."; paid after the reveal). A Burst may hold `PUT_SELF_ONTO_FIELD`; then `thenFlash` is not offered ("or, by paying the cost").
+- match `millsOpp: true` (a card with opposing Deck discarding / banishing effects). Condition `subjMark` (the subject was summoned by e.g. Armed Intervention). Action `REMAIN_BATTLE_TURN {match}`.
+- `SUMMON_TAX` with `anyType` and an empty match = "use cards from the Hand / Removed Zone": nothing extra for a Hand that is unaffected by opposing effects (official Q&A of BS65-058).
+- `REVEAL_PICK {orAll: match}` ("either one X or every Y"), `LIFE_GUARD {pay:'summon', reduceAll}` , `SYMBOL_ZERO_SELF {battle}`, burst `also.when: "COUNTER_UP"` with an `if`.
+- `BOTH_RESET_HAND {own}` (only you), `once` / `sameName` on REVEALED effects, a granted LEAVES effect.
+- `END_ATTACK_NOW {cut}` (resolves first, nothing else that waits does), `VOID_TO_CARD {other}`.
+- Actions `FX_OFF_PICK {until, ult}`, `LIFE_ON_USE_TURN {n}`, `STAGE_GUARD_PICK {match}`; STATIC `NAME_GIVE {to:"own", match:{name}, also}`. `OPP_TRASH_SUMMON_LOCK` stops one Spirit per copy.
+- 708: actions `COMBINE_THIS`, `REFRESH_ALL_SAFE {match}`, `SET_THIS_MIRAGE`, `DISCARD_THIS_REMOVED`; `OPP_LV_COST_UP` takes `pickTurn: "spirit" | "nexus"` (one target, for the turn); `DEPLOY_NAMED_TRASH_SOUL` takes `removed` (Removed Zone / Soul State).
+  Conditions `milled [types]`, `byCrush` (OPP_MILLED / OPP_BANISHED) and `selfRemoved`. STATIC `KIND_DRAW_LOCK {n, match}`, `SUMMON_FX_MUTE` and `DRAW_FX_MUTE` (`to: "own"`, `match`); `UNAFFECTED` with `zone: "removed"` and `cards: true` protects the cards in the Removed Zone;
+  `NEXUS_SAFE_OPP` and `CORE_SAFE` accept `zone: "mirage"` (During Set). `trashTrigger` takes `oracle`, `orSet`, `gwName`. `match.grandwalker` reaches STATIC effects. `oppSpiritsLe` no longer counts Ultimates.

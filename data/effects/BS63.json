@@ -167,6 +167,52 @@
   ]
  },
  {
+  "id": "BS63-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_ORACLE",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Can't Stack) When the opponent Core Charge, you can return this card from the Trash to your Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 4,
+      "spread": true,
+      "if": {
+       "hasContract": {
+        "color": [
+         "red"
+        ],
+        "noSoul": true
+       }
+      }
+     }
+    ],
+    "raw": "Draw a card. Then, including being in pre-advent condition, if you control any Red Contract Spirit, send four cores from any opposing Grandwalker Nexuses to the Void."
+   }
+  ]
+ },
+ {
   "id": "BS63-006",
   "mechanics": [
    "Mirage"
@@ -1196,7 +1242,7 @@
       "to": "self"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit, and put a core from the Void to this Spirit."
+    "raw": "Exhaust an opposing Spirit, and put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -1214,13 +1260,26 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Return an opposing exhausted Cost 3 or less Spirit to the deckbottom."
+    "raw": "Return an opposing exhausted Cost 3 or less Spirit to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_FX_MUTE",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Jade Thunder"
+     ],
+     "noUlt": true
+    },
+    "raw": "When you activates the (When Summoned/Advents) effect of a \"Jade Thunder\" family Spirit, the opponent can't activate Burst effects due to that effect."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2][LV3] When you activates the (When Summoned/Advents) effect of a \"Jade Thunder\" family Spirit, the opponent can't activate Burst effects due to that effect."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS63-037",
@@ -1269,11 +1328,89 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set {{Load|1}} (When Set) Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition.",
-   "[LV1][LV2] (When Summoned/Attacks) Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "FACE_DOWN",
+      "n": 1,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "sa",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "from": "handOrSoul",
+      "may": true
+     }
+    ],
+    "raw": "Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "sa",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "from": "handOrSoul",
+      "may": true
+     }
+    ],
+    "raw": "Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
+   }
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS63-042",
@@ -1369,10 +1506,112 @@
   "mechanics": [
    "Fast Draw"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Fast Draw|1}} (When Summoned/Attacks) Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit.",
-   "[LV2][LV3] Give every Spirit with Load/Fast Draw you control: \"{{ua|Purple/Green/Blue}} This Spirit is unaffected by opposing Purple/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\""
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SHOOT",
+       "n": 1,
+       "match": {
+        "name": [
+         "The PartnerBurai Vrick"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "VOID_TO_SELF",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SHOOT",
+       "n": 1,
+       "match": {
+        "name": [
+         "The PartnerBurai Vrick"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "VOID_TO_SELF",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "keywordAny": [
+      "Load",
+      "Fast Draw"
+     ]
+    },
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "raw": "Give every Spirit with Load/Fast Draw you control: \"{{ua|Purple/Green/Blue}} This Spirit is unaffected by opposing Purple/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\""
+   }
   ]
  },
  {
@@ -1495,11 +1734,55 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set When your “Golden Cloud” family Spirits would leave the Field due to opposing effects, if you control any “The PartnerCat Fermat”, you can draw a card from the deckbottom.",
-   "[LV1][LV2][LV3] (When Summoned) Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, your counter +1."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "mirage",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Golden Cloud"
+     ]
+    },
+    "if": {
+     "byOppFx": true,
+     "controlName": "The PartnerCat Fermat"
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "When your “Golden Cloud” family Spirits would leave the Field due to opposing effects, if you control any “The PartnerCat Fermat”, you can draw a card from the deckbottom."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "hasNameAny": "The PartnerCat Fermat"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, your counter +1."
+   }
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "yellow": 1
+   }
+  }
  },
  {
   "id": "BS63-061",
@@ -1729,10 +2012,75 @@
   "mechanics": [
    "Load"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{Load|1}} (When Deployed) You can summon one of your “The PartnerBurai Vrick” that is in Soul State/Hand, without paying the cost. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. When you've done so, your counter +1.",
-   "[LV2] (Your Main Step) You can summon one of your “The PartnerBurai Vrick” that is in Soul State by paying two costs. When you've done so, your counter +1."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "from": "handOrSoul",
+      "may": true
+     },
+     {
+      "do": "FACE_DOWN",
+      "n": 1,
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can summon one of your “The PartnerBurai Vrick” that is in Soul State/Hand, without paying the cost. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. When you've done so, your counter +1."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN"
+    ],
+    "lv": [
+     2
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SOUL_SUMMON",
+      "match": {
+       "name": [
+        "The PartnerBurai Vrick"
+       ]
+      },
+      "pay": true,
+      "payN": 2
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can summon one of your “The PartnerBurai Vrick” that is in Soul State by paying two costs. When you've done so, your counter +1."
+   }
   ]
  },
  {
@@ -1793,16 +2141,67 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your counter increases to three or more, if you control any \"Bladra\", you can immediately activate this set card.",
-   "{{Burst|After your Life is reduced}}",
-   "Destroy two opposing 12000 or less Spirits.",
-   "Then, by paying the cost, activate this card's Main effect.",
-   "Main",
-   "Draw two cards.",
-   "Or, including being in Soul State/pre-advent condition, if you control any \"Wanderer Dan's Bladra\", draw cards until you have four cards in Hand."
-  ]
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ],
+      [
+       {
+        "do": "DRAW_UNTIL",
+        "n": 4
+       }
+      ]
+     ],
+     "if": {
+      "hasNameAny": "Wanderer Dan's Bladra"
+     }
+    },
+    {
+     "do": "DRAW",
+     "n": 2,
+     "if": {
+      "not": {
+       "hasNameAny": "Wanderer Dan's Bladra"
+      }
+     }
+    }
+   ]
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "also": {
+    "when": "COUNTER_UP",
+    "if": {
+     "counterGe": 3,
+     "controlName": "Bladra"
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "n": 2,
+     "bpLe": 12000,
+     "match": {
+      "type": "Spirit"
+     }
+    }
+   ],
+   "thenMain": true
+  }
  },
  {
   "id": "BS63-083",
@@ -1831,11 +2230,66 @@
    "effect": "DRAW",
    "value": 1
   },
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 3 ()}} During Set (When Set) Send a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.",
-   "During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "if": {
+       "controlName": "The OracleTwentyOnePillars XV The Devil"
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1,
+      "if": {
+       "not": {
+        "controlName": "The OracleTwentyOnePillars XV The Devil"
+       }
+      }
+     }
+    ],
+    "raw": "Send a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.",
+    "spiritOnly": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 0,
+      "untilOne": true,
+      "if": {
+       "milledFamily": "Blood Crystal"
+      }
+     }
+    ],
+    "raw": "Once per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains."
+   }
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "purple": 2
+   }
+  }
  },
  {
   "id": "BS63-085",

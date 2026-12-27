@@ -56,7 +56,7 @@ let bounceCard = function (owner, t, to) {                   // return a field c
   t.lostEx = t.exhausted; if (!removeFrom(owner.spirits, t)) removeFrom(owner.nexus, t);
   fxLeft(owner, 'returned');
   if (!wasSpirit && CARDS[t.id].type === 'Nexus') nexusLeft(owner, t);
-  if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key) { t.noFx = bounceLocked(owner); leaveEvent(owner, t, true, true); delete t.noFx; }   // v0.73 LEAVES: returned by an opposing effect
+  if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key) { t.noFx = bounceLocked(owner) || fxOffNow(t); leaveEvent(owner, t, true, true); delete t.noFx; }   // v0.73 LEAVES: returned by an opposing effect
   releaseCores(owner, t);
   t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.viaFC = false; t.viaHS = false; t.legacyN = 0; t.viaFx = false;
   const foe = !!G && !!G.fxBy && G.fxBy !== owner.key, dest = to === 'deckBottom' || to === 'deckTop' ? owner.deck : owner.hand;
@@ -133,7 +133,7 @@ function removeNexus(p, n, why) {
   if (why === 'destroyed' && nexusShielded(p, n)) return;
   if (why === 'destroyed' && rebirthLeave(p, n)) return;
   if (!removeFrom(p.nexus, n)) return; n.lostEx = n.exhausted; n.leftWhy = { w: why, t: G ? G.turnNo : 0 };
-  if (why === 'destroyed') nexusLeaves(p, n); n.killedBy = G && G.fxSrc ? G.fxSrc.id : null;      // OPP_DESTROY_NO_FX bySrc
+  if (why === 'destroyed') nexusLeaves(p, n); killMark(p, n);
   if (why === 'destroyed') { n.lostLv = lvIndex(n); const o = !!G.fxBy && G.fxBy !== p.key; if (!n.noFx && G.evQ && (CARDS[n.id].effects || []).some(e => e.trigger === 'DESTROYED')) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: n, byOpp: o, byOppFx: o }); }      // v608 a Nexus's own (When Destroyed)
   delete n.noFx; if (why !== 'destroyed') nexusLeft(p, n);
   if (why === 'destroyed' && nexusDeathHears(p)) evPush({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });

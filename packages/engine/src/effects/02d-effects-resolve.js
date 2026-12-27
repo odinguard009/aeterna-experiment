@@ -8,7 +8,7 @@ let FX_NOW = '';
 const actionSpiritOnly = (e, a) => (Array.isArray(e.spiritOnly) ? e.spiritOnly.includes(e.actions.indexOf(a)) : e.spiritOnly);
 /* v587 may: "Then, you can <action>"; nothing to do = nothing to ask. True = skipped. Also for the inner actions of ONCE, BY, CHOOSE_ONE and Show Up. */
 const maySkip = async (c, a) => !!a.may && !c.p.cpu && (!actCan(c, a) || !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key)));
-async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR, wave = G.wave; FX_CUR = c; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; G.wave = wave; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
+async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR, wave = G.wave; const was = c.fxE; FX_CUR = c; c.fxE = e; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; c.fxE = was; G.wave = wave; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
 /** one action of an effect or a Burst: the count of a timesPer, the "you can" question, whose effect it is, the core and discard watchers; true = it was done */
 let runAct = async function (c, a) {
   const tp = a.timesPer ? Math.min(10, Math.floor(perCount(c.p, a.timesPer.per, c.opp, c.ctx) / a.timesPer.n)) : 1;      // v592 timesPer: "for every N <per>, <action>" (count read before the first activation)
@@ -146,7 +146,7 @@ function fxValid(it) {
   }
   if (trg === 'BP_REACHED' && !(e.rise ? ctx.plus : subj && bpOf(subj) >= e.bpGe && !(ctx.bpFrom >= e.bpGe))) return false;
   if (e.once && usedThisTurn(owner, f, idx, e)) return false;
-  if (trg === 'DESTROYED' && ctx.byOppFx && destroyedSilent(owner, opp, f)) return false;      // v471 "effects of opposing Spirits destroyed by your effects can't activate"
+  if (trg === 'DESTROYED' && (ctx.byOppFx || f.killedFoe) && destroyedSilent(owner, opp, f)) return false;      // v471 "effects of opposing Spirits destroyed by your effects can't activate"
   if (trg === 'ALLY_NEXUS_DESTROYED' && ctx.left && !e.anyLeave) return false;      // v671 anyLeave: "leaves the Field", not only destroyed
   if (trg === 'DESTROYED' && ctx.depl && !e.alsoDepleted) return false;      // v0.177 a depletion is not a plain (When Destroyed)
   if (!fxIf(owner, opp, e.if, Object.assign({}, ctx, { viaFC: ctx.viaFC == null ? !!f.viaFC : ctx.viaFC, viaHS: !!f.viaHS, subjViaFx: (trg === 'ALLY_SUMMONED' || trg === 'OPP_SUMMONED') && subj ? !!subj.viaFx : false, viaLegacy: (f.legacyN || 0) > 0 || (trg === 'ALLY_SUMMONED' && subj ? (subj.legacyN || 0) > 0 : false), selfUid: f.uid, selfInst: f }))) return false;      // v212 ALLY_SUMMONED reads the summoned card's Legacy
@@ -184,10 +184,12 @@ function zoneOfInst(p, f) {
 }
 async function resolvePool(pending) {
   let planned = null, answered = new Map();             // planned: the order the human chose (pool items); answered: Yes/No already given in the sheet
+  const cut0 = G.poolCut;
   while (pending.length) {
-    if (G.over) return;
-    const cands = pending.filter(fxValid);
+    if (G.over || G.poolCut !== cut0) return;
+    let cands = pending.filter(fxValid);
     if (!cands.length) return;
+    const ends = cands.find(x => (x.e.actions || []).some(a => a.do === 'END_ATTACK_NOW' && a.cut)); if (ends) cands = [ends];
     const turnP = G.p[G.active];
     let chosen = cands.find(x => x.owner === turnP) || cands[0];                  // CPU turn player: its own effects first, in card order
     if (planned) chosen = planned.find(x => cands.includes(x)) || chosen;
@@ -221,12 +223,13 @@ async function resolvePool(pending) {
     if (ctx.wv && WAVE_TRG.has(trg)) f.wvUsed = Object.assign(f.wvUsed || {}, { [idx]: ctx.wv });
     log(`${card.name}: [${trigger === 'ADVENT' && trg === 'SUMMONED' ? 'When Advents' : FX_TRIGGER_TEXT[trg]}] ${fxDescribe(e)}.`);
     const nb0 = G.noBurst; if (e.noBurst === true) G.noBurst = 'both'; else if (e.noBurst && fxIf(owner, opp, e.noBurst, c.ctx)) G.noBurst = opp.key;
+    const bm0 = G.burstMute; if ((trg === 'SUMMONED' || trg === 'ADVENT') && !isUlt(f) && flagActive(owner, 'SUMMON_FX_MUTE', f)) G.burstMute = opp.key;
     G.resolving = (G.resolving || 0) + 1;
     try { await runActions(c, e, trigger === 'ADVENT' ? 'SUMMONED' : trg); } finally { G.resolving--; }
     if (trg === 'SUMMONED') summonFxDone(owner, f);
     io.view({ type: 'board' }); await wait(350);
     if (trg === 'SUMMONED' && (trigger === 'SUMMONED' || trigger === 'ADVENT') && !G.over) await maybeBurst(opp, trigger === 'ADVENT' ? 'OPP_ADVENT_FX' : 'OPP_SUMMON_FX', { summoned: f });   // v0.71: an Advent's (When Summoned) effect only answers the "/Advents" condition
-    await flushBursts(); if (e.noBurst) G.noBurst = nb0;
+    await flushBursts(); if (e.noBurst) G.noBurst = nb0; G.burstMute = bm0;
     await flushDerived();                                   // effects caused by this one resolve before the ones still pending
   }
 }
@@ -395,13 +398,14 @@ async function revealedFx(p) {
       const e = card.effects[idx];
       if (e.trigger !== 'REVEALED' || G.over || !p.revealed.includes(x) || (e.noStack && seen.has(plainName(card)))) continue;
       const c = { p, opp: G.p[other(p.key)], src: x, ctx: {} };
-      if (!fxIf(p, c.opp, e.if, c.ctx) || !fxCan(c, e)) continue;
+      if (!fxIf(p, c.opp, e.if, c.ctx) || !fxCan(c, e) || (e.once && usedThisTurn(p, x, idx, e))) continue;
       if (e.optional && !p.cpu) {
         const yes = await ask({ title: `✨ ${card.name}`, peek: true, html: `[${FX_TRIGGER_TEXT.REVEALED}] You can ${esc(fxDescribe(e))}.`,
           buttons: [{ label: 'Use effect', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, p.key);
         if (!yes) continue;
       }
       log(`${card.name}: [${FX_TRIGGER_TEXT.REVEALED}] ${fxDescribe(e)}.`);
+      if (e.once) markUsed(p, x, idx, e);
       seen.add(plainName(card)); await runActions(c, e, 'REVEALED');
       io.view({ type: 'board' }); await wait(300);
     }

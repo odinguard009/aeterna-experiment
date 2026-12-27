@@ -4,6 +4,25 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.287.0
+- **100 more complete cards from BS60 on: 4,341 in all.** Among them the "Sorcerer" cards around Contractor Hades, the A.T. Field cards, cards that act from a set Mirage or from the Removed Zone, and cards that hear a Crush, a draw or a card sent to the Removed Zone. Every printed sentence of a new card is tested both ways.
+- **The new cards were read a second time against their Japanese text.** Two were wrong and are fixed: BS65-058 and BS65-060 did not recognise "The Extreme Partner, Zetter". A random sample of 100 older complete cards found one gap on two cards: BS37-X01 and BS76-X02 now also hear the Bombardment of another copy. No other card has that sentence.
+- **Rules corrected on older cards:**
+  - BS64-033, BS64-087 and CB26-CX04 also react when an effect, not only an attack, takes the Life;
+  - a Brave on a Nexus that protects your Hand now does so;
+  - a cost the opponent must pay for a Hand effect no longer applies to a Hand that is unaffected;
+  - BS75-046 stops the effects of one Spirit per copy, not of the whole side, and a silenced Spirit's leaving effects stay silent;
+  - "if you control any X" also counts cards treated as X;
+  - a Burst with nothing to hit can still be activated to pay for its Main or Flash effect (official Q&A);
+  - BS68-016 and BS68-022: "put into the Trash" is not a discard;
+  - BSC33-040 needs a "Producer" Grandwalker Nexus, not any Grandwalker Nexus;
+  - "if the opponent has no Spirit" no longer counts Ultimates (BS41-025, BS68-022);
+  - drawing from the bottom of the deck respects "cannot draw" and is heard as a draw;
+  - "add one X and one Y": a card that is both no longer uses up the place of the other when the CPU chooses;
+  - cards protected in the Removed Zone are protected there against more effects.
+- **Glossary:** Curse, True-Curse, A.T. Field, Starlight Appeal and AFO have an explanation you can tap.
+- Correction to v0.286.0: the Library opens with a much shorter stop, not without one (260 to 360 ms were still measured).
+
 ## v0.286.0
 - **Battle pictures drawn anew.** Attacks, hits, entrances and exits use real light, smoke, spark and explosion pictures instead of plain circles and lines. In a strike the board steps back, attacker and target stay bright, and the hit has one clear moment. The attacking card still keeps its place. The arrow runs from edge to edge and no longer crosses the pictures; a frame closes on the target.
 - **A shield for each colour.** Seven designs: red dragon scales, purple bat wings with a crystal, green beetle leaves, white ice plates, yellow sun, blue fortress, and steel for a card without a colour. An Ultimate carries the same shield with a gold frame and a crown, so there are 14. Each opens, holds and breaks in its own way, with its own sound. A card of several colours uses its first.
@@ -12,7 +31,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - **A Brave moves together with its Spirit** when the row slides, when the camera follows and when the card is exhausted.
 - **The opening is smooth.** Something moves from the first picture on, the gate builds in long overlapping movements, the six gems swing to their places, and a tap opens the lobby through the gate. Still 5 seconds.
 - **Pages move.** A new page comes in from the side it lies on, its parts follow one after the other, tabs and folds fade in. Pages and windows have soft sounds; Settings > Animation And Sound > Page sounds turns them off. The Deck Builder keeps its look and only fades.
-- **The Library opens without a stop.** The first visit read all 15,666 cards at once (about half a second on a laptop); they are now read in small slices while the lobby rests.
+- **The Library opens with a much shorter stop.** The first visit read all 15,666 cards at once (about half a second on a laptop); they are now read in small slices while the lobby rests.
 - A phone that cannot keep up now gets fewer pixels first and short pictures only until the page is opened again; before, it stayed on short pictures for good.
 - No card changed, so no 100-card sample for this version. Not checked on a real phone; the sounds were measured, not judged by ear. With the processor slowed down four times a strike runs at 37 to 47 pictures per second (v0.285.1: 51 to 54): the new pictures cost some speed. An entrance is as fast as before within the spread of the measurement.
 

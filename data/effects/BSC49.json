@@ -1179,7 +1179,7 @@
  },
  {
   "id": "BSC49-045",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -1211,11 +1211,16 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them."
+    "raw": "You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TRASH_LOCK",
+    "lv": [
+     2
+    ],
+    "raw": "All the cards in either player's Trash are unaffected by effects except this one, and their effects can't be used."
    }
-  ],
-  "residual": [
-   "[LV2] All the cards in either player's Trash are unaffected by effects except this one, and their effects can't be used."
   ]
  },
  {
@@ -2228,6 +2233,67 @@
      "noAttack": "unbraved"
     }
    ]
+  }
+ },
+ {
+  "id": "BSC49-098",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "ONCE",
+       "key": "rh",
+       "sameName": true,
+       "then": [
+        {
+         "do": "BY",
+         "ask": true,
+         "cost": {
+          "do": "BANISH_OWN_TRASH",
+          "n": 5,
+          "match": {
+           "familyAll": [
+            "Devotee"
+           ],
+           "family": [
+            "Astral Soul",
+            "Galaxian"
+           ]
+          }
+         },
+         "then": [
+          {
+           "do": "BOTH_RESET_HAND",
+           "n": 4
+          }
+         ]
+        },
+        {
+         "do": "BOTH_RESET_HAND",
+         "n": 4,
+         "own": true,
+         "if": {
+          "prev": false
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
   }
  },
  {

@@ -1757,8 +1757,24 @@
   "mechanics": [
    "Accel"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "zone": "removed",
+    "cards": true,
+    "match": {
+     "family": [
+      "Devotee",
+      "Concluser"
+     ],
+     "color": "white",
+     "mono": true
+    },
+    "raw": "While this card is in the Removed Zone, all your White-only \"Devotee\"/\"Concluser\" family cards in your Removed Zone are unaffected by opposing effects."
+   },
    {
     "trigger": "ACCEL",
     "cost": 4,
@@ -1795,11 +1811,8 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can return two opposing Spirits/Ultimates to the deckbottom."
+    "raw": "You can return two opposing Spirits/Ultimates to the deckbottom."
    }
-  ],
-  "residual": [
-   "While in the Removed Zone: your White-only Devotee/Concluser cards in the Removed Zone are unaffected by opposing effects"
   ]
  },
  {
@@ -2689,7 +2702,7 @@
  },
  {
   "id": "BS69-071",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -2714,7 +2727,7 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV1][LV2] Flash - (Either Attack Step) By exhausting this Nexus, send an opposing exhausted Cost 3 or less Spirit/Ultimate to the Removed Zone."
+    "raw": "By exhausting this Nexus, send an opposing exhausted Cost 3 or less Spirit/Ultimate to the Removed Zone."
    },
    {
     "trigger": "OPP_REMOVED",
@@ -2732,17 +2745,28 @@
         "Devotee",
         "Concluser",
         "Grandwalker"
-       ]
+       ],
+       "color": "green"
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "Once per turn, when cards are put onto the opposing Removed Zone, you can reveal a card from your decktop. If the revealed card is a Green \"Devotee\"/\"Concluser\"/\"Grandwalker family card, add it to the Hand. Return any remaining cards to the deckbottom."
    }
   ],
-  "residual": [
-   "When sent from the Deck to the Trash by Hermes: add to Hand (not wired)",
-   "The reveal only adds Devotee/Concluser/Grandwalker cards; the Green colour is not checked"
-  ]
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Hermes"
+    ],
+    "grandwalker": true,
+    "type": "Nexus"
+   },
+   "add": true
+  }
  },
  {
   "id": "BS69-072",
