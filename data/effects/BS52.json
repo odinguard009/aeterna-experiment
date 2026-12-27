@@ -1246,10 +1246,49 @@
   "mechanics": [
    "Absolute Sound Speed"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - Absolute Sound Speed (Either Attack Step) You can summon this card from your Hand by including (Soul Core) when paying the cost.",
-   "[LV1][LV2][LV3] (When Attacks/Blocks) Heavy exhaust two opposing Spirits. At the end of battle, send an opposing Life to the Reserve. heb"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "soul": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true
+   }
   ]
  },
  {

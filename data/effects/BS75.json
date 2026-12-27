@@ -3471,17 +3471,161 @@
   "mechanics": [
    "Knight Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "CArule",
-   "While you control no Spirits, this card becomes Cost 3.",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - You can exhaust one of your \"Argent\". When you've done so, return an opposing Spirit/Ultimate with a cost equal or inferior to the target exhausted by this effect to the deckbottom, and once per turn, your counters +2.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] {{Armor|Red/White/Yellow|Knight}} All your \"Argent\" Spirits are unaffected by opposing Red/White/Yellow effects, and can block while exhausted."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "costAlt": {
+   "cost": 3,
+   "if": {
+    "not": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit"
+     }
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "zone": "soul",
+    "once": false,
+    "actions": [
+     {
+      "do": "EXHAUST_OWN_AS",
+      "match": {
+       "name": [
+        "Argent"
+       ],
+       "notName": [
+        "Vif-Argent",
+        "Argentoll",
+        "Argent-Vixen"
+       ]
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "spirit",
+        "costLeSubject": true
+       },
+       {
+        "do": "ONCE",
+        "key": "c2",
+        "then": [
+         {
+          "do": "COUNTER",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "once": false,
+    "actions": [
+     {
+      "do": "EXHAUST_OWN_AS",
+      "match": {
+       "name": [
+        "Argent"
+       ],
+       "notName": [
+        "Vif-Argent",
+        "Argentoll",
+        "Argent-Vixen"
+       ]
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "spirit",
+        "costLeSubject": true
+       },
+       {
+        "do": "ONCE",
+        "key": "c2",
+        "then": [
+         {
+          "do": "COUNTER",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "name": [
+      "Argent"
+     ],
+     "notName": [
+      "Vif-Argent",
+      "Argentoll",
+      "Argent-Vixen"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "yellow"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "name": [
+      "Argent"
+     ],
+     "notName": [
+      "Vif-Argent",
+      "Argentoll",
+      "Argent-Vixen"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
  },
  {
   "id": "BS75-CX03",

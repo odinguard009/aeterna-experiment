@@ -523,5 +523,55 @@
    "During Brave (When Attacks)",
    "Once per turn, you can refresh a \"Flag\"-named Spirit you control."
   ]
+ },
+ {
+  "id": "CB16-X06",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "actions": [
+     {
+      "do": "SHOWDOWN"
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXTRA_ATTACK_STEP"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "not": {
+      "ownCtrlMatch": {
+       "type": "Spirit",
+       "notKeyword": [
+        "Top Gun",
+        "Bushido"
+       ]
+      }
+     }
+    }
+   }
+  ]
  }
 ]

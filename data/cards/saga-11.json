@@ -4871,16 +4871,55 @@
   "mechanics": [
    "Absolute Sound Speed"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - Absolute Sound Speed (Either Attack Step) You can summon this card from your Hand by including (Soul Core) when paying the cost.",
-   "[LV1][LV2][LV3] (When Attacks/Blocks) Heavy exhaust two opposing Spirits. At the end of battle, send an opposing Life to the Reserve. heb"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "7"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "soul": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true
+   }
+  ]
  },
  {
   "id": "BS52-X04",
@@ -24761,18 +24800,74 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When the opposing Hand increases via an opposing Brave/Nexus effect, you can summon this card from the Hand by paying one cost. This effect doesn't stack.",
-   "[LV1][LV2][LV3] {{TPa|LV1}}",
-   "This Spirit is unaffected by the effects of opposing LV1 Spirits.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Return two opposing Cost 5 or less Spirit to the Hand. When this effect returns two, discard a random card from the opposing Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "byOppFx": true,
+     "handSrc": [
+      "Brave",
+      "Nexus"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ],
+     "lvIn": [
+      1
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "n": 2,
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 5
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1,
+      "if": {
+       "bouncedGe": 2
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -39315,18 +39410,57 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Bushido (Start of Your Attack Step)",
-   "You can compare the BP of this Spirit and an opposing Spirit. Destroy the Spirits with the same or lower BP, and when only the opposing Spirit is destroyed, activate the following effect:",
-   "█ Send an opposing Life to the Reserve.",
-   "[LV2][LV3] (When Attacks)",
-   "If all Spirits you control have Top Gun/Bushido, when your turn ends, an extra pair of Attack Step and End Step occurs once and only once."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "X",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "actions": [
+     {
+      "do": "SHOWDOWN"
+     },
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXTRA_ATTACK_STEP"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "not": {
+      "ownCtrlMatch": {
+       "type": "Spirit",
+       "notKeyword": [
+        "Top Gun",
+        "Bushido"
+       ]
+      }
+     }
+    }
+   }
   ]
  },
  {

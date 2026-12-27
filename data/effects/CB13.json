@@ -240,6 +240,73 @@
   ]
  },
  {
+  "id": "CB13-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "zone": "hand",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "byOppFx": true,
+     "handSrc": [
+      "Brave",
+      "Nexus"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ],
+     "lvIn": [
+      1
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "n": 2,
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 5
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1,
+      "if": {
+       "bouncedGe": 2
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB13-038",
   "mechanics": [
    "PS Armor"

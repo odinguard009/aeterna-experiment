@@ -414,7 +414,7 @@ function draw(p, n) {
   return k;
 }
 /* the owner's Hand grew by k through an own effect: the opponent sees an "opposing Hand increase" */
-function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key) }); }
+function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key), src: G.fxSrc }); }
 function summon(p, inst, plan, opts) {
   if (CARDS[inst.id].type === 'Magic') return;      // PF1: a Magic is never summoned/deployed
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);

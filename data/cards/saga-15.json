@@ -41052,17 +41052,79 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 7 ( (Green Core) (Green Core) (Six-Color Core) (Six-Color Core))}}",
-   "Send two opposing Spirits/Ultimates to the Removed Zone. After this effect resolves, return up to one card from the opposing Removed Zone to the deckbottom. Also, put this card onto the Removed Zone.",
-   "[LV1][LV2] {{F Wind|2}} (Your Attack Step)",
-   "Unless the opponent exhausts two non-blocking Spirits they control, they can't block.",
-   "[LV1][LV2] (When Attacks)",
-   "Heavy exhaust two opposing Spirits/Ultimates/Nexuses, and put two cores from the Void to your Spirits."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XV"
+  "rcode": "XV",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 7,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "green": 2,
+     "all": 2
+    },
+    "actions": [
+     {
+      "do": "SEND_REMOVED",
+      "n": 2
+     },
+     {
+      "do": "RETURN_OPP_REMOVED",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "exhaust",
+    "n": 2,
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit"
+      },
+      {
+       "type": "Ultimate"
+      }
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "nexus": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "BSC45-XV04",
@@ -41152,16 +41214,67 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "During the opposing Attack Step, this card's Accel cost becomes 3.",
-   "Flash - {{Accel|Cost 5 ( (Yellow Core) (Six-Color Core))}}",
-   "During this turn, give an opposing Spirit/Ultimate -10000 BP. Activate this effect twice, and destroy when it is brought to 0 BP. After this effect resolves, put this card onto the Removed Zone. Or, pay one cost to summon it.",
-   "[LV2][LV3] Heaven Holy Life (Your Attack Step)",
-   "(Can't Stack) When your Spirit's attack reduces the opposing Life, you can put a core from the Void to your Life."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XV"
+  "rcode": "XV",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 5,
+    "costIf": {
+     "cost": 3,
+     "if": {
+      "attackStep": true,
+      "oppTurn": true
+     }
+    },
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "yellow": 1,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     },
+     {
+      "do": "SUMMON_ACCEL_SELF",
+      "pay": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC45-XV06",

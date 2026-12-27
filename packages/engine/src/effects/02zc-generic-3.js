@@ -1,9 +1,9 @@
 /* Generic triggers, conditions and actions added for the BS60+ card input of v0.278.0 (schema 672). */
 /* Which triggers an effect with zone 'hand' / 'trash' may have: read by the parser (02c) and by collectFx (02d). A function, so that it works while the parts load. */
 function zoneHas(zone, trigger) {
-  if (zone === 'soul') return trigger === 'SHOWED_UP' || trigger === 'COUNTER_UP';      // v673 a Contract card that works in the Soul State
+  if (zone === 'soul') return trigger === 'SHOWED_UP' || trigger === 'COUNTER_UP' || trigger === 'ACTIVATE';      // v673 a Contract card that works in the Soul State
   const both = ['ALLY_BLOCKED', 'ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
-  return both.includes(trigger) || (zone === 'hand' ? ['SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS', 'OPP_UT_HIT', 'OPP_FREE_SUMMON'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE', 'OPP_UT_HIT']).includes(trigger);
+  return both.includes(trigger) || (zone === 'hand' ? ['ACCEL_USED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS', 'OPP_UT_HIT', 'OPP_FREE_SUMMON'] : ['ADVENT', 'NEXUS_DOWN', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE', 'OPP_UT_HIT']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
 const zoneHears = (p, trigger, s) => fieldList(p).concat(s || []).some(f => fxEntries(f).some(({ e }) => e.trigger === trigger && !e.zone))
@@ -31,9 +31,9 @@ async function banishSummonOffer(p, inst) {
 }
 
 /* SUMMON_THIS {payN?}: "you can summon this card": from the Hand or the Trash, paying its cost (payN = paying N cost instead) */
-FX_ACTIONS.SUMMON_THIS = { chk: a => (a.payN == null || (Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 9)) && (a.free == null || (a.free === true && a.payN == null)) && (a.reduceAll == null || (a.reduceAll === true && a.payN == null && !a.free)) && Object.keys(a).every(k => ['do', 'if', 'payN', 'free', 'reduceAll'].includes(k)),
+FX_ACTIONS.SUMMON_THIS = { chk: a => (a.payN == null || (Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 9)) && (a.free == null || (a.free === true && a.payN == null)) && (a.soul == null || (a.soul === true && !a.free)) && (a.reduceAll == null || (a.reduceAll === true && a.payN == null && !a.free)) && Object.keys(a).every(k => ['do', 'if', 'payN', 'free', 'reduceAll', 'soul'].includes(k)),
   costN: (c, a) => a.payN != null ? a.payN : a.reduceAll ? reducedCost(CARDS[c.src.id]) : effCost(c.p, CARDS[c.src.id]),      // reduceAll: "fulfilling all its reduction symbols"
-  txt: a => a.free ? 'summon this card without paying the cost' : `summon this card (paying ${a.payN != null ? a.payN + ' cost' : 'its cost'})`, zone: c => [c.p.hand, c.p.trash].find(z => z.includes(c.src)),
+  txt: a => a.free ? 'summon this card without paying the cost' : `summon this card (paying ${a.payN != null ? a.payN + ' cost' : 'its cost'}${a.soul ? ', the Soul Core included' : ''})`, zone: c => [c.p.hand, c.p.trash].find(z => z.includes(c.src)),
   can: (c, a) => !!FX_ACTIONS.SUMMON_THIS.zone(c) && (a.free ? canPlaceFree(c.p, c.src) : canPlaceN(c.p, c.src, FX_ACTIONS.SUMMON_THIS.costN(c, a))),
   run: async (c, a) => {
     c.ctx.did = false; if (!FX_ACTIONS.SUMMON_THIS.can(c, a)) return;

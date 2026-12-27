@@ -663,6 +663,99 @@
   }
  },
  {
+  "id": "BSC50-X02",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Barone",
+   "counterGe": 6,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white",
+      "yellow"
+     ]
+    }
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 2,
+       "name": "Barone",
+       "to": "spirit"
+      },
+      "then": [
+       {
+        "do": "OPP_NO_END_ATTACK_TURN"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "exSide": "any",
+    "cause": "all",
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "exSide": "any",
+    "cause": "all",
+    "other": true,
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC50-XV01",
   "fxComplete": true,
   "effects": [

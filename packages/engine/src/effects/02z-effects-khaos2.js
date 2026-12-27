@@ -124,7 +124,7 @@ function csymbols(card, inst) {
   _csym = true; try { return attackSymbols(inst); } finally { _csym = false; }
 }
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
-  const bc = noBrave ? 0 : bravesOf(inst).reduce((n, b) => n + (CARDS[b.id].cost || 0), 0);      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
+  const bc = noBrave ? 0 : bravesOf(inst).reduce((n, b) => n + (braveCost0(b) ? 0 : CARDS[b.id].cost || 0), 0);      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
   if (!inst || !G || G.step !== 5) return card.cost + bc;
   const turnUp = costPlusTurn(card, inst);

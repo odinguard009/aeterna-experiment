@@ -19115,20 +19115,99 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "You can {{Contract Advent}} onto this card in Soul State. When you do, put any number of cores from your Field/Reserve onto the card that advents.",
-   "Contract Pre-advent / Spirit [LV1][LV2] (Opposing Attack Step)",
-   "When an opposing Spirit is exhausted, you can refresh a Spirit you control. Then, (Once per Turn: Same Name) your counter +3.",
-   "Contract Pre-advent / Spirit [LV1][LV2] Contract Armor: Red/Purple/Green + White/Blue",
-   "This Spirit is unaffected by opposing Red/Purple/Green Spirit/Brave/Nexus/Magic effects. While a \"Strikewurm\" is contract-advented onto this card, add White/Blue to this effect."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
   "rcode": "CP",
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "effects": [
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "mc",
+      "sameName": true,
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "exSide": "opp",
+    "cause": "all",
+    "caSrc": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "from": {
+     "colors": [
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "selfIs": {
+      "name": [
+       "Strikewurm"
+      ]
+     },
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS62-CP02",
@@ -25659,16 +25738,50 @@
   "mechanics": [
    "Enchain"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Enchain (When Attacks) The opponent chooses one among the following: Core Step/Draw Step/Main Step/Attack Step. On the next turn, the chosen step doesn't occur for the opponent. Each step of your Enchain can only be chosen once per game.",
-   "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Blue-only \"Astroblazer\"/\"Azure Contract\"/\"King Contract\" family Spirit attacks, activate this Spirit's Enchain."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "9"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_STEP_SKIP"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_STEP_SKIP"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astroblazer",
+      "Azure Contract",
+      "King Contract"
+     ],
+     "color": "blue",
+     "mono": true
+    }
+   }
+  ]
  },
  {
   "id": "BS63-X09",

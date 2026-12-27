@@ -2731,5 +2731,141 @@
     }
    }
   ]
+ },
+ {
+  "id": "BSC45-XV03",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 7,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "green": 2,
+     "all": 2
+    },
+    "actions": [
+     {
+      "do": "SEND_REMOVED",
+      "n": 2
+     },
+     {
+      "do": "RETURN_OPP_REMOVED",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "exhaust",
+    "n": 2,
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit"
+      },
+      {
+       "type": "Ultimate"
+      }
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "nexus": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-XV05",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 5,
+    "costIf": {
+     "cost": 3,
+     "if": {
+      "attackStep": true,
+      "oppTurn": true
+     }
+    },
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "yellow": 1,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     },
+     {
+      "do": "SUMMON_ACCEL_SELF",
+      "pay": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  }
 ]

@@ -26,6 +26,7 @@ const FX_ACTIONS = {
         if (!t) { c.ctx.did = false; return; }
         got.push(t);
       }
+      c.ctx.bouncedN = got.length;
       for (const t of got) {
         const nx = c.opp.nexus.includes(t); bounceCard(c.opp, t, a.to);
         if (a.eachCore && !fieldList(c.opp).includes(t) && c.p.spirits.length) { const v = { do: 'VOID_TO_CARD', n: 1, to: 'anySpirit' }; if (actCan(c, v)) await actRun(c, v); }      // "for each target returned, a core from the Void to one of your Spirits"

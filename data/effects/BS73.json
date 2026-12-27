@@ -324,14 +324,45 @@
   "mechanics": [
    "Rekka Showdown"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can destroy an opposing Nexus.",
-   "[LV1][LV2][LV3] Rekka Showdown (When Attacks)",
-   "You can compare the BP of this Spirit with an opposing Spirit.",
-   "Destroy the targets with the same or lower BP, and when only the opposing target is destroyed, activate the following effect.",
-   "█ Until the next opposing End Step,  the opponent can't summon Cost 4 or less cards."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SHOWDOWN"
+     },
+     {
+      "do": "OPP_SUMMON_LOCK",
+      "costLe": 4,
+      "thruOpp": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
   ]
  },
  {

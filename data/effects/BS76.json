@@ -2442,11 +2442,73 @@
   "mechanics": [
    "Seal Flag Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{SF Advent|Butler Contract & C5 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) to the Life, stack this from the Hand onto your target Spirit/Nexus.",
-   "{{Seal|During Seal}} [LV1-2-3] Banner God-Army (When Advents) You can draw two cards. Then, you can summon a Purple \"Bannerace\"/\"God-King\" family card from your Hand/Trash, without paying the cost.",
-   "{{Seal|During Seal}} [LV2-3] Banner God Strike (Your Attack Step) While your \"Bannerace\"/\"God-King\" family Spirit is attacking, the opponent can't block unless they send a core from their Life to the Void."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Butler Contract",
+   "counterGe": 5,
+   "turn": "YOURS",
+   "seal": true,
+   "nexus": true,
+   "once": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2,
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "color": "purple",
+       "family": [
+        "Bannerace",
+        "God-King"
+       ]
+      },
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "life",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Bannerace",
+      "God-King"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "sealed": true
+    }
+   }
   ]
  },
  {
@@ -2479,11 +2541,83 @@
   "mechanics": [
    "Seal Flag Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{SF Advent|Gale Contract & C5 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) to the Life, stack this from the Hand onto your target Spirit/Nexus.",
-   "{{Seal|During Seal}} [LV1-2-3] Grand Twinkle Soar (When Attacks) By paying two costs, refresh this Spirit. When you've done so, during this battle, all your Spirits gain +5000 BP, and the opponent can't move any cores, besides , from their Field/Grandwalker Nexuses/Trash.",
-   "During Brave [LV2-3] (Your Attack Step) Unless the opponent exhausts two non-blocking Spirits they control, they can't block."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Gale Contract",
+   "counterGe": 5,
+   "turn": "YOURS",
+   "seal": true,
+   "nexus": true,
+   "once": true
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       },
+       {
+        "do": "BP_PLUS",
+        "n": 5000,
+        "to": "own",
+        "battle": true,
+        "if": {
+         "prev": true
+        }
+       },
+       {
+        "do": "OPP_CORES_FROZEN",
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "exhaust",
+    "n": 2,
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit"
+      },
+      {
+       "type": "Ultimate"
+      }
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "selfBraved": true
+    }
+   }
   ]
  },
  {
@@ -2503,12 +2637,98 @@
   "mechanics": [
    "Seal Flag Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{SF Advent|Glow Contract & C6 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) to the Life, stack this from the Hand onto your target Spirit/Nexus.",
-   "{{Burst|After your Life is reduced}} Summon this card without paying the cost, or Seal Flag Contract Advent it. Then, you can return up to two opposing Spirits/Ultimates/Nexuses to the deckbottom.",
-   "{{Seal|During Seal}} During Advent [LV1-2-3] (When Advents/Attacks) Once per turn, this Spirit can refresh.",
-   "[LV2-3] True Fortress This refreshed Spirit is unaffected by opposing effects."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Glow Contract",
+   "counterGe": 6,
+   "turn": "YOURS",
+   "seal": true,
+   "nexus": true,
+   "once": true
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "SUMMON_SELF"
+       }
+      ],
+      [
+       {
+        "do": "ADVENT_CARD",
+        "who": "self",
+        "onto": "any"
+       }
+      ]
+     ]
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "n": 2,
+     "upTo": true,
+     "to": "deckBottom",
+     "kind": "any",
+     "may": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "rf",
+    "if": {
+     "sealed": true,
+     "advented": true
+    }
+   },
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "rf",
+    "if": {
+     "sealed": true,
+     "advented": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "selfExhausted": false
+    }
+   }
   ]
  },
  {

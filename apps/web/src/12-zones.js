@@ -33,10 +33,12 @@ function openZoneModal(key, zone) {
       const rv = mine && humanCan() ? reviveTargets(p) : [];
       const ms = mine && humanCan() && isMainStep() ? p.soulState.filter(x => CARDS[x.id].mirage && CARDS[x.id].mirageNexus && CARDS[x.id].mirageNexus.soul && mirageUsable(p, x)) : [];      // v433 Mirage set from Soul State
       const ca = mine && humanCan() && isMainStep() ? cadvSources(p).filter(x => p.soulState.includes(x) && contractAdventTargets(p, x, 'main').length) : [];
-      if (rv.length || ca.length || ms.length) {
-        modal({ uiOnly: true, title: `${label} SOUL STATE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: rv.map(t => ({ label: `⚡ Revive: deploy ${CARDS[t.id].name}`, cls: 'primary', value: 'r' + t.uid, card: t.id, zone: 'Soul State' })).concat(ca.map(t => ({ label: `✨ Contract Advent: ${CARDS[t.id].name}`, cls: 'purple', value: 'c' + t.uid, card: t.id, zone: 'Soul State' }))).concat(ms.map(t => ({ label: `🌀 Set as Mirage: ${CARDS[t.id].name} (Pay ${CARDS[t.id].mirage.cost})`, cls: 'blue', value: 'm' + t.uid, card: t.id, zone: 'Soul State' }))).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
+      const sa = mine && humanCan() && isMainStep() ? p.soulState.flatMap(t => activatable(p, t, 'MAIN').map(x => ({ t, idx: x.idx, e: x.e }))) : [];      // Soul State effects to activate
+      if (rv.length || ca.length || ms.length || sa.length) {
+        modal({ uiOnly: true, title: `${label} SOUL STATE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: sa.map((x, i) => ({ label: `⚡ ${CARDS[x.t.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: 'a' + i, card: x.t.id, zone: 'Soul State' })).concat(rv.map(t => ({ label: `⚡ Revive: deploy ${CARDS[t.id].name}`, cls: 'primary', value: 'r' + t.uid, card: t.id, zone: 'Soul State' }))).concat(ca.map(t => ({ label: `✨ Contract Advent: ${CARDS[t.id].name}`, cls: 'purple', value: 'c' + t.uid, card: t.id, zone: 'Soul State' }))).concat(ms.map(t => ({ label: `🌀 Set as Mirage: ${CARDS[t.id].name} (Pay ${CARDS[t.id].mirage.cost})`, cls: 'blue', value: 'm' + t.uid, card: t.id, zone: 'Soul State' }))).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
           .then(async v => {
             if (typeof v !== 'string' || !humanCan()) return;
+            const s0 = v[0] === 'a' && sa[Number(v.slice(1))]; if (s0) { await sendIntent({ type: 'act', uid: s0.t.uid, idx: s0.idx }); return; }
             const m = ms.find(x => 'm' + x.uid === v); if (m) { await sendIntent({ type: 'mirage', uid: m.uid }); return; }
             const t = rv.find(x => 'r' + x.uid === v); if (t) { await sendIntent({ type: 'revive', uid: t.uid }); return; }
             const u = ca.find(x => 'c' + x.uid === v); if (u) await sendIntent({ type: 'cadvent', uid: u.uid });

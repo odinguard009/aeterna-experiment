@@ -1962,18 +1962,97 @@
  },
  {
   "id": "BS62-CP01",
-  "fxComplete": false,
-  "residual": [
-   "You can {{Contract Advent}} onto this card in Soul State. When you do, put any number of cores from your Field/Reserve onto the card that advents.",
-   "Contract Pre-advent / Spirit [LV1][LV2] (Opposing Attack Step)",
-   "When an opposing Spirit is exhausted, you can refresh a Spirit you control. Then, (Once per Turn: Same Name) your counter +3.",
-   "Contract Pre-advent / Spirit [LV1][LV2] Contract Armor: Red/Purple/Green + White/Blue",
-   "This Spirit is unaffected by opposing Red/Purple/Green Spirit/Brave/Nexus/Magic effects. While a \"Strikewurm\" is contract-advented onto this card, add White/Blue to this effect."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 5000
-  }
+  },
+  "effects": [
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "may": true
+     },
+     {
+      "do": "ONCE",
+      "key": "mc",
+      "sameName": true,
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "exSide": "opp",
+    "cause": "all",
+    "caSrc": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "from": {
+     "colors": [
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "selfIs": {
+      "name": [
+       "Strikewurm"
+      ]
+     },
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS62-CP02",

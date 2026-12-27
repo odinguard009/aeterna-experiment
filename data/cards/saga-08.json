@@ -4431,17 +4431,72 @@
   "mechanics": [
    "Twinkle Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Twinkle Seal}} (Your Attack Step) When stacking a card onto this Spirit via Advent, instead of sending your (Soul Core) to the Trash, you can send it to your Life.",
-   "[LV1][LV2][LV3] This Spirit can't be destroyed by effects, and when becoming a pre-Advent card, it can ignore the condition.",
-   "[LV1][LV2][LV3] Pyroxene Esoterica - Heaven (When Attacks) When your Field is Red symbols only & Three symbols or more, until the next (Opposing End Step), the opponent can't summon Cost 4 or less Spirit cards/Brave cards from their Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "CP"
+  "rcode": "CP",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_SEAL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "both": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_ANY",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_SUMMON_LOCK",
+      "costLe": 4,
+      "thruOpp": true,
+      "hand": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "onlySymbols": "red",
+     "symbolsOnGe": {
+      "color": "red",
+      "n": 3
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS40-CP02",
@@ -8320,17 +8375,74 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Machine Beast & Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "{{Burst|After an opposing Spirit/Ultimate attacks}} Summon this Spirit card without paying the cost. Or, stack it via Advent. When advents, return three opposing Spirits/Ultimates to the deckbottom in any order.",
-   "During Advent [LV2][LV3] Twinkle Fortress Your refreshed During Advent Spirits are unaffected by opposing effects."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "contractAdvent": {
+   "family": "Machine Beast",
+   "turn": "EITHER",
+   "costGe": 3
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "SUMMON_SELF"
+       }
+      ],
+      [
+       {
+        "do": "ADVENT_CARD",
+        "who": "self",
+        "onto": "any"
+       },
+       {
+        "do": "BOUNCE_OPP",
+        "n": 3,
+        "to": "deckBottom",
+        "kind": "any",
+        "match": {
+         "anyOf": [
+          {
+           "type": "Spirit"
+          },
+          {
+           "type": "Ultimate"
+          }
+         ]
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "advented": true,
+     "exhausted": false
+    },
+    "if": {
+     "advented": true
+    }
+   }
+  ]
  },
  {
   "id": "BS41-046",
@@ -10554,17 +10666,71 @@
   "mechanics": [
    "Twinkle Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Twinkle Seal}} (Your Attack Step) When stacking a card onto this Spirit via Advent, instead of sending your (Soul Core) to the Trash, you can send it to your Life.",
-   "[LV1][LV2][LV3] This Spirit can't be destroyed by effects, and when becoming a pre-Advent card, it can ignore the condition.",
-   "[LV1][LV2][LV3] Pyroxene Esoterica - Heaven When your Field is Blue symbols only & Three symbols or more, while your one-symbol Spirits are attacking, the opponent can't use Accel from the Hand."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "CP"
+  "rcode": "CP",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_SEAL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "both": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_ANY",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_ACCEL_LOCK",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "symbolsGe": 1,
+     "symbolsLe": 1
+    },
+    "if": {
+     "onlySymbols": "blue",
+     "symbolsOnGe": {
+      "color": "blue",
+      "n": 3
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS41-CP04",
@@ -11565,17 +11731,80 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Red & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this card from your Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents) Ignoring the \"BP+\" of Braves, destroy every opposing 10000 BP or less Spirit/Ultimate. Effects of Spirits/Ultimates destroyed by this effect can't activate.",
-   "[LV2] Flash - Consecutive Dominance (When Attacks) By discarding three of this Spirit's Red pre-advent cards, when this turn ends, (Your Turn) occurs one more time."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 5,
+   "color": [
+    "red"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "all": true,
+      "noBraveBp": true,
+      "noFx": true,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "selfAttacking": true
+    },
+    "cpuSkip": false,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_UNDER",
+       "n": 3,
+       "match": {
+        "color": "red"
+       }
+      },
+      "then": [
+       {
+        "do": "EXTRA_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS41-X02",
@@ -16668,33 +16897,63 @@
   "mechanics": [
    "Twinkle Trace"
   ],
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "bicon": [
+   "4"
+  ],
+  "rcode": "CP",
   "effects": [
    {
     "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
     "actions": [
      {
       "do": "DRAW",
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "actions": [
+     {
+      "do": "ADVENT_CARD",
+      "who": {
+       "color": "purple"
+      },
+      "onto": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_COST",
+    "to": "self",
+    "n": 6,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{twt|Purple}} (Start of Your Attack Step) If (Soul Core) on this Spirit, you can stack a Purple card from your Hand onto this Spirit via Advent.",
-   "[LV2][LV3] (Your Attack Step) When you're stacking a card via Advent, this Spirit can become Cost 6."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "bicon": [
-   "4"
-  ],
-  "rcode": "CP"
+  ]
  },
  {
   "id": "BS42-CP06",
@@ -17783,17 +18042,100 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] (When Advents/Attacks) By activating an Accel from your Hand/Field without paying the cost, refresh this Spirit.",
-   "During Advent [LV2][LV3] Flash - Twinkle Revolution (When Attacks) By discarding four \"Ancient Dragon\"/\"Magician\" family Spirit cards with the same cost from your Hand/Removed Zone, until the next activation of Twinkle Revolution, the opponent switch their order of (Refresh Step) and (Attack Step)."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "ACCEL_FREE"
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "ACCEL_FREE"
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "selfAttacking": true,
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_SAME_COST",
+       "n": 4,
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Ancient Dragon",
+         "Magician"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_STEP_ORDER"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS42-X06",
@@ -18788,17 +19130,63 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Death Dragon & Cost 5 or more|(Either Attack Step)}} By sending (Soul Core) to your Trash, stack this from your Hand onto your target Spirit.",
-   "After your Accel effect resolves, you can stack this Spirit card from the Hand onto your Spirits via Advent.",
-   "[LV2][LV3] Twinkle Spellbind (Opposing Turn) At the start of each opposing step, you can send a core from opposing Spirits/the opposing Reserve to their Trash. While this Spirit is During Advent, when any Spirit is depleted by this effect, send an opposing Life to their Trash."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "contractAdvent": {
+   "family": "Death Dragon",
+   "turn": "EITHER",
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "ACCEL_USED",
+    "actions": [
+     {
+      "do": "ADVENT_CARD",
+      "who": "self",
+      "onto": "any"
+     }
+    ],
+    "zone": "hand",
+    "optional": true
+   },
+   {
+    "trigger": "OPP_EACH_STEP",
+    "actions": [
+     {
+      "do": "DEPLETE_THEN",
+      "options": [
+       {
+        "do": "OPP_CORES_TO_TRASH",
+        "total": 1
+       },
+       {
+        "do": "OPP_RESERVE_CORES_TO_TRASH",
+        "n": 1
+       }
+      ],
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1,
+        "if": {
+         "advented": true
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS43-020",
@@ -19506,17 +19894,76 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Green & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
-   "When your \"Winged Beast\" family Spirit attacks, you can stack this Spirit card from your Hand onto that Spirit via Advent.",
-   "[LV2] Flash - Twinkle Soar (When Attacks) By paying two costs, refresh this Spirit. When you've done so, exhaust an opposing Spirit."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 5,
+   "color": [
+    "green"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "ADVENT_CARD",
+      "who": "self",
+      "onto": "subject"
+     }
+    ],
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Winged Beast"
+     ]
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "selfAttacking": true,
+     "selfExhausted": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       },
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1,
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS43-034",
@@ -22583,17 +23030,79 @@
   "mechanics": [
    "Twinkle Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Twinkle Seal}} (Your Attack Step) When stacking a card onto this Spirit via Advent, instead of sending your (Soul Core) to the Trash, you can send it to your Life.",
-   "[LV1][LV2][LV3] This Spirit can't be destroyed by effects, and when becoming a pre-Advent card, it can ignore the condition.",
-   "[LV1][LV2][LV3] Pyroxene Esoterica - Earth (When Attacks) When your Trash is White symbols only & Three symbols or more, by returning an opposing Burst to the deckbottom, refresh this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "CP"
+  "rcode": "CP",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_SEAL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "both": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_ANY",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_OPP_BURST",
+       "toBottom": true
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "trashSymbols": {
+      "color": "white",
+      "n": 3
+     },
+     "oppBurstSet": true
+    }
+   }
+  ]
  },
  {
   "id": "BS43-CP03",
@@ -24741,17 +25250,88 @@
   "mechanics": [
    "Hollow Sky"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Hollow Sky The number of cores on all opposing Spirits can't become three or more.",
-   "[LV1][LV2][LV3] (When Attacks) You can either summon a \"Vanity Deity\" family Spirit card from your Hand without paying the cost, or stack it onto your \"Deified General\" family Spirit via Advent, ignoring the condition.",
-   "[LV2][LV3] (Your Attack Step) When your Spirit attacks, unless the opponent sends two cores from their Spirits to the Void, they can't block."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_CAP",
+    "to": "opp",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "SUMMON_HAND",
+         "match": {
+          "type": "Spirit",
+          "family": [
+           "Vanity Deity"
+          ]
+         }
+        }
+       ],
+       [
+        {
+         "do": "ADVENT_CARD",
+         "who": {
+          "type": "Spirit",
+          "family": [
+           "Vanity Deity"
+          ]
+         },
+         "onto": {
+          "type": "Spirit",
+          "family": [
+           "Deified General"
+          ]
+         },
+         "any": true
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "coresVoid",
+    "n": 2,
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS43-X03",

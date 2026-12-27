@@ -2338,10 +2338,44 @@
   "mechanics": [
    "Enchain"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Enchain (When Attacks) The opponent chooses one among the following: Core Step/Draw Step/Main Step/Attack Step. On the next turn, the chosen step doesn't occur for the opponent. Each step of your Enchain can only be chosen once per game.",
-   "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Blue-only \"Astroblazer\"/\"Azure Contract\"/\"King Contract\" family Spirit attacks, activate this Spirit's Enchain."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_STEP_SKIP"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_STEP_SKIP"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Astroblazer",
+      "Azure Contract",
+      "King Contract"
+     ],
+     "color": "blue",
+     "mono": true
+    }
+   }
   ]
  },
  {

@@ -902,14 +902,7 @@
   "mechanics": [
    "Grand Skill"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While Braved, this Brave becomes Cost 0.",
-   "During Ultimate Brave (When Attacks)",
-   "When the opponent would activate their Burst, unless they pay three costs, they can't activate it.",
-   "During Nexus Brave {{gs|1}} Flash - (Either Attack Step)",
-   "(Send one core from this Nexus to the Void) Destroy an opposing Cost 3 or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 4000,
    "on": [
@@ -921,7 +914,59 @@
      "t": "N"
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_COST_ZERO",
+    "to": "self"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BURST_TAX",
+      "n": 3
+     }
+    ],
+    "braved": true,
+    "if": {
+     "selfIs": {
+      "type": "Ultimate"
+     }
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "nexusBrave": true,
+    "once": false,
+    "cost": {
+     "nexusToVoid": 1
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS48-090",

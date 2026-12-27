@@ -262,5 +262,92 @@
     }
    ]
   }
+ },
+ {
+  "id": "SD19-X01",
+  "fxComplete": true,
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "red"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "GRANT_FLAG",
+      "flag": "MUST_BLOCK",
+      "if": {
+       "utHit": true
+      }
+     },
+     {
+      "do": "GRANT_FX",
+      "to": "self",
+      "until": "battle",
+      "fx": {
+       "trigger": "ALLY_BLOCKED",
+       "actions": [
+        {
+         "do": "LIFE_TO_RESERVE",
+         "n": 1
+        }
+       ],
+       "self": true,
+       "if": {
+        "blockerIs": "Spirit"
+       }
+      },
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     4,
+     5
+    ],
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "CORE_ANY_FROM_ALLY",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "BP_TARGET",
+        "to": "self",
+        "n": 3000
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]

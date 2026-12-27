@@ -3912,14 +3912,7 @@
   "mechanics": [
    "Grand Skill"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While Braved, this Brave becomes Cost 0.",
-   "During Ultimate Brave (When Attacks)",
-   "When the opponent would activate their Burst, unless they pay three costs, they can't activate it.",
-   "During Nexus Brave {{gs|1}} Flash - (Either Attack Step)",
-   "(Send one core from this Nexus to the Void) Destroy an opposing Cost 3 or less Spirit/Ultimate."
-  ],
+  "fxComplete": true,
   "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
   "brave": {
    "bp": 4000,
@@ -3932,7 +3925,59 @@
      "t": "N"
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_COST_ZERO",
+    "to": "self"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BURST_TAX",
+      "n": 3
+     }
+    ],
+    "braved": true,
+    "if": {
+     "selfIs": {
+      "type": "Ultimate"
+     }
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "nexusBrave": true,
+    "once": false,
+    "cost": {
+     "nexusToVoid": 1
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS48-085",
@@ -12283,16 +12328,63 @@
   "mechanics": [
    "Clash X"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Clash X",
-   "Give all your Spirits: \"(When Attacks) Opposing Spirits/Ultimates must block, if possible.",
-   "Also, when the blocking Spirit/Ultimate is depleted/destroyed, send an opposing Life to the Trash.\"",
-   "[LV2][LV3] (Your Attack Step)",
-   "When you Advent onto this Spirit, you can summon this pre-Advent card, without paying the cost.",
-   "When you've done, during this turn, the Spirit which advented on this Spirit is treated as being During Advent."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "fx": {
+     "trigger": "ALLY_BATTLE_END",
+     "actions": [
+      {
+       "do": "OPP_LIFE_TO_TRASH",
+       "n": 1
+      }
+     ],
+     "self": true,
+     "if": {
+      "battleBlocked": true,
+      "foeLost": true
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "RESUMMON_UNDER",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS50-011",

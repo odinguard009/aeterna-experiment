@@ -57380,14 +57380,92 @@
   "image": "SD19-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Sumcon|You control one or more Red Spirits}}",
-   "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, the opponent must block if possible. However, Ultimates don't have to block. If blocked by an opposing Spirit, send an opposing Life to their Reserve. utb",
-   "[LV4][LV5] Flash - True-Awaken (When Attacks) By sending a core from Spirits you control to this Ultimate, this Ultimate gains +3000 BP."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "red"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "GRANT_FLAG",
+      "flag": "MUST_BLOCK",
+      "if": {
+       "utHit": true
+      }
+     },
+     {
+      "do": "GRANT_FX",
+      "to": "self",
+      "until": "battle",
+      "fx": {
+       "trigger": "ALLY_BLOCKED",
+       "actions": [
+        {
+         "do": "LIFE_TO_RESERVE",
+         "n": 1
+        }
+       ],
+       "self": true,
+       "if": {
+        "blockerIs": "Spirit"
+       }
+      },
+      "if": {
+       "utHit": true
+      }
+     }
+    ],
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     4,
+     5
+    ],
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "CORE_ANY_FROM_ALLY",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "BP_TARGET",
+        "to": "self",
+        "n": 3000
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "SD20-001",
@@ -69369,14 +69447,61 @@
   "image": "SD39-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] Twinkle Equip (When Advents) Target a family, and you can discard cards from your decktop until a Brave card with the targeted family is discarded. When you've done so, summon that card without paying the cost.",
-   "During Brave [LV2][LV3] (When Attacks) This Spirit is unaffected by opposing effects. At the end of the battle, once per turn, this Spirit can refresh."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "MILL_UNTIL_SUMMON",
+      "type": "Brave"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SELF_UNAFFECTED_TURN",
+      "battle": true
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "ONCE",
+        "key": "rf",
+        "then": [
+         {
+          "do": "REFRESH_SPIRIT",
+          "self": true,
+          "may": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "SD40-001",

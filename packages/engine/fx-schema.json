@@ -105,9 +105,11 @@
   "battleLifeHit",
   "bedsGe",
   "blockerBpLe",
+  "blockerIs",
   "blockerKeyword",
   "blockerTopLv",
   "blocksGe",
+  "bouncedGe",
   "braveHost",
   "burstSet",
   "byBattle",
@@ -139,6 +141,7 @@
   "handGe",
   "handLe",
   "handLeOpp",
+  "handSrc",
   "hasContract",
   "hasName",
   "hasNameAny",
@@ -150,6 +153,7 @@
   "legacyFam",
   "legacyGe",
   "legacyMatchGe",
+  "lifeBySelf",
   "lifeGe",
   "lifeLe",
   "lifeReduced",
@@ -241,8 +245,10 @@
   "teamsGe",
   "trashAllColor",
   "trashAllMatch",
+  "trashCoresGe",
   "trashGe",
   "trashNoEx",
+  "trashSymbols",
   "twoOf",
   "underCostGe",
   "underFamily",
@@ -396,7 +402,8 @@
   "RESUMMON_UNDER",
   "CORE_CAP",
   "OPP_ACCEL_LOCK",
-  "ADVENT_COST"
+  "ADVENT_COST",
+  "BRAVE_COST_ZERO"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -466,6 +473,7 @@
   "coresGe",
   "coresLe",
   "cost",
+  "costIf",
   "costIn",
   "costLe",
   "costLeCounters",
@@ -1088,6 +1096,17 @@
   "CAN_SUMMON_TURN": {
    "fields": []
   },
+  "CC_BREAK": {
+   "fields": [
+    "a",
+    "b",
+    "big",
+    "bpLe",
+    "pierce",
+    "pierceIf",
+    "small"
+   ]
+  },
   "CHANGE_BOUNCE_OPP": {
    "fields": [
     "noNexus",
@@ -1708,6 +1727,15 @@
   "EXHAUST_OWN": {
    "fields": [
     "match"
+   ]
+  },
+  "EXHAUST_OWN_AS": {
+   "fields": [
+    "bpLe",
+    "match",
+    "pierce",
+    "pierceIf",
+    "then"
    ]
   },
   "EXHAUST_OWN_NEXUS": {
@@ -2382,6 +2410,11 @@
     "thruOpp"
    ]
   },
+  "OPP_TRASH_TO_DECKTOP": {
+   "fields": [
+    "n"
+   ]
+  },
   "ORACLE_CORE": {
    "fields": [
     "max",
@@ -2931,7 +2964,9 @@
    ]
   },
   "SUMMON_ACCEL_SELF": {
-   "fields": []
+   "fields": [
+    "pay"
+   ]
   },
   "SUMMON_DISCARDED": {
    "fields": [
@@ -3002,7 +3037,8 @@
     "mark",
     "payN",
     "reduce",
-    "reduceAll"
+    "reduceAll",
+    "soul"
    ]
   },
   "SUMMON_TRASH_TOTAL": {
@@ -3123,6 +3159,11 @@
     "step"
    ]
   },
+  "TRASH_CORES_BACK": {
+   "fields": [
+    "summon"
+   ]
+  },
   "TRASH_CORES_PER_NEXUS": {
    "fields": [
     "family",
@@ -3173,6 +3214,14 @@
    "fields": [
     "costN",
     "match"
+   ]
+  },
+  "TRASH_TO_BOTTOM": {
+   "fields": [
+    "match",
+    "n",
+    "per",
+    "then"
    ]
   },
   "TRASH_TO_RESERVE": {

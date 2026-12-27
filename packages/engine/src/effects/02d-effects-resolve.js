@@ -426,12 +426,13 @@ function activatable(p, f, timing) {
   const inMir = !!G && p.mirage === f && !!f.mirage;      // v449 zone:'mirage' ACTIVATE: works only while this card is your set Mirage
   const inFM = !!G && (p.fieldMag || []).includes(f);      // v530 Field Flash: a Magic put onto your Field (zone:'field' ACTIVATE)
   const inHand = !!G && p.hand.includes(f);      // zone:'hand' ACTIVATE: "you can summon this card from the Hand"
+  const inSoul = !!G && p.soulState.includes(f);      // zone:'soul' ACTIVATE: a Contract card in the Soul State
   if (inHand && noHand(p)) return out;
-  if (!G || (!inTrash && !inMir && !inFM && !inHand && !fieldList(p).includes(f))) return out;
-  const opp = G.p[other(p.key)], L = inTrash || inMir || inFM || inHand ? 0 : lvNo(f);
+  if (!G || (!inTrash && !inMir && !inFM && !inHand && !inSoul && !fieldList(p).includes(f))) return out;
+  const opp = G.p[other(p.key)], L = inTrash || inMir || inFM || inHand || inSoul ? 0 : lvNo(f);
   if (!inTrash && card.type === 'Nexus' && nexusLocked(opp, f)) return out;      // NEXUS_LOCK
   actList(f).forEach(({ e, idx }) => {
-    if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'hand') !== inHand || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
+    if (e.trigger !== 'ACTIVATE' || (e.zone === 'trash') !== inTrash || (e.zone === 'hand') !== inHand || (e.zone === 'soul') !== inSoul || (e.zone === 'mirage') !== inMir || (e.zone === 'field') !== inFM) return;
     if (timing && !e.timing.includes(timing)) return;
     if (e.lv && !e.nexusBrave && !e.lv.includes(L)) return;
     if (e.oc && !ocActive(f)) return;
@@ -480,7 +481,7 @@ async function activateFx(p, f, idx) {
   io.view({ type: 'board' }); await wait(350); await flushBursts();
   return true;
 }
-const zoneActs = p => p.trash.concat(p.hand).filter(x => (CARDS[x.id].effects || []).some(e => e.trigger === 'ACTIVATE' && (e.zone === 'trash' || e.zone === 'hand')));      // cards outside the Field with an effect to activate
+const zoneActs = p => p.trash.concat(p.hand, p.soulState).filter(x => (CARDS[x.id].effects || []).some(e => e.trigger === 'ACTIVATE' && ['trash', 'hand', 'soul'].includes(e.zone)));      // cards outside the Field with an effect to activate
 async function cpuActivate(p) {
   for (let g = 0; g < 8 && !G.over; g++) {
     let did = false;

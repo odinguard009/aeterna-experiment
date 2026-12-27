@@ -1417,27 +1417,57 @@
   "mechanics": [
    "Twinkle Trace"
   ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2,
-     3
-    ],
     "actions": [
      {
       "do": "DRAW",
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "actions": [
+     {
+      "do": "ADVENT_CARD",
+      "who": {
+       "color": "purple"
+      },
+      "onto": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_COST",
+    "to": "self",
+    "n": 6,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{twt|Purple}} (Start of Your Attack Step) If (Soul Core) on this Spirit, you can stack a Purple card from your Hand onto this Spirit via Advent.",
-   "[LV2][LV3] (Your Attack Step) When you're stacking a card via Advent, this Spirit can become Cost 6."
   ]
  },
  {
@@ -1756,11 +1786,94 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2][LV3] (When Advents/Attacks) By activating an Accel from your Hand/Field without paying the cost, refresh this Spirit.",
-   "During Advent [LV2][LV3] Flash - Twinkle Revolution (When Attacks) By discarding four \"Ancient Dragon\"/\"Magician\" family Spirit cards with the same cost from your Hand/Removed Zone, until the next activation of Twinkle Revolution, the opponent switch their order of (Refresh Step) and (Attack Step)."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "ACCEL_FREE"
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "ACCEL_FREE"
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "selfAttacking": true,
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_SAME_COST",
+       "n": 4,
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Ancient Dragon",
+         "Magician"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "OPP_STEP_ORDER"
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {

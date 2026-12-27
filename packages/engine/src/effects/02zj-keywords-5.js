@@ -139,7 +139,7 @@ FX_ACTIONS.DEPLETE_THEN = { chk: a => kwKeys(a, ['options', 'then']) && Array.is
     const ok = a.options.filter(x => actCan(c, x)), was = c.opp.spirits.slice(); c.ctx.did = false; if (!ok.length) return; let x = ok[0];
     if (ok.length > 1 && !c.p.cpu) { const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: 'Choose one effect.', buttons: ok.map((o, i) => ({ label: cap(FX_ACTIONS[o.do].txt(o)), cls: i ? 'blue' : 'primary', value: i })) }, c.p.key); x = ok[v] || x; }
     if (!await subAct(c, x)) return; checkDepletion(c.opp);
-    if (was.some(s => !c.opp.spirits.includes(s))) for (const y of a.then) await subAct(c, y); c.ctx.did = true;
+    if (was.some(s => !c.opp.spirits.includes(s))) for (const y of a.then) if (!y.if || fxIf(c.p, c.opp, y.if, { ...c.ctx, selfInst: c.src })) await subAct(c, y); c.ctx.did = true;
   } };
 /* ACCEL_FREE: "activate an Accel from your Hand / Field without paying the cost"; the card then goes onto the Removed Zone (a Field card with its cores back to the Reserve) */
 const accelFree = c => c.p.hand.concat(c.p.spirits).flatMap(h => accelList(CARDS[h.id]).filter(({ e }) => fxIf(c.p, c.opp, e.if || {}, {}) && fxCan({ p: c.p, opp: c.opp, src: h, ctx: {} }, e)).map(({ e, idx }) => ({ h, e, idx })));

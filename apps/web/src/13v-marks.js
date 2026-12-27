@@ -101,7 +101,7 @@ function zoneGlow(key, zone) {
   const p = G.p.player;
   try {
     if (zone === 'trash') return isMainStep() && p.trash.some(t => activatable(p, t, 'MAIN').length);
-    if (zone === 'soul') return reviveTargets(p).length > 0 || (isMainStep() && (cadvSources(p).some(x => p.soulState.includes(x) && contractAdventTargets(p, x, 'main').length)
+    if (zone === 'soul') return reviveTargets(p).length > 0 || (isMainStep() && (p.soulState.some(t => activatable(p, t, 'MAIN').length) || cadvSources(p).some(x => p.soulState.includes(x) && contractAdventTargets(p, x, 'main').length)
       || p.soulState.some(x => CARDS[x.id].mirage && CARDS[x.id].mirageNexus && CARDS[x.id].mirageNexus.soul && mirageUsable(p, x))));
   } catch (e) { return false; }
   return false;

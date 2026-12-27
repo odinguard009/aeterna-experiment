@@ -6622,16 +6622,47 @@
   "mechanics": [
    "Rekka Showdown"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can destroy an opposing Nexus.",
-   "[LV1][LV2][LV3] Rekka Showdown (When Attacks)",
-   "You can compare the BP of this Spirit with an opposing Spirit.",
-   "Destroy the targets with the same or lower BP, and when only the opposing target is destroyed, activate the following effect.",
-   "█ Until the next opposing End Step,  the opponent can't summon Cost 4 or less cards."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SHOWDOWN"
+     },
+     {
+      "do": "OPP_SUMMON_LOCK",
+      "costLe": 4,
+      "thruOpp": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BS73-009",
@@ -27954,13 +27985,7 @@
   "mechanics": [
    "Knight Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "CArule",
-   "While you control no Spirits, this card becomes Cost 3.",
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - You can exhaust one of your \"Argent\". When you've done so, return an opposing Spirit/Ultimate with a cost equal or inferior to the target exhausted by this effect to the deckbottom, and once per turn, your counters +2.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] {{Armor|Red/White/Yellow|Knight}} All your \"Argent\" Spirits are unaffected by opposing Red/White/Yellow effects, and can block while exhausted."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "12"
@@ -27969,7 +27994,157 @@
   "overCount": {
    "count": 2,
    "bp": 5000
-  }
+  },
+  "costAlt": {
+   "cost": 3,
+   "if": {
+    "not": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit"
+     }
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "zone": "soul",
+    "once": false,
+    "actions": [
+     {
+      "do": "EXHAUST_OWN_AS",
+      "match": {
+       "name": [
+        "Argent"
+       ],
+       "notName": [
+        "Vif-Argent",
+        "Argentoll",
+        "Argent-Vixen"
+       ]
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "spirit",
+        "costLeSubject": true
+       },
+       {
+        "do": "ONCE",
+        "key": "c2",
+        "then": [
+         {
+          "do": "COUNTER",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "once": false,
+    "actions": [
+     {
+      "do": "EXHAUST_OWN_AS",
+      "match": {
+       "name": [
+        "Argent"
+       ],
+       "notName": [
+        "Vif-Argent",
+        "Argentoll",
+        "Argent-Vixen"
+       ]
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "spirit",
+        "costLeSubject": true
+       },
+       {
+        "do": "ONCE",
+        "key": "c2",
+        "then": [
+         {
+          "do": "COUNTER",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "name": [
+      "Argent"
+     ],
+     "notName": [
+      "Vif-Argent",
+      "Argentoll",
+      "Argent-Vixen"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "yellow"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "match": {
+     "name": [
+      "Argent"
+     ],
+     "notName": [
+      "Vif-Argent",
+      "Argentoll",
+      "Argent-Vixen"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
  },
  {
   "id": "BS75-CX03",
@@ -45748,17 +45923,98 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Barone\" & C6 or more|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] {{Armor|Red/Purple/White/Yellow|Illusive Ultra Heavy}}",
-   "This Spirit can't be blocked, and is unaffected by opposing Red/Purple/White/Yellow effects.",
-   "{{Unleash|2|Moon}} [LV1][LV2][LV3] (Either Attack Step)",
-   "When any Spirit/Ultimate exhausts, by sending two cores from any of your \"Barone\" Grandwalker Nexuses to any Spirit, during this turn, the opponent can't end the Turn/Attack Step via effects. Then, if it's not this Spirit which exhausts, you can refresh this Spirit."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "manifest": {
+   "name": "Contractor Barone",
+   "counterGe": 6,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white",
+      "yellow"
+     ]
+    }
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 2,
+       "name": "Barone",
+       "to": "spirit"
+      },
+      "then": [
+       {
+        "do": "OPP_NO_END_ATTACK_TURN"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "exSide": "any",
+    "cause": "all",
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "actions": [
+     {
+      "do": "REFRESH",
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "exSide": "any",
+    "cause": "all",
+    "other": true,
+    "if": {
+     "attackStep": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC50-XV01",

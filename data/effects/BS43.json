@@ -201,11 +201,57 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Death Dragon & Cost 5 or more|(Either Attack Step)}} By sending (Soul Core) to your Trash, stack this from your Hand onto your target Spirit.",
-   "After your Accel effect resolves, you can stack this Spirit card from the Hand onto your Spirits via Advent.",
-   "[LV2][LV3] Twinkle Spellbind (Opposing Turn) At the start of each opposing step, you can send a core from opposing Spirits/the opposing Reserve to their Trash. While this Spirit is During Advent, when any Spirit is depleted by this effect, send an opposing Life to their Trash."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Death Dragon",
+   "turn": "EITHER",
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "ACCEL_USED",
+    "actions": [
+     {
+      "do": "ADVENT_CARD",
+      "who": "self",
+      "onto": "any"
+     }
+    ],
+    "zone": "hand",
+    "optional": true
+   },
+   {
+    "trigger": "OPP_EACH_STEP",
+    "actions": [
+     {
+      "do": "DEPLETE_THEN",
+      "options": [
+       {
+        "do": "OPP_CORES_TO_TRASH",
+        "total": 1
+       },
+       {
+        "do": "OPP_RESERVE_CORES_TO_TRASH",
+        "n": 1
+       }
+      ],
+      "then": [
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "n": 1,
+        "if": {
+         "advented": true
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   }
   ]
  },
  {
@@ -444,11 +490,70 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Green & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
-   "When your \"Winged Beast\" family Spirit attacks, you can stack this Spirit card from your Hand onto that Spirit via Advent.",
-   "[LV2] Flash - Twinkle Soar (When Attacks) By paying two costs, refresh this Spirit. When you've done so, exhaust an opposing Spirit."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 5,
+   "color": [
+    "green"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "actions": [
+     {
+      "do": "ADVENT_CARD",
+      "who": "self",
+      "onto": "subject"
+     }
+    ],
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Winged Beast"
+     ]
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "selfAttacking": true,
+     "selfExhausted": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       },
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1,
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -1413,11 +1518,73 @@
   "mechanics": [
    "Twinkle Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Twinkle Seal}} (Your Attack Step) When stacking a card onto this Spirit via Advent, instead of sending your (Soul Core) to the Trash, you can send it to your Life.",
-   "[LV1][LV2][LV3] This Spirit can't be destroyed by effects, and when becoming a pre-Advent card, it can ignore the condition.",
-   "[LV1][LV2][LV3] Pyroxene Esoterica - Earth (When Attacks) When your Trash is White symbols only & Three symbols or more, by returning an opposing Burst to the deckbottom, refresh this Spirit."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_SEAL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "both": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_ANY",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_OPP_BURST",
+       "toBottom": true
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "trashSymbols": {
+      "color": "white",
+      "n": 3
+     },
+     "oppBurstSet": true
+    }
+   }
   ]
  },
  {
@@ -2007,11 +2174,82 @@
   "mechanics": [
    "Hollow Sky"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Hollow Sky The number of cores on all opposing Spirits can't become three or more.",
-   "[LV1][LV2][LV3] (When Attacks) You can either summon a \"Vanity Deity\" family Spirit card from your Hand without paying the cost, or stack it onto your \"Deified General\" family Spirit via Advent, ignoring the condition.",
-   "[LV2][LV3] (Your Attack Step) When your Spirit attacks, unless the opponent sends two cores from their Spirits to the Void, they can't block."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_CAP",
+    "to": "opp",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "n": 2
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "SUMMON_HAND",
+         "match": {
+          "type": "Spirit",
+          "family": [
+           "Vanity Deity"
+          ]
+         }
+        }
+       ],
+       [
+        {
+         "do": "ADVENT_CARD",
+         "who": {
+          "type": "Spirit",
+          "family": [
+           "Vanity Deity"
+          ]
+         },
+         "onto": {
+          "type": "Spirit",
+          "family": [
+           "Deified General"
+          ]
+         },
+         "any": true
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "kind": "coresVoid",
+    "n": 2,
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {

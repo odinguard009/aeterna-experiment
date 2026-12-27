@@ -50,14 +50,61 @@
   "mechanics": [
    "Clash X"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Clash X",
-   "Give all your Spirits: \"(When Attacks) Opposing Spirits/Ultimates must block, if possible.",
-   "Also, when the blocking Spirit/Ultimate is depleted/destroyed, send an opposing Life to the Trash.\"",
-   "[LV2][LV3] (Your Attack Step)",
-   "When you Advent onto this Spirit, you can summon this pre-Advent card, without paying the cost.",
-   "When you've done, during this turn, the Spirit which advented on this Spirit is treated as being During Advent."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "fx": {
+     "trigger": "ALLY_BATTLE_END",
+     "actions": [
+      {
+       "do": "OPP_LIFE_TO_TRASH",
+       "n": 1
+      }
+     ],
+     "self": true,
+     "if": {
+      "battleBlocked": true,
+      "foeLost": true
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "RESUMMON_UNDER",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {

@@ -788,11 +788,68 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Machine Beast & Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "{{Burst|After an opposing Spirit/Ultimate attacks}} Summon this Spirit card without paying the cost. Or, stack it via Advent. When advents, return three opposing Spirits/Ultimates to the deckbottom in any order.",
-   "During Advent [LV2][LV3] Twinkle Fortress Your refreshed During Advent Spirits are unaffected by opposing effects."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Machine Beast",
+   "turn": "EITHER",
+   "costGe": 3
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "SUMMON_SELF"
+       }
+      ],
+      [
+       {
+        "do": "ADVENT_CARD",
+        "who": "self",
+        "onto": "any"
+       },
+       {
+        "do": "BOUNCE_OPP",
+        "n": 3,
+        "to": "deckBottom",
+        "kind": "any",
+        "match": {
+         "anyOf": [
+          {
+           "type": "Spirit"
+          },
+          {
+           "type": "Ultimate"
+          }
+         ]
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "advented": true,
+     "exhausted": false
+    },
+    "if": {
+     "advented": true
+    }
+   }
   ]
  },
  {
@@ -1296,11 +1353,65 @@
   "mechanics": [
    "Twinkle Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Twinkle Seal}} (Your Attack Step) When stacking a card onto this Spirit via Advent, instead of sending your (Soul Core) to the Trash, you can send it to your Life.",
-   "[LV1][LV2][LV3] This Spirit can't be destroyed by effects, and when becoming a pre-Advent card, it can ignore the condition.",
-   "[LV1][LV2][LV3] Pyroxene Esoterica - Heaven When your Field is Blue symbols only & Three symbols or more, while your one-symbol Spirits are attacking, the opponent can't use Accel from the Hand."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_SEAL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "both": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ADVENT_ANY",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_ACCEL_LOCK",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "symbolsGe": 1,
+     "symbolsLe": 1
+    },
+    "if": {
+     "onlySymbols": "blue",
+     "symbolsOnGe": {
+      "color": "blue",
+      "n": 3
+     }
+    }
+   }
   ]
  },
  {
@@ -1624,11 +1735,74 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Advent|Red & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this card from your Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents) Ignoring the \"BP+\" of Braves, destroy every opposing 10000 BP or less Spirit/Ultimate. Effects of Spirits/Ultimates destroyed by this effect can't activate.",
-   "[LV2] Flash - Consecutive Dominance (When Attacks) By discarding three of this Spirit's Red pre-advent cards, when this turn ends, (Your Turn) occurs one more time."
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "*",
+   "turn": "EITHER",
+   "costGe": 5,
+   "color": [
+    "red"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "all": true,
+      "noBraveBp": true,
+      "noFx": true,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "selfAttacking": true
+    },
+    "cpuSkip": false,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DISCARD_UNDER",
+       "n": 3,
+       "match": {
+        "color": "red"
+       }
+      },
+      "then": [
+       {
+        "do": "EXTRA_TURN"
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {

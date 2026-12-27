@@ -1314,17 +1314,93 @@
  },
  {
   "id": "BS59-CP05",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Yellow Core))}}",
-   "Return a Yellow-only Spirit/Brave card from your Trash to the Hand. When you've done so, immediately end the battle. After this effect resolves, put this card face-up beside your Hand.",
-   "[LV1][LV2][LV3] Chaos Holy Life (When Attacks)",
-   "When blocked, and at the end of the battle, put a core from the Void to your Life.",
-   "[LV3] (Your Attack Step)",
-   "When this Spirit's effect increases your Life, you can send an opposing Life to the Reserve."
-  ],
+  "fxComplete": true,
   "mechanics": [
    "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 5,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "yellow": 3
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ],
+       "color": "yellow",
+       "mono": true
+      }
+     },
+     {
+      "do": "END_BATTLE_NOW",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "VOID_TO_LIFE",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "LIFE_UP",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "lifeBySelf": true
+    }
+   }
   ]
  },
  {
@@ -1675,10 +1751,66 @@
   "mechanics": [
    "Chrono-Count Break"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks) Once per turn, destroy an opposing Cost 8 or less Spirit. Then, return up to six \"Chrownos\" family cards from the Trash to your deckbottom, and for every three cards returned, increase your counters by +1. (Put a core from the Void to your Counter Area)",
-   "[LV2][LV3] {{C Count Break|3/6}} (When Attacks) By -3/-6 counters (send three/six cores from your Counter Area to the Void), when three cores are sent, return three cards from the opposing Trash to the opposing decktop; when six cores are sent, next turn doesn't occur for the opponent. This counter -6 can only be used once per game."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 8
+     },
+     {
+      "do": "TRASH_TO_BOTTOM",
+      "n": 6,
+      "match": {
+       "family": [
+        "Chrownos"
+       ]
+      },
+      "per": 3,
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "d"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CC_BREAK",
+      "a": 3,
+      "b": 6,
+      "small": [
+       {
+        "do": "OPP_TRASH_TO_DECKTOP",
+        "n": 3
+       }
+      ],
+      "big": [
+       {
+        "do": "OPP_SKIP_TURN"
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   }
   ]
  },
  {
