@@ -122,7 +122,7 @@ for (const screen of ['pc', 'phone']) {
     await page.waitForFunction(() => !document.querySelector('#ae-fx [class*="ae-a-"]'), null, { timeout: 5000 }).catch(() => {});
     const r = await page.evaluate(() => { BS.aeQueueReset(); const G = BS.G, gone = G.p.player.spirits[0]; G.p.player.spirits.splice(0, 1); BS.render();
       const die = document.querySelector('#ae-fx .ae-a-die'), dieA = die && die.getAnimations()[0], dieEnd = dieA ? (dieA.effect.getTiming().delay || 0) + dieA.effect.getTiming().duration : null;
-      const sl = G.p.player.spirits.map(f => document.querySelector(`[data-a="field"][data-v$=":${f.uid}"]`)).flatMap(e => e ? e.getAnimations() : []).map(a => a.effect.getTiming()).filter(t => t.fill === 'backwards');
+      const sl = G.p.player.spirits.map(f => document.querySelector(`[data-a="field"][data-v$=":${f.uid}"]`)).flatMap(e => e ? [...e.getAnimations(), ...(e.closest('.fslot,.slot') || e).getAnimations()] : []).map(a => a.effect.getTiming()).filter(t => t.fill === 'backwards');
       return { die: !!die, dieEnd, slides: sl.map(t => ({ delay: Math.round(t.delay), dur: Math.round(t.duration) })), gone: gone.uid }; });
     assert.ok(r.die, 'destroy fade ' + JSON.stringify(r));
     if (screen === 'pc') assert.equal(r.slides.length, 0, 'PC Field slots are fixed: the neighbours keep their place ' + JSON.stringify(r));
@@ -130,7 +130,7 @@ for (const screen of ['pc', 'phone']) {
     for (const x of r.slides) assert.ok(x.delay >= (r.dieEnd || 0) - 30, 'slide waits for the destroy fade ' + JSON.stringify(r));
     if (screen === 'phone') assert.ok(r.slides.every(x => x.dur >= 400), 'phone slide is the slower one ' + JSON.stringify(r));
     const off = await page.evaluate(() => { BS.SETTINGS.anim = 'off'; BS.aeQueueReset(); const G = BS.G; G.p.player.spirits.splice(0, 1); BS.render();
-      return G.p.player.spirits.map(f => document.querySelector(`[data-a="field"][data-v$=":${f.uid}"]`)).flatMap(e => e ? e.getAnimations() : []).length; });
+      return G.p.player.spirits.map(f => document.querySelector(`[data-a="field"][data-v$=":${f.uid}"]`)).flatMap(e => e ? [...e.getAnimations(), ...(e.closest('.fslot,.slot') || e).getAnimations()] : []).length; });
     assert.equal(off, 0, 'Off: no slide');
     assert.deepEqual(errors, []);
   });

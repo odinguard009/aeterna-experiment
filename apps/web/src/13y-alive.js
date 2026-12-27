@@ -12,7 +12,7 @@ function aliveRun(el, frames, opt) {
   if (!el || !el.animate) return null;
   const dur = ((opt && opt.duration) || 420) * spdF();
   const a = el.animate(frames, Object.assign({ duration: 420, easing: 'cubic-bezier(.2,.8,.3,1)' }, opt, { duration: dur, delay: aeSlot(dur), fill: 'backwards' }));
-  ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => ALIVE_ANIMS.delete(a); return a;
+  a.id = 'fx'; ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => ALIVE_ANIMS.delete(a); return a;
 }
 const fieldEl = uid => document.querySelector(`[data-a$="field"][data-v$=":${uid}"]`);
 function aliveBurst(r, color, big, ms) {
@@ -25,9 +25,9 @@ function animAlive(prev, now) {
     if (!o) {                                            // summon / deploy: drop in + light in the card's colour
       enterShow(uid, c, c.how, c.by, now.net ? !!now.key && now.key[c.k] === c.id : !!G && G.p[c.k].keySpirit === c.id);      // 13gd-enter.js
       const k = CARDS[c.id], col = k ? `var(--color-${(k.colors || [k.symbol])[0]})` : '';
-      aliveBurst(c.r, col, false, 500); continue;   // PF9 item 1: as long as the summon cue of its group, so the next group never starts under it (was 650). Revert: drop the 500
+      aliveBurst(anc(uid, c.r), col, false, 500); continue;   // PF9 item 1: as long as the summon cue of its group, so the next group never starts under it (was 650). Revert: drop the 500
     }
-    if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el, [{ scale: '1' }, { scale: '1.09', offset: .4 }, { scale: '1' }], { duration: 520 });
+    if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el && bodyOf(el), [{ scale: '1' }, { scale: '1.09', offset: .4 }, { scale: '1' }], { duration: 520 });
   }
   for (const k of ['player', 'opponent']) {              // Life hit: the Life box shakes
     if (!(now.life[k] < prev.life[k]) || FIGHT.shown === k) continue;
@@ -46,7 +46,7 @@ function aliveIdle() {
   document.documentElement.classList.toggle('anim-off', !SIM && animMode() === 'off');      // Off: the looping glows stand still too
   const host = $('view-playmat'), old = $('ae-idle');
   const on = !SIM && !!G && !G.over && animMode() === 'full' && host && host.classList.contains('active');
-  weather(on); if (!on) { if (old) old.remove(); return; }
+  $('ae-fx').classList.toggle('fx-cv', animMode() === 'full'); if (on) fxLoad(); weather(on); if (!on) { if (old) old.remove(); return; }
   if (old) return;
   const d = document.createElement('div'); d.id = 'ae-idle'; d.setAttribute('aria-hidden', 'true');
   d.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 83) % 100}%;--d:${9 + (i * 7) % 8}s;--w:${(i * 37) % 7 - 3}s;--s:${i % 2 ? 'var(--you)' : 'var(--cpu)'};--y:${i % 2 ? 1 : -1}"></i>`).join('');
