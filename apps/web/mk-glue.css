@@ -1060,3 +1060,8 @@ html.layout-pc .mk .dact .ab-in{grid-column:1/-1}
 .dfmt{display:flex;align-items:center;gap:10px;padding:2px 16px 8px}.dfmt .lbl{font-size:.78em;opacity:.8}.dfmt .seg{flex:1}.dfmt .seg button{flex:1}
 .dbox.off:not(.on){opacity:.55}
 @media (max-height:700px){.dfmt{padding:0 16px 2px}.dfmt .seg.mini{padding:1px}.dfmt .seg.mini button{min-height:0!important;height:24px!important}#db-deck .vchips{padding-bottom:4px}}
+
+/* v0.286.0: a slow light wanders over the lobby background (transform only; still with Animations Off or the reduced motion of the device) */
+.lob-bg{overflow:hidden}.lob-bg::after{content:"";position:absolute;left:-30%;top:-30%;width:90%;height:120%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--you) 20%,transparent),transparent);animation:lob-light 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes lob-light{to{transform:translate(90%,22%) scale(1.25)}}
+html.anim-off .lob-bg::after{animation:none}@media (prefers-reduced-motion:reduce){.lob-bg::after{animation:none}}
