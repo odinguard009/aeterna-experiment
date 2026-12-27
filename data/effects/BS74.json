@@ -1188,15 +1188,71 @@
   "mechanics": [
    "War Catalyze"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Your counter +1.",
-   "Then, you can reveal three cards from your decktop.",
-   "Among them, add a \"Houryokuin Kanetsugu\", and a Green Soul Burst card or \"Shellman\" family card to the Hand.",
-   "Discard any remaining cards.",
-   "[LV2] {{W Catl|Green}} (When Attacks)",
-   "By sending your , or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Houryokuin Kanetsugu"
+       ]
+      },
+      "also": {
+       "anyOf": [
+        {
+         "soulBurst": true,
+         "color": "green"
+        },
+        {
+         "family": [
+          "Shellman"
+         ]
+        }
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1. Then, you can reveal three cards from your decktop. Among them, add a \"Houryokuin Kanetsugu\", and a Green Soul Burst card or \"Shellman\" family card to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_OR_GW_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "soulBurst": true,
+        "colors": [
+         "green"
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+   }
   ]
  },
  {

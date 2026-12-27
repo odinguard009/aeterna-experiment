@@ -495,11 +495,61 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Nexus's (When Summoned/Deployed) effect resolves}} Destroy up to two Nexuses you or the opponent controls, and for each target destroyed, send up to one core, besides , from your Trash to your \"Primordial\" family Spirits. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] (Either Attack Step) Your \"Primordial\" family Spirits can't be returned to the Hand/Deck by opposing effects."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Primordial"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "raw": "Your \"Primordial\" family Spirits can't be returned to the Hand/Deck by opposing effects."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "DESTROY_NEXUS_ANY",
+     "n": 2,
+     "oneSide": true
+    },
+    {
+     "do": "TRASH_CORES_TO",
+     "n": 1,
+     "match": {
+      "family": [
+       "Primordial"
+      ],
+      "type": "Spirit"
+     },
+     "onlyCards": true,
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "Destroyed"
+      }
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS70-011",

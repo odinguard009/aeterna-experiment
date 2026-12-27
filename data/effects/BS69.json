@@ -2175,12 +2175,118 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
-   "[LV2][LV3] (Either Attack Step)",
-   "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "raw": "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "lathe",
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Devotee"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Puppet Beast"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave",
+       "Ultimate"
+      ],
+      "pay": true,
+      "reduceAll": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "lathe",
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Devotee"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Puppet Beast"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave",
+       "Ultimate"
+      ],
+      "pay": true,
+      "reduceAll": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
+   }
   ]
  },
  {

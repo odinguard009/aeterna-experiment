@@ -1410,10 +1410,68 @@
   "mechanics": [
    "Crush"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Crush (When Attacks/Blocks) Discard a number of cards equal to this Spirit's level from opposing decktop.",
-   "[LV2][LV3] (Either Attack Step) Once per turn, when any Cost 6 or more card is discarded/banished via your \"Opposing Deck Discarding/Banishing\" effects, this Spirit can refresh."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "lobs",
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "milledMatch": {
+      "costGe": 6
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "Once per turn, when any Cost 6 or more card is discarded/banished via your \"Opposing Deck Discarding/Banishing\" effects, this Spirit can refresh."
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "lobs",
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "milledMatch": {
+      "costGe": 6
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "Once per turn, when any Cost 6 or more card is discarded/banished via your \"Opposing Deck Discarding/Banishing\" effects, this Spirit can refresh."
+   }
   ]
  },
  {
@@ -1499,17 +1557,43 @@
      1,
      2
     ],
-    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 5,
+      "perLv": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 90000,
+      "if": {
+       "milledMatch": {
+        "hasBurst": true
+       }
+      }
+     }
+    ],
+    "raw": "During OC [LV1][LV2] Great Crush (When Attacks) For each LV this Spirit has, discard five cards from the opposing decktop, and when any card with Burst effects is discarded, destroy an opposing Spirit."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Wave Contract & C5 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "During OC [LV1][LV2] Great Crush (When Attacks) For each LV this Spirit has, discard five cards from the opposing decktop, and when any card with Burst effects is discarded, destroy an opposing Spirit."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 12,
    "bp": 12000
+  },
+  "contractAdvent": {
+   "family": "Wave Contract",
+   "counterGe": 5,
+   "turn": "YOURS"
   }
  },
  {
@@ -1734,10 +1818,55 @@
   "mechanics": [
    "Excite"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand.",
-   "[LV1] (When Summoned) Your counter +1. Then, you can reveal two cards from your decktop. Switch any number of \"Silver Zero\" family cards among them with cards in your Hand. Discard the revealed cards."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "lifeFx": "by",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Zero Contract"
+     ]
+    },
+    "if": {
+     "counterGe": 5
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SOUL_SWAP",
+      "n": 2,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ]
+      },
+      "rest": "trash",
+      "may": true,
+      "with": "hand"
+     }
+    ],
+    "raw": "Your counter +1. Then, you can reveal two cards from your decktop. Switch any number of \"Silver Zero\" family cards among them with cards in your Hand. Discard the revealed cards."
+   }
   ]
  },
  {
@@ -1831,6 +1960,49 @@
   "residual": [
    "{{mirage|Cost 2 ()}} During Set Once per turn, when opposing Spirits/Ultimates exhaust, draw a card.",
    "[LV1] Flash -(Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a card with \"Curse\"-named effects, your counter +1, and send a core from the opposing Field to the Reserve."
+  ]
+ },
+ {
+  "id": "BS67-074",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_ATTACK_LIFE",
+    "lv": [
+     1,
+     2
+    ],
+    "unblock": true,
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit",
+       "bpLe": 5000
+      },
+      {
+       "type": "Ultimate",
+       "bpLe": 8000
+      }
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "raw": "Neither player's Life can be reduced by the attacks of 5000 BP or less Spirits, 8000 BP or less Ultimates, and \"can't be blocked\" Spirits."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "handLe": 5
+    },
+    "raw": "While your Hand is five or less, your Hand is unaffected by opposing effects."
+   }
   ]
  },
  {

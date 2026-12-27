@@ -8,28 +8,28 @@
 |---|---|---|---|
 | ASSAULT | 107 | n |  |
 | BOUNCE_OPP | 3 | all, attackingOnly, blockedOnly, both, bpLe, bpLeOwnLv1, bpLeSelf, bpOrGe (+28) | 02j-effects-accel.js, 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02p-effects-shared-shapes.js (+3) |
-| DESTROY | 38 | all, banishOpt, blockingSelf, bpCounter, bpEqSelf, bpLe, bpLeAttacker, bpLeReturned (+40) | 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02t-effects-actions-opp.js, 02v-effects-lane-k.js (+4) |
+| DESTROY | 38 | all, banishOpt, blockingSelf, bpCounter, bpEqSelf, bpLe, bpLeAttacker, bpLeReturned (+41) | 02l-effects-invoke.js, 02m-effects-destroy-filters.js, 02t-effects-actions-opp.js, 02v-effects-lane-k.js (+5) |
 | EXHAUST_SELF | 105 |  |  |
 | REFRESH | 102 | battle, oncePerTurn, to, zeroDestroy, zeroRefresh | 02o-effects-battle-end.js, 02zd-generic-4.js |
-| SUMMON_HAND | 117 | allowBrave, costLe, costPerCounter, from, match, noFx, noTribute, pay (+3) | 02p-effects-shared-shapes.js |
+| SUMMON_HAND | 117 | allowBrave, costLe, costPerCounter, from, fullCost, many, match, noFx (+5) | 02p-effects-shared-shapes.js, 02zp-cards-288.js |
 | VOID_TO_CARD | 136 | match, n, orReserve, other, perCrushed, perDistinctSoul, perLegacy, perLv (+6) | 02n-effects-void-destinations.js, 02y-effects-khaos.js, 02zd-generic-4.js |
 
 ## effects/02e-effects-removed.js (12)
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| BP_MINUS | 44 | all, attackingOnly, battle, blockerOnly, drawBottom, drawN, ignoreImmune, n (+10) | 02l-effects-invoke.js, 02p-effects-shared-shapes.js, 02zd-generic-4.js |
-| CANT_BLOCK_OPP_ALL | 197 | costLe |  |
-| EXHAUST_EITHER | 67 | costLe, match |  |
-| EXHAUST_OPP | 30 | bpLe, coresLe, costLe, heavy, lv, n, nexus, noSoul (+4) | 02p-effects-shared-shapes.js, 02zb-generic-2.js |
-| HEAVY_EXHAUST_OPP | 55 | costLe, exhaustedOnly, fighting, n, nexus, oppChooses, per, perRemoved (+1) | 02p-effects-shared-shapes.js, 02y-effects-khaos.js, 02zb-generic-2.js |
-| NO_BURST_BATTLE | 169 | color |  |
-| OPP_CHOOSES_REMOVE_HAND | 94 | counterIfCostLe, n |  |
-| REMOVE_OPP_HAND | 81 | counterIfCostLe, n, toSize |  |
-| REMOVE_OPP_TRASH | 116 | all, n | 02y-effects-khaos.js |
-| SACRIFICE_RUMBLE | 206 |  |  |
-| SEND_REMOVED | 129 | armor, costLe, exhaustedOnly, match, n |  |
-| VOID_TO_MATCHING | 147 | all, counterIfFamily, exhausted, incNexus, match, other, targets |  |
+| BP_MINUS | 46 | all, attackingOnly, battle, blockerOnly, drawBottom, drawN, ignoreImmune, n (+10) | 02l-effects-invoke.js, 02p-effects-shared-shapes.js, 02zd-generic-4.js |
+| CANT_BLOCK_OPP_ALL | 199 | costLe |  |
+| EXHAUST_EITHER | 69 | costLe, match |  |
+| EXHAUST_OPP | 32 | bpLe, coresLe, costLe, heavy, lv, n, nexus, noSoul (+4) | 02p-effects-shared-shapes.js, 02zb-generic-2.js |
+| HEAVY_EXHAUST_OPP | 57 | costLe, exhaustedOnly, fighting, n, nexus, oppChooses, per, perRemoved (+1) | 02p-effects-shared-shapes.js, 02y-effects-khaos.js, 02zb-generic-2.js |
+| NO_BURST_BATTLE | 171 | color |  |
+| OPP_CHOOSES_REMOVE_HAND | 96 | counterIfCostLe, n |  |
+| REMOVE_OPP_HAND | 83 | counterIfCostLe, n, toSize |  |
+| REMOVE_OPP_TRASH | 118 | all, n | 02y-effects-khaos.js |
+| SACRIFICE_RUMBLE | 208 |  |  |
+| SEND_REMOVED | 131 | armor, costLe, exhaustedOnly, match, n |  |
+| VOID_TO_MATCHING | 149 | all, counterIfFamily, exhausted, incNexus, match, other, targets |  |
 
 ## effects/02f-effects-mill-discard.js (9)
 
@@ -41,7 +41,7 @@
 | DISCARD_HAND | 79 | match, n |  |
 | HAND_TO_BOTTOM | 115 | forced, n |  |
 | MILL | 57 | after, cores, counter, draw, family, n, put, toRemoved (+1) | 02zh-keywords-3.js, 02zj-keywords-5.js, 02zm-keywords-8.js |
-| MILL_OPP | 17 | each, n, perCounterMax, perDestroyedCost, perLostCores, perMatchSpirit, perOppHand, perOppMatch (+1) | 02v-effects-lane-k.js, 02z-effects-khaos2.js, 02zc-generic-3.js, 02zm-keywords-8.js |
+| MILL_OPP | 17 | each, n, perCounterMax, perDestroyedCost, perLostCores, perLv, perMatchSpirit, perOppHand (+2) | 02v-effects-lane-k.js, 02z-effects-khaos2.js, 02zc-generic-3.js, 02zm-keywords-8.js (+1) |
 | OPP_CORES_TO_RESERVE | 132 | allTargets, blockerOnly, both, coresLe, costLe, drawDepl, drawOne, drawPerDepleted (+20) | 02n-effects-void-destinations.js, 02zb-generic-2.js, 02zc-generic-3.js |
 | OPP_CORES_TO_TRASH | 30 | costLe, ignoreImmune, match, nexus, one, perSubjCost, toVoid, total (+1) |  |
 
@@ -167,7 +167,7 @@
 | CORE_TO_SELF | 52 | n | 02r-effects-actions-deck.js |
 | COUNTER | 14 | max, n, opp, perVoidSent | 02e-effects-removed.js, 02f-effects-mill-discard.js, 02r-effects-actions-deck.js, 02s-effects-actions-soul.js (+3) |
 | DEPLOY_SELF | 170 | fromTrash |  |
-| DEPLOY_TRASH | 125 | all, match, ownNexusLe |  |
+| DEPLOY_TRASH | 125 | all, many, match, ownNexusLe | 02zp-cards-288.js |
 | DRAW | 10 | all, battle, dbl, drawBottom, drawN, ignoreImmune, n, nLegacy (+10) | 02l-effects-invoke.js, 02t-effects-actions-opp.js, 02y-effects-khaos.js, 02zb-generic-2.js |
 | DRAW_UNTIL | 12 | n |  |
 | EXHAUST_OWN | 249 | match |  |
@@ -353,7 +353,7 @@
 | SOUL_CORE_TO_SELF | 70 |  |  |
 | SOUL_CORE_TO_TRASH | 66 |  |  |
 | SOUL_NO_PREVENT | 489 |  |  |
-| SOUL_SWAP | 9 | match, n, with |  |
+| SOUL_SWAP | 9 | match, n, rest, with | 02zp-cards-288.js |
 | SOUL_TO_DECKBOTTOM | 31 | match, n |  |
 | SUMMON_HAND_REMOVED | 138 | free, match |  |
 | SUMMON_MIRAGE_SELF | 513 |  |  |
@@ -380,7 +380,7 @@
 | DESTROY_NEXUS_FOR_OPP | 231 | unpreventableCounterGe |  |
 | DESTROY_OWN_NEXUS_FAMILY | 167 | family |  |
 | DESTROY_SELF_NEXUS | 415 |  |  |
-| DISCARD_FIELD_MAGIC | 184 | costLe | 02zb-generic-2.js |
+| DISCARD_FIELD_MAGIC | 184 | costLe, to | 02zb-generic-2.js, 02zp-cards-288.js |
 | DISCARD_HAND_FUNGAL_DRAW | 448 |  |  |
 | DISCARD_UNDER | 300 | any, ask, family, match, n | 02zi-keywords-4.js, 02zj-keywords-5.js |
 | EXHAUST_FUNGAL_BEDS | 364 | coresPer |  |
@@ -481,7 +481,7 @@
 | CANT_ATTACK_ALL | 380 | costGe |  |
 | COST_PLUS_TURN | 307 | match, n |  |
 | COUNTER_PAY | 246 | n | 02zk-keywords-6.js |
-| DESTROY_NEXUS_ANY | 55 | n, noFx |  |
+| DESTROY_NEXUS_ANY | 55 | n, noFx, oneSide | 02zp-cards-288.js |
 | DISCARD_THIS_MIRAGE | 233 |  |  |
 | EXHAUST_EACH_LV | 225 |  |  |
 | LIFE_LOCK_BATTLE | 143 |  |  |
@@ -499,14 +499,14 @@
 | PEEK_OPP_BURST | 94 |  |  |
 | REVEALED_TO_HAND | 138 |  |  |
 | REVEAL_OPP_TOP | 243 |  |  |
-| REVEAL_SET_MIRAGE | 319 | match, n, orHand, rest, swap |  |
+| REVEAL_SET_MIRAGE | 319 | match, n, orAdd, orHand, rest, swap | 02zp-cards-288.js |
 | SELF_CORES_TO_TRASH | 219 | n |  |
 | SELF_TO_MIRAGE | 334 |  |  |
 | SELF_TO_REMOVED | 44 |  |  |
 | SHOW_UP | 181 | match, stage | 02zm-keywords-8.js |
 | SUBJECT_BOOST | 221 | n, symbols, unblockable |  |
 | SUBJECT_COST_BATTLE | 275 | n |  |
-| SUMMON_THIS | 34 | countKeep, free, gw, mark, n, payN, reduce, reduceAll (+2) | 02ze-keywords.js, 02zh-keywords-3.js, 02zk-keywords-6.js, 02zl-keywords-7.js (+1) |
+| SUMMON_THIS | 34 | countKeep, free, gw, mark, n, payN, reduce, reduceAll (+2) | 02ze-keywords.js, 02zh-keywords-3.js, 02zk-keywords-6.js, 02zl-keywords-7.js (+2) |
 | TRASH_CORE_TO_COUNT | 235 |  |  |
 | TRASH_SOUL_TO_HAND | 223 | match |  |
 | TREAT_COLORLESS | 351 |  |  |

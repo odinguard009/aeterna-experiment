@@ -20,16 +20,17 @@ const BR_IDX = 200, GRANT_IDX = 300, CA_IDX = 400;
 /* fxEntries(f): the live effects of a card: 02zf */
 /* v189 "When your Nexuses, or your Spirits that are originally Nexuses are destroyed": only queue the event while a card on the Field hears it */
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED')) || zoneHears(G.p[other(p.key)], 'OPP_KILLED');
+let HAND_AT = null;      // {p, n}: the Hand of p as it was when the running action began (handSafe, 02e)
 let REV_BY = null;      // the colours of the effect that is revealing cards from the deck: card field revealAs (02zl)
 function fxMatch(card, m, inst) {
   if (REV_BY && card && card.revealAs && REV_BY.includes(card.revealAs.color)) { const was = REV_BY; REV_BY = null; try { return fxMatch(card, m, inst) || fxMatch(Object.assign({}, card, { type: card.revealAs.type, families: card.revealAs.families }), m, inst); } finally { REV_BY = was; } }
   if (REV_BY && card && card.deckCost != null && card.cost !== card.deckCost) return fxMatch(Object.assign({}, card, { cost: card.deckCost }), m);      // "the cost of this face-up card in your deck"
   if (m && m.anyOf) return m.anyOf.some(x => fxMatch(card, x, inst));      // v420 OR of match objects
-  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.notFamily && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.typeAny && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.contractAdvented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
+  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.notFamily && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.typeAny && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.contractAdvented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.grandwalker && !m.soulBurst)) return true;      // v214 originalNexus is not an empty match
   if (m.notName && [].concat(m.notName).some(n => n[0] === '=' ? card.name === n.slice(1) : card.name.toLowerCase().includes(n.toLowerCase()))) return false;      // "=Name": that exact name ([Name])
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
-  if ((m.notFamily || m.grandwalker || m.heavy || m.hasEx || m.viaDeckTurn || m.exact || m.contract || m.notExact || m.lvIn || m.manifest || m.contractAdvented != null) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
+  if ((m.notFamily || m.grandwalker || m.heavy || m.hasEx || m.viaDeckTurn || m.exact || m.contract || m.notExact || m.lvIn || m.manifest || m.soulBurst || m.contractAdvented != null) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
   if (m.notColor && [].concat(m.notColor).some(x => ccolors(card, inst).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
   if (m.mono === true && ccolors(card, inst).length !== 1) return false;
   if (m.color && ![].concat(m.color).some(x => ccolors(card, inst).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
@@ -97,7 +98,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.soulGe != null && !(owner.soulState.length >= c.soulGe)) return false;
   if (c.oppHandGe != null && !(opp.hand.length >= c.oppHandGe)) return false;
   if (c.handLeOpp != null && (owner.hand.length <= opp.hand.length) !== c.handLeOpp) return false;
-  if (c.handLe != null && !(owner.hand.length <= c.handLe)) return false;      // v0.166 "If your Hand is five or less"
+  if (c.handLe != null && !((HAND_AT && HAND_AT.p === owner ? HAND_AT.n : owner.hand.length) <= c.handLe)) return false;      // v0.166 "If your Hand is five or less"
   if (c.handGe != null && !(owner.hand.length >= c.handGe)) return false;
   if (c.voidGe != null && !(owner.void >= c.voidGe)) return false;
   if (c.controlName != null && ![].concat(c.controlName).some(n => fieldList(owner).some(f => condName(f).includes(String(n).toLowerCase())))) return false;

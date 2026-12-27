@@ -1089,15 +1089,54 @@
   "mechanics": [
    "Ultra Heavy Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal four cards from your decktop.",
-   "Among them, either add a White Nexus card to the Hand, or set an \"Armored Beast\" family Mirage card, without paying the cost.",
-   "When you do, return your originally set Mirage to the Hand.",
-   "Return any remaining cards to the deckbottom.",
-   "[LV2] {{Uha|Purple/Green}}",
-   "This Spirit is unaffected by opposing Purple/Green effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_SET_MIRAGE",
+      "n": 4,
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "orAdd": {
+       "type": "Nexus",
+       "color": "white"
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal four cards from your decktop. Among them, either add a White Nexus card to the Hand, or set an \"Armored Beast\" family Mirage card, without paying the cost. When you do, return your originally set Mirage to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "raw": "This Spirit is unaffected by opposing Purple/Green effects."
+   }
   ]
  },
  {

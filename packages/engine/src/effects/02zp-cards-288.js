@@ -40,3 +40,72 @@ STATIC_FLAGS.push('REMAIN_SWAP'); STATIC_PARSE.REMAIN_SWAP = (e, o) => { if (e.t
 /* condition killedBy {match}: the subject was destroyed by the effect of such a card */
 const FX_COND17 = { killedBy: { ok: hasMatch, is: (o, v, x) => { const s = x && (x.subject || x.victim); return !!s && !!s.killedBy && fxMatch(CARDS[s.killedBy], v); } } };
 Object.assign(FX_COND2, FX_COND17); FX_COND_KEYS.add('killedBy');
+
+/* ---- batch 2 ---- */
+/* REVEAL_SET_MIRAGE orAdd {match}: "either add a <orAdd> card among them to the Hand, or set a <match> Mirage": one of the two, not declined when one fits (Japanese text of BS66-033) */
+{ const X = FX_ACTIONS.REVEAL_SET_MIRAGE, { chk, txt, run } = X, rest = a => (({ orAdd, ...r }) => r)(a);
+  X.chk = a => (a.orAdd == null || (hasMatch(a.orAdd) && a.orHand == null && a.swap == null)) && chk(rest(a));
+  X.txt = a => txt(rest(a)) + (a.orAdd ? '; or add the other named card among them to your Hand instead' : '');
+  X.run = async (c, a) => { if (!a.orAdd) return run(c, a);
+    const p = c.p, nm = _pn(c); p.revealed = p.deck.splice(0, a.n); log(`${nm}: ${who(p)} ${p.cpu ? 'reveals' : 'reveal'} ${p.revealed.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' }); await revealedFx(p);
+    const set = x => !!CARDS[x.id].mirage && fxMatch(CARDS[x.id], a.match), t = await chooseCard(c, p.revealed.filter(x => set(x) || fxMatch(CARDS[x.id], a.orAdd)), `✨ ${nm}`, `Choose one revealed card: a Mirage is set without paying its cost${p.mirage ? ' (your set Mirage returns to the Hand)' : ''}, the other card is added to your Hand.`);
+    if (t) removeFrom(p.revealed, t); for (const x of p.revealed.splice(0)) (a.rest === 'trash' ? p.trash : p.deck).push(x);
+    if (t && set(t)) await setMirageFree(p, t); else if (t) { p.hand.push(t); handUp(p, 1); log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`); }
+    c.ctx.did = !!t; }; }
+/* DESTROY costLeDiscarded + ofMatch: "with a cost equal or inferior to one of the discarded <ofMatch> cards'" */
+{ const X = FX_ACTIONS.DESTROY, { chk, can, run } = X, rest = a => (({ ofMatch, ...r }) => r)(a), cost = (c, a) => { const L = (c.ctx.discarded || []).filter(x => fxMatch(CARDS[x.id], a.ofMatch)).map(x => CARDS[x.id].cost); c.ctx.discardedCost = L.length ? Math.max(...L) : null; };
+  X.chk = a => (a.ofMatch == null || (hasMatch(a.ofMatch) && a.costLeDiscarded === true)) && chk(rest(a));
+  X.can = (c, a) => { if (a && a.ofMatch) cost(c, a); return can(c, a && rest(a)); }; X.run = async (c, a) => { if (a.ofMatch) cost(c, a); return run(c, rest(a)); }; }
+/* MILL_OPP perLv: "for each LV this Spirit has, discard n cards" (Great Crush, which does not count as Crush) */
+{ const X = FX_ACTIONS.MILL_OPP, { chk, txt, run } = X, rest = a => (({ perLv, ...r }) => r)(a);
+  X.chk = a => (a.perLv == null || (a.perLv === true && kwKeys(a, ['n', 'perLv']))) && chk(rest(a)); X.txt = a => txt(rest(a)) + (a.perLv ? ' for each LV of this Spirit' : '');
+  X.run = async (c, a) => { if (!a.perLv) return run(c, a); if (!fieldList(c.p).includes(c.src)) { c.ctx.did = false; return; } c.ctx.crushed = null; await run(c, { do: 'MILL_OPP', n: a.n * lvNo(c.src) }); c.ctx.milled = c.ctx.crushed || []; }; }
+/* SOUL_SWAP rest:'trash': "discard the revealed cards" */
+{ const X = FX_ACTIONS.SOUL_SWAP, { chk, txt, run } = X, rest = a => (({ rest: _, ...r }) => r)(a);
+  X.chk = a => (a.rest == null || a.rest === 'trash') && chk(rest(a)); X.txt = a => a.rest ? txt(rest(a)).replace('return the revealed cards to the bottom of the Deck', 'discard the revealed cards') : txt(a);
+  X.run = async (c, a) => { if (!a.rest) return run(c, a); const p = c.p, had = p.deck.slice(a.n); await run(c, rest(a)); const L = p.deck.filter(x => !had.includes(x)); for (const x of L) { removeFrom(p.deck, x); p.trash.push(x); } if (L.length) log(`${_pn(c)}: ${L.length} revealed card${L.length === 1 ? ' is' : 's are'} discarded.`); io.view({ type: 'board' }); }; }
+/* read by attackLifeOff (02zd), field NO_ATTACK_LIFE unblock: also the attacks of "can't be blocked" Spirits */
+const cantBeBlocked = s => s.noBlockTurn === G.turnNo || (!!s.noBlockBtl && s.noBlockBtl === G.battleNo);
+/* SUMMON_THIS from the Mirage area: "you can summon this Mirage", paying the cost of the card, not its Mirage cost (official Q&A BS68-002) */
+{ const X = FX_ACTIONS.SUMMON_THIS, { can, run } = X, set = c => c.p.mirage === c.src && !!c.src.mirage;
+  X.can = (c, a) => set(c) ? canPlaceN(c.p, c.src, X.costN(c, a || {})) : can(c, a);
+  X.run = async (c, a) => { if (!set(c)) return run(c, a); c.ctx.did = false; if (!X.can(c, a)) return; const p = c.p, m = c.src;
+    p.mirage = null; m.mirage = false; m.thru = true; p.hand.push(m); if (await summonPaid(p, m, { costN: X.costN(c, a) })) { c.ctx.did = true; return; } removeFrom(p.hand, m); m.mirage = true; p.mirage = m; }; }
+/* DESTROY_NEXUS_ANY oneSide: "up to N Nexuses you or the opponent controls": all of one player (official Q&A BS70-010); per {type:'Destroyed'} reads how many went */
+{ const X = FX_ACTIONS.DESTROY_NEXUS_ANY, { chk, run, txt } = X, cands = X.cands, rest = a => (({ oneSide, ...r }) => r)(a);
+  X.chk = a => (a.oneSide == null || a.oneSide === true) && chk(rest(a)); X.txt = a => txt(a) + (a.oneSide ? ', all of the same player' : '');
+  X.run = async (c, a) => { if (!a.oneSide) return run(c, a); let k = 0, side = null;
+    for (let j = 0; j < a.n; j++) {
+      const L = cands(c).filter(t => !side || side.nexus.includes(t)); if (!L.length || (j && !await fxMore(c))) break;
+      const t = await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the Nexus to destroy (glowing).`); if (!t) break;
+      side = c.p.nexus.includes(t) ? c.p : c.opp; log(`${_nm(c)}: ${CARDS[t.id].name} is destroyed.`); removeNexus(side, t, 'destroyed'); k++; }
+    c.ctx.destroyedN = k; c.ctx.did = k > 0; io.view({ type: 'board' }); }; }
+/* DISCARD_FIELD_MAGIC to:'deckBottom': "return a Magic card on the opposing Field to the deckbottom" */
+{ const X = FX_ACTIONS.DISCARD_FIELD_MAGIC, { chk, txt, run } = X, rest = a => (({ to, ...r }) => r)(a);
+  X.chk = a => (a.to == null || a.to === 'deckBottom') && chk(rest(a)); X.txt = a => a.to ? 'return a Magic card on the opposing Field to the deckbottom' : txt(a);
+  X.run = async (c, a) => { const n = c.opp.fieldMag || [], was = n.slice(); await run(c, rest(a)); if (!a.to) return; const t = was.find(x => !n.includes(x)); if (t && removeFrom(c.opp.trash, t)) { c.opp.deck.push(t); log(`${CARDS[t.id].name} returns to the deckbottom instead.`); } }; }
+/* the pool is fixed when the effect starts: a card that one of the placed cards brings to the Hand is no target any more */
+async function placeMany(c, pool, ok, place, ask1) {
+  const left = pool.slice(); let k = 0;
+  while (left.length && !G.over) {
+    const L = left.filter(ok); if (!L.length) break;
+    const t = c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, `${ask1} (${k} so far). Skip to finish.`, true);
+    if (!t) break; removeFrom(left, t); if (await place(t)) k++;
+  }
+  c.ctx.did = k > 0; io.view({ type: 'board' });
+}
+/* SUMMON_HAND many + fullCost: "summon any number of <match> cards by paying their original costs" (no reduction). reduceAll: a Brave card has to be paid for too */
+{ const X = FX_ACTIONS.SUMMON_HAND, { chk, cands, run, txt } = X, rest = a => (({ many, fullCost, ...r }) => r)(a), zone = (c, t) => [c.p.hand, c.p.removed].find(z => z.includes(t));
+  X.chk = a => ((a.many == null && a.fullCost == null) || (a.many === true && a.fullCost === true && a.pay === true && ['hand', 'handOrRemoved'].includes(a.from))) && chk(rest(a));
+  X.txt = a => a.many ? `summon any number of matching cards from your Hand${a.from === 'handOrRemoved' ? '/Removed Zone' : ''} by paying their original costs` : txt(a);
+  const pool = (c, a) => c.p.hand.concat(a.from === 'handOrRemoved' && !removedLocked(c.p) ? c.p.removed : []).filter(t => !t.faceDown && fxMatch(CARDS[t.id], a.match)), full = c => t => !!zone(c, t) && canPlaceN(c.p, t, CARDS[t.id].cost);
+  X.cands = (c, a) => a.many ? pool(c, a).filter(full(c)) : cands(c, a).filter(t => !a.reduceAll || canPlaceN(c.p, t, reducedCost(CARDS[t.id])));
+  X.run = async (c, a) => a.many ? placeMany(c, pool(c, a), full(c), async t => { const z = zone(c, t), out = z !== c.p.hand; if (out) { removeFrom(z, t); t.thru = true; c.p.hand.push(t); } const ok = await summonPaid(c.p, t, { costN: CARDS[t.id].cost }); if (!ok && out) { removeFrom(c.p.hand, t); z.push(t); } return ok; }, 'Choose a card to summon by paying its original cost') : run(c, a); }
+/* DEPLOY_TRASH many: "deploy any number of <match> cards from your Hand/Trash" */
+{ const X = FX_ACTIONS.DEPLOY_TRASH, { chk, can, run, txt } = X, L = (c, a) => c.p.hand.concat(c.p.trash.filter(t => !trashLocked(t))).filter(t => CARDS[t.id].type === 'Nexus' && fxMatch(CARDS[t.id], a.match));
+  X.chk = a => a.many == null ? chk(a) : a.many === true && kwKeys(a, ['match', 'many']) && hasMatch(a.match); X.txt = a => a.many ? 'deploy any number of matching Nexus cards from your Hand/Trash without paying the costs' : txt(a);
+  X.can = (c, a) => a && a.many ? L(c, a).some(t => canPlaceFree(c.p, t)) : can(c, a);
+  X.run = async (c, a) => a.many ? placeMany(c, L(c, a), t => [c.p.hand, c.p.trash].some(z => z.includes(t)) && canPlaceFree(c.p, t), t => summonFree(c.p, t), 'Choose a Nexus card to deploy') : run(c, a); }
+/* STATIC SELF_REDUCTION {color, if}: "while ..., this card gains a <color> reduction symbol" (color 'all' = the six-colour one), read for the card itself wherever it is paid from */
+STATIC_FLAGS.push('SELF_REDUCTION'); STATIC_PARSE.SELF_REDUCTION = (e, o) => { if (e.color !== 'all' && !COLORS.includes(e.color)) return 'needs a "color"'; o.color = e.color; return null; };
+const selfReduction = (p, card) => (card.effects || []).filter(e => e.trigger === 'STATIC' && e.flag === 'SELF_REDUCTION' && fxIf(p, G.p[other(p.key)], e.if || {}, {})).map(e => e.color);

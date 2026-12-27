@@ -15,6 +15,7 @@ function fxMatchExtra(card, m, inst) {
   if (m.viaDeckTurn && !(inst && inst.viaDeck && inst.summonedTurn === G.turnNo)) return false;      // "summoned from the deck this turn"
   if (m.contractAdvented != null && !(inst && !!inst.caSrc === m.contractAdvented)) return false;      // under Contract Advent or not
   if (m.lvIn && !(inst && m.lvIn.includes(lvNo(inst)))) return false;
+  if (m.soulBurst && !isSoulBurst(card)) return false;      // "Soul Burst card"
   if (m.manifest && !card.manifest) return false;      // "with Manifest"
   return true;
 }

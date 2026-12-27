@@ -199,7 +199,7 @@ function noBlockActive(D) {
 }
 /* v0.40: STATIC EXTRA_REDUCTION of your Field cards ("all your Thunderive cards gain an extra yellow reduction symbol"): extra slots for the card being paid */
 function extraReduction(p, card) {
-  const out = []; if (!G) return out; const opp = G.p[other(p.key)];
+  if (!G) return []; const out = selfReduction(p, card), opp = G.p[other(p.key)];
   for (const src of fieldList(p)) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) {

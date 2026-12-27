@@ -1845,6 +1845,70 @@
   }
  },
  {
+  "id": "BS63-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OWN_DISCARD",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "match": {
+     "color": "blue"
+    },
+    "if": {
+     "discardedMatch": {
+      "family": [
+       "Azure Wave"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeDiscarded": true,
+      "ofMatch": {
+       "family": [
+        "Azure Wave"
+       ]
+      }
+     }
+    ],
+    "raw": "Once per turn, when “Azure Wave” family cards are discarded from your Hand by your Blue effect, destroy an opposing Spirit with a cost equal or inferior to one of the discarded cards'."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "discardedMatch": {
+        "family": [
+         "Azure Wave"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "Draw two cards, then discard two cards from your Hand. When this effect discards any “Azure Wave” family card, your counter +2."
+   }
+  ]
+ },
+ {
   "id": "BS63-070",
   "mechanics": [
    "AFO"

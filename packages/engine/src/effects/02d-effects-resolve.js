@@ -17,12 +17,12 @@ let runAct = async function (c, a) {
   c.ctx.did = true; newWave();
   const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; if (!by) G.rbFx = null; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true || c.ctx.noPrevent === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
   for (const s of G.p[other(c.p.key)].spirits) s.lvWas = lvIndex(s);      // the level before this effect: a card depleted by it leaves from that level (official Q&A of BS57-048)
-  const cw = coreWatchBegin(), hs = c.p.hand.slice();
+  const cw = coreWatchBegin(), hs = c.p.hand.slice(), ha = G.handAt; G.handAt = { player: G.p.player.hand.length, opponent: G.p.opponent.hand.length };
   a = disperse(c, a); const kg = await kageAll(c, a); if (kg) G.kageOnly = kg;
   try { await actRun(c, a);
     for (let k = 1; k < tp && !G.over; k++) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }
     if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
-  } finally { if (kg) G.kageOnly = null; G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
+  } finally { G.handAt = ha; if (kg) G.kageOnly = null; G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
   await coreWatchEnd(cw); await ownDiscardCheck(c, hs);
   return c.ctx.did !== false;
 };

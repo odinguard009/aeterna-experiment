@@ -300,7 +300,6 @@
     "BS67-XV05",
     "BS69-018",
     "BS70-008",
-    "BS70-010",
     "BS70-012",
     "BS70-028",
     "BS70-029",
@@ -333,7 +332,6 @@
     "BS71-CP01",
     "BS71-X07",
     "BS71-X08",
-    "BS72-016",
     "BS72-018",
     "BS72-019",
     "BS72-020",
@@ -383,7 +381,6 @@
     "BS67-XV05",
     "BS69-018",
     "BS70-008",
-    "BS70-010",
     "BS70-012",
     "BS70-028",
     "BS70-029",
@@ -416,7 +413,6 @@
     "BS71-CP01",
     "BS71-X07",
     "BS71-X08",
-    "BS72-016",
     "BS72-018",
     "BS72-019",
     "BS72-020",
@@ -1632,7 +1628,6 @@
    "deck_incomplete": [
     "BS69-018",
     "BS70-008",
-    "BS70-010",
     "BS70-012",
     "BS70-051",
     "BS70-052",
@@ -1659,7 +1654,6 @@
     "BS71-CP01",
     "BS71-X07",
     "BS71-X08",
-    "BS72-016",
     "BS72-018",
     "BS72-019",
     "BS72-020",
@@ -1997,7 +1991,6 @@
     "BS72-042",
     "BS72-073",
     "BS72-080",
-    "BS72-081",
     "BS72-X05",
     "BS73-037",
     "BS73-038",
@@ -2107,7 +2100,6 @@
     "BS72-042",
     "BS72-073",
     "BS72-080",
-    "BS72-081",
     "BS72-X05",
     "BS73-037",
     "BS73-038",
@@ -2350,7 +2342,6 @@
     "BS64-058",
     "BS67-004",
     "BS67-CP01",
-    "BS70-010",
     "BS71-001",
     "BS71-005",
     "BS71-007",
@@ -3284,7 +3275,6 @@
    "deck_incomplete": [
     "BS69-018",
     "BS70-008",
-    "BS70-010",
     "BS70-012",
     "BS70-051",
     "BS70-052",
@@ -3313,7 +3303,6 @@
     "BS71-CP01",
     "BS71-X07",
     "BS71-X08",
-    "BS72-016",
     "BS72-018",
     "BS72-019",
     "BS72-020",
@@ -3884,7 +3873,6 @@
     "SD66-RV001",
     "BS69-018",
     "BS70-008",
-    "BS70-010",
     "BS70-012",
     "BS70-051",
     "BS70-052",
@@ -3911,7 +3899,6 @@
     "BS71-CP01",
     "BS71-X07",
     "BS71-X08",
-    "BS72-016",
     "BS72-018",
     "BS72-019",
     "BS72-020",
@@ -5023,7 +5010,6 @@
     "BS68-082",
     "BS68-NX03",
     "BS68-X06",
-    "BS69-054",
     "BS69-075",
     "BS69-087",
     "BS69-X07",
@@ -5040,7 +5026,6 @@
     "BS68-082",
     "BS68-NX03",
     "BS68-X06",
-    "BS69-054",
     "BS69-075",
     "BS69-087",
     "BS69-X07",
@@ -5402,7 +5387,6 @@
     "BS63-054",
     "BS64-031",
     "BS64-042",
-    "BS66-033",
     "BS66-037",
     "BS66-065",
     "BS67-035",
@@ -5432,7 +5416,6 @@
     "BS63-054",
     "BS64-031",
     "BS64-042",
-    "BS66-033",
     "BS66-037",
     "BS66-065",
     "BS67-035",
@@ -6936,7 +6919,6 @@
     "BS64-056",
     "BS65-046",
     "BS66-RV003",
-    "BS67-056",
     "BS68-067",
     "BS69-013",
     "BS69-016",
@@ -7249,7 +7231,6 @@
     "BS64-056",
     "BS65-046",
     "BS66-RV003",
-    "BS67-056",
     "BS68-067",
     "BS69-013",
     "BS69-016",
@@ -20963,7 +20944,6 @@
     "BS60-065",
     "BS62-051",
     "BS62-063",
-    "BS63-069",
     "BS63-CP09",
     "BS64-062",
     "BS65-039",
@@ -20971,7 +20951,6 @@
     "SD65-X04",
     "BS66-049",
     "BS66-050",
-    "BS67-053",
     "BS67-062",
     "BS68-063",
     "BS68-064",
@@ -21005,7 +20984,6 @@
     "BS60-065",
     "BS62-051",
     "BS62-063",
-    "BS63-069",
     "BS63-CP09",
     "BS64-062",
     "BS65-039",
@@ -21013,7 +20991,6 @@
     "SD65-X04",
     "BS66-049",
     "BS66-050",
-    "BS67-053",
     "BS67-062",
     "BS68-063",
     "BS68-064",
@@ -21689,7 +21666,6 @@
     "BS64-058",
     "BS67-004",
     "BS67-CP01",
-    "BS70-010",
     "BS71-001",
     "BS71-005",
     "BS71-007",
@@ -24681,7 +24657,6 @@
     "BS72-042",
     "BS72-073",
     "BS72-080",
-    "BS72-081",
     "BS72-X05",
     "BS73-037",
     "BS73-038",
@@ -27466,7 +27441,7 @@
     "name": "The RotatingDiscCrab Lathe-Crab",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-057",
@@ -30706,7 +30681,7 @@
     "name": "The PrimordialWings Genocondor",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-012",
@@ -30944,7 +30919,7 @@
     "name": "Acid Slimy",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-017",
@@ -33071,7 +33046,7 @@
     "name": "Acid Slimy",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-017",
@@ -34095,7 +34070,7 @@
     "name": "Dream Ray",
     "type": "Magic",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS72-AX03",
@@ -34706,7 +34681,7 @@
     "name": "The PrimordialWings Genocondor",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-001",
@@ -39760,7 +39735,7 @@
     "name": "The RotatingDiscCrab Lathe-Crab",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-075",
@@ -41103,7 +41078,7 @@
     "name": "The ArmoredBird Obsidian Turkey",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-037",
@@ -42590,7 +42565,7 @@
     "name": "The BlueDragonArmorGiant BlueDrago",
     "type": "Spirit",
     "cost": 9,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS68-067",
@@ -48348,7 +48323,7 @@
     "name": "MercurBlade-Teardrop",
     "type": "Brave",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS67-068",
@@ -59204,7 +59179,7 @@
     "name": "The CrownFairy Clion",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-CP09",
@@ -59288,7 +59263,7 @@
     "name": "The GrandseaBeast Lobs-Manta",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS67-055",
