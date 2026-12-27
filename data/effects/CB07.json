@@ -65,5 +65,60 @@
    "During Brave (Opposing Attack Step)",
    "This Spirit can block opposing Spirits with \"can't be blocked\" effects."
   ]
+ },
+ {
+  "id": "CB07-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Rookie",
+      "Champion",
+      "Ultimate",
+      "Mega"
+     ]
+    },
+    "alsoAdvent": true,
+    "once": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "DISCARD_DESTROY_BP",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Rookie",
+        "Champion",
+        "Ultimate",
+        "Mega"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  }
 ]

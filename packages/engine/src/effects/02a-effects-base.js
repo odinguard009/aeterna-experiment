@@ -61,7 +61,7 @@ function fxMatch(card, m, inst) {
   if (m.keywordAny && !m.keywordAny.some(k => cardHasKeyword(card, k))) return false;
   if (m.noText) { const t = String(card.desc || card.text || '').trim(); if (t && t !== 'Vanilla card (no effect text).') return false; }      // v0.90 S1 'with no printed effects'
   if (!m.name && !m.family) return true;
-  return [].concat(m.name || []).some(n => (card.name + alsoNamed(card, inst)).toLowerCase().includes(n.toLowerCase())) || [].concat(m.family || []).some(n => cfam(card, inst).includes(n));
+  return [].concat(m.name || []).some(n => nameHas(card.name + alsoNamed(card, inst), n)) || [].concat(m.family || []).some(n => cfam(card, inst).includes(n));
 }
 /* v0.70 STATIC BLOCK_EXHAUSTED ("This Spirit can block while exhausted", usually inside a step window): an exhausted Spirit may still block */
 function oppAttackLock(p, s) {     

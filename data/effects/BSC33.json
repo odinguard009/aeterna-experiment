@@ -65,6 +65,65 @@
   ]
  },
  {
+  "id": "BSC33-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "grandwalker": true,
+       "coresLe": 3
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "pay": true,
+        "payN": 1,
+        "from": "hand",
+        "match": {
+         "type": "Spirit",
+         "familyAll": [
+          "Grand Style"
+         ],
+         "name": [
+          "Lycia Auth"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC33-039",
   "fxComplete": true,
   "effects": [

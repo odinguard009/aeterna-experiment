@@ -74,6 +74,78 @@
   ]
  },
  {
+  "id": "SD46-X02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "names": [
+       "Z",
+       "Steel"
+      ],
+      "gwCore": "red"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD46-X03",
   "fxComplete": false,
   "residual": [

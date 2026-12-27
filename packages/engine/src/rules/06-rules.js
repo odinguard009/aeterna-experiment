@@ -8,7 +8,7 @@ const isGW = f => { const k = CARDS[f.id]; return !!k && k.type === 'Nexus' && (
 const freeCores = f => isGW(f) ? 0 : f.cores;                   // normal cores of a card that the player may use or move
 const freeTotal = f => freeCores(f) + (f.soul && !isGW(f) ? 1 : 0);      // GW Nexus cores, Soul Core included, never pay (manual p. 25)
 const totalCores = i => i.cores + (i.soul ? 1 : 0);
-const reserveTotal = p => p.reserve.n + (p.reserve.soul ? 1 : 0);
+const reserveTotal = p => p.reserve.n + (p.reserve.soul ? 1 : 0) - taxView(p);
 const minCores = (card, p) => (isSpiritForm(card) ? card.levels[0].cores : 0) + (p ? lvCostRaise(p, card) : 0);      // p = who puts it on the Field: an LV cost raised this turn counts while summoning/deploying (official Q&A Q28907/Q28908)
 /* a card that stands on the Field as a Spirit: Spirits, and Braves that are not combined (Spirit form, manual p. 34). A Brave without level data can only be combined directly. */
 const isSpiritForm = card => !!card && (card.type === 'Spirit' || card.type === 'Ultimate' || (card.type === 'Brave' && card.levels.length > 0));

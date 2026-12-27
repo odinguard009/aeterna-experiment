@@ -841,9 +841,13 @@ Code: `02zi-keywords-4.js`; proof: `tests/unit/keywords_284c.test.mjs`.
 - Action field `pierce` may be a match object (`{costLe: 5}`, `{color: ['white']}`): "can't be prevented by the effects of opposing <match>".
 - `COUNTER opp: true` raises the opposing counter. `DESTROY_BRAVE loose: true` also takes a Brave that is not combined. `TRASH_CORES_TO withSoul: true` (with toSelf / toReserve): the text does not exclude the Soul Core. `DESTROY_TOTAL` sets the number read by `perDestroyed`.
 
-## Schema 701 (v0.284.0, engine only so far: no card uses these yet and they have no tests of their own)
-All in `packages/engine/src/effects/02zj-keywords-5.js`, each with a comment on its shape.
+## Schema 701 (v0.284.0)
+In `packages/engine/src/effects/02zj-keywords-5.js` and `02zk-keywords-6.js`, tested in `tests/unit/keywords_284c`, `_284d` and `_284e`, each with a comment on its shape.
 - Advent: action `ADVENT_CARD`; STATIC `ADVENT_SEAL`, `ADVENT_ANY`, `ADVENT_COST`, `RESUMMON_UNDER`; `DISCARD_UNDER {n, match}`; trigger `ACCEL_USED`.
 - Turns and steps: `EXTRA_TURN`, `OPP_SKIP_TURN`, `EXTRA_ATTACK_STEP`, `OPP_STEP_ORDER`, `OPP_STEP_SKIP`.
 - Cores and costs: STATIC `CORE_CAP`, `OPP_CORES_FROZEN`, `BURST_TAX`, `CORE_ANY_FROM_ALLY {n: 1}`, `NEXUS_CORES_TO_SELF {to: 'spirit'}`, `DEPLETE_THEN`, `DISCARD_SAME_COST`.
 - Other: `MILL_UNTIL_SUMMON`, `ACCEL_FREE`, STATIC `OPP_ACCEL_LOCK`, `NO_DESTROY_OPP {both}`, `UNAFFECTED {from: {lvIn}}`, `OPP_SUMMON_LOCK {thruOpp, hand}`, `EXHAUSTED_FX {cause: 'all'}` (attacks and blocks too), condition `trashSymbols`.
+- Battle: `REVEAL_LIFE_RESERVE {gwCore, miss}` (Bombardment), `FLASH_TAX {n}` (Clock Up), `LIFE_LIMIT {battle}`, `OPP_CORES_DOWN_TO {n, banish}` (Time Vent), `DISCARD_DESTROY_BP {match}` (Card Slash), `CC_BREAK`, `BOUNCE_OPP {perBrave}`.
+- Staying and coming back: STATIC `REMAIN_VOID {then}`, STATIC `IMMORTALITY {match}` (a Nexus too), `SUMMON_ACCEL_SELF`, `SUMMON_THIS {soul}`, `TRASH_CORES_BACK {summon}`.
+- Conditions `selfFighting`, `fieldOnly {n, color, with}`, `blockerIs`, `bouncedGe`, `handSrc`, `lifeBySelf`, `trashCoresGe`; card field `costPer {trash: true}`; `GRANT_FX {to: 'self'}`; `EXHAUST_OWN_AS {match, then}`; STATIC `BRAVE_COST_ZERO`.
+- Quoted names: `nameHas` (02zk) reads "Z", "Steel", "GodKing" and "Nether" by the Japanese names they stand for, not by every English word that contains them.

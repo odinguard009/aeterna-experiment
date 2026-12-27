@@ -93,6 +93,94 @@
   ]
  },
  {
+  "id": "BSC35-A016",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "LIFE_LIMIT",
+     "battle": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "SET_BURST",
+     "may": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Kamishiro Karen",
+      "Asuka Mirai"
+     ]
+    },
+    "if": {
+     "selfFighting": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "lmz",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "may": true,
+        "match": {
+         "name": [
+          "Kamishiro Karen"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "lmz",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "may": true,
+        "match": {
+         "name": [
+          "Kamishiro Karen"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC35-A017",
   "brave": {
    "bp": 2000,
@@ -110,6 +198,139 @@
   "residual": [
    "During Brave (When Attacks)",
    "You can reveal a card from your decktop. If that card is Cost 5 or less, this Spirit gains +3000 BP. If it is Cost 6 or more, send the (Soul Core) from your Trash to any \"Idol\" family Spirit you control. Add the revealed card to your Hand."
+  ]
+ },
+ {
+  "id": "BSC35-X01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rei-Ohba"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rei-Ohba"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "SELF_SOUL_TO",
+         "to": "trash"
+        },
+        "then": [
+         {
+          "do": "OPP_LIFE_TO_TRASH",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC35-XA02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Yuuki Aine",
+      "Minato Mio"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "family": "Idol"
+       }
+      }
+     },
+     {
+      "do": "DISCARD_OPP_BURST",
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "name": [
+         "Minato Mio"
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  }
 ]

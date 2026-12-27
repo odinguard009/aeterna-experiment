@@ -1,5 +1,62 @@
 [
  {
+  "id": "CB10-009",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "also": {
+    "when": "ALLY_ATTACK",
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Hyper Form"
+     ]
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     },
+     {
+      "do": "FLASH_TAX",
+      "n": 3
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "FLASH_TAX",
+      "n": 3
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB10-066",
   "brave": {
    "bp": 3000,
@@ -114,6 +171,60 @@
    "This Spirit can Brave with up to four \"Module\"-named Braves.",
    "During Brave (When Attacks/Blocks)",
    "At the end of battle, once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "CB10-XX01",
+  "fxComplete": true,
+  "costPer": {
+   "match": {
+    "familyAll": [
+     "Kamen",
+     "Mounted Warrior"
+    ]
+   },
+   "trash": true,
+   "n": 1,
+   "max": 13
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckTop",
+      "kind": "spirit"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_CORES_DOWN_TO",
+      "n": 4,
+      "banish": {
+       "n": 11,
+       "match": {
+        "family": [
+         "Kamen"
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   }
   ]
  }
 ]

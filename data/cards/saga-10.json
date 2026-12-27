@@ -28525,16 +28525,93 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Love Me Tear]",
-   "{{Burst|After an opposing Spirit attacks}}",
-   "During this battle, your Life can only be reduced by one. After this effect resolves, summon this card without paying the cost, and you can set a card with Burst effects from your Hand.",
-   "[LV2][LV3] Love Me Zone (When Attacks/Blocks)",
-   "All your \"Kamishiro Karen\"/\"Asuka Mirai\" are unaffected by opposing effects. Also, once per turn, you can refresh a \"Kamishiro Karen\" you control."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "LIFE_LIMIT",
+     "battle": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "SET_BURST",
+     "may": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Kamishiro Karen",
+      "Asuka Mirai"
+     ]
+    },
+    "if": {
+     "selfFighting": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "lmz",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "may": true,
+        "match": {
+         "name": [
+          "Kamishiro Karen"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "lmz",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "may": true,
+        "match": {
+         "name": [
+          "Kamishiro Karen"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC35-A017",
@@ -28693,16 +28770,78 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Shiny Hearts]",
-   "[LV1][LV2][LV3] Solo Stage",
-   "While (Soul Core) is on this Spirit, every \"Rei-Ohba\" you control can't be destroyed, nor be returned to the Hand/Deck from the Field by opposing effects.",
-   "[LV2][LV3] (When Attacks)",
-   "The opponent can't end the Attack Step via effects. At the end of battle, by sending (Soul Core) from this Spirit to the Trash, send up to two opposing Lives to the Trash."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rei-Ohba"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Rei-Ohba"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_NO_END_ATTACK_TURN"
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "SELF_SOUL_TO",
+         "to": "trash"
+        },
+        "then": [
+         {
+          "do": "OPP_LIFE_TO_TRASH",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC35-X02",
@@ -28932,16 +29071,65 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Pure Palette]",
-   "[LV1][LV2][LV3]",
-   "All your \"Yuuki Aine\"/\"Minato Mio\" are unaffected by opposing Spirit/Magic effects.",
-   "[LV2][LV3] Friendshipower (When Attacks)",
-   "For every two \"Idol\" family Spirits you control, this Spirit gains an extra Yellow symbol. Also, if you control any \"Minato Mio\", discard an opposing Burst."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Yuuki Aine",
+      "Minato Mio"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS",
+      "n": 1,
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "family": "Idol"
+       }
+      }
+     },
+     {
+      "do": "DISCARD_OPP_BURST",
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "name": [
+         "Minato Mio"
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC35-XA03",
@@ -33871,18 +34059,64 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your \"Hyper Form\"-named Spirit attacks, you can activate this set card, ignoring the Burst condition.",
-   "{{Burst|After your Spirit is destroyed by the Opponent}}",
-   "Draw two cards. After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] Hyper Clock Up (When Attacks/Blocks)",
-   "This Spirit can't be blocked. Also, when the opponent would use a Flash effect, unless they pay three extra costs, it can't be used."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "also": {
+    "when": "ALLY_ATTACK",
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "Hyper Form"
+     ]
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     },
+     {
+      "do": "FLASH_TAX",
+      "n": 3
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "FLASH_TAX",
+      "n": 3
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
   ]
  },
  {
@@ -37495,18 +37729,61 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, for each \"Kamen\" & \"Mounted Warrior\" family card in your Trash, this card's cost gets -1.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Return an opposing Spirit to the decktop.",
-   "[LV2][LV3] Time Vent (When Attacks)",
-   "By banishing 11 \"Kamen\" family cards from your Trash, the opponent sends their own cores to the Void until they have a total of four cores left on their Grandwalker Nexuses/Field/Reserve/Trash. Neither player's effects can prevent this effect."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "XX",
   "collab": [
    "Kamen Rider"
+  ],
+  "costPer": {
+   "match": {
+    "familyAll": [
+     "Kamen",
+     "Mounted Warrior"
+    ]
+   },
+   "trash": true,
+   "n": 1,
+   "max": 13
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckTop",
+      "kind": "spirit"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_CORES_DOWN_TO",
+      "n": 4,
+      "banish": {
+       "n": 11,
+       "match": {
+        "family": [
+         "Kamen"
+        ]
+       }
+      }
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true
+   }
   ]
  },
  {

@@ -74977,14 +74977,77 @@
   "image": "SD46-X02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned/Attacks) You can send this Spirit's (Soul Core) to the Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Grand Bombardment (When Attacks) You can reveal two cards from your decktop. For each \"Z\"/\"Steel\" among them, +1 core to any Red Grandwalker Nexus you control, and send an opposing Life to the Reserve. Add the revealed cards to the Hand.",
-   "[LV2][LV3] (When Attacks) Destroy an opposing 15000 BP or less Spirit."
-  ],
+  "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "names": [
+       "Z",
+       "Steel"
+      ],
+      "gwCore": "red"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "SD46-X03",

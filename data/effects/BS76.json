@@ -2405,18 +2405,13 @@
    "turn": "YOURS",
    "seal": true
   },
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "Z"
+  },
   "effects": [
    {
     "trigger": "ATTACKS",
-    "lv": [
-     1,
-     2,
-     3
-    ],
-    "if": {
-     "sealed": true
-    },
-    "optional": true,
     "actions": [
      {
       "do": "REVEAL_LIFE_RESERVE",
@@ -2428,13 +2423,49 @@
       ]
      }
     ],
-    "raw": "(Flash) SEAL MANIFEST \"Contractor Zeus\" & C6 or more (Your Turn): by sending your Soul Core from the Field/Reserve to the Life, pay one cost from the target to summon this card from the Hand. This card/Spirit is also treated as \"Z\". [During Seal][LV1-2-3] Thunder God Bombardment (When Attacks): you can reveal two cards from your decktop; among them, for each \"Zeus\"/\"Z\"/\"GodKing\", send an opposing Life to the Reserve. Add the revealed cards to the Hand. [LV2-3] Once per turn, when your Thunder God Bombardment doesn't reduce the opposing Life, you can refresh this Spirit."
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "names": [
+       "Zeus",
+       "Z",
+       "GodKing"
+      ],
+      "miss": [
+       {
+        "do": "ONCE",
+        "key": "tgb",
+        "then": [
+         {
+          "do": "REFRESH_SPIRIT",
+          "self": true,
+          "may": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
    }
-  ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit is also treated as \"Z\".",
-   "[LV2-3] Once per turn, when your Thunder God Bombardment doesn't reduce the opposing Life, you can refresh this Spirit."
   ]
  },
  {

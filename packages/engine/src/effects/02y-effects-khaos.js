@@ -223,7 +223,7 @@ function costPerCount(p, t) {
   if (t.if && !fxIf(p, o, t.if, {})) return 0;      // v691 "while ..., for each counter you have"
   if (t.counter) return p.count;
   if (t.soulState) return p.soulState.length;
-  if (t.match) return p[t.nexus ? 'nexus' : 'spirits'].filter(x => fxMatch(CARDS[x.id], t.match, x)).length;
+  if (t.match) return p[t.trash ? 'trash' : t.nexus ? 'nexus' : 'spirits'].filter(x => fxMatch(CARDS[x.id], t.match, x)).length;
   if (t.nexusTrash) return p.nexus.length + p.trash.concat(o.trash).filter(x => CARDS[x.id].type === 'Nexus').length;
   return p.spirits.filter(s => (CARDS[s.id].families || []).includes(t.family)).length;
 }

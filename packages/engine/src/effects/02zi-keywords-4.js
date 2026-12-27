@@ -109,7 +109,7 @@ FX_ACTIONS.OPP_NEXUS_ALL_TO = { chk: a => kwKeys(a, ['to', 'life']) && ['deckTop
   run: async (c, a) => { const L = FX_ACTIONS.OPP_NEXUS_ALL_TO.cands(c).slice(); let k = 0; for (const n of L) { bounceCard(c.opp, n, a.to); if (!c.opp.nexus.includes(n)) k++; } c.ctx.did = k > 0; io.view({ type: 'board' }); if (k && a.life) await FX_ACTIONS.LIFE_TO_RESERVE.run(c, { do: 'LIFE_TO_RESERVE', n: k }); } };
 /* REVEAL_LIFE_RESERVE.match {match}: the counted cards are those that match (Nova Cannon); only they go to the Hand, the rest to the deckbottom or decktop as printed is not needed: "add these cards to the Hand" */
 { const X = FX_ACTIONS.REVEAL_LIFE_RESERVE, { chk } = X; const names = Object.getOwnPropertyDescriptor(X, 'run').value;
-  X.chk = a => a.match ? hasMatch(a.match) && kwKeys(a, ['n', 'match']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 : chk(a);
+  X.chk = a => (a.miss == null || !parseActionList(a.miss).error) && (a.gwCore == null || typeof a.gwCore === 'string') && a.match ? hasMatch(a.match) && kwKeys(a, ['n', 'match', 'miss', 'gwCore']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 : chk(a);
   X.txt = (t => a => a.match ? `reveal ${a.n} cards from the top of your Deck; for each matching card, send an opposing Life to the Reserve; add the revealed cards to the Hand` : t(a))(X.txt);
   X.run = (c, a) => names(c, a); }
 /* CANT_BE_BLOCKED_BY.coresSelf: "can't be blocked by opposing Spirits / Ultimates with as many cores as this Spirit or fewer" */

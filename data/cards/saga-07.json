@@ -13491,14 +13491,84 @@
   "mechanics": [
    "Seal"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life.",
-   "{{Seal|During Seal}} [LV1][LV2][LV3] Bombardment (When Attacks) You can reveal two cards from your decktop. For each \"God-King\"/\"Ten Crown\" family Spirit card among them, send an opposing Life to their Reserve. Add the revealed cards to your Hand.",
-   "{{Seal|During Seal}} [LV2][LV3] When your Bombardment doesn't reduce the opposing life, during this turn, all your Red Spirits gain +10000 BP."
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King",
+        "Ten Crown"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "REVEAL_LIFE_RESERVE",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "God-King",
+        "Ten Crown"
+       ]
+      },
+      "miss": [
+       {
+        "do": "BP_PLUS",
+        "n": 10000,
+        "to": "own",
+        "match": {
+         "type": "Spirit",
+         "color": "red"
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "sealed": true
+    }
+   }
+  ]
  },
  {
   "id": "BS37-X02",
@@ -20001,14 +20071,44 @@
     "costGe": 3
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Triple Ultimate Trigger For each Ultimate-Trigger hit, send two cores from any opposing Spirits/Ultimates to the Trash.",
-   "Double Hit When it hits twice or more, send an opposing Life to the Trash.",
-   "Triple Hit When it hits thrice, discard two random cards from the opposing Hand. tutb"
-  ],
+  "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 3
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 2,
+      "if": {
+       "utHitsGe": 3
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS38-X03",

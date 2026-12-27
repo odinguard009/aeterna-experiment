@@ -1458,14 +1458,84 @@
   "mechanics": [
    "Dark Esoterica - Hell"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3]",
-   "When this Spirit is depleted/destroyed by opposing effects, by putting a core from the Void to this Spirit, it remains on the Field, exhausted.",
-   "Then, you can summon an \"Imaginary Beast\" family card from your Hand.",
-   "[LV2][LV3] deh (When Attacks)",
-   "Draw a card.",
-   "Or, if your Field and Trash are Yellow cards only & 5 cards or more, draw until you have five cards in Hand."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_VOID",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "then": [
+     {
+      "do": "SUMMON_HAND",
+      "pay": true,
+      "match": {
+       "family": [
+        "Imaginary Beast"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "not": {
+      "fieldOnly": {
+       "n": 5,
+       "color": "yellow",
+       "with": "trash"
+      }
+     }
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DRAW_UNTIL",
+         "n": 5
+        }
+       ],
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "fieldOnly": {
+      "n": 5,
+      "color": "yellow",
+      "with": "trash"
+     }
+    }
+   }
   ]
  },
  {

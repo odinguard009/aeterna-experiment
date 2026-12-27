@@ -2605,10 +2605,60 @@
   "mechanics": [
    "Nether Immortality"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{N Im|Devotee/Concluser}} (Either Attack Step) (Can't Stack: Nether Immortality) When your \"Devotee\"/\"Concluser\" family \"Nether\" is destroyed, you can deploy this card from the Trash.",
-   "[LV1] Flash - (Either Attack Step) By destroying this Nexus, send cores from an opposing Spirit/Ultimate to the Reserve until one core remains."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "match": {
+     "anyOf": [
+      {
+       "familyAll": [
+        "Devotee"
+       ],
+       "name": [
+        "Nether"
+       ]
+      },
+      {
+       "familyAll": [
+        "Concluser"
+       ],
+       "name": [
+        "Nether"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": false,
+      "cost": {
+       "do": "DESTROY_SELF_NEXUS"
+      },
+      "then": [
+       {
+        "do": "OPP_CORES_UNTIL_ONE"
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {

@@ -202,11 +202,10 @@ Object.assign(FX_ACTIONS, {
       const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top;
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
       await revealedFx(c.p);
-      const k = c.p.revealed.filter(x => a.match ? fxMatch(CARDS[x.id], a.match, x) : a.names.some(s => CARDS[x.id].name.includes(s))).length;
+      const k = c.p.revealed.filter(x => a.match ? fxMatch(CARDS[x.id], a.match, x) : a.names.some(s => nameHas(CARDS[x.id].name + alsoNamed(CARDS[x.id], x), s))).length;
       const got = c.p.revealed.splice(0); for (const x of got) c.p.hand.push(x); if (got.length) { handUp(c.p, got.length); log(`${nm}: ${got.length} revealed card${got.length === 1 ? '' : 's'} added to the Hand.`); }
-      c.ctx.did = k > 0;
-      let m = Math.min(k, c.opp.life); if (!m) return;
-      m = await lifeGuardFx(c.opp, m); if (!m) return;
+      c.ctx.did = k > 0; if (a.gwCore && k) await revealGwCore(c, a, k);
+      let m = Math.min(k, c.opp.life); if (m) m = await lifeGuardFx(c.opp, m); if (!m) { if (a.miss) for (const x of a.miss) await subAct(c, x); return; }
       await lifeTakeAsk(c.opp, m, 'reserve'); log(`${nm}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});

@@ -9,7 +9,9 @@ async function flashTiming(attKey, att, blk) {
   let passes = 0, turn = 0, plays = 0;      // rules: the window ends only after two passes in a row; FLASH_PLAY_CAP is a loop guard, not a rule (was 8 until 2026-11-09)
   while (passes < 2 && plays < FLASH_PLAY_CAP && !G.over) {
     const p = G.p[order[turn % 2]];
-    const ch = G.noFlash === p.key ? null : p.cpu ? cpuFlashChoice(p, attKey, att, blk) : await humanFlashChoice(p, attKey, att, blk);
+    const tax = flashTaxN(p); G.flashTaxView = tax ? { key: p.key, n: tax } : null;
+    const ch = G.noFlash === p.key || (tax && payRoom(p) < 0) ? null : p.cpu ? cpuFlashChoice(p, attKey, att, blk) : await humanFlashChoice(p, attKey, att, blk); G.flashTaxView = null;
+    if (ch && tax) await payFlashTax(p, ch, tax);
     if (ch && ch.cadv) { passes = 0; plays++; if (p.cpu) await doContractAdvent(p, ch.cadv, ch.target, 'flash'); else await humanContractAdvent(ch.cadv, 'flash'); } else if (ch && ch.manifest) { passes = 0; plays++; if (p.cpu) await doManifest(p, ch.manifest, ch.target, 'flash'); else await humanManifest(ch.manifest, 'flash'); } else if (ch && ch.hs) { passes = 0; plays++; await highSpeedSummon(p, ch.hs); } else if (ch && ch.accel) { passes = 0; plays++; await useAccel(p, ch.accel.inst, ch.accel.idx, ch.accel.plan, 'FLASH'); } else if (ch && ch.act) { passes = 0; plays++; await activateFx(p, ch.act.f, ch.act.idx); } else if (ch) { passes = 0; plays++; await castMagic(p, ch); io.view({ type: 'board' }); await wait(650); await flushBursts(); } else passes++;
     turn++;
     att = successor(G.p[attKey], att) || att; if (blk) blk = successor(G.p[other(attKey)], blk) || blk; G.attacker = att; if (blk) G.blocker = blk;
@@ -257,6 +259,7 @@ async function flushBursts() {                         // queued Bursts and even
     } else if (ev.type === 'OPP_DIED') {
       await fireFx(G.p[other(ev.key)], 'OPP_DIED', ev.inst, { wv: ev.wv, subject: ev.inst, bp: ev.bp });      // v192 "When opposing Spirits are destroyed"
     } else if (ev.type === 'DESTROYED') await fireFx(G.p[ev.key], 'DESTROYED', ev.inst, { subject: ev.inst, byOpp: !!ev.byOpp, byOppFx: !!ev.byOppFx, depl: !!ev.depl });
+    else if (ev.type === 'REMAIN_THEN') await remainThen(ev);
     else if (ev.type === 'IMMORTAL') await immortalOffer(G.p[ev.key], ev.inst);
     else if (ev.type === 'NEXUS_DOWN') await fireFx(G.p[ev.key], 'NEXUS_DOWN', ev.inst, {});
     else if (ev.type === 'OWN_RETURNED') await fireFx(G.p[ev.key], 'OWN_RETURNED', ev.inst, { subject: ev.subj });      // v453 "When your Spirit is returned to the Hand"

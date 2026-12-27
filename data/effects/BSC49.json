@@ -1841,12 +1841,66 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1]",
-   "All your Spirits/Braves can't be destroyed by opposing effects.",
-   "During Brave",
-   "This \"Concluser\"/\"Galaxian\" family Spirit gains: \"{{ia|Red/Blue}} This Spirit can't be blocked, and is unaffected by opposing Red/Blue Spirit/Brave/Nexus/Magic effects.\""
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Brave"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "braved": true,
+    "if": {
+     "selfIs": {
+      "family": [
+       "Concluser",
+       "Galaxian"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "selfIs": {
+      "family": [
+       "Concluser",
+       "Galaxian"
+      ]
+     }
+    }
+   }
   ]
  },
  {

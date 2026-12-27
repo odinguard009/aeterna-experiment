@@ -1983,11 +1983,41 @@
     "costGe": 3
    }
   },
-  "fxComplete": false,
-  "residual": [
-   "Triple Ultimate Trigger For each Ultimate-Trigger hit, send two cores from any opposing Spirits/Ultimates to the Trash.",
-   "Double Hit When it hits twice or more, send an opposing Life to the Trash.",
-   "Triple Hit When it hits thrice, discard two random cards from the opposing Hand. tutb"
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "ULT_TRIGGER",
+      "times": 3
+     },
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "UtHits"
+       }
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1,
+      "if": {
+       "utHitsGe": 2
+      }
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 2,
+      "if": {
+       "utHitsGe": 3
+      }
+     }
+    ]
+   }
   ]
  },
  {

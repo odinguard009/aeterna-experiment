@@ -23887,16 +23887,86 @@
   "mechanics": [
    "Dark Esoterica - Hell"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3]",
-   "When this Spirit is depleted/destroyed by opposing effects, by putting a core from the Void to this Spirit, it remains on the Field, exhausted.",
-   "Then, you can summon an \"Imaginary Beast\" family card from your Hand.",
-   "[LV2][LV3] deh (When Attacks)",
-   "Draw a card.",
-   "Or, if your Field and Trash are Yellow cards only & 5 cards or more, draw until you have five cards in Hand."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_VOID",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "then": [
+     {
+      "do": "SUMMON_HAND",
+      "pay": true,
+      "match": {
+       "family": [
+        "Imaginary Beast"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "not": {
+      "fieldOnly": {
+       "n": 5,
+       "color": "yellow",
+       "with": "trash"
+      }
+     }
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DRAW_UNTIL",
+         "n": 5
+        }
+       ],
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "fieldOnly": {
+      "n": 5,
+      "color": "yellow",
+      "with": "trash"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BS47-X06",
@@ -28034,16 +28104,64 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Grand Siesta]",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Put one core from the Void to any Grandwalker Nexus with three or less cores you control.",
-   "[LV1][LV2][LV3] Grand Stage (When Attacks)",
-   "By returning this Spirit to your Hand, pay one cost to summon a \"Grand Style\" family \"Lycia Auth\" from your Hand."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "grandwalker": true,
+       "coresLe": 3
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_TO_HAND"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "pay": true,
+        "payN": 1,
+        "from": "hand",
+        "match": {
+         "type": "Spirit",
+         "familyAll": [
+          "Grand Style"
+         ],
+         "name": [
+          "Lycia Auth"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC33-039",
@@ -39919,17 +40037,62 @@
   "bicon": [
    "5"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "When your \"Rookie\"/\"Champion\"/\"Ultimate\"/\"Mega\" family Spirit is summoned/advents, you can draw a card. This effect can only be used once per turn.",
-   "[LV2] Flash - Card Slash",
-   "Discard one \"Rookie\"/\"Champion\"/\"Ultimate\"/\"Mega\" family Spirit card from your Hand. Destroy an opposing Spirit/Ultimate with BP equal or inferior to the LV1 BP of the discarded card."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
   "collab": [
    "Digimon"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Rookie",
+      "Champion",
+      "Ultimate",
+      "Mega"
+     ]
+    },
+    "alsoAdvent": true,
+    "once": true
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "DISCARD_DESTROY_BP",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Rookie",
+        "Champion",
+        "Ultimate",
+        "Mega"
+       ]
+      }
+     }
+    ]
+   }
   ]
  },
  {

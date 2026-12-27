@@ -35,7 +35,7 @@ HEAD_RE, hasHead, fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 ## packages/engine/src/effects/02b-effects-actions.js (159 lines, ~7.4k tokens)
 DESTROY_LIMITS, FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (399 lines, ~15k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (393 lines, ~14.8k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
 ## packages/engine/src/effects/02d-effects-resolve.js (524 lines, ~12.9k tokens)
@@ -86,7 +86,7 @@ voidCore
 ## packages/engine/src/effects/02s-effects-actions-soul.js (274 lines, ~8.1k tokens)
 trashSoulToo, leaveHook, sealHolder
 
-## packages/engine/src/effects/02t-effects-actions-opp.js (341 lines, ~10k tokens)
+## packages/engine/src/effects/02t-effects-actions-opp.js (340 lines, ~10.1k tokens)
 dtBoost, lifeGuardFx
 
 ## packages/engine/src/effects/02u-effects-form-change.js (58 lines, ~2k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
@@ -131,14 +131,14 @@ advKey, advUsed, advNamed, oppSoulAt, ownSoulAt, fieldSpare, overTargets, overPa
 ## packages/engine/src/effects/02zh-keywords-3.js (100 lines, ~3.1k tokens)
 teamCount, FX_COND5, _clBusy, coreLocked, laterFx, bravedLater, attackAgain, noHand
 
-## packages/engine/src/effects/02zi-keywords-4.js (122 lines, ~3.9k tokens)
+## packages/engine/src/effects/02zi-keywords-4.js (122 lines, ~4k tokens)
 GIVE_IDS, giveIds, TAX_MORE, voidPool, taxesOn, eachStepFx, fieldMagN, FX_COND6, nexusCostLock
 
 ## packages/engine/src/effects/02zj-keywords-5.js (171 lines, ~5.9k tokens)
 ADV_FX, advAny, isAdvented, twinkleSeal, advCardPairs, resummonUnder, nextSeat, extraAttack, coreFrozen, coresFrozen, coreCap, burstTaxN, payBurstTax, stepOff, oddPlan, oddStep, oddBody, exhByBattle, fxSafe, accelHandLock, FX_COND7, accelFree, sameCostSets, advCost
 
-## packages/engine/src/effects/02zk-keywords-6.js (74 lines, ~2.8k tokens)
-braveCost0, costIfOK, FX_COND8
+## packages/engine/src/effects/02zk-keywords-6.js (126 lines, ~5.4k tokens)
+braveCost0, costIfOK, FX_COND8, revealGwCore, taxView, flashTaxN, payRoom, payFlashTax, FX_COND9, remainThen, coreSpots, NAME_SETS, nameHas
 
 ## packages/engine/src/core/03-imported-cards.js (280 lines, ~10.1k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
@@ -188,7 +188,7 @@ burstWhenOf, NUM_WORD, textDataScreen
 ## packages/engine/src/rules/07-turn.js (115 lines, ~2.6k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, startMain, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (281 lines, ~8k tokens) — BATTLE
+## packages/engine/src/rules/08-battle.js (284 lines, ~8k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, lifeFxHit, maybeBurst, lifeFlashDiscard, burstKindLocked, maybeBurst1, burstFlash, flushBursts
 
 ## packages/engine/src/cpu/09-cpu.js (185 lines, ~3.5k tokens) — CPU
