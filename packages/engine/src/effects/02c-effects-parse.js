@@ -11,6 +11,7 @@ async function summonFree(p, inst, opts) {           // summon/deploy without pa
   const card = CARDS[inst.id];
   if (freeSummonLocked(p, inst)) { log(`${card.name}: its original cost must be paid to be summoned.`); return summonPaid(p, inst, { ...opts, costN: card.cost }); }
   trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;  // v614 "if summoned from the deck" (revealed/discarded decktop summons mark p.deckSum)
+  inst.how = opts && opts.manifest ? 'manifest' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : cameFrom(p, inst) || (inst.viaDeck ? 'deck' : 'free');
   inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.trash, inst); removeFrom(p.standby, inst); inst.inSoulState = false; inst.fxUsed = {}; if (p.limbo === inst) p.limbo = null;  // a Burst card that is summoned leaves the resolving zone
   inst.viaFC = !!(opts && opts.formChange); inst.viaHS = false; inst.legacyN = 0; inst.viaFx = true; if (opts && opts.viaShaman) inst.viaShamanTurn = G.turnNo;  // v201 Shamanism summon mark
   inst.showBy = (opts && opts.showBy) || null; inst.viaKind = opts && opts.manifest ? 'mani' : inst.showBy ? 'show' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : null; inst.soulPaid = false; inst.soulLost = false; inst.mirage = false; inst.cores = 0; inst.soul = false; inst.exhausted = !!(opts && opts.exhausted); inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
@@ -49,7 +50,7 @@ async function tributePay(p, inst, by) {      // v0.182 Tribute: after the cost 
   if (!k.tribute || !L.length) return;
   const safe = s => !s.exhausted && flagActive(p, 'TRIBUTE_SAFE', s), s = p.cpu ? L.slice().sort((a, b) => (Number(safe(b)) - Number(safe(a))) || totalCores(a) - totalCores(b))[0] : await chooseCard({ p }, L, 'Tribute', `Send all cores from one of your Spirits to the ${k.tribute.to === 'void' ? 'Void' : 'Trash'}.`, false);
   if (safe(s)) { s.exhausted = true; log(`${CARDS[inst.id].name}: Tribute, ${CARDS[s.id].name} is exhausted instead (its cores count as sent).`); await fireFx(p, 'TRIBUTED', s); return; }      // v0.183 TRIBUTE_SAFE
-  const n = s.cores; coreEvN(p, s.uid, k.tribute.to, n, false); s.cores = 0;
+  inst.how = 'evolution'; const n = s.cores; coreEvN(p, s.uid, k.tribute.to, n, false); s.cores = 0;
   if (k.tribute.to === 'void') p.void += n; else p.trashCores.n += n;
   log(`${CARDS[inst.id].name}: Tribute, ${n} core${n === 1 ? '' : 's'} from ${CARDS[s.id].name} go to the ${k.tribute.to === 'void' ? 'Void' : 'Trash'}.`);
   if (!G.over && fieldList(p).includes(s)) await fireFx(p, 'TRIBUTED', s);      // v0.183 "becomes the target of Tribute"

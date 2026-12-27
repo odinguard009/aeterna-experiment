@@ -85,7 +85,7 @@ async function doBattleInner(attKey, att) {
     if (!A.spirits.includes(att) || !D.spirits.includes(blk)) { log('The battle ends: a fighting Spirit left the field.'); io.view({ type: 'board' }); return; }
     const lvc = lvCompare(), ab = lvc ? lvNo(att) : bpOf(att), foes = pair && pair.length ? pair : [blk], pow = new Map(foes.map(b => [b, lvc ? lvNo(b) : bpOf(b)])), lvA = lvNo(att); G.battleResolved = true;      // v0.78 Curse: armed only when the battle reaches the BP comparison
     const safe = (s, foe) => gpBattleSafe(s, foe) || s.noBpDestroy === G.battleNo || s.noBpTurn === G.turnNo || bpCompareLocked(s);      // v0.196 NO_BP_DESTROY: "can't be destroyed by BP comparison" (this battle)
-    const better = foes.filter(b => ab <= pow.get(b)); newWave(); for (const b of foes) if (ab >= pow.get(b) && !safe(b, att)) removeSpirit(D, b, 'destroyed', 'battle');            // v0.73 'battle' = by the opponent, not by an opposing effect
+    const better = foes.filter(b => ab <= pow.get(b)); await strikeShow(A, att, foes, { down: foes.filter(b => ab >= pow.get(b) && !safe(b, att)).map(b => b.uid), fall: better.length > 0 && !safe(att, better[0]), direct: !!atkT }); newWave(); for (const b of foes) if (ab >= pow.get(b) && !safe(b, att)) removeSpirit(D, b, 'destroyed', 'battle');            // v0.73 'battle' = by the opponent, not by an opposing effect
     if (better.length && !safe(att, better[0])) removeSpirit(A, att, 'destroyed', 'battle');
     for (const blk of foes) { const bb = pow.get(blk);
     if (G.evQ) { if (ab >= bb && !D.spirits.includes(blk)) G.evQ.push({ type: 'DESTROYS', key: A.key, inst: att }); if (ab <= bb && !A.spirits.includes(att)) G.evQ.push({ type: 'DESTROYS', key: D.key, inst: blk }); }      // ALLY_DESTROYS: the attacker or the blocker, only when the other one really left
@@ -109,6 +109,7 @@ async function doBattleInner(attKey, att) {
     return n; })();
   const hit = shield || bedSave ? 0 : Math.min(attackSymbols(att) + lifePlus, lifeLim(D), Math.min(att.lifeCapTurn && att.lifeCapTurn.turn === G.turnNo ? att.lifeCapTurn.cap : 99, D.lifeCapAll === G.turnNo ? 1 : 99, lifeEachLeft(D, att))), dmg = await barrierGuard(D, hit); lifeDealt(att, dmg);      // v196 LIFE_CAP_ONE: "your Life can only be reduced by one by that"
   if (shield) log(`${CARDS[att.id].name}'s attack can't reduce ${poss(D)} Life.`);
+  await strikeShow(A, att, [], { life: dmg, last: dmg > 0 && D.life - dmg <= 0, guard: dmg === 0 });
   await lifeTakeAsk(D, dmg, flagActive(A, 'LIFE_CORE_TO_TRASH', att) ? 'trash' : 'reserve');                    // v191 LIFE_CORE_TO_TRASH: "sent to the Trash instead of the Reserve"
   log(`${CARDS[att.id].name} is not blocked: ${who(D)} ${D.cpu ? 'loses' : 'lose'} ${dmg} Life.`);
   io.view({ type: 'board' });

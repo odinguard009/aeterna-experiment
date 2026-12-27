@@ -1066,6 +1066,8 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .ae-a-land.cpu { box-shadow: 0 0 0 2px var(--cpu), 0 0 14px var(--cpu); }
   @keyframes ae-land { from { opacity: .95; transform: scale(1); } to { opacity: 0; transform: scale(1.1); } }
   .ae-a-fly.soul { background: radial-gradient(circle at 40% 38%, var(--ae-soul1) 0 14%, var(--ae-soul2) 50%, var(--ae-soul3)); filter: drop-shadow(0 0 calc(var(--ae-glow, 3px) + 3px) var(--ae-soul2)); }
+  #ae-fx .ae-cv { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; }   /* v0.285.0 strikes and shields, 13gc-strike.js */
+  .ae-a-ghost.out-depleted .cface, .ae-a-ghost.out-trash .cface { filter: grayscale(1); } .ae-a-gone { border-radius: 4px; background: #fff6; animation: aeFade .3s ease-out both; }
   .ae-a-flip { overflow: hidden; animation: aeFlip .8s ease-out both; } .ae-a-flip .cface { width: 100%; height: 100%; } .ae-a-ghost { overflow: hidden; border-radius: 4px; } .ae-a-ghost .cface { width: 100%; height: 100%; }
   @keyframes aeFlip { 0% { transform: perspective(500px) rotateY(90deg) scale(.6); opacity: 0; } 35% { transform: perspective(500px) rotateY(0) scale(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
 

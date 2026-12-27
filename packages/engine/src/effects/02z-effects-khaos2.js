@@ -181,7 +181,7 @@ function changeRep(p, inst) {
   const t = inst.chg; inst.chg = null;
   if (t && p.soulState.includes(t)) {      // Super Transform with a card in Soul State: the new Spirit takes its Lv1 cores (then any number) from the Reserve / the Field
     removeFrom(p.soulState, t); t.inSoulState = false; fdDrop(p, t); swapOut(p, t, inst.chgZone); Object.assign(inst, { cores: 0, soul: false, exhausted: false, heavy: false, bpMod: 0, fxUsed: {}, viaFx: true, summonedTurn: G.turnNo, under: [] });
-    p.spirits.push(inst); overCores(p, inst); inst.soulIn = true; log(`${CARDS[inst.id].name} changes places with ${CARDS[t.id].name} (Soul State).`); checkDepletion(p); io.view({ type: 'board' }); return;
+    inst.how = 'change'; p.spirits.push(inst); overCores(p, inst); inst.soulIn = true; log(`${CARDS[inst.id].name} changes places with ${CARDS[t.id].name} (Soul State).`); checkDepletion(p); io.view({ type: 'board' }); return;
   }
   if (!t || !p.spirits.includes(t)) return magicToTrash(p, inst);
   swapPlaces(p, t, inst, inst.chgZone, true);

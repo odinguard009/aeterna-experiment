@@ -51,8 +51,11 @@ function aeSlot(dur) {
 function aeQueueReset() { AE_END = 0; AE_GRP = null; AE_TICK = null; }
 function animIdle() {                               // a promise that resolves when the queued cues have played (null: nothing queued)
   const left = AE_END - performance.now();
-  return left > 20 && !SIM && animMode() !== 'off' && !navigator.webdriver ? new Promise(r => setTimeout(r, left)) : null;
+  return left > 20 && !SIM && animMode() !== 'off' && !navigator.webdriver ? new Promise(r => { AE_WAIT.add(r); setTimeout(() => { AE_WAIT.delete(r); r(); }, left); }) : null;
 }
+/** the running picture was skipped: the queue is free and whoever waits for it goes on */
+const AE_WAIT = new Set();
+function aeCut() { AE_END = 0; AE_GRP = null; AE_TICK = null; for (const r of AE_WAIT) r(); AE_WAIT.clear(); }
 /* owner 2026-11-15: a cue is anchored to its card. `r` may be a function (see anc) that reads the card's rect when the cue really starts
    (cues wait in the queue while rows re-centre or scroll) and again on every frame while it shows, so a moving card never leaves its cue behind. */
 /* PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropped instead of playing on the empty spot (was: the old rect). Revert: `|| fb` for a missing element */
@@ -191,7 +194,7 @@ function animCues() {
   const zn = {}; for (const k of ['player', 'opponent']) { const p = G.p[k]; zn[k] = { reserve: p.reserve.n + (p.reserve.soul ? 1 : 0), trash: p.trashCores.n + (p.trashCores.soul ? 1 : 0), void: p.void, count: p.count, life: p.life }; }
   const now = { g: G, cards, zn, hand: new Set(G.p.player.hand.map(h => h.uid)), life: { player: G.p.player.life, opponent: G.p.opponent.life },
     att: G.attacker ? G.attacker.uid : null, blk: G.blocker ? G.blocker.uid : null };
-  const prev = ANIM; ANIM = now;
+  const prev = ANIM; ANIM = now; now.way = exitWay;
   if (!prev || prev.g !== G || G.over) { for (const k in CF_SEEN) delete CF_SEEN[k]; CF_PEND = []; clearTimeout(CF_T); CF_T = 0; aeSettle(); return; }      // the first board of a match sets the baseline
   animPlay(prev, now, mode === 'full');
 }
@@ -207,13 +210,15 @@ function animPlay(prev, now, full, net) {
     if (a) {
       const t = now.blk && cards.get(now.blk), def = a.k === 'player' ? 'opponent' : 'player';
       aeGroup('att' + now.att); const lr = rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`));
-      aeBeam(anc(now.att, a.r), t ? anc(now.blk, t.r) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)) || lr, a.k === 'opponent', !full, !!t);
+      aeBeam(anc(now.att, a.r), t ? anc(now.blk, t.r) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)) || lr, a.k === 'opponent', !full, !!t); if (t && full) shieldOpen(CARDS[t.id], anc(now.blk, t.r));
     }
   }
   for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); const ty = (CARDS[c.id] || {}).type; aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : '') + (ty === 'Nexus' ? ' snd-nexus' : ty === 'Brave' ? ' snd-brave' : ''), anc(uid, c.r), '', 500); if (full && !net) keyCut(uid, c.k); else if (full && now.key && now.key[c.k] === c.id && !(ON.cut = ON.cut || {})[c.k]) { ON.cut[c.k] = true; keyCutShow(uid, c.id, c.k, 'OPPONENT'); } }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
-    const kg = kept && kept.get(uid); if (kg && kg.r) o.r = kg.r;
-    aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
+    const kg = kept && kept.get(uid), way = now.way ? now.way(uid) : 'destroyed'; if (kg && kg.r) o.r = kg.r;
+    if (!way) continue; aeGroup('d' + uid);      // it lies under another card now, or it is a Brave that combined
+    if (way !== 'destroyed') { if (full && o.r) exitShow(o, kg, way); else aeFx('ae-a-gone', o.r, '', 300); continue; }
+    aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;
     aeGhost(o, kg);              // v0.124.0 U14d: flash, shards and dust where the card stood
     aeFx('ae-a-flash', o.r, '', 350);
@@ -224,7 +229,7 @@ function animPlay(prev, now, full, net) {
   }
   if (gone) aeSettle();          // a card left: it breaks first, then the others close the gap
   for (const k of ['player', 'opponent']) {
-    if (!(now.life[k] < prev.life[k])) continue;
+    if (!(now.life[k] < prev.life[k]) || lifeSeen(k)) continue;
     const r = () => rectOf(visEl(`[data-a$="zone"][data-v="${k}:life"]`)); if (!r()) continue; aeGroup('l' + k);      // PF9 item 2: follows the Life box
     if (!full) { aeFx('ae-a-hit', r, '', 450); continue; }
     for (let i = 0; i < 6; i++) {

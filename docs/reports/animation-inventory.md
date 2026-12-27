@@ -99,7 +99,7 @@ CSS keyframes: 93
 | coin-spin | styles.css | 1228 |
 | aeMagic | styles.css | 1251 |
 
-Functions in 13g-anim.js: 33
+Functions in 13g-anim.js: 34
 
 | Function | Line | Comment above it |
 | --- | --- | --- |
@@ -116,23 +116,24 @@ Functions in 13g-anim.js: 33
 | aeSlot | 43 | delay (ms from now) of the current group, and book its cue until `end` ms after that start |
 | aeQueueReset | 51 | tests: drop the queue so the next cue starts at once (each test step checks its own cue) |
 | animIdle | 52 |  |
-| anc | 60 | PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropp |
-| aeAt | 61 |  |
-| placeR | 62 |  |
-| aeFx | 63 |  |
-| aeBeam | 80 |  |
-| flyGem | 89 |  |
-| coreEnd | 104 |  |
-| coreFly | 109 |  |
-| cfFlush | 115 |  |
-| coreFlows | 121 |  |
-| drawFly | 143 | v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) |
-| burstRect | 153 |  |
-| burstFlip | 154 |  |
-| cpuSide | 162 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
-| focusNew | 164 | 13za-anchor.js: the row slides there when its turn comes; true: it had to move |
-| keyCut | 167 |  |
-| turnSlot | 172 |  |
-| keyCutShow | 173 |  |
-| animCues | 179 |  |
-| animPlay | 199 | Plays the difference of two boards. net: the online board; nothing on that way may read G (an offline match ca |
+| aeCut | 58 |  |
+| anc | 63 | PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropp |
+| aeAt | 64 |  |
+| placeR | 65 |  |
+| aeFx | 66 |  |
+| aeBeam | 83 |  |
+| flyGem | 92 |  |
+| coreEnd | 107 |  |
+| coreFly | 112 |  |
+| cfFlush | 118 |  |
+| coreFlows | 124 |  |
+| drawFly | 146 | v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) |
+| burstRect | 156 |  |
+| burstFlip | 157 |  |
+| cpuSide | 165 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
+| focusNew | 167 | 13za-anchor.js: the row slides there when its turn comes; true: it had to move |
+| keyCut | 170 |  |
+| turnSlot | 175 |  |
+| keyCutShow | 176 |  |
+| animCues | 182 |  |
+| animPlay | 202 | Plays the difference of two boards. net: the online board; nothing on that way may read G (an offline match ca |

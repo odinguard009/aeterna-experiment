@@ -87,7 +87,7 @@ function shedOne(p, s, b, zone) {
   if (isImagine(b) && braveHosts(p, b).length) { log(`${CARDS[b.id].name} stays combined with the other side.`); return; }      // Imagine Brave Q14: it can't follow this side or take Spirit form
   const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k, p) : -1, have = p.reserve.n + (p.cpu ? 0 : fieldList(p).reduce((n, f) => n + Math.max(0, Math.min(freeCores(f), spare(f))), 0));
   if (need >= 0 && have >= need && G && !G.over) {
-    stayCores(p, b, need); b.exhausted = !!s.lostEx; p.spirits.push(b);      // it keeps the state of the combined card
+    stayCores(p, b, need); b.exhausted = !!s.lostEx; b.how = 'apart'; p.spirits.push(b);      // it keeps the state of the combined card
     if (!((G.attacker === s && (k.families || []).includes('Imagine')) || (G.blocker === s && isImagine(b)))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
     log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'}).`);
     const zn = ['trash', 'hand', 'deck', 'removed', 'soulState'].find(n => p[n] === zone);
@@ -132,7 +132,7 @@ const nexusLeft = (p, n) => { nexusLeaves(p, n); if (nexusDeathHears(p)) evPush(
 function removeNexus(p, n, why) {
   if (why === 'destroyed' && nexusShielded(p, n)) return;
   if (why === 'destroyed' && rebirthLeave(p, n)) return;
-  if (!removeFrom(p.nexus, n)) return; n.lostEx = n.exhausted;
+  if (!removeFrom(p.nexus, n)) return; n.lostEx = n.exhausted; n.leftWhy = { w: why, t: G ? G.turnNo : 0 };
   if (why === 'destroyed') nexusLeaves(p, n); n.killedBy = G && G.fxSrc ? G.fxSrc.id : null;      // OPP_DESTROY_NO_FX bySrc
   if (why === 'destroyed') { n.lostLv = lvIndex(n); const o = !!G.fxBy && G.fxBy !== p.key; if (!n.noFx && G.evQ && (CARDS[n.id].effects || []).some(e => e.trigger === 'DESTROYED')) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: n, byOpp: o, byOppFx: o }); }      // v608 a Nexus's own (When Destroyed)
   delete n.noFx; if (why !== 'destroyed') nexusLeft(p, n);

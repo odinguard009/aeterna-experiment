@@ -19,9 +19,10 @@
      played {side, id}      2026-11-08: a card of `side` was played (summoned); display only (the centre preview queue), hosts may ignore it
      acted {seat, ok, why?} v0.84.0: the seat's intent (answer to an action decision) was applied (ok) or refused; why (C3) = a refusal code, REFUSALS in engine state/05f-refusal.js
      reveal {side, ids, src} 2026-11-08: cards an effect reveals (src = the effect's card name); display only
+     strike {side, uid, foes, down, fall, life, last, guard} v0.285.0: a battle is decided and nothing has left yet (engine rules/08c-pictures.js); display only, followed by io.hold('anim')
    io.hold(kind)            2026-11-08: a promise the engine awaits after a display record ('reveal': until the player has seen it; 'start': the opening screen of a match), or null (no wait)
    --------------------------------------------------------------------- */
-const VIEW_TYPES = ['board', 'decks', 'screen', 'reset', 'matchEnd', 'acted', 'effect', 'core', 'draw', 'burst', 'played', 'reveal'];      // reveal (2026-11-08): cards an effect reveals {side, ids, src}
+const VIEW_TYPES = ['board', 'decks', 'screen', 'reset', 'matchEnd', 'acted', 'effect', 'core', 'draw', 'burst', 'played', 'reveal', 'strike'];      // reveal (2026-11-08): cards an effect reveals {side, ids, src}
 /** @typedef {{ type: string, id?: string, winner?: string }} ViewRecord */
 /** @typedef {{ name: string, view: (ev: ViewRecord) => void, log: (text: string) => void, decide: (p: any, d: any) => Promise<any>, hold?: (kind: string) => Promise<any> | null }} Host */
 /** @type {Host} */

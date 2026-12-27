@@ -40,7 +40,7 @@ function animAlive(prev, now) {
     }
   }
   for (const k of ['player', 'opponent']) {              // Life hit: the Life box shakes
-    if (!(now.life[k] < prev.life[k])) continue;
+    if (!(now.life[k] < prev.life[k]) || FIGHT.shown === k) continue;
     aeGroup('l' + k); aliveRun(visEl(`[data-a$="zone"][data-v="${k}:life"]`), [{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], { duration: 380, easing: 'linear' });
   }
 }

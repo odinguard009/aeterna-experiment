@@ -55,14 +55,15 @@ function onlineShow(m) {
   if (!old) return;
   const f = ON.frame, far = k => ON.look || k === 'opponent';
   const hit = (m.cues || []).filter(c => c.type === 'attack').pop() || {}, first = on && aeFocus(prev, Object.assign(onlineBoard(f), { att: hit.uid || null, blk: hit.blk || null }), far);
-  const now = on ? onlineBoard(f) : null, late = () => AE_END - performance.now() > ONL_LAG, at = u => { const c = now.cards.get(u) || prev.cards.get(u); return () => rectOf(fieldEl(u)) || (c && c.r); };
+  const ways = new Map((m.cues || []).filter(c => c.type === 'exit').map(c => [c.uid, c.way])), now = on ? Object.assign(onlineBoard(f), { way: u => ways.get(u) || null }) : null, late = () => AE_END - performance.now() > ONL_LAG, at = u => { const c = now.cards.get(u) || prev.cards.get(u); return () => rectOf(fieldEl(u)) || (c && c.r); };
   if (first) aeSettle();      // the row slides to the card first (owner 2026-12-26)
   for (const c of m.cues || []) {
     const side = ON.seat === 'opponent' && !ON.look ? (c.side === 'player' ? 'opponent' : 'player') : c.side, ev = Object.assign({}, c, { side, who: ON.look ? onlineWho(side) : side === 'player' ? 'You' : 'Opponent' });
     if (c.type === 'effect') { effectPanel(ev); if (c.magic && !late()) playedReveal(ev, 'MAGIC'); }
     else if (c.type === 'reveal') { if (ON.look || side === 'opponent') revealView(ev); }      // your own cards come with the question about them
     else if (!on) continue;
-    else if (c.type === 'attack') { const def = side === 'player' ? 'opponent' : 'player'; aeGroup('att' + c.uid + '|' + c.blk); aeBeam(at(c.uid), c.blk ? at(c.blk) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)), side === 'opponent', animMode() !== 'full', !!c.blk); }
+    else if (c.type === 'attack') { const def = side === 'player' ? 'opponent' : 'player'; aeGroup('att' + c.uid + '|' + c.blk); aeBeam(at(c.uid), c.blk ? at(c.blk) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)), side === 'opponent', animMode() !== 'full', !!c.blk); if (c.blk && animMode() === 'full') { const b = now.cards.get(c.blk) || prev.cards.get(c.blk); if (b) shieldOpen(CARDS[b.id], at(c.blk)); } }
+    else if (c.type === 'strike') { if (!late()) strikeView(ev, u => at(u)(), u => { const x = prev.cards.get(u) || now.cards.get(u); return x && CARDS[x.id]; }, f.turn); }
     else if (c.type === 'burst') burstFlip(ev, set[side]);
     else if (c.type === 'played' && !late()) playedReveal(ev, 'SUMMON');
   }
