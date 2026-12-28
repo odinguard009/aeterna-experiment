@@ -171,7 +171,7 @@ test('RB-09 animations: Off leaves nothing running on the battle screen; Full ad
     const b = BS.mkInst(sp[2]); b.cores = 1; P.spirits.push(b); BS.render();
     for (let t = 0; t < 40 && !document.querySelector('#ae-fx .ae-a-burst'); t++) await new Promise(res => setTimeout(res, 50));   // 2026-11-09: the other card makes room first, then the new one appears
     const full = { burst: document.querySelectorAll('#ae-fx .ae-a-burst').length, idle: !!document.getElementById('ae-idle'), drop: ALIVE_ANIMS.size > 0 };
-    document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); full.skipped = ALIVE_ANIMS.size === 0 && !document.querySelector('#ae-fx .ae-a-burst');
+    document.body.click(); full.skipped = ALIVE_ANIMS.size === 0 && !document.querySelector('#ae-fx .ae-a-burst');
     delete SETTINGS.anim; BS.render(); full.idleOff = !document.getElementById('ae-idle');
     return { off, full };
   });

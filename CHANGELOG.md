@@ -4,6 +4,19 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.287.1
+- **The attack arrow is the old one again:** a row of separate chevrons from the attacker to its target, in your own colour.
+- **Animations play in their order, once, and none is lost.** Measured in recorded matches on a phone-size board, also with a processor slowed down four times: no cue lost, no step on top of another. Four causes are fixed:
+  - a tap freed the queue but left the old timers running, so old pictures played over new ones; now a tap shows the result at once and nothing old comes later, and a finger that only scrolls skips nothing;
+  - the entrance of a card was booked behind the steps after it, so cores flew across it;
+  - one heavy moment switched a phone to the short pictures for the rest of the visit;
+  - after the large card picture the entrance ran at less than half its length.
+  - "Main Step" and "Attack Step" ribbons are a third shorter.
+- **Core Charge shows its condition.** The text of 84 Grandwalker Nexuses now names the families, cost and type that trigger Core Charge or Neo-Core Charge; 72 showed nothing, 12 had another printing's condition. The rules already used the right one. BS47-10THX02 has no official page here, so its condition comes from the wiki.
+- **Panels and long names are tidy again.** Every panel has the same two cut corners at 15 degrees, long names wrap (Auto Build result, Decks, payment, dialogs), the grey wedge on the Learn page is gone, and the Library and Decks headers are readable on tablets. The Deck Builder is unchanged (compared part by part with v0.287.0 on three screen sizes).
+- **Old parts are guarded.** About 1,500 parts (counted per screen size) have their own key with size, place and look; a change that moves a part it did not name fails the tests and names that part. A second test measures 21 screens on 7 sizes for text that leaves its panel and pages that are too wide, a third one holds the order of the animations.
+- Known: PB42-014 still shows the name and text of another card (a partial card, not usable as complete); it is corrected with the card input.
+
 ## v0.287.0
 - **100 more complete cards from BS60 on: 4,341 in all.** Among them the "Sorcerer" cards around Contractor Hades, the A.T. Field cards, cards that act from a set Mirage or from the Removed Zone, and cards that hear a Crush, a draw or a card sent to the Removed Zone. Every printed sentence of a new card is tested both ways.
 - **The new cards were read a second time against their Japanese text.** Two were wrong and are fixed: BS65-058 and BS65-060 did not recognise "The Extreme Partner, Zetter". A random sample of 100 older complete cards found one gap on two cards: BS37-X01 and BS76-X02 now also hear the Bombardment of another copy. No other card has that sentence.

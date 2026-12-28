@@ -15030,7 +15030,7 @@
    "Primal",
    "Hindida"
   ],
-  "text": "Core Charge:\n◆When you summon/advent/deploy a target Spirit/Brave/Nexus, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThe color of this Nexus is also treated as Purple, and its symbol is also treated as Yellow.\n\n{{gp|2}} [LV1][LV2] Flash - (Either Attack Step)\n(Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit that can't refresh with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\nGrand Field [LV2] (Your Main Step)\n(Once per Turn: Same Name) When you set a Yellow Mirage, you can draw two cards from the deckbottom.",
+  "text": "Core Charge: (Hunter Beast & Cost 3 or more) (Yellow & God Arms & Brave) (Rebirth Nexus)\n◆When you summon/advent/deploy a target Spirit/Brave/Nexus, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThe color of this Nexus is also treated as Purple, and its symbol is also treated as Yellow.\n\n{{gp|2}} [LV1][LV2] Flash - (Either Attack Step)\n(Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit that can't refresh with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\nGrand Field [LV2] (Your Main Step)\n(Once per Turn: Same Name) When you set a Yellow Mirage, you can draw two cards from the deckbottom.",
   "image": null,
   "block": "58",
   "saga": 12,
@@ -20529,7 +20529,7 @@
    "Grandwalker",
    "Chrownos"
   ],
-  "text": "Core Charge:\n◆When you summon/advent/deploy a target Spirit/Nexus, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus can't be destroyed by opposing effects.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send three cores from this Nexus to the Void) Flip a Blue-only pre-Rebirth Spirit/pre-Rebirth Nexus you control.\n\nGrand Field [LV2] Flash - (Either Attack Step)\nOnce per turn, by returning three \"Chrownos\" family cards from the Trash to the deckbottom, destroy an opposing Spirit with the lowest cost.",
+  "text": "Core Charge: (Chrownos & Cost 3 or more) (Chrownos & Nexus)\n◆When you summon/advent/deploy a target Spirit/Nexus, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus can't be destroyed by opposing effects.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send three cores from this Nexus to the Void) Flip a Blue-only pre-Rebirth Spirit/pre-Rebirth Nexus you control.\n\nGrand Field [LV2] Flash - (Either Attack Step)\nOnce per turn, by returning three \"Chrownos\" family cards from the Trash to the deckbottom, destroy an opposing Spirit with the lowest cost.",
   "image": null,
   "block": "59",
   "saga": 12,

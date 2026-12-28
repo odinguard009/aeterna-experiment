@@ -36,7 +36,7 @@ test('SND4 browser: lobby, battle from the loading page on, climax when a Key Ca
     BS.switchView('view-lobby'); BS.sndStart(); BS.musicTick(); out.lobby = cur();
     const gate = document.createElement('div'); gate.id = 'gate'; document.body.append(gate); BS.musicTick(); out.loading = cur(); gate.remove();
     const G = BS.testSetup(), id = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && !BS.CARDS[i].token); BS.switchView('view-playmat'); G.p.opponent.keySpirit = id; BS.fxCueReset(); BS.render(); BS.aeQueueReset(); BS.musicTick(); out.battle = cur();
-    G.p.player.life = 3; const f0 = BS.mkInst(id); f0.cores = 1; G.p.opponent.spirits.push(f0); BS.render(); await w(4500); BS.musicTick(); out.early = cur(); G.p.player.life = 2; BS.render(); await w(2500); BS.musicTick(); out.stays = cur();
+    G.p.player.life = 3; const f0 = BS.mkInst(id); f0.cores = 1; G.p.opponent.spirits.push(f0); BS.render(); await w(6500); BS.musicTick(); out.early = cur(); G.p.player.life = 2; BS.render(); await w(2500); BS.musicTick(); out.stays = cur();
     G.p.opponent.spirits = []; BS.render(); await w(2500); BS.musicTick();
     const f = BS.mkInst(id); f.cores = 1; G.p.opponent.spirits.push(f); BS.render(); for (let i = 0; i < 60 && cur() !== null; i++) await w(50); out.breath = cur(); await w(1200); BS.musicTick(); out.climax = cur();
     G.p.opponent.spirits = []; BS.render(); BS.musicTick(); await w(3500); BS.musicTick(); out.gone = cur();

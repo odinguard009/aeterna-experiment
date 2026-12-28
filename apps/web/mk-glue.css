@@ -1018,6 +1018,20 @@ html .mk .btn,html body .ae-ghost,html body .modal-btn,html body .sel{--h:40}htm
 html .mk .tag,html .mk .vc,html body #view-playmat .nx-tag{--h:21}html .mk .chip,html .mk .cbtn,html .mk .pm,html body #fe-btn{--h:32}html .mk .bar,html .mk .split,html .mk .pbar{--h:6}
 html .mk .in,html .mk select.in{--h:38}html .mk .sw2{--h:28}html .mk .opt{--h:56}html .mk .sbox{--h:48}html .mk .pchip{--h:36}html.layout-pc .mk .pchip{--h:44}html .mk .drow{--h:50}html:not(.layout-pc) .mk .drow{--h:56}
 html .mk .tabbar button{--h:57}html .mk .nv[aria-current="page"]{--h:62}html .mk .bugfab{--h:30}html body .stat-pill{--h:22}html body #view-playmat .side-tog{--h:24}html.layout-mobile body #view-playmat .side-tog{--h:32}html.layout-mobile .mk #db-size-btn{--h:44}
+/* ONE PANEL SHAPE (owner 2026-12-28): a panel is as tall as its text, so a cut from edge to edge leaned 3 to 45 degrees. Now every panel has the same two cut corners, top left and
+   bottom right: --cx wide and as long as 15 degrees asks for. The Deck Builder keeps its own (frozen look). Revert: delete this block. */
+html .mk .card:not(#view-deckbuilder *)::before,html .mk .card:not(#view-deckbuilder *)::after,html .mk .pop:not(#view-deckbuilder *),html .mk .peek,html .mk .toast,html .mk .dbox,html .mk .arto,html .mk .flv,html .mk .band,html .mk .opt,html .mk .sbox,html body .ae-phead,html body .pl-deck,html body .set-card,html body .rs-tile{--cy:min(100%,calc(var(--cx,16px)*3.732));clip-path:polygon(var(--cx,16px) 0,100% 0,100% calc(100% - var(--cy)),calc(100% - var(--cx,16px)) 100%,0 100%,0 var(--cy))}
+html .mk .card.flat,html .mk .dbox,html .mk .arto,html .mk .flv,html .mk .toast{--cx:10px}html body .rs-tile{--cx:8px}html .mk .opt{--cx:14px}html .mk .sbox{--cx:12px}html.layout-pc .mk .setgrid .opt{--cx:10px}
+/* a long name breaks inside its panel; nothing makes a page wider than the screen */
+html .mk h2.hd,html .mk .dtile b,html .mk .dbox b,.modal-btn,.pay-row .l{overflow-wrap:break-word;min-width:0}html.layout-pc .mk .dtile .row>b.grow{flex-basis:100%}html.layout-pc .mk .dtile>.row{flex-wrap:wrap}html.layout-pc .mk #dk-list.dgrid{grid-template-columns:repeat(auto-fill,minmax(max(230px,calc((100% - 48px)/4)),1fr))}
+html.layout-pc .mk .hdcard:not(.ab-hd)>.grow{flex:1 1 240px}
+html #action-modal #modal-actions .modal-btn.tall:not(.cardbtn){padding-inline:calc(var(--h)*var(--slant)*1px + 6px)}   /* a tall button leans further in: its text keeps clear of the edge */
+html .mk .dgrid .dtile>.row{min-width:0;max-width:100%}html .mk .dgrid .dtile .row>b.grow{min-width:0}
+html .mk .card .set-card{background:none;box-shadow:none;clip-path:none}   /* a panel in a panel: one outline */
+html body .ae-phead{box-shadow:inset 0 0 0 1px var(--ae-line)}   /* the side bar was cut off by the corner */
+#zoom-overlay{overflow-x:hidden}
+@media (max-width:1000px){html.layout-pc #view-playmat .ba-title{letter-spacing:0;font-size:calc(7.4px*var(--t))}}
+.mk .card.tile2 .ic{font-size:min(calc(20px*var(--t)),22px)}
 /* the battle header: one shape per button (they were skewed and cut, so they leaned twice), text and icons stand in the middle */
 #view-playmat .ae-btn,#view-playmat .ae-btn>span{transform:none}#view-playmat .ae-tools .ae-btn{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;--h:34}html.layout-mobile #view-playmat .ae-tools .ae-btn{--h:28}
 html #view-playmat .ae-tools .ae-btn.dng{padding-inline:14px;letter-spacing:.02em}#view-playmat .ae-tools .ae-btn>.s{line-height:0}

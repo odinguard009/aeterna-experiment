@@ -37,8 +37,8 @@ test('FX-04 Off and Reduced: no canvas of a style, no flight; Short: no large pi
 });
 test('FX-05 the large picture comes once per name and match; every way of coming ends with the card visible at its place', async () => {
   const { cx, page, errors } = await open();
-  const r = await page.evaluate(async () => { const X = Object.values(CARDS).find(c => c.rcode === 'X' && c.type === 'Spirit'); put('player', X.id); BS.render(); await w(200); const a = bigEnter(X, false); document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); await w(3200);
-    const bad = []; for (const how of Object.keys(ENTER)) { const c = put('player', 2, { how, howBy: A.uid }); BS.render(); await w(30); document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); await w(60); const e = fieldEl(c.uid); if (!e || getComputedStyle(e).opacity !== '1') bad.push(how); G.p.player.spirits.pop(); BS.aeQueueReset(); BS.fxCueReset(); BS.render(); BS.aeQueueReset(); } return { a, bad }; });
+  const r = await page.evaluate(async () => { const X = Object.values(CARDS).find(c => c.rcode === 'X' && c.type === 'Spirit'); put('player', X.id); BS.render(); await w(200); const a = bigEnter(X, false); document.body.click(); await w(3200);
+    const bad = []; for (const how of Object.keys(ENTER)) { const c = put('player', 2, { how, howBy: A.uid }); BS.render(); await w(30); document.body.click(); await w(60); const e = fieldEl(c.uid); if (!e || getComputedStyle(e).opacity !== '1') bad.push(how); G.p.player.spirits.pop(); BS.aeQueueReset(); BS.fxCueReset(); BS.render(); BS.aeQueueReset(); } return { a, bad }; });
   assert.deepEqual(r, { a: false, bad: [] }); assert.deepEqual(errors, []); await cx.close();
 });
 test('FX-06 small signs: guard once in two seconds, the trigger window with its word, two cards destroyed together in one group, cards from the deck fan out', async () => {

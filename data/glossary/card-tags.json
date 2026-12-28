@@ -92063,7 +92063,7 @@
   "A_VOID",
   "A_SYMBOL",
   "C_LEVEL",
-  "K_ADVENT",
+  "K_BURST",
   "K_GRANDWALKER",
   "K_BRAVE",
   "K_ULTIMATE",
@@ -93157,6 +93157,7 @@
   "S_UNAFFECTED",
   "K_ADVENT",
   "K_GRANDWALKER",
+  "K_BRAVE",
   "K_ULTIMATE",
   "M_OPTIONAL",
   "M_IF_YOU_DO",
@@ -101100,8 +101101,8 @@
   "A_EXHAUST",
   "C_LEVEL",
   "K_BURST",
-  "K_ADVENT",
   "K_GRANDWALKER",
+  "K_BRAVE",
   "K_ULTIMATE",
   "M_OPTIONAL",
   "M_IF_YOU_DO",
@@ -106672,6 +106673,7 @@
   "A_EXHAUST",
   "C_LEVEL",
   "K_GRANDWALKER",
+  "K_BRAVE",
   "K_ACCEL",
   "M_OPTIONAL",
   "M_IF_YOU_DO",
@@ -114675,9 +114677,12 @@
   "M_REPLACEMENT"
  ],
  "SD64-RV009": [
+  "A_DESTROY_BP",
   "A_BP_PLUS",
+  "A_SOUL_STATE",
   "C_CONTROL",
-  "K_ULTIMATE"
+  "K_ULTIMATE",
+  "M_THEN"
  ],
  "SD64-RV010": [
   "M_UP_TO",

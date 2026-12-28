@@ -14920,7 +14920,7 @@
    "Grandwalker",
    "Armored Beast"
   ],
-  "text": "Core Charge:\n◆When you summon/advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus's symbol is also treated as White.\n\n{{gs|5}} [LV1][LV2] Flash - (Your Attack Step)\n(Send 5 cores from this Nexus to the Void) Refresh an \"Armored Beast\" family Spirit you control, and during this battle, that Spirit can't be blocked.\n\nGrand Field [LV2]\nWhile you control only \"Tezcatlipoca\" as Nexuses, this Nexus can't be destroyed, and your Life can only be reduced by one per attack.",
+  "text": "Core Charge: (Armored Beast/Avatar & Cost 3 or more)\n◆When you summon/advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus's symbol is also treated as White.\n\n{{gs|5}} [LV1][LV2] Flash - (Your Attack Step)\n(Send 5 cores from this Nexus to the Void) Refresh an \"Armored Beast\" family Spirit you control, and during this battle, that Spirit can't be blocked.\n\nGrand Field [LV2]\nWhile you control only \"Tezcatlipoca\" as Nexuses, this Nexus can't be destroyed, and your Life can only be reduced by one per attack.",
   "image": null,
   "block": "61",
   "saga": 13,
@@ -20718,7 +20718,7 @@
    "Grandwalker",
    "Dark Snake"
   ],
-  "text": "After Errata = Core Charge:\n◆When you Summoned/Advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus's symbol is also treated as Purple.\n\n{{gs|4}} [LV1][LV2] Flash - (Either Attack Step)\n(Send 4 cores from this Nexus to the Void) Send a core from any opposing Spirit to the Reserve, and when depletes, put a core from the Void to your Life.\n\nGrand Field [LV2]\nWhile you control only \"Kukulkan\" as Nexuses, this Nexus can't be destroyed, and your \"Dark Snake\" family effects that target the opposing Field can only be prevented by \"Armor\"-named effects.",
+  "text": "Core Charge: (Dark Snake/Avatar & Cost 3 or more)\n◆When you Summoned/Advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus's symbol is also treated as Purple.\n\n{{gs|4}} [LV1][LV2] Flash - (Either Attack Step)\n(Send 4 cores from this Nexus to the Void) Send a core from any opposing Spirit to the Reserve, and when depletes, put a core from the Void to your Life.\n\nGrand Field [LV2]\nWhile you control only \"Kukulkan\" as Nexuses, this Nexus can't be destroyed, and your \"Dark Snake\" family effects that target the opposing Field can only be prevented by \"Armor\"-named effects.",
   "image": null,
   "block": "62",
   "saga": 13,
