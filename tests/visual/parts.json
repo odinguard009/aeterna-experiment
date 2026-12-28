@@ -679,7 +679,7 @@
 "#av-dlg":[346,1779,0,0,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#av-dlg>label.btn.sm.ae-upl":[116,34,100,50,"flex|11.07px|700|rgb(238, 241, 245)|rgb(29, 34, 44)||0px 14px|0px|0px|||1"],
 "#in-avatar":[116,34,0,0,"block|0px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||0"],
-"#cb-era":[226,38,0,38,"block|13.5px|600|rgb(238, 241, 245)|rgb(15, 18, 24)||0px 20px|0px|0px|||1"],
+"#px-era":[226,38,0,38,"block|13.5px|600|rgb(238, 241, 245)|rgb(15, 18, 24)||0px 20px|0px|0px|||1"],
 "#av-dlg>button.btn.sm":[110,34,236,124,"flex|11.07px|700|rgb(238, 241, 245)|rgb(29, 34, 44)||0px 14px|0px|0px|||1"],
 "#modal-actions":[390,70,0,656,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 22px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.primary.cancel":[346,44,22,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"]
@@ -1973,7 +1973,7 @@
 "#av-dlg":[516,1311,0,0,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#av-dlg>label.btn.sm.ae-upl":[120,34,100,50,"flex|11.07px|700|rgb(238, 241, 245)|rgb(29, 34, 44)||0px 16px|0px|0px|||1"],
 "#in-avatar":[120,34,0,0,"block|0px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||0"],
-"#cb-era":[392,38,0,38,"block|13.5px|600|rgb(238, 241, 245)|rgb(15, 18, 24)||0px 20px|0px|0px|||1"],
+"#px-era":[392,38,0,38,"block|13.5px|600|rgb(238, 241, 245)|rgb(15, 18, 24)||0px 20px|0px|0px|||1"],
 "#av-dlg>button.btn.sm":[114,34,402,124,"flex|11.07px|700|rgb(238, 241, 245)|rgb(29, 34, 44)||0px 16px|0px|0px|||1"],
 "#modal-actions":[560,72,0,870,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 22px 18px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.primary.cancel":[516,44,22,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"]
@@ -3338,7 +3338,7 @@
 "#av-dlg":[516,1311,0,0,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#av-dlg>label.btn.sm.ae-upl":[120,34,100,50,"flex|11.07px|700|rgb(238, 241, 245)|rgb(29, 34, 44)||0px 16px|0px|0px|||1"],
 "#in-avatar":[120,34,0,0,"block|0px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||0"],
-"#cb-era":[392,38,0,38,"block|13.5px|600|rgb(238, 241, 245)|rgb(15, 18, 24)||0px 20px|0px|0px|||1"],
+"#px-era":[392,38,0,38,"block|13.5px|600|rgb(238, 241, 245)|rgb(15, 18, 24)||0px 20px|0px|0px|||1"],
 "#av-dlg>button.btn.sm":[114,34,402,124,"flex|11.07px|700|rgb(238, 241, 245)|rgb(29, 34, 44)||0px 16px|0px|0px|||1"],
 "#modal-actions":[560,72,0,590,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 22px 18px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.primary.cancel":[516,44,22,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"]

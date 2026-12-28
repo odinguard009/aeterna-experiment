@@ -119,7 +119,7 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // 2026-12-28 (card input 0.288): raised B01 3080 -> 3120 KB on purpose (engine rules of the new cards, 02zp; 5.8 KB over).
 // 2026-12-28 (card input 0.288, batch 4): raised B01 3120 -> 3150 KB on purpose (engine rules of the new cards, 02zp; 0.2 KB over).
 // 2026-12-28 (v0.289.0, plan F8 / F9): raised B01 3150 -> 3200 KB on purpose (pages, lobby Key Card, opening screen, badges, best moment; 13 KB over).
-// 2026-12-28 (v0.290.0, owner review): raised B01 3200 -> 3230 KB on purpose (back button, list picker, chibi avatars and their maker; 17 KB over).
+// 2026-12-28 (v0.290.0, owner review): raised B01 3200 -> 3230 KB on purpose (back button, list picker, pixel art avatars and their maker).
 test('B01 index.html without the card pack stays under 3230 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 3230e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.

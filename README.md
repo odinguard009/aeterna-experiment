@@ -28,7 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
-| v0.290.0 | 2026-12-28 | Back button that stays in the game, themed lists, your own decks for the CPU, player name, 48 chibi avatars and a chibi maker |
+| v0.290.0 | 2026-12-28 | Back button that stays in the game, themed lists, your own decks for the CPU, player name, pixel art avatars from any card, "- i +" on every card of the Deck Builder |
 | v0.289.1 | 2026-12-28 | Online match with the same dialogs as a match against the CPU, choose the order of effects online; smoother result screen; light on card sleeves |
 | v0.289.0 | 2026-12-28 | Tidy rectangular dialogs and pages, your Key Card in the lobby, opening with both Key Cards, badges, best moment |
 | v0.287.1 | 2026-12-28 | Old attack arrow back, animations in order, Core Charge conditions shown, tidy panels, a guard for every part |

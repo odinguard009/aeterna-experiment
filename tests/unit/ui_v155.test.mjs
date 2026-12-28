@@ -112,5 +112,5 @@ test('V155-10 batch 4 dialogs: Export has Text / Code / Image / CSV tabs, Import
     return out;
   });
   assert.equal(r.tabs, 'Text list|Deck code|Image|CSV'); assert.ok(r.csv && r.img && r.code, JSON.stringify(r));
-  assert.match(r.fmt, /Format detected: list · 2 lines/); assert.equal(r.av, 25, '19 card pictures and the 6 chibi of one series'); assert.equal(r.hist, 'Match history');
+  assert.match(r.fmt, /Format detected: list · 2 lines/); assert.equal(r.av, 25, '19 card pictures and the 6 pixel art ones of one series'); assert.equal(r.hist, 'Match history');
 });

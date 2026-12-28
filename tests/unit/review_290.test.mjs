@@ -77,24 +77,27 @@ test('R290-12 the magnifier stands in the lower left corner of a card, on the ph
   }
 });
 
-test('R290-03a every chibi has its own drawing and is a real card: one for each of the six colors in the eight series, thirteen Zodiac X Rares, twelve TwelveGodKings', async () => {
-  const { cx, page, errors } = await open(true), r = await page.evaluate(() => { const o = ['red', 'purple', 'green', 'white', 'yellow', 'blue'], bad = [], ids = new Set(), n = BS.CHIBIS.map(e => e[1].length);
-    BS.CHIBIS.forEach(([, L], e) => L.forEach(([id, who], i) => { ids.add(id); const c = BS.CARDS[id], k = c && (c.colors || [c.symbol]); if (!c || !who || (e < 8 && !k.includes(o[i])) || (e === 8 && !/Galaxian/.test(c.families)) || (e === 9 && !c.name.includes(who + 'TwelveGodKing')) || !BS.chibiArt(id)) bad.push(id); }));
-    const all = Object.values(BS.CHIBI_ART).map(f => f()); return { n, bad, cards: ids.size, unused: Object.keys(BS.CHIBI_ART).filter(id => !ids.has(id)), same: all.length - new Set(all).size, sick: all.filter(s => /NaN|undefined| id=|<text|href/.test(s)).length, none: BS.chibiArt('toString') }; });
-  assert.deepEqual(r, { n: [6, 6, 6, 6, 6, 6, 6, 6, 13, 12], bad: [], cards: 68, unused: [], same: 0, sick: 0, none: '' }); assert.deepEqual(errors, []); await cx.close();
+const ART = `(() => { const c = document.createElement('canvas'); c.width = 675; c.height = 983; const x = c.getContext('2d'); x.fillStyle = '#2040a0'; x.fillRect(0, 0, 675, 983); x.fillStyle = '#d02020'; x.fillRect(200, 120, 160, 160); return c.toDataURL('image/png'); })()`;      // a made-up picture: blue with one red square
+test('R290-03a every pixel art avatar is a real card with its own window inside the picture: one for each of the six colors in the eight series, thirteen Zodiac X Rares, twelve TwelveGodKings', async () => {
+  const { cx, page, errors } = await open(true), r = await page.evaluate(() => { const o = ['red', 'purple', 'green', 'white', 'yellow', 'blue'], bad = [], ids = new Set();
+    BS.PIXELS.forEach(([, L], e) => L.forEach(([id, who], i) => { ids.add(id); const c = BS.CARDS[id], k = c && (c.colors || [c.symbol]), b = BS.PX_BOX[id]; if (!c || !who || (e < 8 && !k.includes(o[i])) || (e === 8 && !/Galaxian/.test(c.families)) || (e === 9 && !c.name.includes('TwelveGodKing')) || !b || BS.pxKey(id) !== [id, ...b].join()) bad.push(id); }));
+    return { n: BS.PIXELS.map(e => e[1].length), bad, cards: ids.size, unused: Object.keys(BS.PX_BOX).filter(id => !ids.has(id)) }; });
+  assert.deepEqual(r, { n: [6, 6, 6, 6, 6, 6, 6, 6, 13, 12], bad: [], cards: 68, unused: [] }); assert.deepEqual(errors, []); await cx.close();
 });
-test('R290-03b a chibi of any card: the same card always gives the same look, a search finds it, the parts can be changed and the result stays as the avatar', async () => {
-  const { cx, page, errors } = await open(true), r = await page.evaluate(async () => {
-    const w = ms => new Promise(x => setTimeout(x, ms)), out = {}, q = s => document.querySelector(s); localStorage.removeItem('bse.avatar.chibi.v1');
-    BS.switchView('view-profile'); q('#pf-page [data-a="pf-avatars"]').click(); await w(60); q('#av-dlg [data-a="avatar"][data-v="cb:BS10-X04"]') ? 0 : (q('#cb-era').value = 'Brave', q('#cb-era').dispatchEvent(new Event('change', { bubbles: true })));
-    q('#av-dlg [data-v="cb:BS10-X04"]').click(); out.preset = BS.AVATAR; out.drawn = !!q('.av-me svg'); BS.setAvatar('cb:NOPE'); BS.setAvatar('chibi'); out.refused = BS.AVATAR;
-    q('[data-a="cb-open"]').click(); const i = q('#cb-q'); i.value = 'odin'; i.dispatchEvent(new Event('input', { bubbles: true })); out.word = /\bOdin/.test(q('.cb-hit').textContent); i.value = 'BS01-X01'; i.dispatchEvent(new Event('input', { bubbles: true })); q('.cb-hit').click(); out.art = BS.AVATAR; q('[data-a="cb-open"]').click(); const i2 = q('#cb-q'); i2.value = 'siegfried'; i2.dispatchEvent(new Event('input', { bubbles: true })); const h = [...document.querySelectorAll('.cb-hit')].find(x => !BS.chibiArt(x.dataset.v)); out.hit = /Siegfried/.test(h.textContent); const id = h.dataset.v; h.click();
-    out.same = BS.CBM.look === BS.chibiOf(id) && BS.chibiOf(id) === BS.chibiOf(id); out.head = BS.cbRead(BS.CBM.look).head; const s = q('#cb-main'); s.value = 'blue'; s.dispatchEvent(new Event('change', { bubbles: true })); out.main = BS.cbRead(BS.CBM.look).main;
-    out.prompt = /chibi/.test(BS.chibiPrompt()) && /Siegfried/.test(BS.chibiPrompt()); out.now = [BS.AVATAR, localStorage.getItem('bse.avatar.v1'), localStorage.getItem('bse.avatar.chibi.v1').split('|')[1] === id]; BS.closeModal(null); return out;
-  });
-  assert.deepEqual(r, { preset: 'cb:BS10-X04', drawn: true, refused: 'cb:BS10-X04', word: true, art: 'cb:BS01-X01', hit: true, same: true, head: 'dragon', main: 'blue', prompt: true, now: ['chibi', 'chibi', true] }); assert.deepEqual(errors, []); await cx.close();
+test('R290-03b any card can be the avatar: search, a tap on the picture, the sliders; the dots come from the card picture, and without a picture a letter stays', async () => {
+  const { cx, page, errors } = await open(true), r = await page.evaluate(async art => {
+    const w = ms => new Promise(x => setTimeout(x, ms)), q = s => document.querySelector(s), out = {}, set = (s, v, t) => { const e = q(s); e.value = v; e.dispatchEvent(new Event(t, { bubbles: true })); };
+    BS.switchView('view-profile'); q('#pf-page [data-a="pf-avatars"]').click(); await w(60); set('#px-era', 'Brave', 'change');
+    q('#av-dlg [data-v="px:BS10-X04"]').click(); out.preset = BS.AVATAR; out.letter = [q('.av-me b').textContent, !!q('.av-me i')]; BS.setAvatar('px:NOPE'); BS.setAvatar('pixel'); out.refused = BS.AVATAR;
+    IMG['BS01-X01'] = eval(art); q('[data-a="px-open"]').click(); set('#px-q', 'odin', 'input'); out.word = /\bOdin/.test(q('.px-hit').textContent); set('#px-q', 'BS01-X01', 'input'); q('.px-hit').click();
+    out.own = [BS.AVATAR, BS.PX_MINE]; set('#px-z', 40, 'change'); out.size = BS.PX_MINE.split(',')[3];
+    const m = q('#px-map'), b = m.getBoundingClientRect(); m.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.left + b.width * 280 / 675, clientY: b.top + b.width * 200 / 675 })); out.tap = [21, 10, 40].every((v, i) => Math.abs(BS.PX_MINE.split(',')[i + 1] - v) <= 1);
+    for (let i = 0; i < 60 && !BS.PX_DONE[BS.PX_MINE]; i++) await w(50); const im = new Image(); im.src = BS.PX_DONE[BS.PX_MINE]; await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const P = (a, d) => { const v = x.getImageData(a, d, 1, 1).data; return v[0] > v[2] ? 'red' : 'blue'; };
+    out.dots = [im.naturalWidth, P(32, 32), P(4, 32), P(32, 4), P(60, 60)]; out.shown = /pixelated/.test(q('.av-me i').style.cssText); out.kept = [localStorage.getItem('bse.avatar.v1'), localStorage.getItem('bse.avatar.pixel.v1') === BS.PX_MINE, localStorage.getItem('bse.avatar.dots.v1') === BS.PX_MINE + '|' + BS.PX_DONE[BS.PX_MINE]]; BS.closeModal(null); return out;
+  }, ART);
+  assert.deepEqual(r, { preset: 'px:BS10-X04', letter: ['M', false], refused: 'px:BS10-X04', word: true, own: ['pixel', 'BS01-X01,42,33,40'], size: '40', tap: true, dots: [64, 'red', 'blue', 'blue', 'blue'], shown: true, kept: ['pixel', true, true] }); assert.deepEqual(errors, []); await cx.close();
 });
-test('R290-03c a stored look with foreign text draws a plain chibi and puts nothing else into the page', async () => {
-  const { cx, page, errors } = await open(true), r = await page.evaluate(() => { const t = '<img src=x>,toString,constructor,"onload=1,x,__proto__,toString'; return [BS.cbText(BS.cbRead(t)), /<img|onload|NaN|undefined/.test(BS.chibiSVG(t)), BS.cbText(BS.cbRead('fox,none,none,none,glow,#a1b2c3,#abc"><img')), BS.cbColors([...Array(30).fill([200, 30, 30, 255]).flat(), ...Array(10).fill([30, 60, 200, 255]).flat()]), BS.cbColors([0, 0, 0, 255])]; });
-  assert.deepEqual(r, ['dragon,none,none,none,bright,red,yellow', false, 'fox,none,none,none,glow,#a1b2c3,yellow', ['#c81e1e', '#1e3cc8'], null]); assert.deepEqual(errors, []); await cx.close();
+test('R290-03c a stored window with foreign text is refused, and one outside the picture is moved inside', async () => {
+  const { cx, page, errors } = await open(true), r = await page.evaluate(() => ['<img src=x>,1,2,3', 'toString,1,2,3', 'BS01-X01', 'BS01-X01,"onload=1,x,y', 'BS01-X01,95,999,40', 'BS01-X01,-5,3,500'].map(BS.pxRead).concat(String(Object.keys(BS.PX_DONE))));
+  assert.deepEqual(r, ['', '', '', 'BS01-X01,0,0,16', 'BS01-X01,60,105,40', 'BS01-X01,0,3,90', '']); assert.deepEqual(errors, []); await cx.close();
 });
